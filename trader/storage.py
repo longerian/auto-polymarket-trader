@@ -152,11 +152,7 @@ class Storage:
                     assessment.market_id,
                     phase,
                     _normalize_timestamp(created_at),
-                    assessment.model_copy(
-                        update={
-                            "researched_at": _utc_datetime(assessment.researched_at)
-                        }
-                    ).model_dump_json(),
+                    _assessment_json(assessment),
                 ),
             )
 
@@ -279,6 +275,23 @@ def _utc_datetime(value: datetime) -> datetime:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError("timestamp must be timezone-aware")
     return value.astimezone(UTC)
+
+
+def _assessment_json(assessment: ResearchAssessment) -> str:
+    evidence = tuple(
+        item.model_copy(
+            update={"published_at": _utc_datetime(item.published_at)}
+        )
+        if item.published_at is not None
+        else item
+        for item in assessment.evidence
+    )
+    return assessment.model_copy(
+        update={
+            "researched_at": _utc_datetime(assessment.researched_at),
+            "evidence": evidence,
+        }
+    ).model_dump_json()
 
 
 def _max_loss(row: sqlite3.Row) -> Decimal:

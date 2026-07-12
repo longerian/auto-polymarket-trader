@@ -8,6 +8,7 @@ import pytest
 
 from trader.models import (
     Confidence,
+    Evidence,
     FootballMarket,
     MarketConsistency,
     Outcome,
@@ -339,6 +340,76 @@ def test_save_research_and_strategy_persist_links_and_decimal_strings(
     assert strategy["status"] == "candidate"
     assert strategy["valid_until"] == "2026-07-12T03:00:00Z"
     assert json.loads(strategy["payload_json"])["estimated_max_loss"] == "0.80"
+
+
+def test_save_research_normalizes_every_timestamp_without_mutating_caller(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
+    published_at = datetime(
+        2026, 7, 12, 10, 30, tzinfo=timezone(timedelta(hours=8))
+    )
+    assessment = _assessment().model_copy(
+        update={
+            "evidence": (
+                Evidence(
+                    claim="Home form is strong.",
+                    source_url="https://example.com/report",
+                    source_name="Example",
+                    published_at=published_at,
+                ),
+            )
+        }
+    )
+    original_researched_at = assessment.researched_at
+
+    db.save_research(
+        "research-1",
+        "T24",
+        assessment,
+        datetime(2026, 7, 12, 9, tzinfo=timezone(timedelta(hours=8))),
+    )
+
+    payload = json.loads(
+        db.scalar(
+            "SELECT assessment_json FROM research_runs WHERE id = ?",
+            ("research-1",),
+        )
+    )
+    assert payload["researched_at"] == "2026-07-12T00:00:00Z"
+    assert payload["evidence"][0]["published_at"] == "2026-07-12T02:30:00Z"
+    assert assessment.researched_at is original_researched_at
+    assert assessment.evidence[0].published_at is published_at
+
+
+def test_save_research_rejects_naive_evidence_timestamp(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
+    assessment = _assessment().model_copy(
+        update={
+            "evidence": (
+                Evidence(
+                    claim="Home form is strong.",
+                    source_url="https://example.com/report",
+                    source_name="Example",
+                    published_at=datetime(2026, 7, 12, 2, 30),
+                ),
+            )
+        }
+    )
+
+    with pytest.raises(ValueError, match="timezone-aware"):
+        db.save_research(
+            "research-1",
+            "T24",
+            assessment,
+            datetime(2026, 7, 12, tzinfo=UTC),
+        )
+
+    assert db.scalar("SELECT COUNT(*) FROM research_runs") == 0
 
 
 def test_save_research_relies_on_schema_phase_constraint(tmp_path: Path) -> None:
