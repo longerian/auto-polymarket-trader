@@ -1,8 +1,16 @@
 from decimal import Decimal
 
+import pytest
 from conftest import PROJECT_ROOT
+from pydantic import ValidationError
 
-from trader.config import load_config
+from trader.config import (
+    AppConfig,
+    CompetitionConfig,
+    RiskConfig,
+    TradingConfig,
+    load_config,
+)
 
 
 def test_load_config_uses_default_risk_limits() -> None:
@@ -14,3 +22,73 @@ def test_load_config_uses_default_risk_limits() -> None:
     assert config.risk.daily_cap_usd == Decimal("25")
     assert config.risk.unresolved_fraction == Decimal("0.10")
     assert config.risk.unresolved_cap_usd == Decimal("50")
+
+
+@pytest.mark.parametrize(
+    ("config_type", "valid_data"),
+    [
+        (RiskConfig, {}),
+        (TradingConfig, {}),
+        (CompetitionConfig, {"codes": ["epl"]}),
+    ],
+)
+def test_nested_config_models_reject_unknown_keys(
+    config_type: type[RiskConfig | TradingConfig | CompetitionConfig],
+    valid_data: dict[str, object],
+) -> None:
+    with pytest.raises(ValidationError, match="extra_forbidden"):
+        config_type.model_validate({**valid_data, "unknown": True})
+
+
+def test_app_config_rejects_unknown_top_level_keys() -> None:
+    config = load_config(PROJECT_ROOT / "config.toml")
+    config_data = config.model_dump()
+    config_data["unknown"] = True
+
+    with pytest.raises(ValidationError, match="extra_forbidden"):
+        AppConfig.model_validate(config_data)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["per_match_fraction", "daily_fraction", "unresolved_fraction"],
+)
+@pytest.mark.parametrize("invalid_value", [Decimal("-0.01"), Decimal("1.01")])
+def test_risk_config_rejects_fractions_outside_unit_interval(
+    field: str,
+    invalid_value: Decimal,
+) -> None:
+    with pytest.raises(ValidationError):
+        RiskConfig.model_validate({field: invalid_value})
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["per_match_cap_usd", "daily_cap_usd", "unresolved_cap_usd"],
+)
+def test_risk_config_rejects_non_positive_caps(field: str) -> None:
+    with pytest.raises(ValidationError):
+        RiskConfig.model_validate({field: Decimal("0")})
+
+
+@pytest.mark.parametrize(
+    ("field", "invalid_value"),
+    [
+        ("balanced_single_threshold", Decimal("-0.01")),
+        ("balanced_single_threshold", Decimal("1.01")),
+        ("t24_hours", 0),
+        ("t2_hours", 0),
+    ],
+)
+def test_trading_config_rejects_unsafe_values(
+    field: str,
+    invalid_value: Decimal | int,
+) -> None:
+    with pytest.raises(ValidationError):
+        TradingConfig.model_validate({field: invalid_value})
+
+
+@pytest.mark.parametrize("codes", [(), ("",)])
+def test_competition_config_rejects_empty_codes(codes: tuple[str, ...]) -> None:
+    with pytest.raises(ValidationError):
+        CompetitionConfig(codes=codes)

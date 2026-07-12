@@ -14,12 +14,15 @@ dependencies = [
     "py-clob-client-v2==1.0.2",
 ]
 
-[dependency-groups]
+[project.optional-dependencies]
 dev = [
     "pytest>=8.3,<10",
     "pytest-cov>=6,<8",
     "ruff>=0.9,<1",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["trader"]
 
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"

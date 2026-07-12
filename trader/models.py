@@ -1,9 +1,15 @@
 from datetime import datetime
 from decimal import Decimal
 from enum import StrEnum
-from typing import Self
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, Field, model_validator
+
+NonEmptyString = Annotated[str, Field(min_length=1)]
+UnitPrice = Annotated[Decimal, Field(ge=0, le=1)]
+PositiveDecimal = Annotated[Decimal, Field(gt=0)]
+PositiveInt = Annotated[int, Field(gt=0)]
+OrderSide = Literal["BUY", "SELL"]
 
 
 class Outcome(StrEnum):
@@ -35,23 +41,23 @@ class ExecutionMode(StrEnum):
 
 
 class Evidence(BaseModel):
-    claim: str = Field(min_length=1)
-    source_url: str = Field(min_length=1)
-    source_name: str = Field(min_length=1)
+    claim: NonEmptyString
+    source_url: NonEmptyString
+    source_name: NonEmptyString
     published_at: datetime | None = None
     supports: Outcome | None = None
     reliability_note: str | None = None
 
 
 class ResearchAssessment(BaseModel):
-    market_id: str
+    market_id: NonEmptyString
     researched_at: datetime
     ranking: tuple[Outcome, Outcome, Outcome]
     confidence: Confidence
     market_consistency: MarketConsistency
     evidence: tuple[Evidence, ...] = ()
     veto_reasons: tuple[str, ...] = ()
-    summary: str
+    summary: NonEmptyString
 
     @model_validator(mode="after")
     def require_complete_unique_ranking(self) -> Self:
@@ -62,22 +68,22 @@ class ResearchAssessment(BaseModel):
 
 class OutcomeQuote(BaseModel):
     outcome: Outcome
-    token_id: str
-    best_bid: Decimal | None = None
-    best_ask: Decimal | None = None
-    min_order_size: Decimal | None = None
-    tick_size: Decimal | None = None
+    token_id: NonEmptyString
+    best_bid: UnitPrice | None = None
+    best_ask: UnitPrice | None = None
+    min_order_size: PositiveDecimal | None = None
+    tick_size: PositiveDecimal | None = None
 
 
 class FootballMarket(BaseModel):
-    market_id: str
-    event_id: str
-    question: str
-    competition: str
-    home_team: str
-    away_team: str
+    market_id: NonEmptyString
+    event_id: NonEmptyString
+    question: NonEmptyString
+    competition: NonEmptyString
+    home_team: NonEmptyString
+    away_team: NonEmptyString
     kickoff_at: datetime
-    rules: str
+    rules: NonEmptyString
     quotes: tuple[OutcomeQuote, OutcomeQuote, OutcomeQuote]
 
     @model_validator(mode="after")
@@ -88,21 +94,21 @@ class FootballMarket(BaseModel):
 
 
 class StrategyCandidate(BaseModel):
-    market_id: str
+    market_id: NonEmptyString
     mode: StrategyMode
-    covered_outcomes: tuple[Outcome, ...]
+    covered_outcomes: Annotated[tuple[Outcome, ...], Field(min_length=1)]
     excluded_outcome: Outcome | None = None
-    instrument_token_id: str
-    side: str
-    limit_price: Decimal
-    estimated_max_loss: Decimal
-    rationale: str
+    instrument_token_id: NonEmptyString
+    side: OrderSide
+    limit_price: UnitPrice
+    estimated_max_loss: PositiveDecimal
+    rationale: NonEmptyString
 
 
 class OrderDraft(BaseModel):
-    strategy_id: int | None = None
-    token_id: str
-    side: str
-    price: Decimal
-    size: Decimal
+    strategy_id: PositiveInt | None = None
+    token_id: NonEmptyString
+    side: OrderSide
+    price: UnitPrice
+    size: PositiveDecimal
     execution_mode: ExecutionMode
