@@ -1,0 +1,504 @@
+import json
+import sqlite3
+from datetime import UTC, date, datetime, timedelta, timezone
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from trader.models import (
+    Confidence,
+    FootballMarket,
+    MarketConsistency,
+    Outcome,
+    OutcomeQuote,
+    ResearchAssessment,
+    StrategyCandidate,
+    StrategyMode,
+)
+from trader.storage import ACTIVE_ORDER_STATUSES, DuplicateSubmission, Storage
+
+
+def _market(market_id: str = "market-1") -> FootballMarket:
+    return FootballMarket(
+        market_id=market_id,
+        event_id="event-1",
+        question="Who will win?",
+        competition="epl",
+        home_team="Home FC",
+        away_team="Away FC",
+        kickoff_at=datetime(2026, 7, 13, tzinfo=UTC),
+        rules="Standard three-way result.",
+        quotes=tuple(
+            OutcomeQuote(outcome=outcome, token_id=f"token-{outcome}")
+            for outcome in Outcome
+        ),
+    )
+
+
+def _assessment(market_id: str = "market-1") -> ResearchAssessment:
+    return ResearchAssessment(
+        market_id=market_id,
+        researched_at=datetime(
+            2026, 7, 12, 8, tzinfo=timezone(timedelta(hours=8))
+        ),
+        ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
+        confidence=Confidence.HIGH,
+        market_consistency=MarketConsistency.ALIGNED,
+        summary="Home side has the strongest evidence.",
+    )
+
+
+def _candidate(
+    market_id: str = "market-1", max_loss: str = "0.80"
+) -> StrategyCandidate:
+    return StrategyCandidate(
+        market_id=market_id,
+        mode=StrategyMode.BALANCED,
+        covered_outcomes=(Outcome.HOME,),
+        instrument_token_id="token-home",
+        side="BUY",
+        limit_price=Decimal("0.40"),
+        estimated_max_loss=Decimal(max_loss),
+        rationale="Strong evidence supports the home side.",
+    )
+
+
+def _save_strategy(
+    db: Storage,
+    *,
+    strategy_id: str = "strategy-1",
+    market_id: str = "market-1",
+    max_loss: str = "0.80",
+) -> None:
+    db.save_market_snapshot(
+        _market(market_id), datetime(2026, 7, 12, 1, tzinfo=UTC)
+    )
+    db.save_research(
+        f"research-{strategy_id}",
+        "T24",
+        _assessment(market_id),
+        datetime(2026, 7, 12, 2, tzinfo=UTC),
+    )
+    db.save_strategy(
+        strategy_id,
+        f"research-{strategy_id}",
+        _candidate(market_id, max_loss),
+        datetime(2026, 7, 12, 3, tzinfo=UTC),
+    )
+
+
+def _insert_strategy(db: Storage) -> None:
+    with db.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "market-1",
+                "event-1",
+                "epl",
+                "Who will win?",
+                "2026-07-13T00:00:00Z",
+                "Standard three-way result.",
+                0,
+                0,
+                "{}",
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES (?, ?, ?, ?, ?)
+            """,
+            (
+                "research-1",
+                "market-1",
+                "T24",
+                "2026-07-12T00:00:00Z",
+                "{}",
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "strategy-1",
+                "research-1",
+                "market-1",
+                "balanced",
+                0,
+                "candidate",
+                "2026-07-12T01:00:00Z",
+                "{}",
+            ),
+        )
+
+
+def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _insert_strategy(db)
+    db.reserve_submission("key-1", "strategy-1", "2026-07-12T00:00:00Z")
+
+    with pytest.raises(DuplicateSubmission):
+        db.reserve_submission("key-1", "strategy-1", "2026-07-12T00:00:01Z")
+
+
+def test_transaction_rolls_back_on_failure(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(RuntimeError):
+        with db.transaction() as conn:
+            conn.execute(
+                "INSERT INTO audit_events(kind, payload_json) VALUES (?, ?)",
+                ("x", "{}"),
+            )
+            raise RuntimeError("stop")
+
+    assert db.scalar("SELECT COUNT(*) FROM audit_events") == 0
+
+
+def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    tables = {
+        row[0]
+        for row in db.conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = ?", ("table",)
+        )
+    }
+    indexes = {
+        row[0]
+        for row in db.conn.execute(
+            "SELECT name FROM sqlite_master WHERE type = ?", ("index",)
+        )
+    }
+
+    assert tables == {
+        "markets",
+        "market_snapshots",
+        "research_runs",
+        "strategies",
+        "orders",
+        "fills",
+        "position_snapshots",
+        "settlements",
+        "account_snapshots",
+        "performance_snapshots",
+        "audit_events",
+    }
+    assert {"idx_snapshots_market_time", "idx_orders_strategy"} <= indexes
+    assert db.scalar("PRAGMA foreign_keys") == 1
+
+
+def test_foreign_keys_are_enforced(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY"):
+        db.reserve_submission(
+            "key-1", "missing-strategy", "2026-07-12T00:00:00Z"
+        )
+
+
+def test_unrelated_integrity_error_is_not_duplicate_submission(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(sqlite3.IntegrityError) as error:
+        db.reserve_submission(
+            "new-key", "missing-strategy", "2026-07-12T00:00:00Z"
+        )
+
+    assert not isinstance(error.value, DuplicateSubmission)
+
+
+def test_nested_transaction_is_rejected_and_outer_rolls_back(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(RuntimeError, match="nested"):
+        with db.transaction():
+            with db.transaction():
+                pass
+
+    assert not db.conn.in_transaction
+
+
+def test_storage_is_a_context_managed_resource(tmp_path: Path) -> None:
+    path = tmp_path / "nested" / "trader.db"
+
+    with Storage.open(path) as db:
+        db.initialize()
+        assert path.exists()
+
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        db.scalar("SELECT 1")
+
+
+def test_storage_can_be_closed_explicitly(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.close()
+
+    with pytest.raises(sqlite3.ProgrammingError, match="closed"):
+        db.scalar("SELECT 1")
+
+
+def test_save_market_snapshot_upserts_market_and_inserts_snapshot(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    market = _market().model_copy(
+        update={
+            "kickoff_at": datetime(
+                2026, 7, 13, 8, tzinfo=timezone(timedelta(hours=8))
+            )
+        }
+    )
+
+    first_id = db.save_market_snapshot(
+        market,
+        datetime(2026, 7, 12, 9, tzinfo=timezone(timedelta(hours=8))),
+    )
+    updated_market = market.model_copy(update={"question": "Updated question?"})
+    second_id = db.save_market_snapshot(
+        updated_market, datetime(2026, 7, 12, 2, tzinfo=UTC)
+    )
+
+    row = db.conn.execute(
+        "SELECT * FROM markets WHERE market_id = ?", ("market-1",)
+    ).fetchone()
+    snapshots = db.conn.execute(
+        "SELECT * FROM market_snapshots ORDER BY captured_at"
+    ).fetchall()
+    assert first_id != second_id
+    assert row is not None
+    assert row["league"] == "epl"
+    assert row["title"] == "Updated question?"
+    assert row["starts_at"] == "2026-07-13T00:00:00Z"
+    assert row["rules_verified"] == 0
+    assert row["neg_risk"] == 0
+    market_payload = json.loads(row["payload_json"])
+    assert market_payload["market_id"] == "market-1"
+    assert market_payload["kickoff_at"] == "2026-07-13T00:00:00Z"
+    assert [item["captured_at"] for item in snapshots] == [
+        "2026-07-12T01:00:00Z",
+        "2026-07-12T02:00:00Z",
+    ]
+
+
+def test_save_market_snapshot_rejects_naive_datetime(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(ValueError, match="timezone-aware"):
+        db.save_market_snapshot(_market(), datetime(2026, 7, 12))
+
+
+def test_save_research_and_strategy_persist_links_and_decimal_strings(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+
+    research = db.conn.execute(
+        "SELECT * FROM research_runs WHERE id = ?", ("research-strategy-1",)
+    ).fetchone()
+    strategy = db.conn.execute(
+        "SELECT * FROM strategies WHERE id = ?", ("strategy-1",)
+    ).fetchone()
+    assert research is not None
+    assert strategy is not None
+    assert research["phase"] == "T24"
+    assert research["market_id"] == "market-1"
+    assert research["created_at"] == "2026-07-12T02:00:00Z"
+    assert json.loads(research["assessment_json"])["researched_at"] == (
+        "2026-07-12T00:00:00Z"
+    )
+    assert strategy["research_id"] == "research-strategy-1"
+    assert strategy["market_id"] == "market-1"
+    assert strategy["mode"] == "balanced"
+    assert strategy["is_baseline"] == 0
+    assert strategy["status"] == "candidate"
+    assert strategy["valid_until"] == "2026-07-12T03:00:00Z"
+    assert json.loads(strategy["payload_json"])["estimated_max_loss"] == "0.80"
+
+
+def test_save_research_relies_on_schema_phase_constraint(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
+
+    with pytest.raises(sqlite3.IntegrityError, match="CHECK constraint"):
+        db.save_research(
+            "research-1",
+            "T1",
+            _assessment(),
+            datetime(2026, 7, 12, tzinfo=UTC),
+        )
+
+
+def test_save_strategy_rejects_market_mismatch(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
+    db.save_market_snapshot(
+        _market("market-2"), datetime(2026, 7, 12, tzinfo=UTC)
+    )
+    db.save_research(
+        "research-1",
+        "T24",
+        _assessment(),
+        datetime(2026, 7, 12, tzinfo=UTC),
+    )
+
+    with pytest.raises(ValueError, match="market"):
+        db.save_strategy(
+            "strategy-1",
+            "research-1",
+            _candidate("market-2"),
+            datetime(2026, 7, 13, tzinfo=UTC),
+        )
+
+
+def test_update_order_changes_only_requested_row_and_missing_is_observable(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db, strategy_id="strategy-1")
+    _save_strategy(db, strategy_id="strategy-2", market_id="market-2")
+    first_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-12T00:00:00Z"
+    )
+    second_id = db.reserve_submission(
+        "key-2", "strategy-2", "2026-07-12T00:00:00Z"
+    )
+
+    db.update_order(
+        first_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json='{"max_loss":"0.80"}',
+        updated_at=datetime(2026, 7, 12, 1, tzinfo=UTC),
+    )
+
+    first = db.conn.execute(
+        "SELECT * FROM orders WHERE id = ?", (first_id,)
+    ).fetchone()
+    second = db.conn.execute(
+        "SELECT * FROM orders WHERE id = ?", (second_id,)
+    ).fetchone()
+    assert first is not None and second is not None
+    assert first["status"] == "live"
+    assert first["remote_order_id"] == "remote-1"
+    assert first["payload_json"] == '{"max_loss":"0.80"}'
+    assert second["status"] == "pending_submit"
+
+    with pytest.raises(LookupError, match="order 999"):
+        db.update_order(
+            999,
+            status="live",
+            remote_order_id=None,
+            payload_json="{}",
+            updated_at=datetime(2026, 7, 12, tzinfo=UTC),
+        )
+
+
+def test_latest_account_snapshot_is_none_when_empty_and_latest_by_time(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    assert db.latest_account_snapshot() is None
+
+    with db.transaction() as conn:
+        conn.executemany(
+            """
+            INSERT INTO account_snapshots(
+                captured_at, cash, position_value, equity, open_risk
+            ) VALUES (?, ?, ?, ?, ?)
+            """,
+            [
+                ("2026-07-12T02:00:00Z", "2", "0", "2", "0"),
+                ("2026-07-12T01:00:00Z", "1", "0", "1", "0"),
+            ],
+        )
+
+    latest = db.latest_account_snapshot()
+    assert latest is not None
+    assert latest["captured_at"] == "2026-07-12T02:00:00Z"
+    assert latest["cash"] == "2"
+
+
+def test_risk_totals_count_active_strategy_once_and_exclude_inactive(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    losses = ("0.80", "1.20", "2.00", "4.00", "8.00", "16.00", "32.00")
+    for number, loss in enumerate(losses, start=1):
+        _save_strategy(
+            db,
+            strategy_id=f"strategy-{number}",
+            market_id=f"market-{number}",
+            max_loss=loss,
+        )
+
+    statuses = (
+        "pending_submit",
+        "live",
+        "matched",
+        "cancelled",
+        "rejected",
+        "expired",
+        "settled",
+    )
+    for number, status in enumerate(statuses, start=1):
+        local_id = db.reserve_submission(
+            f"key-{number}",
+            f"strategy-{number}",
+            "2026-07-12T00:00:00Z" if number != 2 else "2026-07-11T23:00:00Z",
+        )
+        db.update_order(
+            local_id,
+            status=status,
+            remote_order_id=f"remote-{number}",
+            payload_json=json.dumps({"max_loss": ("9.99" if number == 1 else None)}),
+            updated_at=datetime(2026, 7, 12, number, tzinfo=UTC),
+        )
+
+    # A second active submission for strategy-1 must not count its risk twice.
+    duplicate_id = db.reserve_submission(
+        "key-duplicate", "strategy-1", "2026-07-12T05:00:00Z"
+    )
+    db.update_order(
+        duplicate_id,
+        status="live",
+        remote_order_id="remote-duplicate",
+        payload_json='{"max_loss":"0.80"}',
+        updated_at=datetime(2026, 7, 12, 5, tzinfo=UTC),
+    )
+
+    assert db.risk_totals(date(2026, 7, 12)) == (
+        Decimal("2.80"),
+        Decimal("4.00"),
+    )
+    assert set(ACTIVE_ORDER_STATUSES) == {"pending_submit", "live", "matched"}
