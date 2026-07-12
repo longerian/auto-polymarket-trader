@@ -88,7 +88,25 @@ def test_trading_config_rejects_unsafe_values(
         TradingConfig.model_validate({field: invalid_value})
 
 
-@pytest.mark.parametrize("codes", [(), ("",)])
+@pytest.mark.parametrize("codes", [(), ("",), ("   ",)])
 def test_competition_config_rejects_empty_codes(codes: tuple[str, ...]) -> None:
     with pytest.raises(ValidationError):
         CompetitionConfig(codes=codes)
+
+
+@pytest.mark.parametrize(
+    ("t24_hours", "t2_hours"),
+    [(1, 99), (2, 2)],
+)
+def test_trading_config_requires_t24_after_t2(
+    t24_hours: int,
+    t2_hours: int,
+) -> None:
+    with pytest.raises(ValidationError, match="t24_hours must be greater"):
+        TradingConfig(t24_hours=t24_hours, t2_hours=t2_hours)
+
+
+def test_competition_config_strips_code_whitespace() -> None:
+    config = CompetitionConfig(codes=(" epl ",))
+
+    assert config.codes == ("epl",)

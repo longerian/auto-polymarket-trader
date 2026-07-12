@@ -3,11 +3,15 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
-NonEmptyString = Annotated[str, Field(min_length=1)]
+NonEmptyString = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1),
+]
 UnitPrice = Annotated[Decimal, Field(ge=0, le=1)]
 PositiveDecimal = Annotated[Decimal, Field(gt=0)]
+TickSize = Annotated[Decimal, Field(gt=0, le=1)]
 PositiveInt = Annotated[int, Field(gt=0)]
 OrderSide = Literal["BUY", "SELL"]
 
@@ -72,7 +76,7 @@ class OutcomeQuote(BaseModel):
     best_bid: UnitPrice | None = None
     best_ask: UnitPrice | None = None
     min_order_size: PositiveDecimal | None = None
-    tick_size: PositiveDecimal | None = None
+    tick_size: TickSize | None = None
 
 
 class FootballMarket(BaseModel):

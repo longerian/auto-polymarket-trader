@@ -90,24 +90,32 @@ def test_football_market_rejects_duplicate_quote_outcomes() -> None:
 
 
 @pytest.mark.parametrize("field", ["claim", "source_url", "source_name"])
-def test_evidence_rejects_empty_required_text(field: str) -> None:
+@pytest.mark.parametrize("invalid_text", ["", "   "])
+def test_evidence_rejects_empty_required_text(
+    field: str,
+    invalid_text: str,
+) -> None:
     data = {
         "claim": "Strong home form",
         "source_url": "https://example.com/report",
         "source_name": "Example",
     }
-    data[field] = ""
+    data[field] = invalid_text
 
     with pytest.raises(ValidationError):
         Evidence.model_validate(data)
 
 
 @pytest.mark.parametrize("field", ["market_id", "summary"])
-def test_research_assessment_rejects_empty_operational_text(field: str) -> None:
+@pytest.mark.parametrize("invalid_text", ["", "   "])
+def test_research_assessment_rejects_empty_operational_text(
+    field: str,
+    invalid_text: str,
+) -> None:
     data = make_assessment(
         (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
     ).model_dump()
-    data[field] = ""
+    data[field] = invalid_text
 
     with pytest.raises(ValidationError):
         ResearchAssessment.model_validate(data)
@@ -123,6 +131,7 @@ def test_research_assessment_rejects_empty_operational_text(field: str) -> None:
         ("best_ask", Decimal("1.01")),
         ("min_order_size", Decimal("0")),
         ("tick_size", Decimal("0")),
+        ("tick_size", Decimal("2")),
     ],
 )
 def test_outcome_quote_rejects_unsafe_values(
@@ -134,6 +143,11 @@ def test_outcome_quote_rejects_unsafe_values(
 
     with pytest.raises(ValidationError):
         OutcomeQuote.model_validate(data)
+
+
+def test_outcome_quote_rejects_whitespace_only_token_id() -> None:
+    with pytest.raises(ValidationError):
+        OutcomeQuote(outcome=Outcome.HOME, token_id=" \t ")
 
 
 def valid_market_data() -> dict[str, object]:
@@ -165,9 +179,13 @@ def valid_market_data() -> dict[str, object]:
         "rules",
     ],
 )
-def test_football_market_rejects_empty_operational_text(field: str) -> None:
+@pytest.mark.parametrize("invalid_text", ["", "   "])
+def test_football_market_rejects_empty_operational_text(
+    field: str,
+    invalid_text: str,
+) -> None:
     data = valid_market_data()
-    data[field] = ""
+    data[field] = invalid_text
 
     with pytest.raises(ValidationError):
         FootballMarket.model_validate(data)
@@ -210,6 +228,18 @@ def test_strategy_candidate_rejects_unsafe_values(
         StrategyCandidate.model_validate(data)
 
 
+@pytest.mark.parametrize(
+    "field",
+    ["market_id", "instrument_token_id", "rationale"],
+)
+def test_strategy_candidate_rejects_whitespace_only_text(field: str) -> None:
+    data = valid_strategy_data()
+    data[field] = "   "
+
+    with pytest.raises(ValidationError):
+        StrategyCandidate.model_validate(data)
+
+
 def valid_order_data() -> dict[str, object]:
     return {
         "strategy_id": 1,
@@ -238,6 +268,14 @@ def test_order_draft_rejects_unsafe_values(
 ) -> None:
     data = valid_order_data()
     data[field] = invalid_value
+
+    with pytest.raises(ValidationError):
+        OrderDraft.model_validate(data)
+
+
+def test_order_draft_rejects_whitespace_only_token_id() -> None:
+    data = valid_order_data()
+    data["token_id"] = "   "
 
     with pytest.raises(ValidationError):
         OrderDraft.model_validate(data)
