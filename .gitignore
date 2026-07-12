@@ -20,6 +20,7 @@ dist/
 *.egg-info/
 
 # Editors and operating systems
+.superpowers/
 .worktrees/
 .idea/
 .vscode/
