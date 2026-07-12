@@ -1,0 +1,17 @@
+[risk]
+per_match_fraction = "0.01"
+per_match_cap_usd = "5"
+daily_fraction = "0.05"
+daily_cap_usd = "25"
+unresolved_fraction = "0.10"
+unresolved_cap_usd = "50"
+
+[trading]
+mode = "manual"
+strategy_mode = "balanced"
+balanced_single_threshold = "0.60"
+t24_hours = 24
+t2_hours = 2
+
+[competitions]
+codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "world_cup"]
