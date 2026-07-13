@@ -1,0 +1,125 @@
+# auto-polymarket-trader
+
+Lightweight Codex-operated workflow for Polymarket football 90-minute
+win/draw/loss markets. The project is intentionally script-first: Codex can run
+the workflow, inspect results, and iterate, while Python code handles storage,
+preflight, sizing caps, reporting, and the optional live SDK boundary.
+
+## Setup
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
+reports are written to `reports/`.
+
+## Public dry run
+
+```powershell
+python trader.py --help
+python trader.py scan --hours 24
+```
+
+Scanning uses public Polymarket data only. It must not require wallet secrets or
+initialize the live gateway.
+
+## Research JSON example
+
+```json
+{
+  "market_id": "m1",
+  "researched_at": "2026-07-13T12:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Home side has the stronger recent scoring profile.",
+      "source_url": "https://example.com/match-preview",
+      "source_name": "Example Match Preview",
+      "published_at": "2026-07-13T08:30:00Z",
+      "supports": "home",
+      "reliability_note": "Independent pre-match preview."
+    }
+  ],
+  "veto_reasons": [],
+  "summary": "High-confidence assessment aligned with market ranking."
+}
+```
+
+Then preview strategies:
+
+```powershell
+python trader.py calculate --research path\to\research.json
+```
+
+The system stores conservative, balanced, and aggressive candidates when the
+research is tradeable. It does not use Kelly sizing; fixed maximum-loss caps and
+preflight checks control exposure.
+
+## Manual execution gate
+
+Manual mode is the default. Executing a strategy requires explicit approval:
+
+```powershell
+python trader.py execute --strategy STRATEGY_ID --approve
+```
+
+Without `--approve`, the command exits with code `2`.
+
+## Wallet environment variables
+
+Live commands require a small dedicated wallet and these variables:
+
+```powershell
+$env:POLYMARKET_PRIVATE_KEY = "..."
+$env:POLYMARKET_API_KEY = "..."
+$env:POLYMARKET_API_SECRET = "..."
+$env:POLYMARKET_API_PASSPHRASE = "..."
+$env:POLYMARKET_FUNDER_ADDRESS = "..."
+$env:POLYMARKET_SIGNATURE_TYPE = "3"
+```
+
+Never put real secrets in git, logs, screenshots, issues, or prompts.
+
+## First live-order rule
+
+Before any live order, run a read-only sync and confirm:
+
+- geoblock status allows trading;
+- funder address is the expected small wallet;
+- cash, open orders, and positions match Polymarket;
+- the strategy preview still has fresh market data;
+- the first live order has maximum loss of `$5` or less.
+
+Do not execute until the operator approves the exact strategy ID and preview.
+
+## Sync and reports
+
+```powershell
+python trader.py sync
+python trader.py report --days 30
+```
+
+Reports are written to:
+
+- `reports/performance.csv`
+- `reports/equity.png`
+- `reports/drawdown.png`
+
+## Auto-mode warning
+
+Auto mode is not a shortcut around safety. It only removes the manual
+`--approve` requirement. Geoblock, stale market data, allowance, balance, risk
+caps, idempotency, and tick-size checks still apply.
+
+## Emergency
+
+```powershell
+python trader.py cancel-all
+python trader.py sync
+```
+
+`cancel-all` requests remote order cancellation; `sync` records the latest open
+orders, trades, and positions.

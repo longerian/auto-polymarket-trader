@@ -287,6 +287,20 @@ class Storage:
         ).fetchone()
         return row is not None
 
+    def latest_ready_strategy_id(self, mode: str) -> str:
+        row = self.conn.execute(
+            """
+            SELECT id FROM strategies
+            WHERE mode = ? AND status IN ('candidate', 'ready')
+            ORDER BY valid_until DESC, id DESC
+            LIMIT 1
+            """,
+            (mode,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"no ready strategy for mode {mode!r}")
+        return str(row["id"])
+
     def mark_order_submitted(self, local_id: int, remote, updated_at: str) -> None:
         self.update_order(
             local_id,

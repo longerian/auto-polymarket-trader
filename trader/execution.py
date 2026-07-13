@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 from hashlib import sha256
+from types import SimpleNamespace
 from typing import Any
 
 from trader.models import ExecutionMode, OrderDraft
@@ -204,7 +205,17 @@ class ExecutionService:
 def _quote_for_token(market: Any, token_id: str):
     for quote in market.quotes:
         if quote.token_id == token_id:
-            return quote
+            return SimpleNamespace(
+                token_id=quote.token_id,
+                best_ask=quote.best_ask,
+                tick_size=quote.tick_size,
+            )
+        if getattr(quote, "no_token_id", None) == token_id:
+            return SimpleNamespace(
+                token_id=quote.no_token_id,
+                best_ask=quote.no_ask,
+                tick_size=quote.tick_size,
+            )
     raise ExecutionRejected("approved token is not available")
 
 

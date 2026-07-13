@@ -1,0 +1,61 @@
+# Operating Rules
+
+This repository is a Codex-operated Polymarket football workflow. The default
+path is research, preview, manual approval, and strict preflight. Live execution
+is never automatic unless the config is explicitly changed to auto mode and the
+operator has already validated the exact wallet, geography, and risk state.
+
+## Supported competitions and 90-minute market only
+
+Only football 90-minute win/draw/loss markets are in scope. Supported
+competitions are the European major leagues, UEFA competitions, and FIFA World
+Cup style tags configured in `config.toml`. Extra time, penalties, player props,
+totals, corners, cards, scorers, and other derivative markets are out of scope.
+
+## T-24 workflow: scan -> research -> calculate -> preview
+
+Run `python trader.py scan --hours 24`, gather Codex research for each eligible
+market, save a research JSON file, then run `python trader.py calculate
+--research path/to/research.json`. Treat the result as a preview, not permission
+to trade.
+
+## Required evidence and contrary review
+
+Research must include evidence links and a contrary review. Low confidence,
+market disagreement, unclear rules, stale data, missing prices, or veto reasons
+must stop strategy generation. "No trade" is always acceptable.
+
+## Research JSON contract: ranking, confidence, consistency, veto, evidence
+
+Research JSON must contain a complete ranking of `home`, `draw`, and `away`, a
+confidence level, market-consistency judgment, veto reasons, evidence items, and
+a short summary. The system uses this to choose coverage structure; it does not
+invent new probabilities.
+
+## T-2 workflow: cancel/expire -> refresh -> revalidate -> preview
+
+Before kickoff, cancel stale orders if needed, refresh market data, revalidate
+90-minute rules and prices, and show a fresh preview. Do not chase prices.
+
+## Manual confirmation and automatic-mode boundary
+
+Manual mode requires `python trader.py execute --strategy STRATEGY_ID --approve`.
+Auto mode is a separate operational choice and still must pass preflight,
+geoblock, balance, allowance, stale-data, tick-size, idempotency, and risk gates.
+
+## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
+
+Do not fabricate probabilities, reintroduce Kelly sizing, log private keys,
+tokens, API secrets, or passphrases, bypass geography checks, bypass manual
+approval, skip stale-data checks, or submit an order after preflight rejection.
+
+## No trade is a valid outcome
+
+If evidence is weak, rules are unclear, markets are stale, prices move away, or
+budget is insufficient, stop. A skipped trade is a good result when the setup is
+not clean.
+
+## Emergency: python trader.py cancel-all
+
+Use `python trader.py cancel-all` to request cancellation of open remote orders,
+then run `python trader.py sync` and inspect the report.

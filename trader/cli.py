@@ -1,0 +1,230 @@
+import argparse
+import json
+import sys
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from trader.config import load_config
+from trader.execution import ExecutionRejected, ExecutionService
+from trader.models import (
+    ExecutionMode,
+    FootballMarket,
+    ResearchAssessment,
+    StrategyMode,
+)
+from trader.polymarket_live import build_live_gateway_from_env
+from trader.polymarket_public import PublicPolymarket
+from trader.research import research_is_tradeable
+from trader.risk import strategy_expiry
+from trader.storage import Storage
+from trader.strategy import build_candidate
+
+
+class CodexTraderApp:
+    def __init__(
+        self,
+        *,
+        config_path: str | Path = "config.toml",
+        db_path: str | Path = "data/trader.db",
+        reports_dir: str | Path = "reports",
+        public: Any | None = None,
+        live_builder: Callable[[], Any] = build_live_gateway_from_env,
+    ):
+        self.config = load_config(config_path)
+        self.storage = Storage.open(Path(db_path))
+        self.storage.initialize()
+        self.reports_dir = Path(reports_dir)
+        self._public: Any | None = public
+        self._live: Any | None = None
+        self._live_builder = live_builder
+
+    @property
+    def public(self) -> PublicPolymarket:
+        if self._public is None:
+            self._public = PublicPolymarket(httpx.Client(timeout=20))
+        return self._public
+
+    @property
+    def live(self) -> Any:
+        if self._live is None:
+            self._live = self._live_builder()
+        return self._live
+
+    def scan(self, *, hours: int) -> str:
+        now = datetime.now(UTC)
+        markets = self.public.scan(
+            self.config.competitions.codes,
+            starts_after=now,
+            starts_before=now + timedelta(hours=hours),
+        )
+        for market in markets:
+            self.storage.save_market_snapshot(market, now)
+        return f"eligible markets: {len(markets)}"
+
+    def quote(self, *, market_id: str) -> str:
+        now = datetime.now(UTC)
+        market = self.public.refresh_market(market_id)
+        self.storage.save_market_snapshot(market, now)
+        return f"quoted market: {market.market_id}"
+
+    def calculate(
+        self, *, research_path: str, mode: str | None = None
+    ) -> str:
+        research = ResearchAssessment.model_validate_json(
+            Path(research_path).read_text(encoding="utf-8")
+        )
+        if not research.evidence:
+            raise ValueError("research requires at least one evidence source")
+        tradeable, reasons = research_is_tradeable(research)
+        if not tradeable:
+            raise ValueError("; ".join(reasons))
+        market = _latest_market(self.storage, research.market_id)
+        research_id = _research_id(research)
+        self.storage.save_research(research_id, "T24", research, datetime.now(UTC))
+        selected_modes = (StrategyMode(mode),) if mode else tuple(StrategyMode)
+        saved_ids = []
+        for strategy_mode in selected_modes:
+            candidate = build_candidate(
+                market,
+                research,
+                strategy_mode,
+                self.config.trading.balanced_single_threshold,
+            )
+            strategy_id = _strategy_id(research.market_id, strategy_mode)
+            self.storage.save_strategy(
+                strategy_id,
+                research_id,
+                candidate,
+                strategy_expiry(market.kickoff_at, "T24"),
+            )
+            saved_ids.append(strategy_id)
+        return "saved strategies: " + ", ".join(saved_ids)
+
+    def execute(self, *, strategy_id: str, approved: bool) -> str:
+        service = ExecutionService(self.config, self.storage, self.public, self.live)
+        remote = service.execute(strategy_id, approved=approved, now=datetime.now(UTC))
+        return f"submitted order: {remote.order_id} {remote.status}"
+
+    def sync(self) -> str:
+        service = ExecutionService(self.config, self.storage, self.public, self.live)
+        summary = service.sync(datetime.now(UTC))
+        return (
+            f"synced open_orders={summary.open_orders} "
+            f"trades={summary.trades} positions={summary.positions}"
+        )
+
+    def report(self, *, days: int) -> str:
+        from trader.reporting import write_report
+
+        paths = write_report(self.storage, self.reports_dir, days, None, None)
+        return f"report csv: {paths.csv}"
+
+    def cancel_all(self) -> str:
+        service = ExecutionService(self.config, self.storage, self.public, self.live)
+        summary = service.cancel_all(datetime.now(UTC))
+        return (
+            f"canceled={len(summary.canceled)} "
+            f"not_canceled={len(summary.not_canceled)}"
+        )
+
+
+def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
+    parser = _build_parser()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code)
+
+    app = app or CodexTraderApp()
+    if (
+        args.command == "execute"
+        and app.config.trading.mode is ExecutionMode.MANUAL
+        and not args.approve
+    ):
+        print("manual mode requires --approve before execute", file=sys.stderr)
+        return 2
+
+    try:
+        result = _dispatch(args, app)
+    except (ExecutionRejected, ValueError, LookupError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    except Exception as exc:  # pragma: no cover - final safety net for operators
+        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    if result:
+        print(result)
+    return 0
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="trader.py")
+    subcommands = parser.add_subparsers(dest="command", required=True)
+
+    scan = subcommands.add_parser("scan", help="scan upcoming football markets")
+    scan.add_argument("--hours", type=int, default=24)
+
+    quote = subcommands.add_parser("quote", help="refresh one market")
+    quote.add_argument("--market", required=True)
+
+    calculate = subcommands.add_parser("calculate", help="build strategy candidates")
+    calculate.add_argument("--research", required=True)
+    calculate.add_argument("--mode", choices=[mode.value for mode in StrategyMode])
+
+    execute = subcommands.add_parser("execute", help="submit an approved strategy")
+    execute.add_argument("--strategy", required=True)
+    execute.add_argument("--approve", action="store_true")
+
+    subcommands.add_parser("sync", help="sync remote orders and positions")
+
+    report = subcommands.add_parser("report", help="write performance report")
+    report.add_argument("--days", type=int, default=30)
+
+    subcommands.add_parser("cancel-all", help="cancel all open remote orders")
+    return parser
+
+
+def _dispatch(args: argparse.Namespace, app: Any) -> str:
+    if args.command == "scan":
+        return app.scan(hours=args.hours)
+    if args.command == "quote":
+        return app.quote(market_id=args.market)
+    if args.command == "calculate":
+        return app.calculate(research_path=args.research, mode=args.mode)
+    if args.command == "execute":
+        return app.execute(strategy_id=args.strategy, approved=args.approve)
+    if args.command == "sync":
+        return app.sync()
+    if args.command == "report":
+        return app.report(days=args.days)
+    if args.command == "cancel-all":
+        return app.cancel_all()
+    raise ValueError(f"unknown command: {args.command}")
+
+
+def _latest_market(storage: Storage, market_id: str) -> FootballMarket:
+    row = storage.conn.execute(
+        """
+        SELECT payload_json FROM market_snapshots
+        WHERE market_id = ?
+        ORDER BY captured_at DESC, id DESC
+        LIMIT 1
+        """,
+        (market_id,),
+    ).fetchone()
+    if row is None:
+        raise LookupError(f"market {market_id!r} has no snapshot")
+    return FootballMarket.model_validate(json.loads(row["payload_json"]))
+
+
+def _strategy_id(market_id: str, mode: StrategyMode) -> str:
+    return f"{market_id}-{mode.value}"
+
+
+def _research_id(research: ResearchAssessment) -> str:
+    stamp = datetime.now(UTC).strftime("%Y%m%d%H%M%S%f")
+    return f"cli-{research.market_id}-{stamp}"
