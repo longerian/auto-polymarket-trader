@@ -169,6 +169,40 @@ def test_transaction_rolls_back_on_failure(tmp_path: Path) -> None:
     assert db.scalar("SELECT COUNT(*) FROM audit_events") == 0
 
 
+def test_transaction_rolls_back_when_commit_fails(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY"):
+        with db.transaction() as conn:
+            conn.execute("PRAGMA defer_foreign_keys = ON")
+            conn.execute(
+                """
+                INSERT INTO orders(
+                    idempotency_key, strategy_id, status, created_at,
+                    updated_at, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    "invalid-key",
+                    "missing-strategy",
+                    "pending_submit",
+                    "2026-07-12T00:00:00Z",
+                    "2026-07-12T00:00:00Z",
+                    "{}",
+                ),
+            )
+
+    assert db.scalar("SELECT COUNT(*) FROM orders") == 0
+    assert not db.conn.in_transaction
+    with db.transaction() as conn:
+        conn.execute(
+            "INSERT INTO audit_events(kind, payload_json) VALUES (?, ?)",
+            ("recovered", "{}"),
+        )
+    assert db.scalar("SELECT COUNT(*) FROM audit_events") == 1
+
+
 def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

@@ -49,11 +49,13 @@ class Storage:
         try:
             self.conn.execute("BEGIN IMMEDIATE")
             yield self.conn
-        except BaseException:
-            self.conn.rollback()
-            raise
-        else:
             self.conn.commit()
+        except BaseException:
+            try:
+                self.conn.rollback()
+            except BaseException:
+                pass
+            raise
 
     def reserve_submission(
         self, key: str, strategy_id: str, created_at: str
