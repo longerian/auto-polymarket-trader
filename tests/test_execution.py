@@ -311,6 +311,38 @@ def test_real_storage_loads_executable_strategy_and_active_submission(tmp_path):
     assert db.has_active_submission("strategy-1") is True
 
 
+def test_real_storage_execution_fails_closed_without_allowance_status(tmp_path):
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    with db.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO account_snapshots(
+                captured_at, cash, position_value, equity, open_risk
+            ) VALUES (?, ?, ?, ?, ?)
+            """,
+            (NOW.isoformat().replace("+00:00", "Z"), "10", "0", "10", "0"),
+        )
+    public = FakePublic()
+    gateway = FakeGateway()
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(
+            daily_fraction=Decimal("0.05"),
+            daily_cap_usd=Decimal("25"),
+            unresolved_fraction=Decimal("0.10"),
+            unresolved_cap_usd=Decimal("50"),
+        ),
+    )
+    service = ExecutionService(config, db, public, gateway)
+
+    with pytest.raises(ExecutionRejected, match="allowance"):
+        service.execute("strategy-1", approved=True, now=NOW)
+
+    assert gateway.post_count == 0
+
+
 def test_cancel_all_calls_remote_then_sync(service):
     service, _ = service
 
@@ -319,3 +351,49 @@ def test_cancel_all_calls_remote_then_sync(service):
     assert summary.canceled == ("o1",)
     assert summary.not_canceled == ("o2",)
     assert service.storage.synced is True
+
+
+def _seed_real_storage_strategy(db: Storage) -> None:
+    market = FootballMarket(
+        market_id="m1",
+        event_id="event-1",
+        question="Home vs Away",
+        competition="epl",
+        home_team="Home",
+        away_team="Away",
+        kickoff_at=NOW + timedelta(days=1),
+        rules="90-minute rules",
+        rules_verified=True,
+        quotes=(
+            OutcomeQuote(
+                outcome=Outcome.HOME,
+                token_id="token-1",
+                best_ask=Decimal("0.80"),
+                tick_size=Decimal("0.01"),
+            ),
+            OutcomeQuote(outcome=Outcome.DRAW, token_id="yes-draw"),
+            OutcomeQuote(outcome=Outcome.AWAY, token_id="yes-away"),
+        ),
+    )
+    db.save_market_snapshot(market, NOW)
+    assessment = ResearchAssessment(
+        market_id="m1",
+        researched_at=NOW,
+        ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
+        confidence=Confidence.HIGH,
+        market_consistency=MarketConsistency.ALIGNED,
+        summary="Home first.",
+    )
+    db.save_research("research-1", "T24", assessment, NOW)
+    candidate = StrategyCandidate(
+        market_id="m1",
+        mode=StrategyMode.CONSERVATIVE,
+        covered_outcomes=(Outcome.HOME, Outcome.DRAW),
+        excluded_outcome=Outcome.AWAY,
+        instrument_token_id="token-1",
+        side="BUY",
+        limit_price=Decimal("0.80"),
+        estimated_max_loss=Decimal("5.0000"),
+        rationale="conservative",
+    )
+    db.save_strategy("strategy-1", "research-1", candidate, NOW + timedelta(hours=1))

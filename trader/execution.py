@@ -1,6 +1,7 @@
 import os
 from dataclasses import dataclass
 from datetime import datetime
+from decimal import Decimal
 from hashlib import sha256
 from typing import Any
 
@@ -58,7 +59,7 @@ class ExecutionService:
         self._check_market_open(refreshed)
         self._check_snapshot_age(strategy.market_id, now)
         self._check_price_and_tick(refreshed, draft)
-        self._check_balance_allowance_and_risk(draft)
+        self._check_balance_allowance_and_risk(draft, now)
         has_active_submission = getattr(self.storage, "has_active_submission", None)
         if has_active_submission is not None and has_active_submission(strategy_id):
             raise ExecutionRejected("already submitted")
@@ -117,16 +118,80 @@ class ExecutionService:
         if tick_units is None or tick_units != tick_units.to_integral_value():
             raise ExecutionRejected("price does not align with tick size")
 
-    def _check_balance_allowance_and_risk(self, draft: OrderDraft) -> None:
+    def _check_balance_allowance_and_risk(
+        self, draft: OrderDraft, now: datetime
+    ) -> None:
         max_loss = draft.max_loss or draft.price * draft.size
-        if self.storage.balance < max_loss:
+        balance = self._available_balance()
+        if balance is None:
+            raise ExecutionRejected("balance status unavailable")
+        if balance < max_loss:
             raise ExecutionRejected("balance is insufficient")
-        if self.storage.allowance < max_loss:
+
+        allowance = _decimal_attr(self.storage, "allowance")
+        if allowance is None:
+            raise ExecutionRejected("allowance status unavailable")
+        if allowance < max_loss:
             raise ExecutionRejected("allowance is insufficient")
-        if self.storage.daily_remaining < max_loss:
+
+        daily_remaining, open_remaining = self._risk_remaining(now)
+        if daily_remaining is None:
+            raise ExecutionRejected("daily risk status unavailable")
+        if open_remaining is None:
+            raise ExecutionRejected("open risk status unavailable")
+        if daily_remaining < max_loss:
             raise ExecutionRejected("daily risk limit exhausted")
-        if self.storage.open_remaining < max_loss:
+        if open_remaining < max_loss:
             raise ExecutionRejected("open risk limit exhausted")
+
+    def _available_balance(self) -> Any:
+        balance = _decimal_attr(self.storage, "balance")
+        if balance is not None:
+            return balance
+        latest_account_snapshot = getattr(self.storage, "latest_account_snapshot", None)
+        if latest_account_snapshot is None:
+            return None
+        snapshot = latest_account_snapshot()
+        if snapshot is None:
+            return None
+        return _decimal_mapping_value(snapshot, "cash")
+
+    def _risk_remaining(self, now: datetime) -> tuple[Any, Any]:
+        daily_remaining = _decimal_attr(self.storage, "daily_remaining")
+        open_remaining = _decimal_attr(self.storage, "open_remaining")
+        if daily_remaining is not None and open_remaining is not None:
+            return daily_remaining, open_remaining
+
+        risk_totals = getattr(self.storage, "risk_totals", None)
+        latest_account_snapshot = getattr(self.storage, "latest_account_snapshot", None)
+        risk_config = getattr(self.config, "risk", None)
+        if (
+            risk_totals is None
+            or latest_account_snapshot is None
+            or risk_config is None
+        ):
+            return daily_remaining, open_remaining
+
+        snapshot = latest_account_snapshot()
+        if snapshot is None:
+            return daily_remaining, open_remaining
+        equity = _decimal_mapping_value(snapshot, "equity")
+        if equity is None:
+            return daily_remaining, open_remaining
+
+        daily_used, open_used = risk_totals(now.date())
+        daily_limit = min(
+            equity * risk_config.daily_fraction,
+            risk_config.daily_cap_usd,
+        )
+        open_limit = min(
+            equity * risk_config.unresolved_fraction,
+            risk_config.unresolved_cap_usd,
+        )
+        return (
+            max(Decimal("0"), daily_limit - daily_used),
+            max(Decimal("0"), open_limit - open_used),
+        )
 
     def _sanitize(self, exc: Exception) -> str:
         message = str(exc)
@@ -150,3 +215,20 @@ def _sensitive_env_values() -> tuple[str, ...]:
         if len(value) >= 4 and any(marker in name.upper() for marker in markers):
             values.append(value)
     return tuple(values)
+
+
+def _decimal_attr(target: Any, name: str) -> Any:
+    value = getattr(target, name, None)
+    return None if value is None else _to_decimal(value)
+
+
+def _decimal_mapping_value(target: Any, name: str) -> Any:
+    try:
+        value = target[name]
+    except (IndexError, KeyError, TypeError):
+        return None
+    return None if value is None else _to_decimal(value)
+
+
+def _to_decimal(value: Any) -> Any:
+    return value if hasattr(value, "as_tuple") else Decimal(str(value))
