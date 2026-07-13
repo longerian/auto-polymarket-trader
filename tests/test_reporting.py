@@ -133,7 +133,7 @@ def test_report_filters_days_mode_league_and_computes_benchmark_uplift(
     storage.initialize()
     with storage.transaction() as conn:
         _insert_account(conn, "2026-07-01T00:00:00Z", "100")
-        _insert_account(conn, "2026-07-13T00:00:00Z", "103")
+        _insert_account(conn, "2026-07-13T23:00:00Z", "103")
         _insert_strategy_with_settlement(
             conn,
             market_id="selected-market",
@@ -170,6 +170,16 @@ def test_report_filters_days_mode_league_and_computes_benchmark_uplift(
             is_baseline=1,
             pnl="88",
         )
+        _insert_strategy_with_settlement(
+            conn,
+            market_id="old-selected",
+            league="epl",
+            strategy_id="old-selected",
+            mode="balanced",
+            is_baseline=0,
+            pnl="100",
+            resolved_at="2026-07-01T22:00:00Z",
+        )
 
     paths = write_report(
         storage, tmp_path / "reports", days=1, mode="balanced", league="epl"
@@ -181,6 +191,8 @@ def test_report_filters_days_mode_league_and_computes_benchmark_uplift(
     assert paths.metrics.uplift.selected_pnl == Decimal("3")
     assert paths.metrics.uplift.baseline_pnl == Decimal("1")
     assert paths.metrics.uplift.pnl_uplift == Decimal("2")
+    assert rows[1].split(",")[4] == "3.00"
+    assert paths.metrics.total_pnl == Decimal("3")
 
 
 def test_compute_metrics_accepts_sqlite_rows(tmp_path) -> None:
@@ -221,6 +233,7 @@ def _insert_strategy_with_settlement(
     mode: str,
     is_baseline: int,
     pnl: str,
+    resolved_at: str = "2026-07-13T22:00:00Z",
 ) -> None:
     conn.execute(
         """
@@ -272,5 +285,5 @@ def _insert_strategy_with_settlement(
             market_id, resolved_at, winning_outcome, realized_pnl, payload_json
         ) VALUES (?, ?, ?, ?, ?)
         """,
-        (market_id, "2026-07-13T22:00:00Z", "home", pnl, "{}"),
+        (market_id, resolved_at, "home", pnl, "{}"),
     )

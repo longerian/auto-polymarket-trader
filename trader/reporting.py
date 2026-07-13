@@ -97,12 +97,13 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
     equity_png = output_dir / "equity.png"
     drawdown_png = output_dir / "drawdown.png"
 
-    account_rows = _account_rows(storage, days)
+    cutoff = _account_cutoff(storage, days)
+    account_rows = _account_rows(storage, cutoff)
     equities = [_decimal(row["equity"]) for row in account_rows]
     max_drawdown = compute_drawdown(equities)
-    uplift = _benchmark_uplift(storage, mode, league)
+    uplift = _benchmark_uplift(storage, mode, league, cutoff)
     latest_realized = (
-        _realized_pnl(storage, account_rows[-1]["captured_at"])
+        _realized_pnl(storage, account_rows[-1]["captured_at"], mode, league, cutoff)
         if account_rows
         else Decimal("0")
     )
@@ -122,7 +123,7 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
         writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for row in account_rows:
-            realized = _realized_pnl(storage, row["captured_at"])
+            realized = _realized_pnl(storage, row["captured_at"], mode, league, cutoff)
             unrealized = _latest_unrealized_pnl(storage, row["captured_at"])
             writer.writerow(
                 {
@@ -146,8 +147,7 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
     return ReportPaths(csv_path, equity_png, drawdown_png, metrics)
 
 
-def _account_rows(storage, days: int) -> list[Any]:
-    cutoff = _account_cutoff(storage, days)
+def _account_rows(storage, cutoff: str | None) -> list[Any]:
     if cutoff is None:
         return []
     return list(
@@ -173,9 +173,27 @@ def _account_cutoff(storage, days: int) -> str | None:
     return (latest - timedelta(days=days)).isoformat().replace("+00:00", "Z")
 
 
-def _realized_pnl(storage, as_of: str) -> Decimal:
+def _realized_pnl(storage, as_of: str, mode, league, cutoff: str | None) -> Decimal:
+    conditions = ["settlements.resolved_at <= ?", "strategies.is_baseline = 0"]
+    params = [as_of]
+    if cutoff is not None:
+        conditions.append("settlements.resolved_at >= ?")
+        params.append(cutoff)
+    if mode is not None:
+        conditions.append("strategies.mode = ?")
+        params.append(str(mode))
+    if league is not None:
+        conditions.append("markets.league = ?")
+        params.append(str(league))
     rows = storage.conn.execute(
-        "SELECT realized_pnl FROM settlements WHERE resolved_at <= ?", (as_of,)
+        f"""
+        SELECT settlements.realized_pnl
+        FROM settlements
+        JOIN strategies ON strategies.market_id = settlements.market_id
+        JOIN markets ON markets.market_id = settlements.market_id
+        WHERE {' AND '.join(conditions)}
+        """,
+        tuple(params),
     ).fetchall()
     return sum((_decimal(row["realized_pnl"]) for row in rows), Decimal("0"))
 
@@ -230,9 +248,12 @@ def _latest_midpoints(storage, as_of: str) -> dict[str, Decimal]:
     return midpoints
 
 
-def _benchmark_uplift(storage, mode, league) -> SelectionUplift:
+def _benchmark_uplift(storage, mode, league, cutoff: str | None) -> SelectionUplift:
     conditions = []
     params = []
+    if cutoff is not None:
+        conditions.append("settlements.resolved_at >= ?")
+        params.append(cutoff)
     if mode is not None:
         conditions.append("strategies.mode = ?")
         params.append(str(mode))
