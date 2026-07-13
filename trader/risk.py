@@ -41,7 +41,7 @@ def strategy_expiry(starts_at: datetime, phase: str) -> datetime:
 
 
 def size_order(
-    strategy_id: str,
+    strategy_id: str | int,
     candidate: StrategyCandidate,
     budget: Decimal,
     min_size: Decimal,
@@ -51,7 +51,8 @@ def size_order(
     if budget <= ZERO:
         raise ValueError("risk budget exhausted")
 
-    price = candidate.limit_price.quantize(tick_size, rounding=ROUND_DOWN)
+    _ = tick_size
+    price = candidate.limit_price
     shares = (budget / price).quantize(Decimal("0.01"), rounding=ROUND_DOWN)
     if shares < min_size:
         raise ValueError("sized order is below market minimum")

@@ -119,6 +119,40 @@ def test_minimum_size_never_rounds_risk_up(
         )
 
 
+def test_off_tick_candidate_price_is_preserved_for_sizing(
+    candidate_home_draw: StrategyCandidate,
+) -> None:
+    candidate = candidate_home_draw.model_copy(update={"limit_price": Decimal("0.805")})
+
+    draft = size_order(
+        "s",
+        candidate,
+        Decimal("5"),
+        Decimal("5"),
+        Decimal("0.01"),
+        EXPIRES_AT,
+    )
+
+    assert draft.price == Decimal("0.805")
+    assert draft.size == Decimal("6.21")
+    assert draft.max_loss == Decimal("4.99905")
+
+
+def test_integer_strategy_id_is_preserved(
+    candidate_home_draw: StrategyCandidate,
+) -> None:
+    draft = size_order(
+        1,
+        candidate_home_draw,
+        Decimal("5"),
+        Decimal("5"),
+        Decimal("0.01"),
+        EXPIRES_AT,
+    )
+
+    assert draft.strategy_id == 1
+
+
 def test_invalid_phase_is_rejected() -> None:
     with pytest.raises(ValueError, match="phase must be T24 or T2"):
         strategy_expiry(datetime(2026, 7, 12, 20, tzinfo=UTC), "T1")
