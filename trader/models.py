@@ -114,9 +114,11 @@ class StrategyCandidate(BaseModel):
 
 
 class OrderDraft(BaseModel):
-    strategy_id: PositiveInt | None = None
+    strategy_id: NonEmptyString | PositiveInt | None = None
     token_id: NonEmptyString
     side: OrderSide
     price: UnitPrice
     size: PositiveDecimal
-    execution_mode: ExecutionMode
+    max_loss: PositiveDecimal | None = None
+    expires_at: datetime | None = None
+    execution_mode: ExecutionMode = ExecutionMode.MANUAL
