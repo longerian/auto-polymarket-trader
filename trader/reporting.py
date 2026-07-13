@@ -2,6 +2,7 @@ import csv
 import json
 import os
 from dataclasses import dataclass
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -70,9 +71,9 @@ def compute_selection_uplift(selected, baseline) -> SelectionUplift:
 
 
 def compute_metrics(rows) -> PerformanceMetrics:
-    values = [_decimal(row["equity"]) for row in rows]
+    values = [_decimal(_row_value(row, "equity")) for row in rows]
     total_pnl = sum(
-        (_decimal(row.get("realized_pnl", "0")) for row in rows), Decimal("0")
+        (_decimal(_row_value(row, "realized_pnl", "0")) for row in rows), Decimal("0")
     )
     return PerformanceMetrics(
         total_pnl=total_pnl,
@@ -91,20 +92,27 @@ def sample_label(count: int) -> str:
 
 
 def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPaths:
-    _ = (days, mode, league)
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "performance.csv"
     equity_png = output_dir / "equity.png"
     drawdown_png = output_dir / "drawdown.png"
 
-    account_rows = _account_rows(storage)
-    unrealized = _latest_unrealized_pnl(storage)
-    realized = _realized_pnl(storage)
+    account_rows = _account_rows(storage, days)
     equities = [_decimal(row["equity"]) for row in account_rows]
     max_drawdown = compute_drawdown(equities)
-    uplift = compute_selection_uplift([], [])
+    uplift = _benchmark_uplift(storage, mode, league)
+    latest_realized = (
+        _realized_pnl(storage, account_rows[-1]["captured_at"])
+        if account_rows
+        else Decimal("0")
+    )
+    latest_unrealized = (
+        _latest_unrealized_pnl(storage, account_rows[-1]["captured_at"])
+        if account_rows
+        else Decimal("0")
+    )
     metrics = PerformanceMetrics(
-        total_pnl=realized + unrealized,
+        total_pnl=latest_realized + latest_unrealized,
         max_drawdown=max_drawdown,
         sample_count=len(account_rows),
         uplift=uplift,
@@ -114,6 +122,8 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
         writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for row in account_rows:
+            realized = _realized_pnl(storage, row["captured_at"])
+            unrealized = _latest_unrealized_pnl(storage, row["captured_at"])
             writer.writerow(
                 {
                     "day": str(row["captured_at"])[:10],
@@ -136,35 +146,54 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
     return ReportPaths(csv_path, equity_png, drawdown_png, metrics)
 
 
-def _account_rows(storage) -> list[Any]:
+def _account_rows(storage, days: int) -> list[Any]:
+    cutoff = _account_cutoff(storage, days)
+    if cutoff is None:
+        return []
     return list(
         storage.conn.execute(
             """
             SELECT captured_at, cash, position_value, equity, open_risk
             FROM account_snapshots
+            WHERE captured_at >= ?
             ORDER BY captured_at
-            """
+            """,
+            (cutoff,),
         ).fetchall()
     )
 
 
-def _realized_pnl(storage) -> Decimal:
-    rows = storage.conn.execute("SELECT realized_pnl FROM settlements").fetchall()
+def _account_cutoff(storage, days: int) -> str | None:
+    row = storage.conn.execute(
+        "SELECT captured_at FROM account_snapshots ORDER BY captured_at DESC LIMIT 1"
+    ).fetchone()
+    if row is None:
+        return None
+    latest = _parse_time(row["captured_at"])
+    return (latest - timedelta(days=days)).isoformat().replace("+00:00", "Z")
+
+
+def _realized_pnl(storage, as_of: str) -> Decimal:
+    rows = storage.conn.execute(
+        "SELECT realized_pnl FROM settlements WHERE resolved_at <= ?", (as_of,)
+    ).fetchall()
     return sum((_decimal(row["realized_pnl"]) for row in rows), Decimal("0"))
 
 
-def _latest_unrealized_pnl(storage) -> Decimal:
+def _latest_unrealized_pnl(storage, as_of: str) -> Decimal:
     position_row = storage.conn.execute(
         """
         SELECT payload_json FROM position_snapshots
+        WHERE captured_at <= ?
         ORDER BY captured_at DESC, id DESC
         LIMIT 1
-        """
+        """,
+        (as_of,),
     ).fetchone()
     if position_row is None:
         return Decimal("0")
 
-    midpoints = _latest_midpoints(storage)
+    midpoints = _latest_midpoints(storage, as_of)
     payload = json.loads(position_row["payload_json"])
     positions = payload.get("positions", [])
     total = Decimal("0")
@@ -178,12 +207,14 @@ def _latest_unrealized_pnl(storage) -> Decimal:
     return total
 
 
-def _latest_midpoints(storage) -> dict[str, Decimal]:
+def _latest_midpoints(storage, as_of: str) -> dict[str, Decimal]:
     rows = storage.conn.execute(
         """
         SELECT payload_json FROM market_snapshots
+        WHERE captured_at <= ?
         ORDER BY captured_at ASC, id ASC
-        """
+        """,
+        (as_of,),
     ).fetchall()
     midpoints: dict[str, Decimal] = {}
     for row in rows:
@@ -197,6 +228,35 @@ def _latest_midpoints(storage) -> dict[str, Decimal]:
                     _decimal(bid) + _decimal(ask)
                 ) / Decimal("2")
     return midpoints
+
+
+def _benchmark_uplift(storage, mode, league) -> SelectionUplift:
+    conditions = []
+    params = []
+    if mode is not None:
+        conditions.append("strategies.mode = ?")
+        params.append(str(mode))
+    if league is not None:
+        conditions.append("markets.league = ?")
+        params.append(str(league))
+    where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
+    rows = storage.conn.execute(
+        f"""
+        SELECT strategies.is_baseline, settlements.realized_pnl AS pnl
+        FROM strategies
+        JOIN markets ON markets.market_id = strategies.market_id
+        JOIN settlements ON settlements.market_id = strategies.market_id
+        {where}
+        """,
+        tuple(params),
+    ).fetchall()
+    selected = [
+        {"pnl": _decimal(row["pnl"])} for row in rows if row["is_baseline"] == 0
+    ]
+    baseline = [
+        {"pnl": _decimal(row["pnl"])} for row in rows if row["is_baseline"] == 1
+    ]
+    return compute_selection_uplift(selected, baseline)
 
 
 def _drawdown_series(values: list[Decimal]) -> list[Decimal]:
@@ -224,3 +284,15 @@ def _decimal(value) -> Decimal:
 
 def _money(value: Decimal) -> str:
     return str(value.quantize(Decimal("0.01")))
+
+
+def _parse_time(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _row_value(row, key: str, default: str = "0"):
+    if hasattr(row, "keys") and key in row.keys():
+        return row[key]
+    if isinstance(row, dict):
+        return row.get(key, default)
+    return default

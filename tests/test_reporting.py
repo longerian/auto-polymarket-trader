@@ -4,6 +4,7 @@ from decimal import Decimal
 from trader.reporting import (
     CSV_FIELDS,
     compute_drawdown,
+    compute_metrics,
     compute_selection_uplift,
     sample_label,
     write_report,
@@ -55,7 +56,7 @@ def test_unrealized_pnl_uses_latest_midpoint_not_last_trade(tmp_path) -> None:
                 captured_at, cash, position_value, equity, open_risk
             ) VALUES (?, ?, ?, ?, ?)
             """,
-            ("2026-07-13T00:00:00Z", "95", "6", "101", "5"),
+            ("2026-07-13T00:02:00Z", "95", "6", "101", "5"),
         )
         conn.execute(
             """
@@ -123,3 +124,153 @@ def test_unrealized_pnl_uses_latest_midpoint_not_last_trade(tmp_path) -> None:
     rows = paths.csv.read_text(encoding="utf-8").splitlines()
 
     assert rows[1].split(",")[5] == "2.00"
+
+
+def test_report_filters_days_mode_league_and_computes_benchmark_uplift(
+    tmp_path,
+) -> None:
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    with storage.transaction() as conn:
+        _insert_account(conn, "2026-07-01T00:00:00Z", "100")
+        _insert_account(conn, "2026-07-13T00:00:00Z", "103")
+        _insert_strategy_with_settlement(
+            conn,
+            market_id="selected-market",
+            league="epl",
+            strategy_id="selected",
+            mode="balanced",
+            is_baseline=0,
+            pnl="3",
+        )
+        _insert_strategy_with_settlement(
+            conn,
+            market_id="baseline-market",
+            league="epl",
+            strategy_id="baseline",
+            mode="balanced",
+            is_baseline=1,
+            pnl="1",
+        )
+        _insert_strategy_with_settlement(
+            conn,
+            market_id="other-mode",
+            league="epl",
+            strategy_id="other-mode",
+            mode="aggressive",
+            is_baseline=1,
+            pnl="99",
+        )
+        _insert_strategy_with_settlement(
+            conn,
+            market_id="other-league",
+            league="ucl",
+            strategy_id="other-league",
+            mode="balanced",
+            is_baseline=1,
+            pnl="88",
+        )
+
+    paths = write_report(
+        storage, tmp_path / "reports", days=1, mode="balanced", league="epl"
+    )
+    rows = paths.csv.read_text(encoding="utf-8").splitlines()
+
+    assert len(rows) == 2
+    assert rows[1].split(",")[0] == "2026-07-13"
+    assert paths.metrics.uplift.selected_pnl == Decimal("3")
+    assert paths.metrics.uplift.baseline_pnl == Decimal("1")
+    assert paths.metrics.uplift.pnl_uplift == Decimal("2")
+
+
+def test_compute_metrics_accepts_sqlite_rows(tmp_path) -> None:
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    with storage.transaction() as conn:
+        _insert_account(conn, "2026-07-12T00:00:00Z", "100")
+        _insert_account(conn, "2026-07-13T00:00:00Z", "90")
+
+    rows = storage.conn.execute(
+        """
+        SELECT equity, '0' AS realized_pnl
+        FROM account_snapshots
+        ORDER BY captured_at
+        """
+    ).fetchall()
+
+    assert compute_metrics(rows).max_drawdown == Decimal("0.1")
+
+
+def _insert_account(conn, captured_at: str, equity: str) -> None:
+    conn.execute(
+        """
+        INSERT INTO account_snapshots(
+            captured_at, cash, position_value, equity, open_risk
+        ) VALUES (?, ?, ?, ?, ?)
+        """,
+        (captured_at, equity, "0", equity, "0"),
+    )
+
+
+def _insert_strategy_with_settlement(
+    conn,
+    *,
+    market_id: str,
+    league: str,
+    strategy_id: str,
+    mode: str,
+    is_baseline: int,
+    pnl: str,
+) -> None:
+    conn.execute(
+        """
+        INSERT INTO markets(
+            market_id, event_id, league, title, starts_at, rules,
+            rules_verified, neg_risk, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            market_id,
+            f"event-{market_id}",
+            league,
+            "Home vs Away",
+            "2026-07-13T20:00:00Z",
+            "90-minute rules",
+            1,
+            1,
+            "{}",
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (f"research-{strategy_id}", market_id, "T24", "2026-07-12T00:00:00Z", "{}"),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            strategy_id,
+            f"research-{strategy_id}",
+            market_id,
+            mode,
+            is_baseline,
+            "settled",
+            "2026-07-13T18:00:00Z",
+            "{}",
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO settlements(
+            market_id, resolved_at, winning_outcome, realized_pnl, payload_json
+        ) VALUES (?, ?, ?, ?, ?)
+        """,
+        (market_id, "2026-07-13T22:00:00Z", "home", pnl, "{}"),
+    )
