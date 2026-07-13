@@ -1,0 +1,133 @@
+from dataclasses import dataclass
+from datetime import datetime
+from hashlib import sha256
+from typing import Any
+
+from trader.models import ExecutionMode, OrderDraft
+
+
+class ExecutionRejected(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class SyncSummary:
+    open_orders: int
+    trades: int
+    positions: int
+
+
+@dataclass(frozen=True)
+class CancelSummary:
+    canceled: tuple[str, ...]
+    not_canceled: tuple[str, ...]
+    sync: SyncSummary
+
+
+def idempotency_key(draft: OrderDraft) -> str:
+    expires = draft.expires_at.isoformat() if draft.expires_at else ""
+    value = f"{draft.strategy_id}|{draft.token_id}|{draft.price}|{draft.size}|{expires}"
+    return sha256(value.encode("utf-8")).hexdigest()
+
+
+class ExecutionService:
+    def __init__(self, config: Any, storage: Any, public: Any, live: Any):
+        self.config = config
+        self.storage = storage
+        self.public = public
+        self.live = live
+
+    def execute(self, strategy_id: str, approved: bool, now: datetime):
+        strategy, draft = self.storage.load_executable_strategy(strategy_id)
+        if self._manual_mode and not approved:
+            raise ExecutionRejected("manual mode requires explicit approval")
+        if strategy.status != "ready":
+            raise ExecutionRejected("strategy is not ready")
+        if strategy.valid_until <= now:
+            raise ExecutionRejected("strategy expired")
+        if not strategy.rules_verified:
+            raise ExecutionRejected("90-minute rules not verified")
+        if self.public.check_geoblock().blocked:
+            raise ExecutionRejected("geographic restriction blocks trading")
+
+        refreshed = self.public.refresh_market(strategy.market_id)
+        self._check_market_open(refreshed)
+        self._check_snapshot_age(strategy.market_id, now)
+        self._check_price_and_tick(refreshed, draft)
+        self._check_balance_allowance_and_risk(draft)
+
+        local_id = self.storage.reserve_submission(
+            idempotency_key(draft), strategy_id, now.isoformat()
+        )
+        try:
+            remote = self.live.post_gtd(draft)
+        except Exception as exc:
+            self.storage.mark_order_failed(
+                local_id, self._sanitize(exc), now.isoformat()
+            )
+            raise
+        self.storage.mark_order_submitted(local_id, remote, now.isoformat())
+        return remote
+
+    def sync(self, now: datetime) -> SyncSummary:
+        open_orders = self.live.open_orders()
+        trades = self.live.trades()
+        positions = self.live.positions()
+        if hasattr(self.storage, "sync_remote_state"):
+            self.storage.sync_remote_state(open_orders, trades, positions, now)
+        return SyncSummary(len(open_orders), len(trades), len(positions))
+
+    def cancel_all(self, now: datetime) -> CancelSummary:
+        result = self.live.cancel_all()
+        sync = self.sync(now)
+        return CancelSummary(
+            canceled=tuple(result.get("canceled", ())),
+            not_canceled=tuple(result.get("not_canceled", ())),
+            sync=sync,
+        )
+
+    @property
+    def _manual_mode(self) -> bool:
+        return self.config.trading.mode is ExecutionMode.MANUAL
+
+    def _check_market_open(self, market: Any) -> None:
+        if getattr(market, "closed", False):
+            raise ExecutionRejected("market is not open")
+
+    def _check_snapshot_age(self, market_id: str, now: datetime) -> None:
+        captured_at = self.storage.latest_snapshot_at(market_id)
+        if (now - captured_at).total_seconds() > 30:
+            raise ExecutionRejected("stale market data")
+
+    def _check_price_and_tick(self, market: Any, draft: OrderDraft) -> None:
+        quote = _quote_for_token(market, draft.token_id)
+        if quote.best_ask is None:
+            raise ExecutionRejected("approved maximum price unavailable")
+        if quote.best_ask > draft.price:
+            raise ExecutionRejected("approved maximum price exceeded")
+        tick_size = quote.tick_size
+        tick_units = draft.price / tick_size if tick_size is not None else None
+        if tick_units is None or tick_units != tick_units.to_integral_value():
+            raise ExecutionRejected("price does not align with tick size")
+
+    def _check_balance_allowance_and_risk(self, draft: OrderDraft) -> None:
+        max_loss = draft.max_loss or draft.price * draft.size
+        if self.storage.balance < max_loss:
+            raise ExecutionRejected("balance is insufficient")
+        if self.storage.allowance < max_loss:
+            raise ExecutionRejected("allowance is insufficient")
+        if self.storage.daily_remaining < max_loss:
+            raise ExecutionRejected("daily risk limit exhausted")
+        if self.storage.open_remaining < max_loss:
+            raise ExecutionRejected("open risk limit exhausted")
+
+    def _sanitize(self, exc: Exception) -> str:
+        message = str(exc).replace("private-key-value", "<redacted>")
+        return f"{type(exc).__name__}: {message}"
+
+
+def _quote_for_token(market: Any, token_id: str):
+    for quote in market.quotes:
+        if quote.token_id == token_id:
+            return quote
+    raise ExecutionRejected("approved token is not available")

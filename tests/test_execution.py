@@ -1,0 +1,235 @@
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from types import SimpleNamespace
+
+import pytest
+
+from trader.execution import ExecutionRejected, ExecutionService
+from trader.models import ExecutionMode, OrderDraft
+from trader.polymarket_live import RemoteOrder
+
+NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
+
+
+@dataclass
+class FakeStrategy:
+    id: str = "s1"
+    market_id: str = "m1"
+    status: str = "ready"
+    valid_until: datetime = NOW + timedelta(hours=1)
+    rules_verified: bool = True
+
+
+class FakeStorage:
+    def __init__(self):
+        self.strategy = FakeStrategy()
+        self.draft = OrderDraft(
+            strategy_id="s1",
+            token_id="token-1",
+            side="BUY",
+            price=Decimal("0.80"),
+            size=Decimal("6.25"),
+            max_loss=Decimal("5.0000"),
+            expires_at=NOW + timedelta(minutes=30),
+        )
+        self.snapshot_at = NOW
+        self.balance = Decimal("10")
+        self.allowance = Decimal("10")
+        self.daily_remaining = Decimal("5")
+        self.open_remaining = Decimal("5")
+        self.submitted = set()
+        self.failed_messages = []
+        self.synced = False
+        self.unknown_remote_state = False
+
+    def load_executable_strategy(self, strategy_id):
+        assert strategy_id == self.strategy.id
+        return self.strategy, self.draft
+
+    def latest_snapshot_at(self, market_id):
+        assert market_id == self.strategy.market_id
+        return self.snapshot_at
+
+    def reserve_submission(self, key, strategy_id, created_at):
+        if self.unknown_remote_state:
+            raise ExecutionRejected("unknown remote state")
+        if strategy_id in self.submitted:
+            raise ExecutionRejected("already submitted")
+        self.submitted.add(strategy_id)
+        return 1
+
+    def mark_order_submitted(self, local_id, remote, updated_at):
+        self.remote = remote
+
+    def mark_order_failed(self, local_id, message, updated_at):
+        self.failed_messages.append(message)
+
+    def sync_remote_state(self, open_orders, trades, positions, now):
+        self.synced = True
+        return {
+            "open": len(open_orders),
+            "trades": len(trades),
+            "positions": len(positions),
+        }
+
+    def age_latest_snapshot(self, seconds):
+        self.snapshot_at = NOW - timedelta(seconds=seconds)
+
+
+class FakePublic:
+    def __init__(self):
+        self.geo_blocked = False
+        self.closed = False
+        self.best_ask = Decimal("0.80")
+        self.tick_size = Decimal("0.01")
+
+    def check_geoblock(self):
+        return SimpleNamespace(blocked=self.geo_blocked)
+
+    def refresh_market(self, market_id):
+        return SimpleNamespace(
+            market_id=market_id,
+            closed=self.closed,
+            quotes=[
+                SimpleNamespace(
+                    token_id="token-1",
+                    best_ask=self.best_ask,
+                    tick_size=self.tick_size,
+                )
+            ],
+        )
+
+
+class FakeGateway:
+    def __init__(self):
+        self.post_count = 0
+        self.raise_error = None
+        self.cancel_result = {"canceled": ["o1"], "not_canceled": ["o2"]}
+
+    def post_gtd(self, draft):
+        self.post_count += 1
+        if self.raise_error is not None:
+            raise self.raise_error
+        return RemoteOrder("order-123", "live", {"id": "order-123"})
+
+    def cancel_all(self):
+        return self.cancel_result
+
+    def open_orders(self):
+        return [{"id": "order-123"}]
+
+    def trades(self):
+        return [{"id": "trade-1"}]
+
+    def positions(self):
+        return [{"asset": "token-1"}]
+
+
+@pytest.fixture
+def service():
+    storage = FakeStorage()
+    public = FakePublic()
+    gateway = FakeGateway()
+    config = SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL))
+    return ExecutionService(config, storage, public, gateway), gateway
+
+
+def test_manual_mode_requires_explicit_approval(service):
+    service, _ = service
+
+    with pytest.raises(ExecutionRejected, match="explicit approval"):
+        service.execute("s1", approved=False, now=NOW)
+
+
+def test_stale_quote_fails_before_sdk_call(service):
+    service, gateway = service
+    service.storage.age_latest_snapshot(seconds=31)
+
+    with pytest.raises(ExecutionRejected, match="stale"):
+        service.execute("s1", approved=True, now=NOW)
+
+    assert gateway.post_count == 0
+
+
+def test_duplicate_strategy_does_not_post_twice(service):
+    service, gateway = service
+
+    service.execute("s1", approved=True, now=NOW)
+    with pytest.raises(ExecutionRejected, match="already submitted"):
+        service.execute("s1", approved=True, now=NOW)
+
+    assert gateway.post_count == 1
+
+
+@pytest.mark.parametrize(
+    ("mutation", "message"),
+    [
+        ("geo_blocked", "geographic restriction"),
+        ("closed", "market is not open"),
+        ("price_up", "approved maximum"),
+        ("stale", "stale"),
+        ("invalid_tick", "tick size"),
+        ("insufficient_balance", "balance"),
+        ("missing_allowance", "allowance"),
+        ("daily_limit", "daily risk"),
+        ("open_limit", "open risk"),
+        ("unknown_remote_state", "unknown remote state"),
+    ],
+)
+def test_preflight_rejections(service, mutation, message):
+    service, gateway = service
+    if mutation == "geo_blocked":
+        service.public.geo_blocked = True
+    elif mutation == "closed":
+        service.public.closed = True
+    elif mutation == "price_up":
+        service.public.best_ask = Decimal("0.81")
+    elif mutation == "stale":
+        service.storage.age_latest_snapshot(seconds=31)
+    elif mutation == "invalid_tick":
+        service.public.tick_size = Decimal("0.03")
+    elif mutation == "insufficient_balance":
+        service.storage.balance = Decimal("4.99")
+    elif mutation == "missing_allowance":
+        service.storage.allowance = Decimal("4.99")
+    elif mutation == "daily_limit":
+        service.storage.daily_remaining = Decimal("4.99")
+    elif mutation == "open_limit":
+        service.storage.open_remaining = Decimal("4.99")
+    elif mutation == "unknown_remote_state":
+        service.storage.unknown_remote_state = True
+
+    with pytest.raises(ExecutionRejected, match=message):
+        service.execute("s1", approved=True, now=NOW)
+
+    assert gateway.post_count == 0
+
+
+def test_auto_mode_skips_only_manual_approval(service):
+    service, gateway = service
+    service.config.trading.mode = ExecutionMode.AUTO
+
+    service.execute("s1", approved=False, now=NOW)
+
+    assert gateway.post_count == 1
+
+
+def test_sdk_errors_are_sanitized_and_marked_failed(service):
+    service, gateway = service
+    gateway.raise_error = RuntimeError("private-key-value exploded")
+
+    with pytest.raises(RuntimeError):
+        service.execute("s1", approved=True, now=NOW)
+
+    assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+
+
+def test_cancel_all_calls_remote_then_sync(service):
+    service, _ = service
+
+    summary = service.cancel_all(NOW)
+
+    assert summary.canceled == ("o1",)
+    assert summary.not_canceled == ("o2",)
+    assert service.storage.synced is True
