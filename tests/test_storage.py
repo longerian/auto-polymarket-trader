@@ -338,6 +338,21 @@ def test_save_market_snapshot_upserts_market_and_inserts_snapshot(
     ]
 
 
+def test_save_market_snapshot_persists_verified_rules(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    market = _market().model_copy(update={"rules_verified": True})
+
+    db.save_market_snapshot(market, datetime(2026, 7, 12, tzinfo=UTC))
+
+    row = db.conn.execute(
+        "SELECT rules_verified, payload_json FROM markets WHERE market_id = ?",
+        ("market-1",),
+    ).fetchone()
+    assert row["rules_verified"] == 1
+    assert json.loads(row["payload_json"])["rules_verified"] is True
+
+
 def test_save_market_snapshot_rejects_naive_datetime(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

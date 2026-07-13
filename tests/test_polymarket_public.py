@@ -108,6 +108,9 @@ def public_client_factory():
             gamma["events"][0]["markets"][0]["sportsMarketType"] = "spread"
         elif mutation == "unclear_rules":
             gamma["events"][0]["rules"] = "Winner of the match."
+        elif mutation == "missing_outcome_fields":
+            for market in gamma["events"][0]["markets"]:
+                market.pop("outcome")
         elif mutation is not None:
             raise AssertionError(f"unknown mutation {mutation!r}")
         http = FakeHttp(gamma, clob)
@@ -118,6 +121,13 @@ def public_client_factory():
 
 def test_rule_verifier_rejects_ambiguous_rules():
     assert verify_regulation_rules("Winner of the match") is False
+    assert (
+        verify_regulation_rules(
+            "Resolves on regulation time including stoppage time and extra time; "
+            "penalties do not count."
+        )
+        is False
+    )
     assert (
         verify_regulation_rules(
             "Resolves on regulation time including stoppage time; "
@@ -172,8 +182,9 @@ def test_invalid_events_fail_closed(public_client_factory, mutation, reason):
 
 def test_refresh_market_refetches_single_event(public_client_factory):
     client = public_client_factory()
+    market_id = client.scan(("epl",), START, END)[0].market_id
 
-    market = client.refresh_market("event-ars-che-2026-08-02")
+    market = client.refresh_market(market_id)
 
     assert market.event_id == "event-ars-che-2026-08-02"
     assert [quote.token_id for quote in market.quotes] == [
@@ -181,6 +192,16 @@ def test_refresh_market_refetches_single_event(public_client_factory):
         "yes-draw-token",
         "yes-away-token",
     ]
+
+
+def test_parse_three_way_moneyline_without_fixture_only_outcome_labels(
+    public_client_factory,
+):
+    client = public_client_factory("missing_outcome_fields")
+
+    market = client.scan(("epl",), START, END)[0]
+
+    assert [quote.outcome.value for quote in market.quotes] == ["home", "draw", "away"]
 
 
 def test_check_geoblock_returns_public_status():

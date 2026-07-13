@@ -1,3 +1,4 @@
+import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import datetime
@@ -55,12 +56,13 @@ def verify_regulation_rules(text: str) -> bool:
     value = " ".join(text.lower().split())
     regulation = "regulation time" in value or "90 minutes" in value
     stoppage = "stoppage" in value or "injury time" in value
-    excludes_extra = "extra time" in value and (
-        "does not" in value or "not include" in value or "do not count" in value
+    includes_extra = bool(
+        re.search(r"\b(including|includes|counting)\s+extra time\b", value)
     )
-    excludes_penalties = "penalt" in value and (
-        "does not" in value or "not include" in value or "do not count" in value
-    )
+    excludes_extra = _explicitly_excludes(value, "extra time")
+    excludes_penalties = _explicitly_excludes(value, r"penalt\w+")
+    if includes_extra:
+        return False
     return regulation and stoppage and excludes_extra and excludes_penalties
 
 
@@ -73,6 +75,7 @@ class PublicPolymarket:
     ):
         self.http = http
         self.sleep = sleep
+        self._market_events: dict[str, tuple[str, str]] = {}
 
     def check_geoblock(self) -> GeoStatus:
         data = self.request_json("https://polymarket.com/api/geoblock")
@@ -132,8 +135,9 @@ class PublicPolymarket:
         return results
 
     def refresh_market(self, market_id: str) -> FootballMarket:
-        event = self.request_json(f"{GAMMA}/events/{market_id}")
-        league = str(
+        event_id, known_league = self._market_events.get(market_id, (market_id, ""))
+        event = self.request_json(f"{GAMMA}/events/{event_id}")
+        league = known_league or str(
             event.get("sport") or event.get("league") or event.get("competition") or ""
         )
         parsed = self._parse_three_way_event(event, league or "epl")
@@ -156,8 +160,11 @@ class PublicPolymarket:
                 raise MarketRejected("unsupported sports market type")
             moneyline_markets.append(market)
 
+        home_team = _first_text(event, ("homeTeam", "home_team"))
+        away_team = _first_text(event, ("awayTeam", "away_team"))
         parsed_outcomes = tuple(
-            self._parse_outcome_market(market) for market in moneyline_markets
+            self._parse_outcome_market(market, home_team, away_team)
+            for market in moneyline_markets
         )
         parsed_values = {item.outcome for item in parsed_outcomes}
         if len(parsed_outcomes) != 3 or parsed_values != set(Outcome):
@@ -172,8 +179,8 @@ class PublicPolymarket:
             event_id=str(event.get("id") or event.get("eventId")),
             question=_first_text(event, ("title", "question")),
             competition=league,
-            home_team=_first_text(event, ("homeTeam", "home_team")),
-            away_team=_first_text(event, ("awayTeam", "away_team")),
+            home_team=home_team,
+            away_team=away_team,
             kickoff_at=_parse_datetime(_first_text(event, ("startDate", "startTime"))),
             rules=rules,
             rules_verified=True,
@@ -182,10 +189,13 @@ class PublicPolymarket:
                 for item in ordered
             ),
         )
+        self._market_events[market.market_id] = (market.event_id, league)
         return _ParsedMarket(market=market, outcomes=ordered)
 
-    def _parse_outcome_market(self, market: dict[str, Any]) -> _ParsedOutcome:
-        outcome = _parse_outcome(market)
+    def _parse_outcome_market(
+        self, market: dict[str, Any], home_team: str, away_team: str
+    ) -> _ParsedOutcome:
+        outcome = _parse_outcome(market, home_team, away_team)
         token_ids = market.get("clobTokenIds")
         if not isinstance(token_ids, list) or len(token_ids) != 2:
             raise MarketRejected("requires yes/no token ids")
@@ -246,18 +256,41 @@ def _parse_datetime(value: str) -> datetime:
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def _parse_outcome(market: dict[str, Any]) -> Outcome:
+def _explicitly_excludes(value: str, term_pattern: str) -> bool:
+    term_before_negation = (
+        rf"\b{term_pattern}\b(?:\s+and\s+penalt\w+)?\s+"
+        r"(?:do|does|will|shall)?\s*not\s+(?:count|be included)"
+    )
+    negation_before_term = (
+        rf"\b(?:do|does|will|shall)?\s*not\s+include\s+{term_pattern}\b"
+    )
+    return bool(
+        re.search(term_before_negation, value)
+        or re.search(negation_before_term, value)
+        or re.search(rf"\bexcluding\s+{term_pattern}\b", value)
+        or re.search(rf"\b{term_pattern}\b\s+(?:is|are)?\s*excluded\b", value)
+    )
+
+
+def _parse_outcome(market: dict[str, Any], home_team: str, away_team: str) -> Outcome:
     raw = str(market.get("outcome", "")).strip().lower()
     if raw in {item.value for item in Outcome}:
         return Outcome(raw)
 
     team = str(market.get("teamName", "")).strip().lower()
     question = str(market.get("question", "")).strip().lower()
+    home = home_team.strip().lower()
+    away = away_team.strip().lower()
     if team == "draw" or "draw" in question:
         return Outcome.DRAW
-    if team and team in question:
-        if " to win" in question or question.startswith(team):
-            return Outcome.HOME
+    if team and team == home:
+        return Outcome.HOME
+    if team and team == away:
+        return Outcome.AWAY
+    if home and question.startswith(home):
+        return Outcome.HOME
+    if away and question.startswith(away):
+        return Outcome.AWAY
     raise MarketRejected("requires exactly three outcomes")
 
 

@@ -120,8 +120,7 @@ class Storage:
                     market.question,
                     normalized_kickoff,
                     market.rules,
-                    # FootballMarket has no verified rule/negative-risk facts.
-                    0,
+                    int(market.rules_verified),
                     0,
                     payload_json,
                 ),
