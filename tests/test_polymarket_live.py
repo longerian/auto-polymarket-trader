@@ -1,3 +1,5 @@
+import sys
+import types
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -29,6 +31,15 @@ class FakeSdk:
         self.last_order = {**self.last_order, **signed_order, "order_type": order_type}
         return {"orderID": "order-123", "status": "live"}
 
+    def create_and_post_order(self, *, order_args, options, order_type):
+        self.post_count += 1
+        self.last_order = {
+            "order_args": order_args,
+            "options": options,
+            "order_type": order_type,
+        }
+        return {"orderID": "order-123", "status": "live"}
+
     def cancel_all(self):
         return self.cancel_result
 
@@ -40,6 +51,11 @@ class FakeSdk:
 
     def get_positions(self):
         return [{"asset": "token", "size": "1"}]
+
+
+class MissingOrderIdSdk(FakeSdk):
+    def create_and_post_order(self, *, order_args, options, order_type):
+        return {"status": "live"}
 
 
 @pytest.fixture
@@ -68,16 +84,46 @@ def test_missing_private_key_fails_without_echoing_environment(monkeypatch):
 
 def test_post_gtd_maps_draft_without_logging_key(order_draft: OrderDraft):
     fake_sdk = FakeSdk()
-    gateway = PyClobV2Gateway(fake_sdk)
+    sdk_types = _fake_sdk_types()
+    gateway = PyClobV2Gateway(fake_sdk, sdk_types)
 
     remote = gateway.post_gtd(order_draft)
 
     assert remote == RemoteOrder(order_id="order-123", status="live", raw=remote.raw)
-    assert fake_sdk.last_order["token_id"] == order_draft.token_id
-    assert fake_sdk.last_order["price"] == order_draft.price
-    assert fake_sdk.last_order["size"] == order_draft.size
-    assert fake_sdk.last_order["expiration"] == int(order_draft.expires_at.timestamp())
-    assert fake_sdk.last_order["order_type"] == "GTD"
+    assert fake_sdk.last_order["order_args"].token_id == order_draft.token_id
+    assert fake_sdk.last_order["order_args"].price == order_draft.price
+    assert fake_sdk.last_order["order_args"].size == order_draft.size
+    assert fake_sdk.last_order["order_args"].side == sdk_types.Side.BUY
+    assert fake_sdk.last_order["options"].expiration == int(
+        order_draft.expires_at.timestamp()
+    )
+    assert fake_sdk.last_order["order_type"] == sdk_types.OrderType.GTD
+
+
+def test_build_live_gateway_from_env_uses_pinned_sdk_module(monkeypatch):
+    fake_module = _install_fake_py_clob_client_v2(monkeypatch)
+    for name in (
+        "POLYMARKET_PRIVATE_KEY",
+        "POLYMARKET_API_KEY",
+        "POLYMARKET_API_SECRET",
+        "POLYMARKET_API_PASSPHRASE",
+        "POLYMARKET_FUNDER_ADDRESS",
+    ):
+        monkeypatch.setenv(name, f"{name}-value")
+    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "3")
+
+    gateway = build_live_gateway_from_env()
+
+    assert isinstance(gateway, PyClobV2Gateway)
+    assert fake_module.created_clients[0].chain_id == 137
+    assert fake_module.created_clients[0].creds.api_key == "POLYMARKET_API_KEY-value"
+
+
+def test_post_gtd_rejects_remote_response_without_order_id(order_draft: OrderDraft):
+    gateway = PyClobV2Gateway(MissingOrderIdSdk(), _fake_sdk_types())
+
+    with pytest.raises(ValueError, match="missing order id"):
+        gateway.post_gtd(order_draft)
 
 
 def test_gateway_passthrough_methods_return_sdk_results():
@@ -128,8 +174,82 @@ def test_normalize_trade_handles_missing_optional_transaction_hash():
     assert trade["transaction_hash"] is None
 
 
+def test_normalize_trade_keeps_delayed_trade_timestamp():
+    trade = normalize_trade(
+        {
+            "id": "trade-late",
+            "asset_id": "token-1",
+            "created_at": "2026-07-12T12:30:00Z",
+        }
+    )
+
+    assert trade["matched_at"] == "2026-07-12T12:30:00Z"
+
+
 def test_duplicate_trade_ids_can_be_deduplicated_by_caller_key():
     first = normalize_trade({"id": "trade-1", "asset_id": "a"})
     duplicate = normalize_trade({"id": "trade-1", "asset_id": "a"})
 
     assert {first["trade_id"], duplicate["trade_id"]} == {"trade-1"}
+
+
+def _fake_sdk_types():
+    class OrderArgs:
+        def __init__(self, *, token_id, price, size, side):
+            self.token_id = token_id
+            self.price = price
+            self.size = size
+            self.side = side
+
+    class PartialCreateOrderOptions:
+        def __init__(self, *, expiration):
+            self.expiration = expiration
+
+    class OrderType:
+        GTD = "GTD"
+
+    class Side:
+        BUY = "BUY"
+        SELL = "SELL"
+
+    return types.SimpleNamespace(
+        OrderArgs=OrderArgs,
+        PartialCreateOrderOptions=PartialCreateOrderOptions,
+        OrderType=OrderType,
+        Side=Side,
+    )
+
+
+def _install_fake_py_clob_client_v2(monkeypatch):
+    sdk_types = _fake_sdk_types()
+
+    class ApiCreds:
+        def __init__(self, *, api_key, api_secret, api_passphrase):
+            self.api_key = api_key
+            self.api_secret = api_secret
+            self.api_passphrase = api_passphrase
+
+    class ClobClient:
+        def __init__(self, host, *, key, chain_id, signature_type, funder):
+            self.host = host
+            self.key = key
+            self.chain_id = chain_id
+            self.signature_type = signature_type
+            self.funder = funder
+            self.creds = None
+            fake_module.created_clients.append(self)
+
+        def set_api_creds(self, creds):
+            self.creds = creds
+
+    fake_module = types.SimpleNamespace(
+        ApiCreds=ApiCreds,
+        ClobClient=ClobClient,
+        OrderArgs=sdk_types.OrderArgs,
+        OrderType=sdk_types.OrderType,
+        PartialCreateOrderOptions=sdk_types.PartialCreateOrderOptions,
+        Side=sdk_types.Side,
+        created_clients=[],
+    )
+    monkeypatch.setitem(sys.modules, "py_clob_client_v2", fake_module)
+    return fake_module

@@ -28,27 +28,52 @@ class LiveGateway(Protocol):
 
 
 class PyClobV2Gateway:
-    def __init__(self, sdk: Any):
+    def __init__(self, sdk: Any, sdk_types: Any | None = None):
         self.sdk = sdk
+        self.sdk_types = sdk_types
 
     def post_gtd(self, draft: OrderDraft) -> RemoteOrder:
         if draft.expires_at is None:
             raise ValueError("GTD order requires expires_at")
+        if self.sdk_types is not None:
+            response = self._post_gtd_v2(draft)
+        else:
+            response = self._post_gtd_legacy_fake(draft)
+        order_id = response.get("orderID") or response.get("id")
+        if order_id is None:
+            raise ValueError("remote order response missing order id")
+        return RemoteOrder(
+            order_id=str(order_id),
+            status=str(response.get("status", "")).lower(),
+            raw=response,
+        )
+
+    def _post_gtd_v2(self, draft: OrderDraft) -> dict[str, Any]:
+        expiration = int(draft.expires_at.timestamp())  # type: ignore[union-attr]
+        side = getattr(self.sdk_types.Side, draft.side)
+        order_args = self.sdk_types.OrderArgs(
+            token_id=draft.token_id,
+            price=draft.price,
+            size=draft.size,
+            side=side,
+        )
+        options = self.sdk_types.PartialCreateOrderOptions(expiration=expiration)
+        return self.sdk.create_and_post_order(
+            order_args=order_args,
+            options=options,
+            order_type=self.sdk_types.OrderType.GTD,
+        )
+
+    def _post_gtd_legacy_fake(self, draft: OrderDraft) -> dict[str, Any]:
         args = {
             "token_id": draft.token_id,
             "side": draft.side,
             "price": draft.price,
             "size": draft.size,
-            "expiration": int(draft.expires_at.timestamp()),
+            "expiration": int(draft.expires_at.timestamp()),  # type: ignore[union-attr]
         }
-        options = {"order_type": "GTD"}
-        signed_order = self.sdk.create_order(args, options)
-        response = self.sdk.post_order(signed_order, "GTD")
-        return RemoteOrder(
-            order_id=str(response.get("orderID") or response.get("id")),
-            status=str(response.get("status", "")).lower(),
-            raw=response,
-        )
+        signed_order = self.sdk.create_order(args, {"order_type": "GTD"})
+        return self.sdk.post_order(signed_order, "GTD")
 
     def cancel_all(self) -> dict[str, Any]:
         return self.sdk.cancel_all()
@@ -78,7 +103,14 @@ def build_live_gateway_from_env() -> LiveGateway:
     funder = required_env("POLYMARKET_FUNDER_ADDRESS")
     signature_type = int(os.getenv("POLYMARKET_SIGNATURE_TYPE", "3"))
 
-    from py_clob_client.client import ClobClient
+    from py_clob_client_v2 import (
+        ApiCreds,
+        ClobClient,
+        OrderArgs,
+        OrderType,
+        PartialCreateOrderOptions,
+        Side,
+    )
 
     sdk = ClobClient(
         "https://clob.polymarket.com",
@@ -88,13 +120,23 @@ def build_live_gateway_from_env() -> LiveGateway:
         funder=funder,
     )
     sdk.set_api_creds(
-        {
-            "api_key": api_key,
-            "api_secret": api_secret,
-            "api_passphrase": api_passphrase,
-        }
+        ApiCreds(
+            api_key=api_key,
+            api_secret=api_secret,
+            api_passphrase=api_passphrase,
+        )
     )
-    return PyClobV2Gateway(sdk)
+    sdk_types = type(
+        "SdkTypes",
+        (),
+        {
+            "OrderArgs": OrderArgs,
+            "OrderType": OrderType,
+            "PartialCreateOrderOptions": PartialCreateOrderOptions,
+            "Side": Side,
+        },
+    )
+    return PyClobV2Gateway(sdk, sdk_types)
 
 
 def normalize_order(raw: dict[str, Any]) -> dict[str, Any]:
