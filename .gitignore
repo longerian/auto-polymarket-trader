@@ -21,6 +21,7 @@ dist/
 
 # Editors and operating systems
 .superpowers/
+.review-tmp/
 .worktrees/
 .idea/
 .vscode/
