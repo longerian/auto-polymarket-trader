@@ -73,8 +73,11 @@ class ResearchAssessment(BaseModel):
 class OutcomeQuote(BaseModel):
     outcome: Outcome
     token_id: NonEmptyString
+    no_token_id: NonEmptyString | None = None
     best_bid: UnitPrice | None = None
     best_ask: UnitPrice | None = None
+    no_bid: UnitPrice | None = None
+    no_ask: UnitPrice | None = None
     min_order_size: PositiveDecimal | None = None
     tick_size: TickSize | None = None
 

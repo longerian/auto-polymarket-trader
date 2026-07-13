@@ -222,8 +222,11 @@ class PublicPolymarket:
             OutcomeQuote(
                 outcome=item.outcome,
                 token_id=item.yes_token_id,
+                no_token_id=item.no_token_id,
                 best_bid=_best_price(by_token[item.yes_token_id], "bids"),
                 best_ask=_best_price(by_token[item.yes_token_id], "asks"),
+                no_bid=_best_price(by_token[item.no_token_id], "bids"),
+                no_ask=_best_price(by_token[item.no_token_id], "asks"),
                 min_order_size=_decimal_field(
                     by_token[item.yes_token_id], "min_order_size"
                 ),

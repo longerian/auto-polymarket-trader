@@ -158,8 +158,14 @@ def test_parse_three_way_moneyline(public_client_factory):
         "yes-draw-token",
         "yes-away-token",
     ]
+    assert [quote.no_token_id for quote in market.quotes] == [
+        "no-home-token",
+        "no-draw-token",
+        "no-away-token",
+    ]
     assert [str(quote.best_bid) for quote in market.quotes] == ["0.61", "0.22", "0.16"]
     assert [str(quote.best_ask) for quote in market.quotes] == ["0.63", "0.24", "0.18"]
+    assert [str(quote.no_ask) for quote in market.quotes] == ["0.39", "0.78", "0.84"]
     assert [str(quote.min_order_size) for quote in market.quotes] == ["5", "5", "5"]
     assert [str(quote.tick_size) for quote in market.quotes] == ["0.01", "0.01", "0.01"]
 
