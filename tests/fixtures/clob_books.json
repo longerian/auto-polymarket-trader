@@ -1,0 +1,106 @@
+{
+  "books": [
+    {
+      "asset_id": "yes-home-token",
+      "bids": [
+        {
+          "price": "0.61",
+          "size": "25.50"
+        }
+      ],
+      "asks": [
+        {
+          "price": "0.63",
+          "size": "13.25"
+        }
+      ],
+      "min_order_size": "5",
+      "tick_size": "0.01"
+    },
+    {
+      "asset_id": "no-home-token",
+      "bids": [
+        {
+          "price": "0.37",
+          "size": "10"
+        }
+      ],
+      "asks": [
+        {
+          "price": "0.39",
+          "size": "11"
+        }
+      ],
+      "min_order_size": "5",
+      "tick_size": "0.01"
+    },
+    {
+      "asset_id": "yes-draw-token",
+      "bids": [
+        {
+          "price": "0.22",
+          "size": "30"
+        }
+      ],
+      "asks": [
+        {
+          "price": "0.24",
+          "size": "17"
+        }
+      ],
+      "min_order_size": "5",
+      "tick_size": "0.01"
+    },
+    {
+      "asset_id": "no-draw-token",
+      "bids": [
+        {
+          "price": "0.76",
+          "size": "40"
+        }
+      ],
+      "asks": [
+        {
+          "price": "0.78",
+          "size": "19"
+        }
+      ],
+      "min_order_size": "5",
+      "tick_size": "0.01"
+    },
+    {
+      "asset_id": "yes-away-token",
+      "bids": [
+        {
+          "price": "0.16",
+          "size": "18"
+        }
+      ],
+      "asks": [
+        {
+          "price": "0.18",
+          "size": "21"
+        }
+      ],
+      "min_order_size": "5",
+      "tick_size": "0.01"
+    },
+    {
+      "asset_id": "no-away-token",
+      "bids": [
+        {
+          "price": "0.82",
+          "size": "28"
+        }
+      ],
+      "asks": [
+        {
+          "price": "0.84",
+          "size": "14"
+        }
+      ],
+      "min_order_size": "5",
+      "tick_size": "0.01"
+    }
+  ]
+}

@@ -88,6 +88,7 @@ class FootballMarket(BaseModel):
     away_team: NonEmptyString
     kickoff_at: datetime
     rules: NonEmptyString
+    rules_verified: bool = False
     quotes: tuple[OutcomeQuote, OutcomeQuote, OutcomeQuote]
 
     @model_validator(mode="after")

@@ -1,0 +1,258 @@
+import copy
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+import httpx
+import pytest
+
+from trader.polymarket_public import (
+    CLOB,
+    GAMMA,
+    GeoStatus,
+    MarketRejected,
+    PublicDataUnavailable,
+    PublicPolymarket,
+    verify_regulation_rules,
+)
+
+START = datetime(2026, 8, 1, tzinfo=UTC)
+END = datetime(2026, 8, 3, tzinfo=UTC)
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+class FakeResponse:
+    def __init__(self, payload, status_code: int = 200):
+        self.payload = payload
+        self.status_code = status_code
+        self.request = httpx.Request("GET", "https://example.test")
+
+    def json(self):
+        return self.payload
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise httpx.HTTPStatusError(
+                f"HTTP {self.status_code}",
+                request=self.request,
+                response=httpx.Response(self.status_code, request=self.request),
+            )
+
+
+class FakeHttp:
+    def __init__(self, gamma_payload, clob_payload, *, failures=None):
+        self.gamma_payload = gamma_payload
+        self.clob_payload = clob_payload
+        self.failures = list(failures or [])
+        self.calls = []
+
+    def get(self, url, *, params=None):
+        self.calls.append((url, params))
+        if self.failures:
+            failure = self.failures.pop(0)
+            if isinstance(failure, BaseException):
+                raise failure
+            return FakeResponse({"error": "temporary"}, status_code=failure)
+        if url == f"{GAMMA}/sports":
+            return FakeResponse(self.gamma_payload["sports"])
+        if url == f"{GAMMA}/events":
+            assert params == {
+                "tag_id": "1001",
+                "active": "true",
+                "closed": "false",
+                "start_date_min": START.isoformat(),
+                "start_date_max": END.isoformat(),
+            }
+            return FakeResponse(self.gamma_payload["events"])
+        if url == f"{GAMMA}/events/event-ars-che-2026-08-02":
+            return FakeResponse(self.gamma_payload["events"][0])
+        if url == f"{CLOB}/books":
+            requested = params["token_ids"]
+            requested_ids = (
+                requested.split(",") if isinstance(requested, str) else requested
+            )
+            books = [
+                book
+                for book in self.clob_payload["books"]
+                if book["asset_id"] in requested_ids
+            ]
+            return FakeResponse(books)
+        if url == "https://polymarket.com/api/geoblock":
+            return FakeResponse({"blocked": True, "country": "US", "region": "NY"})
+        raise AssertionError(f"unexpected GET {url!r}")
+
+
+def load_payloads():
+    gamma = json.loads((FIXTURES / "gamma_soccer_event.json").read_text())
+    clob = json.loads((FIXTURES / "clob_books.json").read_text())
+    return gamma, clob
+
+
+@pytest.fixture
+def public_client_factory():
+    def make_client(mutation=None):
+        gamma, clob = load_payloads()
+        if mutation == "missing_draw":
+            gamma["events"][0]["markets"] = [
+                market
+                for market in gamma["events"][0]["markets"]
+                if market["outcome"] != "draw"
+            ]
+        elif mutation == "empty_book":
+            clob["books"] = [
+                book
+                for book in clob["books"]
+                if book["asset_id"] != "yes-draw-token"
+            ]
+        elif mutation == "non_moneyline":
+            gamma["events"][0]["markets"][0]["sportsMarketType"] = "spread"
+        elif mutation == "unclear_rules":
+            gamma["events"][0]["rules"] = "Winner of the match."
+        elif mutation is not None:
+            raise AssertionError(f"unknown mutation {mutation!r}")
+        http = FakeHttp(gamma, clob)
+        return PublicPolymarket(http, sleep=lambda _: None)
+
+    return make_client
+
+
+def test_rule_verifier_rejects_ambiguous_rules():
+    assert verify_regulation_rules("Winner of the match") is False
+    assert (
+        verify_regulation_rules(
+            "Resolves on regulation time including stoppage time; "
+            "extra time and penalties do not count."
+        )
+        is True
+    )
+
+
+def test_parse_three_way_moneyline(public_client_factory):
+    client = public_client_factory()
+
+    markets = client.scan(("epl",), START, END)
+
+    assert len(markets) == 1
+    market = markets[0]
+    assert market.market_id == "market-ars-che-home"
+    assert market.event_id == "event-ars-che-2026-08-02"
+    assert market.question == "Arsenal vs Chelsea"
+    assert market.competition == "epl"
+    assert market.home_team == "Arsenal"
+    assert market.away_team == "Chelsea"
+    assert market.kickoff_at == datetime(2026, 8, 2, 15, tzinfo=UTC)
+    assert market.rules_verified is True
+    assert [quote.outcome.value for quote in market.quotes] == ["home", "draw", "away"]
+    assert [quote.token_id for quote in market.quotes] == [
+        "yes-home-token",
+        "yes-draw-token",
+        "yes-away-token",
+    ]
+    assert [str(quote.best_bid) for quote in market.quotes] == ["0.61", "0.22", "0.16"]
+    assert [str(quote.best_ask) for quote in market.quotes] == ["0.63", "0.24", "0.18"]
+    assert [str(quote.min_order_size) for quote in market.quotes] == ["5", "5", "5"]
+    assert [str(quote.tick_size) for quote in market.quotes] == ["0.01", "0.01", "0.01"]
+
+
+@pytest.mark.parametrize(
+    ("mutation", "reason"),
+    [
+        ("missing_draw", "requires exactly three outcomes"),
+        ("empty_book", "missing order book"),
+        ("non_moneyline", "unsupported sports market type"),
+        ("unclear_rules", "90-minute rules not verified"),
+    ],
+)
+def test_invalid_events_fail_closed(public_client_factory, mutation, reason):
+    client = public_client_factory(mutation)
+
+    with pytest.raises(MarketRejected, match=reason):
+        client.scan(("epl",), START, END)
+
+
+def test_refresh_market_refetches_single_event(public_client_factory):
+    client = public_client_factory()
+
+    market = client.refresh_market("event-ars-che-2026-08-02")
+
+    assert market.event_id == "event-ars-che-2026-08-02"
+    assert [quote.token_id for quote in market.quotes] == [
+        "yes-home-token",
+        "yes-draw-token",
+        "yes-away-token",
+    ]
+
+
+def test_check_geoblock_returns_public_status():
+    gamma, clob = load_payloads()
+    client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
+
+    assert client.check_geoblock() == GeoStatus(blocked=True, country="US", region="NY")
+
+
+def test_timeout_retries_three_times_and_raises_public_data_unavailable():
+    gamma, clob = load_payloads()
+    http = FakeHttp(
+        gamma,
+        clob,
+        failures=[
+            httpx.TimeoutException("timeout"),
+            httpx.TimeoutException("timeout"),
+            httpx.TimeoutException("timeout"),
+        ],
+    )
+    client = PublicPolymarket(http, sleep=lambda _: None)
+
+    with pytest.raises(PublicDataUnavailable, match="public data unavailable"):
+        client.scan(("epl",), START, END)
+
+    assert len(http.calls) == 3
+
+
+def test_http_500_retries_three_times_before_raising():
+    gamma, clob = load_payloads()
+    http = FakeHttp(gamma, clob, failures=[500, 502, 503])
+    client = PublicPolymarket(http, sleep=lambda _: None)
+
+    with pytest.raises(PublicDataUnavailable, match="public data unavailable"):
+        client.scan(("epl",), START, END)
+
+    assert len(http.calls) == 3
+
+
+def test_http_404_is_not_retried():
+    gamma, clob = load_payloads()
+    http = FakeHttp(gamma, clob, failures=[404])
+    client = PublicPolymarket(http, sleep=lambda _: None)
+
+    with pytest.raises(PublicDataUnavailable, match="public data unavailable"):
+        client.scan(("epl",), START, END)
+
+    assert len(http.calls) == 1
+
+
+def test_books_request_includes_all_yes_and_no_tokens(public_client_factory):
+    client = public_client_factory()
+
+    client.scan(("epl",), START, END)
+
+    books_call = [
+        call for call in client.http.calls if call[0] == f"{CLOB}/books"
+    ].pop()
+    assert books_call[1]["token_ids"].split(",") == [
+        "yes-home-token",
+        "no-home-token",
+        "yes-draw-token",
+        "no-draw-token",
+        "yes-away-token",
+        "no-away-token",
+    ]
+
+
+def test_parse_does_not_mutate_fixture(public_client_factory):
+    gamma, _ = load_payloads()
+    original = copy.deepcopy(gamma)
+
+    public_client_factory().scan(("epl",), START, END)
+
+    assert gamma == original
