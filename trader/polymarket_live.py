@@ -56,8 +56,9 @@ class PyClobV2Gateway:
             price=draft.price,
             size=draft.size,
             side=side,
+            expiration=expiration,
         )
-        options = self.sdk_types.PartialCreateOrderOptions(expiration=expiration)
+        options = self.sdk_types.PartialCreateOrderOptions()
         return self.sdk.create_and_post_order(
             order_args=order_args,
             options=options,

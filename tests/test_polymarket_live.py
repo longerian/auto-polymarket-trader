@@ -94,9 +94,10 @@ def test_post_gtd_maps_draft_without_logging_key(order_draft: OrderDraft):
     assert fake_sdk.last_order["order_args"].price == order_draft.price
     assert fake_sdk.last_order["order_args"].size == order_draft.size
     assert fake_sdk.last_order["order_args"].side == sdk_types.Side.BUY
-    assert fake_sdk.last_order["options"].expiration == int(
+    assert fake_sdk.last_order["order_args"].expiration == int(
         order_draft.expires_at.timestamp()
     )
+    assert fake_sdk.last_order["options"].tick_size is None
     assert fake_sdk.last_order["order_type"] == sdk_types.OrderType.GTD
 
 
@@ -195,15 +196,17 @@ def test_duplicate_trade_ids_can_be_deduplicated_by_caller_key():
 
 def _fake_sdk_types():
     class OrderArgs:
-        def __init__(self, *, token_id, price, size, side):
+        def __init__(self, *, token_id, price, size, side, expiration):
             self.token_id = token_id
             self.price = price
             self.size = size
             self.side = side
+            self.expiration = expiration
 
     class PartialCreateOrderOptions:
-        def __init__(self, *, expiration):
-            self.expiration = expiration
+        def __init__(self, *, tick_size=None, neg_risk=False):
+            self.tick_size = tick_size
+            self.neg_risk = neg_risk
 
     class OrderType:
         GTD = "GTD"
