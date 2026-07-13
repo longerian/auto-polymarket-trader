@@ -5,9 +5,15 @@ from contextlib import contextmanager
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, Self
 
-from trader.models import FootballMarket, ResearchAssessment, StrategyCandidate
+from trader.models import (
+    FootballMarket,
+    OrderDraft,
+    ResearchAssessment,
+    StrategyCandidate,
+)
 
 ACTIVE_ORDER_STATUSES = ("live", "matched", "pending_submit")
 
@@ -219,6 +225,110 @@ class Storage:
             if cursor.rowcount != 1:
                 raise LookupError(f"order {local_id} does not exist")
 
+    def load_executable_strategy(self, strategy_id: str):
+        row = self.conn.execute(
+            """
+            SELECT
+                strategies.*,
+                markets.rules_verified,
+                markets.market_id AS market_id
+            FROM strategies
+            JOIN markets ON markets.market_id = strategies.market_id
+            WHERE strategies.id = ?
+            """,
+            (strategy_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"strategy {strategy_id} does not exist")
+        candidate = StrategyCandidate.model_validate_json(row["payload_json"])
+        valid_until = _parse_timestamp(row["valid_until"])
+        draft = OrderDraft(
+            strategy_id=strategy_id,
+            token_id=candidate.instrument_token_id,
+            side=candidate.side,
+            price=candidate.limit_price,
+            size=(candidate.estimated_max_loss / candidate.limit_price).quantize(
+                Decimal("0.01")
+            ),
+            max_loss=candidate.estimated_max_loss,
+            expires_at=valid_until,
+        )
+        strategy = SimpleNamespace(
+            id=strategy_id,
+            market_id=row["market_id"],
+            status="ready" if row["status"] == "candidate" else row["status"],
+            valid_until=valid_until,
+            rules_verified=bool(row["rules_verified"]),
+        )
+        return strategy, draft
+
+    def latest_snapshot_at(self, market_id: str) -> datetime:
+        row = self.conn.execute(
+            """
+            SELECT captured_at FROM market_snapshots
+            WHERE market_id = ?
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """,
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id} has no snapshots")
+        return _parse_timestamp(row["captured_at"])
+
+    def has_active_submission(self, strategy_id: str) -> bool:
+        row = self.conn.execute(
+            """
+            SELECT 1 FROM orders
+            WHERE strategy_id = ? AND status IN (?, ?, ?)
+            LIMIT 1
+            """,
+            (strategy_id, *ACTIVE_ORDER_STATUSES),
+        ).fetchone()
+        return row is not None
+
+    def mark_order_submitted(self, local_id: int, remote, updated_at: str) -> None:
+        self.update_order(
+            local_id,
+            status=remote.status,
+            remote_order_id=remote.order_id,
+            payload_json=json.dumps(remote.raw),
+            updated_at=_parse_timestamp(updated_at),
+        )
+
+    def mark_order_failed(self, local_id: int, message: str, updated_at: str) -> None:
+        self.update_order(
+            local_id,
+            status="failed",
+            remote_order_id=None,
+            payload_json=json.dumps({"error": message}),
+            updated_at=_parse_timestamp(updated_at),
+        )
+
+    def sync_remote_state(self, open_orders, trades, positions, now: datetime) -> dict:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO position_snapshots(captured_at, payload_json)
+                VALUES (?, ?)
+                """,
+                (
+                    _normalize_timestamp(now),
+                    json.dumps(
+                        {
+                            "open_orders": open_orders,
+                            "trades": trades,
+                            "positions": positions,
+                        }
+                    ),
+                ),
+            )
+        return {
+            "open": len(open_orders),
+            "trades": len(trades),
+            "positions": len(positions),
+        }
+
     def latest_account_snapshot(self) -> sqlite3.Row | None:
         return self.conn.execute(
             """
@@ -270,6 +380,11 @@ def _normalize_timestamp(value: datetime | str) -> str:
     else:
         parsed = value
     return _utc_datetime(parsed).isoformat().replace("+00:00", "Z")
+
+
+def _parse_timestamp(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return _utc_datetime(parsed)
 
 
 def _utc_datetime(value: datetime) -> datetime:

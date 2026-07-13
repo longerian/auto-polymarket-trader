@@ -1,3 +1,4 @@
+import os
 from dataclasses import dataclass
 from datetime import datetime
 from hashlib import sha256
@@ -26,7 +27,10 @@ class CancelSummary:
 
 def idempotency_key(draft: OrderDraft) -> str:
     expires = draft.expires_at.isoformat() if draft.expires_at else ""
-    value = f"{draft.strategy_id}|{draft.token_id}|{draft.price}|{draft.size}|{expires}"
+    value = (
+        f"{draft.strategy_id}|{draft.token_id}|{draft.side}|"
+        f"{draft.price}|{draft.size}|{expires}"
+    )
     return sha256(value.encode("utf-8")).hexdigest()
 
 
@@ -55,6 +59,9 @@ class ExecutionService:
         self._check_snapshot_age(strategy.market_id, now)
         self._check_price_and_tick(refreshed, draft)
         self._check_balance_allowance_and_risk(draft)
+        has_active_submission = getattr(self.storage, "has_active_submission", None)
+        if has_active_submission is not None and has_active_submission(strategy_id):
+            raise ExecutionRejected("already submitted")
 
         local_id = self.storage.reserve_submission(
             idempotency_key(draft), strategy_id, now.isoformat()
@@ -122,7 +129,10 @@ class ExecutionService:
             raise ExecutionRejected("open risk limit exhausted")
 
     def _sanitize(self, exc: Exception) -> str:
-        message = str(exc).replace("private-key-value", "<redacted>")
+        message = str(exc)
+        for value in _sensitive_env_values():
+            message = message.replace(value, "<redacted>")
+        message = message.replace("private-key-value", "<redacted>")
         return f"{type(exc).__name__}: {message}"
 
 
@@ -131,3 +141,12 @@ def _quote_for_token(market: Any, token_id: str):
         if quote.token_id == token_id:
             return quote
     raise ExecutionRejected("approved token is not available")
+
+
+def _sensitive_env_values() -> tuple[str, ...]:
+    markers = ("KEY", "SECRET", "PASSPHRASE", "TOKEN", "PRIVATE")
+    values = []
+    for name, value in os.environ.items():
+        if len(value) >= 4 and any(marker in name.upper() for marker in markers):
+            values.append(value)
+    return tuple(values)

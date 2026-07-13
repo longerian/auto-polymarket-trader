@@ -6,8 +6,20 @@ from types import SimpleNamespace
 import pytest
 
 from trader.execution import ExecutionRejected, ExecutionService
-from trader.models import ExecutionMode, OrderDraft
+from trader.models import (
+    Confidence,
+    ExecutionMode,
+    FootballMarket,
+    MarketConsistency,
+    OrderDraft,
+    Outcome,
+    OutcomeQuote,
+    ResearchAssessment,
+    StrategyCandidate,
+    StrategyMode,
+)
 from trader.polymarket_live import RemoteOrder
+from trader.storage import Storage
 
 NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
 
@@ -223,6 +235,80 @@ def test_sdk_errors_are_sanitized_and_marked_failed(service):
         service.execute("s1", approved=True, now=NOW)
 
     assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+
+
+def test_sdk_errors_redact_sensitive_environment_values(service, monkeypatch):
+    service, gateway = service
+    monkeypatch.setenv("POLYMARKET_API_SECRET", "real-secret-value")
+    gateway.raise_error = RuntimeError("real-secret-value exploded")
+
+    with pytest.raises(RuntimeError):
+        service.execute("s1", approved=True, now=NOW)
+
+    assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+
+
+def test_idempotency_key_includes_order_side(service):
+    from trader.execution import idempotency_key
+
+    service, _ = service
+    buy = service.storage.draft
+    sell = buy.model_copy(update={"side": "SELL"})
+
+    assert idempotency_key(buy) != idempotency_key(sell)
+
+
+def test_real_storage_loads_executable_strategy_and_active_submission(tmp_path):
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    market = FootballMarket(
+        market_id="m1",
+        event_id="event-1",
+        question="Home vs Away",
+        competition="epl",
+        home_team="Home",
+        away_team="Away",
+        kickoff_at=NOW + timedelta(days=1),
+        rules="90-minute rules",
+        rules_verified=True,
+        quotes=(
+            OutcomeQuote(outcome=Outcome.HOME, token_id="yes-home"),
+            OutcomeQuote(outcome=Outcome.DRAW, token_id="yes-draw"),
+            OutcomeQuote(outcome=Outcome.AWAY, token_id="yes-away"),
+        ),
+    )
+    db.save_market_snapshot(market, NOW)
+    assessment = ResearchAssessment(
+        market_id="m1",
+        researched_at=NOW,
+        ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
+        confidence=Confidence.HIGH,
+        market_consistency=MarketConsistency.ALIGNED,
+        summary="Home first.",
+    )
+    db.save_research("research-1", "T24", assessment, NOW)
+    candidate = StrategyCandidate(
+        market_id="m1",
+        mode=StrategyMode.CONSERVATIVE,
+        covered_outcomes=(Outcome.HOME, Outcome.DRAW),
+        excluded_outcome=Outcome.AWAY,
+        instrument_token_id="no-away",
+        side="BUY",
+        limit_price=Decimal("0.80"),
+        estimated_max_loss=Decimal("5.0000"),
+        rationale="conservative",
+    )
+    db.save_strategy("strategy-1", "research-1", candidate, NOW + timedelta(hours=1))
+
+    strategy, draft = db.load_executable_strategy("strategy-1")
+    assert strategy.rules_verified is True
+    assert draft.token_id == "no-away"
+    assert draft.price == Decimal("0.80")
+    assert draft.size == Decimal("6.25")
+    assert db.has_active_submission("strategy-1") is False
+
+    db.reserve_submission("key-1", "strategy-1", NOW.isoformat())
+    assert db.has_active_submission("strategy-1") is True
 
 
 def test_cancel_all_calls_remote_then_sync(service):
