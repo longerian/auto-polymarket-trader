@@ -32,6 +32,7 @@ class PyClobV2Gateway:
     def __init__(self, sdk: Any, sdk_types: Any | None = None):
         self.sdk = sdk
         self.sdk_types = sdk_types
+        self._derived_api_creds = False
 
     def post_gtd(self, draft: OrderDraft) -> RemoteOrder:
         if draft.expires_at is None:
@@ -81,13 +82,34 @@ class PyClobV2Gateway:
         return self.sdk.cancel_all()
 
     def open_orders(self) -> list[dict[str, Any]]:
-        return list(self.sdk.get_orders())
+        return list(
+            self._with_derived_api_creds_retry(
+                lambda: _call_first(self.sdk, "get_open_orders", "get_orders")
+            )
+        )
 
     def trades(self) -> list[dict[str, Any]]:
-        return list(self.sdk.get_trades())
+        return list(self._with_derived_api_creds_retry(self.sdk.get_trades))
 
     def positions(self) -> list[dict[str, Any]]:
-        return list(self.sdk.get_positions())
+        get_positions = getattr(self.sdk, "get_positions", None)
+        if get_positions is None:
+            return []
+        return list(get_positions())
+
+    def _with_derived_api_creds_retry(self, operation):
+        try:
+            return operation()
+        except Exception as exc:
+            if self._derived_api_creds or not _is_invalid_api_key_error(exc):
+                raise
+            derive_api_key = getattr(self.sdk, "derive_api_key", None)
+            set_api_creds = getattr(self.sdk, "set_api_creds", None)
+            if derive_api_key is None or set_api_creds is None:
+                raise
+            set_api_creds(derive_api_key())
+            self._derived_api_creds = True
+            return operation()
 
 
 def required_env(name: str) -> str:
@@ -120,6 +142,23 @@ def _unquote_env_value(value: str) -> str:
     if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
         return value[1:-1]
     return value
+
+
+def _call_first(target: Any, *method_names: str) -> Any:
+    for method_name in method_names:
+        method = getattr(target, method_name, None)
+        if method is not None:
+            return method()
+    names = ", ".join(method_names)
+    raise AttributeError(f"{type(target).__name__} has none of: {names}")
+
+
+def _is_invalid_api_key_error(exc: Exception) -> bool:
+    status_code = getattr(exc, "status_code", None)
+    message = str(exc)
+    return status_code == 401 or (
+        "401" in message and "Invalid api key" in message
+    )
 
 
 def build_live_gateway_from_env() -> LiveGateway:

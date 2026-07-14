@@ -58,6 +58,43 @@ class MissingOrderIdSdk(FakeSdk):
         return {"status": "live"}
 
 
+class CurrentReadOnlySdk:
+    def __init__(self):
+        self.cancel_result = {"canceled": [], "not_canceled": []}
+
+    def cancel_all(self):
+        return self.cancel_result
+
+    def get_open_orders(self):
+        return [{"id": "order-current", "status": "LIVE"}]
+
+    def get_trades(self):
+        return [{"id": "trade-current", "asset_id": "token"}]
+
+
+class InvalidApiKeyReadOnlySdk(CurrentReadOnlySdk):
+    def __init__(self):
+        super().__init__()
+        self.creds_refreshes = 0
+        self.open_order_calls = 0
+
+    def get_open_orders(self):
+        self.open_order_calls += 1
+        if self.open_order_calls == 1:
+            raise RuntimeError(
+                "PolyApiException[status_code=401, "
+                "error_message={'error': 'Unauthorized/Invalid api key'}]"
+            )
+        return [{"id": "order-after-refresh", "status": "LIVE"}]
+
+    def derive_api_key(self):
+        return {"api_key": "derived"}
+
+    def set_api_creds(self, creds):
+        assert creds == {"api_key": "derived"}
+        self.creds_refreshes += 1
+
+
 @pytest.fixture
 def order_draft() -> OrderDraft:
     return OrderDraft(
@@ -71,9 +108,10 @@ def order_draft() -> OrderDraft:
     )
 
 
-def test_missing_private_key_fails_without_echoing_environment(monkeypatch):
+def test_missing_private_key_fails_without_echoing_environment(monkeypatch, tmp_path):
     monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "super-secret")
     monkeypatch.delenv("POLYMARKET_PRIVATE_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)
 
     with pytest.raises(MissingCredentials) as error:
         build_live_gateway_from_env()
@@ -168,6 +206,23 @@ def test_gateway_passthrough_methods_return_sdk_results():
     assert gateway.open_orders() == [{"id": "order-1", "status": "LIVE"}]
     assert gateway.trades() == [{"id": "trade-1", "asset_id": "token"}]
     assert gateway.positions() == [{"asset": "token", "size": "1"}]
+
+
+def test_gateway_uses_current_sdk_read_methods_when_legacy_names_are_absent():
+    gateway = PyClobV2Gateway(CurrentReadOnlySdk())
+
+    assert gateway.open_orders() == [{"id": "order-current", "status": "LIVE"}]
+    assert gateway.trades() == [{"id": "trade-current", "asset_id": "token"}]
+    assert gateway.positions() == []
+
+
+def test_gateway_derives_api_creds_once_when_read_request_rejects_api_key():
+    sdk = InvalidApiKeyReadOnlySdk()
+    gateway = PyClobV2Gateway(sdk)
+
+    assert gateway.open_orders() == [{"id": "order-after-refresh", "status": "LIVE"}]
+    assert sdk.creds_refreshes == 1
+    assert sdk.open_order_calls == 2
 
 
 def test_normalize_order_accepts_common_remote_field_names():
