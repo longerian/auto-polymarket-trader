@@ -120,6 +120,40 @@ def test_build_live_gateway_from_env_uses_pinned_sdk_module(monkeypatch):
     assert fake_module.created_clients[0].creds.api_key == "POLYMARKET_API_KEY-value"
 
 
+def test_build_live_gateway_from_env_loads_local_env_file(monkeypatch, tmp_path):
+    fake_module = _install_fake_py_clob_client_v2(monkeypatch)
+    for name in (
+        "POLYMARKET_PRIVATE_KEY",
+        "POLYMARKET_API_KEY",
+        "POLYMARKET_API_SECRET",
+        "POLYMARKET_API_PASSPHRASE",
+        "POLYMARKET_FUNDER_ADDRESS",
+        "POLYMARKET_SIGNATURE_TYPE",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path / ".env.local").write_text(
+        "\n".join(
+            [
+                "POLYMARKET_PRIVATE_KEY=local-private-key",
+                "POLYMARKET_API_KEY=local-api-key",
+                "POLYMARKET_API_SECRET=local-api-secret",
+                "POLYMARKET_API_PASSPHRASE=local-passphrase",
+                "POLYMARKET_FUNDER_ADDRESS=0xlocal-funder",
+                "POLYMARKET_SIGNATURE_TYPE=3",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+
+    gateway = build_live_gateway_from_env()
+
+    assert isinstance(gateway, PyClobV2Gateway)
+    assert fake_module.created_clients[0].key == "local-private-key"
+    assert fake_module.created_clients[0].funder == "0xlocal-funder"
+    assert fake_module.created_clients[0].creds.api_key == "local-api-key"
+
+
 def test_post_gtd_rejects_remote_response_without_order_id(order_draft: OrderDraft):
     gateway = PyClobV2Gateway(MissingOrderIdSdk(), _fake_sdk_types())
 

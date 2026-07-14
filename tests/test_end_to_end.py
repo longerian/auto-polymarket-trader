@@ -5,7 +5,7 @@ from trader.cli import CodexTraderApp, main
 from trader.models import FootballMarket, Outcome, OutcomeQuote
 from trader.polymarket_live import RemoteOrder
 
-NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
+NOW = datetime.now(UTC).replace(microsecond=0)
 
 
 class FakePublic:

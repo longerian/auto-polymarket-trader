@@ -87,6 +87,21 @@ $env:POLYMARKET_FUNDER_ADDRESS = "..."
 $env:POLYMARKET_SIGNATURE_TYPE = "3"
 ```
 
+If Codex cannot see Windows user environment variables, create a local
+`.env.local` file in the project directory instead:
+
+```text
+POLYMARKET_PRIVATE_KEY=...
+POLYMARKET_API_KEY=...
+POLYMARKET_API_SECRET=...
+POLYMARKET_API_PASSPHRASE=...
+POLYMARKET_FUNDER_ADDRESS=...
+POLYMARKET_SIGNATURE_TYPE=3
+```
+
+The project loads `.env.local` for live commands and does not override variables
+that already exist in the process environment. `.env.local` is ignored by git.
+
 Never put real secrets in git, logs, screenshots, issues, or prompts.
 
 ## First live-order rule

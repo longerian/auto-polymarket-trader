@@ -1,6 +1,7 @@
 import os
 from dataclasses import dataclass
 from decimal import Decimal
+from pathlib import Path
 from typing import Any, Protocol
 
 from trader.models import OrderDraft
@@ -96,7 +97,33 @@ def required_env(name: str) -> str:
     return value
 
 
+def load_local_env(path: Path | None = None) -> None:
+    env_path = path or Path.cwd() / ".env.local"
+    if not env_path.exists():
+        return
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("export "):
+            stripped = stripped.removeprefix("export ").strip()
+        name, separator, value = stripped.partition("=")
+        if not separator:
+            continue
+        name = name.strip()
+        if not name or name in os.environ:
+            continue
+        os.environ[name] = _unquote_env_value(value.strip())
+
+
+def _unquote_env_value(value: str) -> str:
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+        return value[1:-1]
+    return value
+
+
 def build_live_gateway_from_env() -> LiveGateway:
+    load_local_env()
     private_key = required_env("POLYMARKET_PRIVATE_KEY")
     api_key = required_env("POLYMARKET_API_KEY")
     api_secret = required_env("POLYMARKET_API_SECRET")
