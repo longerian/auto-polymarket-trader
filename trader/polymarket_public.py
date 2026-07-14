@@ -20,7 +20,13 @@ SUPPORTED_LEAGUES = {
     "ligue_1",
     "ucl",
     "uel",
+    "fifa",
     "fifa_world_cup",
+}
+
+LEAGUE_ALIASES = {
+    "world_cup": "fifa",
+    "fifa_world_cup": "fifa",
 }
 
 
@@ -110,7 +116,7 @@ class PublicPolymarket:
         starts_before: datetime,
     ) -> list[FootballMarket]:
         sports = self.request_json(f"{GAMMA}/sports")
-        requested_leagues = tuple(leagues)
+        requested_leagues = tuple(_normalize_league(league) for league in leagues)
         tags = {
             row["sport"]: row["tags"].split(",")[-1]
             for row in sports
@@ -295,6 +301,10 @@ def _parse_outcome(market: dict[str, Any], home_team: str, away_team: str) -> Ou
     if away and question.startswith(away):
         return Outcome.AWAY
     raise MarketRejected("requires exactly three outcomes")
+
+
+def _normalize_league(value: str) -> str:
+    return LEAGUE_ALIASES.get(value, value)
 
 
 def _best_price(book: dict[str, Any], side: str) -> Decimal | None:

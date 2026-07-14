@@ -56,13 +56,10 @@ class FakeHttp:
         if url == f"{GAMMA}/sports":
             return FakeResponse(self.gamma_payload["sports"])
         if url == f"{GAMMA}/events":
-            assert params == {
-                "tag_id": "1001",
-                "active": "true",
-                "closed": "false",
-                "start_date_min": START.isoformat(),
-                "start_date_max": END.isoformat(),
-            }
+            assert params["active"] == "true"
+            assert params["closed"] == "false"
+            assert params["start_date_min"] == START.isoformat()
+            assert params["start_date_max"] == END.isoformat()
             return FakeResponse(self.gamma_payload["events"])
         if url == f"{GAMMA}/events/event-ars-che-2026-08-02":
             return FakeResponse(self.gamma_payload["events"][0])
@@ -168,6 +165,20 @@ def test_parse_three_way_moneyline(public_client_factory):
     assert [str(quote.no_ask) for quote in market.quotes] == ["0.39", "0.78", "0.84"]
     assert [str(quote.min_order_size) for quote in market.quotes] == ["5", "5", "5"]
     assert [str(quote.tick_size) for quote in market.quotes] == ["0.01", "0.01", "0.01"]
+
+
+def test_scan_accepts_world_cup_alias_and_real_fifa_sport_code():
+    gamma, clob = load_payloads()
+    gamma["sports"] = [
+        {"sport": "fifa", "tags": "1,64,102751,100639"},
+    ]
+
+    client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
+
+    markets = client.scan(("world_cup",), START, END)
+
+    assert len(markets) == 1
+    assert markets[0].competition == "fifa"
 
 
 @pytest.mark.parametrize(

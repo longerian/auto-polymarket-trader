@@ -14,4 +14,4 @@ t24_hours = 24
 t2_hours = 2
 
 [competitions]
-codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "world_cup"]
+codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fifa"]
