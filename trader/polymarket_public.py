@@ -150,6 +150,54 @@ class PublicPolymarket:
                         results.append(self._attach_books(parsed))
         return results
 
+    def diagnose_leagues(
+        self,
+        leagues: Iterable[str],
+        starts_after: datetime,
+        starts_before: datetime,
+    ) -> list[dict[str, Any]]:
+        sports = self.request_json(f"{GAMMA}/sports")
+        requested_leagues = tuple(_normalize_league(league) for league in leagues)
+        tags = {
+            row["sport"]: row["tags"].split(",")[-1]
+            for row in sports
+            if row["sport"] in requested_leagues and row["sport"] in SUPPORTED_LEAGUES
+        }
+        rows = []
+        for league in requested_leagues:
+            discovery = _discovery_label(league, tags)
+            if discovery == "missing_sports_code":
+                rows.append(
+                    _diagnosis_row(league, discovery, events=0, eligible=0)
+                )
+                continue
+            events = self._scan_events(league, tags, starts_after, starts_before)
+            eligible = 0
+            rejections: dict[str, int] = {}
+            for event in events:
+                try:
+                    parsed = self._parse_three_way_event(event, league)
+                except MarketRejected as exc:
+                    reason = str(exc)
+                    rejections[reason] = rejections.get(reason, 0) + 1
+                    continue
+                kickoff = parsed.market.kickoff_at
+                if starts_after <= kickoff <= starts_before:
+                    eligible += 1
+                else:
+                    reason = "outside time window"
+                    rejections[reason] = rejections.get(reason, 0) + 1
+            rows.append(
+                _diagnosis_row(
+                    league,
+                    discovery,
+                    events=len(events),
+                    eligible=eligible,
+                    rejections=rejections,
+                )
+            )
+        return rows
+
     def _scan_events(
         self,
         league: str,
@@ -387,6 +435,31 @@ def _parse_outcome(market: dict[str, Any], home_team: str, away_team: str) -> Ou
 
 def _normalize_league(value: str) -> str:
     return LEAGUE_ALIASES.get(value, value)
+
+
+def _discovery_label(league: str, tags: dict[str, str]) -> str:
+    if league in SERIES_SLUGS:
+        return f"series:{SERIES_SLUGS[league]}"
+    if league in tags:
+        return f"tag:{tags[league]}"
+    return "missing_sports_code"
+
+
+def _diagnosis_row(
+    league: str,
+    discovery: str,
+    *,
+    events: int,
+    eligible: int,
+    rejections: dict[str, int] | None = None,
+) -> dict[str, Any]:
+    return {
+        "league": league,
+        "discovery": discovery,
+        "events": events,
+        "eligible": eligible,
+        "rejections": rejections or {},
+    }
 
 
 def _best_price(book: dict[str, Any], side: str) -> Decimal | None:

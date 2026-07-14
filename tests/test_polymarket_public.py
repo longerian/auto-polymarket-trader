@@ -231,6 +231,43 @@ def test_scan_parses_world_cup_series_events_with_kickoff_end_date():
     assert markets[0].kickoff_at == datetime(2026, 8, 2, 15, tzinfo=UTC)
 
 
+def test_diagnose_leagues_reports_discovery_and_rejections():
+    gamma, clob = load_payloads()
+    gamma["sports"] = [
+        {"sport": "epl", "tags": "1,82,306,100639,100350"},
+        {"sport": "fifa", "tags": "1,64,100639"},
+    ]
+    gamma["events"].append(
+        {
+            "id": "bad-fifa-event",
+            "title": "France vs. Spain - Player Props",
+            "startTime": "2026-08-02T15:00:00Z",
+            "endDate": "2026-08-02T15:00:00Z",
+            "description": (
+                "This market refers only to the outcome within the first 90 "
+                "minutes of regular play plus stoppage time."
+            ),
+            "negRisk": False,
+            "markets": [],
+        }
+    )
+    client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
+
+    rows = client.diagnose_leagues(
+        ("epl", "la_liga", "fifa"),
+        starts_after=START,
+        starts_before=END,
+    )
+
+    by_league = {row["league"]: row for row in rows}
+    assert by_league["epl"]["discovery"] == "tag:100350"
+    assert by_league["epl"]["events"] == 2
+    assert by_league["epl"]["eligible"] == 1
+    assert by_league["la_liga"]["discovery"] == "missing_sports_code"
+    assert by_league["fifa"]["discovery"] == "series:soccer-fifwc"
+    assert by_league["fifa"]["rejections"]["negative-risk event required"] == 1
+
+
 @pytest.mark.parametrize(
     ("mutation", "reason"),
     [

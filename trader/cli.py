@@ -65,6 +65,15 @@ class CodexTraderApp:
             self.storage.save_market_snapshot(market, now)
         return f"eligible markets: {len(markets)}"
 
+    def diagnose_leagues(self, *, days: int) -> str:
+        now = datetime.now(UTC)
+        rows = self.public.diagnose_leagues(
+            self.config.competitions.codes,
+            starts_after=now,
+            starts_before=now + timedelta(days=days),
+        )
+        return _format_diagnosis(rows)
+
     def quote(self, *, market_id: str) -> str:
         now = datetime.now(UTC)
         market = self.public.refresh_market(market_id)
@@ -185,6 +194,12 @@ def _build_parser() -> argparse.ArgumentParser:
     report.add_argument("--days", type=int, default=30)
 
     subcommands.add_parser("cancel-all", help="cancel all open remote orders")
+
+    diagnose = subcommands.add_parser(
+        "diagnose-leagues",
+        help="diagnose public sports discovery and market parsing",
+    )
+    diagnose.add_argument("--days", type=int, default=30)
     return parser
 
 
@@ -203,6 +218,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         return app.report(days=args.days)
     if args.command == "cancel-all":
         return app.cancel_all()
+    if args.command == "diagnose-leagues":
+        return app.diagnose_leagues(days=args.days)
     raise ValueError(f"unknown command: {args.command}")
 
 
@@ -228,3 +245,20 @@ def _strategy_id(market_id: str, mode: StrategyMode) -> str:
 def _research_id(research: ResearchAssessment) -> str:
     stamp = datetime.now(UTC).strftime("%Y%m%d%H%M%S%f")
     return f"cli-{research.market_id}-{stamp}"
+
+
+def _format_diagnosis(rows: list[dict[str, Any]]) -> str:
+    lines = ["league | discovery | events | eligible | top_rejections"]
+    for row in rows:
+        rejections = row.get("rejections", {})
+        top_rejections = ", ".join(
+            f"{reason}:{count}"
+            for reason, count in sorted(
+                rejections.items(), key=lambda item: (-item[1], item[0])
+            )[:3]
+        )
+        lines.append(
+            f"{row['league']} | {row['discovery']} | "
+            f"{row['events']} | {row['eligible']} | {top_rejections}"
+        )
+    return "\n".join(lines)

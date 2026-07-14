@@ -19,10 +19,16 @@ reports are written to `reports/`.
 ```powershell
 python trader.py --help
 python trader.py scan --hours 24
+python trader.py diagnose-leagues --days 30
 ```
 
 Scanning uses public Polymarket data only. It must not require wallet secrets or
 initialize the live gateway.
+
+`diagnose-leagues` shows, for every configured competition, whether discovery is
+using a Gamma sport tag or a series slug, how many public events were returned,
+how many qualified as 90-minute three-way markets, and the most common rejection
+reasons.
 
 ## Research JSON example
 

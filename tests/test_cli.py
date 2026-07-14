@@ -15,6 +15,10 @@ class FakeCliApp:
         self.calls.append(("scan", hours))
         return "scan ok"
 
+    def diagnose_leagues(self, *, days: int) -> str:
+        self.calls.append(("diagnose-leagues", days))
+        return "diagnose ok"
+
     def calculate(self, *, research_path: str, mode: str | None = None) -> str:
         self.calls.append(("calculate", research_path, mode))
         return "calculate ok"
@@ -62,6 +66,7 @@ def test_scan_and_calculate_do_not_initialize_live_gateway(capsys):
         == 0
     )
     assert main(["report", "--days", "30"], app=app) == 0
+    assert main(["diagnose-leagues", "--days", "30"], app=app) == 0
     assert app.live_gateway_build_count == 0
     assert "scan ok" in capsys.readouterr().out
 
@@ -81,5 +86,6 @@ def test_help_lists_all_commands(capsys):
         "sync",
         "report",
         "cancel-all",
+        "diagnose-leagues",
     ):
         assert command in help_text
