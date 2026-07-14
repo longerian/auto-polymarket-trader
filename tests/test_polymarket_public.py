@@ -47,7 +47,7 @@ class FakeHttp:
         self.calls = []
 
     def get(self, url, *, params=None):
-        self.calls.append((url, params))
+        self.calls.append(("GET", url, params))
         if self.failures:
             failure = self.failures.pop(0)
             if isinstance(failure, BaseException):
@@ -58,25 +58,27 @@ class FakeHttp:
         if url == f"{GAMMA}/events":
             assert params["active"] == "true"
             assert params["closed"] == "false"
-            assert params["start_date_min"] == START.isoformat()
-            assert params["start_date_max"] == END.isoformat()
+            if "series_slug" not in params:
+                assert params["start_date_min"] == START.isoformat()
+                assert params["start_date_max"] == END.isoformat()
             return FakeResponse(self.gamma_payload["events"])
         if url == f"{GAMMA}/events/event-ars-che-2026-08-02":
             return FakeResponse(self.gamma_payload["events"][0])
+        if url == "https://polymarket.com/api/geoblock":
+            return FakeResponse({"blocked": True, "country": "US", "region": "NY"})
+        raise AssertionError(f"unexpected GET {url!r}")
+
+    def post(self, url, *, json=None):
+        self.calls.append(("POST", url, json))
         if url == f"{CLOB}/books":
-            requested = params["token_ids"]
-            requested_ids = (
-                requested.split(",") if isinstance(requested, str) else requested
-            )
+            requested_ids = [item["token_id"] for item in json]
             books = [
                 book
                 for book in self.clob_payload["books"]
                 if book["asset_id"] in requested_ids
             ]
             return FakeResponse(books)
-        if url == "https://polymarket.com/api/geoblock":
-            return FakeResponse({"blocked": True, "country": "US", "region": "NY"})
-        raise AssertionError(f"unexpected GET {url!r}")
+        raise AssertionError(f"unexpected POST {url!r}")
 
 
 def load_payloads():
@@ -181,6 +183,54 @@ def test_scan_accepts_world_cup_alias_and_real_fifa_sport_code():
     assert markets[0].competition == "fifa"
 
 
+def test_scan_parses_world_cup_series_events_with_kickoff_end_date():
+    gamma, clob = load_payloads()
+    gamma["sports"] = [{"sport": "fifa", "tags": "1,64,100639"}]
+    gamma["events"][0].update(
+        {
+            "sport": "fifa",
+            "seriesSlug": "soccer-fifwc",
+            "title": "France vs. Spain",
+            "startDate": "2026-07-11T10:03:23.216548Z",
+            "endDate": "2026-08-02T15:00:00Z",
+            "startTime": "2026-08-02T15:00:00Z",
+            "rules": "",
+            "description": "This event is for the upcoming FIFA World Cup game.",
+            "teams": [
+                {"name": "France", "ordering": "home"},
+                {"name": "Spain", "ordering": "away"},
+            ],
+        }
+    )
+    for market, group_title, description in zip(
+        gamma["events"][0]["markets"],
+        ("France", "Draw (France vs. Spain)", "Spain"),
+        (
+            "This market refers only to the outcome within the first 90 minutes "
+            "of regular play plus stoppage time.",
+            "This market refers only to the outcome within the first 90 minutes "
+            "of regular play plus stoppage time.",
+            "This market refers only to the outcome within the first 90 minutes "
+            "of regular play plus stoppage time.",
+        ),
+        strict=True,
+    ):
+        market["outcome"] = ""
+        market["teamName"] = ""
+        market["groupItemTitle"] = group_title
+        market["description"] = description
+        market["clobTokenIds"] = json.dumps(market["clobTokenIds"])
+
+    client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
+
+    markets = client.scan(("fifa",), START, END)
+
+    assert len(markets) == 1
+    assert markets[0].home_team == "France"
+    assert markets[0].away_team == "Spain"
+    assert markets[0].kickoff_at == datetime(2026, 8, 2, 15, tzinfo=UTC)
+
+
 @pytest.mark.parametrize(
     ("mutation", "reason"),
     [
@@ -275,9 +325,9 @@ def test_books_request_includes_all_yes_and_no_tokens(public_client_factory):
     client.scan(("epl",), START, END)
 
     books_call = [
-        call for call in client.http.calls if call[0] == f"{CLOB}/books"
+        call for call in client.http.calls if call[0:2] == ("POST", f"{CLOB}/books")
     ].pop()
-    assert books_call[1]["token_ids"].split(",") == [
+    assert [item["token_id"] for item in books_call[2]] == [
         "yes-home-token",
         "no-home-token",
         "yes-draw-token",
@@ -285,6 +335,19 @@ def test_books_request_includes_all_yes_and_no_tokens(public_client_factory):
         "yes-away-token",
         "no-away-token",
     ]
+
+
+def test_best_prices_do_not_depend_on_book_level_order(public_client_factory):
+    gamma, clob = load_payloads()
+    for book in clob["books"]:
+        book["bids"] = [{"price": "0.01", "size": "1"}, *book["bids"]]
+        book["asks"] = [{"price": "0.99", "size": "1"}, *book["asks"]]
+    client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
+
+    market = client.scan(("epl",), START, END)[0]
+
+    assert [str(quote.best_bid) for quote in market.quotes] == ["0.61", "0.22", "0.16"]
+    assert [str(quote.best_ask) for quote in market.quotes] == ["0.63", "0.24", "0.18"]
 
 
 def test_parse_does_not_mutate_fixture(public_client_factory):

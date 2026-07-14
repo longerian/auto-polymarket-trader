@@ -1,3 +1,4 @@
+import json
 import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -27,6 +28,10 @@ SUPPORTED_LEAGUES = {
 LEAGUE_ALIASES = {
     "world_cup": "fifa",
     "fifa_world_cup": "fifa",
+}
+
+SERIES_SLUGS = {
+    "fifa": "soccer-fifwc",
 }
 
 
@@ -62,6 +67,11 @@ def verify_regulation_rules(text: str) -> bool:
     value = " ".join(text.lower().split())
     regulation = "regulation time" in value or "90 minutes" in value
     stoppage = "stoppage" in value or "injury time" in value
+    only_first_90 = (
+        "only to the outcome within the first 90 minutes" in value
+        and "regular play" in value
+        and stoppage
+    )
     includes_extra = bool(
         re.search(r"\b(including|includes|counting)\s+extra time\b", value)
     )
@@ -69,6 +79,8 @@ def verify_regulation_rules(text: str) -> bool:
     excludes_penalties = _explicitly_excludes(value, r"penalt\w+")
     if includes_extra:
         return False
+    if only_first_90:
+        return True
     return regulation and stoppage and excludes_extra and excludes_penalties
 
 
@@ -123,22 +135,50 @@ class PublicPolymarket:
             if row["sport"] in requested_leagues and row["sport"] in SUPPORTED_LEAGUES
         }
         results: list[FootballMarket] = []
-        for league, tag_id in tags.items():
-            events = self.request_json(
+        for league in requested_leagues:
+            events = self._scan_events(league, tags, starts_after, starts_before)
+            for event in events:
+                try:
+                    parsed = self._parse_three_way_event(event, league)
+                except MarketRejected:
+                    if league in SERIES_SLUGS:
+                        continue
+                    raise
+                if parsed is not None:
+                    kickoff = parsed.market.kickoff_at
+                    if starts_after <= kickoff <= starts_before:
+                        results.append(self._attach_books(parsed))
+        return results
+
+    def _scan_events(
+        self,
+        league: str,
+        tags: dict[str, str],
+        starts_after: datetime,
+        starts_before: datetime,
+    ) -> Any:
+        if league in SERIES_SLUGS:
+            return self.request_json(
                 f"{GAMMA}/events",
                 params={
-                    "tag_id": tag_id,
+                    "series_slug": SERIES_SLUGS[league],
                     "active": "true",
                     "closed": "false",
-                    "start_date_min": starts_after.isoformat(),
-                    "start_date_max": starts_before.isoformat(),
+                    "limit": "100",
                 },
             )
-            for event in events:
-                parsed = self._parse_three_way_event(event, league)
-                if parsed is not None:
-                    results.append(self._attach_books(parsed))
-        return results
+        if league not in tags:
+            return []
+        return self.request_json(
+            f"{GAMMA}/events",
+            params={
+                "tag_id": tags[league],
+                "active": "true",
+                "closed": "false",
+                "start_date_min": starts_after.isoformat(),
+                "start_date_max": starts_before.isoformat(),
+            },
+        )
 
     def refresh_market(self, market_id: str) -> FootballMarket:
         event_id, known_league = self._market_events.get(market_id, (market_id, ""))
@@ -154,7 +194,7 @@ class PublicPolymarket:
     def _parse_three_way_event(
         self, event: dict[str, Any], league: str
     ) -> _ParsedMarket | None:
-        rules = _first_text(event, ("rules", "description", "resolutionSource"))
+        rules = _rules_text(event)
         if not verify_regulation_rules(rules):
             raise MarketRejected("90-minute rules not verified")
         if event.get("negRisk") is not True:
@@ -166,8 +206,12 @@ class PublicPolymarket:
                 raise MarketRejected("unsupported sports market type")
             moneyline_markets.append(market)
 
-        home_team = _first_text(event, ("homeTeam", "home_team"))
-        away_team = _first_text(event, ("awayTeam", "away_team"))
+        home_team = _team_by_ordering(event, "home") or _first_text(
+            event, ("homeTeam", "home_team")
+        )
+        away_team = _team_by_ordering(event, "away") or _first_text(
+            event, ("awayTeam", "away_team")
+        )
         parsed_outcomes = tuple(
             self._parse_outcome_market(market, home_team, away_team)
             for market in moneyline_markets
@@ -187,7 +231,9 @@ class PublicPolymarket:
             competition=league,
             home_team=home_team,
             away_team=away_team,
-            kickoff_at=_parse_datetime(_first_text(event, ("startDate", "startTime"))),
+            kickoff_at=_parse_datetime(
+                _first_text(event, ("startTime", "endDate", "startDate"))
+            ),
             rules=rules,
             rules_verified=True,
             quotes=tuple(
@@ -202,7 +248,7 @@ class PublicPolymarket:
         self, market: dict[str, Any], home_team: str, away_team: str
     ) -> _ParsedOutcome:
         outcome = _parse_outcome(market, home_team, away_team)
-        token_ids = market.get("clobTokenIds")
+        token_ids = _token_ids(market.get("clobTokenIds"))
         if not isinstance(token_ids, list) or len(token_ids) != 2:
             raise MarketRejected("requires yes/no token ids")
         return _ParsedOutcome(
@@ -217,9 +263,7 @@ class PublicPolymarket:
             for item in parsed.outcomes
             for token_id in (item.yes_token_id, item.no_token_id)
         ]
-        books = self.request_json(
-            f"{CLOB}/books", params={"token_ids": ",".join(token_ids)}
-        )
+        books = self.request_books(token_ids)
         by_token = {str(book.get("asset_id")): book for book in books}
         if any(token_id not in by_token for token_id in token_ids):
             raise MarketRejected("missing order book")
@@ -246,6 +290,18 @@ class PublicPolymarket:
         if self.sleep is not None:
             self.sleep(seconds)
 
+    def request_books(self, token_ids: list[str]) -> Any:
+        try:
+            response = self.http.post(
+                f"{CLOB}/books",
+                json=[{"token_id": token_id} for token_id in token_ids],
+            )
+            if response.status_code >= 400:
+                response.raise_for_status()
+            return response.json()
+        except httpx.HTTPError as exc:
+            raise PublicDataUnavailable("public data unavailable") from exc
+
 
 class _RetryableStatus(Exception):
     def __init__(self, status_code: int):
@@ -259,6 +315,31 @@ def _first_text(data: dict[str, Any], keys: tuple[str, ...]) -> str:
         if value is not None:
             return str(value)
     return ""
+
+
+def _rules_text(event: dict[str, Any]) -> str:
+    values = [_first_text(event, ("rules", "description", "resolutionSource"))]
+    values.extend(
+        str(market.get("description") or "")
+        for market in event.get("markets", ())
+    )
+    return " ".join(value for value in values if value)
+
+
+def _team_by_ordering(event: dict[str, Any], ordering: str) -> str:
+    for team in event.get("teams", ()):
+        if str(team.get("ordering", "")).lower() == ordering:
+            return str(team.get("name") or "")
+    return ""
+
+
+def _token_ids(value: Any) -> Any:
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return value
+    return value
 
 
 def _parse_datetime(value: str) -> datetime:
@@ -287,14 +368,15 @@ def _parse_outcome(market: dict[str, Any], home_team: str, away_team: str) -> Ou
         return Outcome(raw)
 
     team = str(market.get("teamName", "")).strip().lower()
+    group_title = str(market.get("groupItemTitle", "")).strip().lower()
     question = str(market.get("question", "")).strip().lower()
     home = home_team.strip().lower()
     away = away_team.strip().lower()
-    if team == "draw" or "draw" in question:
+    if team == "draw" or "draw" in group_title or "draw" in question:
         return Outcome.DRAW
-    if team and team == home:
+    if (team and team == home) or (group_title and group_title == home):
         return Outcome.HOME
-    if team and team == away:
+    if (team and team == away) or (group_title and group_title == away):
         return Outcome.AWAY
     if home and question.startswith(home):
         return Outcome.HOME
@@ -311,7 +393,10 @@ def _best_price(book: dict[str, Any], side: str) -> Decimal | None:
     levels = book.get(side)
     if not levels:
         return None
-    return Decimal(str(levels[0]["price"]))
+    prices = [Decimal(str(level["price"])) for level in levels]
+    if side == "bids":
+        return max(prices)
+    return min(prices)
 
 
 def _decimal_field(book: dict[str, Any], field: str) -> Decimal:
