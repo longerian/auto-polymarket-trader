@@ -185,7 +185,7 @@ git diff --check
 Expected: all commands exit `0`; the full suite reports zero failed tests; help
 lists `preflight-strategy`.
 
-- [ ] **Step 5: Commit and push Task 2**
+- [x] **Step 5: Commit and push Task 2**
 
 ```powershell
 git add AGENTS.md README.md docs/superpowers/plans/2026-07-15-minimum-order-hard-gate.md tests/test_cli.py trader/cli.py
