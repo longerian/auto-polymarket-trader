@@ -27,7 +27,7 @@
 - Consumes: position dictionaries from `position_snapshots.payload_json`.
 - Produces: `_position_field(position: dict[str, Any], *names: str) -> Any | None` used by `_latest_unrealized_pnl()`.
 
-- [ ] **Step 1: Write a failing raw-position report test**
+- [x] **Step 1: Write a failing raw-position report test**
 
 Insert an account row, midpoint snapshot, and raw position snapshot whose
 position is:
@@ -43,12 +43,12 @@ position is:
 
 Use midpoint 0.60 and assert CSV `unrealized_pnl` is `2.00`.
 
-- [ ] **Step 2: Write a failing malformed-position resilience test**
+- [x] **Step 2: Write a failing malformed-position resilience test**
 
 Store positions missing `asset` or `avgPrice`, call `write_report()`, and assert
 the command succeeds with CSV `unrealized_pnl` equal to `0.00`.
 
-- [ ] **Step 3: Run focused tests and verify RED**
+- [x] **Step 3: Run focused tests and verify RED**
 
 Run:
 
@@ -59,7 +59,7 @@ python -m pytest tests/test_reporting.py -k "raw_data_api or incomplete_position
 Expected: the raw test fails with `KeyError: token_id`; the incomplete test also
 fails instead of producing a report.
 
-- [ ] **Step 4: Implement alias resolution and row skipping**
+- [x] **Step 4: Implement alias resolution and row skipping**
 
 Replace direct indexing in `_latest_unrealized_pnl()` with:
 
@@ -86,7 +86,7 @@ def _position_field(position: dict[str, Any], *names: str) -> Any | None:
     return None
 ```
 
-- [ ] **Step 5: Run all reporting tests and verify GREEN**
+- [x] **Step 5: Run all reporting tests and verify GREEN**
 
 Run:
 
@@ -96,7 +96,7 @@ python -m pytest tests/test_reporting.py -q
 
 Expected: all reporting tests pass.
 
-- [ ] **Step 6: Commit position compatibility**
+- [x] **Step 6: Commit position compatibility**
 
 ```powershell
 git add trader/reporting.py tests/test_reporting.py
@@ -112,7 +112,7 @@ git commit -m "fix: report raw Polymarket positions"
 - Consumes: optional `MPLCONFIGDIR` process environment value.
 - Produces: a writable default `<system-temp>/auto-polymarket-trader-matplotlib` before `import matplotlib`.
 
-- [ ] **Step 1: Configure the default before importing Matplotlib**
+- [x] **Step 1: Configure the default before importing Matplotlib**
 
 Add `tempfile` and move `Path` above the Matplotlib import. Before
 `import matplotlib`, add:
@@ -126,7 +126,7 @@ if "MPLCONFIGDIR" not in os.environ:
     os.environ["MPLCONFIGDIR"] = str(_matplotlib_config_dir)
 ```
 
-- [ ] **Step 2: Run the real local report command**
+- [x] **Step 2: Run the real local report command**
 
 Run:
 
@@ -137,7 +137,7 @@ python trader.py report --days 30
 Expected: exit code 0, no Matplotlib cache permission warning, and the command
 prints the CSV path.
 
-- [ ] **Step 3: Verify all three report artifacts**
+- [x] **Step 3: Verify all three report artifacts**
 
 Run:
 
@@ -147,7 +147,7 @@ Get-Item reports/performance.csv, reports/equity.png, reports/drawdown.png
 
 Expected: all files exist and have non-zero lengths.
 
-- [ ] **Step 4: Commit cache initialization**
+- [x] **Step 4: Commit cache initialization**
 
 ```powershell
 git add trader/reporting.py
@@ -167,7 +167,7 @@ git commit -m "fix: use writable Matplotlib cache"
 - Consumes: both July 16 fixes.
 - Produces: a clean, tested, pushed `codex/implement-mvp` branch.
 
-- [ ] **Step 1: Remove obsolete CLOB API variables from `.env.example`**
+- [x] **Step 1: Remove obsolete CLOB API variables from `.env.example`**
 
 The final file must contain exactly:
 
@@ -177,7 +177,7 @@ POLYMARKET_FUNDER_ADDRESS=
 POLYMARKET_SIGNATURE_TYPE=
 ```
 
-- [ ] **Step 2: Run all tests and lint**
+- [x] **Step 2: Run all tests and lint**
 
 Run:
 
@@ -190,7 +190,7 @@ git diff --check
 Expected: every test passes, Ruff reports `All checks passed!`, and diff check
 prints nothing.
 
-- [ ] **Step 3: Record completed plan steps and commit documentation**
+- [x] **Step 3: Record completed plan steps and commit documentation**
 
 Mark executed steps `[x]` in both July 16 implementation plans, then run:
 

@@ -27,7 +27,7 @@
 - Consumes: `build_live_gateway_from_env() -> LiveGateway` and SDK methods `derive_api_key()` / `set_api_creds(creds)`.
 - Produces: `CredentialInitializationError(RuntimeError)` and a live gateway whose `sdk_factory(signature_type: int, funder: str)` reuses the startup credential object.
 
-- [ ] **Step 1: Replace the copied-credential builder assertion with a failing one-time derivation test**
+- [x] **Step 1: Replace the copied-credential builder assertion with a failing one-time derivation test**
 
 Update the fake SDK client to track `derive_calls`, return the module-level
 `derived_creds`, and optionally raise `derive_error`:
@@ -53,7 +53,7 @@ assert candidate.derive_calls == 0
 assert candidate.creds is fake_module.derived_creds
 ```
 
-- [ ] **Step 2: Add a failing sanitized-error test**
+- [x] **Step 2: Add a failing sanitized-error test**
 
 ```python
 fake_module.derive_error = RuntimeError("response contains private material")
@@ -65,7 +65,7 @@ assert str(error.value) == "unable to derive Polymarket CLOB API credentials"
 assert "private material" not in str(error.value)
 ```
 
-- [ ] **Step 3: Run focused tests and verify RED**
+- [x] **Step 3: Run focused tests and verify RED**
 
 Run:
 
@@ -77,7 +77,7 @@ Expected: failures because the builder still requires the three copied API
 environment values, the fake has no derivation flow, and
 `CredentialInitializationError` is not defined.
 
-- [ ] **Step 4: Implement the minimal builder change**
+- [x] **Step 4: Implement the minimal builder change**
 
 Add the sanitized exception:
 
@@ -118,7 +118,7 @@ def sdk_factory(candidate_signature_type: int, candidate_funder: str):
 
 Remove the three `required_env()` calls and the unused `ApiCreds` import.
 
-- [ ] **Step 5: Run focused tests and verify GREEN**
+- [x] **Step 5: Run focused tests and verify GREEN**
 
 Run:
 
@@ -128,7 +128,7 @@ python -m pytest tests/test_polymarket_live.py -q
 
 Expected: all tests in the file pass, including legacy reactive-retry coverage.
 
-- [ ] **Step 6: Commit the tested implementation**
+- [x] **Step 6: Commit the tested implementation**
 
 ```powershell
 git add trader/polymarket_live.py tests/test_polymarket_live.py
@@ -144,7 +144,7 @@ git commit -m "fix: derive CLOB credentials before authenticated reads"
 - Consumes: the Task 1 environment contract.
 - Produces: operator instructions that require only the private key, funder address, and signature type for authenticated CLOB commands.
 
-- [ ] **Step 1: Update both configuration examples**
+- [x] **Step 1: Update both configuration examples**
 
 Remove these lines from the PowerShell and `.env.local` blocks:
 
@@ -163,7 +163,7 @@ persist credentials. Legacy POLYMARKET_API_* values are ignored and may be
 removed from the Windows environment.
 ```
 
-- [ ] **Step 2: Verify documentation and formatting**
+- [x] **Step 2: Verify documentation and formatting**
 
 Run:
 
@@ -175,7 +175,7 @@ git diff --check
 Expected: only the explanatory legacy reference remains; `git diff --check`
 prints nothing and exits successfully.
 
-- [ ] **Step 3: Commit the documentation change**
+- [x] **Step 3: Commit the documentation change**
 
 ```powershell
 git add README.md
@@ -193,7 +193,7 @@ git commit -m "docs: simplify CLOB credential setup"
 - Consumes: the implementation and documentation from Tasks 1 and 2.
 - Produces: test, lint, and live read-only evidence; no source interface changes.
 
-- [ ] **Step 1: Run the full automated test suite**
+- [x] **Step 1: Run the full automated test suite**
 
 Run:
 
@@ -203,7 +203,7 @@ python -m pytest -q
 
 Expected: every test passes.
 
-- [ ] **Step 2: Run Ruff**
+- [x] **Step 2: Run Ruff**
 
 Run:
 
@@ -213,7 +213,7 @@ python -m ruff check .
 
 Expected: `All checks passed!`
 
-- [ ] **Step 3: Run the authenticated read-only preflight**
+- [x] **Step 3: Run the authenticated read-only preflight**
 
 Run:
 
@@ -225,7 +225,7 @@ Expected: the command reports account-level readiness or an explicit safe
 preflight blocker, emits no `Unauthorized/Invalid api key` warning, and performs
 no order submission or cancellation.
 
-- [ ] **Step 4: Inspect the final diff and repository state**
+- [x] **Step 4: Inspect the final diff and repository state**
 
 Run:
 
