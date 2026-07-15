@@ -105,7 +105,10 @@ class FakePublic:
     def __init__(self):
         self.geo_blocked = False
         self.closed = False
+        self.token_id = "token-1"
+        self.no_token_id = None
         self.best_ask = Decimal("0.80")
+        self.no_ask = None
         self.tick_size = Decimal("0.01")
         self.min_order_size = Decimal("0.50")
         self.refresh_error = None
@@ -121,8 +124,10 @@ class FakePublic:
             closed=self.closed,
             quotes=[
                 SimpleNamespace(
-                    token_id="token-1",
+                    token_id=self.token_id,
+                    no_token_id=self.no_token_id,
                     best_ask=self.best_ask,
+                    no_ask=self.no_ask,
                     tick_size=self.tick_size,
                     min_order_size=self.min_order_size,
                 )
@@ -207,8 +212,11 @@ def test_strategy_preflight_builds_risk_capped_draft_without_side_effects(servic
     assert report.limit_price == Decimal("0.80")
     assert report.current_ask == Decimal("0.80")
     assert report.min_order_size == Decimal("0.50")
+    assert report.minimum_required_cost == Decimal("0.4000")
     assert report.risk_budget == Decimal("0.650536")
     assert report.target_size == Decimal("0.81")
+    assert report.share_shortfall == Decimal("0")
+    assert report.budget_shortfall == Decimal("0")
     assert report.max_loss == Decimal("0.6480")
     assert report.profit_if_hit == Decimal("0.1620")
     assert report.draft is not None
@@ -225,8 +233,88 @@ def test_strategy_preflight_never_rounds_up_to_market_minimum(service):
 
     assert report.ready is False
     assert report.target_size == Decimal("0.81")
+    assert report.minimum_required_cost == Decimal("4.00")
+    assert report.share_shortfall == Decimal("4.19")
+    assert report.budget_shortfall == Decimal("3.349464")
     assert report.draft is None
     assert "risk-sized order is below market minimum" in report.blockers
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
+
+
+def test_strategy_preflight_accepts_target_exactly_at_market_minimum(service):
+    service, gateway = service
+    gateway.equity = Decimal("80")
+    service.public.min_order_size = Decimal("1.00")
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is True
+    assert report.risk_budget == Decimal("0.80")
+    assert report.target_size == Decimal("1.00")
+    assert report.minimum_required_cost == Decimal("0.8000")
+    assert report.share_shortfall == Decimal("0")
+    assert report.budget_shortfall == Decimal("0")
+    assert report.draft is not None
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
+
+
+def test_strategy_preflight_blocks_when_downward_rounding_misses_minimum(service):
+    service, gateway = service
+    gateway.equity = Decimal("79.999")
+    service.public.min_order_size = Decimal("1.00")
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert report.risk_budget == Decimal("0.79999")
+    assert report.target_size == Decimal("0.99")
+    assert report.minimum_required_cost == Decimal("0.8000")
+    assert report.share_shortfall == Decimal("0.01")
+    assert report.budget_shortfall == Decimal("0.00001")
+    assert report.draft is None
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
+
+
+def test_conservative_no_strategy_checks_the_selected_no_token_minimum(service):
+    service, gateway = service
+    service.storage.strategy.mode = "conservative"
+    service.storage.strategy.covered_outcomes = (Outcome.HOME, Outcome.DRAW)
+    service.storage.draft = service.storage.draft.model_copy(
+        update={"token_id": "no-away"}
+    )
+    service.public.no_token_id = "no-away"
+    service.public.no_ask = Decimal("0.80")
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is True
+    assert report.covered_outcomes == ("home", "draw")
+    assert report.min_order_size == Decimal("0.50")
+    assert report.minimum_required_cost == Decimal("0.4000")
+    assert report.draft is not None
+    assert report.draft.token_id == "no-away"
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
+
+
+@pytest.mark.parametrize("invalid_minimum", [Decimal("0"), Decimal("-1")])
+def test_strategy_preflight_rejects_non_positive_market_minimum(
+    service, invalid_minimum
+):
+    service, gateway = service
+    service.public.min_order_size = invalid_minimum
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert report.draft is None
+    assert "minimum order size is unavailable or invalid" in report.blockers
+    assert report.minimum_required_cost is None
+    assert report.share_shortfall is None
+    assert report.budget_shortfall is None
     assert gateway.post_count == 0
     assert gateway.cancel_count == 0
 

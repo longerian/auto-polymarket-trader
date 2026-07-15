@@ -63,8 +63,11 @@ class StrategyPreflightReport:
     current_ask: Decimal | None
     tick_size: Decimal | None
     min_order_size: Decimal | None
+    minimum_required_cost: Decimal | None
     risk_budget: Decimal | None
     target_size: Decimal | None
+    share_shortfall: Decimal | None
+    budget_shortfall: Decimal | None
     max_loss: Decimal | None
     profit_if_hit: Decimal | None
     blockers: tuple[str, ...]
@@ -219,8 +222,9 @@ class ExecutionService:
             tick_units = base_draft.price / tick_size
             if tick_units != tick_units.to_integral_value():
                 blockers.append("price does not align with tick size")
-        if min_order_size is None:
-            blockers.append("minimum order size is unavailable")
+        valid_minimum = min_order_size is not None and min_order_size > 0
+        if not valid_minimum:
+            blockers.append("minimum order size is unavailable or invalid")
 
         has_active_submission = getattr(self.storage, "has_active_submission", None)
         if has_active_submission is not None and has_active_submission(strategy_id):
@@ -228,6 +232,9 @@ class ExecutionService:
 
         risk_budget = account.next_trade_budget
         target_size = None
+        minimum_required_cost = None
+        share_shortfall = None
+        budget_shortfall = None
         max_loss = None
         profit_if_hit = None
         if risk_budget is None or risk_budget <= 0:
@@ -240,8 +247,16 @@ class ExecutionService:
             )
             max_loss = base_draft.price * target_size
             profit_if_hit = target_size - max_loss
-            if min_order_size is not None and target_size < min_order_size:
-                blockers.append("risk-sized order is below market minimum")
+            if valid_minimum and min_order_size is not None:
+                minimum_required_cost = min_order_size * base_draft.price
+                share_shortfall = max(
+                    Decimal("0"), min_order_size - target_size
+                )
+                budget_shortfall = max(
+                    Decimal("0"), minimum_required_cost - risk_budget
+                )
+                if target_size < min_order_size:
+                    blockers.append("risk-sized order is below market minimum")
 
         unique_blockers = tuple(dict.fromkeys(blockers))
         draft = None
@@ -270,8 +285,11 @@ class ExecutionService:
             current_ask=current_ask,
             tick_size=tick_size,
             min_order_size=min_order_size,
+            minimum_required_cost=minimum_required_cost,
             risk_budget=risk_budget,
             target_size=target_size,
+            share_shortfall=share_shortfall,
+            budget_shortfall=budget_shortfall,
             max_loss=max_loss,
             profit_if_hit=profit_if_hit,
             blockers=unique_blockers,
