@@ -118,9 +118,6 @@ Live commands require a small dedicated wallet and these variables:
 
 ```powershell
 $env:POLYMARKET_PRIVATE_KEY = "..."
-$env:POLYMARKET_API_KEY = "..."
-$env:POLYMARKET_API_SECRET = "..."
-$env:POLYMARKET_API_PASSPHRASE = "..."
 $env:POLYMARKET_FUNDER_ADDRESS = "..."
 $env:POLYMARKET_SIGNATURE_TYPE = "3"
 ```
@@ -130,15 +127,17 @@ If Codex cannot see Windows user environment variables, create a local
 
 ```text
 POLYMARKET_PRIVATE_KEY=...
-POLYMARKET_API_KEY=...
-POLYMARKET_API_SECRET=...
-POLYMARKET_API_PASSPHRASE=...
 POLYMARKET_FUNDER_ADDRESS=...
 POLYMARKET_SIGNATURE_TYPE=3
 ```
 
 The project loads `.env.local` for live commands and does not override variables
 that already exist in the process environment. `.env.local` is ignored by git.
+
+The live gateway derives the wallet's existing CLOB API credentials once per
+command and keeps them in memory only. It does not create, rotate, print, or
+persist credentials. Legacy `POLYMARKET_API_*` values are ignored and may be
+removed from the Windows environment.
 
 Never put real secrets in git, logs, screenshots, issues, or prompts.
 
