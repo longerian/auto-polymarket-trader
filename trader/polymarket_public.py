@@ -248,9 +248,14 @@ class PublicPolymarket:
         parsed = self._parse_three_way_event(event, resolved_league or "epl")
         if parsed is None:
             raise MarketRejected("requires exactly three outcomes")
-        if parsed.market.market_id != market_id:
+        event_market_ids = {
+            str(item.get("id")) for item in event.get("markets", ())
+        }
+        if market_id not in event_market_ids:
             raise MarketRejected("refreshed event does not contain requested market")
-        return self._attach_books(parsed)
+        market = self._attach_books(parsed).model_copy(update={"market_id": market_id})
+        self._market_events[market_id] = (market.event_id, market.competition)
+        return market
 
     def _parse_three_way_event(
         self, event: dict[str, Any], league: str

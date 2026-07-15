@@ -108,6 +108,9 @@ def public_client_factory():
         elif mutation == "missing_outcome_fields":
             for market in gamma["events"][0]["markets"]:
                 market.pop("outcome")
+        elif mutation == "reordered_markets":
+            markets = gamma["events"][0]["markets"]
+            gamma["events"][0]["markets"] = [markets[1], markets[2], markets[0]]
         elif mutation is not None:
             raise AssertionError(f"unknown mutation {mutation!r}")
         http = FakeHttp(gamma, clob)
@@ -309,6 +312,25 @@ def test_refresh_market_uses_explicit_event_identity_without_prior_scan(
 
     assert market.market_id == "market-ars-che-home"
     assert market.event_id == "event-ars-che-2026-08-02"
+
+
+def test_refresh_market_preserves_saved_market_id_when_event_legs_reorder(
+    public_client_factory,
+):
+    client = public_client_factory("reordered_markets")
+
+    market = client.refresh_market(
+        "market-ars-che-home",
+        event_id="event-ars-che-2026-08-02",
+        league="epl",
+    )
+
+    assert market.market_id == "market-ars-che-home"
+    assert [quote.outcome.value for quote in market.quotes] == [
+        "home",
+        "draw",
+        "away",
+    ]
 
 
 def test_refresh_market_fails_closed_without_any_event_identity(
