@@ -370,6 +370,11 @@ def _format_strategy_preflight(report: Any) -> str:
             f"risk_budget={report.risk_budget} target_size={report.target_size} "
             f"max_loss={report.max_loss} profit_if_hit={report.profit_if_hit}"
         ),
+        (
+            f"minimum_required_cost={report.minimum_required_cost} "
+            f"share_shortfall={report.share_shortfall} "
+            f"budget_shortfall={report.budget_shortfall}"
+        ),
         "side_effects=none (no order or cancellation was sent)",
     ]
     lines.extend(f"blocker={blocker}" for blocker in report.blockers)

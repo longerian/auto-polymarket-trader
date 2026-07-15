@@ -46,7 +46,10 @@ Run `python trader.py preflight-live` before the first live order in a session;
 it is read-only and does not replace the strategy-specific `execute` gates.
 Run `python trader.py preflight-strategy --strategy STRATEGY_ID` for the exact
 read-only order preview. A target size below the exchange minimum is `NO TRADE`;
-never round the risk budget upward to make an order eligible.
+never round the risk budget upward to make an order eligible. Read the live
+minimum for the exact selected strategy token, interpret it as contract shares,
+and fail closed when it is missing or non-positive. Do not switch strategy mode
+or token merely to satisfy the minimum.
 
 ## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
 

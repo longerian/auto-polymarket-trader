@@ -134,9 +134,19 @@ python trader.py preflight-strategy --strategy STRATEGY_ID
 
 This prints the covered results, current ask, approved limit, tick size,
 exchange minimum size, current risk budget, target shares, maximum loss, profit
-if hit, and every `NO TRADE` reason. The target share count is always rounded
-down. If it falls below the exchange minimum, the program refuses the trade and
-never increases the risk budget merely to reach the minimum.
+if hit, minimum required cost, share shortfall, budget shortfall, and every
+`NO TRADE` reason. Polymarket's `min_order_size` is a number of contract shares,
+so the conservative funding requirement is calculated as:
+
+```text
+minimum_required_cost = min_order_size * limit_price
+```
+
+The exact live minimum for the selected strategy token is authoritative. The
+target share count is always rounded down. If it falls below the minimum, or if
+the minimum is missing or non-positive, the program refuses the trade. It never
+increases the risk budget, switches strategy mode, or selects another token to
+make the order eligible.
 
 Before the first live order, also confirm:
 

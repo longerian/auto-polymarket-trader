@@ -120,8 +120,11 @@ def test_strategy_preflight_formatter_explains_no_trade_without_side_effects():
         current_ask=Decimal("0.80"),
         tick_size=Decimal("0.01"),
         min_order_size=Decimal("5"),
+        minimum_required_cost=Decimal("4.00"),
         risk_budget=Decimal("0.685476"),
         target_size=Decimal("0.85"),
+        share_shortfall=Decimal("4.15"),
+        budget_shortfall=Decimal("3.314524"),
         max_loss=Decimal("0.6800"),
         profit_if_hit=Decimal("0.1700"),
         blockers=("risk-sized order is below market minimum",),
@@ -132,6 +135,9 @@ def test_strategy_preflight_formatter_explains_no_trade_without_side_effects():
     assert message.startswith("strategy preflight: NO TRADE")
     assert "covered=home+draw" in message
     assert "collateral_allowance=unlimited" in message
+    assert "minimum_required_cost=4.00" in message
+    assert "share_shortfall=4.15" in message
+    assert "budget_shortfall=3.314524" in message
     assert "side_effects=none" in message
     assert "blocker=risk-sized order is below market minimum" in message
 
