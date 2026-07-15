@@ -126,6 +126,46 @@ def test_unrealized_pnl_uses_latest_midpoint_not_last_trade(tmp_path) -> None:
     assert rows[1].split(",")[5] == "2.00"
 
 
+def test_unrealized_pnl_accepts_raw_data_api_position_fields(tmp_path) -> None:
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    with storage.transaction() as conn:
+        _insert_position_report_fixture(
+            conn,
+            [
+                {
+                    "asset": "yes-home",
+                    "size": "10",
+                    "avgPrice": "0.40",
+                    "curPrice": "0.90",
+                }
+            ],
+        )
+
+    paths = write_report(storage, tmp_path / "reports", days=30, mode=None, league=None)
+    rows = paths.csv.read_text(encoding="utf-8").splitlines()
+
+    assert rows[1].split(",")[5] == "2.00"
+
+
+def test_incomplete_position_does_not_break_report(tmp_path) -> None:
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    with storage.transaction() as conn:
+        _insert_position_report_fixture(
+            conn,
+            [
+                {"size": "10", "avgPrice": "0.40"},
+                {"asset": "yes-home", "size": "10"},
+            ],
+        )
+
+    paths = write_report(storage, tmp_path / "reports", days=30, mode=None, league=None)
+    rows = paths.csv.read_text(encoding="utf-8").splitlines()
+
+    assert rows[1].split(",")[5] == "0.00"
+
+
 def test_report_filters_days_mode_league_and_computes_benchmark_uplift(
     tmp_path,
 ) -> None:
@@ -221,6 +261,60 @@ def _insert_account(conn, captured_at: str, equity: str) -> None:
         ) VALUES (?, ?, ?, ?, ?)
         """,
         (captured_at, equity, "0", equity, "0"),
+    )
+
+
+def _insert_position_report_fixture(conn, positions: list[dict[str, str]]) -> None:
+    _insert_account(conn, "2026-07-13T00:02:00Z", "101")
+    conn.execute(
+        """
+        INSERT INTO markets(
+            market_id, event_id, league, title, starts_at, rules,
+            rules_verified, neg_risk, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            "m-position",
+            "event-position",
+            "epl",
+            "Home vs Away",
+            "2026-07-13T20:00:00Z",
+            "90-minute rules",
+            1,
+            1,
+            "{}",
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO market_snapshots(market_id, captured_at, payload_json)
+        VALUES (?, ?, ?)
+        """,
+        (
+            "m-position",
+            "2026-07-13T00:00:00Z",
+            json.dumps(
+                {
+                    "quotes": [
+                        {
+                            "token_id": "yes-home",
+                            "best_bid": "0.58",
+                            "best_ask": "0.62",
+                        }
+                    ]
+                }
+            ),
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO position_snapshots(captured_at, payload_json)
+        VALUES (?, ?)
+        """,
+        (
+            "2026-07-13T00:01:00Z",
+            json.dumps({"positions": positions}),
+        ),
     )
 
 

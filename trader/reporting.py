@@ -216,12 +216,15 @@ def _latest_unrealized_pnl(storage, as_of: str) -> Decimal:
     positions = payload.get("positions", [])
     total = Decimal("0")
     for position in positions:
-        token_id = str(position["token_id"])
-        if token_id not in midpoints:
+        token_id = _position_field(position, "token_id", "asset_id", "asset")
+        size = _position_field(position, "size")
+        avg_price = _position_field(position, "avg_price", "avgPrice")
+        if token_id in (None, "") or size is None or avg_price is None:
             continue
-        size = _decimal(position["size"])
-        avg_price = _decimal(position["avg_price"])
-        total += (midpoints[token_id] - avg_price) * size
+        token_key = str(token_id)
+        if token_key not in midpoints:
+            continue
+        total += (midpoints[token_key] - _decimal(avg_price)) * _decimal(size)
     return total
 
 
@@ -317,3 +320,11 @@ def _row_value(row, key: str, default: str = "0"):
     if isinstance(row, dict):
         return row.get(key, default)
     return default
+
+
+def _position_field(position: dict[str, Any], *names: str) -> Any | None:
+    for name in names:
+        value = position.get(name)
+        if value is not None:
+            return value
+    return None
