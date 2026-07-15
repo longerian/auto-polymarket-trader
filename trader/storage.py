@@ -63,9 +63,7 @@ class Storage:
                 pass
             raise
 
-    def reserve_submission(
-        self, key: str, strategy_id: str, created_at: str
-    ) -> int:
+    def reserve_submission(self, key: str, strategy_id: str, created_at: str) -> int:
         normalized_created_at = _normalize_timestamp(created_at)
         try:
             with self.transaction() as conn:
@@ -319,7 +317,10 @@ class Storage:
             updated_at=_parse_timestamp(updated_at),
         )
 
-    def sync_remote_state(self, open_orders, trades, positions, now: datetime) -> dict:
+    def sync_remote_state(
+        self, open_orders, trades, positions, now: datetime, account=None
+    ) -> dict:
+        account_payload = _json_ready(account) if account is not None else None
         with self.transaction() as conn:
             conn.execute(
                 """
@@ -333,15 +334,40 @@ class Storage:
                             "open_orders": open_orders,
                             "trades": trades,
                             "positions": positions,
+                            "account": account_payload,
                         }
                     ),
                 ),
             )
-        return {
+            if account_payload is not None:
+                conn.execute(
+                    """
+                    INSERT INTO account_snapshots(
+                        captured_at, cash, position_value, equity, open_risk
+                    ) VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (
+                        _normalize_timestamp(now),
+                        account_payload["cash"],
+                        account_payload["position_value"],
+                        account_payload["equity"],
+                        account_payload.get("open_risk", "0"),
+                    ),
+                )
+        result = {
             "open": len(open_orders),
             "trades": len(trades),
             "positions": len(positions),
         }
+        if account_payload is not None:
+            result.update(
+                {
+                    "cash": account_payload["cash"],
+                    "position_value": account_payload["position_value"],
+                    "equity": account_payload["equity"],
+                }
+            )
+        return result
 
     def latest_account_snapshot(self) -> sqlite3.Row | None:
         return self.conn.execute(
@@ -409,9 +435,7 @@ def _utc_datetime(value: datetime) -> datetime:
 
 def _assessment_json(assessment: ResearchAssessment) -> str:
     evidence = tuple(
-        item.model_copy(
-            update={"published_at": _utc_datetime(item.published_at)}
-        )
+        item.model_copy(update={"published_at": _utc_datetime(item.published_at)})
         if item.published_at is not None
         else item
         for item in assessment.evidence
@@ -431,3 +455,13 @@ def _max_loss(row: sqlite3.Row) -> Decimal:
         strategy_payload = json.loads(row["strategy_payload_json"])
         value = strategy_payload["estimated_max_loss"]
     return Decimal(str(value))
+
+
+def _json_ready(value: Any) -> Any:
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _json_ready(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_ready(item) for item in value]
+    return value

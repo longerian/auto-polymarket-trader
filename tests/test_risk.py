@@ -76,9 +76,7 @@ def test_strategy_expiries_are_before_known_catalysts() -> None:
         RiskState(Decimal("1000"), Decimal("0"), Decimal("50")),
     ],
 )
-def test_exhausted_budget_is_zero(
-    risk_config: RiskConfig, state: RiskState
-) -> None:
+def test_exhausted_budget_is_zero(risk_config: RiskConfig, state: RiskState) -> None:
     assert match_budget(risk_config, state) == Decimal("0")
 
 

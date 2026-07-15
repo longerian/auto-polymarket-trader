@@ -167,9 +167,7 @@ class PublicPolymarket:
         for league in requested_leagues:
             discovery = _discovery_label(league, tags)
             if discovery == "missing_sports_code":
-                rows.append(
-                    _diagnosis_row(league, discovery, events=0, eligible=0)
-                )
+                rows.append(_diagnosis_row(league, discovery, events=0, eligible=0))
                 continue
             events = self._scan_events(league, tags, starts_after, starts_before)
             eligible = 0
@@ -368,8 +366,7 @@ def _first_text(data: dict[str, Any], keys: tuple[str, ...]) -> str:
 def _rules_text(event: dict[str, Any]) -> str:
     values = [_first_text(event, ("rules", "description", "resolutionSource"))]
     values.extend(
-        str(market.get("description") or "")
-        for market in event.get("markets", ())
+        str(market.get("description") or "") for market in event.get("markets", ())
     )
     return " ".join(value for value in values if value)
 

@@ -40,9 +40,7 @@ def _market(market_id: str = "market-1") -> FootballMarket:
 def _assessment(market_id: str = "market-1") -> ResearchAssessment:
     return ResearchAssessment(
         market_id=market_id,
-        researched_at=datetime(
-            2026, 7, 12, 8, tzinfo=timezone(timedelta(hours=8))
-        ),
+        researched_at=datetime(2026, 7, 12, 8, tzinfo=timezone(timedelta(hours=8))),
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
@@ -72,9 +70,7 @@ def _save_strategy(
     market_id: str = "market-1",
     max_loss: str = "0.80",
 ) -> None:
-    db.save_market_snapshot(
-        _market(market_id), datetime(2026, 7, 12, 1, tzinfo=UTC)
-    )
+    db.save_market_snapshot(_market(market_id), datetime(2026, 7, 12, 1, tzinfo=UTC))
     db.save_research(
         f"research-{strategy_id}",
         "T24",
@@ -242,9 +238,7 @@ def test_foreign_keys_are_enforced(tmp_path: Path) -> None:
     db.initialize()
 
     with pytest.raises(sqlite3.IntegrityError, match="FOREIGN KEY"):
-        db.reserve_submission(
-            "key-1", "missing-strategy", "2026-07-12T00:00:00Z"
-        )
+        db.reserve_submission("key-1", "missing-strategy", "2026-07-12T00:00:00Z")
 
 
 def test_unrelated_integrity_error_is_not_duplicate_submission(
@@ -254,9 +248,7 @@ def test_unrelated_integrity_error_is_not_duplicate_submission(
     db.initialize()
 
     with pytest.raises(sqlite3.IntegrityError) as error:
-        db.reserve_submission(
-            "new-key", "missing-strategy", "2026-07-12T00:00:00Z"
-        )
+        db.reserve_submission("new-key", "missing-strategy", "2026-07-12T00:00:00Z")
 
     assert not isinstance(error.value, DuplicateSubmission)
 
@@ -301,9 +293,7 @@ def test_save_market_snapshot_upserts_market_and_inserts_snapshot(
     db.initialize()
     market = _market().model_copy(
         update={
-            "kickoff_at": datetime(
-                2026, 7, 13, 8, tzinfo=timezone(timedelta(hours=8))
-            )
+            "kickoff_at": datetime(2026, 7, 13, 8, tzinfo=timezone(timedelta(hours=8)))
         }
     )
 
@@ -397,9 +387,7 @@ def test_save_research_normalizes_every_timestamp_without_mutating_caller(
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()
     db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
-    published_at = datetime(
-        2026, 7, 12, 10, 30, tzinfo=timezone(timedelta(hours=8))
-    )
+    published_at = datetime(2026, 7, 12, 10, 30, tzinfo=timezone(timedelta(hours=8)))
     assessment = _assessment().model_copy(
         update={
             "evidence": (
@@ -479,9 +467,7 @@ def test_save_strategy_rejects_market_mismatch(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()
     db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
-    db.save_market_snapshot(
-        _market("market-2"), datetime(2026, 7, 12, tzinfo=UTC)
-    )
+    db.save_market_snapshot(_market("market-2"), datetime(2026, 7, 12, tzinfo=UTC))
     db.save_research(
         "research-1",
         "T24",
@@ -505,12 +491,8 @@ def test_update_order_changes_only_requested_row_and_missing_is_observable(
     db.initialize()
     _save_strategy(db, strategy_id="strategy-1")
     _save_strategy(db, strategy_id="strategy-2", market_id="market-2")
-    first_id = db.reserve_submission(
-        "key-1", "strategy-1", "2026-07-12T00:00:00Z"
-    )
-    second_id = db.reserve_submission(
-        "key-2", "strategy-2", "2026-07-12T00:00:00Z"
-    )
+    first_id = db.reserve_submission("key-1", "strategy-1", "2026-07-12T00:00:00Z")
+    second_id = db.reserve_submission("key-2", "strategy-2", "2026-07-12T00:00:00Z")
 
     db.update_order(
         first_id,
@@ -520,9 +502,7 @@ def test_update_order_changes_only_requested_row_and_missing_is_observable(
         updated_at=datetime(2026, 7, 12, 1, tzinfo=UTC),
     )
 
-    first = db.conn.execute(
-        "SELECT * FROM orders WHERE id = ?", (first_id,)
-    ).fetchone()
+    first = db.conn.execute("SELECT * FROM orders WHERE id = ?", (first_id,)).fetchone()
     second = db.conn.execute(
         "SELECT * FROM orders WHERE id = ?", (second_id,)
     ).fetchone()
@@ -566,6 +546,50 @@ def test_latest_account_snapshot_is_none_when_empty_and_latest_by_time(
     assert latest is not None
     assert latest["captured_at"] == "2026-07-12T02:00:00Z"
     assert latest["cash"] == "2"
+
+
+def test_sync_remote_state_persists_precise_account_snapshot(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    now = datetime(2026, 7, 14, 15, 30, tzinfo=UTC)
+
+    result = db.sync_remote_state(
+        open_orders=[],
+        trades=[{"id": "trade-1"}],
+        positions=[{"asset": "token-1", "currentValue": "12.50"}],
+        now=now,
+        account={
+            "cash": Decimal("52.5536"),
+            "position_value": Decimal("12.50"),
+            "equity": Decimal("65.0536"),
+            "open_risk": Decimal("1.20"),
+            "source": "polymarket-data-api",
+        },
+    )
+
+    assert result == {
+        "open": 0,
+        "trades": 1,
+        "positions": 1,
+        "cash": "52.5536",
+        "position_value": "12.50",
+        "equity": "65.0536",
+    }
+    latest = db.latest_account_snapshot()
+    assert latest is not None
+    assert latest["captured_at"] == "2026-07-14T15:30:00Z"
+    assert latest["cash"] == "52.5536"
+    assert latest["position_value"] == "12.50"
+    assert latest["equity"] == "65.0536"
+    assert latest["open_risk"] == "1.20"
+
+    payload = json.loads(
+        db.scalar("SELECT payload_json FROM position_snapshots ORDER BY id DESC")
+    )
+    assert payload["account"]["cash"] == "52.5536"
+    assert payload["account"]["source"] == "polymarket-data-api"
 
 
 def test_risk_totals_count_active_strategy_once_and_exclude_inactive(

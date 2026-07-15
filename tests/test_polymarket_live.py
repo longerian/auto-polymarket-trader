@@ -71,6 +71,9 @@ class CurrentReadOnlySdk:
     def get_trades(self):
         return [{"id": "trade-current", "asset_id": "token"}]
 
+    def get_address(self):
+        return "0xsigner"
+
 
 class InvalidApiKeyReadOnlySdk(CurrentReadOnlySdk):
     def __init__(self):
@@ -225,6 +228,87 @@ def test_gateway_derives_api_creds_once_when_read_request_rejects_api_key():
     assert sdk.open_order_calls == 2
 
 
+def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
+    sdk_types = _fake_sdk_types()
+    balance_calls = []
+
+    class BalanceSdk:
+        def __init__(self, signature_type, funder):
+            self.signature_type = signature_type
+            self.funder = funder
+
+        def get_balance_allowance(self, params):
+            balance_calls.append((self.funder, self.signature_type, params.asset_type))
+            if self.funder == "0xproxy" and self.signature_type == 1:
+                return {"balance": "52553600", "allowances": {"collateral": "1"}}
+            return {"balance": "0"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(signature_type, funder),
+        http_client=FakePolymarketHttp(),
+        configured_funder="0xconfigured",
+        configured_signature_type=3,
+    )
+
+    account = gateway.account_state()
+
+    assert account["profile_wallet"] == "0xproxy"
+    assert account["positions"] == [
+        {"asset": "token-1", "size": "2", "currentValue": "12.50"}
+    ]
+    assert account["cash"] == Decimal("52.5536")
+    assert account["position_value"] == Decimal("12.50")
+    assert account["equity"] == Decimal("65.0536")
+    assert account["balance_source"] == "profile_wallet:1"
+    assert balance_calls == [("0xproxy", 1, "COLLATERAL")]
+
+
+def test_gateway_account_state_derives_api_key_when_balance_read_rejects_it():
+    sdk_types = _fake_sdk_types()
+    created_clients = []
+
+    class BalanceSdk:
+        def __init__(self, signature_type, funder):
+            self.signature_type = signature_type
+            self.funder = funder
+            self.creds_refreshes = 0
+            self.balance_calls = 0
+            created_clients.append(self)
+
+        def get_balance_allowance(self, params):
+            self.balance_calls += 1
+            if self.creds_refreshes == 0:
+                raise RuntimeError(
+                    "PolyApiException[status_code=401, "
+                    "error_message={'error': 'Unauthorized/Invalid api key'}]"
+                )
+            return {"balance": "1000000"}
+
+        def derive_api_key(self):
+            return {"api_key": "derived"}
+
+        def set_api_creds(self, creds):
+            assert creds == {"api_key": "derived"}
+            self.creds_refreshes += 1
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(signature_type, funder),
+        http_client=FakePolymarketHttp(),
+        configured_funder="0xconfigured",
+        configured_signature_type=3,
+    )
+
+    account = gateway.account_state()
+
+    assert account["cash"] == Decimal("1")
+    assert created_clients[0].creds_refreshes == 1
+    assert created_clients[0].balance_calls == 2
+
+
 def test_normalize_order_accepts_common_remote_field_names():
     order = normalize_order(
         {
@@ -304,12 +388,51 @@ def _fake_sdk_types():
         BUY = "BUY"
         SELL = "SELL"
 
+    class AssetType:
+        COLLATERAL = "COLLATERAL"
+        CONDITIONAL = "CONDITIONAL"
+
+    class BalanceAllowanceParams:
+        def __init__(self, *, asset_type=None, token_id=None, signature_type=-1):
+            self.asset_type = asset_type
+            self.token_id = token_id
+            self.signature_type = signature_type
+
     return types.SimpleNamespace(
         OrderArgs=OrderArgs,
         PartialCreateOrderOptions=PartialCreateOrderOptions,
         OrderType=OrderType,
         Side=Side,
+        AssetType=AssetType,
+        BalanceAllowanceParams=BalanceAllowanceParams,
     )
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def raise_for_status(self):
+        return None
+
+    def json(self):
+        return self.payload
+
+
+class FakePolymarketHttp:
+    def get(self, url, *, params):
+        if url == "https://gamma-api.polymarket.com/public-profile":
+            assert params == {"address": "0xsigner"}
+            return FakeResponse({"proxyWallet": "0xproxy"})
+        if url == "https://data-api.polymarket.com/positions":
+            assert params == {"user": "0xproxy", "sizeThreshold": 0}
+            return FakeResponse(
+                [{"asset": "token-1", "size": "2", "currentValue": "12.50"}]
+            )
+        if url == "https://data-api.polymarket.com/value":
+            assert params == {"user": "0xproxy"}
+            return FakeResponse([{"user": "0xproxy", "value": "12.50"}])
+        raise AssertionError(f"unexpected url: {url}")
 
 
 def _install_fake_py_clob_client_v2(monkeypatch):
@@ -341,6 +464,8 @@ def _install_fake_py_clob_client_v2(monkeypatch):
         OrderType=sdk_types.OrderType,
         PartialCreateOrderOptions=sdk_types.PartialCreateOrderOptions,
         Side=sdk_types.Side,
+        AssetType=sdk_types.AssetType,
+        BalanceAllowanceParams=sdk_types.BalanceAllowanceParams,
         created_clients=[],
     )
     monkeypatch.setitem(sys.modules, "py_clob_client_v2", fake_module)

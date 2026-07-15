@@ -99,9 +99,7 @@ def public_client_factory():
             ]
         elif mutation == "empty_book":
             clob["books"] = [
-                book
-                for book in clob["books"]
-                if book["asset_id"] != "yes-draw-token"
+                book for book in clob["books"] if book["asset_id"] != "yes-draw-token"
             ]
         elif mutation == "non_moneyline":
             gamma["events"][0]["markets"][0]["sportsMarketType"] = "spread"

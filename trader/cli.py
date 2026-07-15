@@ -80,9 +80,7 @@ class CodexTraderApp:
         self.storage.save_market_snapshot(market, now)
         return f"quoted market: {market.market_id}"
 
-    def calculate(
-        self, *, research_path: str, mode: str | None = None
-    ) -> str:
+    def calculate(self, *, research_path: str, mode: str | None = None) -> str:
         research = ResearchAssessment.model_validate_json(
             Path(research_path).read_text(encoding="utf-8")
         )
@@ -121,10 +119,16 @@ class CodexTraderApp:
     def sync(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
         summary = service.sync(datetime.now(UTC))
-        return (
+        message = (
             f"synced open_orders={summary.open_orders} "
             f"trades={summary.trades} positions={summary.positions}"
         )
+        if summary.cash is not None:
+            message += (
+                f" cash={summary.cash} "
+                f"position_value={summary.position_value} equity={summary.equity}"
+            )
+        return message
 
     def report(self, *, days: int) -> str:
         from trader.reporting import write_report
@@ -136,8 +140,7 @@ class CodexTraderApp:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
         summary = service.cancel_all(datetime.now(UTC))
         return (
-            f"canceled={len(summary.canceled)} "
-            f"not_canceled={len(summary.not_canceled)}"
+            f"canceled={len(summary.canceled)} not_canceled={len(summary.not_canceled)}"
         )
 
 

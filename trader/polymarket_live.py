@@ -26,12 +26,26 @@ class LiveGateway(Protocol):
     def open_orders(self) -> list[dict[str, Any]]: ...
     def trades(self) -> list[dict[str, Any]]: ...
     def positions(self) -> list[dict[str, Any]]: ...
+    def account_state(self) -> dict[str, Any]: ...
 
 
 class PyClobV2Gateway:
-    def __init__(self, sdk: Any, sdk_types: Any | None = None):
+    def __init__(
+        self,
+        sdk: Any,
+        sdk_types: Any | None = None,
+        *,
+        sdk_factory: Any | None = None,
+        http_client: Any | None = None,
+        configured_funder: str | None = None,
+        configured_signature_type: int | None = None,
+    ):
         self.sdk = sdk
         self.sdk_types = sdk_types
+        self.sdk_factory = sdk_factory
+        self.http_client = http_client
+        self.configured_funder = configured_funder
+        self.configured_signature_type = configured_signature_type
         self._derived_api_creds = False
 
     def post_gtd(self, draft: OrderDraft) -> RemoteOrder:
@@ -97,6 +111,124 @@ class PyClobV2Gateway:
             return []
         return list(get_positions())
 
+    def account_state(self) -> dict[str, Any]:
+        if self.http_client is None:
+            raise RuntimeError("account sync requires an HTTP client")
+        profile_wallet = self._resolve_profile_wallet()
+        positions = self._data_api_positions(profile_wallet)
+        position_value = self._data_api_position_value(profile_wallet, positions)
+        balance_response, balance_source = self._collateral_balance(profile_wallet)
+        if balance_response is None:
+            raise RuntimeError("Polymarket collateral balance is unavailable")
+        cash = _decimal_from_base_units(balance_response.get("balance", "0"), 6)
+        return {
+            "profile_wallet": profile_wallet,
+            "positions": positions,
+            "cash": cash,
+            "position_value": position_value,
+            "equity": cash + position_value,
+            "open_risk": Decimal("0"),
+            "balance_source": balance_source,
+            "balance_raw": balance_response,
+            "source": "polymarket-official-apis",
+        }
+
+    def _resolve_profile_wallet(self) -> str:
+        signer_address = _call_first(self.sdk, "get_address")
+        profile = _json_get(
+            self.http_client,
+            "https://gamma-api.polymarket.com/public-profile",
+            {"address": signer_address},
+        )
+        if isinstance(profile, dict):
+            proxy_wallet = _first(profile, "proxyWallet", "proxy_wallet")
+            if proxy_wallet:
+                return str(proxy_wallet)
+        if self.configured_funder:
+            return self.configured_funder
+        return str(signer_address)
+
+    def _data_api_positions(self, profile_wallet: str) -> list[dict[str, Any]]:
+        positions = _json_get(
+            self.http_client,
+            "https://data-api.polymarket.com/positions",
+            {"user": profile_wallet, "sizeThreshold": 0},
+        )
+        return list(positions or [])
+
+    def _data_api_position_value(
+        self, profile_wallet: str, positions: list[dict[str, Any]]
+    ) -> Decimal:
+        response = _json_get(
+            self.http_client,
+            "https://data-api.polymarket.com/value",
+            {"user": profile_wallet},
+        )
+        if isinstance(response, list) and response:
+            value = response[0].get("value")
+            if value is not None:
+                return Decimal(str(value))
+        if isinstance(response, dict) and response.get("value") is not None:
+            return Decimal(str(response["value"]))
+        return sum(
+            (Decimal(str(position.get("currentValue", "0"))) for position in positions),
+            Decimal("0"),
+        )
+
+    def _collateral_balance(
+        self, profile_wallet: str
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        if self.sdk_factory is None or self.sdk_types is None:
+            return None, None
+        first_success = None
+        for source, funder, signature_type in self._balance_candidates(profile_wallet):
+            client = self.sdk_factory(signature_type, funder)
+            try:
+                response = self._balance_allowance(client, signature_type)
+            except Exception:
+                continue
+            if first_success is None:
+                first_success = (response, source)
+            if _decimal_from_base_units(response.get("balance", "0"), 6) != 0:
+                return response, source
+        if first_success is not None:
+            return first_success
+        return None, None
+
+    def _balance_candidates(self, profile_wallet: str) -> list[tuple[str, str, int]]:
+        configured_signature_type = self.configured_signature_type
+        configured_funder = self.configured_funder
+        candidates: list[tuple[str, str, int]] = []
+
+        def add(source: str, funder: str | None, signature_type: int | None) -> None:
+            if funder is None or signature_type is None:
+                return
+            candidate = (source, funder, int(signature_type))
+            if candidate not in candidates:
+                candidates.append(candidate)
+
+        add("profile_wallet:1", profile_wallet, 1)
+        add("profile_wallet:2", profile_wallet, 2)
+        add("profile_wallet:0", profile_wallet, 0)
+        add("profile_wallet:configured", profile_wallet, configured_signature_type)
+        add(
+            "configured_funder:configured",
+            configured_funder,
+            configured_signature_type,
+        )
+        return candidates
+
+    def _balance_allowance(self, client: Any, signature_type: int) -> dict[str, Any]:
+        params = self.sdk_types.BalanceAllowanceParams(
+            asset_type=self.sdk_types.AssetType.COLLATERAL,
+            signature_type=signature_type,
+        )
+        return dict(
+            _with_derived_api_creds_retry_on(
+                client, lambda: client.get_balance_allowance(params)
+            )
+        )
+
     def _with_derived_api_creds_retry(self, operation):
         try:
             return operation()
@@ -156,9 +288,32 @@ def _call_first(target: Any, *method_names: str) -> Any:
 def _is_invalid_api_key_error(exc: Exception) -> bool:
     status_code = getattr(exc, "status_code", None)
     message = str(exc)
-    return status_code == 401 or (
-        "401" in message and "Invalid api key" in message
-    )
+    return status_code == 401 or ("401" in message and "Invalid api key" in message)
+
+
+def _with_derived_api_creds_retry_on(target: Any, operation):
+    try:
+        return operation()
+    except Exception as exc:
+        if not _is_invalid_api_key_error(exc):
+            raise
+        derive_api_key = getattr(target, "derive_api_key", None)
+        set_api_creds = getattr(target, "set_api_creds", None)
+        if derive_api_key is None or set_api_creds is None:
+            raise
+        set_api_creds(derive_api_key())
+        return operation()
+
+
+def _json_get(http_client: Any, url: str, params: dict[str, Any]) -> Any:
+    response = http_client.get(url, params=params)
+    response.raise_for_status()
+    return response.json()
+
+
+def _decimal_from_base_units(value: Any, decimals: int) -> Decimal:
+    quant = Decimal(10) ** decimals
+    return Decimal(str(value)) / quant
 
 
 def build_live_gateway_from_env() -> LiveGateway:
@@ -172,6 +327,8 @@ def build_live_gateway_from_env() -> LiveGateway:
 
     from py_clob_client_v2 import (
         ApiCreds,
+        AssetType,
+        BalanceAllowanceParams,
         ClobClient,
         OrderArgs,
         OrderType,
@@ -179,31 +336,46 @@ def build_live_gateway_from_env() -> LiveGateway:
         Side,
     )
 
-    sdk = ClobClient(
-        "https://clob.polymarket.com",
-        key=private_key,
-        chain_id=POLYGON_CHAIN_ID,
-        signature_type=signature_type,
-        funder=funder,
+    creds = ApiCreds(
+        api_key=api_key,
+        api_secret=api_secret,
+        api_passphrase=api_passphrase,
     )
-    sdk.set_api_creds(
-        ApiCreds(
-            api_key=api_key,
-            api_secret=api_secret,
-            api_passphrase=api_passphrase,
+
+    def sdk_factory(candidate_signature_type: int, candidate_funder: str):
+        client = ClobClient(
+            "https://clob.polymarket.com",
+            key=private_key,
+            chain_id=POLYGON_CHAIN_ID,
+            signature_type=candidate_signature_type,
+            funder=candidate_funder,
         )
-    )
+        client.set_api_creds(creds)
+        return client
+
+    sdk = sdk_factory(signature_type, funder)
     sdk_types = type(
         "SdkTypes",
         (),
         {
+            "AssetType": AssetType,
+            "BalanceAllowanceParams": BalanceAllowanceParams,
             "OrderArgs": OrderArgs,
             "OrderType": OrderType,
             "PartialCreateOrderOptions": PartialCreateOrderOptions,
             "Side": Side,
         },
     )
-    return PyClobV2Gateway(sdk, sdk_types)
+    import httpx
+
+    return PyClobV2Gateway(
+        sdk,
+        sdk_types,
+        sdk_factory=sdk_factory,
+        http_client=httpx.Client(timeout=20),
+        configured_funder=funder,
+        configured_signature_type=signature_type,
+    )
 
 
 def normalize_order(raw: dict[str, Any]) -> dict[str, Any]:

@@ -112,9 +112,7 @@ def test_research_assessment_rejects_empty_operational_text(
     field: str,
     invalid_text: str,
 ) -> None:
-    data = make_assessment(
-        (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
-    ).model_dump()
+    data = make_assessment((Outcome.HOME, Outcome.DRAW, Outcome.AWAY)).model_dump()
     data[field] = invalid_text
 
     with pytest.raises(ValidationError):

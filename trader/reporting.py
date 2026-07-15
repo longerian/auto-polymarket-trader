@@ -191,7 +191,7 @@ def _realized_pnl(storage, as_of: str, mode, league, cutoff: str | None) -> Deci
         FROM settlements
         JOIN strategies ON strategies.market_id = settlements.market_id
         JOIN markets ON markets.market_id = settlements.market_id
-        WHERE {' AND '.join(conditions)}
+        WHERE {" AND ".join(conditions)}
         """,
         tuple(params),
     ).fetchall()
@@ -242,9 +242,9 @@ def _latest_midpoints(storage, as_of: str) -> dict[str, Decimal]:
             bid = quote.get("best_bid")
             ask = quote.get("best_ask")
             if token_id is not None and bid is not None and ask is not None:
-                midpoints[str(token_id)] = (
-                    _decimal(bid) + _decimal(ask)
-                ) / Decimal("2")
+                midpoints[str(token_id)] = (_decimal(bid) + _decimal(ask)) / Decimal(
+                    "2"
+                )
     return midpoints
 
 

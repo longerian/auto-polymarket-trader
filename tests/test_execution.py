@@ -53,6 +53,7 @@ class FakeStorage:
         self.submitted = set()
         self.failed_messages = []
         self.synced = False
+        self.synced_account = None
         self.unknown_remote_state = False
 
     def load_executable_strategy(self, strategy_id):
@@ -77,8 +78,9 @@ class FakeStorage:
     def mark_order_failed(self, local_id, message, updated_at):
         self.failed_messages.append(message)
 
-    def sync_remote_state(self, open_orders, trades, positions, now):
+    def sync_remote_state(self, open_orders, trades, positions, now, account=None):
         self.synced = True
+        self.synced_account = account
         return {
             "open": len(open_orders),
             "trades": len(trades),
@@ -136,6 +138,15 @@ class FakeGateway:
 
     def positions(self):
         return [{"asset": "token-1"}]
+
+    def account_state(self):
+        return {
+            "cash": Decimal("52.5536"),
+            "position_value": Decimal("12.50"),
+            "equity": Decimal("65.0536"),
+            "open_risk": Decimal("0"),
+            "positions": [{"asset": "token-1"}, {"asset": "token-2"}],
+        }
 
 
 @pytest.fixture
@@ -351,6 +362,26 @@ def test_cancel_all_calls_remote_then_sync(service):
     assert summary.canceled == ("o1",)
     assert summary.not_canceled == ("o2",)
     assert service.storage.synced is True
+
+
+def test_sync_persists_precise_account_state_when_gateway_supports_it(service):
+    service, _ = service
+
+    summary = service.sync(NOW)
+
+    assert summary.open_orders == 1
+    assert summary.trades == 1
+    assert summary.positions == 2
+    assert summary.cash == Decimal("52.5536")
+    assert summary.position_value == Decimal("12.50")
+    assert summary.equity == Decimal("65.0536")
+    assert service.storage.synced_account == {
+        "cash": Decimal("52.5536"),
+        "position_value": Decimal("12.50"),
+        "equity": Decimal("65.0536"),
+        "open_risk": Decimal("0"),
+        "positions": [{"asset": "token-1"}, {"asset": "token-2"}],
+    }
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:

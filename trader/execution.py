@@ -18,6 +18,9 @@ class SyncSummary:
     open_orders: int
     trades: int
     positions: int
+    cash: Decimal | None = None
+    position_value: Decimal | None = None
+    equity: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -81,10 +84,20 @@ class ExecutionService:
     def sync(self, now: datetime) -> SyncSummary:
         open_orders = self.live.open_orders()
         trades = self.live.trades()
-        positions = self.live.positions()
+        account = self._account_state(now)
+        positions = account.get("positions") if account else self.live.positions()
         if hasattr(self.storage, "sync_remote_state"):
-            self.storage.sync_remote_state(open_orders, trades, positions, now)
-        return SyncSummary(len(open_orders), len(trades), len(positions))
+            self.storage.sync_remote_state(
+                open_orders, trades, positions, now, account=account
+            )
+        return SyncSummary(
+            len(open_orders),
+            len(trades),
+            len(positions),
+            _decimal_mapping_value(account, "cash") if account else None,
+            _decimal_mapping_value(account, "position_value") if account else None,
+            _decimal_mapping_value(account, "equity") if account else None,
+        )
 
     def cancel_all(self, now: datetime) -> CancelSummary:
         result = self.live.cancel_all()
@@ -200,6 +213,15 @@ class ExecutionService:
             message = message.replace(value, "<redacted>")
         message = message.replace("private-key-value", "<redacted>")
         return f"{type(exc).__name__}: {message}"
+
+    def _account_state(self, now: datetime) -> dict[str, Any] | None:
+        account_state = getattr(self.live, "account_state", None)
+        if account_state is None:
+            return None
+        account = dict(account_state())
+        if account.get("open_risk") is None and hasattr(self.storage, "risk_totals"):
+            account["open_risk"] = self.storage.risk_totals(now.date())[1]
+        return account
 
 
 def _quote_for_token(market: Any, token_id: str):
