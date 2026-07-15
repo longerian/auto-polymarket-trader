@@ -10,6 +10,7 @@ from typing import Any
 import httpx
 
 from trader.config import load_config
+from trader.daily import finalize_daily_run, prepare_daily_run
 from trader.execution import ExecutionRejected, ExecutionService
 from trader.models import (
     ExecutionMode,
@@ -32,6 +33,7 @@ class CodexTraderApp:
         config_path: str | Path = "config.toml",
         db_path: str | Path = "data/trader.db",
         reports_dir: str | Path = "reports",
+        runs_dir: str | Path = "runs",
         public: Any | None = None,
         live_builder: Callable[[], Any] = build_live_gateway_from_env,
     ):
@@ -39,6 +41,7 @@ class CodexTraderApp:
         self.storage = Storage.open(Path(db_path))
         self.storage.initialize()
         self.reports_dir = Path(reports_dir)
+        self.runs_dir = Path(runs_dir)
         self._public: Any | None = public
         self._live: Any | None = None
         self._live_builder = live_builder
@@ -65,6 +68,56 @@ class CodexTraderApp:
         for market in markets:
             self.storage.save_market_snapshot(market, now)
         return f"eligible markets: {len(markets)}"
+
+    def daily_prepare(self, *, hours: int) -> str:
+        result = prepare_daily_run(
+            storage=self.storage,
+            public=self.public,
+            competition_codes=self.config.competitions.codes,
+            runs_dir=self.runs_dir,
+            hours=hours,
+            now=datetime.now(UTC),
+        )
+        return (
+            f"daily run prepared: {result.run_id} "
+            f"candidates={result.candidates_markdown} "
+            f"research_brief={result.research_brief}"
+        )
+
+    def daily_finalize(self, *, run_id: str) -> str:
+        global_blocker = None
+        try:
+            service = ExecutionService(
+                self.config,
+                self.storage,
+                self.public,
+                self.live,
+            )
+            preflight = service.preflight_strategy
+        except Exception as exc:
+            global_blocker = f"live preflight unavailable: {type(exc).__name__}"
+
+            def preflight(strategy_id: str, now: datetime):
+                _ = strategy_id, now
+                raise RuntimeError("unavailable preflight callback")
+
+        result = finalize_daily_run(
+            storage=self.storage,
+            config=self.config,
+            runs_dir=self.runs_dir,
+            run_id=run_id,
+            now=datetime.now(UTC),
+            preflight_strategy=preflight,
+            global_blocker=global_blocker,
+        )
+        recommendations = sum(
+            candidate.decision == "recommend"
+            for candidate in result.plan.candidates
+        )
+        return (
+            f"daily plan finalized: {result.run_id} "
+            f"recommendations={recommendations} plan={result.plan_markdown}"
+        )
 
     def diagnose_leagues(self, *, days: int) -> str:
         now = datetime.now(UTC)
@@ -197,6 +250,18 @@ def _build_parser() -> argparse.ArgumentParser:
     scan = subcommands.add_parser("scan", help="scan upcoming football markets")
     scan.add_argument("--hours", type=int, default=24)
 
+    daily_prepare = subcommands.add_parser(
+        "daily-prepare",
+        help="prepare a public Codex football research run",
+    )
+    daily_prepare.add_argument("--hours", type=int, default=48)
+
+    daily_finalize = subcommands.add_parser(
+        "daily-finalize",
+        help="finalize research into a read-only strategy plan",
+    )
+    daily_finalize.add_argument("--run", required=True)
+
     quote = subcommands.add_parser("quote", help="refresh one market")
     quote.add_argument("--market", required=True)
 
@@ -235,6 +300,10 @@ def _build_parser() -> argparse.ArgumentParser:
 def _dispatch(args: argparse.Namespace, app: Any) -> str:
     if args.command == "scan":
         return app.scan(hours=args.hours)
+    if args.command == "daily-prepare":
+        return app.daily_prepare(hours=args.hours)
+    if args.command == "daily-finalize":
+        return app.daily_finalize(run_id=args.run)
     if args.command == "quote":
         return app.quote(market_id=args.market)
     if args.command == "calculate":

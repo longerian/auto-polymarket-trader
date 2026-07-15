@@ -1,3 +1,4 @@
+import json
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
@@ -27,6 +28,7 @@ class FakePublic:
 class FakeLive:
     def __init__(self):
         self.post_count = 0
+        self.cancel_count = 0
 
     def post_gtd(self, draft):
         self.post_count += 1
@@ -53,7 +55,62 @@ class FakeLive:
         }
 
     def cancel_all(self):
+        self.cancel_count += 1
         return {"canceled": ["order-1"], "not_canceled": []}
+
+
+def test_codex_daily_decision_workflow_is_read_only(tmp_path):
+    live = FakeLive()
+    runs_dir = tmp_path / "runs"
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        reports_dir=tmp_path / "reports",
+        runs_dir=runs_dir,
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+    )
+
+    assert main(["daily-prepare", "--hours", "48"], app=app) == 0
+    run_dir = next(runs_dir.iterdir())
+    _write_daily_research(run_dir / "research" / "m001.json")
+
+    assert main(["daily-finalize", "--run", run_dir.name], app=app) == 0
+
+    plan = json.loads((run_dir / "strategy-plan.json").read_text(encoding="utf-8"))
+    assert plan["preferred_mode"] == "conservative"
+    assert plan["candidates"][0]["decision"] == "recommend"
+    assert plan["candidates"][0]["recommended_strategy_id"].endswith(
+        "-conservative"
+    )
+    assert live.post_count == 0
+    assert live.cancel_count == 0
+
+
+def test_daily_finalize_sanitizes_missing_live_gateway_into_no_trade(tmp_path):
+    runs_dir = tmp_path / "runs"
+
+    def missing_live():
+        raise RuntimeError("PRIVATE-SECRET-SHOULD-NOT-APPEAR")
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        reports_dir=tmp_path / "reports",
+        runs_dir=runs_dir,
+        public=FakePublic(_market()),
+        live_builder=missing_live,
+    )
+    assert main(["daily-prepare", "--hours", "48"], app=app) == 0
+    run_dir = next(runs_dir.iterdir())
+    _write_daily_research(run_dir / "research" / "m001.json")
+
+    assert main(["daily-finalize", "--run", run_dir.name], app=app) == 0
+
+    content = (run_dir / "strategy-plan.json").read_text(encoding="utf-8")
+    assert "live preflight unavailable: RuntimeError" in content
+    assert "PRIVATE-SECRET-SHOULD-NOT-APPEAR" not in content
+    assert json.loads(content)["candidates"][0]["decision"] == "no_trade"
 
 
 def test_daily_flow_from_scan_to_report(tmp_path):
@@ -100,6 +157,7 @@ def test_daily_flow_from_scan_to_report(tmp_path):
             }
           ],
           "veto_reasons": [],
+          "contrary_case": "Away transitions remain the main threat.",
           "summary": "Home or draw is preferred."
         }
         """,
@@ -184,4 +242,59 @@ def _market() -> FootballMarket:
                 tick_size=Decimal("0.01"),
             ),
         ),
+    )
+
+
+def _daily_config(tmp_path):
+    path = tmp_path / "daily-config.toml"
+    path.write_text(
+        """
+        [risk]
+        per_match_fraction = "0.01"
+        per_match_cap_usd = "5"
+        daily_fraction = "0.05"
+        daily_cap_usd = "25"
+        unresolved_fraction = "0.10"
+        unresolved_cap_usd = "50"
+
+        [trading]
+        mode = "manual"
+        strategy_mode = "conservative"
+        balanced_single_threshold = "0.60"
+        t24_hours = 24
+        t2_hours = 2
+
+        [competitions]
+        codes = ["epl"]
+        """,
+        encoding="utf-8",
+    )
+    return path
+
+
+def _write_daily_research(path):
+    path.write_text(
+        json.dumps(
+            {
+                "market_id": "m1",
+                "researched_at": NOW.isoformat().replace("+00:00", "Z"),
+                "ranking": ["home", "draw", "away"],
+                "confidence": "high",
+                "market_consistency": "aligned",
+                "evidence": [
+                    {
+                        "claim": "Home has the stronger current profile.",
+                        "source_url": "https://example.com/team-news",
+                        "source_name": "Example Team News",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                        "supports": "home",
+                        "reliability_note": "Independent integration fixture.",
+                    }
+                ],
+                "veto_reasons": [],
+                "contrary_case": "Away transitions remain the main threat.",
+                "summary": "Home or draw is preferred.",
+            }
+        ),
+        encoding="utf-8",
     )

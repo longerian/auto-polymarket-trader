@@ -16,6 +16,14 @@ class FakeCliApp:
         self.calls.append(("scan", hours))
         return "scan ok"
 
+    def daily_prepare(self, *, hours: int) -> str:
+        self.calls.append(("daily-prepare", hours))
+        return "daily prepare ok"
+
+    def daily_finalize(self, *, run_id: str) -> str:
+        self.calls.append(("daily-finalize", run_id))
+        return "daily finalize ok"
+
     def diagnose_leagues(self, *, days: int) -> str:
         self.calls.append(("diagnose-leagues", days))
         return "diagnose ok"
@@ -78,6 +86,26 @@ def test_scan_and_calculate_do_not_initialize_live_gateway(capsys):
     assert main(["diagnose-leagues", "--days", "30"], app=app) == 0
     assert app.live_gateway_build_count == 0
     assert "scan ok" in capsys.readouterr().out
+
+
+def test_daily_commands_dispatch_with_explicit_run_boundary(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(["daily-prepare", "--hours", "48"], app=app) == 0
+    assert (
+        main(["daily-finalize", "--run", "20260713T120000Z"], app=app)
+        == 0
+    )
+    assert app.calls == [
+        ("daily-prepare", 48),
+        ("daily-finalize", "20260713T120000Z"),
+    ]
+    assert app.live_gateway_build_count == 0
+    output = capsys.readouterr().out
+    assert "daily prepare ok" in output
+    assert "daily finalize ok" in output
 
 
 def test_preflight_live_dispatches_without_approval_flag(capsys):
@@ -160,5 +188,7 @@ def test_help_lists_all_commands(capsys):
         "report",
         "cancel-all",
         "diagnose-leagues",
+        "daily-prepare",
+        "daily-finalize",
     ):
         assert command in help_text

@@ -44,6 +44,7 @@ def _assessment(market_id: str = "market-1") -> ResearchAssessment:
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
+        contrary_case="Away transitions remain the main threat.",
         summary="Home side has the strongest evidence.",
     )
 

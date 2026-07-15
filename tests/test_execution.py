@@ -581,6 +581,7 @@ def test_real_storage_loads_executable_strategy_and_active_submission(tmp_path):
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
+        contrary_case="Away transitions remain the main threat.",
         summary="Home first.",
     )
     db.save_research("research-1", "T24", assessment, NOW)
@@ -741,6 +742,7 @@ def _seed_real_storage_strategy(db: Storage) -> None:
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
+        contrary_case="Away transitions remain the main threat.",
         summary="Home first.",
     )
     db.save_research("research-1", "T24", assessment, NOW)

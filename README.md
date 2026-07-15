@@ -30,6 +30,43 @@ using a Gamma sport tag or a series slug, how many public events were returned,
 how many qualified as 90-minute three-way markets, and the most common rejection
 reasons.
 
+## Codex daily decision workflow
+
+Prepare the next 48 hours of eligible matches using public data only:
+
+```powershell
+python trader.py daily-prepare --hours 48
+```
+
+The command creates `runs/<RUN_ID>/` containing:
+
+- `candidates.json`: complete machine-readable matches and quotes;
+- `candidates.md`: Beijing-time operator table;
+- `research-brief.md`: the exact Codex research instructions;
+- `research/`: one `<candidate-key>.json` file per researched match.
+
+Ask Codex to read those artifacts, research a useful subset with its own web
+access, and save the research JSON files. No Tavily, Brave Search, or model API
+key is required for this operator-triggered workflow. Research must include
+source evidence and a non-empty `contrary_case`; the program does not ask Codex
+to invent a replacement probability.
+
+Then generate the account-aware read-only comparison:
+
+```powershell
+python trader.py daily-finalize --run RUN_ID
+```
+
+The result is written to `strategy-plan.json` and `strategy-plan.md`. All three
+strategy modes are visible, but only conservative mode can be recommended. If
+conservative mode is blocked, the match is `NO TRADE` even when a riskier mode
+could be submitted. Finalize may read the account and market but never submits
+or cancels an order. A real order remains a separate explicit command:
+
+```powershell
+python trader.py execute --strategy STRATEGY_ID --approve
+```
+
 ## Research JSON example
 
 ```json
@@ -50,6 +87,7 @@ reasons.
     }
   ],
   "veto_reasons": [],
+  "contrary_case": "The away side's transition threat could punish the favorite.",
   "summary": "High-confidence assessment aligned with market ranking."
 }
 ```

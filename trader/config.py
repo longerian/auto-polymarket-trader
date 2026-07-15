@@ -32,7 +32,7 @@ class TradingConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     mode: ExecutionMode = ExecutionMode.MANUAL
-    strategy_mode: StrategyMode = StrategyMode.BALANCED
+    strategy_mode: StrategyMode = StrategyMode.CONSERVATIVE
     balanced_single_threshold: UnitFraction = Decimal("0.60")
     t24_hours: PositiveInt = 24
     t2_hours: PositiveInt = 2

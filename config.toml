@@ -8,7 +8,7 @@ unresolved_cap_usd = "50"
 
 [trading]
 mode = "manual"
-strategy_mode = "balanced"
+strategy_mode = "conservative"
 balanced_single_threshold = "0.60"
 t24_hours = 24
 t2_hours = 2

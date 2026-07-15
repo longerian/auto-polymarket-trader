@@ -19,9 +19,21 @@ market, save a research JSON file, then run `python trader.py calculate
 --research path/to/research.json`. Treat the result as a preview, not permission
 to trade.
 
+Prefer the auditable daily workflow for normal operation:
+
+```text
+python trader.py daily-prepare --hours 48
+Codex researches selected candidates into runs/<RUN_ID>/research/*.json
+python trader.py daily-finalize --run RUN_ID
+```
+
+Prepare is public-only. Finalize is read-only and compares all three modes, but
+only conservative may be recommended. If conservative is blocked, do not fall
+back to balanced or aggressive. Execution remains a separate manual command.
+
 ## Required evidence and contrary review
 
-Research must include evidence links and a contrary review. Low confidence,
+Research must include evidence links and a non-empty `contrary_case`. Low confidence,
 market disagreement, unclear rules, stale data, missing prices, or veto reasons
 must stop strategy generation. "No trade" is always acceptable.
 

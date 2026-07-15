@@ -28,6 +28,7 @@ def make_assessment(
         ranking=ranking,
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
+        contrary_case="The away side could punish an aggressive home setup.",
         summary="Home side has the strongest evidence.",
     )
 
@@ -45,6 +46,19 @@ def test_research_assessment_rejects_duplicate_outcomes_in_ranking() -> None:
 
     with pytest.raises(ValidationError, match="exactly the three unique outcomes"):
         make_assessment(ranking)
+
+
+@pytest.mark.parametrize("contrary_case", ["", "   "])
+def test_research_assessment_requires_non_empty_contrary_case(
+    contrary_case: str,
+) -> None:
+    data = make_assessment(
+        (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
+    ).model_dump()
+    data["contrary_case"] = contrary_case
+
+    with pytest.raises(ValidationError):
+        ResearchAssessment.model_validate(data)
 
 
 def test_football_market_accepts_one_quote_for_each_outcome() -> None:

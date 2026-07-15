@@ -33,6 +33,7 @@ def make_research():
                 }
             ],
             "veto_reasons": [],
+            "contrary_case": "Away transitions remain the main threat.",
             "summary": "Assessment summary.",
         }
         data.update(overrides)
@@ -59,6 +60,7 @@ def write_research(tmp_path: Path, **overrides: object) -> Path:
             }
         ],
         "veto_reasons": [],
+        "contrary_case": "Away transitions remain the main threat.",
         "summary": "Assessment summary.",
     }
     data.update(overrides)
@@ -97,6 +99,7 @@ def test_duplicate_or_incomplete_ranking_is_rejected(ranking: list[str]):
                 "ranking": ranking,
                 "confidence": "high",
                 "market_consistency": "aligned",
+                "contrary_case": "Away transitions remain the main threat.",
                 "summary": "Assessment summary.",
             }
         )

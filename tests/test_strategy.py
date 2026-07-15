@@ -71,6 +71,7 @@ def research_home_draw_away() -> ResearchAssessment:
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
+        contrary_case="Away transitions remain the main threat.",
         summary="Home is ranked first, draw second.",
     )
 

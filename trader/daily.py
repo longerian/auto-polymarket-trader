@@ -1,0 +1,719 @@
+import re
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta, timezone
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+from pydantic import BaseModel
+
+from trader.models import (
+    FootballMarket,
+    Outcome,
+    OutcomeQuote,
+    ResearchAssessment,
+    StrategyCandidate,
+    StrategyMode,
+)
+from trader.research import research_is_tradeable
+from trader.risk import strategy_expiry
+from trader.strategy import build_candidate, normalized_probabilities
+
+BEIJING = timezone(timedelta(hours=8), "Asia/Shanghai")
+RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
+RUN_ID_PATTERN = re.compile(r"^\d{8}T\d{6}Z$")
+
+
+class DailyQuote(BaseModel):
+    outcome: Outcome
+    yes_token_id: str
+    no_token_id: str | None
+    best_bid: Decimal | None
+    best_ask: Decimal | None
+    no_bid: Decimal | None
+    no_ask: Decimal | None
+    yes_spread: Decimal | None
+    no_spread: Decimal | None
+    min_order_size: Decimal | None
+    tick_size: Decimal | None
+
+
+class DailyCandidate(BaseModel):
+    candidate_key: str
+    market_id: str
+    event_id: str
+    question: str
+    competition: str
+    home_team: str
+    away_team: str
+    kickoff_utc: datetime
+    kickoff_beijing: datetime
+    rules: str
+    rules_verified: bool
+    quotes: tuple[DailyQuote, ...]
+
+
+class DailyManifest(BaseModel):
+    run_id: str
+    created_at: datetime
+    horizon_hours: int
+    candidates: tuple[DailyCandidate, ...]
+
+
+class DailyStrategyComparison(BaseModel):
+    strategy_id: str
+    mode: StrategyMode
+    ready: bool
+    covered_outcomes: tuple[Outcome, ...]
+    excluded_outcome: Outcome | None
+    token_id: str | None
+    limit_price: Decimal | None
+    current_ask: Decimal | None
+    min_order_size: Decimal | None
+    minimum_required_cost: Decimal | None
+    risk_budget: Decimal | None
+    target_size: Decimal | None
+    max_loss: Decimal | None
+    profit_if_hit: Decimal | None
+    blockers: tuple[str, ...]
+
+
+class DailyCandidateDecision(BaseModel):
+    candidate_key: str
+    market_id: str
+    match: str
+    research_status: str
+    research: ResearchAssessment | None
+    decision: str
+    blockers: tuple[str, ...]
+    strategies: tuple[DailyStrategyComparison, ...]
+    recommended_strategy_id: str | None
+
+
+class DailyStrategyPlan(BaseModel):
+    run_id: str
+    created_at: datetime
+    preferred_mode: StrategyMode
+    candidates: tuple[DailyCandidateDecision, ...]
+
+
+@dataclass(frozen=True)
+class DailyPrepareResult:
+    run_id: str
+    run_dir: Path
+    candidates_json: Path
+    candidates_markdown: Path
+    research_brief: Path
+    research_dir: Path
+
+
+@dataclass(frozen=True)
+class DailyFinalizeResult:
+    run_id: str
+    run_dir: Path
+    plan_json: Path
+    plan_markdown: Path
+    plan: DailyStrategyPlan
+
+
+def prepare_daily_run(
+    storage,
+    public,
+    competition_codes: tuple[str, ...],
+    runs_dir: Path,
+    hours: int,
+    now: datetime,
+) -> DailyPrepareResult:
+    if hours <= 0:
+        raise ValueError("hours must be positive")
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+
+    run_id = now.astimezone(UTC).strftime(RUN_ID_FORMAT)
+    run_dir = Path(runs_dir) / run_id
+    if run_dir.exists():
+        raise FileExistsError(f"daily run already exists: {run_id}")
+
+    markets = public.scan(
+        competition_codes,
+        starts_after=now,
+        starts_before=now + timedelta(hours=hours),
+    )
+    ordered = sorted(
+        markets,
+        key=lambda market: (
+            market.kickoff_at,
+            market.competition,
+            market.home_team,
+            market.away_team,
+        ),
+    )
+    for market in ordered:
+        storage.save_market_snapshot(market, now)
+
+    candidates = tuple(
+        _candidate(f"m{index:03d}", market)
+        for index, market in enumerate(ordered, start=1)
+    )
+    manifest = DailyManifest(
+        run_id=run_id,
+        created_at=now.astimezone(UTC),
+        horizon_hours=hours,
+        candidates=candidates,
+    )
+
+    research_dir = run_dir / "research"
+    research_dir.mkdir(parents=True)
+    candidates_json = run_dir / "candidates.json"
+    candidates_markdown = run_dir / "candidates.md"
+    research_brief = run_dir / "research-brief.md"
+    _atomic_write(candidates_json, manifest.model_dump_json(indent=2) + "\n")
+    _atomic_write(candidates_markdown, _candidate_markdown(manifest))
+    _atomic_write(research_brief, _research_brief(manifest))
+    return DailyPrepareResult(
+        run_id=run_id,
+        run_dir=run_dir,
+        candidates_json=candidates_json,
+        candidates_markdown=candidates_markdown,
+        research_brief=research_brief,
+        research_dir=research_dir,
+    )
+
+
+def finalize_daily_run(
+    storage,
+    config,
+    runs_dir: Path,
+    run_id: str,
+    now: datetime,
+    preflight_strategy: Callable[[str, datetime], Any],
+    global_blocker: str | None = None,
+) -> DailyFinalizeResult:
+    run_dir = _validated_run_dir(Path(runs_dir), run_id)
+    plan_json = run_dir / "strategy-plan.json"
+    plan_markdown = run_dir / "strategy-plan.md"
+    if plan_json.exists() or plan_markdown.exists():
+        raise FileExistsError(f"strategy plan already exists: {run_id}")
+
+    manifest_path = run_dir / "candidates.json"
+    if not manifest_path.exists():
+        raise LookupError(f"daily run does not exist: {run_id}")
+    manifest = DailyManifest.model_validate_json(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    if manifest.run_id != run_id:
+        raise ValueError("daily manifest run ID does not match directory")
+
+    decisions = tuple(
+        _finalize_candidate(
+            storage=storage,
+            config=config,
+            run_id=run_id,
+            run_dir=run_dir,
+            candidate=candidate,
+            now=now,
+            preflight_strategy=preflight_strategy,
+            global_blocker=global_blocker,
+        )
+        for candidate in manifest.candidates
+    )
+    plan = DailyStrategyPlan(
+        run_id=run_id,
+        created_at=now.astimezone(UTC),
+        preferred_mode=StrategyMode.CONSERVATIVE,
+        candidates=decisions,
+    )
+    _atomic_write(plan_json, plan.model_dump_json(indent=2) + "\n")
+    _atomic_write(plan_markdown, _strategy_plan_markdown(plan))
+    return DailyFinalizeResult(
+        run_id=run_id,
+        run_dir=run_dir,
+        plan_json=plan_json,
+        plan_markdown=plan_markdown,
+        plan=plan,
+    )
+
+
+def _finalize_candidate(
+    *,
+    storage,
+    config,
+    run_id: str,
+    run_dir: Path,
+    candidate: DailyCandidate,
+    now: datetime,
+    preflight_strategy: Callable[[str, datetime], Any],
+    global_blocker: str | None,
+) -> DailyCandidateDecision:
+    match = f"{candidate.home_team} vs {candidate.away_team}"
+    research_path = run_dir / "research" / f"{candidate.candidate_key}.json"
+    if not research_path.exists():
+        return DailyCandidateDecision(
+            candidate_key=candidate.candidate_key,
+            market_id=candidate.market_id,
+            match=match,
+            research_status="awaiting_research",
+            research=None,
+            decision="no_trade",
+            blockers=("research file is missing",),
+            strategies=(),
+            recommended_strategy_id=None,
+        )
+
+    try:
+        research = ResearchAssessment.model_validate_json(
+            research_path.read_text(encoding="utf-8")
+        )
+    except (OSError, ValueError) as exc:
+        return _invalid_research_decision(
+            candidate,
+            match,
+            f"research invalid: {type(exc).__name__}",
+        )
+    if research.market_id != candidate.market_id:
+        return _invalid_research_decision(
+            candidate,
+            match,
+            "research market_id does not match candidate",
+            research,
+        )
+
+    market = _market_from_candidate(candidate)
+    validation_blockers = _research_blockers(market, research)
+    if validation_blockers:
+        return DailyCandidateDecision(
+            candidate_key=candidate.candidate_key,
+            market_id=candidate.market_id,
+            match=match,
+            research_status="invalid",
+            research=research,
+            decision="no_trade",
+            blockers=validation_blockers,
+            strategies=(),
+            recommended_strategy_id=None,
+        )
+
+    research_id = f"daily-{run_id}-{candidate.candidate_key}"
+    storage.save_research(research_id, "T24", research, now)
+    comparisons = []
+    for mode in StrategyMode:
+        strategy_id = f"daily-{run_id}-{candidate.candidate_key}-{mode.value}"
+        try:
+            strategy = build_candidate(
+                market,
+                research,
+                mode,
+                config.trading.balanced_single_threshold,
+            )
+            storage.save_strategy(
+                strategy_id,
+                research_id,
+                strategy,
+                strategy_expiry(market.kickoff_at, "T24"),
+            )
+            comparisons.append(
+                _preflight_comparison(
+                    strategy_id=strategy_id,
+                    strategy=strategy,
+                    now=now,
+                    preflight_strategy=preflight_strategy,
+                    global_blocker=global_blocker,
+                )
+            )
+        except Exception as exc:
+            comparisons.append(
+                DailyStrategyComparison(
+                    strategy_id=strategy_id,
+                    mode=mode,
+                    ready=False,
+                    covered_outcomes=(),
+                    excluded_outcome=None,
+                    token_id=None,
+                    limit_price=None,
+                    current_ask=None,
+                    min_order_size=None,
+                    minimum_required_cost=None,
+                    risk_budget=None,
+                    target_size=None,
+                    max_loss=None,
+                    profit_if_hit=None,
+                    blockers=(f"strategy unavailable: {type(exc).__name__}",),
+                )
+            )
+
+    comparison_tuple = tuple(comparisons)
+    conservative = next(
+        row for row in comparison_tuple if row.mode is StrategyMode.CONSERVATIVE
+    )
+    if conservative.ready:
+        return DailyCandidateDecision(
+            candidate_key=candidate.candidate_key,
+            market_id=candidate.market_id,
+            match=match,
+            research_status="accepted",
+            research=research,
+            decision="recommend",
+            blockers=(),
+            strategies=comparison_tuple,
+            recommended_strategy_id=conservative.strategy_id,
+        )
+    return DailyCandidateDecision(
+        candidate_key=candidate.candidate_key,
+        market_id=candidate.market_id,
+        match=match,
+        research_status="accepted",
+        research=research,
+        decision="no_trade",
+        blockers=(
+            "Preferred conservative strategy is blocked",
+            *conservative.blockers,
+        ),
+        strategies=comparison_tuple,
+        recommended_strategy_id=None,
+    )
+
+
+def _invalid_research_decision(
+    candidate: DailyCandidate,
+    match: str,
+    blocker: str,
+    research: ResearchAssessment | None = None,
+) -> DailyCandidateDecision:
+    return DailyCandidateDecision(
+        candidate_key=candidate.candidate_key,
+        market_id=candidate.market_id,
+        match=match,
+        research_status="invalid",
+        research=research,
+        decision="no_trade",
+        blockers=(blocker,),
+        strategies=(),
+        recommended_strategy_id=None,
+    )
+
+
+def _research_blockers(
+    market: FootballMarket,
+    research: ResearchAssessment,
+) -> tuple[str, ...]:
+    tradeable, reasons = research_is_tradeable(research)
+    blockers = list(reasons if not tradeable else ())
+    if not research.evidence:
+        blockers.append("research requires at least one evidence source")
+    try:
+        probabilities = normalized_probabilities(market)
+    except ValueError as exc:
+        blockers.append(str(exc))
+        return tuple(dict.fromkeys(blockers))
+    if len(set(probabilities.values())) != len(Outcome):
+        blockers.append("market midpoint ordering is ambiguous")
+    else:
+        ordering = tuple(
+            sorted(Outcome, key=lambda outcome: probabilities[outcome], reverse=True)
+        )
+        if research.ranking != ordering:
+            blockers.append("research ranking does not match market ordering")
+    return tuple(dict.fromkeys(blockers))
+
+
+def _preflight_comparison(
+    *,
+    strategy_id: str,
+    strategy: StrategyCandidate,
+    now: datetime,
+    preflight_strategy: Callable[[str, datetime], Any],
+    global_blocker: str | None,
+) -> DailyStrategyComparison:
+    if global_blocker is not None:
+        return _static_comparison(strategy_id, strategy, (global_blocker,))
+    try:
+        report = preflight_strategy(strategy_id, now)
+    except Exception as exc:
+        return _static_comparison(
+            strategy_id,
+            strategy,
+            (f"live preflight failed: {type(exc).__name__}",),
+        )
+    return DailyStrategyComparison(
+        strategy_id=strategy_id,
+        mode=strategy.mode,
+        ready=bool(report.ready),
+        covered_outcomes=strategy.covered_outcomes,
+        excluded_outcome=strategy.excluded_outcome,
+        token_id=strategy.instrument_token_id,
+        limit_price=report.limit_price,
+        current_ask=report.current_ask,
+        min_order_size=report.min_order_size,
+        minimum_required_cost=report.minimum_required_cost,
+        risk_budget=report.risk_budget,
+        target_size=report.target_size,
+        max_loss=report.max_loss,
+        profit_if_hit=report.profit_if_hit,
+        blockers=tuple(report.blockers),
+    )
+
+
+def _static_comparison(
+    strategy_id: str,
+    strategy: StrategyCandidate,
+    blockers: tuple[str, ...],
+) -> DailyStrategyComparison:
+    return DailyStrategyComparison(
+        strategy_id=strategy_id,
+        mode=strategy.mode,
+        ready=False,
+        covered_outcomes=strategy.covered_outcomes,
+        excluded_outcome=strategy.excluded_outcome,
+        token_id=strategy.instrument_token_id,
+        limit_price=strategy.limit_price,
+        current_ask=None,
+        min_order_size=None,
+        minimum_required_cost=None,
+        risk_budget=None,
+        target_size=None,
+        max_loss=None,
+        profit_if_hit=None,
+        blockers=blockers,
+    )
+
+
+def _market_from_candidate(candidate: DailyCandidate) -> FootballMarket:
+    return FootballMarket(
+        market_id=candidate.market_id,
+        event_id=candidate.event_id,
+        question=candidate.question,
+        competition=candidate.competition,
+        home_team=candidate.home_team,
+        away_team=candidate.away_team,
+        kickoff_at=candidate.kickoff_utc,
+        rules=candidate.rules,
+        rules_verified=candidate.rules_verified,
+        quotes=tuple(
+            OutcomeQuote(
+                outcome=quote.outcome,
+                token_id=quote.yes_token_id,
+                no_token_id=quote.no_token_id,
+                best_bid=quote.best_bid,
+                best_ask=quote.best_ask,
+                no_bid=quote.no_bid,
+                no_ask=quote.no_ask,
+                min_order_size=quote.min_order_size,
+                tick_size=quote.tick_size,
+            )
+            for quote in candidate.quotes
+        ),
+    )
+
+
+def _validated_run_dir(runs_dir: Path, run_id: str) -> Path:
+    if not RUN_ID_PATTERN.fullmatch(run_id):
+        raise ValueError("invalid daily run ID")
+    try:
+        datetime.strptime(run_id, RUN_ID_FORMAT)
+    except ValueError as exc:
+        raise ValueError("invalid daily run ID") from exc
+    return runs_dir / run_id
+
+
+def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:
+    lines = [
+        f"# Daily strategy plan {plan.run_id}",
+        "",
+        f"Preferred mode: {plan.preferred_mode.value}",
+        "",
+        "No order or cancellation was sent.",
+    ]
+    for candidate in plan.candidates:
+        lines.extend(
+            (
+                "",
+                f"## {candidate.candidate_key}: {candidate.match}",
+                "",
+                f"Decision: {candidate.decision.upper()}",
+                f"Research: {candidate.research_status}",
+            )
+        )
+        for blocker in candidate.blockers:
+            lines.append(f"- Blocker: {blocker}")
+        if candidate.strategies:
+            lines.extend(
+                (
+                    "",
+                    "| Mode | Status | Covered | Limit | Ask | Minimum | "
+                    "Target | Max loss | Profit |",
+                    "|---|---|---|---:|---:|---:|---:|---:|---:|",
+                )
+            )
+            for strategy in candidate.strategies:
+                lines.append(
+                    "| "
+                    + " | ".join(
+                        (
+                            strategy.mode.value,
+                            "READY" if strategy.ready else "NO TRADE",
+                            "+".join(item.value for item in strategy.covered_outcomes)
+                            or "N/A",
+                            _display(strategy.limit_price),
+                            _display(strategy.current_ask),
+                            _display(strategy.min_order_size),
+                            _display(strategy.target_size),
+                            _display(strategy.max_loss),
+                            _display(strategy.profit_if_hit),
+                        )
+                    )
+                    + " |"
+                )
+                for blocker in strategy.blockers:
+                    lines.append(
+                        f"- {strategy.mode.value} blocker: {blocker}"
+                    )
+        if candidate.recommended_strategy_id is not None:
+            lines.extend(
+                (
+                    "",
+                    "Manual execution after operator approval:",
+                    "",
+                    "```powershell",
+                    "python trader.py execute --strategy "
+                    f"{candidate.recommended_strategy_id} --approve",
+                    "```",
+                )
+            )
+    return "\n".join(lines) + "\n"
+
+
+def _candidate(candidate_key: str, market: FootballMarket) -> DailyCandidate:
+    return DailyCandidate(
+        candidate_key=candidate_key,
+        market_id=market.market_id,
+        event_id=market.event_id,
+        question=market.question,
+        competition=market.competition,
+        home_team=market.home_team,
+        away_team=market.away_team,
+        kickoff_utc=market.kickoff_at.astimezone(UTC),
+        kickoff_beijing=market.kickoff_at.astimezone(BEIJING),
+        rules=market.rules,
+        rules_verified=market.rules_verified,
+        quotes=tuple(
+            DailyQuote(
+                outcome=quote.outcome,
+                yes_token_id=quote.token_id,
+                no_token_id=quote.no_token_id,
+                best_bid=quote.best_bid,
+                best_ask=quote.best_ask,
+                no_bid=quote.no_bid,
+                no_ask=quote.no_ask,
+                yes_spread=_spread(quote.best_bid, quote.best_ask),
+                no_spread=_spread(quote.no_bid, quote.no_ask),
+                min_order_size=quote.min_order_size,
+                tick_size=quote.tick_size,
+            )
+            for quote in market.quotes
+        ),
+    )
+
+
+def _spread(bid: Decimal | None, ask: Decimal | None) -> Decimal | None:
+    if bid is None or ask is None:
+        return None
+    return ask - bid
+
+
+def _candidate_markdown(manifest: DailyManifest) -> str:
+    lines = [
+        f"# Daily candidates {manifest.run_id}",
+        "",
+        f"Eligible candidates: {len(manifest.candidates)}",
+        "",
+        (
+            "| Key | Competition | Match | Beijing kickoff | Home ask | "
+            "Draw ask | Away ask | Minimum shares |"
+        ),
+        "|---|---|---|---|---:|---:|---:|---:|",
+    ]
+    for candidate in manifest.candidates:
+        quotes = {quote.outcome: quote for quote in candidate.quotes}
+        minimums = [
+            quote.min_order_size
+            for quote in candidate.quotes
+            if quote.min_order_size is not None
+        ]
+        minimum = max(minimums) if minimums else None
+        lines.append(
+            "| "
+            + " | ".join(
+                (
+                    candidate.candidate_key,
+                    candidate.competition,
+                    f"{candidate.home_team} vs {candidate.away_team}",
+                    candidate.kickoff_beijing.strftime("%Y-%m-%d %H:%M"),
+                    _display(quotes[Outcome.HOME].best_ask),
+                    _display(quotes[Outcome.DRAW].best_ask),
+                    _display(quotes[Outcome.AWAY].best_ask),
+                    _display(minimum),
+                )
+            )
+            + " |"
+        )
+        for quote in candidate.quotes:
+            if any(
+                value is None
+                for value in (
+                    quote.best_bid,
+                    quote.best_ask,
+                    quote.no_bid,
+                    quote.no_ask,
+                    quote.min_order_size,
+                    quote.tick_size,
+                )
+            ):
+                lines.append(
+                    f"\n- {candidate.candidate_key}/{quote.outcome.value}: "
+                    "N/A field present"
+                )
+    return "\n".join(lines) + "\n"
+
+
+def _research_brief(manifest: DailyManifest) -> str:
+    keys = ", ".join(candidate.candidate_key for candidate in manifest.candidates)
+    return f"""# Codex research brief {manifest.run_id}
+
+Research any useful subset of these candidates: {keys or 'none'}.
+Use Codex web access; do not invent sources or probabilities. Save each result
+as `research/<candidate-key>.json` with this contract:
+
+```json
+{{
+  "market_id": "full market ID from candidates.json",
+  "researched_at": "UTC ISO-8601 timestamp",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {{
+      "claim": "evidence claim",
+      "source_url": "https://source.example/item",
+      "source_name": "source name",
+      "published_at": "UTC ISO-8601 timestamp",
+      "supports": "home",
+      "reliability_note": "why this source is usable"
+    }}
+  ],
+  "veto_reasons": [],
+  "contrary_case": "strongest evidence against the preferred result",
+  "summary": "concise conclusion"
+}}
+```
+"""
+
+
+def _display(value: object | None) -> str:
+    return "N/A" if value is None else str(value)
+
+
+def _atomic_write(path: Path, content: str) -> None:
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    temporary.replace(path)

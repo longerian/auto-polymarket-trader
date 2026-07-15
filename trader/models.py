@@ -61,6 +61,7 @@ class ResearchAssessment(BaseModel):
     market_consistency: MarketConsistency
     evidence: tuple[Evidence, ...] = ()
     veto_reasons: tuple[str, ...] = ()
+    contrary_case: NonEmptyString
     summary: NonEmptyString
 
     @model_validator(mode="after")

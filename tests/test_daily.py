@@ -1,0 +1,503 @@
+import json
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+
+import pytest
+
+from trader.config import AppConfig
+from trader.daily import (
+    DailyManifest,
+    DailyStrategyPlan,
+    finalize_daily_run,
+    prepare_daily_run,
+)
+from trader.execution import StrategyPreflightReport
+from trader.models import (
+    ExecutionMode,
+    FootballMarket,
+    OrderDraft,
+    Outcome,
+    OutcomeQuote,
+    StrategyMode,
+)
+from trader.storage import Storage
+
+NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
+
+
+class FakePublic:
+    def __init__(self, markets):
+        self.markets = list(markets)
+        self.scan_calls = []
+
+    def scan(self, codes, *, starts_after, starts_before):
+        self.scan_calls.append((tuple(codes), starts_after, starts_before))
+        return list(self.markets)
+
+
+@pytest.fixture
+def storage(tmp_path):
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    yield db
+    db.close()
+
+
+def test_prepare_writes_sorted_machine_and_operator_artifacts(tmp_path, storage):
+    late = _market("m-late", "Zulu", "United", NOW + timedelta(hours=20))
+    early = _market("m-early", "Alpha", "Beta", NOW + timedelta(hours=4))
+    public = FakePublic([late, early])
+
+    result = prepare_daily_run(
+        storage=storage,
+        public=public,
+        competition_codes=("epl",),
+        runs_dir=tmp_path / "runs",
+        hours=48,
+        now=NOW,
+    )
+
+    assert result.run_id == "20260713T120000Z"
+    assert public.scan_calls == [(('epl',), NOW, NOW + timedelta(hours=48))]
+    manifest = DailyManifest.model_validate_json(
+        result.candidates_json.read_text(encoding="utf-8")
+    )
+    assert [item.market_id for item in manifest.candidates] == [
+        "m-early",
+        "m-late",
+    ]
+    assert [item.candidate_key for item in manifest.candidates] == ["m001", "m002"]
+    assert manifest.candidates[0].kickoff_beijing.utcoffset() == timedelta(hours=8)
+    assert manifest.candidates[0].quotes[0].yes_spread == Decimal("0.02")
+    assert manifest.candidates[0].quotes[0].no_spread == Decimal("0.02")
+    assert storage.scalar("SELECT COUNT(*) FROM market_snapshots") == 2
+    assert "2026-07-14 00:00" in result.candidates_markdown.read_text(
+        encoding="utf-8"
+    )
+    assert "contrary_case" in result.research_brief.read_text(encoding="utf-8")
+    assert result.research_dir.is_dir()
+
+
+def test_prepare_preserves_missing_quotes_explicitly(tmp_path, storage):
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
+    quotes = list(market.quotes)
+    quotes[1] = quotes[1].model_copy(update={"no_ask": None})
+    public = FakePublic([market.model_copy(update={"quotes": tuple(quotes)})])
+
+    result = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+
+    payload = json.loads(result.candidates_json.read_text(encoding="utf-8"))
+    assert payload["candidates"][0]["quotes"][1]["no_ask"] is None
+    assert "N/A" in result.candidates_markdown.read_text(encoding="utf-8")
+
+
+def test_prepare_empty_scan_still_writes_complete_run(tmp_path, storage):
+    result = prepare_daily_run(
+        storage, FakePublic([]), ("epl",), tmp_path / "runs", 24, NOW
+    )
+
+    manifest = DailyManifest.model_validate_json(
+        result.candidates_json.read_text(encoding="utf-8")
+    )
+    assert manifest.candidates == ()
+    assert "Eligible candidates: 0" in result.candidates_markdown.read_text(
+        encoding="utf-8"
+    )
+    assert result.research_dir.is_dir()
+
+
+def test_prepare_refuses_existing_run_before_scanning_or_saving(tmp_path, storage):
+    run_dir = tmp_path / "runs" / "20260713T120000Z"
+    run_dir.mkdir(parents=True)
+    public = FakePublic([_market("m1", "Home", "Away", NOW + timedelta(hours=5))])
+
+    with pytest.raises(FileExistsError, match="daily run already exists"):
+        prepare_daily_run(storage, public, ("epl",), tmp_path / "runs", 24, NOW)
+
+    assert public.scan_calls == []
+    assert storage.scalar("SELECT COUNT(*) FROM market_snapshots") == 0
+
+
+def test_finalize_saves_and_compares_all_modes_with_conservative_recommendation(
+    tmp_path, storage
+):
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research(prepared.research_dir / "m001.json", "m1")
+    preflight_ids = []
+
+    def preflight(strategy_id, now):
+        preflight_ids.append(strategy_id)
+        return _preflight_report(strategy_id, ready=True)
+
+    result = finalize_daily_run(
+        storage=storage,
+        config=_config(),
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=preflight,
+    )
+
+    decision = result.plan.candidates[0]
+    assert [row.mode for row in decision.strategies] == list(StrategyMode)
+    assert decision.decision == "recommend"
+    assert decision.recommended_strategy_id is not None
+    assert decision.recommended_strategy_id.endswith("-conservative")
+    assert preflight_ids == [row.strategy_id for row in decision.strategies]
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 3
+    saved = DailyStrategyPlan.model_validate_json(
+        result.plan_json.read_text(encoding="utf-8")
+    )
+    assert saved == result.plan
+    markdown = result.plan_markdown.read_text(encoding="utf-8")
+    assert decision.recommended_strategy_id in markdown
+    assert "execute --strategy" in markdown
+    assert "No order or cancellation was sent" in markdown
+
+
+def test_finalize_marks_missing_research_without_aborting(tmp_path, storage):
+    prepared = _prepare_one(tmp_path, storage)
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: pytest.fail("preflight must not run"),
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.research_status == "awaiting_research"
+    assert decision.decision == "no_trade"
+    assert decision.strategies == ()
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 0
+
+
+def test_finalize_isolates_invalid_research_from_valid_candidate(tmp_path, storage):
+    markets = [
+        _market("m1", "Alpha", "Beta", NOW + timedelta(hours=4)),
+        _market("m2", "Gamma", "Delta", NOW + timedelta(hours=5)),
+    ]
+    prepared = prepare_daily_run(
+        storage, FakePublic(markets), ("epl",), tmp_path / "runs", 24, NOW
+    )
+    (prepared.research_dir / "m001.json").write_text("{bad json", encoding="utf-8")
+    _write_research(prepared.research_dir / "m002.json", "m2")
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+    )
+
+    assert [item.research_status for item in result.plan.candidates] == [
+        "invalid",
+        "accepted",
+    ]
+    assert result.plan.candidates[0].strategies == ()
+    assert result.plan.candidates[1].decision == "recommend"
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 3
+
+
+def test_finalize_rejects_submitted_ranking_that_disagrees_with_market(
+    tmp_path, storage
+):
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research(
+        prepared.research_dir / "m001.json",
+        "m1",
+        ranking=["away", "draw", "home"],
+    )
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: pytest.fail("preflight must not run"),
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.research_status == "invalid"
+    assert any("ranking does not match" in item for item in decision.blockers)
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 0
+
+
+def test_finalize_rejects_ambiguous_midpoint_tie(tmp_path, storage):
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
+    quotes = list(market.quotes)
+    quotes[1] = quotes[1].model_copy(
+        update={"best_bid": Decimal("0.50"), "best_ask": Decimal("0.52")}
+    )
+    prepared = prepare_daily_run(
+        storage,
+        FakePublic([market.model_copy(update={"quotes": tuple(quotes)})]),
+        ("epl",),
+        tmp_path / "runs",
+        24,
+        NOW,
+    )
+    _write_research(prepared.research_dir / "m001.json", "m1")
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: pytest.fail("preflight must not run"),
+    )
+
+    assert any(
+        "midpoint ordering is ambiguous" in blocker
+        for blocker in result.plan.candidates[0].blockers
+    )
+
+
+def test_finalize_never_falls_back_when_conservative_is_blocked(tmp_path, storage):
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research(prepared.research_dir / "m001.json", "m1")
+
+    def preflight(strategy_id, now):
+        blocked = strategy_id.endswith("-conservative")
+        return _preflight_report(
+            strategy_id,
+            ready=not blocked,
+            blockers=("risk-sized order is below market minimum",) if blocked else (),
+        )
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        preflight,
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert decision.recommended_strategy_id is None
+    assert decision.strategies[2].ready is True
+    assert "Preferred conservative strategy is blocked" in decision.blockers
+
+
+def test_finalize_global_blocker_writes_no_trade_without_preflight(
+    tmp_path, storage
+):
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research(prepared.research_dir / "m001.json", "m1")
+
+    result = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: pytest.fail("preflight must not run"),
+        global_blocker="live preflight unavailable: MissingCredentials",
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert len(decision.strategies) == 3
+    assert all(not strategy.ready for strategy in decision.strategies)
+    assert all(
+        strategy.blockers == (
+            "live preflight unavailable: MissingCredentials",
+        )
+        for strategy in decision.strategies
+    )
+
+
+@pytest.mark.parametrize("run_id", ["../secrets", "20260713T120000Z/other", "bad"])
+def test_finalize_rejects_invalid_run_ids(tmp_path, storage, run_id):
+    with pytest.raises(ValueError, match="invalid daily run ID"):
+        finalize_daily_run(
+            storage,
+            _config(),
+            tmp_path / "runs",
+            run_id,
+            NOW,
+            lambda strategy_id, now: pytest.fail("preflight must not run"),
+        )
+
+
+def test_finalize_refuses_to_overwrite_existing_plan(tmp_path, storage):
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research(prepared.research_dir / "m001.json", "m1")
+
+    def callback(strategy_id, now):
+        return _preflight_report(strategy_id, ready=True)
+
+    finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        callback,
+    )
+
+    with pytest.raises(FileExistsError, match="strategy plan already exists"):
+        finalize_daily_run(
+            storage,
+            _config(),
+            tmp_path / "runs",
+            prepared.run_id,
+            NOW,
+            callback,
+        )
+
+
+def _market(
+    market_id: str,
+    home: str,
+    away: str,
+    kickoff_at: datetime,
+) -> FootballMarket:
+    return FootballMarket(
+        market_id=market_id,
+        event_id=f"event-{market_id}",
+        question=f"{home} vs {away}",
+        competition="epl",
+        home_team=home,
+        away_team=away,
+        kickoff_at=kickoff_at,
+        rules="Regulation time including stoppage; extra time does not count.",
+        rules_verified=True,
+        quotes=tuple(
+            _quote(outcome, yes_bid, yes_ask)
+            for outcome, yes_bid, yes_ask in (
+                (Outcome.HOME, "0.50", "0.52"),
+                (Outcome.DRAW, "0.28", "0.30"),
+                (Outcome.AWAY, "0.19", "0.21"),
+            )
+        ),
+    )
+
+
+def _quote(outcome: Outcome, yes_bid: str, yes_ask: str) -> OutcomeQuote:
+    bid = Decimal(yes_bid)
+    ask = Decimal(yes_ask)
+    return OutcomeQuote(
+        outcome=outcome,
+        token_id=f"yes-{outcome.value}",
+        no_token_id=f"no-{outcome.value}",
+        best_bid=bid,
+        best_ask=ask,
+        no_bid=Decimal("1") - ask,
+        no_ask=Decimal("1") - bid,
+        min_order_size=Decimal("1"),
+        tick_size=Decimal("0.01"),
+    )
+
+
+def _prepare_one(tmp_path, storage):
+    return prepare_daily_run(
+        storage,
+        FakePublic([_market("m1", "Home", "Away", NOW + timedelta(hours=5))]),
+        ("epl",),
+        tmp_path / "runs",
+        24,
+        NOW,
+    )
+
+
+def _write_research(path, market_id, *, ranking=None):
+    path.write_text(
+        json.dumps(
+            {
+                "market_id": market_id,
+                "researched_at": NOW.isoformat().replace("+00:00", "Z"),
+                "ranking": ranking or ["home", "draw", "away"],
+                "confidence": "high",
+                "market_consistency": "aligned",
+                "evidence": [
+                    {
+                        "claim": "The home side has the stronger current profile.",
+                        "source_url": "https://example.com/team-news",
+                        "source_name": "Example Team News",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                        "supports": "home",
+                        "reliability_note": "Independent test fixture.",
+                    }
+                ],
+                "veto_reasons": [],
+                "contrary_case": "Away transitions remain the main threat.",
+                "summary": "Home or draw is preferred.",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def _config() -> AppConfig:
+    return AppConfig.model_validate(
+        {
+            "risk": {},
+            "trading": {"strategy_mode": "conservative"},
+            "competitions": {"codes": ["epl"]},
+        }
+    )
+
+
+def _preflight_report(
+    strategy_id: str,
+    *,
+    ready: bool,
+    blockers: tuple[str, ...] = (),
+) -> StrategyPreflightReport:
+    mode = StrategyMode(strategy_id.rsplit("-", 1)[-1])
+    covered = (
+        ("home",)
+        if mode is StrategyMode.AGGRESSIVE
+        else ("home", "draw")
+    )
+    draft = (
+        OrderDraft(
+            strategy_id=strategy_id,
+            token_id="selected-token",
+            side="BUY",
+            price=Decimal("0.80"),
+            size=Decimal("1"),
+            max_loss=Decimal("0.80"),
+            expires_at=NOW + timedelta(hours=1),
+        )
+        if ready
+        else None
+    )
+    return StrategyPreflightReport(
+        ready=ready,
+        strategy_id=strategy_id,
+        mode=mode.value,
+        covered_outcomes=covered,
+        execution_mode=ExecutionMode.MANUAL.value,
+        geo_blocked=False,
+        account_config_matches=True,
+        cash=Decimal("100"),
+        equity=Decimal("100"),
+        collateral_allowance=Decimal("100"),
+        open_orders=0,
+        positions=0,
+        limit_price=Decimal("0.80"),
+        current_ask=Decimal("0.80"),
+        tick_size=Decimal("0.01"),
+        min_order_size=Decimal("1"),
+        minimum_required_cost=Decimal("0.80"),
+        risk_budget=Decimal("1"),
+        target_size=Decimal("1.25"),
+        share_shortfall=Decimal("0"),
+        budget_shortfall=Decimal("0"),
+        max_loss=Decimal("1.00"),
+        profit_if_hit=Decimal("0.25"),
+        blockers=blockers,
+        draft=draft,
+    )

@@ -11,6 +11,7 @@ from trader.config import (
     TradingConfig,
     load_config,
 )
+from trader.models import StrategyMode
 
 
 def test_load_config_uses_default_risk_limits() -> None:
@@ -22,6 +23,10 @@ def test_load_config_uses_default_risk_limits() -> None:
     assert config.risk.daily_cap_usd == Decimal("25")
     assert config.risk.unresolved_fraction == Decimal("0.10")
     assert config.risk.unresolved_cap_usd == Decimal("50")
+
+
+def test_trading_config_defaults_to_conservative() -> None:
+    assert TradingConfig().strategy_mode is StrategyMode.CONSERVATIVE
 
 
 @pytest.mark.parametrize(
