@@ -199,7 +199,11 @@ class ExecutionService:
         if not strategy.rules_verified:
             blockers.append("90-minute rules not verified")
 
-        market = self.public.refresh_market(strategy.market_id)
+        market = self.public.refresh_market(
+            strategy.market_id,
+            event_id=strategy.event_id,
+            league=strategy.league,
+        )
         if getattr(market, "closed", False):
             blockers.append("market is not open")
 

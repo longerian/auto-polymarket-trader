@@ -28,6 +28,8 @@ NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
 class FakeStrategy:
     id: str = "s1"
     market_id: str = "m1"
+    event_id: str = "event-1"
+    league: str = "epl"
     status: str = "ready"
     valid_until: datetime = NOW + timedelta(hours=1)
     rules_verified: bool = True
@@ -112,11 +114,13 @@ class FakePublic:
         self.tick_size = Decimal("0.01")
         self.min_order_size = Decimal("0.50")
         self.refresh_error = None
+        self.refresh_identity = None
 
     def check_geoblock(self):
         return SimpleNamespace(blocked=self.geo_blocked)
 
-    def refresh_market(self, market_id):
+    def refresh_market(self, market_id, *, event_id=None, league=None):
+        self.refresh_identity = (market_id, event_id, league)
         if self.refresh_error is not None:
             raise self.refresh_error
         return SimpleNamespace(
@@ -394,6 +398,17 @@ def test_live_preflight_is_read_only_and_reports_current_capacity(service):
     assert report.next_trade_budget == Decimal("0.650536")
     assert report.blockers == ()
     assert gateway.post_count == 0
+
+
+def test_strategy_preflight_refreshes_persisted_event_identity(service):
+    service, gateway = service
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is True
+    assert service.public.refresh_identity == ("m1", "event-1", "epl")
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
 
 
 def test_live_preflight_blocks_mismatched_order_identity(service):

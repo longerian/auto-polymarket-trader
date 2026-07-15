@@ -12,13 +12,17 @@ NOW = datetime.now(UTC).replace(microsecond=0)
 class FakePublic:
     def __init__(self, market: FootballMarket):
         self.market = market
+        self.refresh_identity = None
 
     def scan(self, leagues, starts_after, starts_before):
         _ = leagues, starts_after, starts_before
         return [self.market]
 
-    def refresh_market(self, market_id):
+    def refresh_market(self, market_id, *, event_id=None, league=None):
         assert market_id == self.market.market_id
+        assert event_id == self.market.event_id
+        assert league == self.market.competition
+        self.refresh_identity = (market_id, event_id, league)
         return self.market
 
     def check_geoblock(self):
@@ -111,6 +115,27 @@ def test_daily_finalize_sanitizes_missing_live_gateway_into_no_trade(tmp_path):
     assert "live preflight unavailable: RuntimeError" in content
     assert "PRIVATE-SECRET-SHOULD-NOT-APPEAR" not in content
     assert json.loads(content)["candidates"][0]["decision"] == "no_trade"
+
+
+def test_quote_refreshes_saved_market_in_a_new_app_process(tmp_path):
+    db_path = tmp_path / "trader.db"
+    first_public = FakePublic(_market())
+    first = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=db_path,
+        public=first_public,
+    )
+    first.storage.save_market_snapshot(_market(), NOW)
+
+    second_public = FakePublic(_market())
+    second = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=db_path,
+        public=second_public,
+    )
+
+    assert second.quote(market_id="m1") == "quoted market: m1"
+    assert second_public.refresh_identity == ("m1", "event-1", "epl")
 
 
 def test_daily_flow_from_scan_to_report(tmp_path):

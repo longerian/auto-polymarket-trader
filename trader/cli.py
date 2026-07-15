@@ -130,7 +130,12 @@ class CodexTraderApp:
 
     def quote(self, *, market_id: str) -> str:
         now = datetime.now(UTC)
-        market = self.public.refresh_market(market_id)
+        identity = self.storage.load_market_identity(market_id)
+        market = self.public.refresh_market(
+            market_id,
+            event_id=identity.event_id,
+            league=identity.league,
+        )
         self.storage.save_market_snapshot(market, now)
         return f"quoted market: {market.market_id}"
 
