@@ -1,15 +1,23 @@
 import csv
 import json
 import os
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-import matplotlib
-
 os.environ.setdefault("WINDIR", r"C:\Windows")
+if "MPLCONFIGDIR" not in os.environ:
+    _matplotlib_config_dir = (
+        Path(tempfile.gettempdir()) / "auto-polymarket-trader-matplotlib"
+    )
+    _matplotlib_config_dir.mkdir(parents=True, exist_ok=True)
+    os.environ["MPLCONFIGDIR"] = str(_matplotlib_config_dir)
+
+import matplotlib  # noqa: E402
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
