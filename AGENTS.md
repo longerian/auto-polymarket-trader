@@ -42,6 +42,8 @@ Before kickoff, cancel stale orders if needed, refresh market data, revalidate
 Manual mode requires `python trader.py execute --strategy STRATEGY_ID --approve`.
 Auto mode is a separate operational choice and still must pass preflight,
 geoblock, balance, allowance, stale-data, tick-size, idempotency, and risk gates.
+Run `python trader.py preflight-live` before the first live order in a session;
+it is read-only and does not replace the strategy-specific `execute` gates.
 
 ## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
 

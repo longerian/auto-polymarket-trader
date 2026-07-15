@@ -104,13 +104,33 @@ that already exist in the process environment. `.env.local` is ignored by git.
 
 Never put real secrets in git, logs, screenshots, issues, or prompts.
 
-## First live-order rule
+## Read-only live preflight
 
-Before any live order, run a read-only sync and confirm:
+Before any live order, run:
+
+```powershell
+python trader.py preflight-live
+```
+
+This command reads the geoblock result, authenticated open orders, positions,
+cash, collateral allowance, equity, and local daily/open risk capacity. It also
+stores a fresh account snapshot for the execution gate. It never creates or
+cancels an order.
+
+The funded balance must belong to the exact configured funder address and
+signature type used to build orders. If the system can find the balance only
+through a different Polymarket wallet/signature combination, it reports
+`account_config=mismatch` and blocks execution.
+
+`READY` means the account-level checks passed. It does not approve a particular
+strategy: market-open state, fresh price, maximum price, tick size, and minimum
+order size are checked later for the selected strategy by `execute`.
+
+Before the first live order, also confirm:
 
 - geoblock status allows trading;
-- funder address is the expected small wallet;
 - cash, open orders, and positions match Polymarket;
+- collateral allowance and the displayed next-trade budget are positive;
 - the strategy preview still has fresh market data;
 - the first live order has maximum loss of `$5` or less.
 
@@ -120,6 +140,7 @@ Do not execute until the operator approves the exact strategy ID and preview.
 
 ```powershell
 python trader.py sync
+python trader.py preflight-live
 python trader.py report --days 30
 ```
 

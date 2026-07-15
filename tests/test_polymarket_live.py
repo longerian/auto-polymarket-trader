@@ -240,7 +240,10 @@ def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
         def get_balance_allowance(self, params):
             balance_calls.append((self.funder, self.signature_type, params.asset_type))
             if self.funder == "0xproxy" and self.signature_type == 1:
-                return {"balance": "52553600", "allowances": {"collateral": "1"}}
+                return {
+                    "balance": "52553600",
+                    "allowances": {"collateral": str(2**256 - 1)},
+                }
             return {"balance": "0"}
 
     gateway = PyClobV2Gateway(
@@ -261,8 +264,71 @@ def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
     assert account["cash"] == Decimal("52.5536")
     assert account["position_value"] == Decimal("12.50")
     assert account["equity"] == Decimal("65.0536")
+    assert account["collateral_allowance"] == (
+        Decimal(2**256 - 1) / Decimal("1000000")
+    )
     assert account["balance_source"] == "profile_wallet:1"
-    assert balance_calls == [("0xproxy", 1, "COLLATERAL")]
+    assert account["balance_signature_type"] == 1
+    assert account["balance_matches_configured_order"] is False
+    assert balance_calls == [
+        ("0xconfigured", 3, "COLLATERAL"),
+        ("0xproxy", 3, "COLLATERAL"),
+        ("0xproxy", 1, "COLLATERAL"),
+    ]
+
+
+def test_gateway_prefers_exact_configured_order_identity_for_balance():
+    sdk_types = _fake_sdk_types()
+    balance_calls = []
+
+    class BalanceSdk:
+        def __init__(self, signature_type, funder):
+            self.signature_type = signature_type
+            self.funder = funder
+
+        def get_balance_allowance(self, params):
+            balance_calls.append((self.funder, self.signature_type))
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(
+            signature_type, funder
+        ),
+        http_client=FakePolymarketHttp(),
+        configured_funder="0xproxy",
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["balance_source"] == "configured_funder:configured"
+    assert account["balance_signature_type"] == 1
+    assert account["balance_matches_configured_order"] is True
+    assert balance_calls == [("0xproxy", 1)]
+
+
+def test_gateway_account_state_accepts_singular_allowance_response():
+    sdk_types = _fake_sdk_types()
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=FakePolymarketHttp(),
+        configured_funder="0xconfigured",
+        configured_signature_type=3,
+    )
+
+    account = gateway.account_state()
+
+    assert account["cash"] == Decimal("2.5")
+    assert account["collateral_allowance"] == Decimal("7.5")
 
 
 def test_gateway_account_state_derives_api_key_when_balance_read_rejects_it():

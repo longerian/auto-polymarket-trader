@@ -590,6 +590,7 @@ def test_sync_remote_state_persists_precise_account_snapshot(
     )
     assert payload["account"]["cash"] == "52.5536"
     assert payload["account"]["source"] == "polymarket-data-api"
+    assert db.latest_remote_account_state() == payload["account"]
 
 
 def test_risk_totals_count_active_strategy_once_and_exclude_inactive(

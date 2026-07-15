@@ -31,6 +31,10 @@ class FakeCliApp:
         self.calls.append(("sync",))
         return "sync ok"
 
+    def preflight_live(self) -> str:
+        self.calls.append(("preflight-live",))
+        return "preflight ready"
+
     def report(self, *, days: int) -> str:
         self.calls.append(("report", days))
         return "report ok"
@@ -71,6 +75,16 @@ def test_scan_and_calculate_do_not_initialize_live_gateway(capsys):
     assert "scan ok" in capsys.readouterr().out
 
 
+def test_preflight_live_dispatches_without_approval_flag(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(["preflight-live"], app=app) == 0
+    assert app.calls == [("preflight-live",)]
+    assert "preflight ready" in capsys.readouterr().out
+
+
 def test_help_lists_all_commands(capsys):
     from trader.cli import main
 
@@ -84,6 +98,7 @@ def test_help_lists_all_commands(capsys):
         "calculate",
         "execute",
         "sync",
+        "preflight-live",
         "report",
         "cancel-all",
         "diagnose-leagues",

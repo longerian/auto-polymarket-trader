@@ -378,6 +378,20 @@ class Storage:
             """
         ).fetchone()
 
+    def latest_remote_account_state(self) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            """
+            SELECT payload_json FROM position_snapshots
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """
+        ).fetchone()
+        if row is None:
+            return None
+        payload = json.loads(row["payload_json"])
+        account = payload.get("account")
+        return account if isinstance(account, dict) else None
+
     def risk_totals(self, day: date) -> tuple[Decimal, Decimal]:
         rows = self.conn.execute(
             """

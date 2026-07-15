@@ -21,6 +21,28 @@ class SyncSummary:
     cash: Decimal | None = None
     position_value: Decimal | None = None
     equity: Decimal | None = None
+    collateral_allowance: Decimal | None = None
+    account_config_matches: bool | None = None
+
+
+@dataclass(frozen=True)
+class LivePreflightReport:
+    ready: bool
+    execution_mode: str
+    geo_blocked: bool
+    geo_country: str
+    geo_region: str
+    cash: Decimal | None
+    position_value: Decimal | None
+    equity: Decimal | None
+    collateral_allowance: Decimal | None
+    account_config_matches: bool | None
+    open_orders: int
+    positions: int
+    daily_remaining: Decimal | None
+    open_remaining: Decimal | None
+    next_trade_budget: Decimal | None
+    blockers: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -63,6 +85,7 @@ class ExecutionService:
         self._check_market_open(refreshed)
         self._check_snapshot_age(strategy.market_id, now)
         self._check_price_and_tick(refreshed, draft)
+        self.sync(now)
         self._check_balance_allowance_and_risk(draft, now)
         has_active_submission = getattr(self.storage, "has_active_submission", None)
         if has_active_submission is not None and has_active_submission(strategy_id):
@@ -97,6 +120,55 @@ class ExecutionService:
             _decimal_mapping_value(account, "cash") if account else None,
             _decimal_mapping_value(account, "position_value") if account else None,
             _decimal_mapping_value(account, "equity") if account else None,
+            _decimal_mapping_value(account, "collateral_allowance")
+            if account
+            else None,
+            _bool_mapping_value(account, "balance_matches_configured_order")
+            if account
+            else None,
+        )
+
+    def preflight_live(self, now: datetime) -> LivePreflightReport:
+        geo = self.public.check_geoblock()
+        sync = self.sync(now)
+        daily_remaining, open_remaining = self._risk_remaining(now)
+        blockers: list[str] = []
+        if bool(getattr(geo, "blocked", True)):
+            blockers.append("geographic restriction blocks trading")
+        if sync.cash is None or sync.cash <= 0:
+            blockers.append("collateral balance is unavailable or zero")
+        if sync.collateral_allowance is None or sync.collateral_allowance <= 0:
+            blockers.append("collateral allowance is unavailable or zero")
+        if sync.account_config_matches is not True:
+            blockers.append(
+                "configured funder or signature type does not match funded account"
+            )
+        if daily_remaining is None or daily_remaining <= 0:
+            blockers.append("daily risk capacity is unavailable or exhausted")
+        if open_remaining is None or open_remaining <= 0:
+            blockers.append("open risk capacity is unavailable or exhausted")
+
+        next_trade_budget = self._next_trade_budget(
+            sync, daily_remaining, open_remaining
+        )
+
+        return LivePreflightReport(
+            ready=not blockers,
+            execution_mode=self.config.trading.mode.value,
+            geo_blocked=bool(getattr(geo, "blocked", True)),
+            geo_country=str(getattr(geo, "country", "")),
+            geo_region=str(getattr(geo, "region", "")),
+            cash=sync.cash,
+            position_value=sync.position_value,
+            equity=sync.equity,
+            collateral_allowance=sync.collateral_allowance,
+            account_config_matches=sync.account_config_matches,
+            open_orders=sync.open_orders,
+            positions=sync.positions,
+            daily_remaining=daily_remaining,
+            open_remaining=open_remaining,
+            next_trade_budget=next_trade_budget,
+            blockers=tuple(blockers),
         )
 
     def cancel_all(self, now: datetime) -> CancelSummary:
@@ -136,13 +208,14 @@ class ExecutionService:
         self, draft: OrderDraft, now: datetime
     ) -> None:
         max_loss = draft.max_loss or draft.price * draft.size
+        self._check_account_order_identity()
         balance = self._available_balance()
         if balance is None:
             raise ExecutionRejected("balance status unavailable")
         if balance < max_loss:
             raise ExecutionRejected("balance is insufficient")
 
-        allowance = _decimal_attr(self.storage, "allowance")
+        allowance = self._available_allowance()
         if allowance is None:
             raise ExecutionRejected("allowance status unavailable")
         if allowance < max_loss:
@@ -169,6 +242,55 @@ class ExecutionService:
         if snapshot is None:
             return None
         return _decimal_mapping_value(snapshot, "cash")
+
+    def _available_allowance(self) -> Decimal | None:
+        allowance = _decimal_attr(self.storage, "allowance")
+        if allowance is not None:
+            return allowance
+        latest_remote_account_state = getattr(
+            self.storage, "latest_remote_account_state", None
+        )
+        if latest_remote_account_state is None:
+            return None
+        account = latest_remote_account_state()
+        if account is None:
+            return None
+        return _decimal_mapping_value(account, "collateral_allowance")
+
+    def _check_account_order_identity(self) -> None:
+        latest_remote_account_state = getattr(
+            self.storage, "latest_remote_account_state", None
+        )
+        if latest_remote_account_state is None:
+            return
+        account = latest_remote_account_state()
+        if account is not None and _bool_mapping_value(
+            account, "balance_matches_configured_order"
+        ) is not True:
+            raise ExecutionRejected(
+                "configured funder or signature type does not match funded account"
+            )
+
+    def _next_trade_budget(
+        self,
+        sync: SyncSummary,
+        daily_remaining: Decimal | None,
+        open_remaining: Decimal | None,
+    ) -> Decimal | None:
+        risk_config = getattr(self.config, "risk", None)
+        if risk_config is None or sync.equity is None:
+            return None
+        values = [
+            sync.equity * risk_config.per_match_fraction,
+            risk_config.per_match_cap_usd,
+            daily_remaining,
+            open_remaining,
+            sync.cash,
+            sync.collateral_allowance,
+        ]
+        if any(value is None for value in values):
+            return None
+        return max(Decimal("0"), min(values))
 
     def _risk_remaining(self, now: datetime) -> tuple[Any, Any]:
         daily_remaining = _decimal_attr(self.storage, "daily_remaining")
@@ -219,7 +341,7 @@ class ExecutionService:
         if account_state is None:
             return None
         account = dict(account_state())
-        if account.get("open_risk") is None and hasattr(self.storage, "risk_totals"):
+        if hasattr(self.storage, "risk_totals"):
             account["open_risk"] = self.storage.risk_totals(now.date())[1]
         return account
 
@@ -261,6 +383,14 @@ def _decimal_mapping_value(target: Any, name: str) -> Any:
     except (IndexError, KeyError, TypeError):
         return None
     return None if value is None else _to_decimal(value)
+
+
+def _bool_mapping_value(target: Any, name: str) -> bool | None:
+    try:
+        value = target[name]
+    except (IndexError, KeyError, TypeError):
+        return None
+    return value if isinstance(value, bool) else None
 
 
 def _to_decimal(value: Any) -> Any:

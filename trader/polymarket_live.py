@@ -117,10 +117,16 @@ class PyClobV2Gateway:
         profile_wallet = self._resolve_profile_wallet()
         positions = self._data_api_positions(profile_wallet)
         position_value = self._data_api_position_value(profile_wallet, positions)
-        balance_response, balance_source = self._collateral_balance(profile_wallet)
+        (
+            balance_response,
+            balance_source,
+            balance_signature_type,
+            balance_matches_configured_order,
+        ) = self._collateral_balance(profile_wallet)
         if balance_response is None:
             raise RuntimeError("Polymarket collateral balance is unavailable")
         cash = _decimal_from_base_units(balance_response.get("balance", "0"), 6)
+        collateral_allowance = _collateral_allowance(balance_response)
         return {
             "profile_wallet": profile_wallet,
             "positions": positions,
@@ -128,7 +134,10 @@ class PyClobV2Gateway:
             "position_value": position_value,
             "equity": cash + position_value,
             "open_risk": Decimal("0"),
+            "collateral_allowance": collateral_allowance,
             "balance_source": balance_source,
+            "balance_signature_type": balance_signature_type,
+            "balance_matches_configured_order": balance_matches_configured_order,
             "balance_raw": balance_response,
             "source": "polymarket-official-apis",
         }
@@ -177,9 +186,9 @@ class PyClobV2Gateway:
 
     def _collateral_balance(
         self, profile_wallet: str
-    ) -> tuple[dict[str, Any] | None, str | None]:
+    ) -> tuple[dict[str, Any] | None, str | None, int | None, bool | None]:
         if self.sdk_factory is None or self.sdk_types is None:
-            return None, None
+            return None, None, None, None
         first_success = None
         for source, funder, signature_type in self._balance_candidates(profile_wallet):
             client = self.sdk_factory(signature_type, funder)
@@ -187,13 +196,21 @@ class PyClobV2Gateway:
                 response = self._balance_allowance(client, signature_type)
             except Exception:
                 continue
+            matches_configured = self._matches_configured_order_identity(
+                funder, signature_type
+            )
             if first_success is None:
-                first_success = (response, source)
+                first_success = (
+                    response,
+                    source,
+                    signature_type,
+                    matches_configured,
+                )
             if _decimal_from_base_units(response.get("balance", "0"), 6) != 0:
-                return response, source
+                return response, source, signature_type, matches_configured
         if first_success is not None:
             return first_success
-        return None, None
+        return None, None, None, None
 
     def _balance_candidates(self, profile_wallet: str) -> list[tuple[str, str, int]]:
         configured_signature_type = self.configured_signature_type
@@ -207,16 +224,26 @@ class PyClobV2Gateway:
             if candidate not in candidates:
                 candidates.append(candidate)
 
-        add("profile_wallet:1", profile_wallet, 1)
-        add("profile_wallet:2", profile_wallet, 2)
-        add("profile_wallet:0", profile_wallet, 0)
-        add("profile_wallet:configured", profile_wallet, configured_signature_type)
         add(
             "configured_funder:configured",
             configured_funder,
             configured_signature_type,
         )
+        add("profile_wallet:configured", profile_wallet, configured_signature_type)
+        add("profile_wallet:1", profile_wallet, 1)
+        add("profile_wallet:2", profile_wallet, 2)
+        add("profile_wallet:0", profile_wallet, 0)
         return candidates
+
+    def _matches_configured_order_identity(
+        self, funder: str, signature_type: int
+    ) -> bool:
+        if self.configured_funder is None or self.configured_signature_type is None:
+            return False
+        return (
+            funder.lower() == self.configured_funder.lower()
+            and signature_type == self.configured_signature_type
+        )
 
     def _balance_allowance(self, client: Any, signature_type: int) -> dict[str, Any]:
         params = self.sdk_types.BalanceAllowanceParams(
@@ -314,6 +341,22 @@ def _json_get(http_client: Any, url: str, params: dict[str, Any]) -> Any:
 def _decimal_from_base_units(value: Any, decimals: int) -> Decimal:
     quant = Decimal(10) ** decimals
     return Decimal(str(value)) / quant
+
+
+def _collateral_allowance(response: dict[str, Any]) -> Decimal | None:
+    raw = response.get("allowance")
+    if raw is None:
+        raw = response.get("allowances")
+    if isinstance(raw, dict):
+        values = [Decimal(str(value)) for value in raw.values()]
+        if not values:
+            return None
+        raw_value = min(values)
+    elif raw is None:
+        return None
+    else:
+        raw_value = Decimal(str(raw))
+    return _decimal_from_base_units(raw_value, 6)
 
 
 def build_live_gateway_from_env() -> LiveGateway:

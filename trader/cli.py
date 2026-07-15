@@ -3,6 +3,7 @@ import json
 import sys
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -130,6 +131,14 @@ class CodexTraderApp:
             )
         return message
 
+    def preflight_live(self) -> str:
+        service = ExecutionService(self.config, self.storage, self.public, self.live)
+        report = service.preflight_live(datetime.now(UTC))
+        message = _format_live_preflight(report)
+        if not report.ready:
+            raise ExecutionRejected(message)
+        return message
+
     def report(self, *, days: int) -> str:
         from trader.reporting import write_report
 
@@ -192,6 +201,10 @@ def _build_parser() -> argparse.ArgumentParser:
     execute.add_argument("--approve", action="store_true")
 
     subcommands.add_parser("sync", help="sync remote orders and positions")
+    subcommands.add_parser(
+        "preflight-live",
+        help="run read-only live account and risk checks",
+    )
 
     report = subcommands.add_parser("report", help="write performance report")
     report.add_argument("--days", type=int, default=30)
@@ -217,6 +230,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         return app.execute(strategy_id=args.strategy, approved=args.approve)
     if args.command == "sync":
         return app.sync()
+    if args.command == "preflight-live":
+        return app.preflight_live()
     if args.command == "report":
         return app.report(days=args.days)
     if args.command == "cancel-all":
@@ -264,4 +279,43 @@ def _format_diagnosis(rows: list[dict[str, Any]]) -> str:
             f"{row['league']} | {row['discovery']} | "
             f"{row['events']} | {row['eligible']} | {top_rejections}"
         )
+    return "\n".join(lines)
+
+
+def _format_live_preflight(report: Any) -> str:
+    geo = "blocked" if report.geo_blocked else "allowed"
+    account_config = "matched" if report.account_config_matches else "mismatch"
+    allowance = report.collateral_allowance
+    if allowance is None:
+        allowance_text = "unavailable"
+    elif allowance >= Decimal("1e18"):
+        allowance_text = "unlimited"
+    else:
+        allowance_text = str(allowance)
+    lines = [
+        f"live preflight: {'READY' if report.ready else 'BLOCKED'}",
+        (
+            f"mode={report.execution_mode} geo={geo} "
+            f"account_config={account_config}"
+        ),
+        (
+            f"cash={report.cash} position_value={report.position_value} "
+            f"equity={report.equity}"
+        ),
+        (
+            f"collateral_allowance={allowance_text} "
+            f"open_orders={report.open_orders} positions={report.positions}"
+        ),
+        (
+            f"daily_remaining={report.daily_remaining} "
+            f"open_remaining={report.open_remaining} "
+            f"next_trade_budget={report.next_trade_budget}"
+        ),
+        "side_effects=none (no order or cancellation was sent)",
+        (
+            "note=strategy market, price, tick size, and minimum size "
+            "are checked later by execute"
+        ),
+    ]
+    lines.extend(f"blocker={blocker}" for blocker in report.blockers)
     return "\n".join(lines)

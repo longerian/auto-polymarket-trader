@@ -90,6 +90,9 @@ class FakeStorage:
     def age_latest_snapshot(self, seconds):
         self.snapshot_at = NOW - timedelta(seconds=seconds)
 
+    def latest_remote_account_state(self):
+        return self.synced_account
+
 
 class FakePublic:
     def __init__(self):
@@ -120,6 +123,8 @@ class FakeGateway:
         self.post_count = 0
         self.raise_error = None
         self.cancel_result = {"canceled": ["o1"], "not_canceled": ["o2"]}
+        self.collateral_allowance = Decimal("10")
+        self.balance_matches_configured_order = True
 
     def post_gtd(self, draft):
         self.post_count += 1
@@ -145,6 +150,10 @@ class FakeGateway:
             "position_value": Decimal("12.50"),
             "equity": Decimal("65.0536"),
             "open_risk": Decimal("0"),
+            "collateral_allowance": self.collateral_allowance,
+            "balance_matches_configured_order": (
+                self.balance_matches_configured_order
+            ),
             "positions": [{"asset": "token-1"}, {"asset": "token-2"}],
         }
 
@@ -154,8 +163,63 @@ def service():
     storage = FakeStorage()
     public = FakePublic()
     gateway = FakeGateway()
-    config = SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL))
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(
+            per_match_fraction=Decimal("0.01"),
+            per_match_cap_usd=Decimal("5"),
+            daily_fraction=Decimal("0.05"),
+            daily_cap_usd=Decimal("25"),
+            unresolved_fraction=Decimal("0.10"),
+            unresolved_cap_usd=Decimal("50"),
+        ),
+    )
     return ExecutionService(config, storage, public, gateway), gateway
+
+
+def test_live_preflight_is_read_only_and_reports_current_capacity(service):
+    service, gateway = service
+
+    report = service.preflight_live(NOW)
+
+    assert report.ready is True
+    assert report.cash == Decimal("52.5536")
+    assert report.collateral_allowance == Decimal("10")
+    assert report.account_config_matches is True
+    assert report.open_orders == 1
+    assert report.positions == 2
+    assert report.next_trade_budget == Decimal("0.650536")
+    assert report.blockers == ()
+    assert gateway.post_count == 0
+
+
+def test_live_preflight_blocks_mismatched_order_identity(service):
+    service, gateway = service
+    gateway.balance_matches_configured_order = False
+
+    report = service.preflight_live(NOW)
+
+    assert report.ready is False
+    assert report.account_config_matches is False
+    assert report.blockers == (
+        "configured funder or signature type does not match funded account",
+    )
+    assert gateway.post_count == 0
+
+
+def test_live_preflight_reports_geo_and_allowance_blockers(service):
+    service, gateway = service
+    service.public.geo_blocked = True
+    gateway.collateral_allowance = Decimal("0")
+
+    report = service.preflight_live(NOW)
+
+    assert report.ready is False
+    assert report.blockers == (
+        "geographic restriction blocks trading",
+        "collateral allowance is unavailable or zero",
+    )
+    assert gateway.post_count == 0
 
 
 def test_manual_mode_requires_explicit_approval(service):
@@ -195,6 +259,7 @@ def test_duplicate_strategy_does_not_post_twice(service):
         ("invalid_tick", "tick size"),
         ("insufficient_balance", "balance"),
         ("missing_allowance", "allowance"),
+        ("identity_mismatch", "funder or signature type"),
         ("daily_limit", "daily risk"),
         ("open_limit", "open risk"),
         ("unknown_remote_state", "unknown remote state"),
@@ -216,6 +281,8 @@ def test_preflight_rejections(service, mutation, message):
         service.storage.balance = Decimal("4.99")
     elif mutation == "missing_allowance":
         service.storage.allowance = Decimal("4.99")
+    elif mutation == "identity_mismatch":
+        gateway.balance_matches_configured_order = False
     elif mutation == "daily_limit":
         service.storage.daily_remaining = Decimal("4.99")
     elif mutation == "open_limit":
@@ -337,6 +404,7 @@ def test_real_storage_execution_fails_closed_without_allowance_status(tmp_path):
         )
     public = FakePublic()
     gateway = FakeGateway()
+    gateway.collateral_allowance = None
     config = SimpleNamespace(
         trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
         risk=SimpleNamespace(
@@ -352,6 +420,39 @@ def test_real_storage_execution_fails_closed_without_allowance_status(tmp_path):
         service.execute("strategy-1", approved=True, now=NOW)
 
     assert gateway.post_count == 0
+
+
+def test_real_storage_execution_refreshes_live_balance_and_allowance(tmp_path):
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    public = FakePublic()
+    gateway = FakeGateway()
+    gateway.account_state = lambda: {
+        "cash": Decimal("100"),
+        "position_value": Decimal("0"),
+        "equity": Decimal("100"),
+        "open_risk": Decimal("0"),
+        "collateral_allowance": Decimal("100"),
+        "balance_matches_configured_order": True,
+        "positions": [],
+    }
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(
+            daily_fraction=Decimal("0.05"),
+            daily_cap_usd=Decimal("25"),
+            unresolved_fraction=Decimal("0.10"),
+            unresolved_cap_usd=Decimal("50"),
+        ),
+    )
+    service = ExecutionService(config, db, public, gateway)
+
+    remote = service.execute("strategy-1", approved=True, now=NOW)
+
+    assert remote.order_id == "order-123"
+    assert gateway.post_count == 1
+    assert db.latest_remote_account_state()["collateral_allowance"] == "100"
 
 
 def test_cancel_all_calls_remote_then_sync(service):
@@ -380,6 +481,8 @@ def test_sync_persists_precise_account_state_when_gateway_supports_it(service):
         "position_value": Decimal("12.50"),
         "equity": Decimal("65.0536"),
         "open_risk": Decimal("0"),
+        "collateral_allowance": Decimal("10"),
+        "balance_matches_configured_order": True,
         "positions": [{"asset": "token-1"}, {"asset": "token-2"}],
     }
 
