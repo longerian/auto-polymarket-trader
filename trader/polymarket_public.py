@@ -226,15 +226,30 @@ class PublicPolymarket:
             },
         )
 
-    def refresh_market(self, market_id: str) -> FootballMarket:
-        event_id, known_league = self._market_events.get(market_id, (market_id, ""))
-        event = self.request_json(f"{GAMMA}/events/{event_id}")
-        league = known_league or str(
+    def refresh_market(
+        self,
+        market_id: str,
+        *,
+        event_id: str | None = None,
+        league: str | None = None,
+    ) -> FootballMarket:
+        cached_event_id, cached_league = self._market_events.get(
+            market_id, ("", "")
+        )
+        resolved_event_id = event_id or cached_event_id
+        known_league = league or cached_league
+        if not resolved_event_id:
+            raise MarketRejected("event id unavailable")
+
+        event = self.request_json(f"{GAMMA}/events/{resolved_event_id}")
+        resolved_league = known_league or str(
             event.get("sport") or event.get("league") or event.get("competition") or ""
         )
-        parsed = self._parse_three_way_event(event, league or "epl")
+        parsed = self._parse_three_way_event(event, resolved_league or "epl")
         if parsed is None:
             raise MarketRejected("requires exactly three outcomes")
+        if parsed.market.market_id != market_id:
+            raise MarketRejected("refreshed event does not contain requested market")
         return self._attach_books(parsed)
 
     def _parse_three_way_event(

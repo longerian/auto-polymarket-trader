@@ -296,6 +296,30 @@ def test_refresh_market_refetches_single_event(public_client_factory):
     ]
 
 
+def test_refresh_market_uses_explicit_event_identity_without_prior_scan(
+    public_client_factory,
+):
+    client = public_client_factory()
+
+    market = client.refresh_market(
+        "market-ars-che-home",
+        event_id="event-ars-che-2026-08-02",
+        league="epl",
+    )
+
+    assert market.market_id == "market-ars-che-home"
+    assert market.event_id == "event-ars-che-2026-08-02"
+
+
+def test_refresh_market_fails_closed_without_any_event_identity(
+    public_client_factory,
+):
+    client = public_client_factory()
+
+    with pytest.raises(MarketRejected, match="event id unavailable"):
+        client.refresh_market("market-ars-che-home")
+
+
 def test_parse_three_way_moneyline_without_fixture_only_outcome_labels(
     public_client_factory,
 ):
