@@ -257,6 +257,8 @@ class Storage:
             status="ready" if row["status"] == "candidate" else row["status"],
             valid_until=valid_until,
             rules_verified=bool(row["rules_verified"]),
+            mode=candidate.mode.value,
+            covered_outcomes=candidate.covered_outcomes,
         )
         return strategy, draft
 

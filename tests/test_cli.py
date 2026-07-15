@@ -1,3 +1,4 @@
+from decimal import Decimal
 from types import SimpleNamespace
 
 from trader.models import ExecutionMode
@@ -34,6 +35,10 @@ class FakeCliApp:
     def preflight_live(self) -> str:
         self.calls.append(("preflight-live",))
         return "preflight ready"
+
+    def preflight_strategy(self, *, strategy_id: str) -> str:
+        self.calls.append(("preflight-strategy", strategy_id))
+        return "strategy preflight: READY"
 
     def report(self, *, days: int) -> str:
         self.calls.append(("report", days))
@@ -85,6 +90,52 @@ def test_preflight_live_dispatches_without_approval_flag(capsys):
     assert "preflight ready" in capsys.readouterr().out
 
 
+def test_preflight_strategy_dispatches_without_approval_flag(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(["preflight-strategy", "--strategy", "s1"], app=app) == 0
+    assert app.calls == [("preflight-strategy", "s1")]
+    assert "strategy preflight: READY" in capsys.readouterr().out
+
+
+def test_strategy_preflight_formatter_explains_no_trade_without_side_effects():
+    from trader.cli import _format_strategy_preflight
+
+    report = SimpleNamespace(
+        ready=False,
+        strategy_id="s1",
+        mode="conservative",
+        covered_outcomes=("home", "draw"),
+        execution_mode="manual",
+        geo_blocked=True,
+        account_config_matches=False,
+        cash=Decimal("58.1985"),
+        equity=Decimal("68.5476"),
+        collateral_allowance=Decimal("1e30"),
+        open_orders=0,
+        positions=6,
+        limit_price=Decimal("0.80"),
+        current_ask=Decimal("0.80"),
+        tick_size=Decimal("0.01"),
+        min_order_size=Decimal("5"),
+        risk_budget=Decimal("0.685476"),
+        target_size=Decimal("0.85"),
+        max_loss=Decimal("0.6800"),
+        profit_if_hit=Decimal("0.1700"),
+        blockers=("risk-sized order is below market minimum",),
+    )
+
+    message = _format_strategy_preflight(report)
+
+    assert message.startswith("strategy preflight: NO TRADE")
+    assert "covered=home+draw" in message
+    assert "collateral_allowance=unlimited" in message
+    assert "side_effects=none" in message
+    assert "blocker=risk-sized order is below market minimum" in message
+
+
 def test_help_lists_all_commands(capsys):
     from trader.cli import main
 
@@ -99,6 +150,7 @@ def test_help_lists_all_commands(capsys):
         "execute",
         "sync",
         "preflight-live",
+        "preflight-strategy",
         "report",
         "cancel-all",
         "diagnose-leagues",

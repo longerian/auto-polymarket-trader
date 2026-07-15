@@ -44,6 +44,9 @@ Auto mode is a separate operational choice and still must pass preflight,
 geoblock, balance, allowance, stale-data, tick-size, idempotency, and risk gates.
 Run `python trader.py preflight-live` before the first live order in a session;
 it is read-only and does not replace the strategy-specific `execute` gates.
+Run `python trader.py preflight-strategy --strategy STRATEGY_ID` for the exact
+read-only order preview. A target size below the exchange minimum is `NO TRADE`;
+never round the risk budget upward to make an order eligible.
 
 ## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
 

@@ -41,6 +41,17 @@ class FakeLive:
     def positions(self):
         return []
 
+    def account_state(self):
+        return {
+            "cash": Decimal("100"),
+            "position_value": Decimal("0"),
+            "equity": Decimal("100"),
+            "open_risk": Decimal("0"),
+            "collateral_allowance": Decimal("100"),
+            "balance_matches_configured_order": True,
+            "positions": [],
+        }
+
     def cancel_all(self):
         return {"canceled": ["order-1"], "not_canceled": []}
 

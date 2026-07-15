@@ -139,6 +139,14 @@ class CodexTraderApp:
             raise ExecutionRejected(message)
         return message
 
+    def preflight_strategy(self, *, strategy_id: str) -> str:
+        service = ExecutionService(self.config, self.storage, self.public, self.live)
+        report = service.preflight_strategy(strategy_id, datetime.now(UTC))
+        message = _format_strategy_preflight(report)
+        if not report.ready:
+            raise ExecutionRejected(message)
+        return message
+
     def report(self, *, days: int) -> str:
         from trader.reporting import write_report
 
@@ -205,6 +213,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "preflight-live",
         help="run read-only live account and risk checks",
     )
+    preflight_strategy = subcommands.add_parser(
+        "preflight-strategy",
+        help="preview one strategy with all live gates and no order",
+    )
+    preflight_strategy.add_argument("--strategy", required=True)
 
     report = subcommands.add_parser("report", help="write performance report")
     report.add_argument("--days", type=int, default=30)
@@ -232,6 +245,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         return app.sync()
     if args.command == "preflight-live":
         return app.preflight_live()
+    if args.command == "preflight-strategy":
+        return app.preflight_strategy(strategy_id=args.strategy)
     if args.command == "report":
         return app.report(days=args.days)
     if args.command == "cancel-all":
@@ -316,6 +331,46 @@ def _format_live_preflight(report: Any) -> str:
             "note=strategy market, price, tick size, and minimum size "
             "are checked later by execute"
         ),
+    ]
+    lines.extend(f"blocker={blocker}" for blocker in report.blockers)
+    return "\n".join(lines)
+
+
+def _format_strategy_preflight(report: Any) -> str:
+    geo = "blocked" if report.geo_blocked else "allowed"
+    account_config = "matched" if report.account_config_matches else "mismatch"
+    covered = "+".join(report.covered_outcomes) or "unavailable"
+    allowance = report.collateral_allowance
+    if allowance is None:
+        allowance_text = "unavailable"
+    elif allowance >= Decimal("1e18"):
+        allowance_text = "unlimited"
+    else:
+        allowance_text = str(allowance)
+    lines = [
+        f"strategy preflight: {'READY' if report.ready else 'NO TRADE'}",
+        (
+            f"strategy={report.strategy_id} mode={report.mode} "
+            f"covered={covered}"
+        ),
+        (
+            f"execution_mode={report.execution_mode} geo={geo} "
+            f"account_config={account_config}"
+        ),
+        (
+            f"cash={report.cash} equity={report.equity} "
+            f"collateral_allowance={allowance_text} "
+            f"open_orders={report.open_orders} positions={report.positions}"
+        ),
+        (
+            f"limit_price={report.limit_price} current_ask={report.current_ask} "
+            f"tick_size={report.tick_size} min_order_size={report.min_order_size}"
+        ),
+        (
+            f"risk_budget={report.risk_budget} target_size={report.target_size} "
+            f"max_loss={report.max_loss} profit_if_hit={report.profit_if_hit}"
+        ),
+        "side_effects=none (no order or cancellation was sent)",
     ]
     lines.extend(f"blocker={blocker}" for blocker in report.blockers)
     return "\n".join(lines)

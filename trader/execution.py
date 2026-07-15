@@ -1,7 +1,7 @@
 import os
 from dataclasses import dataclass
 from datetime import datetime
-from decimal import Decimal
+from decimal import ROUND_DOWN, Decimal
 from hashlib import sha256
 from types import SimpleNamespace
 from typing import Any
@@ -46,6 +46,32 @@ class LivePreflightReport:
 
 
 @dataclass(frozen=True)
+class StrategyPreflightReport:
+    ready: bool
+    strategy_id: str
+    mode: str
+    covered_outcomes: tuple[str, ...]
+    execution_mode: str
+    geo_blocked: bool
+    account_config_matches: bool | None
+    cash: Decimal | None
+    equity: Decimal | None
+    collateral_allowance: Decimal | None
+    open_orders: int
+    positions: int
+    limit_price: Decimal
+    current_ask: Decimal | None
+    tick_size: Decimal | None
+    min_order_size: Decimal | None
+    risk_budget: Decimal | None
+    target_size: Decimal | None
+    max_loss: Decimal | None
+    profit_if_hit: Decimal | None
+    blockers: tuple[str, ...]
+    draft: OrderDraft | None
+
+
+@dataclass(frozen=True)
 class CancelSummary:
     canceled: tuple[str, ...]
     not_canceled: tuple[str, ...]
@@ -69,27 +95,12 @@ class ExecutionService:
         self.live = live
 
     def execute(self, strategy_id: str, approved: bool, now: datetime):
-        strategy, draft = self.storage.load_executable_strategy(strategy_id)
         if self._manual_mode and not approved:
             raise ExecutionRejected("manual mode requires explicit approval")
-        if strategy.status != "ready":
-            raise ExecutionRejected("strategy is not ready")
-        if strategy.valid_until <= now:
-            raise ExecutionRejected("strategy expired")
-        if not strategy.rules_verified:
-            raise ExecutionRejected("90-minute rules not verified")
-        if self.public.check_geoblock().blocked:
-            raise ExecutionRejected("geographic restriction blocks trading")
-
-        refreshed = self.public.refresh_market(strategy.market_id)
-        self._check_market_open(refreshed)
-        self._check_snapshot_age(strategy.market_id, now)
-        self._check_price_and_tick(refreshed, draft)
-        self.sync(now)
-        self._check_balance_allowance_and_risk(draft, now)
-        has_active_submission = getattr(self.storage, "has_active_submission", None)
-        if has_active_submission is not None and has_active_submission(strategy_id):
-            raise ExecutionRejected("already submitted")
+        preflight = self.preflight_strategy(strategy_id, now)
+        if not preflight.ready or preflight.draft is None:
+            raise ExecutionRejected("; ".join(preflight.blockers))
+        draft = preflight.draft
 
         local_id = self.storage.reserve_submission(
             idempotency_key(draft), strategy_id, now.isoformat()
@@ -171,6 +182,102 @@ class ExecutionService:
             blockers=tuple(blockers),
         )
 
+    def preflight_strategy(
+        self, strategy_id: str, now: datetime
+    ) -> StrategyPreflightReport:
+        strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
+        account = self.preflight_live(now)
+        blockers = list(account.blockers)
+
+        if strategy.status != "ready":
+            blockers.append("strategy is not ready")
+        if strategy.valid_until <= now:
+            blockers.append("strategy expired")
+        if not strategy.rules_verified:
+            blockers.append("90-minute rules not verified")
+
+        market = self.public.refresh_market(strategy.market_id)
+        if getattr(market, "closed", False):
+            blockers.append("market is not open")
+
+        quote = None
+        try:
+            quote = _quote_for_token(market, base_draft.token_id)
+        except ExecutionRejected as exc:
+            blockers.append(str(exc))
+
+        current_ask = quote.best_ask if quote is not None else None
+        tick_size = quote.tick_size if quote is not None else None
+        min_order_size = quote.min_order_size if quote is not None else None
+        if current_ask is None:
+            blockers.append("current ask is unavailable")
+        elif current_ask > base_draft.price:
+            blockers.append("approved maximum price exceeded")
+        if tick_size is None or tick_size <= 0:
+            blockers.append("tick size is unavailable")
+        else:
+            tick_units = base_draft.price / tick_size
+            if tick_units != tick_units.to_integral_value():
+                blockers.append("price does not align with tick size")
+        if min_order_size is None:
+            blockers.append("minimum order size is unavailable")
+
+        has_active_submission = getattr(self.storage, "has_active_submission", None)
+        if has_active_submission is not None and has_active_submission(strategy_id):
+            blockers.append("already submitted")
+
+        risk_budget = account.next_trade_budget
+        target_size = None
+        max_loss = None
+        profit_if_hit = None
+        if risk_budget is None or risk_budget <= 0:
+            blockers.append("risk budget is unavailable or zero")
+        elif base_draft.price <= 0:
+            blockers.append("approved limit price is invalid")
+        else:
+            target_size = (risk_budget / base_draft.price).quantize(
+                Decimal("0.01"), rounding=ROUND_DOWN
+            )
+            max_loss = base_draft.price * target_size
+            profit_if_hit = target_size - max_loss
+            if min_order_size is not None and target_size < min_order_size:
+                blockers.append("risk-sized order is below market minimum")
+
+        unique_blockers = tuple(dict.fromkeys(blockers))
+        draft = None
+        if not unique_blockers and target_size is not None and max_loss is not None:
+            draft = base_draft.model_copy(
+                update={"size": target_size, "max_loss": max_loss}
+            )
+
+        return StrategyPreflightReport(
+            ready=not unique_blockers,
+            strategy_id=strategy_id,
+            mode=str(getattr(strategy, "mode", "")),
+            covered_outcomes=tuple(
+                getattr(outcome, "value", str(outcome))
+                for outcome in getattr(strategy, "covered_outcomes", ())
+            ),
+            execution_mode=account.execution_mode,
+            geo_blocked=account.geo_blocked,
+            account_config_matches=account.account_config_matches,
+            cash=account.cash,
+            equity=account.equity,
+            collateral_allowance=account.collateral_allowance,
+            open_orders=account.open_orders,
+            positions=account.positions,
+            limit_price=base_draft.price,
+            current_ask=current_ask,
+            tick_size=tick_size,
+            min_order_size=min_order_size,
+            risk_budget=risk_budget,
+            target_size=target_size,
+            max_loss=max_loss,
+            profit_if_hit=profit_if_hit,
+            blockers=unique_blockers,
+            draft=draft,
+        )
+
     def cancel_all(self, now: datetime) -> CancelSummary:
         result = self.live.cancel_all()
         sync = self.sync(now)
@@ -183,93 +290,6 @@ class ExecutionService:
     @property
     def _manual_mode(self) -> bool:
         return self.config.trading.mode is ExecutionMode.MANUAL
-
-    def _check_market_open(self, market: Any) -> None:
-        if getattr(market, "closed", False):
-            raise ExecutionRejected("market is not open")
-
-    def _check_snapshot_age(self, market_id: str, now: datetime) -> None:
-        captured_at = self.storage.latest_snapshot_at(market_id)
-        if (now - captured_at).total_seconds() > 30:
-            raise ExecutionRejected("stale market data")
-
-    def _check_price_and_tick(self, market: Any, draft: OrderDraft) -> None:
-        quote = _quote_for_token(market, draft.token_id)
-        if quote.best_ask is None:
-            raise ExecutionRejected("approved maximum price unavailable")
-        if quote.best_ask > draft.price:
-            raise ExecutionRejected("approved maximum price exceeded")
-        tick_size = quote.tick_size
-        tick_units = draft.price / tick_size if tick_size is not None else None
-        if tick_units is None or tick_units != tick_units.to_integral_value():
-            raise ExecutionRejected("price does not align with tick size")
-
-    def _check_balance_allowance_and_risk(
-        self, draft: OrderDraft, now: datetime
-    ) -> None:
-        max_loss = draft.max_loss or draft.price * draft.size
-        self._check_account_order_identity()
-        balance = self._available_balance()
-        if balance is None:
-            raise ExecutionRejected("balance status unavailable")
-        if balance < max_loss:
-            raise ExecutionRejected("balance is insufficient")
-
-        allowance = self._available_allowance()
-        if allowance is None:
-            raise ExecutionRejected("allowance status unavailable")
-        if allowance < max_loss:
-            raise ExecutionRejected("allowance is insufficient")
-
-        daily_remaining, open_remaining = self._risk_remaining(now)
-        if daily_remaining is None:
-            raise ExecutionRejected("daily risk status unavailable")
-        if open_remaining is None:
-            raise ExecutionRejected("open risk status unavailable")
-        if daily_remaining < max_loss:
-            raise ExecutionRejected("daily risk limit exhausted")
-        if open_remaining < max_loss:
-            raise ExecutionRejected("open risk limit exhausted")
-
-    def _available_balance(self) -> Any:
-        balance = _decimal_attr(self.storage, "balance")
-        if balance is not None:
-            return balance
-        latest_account_snapshot = getattr(self.storage, "latest_account_snapshot", None)
-        if latest_account_snapshot is None:
-            return None
-        snapshot = latest_account_snapshot()
-        if snapshot is None:
-            return None
-        return _decimal_mapping_value(snapshot, "cash")
-
-    def _available_allowance(self) -> Decimal | None:
-        allowance = _decimal_attr(self.storage, "allowance")
-        if allowance is not None:
-            return allowance
-        latest_remote_account_state = getattr(
-            self.storage, "latest_remote_account_state", None
-        )
-        if latest_remote_account_state is None:
-            return None
-        account = latest_remote_account_state()
-        if account is None:
-            return None
-        return _decimal_mapping_value(account, "collateral_allowance")
-
-    def _check_account_order_identity(self) -> None:
-        latest_remote_account_state = getattr(
-            self.storage, "latest_remote_account_state", None
-        )
-        if latest_remote_account_state is None:
-            return
-        account = latest_remote_account_state()
-        if account is not None and _bool_mapping_value(
-            account, "balance_matches_configured_order"
-        ) is not True:
-            raise ExecutionRejected(
-                "configured funder or signature type does not match funded account"
-            )
 
     def _next_trade_budget(
         self,
@@ -353,12 +373,14 @@ def _quote_for_token(market: Any, token_id: str):
                 token_id=quote.token_id,
                 best_ask=quote.best_ask,
                 tick_size=quote.tick_size,
+                min_order_size=getattr(quote, "min_order_size", None),
             )
         if getattr(quote, "no_token_id", None) == token_id:
             return SimpleNamespace(
                 token_id=quote.no_token_id,
                 best_ask=quote.no_ask,
                 tick_size=quote.tick_size,
+                min_order_size=getattr(quote, "min_order_size", None),
             )
     raise ExecutionRejected("approved token is not available")
 

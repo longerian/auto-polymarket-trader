@@ -126,6 +126,18 @@ through a different Polymarket wallet/signature combination, it reports
 strategy: market-open state, fresh price, maximum price, tick size, and minimum
 order size are checked later for the selected strategy by `execute`.
 
+For a saved strategy, run the full read-only preview before execution:
+
+```powershell
+python trader.py preflight-strategy --strategy STRATEGY_ID
+```
+
+This prints the covered results, current ask, approved limit, tick size,
+exchange minimum size, current risk budget, target shares, maximum loss, profit
+if hit, and every `NO TRADE` reason. The target share count is always rounded
+down. If it falls below the exchange minimum, the program refuses the trade and
+never increases the risk budget merely to reach the minimum.
+
 Before the first live order, also confirm:
 
 - geoblock status allows trading;
@@ -141,6 +153,7 @@ Do not execute until the operator approves the exact strategy ID and preview.
 ```powershell
 python trader.py sync
 python trader.py preflight-live
+python trader.py preflight-strategy --strategy STRATEGY_ID
 python trader.py report --days 30
 ```
 
