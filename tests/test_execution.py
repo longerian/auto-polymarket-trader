@@ -600,6 +600,8 @@ def test_real_storage_loads_executable_strategy_and_active_submission(tmp_path):
 
     strategy, draft = db.load_executable_strategy("strategy-1")
     assert strategy.rules_verified is True
+    assert strategy.event_id == "event-1"
+    assert strategy.league == "epl"
     assert strategy.mode == "conservative"
     assert strategy.covered_outcomes == (Outcome.HOME, Outcome.DRAW)
     assert draft.token_id == "no-away"

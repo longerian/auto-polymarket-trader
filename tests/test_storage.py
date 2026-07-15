@@ -141,6 +141,27 @@ def _insert_strategy(db: Storage) -> None:
         )
 
 
+def test_load_market_identity_returns_persisted_event_and_league(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market("market-1"), datetime(2026, 7, 12, tzinfo=UTC))
+
+    identity = db.load_market_identity("market-1")
+
+    assert identity.event_id == "event-1"
+    assert identity.league == "epl"
+
+
+def test_load_market_identity_rejects_unknown_market(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(LookupError, match="market 'missing' does not exist"):
+        db.load_market_identity("missing")
+
+
 def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

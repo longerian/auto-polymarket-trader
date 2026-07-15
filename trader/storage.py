@@ -2,6 +2,7 @@ import json
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -16,6 +17,12 @@ from trader.models import (
 )
 
 ACTIVE_ORDER_STATUSES = ("live", "matched", "pending_submit")
+
+
+@dataclass(frozen=True)
+class MarketIdentity:
+    event_id: str
+    league: str
 
 
 class DuplicateSubmission(RuntimeError):
@@ -62,6 +69,15 @@ class Storage:
             except BaseException:
                 pass
             raise
+
+    def load_market_identity(self, market_id: str) -> MarketIdentity:
+        row = self.conn.execute(
+            "SELECT event_id, league FROM markets WHERE market_id = ?",
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id!r} does not exist")
+        return MarketIdentity(event_id=row["event_id"], league=row["league"])
 
     def reserve_submission(self, key: str, strategy_id: str, created_at: str) -> int:
         normalized_created_at = _normalize_timestamp(created_at)
@@ -229,6 +245,8 @@ class Storage:
             SELECT
                 strategies.*,
                 markets.rules_verified,
+                markets.event_id,
+                markets.league,
                 markets.market_id AS market_id
             FROM strategies
             JOIN markets ON markets.market_id = strategies.market_id
@@ -254,6 +272,8 @@ class Storage:
         strategy = SimpleNamespace(
             id=strategy_id,
             market_id=row["market_id"],
+            event_id=row["event_id"],
+            league=row["league"],
             status="ready" if row["status"] == "candidate" else row["status"],
             valid_until=valid_until,
             rules_verified=bool(row["rules_verified"]),
