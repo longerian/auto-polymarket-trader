@@ -92,7 +92,7 @@ python -m pytest tests/test_models.py tests/test_config.py tests/test_research.p
 
 Expected: all selected tests pass.
 
-- [ ] **Step 5: Commit Task 1**
+- [x] **Step 5: Commit Task 1**
 
 ```powershell
 git add config.toml README.md trader/config.py trader/models.py tests
@@ -160,7 +160,7 @@ python -m ruff check trader/daily.py tests/test_daily.py
 
 Expected: all prepare tests and Ruff pass.
 
-- [ ] **Step 5: Commit Task 2**
+- [x] **Step 5: Commit Task 2**
 
 ```powershell
 git add .gitignore trader/daily.py tests/test_daily.py
@@ -234,7 +234,7 @@ python -m ruff check trader/daily.py tests/test_daily.py
 
 Expected: all daily module tests and Ruff pass.
 
-- [ ] **Step 5: Commit Task 3**
+- [x] **Step 5: Commit Task 3**
 
 ```powershell
 git add trader/daily.py tests/test_daily.py
@@ -303,7 +303,7 @@ git diff --check
 
 Expected: every command exits `0`, all tests pass, and help lists both daily commands.
 
-- [ ] **Step 5: Commit and push**
+- [x] **Step 5: Commit and push**
 
 ```powershell
 git add AGENTS.md README.md docs/superpowers/plans/2026-07-15-daily-decision-workflow.md trader/cli.py tests/test_cli.py tests/test_end_to_end.py
