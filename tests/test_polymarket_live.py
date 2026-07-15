@@ -142,23 +142,29 @@ def test_post_gtd_maps_draft_without_logging_key(order_draft: OrderDraft):
     assert fake_sdk.last_order["order_type"] == sdk_types.OrderType.GTD
 
 
-def test_build_live_gateway_from_env_uses_pinned_sdk_module(monkeypatch):
+def test_build_live_gateway_from_env_uses_pinned_sdk_module(monkeypatch, tmp_path):
     fake_module = _install_fake_py_clob_client_v2(monkeypatch)
+    monkeypatch.chdir(tmp_path)
     for name in (
-        "POLYMARKET_PRIVATE_KEY",
         "POLYMARKET_API_KEY",
         "POLYMARKET_API_SECRET",
         "POLYMARKET_API_PASSPHRASE",
-        "POLYMARKET_FUNDER_ADDRESS",
     ):
-        monkeypatch.setenv(name, f"{name}-value")
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "private-key-value")
+    monkeypatch.setenv("POLYMARKET_FUNDER_ADDRESS", "0xfunder")
     monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "3")
 
     gateway = build_live_gateway_from_env()
+    primary = fake_module.created_clients[0]
+    candidate = gateway.sdk_factory(1, "0xcandidate")
 
     assert isinstance(gateway, PyClobV2Gateway)
-    assert fake_module.created_clients[0].chain_id == 137
-    assert fake_module.created_clients[0].creds.api_key == "POLYMARKET_API_KEY-value"
+    assert primary.chain_id == 137
+    assert primary.derive_calls == 1
+    assert primary.creds is fake_module.derived_creds
+    assert candidate.derive_calls == 0
+    assert candidate.creds is fake_module.derived_creds
 
 
 def test_build_live_gateway_from_env_loads_local_env_file(monkeypatch, tmp_path):
@@ -176,9 +182,6 @@ def test_build_live_gateway_from_env_loads_local_env_file(monkeypatch, tmp_path)
         "\n".join(
             [
                 "POLYMARKET_PRIVATE_KEY=local-private-key",
-                "POLYMARKET_API_KEY=local-api-key",
-                "POLYMARKET_API_SECRET=local-api-secret",
-                "POLYMARKET_API_PASSPHRASE=local-passphrase",
                 "POLYMARKET_FUNDER_ADDRESS=0xlocal-funder",
                 "POLYMARKET_SIGNATURE_TYPE=3",
             ]
@@ -192,7 +195,27 @@ def test_build_live_gateway_from_env_loads_local_env_file(monkeypatch, tmp_path)
     assert isinstance(gateway, PyClobV2Gateway)
     assert fake_module.created_clients[0].key == "local-private-key"
     assert fake_module.created_clients[0].funder == "0xlocal-funder"
-    assert fake_module.created_clients[0].creds.api_key == "local-api-key"
+    assert fake_module.created_clients[0].derive_calls == 1
+    assert fake_module.created_clients[0].creds is fake_module.derived_creds
+
+
+def test_build_live_gateway_from_env_sanitizes_credential_derivation_error(
+    monkeypatch, tmp_path
+):
+    fake_module = _install_fake_py_clob_client_v2(monkeypatch)
+    fake_module.derive_error = RuntimeError("response contains private material")
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "private-key-value")
+    monkeypatch.setenv("POLYMARKET_FUNDER_ADDRESS", "0xfunder")
+    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "3")
+
+    with pytest.raises(RuntimeError) as error:
+        build_live_gateway_from_env()
+
+    assert type(error.value).__name__ == "CredentialInitializationError"
+    assert str(error.value) == "unable to derive Polymarket CLOB API credentials"
+    assert "private material" not in str(error.value)
+    assert error.value.__cause__ is None
 
 
 def test_post_gtd_rejects_remote_response_without_order_id(order_draft: OrderDraft):
@@ -518,11 +541,23 @@ def _install_fake_py_clob_client_v2(monkeypatch):
             self.signature_type = signature_type
             self.funder = funder
             self.creds = None
+            self.derive_calls = 0
             fake_module.created_clients.append(self)
+
+        def derive_api_key(self):
+            self.derive_calls += 1
+            if fake_module.derive_error is not None:
+                raise fake_module.derive_error
+            return fake_module.derived_creds
 
         def set_api_creds(self, creds):
             self.creds = creds
 
+    derived_creds = ApiCreds(
+        api_key="derived-api-key",
+        api_secret="derived-api-secret",
+        api_passphrase="derived-passphrase",
+    )
     fake_module = types.SimpleNamespace(
         ApiCreds=ApiCreds,
         ClobClient=ClobClient,
@@ -533,6 +568,8 @@ def _install_fake_py_clob_client_v2(monkeypatch):
         AssetType=sdk_types.AssetType,
         BalanceAllowanceParams=sdk_types.BalanceAllowanceParams,
         created_clients=[],
+        derived_creds=derived_creds,
+        derive_error=None,
     )
     monkeypatch.setitem(sys.modules, "py_clob_client_v2", fake_module)
     return fake_module

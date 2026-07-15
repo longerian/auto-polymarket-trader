@@ -13,6 +13,10 @@ class MissingCredentials(RuntimeError):
     pass
 
 
+class CredentialInitializationError(RuntimeError):
+    pass
+
+
 @dataclass(frozen=True)
 class RemoteOrder:
     order_id: str
@@ -362,14 +366,10 @@ def _collateral_allowance(response: dict[str, Any]) -> Decimal | None:
 def build_live_gateway_from_env() -> LiveGateway:
     load_local_env()
     private_key = required_env("POLYMARKET_PRIVATE_KEY")
-    api_key = required_env("POLYMARKET_API_KEY")
-    api_secret = required_env("POLYMARKET_API_SECRET")
-    api_passphrase = required_env("POLYMARKET_API_PASSPHRASE")
     funder = required_env("POLYMARKET_FUNDER_ADDRESS")
     signature_type = int(os.getenv("POLYMARKET_SIGNATURE_TYPE", "3"))
 
     from py_clob_client_v2 import (
-        ApiCreds,
         AssetType,
         BalanceAllowanceParams,
         ClobClient,
@@ -379,11 +379,20 @@ def build_live_gateway_from_env() -> LiveGateway:
         Side,
     )
 
-    creds = ApiCreds(
-        api_key=api_key,
-        api_secret=api_secret,
-        api_passphrase=api_passphrase,
+    sdk = ClobClient(
+        "https://clob.polymarket.com",
+        key=private_key,
+        chain_id=POLYGON_CHAIN_ID,
+        signature_type=signature_type,
+        funder=funder,
     )
+    try:
+        creds = sdk.derive_api_key()
+    except Exception:
+        raise CredentialInitializationError(
+            "unable to derive Polymarket CLOB API credentials"
+        ) from None
+    sdk.set_api_creds(creds)
 
     def sdk_factory(candidate_signature_type: int, candidate_funder: str):
         client = ClobClient(
@@ -396,7 +405,6 @@ def build_live_gateway_from_env() -> LiveGateway:
         client.set_api_creds(creds)
         return client
 
-    sdk = sdk_factory(signature_type, funder)
     sdk_types = type(
         "SdkTypes",
         (),
