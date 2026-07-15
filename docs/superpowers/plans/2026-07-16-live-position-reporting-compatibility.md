@@ -199,7 +199,7 @@ git add .env.example docs/superpowers/plans/2026-07-16-*.md
 git commit -m "docs: complete July 16 verification plans"
 ```
 
-- [ ] **Step 4: Inspect state and push**
+- [x] **Step 4: Inspect state and push**
 
 Run:
 

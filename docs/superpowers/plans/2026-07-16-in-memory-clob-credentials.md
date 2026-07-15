@@ -238,7 +238,7 @@ git log -5 --oneline
 Expected: no uncommitted implementation changes and the new commits are on
 `codex/implement-mvp`.
 
-- [ ] **Step 5: Push the verified branch**
+- [x] **Step 5: Push the verified branch**
 
 ```powershell
 git push origin codex/implement-mvp
