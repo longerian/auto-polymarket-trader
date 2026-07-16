@@ -9,6 +9,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Self
 
+from trader.config import StrategyDefinitionConfig
+from trader.migrations import apply_migrations
 from trader.models import (
     FootballMarket,
     MarketResolution,
@@ -16,8 +18,6 @@ from trader.models import (
     ResearchAssessment,
     StrategyCandidate,
 )
-from trader.config import StrategyDefinitionConfig
-from trader.migrations import apply_migrations
 from trader.strategy_versions import (
     DEFAULT_STRATEGY_DEFINITION,
     DEFAULT_STRATEGY_DEFINITIONS,

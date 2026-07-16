@@ -20,8 +20,8 @@ from trader.models import (
     OrderDraft,
     Outcome,
     OutcomeQuote,
-    StrategyMode,
     StrategyLifecycle,
+    StrategyMode,
 )
 from trader.storage import Storage
 
