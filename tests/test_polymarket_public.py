@@ -342,6 +342,86 @@ def test_refresh_market_fails_closed_without_any_event_identity(
         client.refresh_market("market-ars-che-home")
 
 
+def test_resolve_market_accepts_exactly_one_resolved_three_way_winner(
+    public_client_factory,
+) -> None:
+    client = public_client_factory()
+    event = client.http.gamma_payload["events"][0]
+    event.update({"closed": True, "ended": True})
+    prices = (("0", "1"), ("0", "1"), ("1", "0"))
+    for index, (market, outcome_prices) in enumerate(
+        zip(event["markets"], prices, strict=True), start=1
+    ):
+        market.update(
+            {
+                "closed": True,
+                "closedTime": f"2026-08-02T17:0{index}:00Z",
+                "outcomes": '["Yes", "No"]',
+                "outcomePrices": json.dumps(outcome_prices),
+                "umaResolutionStatus": "resolved",
+            }
+        )
+
+    resolution = client.resolve_market(
+        "market-ars-che-home",
+        event_id="event-ars-che-2026-08-02",
+        league="epl",
+    )
+
+    assert resolution is not None
+    assert resolution.market_id == "market-ars-che-home"
+    assert resolution.winning_outcome.value == "away"
+    assert resolution.resolved_at == datetime(2026, 8, 2, 17, 3, tzinfo=UTC)
+    assert resolution.source_payload["id"] == "event-ars-che-2026-08-02"
+
+
+def test_resolve_market_returns_none_while_event_or_leg_is_open(
+    public_client_factory,
+) -> None:
+    client = public_client_factory()
+
+    assert (
+        client.resolve_market(
+            "market-ars-che-home",
+            event_id="event-ars-che-2026-08-02",
+            league="epl",
+        )
+        is None
+    )
+
+
+@pytest.mark.parametrize(
+    "prices",
+    [
+        (("1", "0"), ("1", "0"), ("0", "1")),
+        (("0.5", "0.5"), ("0", "1"), ("0", "1")),
+    ],
+)
+def test_resolve_market_rejects_ambiguous_final_prices(
+    public_client_factory, prices
+) -> None:
+    client = public_client_factory()
+    event = client.http.gamma_payload["events"][0]
+    event.update({"closed": True, "ended": True})
+    for market, outcome_prices in zip(event["markets"], prices, strict=True):
+        market.update(
+            {
+                "closed": True,
+                "closedTime": "2026-08-02T17:00:00Z",
+                "outcomes": '["Yes", "No"]',
+                "outcomePrices": json.dumps(outcome_prices),
+                "umaResolutionStatus": "resolved",
+            }
+        )
+
+    with pytest.raises(MarketRejected, match="unambiguous final winner"):
+        client.resolve_market(
+            "market-ars-che-home",
+            event_id="event-ars-che-2026-08-02",
+            league="epl",
+        )
+
+
 def test_parse_three_way_moneyline_without_fixture_only_outcome_labels(
     public_client_factory,
 ):

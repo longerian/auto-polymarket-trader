@@ -8,7 +8,7 @@ from typing import Any
 
 import httpx
 
-from trader.models import FootballMarket, Outcome, OutcomeQuote
+from trader.models import FootballMarket, MarketResolution, Outcome, OutcomeQuote
 
 GAMMA = "https://gamma-api.polymarket.com"
 CLOB = "https://clob.polymarket.com"
@@ -257,6 +257,73 @@ class PublicPolymarket:
         self._market_events[market_id] = (market.event_id, market.competition)
         return market
 
+    def resolve_market(
+        self,
+        market_id: str,
+        *,
+        event_id: str | None = None,
+        league: str | None = None,
+    ) -> MarketResolution | None:
+        cached_event_id, cached_league = self._market_events.get(
+            market_id, ("", "")
+        )
+        resolved_event_id = event_id or cached_event_id
+        known_league = league or cached_league
+        if not resolved_event_id:
+            raise MarketRejected("event id unavailable")
+        event = self.request_json(f"{GAMMA}/events/{resolved_event_id}")
+        parsed = self._parse_three_way_event(event, known_league or "epl")
+        if parsed is None:
+            raise MarketRejected("requires exactly three outcomes")
+        raw_markets = tuple(event.get("markets", ()))
+        if market_id not in {str(item.get("id")) for item in raw_markets}:
+            raise MarketRejected("resolved event does not contain requested market")
+        if event.get("closed") is not True or event.get("ended") is not True:
+            return None
+        if any(
+            item.get("closed") is not True
+            or str(item.get("umaResolutionStatus", "")).lower() != "resolved"
+            for item in raw_markets
+        ):
+            return None
+
+        winners: list[Outcome] = []
+        resolved_times: list[datetime] = []
+        for raw_market in raw_markets:
+            outcome = _parse_outcome(
+                raw_market, parsed.market.home_team, parsed.market.away_team
+            )
+            outcome_names = _json_array(raw_market.get("outcomes"))
+            prices = _json_array(raw_market.get("outcomePrices"))
+            if len(outcome_names) != 2 or len(prices) != 2:
+                raise MarketRejected("requires an unambiguous final winner")
+            normalized_names = [str(value).strip().lower() for value in outcome_names]
+            if set(normalized_names) != {"yes", "no"}:
+                raise MarketRejected("requires an unambiguous final winner")
+            yes_index = normalized_names.index("yes")
+            no_index = normalized_names.index("no")
+            yes_price = Decimal(str(prices[yes_index]))
+            no_price = Decimal(str(prices[no_index]))
+            if (yes_price, no_price) not in {
+                (Decimal("1"), Decimal("0")),
+                (Decimal("0"), Decimal("1")),
+            }:
+                raise MarketRejected("requires an unambiguous final winner")
+            if yes_price == 1:
+                winners.append(outcome)
+            closed_time = raw_market.get("closedTime")
+            if not closed_time:
+                raise MarketRejected("resolved market is missing close time")
+            resolved_times.append(_parse_datetime(str(closed_time)))
+        if len(winners) != 1:
+            raise MarketRejected("requires an unambiguous final winner")
+        return MarketResolution(
+            market_id=market_id,
+            resolved_at=max(resolved_times),
+            winning_outcome=winners[0],
+            source_payload=event,
+        )
+
     def _parse_three_way_event(
         self, event: dict[str, Any], league: str
     ) -> _ParsedMarket | None:
@@ -405,6 +472,11 @@ def _token_ids(value: Any) -> Any:
         except json.JSONDecodeError:
             return value
     return value
+
+
+def _json_array(value: Any) -> list[Any]:
+    parsed = _token_ids(value)
+    return parsed if isinstance(parsed, list) else []
 
 
 def _parse_datetime(value: str) -> datetime:

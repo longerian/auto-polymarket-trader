@@ -102,6 +102,13 @@ class FootballMarket(BaseModel):
         return self
 
 
+class MarketResolution(BaseModel):
+    market_id: NonEmptyString
+    resolved_at: datetime
+    winning_outcome: Outcome
+    source_payload: dict
+
+
 class StrategyCandidate(BaseModel):
     market_id: NonEmptyString
     mode: StrategyMode
