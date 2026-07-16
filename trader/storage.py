@@ -26,7 +26,7 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit")
+ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit", "unknown_remote")
 UNRESOLVED_SUBMISSION_STATUSES = (*ACTIVE_ORDER_STATUSES, "matched")
 
 
@@ -386,13 +386,14 @@ class Storage:
         return row is not None
 
     def has_open_order_for_market(self, market_id: str) -> bool:
+        placeholders = ",".join("?" for _ in ACTIVE_ORDER_STATUSES)
         row = self.conn.execute(
-            """
+            f"""
             SELECT 1
             FROM orders
             JOIN strategies ON strategies.id = orders.strategy_id
             WHERE strategies.market_id = ?
-              AND orders.status IN (?, ?, ?)
+              AND orders.status IN ({placeholders})
             LIMIT 1
             """,
             (market_id, *ACTIVE_ORDER_STATUSES),

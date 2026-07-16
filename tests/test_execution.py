@@ -19,6 +19,8 @@ from trader.models import (
     StrategyCandidate,
     StrategyMode,
 )
+from trader.operations_models import DiagnosticSeverity
+from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import PlatformFeeUnavailable, RemoteOrder
 from trader.storage import Storage
 
@@ -1023,9 +1025,177 @@ def test_sync_keeps_unavailable_taker_fee_unknown_and_audits(tmp_path) -> None:
     audit = db.conn.execute(
         "SELECT kind FROM audit_events ORDER BY id DESC LIMIT 1"
     ).fetchone()
+    diagnostic = db.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("fill_fee_reconstruction_incomplete", str(local_id)),
+    ).fetchone()
     assert summary.confirmed_fills == 1
     assert fill["fee_amount"] is None
     assert audit["kind"] == "fill_fee_reconstruction_incomplete"
+    assert diagnostic["status"] == "open"
+
+
+def test_sync_opens_attribution_diagnostic_separate_from_fee_diagnostic(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.trades = lambda: [
+        {
+            "id": "ambiguous-trade",
+            "taker_order_id": "other",
+            "maker_orders": [
+                {"order_id": "remote-1"},
+                {"order_id": "remote-1"},
+            ],
+        }
+    ]
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW)
+
+    codes = {
+        row["code"]
+        for row in db.conn.execute(
+            "SELECT code FROM diagnostics WHERE status = 'open'"
+        )
+    }
+    assert summary.attribution_errors == 1
+    assert codes == {"fill_attribution_error"}
+
+
+def test_sync_opens_partial_fill_diagnostic_under_its_own_code(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "original_size": "5",
+        "size_matched": "2",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    service.sync(NOW)
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("partial_fill", str(local_id)),
+    ).fetchone()
+    assert diagnostic is not None
+    assert diagnostic["status"] == "open"
+    assert diagnostic["severity"] == "warning"
+
+
+def test_sync_ignores_malformed_optional_partial_fill_sizes(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "original_size": "invalid",
+        "size_matched": "2",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW)
+
+    assert summary.reconciled_orders == 1
+    assert summary.incomplete_orders == 0
+    assert db.scalar("SELECT COUNT(*) FROM diagnostics") == 0
+
+
+def test_sync_opens_stale_open_order_diagnostic_under_its_own_code(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "expiration": str(int((NOW - timedelta(minutes=1)).timestamp())),
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    service.sync(NOW)
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("stale_open_order", str(local_id)),
+    ).fetchone()
+    order = db.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    assert diagnostic is not None
+    assert diagnostic["status"] == "open"
+    assert order["status"] == "live"
 
 
 def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> None:
@@ -1074,13 +1244,74 @@ def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> N
     summary = service.sync(NOW + timedelta(minutes=1))
 
     row = db.conn.execute("SELECT * FROM orders WHERE id = ?", (local_id,)).fetchone()
-    assert row["status"] == "live"
+    assert row["status"] == "unknown_remote"
     assert row["payload_json"] == '{"known":true}'
     assert summary.reconciled_orders == 0
     assert summary.incomplete_orders == 1
     assert summary.confirmed_fills == 1
     fill = db.conn.execute("SELECT * FROM order_fills").fetchone()
     assert fill["fee_amount"] == "0.040000"
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert diagnostic is not None
+    assert diagnostic["status"] == "open"
+    assert db.has_open_order_for_market("m1") is True
+
+
+def test_later_authoritative_sync_resolves_unknown_remote_without_resubmission(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="unknown_remote",
+        remote_order_id="remote-1",
+        payload_json='{"known":true}',
+        updated_at=NOW,
+    )
+    operations = OperationsStorage(db)
+    operations.upsert_diagnostic(
+        code="remote_order_detail_unavailable",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="order",
+        scope_id=str(local_id),
+        approval_required=True,
+        evidence={"remote_order_id": "remote-1", "error": "timeout"},
+        recommendation="Synchronize again.",
+        now=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_CANCELLED",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW + timedelta(minutes=1))
+
+    order = db.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    diagnostic = db.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert order["status"] == "cancelled"
+    assert diagnostic["status"] == "resolved"
+    assert summary.reconciled_orders == 1
+    assert gateway.post_count == 0
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:

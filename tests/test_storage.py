@@ -1010,7 +1010,37 @@ def test_risk_totals_count_active_strategy_once_and_exclude_inactive(
         Decimal("2.80"),
         Decimal("4.00"),
     )
-    assert set(ACTIVE_ORDER_STATUSES) == {"pending_submit", "live", "delayed"}
+    assert set(ACTIVE_ORDER_STATUSES) == {
+        "pending_submit",
+        "live",
+        "delayed",
+        "unknown_remote",
+    }
+
+
+def test_unknown_remote_blocks_same_strategy_and_market_and_reserves_risk(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db, max_loss="2.00")
+    order_id = db.reserve_submission(
+        "key-unknown", "strategy-1", "2026-07-12T00:00:00Z"
+    )
+    db.update_order(
+        order_id,
+        status="unknown_remote",
+        remote_order_id="remote-unknown",
+        payload_json='{"max_loss":"2.00"}',
+        updated_at=datetime(2026, 7, 12, 1, tzinfo=UTC),
+    )
+
+    assert db.has_active_submission("strategy-1") is True
+    assert db.has_open_order_for_market("market-1") is True
+    assert db.risk_totals(date(2026, 7, 12)) == (
+        Decimal("2.00"),
+        Decimal("2.00"),
+    )
 
 
 def test_matched_order_without_confirmed_fill_blocks_resubmit_and_keeps_risk(
