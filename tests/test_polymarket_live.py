@@ -71,6 +71,9 @@ class CurrentReadOnlySdk:
     def get_trades(self):
         return [{"id": "trade-current", "asset_id": "token"}]
 
+    def get_order(self, order_id):
+        return {"id": order_id, "status": "ORDER_STATUS_LIVE"}
+
     def get_address(self):
         return "0xsigner"
 
@@ -240,6 +243,15 @@ def test_gateway_uses_current_sdk_read_methods_when_legacy_names_are_absent():
     assert gateway.open_orders() == [{"id": "order-current", "status": "LIVE"}]
     assert gateway.trades() == [{"id": "trade-current", "asset_id": "token"}]
     assert gateway.positions() == []
+
+
+def test_gateway_reads_one_remote_order_by_id():
+    gateway = PyClobV2Gateway(CurrentReadOnlySdk())
+
+    assert gateway.order("remote-1") == {
+        "id": "remote-1",
+        "status": "ORDER_STATUS_LIVE",
+    }
 
 
 def test_gateway_derives_api_creds_once_when_read_request_rejects_api_key():
