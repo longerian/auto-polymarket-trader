@@ -149,7 +149,10 @@ Commit: `feat: reconcile orders and fills during sync`
 
 - [ ] **Step 1: Write failing risk-state tests**
 
-Cover live unfilled, fully matched, partially filled then cancelled, cancelled unfilled, and settled strategies. Assert a strategy is counted once.
+Cover live unfilled, matched awaiting fill confirmation, fully matched and
+confirmed, partially filled then cancelled, cancelled unfilled, and settled
+strategies. Assert a strategy is counted once and cannot be resubmitted while a
+matched fill is still confirming.
 
 - [ ] **Step 2: Confirm failures**
 

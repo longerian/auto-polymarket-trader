@@ -119,6 +119,8 @@ If a trade cannot be attributed unambiguously, sync records an audit error and f
 Risk totals are calculated per strategy without double counting:
 
 - with any open order, reserve the strategy's planned maximum loss;
+- with a remote `matched` order but no confirmed fill yet, keep the planned
+  maximum loss reserved and block resubmission until confirmation or failure;
 - with no open order but confirmed unresolved fills, reserve confirmed acquisition cost plus authoritative fees;
 - after verified settlement, reserve zero;
 - for partially filled then cancelled orders, reserve only the confirmed unresolved filled cost;
