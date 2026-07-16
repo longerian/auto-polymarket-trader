@@ -714,7 +714,82 @@ def test_risk_totals_count_active_strategy_once_and_exclude_inactive(
     )
 
     assert db.risk_totals(date(2026, 7, 12)) == (
-        Decimal("2.80"),
-        Decimal("4.00"),
+        Decimal("0.80"),
+        Decimal("2.00"),
     )
-    assert set(ACTIVE_ORDER_STATUSES) == {"pending_submit", "live", "matched"}
+    assert set(ACTIVE_ORDER_STATUSES) == {"pending_submit", "live", "delayed"}
+
+
+def test_risk_totals_reserve_confirmed_unresolved_fill_cost_without_double_count(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    for number in range(1, 6):
+        _save_strategy(
+            db,
+            strategy_id=f"strategy-{number}",
+            market_id=f"market-{number}",
+            max_loss="1.20",
+        )
+
+    order_ids = []
+    statuses = ("live", "matched", "cancelled", "cancelled", "matched")
+    for number, status in enumerate(statuses, start=1):
+        order_id = db.reserve_submission(
+            f"key-{number}",
+            f"strategy-{number}",
+            "2026-07-11T23:00:00Z" if number == 2 else "2026-07-12T00:00:00Z",
+        )
+        db.update_order(
+            order_id,
+            status=status,
+            remote_order_id=f"remote-{number}",
+            payload_json='{"max_loss":"1.20"}',
+            updated_at=datetime(2026, 7, 12, number, tzinfo=UTC),
+        )
+        order_ids.append(order_id)
+
+    def add_fill(number: int, *, size: str, fee: str | None) -> None:
+        db.upsert_order_fill(
+            order_ids[number - 1],
+            {
+                "remote_trade_id": f"trade-{number}",
+                "status": "confirmed",
+                "matched_at": "2026-07-12T02:00:00Z",
+                "token_id": "token-home",
+                "side": "BUY",
+                "price": Decimal("0.40"),
+                "size": Decimal(size),
+                "liquidity_role": "taker",
+                "fee_rate": Decimal("30"),
+                "fee_amount": None if fee is None else Decimal(fee),
+                "raw": {"id": f"trade-{number}"},
+            },
+            datetime(2026, 7, 12, 2, tzinfo=UTC),
+        )
+
+    add_fill(1, size="1", fee=None)  # open order still reserves planned loss
+    add_fill(2, size="5", fee="0.10")
+    add_fill(3, size="2", fee=None)
+    add_fill(5, size="2", fee="0")
+    with db.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                executed_shares, executed_cost, fee_amount, payout,
+                realized_pnl, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "strategy-5", "market-5", "2026-07-12T03:00:00Z", "home",
+                1, "0.60", "executed", "2", "0.80", "0", "2", "1.20", "{}",
+            ),
+        )
+
+    assert db.risk_totals(date(2026, 7, 12)) == (
+        Decimal("4.10"),
+        Decimal("4.10"),
+    )

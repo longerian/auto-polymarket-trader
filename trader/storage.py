@@ -16,7 +16,7 @@ from trader.models import (
     StrategyCandidate,
 )
 
-ACTIVE_ORDER_STATUSES = ("live", "matched", "pending_submit")
+ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit")
 
 
 @dataclass(frozen=True)
@@ -492,34 +492,72 @@ class Storage:
         return account if isinstance(account, dict) else None
 
     def risk_totals(self, day: date) -> tuple[Decimal, Decimal]:
-        rows = self.conn.execute(
+        strategy_rows = self.conn.execute(
             """
-            SELECT
-                orders.id,
-                orders.strategy_id,
-                orders.created_at,
-                orders.updated_at,
-                orders.payload_json AS order_payload_json,
-                strategies.payload_json AS strategy_payload_json
-            FROM orders
-            JOIN strategies ON strategies.id = orders.strategy_id
-            WHERE orders.status IN (?, ?, ?)
-            ORDER BY orders.strategy_id, orders.updated_at DESC, orders.id DESC
+            SELECT strategies.id, strategies.payload_json
+            FROM strategies
+            LEFT JOIN strategy_results
+              ON strategy_results.strategy_id = strategies.id
+            WHERE strategy_results.strategy_id IS NULL
+              AND EXISTS(
+                SELECT 1 FROM orders WHERE orders.strategy_id = strategies.id
+              )
+            ORDER BY strategies.id
             """,
-            ACTIVE_ORDER_STATUSES,
         ).fetchall()
         daily_risk = Decimal(0)
         unresolved_risk = Decimal(0)
-        counted_strategies: set[str] = set()
-        for row in rows:
-            strategy_id = row["strategy_id"]
-            if strategy_id in counted_strategies:
+        day_text = day.isoformat()
+        for strategy in strategy_rows:
+            orders = self.conn.execute(
+                """
+                SELECT id, status, created_at, updated_at, payload_json
+                FROM orders
+                WHERE strategy_id = ?
+                ORDER BY updated_at DESC, id DESC
+                """,
+                (strategy["id"],),
+            ).fetchall()
+            open_orders = [
+                row for row in orders if row["status"] in ACTIVE_ORDER_STATUSES
+            ]
+            fills = self.conn.execute(
+                """
+                SELECT order_fills.*
+                FROM order_fills
+                JOIN orders ON orders.id = order_fills.order_id
+                WHERE orders.strategy_id = ?
+                  AND order_fills.status = 'confirmed'
+                  AND order_fills.side = 'BUY'
+                """,
+                (strategy["id"],),
+            ).fetchall()
+            if open_orders:
+                row = open_orders[0]
+                risk = _order_or_strategy_max_loss(
+                    row["payload_json"], strategy["payload_json"]
+                )
+            else:
+                risk = sum(
+                    (
+                        Decimal(row["price"]) * Decimal(row["size"])
+                        + (
+                            Decimal(row["fee_amount"])
+                            if row["fee_amount"] is not None
+                            else Decimal(0)
+                        )
+                        for row in fills
+                    ),
+                    Decimal(0),
+                )
+            if risk <= 0:
                 continue
-            counted_strategies.add(strategy_id)
-            max_loss = _max_loss(row)
-            unresolved_risk += max_loss
-            if row["created_at"][:10] == day.isoformat():
-                daily_risk += max_loss
+            unresolved_risk += risk
+            activity_today = any(
+                row["created_at"][:10] == day_text for row in orders
+            ) or any(row["matched_at"][:10] == day_text for row in fills)
+            if activity_today:
+                daily_risk += risk
         return daily_risk, unresolved_risk
 
     def scalar(self, sql: str, params: tuple[Any, ...] = ()) -> Any:
@@ -561,11 +599,13 @@ def _assessment_json(assessment: ResearchAssessment) -> str:
     ).model_dump_json()
 
 
-def _max_loss(row: sqlite3.Row) -> Decimal:
-    order_payload = json.loads(row["order_payload_json"])
+def _order_or_strategy_max_loss(
+    order_payload_json: str, strategy_payload_json: str
+) -> Decimal:
+    order_payload = json.loads(order_payload_json)
     value = order_payload.get("max_loss")
     if value is None:
-        strategy_payload = json.loads(row["strategy_payload_json"])
+        strategy_payload = json.loads(strategy_payload_json)
         value = strategy_payload["estimated_max_loss"]
     return Decimal(str(value))
 
