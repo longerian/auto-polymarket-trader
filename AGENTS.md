@@ -1,0 +1,96 @@
+# Operating Rules
+
+This repository is a Codex-operated Polymarket football workflow. The default
+path is research, preview, manual approval, and strict preflight. Live execution
+is never automatic unless the config is explicitly changed to auto mode and the
+operator has already validated the exact wallet, geography, and risk state.
+
+## Supported competitions and 90-minute market only
+
+Only football 90-minute win/draw/loss markets are in scope. Supported
+competitions are the European major leagues, UEFA competitions, and FIFA World
+Cup style tags configured in `config.toml`. Extra time, penalties, player props,
+totals, corners, cards, scorers, and other derivative markets are out of scope.
+
+## T-24 workflow: scan -> research -> calculate -> preview
+
+Run `python trader.py scan --hours 24`, gather Codex research for each eligible
+market, save a research JSON file, then run `python trader.py calculate
+--research path/to/research.json`. Treat the result as a preview, not permission
+to trade.
+
+Prefer the auditable daily workflow for normal operation:
+
+```text
+python trader.py daily-prepare --hours 48
+Codex researches selected candidates into runs/<RUN_ID>/research/*.json
+python trader.py daily-finalize --run RUN_ID
+```
+
+Prepare is public-only. Finalize is read-only and compares all three modes, but
+only conservative may be recommended. If conservative is blocked, do not fall
+back to balanced or aggressive. Execution remains a separate manual command.
+
+## Strategy definitions are immutable and shadow cannot execute
+
+Treat risk mode and strategy version as separate dimensions. Every generated
+candidate must reference a registered strategy key/version and persist its
+payload schema, parameter snapshot, creation lifecycle, market snapshot, and
+code revision. Changing a decision parameter or rule requires a new semantic
+version; never rewrite definition metadata or historical candidate payloads.
+
+Daily workflows may generate `live` and `shadow` versions together. Only a
+candidate created from a currently live definition may be recommended or
+executed. Draft, paper, shadow, retired, unsupported-schema, and legacy rows
+without a complete version snapshot must fail closed with
+`strategy definition is not live` or the corresponding schema blocker. Promoting a definition never
+makes an older shadow-created candidate executable; generate a fresh candidate.
+
+## Required evidence and contrary review
+
+Research must include evidence links and a non-empty `contrary_case`. Low confidence,
+market disagreement, unclear rules, stale data, missing prices, or veto reasons
+must stop strategy generation. "No trade" is always acceptable.
+
+## Research JSON contract: ranking, confidence, consistency, veto, evidence
+
+Research JSON must contain a complete ranking of `home`, `draw`, and `away`, a
+confidence level, market-consistency judgment, veto reasons, evidence items, and
+a short summary. The system uses this to choose coverage structure; it does not
+invent new probabilities.
+
+## T-2 workflow: cancel/expire -> refresh -> revalidate -> preview
+
+Before kickoff, cancel stale orders if needed, refresh market data, revalidate
+90-minute rules and prices, and show a fresh preview. Do not chase prices.
+
+## Manual confirmation and automatic-mode boundary
+
+Manual mode requires `python trader.py execute --strategy STRATEGY_ID --approve`.
+Auto mode is a separate operational choice and still must pass preflight,
+geoblock, balance, allowance, stale-data, tick-size, idempotency, and risk gates.
+Run `python trader.py preflight-live` before the first live order in a session;
+it is read-only and does not replace the strategy-specific `execute` gates.
+Run `python trader.py preflight-strategy --strategy STRATEGY_ID` for the exact
+read-only order preview. A target size below the exchange minimum is `NO TRADE`;
+never round the risk budget upward to make an order eligible. Read the live
+minimum for the exact selected strategy token, interpret it as contract shares,
+and fail closed when it is missing or non-positive. Do not switch strategy mode
+or token merely to satisfy the minimum.
+
+## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
+
+Do not fabricate probabilities, reintroduce Kelly sizing, log private keys,
+tokens, API secrets, or passphrases, bypass geography checks, bypass manual
+approval, skip stale-data checks, or submit an order after preflight rejection.
+
+## No trade is a valid outcome
+
+If evidence is weak, rules are unclear, markets are stale, prices move away, or
+budget is insufficient, stop. A skipped trade is a good result when the setup is
+not clean.
+
+## Emergency: python trader.py cancel-all
+
+Use `python trader.py cancel-all` to request cancellation of open remote orders,
+then run `python trader.py sync` and inspect the report.

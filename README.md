@@ -1,0 +1,330 @@
+# auto-polymarket-trader
+
+Lightweight Codex-operated workflow for Polymarket football 90-minute
+win/draw/loss markets. The project is intentionally script-first: Codex can run
+the workflow, inspect results, and iterate, while Python code handles storage,
+preflight, sizing caps, reporting, and the optional live SDK boundary.
+
+## Setup
+
+```powershell
+python -m pip install -e ".[dev]"
+```
+
+The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
+reports are written to `reports/`.
+
+## Strategy versions and shadow evaluation
+
+Strategy logic and risk mode are separate. `conservative`, `balanced`, and
+`aggressive` describe result coverage and capital exposure; the strategy key
+and semantic version identify the decision rules that produced a candidate.
+
+The default configuration registers one live definition:
+
+```toml
+[[strategies]]
+key = "football_1x2_coverage"
+version = "1.0.0"
+lifecycle = "live"
+payload_schema_version = 1
+parameters = { balanced_single_threshold = "0.60" }
+```
+
+To compare a changed parameter without risking funds, add a second definition
+with a new version and `lifecycle = "shadow"`. Daily finalization generates the
+live and shadow versions from the same market and research context. Shadow
+candidates are saved and evaluated after settlement, but cannot be executed or
+recommended. Exact preflight reports `strategy definition is not live`.
+
+Changing selection, coverage, limit-price, or sizing parameters requires a new
+minor strategy version. Do not edit parameters under an existing version.
+Promoting a tested shadow version is an explicit configuration change: mark the
+old version `retired` and the new version `live`. Candidates created while a
+definition was shadow remain non-executable after promotion; generate a fresh
+live candidate instead.
+
+On startup, SQLite applies additive migrations and backfills legacy strategies
+as `football_1x2_coverage/1.0.0` with a `legacy-import` code revision. Existing
+orders, fills, settlements, and performance rows are not deleted or rebuilt.
+Keep a backup of `data/trader.db` before deploying a new application schema.
+
+## Public dry run
+
+```powershell
+python trader.py --help
+python trader.py scan --hours 24
+python trader.py diagnose-leagues --days 30
+```
+
+Scanning uses public Polymarket data only. It must not require wallet secrets or
+initialize the live gateway.
+
+`diagnose-leagues` shows, for every configured competition, whether discovery is
+using a Gamma sport tag or a series slug, how many public events were returned,
+how many qualified as 90-minute three-way markets, and the most common rejection
+reasons.
+
+## Codex daily decision workflow
+
+Prepare the next 48 hours of eligible matches using public data only:
+
+```powershell
+python trader.py daily-prepare --hours 48
+```
+
+The command creates `runs/<RUN_ID>/` containing:
+
+- `candidates.json`: complete machine-readable matches and quotes;
+- `candidates.md`: Beijing-time operator table;
+- `research-brief.md`: the exact Codex research instructions;
+- `research/`: one `<candidate-key>.json` file per researched match.
+
+Ask Codex to read those artifacts, research a useful subset with its own web
+access, and save the research JSON files. No Tavily, Brave Search, or model API
+key is required for this operator-triggered workflow. Research must include
+source evidence and a non-empty `contrary_case`; the program does not ask Codex
+to invent a replacement probability.
+
+Then generate the account-aware read-only comparison:
+
+```powershell
+python trader.py daily-finalize --run RUN_ID
+```
+
+The result is written to `strategy-plan.json` and `strategy-plan.md`. All three
+strategy modes are visible, but only conservative mode can be recommended. If
+conservative mode is blocked, the match is `NO TRADE` even when a riskier mode
+could be submitted. Finalize may read the account and market but never submits
+or cancels an order. A real order remains a separate explicit command:
+
+```powershell
+python trader.py execute --strategy STRATEGY_ID --approve
+```
+
+## T-2 recheck and guarded execution
+
+The T-24 plan is research input, not the final batch-execution artifact. When a
+saved match enters the final two-hour window, refresh public books and create a
+late-news research pass:
+
+```powershell
+python trader.py daily-recheck-prepare --run RUN_ID --hours-before 2
+```
+
+This public-only command writes `t2-candidates.json`,
+`t2-research-brief.md`, and templates under `research-t2/`. Ask Codex to check
+late injuries, lineups, weather, travel, and material news, then save each final
+result as `research-t2/<candidate-key>.json`.
+
+Build the fresh account-aware T-2 plan:
+
+```powershell
+python trader.py daily-recheck-finalize --run RUN_ID
+```
+
+It writes `t2-strategy-plan.json` and `t2-strategy-plan.md`, rebuilds all three
+strategy modes from fresh books, and recommends only a READY conservative
+strategy. An older open project order blocks the new recommendation; the
+program never cancels it automatically.
+
+Only the finalized T-2 plan can be batch executed:
+
+```powershell
+python trader.py daily-execute --run RUN_ID --approve
+```
+
+`daily-execute` can spend real funds when live credentials are configured. It
+re-runs the full live preflight immediately before every strategy, rejects the
+plan from 60 seconds before kickoff, submits sequentially, and stops on the
+first failure. Progress is saved to `t2-execution-result.json`. In manual mode,
+`--approve` is mandatory. Auto mode still requires this command to be invoked
+explicitly; it does not install a scheduler or background trader.
+
+## Research JSON example
+
+```json
+{
+  "market_id": "m1",
+  "researched_at": "2026-07-13T12:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Home side has the stronger recent scoring profile.",
+      "source_url": "https://example.com/match-preview",
+      "source_name": "Example Match Preview",
+      "published_at": "2026-07-13T08:30:00Z",
+      "supports": "home",
+      "reliability_note": "Independent pre-match preview."
+    }
+  ],
+  "veto_reasons": [],
+  "contrary_case": "The away side's transition threat could punish the favorite.",
+  "summary": "High-confidence assessment aligned with market ranking."
+}
+```
+
+Then preview strategies:
+
+```powershell
+python trader.py calculate --research path\to\research.json
+```
+
+The system stores conservative, balanced, and aggressive candidates when the
+research is tradeable. It does not use Kelly sizing; fixed maximum-loss caps and
+preflight checks control exposure.
+
+## Manual execution gate
+
+Manual mode is the default. Executing a strategy requires explicit approval:
+
+```powershell
+python trader.py execute --strategy STRATEGY_ID --approve
+```
+
+Without `--approve`, the command exits with code `2`.
+
+## Wallet environment variables
+
+Live commands require a small dedicated wallet and these variables:
+
+```powershell
+$env:POLYMARKET_PRIVATE_KEY = "..."
+$env:POLYMARKET_FUNDER_ADDRESS = "..."
+$env:POLYMARKET_SIGNATURE_TYPE = "3"
+```
+
+If Codex cannot see Windows user environment variables, create a local
+`.env.local` file in the project directory instead:
+
+```text
+POLYMARKET_PRIVATE_KEY=...
+POLYMARKET_FUNDER_ADDRESS=...
+POLYMARKET_SIGNATURE_TYPE=3
+```
+
+The project loads `.env.local` for live commands and does not override variables
+that already exist in the process environment. `.env.local` is ignored by git.
+
+The live gateway derives the wallet's existing CLOB API credentials once per
+command and keeps them in memory only. It does not create, rotate, print, or
+persist credentials. Legacy `POLYMARKET_API_*` values are ignored and may be
+removed from the Windows environment.
+
+Never put real secrets in git, logs, screenshots, issues, or prompts.
+
+## Read-only live preflight
+
+Before any live order, run:
+
+```powershell
+python trader.py preflight-live
+```
+
+This command reads the geoblock result, authenticated open orders, positions,
+cash, collateral allowance, equity, and local daily/open risk capacity. It also
+stores a fresh account snapshot for the execution gate. It never creates or
+cancels an order.
+
+The funded balance must belong to the exact configured funder address and
+signature type used to build orders. If the system can find the balance only
+through a different Polymarket wallet/signature combination, it reports
+`account_config=mismatch` and blocks execution.
+
+`READY` means the account-level checks passed. It does not approve a particular
+strategy: market-open state, fresh price, maximum price, tick size, and minimum
+order size are checked later for the selected strategy by `execute`.
+
+For a saved strategy, run the full read-only preview before execution:
+
+```powershell
+python trader.py preflight-strategy --strategy STRATEGY_ID
+```
+
+This prints the covered results, current ask, approved limit, tick size,
+exchange minimum size, current risk budget, target shares, maximum loss, profit
+if hit, minimum required cost, share shortfall, budget shortfall, and every
+`NO TRADE` reason. Polymarket's `min_order_size` is a number of contract shares,
+so the conservative funding requirement is calculated as:
+
+```text
+minimum_required_cost = min_order_size * limit_price
+```
+
+The exact live minimum for the selected strategy token is authoritative. The
+target share count is always rounded down. If it falls below the minimum, or if
+the minimum is missing or non-positive, the program refuses the trade. It never
+increases the risk budget, switches strategy mode, or selects another token to
+make the order eligible.
+
+Before the first live order, also confirm:
+
+- geoblock status allows trading;
+- cash, open orders, and positions match Polymarket;
+- collateral allowance and the displayed next-trade budget are positive;
+- the strategy preview still has fresh market data;
+- the first live order has maximum loss of `$5` or less.
+
+Do not execute until the operator approves the exact strategy ID and preview.
+
+## Sync and reports
+
+```powershell
+python trader.py sync
+python trader.py settle
+python trader.py preflight-live
+python trader.py preflight-strategy --strategy STRATEGY_ID
+python trader.py report --days 30
+```
+
+Reports are written to:
+
+- `reports/performance.csv`
+- `reports/strategy_versions.csv`
+- `reports/equity.png`
+- `reports/drawdown.png`
+
+`strategy_versions.csv` groups decision hit rate and one-share theoretical
+return separately from actual executed count and realized P&L. Groups include
+strategy key/version, lifecycle at creation, current lifecycle, risk mode,
+T-24/T-2 phase, and league. Filter the grouped export when comparing releases:
+
+```powershell
+python trader.py report --days 30 `
+  --strategy-key football_1x2_coverage `
+  --strategy-version 1.1.0
+```
+
+`sync` reads each project-owned remote order by exact order ID and attributes
+confirmed maker/taker fills without importing unrelated wallet trades. A
+filled or partially filled position continues to consume risk until settlement.
+
+`settle` is public-only. It records a winner only when all three 90-minute legs
+are resolved and exactly one YES outcome equals 1. Strategy results are kept in
+two visibly separate ledgers:
+
+- actual P&L comes only from confirmed project fills and exact fees;
+- every saved strategy receives a hit/miss and one-share theoretical return,
+  labeled `not cash P&L`.
+
+If a taker fill does not contain an authoritative fee amount, the result is
+`fee_incomplete` and exact realized P&L remains blank. Hypothetical evaluation
+is never added to account P&L or the equity curve.
+
+## Auto-mode warning
+
+Auto mode is not a shortcut around safety. It only removes the manual
+`--approve` requirement. Geoblock, stale market data, allowance, balance, risk
+caps, idempotency, and tick-size checks still apply.
+
+## Emergency
+
+```powershell
+python trader.py cancel-all
+python trader.py sync
+```
+
+`cancel-all` requests remote order cancellation; `sync` records the latest open
+orders, trades, and positions.

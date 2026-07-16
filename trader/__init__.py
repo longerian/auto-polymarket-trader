@@ -1,0 +1,1 @@
+"""Polymarket football trading package."""

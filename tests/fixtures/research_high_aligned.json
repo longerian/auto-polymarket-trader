@@ -1,0 +1,28 @@
+{
+  "market_id": "m1",
+  "researched_at": "2026-07-13T12:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Home side has the stronger recent scoring profile.",
+      "source_url": "https://example.com/match-preview",
+      "source_name": "Example Match Preview",
+      "published_at": "2026-07-13T08:30:00Z",
+      "supports": "home",
+      "reliability_note": "Independent pre-match preview with team form context."
+    },
+    {
+      "claim": "Away side enters with multiple defensive absences.",
+      "source_url": "https://example.org/team-news",
+      "source_name": "Example Team News",
+      "published_at": "2026-07-13T09:15:00Z",
+      "supports": "home",
+      "reliability_note": "Separate team news report confirming availability."
+    }
+  ],
+  "veto_reasons": [],
+  "contrary_case": "Away transitions remain the main threat.",
+  "summary": "High-confidence assessment aligned with the market ranking."
+}

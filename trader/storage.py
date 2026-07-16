@@ -1,0 +1,873 @@
+import json
+import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from datetime import UTC, date, datetime
+from decimal import Decimal
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, Self
+
+from trader.config import StrategyDefinitionConfig
+from trader.migrations import apply_migrations
+from trader.models import (
+    FootballMarket,
+    MarketResolution,
+    OrderDraft,
+    ResearchAssessment,
+    StrategyCandidate,
+)
+from trader.strategy_versions import (
+    DEFAULT_STRATEGY_DEFINITION,
+    DEFAULT_STRATEGY_DEFINITIONS,
+    canonical_parameters,
+    decode_strategy_candidate,
+    strategy_code_revision,
+)
+
+ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit")
+UNRESOLVED_SUBMISSION_STATUSES = (*ACTIVE_ORDER_STATUSES, "matched")
+
+
+@dataclass(frozen=True)
+class MarketIdentity:
+    event_id: str
+    league: str
+
+
+class DuplicateSubmission(RuntimeError):
+    """An order already exists for the requested idempotency key."""
+
+
+class Storage:
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+        self.conn.row_factory = sqlite3.Row
+
+    @classmethod
+    def open(cls, path: Path) -> "Storage":
+        path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(path)
+        conn.execute("PRAGMA foreign_keys = ON")
+        return cls(conn)
+
+    def initialize(
+        self,
+        definitions: tuple[StrategyDefinitionConfig, ...] = (
+            DEFAULT_STRATEGY_DEFINITIONS
+        ),
+    ) -> None:
+        schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+        self.conn.executescript(schema)
+        apply_migrations(self.conn, definitions)
+        self.conn.execute("PRAGMA foreign_keys = ON")
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self.conn.close()
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        if self.conn.in_transaction:
+            raise RuntimeError("nested transactions are not supported")
+        try:
+            self.conn.execute("BEGIN IMMEDIATE")
+            yield self.conn
+            self.conn.commit()
+        except BaseException:
+            try:
+                self.conn.rollback()
+            except BaseException:
+                pass
+            raise
+
+    def load_market_identity(self, market_id: str) -> MarketIdentity:
+        row = self.conn.execute(
+            "SELECT event_id, league FROM markets WHERE market_id = ?",
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id!r} does not exist")
+        return MarketIdentity(event_id=row["event_id"], league=row["league"])
+
+    def reserve_submission(self, key: str, strategy_id: str, created_at: str) -> int:
+        normalized_created_at = _normalize_timestamp(created_at)
+        try:
+            with self.transaction() as conn:
+                cursor = conn.execute(
+                    """
+                    INSERT INTO orders(
+                        idempotency_key, strategy_id, status, created_at,
+                        updated_at, payload_json
+                    ) VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        key,
+                        strategy_id,
+                        "pending_submit",
+                        normalized_created_at,
+                        normalized_created_at,
+                        "{}",
+                    ),
+                )
+        except sqlite3.IntegrityError as exc:
+            existing = self.conn.execute(
+                "SELECT 1 FROM orders WHERE idempotency_key = ?", (key,)
+            ).fetchone()
+            if existing is not None:
+                raise DuplicateSubmission(key) from exc
+            raise
+        return int(cursor.lastrowid)
+
+    def save_market_snapshot(
+        self, market: FootballMarket, captured_at: datetime
+    ) -> int:
+        normalized_kickoff = _normalize_timestamp(market.kickoff_at)
+        normalized_captured_at = _normalize_timestamp(captured_at)
+        payload_json = market.model_copy(
+            update={"kickoff_at": _utc_datetime(market.kickoff_at)}
+        ).model_dump_json()
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO markets(
+                    market_id, event_id, league, title, starts_at, rules,
+                    rules_verified, neg_risk, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(market_id) DO UPDATE SET
+                    event_id = excluded.event_id,
+                    league = excluded.league,
+                    title = excluded.title,
+                    starts_at = excluded.starts_at,
+                    rules = excluded.rules,
+                    rules_verified = excluded.rules_verified,
+                    neg_risk = excluded.neg_risk,
+                    payload_json = excluded.payload_json
+                """,
+                (
+                    market.market_id,
+                    market.event_id,
+                    market.competition,
+                    market.question,
+                    normalized_kickoff,
+                    market.rules,
+                    int(market.rules_verified),
+                    0,
+                    payload_json,
+                ),
+            )
+            cursor = conn.execute(
+                """
+                INSERT INTO market_snapshots(market_id, captured_at, payload_json)
+                VALUES (?, ?, ?)
+                """,
+                (market.market_id, normalized_captured_at, payload_json),
+            )
+        return int(cursor.lastrowid)
+
+    def save_research(
+        self,
+        research_id: str,
+        phase: str,
+        assessment: ResearchAssessment,
+        created_at: datetime,
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO research_runs(
+                    id, market_id, phase, created_at, assessment_json
+                ) VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    research_id,
+                    assessment.market_id,
+                    phase,
+                    _normalize_timestamp(created_at),
+                    _assessment_json(assessment),
+                ),
+            )
+
+    def save_strategy(
+        self,
+        strategy_id: str,
+        research_id: str,
+        candidate: StrategyCandidate,
+        valid_until: datetime,
+        is_baseline: bool = False,
+        *,
+        definition: StrategyDefinitionConfig | None = None,
+        code_revision: str | None = None,
+    ) -> None:
+        definition = definition or DEFAULT_STRATEGY_DEFINITION
+        with self.transaction() as conn:
+            research = conn.execute(
+                """
+                SELECT market_id, phase, created_at
+                FROM research_runs WHERE id = ?
+                """,
+                (research_id,),
+            ).fetchone()
+            if research is None:
+                raise LookupError(f"research {research_id!r} does not exist")
+            if research["market_id"] != candidate.market_id:
+                raise ValueError("strategy market does not match research market")
+            registered = conn.execute(
+                """
+                SELECT id, lifecycle, payload_schema_version, parameters_json
+                FROM strategy_definitions
+                WHERE strategy_key = ? AND version = ?
+                """,
+                (definition.key, definition.version),
+            ).fetchone()
+            if registered is None:
+                raise LookupError(
+                    f"strategy definition {definition.key}/{definition.version} "
+                    "is not registered"
+                )
+            parameters_json = canonical_parameters(definition.parameters)
+            if (
+                int(registered["payload_schema_version"])
+                != definition.payload_schema_version
+                or registered["parameters_json"] != parameters_json
+            ):
+                raise ValueError("strategy definition does not match registry")
+            snapshot = conn.execute(
+                """
+                SELECT id FROM market_snapshots
+                WHERE market_id = ?
+                ORDER BY captured_at DESC, id DESC LIMIT 1
+                """,
+                (candidate.market_id,),
+            ).fetchone()
+            if snapshot is None:
+                raise LookupError("strategy requires a saved market snapshot")
+            conn.execute(
+                """
+                INSERT INTO strategies(
+                    id, research_id, market_id, mode, is_baseline, status,
+                    valid_until, payload_json, strategy_definition_id,
+                    market_snapshot_id, decision_phase, payload_schema_version,
+                    definition_lifecycle, parameters_json, code_revision,
+                    created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    strategy_id,
+                    research_id,
+                    candidate.market_id,
+                    candidate.mode.value,
+                    int(is_baseline),
+                    "candidate",
+                    _normalize_timestamp(valid_until),
+                    candidate.model_dump_json(),
+                    registered["id"],
+                    snapshot["id"],
+                    research["phase"],
+                    registered["payload_schema_version"],
+                    registered["lifecycle"],
+                    parameters_json,
+                    code_revision or strategy_code_revision(),
+                    research["created_at"],
+                ),
+            )
+
+    def update_order(
+        self,
+        local_id: int,
+        *,
+        status: str,
+        remote_order_id: str | None,
+        payload_json: str,
+        updated_at: datetime,
+    ) -> None:
+        with self.transaction() as conn:
+            cursor = conn.execute(
+                """
+                UPDATE orders
+                SET status = ?, remote_order_id = ?, payload_json = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    status,
+                    remote_order_id,
+                    payload_json,
+                    _normalize_timestamp(updated_at),
+                    local_id,
+                ),
+            )
+            if cursor.rowcount != 1:
+                raise LookupError(f"order {local_id} does not exist")
+
+    def load_executable_strategy(self, strategy_id: str):
+        row = self.conn.execute(
+            """
+            SELECT
+                strategies.*,
+                strategy_definitions.strategy_key,
+                strategy_definitions.version AS strategy_version,
+                strategy_definitions.lifecycle AS current_definition_lifecycle,
+                markets.rules_verified,
+                markets.event_id,
+                markets.league,
+                markets.market_id AS market_id
+            FROM strategies
+            JOIN strategy_definitions
+              ON strategy_definitions.id = strategies.strategy_definition_id
+            JOIN markets ON markets.market_id = strategies.market_id
+            WHERE strategies.id = ?
+            """,
+            (strategy_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"strategy {strategy_id} does not exist")
+        candidate = decode_strategy_candidate(
+            row["payload_json"], int(row["payload_schema_version"])
+        )
+        valid_until = _parse_timestamp(row["valid_until"])
+        draft = OrderDraft(
+            strategy_id=strategy_id,
+            token_id=candidate.instrument_token_id,
+            side=candidate.side,
+            price=candidate.limit_price,
+            size=(candidate.estimated_max_loss / candidate.limit_price).quantize(
+                Decimal("0.01")
+            ),
+            max_loss=candidate.estimated_max_loss,
+            expires_at=valid_until,
+        )
+        strategy = SimpleNamespace(
+            id=strategy_id,
+            market_id=row["market_id"],
+            event_id=row["event_id"],
+            league=row["league"],
+            status="ready" if row["status"] == "candidate" else row["status"],
+            valid_until=valid_until,
+            rules_verified=bool(row["rules_verified"]),
+            mode=candidate.mode.value,
+            covered_outcomes=candidate.covered_outcomes,
+            strategy_key=row["strategy_key"],
+            strategy_version=row["strategy_version"],
+            definition_lifecycle=row["definition_lifecycle"],
+            current_definition_lifecycle=row["current_definition_lifecycle"],
+        )
+        return strategy, draft
+
+    def latest_snapshot_at(self, market_id: str) -> datetime:
+        row = self.conn.execute(
+            """
+            SELECT captured_at FROM market_snapshots
+            WHERE market_id = ?
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """,
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id} has no snapshots")
+        return _parse_timestamp(row["captured_at"])
+
+    def has_active_submission(self, strategy_id: str) -> bool:
+        placeholders = ",".join("?" for _ in UNRESOLVED_SUBMISSION_STATUSES)
+        row = self.conn.execute(
+            f"""
+            SELECT 1 FROM orders
+            WHERE strategy_id = ? AND status IN ({placeholders})
+            LIMIT 1
+            """,
+            (strategy_id, *UNRESOLVED_SUBMISSION_STATUSES),
+        ).fetchone()
+        return row is not None
+
+    def has_open_order_for_market(self, market_id: str) -> bool:
+        row = self.conn.execute(
+            """
+            SELECT 1
+            FROM orders
+            JOIN strategies ON strategies.id = orders.strategy_id
+            WHERE strategies.market_id = ?
+              AND orders.status IN (?, ?, ?)
+            LIMIT 1
+            """,
+            (market_id, *ACTIVE_ORDER_STATUSES),
+        ).fetchone()
+        return row is not None
+
+    def supersede_strategies(
+        self, market_id: str, keep_ids: tuple[str, ...]
+    ) -> None:
+        if not keep_ids:
+            raise ValueError("keep_ids must not be empty")
+        placeholders = ",".join("?" for _ in keep_ids)
+        with self.transaction() as conn:
+            conn.execute(
+                f"""
+                UPDATE strategies
+                SET status = 'superseded'
+                WHERE market_id = ? AND id NOT IN ({placeholders})
+                  AND status IN ('candidate', 'ready')
+                """,
+                (market_id, *keep_ids),
+            )
+
+    def latest_ready_strategy_id(self, mode: str) -> str:
+        row = self.conn.execute(
+            """
+            SELECT id FROM strategies
+            WHERE mode = ? AND status IN ('candidate', 'ready')
+            ORDER BY valid_until DESC, id DESC
+            LIMIT 1
+            """,
+            (mode,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"no ready strategy for mode {mode!r}")
+        return str(row["id"])
+
+    def mark_order_submitted(self, local_id: int, remote, updated_at: str) -> None:
+        self.update_order(
+            local_id,
+            status=remote.status,
+            remote_order_id=remote.order_id,
+            payload_json=json.dumps(remote.raw),
+            updated_at=_parse_timestamp(updated_at),
+        )
+
+    def mark_order_failed(self, local_id: int, message: str, updated_at: str) -> None:
+        self.update_order(
+            local_id,
+            status="failed",
+            remote_order_id=None,
+            payload_json=json.dumps({"error": message}),
+            updated_at=_parse_timestamp(updated_at),
+        )
+
+    def tracked_orders(self) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT orders.id, orders.strategy_id, orders.remote_order_id,
+                   orders.status
+            FROM orders
+            LEFT JOIN strategy_results
+              ON strategy_results.strategy_id = orders.strategy_id
+            WHERE orders.remote_order_id IS NOT NULL
+              AND strategy_results.strategy_id IS NULL
+            ORDER BY orders.id
+            """
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def record_audit(
+        self, kind: str, payload: dict[str, Any], created_at: datetime
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO audit_events(created_at, kind, payload_json)
+                VALUES (?, ?, ?)
+                """,
+                (
+                    _normalize_timestamp(created_at),
+                    kind,
+                    json.dumps(_json_ready(payload)),
+                ),
+            )
+
+    def unresolved_markets(
+        self, market_id: str | None = None
+    ) -> tuple[dict[str, Any], ...]:
+        clauses = ["market_resolutions.market_id IS NULL"]
+        params: list[Any] = []
+        if market_id is not None:
+            clauses.append("markets.market_id = ?")
+            params.append(market_id)
+        rows = self.conn.execute(
+            f"""
+            SELECT DISTINCT markets.market_id, markets.event_id, markets.league
+            FROM markets
+            JOIN strategies ON strategies.market_id = markets.market_id
+            LEFT JOIN market_resolutions
+              ON market_resolutions.market_id = markets.market_id
+            WHERE {' AND '.join(clauses)}
+            ORDER BY markets.starts_at, markets.market_id
+            """,
+            tuple(params),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def save_market_resolution(
+        self, resolution: MarketResolution, source: str = "gamma"
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO market_resolutions(
+                    market_id, resolved_at, winning_outcome, source, payload_json
+                ) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(market_id) DO UPDATE SET
+                    resolved_at = excluded.resolved_at,
+                    winning_outcome = excluded.winning_outcome,
+                    source = excluded.source,
+                    payload_json = excluded.payload_json
+                """,
+                (
+                    resolution.market_id,
+                    _normalize_timestamp(resolution.resolved_at),
+                    resolution.winning_outcome.value,
+                    source,
+                    json.dumps(_json_ready(resolution.source_payload)),
+                ),
+            )
+
+    def strategies_for_market(
+        self, market_id: str
+    ) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT strategies.id, strategies.payload_json,
+                   strategies.payload_schema_version, research_runs.phase
+            FROM strategies
+            JOIN research_runs ON research_runs.id = strategies.research_id
+            WHERE strategies.market_id = ?
+            ORDER BY strategies.id
+            """,
+            (market_id,),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def confirmed_fills_for_strategy(
+        self, strategy_id: str
+    ) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT order_fills.*
+            FROM order_fills
+            JOIN orders ON orders.id = order_fills.order_id
+            WHERE orders.strategy_id = ? AND order_fills.status = 'confirmed'
+            ORDER BY order_fills.matched_at, order_fills.id
+            """,
+            (strategy_id,),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def save_strategy_result(self, result: dict[str, Any]) -> None:
+        values = {
+            key: None if value is None else str(value)
+            for key, value in result.items()
+            if key
+            in {
+                "executed_shares",
+                "executed_cost",
+                "fee_amount",
+                "payout",
+                "realized_pnl",
+            }
+        }
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO strategy_results(
+                    strategy_id, market_id, resolved_at, winning_outcome,
+                    decision_hit, decision_return_per_share, execution_status,
+                    executed_shares, executed_cost, fee_amount, payout,
+                    realized_pnl, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(strategy_id) DO UPDATE SET
+                    market_id = excluded.market_id,
+                    resolved_at = excluded.resolved_at,
+                    winning_outcome = excluded.winning_outcome,
+                    decision_hit = excluded.decision_hit,
+                    decision_return_per_share = excluded.decision_return_per_share,
+                    execution_status = excluded.execution_status,
+                    executed_shares = excluded.executed_shares,
+                    executed_cost = excluded.executed_cost,
+                    fee_amount = excluded.fee_amount,
+                    payout = excluded.payout,
+                    realized_pnl = excluded.realized_pnl,
+                    payload_json = excluded.payload_json
+                """,
+                (
+                    result["strategy_id"],
+                    result["market_id"],
+                    _normalize_timestamp(result["resolved_at"]),
+                    str(result["winning_outcome"]),
+                    int(bool(result["decision_hit"])),
+                    str(result["decision_return_per_share"]),
+                    str(result["execution_status"]),
+                    values.get("executed_shares"),
+                    values.get("executed_cost"),
+                    values.get("fee_amount"),
+                    values.get("payout"),
+                    values.get("realized_pnl"),
+                    json.dumps(_json_ready(result["payload"])),
+                ),
+            )
+
+    def sync_remote_state(
+        self, open_orders, trades, positions, now: datetime, account=None
+    ) -> dict:
+        account_payload = _json_ready(account) if account is not None else None
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO position_snapshots(captured_at, payload_json)
+                VALUES (?, ?)
+                """,
+                (
+                    _normalize_timestamp(now),
+                    json.dumps(
+                        {
+                            "open_orders": open_orders,
+                            "trades": trades,
+                            "positions": positions,
+                            "account": account_payload,
+                        }
+                    ),
+                ),
+            )
+            if account_payload is not None:
+                conn.execute(
+                    """
+                    INSERT INTO account_snapshots(
+                        captured_at, cash, position_value, equity, open_risk
+                    ) VALUES (?, ?, ?, ?, ?)
+                    """,
+                    (
+                        _normalize_timestamp(now),
+                        account_payload["cash"],
+                        account_payload["position_value"],
+                        account_payload["equity"],
+                        account_payload.get("open_risk", "0"),
+                    ),
+                )
+        result = {
+            "open": len(open_orders),
+            "trades": len(trades),
+            "positions": len(positions),
+        }
+        if account_payload is not None:
+            result.update(
+                {
+                    "cash": account_payload["cash"],
+                    "position_value": account_payload["position_value"],
+                    "equity": account_payload["equity"],
+                }
+            )
+        return result
+
+    def upsert_order_fill(
+        self,
+        order_id: int,
+        fill: dict[str, Any],
+        updated_at: datetime,
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO order_fills(
+                    remote_trade_id, order_id, status, matched_at, token_id,
+                    side, price, size, liquidity_role, fee_rate, fee_amount,
+                    updated_at, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(remote_trade_id, order_id) DO UPDATE SET
+                    status = excluded.status,
+                    matched_at = excluded.matched_at,
+                    token_id = excluded.token_id,
+                    side = excluded.side,
+                    price = excluded.price,
+                    size = excluded.size,
+                    liquidity_role = excluded.liquidity_role,
+                    fee_rate = excluded.fee_rate,
+                    fee_amount = excluded.fee_amount,
+                    updated_at = excluded.updated_at,
+                    payload_json = excluded.payload_json
+                """,
+                (
+                    str(fill["remote_trade_id"]),
+                    order_id,
+                    str(fill["status"]),
+                    _normalize_timestamp(str(fill["matched_at"])),
+                    str(fill["token_id"]),
+                    str(fill["side"]),
+                    str(fill["price"]),
+                    str(fill["size"]),
+                    str(fill["liquidity_role"]),
+                    None if fill.get("fee_rate") is None else str(fill["fee_rate"]),
+                    None
+                    if fill.get("fee_amount") is None
+                    else str(fill["fee_amount"]),
+                    _normalize_timestamp(updated_at),
+                    json.dumps(_json_ready(fill["raw"])),
+                ),
+            )
+
+    def latest_account_snapshot(self) -> sqlite3.Row | None:
+        return self.conn.execute(
+            """
+            SELECT * FROM account_snapshots
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """
+        ).fetchone()
+
+    def latest_remote_account_state(self) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            """
+            SELECT payload_json FROM position_snapshots
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """
+        ).fetchone()
+        if row is None:
+            return None
+        payload = json.loads(row["payload_json"])
+        account = payload.get("account")
+        return account if isinstance(account, dict) else None
+
+    def risk_totals(self, day: date) -> tuple[Decimal, Decimal]:
+        strategy_rows = self.conn.execute(
+            """
+            SELECT strategies.id, strategies.payload_json
+            FROM strategies
+            LEFT JOIN strategy_results
+              ON strategy_results.strategy_id = strategies.id
+            WHERE strategy_results.strategy_id IS NULL
+              AND EXISTS(
+                SELECT 1 FROM orders WHERE orders.strategy_id = strategies.id
+              )
+            ORDER BY strategies.id
+            """,
+        ).fetchall()
+        daily_risk = Decimal(0)
+        unresolved_risk = Decimal(0)
+        day_text = day.isoformat()
+        for strategy in strategy_rows:
+            orders = self.conn.execute(
+                """
+                SELECT id, status, created_at, updated_at, payload_json
+                FROM orders
+                WHERE strategy_id = ?
+                ORDER BY updated_at DESC, id DESC
+                """,
+                (strategy["id"],),
+            ).fetchall()
+            open_orders = [
+                row for row in orders if row["status"] in ACTIVE_ORDER_STATUSES
+            ]
+            all_fills = self.conn.execute(
+                """
+                SELECT order_fills.*
+                FROM order_fills
+                JOIN orders ON orders.id = order_fills.order_id
+                WHERE orders.strategy_id = ?
+                """,
+                (strategy["id"],),
+            ).fetchall()
+            fills = [
+                row
+                for row in all_fills
+                if row["status"] == "confirmed" and row["side"] == "BUY"
+            ]
+            if open_orders:
+                row = open_orders[0]
+                risk = _order_or_strategy_max_loss(
+                    row["payload_json"], strategy["payload_json"]
+                )
+            elif not fills and any(row["status"] == "matched" for row in orders):
+                matched_order = next(
+                    row for row in orders if row["status"] == "matched"
+                )
+                risk = _order_or_strategy_max_loss(
+                    matched_order["payload_json"], strategy["payload_json"]
+                )
+            else:
+                risk = sum(
+                    (
+                        Decimal(row["price"]) * Decimal(row["size"])
+                        + (
+                            Decimal(row["fee_amount"])
+                            if row["fee_amount"] is not None
+                            else Decimal(0)
+                        )
+                        for row in fills
+                    ),
+                    Decimal(0),
+                )
+            if risk <= 0:
+                continue
+            unresolved_risk += risk
+            activity_today = any(
+                row["created_at"][:10] == day_text for row in orders
+            ) or any(row["matched_at"][:10] == day_text for row in all_fills)
+            if activity_today:
+                daily_risk += risk
+        return daily_risk, unresolved_risk
+
+    def scalar(self, sql: str, params: tuple[Any, ...] = ()) -> Any:
+        row = self.conn.execute(sql, params).fetchone()
+        return None if row is None else row[0]
+
+
+def _normalize_timestamp(value: datetime | str) -> str:
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped.isdigit():
+            parsed = datetime.fromtimestamp(int(stripped), UTC)
+        else:
+            parsed = datetime.fromisoformat(stripped.replace("Z", "+00:00"))
+    else:
+        parsed = value
+    return _utc_datetime(parsed).isoformat().replace("+00:00", "Z")
+
+
+def _parse_timestamp(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    return _utc_datetime(parsed)
+
+
+def _utc_datetime(value: datetime) -> datetime:
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("timestamp must be timezone-aware")
+    return value.astimezone(UTC)
+
+
+def _assessment_json(assessment: ResearchAssessment) -> str:
+    evidence = tuple(
+        item.model_copy(update={"published_at": _utc_datetime(item.published_at)})
+        if item.published_at is not None
+        else item
+        for item in assessment.evidence
+    )
+    return assessment.model_copy(
+        update={
+            "researched_at": _utc_datetime(assessment.researched_at),
+            "evidence": evidence,
+        }
+    ).model_dump_json()
+
+
+def _order_or_strategy_max_loss(
+    order_payload_json: str, strategy_payload_json: str
+) -> Decimal:
+    order_payload = json.loads(order_payload_json)
+    value = order_payload.get("max_loss")
+    if value is None:
+        strategy_payload = json.loads(strategy_payload_json)
+        value = strategy_payload["estimated_max_loss"]
+    return Decimal(str(value))
+
+
+def _json_ready(value: Any) -> Any:
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _json_ready(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_ready(item) for item in value]
+    return value

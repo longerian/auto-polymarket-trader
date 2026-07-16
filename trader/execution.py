@@ -1,0 +1,639 @@
+import json
+import os
+from dataclasses import dataclass, replace
+from datetime import datetime
+from decimal import ROUND_DOWN, Decimal
+from hashlib import sha256
+from types import SimpleNamespace
+from typing import Any
+
+from trader.fees import (
+    FeeDescriptorError,
+    fee_inclusive_cost,
+    platform_fee_per_share,
+)
+from trader.models import ExecutionMode, OrderDraft
+from trader.polymarket_live import PlatformFeeUnavailable
+from trader.reconciliation import (
+    ReconciliationError,
+    attribute_trade,
+    normalize_order_status,
+    reconstruct_platform_fee,
+)
+
+
+class ExecutionRejected(RuntimeError):
+    pass
+
+
+@dataclass(frozen=True)
+class SyncSummary:
+    open_orders: int
+    trades: int
+    positions: int
+    cash: Decimal | None = None
+    position_value: Decimal | None = None
+    equity: Decimal | None = None
+    collateral_allowance: Decimal | None = None
+    account_config_matches: bool | None = None
+    reconciled_orders: int = 0
+    confirmed_fills: int = 0
+    incomplete_orders: int = 0
+    attribution_errors: int = 0
+
+
+@dataclass(frozen=True)
+class LivePreflightReport:
+    ready: bool
+    execution_mode: str
+    geo_blocked: bool
+    geo_country: str
+    geo_region: str
+    cash: Decimal | None
+    position_value: Decimal | None
+    equity: Decimal | None
+    collateral_allowance: Decimal | None
+    account_config_matches: bool | None
+    open_orders: int
+    positions: int
+    daily_remaining: Decimal | None
+    open_remaining: Decimal | None
+    next_trade_budget: Decimal | None
+    blockers: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class StrategyPreflightReport:
+    ready: bool
+    strategy_id: str
+    mode: str
+    covered_outcomes: tuple[str, ...]
+    execution_mode: str
+    geo_blocked: bool
+    account_config_matches: bool | None
+    cash: Decimal | None
+    equity: Decimal | None
+    collateral_allowance: Decimal | None
+    open_orders: int
+    positions: int
+    limit_price: Decimal
+    current_ask: Decimal | None
+    tick_size: Decimal | None
+    min_order_size: Decimal | None
+    minimum_required_cost: Decimal | None
+    risk_budget: Decimal | None
+    target_size: Decimal | None
+    principal: Decimal | None
+    worst_case_fee: Decimal | None
+    maximum_cost: Decimal | None
+    fee_rate: Decimal | None
+    fee_exponent: int | None
+    fee_source: str | None
+    share_shortfall: Decimal | None
+    budget_shortfall: Decimal | None
+    max_loss: Decimal | None
+    profit_if_hit: Decimal | None
+    blockers: tuple[str, ...]
+    draft: OrderDraft | None
+
+
+@dataclass(frozen=True)
+class CancelSummary:
+    canceled: tuple[str, ...]
+    not_canceled: tuple[str, ...]
+    sync: SyncSummary
+
+
+def idempotency_key(draft: OrderDraft) -> str:
+    expires = draft.expires_at.isoformat() if draft.expires_at else ""
+    value = (
+        f"{draft.strategy_id}|{draft.token_id}|{draft.side}|"
+        f"{draft.price}|{draft.size}|{expires}"
+    )
+    return sha256(value.encode("utf-8")).hexdigest()
+
+
+class ExecutionService:
+    def __init__(self, config: Any, storage: Any, public: Any, live: Any):
+        self.config = config
+        self.storage = storage
+        self.public = public
+        self.live = live
+
+    def execute(self, strategy_id: str, approved: bool, now: datetime):
+        if self._manual_mode and not approved:
+            raise ExecutionRejected("manual mode requires explicit approval")
+        preflight = self.preflight_strategy(strategy_id, now)
+        if not preflight.ready or preflight.draft is None:
+            raise ExecutionRejected("; ".join(preflight.blockers))
+        draft = preflight.draft
+
+        local_id = self.storage.reserve_submission(
+            idempotency_key(draft), strategy_id, now.isoformat()
+        )
+        try:
+            remote = self.live.post_gtd(draft)
+        except Exception as exc:
+            self.storage.mark_order_failed(
+                local_id, self._sanitize(exc), now.isoformat()
+            )
+            raise
+        self.storage.mark_order_submitted(local_id, remote, now.isoformat())
+        return remote
+
+    def sync(self, now: datetime) -> SyncSummary:
+        open_orders = self.live.open_orders()
+        trades = self.live.trades()
+        (
+            reconciled_orders,
+            confirmed_fills,
+            incomplete_orders,
+            attribution_errors,
+        ) = self._reconcile_project_orders(trades, now)
+        account = self._account_state(now)
+        positions = account.get("positions") if account else self.live.positions()
+        if hasattr(self.storage, "sync_remote_state"):
+            self.storage.sync_remote_state(
+                open_orders, trades, positions, now, account=account
+            )
+        return SyncSummary(
+            len(open_orders),
+            len(trades),
+            len(positions),
+            _decimal_mapping_value(account, "cash") if account else None,
+            _decimal_mapping_value(account, "position_value") if account else None,
+            _decimal_mapping_value(account, "equity") if account else None,
+            _decimal_mapping_value(account, "collateral_allowance")
+            if account
+            else None,
+            _bool_mapping_value(account, "balance_matches_configured_order")
+            if account
+            else None,
+            reconciled_orders,
+            confirmed_fills,
+            incomplete_orders,
+            attribution_errors,
+        )
+
+    def _reconcile_project_orders(
+        self, trades: list[dict[str, Any]], now: datetime
+    ) -> tuple[int, int, int, int]:
+        tracked_orders = getattr(self.storage, "tracked_orders", None)
+        if tracked_orders is None:
+            return 0, 0, 0, 0
+        reconciled_orders = 0
+        confirmed_fills = 0
+        incomplete_orders = 0
+        attribution_errors = 0
+        fee_descriptors: dict[str, Any] = {}
+        for tracked in tracked_orders():
+            local_id = int(tracked["id"])
+            remote_order_id = str(tracked["remote_order_id"])
+            try:
+                remote = dict(self.live.order(remote_order_id))
+                status = normalize_order_status(remote.get("status"))
+                if not status:
+                    raise ReconciliationError("remote order status is missing")
+                self.storage.update_order(
+                    local_id,
+                    status=status,
+                    remote_order_id=remote_order_id,
+                    payload_json=json.dumps(remote, default=str),
+                    updated_at=now,
+                )
+                reconciled_orders += 1
+            except Exception as exc:
+                incomplete_orders += 1
+                self._audit_reconciliation(
+                    "order_lookup_incomplete",
+                    local_id,
+                    remote_order_id,
+                    exc,
+                    now,
+                )
+
+            for trade in trades:
+                try:
+                    fill = attribute_trade(trade, remote_order_id)
+                except ReconciliationError as exc:
+                    attribution_errors += 1
+                    self._audit_reconciliation(
+                        "fill_attribution_error",
+                        local_id,
+                        remote_order_id,
+                        exc,
+                        now,
+                    )
+                    continue
+                if fill is None:
+                    continue
+                if fill.fee_amount is None or fill.fee_amount == 0:
+                    try:
+                        descriptor = fee_descriptors.get(fill.token_id)
+                        if descriptor is None:
+                            descriptor = self.live.platform_fee_descriptor(
+                                fill.token_id
+                            )
+                            fee_descriptors[fill.token_id] = descriptor
+                        fill = reconstruct_platform_fee(fill, descriptor)
+                    except (
+                        PlatformFeeUnavailable,
+                        FeeDescriptorError,
+                        AttributeError,
+                    ) as exc:
+                        fill = replace(fill, fee_amount=None)
+                        self._audit_reconciliation(
+                            "fill_fee_reconstruction_incomplete",
+                            local_id,
+                            remote_order_id,
+                            exc,
+                            now,
+                        )
+                self.storage.upsert_order_fill(
+                    local_id, fill.as_storage_dict(), now
+                )
+                if fill.status == "confirmed":
+                    confirmed_fills += 1
+        return (
+            reconciled_orders,
+            confirmed_fills,
+            incomplete_orders,
+            attribution_errors,
+        )
+
+    def _audit_reconciliation(
+        self,
+        kind: str,
+        local_id: int,
+        remote_order_id: str,
+        exc: Exception,
+        now: datetime,
+    ) -> None:
+        record_audit = getattr(self.storage, "record_audit", None)
+        if record_audit is None:
+            return
+        record_audit(
+            kind,
+            {
+                "local_order_id": local_id,
+                "remote_order_id": remote_order_id,
+                "error": self._sanitize(exc),
+            },
+            now,
+        )
+
+    def preflight_live(self, now: datetime) -> LivePreflightReport:
+        geo = self.public.check_geoblock()
+        sync = self.sync(now)
+        daily_remaining, open_remaining = self._risk_remaining(now)
+        blockers: list[str] = []
+        if bool(getattr(geo, "blocked", True)):
+            blockers.append("geographic restriction blocks trading")
+        if sync.cash is None or sync.cash <= 0:
+            blockers.append("collateral balance is unavailable or zero")
+        if sync.collateral_allowance is None or sync.collateral_allowance <= 0:
+            blockers.append("collateral allowance is unavailable or zero")
+        if sync.account_config_matches is not True:
+            blockers.append(
+                "configured funder or signature type does not match funded account"
+            )
+        if daily_remaining is None or daily_remaining <= 0:
+            blockers.append("daily risk capacity is unavailable or exhausted")
+        if open_remaining is None or open_remaining <= 0:
+            blockers.append("open risk capacity is unavailable or exhausted")
+
+        next_trade_budget = self._next_trade_budget(
+            sync, daily_remaining, open_remaining
+        )
+
+        return LivePreflightReport(
+            ready=not blockers,
+            execution_mode=self.config.trading.mode.value,
+            geo_blocked=bool(getattr(geo, "blocked", True)),
+            geo_country=str(getattr(geo, "country", "")),
+            geo_region=str(getattr(geo, "region", "")),
+            cash=sync.cash,
+            position_value=sync.position_value,
+            equity=sync.equity,
+            collateral_allowance=sync.collateral_allowance,
+            account_config_matches=sync.account_config_matches,
+            open_orders=sync.open_orders,
+            positions=sync.positions,
+            daily_remaining=daily_remaining,
+            open_remaining=open_remaining,
+            next_trade_budget=next_trade_budget,
+            blockers=tuple(blockers),
+        )
+
+    def preflight_strategy(
+        self, strategy_id: str, now: datetime
+    ) -> StrategyPreflightReport:
+        strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
+        account = self.preflight_live(now)
+        blockers = list(account.blockers)
+
+        if strategy.status != "ready":
+            blockers.append("strategy is not ready")
+        if (
+            getattr(strategy, "definition_lifecycle", None) != "live"
+            or getattr(strategy, "current_definition_lifecycle", None) != "live"
+        ):
+            blockers.append("strategy definition is not live")
+        if strategy.valid_until <= now:
+            blockers.append("strategy expired")
+        if not strategy.rules_verified:
+            blockers.append("90-minute rules not verified")
+
+        market = self.public.refresh_market(
+            strategy.market_id,
+            event_id=strategy.event_id,
+            league=strategy.league,
+        )
+        if getattr(market, "closed", False):
+            blockers.append("market is not open")
+
+        quote = None
+        try:
+            quote = _quote_for_token(market, base_draft.token_id)
+        except ExecutionRejected as exc:
+            blockers.append(str(exc))
+
+        current_ask = quote.best_ask if quote is not None else None
+        tick_size = quote.tick_size if quote is not None else None
+        min_order_size = quote.min_order_size if quote is not None else None
+        if current_ask is None:
+            blockers.append("current ask is unavailable")
+        elif current_ask > base_draft.price:
+            blockers.append("approved maximum price exceeded")
+        if tick_size is None or tick_size <= 0:
+            blockers.append("tick size is unavailable")
+        else:
+            tick_units = base_draft.price / tick_size
+            if tick_units != tick_units.to_integral_value():
+                blockers.append("price does not align with tick size")
+        valid_minimum = min_order_size is not None and min_order_size > 0
+        if not valid_minimum:
+            blockers.append("minimum order size is unavailable or invalid")
+
+        has_active_submission = getattr(self.storage, "has_active_submission", None)
+        if has_active_submission is not None and has_active_submission(strategy_id):
+            blockers.append("already submitted")
+
+        risk_budget = account.next_trade_budget
+        fee_descriptor = None
+        try:
+            fee_descriptor = self.live.platform_fee_descriptor(
+                base_draft.token_id
+            )
+        except (PlatformFeeUnavailable, FeeDescriptorError, AttributeError):
+            blockers.append("authoritative platform fee is unavailable")
+
+        target_size = None
+        minimum_required_cost = None
+        principal = None
+        worst_case_fee = None
+        maximum_cost = None
+        fee_rate = fee_descriptor.rate if fee_descriptor is not None else None
+        fee_exponent = (
+            fee_descriptor.exponent if fee_descriptor is not None else None
+        )
+        fee_source = fee_descriptor.source if fee_descriptor is not None else None
+        share_shortfall = None
+        budget_shortfall = None
+        max_loss = None
+        profit_if_hit = None
+        if (
+            fee_descriptor is not None
+            and valid_minimum
+            and min_order_size is not None
+            and base_draft.price > 0
+        ):
+            minimum_required_cost = fee_inclusive_cost(
+                fee_descriptor,
+                price=base_draft.price,
+                shares=min_order_size,
+            ).maximum_cost
+            if risk_budget is not None:
+                budget_shortfall = max(
+                    Decimal("0"), minimum_required_cost - risk_budget
+                )
+        if risk_budget is None or risk_budget <= 0:
+            blockers.append("risk budget is unavailable or zero")
+        elif base_draft.price <= 0:
+            blockers.append("approved limit price is invalid")
+        elif fee_descriptor is not None:
+            unit_cost = base_draft.price + platform_fee_per_share(
+                fee_descriptor,
+                price=base_draft.price,
+                liquidity_role="taker",
+            )
+            target_size = (risk_budget / unit_cost).quantize(
+                Decimal("0.01"), rounding=ROUND_DOWN
+            )
+            cost = fee_inclusive_cost(
+                fee_descriptor,
+                price=base_draft.price,
+                shares=target_size,
+            )
+            while target_size > 0 and cost.maximum_cost > risk_budget:
+                target_size -= Decimal("0.01")
+                cost = fee_inclusive_cost(
+                    fee_descriptor,
+                    price=base_draft.price,
+                    shares=target_size,
+                )
+            principal = cost.principal
+            worst_case_fee = cost.fee
+            maximum_cost = cost.maximum_cost
+            max_loss = maximum_cost
+            profit_if_hit = target_size - maximum_cost
+            if valid_minimum and min_order_size is not None:
+                share_shortfall = max(
+                    Decimal("0"), min_order_size - target_size
+                )
+                if target_size < min_order_size:
+                    blockers.append("risk-sized order is below market minimum")
+
+        unique_blockers = tuple(dict.fromkeys(blockers))
+        draft = None
+        if not unique_blockers and target_size is not None and max_loss is not None:
+            draft = base_draft.model_copy(
+                update={"size": target_size, "max_loss": max_loss}
+            )
+
+        return StrategyPreflightReport(
+            ready=not unique_blockers,
+            strategy_id=strategy_id,
+            mode=str(getattr(strategy, "mode", "")),
+            covered_outcomes=tuple(
+                getattr(outcome, "value", str(outcome))
+                for outcome in getattr(strategy, "covered_outcomes", ())
+            ),
+            execution_mode=account.execution_mode,
+            geo_blocked=account.geo_blocked,
+            account_config_matches=account.account_config_matches,
+            cash=account.cash,
+            equity=account.equity,
+            collateral_allowance=account.collateral_allowance,
+            open_orders=account.open_orders,
+            positions=account.positions,
+            limit_price=base_draft.price,
+            current_ask=current_ask,
+            tick_size=tick_size,
+            min_order_size=min_order_size,
+            minimum_required_cost=minimum_required_cost,
+            risk_budget=risk_budget,
+            target_size=target_size,
+            principal=principal,
+            worst_case_fee=worst_case_fee,
+            maximum_cost=maximum_cost,
+            fee_rate=fee_rate,
+            fee_exponent=fee_exponent,
+            fee_source=fee_source,
+            share_shortfall=share_shortfall,
+            budget_shortfall=budget_shortfall,
+            max_loss=max_loss,
+            profit_if_hit=profit_if_hit,
+            blockers=unique_blockers,
+            draft=draft,
+        )
+
+    def cancel_all(self, now: datetime) -> CancelSummary:
+        result = self.live.cancel_all()
+        sync = self.sync(now)
+        return CancelSummary(
+            canceled=tuple(result.get("canceled", ())),
+            not_canceled=tuple(result.get("not_canceled", ())),
+            sync=sync,
+        )
+
+    @property
+    def _manual_mode(self) -> bool:
+        return self.config.trading.mode is ExecutionMode.MANUAL
+
+    def _next_trade_budget(
+        self,
+        sync: SyncSummary,
+        daily_remaining: Decimal | None,
+        open_remaining: Decimal | None,
+    ) -> Decimal | None:
+        risk_config = getattr(self.config, "risk", None)
+        if risk_config is None or sync.equity is None:
+            return None
+        values = [
+            sync.equity * risk_config.per_match_fraction,
+            risk_config.per_match_cap_usd,
+            daily_remaining,
+            open_remaining,
+            sync.cash,
+            sync.collateral_allowance,
+        ]
+        if any(value is None for value in values):
+            return None
+        return max(Decimal("0"), min(values))
+
+    def _risk_remaining(self, now: datetime) -> tuple[Any, Any]:
+        daily_remaining = _decimal_attr(self.storage, "daily_remaining")
+        open_remaining = _decimal_attr(self.storage, "open_remaining")
+        if daily_remaining is not None and open_remaining is not None:
+            return daily_remaining, open_remaining
+
+        risk_totals = getattr(self.storage, "risk_totals", None)
+        latest_account_snapshot = getattr(self.storage, "latest_account_snapshot", None)
+        risk_config = getattr(self.config, "risk", None)
+        if (
+            risk_totals is None
+            or latest_account_snapshot is None
+            or risk_config is None
+        ):
+            return daily_remaining, open_remaining
+
+        snapshot = latest_account_snapshot()
+        if snapshot is None:
+            return daily_remaining, open_remaining
+        equity = _decimal_mapping_value(snapshot, "equity")
+        if equity is None:
+            return daily_remaining, open_remaining
+
+        daily_used, open_used = risk_totals(now.date())
+        daily_limit = min(
+            equity * risk_config.daily_fraction,
+            risk_config.daily_cap_usd,
+        )
+        open_limit = min(
+            equity * risk_config.unresolved_fraction,
+            risk_config.unresolved_cap_usd,
+        )
+        return (
+            max(Decimal("0"), daily_limit - daily_used),
+            max(Decimal("0"), open_limit - open_used),
+        )
+
+    def _sanitize(self, exc: Exception) -> str:
+        message = str(exc)
+        for value in _sensitive_env_values():
+            message = message.replace(value, "<redacted>")
+        message = message.replace("private-key-value", "<redacted>")
+        return f"{type(exc).__name__}: {message}"
+
+    def _account_state(self, now: datetime) -> dict[str, Any] | None:
+        account_state = getattr(self.live, "account_state", None)
+        if account_state is None:
+            return None
+        account = dict(account_state())
+        if hasattr(self.storage, "risk_totals"):
+            account["open_risk"] = self.storage.risk_totals(now.date())[1]
+        return account
+
+
+def _quote_for_token(market: Any, token_id: str):
+    for quote in market.quotes:
+        if quote.token_id == token_id:
+            return SimpleNamespace(
+                token_id=quote.token_id,
+                best_ask=quote.best_ask,
+                tick_size=quote.tick_size,
+                min_order_size=getattr(quote, "min_order_size", None),
+            )
+        if getattr(quote, "no_token_id", None) == token_id:
+            return SimpleNamespace(
+                token_id=quote.no_token_id,
+                best_ask=quote.no_ask,
+                tick_size=quote.tick_size,
+                min_order_size=getattr(quote, "min_order_size", None),
+            )
+    raise ExecutionRejected("approved token is not available")
+
+
+def _sensitive_env_values() -> tuple[str, ...]:
+    markers = ("KEY", "SECRET", "PASSPHRASE", "TOKEN", "PRIVATE")
+    values = []
+    for name, value in os.environ.items():
+        if len(value) >= 4 and any(marker in name.upper() for marker in markers):
+            values.append(value)
+    return tuple(values)
+
+
+def _decimal_attr(target: Any, name: str) -> Any:
+    value = getattr(target, name, None)
+    return None if value is None else _to_decimal(value)
+
+
+def _decimal_mapping_value(target: Any, name: str) -> Any:
+    try:
+        value = target[name]
+    except (IndexError, KeyError, TypeError):
+        return None
+    return None if value is None else _to_decimal(value)
+
+
+def _bool_mapping_value(target: Any, name: str) -> bool | None:
+    try:
+        value = target[name]
+    except (IndexError, KeyError, TypeError):
+        return None
+    return value if isinstance(value, bool) else None
+
+
+def _to_decimal(value: Any) -> Any:
+    return value if hasattr(value, "as_tuple") else Decimal(str(value))

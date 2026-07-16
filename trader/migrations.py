@@ -1,0 +1,277 @@
+import sqlite3
+from collections.abc import Iterable
+from datetime import UTC, datetime
+
+from trader.config import StrategyDefinitionConfig
+from trader.strategy_versions import (
+    DEFAULT_STRATEGY_DEFINITION,
+    canonical_parameters,
+    strategy_code_revision,
+)
+
+CURRENT_SCHEMA_VERSION = 1
+MIGRATION_NAME = "strategy-versioning"
+
+STRATEGY_COLUMNS = {
+    "strategy_definition_id": (
+        "INTEGER REFERENCES strategy_definitions(id)"
+    ),
+    "market_snapshot_id": "INTEGER REFERENCES market_snapshots(id)",
+    "decision_phase": "TEXT CHECK(decision_phase IN ('T24','T2'))",
+    "payload_schema_version": "INTEGER CHECK(payload_schema_version > 0)",
+    "definition_lifecycle": (
+        "TEXT CHECK(definition_lifecycle IN "
+        "('draft','shadow','paper','live','retired'))"
+    ),
+    "parameters_json": "TEXT",
+    "code_revision": "TEXT",
+    "created_at": "TEXT",
+}
+
+
+def apply_migrations(
+    conn: sqlite3.Connection,
+    definitions: Iterable[StrategyDefinitionConfig],
+) -> None:
+    definition_tuple = tuple(definitions)
+    _reject_newer_schema(conn)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        _add_missing_strategy_columns(conn)
+        _create_strategy_indexes(conn)
+        _register_definitions(conn, definition_tuple)
+        _backfill_legacy_strategies(conn)
+        _validate_strategy_snapshots(conn)
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO schema_migrations(version, name, applied_at)
+            VALUES (?, ?, ?)
+            """,
+            (
+                CURRENT_SCHEMA_VERSION,
+                MIGRATION_NAME,
+                _utc_now(),
+            ),
+        )
+        conn.commit()
+    except BaseException:
+        conn.rollback()
+        raise
+
+
+def _reject_newer_schema(conn: sqlite3.Connection) -> None:
+    row = conn.execute("SELECT MAX(version) FROM schema_migrations").fetchone()
+    latest = int(row[0]) if row and row[0] is not None else 0
+    if latest > CURRENT_SCHEMA_VERSION:
+        raise RuntimeError(
+            f"newer database schema {latest} is not supported by "
+            f"version {CURRENT_SCHEMA_VERSION}"
+        )
+
+
+def _add_missing_strategy_columns(conn: sqlite3.Connection) -> None:
+    existing = {
+        row[1] for row in conn.execute("PRAGMA table_info(strategies)").fetchall()
+    }
+    for name, declaration in STRATEGY_COLUMNS.items():
+        if name not in existing:
+            conn.execute(
+                f"ALTER TABLE strategies ADD COLUMN {name} {declaration}"
+            )
+
+
+def _create_strategy_indexes(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE INDEX IF NOT EXISTS idx_strategies_definition
+        ON strategies(strategy_definition_id)
+        """
+    )
+
+
+def _register_definitions(
+    conn: sqlite3.Connection,
+    definitions: tuple[StrategyDefinitionConfig, ...],
+) -> None:
+    if not definitions:
+        raise ValueError("at least one strategy definition is required")
+    revision = strategy_code_revision()
+
+    configured = {(item.key, item.version): item for item in definitions}
+    if (
+        DEFAULT_STRATEGY_DEFINITION.key,
+        DEFAULT_STRATEGY_DEFINITION.version,
+    ) not in configured:
+        legacy_lifecycle = DEFAULT_STRATEGY_DEFINITION.lifecycle
+        if any(
+            item.key == DEFAULT_STRATEGY_DEFINITION.key
+            and item.lifecycle.value == "live"
+            for item in definitions
+        ):
+            legacy_lifecycle = type(legacy_lifecycle).RETIRED
+        legacy = DEFAULT_STRATEGY_DEFINITION.model_copy(
+            update={"lifecycle": legacy_lifecycle}
+        )
+        definitions = (legacy, *definitions)
+
+    for definition in definitions:
+        existing = conn.execute(
+            """
+            SELECT id, payload_schema_version, parameters_json, code_revision
+            FROM strategy_definitions
+            WHERE strategy_key = ? AND version = ?
+            """,
+            (definition.key, definition.version),
+        ).fetchone()
+        parameters_json = canonical_parameters(definition.parameters)
+        if existing is None:
+            continue
+        if (
+            int(existing["payload_schema_version"])
+            != definition.payload_schema_version
+            or existing["parameters_json"] != parameters_json
+            or existing["code_revision"] != revision
+        ):
+            raise RuntimeError(
+                "strategy definition metadata is immutable; publish a new version"
+            )
+
+    for definition in definitions:
+        if definition.lifecycle.value == "live":
+            continue
+        conn.execute(
+            """
+            UPDATE strategy_definitions SET lifecycle = ?
+            WHERE strategy_key = ? AND version = ?
+            """,
+            (definition.lifecycle.value, definition.key, definition.version),
+        )
+
+    for definition in definitions:
+        parameters_json = canonical_parameters(definition.parameters)
+        existing = conn.execute(
+            """
+            SELECT id FROM strategy_definitions
+            WHERE strategy_key = ? AND version = ?
+            """,
+            (definition.key, definition.version),
+        ).fetchone()
+        if existing is None:
+            conn.execute(
+                """
+                INSERT INTO strategy_definitions(
+                    strategy_key, version, lifecycle, payload_schema_version,
+                    parameters_json, code_revision, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    definition.key,
+                    definition.version,
+                    definition.lifecycle.value,
+                    definition.payload_schema_version,
+                    parameters_json,
+                    revision,
+                    _utc_now(),
+                ),
+            )
+        else:
+            conn.execute(
+                """
+                UPDATE strategy_definitions SET lifecycle = ?
+                WHERE id = ?
+                """,
+                (definition.lifecycle.value, existing["id"]),
+            )
+
+
+def _backfill_legacy_strategies(conn: sqlite3.Connection) -> None:
+    definition = conn.execute(
+        """
+        SELECT id, lifecycle, payload_schema_version, parameters_json
+        FROM strategy_definitions
+        WHERE strategy_key = ? AND version = ?
+        """,
+        (
+            DEFAULT_STRATEGY_DEFINITION.key,
+            DEFAULT_STRATEGY_DEFINITION.version,
+        ),
+    ).fetchone()
+    if definition is None:
+        raise RuntimeError("legacy strategy definition is unavailable")
+    conn.execute(
+        """
+        UPDATE strategies
+        SET strategy_definition_id = COALESCE(strategy_definition_id, ?),
+            market_snapshot_id = COALESCE(
+                market_snapshot_id,
+                (
+                    SELECT market_snapshots.id
+                    FROM market_snapshots
+                    JOIN research_runs ON research_runs.id = strategies.research_id
+                    WHERE market_snapshots.market_id = strategies.market_id
+                      AND market_snapshots.captured_at <= research_runs.created_at
+                    ORDER BY market_snapshots.captured_at DESC, market_snapshots.id DESC
+                    LIMIT 1
+                ),
+                (
+                    SELECT id FROM market_snapshots
+                    WHERE market_id = strategies.market_id
+                    ORDER BY captured_at DESC, id DESC LIMIT 1
+                )
+            ),
+            decision_phase = COALESCE(
+                decision_phase,
+                (SELECT phase FROM research_runs WHERE id = strategies.research_id)
+            ),
+            payload_schema_version = COALESCE(payload_schema_version, ?),
+            definition_lifecycle = COALESCE(definition_lifecycle, ?),
+            parameters_json = COALESCE(parameters_json, ?),
+            code_revision = COALESCE(code_revision, 'legacy-import'),
+            created_at = COALESCE(
+                created_at,
+                (
+                    SELECT created_at FROM research_runs
+                    WHERE id = strategies.research_id
+                )
+            )
+        WHERE strategy_definition_id IS NULL
+           OR market_snapshot_id IS NULL
+           OR decision_phase IS NULL
+           OR payload_schema_version IS NULL
+           OR definition_lifecycle IS NULL
+           OR parameters_json IS NULL
+           OR code_revision IS NULL
+           OR created_at IS NULL
+        """,
+        (
+            definition["id"],
+            definition["payload_schema_version"],
+            definition["lifecycle"],
+            definition["parameters_json"],
+        ),
+    )
+
+
+def _validate_strategy_snapshots(conn: sqlite3.Connection) -> None:
+    invalid = conn.execute(
+        """
+        SELECT id FROM strategies
+        WHERE strategy_definition_id IS NULL
+           OR market_snapshot_id IS NULL
+           OR decision_phase IS NULL
+           OR payload_schema_version IS NULL
+           OR definition_lifecycle IS NULL
+           OR parameters_json IS NULL
+           OR code_revision IS NULL
+           OR created_at IS NULL
+        LIMIT 1
+        """
+    ).fetchone()
+    if invalid is not None:
+        raise RuntimeError(
+            f"strategy {invalid['id']!r} lacks a reproducible version snapshot"
+        )
+
+
+def _utc_now() -> str:
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")

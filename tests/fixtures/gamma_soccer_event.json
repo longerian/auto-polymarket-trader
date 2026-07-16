@@ -1,0 +1,102 @@
+{
+  "sports": [
+    {
+      "sport": "epl",
+      "tags": "sports,football,1001"
+    },
+    {
+      "sport": "la_liga",
+      "tags": "sports,football,1002"
+    },
+    {
+      "sport": "bundesliga",
+      "tags": "sports,football,1003"
+    },
+    {
+      "sport": "serie_a",
+      "tags": "sports,football,1004"
+    },
+    {
+      "sport": "ligue_1",
+      "tags": "sports,football,1005"
+    },
+    {
+      "sport": "ucl",
+      "tags": "sports,football,1006"
+    },
+    {
+      "sport": "uel",
+      "tags": "sports,football,1007"
+    },
+    {
+      "sport": "fifa_world_cup",
+      "tags": "sports,football,1008"
+    }
+  ],
+  "events": [
+    {
+      "id": "event-ars-che-2026-08-02",
+      "eventId": "event-ars-che-2026-08-02",
+      "title": "Arsenal vs Chelsea",
+      "slug": "arsenal-chelsea-2026-08-02",
+      "startDate": "2026-08-02T15:00:00Z",
+      "negRisk": true,
+      "homeTeam": "Arsenal",
+      "awayTeam": "Chelsea",
+      "rules": "This market resolves based on regulation time including stoppage time. Extra time and penalties do not count.",
+      "markets": [
+        {
+          "id": "market-ars-che-home",
+          "conditionId": "condition-ars-che-home",
+          "question": "Arsenal to win vs Chelsea?",
+          "sportsMarketType": "moneyline",
+          "outcome": "home",
+          "teamName": "Arsenal",
+          "negRisk": true,
+          "clobTokenIds": [
+            "yes-home-token",
+            "no-home-token"
+          ],
+          "outcomes": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "market-ars-che-draw",
+          "conditionId": "condition-ars-che-draw",
+          "question": "Arsenal vs Chelsea to end in a draw?",
+          "sportsMarketType": "moneyline",
+          "outcome": "draw",
+          "teamName": "Draw",
+          "negRisk": true,
+          "clobTokenIds": [
+            "yes-draw-token",
+            "no-draw-token"
+          ],
+          "outcomes": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "id": "market-ars-che-away",
+          "conditionId": "condition-ars-che-away",
+          "question": "Chelsea to win vs Arsenal?",
+          "sportsMarketType": "moneyline",
+          "outcome": "away",
+          "teamName": "Chelsea",
+          "negRisk": true,
+          "clobTokenIds": [
+            "yes-away-token",
+            "no-away-token"
+          ],
+          "outcomes": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    }
+  ]
+}
