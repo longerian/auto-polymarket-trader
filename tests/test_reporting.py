@@ -1,8 +1,12 @@
+import csv
 import json
 from decimal import Decimal
 
+from trader.config import StrategyDefinitionConfig
+from trader.models import StrategyLifecycle
 from trader.reporting import (
     CSV_FIELDS,
+    STRATEGY_VERSION_FIELDS,
     compute_drawdown,
     compute_metrics,
     compute_selection_uplift,
@@ -41,6 +45,9 @@ def test_report_files_and_empty_database(tmp_path) -> None:
     paths = write_report(storage, tmp_path / "reports", days=30, mode=None, league=None)
 
     assert paths.csv.read_text(encoding="utf-8").splitlines()[0] == ",".join(CSV_FIELDS)
+    assert paths.strategy_versions_csv.read_text(
+        encoding="utf-8"
+    ).splitlines()[0] == ",".join(STRATEGY_VERSION_FIELDS)
     assert paths.equity_png.stat().st_size > 0
     assert paths.drawdown_png.stat().st_size > 0
     assert paths.metrics.total_pnl == Decimal("0")
@@ -299,6 +306,62 @@ def test_report_keeps_actual_pnl_separate_from_non_cash_decision_evaluation(
     assert rows[1].endswith("not cash P&L")
 
 
+def test_report_groups_live_and_shadow_versions_without_mixing_ledgers(
+    tmp_path,
+) -> None:
+    definitions = (
+        _version_definition("1.0.0", StrategyLifecycle.LIVE, "0.60"),
+        _version_definition("1.1.0", StrategyLifecycle.SHADOW, "0.65"),
+    )
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize(definitions)
+    _insert_versioned_report_fixture(storage)
+
+    paths = write_report(storage, tmp_path / "reports", 30, None, None)
+
+    with paths.strategy_versions_csv.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert len(rows) == 2
+    assert {
+        (row["strategy_version"], row["creation_lifecycle"])
+        for row in rows
+    } == {("1.0.0", "live"), ("1.1.0", "shadow")}
+    live = next(row for row in rows if row["strategy_version"] == "1.0.0")
+    shadow = next(row for row in rows if row["strategy_version"] == "1.1.0")
+    assert live["actual_executed_count"] == "1"
+    assert live["actual_realized_pnl"] == "2.00"
+    assert shadow["actual_executed_count"] == "0"
+    assert shadow["actual_realized_pnl"] == "0.00"
+    assert shadow["decision_sample_count"] == "1"
+    assert shadow["decision_hit_rate"] == "1"
+    assert shadow["decision_cumulative_return"] == "0.20"
+    assert shadow["sample_label"] == "<30 observation only"
+
+
+def test_report_strategy_version_filters_only_grouped_output(tmp_path) -> None:
+    definitions = (
+        _version_definition("1.0.0", StrategyLifecycle.LIVE, "0.60"),
+        _version_definition("1.1.0", StrategyLifecycle.SHADOW, "0.65"),
+    )
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize(definitions)
+    _insert_versioned_report_fixture(storage)
+
+    paths = write_report(
+        storage,
+        tmp_path / "reports",
+        30,
+        None,
+        None,
+        strategy_key="football_1x2_coverage",
+        strategy_version="1.1.0",
+    )
+
+    with paths.strategy_versions_csv.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    assert [row["strategy_version"] for row in rows] == ["1.1.0"]
+
+
 def _insert_account(conn, captured_at: str, equity: str) -> None:
     conn.execute(
         """
@@ -364,6 +427,98 @@ def _insert_position_report_fixture(conn, positions: list[dict[str, str]]) -> No
     )
 
 
+def _version_definition(
+    version: str,
+    lifecycle: StrategyLifecycle,
+    threshold: str,
+) -> StrategyDefinitionConfig:
+    return StrategyDefinitionConfig(
+        key="football_1x2_coverage",
+        version=version,
+        lifecycle=lifecycle,
+        payload_schema_version=1,
+        parameters={"balanced_single_threshold": threshold},
+    )
+
+
+def _insert_versioned_report_fixture(storage: Storage) -> None:
+    definitions = {
+        row["version"]: row
+        for row in storage.conn.execute(
+            "SELECT id, version, lifecycle FROM strategy_definitions"
+        ).fetchall()
+    }
+    with storage.transaction() as conn:
+        _insert_account(conn, "2026-07-13T23:00:00Z", "102")
+        conn.execute(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'version-market', 'version-event', 'epl', 'Home vs Away',
+                '2026-07-13T20:00:00Z', '90-minute rules', 1, 1, '{}'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES (
+                'version-research', 'version-market', 'T24',
+                '2026-07-12T00:00:00Z', '{}'
+            )
+            """
+        )
+        for version, lifecycle, status, decision_return, realized_pnl in (
+            ("1.0.0", "live", "executed", "0.30", "2.00"),
+            ("1.1.0", "shadow", "not_executed", "0.20", None),
+        ):
+            strategy_id = f"version-{version}"
+            definition = definitions[version]
+            conn.execute(
+                """
+                INSERT INTO strategies(
+                    id, research_id, market_id, mode, is_baseline, status,
+                    valid_until, payload_json, strategy_definition_id,
+                    decision_phase, payload_schema_version,
+                    definition_lifecycle, parameters_json, code_revision,
+                    created_at
+                ) VALUES (
+                    ?, 'version-research', 'version-market', 'conservative', 0,
+                    'settled', '2026-07-13T18:00:00Z', '{}', ?, 'T24', 1,
+                    ?, ?, 'test-revision', '2026-07-12T00:00:00Z'
+                )
+                """,
+                (
+                    strategy_id,
+                    definition["id"],
+                    lifecycle,
+                    json.dumps(
+                        {
+                            "balanced_single_threshold": (
+                                "0.60" if version == "1.0.0" else "0.65"
+                            )
+                        },
+                        separators=(",", ":"),
+                    ),
+                ),
+            )
+            conn.execute(
+                """
+                INSERT INTO strategy_results(
+                    strategy_id, market_id, resolved_at, winning_outcome,
+                    decision_hit, decision_return_per_share, execution_status,
+                    executed_shares, executed_cost, fee_amount, payout,
+                    realized_pnl, payload_json
+                ) VALUES (
+                    ?, 'version-market', '2026-07-13T22:00:00Z', 'home', 1,
+                    ?, ?, NULL, NULL, NULL, NULL, ?, '{}'
+                )
+                """,
+                (strategy_id, decision_return, status, realized_pnl),
+            )
 def _insert_strategy_with_settlement(
     conn,
     *,

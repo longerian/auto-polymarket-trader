@@ -42,6 +42,26 @@ CSV_FIELDS = [
     "decision_label",
 ]
 
+STRATEGY_VERSION_FIELDS = [
+    "strategy_key",
+    "strategy_version",
+    "creation_lifecycle",
+    "current_lifecycle",
+    "mode",
+    "phase",
+    "league",
+    "decision_sample_count",
+    "decision_hit_count",
+    "decision_hit_rate",
+    "decision_cumulative_return",
+    "actual_executed_count",
+    "actual_realized_pnl",
+    "fee_incomplete_count",
+    "first_observed_at",
+    "last_observed_at",
+    "sample_label",
+]
+
 
 @dataclass(frozen=True)
 class SelectionUplift:
@@ -78,6 +98,7 @@ class PerformanceMetrics:
 @dataclass(frozen=True)
 class ReportPaths:
     csv: Path
+    strategy_versions_csv: Path
     equity_png: Path
     drawdown_png: Path
     metrics: PerformanceMetrics
@@ -125,9 +146,19 @@ def sample_label(count: int) -> str:
     return ">100 parameter review allowed"
 
 
-def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPaths:
+def write_report(
+    storage,
+    output_dir: Path,
+    days: int,
+    mode,
+    league,
+    *,
+    strategy_key: str | None = None,
+    strategy_version: str | None = None,
+) -> ReportPaths:
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "performance.csv"
+    strategy_versions_csv = output_dir / "strategy_versions.csv"
     equity_png = output_dir / "equity.png"
     drawdown_png = output_dir / "drawdown.png"
 
@@ -198,9 +229,169 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
                 }
             )
 
+    _write_strategy_versions_csv(
+        storage,
+        strategy_versions_csv,
+        cutoff=cutoff,
+        as_of=(account_rows[-1]["captured_at"] if account_rows else None),
+        mode=mode,
+        league=league,
+        strategy_key=strategy_key,
+        strategy_version=strategy_version,
+    )
+
     _write_chart(equity_png, equities, "Equity")
     _write_chart(drawdown_png, _drawdown_series(equities), "Drawdown")
-    return ReportPaths(csv_path, equity_png, drawdown_png, metrics)
+    return ReportPaths(
+        csv_path,
+        strategy_versions_csv,
+        equity_png,
+        drawdown_png,
+        metrics,
+    )
+
+
+def _write_strategy_versions_csv(
+    storage,
+    path: Path,
+    *,
+    cutoff: str | None,
+    as_of: str | None,
+    mode,
+    league,
+    strategy_key: str | None,
+    strategy_version: str | None,
+) -> None:
+    conditions: list[str] = []
+    params: list[str] = []
+    if cutoff is not None:
+        conditions.append("strategy_results.resolved_at >= ?")
+        params.append(cutoff)
+    if as_of is not None:
+        conditions.append("strategy_results.resolved_at <= ?")
+        params.append(as_of)
+    if mode is not None:
+        conditions.append("strategies.mode = ?")
+        params.append(str(mode))
+    if league is not None:
+        conditions.append("markets.league = ?")
+        params.append(str(league))
+    if strategy_key is not None:
+        conditions.append("strategy_definitions.strategy_key = ?")
+        params.append(strategy_key)
+    if strategy_version is not None:
+        conditions.append("strategy_definitions.version = ?")
+        params.append(strategy_version)
+    where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
+    rows = storage.conn.execute(
+        f"""
+        SELECT
+            strategy_definitions.strategy_key,
+            strategy_definitions.version AS strategy_version,
+            strategies.definition_lifecycle AS creation_lifecycle,
+            strategy_definitions.lifecycle AS current_lifecycle,
+            strategies.mode,
+            research_runs.phase,
+            markets.league,
+            strategy_results.resolved_at,
+            strategy_results.decision_hit,
+            strategy_results.decision_return_per_share,
+            strategy_results.execution_status,
+            strategy_results.realized_pnl
+        FROM strategy_results
+        JOIN strategies ON strategies.id = strategy_results.strategy_id
+        JOIN strategy_definitions
+          ON strategy_definitions.id = strategies.strategy_definition_id
+        JOIN research_runs ON research_runs.id = strategies.research_id
+        JOIN markets ON markets.market_id = strategies.market_id
+        {where}
+        ORDER BY strategy_definitions.strategy_key,
+                 strategy_definitions.version,
+                 strategies.definition_lifecycle,
+                 strategies.mode,
+                 research_runs.phase,
+                 markets.league,
+                 strategy_results.resolved_at
+        """,
+        tuple(params),
+    ).fetchall()
+
+    groups: dict[tuple[str, ...], dict[str, Any]] = {}
+    for row in rows:
+        key = (
+            row["strategy_key"],
+            row["strategy_version"],
+            row["creation_lifecycle"],
+            row["current_lifecycle"],
+            row["mode"],
+            row["phase"],
+            row["league"],
+        )
+        group = groups.setdefault(
+            key,
+            {
+                "sample_count": 0,
+                "hit_count": 0,
+                "decision_return": Decimal("0"),
+                "executed_count": 0,
+                "realized_pnl": Decimal("0"),
+                "fee_incomplete_count": 0,
+                "first": row["resolved_at"],
+                "last": row["resolved_at"],
+            },
+        )
+        group["sample_count"] += 1
+        group["hit_count"] += int(bool(row["decision_hit"]))
+        group["decision_return"] += _decimal(
+            row["decision_return_per_share"]
+        )
+        group["first"] = min(group["first"], row["resolved_at"])
+        group["last"] = max(group["last"], row["resolved_at"])
+        if (
+            row["execution_status"] == "executed"
+            and row["realized_pnl"] is not None
+        ):
+            group["executed_count"] += 1
+            group["realized_pnl"] += _decimal(row["realized_pnl"])
+        if row["execution_status"] == "fee_incomplete":
+            group["fee_incomplete_count"] += 1
+
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=STRATEGY_VERSION_FIELDS)
+        writer.writeheader()
+        for key in sorted(groups):
+            group = groups[key]
+            count = int(group["sample_count"])
+            hits = int(group["hit_count"])
+            writer.writerow(
+                {
+                    "strategy_key": key[0],
+                    "strategy_version": key[1],
+                    "creation_lifecycle": key[2],
+                    "current_lifecycle": key[3],
+                    "mode": key[4],
+                    "phase": key[5],
+                    "league": key[6],
+                    "decision_sample_count": str(count),
+                    "decision_hit_count": str(hits),
+                    "decision_hit_rate": str(
+                        Decimal(hits) / Decimal(count)
+                        if count
+                        else Decimal("0")
+                    ),
+                    "decision_cumulative_return": str(
+                        group["decision_return"]
+                    ),
+                    "actual_executed_count": str(group["executed_count"]),
+                    "actual_realized_pnl": _money(group["realized_pnl"]),
+                    "fee_incomplete_count": str(
+                        group["fee_incomplete_count"]
+                    ),
+                    "first_observed_at": group["first"],
+                    "last_observed_at": group["last"],
+                    "sample_label": sample_label(count),
+                }
+            )
 
 
 def _account_rows(storage, cutoff: str | None) -> list[Any]:

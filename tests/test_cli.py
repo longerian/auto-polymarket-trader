@@ -88,8 +88,14 @@ class FakeCliApp:
         self.calls.append(("preflight-strategy", strategy_id))
         return "strategy preflight: READY"
 
-    def report(self, *, days: int) -> str:
-        self.calls.append(("report", days))
+    def report(
+        self,
+        *,
+        days: int,
+        strategy_key: str | None = None,
+        strategy_version: str | None = None,
+    ) -> str:
+        self.calls.append(("report", days, strategy_key, strategy_version))
         return "report ok"
 
     def cancel_all(self) -> str:
@@ -146,6 +152,31 @@ def test_scan_and_calculate_do_not_initialize_live_gateway(capsys):
     assert main(["diagnose-leagues", "--days", "30"], app=app) == 0
     assert app.live_gateway_build_count == 0
     assert "scan ok" in capsys.readouterr().out
+
+
+def test_report_dispatches_strategy_version_filters(capsys) -> None:
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    code = main(
+        [
+            "report",
+            "--days",
+            "30",
+            "--strategy-key",
+            "football_1x2_coverage",
+            "--strategy-version",
+            "1.1.0",
+        ],
+        app=app,
+    )
+
+    assert code == 0
+    assert app.calls == [
+        ("report", 30, "football_1x2_coverage", "1.1.0")
+    ]
+    assert "report ok" in capsys.readouterr().out
 
 
 def test_daily_commands_dispatch_with_explicit_run_boundary(capsys):

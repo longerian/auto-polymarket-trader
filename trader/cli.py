@@ -315,11 +315,28 @@ class CodexTraderApp:
             raise ExecutionRejected(message)
         return message
 
-    def report(self, *, days: int) -> str:
+    def report(
+        self,
+        *,
+        days: int,
+        strategy_key: str | None = None,
+        strategy_version: str | None = None,
+    ) -> str:
         from trader.reporting import write_report
 
-        paths = write_report(self.storage, self.reports_dir, days, None, None)
-        return f"report csv: {paths.csv}"
+        paths = write_report(
+            self.storage,
+            self.reports_dir,
+            days,
+            None,
+            None,
+            strategy_key=strategy_key,
+            strategy_version=strategy_version,
+        )
+        return (
+            f"report csv: {paths.csv}; "
+            f"strategy versions: {paths.strategy_versions_csv}"
+        )
 
     def cancel_all(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
@@ -425,6 +442,8 @@ def _build_parser() -> argparse.ArgumentParser:
 
     report = subcommands.add_parser("report", help="write performance report")
     report.add_argument("--days", type=int, default=30)
+    report.add_argument("--strategy-key")
+    report.add_argument("--strategy-version")
 
     subcommands.add_parser("cancel-all", help="cancel all open remote orders")
 
@@ -466,7 +485,11 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
     if args.command == "preflight-strategy":
         return app.preflight_strategy(strategy_id=args.strategy)
     if args.command == "report":
-        return app.report(days=args.days)
+        return app.report(
+            days=args.days,
+            strategy_key=args.strategy_key,
+            strategy_version=args.strategy_version,
+        )
     if args.command == "cancel-all":
         return app.cancel_all()
     if args.command == "diagnose-leagues":
