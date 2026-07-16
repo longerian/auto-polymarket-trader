@@ -39,6 +39,14 @@ class StrategyMode(StrEnum):
     AGGRESSIVE = "aggressive"
 
 
+class StrategyLifecycle(StrEnum):
+    DRAFT = "draft"
+    SHADOW = "shadow"
+    PAPER = "paper"
+    LIVE = "live"
+    RETIRED = "retired"
+
+
 class ExecutionMode(StrEnum):
     MANUAL = "manual"
     AUTO = "auto"

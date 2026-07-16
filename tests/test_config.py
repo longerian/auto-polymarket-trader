@@ -8,10 +8,11 @@ from trader.config import (
     AppConfig,
     CompetitionConfig,
     RiskConfig,
+    StrategyDefinitionConfig,
     TradingConfig,
     load_config,
 )
-from trader.models import StrategyMode
+from trader.models import StrategyLifecycle, StrategyMode
 
 
 def test_load_config_uses_default_risk_limits() -> None:
@@ -29,12 +30,64 @@ def test_trading_config_defaults_to_conservative() -> None:
     assert TradingConfig().strategy_mode is StrategyMode.CONSERVATIVE
 
 
+def test_default_config_has_one_live_strategy_version() -> None:
+    config = load_config(PROJECT_ROOT / "config.toml")
+
+    assert [
+        (definition.key, definition.version, definition.lifecycle)
+        for definition in config.strategies
+    ] == [
+        (
+            "football_1x2_coverage",
+            "1.0.0",
+            StrategyLifecycle.LIVE,
+        )
+    ]
+
+
+def test_app_config_rejects_two_live_versions_for_same_strategy_key() -> None:
+    config = load_config(PROJECT_ROOT / "config.toml")
+    data = config.model_dump()
+    data["strategies"] = [
+        {
+            "key": "football_1x2_coverage",
+            "version": version,
+            "lifecycle": "live",
+            "payload_schema_version": 1,
+            "parameters": {"balanced_single_threshold": "0.60"},
+        }
+        for version in ("1.0.0", "1.1.0")
+    ]
+
+    with pytest.raises(ValidationError, match="one live version"):
+        AppConfig.model_validate(data)
+
+
+def test_strategy_definition_requires_semantic_version() -> None:
+    with pytest.raises(ValidationError):
+        StrategyDefinitionConfig(
+            key="football_1x2_coverage",
+            version="v1",
+            lifecycle=StrategyLifecycle.SHADOW,
+            parameters={"balanced_single_threshold": "0.60"},
+        )
+
+
 @pytest.mark.parametrize(
     ("config_type", "valid_data"),
     [
         (RiskConfig, {}),
         (TradingConfig, {}),
         (CompetitionConfig, {"codes": ["epl"]}),
+        (
+            StrategyDefinitionConfig,
+            {
+                "key": "football_1x2_coverage",
+                "version": "1.0.0",
+                "lifecycle": "live",
+                "parameters": {"balanced_single_threshold": "0.60"},
+            },
+        ),
     ],
 )
 def test_nested_config_models_reject_unknown_keys(

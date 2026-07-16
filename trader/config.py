@@ -5,7 +5,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
-from trader.models import ExecutionMode, StrategyMode
+from trader.models import ExecutionMode, StrategyLifecycle, StrategyMode
 
 UnitFraction = Annotated[Decimal, Field(ge=0, le=1)]
 PositiveDecimal = Annotated[Decimal, Field(gt=0)]
@@ -50,12 +50,55 @@ class CompetitionConfig(BaseModel):
     codes: CompetitionCodes
 
 
+class StrategyDefinitionConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    key: NonEmptyString
+    version: Annotated[
+        str,
+        StringConstraints(strip_whitespace=True, pattern=r"^\d+\.\d+\.\d+$"),
+    ]
+    lifecycle: StrategyLifecycle
+    payload_schema_version: PositiveInt = 1
+    parameters: dict[NonEmptyString, NonEmptyString]
+
+
+def _default_strategy_definitions() -> tuple[StrategyDefinitionConfig, ...]:
+    return (
+        StrategyDefinitionConfig(
+            key="football_1x2_coverage",
+            version="1.0.0",
+            lifecycle=StrategyLifecycle.LIVE,
+            payload_schema_version=1,
+            parameters={"balanced_single_threshold": "0.60"},
+        ),
+    )
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     risk: RiskConfig
     trading: TradingConfig
     competitions: CompetitionConfig
+    strategies: tuple[StrategyDefinitionConfig, ...] = Field(
+        default_factory=_default_strategy_definitions,
+        min_length=1,
+    )
+
+    @model_validator(mode="after")
+    def require_unique_strategy_versions_and_one_live_per_key(self) -> Self:
+        identities = [(item.key, item.version) for item in self.strategies]
+        if len(identities) != len(set(identities)):
+            raise ValueError("strategy key and version must be unique")
+        live_keys = [
+            item.key
+            for item in self.strategies
+            if item.lifecycle is StrategyLifecycle.LIVE
+        ]
+        if len(live_keys) != len(set(live_keys)):
+            raise ValueError("strategy key may have only one live version")
+        return self
 
 
 def load_config(path: str | Path = "config.toml") -> AppConfig:
