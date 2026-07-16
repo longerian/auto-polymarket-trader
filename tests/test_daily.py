@@ -10,6 +10,7 @@ from trader.daily import (
     DailyStrategyPlan,
     finalize_daily_run,
     prepare_daily_run,
+    prepare_t2_run,
 )
 from trader.execution import StrategyPreflightReport
 from trader.models import (
@@ -29,10 +30,15 @@ class FakePublic:
     def __init__(self, markets):
         self.markets = list(markets)
         self.scan_calls = []
+        self.refresh_calls = []
 
     def scan(self, codes, *, starts_after, starts_before):
         self.scan_calls.append((tuple(codes), starts_after, starts_before))
         return list(self.markets)
+
+    def refresh_market(self, market_id, *, event_id, league):
+        self.refresh_calls.append((market_id, event_id, league))
+        return next(market for market in self.markets if market.market_id == market_id)
 
 
 @pytest.fixture
@@ -118,6 +124,55 @@ def test_prepare_refuses_existing_run_before_scanning_or_saving(tmp_path, storag
 
     assert public.scan_calls == []
     assert storage.scalar("SELECT COUNT(*) FROM market_snapshots") == 0
+
+
+def test_prepare_t2_refreshes_only_matches_inside_window_and_writes_templates(
+    tmp_path, storage
+) -> None:
+    selected = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
+    too_early = _market("m2", "Alpha", "Beta", NOW + timedelta(hours=6))
+    public = FakePublic([selected, too_early])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    recheck_now = NOW + timedelta(hours=3, minutes=30)
+
+    result = prepare_t2_run(
+        storage=storage,
+        public=public,
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        hours_before=2,
+        now=recheck_now,
+    )
+
+    manifest = DailyManifest.model_validate_json(
+        result.candidates_json.read_text(encoding="utf-8")
+    )
+    assert [candidate.market_id for candidate in manifest.candidates] == ["m1"]
+    assert public.refresh_calls == [("m1", "event-m1", "epl")]
+    assert result.research_dir == prepared.run_dir / "research-t2"
+    assert (result.research_dir / "m001.template.json").exists()
+    assert "late injuries" in result.research_brief.read_text(encoding="utf-8")
+    assert storage.scalar("SELECT COUNT(*) FROM market_snapshots") == 3
+
+
+def test_prepare_t2_rejects_changed_match_identity(tmp_path, storage) -> None:
+    original = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    changed = original.model_copy(update={"away_team": "Different"})
+    prepared = prepare_daily_run(
+        storage, FakePublic([original]), ("epl",), tmp_path / "runs", 24, NOW
+    )
+
+    with pytest.raises(ValueError, match="identity changed"):
+        prepare_t2_run(
+            storage,
+            FakePublic([changed]),
+            tmp_path / "runs",
+            prepared.run_id,
+            2,
+            NOW + timedelta(minutes=30),
+        )
 
 
 def test_finalize_saves_and_compares_all_modes_with_conservative_recommendation(

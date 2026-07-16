@@ -1,3 +1,4 @@
+import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -117,6 +118,15 @@ class DailyFinalizeResult:
     plan: DailyStrategyPlan
 
 
+@dataclass(frozen=True)
+class T2PrepareResult:
+    run_id: str
+    run_dir: Path
+    candidates_json: Path
+    research_brief: Path
+    research_dir: Path
+
+
 def prepare_daily_run(
     storage,
     public,
@@ -176,6 +186,91 @@ def prepare_daily_run(
         run_dir=run_dir,
         candidates_json=candidates_json,
         candidates_markdown=candidates_markdown,
+        research_brief=research_brief,
+        research_dir=research_dir,
+    )
+
+
+def prepare_t2_run(
+    storage,
+    public,
+    runs_dir: Path,
+    run_id: str,
+    hours_before: int,
+    now: datetime,
+) -> T2PrepareResult:
+    if hours_before <= 0:
+        raise ValueError("hours_before must be positive")
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    run_dir = _validated_run_dir(Path(runs_dir), run_id)
+    manifest_path = run_dir / "candidates.json"
+    if not manifest_path.exists():
+        raise LookupError(f"daily run does not exist: {run_id}")
+    candidates_json = run_dir / "t2-candidates.json"
+    research_brief = run_dir / "t2-research-brief.md"
+    research_dir = run_dir / "research-t2"
+    if candidates_json.exists() or research_brief.exists() or research_dir.exists():
+        raise FileExistsError(f"T2 research run already exists: {run_id}")
+    original = DailyManifest.model_validate_json(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    if original.run_id != run_id:
+        raise ValueError("daily manifest run ID does not match directory")
+
+    refreshed_candidates = []
+    for candidate in original.candidates:
+        remaining = candidate.kickoff_utc - now.astimezone(UTC)
+        if remaining <= timedelta(0) or remaining > timedelta(hours=hours_before):
+            continue
+        market = public.refresh_market(
+            candidate.market_id,
+            event_id=candidate.event_id,
+            league=candidate.competition,
+        )
+        if (
+            market.market_id != candidate.market_id
+            or market.event_id != candidate.event_id
+            or market.home_team != candidate.home_team
+            or market.away_team != candidate.away_team
+        ):
+            raise ValueError(f"candidate {candidate.candidate_key} identity changed")
+        refreshed_remaining = market.kickoff_at.astimezone(UTC) - now.astimezone(UTC)
+        if refreshed_remaining <= timedelta(0) or refreshed_remaining > timedelta(
+            hours=hours_before
+        ):
+            continue
+        storage.save_market_snapshot(market, now)
+        refreshed_candidates.append(_candidate(candidate.candidate_key, market))
+
+    manifest = DailyManifest(
+        run_id=run_id,
+        created_at=now.astimezone(UTC),
+        horizon_hours=hours_before,
+        candidates=tuple(refreshed_candidates),
+    )
+    research_dir.mkdir()
+    _atomic_write(candidates_json, manifest.model_dump_json(indent=2) + "\n")
+    _atomic_write(research_brief, _t2_research_brief(manifest))
+    for candidate in manifest.candidates:
+        template = {
+            "template_only": True,
+            "market_id": candidate.market_id,
+            "required_focus": [
+                "late injuries and suspensions",
+                "confirmed or likely starting lineups",
+                "weather, travel, and material late news",
+            ],
+            "output_file": f"{candidate.candidate_key}.json",
+        }
+        _atomic_write(
+            research_dir / f"{candidate.candidate_key}.template.json",
+            json.dumps(template, indent=2) + "\n",
+        )
+    return T2PrepareResult(
+        run_id=run_id,
+        run_dir=run_dir,
+        candidates_json=candidates_json,
         research_brief=research_brief,
         research_dir=research_dir,
     )
@@ -707,6 +802,17 @@ as `research/<candidate-key>.json` with this contract:
 }}
 ```
 """
+
+
+def _t2_research_brief(manifest: DailyManifest) -> str:
+    return (
+        f"# Codex T-2 research brief {manifest.run_id}\n\n"
+        "Recheck late injuries, confirmed or likely starting lineups, weather, "
+        "travel, and material late news. Do not invent a probability. Replace "
+        "each `research-t2/<candidate-key>.json` using the same strict schema "
+        "shown below. Template files are references only.\n\n"
+        + _research_brief(manifest).split("\n", 2)[-1]
+    )
 
 
 def _display(value: object | None) -> str:
