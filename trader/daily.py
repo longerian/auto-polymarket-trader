@@ -4,6 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -216,28 +217,40 @@ def prepare_t2_run(
     run_id: str,
     hours_before: int,
     now: datetime,
+    candidate_key: str | None = None,
 ) -> T2PrepareResult:
     if hours_before <= 0:
         raise ValueError("hours_before must be positive")
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
-    run_dir = _validated_run_dir(Path(runs_dir), run_id)
-    manifest_path = run_dir / "candidates.json"
+    daily_run_dir = _validated_run_dir(Path(runs_dir), run_id)
+    manifest_path = daily_run_dir / "candidates.json"
     if not manifest_path.exists():
         raise LookupError(f"daily run does not exist: {run_id}")
-    candidates_json = run_dir / "t2-candidates.json"
-    research_brief = run_dir / "t2-research-brief.md"
-    research_dir = run_dir / "research-t2"
-    if candidates_json.exists() or research_brief.exists() or research_dir.exists():
-        raise FileExistsError(f"T2 research run already exists: {run_id}")
     original = DailyManifest.model_validate_json(
         manifest_path.read_text(encoding="utf-8")
     )
     if original.run_id != run_id:
         raise ValueError("daily manifest run ID does not match directory")
+    selected = _t2_scope(original, candidate_key)
+    run_dir = (
+        daily_run_dir
+        if candidate_key is None
+        else daily_run_dir / "t2" / candidate_key
+    )
+    candidates_json = run_dir / (
+        "t2-candidates.json" if candidate_key is None else "candidates.json"
+    )
+    research_brief = run_dir / (
+        "t2-research-brief.md" if candidate_key is None else "research-brief.md"
+    )
+    research_dir = run_dir / ("research-t2" if candidate_key is None else "research")
+    if candidates_json.exists() or research_brief.exists() or research_dir.exists():
+        scope = run_id if candidate_key is None else f"{run_id}/{candidate_key}"
+        raise FileExistsError(f"T2 research run already exists: {scope}")
 
     refreshed_candidates = []
-    for candidate in original.candidates:
+    for candidate in selected:
         remaining = candidate.kickoff_utc - now.astimezone(UTC)
         if remaining <= timedelta(0):
             continue
@@ -267,7 +280,7 @@ def prepare_t2_run(
         horizon_hours=hours_before,
         candidates=tuple(refreshed_candidates),
     )
-    research_dir.mkdir()
+    research_dir.mkdir(parents=True)
     _atomic_write(candidates_json, manifest.model_dump_json(indent=2) + "\n")
     _atomic_write(research_brief, _t2_research_brief(manifest))
     for candidate in manifest.candidates:
@@ -359,13 +372,26 @@ def finalize_t2_run(
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None = None,
+    candidate_key: str | None = None,
 ) -> T2FinalizeResult:
-    run_dir = _validated_run_dir(Path(runs_dir), run_id)
-    plan_json = run_dir / "t2-strategy-plan.json"
-    plan_markdown = run_dir / "t2-strategy-plan.md"
-    if plan_json.exists() or plan_markdown.exists():
-        raise FileExistsError(f"T2 strategy plan already exists: {run_id}")
-    manifest_path = run_dir / "t2-candidates.json"
+    daily_run_dir = _validated_run_dir(Path(runs_dir), run_id)
+    manifest_path = daily_run_dir / "candidates.json"
+    if not manifest_path.exists():
+        raise LookupError(f"daily run does not exist: {run_id}")
+    original = DailyManifest.model_validate_json(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    if original.run_id != run_id:
+        raise ValueError("daily manifest run ID does not match directory")
+    _t2_scope(original, candidate_key)
+    scoped_run_dir = (
+        daily_run_dir
+        if candidate_key is None
+        else daily_run_dir / "t2" / candidate_key
+    )
+    manifest_path = scoped_run_dir / (
+        "t2-candidates.json" if candidate_key is None else "candidates.json"
+    )
     if not manifest_path.exists():
         raise LookupError(f"T2 research run does not exist: {run_id}")
     manifest = DailyManifest.model_validate_json(
@@ -373,6 +399,47 @@ def finalize_t2_run(
     )
     if manifest.run_id != run_id:
         raise ValueError("T2 manifest run ID does not match directory")
+    if candidate_key is not None and (
+        len(manifest.candidates) > 1
+        or any(
+            candidate.candidate_key != candidate_key
+            for candidate in manifest.candidates
+        )
+    ):
+        raise ValueError("scoped T2 manifest does not match candidate key")
+
+    strategy_infix = "-t2"
+    research_folder = "research-t2"
+    run_dir = scoped_run_dir
+    if candidate_key is not None:
+        fingerprint = _scoped_t2_input_fingerprint(scoped_run_dir)
+        run_dir = scoped_run_dir / "attempts" / fingerprint
+        plan_json = run_dir / "strategy-plan.json"
+        plan_markdown = run_dir / "strategy-plan.md"
+        if plan_json.exists() and plan_markdown.exists():
+            plan = DailyStrategyPlan.model_validate_json(
+                plan_json.read_text(encoding="utf-8")
+            )
+            return T2FinalizeResult(
+                run_id=run_id,
+                run_dir=run_dir,
+                plan_json=plan_json,
+                plan_markdown=plan_markdown,
+                plan=plan,
+            )
+        if run_dir.exists():
+            raise FileExistsError(
+                f"incomplete T2 strategy attempt exists: {run_id}/{candidate_key}"
+            )
+        research_folder = "research"
+        _snapshot_scoped_t2_inputs(scoped_run_dir, run_dir)
+        manifest_path = run_dir / "candidates.json"
+        strategy_infix = f"-t2-{fingerprint[:12]}"
+    else:
+        plan_json = run_dir / "t2-strategy-plan.json"
+        plan_markdown = run_dir / "t2-strategy-plan.md"
+        if plan_json.exists() or plan_markdown.exists():
+            raise FileExistsError(f"T2 strategy plan already exists: {run_id}")
 
     decisions = tuple(
         _finalize_candidate(
@@ -385,8 +452,8 @@ def finalize_t2_run(
             preflight_strategy=preflight_strategy,
             global_blocker=global_blocker,
             phase="T2",
-            research_folder="research-t2",
-            strategy_infix="-t2",
+            research_folder=research_folder,
+            strategy_infix=strategy_infix,
         )
         for candidate in manifest.candidates
     )
@@ -780,6 +847,58 @@ def _validated_run_dir(runs_dir: Path, run_id: str) -> Path:
     except ValueError as exc:
         raise ValueError("invalid daily run ID") from exc
     return runs_dir / run_id
+
+
+def _t2_scope(
+    manifest: DailyManifest, candidate_key: str | None
+) -> tuple[DailyCandidate, ...]:
+    if candidate_key is None:
+        return manifest.candidates
+    if not re.fullmatch(r"m\d{3}", candidate_key):
+        raise ValueError("invalid candidate key")
+    selected = tuple(
+        candidate
+        for candidate in manifest.candidates
+        if candidate.candidate_key == candidate_key
+    )
+    if not selected:
+        raise LookupError(f"candidate {candidate_key} does not exist")
+    return selected
+
+
+def _scoped_t2_input_fingerprint(scoped_run_dir: Path) -> str:
+    digest = sha256()
+    for path in (
+        scoped_run_dir / "candidates.json",
+        scoped_run_dir / "research-brief.md",
+        *sorted((scoped_run_dir / "research").glob("*.json")),
+    ):
+        digest.update(path.name.encode("utf-8"))
+        if path.is_file():
+            digest.update(path.read_bytes())
+        else:
+            digest.update(b"<missing>")
+    return digest.hexdigest()
+
+
+def _snapshot_scoped_t2_inputs(source: Path, destination: Path) -> None:
+    research_destination = destination / "research"
+    research_destination.mkdir(parents=True)
+    _atomic_write(
+        destination / "candidates.json",
+        (source / "candidates.json").read_text(encoding="utf-8"),
+    )
+    brief = source / "research-brief.md"
+    if brief.is_file():
+        _atomic_write(
+            destination / "research-brief.md",
+            brief.read_text(encoding="utf-8"),
+        )
+    for path in sorted((source / "research").glob("*.json")):
+        _atomic_write(
+            research_destination / path.name,
+            path.read_text(encoding="utf-8"),
+        )
 
 
 def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:

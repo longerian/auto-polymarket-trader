@@ -1,0 +1,975 @@
+import json
+import re
+from collections.abc import Mapping
+from dataclasses import asdict, dataclass, is_dataclass
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from enum import Enum
+from hashlib import sha256
+from pathlib import Path
+from typing import Any, Literal, Protocol
+from uuid import uuid4
+
+from pydantic import BaseModel
+
+from trader.daily import (
+    DailyFinalizeResult,
+    DailyManifest,
+    DailyPrepareResult,
+    T2FinalizeResult,
+    T2PrepareResult,
+)
+from trader.execution import StrategyPreflightReport
+from trader.operations_models import (
+    AutomationDirective,
+    AutomationKind,
+    DiagnosticSeverity,
+    StageAttempt,
+    WorkflowRun,
+    WorkflowSource,
+    WorkflowStage,
+    WorkflowStatus,
+)
+from trader.operations_storage import OperationsStorage
+
+RequiredAction = Literal[
+    "research_t24",
+    "wait_t2",
+    "research_t2",
+    "approve_trade",
+    "investigate",
+    "none",
+]
+
+
+class WorkflowActions(Protocol):
+    def sync_and_settle(self, now: datetime) -> Mapping[str, Any]: ...
+
+    def health(self, now: datetime) -> Mapping[str, Any]: ...
+
+    def prepare_t24(self, hours: int, now: datetime) -> DailyPrepareResult: ...
+
+    def finalize_t24(self, run_id: str, now: datetime) -> DailyFinalizeResult: ...
+
+    def prepare_t2(
+        self,
+        run_id: str,
+        now: datetime,
+        candidate_key: str | None = None,
+    ) -> T2PrepareResult: ...
+
+    def finalize_t2(
+        self,
+        run_id: str,
+        now: datetime,
+        candidate_key: str | None = None,
+    ) -> T2FinalizeResult: ...
+
+    def preflight(
+        self, strategy_id: str, now: datetime
+    ) -> StrategyPreflightReport: ...
+
+    def report(self, now: datetime) -> Mapping[str, str]: ...
+
+
+@dataclass(frozen=True)
+class AdvanceResult:
+    workflow_id: str
+    source: WorkflowSource
+    status: WorkflowStatus
+    stage: WorkflowStage
+    required_action: RequiredAction
+    candidate_key: str | None = None
+    artifacts: Mapping[str, str] | None = None
+    blockers: tuple[str, ...] = ()
+    automation_directives: tuple[AutomationDirective, ...] = ()
+    preflight: Mapping[str, Any] | None = None
+
+
+class DailyOperationsService:
+    def __init__(
+        self,
+        operations: OperationsStorage,
+        actions: WorkflowActions,
+        *,
+        horizon_hours: int = 48,
+    ):
+        if horizon_hours <= 0:
+            raise ValueError("horizon_hours must be positive")
+        self.operations = operations
+        self.actions = actions
+        self.horizon_hours = horizon_hours
+        self._handlers = {
+            WorkflowStage.CREATED: self._sync,
+            WorkflowStage.SYNCING: self._sync,
+            WorkflowStage.HEALTH_CHECKED: self._health,
+            WorkflowStage.SCANNED: self._prepare_t24,
+            WorkflowStage.AWAITING_T24_RESEARCH: self._await_t24_research,
+            WorkflowStage.T24_FINALIZED: self._await_t24_research,
+            WorkflowStage.AWAITING_T2_WINDOW: self._advance_t2,
+            WorkflowStage.AWAITING_T2_RESEARCH: self._advance_t2,
+            WorkflowStage.T2_FINALIZED: self._advance_t2,
+            WorkflowStage.PREFLIGHT_READY: self._advance_t2,
+            WorkflowStage.REPORTING: self._report_and_complete,
+        }
+
+    def create(
+        self, *, source: WorkflowSource, now: datetime
+    ) -> AdvanceResult:
+        now = _utc_datetime(now)
+        workflow_id = f"wf-{now.strftime('%Y%m%dT%H%M%SZ')}-{uuid4().hex[:12]}"
+        self.operations.create_workflow(workflow_id, source, now)
+        return self.resume(workflow_id, now=now)
+
+    def resume(
+        self,
+        workflow_id: str,
+        *,
+        now: datetime,
+        candidate_key: str | None = None,
+    ) -> AdvanceResult:
+        now = _utc_datetime(now)
+        run = self.operations.load_workflow(workflow_id)
+        if run.status is WorkflowStatus.BLOCKED:
+            return self._result(run, candidate_key=candidate_key)
+        if run.status is WorkflowStatus.COMPLETED:
+            return self._result(run, candidate_key=candidate_key)
+        if run.status is WorkflowStatus.FAILED:
+            if run.consecutive_failures >= 3:
+                return self._block_repeated_failure(run, now, candidate_key)
+            self._update_run(
+                run.id,
+                status=WorkflowStatus.ACTIVE,
+                stage=run.stage,
+                pending_action=None,
+                now=now,
+            )
+            run = self.operations.load_workflow(workflow_id)
+        if run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL:
+            if candidate_key is None:
+                return self._result(run, required_action="approve_trade")
+            return self._advance_t2(run, now, candidate_key)
+
+        while run.status is WorkflowStatus.ACTIVE:
+            handler = self._handlers.get(run.stage)
+            if handler is None:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="investigate",
+                    blockers=(f"unsupported workflow stage: {run.stage.value}",),
+                )
+            outcome = handler(run, now, candidate_key)
+            if outcome.required_action != "none":
+                return outcome
+            run = self.operations.load_workflow(workflow_id)
+        return self._result(run, candidate_key=candidate_key)
+
+    def status(
+        self, workflow_id: str, *, candidate_key: str | None = None
+    ) -> AdvanceResult:
+        return self._result(
+            self.operations.load_workflow(workflow_id),
+            candidate_key=candidate_key,
+        )
+
+    def _sync(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        fingerprint = _fingerprint(
+            {"stage": "sync", "workflow_id": run.id, "now": now}
+        )
+        return self._perform(
+            run,
+            stage=WorkflowStage.SYNCING,
+            fingerprint=fingerprint,
+            action=lambda: self.actions.sync_and_settle(now),
+            next_stage=WorkflowStage.HEALTH_CHECKED,
+            now=now,
+            operation="sync",
+        )[1]
+
+    def _health(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        sync = self._latest_attempt(run.id, WorkflowStage.SYNCING, "sync")
+        fingerprint = _fingerprint(
+            {
+                "stage": "health",
+                "workflow_id": run.id,
+                "now": now,
+                "sync": None if sync is None else sync.output,
+            }
+        )
+        return self._perform(
+            run,
+            stage=WorkflowStage.HEALTH_CHECKED,
+            fingerprint=fingerprint,
+            action=lambda: self.actions.health(now),
+            next_stage=WorkflowStage.SCANNED,
+            now=now,
+            operation="health",
+        )[1]
+
+    def _prepare_t24(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        fingerprint = _fingerprint(
+            {
+                "stage": "prepare_t24",
+                "workflow_id": run.id,
+                "hours": self.horizon_hours,
+                "now": now,
+            }
+        )
+        completed, outcome = self._perform(
+            run,
+            stage=WorkflowStage.SCANNED,
+            fingerprint=fingerprint,
+            action=lambda: self.actions.prepare_t24(self.horizon_hours, now),
+            next_stage=WorkflowStage.AWAITING_T24_RESEARCH,
+            now=now,
+            operation="prepare_t24",
+        )
+        if outcome.required_action != "none":
+            return outcome
+        if completed is None or completed.output is None:
+            return self._result(
+                self.operations.load_workflow(run.id),
+                required_action="investigate",
+                blockers=("T24 preparation output is missing",),
+            )
+        self._bind_daily_run(
+            run.id,
+            run_id=str(completed.output["run_id"]),
+            run_dir=str(completed.output["run_dir"]),
+            now=now,
+        )
+        self._set_pending(run.id, "research_t24", now)
+        return self._result(
+            self.operations.load_workflow(run.id),
+            required_action="research_t24",
+        )
+
+    def _await_t24_research(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        prepared = self._latest_attempt(
+            run.id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return self._result(
+                run,
+                required_action="investigate",
+                blockers=("T24 preparation output is missing",),
+            )
+        manifest_path = Path(str(prepared.output["candidates_json"]))
+        research_dir = Path(str(prepared.output["research_dir"]))
+        readiness = _research_inputs(manifest_path, research_dir)
+        if readiness is None:
+            self._set_pending(run.id, "research_t24", now)
+            return self._result(
+                self.operations.load_workflow(run.id),
+                required_action="research_t24",
+                artifacts=_artifact_paths(prepared.output),
+            )
+        fingerprint = _fingerprint(
+            {
+                "stage": "finalize_t24",
+                "workflow_id": run.id,
+                "run_id": prepared.output["run_id"],
+                "research": readiness,
+            }
+        )
+        _, outcome = self._perform(
+            run,
+            stage=WorkflowStage.T24_FINALIZED,
+            fingerprint=fingerprint,
+            action=lambda: self.actions.finalize_t24(
+                str(prepared.output["run_id"]), now
+            ),
+            next_stage=WorkflowStage.AWAITING_T2_WINDOW,
+            now=now,
+            operation="finalize_t24",
+            extra_output={"research_fingerprint": fingerprint},
+        )
+        return outcome
+
+    def _advance_t2(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        prepared = self._latest_attempt(
+            run.id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return self._result(
+                run,
+                required_action="investigate",
+                blockers=("T24 preparation output is missing",),
+            )
+        manifest_path = Path(str(prepared.output["candidates_json"]))
+        manifest = _load_manifest(manifest_path)
+        research_state = _research_inputs(
+            manifest_path, Path(str(prepared.output["research_dir"]))
+        )
+        current_t24_fingerprint = (
+            None
+            if research_state is None
+            else _fingerprint(
+                {
+                    "stage": "finalize_t24",
+                    "workflow_id": run.id,
+                    "run_id": prepared.output["run_id"],
+                    "research": research_state,
+                }
+            )
+        )
+        current_t24 = (
+            None
+            if current_t24_fingerprint is None
+            else self._latest_attempt(
+                run.id,
+                WorkflowStage.T24_FINALIZED,
+                "finalize_t24",
+                fingerprint=current_t24_fingerprint,
+            )
+        )
+        if current_t24 is None:
+            return self._await_t24_research(run, now, candidate_key)
+
+        directives = _t2_directives(run.id, manifest)
+        if not manifest.candidates:
+            return self._report_and_complete(run, now, None)
+        if candidate_key is None:
+            self._set_pending(run.id, "wait_t2", now)
+            return self._result(
+                self.operations.load_workflow(run.id),
+                required_action="wait_t2",
+                automation_directives=directives,
+            )
+        candidate = _candidate(manifest, candidate_key)
+        scheduled_for = candidate.kickoff_utc.astimezone(UTC) - timedelta(hours=2)
+        if now < scheduled_for:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="wait_t2",
+                automation_directives=directives,
+            )
+
+        t2_prepared = self._latest_attempt(
+            run.id,
+            WorkflowStage.AWAITING_T2_RESEARCH,
+            "prepare_t2",
+            candidate_key,
+        )
+        if t2_prepared is None:
+            prepare_fingerprint = _fingerprint(
+                {
+                    "stage": "prepare_t2",
+                    "workflow_id": run.id,
+                    "run_id": prepared.output["run_id"],
+                    "candidate_key": candidate_key,
+                    "candidate": candidate,
+                }
+            )
+            t2_prepared, outcome = self._perform(
+                run,
+                stage=WorkflowStage.AWAITING_T2_RESEARCH,
+                fingerprint=prepare_fingerprint,
+                action=lambda: self.actions.prepare_t2(
+                    str(prepared.output["run_id"]),
+                    now,
+                    candidate_key=candidate_key,
+                ),
+                next_stage=WorkflowStage.AWAITING_T2_WINDOW,
+                now=now,
+                operation="prepare_t2",
+                candidate_key=candidate_key,
+            )
+            if outcome.required_action != "none":
+                return outcome
+        if t2_prepared is None or t2_prepared.output is None:
+            return self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=("T2 preparation output is missing",),
+            )
+
+        t2_manifest_path = Path(str(t2_prepared.output["candidates_json"]))
+        t2_research_dir = Path(str(t2_prepared.output["research_dir"]))
+        t2_research = _research_inputs(t2_manifest_path, t2_research_dir)
+        if t2_research is None:
+            self._set_pending(run.id, "research_t2", now)
+            return self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="research_t2",
+                artifacts=_artifact_paths(t2_prepared.output),
+                automation_directives=directives,
+            )
+
+        finalize_fingerprint = _fingerprint(
+            {
+                "stage": "finalize_t2",
+                "workflow_id": run.id,
+                "candidate_key": candidate_key,
+                "research": t2_research,
+            }
+        )
+        finalized, outcome = self._perform(
+            self.operations.load_workflow(run.id),
+            stage=WorkflowStage.T2_FINALIZED,
+            fingerprint=finalize_fingerprint,
+            action=lambda: self.actions.finalize_t2(
+                str(prepared.output["run_id"]),
+                now,
+                candidate_key=candidate_key,
+            ),
+            next_stage=WorkflowStage.AWAITING_T2_WINDOW,
+            now=now,
+            operation="finalize_t2",
+            candidate_key=candidate_key,
+            extra_output={"research_fingerprint": finalize_fingerprint},
+        )
+        if outcome.required_action != "none":
+            return outcome
+        if finalized is None or finalized.output is None:
+            return self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=("T2 finalization output is missing",),
+            )
+
+        strategy_ids = tuple(
+            str(value)
+            for value in finalized.output.get("recommended_strategy_ids", [])
+        )
+        if not strategy_ids:
+            return self._finish_without_recommendation(
+                run.id, now, candidate_key, directives
+            )
+        strategy_id = strategy_ids[0]
+        plan_path = Path(str(finalized.output["plan_json"]))
+        preflight_fingerprint = _fingerprint(
+            {
+                "stage": "preflight",
+                "workflow_id": run.id,
+                "candidate_key": candidate_key,
+                "strategy_id": strategy_id,
+                "plan": _file_digest(plan_path),
+                "now": now,
+            }
+        )
+        next_stage = (
+            WorkflowStage.AWAITING_TRADE_APPROVAL
+            if self._all_candidates_terminal(
+                run.id, manifest, completing_candidate=candidate_key
+            )
+            else WorkflowStage.AWAITING_T2_WINDOW
+        )
+        preflight_attempt, outcome = self._perform(
+            self.operations.load_workflow(run.id),
+            stage=WorkflowStage.PREFLIGHT_READY,
+            fingerprint=preflight_fingerprint,
+            action=lambda: self.actions.preflight(strategy_id, now),
+            next_stage=next_stage,
+            now=now,
+            operation="preflight",
+            candidate_key=candidate_key,
+        )
+        if outcome.required_action != "none":
+            return outcome
+        if preflight_attempt is None or preflight_attempt.output is None:
+            return self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=("preflight output is missing",),
+            )
+        preflight = preflight_attempt.output
+        ready = bool(preflight.get("ready"))
+        blockers = tuple(str(value) for value in preflight.get("blockers", []))
+        action: RequiredAction = "approve_trade" if ready else "investigate"
+        self._set_pending(run.id, action, now)
+        return self._result(
+            self.operations.load_workflow(run.id),
+            candidate_key=candidate_key,
+            required_action=action,
+            blockers=blockers,
+            artifacts=_artifact_paths(finalized.output),
+            automation_directives=directives,
+            preflight=preflight,
+        )
+
+    def _finish_without_recommendation(
+        self,
+        workflow_id: str,
+        now: datetime,
+        candidate_key: str,
+        directives: tuple[AutomationDirective, ...],
+    ) -> AdvanceResult:
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        if self._all_candidates_terminal(workflow_id, manifest):
+            if self._has_recommended_candidate(workflow_id):
+                self._update_run(
+                    workflow_id,
+                    status=WorkflowStatus.WAITING,
+                    stage=WorkflowStage.AWAITING_TRADE_APPROVAL,
+                    pending_action="approve_trade",
+                    now=now,
+                )
+                return self._result(
+                    self.operations.load_workflow(workflow_id),
+                    candidate_key=candidate_key,
+                    required_action="approve_trade",
+                    automation_directives=directives,
+                )
+            return self._report_and_complete(
+                self.operations.load_workflow(workflow_id), now, candidate_key
+            )
+        return self._result(
+            self.operations.load_workflow(workflow_id),
+            candidate_key=candidate_key,
+            required_action="wait_t2",
+            automation_directives=directives,
+        )
+
+    def _report_and_complete(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        fingerprint = _fingerprint(
+            {"stage": "report", "workflow_id": run.id, "now": now}
+        )
+        _, outcome = self._perform(
+            run,
+            stage=WorkflowStage.REPORTING,
+            fingerprint=fingerprint,
+            action=lambda: self.actions.report(now),
+            next_stage=WorkflowStage.COMPLETED,
+            now=now,
+            operation="report",
+            candidate_key=candidate_key,
+        )
+        return outcome
+
+    def _perform(
+        self,
+        run: WorkflowRun,
+        *,
+        stage: WorkflowStage,
+        fingerprint: str,
+        action,
+        next_stage: WorkflowStage,
+        now: datetime,
+        operation: str,
+        candidate_key: str | None = None,
+        extra_output: Mapping[str, Any] | None = None,
+    ) -> tuple[StageAttempt | None, AdvanceResult]:
+        attempt = self.operations.begin_stage(run.id, stage, fingerprint, now)
+        if attempt.status == "completed":
+            return attempt, self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="none",
+            )
+        try:
+            value = action()
+            output = _action_output(value)
+            output["operation"] = operation
+            if candidate_key is not None:
+                output["candidate_key"] = candidate_key
+            if extra_output:
+                output.update(_json_ready(dict(extra_output)))
+            if operation in {"finalize_t24", "finalize_t2"}:
+                output["recommended_strategy_ids"] = _recommended_strategy_ids(value)
+            completed = self.operations.complete_stage(
+                attempt.id, output, next_stage, now
+            )
+            self._set_pending(run.id, None, now)
+            return completed, self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="none",
+            )
+        except Exception as exc:
+            error = f"{type(exc).__name__}: {exc}"
+            self.operations.fail_stage(attempt.id, error, now)
+            failed = self.operations.load_workflow(run.id)
+            if failed.consecutive_failures >= 3:
+                return None, self._block_repeated_failure(
+                    failed, now, candidate_key
+                )
+            self._set_pending(run.id, "investigate", now)
+            return None, self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(error,),
+            )
+
+    def _block_repeated_failure(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        self.operations.upsert_diagnostic(
+            code="workflow_stage_repeated_failure",
+            severity=DiagnosticSeverity.BLOCKER,
+            scope_type="workflow",
+            scope_id=run.id,
+            approval_required=False,
+            evidence={
+                "stage": run.stage.value,
+                "consecutive_failures": run.consecutive_failures,
+                "last_error": run.last_error,
+                "candidate_key": candidate_key,
+            },
+            recommendation="Investigate the failed stage before resuming.",
+            now=now,
+        )
+        self._update_run(
+            run.id,
+            status=WorkflowStatus.BLOCKED,
+            stage=run.stage,
+            pending_action="investigate",
+            now=now,
+        )
+        return self._result(
+            self.operations.load_workflow(run.id),
+            candidate_key=candidate_key,
+            required_action="investigate",
+        )
+
+    def _all_candidates_terminal(
+        self,
+        workflow_id: str,
+        manifest: DailyManifest,
+        *,
+        completing_candidate: str | None = None,
+    ) -> bool:
+        for candidate in manifest.candidates:
+            key = candidate.candidate_key
+            finalized = self._latest_attempt(
+                workflow_id, WorkflowStage.T2_FINALIZED, "finalize_t2", key
+            )
+            if finalized is None or finalized.output is None:
+                return False
+            recommendations = finalized.output.get("recommended_strategy_ids", [])
+            if not recommendations:
+                continue
+            if key == completing_candidate:
+                continue
+            preflight = self._latest_attempt(
+                workflow_id, WorkflowStage.PREFLIGHT_READY, "preflight", key
+            )
+            if preflight is None:
+                return False
+        return True
+
+    def _has_recommended_candidate(self, workflow_id: str) -> bool:
+        rows = self.operations.conn.execute(
+            "SELECT output_json FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND stage = ? AND status = 'completed'",
+            (workflow_id, WorkflowStage.T2_FINALIZED.value),
+        ).fetchall()
+        return any(
+            json.loads(row["output_json"]).get("recommended_strategy_ids")
+            for row in rows
+        )
+
+    def _latest_attempt(
+        self,
+        workflow_id: str,
+        stage: WorkflowStage,
+        operation: str,
+        candidate_key: str | None = None,
+        *,
+        fingerprint: str | None = None,
+    ) -> StageAttempt | None:
+        rows = self.operations.conn.execute(
+            "SELECT id FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND stage = ? AND status = 'completed' "
+            "ORDER BY attempt DESC",
+            (workflow_id, stage.value),
+        ).fetchall()
+        for row in rows:
+            attempt = self.operations._load_stage_attempt(int(row["id"]))
+            output = attempt.output or {}
+            if fingerprint is not None and attempt.input_fingerprint != fingerprint:
+                continue
+            if output.get("operation") != operation:
+                continue
+            if (
+                candidate_key is not None
+                and output.get("candidate_key") != candidate_key
+            ):
+                continue
+            return attempt
+        return None
+
+    def _set_pending(
+        self, workflow_id: str, pending_action: str | None, now: datetime
+    ) -> None:
+        run = self.operations.load_workflow(workflow_id)
+        self._update_run(
+            workflow_id,
+            status=run.status,
+            stage=run.stage,
+            pending_action=pending_action,
+            now=now,
+        )
+
+    def _bind_daily_run(
+        self,
+        workflow_id: str,
+        *,
+        run_id: str,
+        run_dir: str,
+        now: datetime,
+    ) -> None:
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            conn.execute(
+                "UPDATE workflow_runs SET daily_run_id = ?, run_dir = ?, "
+                "updated_at = ? WHERE id = ?",
+                (run_id, run_dir, timestamp, workflow_id),
+            )
+
+    def _update_run(
+        self,
+        workflow_id: str,
+        *,
+        status: WorkflowStatus,
+        stage: WorkflowStage,
+        pending_action: str | None,
+        now: datetime,
+    ) -> None:
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            conn.execute(
+                "UPDATE workflow_runs SET status = ?, stage = ?, "
+                "pending_action = ?, updated_at = ? WHERE id = ?",
+                (
+                    status.value,
+                    stage.value,
+                    pending_action,
+                    timestamp,
+                    workflow_id,
+                ),
+            )
+
+    def _result(
+        self,
+        run: WorkflowRun,
+        *,
+        candidate_key: str | None = None,
+        required_action: RequiredAction | None = None,
+        artifacts: Mapping[str, str] | None = None,
+        blockers: tuple[str, ...] | None = None,
+        automation_directives: tuple[AutomationDirective, ...] | None = None,
+        preflight: Mapping[str, Any] | None = None,
+    ) -> AdvanceResult:
+        if required_action is None:
+            required_action = _required_action(run)
+        if blockers is None:
+            blockers = () if run.last_error is None else (run.last_error,)
+        if artifacts is None:
+            artifacts = self._artifacts(run.id, candidate_key)
+        if automation_directives is None:
+            automation_directives = self._directives(run.id)
+        if preflight is None and candidate_key is not None:
+            attempt = self._latest_attempt(
+                run.id, WorkflowStage.PREFLIGHT_READY, "preflight", candidate_key
+            )
+            preflight = None if attempt is None else attempt.output
+        return AdvanceResult(
+            workflow_id=run.id,
+            source=run.source,
+            status=run.status,
+            stage=run.stage,
+            required_action=required_action,
+            candidate_key=candidate_key,
+            artifacts=artifacts,
+            blockers=blockers,
+            automation_directives=automation_directives,
+            preflight=preflight,
+        )
+
+    def _artifacts(
+        self, workflow_id: str, candidate_key: str | None
+    ) -> Mapping[str, str]:
+        stages = (
+            (WorkflowStage.SCANNED, "prepare_t24", None),
+            (WorkflowStage.T24_FINALIZED, "finalize_t24", None),
+            (WorkflowStage.AWAITING_T2_RESEARCH, "prepare_t2", candidate_key),
+            (WorkflowStage.T2_FINALIZED, "finalize_t2", candidate_key),
+        )
+        artifacts: dict[str, str] = {}
+        for stage, operation, key in stages:
+            if key is None and operation.startswith("prepare_t2"):
+                continue
+            attempt = self._latest_attempt(workflow_id, stage, operation, key)
+            if attempt is not None and attempt.output is not None:
+                artifacts.update(_artifact_paths(attempt.output))
+        return artifacts
+
+    def _directives(self, workflow_id: str) -> tuple[AutomationDirective, ...]:
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        finalized = self._latest_attempt(
+            workflow_id, WorkflowStage.T24_FINALIZED, "finalize_t24"
+        )
+        if prepared is None or prepared.output is None or finalized is None:
+            return ()
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        return _t2_directives(workflow_id, manifest)
+
+
+def _required_action(run: WorkflowRun) -> RequiredAction:
+    if run.status in {WorkflowStatus.BLOCKED, WorkflowStatus.FAILED}:
+        return "investigate"
+    if run.stage is WorkflowStage.AWAITING_T24_RESEARCH:
+        return "research_t24"
+    if run.stage is WorkflowStage.AWAITING_T2_WINDOW:
+        return "wait_t2"
+    if run.stage is WorkflowStage.AWAITING_T2_RESEARCH:
+        return "research_t2"
+    if run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL:
+        return "approve_trade"
+    pending = run.pending_action
+    if pending in {
+        "research_t24",
+        "wait_t2",
+        "research_t2",
+        "approve_trade",
+        "investigate",
+        "none",
+    }:
+        return pending
+    return "none"
+
+
+def _action_output(value: Any) -> dict[str, Any]:
+    ready = _json_ready(value)
+    if isinstance(ready, dict):
+        return ready
+    return {"value": ready}
+
+
+def _recommended_strategy_ids(value: Any) -> list[str]:
+    plan = getattr(value, "plan", None)
+    candidates = getattr(plan, "candidates", ())
+    return [
+        str(candidate.recommended_strategy_id)
+        for candidate in candidates
+        if getattr(candidate, "recommended_strategy_id", None) is not None
+    ]
+
+
+def _research_inputs(
+    manifest_path: Path, research_dir: Path
+) -> Mapping[str, Any] | None:
+    manifest = _load_manifest(manifest_path)
+    files = {}
+    for candidate in manifest.candidates:
+        path = research_dir / f"{candidate.candidate_key}.json"
+        if not path.is_file():
+            return None
+        files[candidate.candidate_key] = _file_digest(path)
+    return {
+        "manifest": _file_digest(manifest_path),
+        "research": files,
+    }
+
+
+def _file_digest(path: Path) -> str:
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def _load_manifest(path: Path) -> DailyManifest:
+    return DailyManifest.model_validate_json(path.read_text(encoding="utf-8"))
+
+
+def _candidate(manifest: DailyManifest, candidate_key: str):
+    if not re.fullmatch(r"m\d{3}", candidate_key):
+        raise ValueError("invalid candidate key")
+    for candidate in manifest.candidates:
+        if candidate.candidate_key == candidate_key:
+            return candidate
+    raise LookupError(f"candidate {candidate_key} does not exist")
+
+
+def _t2_directives(
+    workflow_id: str, manifest: DailyManifest
+) -> tuple[AutomationDirective, ...]:
+    return tuple(
+        AutomationDirective(
+            kind=AutomationKind.T2,
+            workflow_id=workflow_id,
+            scheduled_for=candidate.kickoff_utc.astimezone(UTC)
+            - timedelta(hours=2),
+            market_id=candidate.market_id,
+            prompt=(
+                f"Resume workflow {workflow_id} candidate "
+                f"{candidate.candidate_key} in background read-only mode; "
+                "never submit, cancel, replace, close, or reprice an order."
+            ),
+        )
+        for candidate in manifest.candidates
+    )
+
+
+def _artifact_paths(output: Mapping[str, Any]) -> Mapping[str, str]:
+    return {
+        key: str(value)
+        for key, value in output.items()
+        if key
+        in {
+            "run_dir",
+            "candidates_json",
+            "candidates_markdown",
+            "research_brief",
+            "research_dir",
+            "plan_json",
+            "plan_markdown",
+        }
+        and value is not None
+    }
+
+
+def _fingerprint(value: Any) -> str:
+    encoded = json.dumps(
+        _json_ready(value), sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return f"sha256:{sha256(encoded).hexdigest()}"
+
+
+def _json_ready(value: Any) -> Any:
+    if isinstance(value, BaseModel):
+        return _json_ready(value.model_dump(mode="json"))
+    if is_dataclass(value) and not isinstance(value, type):
+        return _json_ready(asdict(value))
+    if isinstance(value, datetime):
+        return _utc_datetime(value).isoformat().replace("+00:00", "Z")
+    if isinstance(value, Path):
+        return str(value)
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, Enum):
+        return value.value
+    if isinstance(value, Mapping):
+        return {str(key): _json_ready(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return [_json_ready(item) for item in value]
+    return value
+
+
+def _utc_datetime(value: datetime) -> datetime:
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    return value.astimezone(UTC)

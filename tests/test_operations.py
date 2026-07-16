@@ -1,0 +1,393 @@
+import json
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+import pytest
+
+from trader.daily import (
+    DailyCandidate,
+    DailyCandidateDecision,
+    DailyFinalizeResult,
+    DailyManifest,
+    DailyPrepareResult,
+    DailyStrategyPlan,
+    T2FinalizeResult,
+    T2PrepareResult,
+)
+from trader.models import StrategyMode
+from trader.operations import DailyOperationsService
+from trader.operations_models import WorkflowSource, WorkflowStage, WorkflowStatus
+from trader.operations_storage import OperationsStorage
+from trader.storage import Storage
+
+NOW = datetime(2026, 7, 20, 12, 0, tzinfo=UTC)
+
+
+@dataclass(frozen=True)
+class FakePreflight:
+    ready: bool
+    strategy_id: str
+    blockers: tuple[str, ...] = ()
+
+
+class FakeActions:
+    def __init__(self, root: Path, candidates=None):
+        self.root = root
+        self.candidates = candidates or (
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+        )
+        self.sync_calls = 0
+        self.health_calls = 0
+        self.prepare_t24_calls = 0
+        self.finalize_t24_calls = 0
+        self.prepare_t2_calls: dict[str, int] = {}
+        self.finalize_t2_calls: dict[str, int] = {}
+        self.preflight_calls: dict[str, int] = {}
+        self.report_calls = 0
+        self.fail_sync = False
+        self.run_id = NOW.strftime("%Y%m%dT%H%M%SZ")
+        self.run_dir = root / self.run_id
+
+    def sync_and_settle(self, now):
+        self.sync_calls += 1
+        if self.fail_sync:
+            raise RuntimeError("remote unavailable")
+        return {"orders": 0}
+
+    def health(self, now):
+        self.health_calls += 1
+        return {"ready": True}
+
+    def prepare_t24(self, hours, now):
+        self.prepare_t24_calls += 1
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        research_dir = self.run_dir / "research"
+        research_dir.mkdir(exist_ok=True)
+        manifest = DailyManifest(
+            run_id=self.run_id,
+            created_at=now,
+            horizon_hours=hours,
+            candidates=tuple(
+                DailyCandidate(
+                    candidate_key=key,
+                    market_id=market_id,
+                    event_id=f"event-{market_id}",
+                    question=f"{key} winner?",
+                    competition="epl",
+                    home_team=f"Home {key}",
+                    away_team=f"Away {key}",
+                    kickoff_utc=kickoff,
+                    kickoff_beijing=kickoff + timedelta(hours=8),
+                    rules="90 minutes",
+                    rules_verified=True,
+                    quotes=(),
+                )
+                for key, market_id, kickoff in self.candidates
+            ),
+        )
+        candidates_json = self.run_dir / "candidates.json"
+        candidates_json.write_text(manifest.model_dump_json(), encoding="utf-8")
+        candidates_markdown = self.run_dir / "candidates.md"
+        candidates_markdown.write_text("candidates", encoding="utf-8")
+        research_brief = self.run_dir / "research-brief.md"
+        research_brief.write_text("research", encoding="utf-8")
+        return DailyPrepareResult(
+            run_id=self.run_id,
+            run_dir=self.run_dir,
+            candidates_json=candidates_json,
+            candidates_markdown=candidates_markdown,
+            research_brief=research_brief,
+            research_dir=research_dir,
+        )
+
+    def finalize_t24(self, run_id, now):
+        self.finalize_t24_calls += 1
+        plan = self._plan(now, phase="T24", candidate_key=None)
+        plan_json = self.run_dir / f"strategy-plan-{self.finalize_t24_calls}.json"
+        plan_json.write_text(plan.model_dump_json(), encoding="utf-8")
+        plan_markdown = plan_json.with_suffix(".md")
+        plan_markdown.write_text("plan", encoding="utf-8")
+        return DailyFinalizeResult(
+            run_id=run_id,
+            run_dir=self.run_dir,
+            plan_json=plan_json,
+            plan_markdown=plan_markdown,
+            plan=plan,
+        )
+
+    def prepare_t2(self, run_id, now, candidate_key=None):
+        assert candidate_key is not None
+        self.prepare_t2_calls[candidate_key] = (
+            self.prepare_t2_calls.get(candidate_key, 0) + 1
+        )
+        scoped = self.run_dir / "t2" / candidate_key
+        research_dir = scoped / "research"
+        research_dir.mkdir(parents=True, exist_ok=True)
+        original = DailyManifest.model_validate_json(
+            (self.run_dir / "candidates.json").read_text(encoding="utf-8")
+        )
+        candidate = next(
+            row for row in original.candidates if row.candidate_key == candidate_key
+        )
+        manifest = DailyManifest(
+            run_id=run_id,
+            created_at=now,
+            horizon_hours=2,
+            candidates=(candidate,),
+        )
+        candidates_json = scoped / "candidates.json"
+        candidates_json.write_text(manifest.model_dump_json(), encoding="utf-8")
+        research_brief = scoped / "research-brief.md"
+        research_brief.write_text("late research", encoding="utf-8")
+        return T2PrepareResult(
+            run_id=run_id,
+            run_dir=scoped,
+            candidates_json=candidates_json,
+            research_brief=research_brief,
+            research_dir=research_dir,
+        )
+
+    def finalize_t2(self, run_id, now, candidate_key=None):
+        assert candidate_key is not None
+        self.finalize_t2_calls[candidate_key] = (
+            self.finalize_t2_calls.get(candidate_key, 0) + 1
+        )
+        scoped = self.run_dir / "t2" / candidate_key
+        plan = self._plan(now, phase="T2", candidate_key=candidate_key)
+        attempt = self.finalize_t2_calls[candidate_key]
+        plan_json = scoped / f"strategy-plan-{attempt}.json"
+        plan_json.write_text(plan.model_dump_json(), encoding="utf-8")
+        plan_markdown = scoped / f"strategy-plan-{attempt}.md"
+        plan_markdown.write_text("t2 plan", encoding="utf-8")
+        return T2FinalizeResult(
+            run_id=run_id,
+            run_dir=scoped,
+            plan_json=plan_json,
+            plan_markdown=plan_markdown,
+            plan=plan,
+        )
+
+    def preflight(self, strategy_id, now):
+        key = strategy_id.removeprefix("strategy-")
+        self.preflight_calls[key] = self.preflight_calls.get(key, 0) + 1
+        return FakePreflight(ready=True, strategy_id=strategy_id)
+
+    def report(self, now):
+        self.report_calls += 1
+        return {"status": "complete"}
+
+    def _plan(self, now, *, phase, candidate_key):
+        candidates = []
+        for key, market_id, _ in self.candidates:
+            if candidate_key is not None and key != candidate_key:
+                continue
+            candidates.append(
+                DailyCandidateDecision(
+                    candidate_key=key,
+                    market_id=market_id,
+                    match=key,
+                    research_status="accepted",
+                    research=None,
+                    decision="recommend" if phase == "T2" else "no_trade",
+                    blockers=(),
+                    strategies=(),
+                    recommended_strategy_id=(
+                        f"strategy-{key}" if phase == "T2" else None
+                    ),
+                )
+            )
+        return DailyStrategyPlan(
+            run_id=self.run_id,
+            created_at=now,
+            preferred_mode=StrategyMode.CONSERVATIVE,
+            candidates=tuple(candidates),
+            phase=phase,
+        )
+
+
+@pytest.fixture
+def harness(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    yield service, actions, operations
+    storage.close()
+
+
+def _write_research(actions: FakeActions, candidate_key: str, *, phase="T24"):
+    folder = (
+        actions.run_dir / "research"
+        if phase == "T24"
+        else actions.run_dir / "t2" / candidate_key / "research"
+    )
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{candidate_key}.json"
+    path.write_text(json.dumps({"candidate_key": candidate_key}), encoding="utf-8")
+    return path
+
+
+def test_resume_stops_at_t24_research_and_reuses_completed_stages(harness):
+    service, actions, operations = harness
+
+    first = service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    second = service.resume(first.workflow_id, now=NOW)
+
+    assert first.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert first.required_action == "research_t24"
+    assert second.required_action == "research_t24"
+    assert actions.sync_calls == 1
+    assert actions.prepare_t24_calls == 1
+    persisted = operations.load_workflow(first.workflow_id)
+    assert persisted.daily_run_id == actions.run_id
+    assert persisted.run_dir == str(actions.run_dir)
+    assert persisted.pending_action == "research_t24"
+
+
+def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    service = DailyOperationsService(OperationsStorage(storage), actions)
+    first = service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+
+    result = service.resume(first.workflow_id, now=NOW)
+
+    assert result.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert [row.market_id for row in result.automation_directives] == [
+        "market-1",
+        "market-2",
+    ]
+    assert [row.scheduled_for for row in result.automation_directives] == [
+        NOW + timedelta(hours=22),
+        NOW + timedelta(hours=28),
+    ]
+    storage.close()
+
+
+def test_staggered_candidates_finalize_independently_across_restarts(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=8)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+
+    restarted = DailyOperationsService(operations, actions)
+    first = restarted.resume(
+        created.workflow_id, now=NOW + timedelta(hours=2), candidate_key="m001"
+    )
+    assert first.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    first_done = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=2), candidate_key="m001"
+    )
+    assert first_done.required_action == "approve_trade"
+    assert first_done.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert first_done.candidate_key == "m001"
+    first_t2_plan = actions.run_dir / "t2" / "m001" / "strategy-plan-1.json"
+    first_t2_research = actions.run_dir / "t2" / "m001" / "research" / "m001.json"
+    first_t2_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    superseded = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=2), candidate_key="m001"
+    )
+    assert superseded.required_action == "approve_trade"
+    assert actions.finalize_t2_calls["m001"] == 2
+    assert first_t2_plan.exists()
+    assert (actions.run_dir / "t2" / "m001" / "strategy-plan-2.json").exists()
+
+    second = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
+    )
+    assert second.required_action == "research_t2"
+    _write_research(actions, "m002", phase="T2")
+    second_done = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
+    )
+
+    assert second_done.required_action == "approve_trade"
+    assert second_done.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert actions.prepare_t2_calls == {"m001": 1, "m002": 1}
+    assert actions.finalize_t2_calls == {"m001": 2, "m002": 1}
+    assert first_t2_plan.exists()
+    assert (actions.run_dir / "t2" / "m002" / "strategy-plan-1.json").exists()
+
+    repeated = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
+    )
+    assert repeated.required_action == "approve_trade"
+    assert actions.prepare_t2_calls == {"m001": 1, "m002": 1}
+    assert actions.finalize_t2_calls == {"m001": 2, "m002": 1}
+    assert actions.preflight_calls == {"m001": 1, "m002": 1}
+    storage.close()
+
+
+def test_changed_t24_research_creates_new_attempt_and_preserves_prior_output(harness):
+    service, actions, operations = harness
+    created = service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    research = _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    first_output = actions.run_dir / "strategy-plan-1.json"
+
+    research.write_text(json.dumps({"candidate_key": "m001", "revision": 2}))
+    result = service.resume(created.workflow_id, now=NOW)
+
+    assert result.required_action == "wait_t2"
+    assert actions.finalize_t24_calls == 2
+    assert first_output.exists()
+    assert (actions.run_dir / "strategy-plan-2.json").exists()
+    assert operations.storage.scalar(
+        "SELECT COUNT(*) FROM workflow_stage_attempts "
+        "WHERE workflow_id = ? AND stage = 't24_finalized'",
+        (created.workflow_id,),
+    ) == 2
+
+    research.write_text(json.dumps({"candidate_key": "m001"}))
+    reverted = service._advance_t2(
+        operations.load_workflow(created.workflow_id), NOW, None
+    )
+    assert reverted.required_action == "wait_t2"
+    assert actions.finalize_t24_calls == 2
+
+
+def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):
+    service, actions, operations = harness
+    actions.fail_sync = True
+
+    first = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    second = service.resume(first.workflow_id, now=NOW)
+    third = service.resume(first.workflow_id, now=NOW)
+
+    assert first.required_action == "investigate"
+    assert second.required_action == "investigate"
+    assert third.status is WorkflowStatus.BLOCKED
+    assert third.required_action == "investigate"
+    assert actions.sync_calls == 3
+    assert operations.storage.scalar(
+        "SELECT COUNT(*) FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_id = ? AND status = 'open'",
+        (first.workflow_id,),
+    ) == 1
