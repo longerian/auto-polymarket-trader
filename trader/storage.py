@@ -18,6 +18,7 @@ from trader.models import (
 )
 
 ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit")
+UNRESOLVED_SUBMISSION_STATUSES = (*ACTIVE_ORDER_STATUSES, "matched")
 
 
 @dataclass(frozen=True)
@@ -298,13 +299,14 @@ class Storage:
         return _parse_timestamp(row["captured_at"])
 
     def has_active_submission(self, strategy_id: str) -> bool:
+        placeholders = ",".join("?" for _ in UNRESOLVED_SUBMISSION_STATUSES)
         row = self.conn.execute(
-            """
+            f"""
             SELECT 1 FROM orders
-            WHERE strategy_id = ? AND status IN (?, ?, ?)
+            WHERE strategy_id = ? AND status IN ({placeholders})
             LIMIT 1
             """,
-            (strategy_id, *ACTIVE_ORDER_STATUSES),
+            (strategy_id, *UNRESOLVED_SUBMISSION_STATUSES),
         ).fetchone()
         return row is not None
 
@@ -682,21 +684,31 @@ class Storage:
             open_orders = [
                 row for row in orders if row["status"] in ACTIVE_ORDER_STATUSES
             ]
-            fills = self.conn.execute(
+            all_fills = self.conn.execute(
                 """
                 SELECT order_fills.*
                 FROM order_fills
                 JOIN orders ON orders.id = order_fills.order_id
                 WHERE orders.strategy_id = ?
-                  AND order_fills.status = 'confirmed'
-                  AND order_fills.side = 'BUY'
                 """,
                 (strategy["id"],),
             ).fetchall()
+            fills = [
+                row
+                for row in all_fills
+                if row["status"] == "confirmed" and row["side"] == "BUY"
+            ]
             if open_orders:
                 row = open_orders[0]
                 risk = _order_or_strategy_max_loss(
                     row["payload_json"], strategy["payload_json"]
+                )
+            elif not fills and any(row["status"] == "matched" for row in orders):
+                matched_order = next(
+                    row for row in orders if row["status"] == "matched"
+                )
+                risk = _order_or_strategy_max_loss(
+                    matched_order["payload_json"], strategy["payload_json"]
                 )
             else:
                 risk = sum(
@@ -716,7 +728,7 @@ class Storage:
             unresolved_risk += risk
             activity_today = any(
                 row["created_at"][:10] == day_text for row in orders
-            ) or any(row["matched_at"][:10] == day_text for row in fills)
+            ) or any(row["matched_at"][:10] == day_text for row in all_fills)
             if activity_today:
                 daily_risk += risk
         return daily_risk, unresolved_risk

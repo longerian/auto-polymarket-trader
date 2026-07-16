@@ -714,10 +714,51 @@ def test_risk_totals_count_active_strategy_once_and_exclude_inactive(
     )
 
     assert db.risk_totals(date(2026, 7, 12)) == (
-        Decimal("0.80"),
-        Decimal("2.00"),
+        Decimal("2.80"),
+        Decimal("4.00"),
     )
     assert set(ACTIVE_ORDER_STATUSES) == {"pending_submit", "live", "delayed"}
+
+
+def test_matched_order_without_confirmed_fill_blocks_resubmit_and_keeps_risk(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db, max_loss="2.00")
+    order_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-12T00:00:00Z"
+    )
+    db.update_order(
+        order_id,
+        status="matched",
+        remote_order_id="remote-1",
+        payload_json='{"max_loss":"2.00"}',
+        updated_at=datetime(2026, 7, 12, 1, tzinfo=UTC),
+    )
+    db.upsert_order_fill(
+        order_id,
+        {
+            "remote_trade_id": "trade-1",
+            "status": "retrying",
+            "matched_at": "2026-07-12T00:30:00Z",
+            "token_id": "token-home",
+            "side": "BUY",
+            "price": Decimal("0.40"),
+            "size": Decimal("5"),
+            "liquidity_role": "taker",
+            "fee_rate": Decimal("30"),
+            "fee_amount": None,
+            "raw": {"id": "trade-1", "status": "RETRYING"},
+        },
+        datetime(2026, 7, 12, 1, tzinfo=UTC),
+    )
+
+    assert db.has_active_submission("strategy-1") is True
+    assert db.risk_totals(date(2026, 7, 12)) == (
+        Decimal("2.00"),
+        Decimal("2.00"),
+    )
 
 
 def test_risk_totals_reserve_confirmed_unresolved_fill_cost_without_double_count(
