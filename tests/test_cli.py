@@ -64,6 +64,10 @@ class FakeCliApp:
         self.calls.append(("sync",))
         return "sync ok"
 
+    def settle(self, *, market_id: str | None) -> str:
+        self.calls.append(("settle", market_id))
+        return "settle ok"
+
     def preflight_live(self) -> str:
         self.calls.append(("preflight-live",))
         return "preflight ready"
@@ -142,6 +146,17 @@ def test_preflight_live_dispatches_without_approval_flag(capsys):
     assert "preflight ready" in capsys.readouterr().out
 
 
+def test_settle_dispatches_as_public_only_command(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(["settle", "--market-id", "market-1"], app=app) == 0
+    assert app.calls == [("settle", "market-1")]
+    assert app.live_gateway_build_count == 0
+    assert "settle ok" in capsys.readouterr().out
+
+
 def test_preflight_strategy_dispatches_without_approval_flag(capsys):
     from trader.cli import main
 
@@ -214,5 +229,6 @@ def test_help_lists_all_commands(capsys):
         "diagnose-leagues",
         "daily-prepare",
         "daily-finalize",
+        "settle",
     ):
         assert command in help_text

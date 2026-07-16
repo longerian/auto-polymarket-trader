@@ -11,6 +11,7 @@ from typing import Any, Self
 
 from trader.models import (
     FootballMarket,
+    MarketResolution,
     OrderDraft,
     ResearchAssessment,
     StrategyCandidate,
@@ -367,6 +368,135 @@ class Storage:
                     _normalize_timestamp(created_at),
                     kind,
                     json.dumps(_json_ready(payload)),
+                ),
+            )
+
+    def unresolved_markets(
+        self, market_id: str | None = None
+    ) -> tuple[dict[str, Any], ...]:
+        clauses = ["market_resolutions.market_id IS NULL"]
+        params: list[Any] = []
+        if market_id is not None:
+            clauses.append("markets.market_id = ?")
+            params.append(market_id)
+        rows = self.conn.execute(
+            f"""
+            SELECT DISTINCT markets.market_id, markets.event_id, markets.league
+            FROM markets
+            JOIN strategies ON strategies.market_id = markets.market_id
+            LEFT JOIN market_resolutions
+              ON market_resolutions.market_id = markets.market_id
+            WHERE {' AND '.join(clauses)}
+            ORDER BY markets.starts_at, markets.market_id
+            """,
+            tuple(params),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def save_market_resolution(
+        self, resolution: MarketResolution, source: str = "gamma"
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO market_resolutions(
+                    market_id, resolved_at, winning_outcome, source, payload_json
+                ) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(market_id) DO UPDATE SET
+                    resolved_at = excluded.resolved_at,
+                    winning_outcome = excluded.winning_outcome,
+                    source = excluded.source,
+                    payload_json = excluded.payload_json
+                """,
+                (
+                    resolution.market_id,
+                    _normalize_timestamp(resolution.resolved_at),
+                    resolution.winning_outcome.value,
+                    source,
+                    json.dumps(_json_ready(resolution.source_payload)),
+                ),
+            )
+
+    def strategies_for_market(
+        self, market_id: str
+    ) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT strategies.id, strategies.payload_json, research_runs.phase
+            FROM strategies
+            JOIN research_runs ON research_runs.id = strategies.research_id
+            WHERE strategies.market_id = ?
+            ORDER BY strategies.id
+            """,
+            (market_id,),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def confirmed_fills_for_strategy(
+        self, strategy_id: str
+    ) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT order_fills.*
+            FROM order_fills
+            JOIN orders ON orders.id = order_fills.order_id
+            WHERE orders.strategy_id = ? AND order_fills.status = 'confirmed'
+            ORDER BY order_fills.matched_at, order_fills.id
+            """,
+            (strategy_id,),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def save_strategy_result(self, result: dict[str, Any]) -> None:
+        values = {
+            key: None if value is None else str(value)
+            for key, value in result.items()
+            if key
+            in {
+                "executed_shares",
+                "executed_cost",
+                "fee_amount",
+                "payout",
+                "realized_pnl",
+            }
+        }
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO strategy_results(
+                    strategy_id, market_id, resolved_at, winning_outcome,
+                    decision_hit, decision_return_per_share, execution_status,
+                    executed_shares, executed_cost, fee_amount, payout,
+                    realized_pnl, payload_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(strategy_id) DO UPDATE SET
+                    market_id = excluded.market_id,
+                    resolved_at = excluded.resolved_at,
+                    winning_outcome = excluded.winning_outcome,
+                    decision_hit = excluded.decision_hit,
+                    decision_return_per_share = excluded.decision_return_per_share,
+                    execution_status = excluded.execution_status,
+                    executed_shares = excluded.executed_shares,
+                    executed_cost = excluded.executed_cost,
+                    fee_amount = excluded.fee_amount,
+                    payout = excluded.payout,
+                    realized_pnl = excluded.realized_pnl,
+                    payload_json = excluded.payload_json
+                """,
+                (
+                    result["strategy_id"],
+                    result["market_id"],
+                    _normalize_timestamp(result["resolved_at"]),
+                    str(result["winning_outcome"]),
+                    int(bool(result["decision_hit"])),
+                    str(result["decision_return_per_share"]),
+                    str(result["execution_status"]),
+                    values.get("executed_shares"),
+                    values.get("executed_cost"),
+                    values.get("fee_amount"),
+                    values.get("payout"),
+                    values.get("realized_pnl"),
+                    json.dumps(_json_ready(result["payload"])),
                 ),
             )
 

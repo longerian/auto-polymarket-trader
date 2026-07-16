@@ -1,0 +1,133 @@
+from dataclasses import dataclass
+from datetime import datetime
+from decimal import Decimal
+from typing import Any
+
+from trader.models import StrategyCandidate
+
+
+@dataclass(frozen=True)
+class SettlementSummary:
+    markets_checked: int
+    markets_resolved: int
+    strategy_results: int
+
+
+class SettlementService:
+    def __init__(self, storage: Any, public: Any):
+        self.storage = storage
+        self.public = public
+
+    def settle(
+        self, now: datetime, market_id: str | None = None
+    ) -> SettlementSummary:
+        markets = self.storage.unresolved_markets(market_id)
+        resolved_count = 0
+        result_count = 0
+        for market in markets:
+            resolution = self.public.resolve_market(
+                market["market_id"],
+                event_id=market["event_id"],
+                league=market["league"],
+            )
+            if resolution is None:
+                continue
+            self.storage.save_market_resolution(resolution)
+            resolved_count += 1
+            for stored in self.storage.strategies_for_market(
+                resolution.market_id
+            ):
+                candidate = StrategyCandidate.model_validate_json(
+                    stored["payload_json"]
+                )
+                result = _calculate_strategy_result(
+                    strategy_id=stored["id"],
+                    research_phase=stored["phase"],
+                    candidate=candidate,
+                    resolution=resolution,
+                    fills=self.storage.confirmed_fills_for_strategy(stored["id"]),
+                )
+                self.storage.save_strategy_result(result)
+                result_count += 1
+        return SettlementSummary(
+            markets_checked=len(markets),
+            markets_resolved=resolved_count,
+            strategy_results=result_count,
+        )
+
+
+def _calculate_strategy_result(
+    *,
+    strategy_id: str,
+    research_phase: str,
+    candidate: StrategyCandidate,
+    resolution: Any,
+    fills: tuple[dict[str, Any], ...],
+) -> dict[str, Any]:
+    hit = resolution.winning_outcome in candidate.covered_outcomes
+    decision_return = (
+        Decimal("1") - candidate.limit_price
+        if hit
+        else -candidate.limit_price
+    )
+    base = {
+        "strategy_id": strategy_id,
+        "market_id": candidate.market_id,
+        "resolved_at": resolution.resolved_at,
+        "winning_outcome": resolution.winning_outcome.value,
+        "decision_hit": hit,
+        "decision_return_per_share": decision_return,
+        "payload": {
+            "not_cash_pnl": True,
+            "research_phase": research_phase,
+            "covered_outcomes": [item.value for item in candidate.covered_outcomes],
+            "target_limit_price": str(candidate.limit_price),
+        },
+    }
+    if not fills:
+        return {
+            **base,
+            "execution_status": "not_executed",
+            "executed_shares": None,
+            "executed_cost": None,
+            "fee_amount": None,
+            "payout": None,
+            "realized_pnl": None,
+        }
+
+    shares = sum((Decimal(row["size"]) for row in fills), Decimal(0))
+    cost = sum(
+        (Decimal(row["price"]) * Decimal(row["size"]) for row in fills),
+        Decimal(0),
+    )
+    payout = shares if hit else Decimal(0)
+    exact_fees = all(row["fee_amount"] is not None for row in fills)
+    buy_only = all(str(row["side"]).upper() == "BUY" for row in fills)
+    if not exact_fees or not buy_only:
+        reason = "fee amount unavailable" if not exact_fees else "SELL fill unsupported"
+        return {
+            **base,
+            "execution_status": "fee_incomplete",
+            "executed_shares": shares,
+            "executed_cost": cost,
+            "fee_amount": None,
+            "payout": payout,
+            "realized_pnl": None,
+            "payload": {
+                **base["payload"],
+                "actual_result_blocker": reason,
+            },
+        }
+
+    fee_amount = sum(
+        (Decimal(row["fee_amount"]) for row in fills), Decimal(0)
+    )
+    return {
+        **base,
+        "execution_status": "executed",
+        "executed_shares": shares,
+        "executed_cost": cost,
+        "fee_amount": fee_amount,
+        "payout": payout,
+        "realized_pnl": payout - cost - fee_amount,
+    }

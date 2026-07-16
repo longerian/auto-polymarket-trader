@@ -22,6 +22,7 @@ from trader.polymarket_live import build_live_gateway_from_env
 from trader.polymarket_public import PublicPolymarket
 from trader.research import research_is_tradeable
 from trader.risk import strategy_expiry
+from trader.settlement import SettlementService
 from trader.storage import Storage
 from trader.strategy import build_candidate
 
@@ -197,6 +198,16 @@ class CodexTraderApp:
         summary = service.sync(datetime.now(UTC))
         return _format_sync_summary(summary)
 
+    def settle(self, *, market_id: str | None) -> str:
+        summary = SettlementService(self.storage, self.public).settle(
+            datetime.now(UTC), market_id
+        )
+        return (
+            f"settled checked={summary.markets_checked} "
+            f"resolved={summary.markets_resolved} "
+            f"strategy_results={summary.strategy_results}"
+        )
+
     def preflight_live(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
         report = service.preflight_live(datetime.now(UTC))
@@ -287,6 +298,10 @@ def _build_parser() -> argparse.ArgumentParser:
     execute.add_argument("--approve", action="store_true")
 
     subcommands.add_parser("sync", help="sync remote orders and positions")
+    settle = subcommands.add_parser(
+        "settle", help="check public resolutions and settle saved strategies"
+    )
+    settle.add_argument("--market-id")
     subcommands.add_parser(
         "preflight-live",
         help="run read-only live account and risk checks",
@@ -325,6 +340,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         return app.execute(strategy_id=args.strategy, approved=args.approve)
     if args.command == "sync":
         return app.sync()
+    if args.command == "settle":
+        return app.settle(market_id=args.market_id)
     if args.command == "preflight-live":
         return app.preflight_live()
     if args.command == "preflight-strategy":
