@@ -64,7 +64,7 @@ class CodexTraderApp:
     ):
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
-        self.storage.initialize()
+        self.storage.initialize(self.config.strategies)
         self.reports_dir = Path(reports_dir)
         self.runs_dir = Path(runs_dir)
         self._public: Any | None = public

@@ -16,6 +16,14 @@ from trader.models import (
     ResearchAssessment,
     StrategyCandidate,
 )
+from trader.config import StrategyDefinitionConfig
+from trader.migrations import apply_migrations
+from trader.strategy_versions import (
+    DEFAULT_STRATEGY_DEFINITION,
+    DEFAULT_STRATEGY_DEFINITIONS,
+    canonical_parameters,
+    strategy_code_revision,
+)
 
 ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit")
 UNRESOLVED_SUBMISSION_STATUSES = (*ACTIVE_ORDER_STATUSES, "matched")
@@ -43,9 +51,15 @@ class Storage:
         conn.execute("PRAGMA foreign_keys = ON")
         return cls(conn)
 
-    def initialize(self) -> None:
+    def initialize(
+        self,
+        definitions: tuple[StrategyDefinitionConfig, ...] = (
+            DEFAULT_STRATEGY_DEFINITIONS
+        ),
+    ) -> None:
         schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
         self.conn.executescript(schema)
+        apply_migrations(self.conn, definitions)
         self.conn.execute("PRAGMA foreign_keys = ON")
 
     def __enter__(self) -> Self:
@@ -186,21 +200,62 @@ class Storage:
         candidate: StrategyCandidate,
         valid_until: datetime,
         is_baseline: bool = False,
+        *,
+        definition: StrategyDefinitionConfig | None = None,
+        code_revision: str | None = None,
     ) -> None:
+        definition = definition or DEFAULT_STRATEGY_DEFINITION
         with self.transaction() as conn:
             research = conn.execute(
-                "SELECT market_id FROM research_runs WHERE id = ?", (research_id,)
+                """
+                SELECT market_id, phase, created_at
+                FROM research_runs WHERE id = ?
+                """,
+                (research_id,),
             ).fetchone()
             if research is None:
                 raise LookupError(f"research {research_id!r} does not exist")
             if research["market_id"] != candidate.market_id:
                 raise ValueError("strategy market does not match research market")
+            registered = conn.execute(
+                """
+                SELECT id, lifecycle, payload_schema_version, parameters_json
+                FROM strategy_definitions
+                WHERE strategy_key = ? AND version = ?
+                """,
+                (definition.key, definition.version),
+            ).fetchone()
+            if registered is None:
+                raise LookupError(
+                    f"strategy definition {definition.key}/{definition.version} "
+                    "is not registered"
+                )
+            parameters_json = canonical_parameters(definition.parameters)
+            if (
+                int(registered["payload_schema_version"])
+                != definition.payload_schema_version
+                or registered["parameters_json"] != parameters_json
+            ):
+                raise ValueError("strategy definition does not match registry")
+            snapshot = conn.execute(
+                """
+                SELECT id FROM market_snapshots
+                WHERE market_id = ?
+                ORDER BY captured_at DESC, id DESC LIMIT 1
+                """,
+                (candidate.market_id,),
+            ).fetchone()
+            if snapshot is None:
+                raise LookupError("strategy requires a saved market snapshot")
             conn.execute(
                 """
                 INSERT INTO strategies(
                     id, research_id, market_id, mode, is_baseline, status,
-                    valid_until, payload_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    valid_until, payload_json, strategy_definition_id,
+                    market_snapshot_id, decision_phase, payload_schema_version,
+                    definition_lifecycle, parameters_json, code_revision,
+                    created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     strategy_id,
@@ -211,6 +266,14 @@ class Storage:
                     "candidate",
                     _normalize_timestamp(valid_until),
                     candidate.model_dump_json(),
+                    registered["id"],
+                    snapshot["id"],
+                    research["phase"],
+                    registered["payload_schema_version"],
+                    registered["lifecycle"],
+                    parameters_json,
+                    code_revision or strategy_code_revision(),
+                    research["created_at"],
                 ),
             )
 

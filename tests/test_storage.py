@@ -15,8 +15,10 @@ from trader.models import (
     OutcomeQuote,
     ResearchAssessment,
     StrategyCandidate,
+    StrategyLifecycle,
     StrategyMode,
 )
+from trader.config import StrategyDefinitionConfig
 from trader.storage import ACTIVE_ORDER_STATUSES, DuplicateSubmission, Storage
 
 
@@ -84,6 +86,97 @@ def _save_strategy(
         _candidate(market_id, max_loss),
         datetime(2026, 7, 12, 3, tzinfo=UTC),
     )
+
+
+def _definition(
+    version: str, lifecycle: StrategyLifecycle
+) -> StrategyDefinitionConfig:
+    return StrategyDefinitionConfig(
+        key="football_1x2_coverage",
+        version=version,
+        lifecycle=lifecycle,
+        payload_schema_version=1,
+        parameters={"balanced_single_threshold": "0.60"},
+    )
+
+
+def _create_legacy_database(path: Path) -> None:
+    conn = sqlite3.connect(path)
+    conn.executescript(
+        """
+        PRAGMA foreign_keys = ON;
+        CREATE TABLE markets (
+          market_id TEXT PRIMARY KEY, event_id TEXT NOT NULL, league TEXT NOT NULL,
+          title TEXT NOT NULL, starts_at TEXT NOT NULL, rules TEXT NOT NULL,
+          rules_verified INTEGER NOT NULL, neg_risk INTEGER NOT NULL,
+          payload_json TEXT NOT NULL
+        );
+        CREATE TABLE market_snapshots (
+          id INTEGER PRIMARY KEY, market_id TEXT NOT NULL REFERENCES markets(market_id),
+          captured_at TEXT NOT NULL, payload_json TEXT NOT NULL
+        );
+        CREATE TABLE research_runs (
+          id TEXT PRIMARY KEY, market_id TEXT NOT NULL REFERENCES markets(market_id),
+          phase TEXT NOT NULL, created_at TEXT NOT NULL, assessment_json TEXT NOT NULL
+        );
+        CREATE TABLE strategies (
+          id TEXT PRIMARY KEY, research_id TEXT NOT NULL REFERENCES research_runs(id),
+          market_id TEXT NOT NULL REFERENCES markets(market_id), mode TEXT NOT NULL,
+          is_baseline INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL,
+          valid_until TEXT NOT NULL, payload_json TEXT NOT NULL
+        );
+        """
+    )
+    market = _market("legacy-market")
+    candidate = _candidate("legacy-market")
+    assessment = _assessment("legacy-market")
+    conn.execute(
+        """
+        INSERT INTO markets(
+            market_id, event_id, league, title, starts_at, rules,
+            rules_verified, neg_risk, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            market.market_id,
+            market.event_id,
+            market.competition,
+            market.question,
+            "2026-07-13T00:00:00Z",
+            market.rules,
+            int(market.rules_verified),
+            0,
+            market.model_dump_json(),
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO market_snapshots(id, market_id, captured_at, payload_json)
+        VALUES (1, ?, '2026-07-12T01:00:00Z', ?)
+        """,
+        (market.market_id, market.model_dump_json()),
+    )
+    conn.execute(
+        """
+        INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+        VALUES ('legacy-research', ?, 'T24', '2026-07-12T02:00:00Z', ?)
+        """,
+        (market.market_id, assessment.model_dump_json()),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json
+        ) VALUES (
+            'legacy-strategy', 'legacy-research', ?, 'balanced', 0,
+            'candidate', '2026-07-12T03:00:00Z', ?
+        )
+        """,
+        (market.market_id, candidate.model_dump_json()),
+    )
+    conn.commit()
+    conn.close()
 
 
 def _insert_strategy(db: Storage) -> None:
@@ -160,6 +253,118 @@ def test_load_market_identity_rejects_unknown_market(tmp_path: Path) -> None:
 
     with pytest.raises(LookupError, match="market 'missing' does not exist"):
         db.load_market_identity("missing")
+
+
+def test_initialize_backfills_legacy_strategy_version_metadata(
+    tmp_path: Path,
+) -> None:
+    db_path = tmp_path / "legacy.db"
+    _create_legacy_database(db_path)
+    db = Storage.open(db_path)
+
+    db.initialize()
+
+    row = db.conn.execute(
+        "SELECT * FROM strategies WHERE id = 'legacy-strategy'"
+    ).fetchone()
+    assert row["strategy_definition_id"] is not None
+    assert row["market_snapshot_id"] == 1
+    assert row["decision_phase"] == "T24"
+    assert row["payload_schema_version"] == 1
+    assert row["definition_lifecycle"] == "live"
+    assert row["parameters_json"] == (
+        '{"balanced_single_threshold":"0.60"}'
+    )
+    assert row["code_revision"] == "legacy-import"
+    assert row["created_at"] == "2026-07-12T02:00:00Z"
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 1
+
+
+def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+
+    db.initialize()
+    db.initialize()
+
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 1
+    assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 1
+
+
+def test_initialize_rejects_database_from_newer_schema(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.conn.execute(
+        "INSERT INTO schema_migrations(version, name, applied_at) "
+        "VALUES (999, 'future', '2026-07-12T00:00:00Z')"
+    )
+    db.conn.commit()
+
+    with pytest.raises(RuntimeError, match="newer database schema"):
+        db.initialize()
+
+
+def test_initialize_registers_live_and_shadow_definitions(tmp_path: Path) -> None:
+    definitions = (
+        _definition("1.0.0", StrategyLifecycle.LIVE),
+        _definition("1.1.0", StrategyLifecycle.SHADOW),
+    )
+    db = Storage.open(tmp_path / "trader.db")
+
+    db.initialize(definitions)
+
+    rows = db.conn.execute(
+        "SELECT version, lifecycle FROM strategy_definitions ORDER BY version"
+    ).fetchall()
+    assert [(row["version"], row["lifecycle"]) for row in rows] == [
+        ("1.0.0", "live"),
+        ("1.1.0", "shadow"),
+    ]
+
+
+def test_database_rejects_second_live_definition_for_same_key(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    with pytest.raises(sqlite3.IntegrityError):
+        db.conn.execute(
+            """
+            INSERT INTO strategy_definitions(
+                strategy_key, version, lifecycle, payload_schema_version,
+                parameters_json, code_revision, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "football_1x2_coverage",
+                "1.1.0",
+                "live",
+                1,
+                '{"balanced_single_threshold":"0.61"}',
+                "test",
+                "2026-07-12T00:00:00Z",
+            ),
+        )
+
+
+def test_save_strategy_persists_complete_reproducible_snapshot(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+
+    row = db.conn.execute(
+        "SELECT * FROM strategies WHERE id = 'strategy-1'"
+    ).fetchone()
+    assert row["strategy_definition_id"] is not None
+    assert row["market_snapshot_id"] is not None
+    assert row["decision_phase"] == "T24"
+    assert row["payload_schema_version"] == 1
+    assert row["definition_lifecycle"] == "live"
+    assert row["parameters_json"] == (
+        '{"balanced_single_threshold":"0.60"}'
+    )
+    assert row["code_revision"].startswith(("git:", "sha256:"))
+    assert row["created_at"] == "2026-07-12T02:00:00Z"
 
 
 def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
@@ -253,8 +458,15 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "order_fills",
         "market_resolutions",
         "strategy_results",
+        "schema_migrations",
+        "strategy_definitions",
     }
-    assert {"idx_snapshots_market_time", "idx_orders_strategy"} <= indexes
+    assert {
+        "idx_snapshots_market_time",
+        "idx_orders_strategy",
+        "idx_one_live_strategy_definition",
+        "idx_strategies_definition",
+    } <= indexes
     assert db.scalar("PRAGMA foreign_keys") == 1
 
 
