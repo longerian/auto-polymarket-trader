@@ -97,6 +97,7 @@ class DailyStrategyPlan(BaseModel):
     created_at: datetime
     preferred_mode: StrategyMode
     candidates: tuple[DailyCandidateDecision, ...]
+    phase: str = "T24"
 
 
 @dataclass(frozen=True)
@@ -125,6 +126,15 @@ class T2PrepareResult:
     candidates_json: Path
     research_brief: Path
     research_dir: Path
+
+
+@dataclass(frozen=True)
+class T2FinalizeResult:
+    run_id: str
+    run_dir: Path
+    plan_json: Path
+    plan_markdown: Path
+    plan: DailyStrategyPlan
 
 
 def prepare_daily_run(
@@ -310,6 +320,9 @@ def finalize_daily_run(
             now=now,
             preflight_strategy=preflight_strategy,
             global_blocker=global_blocker,
+            phase="T24",
+            research_folder="research",
+            strategy_infix="",
         )
         for candidate in manifest.candidates
     )
@@ -330,6 +343,70 @@ def finalize_daily_run(
     )
 
 
+def finalize_t2_run(
+    storage,
+    config,
+    runs_dir: Path,
+    run_id: str,
+    now: datetime,
+    preflight_strategy: Callable[[str, datetime], Any],
+    global_blocker: str | None = None,
+) -> T2FinalizeResult:
+    run_dir = _validated_run_dir(Path(runs_dir), run_id)
+    plan_json = run_dir / "t2-strategy-plan.json"
+    plan_markdown = run_dir / "t2-strategy-plan.md"
+    if plan_json.exists() or plan_markdown.exists():
+        raise FileExistsError(f"T2 strategy plan already exists: {run_id}")
+    manifest_path = run_dir / "t2-candidates.json"
+    if not manifest_path.exists():
+        raise LookupError(f"T2 research run does not exist: {run_id}")
+    manifest = DailyManifest.model_validate_json(
+        manifest_path.read_text(encoding="utf-8")
+    )
+    if manifest.run_id != run_id:
+        raise ValueError("T2 manifest run ID does not match directory")
+
+    decisions = tuple(
+        _finalize_candidate(
+            storage=storage,
+            config=config,
+            run_id=run_id,
+            run_dir=run_dir,
+            candidate=candidate,
+            now=now,
+            preflight_strategy=preflight_strategy,
+            global_blocker=global_blocker,
+            phase="T2",
+            research_folder="research-t2",
+            strategy_infix="-t2",
+        )
+        for candidate in manifest.candidates
+    )
+    plan = DailyStrategyPlan(
+        run_id=run_id,
+        created_at=now.astimezone(UTC),
+        preferred_mode=StrategyMode.CONSERVATIVE,
+        candidates=decisions,
+        phase="T2",
+    )
+    _atomic_write(plan_json, plan.model_dump_json(indent=2) + "\n")
+    markdown = _strategy_plan_markdown(plan).replace(
+        "Manual execution after operator approval:",
+        "Guarded batch execution after operator approval:",
+    ).replace(
+        "python trader.py execute --strategy ",
+        f"python trader.py daily-execute --run {run_id} # strategy ",
+    )
+    _atomic_write(plan_markdown, markdown)
+    return T2FinalizeResult(
+        run_id=run_id,
+        run_dir=run_dir,
+        plan_json=plan_json,
+        plan_markdown=plan_markdown,
+        plan=plan,
+    )
+
+
 def _finalize_candidate(
     *,
     storage,
@@ -340,9 +417,12 @@ def _finalize_candidate(
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None,
+    phase: str,
+    research_folder: str,
+    strategy_infix: str,
 ) -> DailyCandidateDecision:
     match = f"{candidate.home_team} vs {candidate.away_team}"
-    research_path = run_dir / "research" / f"{candidate.candidate_key}.json"
+    research_path = run_dir / research_folder / f"{candidate.candidate_key}.json"
     if not research_path.exists():
         return DailyCandidateDecision(
             candidate_key=candidate.candidate_key,
@@ -389,11 +469,22 @@ def _finalize_candidate(
             recommended_strategy_id=None,
         )
 
-    research_id = f"daily-{run_id}-{candidate.candidate_key}"
-    storage.save_research(research_id, "T24", research, now)
+    research_id = f"daily-{run_id}-{candidate.candidate_key}{strategy_infix}"
+    storage.save_research(research_id, phase, research, now)
+    candidate_blocker = global_blocker
+    if (
+        phase == "T2"
+        and candidate_blocker is None
+        and storage.has_open_order_for_market(candidate.market_id)
+    ):
+        candidate_blocker = "stale project order is still open; explicit cancel required"
     comparisons = []
+    saved_strategy_ids = []
     for mode in StrategyMode:
-        strategy_id = f"daily-{run_id}-{candidate.candidate_key}-{mode.value}"
+        strategy_id = (
+            f"daily-{run_id}-{candidate.candidate_key}"
+            f"{strategy_infix}-{mode.value}"
+        )
         try:
             strategy = build_candidate(
                 market,
@@ -405,15 +496,16 @@ def _finalize_candidate(
                 strategy_id,
                 research_id,
                 strategy,
-                strategy_expiry(market.kickoff_at, "T24"),
+                strategy_expiry(market.kickoff_at, phase),
             )
+            saved_strategy_ids.append(strategy_id)
             comparisons.append(
                 _preflight_comparison(
                     strategy_id=strategy_id,
                     strategy=strategy,
                     now=now,
                     preflight_strategy=preflight_strategy,
-                    global_blocker=global_blocker,
+                    global_blocker=candidate_blocker,
                 )
             )
         except Exception as exc:
@@ -436,6 +528,11 @@ def _finalize_candidate(
                     blockers=(f"strategy unavailable: {type(exc).__name__}",),
                 )
             )
+
+    if phase == "T2" and saved_strategy_ids:
+        storage.supersede_strategies(
+            candidate.market_id, tuple(saved_strategy_ids)
+        )
 
     comparison_tuple = tuple(comparisons)
     conservative = next(

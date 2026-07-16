@@ -52,6 +52,10 @@ class FakeCliApp:
         self.calls.append(("daily-recheck-prepare", run_id, hours_before))
         return "daily recheck prepare ok"
 
+    def daily_recheck_finalize(self, *, run_id: str) -> str:
+        self.calls.append(("daily-recheck-finalize", run_id))
+        return "daily recheck finalize ok"
+
     def diagnose_leagues(self, *, days: int) -> str:
         self.calls.append(("diagnose-leagues", days))
         return "diagnose ok"
@@ -162,6 +166,20 @@ def test_daily_recheck_prepare_dispatches_without_live_gateway(capsys):
     assert "daily recheck prepare ok" in capsys.readouterr().out
 
 
+def test_daily_recheck_finalize_dispatches_explicit_run(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(
+        ["daily-recheck-finalize", "--run", "20260713T120000Z"], app=app
+    ) == 0
+    assert app.calls == [
+        ("daily-recheck-finalize", "20260713T120000Z")
+    ]
+    assert "daily recheck finalize ok" in capsys.readouterr().out
+
+
 def test_preflight_live_dispatches_without_approval_flag(capsys):
     from trader.cli import main
 
@@ -256,6 +274,7 @@ def test_help_lists_all_commands(capsys):
         "daily-prepare",
         "daily-finalize",
         "daily-recheck-prepare",
+        "daily-recheck-finalize",
         "settle",
     ):
         assert command in help_text

@@ -308,6 +308,37 @@ class Storage:
         ).fetchone()
         return row is not None
 
+    def has_open_order_for_market(self, market_id: str) -> bool:
+        row = self.conn.execute(
+            """
+            SELECT 1
+            FROM orders
+            JOIN strategies ON strategies.id = orders.strategy_id
+            WHERE strategies.market_id = ?
+              AND orders.status IN (?, ?, ?)
+            LIMIT 1
+            """,
+            (market_id, *ACTIVE_ORDER_STATUSES),
+        ).fetchone()
+        return row is not None
+
+    def supersede_strategies(
+        self, market_id: str, keep_ids: tuple[str, ...]
+    ) -> None:
+        if not keep_ids:
+            raise ValueError("keep_ids must not be empty")
+        placeholders = ",".join("?" for _ in keep_ids)
+        with self.transaction() as conn:
+            conn.execute(
+                f"""
+                UPDATE strategies
+                SET status = 'superseded'
+                WHERE market_id = ? AND id NOT IN ({placeholders})
+                  AND status IN ('candidate', 'ready')
+                """,
+                (market_id, *keep_ids),
+            )
+
     def latest_ready_strategy_id(self, mode: str) -> str:
         row = self.conn.execute(
             """

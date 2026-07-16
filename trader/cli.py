@@ -10,7 +10,12 @@ from typing import Any
 import httpx
 
 from trader.config import load_config
-from trader.daily import finalize_daily_run, prepare_daily_run, prepare_t2_run
+from trader.daily import (
+    finalize_daily_run,
+    finalize_t2_run,
+    prepare_daily_run,
+    prepare_t2_run,
+)
 from trader.execution import ExecutionRejected, ExecutionService
 from trader.models import (
     ExecutionMode,
@@ -150,6 +155,37 @@ class CodexTraderApp:
             f"T2 recheck prepared: {result.run_id} "
             f"candidates={result.candidates_json} "
             f"research_brief={result.research_brief}"
+        )
+
+    def daily_recheck_finalize(self, *, run_id: str) -> str:
+        global_blocker = None
+        try:
+            service = ExecutionService(
+                self.config, self.storage, self.public, self.live
+            )
+            preflight = service.preflight_strategy
+        except Exception as exc:
+            global_blocker = f"live preflight unavailable: {type(exc).__name__}"
+
+            def preflight(strategy_id: str, now: datetime):
+                _ = strategy_id, now
+                raise RuntimeError("unavailable preflight callback")
+
+        result = finalize_t2_run(
+            self.storage,
+            self.config,
+            self.runs_dir,
+            run_id,
+            datetime.now(UTC),
+            preflight,
+            global_blocker,
+        )
+        recommendations = sum(
+            candidate.decision == "recommend" for candidate in result.plan.candidates
+        )
+        return (
+            f"T2 plan finalized: {result.run_id} "
+            f"recommendations={recommendations} plan={result.plan_markdown}"
         )
 
     def diagnose_leagues(self, *, days: int) -> str:
@@ -308,6 +344,12 @@ def _build_parser() -> argparse.ArgumentParser:
     daily_recheck_prepare.add_argument("--run", required=True)
     daily_recheck_prepare.add_argument("--hours-before", type=int, default=2)
 
+    daily_recheck_finalize = subcommands.add_parser(
+        "daily-recheck-finalize",
+        help="finalize T2 Codex research into a fresh read-only plan",
+    )
+    daily_recheck_finalize.add_argument("--run", required=True)
+
     quote = subcommands.add_parser("quote", help="refresh one market")
     quote.add_argument("--market", required=True)
 
@@ -358,6 +400,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         return app.daily_recheck_prepare(
             run_id=args.run, hours_before=args.hours_before
         )
+    if args.command == "daily-recheck-finalize":
+        return app.daily_recheck_finalize(run_id=args.run)
     if args.command == "quote":
         return app.quote(market_id=args.market)
     if args.command == "calculate":

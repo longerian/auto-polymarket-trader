@@ -9,6 +9,7 @@ from trader.daily import (
     DailyManifest,
     DailyStrategyPlan,
     finalize_daily_run,
+    finalize_t2_run,
     prepare_daily_run,
     prepare_t2_run,
 )
@@ -410,6 +411,111 @@ def test_finalize_refuses_to_overwrite_existing_plan(tmp_path, storage):
             NOW,
             callback,
         )
+
+
+def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
+    tmp_path, storage
+) -> None:
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
+    public = FakePublic([market])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    _write_research(prepared.research_dir / "m001.json", "m1")
+    finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+    )
+    recheck_now = NOW + timedelta(hours=3, minutes=30)
+    recheck = prepare_t2_run(
+        storage, public, tmp_path / "runs", prepared.run_id, 2, recheck_now
+    )
+    _write_research(recheck.research_dir / "m001.json", "m1")
+    preflight_ids = []
+
+    result = finalize_t2_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        recheck_now,
+        lambda strategy_id, now: (
+            preflight_ids.append(strategy_id)
+            or _preflight_report(strategy_id, ready=True)
+        ),
+    )
+
+    assert result.plan.phase == "T2"
+    assert result.plan.candidates[0].decision == "recommend"
+    assert result.plan.candidates[0].recommended_strategy_id.endswith(
+        "-t2-conservative"
+    )
+    assert all("-t2-" in strategy_id for strategy_id in preflight_ids)
+    assert storage.scalar(
+        "SELECT COUNT(*) FROM research_runs WHERE phase = 'T2'"
+    ) == 1
+    statuses = storage.conn.execute(
+        "SELECT id, status FROM strategies ORDER BY id"
+    ).fetchall()
+    assert sum(row["status"] == "superseded" for row in statuses) == 3
+    assert sum(row["status"] == "candidate" for row in statuses) == 3
+    assert result.plan_json.name == "t2-strategy-plan.json"
+    assert "daily-execute" in result.plan_markdown.read_text(encoding="utf-8")
+
+
+def test_finalize_t2_blocks_new_strategy_when_t24_order_is_still_open(
+    tmp_path, storage
+) -> None:
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    public = FakePublic([market])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    _write_research(prepared.research_dir / "m001.json", "m1")
+    daily = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+    )
+    order_id = storage.reserve_submission(
+        "old-key", daily.plan.candidates[0].recommended_strategy_id, NOW.isoformat()
+    )
+    storage.update_order(
+        order_id,
+        status="live",
+        remote_order_id="old-remote",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    recheck = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+    )
+    _write_research(recheck.research_dir / "m001.json", "m1")
+
+    result = finalize_t2_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=30),
+        lambda strategy_id, now: pytest.fail("preflight must not run"),
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert any("stale project order" in blocker for blocker in decision.blockers)
 
 
 def _market(
