@@ -151,7 +151,10 @@ def test_prepare_t2_refreshes_only_matches_inside_window_and_writes_templates(
         result.candidates_json.read_text(encoding="utf-8")
     )
     assert [candidate.market_id for candidate in manifest.candidates] == ["m1"]
-    assert public.refresh_calls == [("m1", "event-m1", "epl")]
+    assert public.refresh_calls == [
+        ("m1", "event-m1", "epl"),
+        ("m2", "event-m2", "epl"),
+    ]
     assert result.research_dir == prepared.run_dir / "research-t2"
     assert (result.research_dir / "m001.template.json").exists()
     assert "late injuries" in result.research_brief.read_text(encoding="utf-8")
@@ -174,6 +177,33 @@ def test_prepare_t2_rejects_changed_match_identity(tmp_path, storage) -> None:
             2,
             NOW + timedelta(minutes=30),
         )
+
+
+def test_prepare_t2_uses_refreshed_kickoff_when_match_moves_into_window(
+    tmp_path, storage
+) -> None:
+    original = _market("m1", "Home", "Away", NOW + timedelta(hours=4))
+    public = FakePublic([original])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    public.markets = [
+        original.model_copy(update={"kickoff_at": NOW + timedelta(hours=3)})
+    ]
+
+    result = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(hours=1, minutes=30),
+    )
+
+    manifest = DailyManifest.model_validate_json(
+        result.candidates_json.read_text(encoding="utf-8")
+    )
+    assert [candidate.market_id for candidate in manifest.candidates] == ["m1"]
 
 
 def test_finalize_saves_and_compares_all_modes_with_conservative_recommendation(

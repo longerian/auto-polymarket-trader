@@ -231,7 +231,7 @@ def prepare_t2_run(
     refreshed_candidates = []
     for candidate in original.candidates:
         remaining = candidate.kickoff_utc - now.astimezone(UTC)
-        if remaining <= timedelta(0) or remaining > timedelta(hours=hours_before):
+        if remaining <= timedelta(0):
             continue
         market = public.refresh_market(
             candidate.market_id,
