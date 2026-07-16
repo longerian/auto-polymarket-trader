@@ -234,8 +234,23 @@ class ExecutionService:
                         },
                         now=now,
                     )
+                    partial_resolution = _partial_fill_resolution_evidence(
+                        remote, status=status
+                    )
                     partial_evidence = _partial_fill_evidence(remote)
-                    if partial_evidence is not None:
+                    if partial_resolution is not None:
+                        diagnostics.resolve(
+                            code="partial_fill",
+                            scope_type="order",
+                            scope_id=str(local_id),
+                            evidence={
+                                "remote_order_id": remote_order_id,
+                                "authoritative_status": status,
+                                **partial_resolution,
+                            },
+                            now=now,
+                        )
+                    elif partial_evidence is not None:
                         diagnostics.open(
                             code="partial_fill",
                             severity=DiagnosticSeverity.WARNING,
@@ -272,6 +287,22 @@ class ExecutionService:
                             ),
                             now=now,
                         )
+                    else:
+                        stale_resolution = _stale_order_resolution_evidence(
+                            remote, status=status, now=now
+                        )
+                        if stale_resolution is not None:
+                            diagnostics.resolve(
+                                code="stale_open_order",
+                                scope_type="order",
+                                scope_id=str(local_id),
+                                evidence={
+                                    "remote_order_id": remote_order_id,
+                                    "authoritative_status": status,
+                                    **stale_resolution,
+                                },
+                                now=now,
+                            )
                 reconciled_orders += 1
 
             for trade in trades:
@@ -279,12 +310,16 @@ class ExecutionService:
                     fill = attribute_trade(trade, remote_order_id)
                 except ReconciliationError as exc:
                     attribution_errors += 1
+                    trade_id = _remote_trade_id(trade)
                     self._audit_reconciliation(
                         "fill_attribution_error",
                         local_id,
                         remote_order_id,
                         exc,
                         now,
+                        evidence=(
+                            {"remote_trade_id": trade_id} if trade_id else None
+                        ),
                     )
                     continue
                 if fill is None:
@@ -310,6 +345,9 @@ class ExecutionService:
                             remote_order_id,
                             exc,
                             now,
+                            evidence={
+                                "remote_trade_id": fill.remote_trade_id
+                            },
                         )
                 self.storage.upsert_order_fill(
                     local_id, fill.as_storage_dict(), now
@@ -330,6 +368,8 @@ class ExecutionService:
         remote_order_id: str,
         exc: Exception,
         now: datetime,
+        *,
+        evidence: dict[str, object] | None = None,
     ) -> None:
         diagnostic_rules = {
             "fill_attribution_error": (
@@ -347,29 +387,35 @@ class ExecutionService:
         diagnostics = self._diagnostic_service()
         if rule is not None and diagnostics is not None:
             severity, approval_required, recommendation = rule
+            diagnostic_evidence = {
+                "remote_order_id": remote_order_id,
+                "error": self._sanitize(exc),
+            }
+            if evidence:
+                diagnostic_evidence.update(evidence)
             diagnostics.open(
                 code=kind,
                 severity=severity,
                 scope_type="order",
                 scope_id=str(local_id),
                 approval_required=approval_required,
-                evidence={
-                    "remote_order_id": remote_order_id,
-                    "error": self._sanitize(exc),
-                },
+                evidence=diagnostic_evidence,
                 recommendation=recommendation,
                 now=now,
             )
         record_audit = getattr(self.storage, "record_audit", None)
         if record_audit is None:
             return
+        audit_evidence = {
+            "local_order_id": local_id,
+            "remote_order_id": remote_order_id,
+            "error": self._sanitize(exc),
+        }
+        if evidence:
+            audit_evidence.update(evidence)
         record_audit(
             kind,
-            {
-                "local_order_id": local_id,
-                "remote_order_id": remote_order_id,
-                "error": self._sanitize(exc),
-            },
+            audit_evidence,
             now,
         )
 
@@ -724,11 +770,10 @@ def _decimal_mapping_value(target: Any, name: str) -> Any:
 
 
 def _partial_fill_evidence(remote: dict[str, Any]) -> dict[str, str] | None:
-    try:
-        original_size = Decimal(str(remote["original_size"]))
-        matched_size = Decimal(str(remote["size_matched"]))
-    except (InvalidOperation, KeyError, ValueError, TypeError):
+    sizes = _remote_order_sizes(remote)
+    if sizes is None:
         return None
+    original_size, matched_size = sizes
     if original_size <= 0 or matched_size <= 0 or matched_size >= original_size:
         return None
     return {
@@ -738,11 +783,88 @@ def _partial_fill_evidence(remote: dict[str, Any]) -> dict[str, str] | None:
     }
 
 
+def _partial_fill_resolution_evidence(
+    remote: dict[str, Any], *, status: str
+) -> dict[str, str] | None:
+    sizes = _remote_order_sizes(remote)
+    if status in {
+        "matched",
+        "filled",
+        "cancelled",
+        "expired",
+        "settled",
+        "rejected",
+    }:
+        evidence = {"condition": "terminal_order_status"}
+        if sizes is not None:
+            evidence.update(
+                {
+                    "original_size": str(sizes[0]),
+                    "matched_size": str(sizes[1]),
+                }
+            )
+        return evidence
+    if sizes is not None and sizes[0] > 0 and sizes[1] >= sizes[0]:
+        return {
+            "condition": "fully_matched",
+            "original_size": str(sizes[0]),
+            "matched_size": str(sizes[1]),
+        }
+    return None
+
+
+def _remote_order_sizes(
+    remote: dict[str, Any],
+) -> tuple[Decimal, Decimal] | None:
+    try:
+        original_size = Decimal(str(remote["original_size"]))
+        matched_size = Decimal(str(remote["size_matched"]))
+    except (InvalidOperation, KeyError, ValueError, TypeError):
+        return None
+    if original_size < 0 or matched_size < 0:
+        return None
+    return original_size, matched_size
+
+
 def _stale_open_order_evidence(
     remote: dict[str, Any], *, status: str, now: datetime
 ) -> dict[str, str] | None:
     if status not in {"live", "delayed"}:
         return None
+    expiration = _remote_order_expiration(remote)
+    if expiration is None:
+        return None
+    if expiration > now.astimezone(UTC):
+        return None
+    return {"expiration": expiration.isoformat().replace("+00:00", "Z")}
+
+
+def _stale_order_resolution_evidence(
+    remote: dict[str, Any], *, status: str, now: datetime
+) -> dict[str, str] | None:
+    if status in {
+        "matched",
+        "filled",
+        "cancelled",
+        "expired",
+        "settled",
+        "rejected",
+    }:
+        return {"condition": "terminal_order_status"}
+    expiration = _remote_order_expiration(remote)
+    if (
+        status in {"live", "delayed"}
+        and expiration is not None
+        and expiration > now.astimezone(UTC)
+    ):
+        return {
+            "condition": "expiration_is_current",
+            "expiration": expiration.isoformat().replace("+00:00", "Z"),
+        }
+    return None
+
+
+def _remote_order_expiration(remote: dict[str, Any]) -> datetime | None:
     raw_expiration = remote.get("expiration")
     if raw_expiration is None:
         return None
@@ -757,10 +879,15 @@ def _stale_open_order_evidence(
         return None
     if expiration.tzinfo is None or expiration.utcoffset() is None:
         return None
-    expiration = expiration.astimezone(UTC)
-    if expiration > now.astimezone(UTC):
-        return None
-    return {"expiration": expiration.isoformat().replace("+00:00", "Z")}
+    return expiration.astimezone(UTC)
+
+
+def _remote_trade_id(trade: dict[str, Any]) -> str | None:
+    for name in ("id", "trade_id", "tradeID"):
+        value = trade.get(name)
+        if value is not None and str(value).strip():
+            return str(value)
+    return None
 
 
 def _bool_mapping_value(target: Any, name: str) -> bool | None:

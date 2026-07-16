@@ -46,6 +46,12 @@ class DiagnosticService:
         recommendation: str,
         now: datetime,
     ) -> DiagnosticRecord:
+        evidence = self._merge_failure_evidence(
+            code=code,
+            scope_type=scope_type,
+            scope_id=scope_id,
+            evidence=evidence,
+        )
         return self.operations.upsert_diagnostic(
             code=code,
             severity=severity,
@@ -207,80 +213,112 @@ class DiagnosticService:
                     f"authoritative fill is not attributed to order {remote_order_id}"
                 )
             attributed_fills.append(attributed.as_storage_dict())
-        for fill in attributed_fills:
-            self.operations.storage.upsert_order_fill(local_order_id, fill, now)
-
-        confirmed = self.operations.conn.execute(
-            """
-            SELECT price, size, fee_amount
-            FROM order_fills
-            WHERE order_id = ? AND status = 'confirmed'
-            ORDER BY id
-            """,
-            (local_order_id,),
-        ).fetchall()
-        confirmed_size = sum(
-            (Decimal(row["size"]) for row in confirmed), Decimal(0)
-        )
-        confirmed_cost = sum(
-            (
-                Decimal(row["price"]) * Decimal(row["size"])
-                + (
-                    Decimal(row["fee_amount"])
-                    if row["fee_amount"] is not None
-                    else Decimal(0)
-                )
-                for row in confirmed
-            ),
-            Decimal(0),
-        )
-        resolvable_codes = []
-        if attributed_fills:
-            resolvable_codes.append("fill_attribution_error")
-        if attributed_fills and all(
-            fill.get("fee_amount") is not None for fill in attributed_fills
-        ):
-            resolvable_codes.append("fill_fee_reconstruction_incomplete")
-
         resolved_ids: list[int] = []
-        repair_evidence = {
-            "local_order_id": local_order_id,
-            "authoritative_trade_ids": [
-                str(fill["remote_trade_id"]) for fill in attributed_fills
-            ],
-            "confirmed_fills": len(confirmed),
-            "confirmed_size": str(confirmed_size),
-            "confirmed_cost": str(confirmed_cost),
-        }
-        for code in resolvable_codes:
-            diagnostic = self._open_diagnostic(code, "order", str(local_order_id))
-            if diagnostic is None:
-                continue
-            self._record_repair_event(diagnostic, repair_evidence, now)
-            resolved = self.operations.resolve_diagnostic(
-                diagnostic.id,
-                evidence=repair_evidence,
-                now=now,
+        storage = self.operations.storage
+        with storage.transaction() as conn:
+            for fill in attributed_fills:
+                storage.upsert_order_fill_in_transaction(
+                    conn, local_order_id, fill, now
+                )
+
+            confirmed = conn.execute(
+                """
+                SELECT price, size, fee_amount
+                FROM order_fills
+                WHERE order_id = ? AND status = 'confirmed'
+                ORDER BY id
+                """,
+                (local_order_id,),
+            ).fetchall()
+            persisted_fills = conn.execute(
+                """
+                SELECT remote_trade_id, fee_amount
+                FROM order_fills
+                WHERE order_id = ?
+                ORDER BY id
+                """,
+                (local_order_id,),
+            ).fetchall()
+            persisted_by_trade_id = {
+                str(row["remote_trade_id"]): row for row in persisted_fills
+            }
+            confirmed_size = sum(
+                (Decimal(row["size"]) for row in confirmed), Decimal(0)
             )
-            resolved_ids.append(resolved.id)
-        if not resolved_ids:
-            diagnostic = self.open(
-                code="local_derived_state_repair",
-                severity=DiagnosticSeverity.INFO,
-                scope_type="order",
-                scope_id=str(local_order_id),
-                approval_required=False,
-                evidence=repair_evidence,
-                recommendation="No remote action is required for this local repair.",
-                now=now,
+            confirmed_cost = sum(
+                (
+                    Decimal(row["price"]) * Decimal(row["size"])
+                    + (
+                        Decimal(row["fee_amount"])
+                        if row["fee_amount"] is not None
+                        else Decimal(0)
+                    )
+                    for row in confirmed
+                ),
+                Decimal(0),
             )
-            self._record_repair_event(diagnostic, repair_evidence, now)
-            resolved = self.operations.resolve_diagnostic(
-                diagnostic.id,
-                evidence=repair_evidence,
-                now=now,
+            incomplete_fee_trade_ids = sorted(
+                str(row["remote_trade_id"])
+                for row in persisted_fills
+                if row["fee_amount"] is None
             )
-            resolved_ids.append(resolved.id)
+            repair_evidence = {
+                "local_order_id": local_order_id,
+                "authoritative_trade_ids": sorted(
+                    str(fill["remote_trade_id"]) for fill in attributed_fills
+                ),
+                "persisted_trade_ids": sorted(persisted_by_trade_id),
+                "incomplete_fee_trade_ids": incomplete_fee_trade_ids,
+                "confirmed_fills": len(confirmed),
+                "confirmed_size": str(confirmed_size),
+                "confirmed_cost": str(confirmed_cost),
+            }
+
+            attribution = self._open_diagnostic_row(
+                conn, "fill_attribution_error", "order", str(local_order_id)
+            )
+            if attribution is not None and _exact_failures_are_persisted(
+                attribution, persisted_by_trade_id
+            ):
+                self._repair_and_resolve(
+                    conn, attribution, repair_evidence, now
+                )
+                resolved_ids.append(int(attribution["id"]))
+
+            fee_incomplete = self._open_diagnostic_row(
+                conn,
+                "fill_fee_reconstruction_incomplete",
+                "order",
+                str(local_order_id),
+            )
+            if fee_incomplete is not None and _all_failed_fees_are_complete(
+                fee_incomplete,
+                persisted_by_trade_id,
+                incomplete_fee_trade_ids,
+            ):
+                self._repair_and_resolve(
+                    conn, fee_incomplete, repair_evidence, now
+                )
+                resolved_ids.append(int(fee_incomplete["id"]))
+
+            if not resolved_ids:
+                diagnostic = self.operations.upsert_diagnostic_in_transaction(
+                    conn,
+                    code="local_derived_state_repair",
+                    severity=DiagnosticSeverity.INFO,
+                    scope_type="order",
+                    scope_id=str(local_order_id),
+                    approval_required=False,
+                    evidence=repair_evidence,
+                    recommendation=(
+                        "No remote action is required for this local repair."
+                    ),
+                    now=now,
+                )
+                self._repair_and_resolve(
+                    conn, {"id": diagnostic.id}, repair_evidence, now
+                )
+                resolved_ids.append(diagnostic.id)
         return RepairSummary(
             local_order_id=local_order_id,
             fills_upserted=len(attributed_fills),
@@ -289,6 +327,68 @@ class DiagnosticService:
             confirmed_cost=str(confirmed_cost),
             diagnostics_resolved=tuple(resolved_ids),
             repaired_at=_utc_datetime(now),
+        )
+
+    def _merge_failure_evidence(
+        self,
+        *,
+        code: str,
+        scope_type: str,
+        scope_id: str,
+        evidence: dict[str, object],
+    ) -> dict[str, object]:
+        if code not in {
+            "fill_attribution_error",
+            "fill_fee_reconstruction_incomplete",
+        }:
+            return evidence
+        merged = dict(evidence)
+        current = self._open_diagnostic(code, scope_type, scope_id)
+        remote_trade_ids = _diagnostic_remote_trade_ids(merged)
+        unscoped_failure_count = 0
+        if current is not None:
+            remote_trade_ids.update(_diagnostic_remote_trade_ids(current.evidence))
+            unscoped_failure_count = int(
+                current.evidence.get("unscoped_failure_count", 0)
+            )
+        if not _diagnostic_remote_trade_ids(merged):
+            unscoped_failure_count += 1
+        merged.pop("remote_trade_id", None)
+        if remote_trade_ids:
+            merged["remote_trade_ids"] = sorted(remote_trade_ids)
+        if unscoped_failure_count:
+            merged["unscoped_failure_count"] = unscoped_failure_count
+        return merged
+
+    def _open_diagnostic_row(
+        self,
+        conn: Any,
+        code: str,
+        scope_type: str,
+        scope_id: str,
+    ) -> Any:
+        return conn.execute(
+            """
+            SELECT * FROM diagnostics
+            WHERE code = ? AND scope_type = ? AND scope_id = ?
+              AND status = 'open'
+            """,
+            (code, scope_type, scope_id),
+        ).fetchone()
+
+    def _repair_and_resolve(
+        self,
+        conn: Any,
+        diagnostic: Any,
+        evidence: dict[str, object],
+        now: datetime,
+    ) -> None:
+        diagnostic_id = int(diagnostic["id"])
+        self.operations.record_repair_event_in_transaction(
+            conn, diagnostic_id, evidence=evidence, now=now
+        )
+        self.operations.resolve_diagnostic_in_transaction(
+            conn, diagnostic_id, evidence=evidence, now=now
         )
 
     def _open_diagnostic(
@@ -320,31 +420,60 @@ class DiagnosticService:
             resolved_at=None,
         )
 
-    def _record_repair_event(
-        self,
-        diagnostic: DiagnosticRecord,
-        evidence: dict[str, object],
-        now: datetime,
-    ) -> None:
-        row = self.operations.conn.execute(
-            "SELECT * FROM diagnostics WHERE id = ?", (diagnostic.id,)
-        ).fetchone()
-        with self.operations.storage.transaction() as conn:
-            conn.execute(
-                """
-                INSERT INTO diagnostic_events(
-                    diagnostic_id, occurred_at, event_type, prior_state_json,
-                    evidence_json, new_state_json
-                ) VALUES (?, ?, 'repaired', ?, ?, ?)
-                """,
-                (
-                    diagnostic.id,
-                    _normalize_timestamp(now),
-                    _diagnostic_state_json(row),
-                    _canonical_json(evidence),
-                    _diagnostic_state_json(row),
-                ),
-            )
+
+def _diagnostic_remote_trade_ids(evidence: dict[str, object]) -> set[str]:
+    remote_trade_ids: set[str] = set()
+    single = evidence.get("remote_trade_id")
+    if single is not None and str(single).strip():
+        remote_trade_ids.add(str(single))
+    multiple = evidence.get("remote_trade_ids")
+    if isinstance(multiple, (list, tuple)):
+        remote_trade_ids.update(
+            str(value) for value in multiple if str(value).strip()
+        )
+    return remote_trade_ids
+
+
+def _diagnostic_failure_evidence(row: Any) -> tuple[set[str], int]:
+    evidence = json.loads(row["evidence_json"])
+    return (
+        _diagnostic_remote_trade_ids(evidence),
+        int(evidence.get("unscoped_failure_count", 0)),
+    )
+
+
+def _exact_failures_are_persisted(
+    diagnostic: Any,
+    persisted_by_trade_id: dict[str, Any],
+) -> bool:
+    remote_trade_ids, unscoped_failure_count = _diagnostic_failure_evidence(
+        diagnostic
+    )
+    return (
+        bool(remote_trade_ids)
+        and unscoped_failure_count == 0
+        and remote_trade_ids.issubset(persisted_by_trade_id)
+    )
+
+
+def _all_failed_fees_are_complete(
+    diagnostic: Any,
+    persisted_by_trade_id: dict[str, Any],
+    incomplete_fee_trade_ids: list[str],
+) -> bool:
+    remote_trade_ids, unscoped_failure_count = _diagnostic_failure_evidence(
+        diagnostic
+    )
+    return (
+        bool(remote_trade_ids)
+        and unscoped_failure_count == 0
+        and not incomplete_fee_trade_ids
+        and remote_trade_ids.issubset(persisted_by_trade_id)
+        and all(
+            persisted_by_trade_id[trade_id]["fee_amount"] is not None
+            for trade_id in remote_trade_ids
+        )
+    )
 
 
 def _diagnostic_state_json(row: Any) -> str:

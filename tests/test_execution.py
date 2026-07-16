@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -1026,13 +1027,16 @@ def test_sync_keeps_unavailable_taker_fee_unknown_and_audits(tmp_path) -> None:
         "SELECT kind FROM audit_events ORDER BY id DESC LIMIT 1"
     ).fetchone()
     diagnostic = db.conn.execute(
-        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
         ("fill_fee_reconstruction_incomplete", str(local_id)),
     ).fetchone()
     assert summary.confirmed_fills == 1
     assert fill["fee_amount"] is None
     assert audit["kind"] == "fill_fee_reconstruction_incomplete"
     assert diagnostic["status"] == "open"
+    assert json.loads(diagnostic["evidence_json"])["remote_trade_ids"] == [
+        "trade-unknown-fee"
+    ]
 
 
 def test_sync_opens_attribution_diagnostic_separate_from_fee_diagnostic(
@@ -1071,14 +1075,14 @@ def test_sync_opens_attribution_diagnostic_separate_from_fee_diagnostic(
 
     summary = service.sync(NOW)
 
-    codes = {
-        row["code"]
-        for row in db.conn.execute(
-            "SELECT code FROM diagnostics WHERE status = 'open'"
-        )
-    }
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE status = 'open'"
+    ).fetchone()
     assert summary.attribution_errors == 1
-    assert codes == {"fill_attribution_error"}
+    assert diagnostic["code"] == "fill_attribution_error"
+    assert json.loads(diagnostic["evidence_json"])["remote_trade_ids"] == [
+        "ambiguous-trade"
+    ]
 
 
 def test_sync_opens_partial_fill_diagnostic_under_its_own_code(tmp_path) -> None:
@@ -1118,6 +1122,59 @@ def test_sync_opens_partial_fill_diagnostic_under_its_own_code(tmp_path) -> None
     assert diagnostic is not None
     assert diagnostic["status"] == "open"
     assert diagnostic["severity"] == "warning"
+
+
+def test_sync_resolves_partial_fill_after_authoritative_full_match(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "original_size": "5",
+        "size_matched": "2",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+    service.sync(NOW)
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_MATCHED",
+        "original_size": "5",
+        "size_matched": "5",
+    }
+
+    service.sync(NOW + timedelta(minutes=1))
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("partial_fill", str(local_id)),
+    ).fetchone()
+    event = db.conn.execute(
+        "SELECT evidence_json FROM diagnostic_events "
+        "WHERE diagnostic_id = ? AND event_type = 'resolved' ORDER BY id DESC",
+        (diagnostic["id"],),
+    ).fetchone()
+    evidence = json.loads(event["evidence_json"])
+    assert diagnostic["status"] == "resolved"
+    assert evidence["remote_order_id"] == "remote-1"
+    assert evidence["authoritative_status"] == "matched"
+    assert evidence["matched_size"] == "5"
 
 
 def test_sync_ignores_malformed_optional_partial_fill_sizes(tmp_path) -> None:
@@ -1196,6 +1253,60 @@ def test_sync_opens_stale_open_order_diagnostic_under_its_own_code(
     assert diagnostic is not None
     assert diagnostic["status"] == "open"
     assert order["status"] == "live"
+
+
+def test_sync_resolves_stale_order_after_authoritative_future_expiration(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "expiration": str(int((NOW - timedelta(minutes=1)).timestamp())),
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+    service.sync(NOW)
+    future = NOW + timedelta(hours=1)
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "expiration": str(int(future.timestamp())),
+    }
+
+    service.sync(NOW + timedelta(minutes=1))
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("stale_open_order", str(local_id)),
+    ).fetchone()
+    event = db.conn.execute(
+        "SELECT evidence_json FROM diagnostic_events "
+        "WHERE diagnostic_id = ? AND event_type = 'resolved' ORDER BY id DESC",
+        (diagnostic["id"],),
+    ).fetchone()
+    evidence = json.loads(event["evidence_json"])
+    assert diagnostic["status"] == "resolved"
+    assert evidence["remote_order_id"] == "remote-1"
+    assert evidence["authoritative_status"] == "live"
+    assert evidence["expiration"] == future.isoformat().replace("+00:00", "Z")
 
 
 def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> None:

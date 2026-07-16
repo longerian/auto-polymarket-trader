@@ -669,44 +669,57 @@ class Storage:
         updated_at: datetime,
     ) -> None:
         with self.transaction() as conn:
-            conn.execute(
-                """
-                INSERT INTO order_fills(
-                    remote_trade_id, order_id, status, matched_at, token_id,
-                    side, price, size, liquidity_role, fee_rate, fee_amount,
-                    updated_at, payload_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(remote_trade_id, order_id) DO UPDATE SET
-                    status = excluded.status,
-                    matched_at = excluded.matched_at,
-                    token_id = excluded.token_id,
-                    side = excluded.side,
-                    price = excluded.price,
-                    size = excluded.size,
-                    liquidity_role = excluded.liquidity_role,
-                    fee_rate = excluded.fee_rate,
-                    fee_amount = excluded.fee_amount,
-                    updated_at = excluded.updated_at,
-                    payload_json = excluded.payload_json
-                """,
-                (
-                    str(fill["remote_trade_id"]),
-                    order_id,
-                    str(fill["status"]),
-                    _normalize_timestamp(str(fill["matched_at"])),
-                    str(fill["token_id"]),
-                    str(fill["side"]),
-                    str(fill["price"]),
-                    str(fill["size"]),
-                    str(fill["liquidity_role"]),
-                    None if fill.get("fee_rate") is None else str(fill["fee_rate"]),
-                    None
-                    if fill.get("fee_amount") is None
-                    else str(fill["fee_amount"]),
-                    _normalize_timestamp(updated_at),
-                    json.dumps(_json_ready(fill["raw"])),
-                ),
+            self.upsert_order_fill_in_transaction(
+                conn, order_id, fill, updated_at
             )
+
+    def upsert_order_fill_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        order_id: int,
+        fill: dict[str, Any],
+        updated_at: datetime,
+    ) -> None:
+        if conn is not self.conn or not conn.in_transaction:
+            raise RuntimeError("an active storage transaction is required")
+        conn.execute(
+            """
+            INSERT INTO order_fills(
+                remote_trade_id, order_id, status, matched_at, token_id,
+                side, price, size, liquidity_role, fee_rate, fee_amount,
+                updated_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(remote_trade_id, order_id) DO UPDATE SET
+                status = excluded.status,
+                matched_at = excluded.matched_at,
+                token_id = excluded.token_id,
+                side = excluded.side,
+                price = excluded.price,
+                size = excluded.size,
+                liquidity_role = excluded.liquidity_role,
+                fee_rate = excluded.fee_rate,
+                fee_amount = excluded.fee_amount,
+                updated_at = excluded.updated_at,
+                payload_json = excluded.payload_json
+            """,
+            (
+                str(fill["remote_trade_id"]),
+                order_id,
+                str(fill["status"]),
+                _normalize_timestamp(str(fill["matched_at"])),
+                str(fill["token_id"]),
+                str(fill["side"]),
+                str(fill["price"]),
+                str(fill["size"]),
+                str(fill["liquidity_role"]),
+                None if fill.get("fee_rate") is None else str(fill["fee_rate"]),
+                None
+                if fill.get("fee_amount") is None
+                else str(fill["fee_amount"]),
+                _normalize_timestamp(updated_at),
+                json.dumps(_json_ready(fill["raw"])),
+            ),
+        )
 
     def latest_account_snapshot(self) -> sqlite3.Row | None:
         return self.conn.execute(

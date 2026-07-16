@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from dataclasses import FrozenInstanceError
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -87,7 +88,7 @@ def test_repair_derived_state_upserts_authoritative_fill_and_audits_repair(
         scope_type="order",
         scope_id="1",
         approval_required=True,
-        evidence={"error": "missing price"},
+        evidence={"remote_trade_id": "trade-1", "error": "missing price"},
         recommendation="Synchronize authoritative trade detail.",
         now=NOW,
     )
@@ -143,6 +144,142 @@ def test_repair_derived_state_upserts_authoritative_fill_and_audits_repair(
     assert current["status"] == "resolved"
     with pytest.raises(FrozenInstanceError):
         summary.fills_upserted = 2
+
+
+def test_repair_keeps_attribution_diagnostic_open_until_exact_trade_is_repaired(
+    storage: Storage,
+) -> None:
+    service = DiagnosticService(OperationsStorage(storage))
+    diagnostic = service.open(
+        code="fill_attribution_error",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="order",
+        scope_id="1",
+        approval_required=True,
+        evidence={"remote_trade_id": "trade-failed", "error": "ambiguous fill"},
+        recommendation="Synchronize authoritative trade detail.",
+        now=NOW,
+    )
+
+    unrelated_summary = service.repair_derived_state(
+        local_order_id=1,
+        authoritative_fills=(_authoritative_fill("trade-other", fee="0.01"),),
+        now=NOW,
+    )
+
+    still_open = storage.conn.execute(
+        "SELECT status FROM diagnostics WHERE id = ?", (diagnostic.id,)
+    ).fetchone()
+    assert still_open["status"] == "open"
+    assert diagnostic.id not in unrelated_summary.diagnostics_resolved
+
+    exact_summary = service.repair_derived_state(
+        local_order_id=1,
+        authoritative_fills=(_authoritative_fill("trade-failed", fee="0.02"),),
+        now=NOW,
+    )
+
+    resolved = storage.conn.execute(
+        "SELECT status FROM diagnostics WHERE id = ?", (diagnostic.id,)
+    ).fetchone()
+    assert resolved["status"] == "resolved"
+    assert diagnostic.id in exact_summary.diagnostics_resolved
+
+
+def test_repair_keeps_fee_diagnostic_open_until_all_persisted_fees_are_known(
+    storage: Storage,
+) -> None:
+    service = DiagnosticService(OperationsStorage(storage))
+    for trade_id in ("trade-1", "trade-2"):
+        storage.upsert_order_fill(
+            1,
+            _attributed_storage_fill(trade_id, fee=None),
+            NOW,
+        )
+    diagnostic = service.open(
+        code="fill_fee_reconstruction_incomplete",
+        severity=DiagnosticSeverity.WARNING,
+        scope_type="order",
+        scope_id="1",
+        approval_required=False,
+        evidence={"remote_trade_ids": ["trade-1", "trade-2"]},
+        recommendation="Synchronize authoritative fee detail.",
+        now=NOW,
+    )
+
+    partial_summary = service.repair_derived_state(
+        local_order_id=1,
+        authoritative_fills=(_authoritative_fill("trade-1", fee="0.01"),),
+        now=NOW,
+    )
+
+    still_open = storage.conn.execute(
+        "SELECT status FROM diagnostics WHERE id = ?", (diagnostic.id,)
+    ).fetchone()
+    assert still_open["status"] == "open"
+    assert diagnostic.id not in partial_summary.diagnostics_resolved
+
+    complete_summary = service.repair_derived_state(
+        local_order_id=1,
+        authoritative_fills=(_authoritative_fill("trade-2", fee="0.02"),),
+        now=NOW,
+    )
+
+    resolved = storage.conn.execute(
+        "SELECT status FROM diagnostics WHERE id = ?", (diagnostic.id,)
+    ).fetchone()
+    assert resolved["status"] == "resolved"
+    assert diagnostic.id in complete_summary.diagnostics_resolved
+
+
+def test_repair_rolls_back_fill_and_audit_when_resolution_fails(
+    storage: Storage,
+) -> None:
+    service = DiagnosticService(OperationsStorage(storage))
+    diagnostic = service.open(
+        code="fill_attribution_error",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="order",
+        scope_id="1",
+        approval_required=True,
+        evidence={"remote_trade_id": "trade-1"},
+        recommendation="Synchronize authoritative trade detail.",
+        now=NOW,
+    )
+    with storage.transaction() as conn:
+        conn.execute(
+            """
+            CREATE TRIGGER reject_diagnostic_resolution
+            BEFORE UPDATE OF status ON diagnostics
+            WHEN OLD.status = 'open' AND NEW.status = 'resolved'
+            BEGIN
+                SELECT RAISE(ABORT, 'diagnostic resolution unavailable');
+            END
+            """
+        )
+
+    with pytest.raises(
+        sqlite3.IntegrityError, match="diagnostic resolution unavailable"
+    ):
+        service.repair_derived_state(
+            local_order_id=1,
+            authoritative_fills=(_authoritative_fill("trade-1", fee="0.02"),),
+            now=NOW,
+        )
+
+    current = storage.conn.execute(
+        "SELECT status FROM diagnostics WHERE id = ?", (diagnostic.id,)
+    ).fetchone()
+    assert storage.scalar("SELECT COUNT(*) FROM order_fills") == 0
+    assert current["status"] == "open"
+    assert (
+        storage.scalar(
+            "SELECT COUNT(*) FROM diagnostic_events "
+            "WHERE diagnostic_id = ? AND event_type = 'repaired'",
+            (diagnostic.id,),
+        )
+        == 0
+    )
 
 
 def test_repair_derived_state_rejects_fill_not_attributed_to_project_order(
@@ -253,3 +390,36 @@ def _seed_order(storage: Storage) -> None:
                       '{"known":true}')
             """
         )
+
+
+def _authoritative_fill(trade_id: str, *, fee: str | None) -> dict:
+    return {
+        "raw": {
+            "id": trade_id,
+            "taker_order_id": "remote-1",
+            "asset_id": "token-home",
+            "side": "BUY",
+            "price": "0.40",
+            "size": "5",
+            "status": "CONFIRMED",
+            "match_time": "2026-07-16T11:59:00Z",
+            "fee_amount": fee,
+        }
+    }
+
+
+def _attributed_storage_fill(trade_id: str, *, fee: str | None) -> dict:
+    raw = _authoritative_fill(trade_id, fee=fee)["raw"]
+    return {
+        "remote_trade_id": trade_id,
+        "status": "confirmed",
+        "matched_at": raw["match_time"],
+        "token_id": raw["asset_id"],
+        "side": raw["side"],
+        "price": Decimal(raw["price"]),
+        "size": Decimal(raw["size"]),
+        "liquidity_role": "taker",
+        "fee_rate": None,
+        "fee_amount": None if fee is None else Decimal(fee),
+        "raw": raw,
+    }

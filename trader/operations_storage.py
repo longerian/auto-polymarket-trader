@@ -233,82 +233,108 @@ class OperationsStorage:
         recommendation: str,
         now: datetime,
     ) -> DiagnosticRecord:
+        with self.storage.transaction() as conn:
+            return self.upsert_diagnostic_in_transaction(
+                conn,
+                code=code,
+                severity=severity,
+                scope_type=scope_type,
+                scope_id=scope_id,
+                approval_required=approval_required,
+                evidence=evidence,
+                recommendation=recommendation,
+                now=now,
+            )
+
+    def upsert_diagnostic_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        *,
+        code: str,
+        severity: DiagnosticSeverity,
+        scope_type: str,
+        scope_id: str,
+        approval_required: bool,
+        evidence: dict[str, object],
+        recommendation: str,
+        now: datetime,
+    ) -> DiagnosticRecord:
+        self._require_transaction(conn)
         timestamp = _normalize_timestamp(now)
         evidence_json = _canonical_json(evidence)
-        with self.storage.transaction() as conn:
-            existing = conn.execute(
+        existing = conn.execute(
+            """
+            SELECT * FROM diagnostics
+            WHERE code = ? AND scope_type = ? AND scope_id = ?
+            """,
+            (code, scope_type, scope_id),
+        ).fetchone()
+        if existing is None:
+            cursor = conn.execute(
                 """
-                SELECT * FROM diagnostics
-                WHERE code = ? AND scope_type = ? AND scope_id = ?
-                """,
-                (code, scope_type, scope_id),
-            ).fetchone()
-            if existing is None:
-                cursor = conn.execute(
-                    """
-                    INSERT INTO diagnostics(
-                        code, severity, scope_type, scope_id, status,
-                        approval_required, evidence_json, recommendation,
-                        first_seen_at, last_seen_at, occurrence_count, resolved_at
-                    ) VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?, ?, 1, NULL)
-                    """,
-                    (
-                        code,
-                        severity.value,
-                        scope_type,
-                        scope_id,
-                        int(approval_required),
-                        evidence_json,
-                        recommendation,
-                        timestamp,
-                        timestamp,
-                    ),
-                )
-                diagnostic_id = int(cursor.lastrowid)
-                event_type = "opened"
-                prior_state_json = None
-            else:
-                diagnostic_id = int(existing["id"])
-                event_type = "repeated" if existing["status"] == "open" else "opened"
-                prior_state_json = _diagnostic_state_json(existing)
-                conn.execute(
-                    """
-                    UPDATE diagnostics
-                    SET severity = ?, status = 'open', approval_required = ?,
-                        evidence_json = ?, recommendation = ?, last_seen_at = ?,
-                        occurrence_count = occurrence_count + 1,
-                        resolved_at = NULL
-                    WHERE id = ?
-                    """,
-                    (
-                        severity.value,
-                        int(approval_required),
-                        evidence_json,
-                        recommendation,
-                        timestamp,
-                        diagnostic_id,
-                    ),
-                )
-            current = conn.execute(
-                "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
-            ).fetchone()
-            conn.execute(
-                """
-                INSERT INTO diagnostic_events(
-                    diagnostic_id, occurred_at, event_type, prior_state_json,
-                    evidence_json, new_state_json
-                ) VALUES (?, ?, ?, ?, ?, ?)
+                INSERT INTO diagnostics(
+                    code, severity, scope_type, scope_id, status,
+                    approval_required, evidence_json, recommendation,
+                    first_seen_at, last_seen_at, occurrence_count, resolved_at
+                ) VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?, ?, 1, NULL)
                 """,
                 (
-                    diagnostic_id,
-                    timestamp,
-                    event_type,
-                    prior_state_json,
+                    code,
+                    severity.value,
+                    scope_type,
+                    scope_id,
+                    int(approval_required),
                     evidence_json,
-                    _diagnostic_state_json(current),
+                    recommendation,
+                    timestamp,
+                    timestamp,
                 ),
             )
-        return self._load_diagnostic(diagnostic_id)
+            diagnostic_id = int(cursor.lastrowid)
+            event_type = "opened"
+            prior_state_json = None
+        else:
+            diagnostic_id = int(existing["id"])
+            event_type = "repeated" if existing["status"] == "open" else "opened"
+            prior_state_json = _diagnostic_state_json(existing)
+            conn.execute(
+                """
+                UPDATE diagnostics
+                SET severity = ?, status = 'open', approval_required = ?,
+                    evidence_json = ?, recommendation = ?, last_seen_at = ?,
+                    occurrence_count = occurrence_count + 1,
+                    resolved_at = NULL
+                WHERE id = ?
+                """,
+                (
+                    severity.value,
+                    int(approval_required),
+                    evidence_json,
+                    recommendation,
+                    timestamp,
+                    diagnostic_id,
+                ),
+            )
+        current = conn.execute(
+            "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+        ).fetchone()
+        conn.execute(
+            """
+            INSERT INTO diagnostic_events(
+                diagnostic_id, occurred_at, event_type, prior_state_json,
+                evidence_json, new_state_json
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                diagnostic_id,
+                timestamp,
+                event_type,
+                prior_state_json,
+                evidence_json,
+                _diagnostic_state_json(current),
+            ),
+        )
+        return _diagnostic_record(current)
 
     def resolve_diagnostic(
         self,
@@ -317,43 +343,93 @@ class OperationsStorage:
         evidence: dict[str, object],
         now: datetime,
     ) -> DiagnosticRecord:
+        with self.storage.transaction() as conn:
+            return self.resolve_diagnostic_in_transaction(
+                conn,
+                diagnostic_id,
+                evidence=evidence,
+                now=now,
+            )
+
+    def resolve_diagnostic_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        diagnostic_id: int,
+        *,
+        evidence: dict[str, object],
+        now: datetime,
+    ) -> DiagnosticRecord:
+        self._require_transaction(conn)
         timestamp = _normalize_timestamp(now)
         evidence_json = _canonical_json(evidence)
-        with self.storage.transaction() as conn:
-            existing = conn.execute(
-                "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
-            ).fetchone()
-            if existing is None:
-                raise LookupError(f"diagnostic {diagnostic_id} does not exist")
-            if existing["status"] == DiagnosticStatus.RESOLVED.value:
-                return _diagnostic_record(existing)
-            conn.execute(
-                """
-                UPDATE diagnostics
-                SET status = 'resolved', last_seen_at = ?, resolved_at = ?
-                WHERE id = ?
-                """,
-                (timestamp, timestamp, diagnostic_id),
-            )
-            current = conn.execute(
-                "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
-            ).fetchone()
-            conn.execute(
-                """
-                INSERT INTO diagnostic_events(
-                    diagnostic_id, occurred_at, event_type, prior_state_json,
-                    evidence_json, new_state_json
-                ) VALUES (?, ?, 'resolved', ?, ?, ?)
-                """,
-                (
-                    diagnostic_id,
-                    timestamp,
-                    _diagnostic_state_json(existing),
-                    evidence_json,
-                    _diagnostic_state_json(current),
-                ),
-            )
-        return self._load_diagnostic(diagnostic_id)
+        existing = conn.execute(
+            "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+        ).fetchone()
+        if existing is None:
+            raise LookupError(f"diagnostic {diagnostic_id} does not exist")
+        if existing["status"] == DiagnosticStatus.RESOLVED.value:
+            return _diagnostic_record(existing)
+        conn.execute(
+            """
+            UPDATE diagnostics
+            SET status = 'resolved', last_seen_at = ?, resolved_at = ?
+            WHERE id = ?
+            """,
+            (timestamp, timestamp, diagnostic_id),
+        )
+        current = conn.execute(
+            "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+        ).fetchone()
+        conn.execute(
+            """
+            INSERT INTO diagnostic_events(
+                diagnostic_id, occurred_at, event_type, prior_state_json,
+                evidence_json, new_state_json
+            ) VALUES (?, ?, 'resolved', ?, ?, ?)
+            """,
+            (
+                diagnostic_id,
+                timestamp,
+                _diagnostic_state_json(existing),
+                evidence_json,
+                _diagnostic_state_json(current),
+            ),
+        )
+        return _diagnostic_record(current)
+
+    def record_repair_event_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        diagnostic_id: int,
+        *,
+        evidence: dict[str, object],
+        now: datetime,
+    ) -> None:
+        self._require_transaction(conn)
+        row = conn.execute(
+            "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"diagnostic {diagnostic_id} does not exist")
+        conn.execute(
+            """
+            INSERT INTO diagnostic_events(
+                diagnostic_id, occurred_at, event_type, prior_state_json,
+                evidence_json, new_state_json
+            ) VALUES (?, ?, 'repaired', ?, ?, ?)
+            """,
+            (
+                diagnostic_id,
+                _normalize_timestamp(now),
+                _diagnostic_state_json(row),
+                _canonical_json(evidence),
+                _diagnostic_state_json(row),
+            ),
+        )
+
+    def _require_transaction(self, conn: sqlite3.Connection) -> None:
+        if conn is not self.conn or not conn.in_transaction:
+            raise RuntimeError("an active operations transaction is required")
 
     def record_automation_run(
         self,
