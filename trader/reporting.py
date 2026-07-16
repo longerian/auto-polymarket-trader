@@ -142,7 +142,9 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
         else ActualResultMetrics(Decimal(0), 0, 0)
     )
     decision_evaluation = (
-        _decision_metrics(storage, account_rows[-1]["captured_at"], mode, league, cutoff)
+        _decision_metrics(
+            storage, account_rows[-1]["captured_at"], mode, league, cutoff
+        )
         if account_rows
         else DecisionEvaluationMetrics(0, 0, Decimal(0), Decimal(0))
     )

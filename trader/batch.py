@@ -1,8 +1,9 @@
 import json
+from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from trader.daily import DailyManifest, DailyStrategyPlan
 from trader.models import ExecutionMode, StrategyMode

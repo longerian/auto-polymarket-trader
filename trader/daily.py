@@ -477,7 +477,9 @@ def _finalize_candidate(
         and candidate_blocker is None
         and storage.has_open_order_for_market(candidate.market_id)
     ):
-        candidate_blocker = "stale project order is still open; explicit cancel required"
+        candidate_blocker = (
+            "stale project order is still open; explicit cancel required"
+        )
     comparisons = []
     saved_strategy_ids = []
     for mode in StrategyMode:

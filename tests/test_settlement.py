@@ -38,7 +38,10 @@ def _seed_market_and_strategies(db: Storage) -> None:
         home_team="Home",
         away_team="Away",
         kickoff_at=NOW - timedelta(hours=3),
-        rules="90-minute regulation time including stoppage time; extra time and penalties do not count.",
+        rules=(
+            "90-minute regulation time including stoppage time; "
+            "extra time and penalties do not count."
+        ),
         rules_verified=True,
         quotes=(
             OutcomeQuote(outcome=Outcome.HOME, token_id="home"),
