@@ -816,7 +816,11 @@ class Storage:
 
 def _normalize_timestamp(value: datetime | str) -> str:
     if isinstance(value, str):
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        stripped = value.strip()
+        if stripped.isdigit():
+            parsed = datetime.fromtimestamp(int(stripped), UTC)
+        else:
+            parsed = datetime.fromisoformat(stripped.replace("Z", "+00:00"))
     else:
         parsed = value
     return _utc_datetime(parsed).isoformat().replace("+00:00", "Z")

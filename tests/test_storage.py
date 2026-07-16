@@ -549,6 +549,48 @@ def test_upsert_order_fill_is_idempotent_per_remote_trade_and_order(
     assert json.loads(rows[0]["payload_json"])["status"] == "FAILED"
 
 
+def test_upsert_order_fill_accepts_unix_seconds_timestamp_string(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+    order_id = db.reserve_submission(
+        "key-epoch", "strategy-1", "2026-07-16T10:14:49Z"
+    )
+    db.update_order(
+        order_id,
+        status="matched",
+        remote_order_id="remote-epoch",
+        payload_json="{}",
+        updated_at=datetime(2026, 7, 16, 10, 14, 49, tzinfo=UTC),
+    )
+
+    db.upsert_order_fill(
+        order_id,
+        {
+            "remote_trade_id": "trade-epoch",
+            "status": "confirmed",
+            "matched_at": "1784196890",
+            "token_id": "token-home",
+            "side": "BUY",
+            "price": Decimal("0.74"),
+            "size": Decimal("5"),
+            "liquidity_role": "taker",
+            "fee_rate": Decimal("30"),
+            "fee_amount": Decimal("0.02886"),
+            "raw": {"id": "trade-epoch"},
+        },
+        datetime(2026, 7, 16, 10, 15, tzinfo=UTC),
+    )
+
+    row = db.conn.execute(
+        "SELECT matched_at FROM order_fills WHERE remote_trade_id = ?",
+        ("trade-epoch",),
+    ).fetchone()
+    assert row["matched_at"] == "2026-07-16T10:14:50Z"
+
+
 def test_foreign_keys_are_enforced(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()
