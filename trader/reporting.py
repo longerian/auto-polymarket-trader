@@ -166,15 +166,36 @@ def write_report(
     account_rows = _account_rows(storage, cutoff)
     equities = [_decimal(row["equity"]) for row in account_rows]
     max_drawdown = compute_drawdown(equities)
-    uplift = _benchmark_uplift(storage, mode, league, cutoff)
+    uplift = _benchmark_uplift(
+        storage,
+        mode,
+        league,
+        cutoff,
+        strategy_key,
+        strategy_version,
+    )
     latest_actual = (
-        _actual_metrics(storage, account_rows[-1]["captured_at"], mode, league, cutoff)
+        _actual_metrics(
+            storage,
+            account_rows[-1]["captured_at"],
+            mode,
+            league,
+            cutoff,
+            strategy_key,
+            strategy_version,
+        )
         if account_rows
         else ActualResultMetrics(Decimal(0), 0, 0)
     )
     decision_evaluation = (
         _decision_metrics(
-            storage, account_rows[-1]["captured_at"], mode, league, cutoff
+            storage,
+            account_rows[-1]["captured_at"],
+            mode,
+            league,
+            cutoff,
+            strategy_key,
+            strategy_version,
         )
         if account_rows
         else DecisionEvaluationMetrics(0, 0, Decimal(0), Decimal(0))
@@ -182,6 +203,8 @@ def write_report(
     latest_unrealized = (
         _latest_unrealized_pnl(storage, account_rows[-1]["captured_at"])
         if account_rows
+        and strategy_key is None
+        and strategy_version is None
         else Decimal("0")
     )
     metrics = PerformanceMetrics(
@@ -198,10 +221,22 @@ def write_report(
         writer.writeheader()
         for row in account_rows:
             actual = _actual_metrics(
-                storage, row["captured_at"], mode, league, cutoff
+                storage,
+                row["captured_at"],
+                mode,
+                league,
+                cutoff,
+                strategy_key,
+                strategy_version,
             )
             decision = _decision_metrics(
-                storage, row["captured_at"], mode, league, cutoff
+                storage,
+                row["captured_at"],
+                mode,
+                league,
+                cutoff,
+                strategy_key,
+                strategy_version,
             )
             unrealized = _latest_unrealized_pnl(storage, row["captured_at"])
             writer.writerow(
@@ -421,7 +456,13 @@ def _account_cutoff(storage, days: int) -> str | None:
 
 
 def _actual_metrics(
-    storage, as_of: str, mode, league, cutoff: str | None
+    storage,
+    as_of: str,
+    mode,
+    league,
+    cutoff: str | None,
+    strategy_key: str | None = None,
+    strategy_version: str | None = None,
 ) -> ActualResultMetrics:
     conditions = ["strategy_results.resolved_at <= ?", "strategies.is_baseline = 0"]
     params = [as_of]
@@ -434,11 +475,19 @@ def _actual_metrics(
     if league is not None:
         conditions.append("markets.league = ?")
         params.append(str(league))
+    if strategy_key is not None:
+        conditions.append("strategy_definitions.strategy_key = ?")
+        params.append(strategy_key)
+    if strategy_version is not None:
+        conditions.append("strategy_definitions.version = ?")
+        params.append(strategy_version)
     rows = storage.conn.execute(
         f"""
         SELECT strategy_results.execution_status, strategy_results.realized_pnl
         FROM strategy_results
         JOIN strategies ON strategies.id = strategy_results.strategy_id
+        LEFT JOIN strategy_definitions
+          ON strategy_definitions.id = strategies.strategy_definition_id
         JOIN markets ON markets.market_id = strategy_results.market_id
         WHERE {" AND ".join(conditions)}
         """,
@@ -462,7 +511,13 @@ def _actual_metrics(
 
 
 def _decision_metrics(
-    storage, as_of: str, mode, league, cutoff: str | None
+    storage,
+    as_of: str,
+    mode,
+    league,
+    cutoff: str | None,
+    strategy_key: str | None = None,
+    strategy_version: str | None = None,
 ) -> DecisionEvaluationMetrics:
     conditions = ["strategy_results.resolved_at <= ?", "strategies.is_baseline = 0"]
     params = [as_of]
@@ -475,12 +530,20 @@ def _decision_metrics(
     if league is not None:
         conditions.append("markets.league = ?")
         params.append(str(league))
+    if strategy_key is not None:
+        conditions.append("strategy_definitions.strategy_key = ?")
+        params.append(strategy_key)
+    if strategy_version is not None:
+        conditions.append("strategy_definitions.version = ?")
+        params.append(strategy_version)
     rows = storage.conn.execute(
         f"""
         SELECT strategy_results.decision_hit,
                strategy_results.decision_return_per_share
         FROM strategy_results
         JOIN strategies ON strategies.id = strategy_results.strategy_id
+        LEFT JOIN strategy_definitions
+          ON strategy_definitions.id = strategies.strategy_definition_id
         JOIN markets ON markets.market_id = strategy_results.market_id
         WHERE {" AND ".join(conditions)}
         """,
@@ -552,7 +615,14 @@ def _latest_midpoints(storage, as_of: str) -> dict[str, Decimal]:
     return midpoints
 
 
-def _benchmark_uplift(storage, mode, league, cutoff: str | None) -> SelectionUplift:
+def _benchmark_uplift(
+    storage,
+    mode,
+    league,
+    cutoff: str | None,
+    strategy_key: str | None = None,
+    strategy_version: str | None = None,
+) -> SelectionUplift:
     conditions = []
     params = []
     if cutoff is not None:
@@ -564,11 +634,19 @@ def _benchmark_uplift(storage, mode, league, cutoff: str | None) -> SelectionUpl
     if league is not None:
         conditions.append("markets.league = ?")
         params.append(str(league))
+    if strategy_key is not None:
+        conditions.append("strategy_definitions.strategy_key = ?")
+        params.append(strategy_key)
+    if strategy_version is not None:
+        conditions.append("strategy_definitions.version = ?")
+        params.append(strategy_version)
     where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
     rows = storage.conn.execute(
         f"""
         SELECT strategies.is_baseline, strategy_results.realized_pnl AS pnl
         FROM strategies
+        LEFT JOIN strategy_definitions
+          ON strategy_definitions.id = strategies.strategy_definition_id
         JOIN markets ON markets.market_id = strategies.market_id
         JOIN strategy_results ON strategy_results.strategy_id = strategies.id
         AND strategy_results.execution_status = 'executed'

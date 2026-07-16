@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from trader.config import StrategyDefinitionConfig
 from trader.models import (
     Confidence,
     Evidence,
@@ -18,7 +19,6 @@ from trader.models import (
     StrategyLifecycle,
     StrategyMode,
 )
-from trader.config import StrategyDefinitionConfig
 from trader.storage import ACTIVE_ORDER_STATUSES, DuplicateSubmission, Storage
 
 
@@ -300,6 +300,24 @@ def test_initialize_rejects_database_from_newer_schema(tmp_path: Path) -> None:
     db.conn.commit()
 
     with pytest.raises(RuntimeError, match="newer database schema"):
+        db.initialize()
+
+
+def test_initialize_rejects_changed_code_for_existing_strategy_version(
+    tmp_path: Path,
+    monkeypatch,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    monkeypatch.setattr(
+        "trader.migrations.strategy_code_revision",
+        lambda: "sha256:different-strategy-source",
+    )
+
+    with pytest.raises(
+        RuntimeError,
+        match="strategy definition metadata is immutable",
+    ):
         db.initialize()
 
 

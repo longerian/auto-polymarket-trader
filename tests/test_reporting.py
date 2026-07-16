@@ -360,6 +360,10 @@ def test_report_strategy_version_filters_only_grouped_output(tmp_path) -> None:
     with paths.strategy_versions_csv.open(encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
     assert [row["strategy_version"] for row in rows] == ["1.1.0"]
+    assert paths.metrics.actual.executed_count == 0
+    assert paths.metrics.actual.realized_pnl == Decimal("0")
+    assert paths.metrics.decision_evaluation.sample_count == 1
+    assert paths.metrics.decision_evaluation.cumulative_return == Decimal("0.20")
 
 
 def _insert_account(conn, captured_at: str, equity: str) -> None:

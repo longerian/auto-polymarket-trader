@@ -31,6 +31,21 @@ Prepare is public-only. Finalize is read-only and compares all three modes, but
 only conservative may be recommended. If conservative is blocked, do not fall
 back to balanced or aggressive. Execution remains a separate manual command.
 
+## Strategy definitions are immutable and shadow cannot execute
+
+Treat risk mode and strategy version as separate dimensions. Every generated
+candidate must reference a registered strategy key/version and persist its
+payload schema, parameter snapshot, creation lifecycle, market snapshot, and
+code revision. Changing a decision parameter or rule requires a new semantic
+version; never rewrite definition metadata or historical candidate payloads.
+
+Daily workflows may generate `live` and `shadow` versions together. Only a
+candidate created from a currently live definition may be recommended or
+executed. Draft, paper, shadow, retired, unsupported-schema, and legacy rows
+without a complete version snapshot must fail closed with
+`strategy definition is not live` or the corresponding schema blocker. Promoting a definition never
+makes an older shadow-created candidate executable; generate a fresh candidate.
+
 ## Required evidence and contrary review
 
 Research must include evidence links and a non-empty `contrary_case`. Low confidence,

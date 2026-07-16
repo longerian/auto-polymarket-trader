@@ -76,7 +76,7 @@ def strategy_code_revision() -> str:
         )
         if not status.stdout.strip():
             revision = subprocess.run(
-                ["git", "rev-parse", "HEAD"],
+                ["git", "log", "-1", "--format=%H", "--", *relative_paths],
                 cwd=project_root,
                 check=True,
                 capture_output=True,

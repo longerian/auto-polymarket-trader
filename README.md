@@ -14,6 +14,41 @@ python -m pip install -e ".[dev]"
 The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
 reports are written to `reports/`.
 
+## Strategy versions and shadow evaluation
+
+Strategy logic and risk mode are separate. `conservative`, `balanced`, and
+`aggressive` describe result coverage and capital exposure; the strategy key
+and semantic version identify the decision rules that produced a candidate.
+
+The default configuration registers one live definition:
+
+```toml
+[[strategies]]
+key = "football_1x2_coverage"
+version = "1.0.0"
+lifecycle = "live"
+payload_schema_version = 1
+parameters = { balanced_single_threshold = "0.60" }
+```
+
+To compare a changed parameter without risking funds, add a second definition
+with a new version and `lifecycle = "shadow"`. Daily finalization generates the
+live and shadow versions from the same market and research context. Shadow
+candidates are saved and evaluated after settlement, but cannot be executed or
+recommended. Exact preflight reports `strategy definition is not live`.
+
+Changing selection, coverage, limit-price, or sizing parameters requires a new
+minor strategy version. Do not edit parameters under an existing version.
+Promoting a tested shadow version is an explicit configuration change: mark the
+old version `retired` and the new version `live`. Candidates created while a
+definition was shadow remain non-executable after promotion; generate a fresh
+live candidate instead.
+
+On startup, SQLite applies additive migrations and backfills legacy strategies
+as `football_1x2_coverage/1.0.0` with a `legacy-import` code revision. Existing
+orders, fills, settlements, and performance rows are not deleted or rebuilt.
+Keep a backup of `data/trader.db` before deploying a new application schema.
+
 ## Public dry run
 
 ```powershell
@@ -247,8 +282,20 @@ python trader.py report --days 30
 Reports are written to:
 
 - `reports/performance.csv`
+- `reports/strategy_versions.csv`
 - `reports/equity.png`
 - `reports/drawdown.png`
+
+`strategy_versions.csv` groups decision hit rate and one-share theoretical
+return separately from actual executed count and realized P&L. Groups include
+strategy key/version, lifecycle at creation, current lifecycle, risk mode,
+T-24/T-2 phase, and league. Filter the grouped export when comparing releases:
+
+```powershell
+python trader.py report --days 30 `
+  --strategy-key football_1x2_coverage `
+  --strategy-version 1.1.0
+```
 
 `sync` reads each project-owned remote order by exact order ID and attributes
 confirmed maker/taker fills without importing unrelated wallet trades. A

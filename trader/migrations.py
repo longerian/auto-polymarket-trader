@@ -130,6 +130,7 @@ def _register_definitions(
             int(existing["payload_schema_version"])
             != definition.payload_schema_version
             or existing["parameters_json"] != parameters_json
+            or existing["code_revision"] != revision
         ):
             raise RuntimeError(
                 "strategy definition metadata is immutable; publish a new version"
