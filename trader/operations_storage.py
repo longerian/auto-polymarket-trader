@@ -1,0 +1,617 @@
+import json
+import sqlite3
+from datetime import UTC, datetime
+from decimal import Decimal
+from typing import Any
+
+from trader.operations_models import (
+    AutomationDirective,
+    DiagnosticRecord,
+    DiagnosticSeverity,
+    DiagnosticStatus,
+    StageAttempt,
+    WorkflowRun,
+    WorkflowSource,
+    WorkflowStage,
+    WorkflowStatus,
+)
+from trader.storage import Storage
+
+
+class OperationsStorage:
+    def __init__(self, storage: Storage):
+        self.storage = storage
+        self.conn = storage.conn
+
+    def create_workflow(
+        self,
+        workflow_id: str,
+        source: WorkflowSource,
+        created_at: datetime,
+        *,
+        daily_run_id: str | None = None,
+        run_dir: str | None = None,
+        pending_action: str | None = None,
+    ) -> WorkflowRun:
+        timestamp = _normalize_timestamp(created_at)
+        with self.storage.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO workflow_runs(
+                    id, source, status, stage, daily_run_id, run_dir,
+                    pending_action, consecutive_failures, last_error,
+                    created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, NULL, ?, ?)
+                """,
+                (
+                    workflow_id,
+                    source.value,
+                    WorkflowStatus.ACTIVE.value,
+                    WorkflowStage.CREATED.value,
+                    daily_run_id,
+                    run_dir,
+                    pending_action,
+                    timestamp,
+                    timestamp,
+                ),
+            )
+        return self.load_workflow(workflow_id)
+
+    def load_workflow(self, workflow_id: str) -> WorkflowRun:
+        row = self.conn.execute(
+            "SELECT * FROM workflow_runs WHERE id = ?", (workflow_id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"workflow {workflow_id!r} does not exist")
+        return _workflow_run(row)
+
+    def latest_active_workflow(self) -> WorkflowRun | None:
+        row = self.conn.execute(
+            """
+            SELECT * FROM workflow_runs
+            WHERE status IN ('active', 'waiting', 'blocked')
+            ORDER BY updated_at DESC, id DESC
+            LIMIT 1
+            """
+        ).fetchone()
+        return None if row is None else _workflow_run(row)
+
+    def begin_stage(
+        self,
+        workflow_id: str,
+        stage: WorkflowStage,
+        input_fingerprint: str,
+        started_at: datetime,
+    ) -> StageAttempt:
+        timestamp = _normalize_timestamp(started_at)
+        with self.storage.transaction() as conn:
+            existing = conn.execute(
+                """
+                SELECT * FROM workflow_stage_attempts
+                WHERE workflow_id = ? AND stage = ? AND input_fingerprint = ?
+                ORDER BY attempt DESC LIMIT 1
+                """,
+                (workflow_id, stage.value, input_fingerprint),
+            ).fetchone()
+            if existing is not None and existing["status"] == "completed":
+                return _stage_attempt(existing)
+            workflow = conn.execute(
+                "SELECT 1 FROM workflow_runs WHERE id = ?", (workflow_id,)
+            ).fetchone()
+            if workflow is None:
+                raise LookupError(f"workflow {workflow_id!r} does not exist")
+            latest = conn.execute(
+                """
+                SELECT COALESCE(MAX(attempt), 0) AS attempt
+                FROM workflow_stage_attempts
+                WHERE workflow_id = ? AND stage = ?
+                """,
+                (workflow_id, stage.value),
+            ).fetchone()
+            cursor = conn.execute(
+                """
+                INSERT INTO workflow_stage_attempts(
+                    workflow_id, stage, attempt, input_fingerprint, status,
+                    started_at, completed_at, output_json, error
+                ) VALUES (?, ?, ?, ?, 'running', ?, NULL, NULL, NULL)
+                """,
+                (
+                    workflow_id,
+                    stage.value,
+                    int(latest["attempt"]) + 1,
+                    input_fingerprint,
+                    timestamp,
+                ),
+            )
+            conn.execute(
+                """
+                UPDATE workflow_runs
+                SET status = ?, stage = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    WorkflowStatus.ACTIVE.value,
+                    stage.value,
+                    timestamp,
+                    workflow_id,
+                ),
+            )
+            attempt_id = int(cursor.lastrowid)
+        return self._load_stage_attempt(attempt_id)
+
+    def complete_stage(
+        self,
+        attempt_id: int,
+        output: dict[str, object],
+        next_stage: WorkflowStage,
+        completed_at: datetime,
+    ) -> StageAttempt:
+        timestamp = _normalize_timestamp(completed_at)
+        output_json = _canonical_json(output)
+        with self.storage.transaction() as conn:
+            attempt = conn.execute(
+                "SELECT * FROM workflow_stage_attempts WHERE id = ?",
+                (attempt_id,),
+            ).fetchone()
+            if attempt is None:
+                raise LookupError(f"stage attempt {attempt_id} does not exist")
+            if attempt["status"] != "running":
+                raise ValueError("only a running stage attempt can be completed")
+            conn.execute(
+                """
+                UPDATE workflow_stage_attempts
+                SET status = 'completed', completed_at = ?, output_json = ?,
+                    error = NULL
+                WHERE id = ?
+                """,
+                (timestamp, output_json, attempt_id),
+            )
+            conn.execute(
+                """
+                UPDATE workflow_runs
+                SET status = ?, stage = ?, consecutive_failures = 0,
+                    last_error = NULL, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    WorkflowStatus.COMPLETED.value
+                    if next_stage is WorkflowStage.COMPLETED
+                    else WorkflowStatus.ACTIVE.value,
+                    next_stage.value,
+                    timestamp,
+                    attempt["workflow_id"],
+                ),
+            )
+        return self._load_stage_attempt(attempt_id)
+
+    def fail_stage(
+        self, attempt_id: int, error: str, failed_at: datetime
+    ) -> StageAttempt:
+        timestamp = _normalize_timestamp(failed_at)
+        with self.storage.transaction() as conn:
+            attempt = conn.execute(
+                "SELECT * FROM workflow_stage_attempts WHERE id = ?",
+                (attempt_id,),
+            ).fetchone()
+            if attempt is None:
+                raise LookupError(f"stage attempt {attempt_id} does not exist")
+            if attempt["status"] != "running":
+                raise ValueError("only a running stage attempt can be failed")
+            conn.execute(
+                """
+                UPDATE workflow_stage_attempts
+                SET status = 'failed', completed_at = ?, error = ?
+                WHERE id = ?
+                """,
+                (timestamp, error, attempt_id),
+            )
+            conn.execute(
+                """
+                UPDATE workflow_runs
+                SET status = ?, consecutive_failures = consecutive_failures + 1,
+                    last_error = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (
+                    WorkflowStatus.FAILED.value,
+                    error,
+                    timestamp,
+                    attempt["workflow_id"],
+                ),
+            )
+        return self._load_stage_attempt(attempt_id)
+
+    def upsert_diagnostic(
+        self,
+        *,
+        code: str,
+        severity: DiagnosticSeverity,
+        scope_type: str,
+        scope_id: str,
+        approval_required: bool,
+        evidence: dict[str, object],
+        recommendation: str,
+        now: datetime,
+    ) -> DiagnosticRecord:
+        timestamp = _normalize_timestamp(now)
+        evidence_json = _canonical_json(evidence)
+        with self.storage.transaction() as conn:
+            existing = conn.execute(
+                """
+                SELECT * FROM diagnostics
+                WHERE code = ? AND scope_type = ? AND scope_id = ?
+                """,
+                (code, scope_type, scope_id),
+            ).fetchone()
+            if existing is None:
+                cursor = conn.execute(
+                    """
+                    INSERT INTO diagnostics(
+                        code, severity, scope_type, scope_id, status,
+                        approval_required, evidence_json, recommendation,
+                        first_seen_at, last_seen_at, occurrence_count, resolved_at
+                    ) VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?, ?, 1, NULL)
+                    """,
+                    (
+                        code,
+                        severity.value,
+                        scope_type,
+                        scope_id,
+                        int(approval_required),
+                        evidence_json,
+                        recommendation,
+                        timestamp,
+                        timestamp,
+                    ),
+                )
+                diagnostic_id = int(cursor.lastrowid)
+                event_type = "opened"
+                prior_state_json = None
+            else:
+                diagnostic_id = int(existing["id"])
+                event_type = "repeated" if existing["status"] == "open" else "opened"
+                prior_state_json = _diagnostic_state_json(existing)
+                conn.execute(
+                    """
+                    UPDATE diagnostics
+                    SET severity = ?, status = 'open', approval_required = ?,
+                        evidence_json = ?, recommendation = ?, last_seen_at = ?,
+                        occurrence_count = occurrence_count + 1,
+                        resolved_at = NULL
+                    WHERE id = ?
+                    """,
+                    (
+                        severity.value,
+                        int(approval_required),
+                        evidence_json,
+                        recommendation,
+                        timestamp,
+                        diagnostic_id,
+                    ),
+                )
+            current = conn.execute(
+                "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+            ).fetchone()
+            conn.execute(
+                """
+                INSERT INTO diagnostic_events(
+                    diagnostic_id, occurred_at, event_type, prior_state_json,
+                    evidence_json, new_state_json
+                ) VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    diagnostic_id,
+                    timestamp,
+                    event_type,
+                    prior_state_json,
+                    evidence_json,
+                    _diagnostic_state_json(current),
+                ),
+            )
+        return self._load_diagnostic(diagnostic_id)
+
+    def resolve_diagnostic(
+        self,
+        diagnostic_id: int,
+        *,
+        evidence: dict[str, object],
+        now: datetime,
+    ) -> DiagnosticRecord:
+        timestamp = _normalize_timestamp(now)
+        evidence_json = _canonical_json(evidence)
+        with self.storage.transaction() as conn:
+            existing = conn.execute(
+                "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+            ).fetchone()
+            if existing is None:
+                raise LookupError(f"diagnostic {diagnostic_id} does not exist")
+            if existing["status"] == DiagnosticStatus.RESOLVED.value:
+                return _diagnostic_record(existing)
+            conn.execute(
+                """
+                UPDATE diagnostics
+                SET status = 'resolved', last_seen_at = ?, resolved_at = ?
+                WHERE id = ?
+                """,
+                (timestamp, timestamp, diagnostic_id),
+            )
+            current = conn.execute(
+                "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+            ).fetchone()
+            conn.execute(
+                """
+                INSERT INTO diagnostic_events(
+                    diagnostic_id, occurred_at, event_type, prior_state_json,
+                    evidence_json, new_state_json
+                ) VALUES (?, ?, 'resolved', ?, ?, ?)
+                """,
+                (
+                    diagnostic_id,
+                    timestamp,
+                    _diagnostic_state_json(existing),
+                    evidence_json,
+                    _diagnostic_state_json(current),
+                ),
+            )
+        return self._load_diagnostic(diagnostic_id)
+
+    def record_automation_run(
+        self,
+        run_id: str,
+        directive: AutomationDirective,
+        *,
+        scope_key: str,
+        status: str,
+        finding: dict[str, object] | None = None,
+        started_at: datetime | None = None,
+        completed_at: datetime | None = None,
+    ) -> str:
+        scheduled_for = _normalize_timestamp(directive.scheduled_for)
+        normalized_started_at = (
+            None if started_at is None else _normalize_timestamp(started_at)
+        )
+        normalized_completed_at = (
+            None if completed_at is None else _normalize_timestamp(completed_at)
+        )
+        finding_json = _canonical_json(
+            finding
+            if finding is not None
+            else {"market_id": directive.market_id, "prompt": directive.prompt}
+        )
+        with self.storage.transaction() as conn:
+            existing = conn.execute(
+                """
+                SELECT id FROM automation_runs
+                WHERE kind = ? AND workflow_id = ? AND scope_key = ?
+                  AND scheduled_for = ?
+                """,
+                (
+                    directive.kind.value,
+                    directive.workflow_id,
+                    scope_key,
+                    scheduled_for,
+                ),
+            ).fetchone()
+            if existing is not None:
+                stored_id = str(existing["id"])
+                conn.execute(
+                    """
+                    UPDATE automation_runs
+                    SET started_at = COALESCE(?, started_at),
+                        completed_at = COALESCE(?, completed_at),
+                        status = ?, finding_json = ?
+                    WHERE id = ?
+                    """,
+                    (
+                        normalized_started_at,
+                        normalized_completed_at,
+                        status,
+                        finding_json,
+                        stored_id,
+                    ),
+                )
+            else:
+                stored_id = run_id
+                conn.execute(
+                    """
+                    INSERT INTO automation_runs(
+                        id, kind, workflow_id, scope_key, scheduled_for,
+                        started_at, completed_at, status, finding_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        run_id,
+                        directive.kind.value,
+                        directive.workflow_id,
+                        scope_key,
+                        scheduled_for,
+                        normalized_started_at,
+                        normalized_completed_at,
+                        status,
+                        finding_json,
+                    ),
+                )
+        return stored_id
+
+    def save_approval(
+        self,
+        workflow_id: str,
+        strategy_id: str,
+        fingerprint: str,
+        phrase: str,
+        approved_at: datetime,
+    ) -> int:
+        timestamp = _normalize_timestamp(approved_at)
+        with self.storage.transaction() as conn:
+            existing = conn.execute(
+                """
+                SELECT id FROM execution_approvals
+                WHERE workflow_id = ? AND strategy_id = ? AND fingerprint = ?
+                """,
+                (workflow_id, strategy_id, fingerprint),
+            ).fetchone()
+            if existing is not None:
+                return int(existing["id"])
+            cursor = conn.execute(
+                """
+                INSERT INTO execution_approvals(
+                    workflow_id, strategy_id, fingerprint, phrase, status,
+                    approved_at, invalidated_at, invalidation_reason, order_id
+                ) VALUES (?, ?, ?, ?, 'approved', ?, NULL, NULL, NULL)
+                """,
+                (workflow_id, strategy_id, fingerprint, phrase, timestamp),
+            )
+            approval_id = int(cursor.lastrowid)
+        return approval_id
+
+    def invalidate_approval(
+        self, approval_id: int, reason: str, invalidated_at: datetime
+    ) -> None:
+        timestamp = _normalize_timestamp(invalidated_at)
+        with self.storage.transaction() as conn:
+            approval = conn.execute(
+                "SELECT status FROM execution_approvals WHERE id = ?",
+                (approval_id,),
+            ).fetchone()
+            if approval is None:
+                raise LookupError(f"approval {approval_id} does not exist")
+            if approval["status"] == "invalidated":
+                return
+            if approval["status"] != "approved":
+                raise ValueError("approval is not approved")
+            conn.execute(
+                """
+                UPDATE execution_approvals
+                SET status = 'invalidated', invalidated_at = ?,
+                    invalidation_reason = ?
+                WHERE id = ?
+                """,
+                (timestamp, reason, approval_id),
+            )
+
+    def consume_approval(self, approval_id: int, order_id: int | None = None) -> None:
+        with self.storage.transaction() as conn:
+            approval = conn.execute(
+                "SELECT status FROM execution_approvals WHERE id = ?",
+                (approval_id,),
+            ).fetchone()
+            if approval is None:
+                raise LookupError(f"approval {approval_id} does not exist")
+            if approval["status"] != "approved":
+                raise ValueError("approval is not approved")
+            conn.execute(
+                """
+                UPDATE execution_approvals
+                SET status = 'consumed', order_id = ?
+                WHERE id = ?
+                """,
+                (order_id, approval_id),
+            )
+
+    def _load_stage_attempt(self, attempt_id: int) -> StageAttempt:
+        row = self.conn.execute(
+            "SELECT * FROM workflow_stage_attempts WHERE id = ?", (attempt_id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"stage attempt {attempt_id} does not exist")
+        return _stage_attempt(row)
+
+    def _load_diagnostic(self, diagnostic_id: int) -> DiagnosticRecord:
+        row = self.conn.execute(
+            "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"diagnostic {diagnostic_id} does not exist")
+        return _diagnostic_record(row)
+
+
+def _workflow_run(row: sqlite3.Row) -> WorkflowRun:
+    return WorkflowRun(
+        id=str(row["id"]),
+        source=WorkflowSource(row["source"]),
+        status=WorkflowStatus(row["status"]),
+        stage=WorkflowStage(row["stage"]),
+        daily_run_id=row["daily_run_id"],
+        run_dir=row["run_dir"],
+        pending_action=row["pending_action"],
+        consecutive_failures=int(row["consecutive_failures"]),
+        last_error=row["last_error"],
+        created_at=_parse_timestamp(row["created_at"]),
+        updated_at=_parse_timestamp(row["updated_at"]),
+    )
+
+
+def _stage_attempt(row: sqlite3.Row) -> StageAttempt:
+    return StageAttempt(
+        id=int(row["id"]),
+        workflow_id=str(row["workflow_id"]),
+        stage=WorkflowStage(row["stage"]),
+        attempt=int(row["attempt"]),
+        input_fingerprint=str(row["input_fingerprint"]),
+        status=str(row["status"]),
+        started_at=_parse_timestamp(row["started_at"]),
+        completed_at=(
+            None
+            if row["completed_at"] is None
+            else _parse_timestamp(row["completed_at"])
+        ),
+        output=(None if row["output_json"] is None else json.loads(row["output_json"])),
+        error=row["error"],
+    )
+
+
+def _diagnostic_record(row: sqlite3.Row) -> DiagnosticRecord:
+    return DiagnosticRecord(
+        id=int(row["id"]),
+        code=str(row["code"]),
+        severity=DiagnosticSeverity(row["severity"]),
+        scope_type=str(row["scope_type"]),
+        scope_id=str(row["scope_id"]),
+        status=DiagnosticStatus(row["status"]),
+        approval_required=bool(row["approval_required"]),
+        evidence=json.loads(row["evidence_json"]),
+        recommendation=str(row["recommendation"]),
+        first_seen_at=_parse_timestamp(row["first_seen_at"]),
+        last_seen_at=_parse_timestamp(row["last_seen_at"]),
+        occurrence_count=int(row["occurrence_count"]),
+        resolved_at=(
+            None if row["resolved_at"] is None else _parse_timestamp(row["resolved_at"])
+        ),
+    )
+
+
+def _diagnostic_state_json(row: sqlite3.Row) -> str:
+    return _canonical_json(
+        {
+            "approval_required": bool(row["approval_required"]),
+            "occurrence_count": int(row["occurrence_count"]),
+            "recommendation": row["recommendation"],
+            "resolved_at": row["resolved_at"],
+            "severity": row["severity"],
+            "status": row["status"],
+        }
+    )
+
+
+def _normalize_timestamp(value: datetime) -> str:
+    if value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError("timestamp must be timezone-aware")
+    return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
+
+
+def _parse_timestamp(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)
+
+
+def _canonical_json(value: Any) -> str:
+    return json.dumps(_json_ready(value), sort_keys=True, separators=(",", ":"))
+
+
+def _json_ready(value: Any) -> Any:
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _json_ready(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_ready(item) for item in value]
+    return value
