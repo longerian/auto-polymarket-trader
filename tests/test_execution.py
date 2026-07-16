@@ -35,6 +35,8 @@ class FakeStrategy:
     rules_verified: bool = True
     mode: str = "balanced"
     covered_outcomes: tuple[Outcome, ...] = (Outcome.HOME,)
+    definition_lifecycle: str = "live"
+    current_definition_lifecycle: str = "live"
 
 
 class FakeStorage:
@@ -230,6 +232,19 @@ def test_strategy_preflight_builds_risk_capped_draft_without_side_effects(servic
     assert report.draft.size == Decimal("0.81")
     assert gateway.post_count == 0
     assert gateway.cancel_count == 0
+
+
+def test_strategy_preflight_blocks_shadow_definition(service):
+    service, gateway = service
+    service.storage.strategy.definition_lifecycle = "shadow"
+    service.storage.strategy.current_definition_lifecycle = "shadow"
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert "strategy definition is not live" in report.blockers
+    assert gateway.post_count == 0
+    assert report.draft is None
 
 
 def test_strategy_preflight_never_rounds_up_to_market_minimum(service):

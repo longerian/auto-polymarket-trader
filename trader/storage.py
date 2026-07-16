@@ -309,11 +309,16 @@ class Storage:
             """
             SELECT
                 strategies.*,
+                strategy_definitions.strategy_key,
+                strategy_definitions.version AS strategy_version,
+                strategy_definitions.lifecycle AS current_definition_lifecycle,
                 markets.rules_verified,
                 markets.event_id,
                 markets.league,
                 markets.market_id AS market_id
             FROM strategies
+            JOIN strategy_definitions
+              ON strategy_definitions.id = strategies.strategy_definition_id
             JOIN markets ON markets.market_id = strategies.market_id
             WHERE strategies.id = ?
             """,
@@ -344,6 +349,10 @@ class Storage:
             rules_verified=bool(row["rules_verified"]),
             mode=candidate.mode.value,
             covered_outcomes=candidate.covered_outcomes,
+            strategy_key=row["strategy_key"],
+            strategy_version=row["strategy_version"],
+            definition_lifecycle=row["definition_lifecycle"],
+            current_definition_lifecycle=row["current_definition_lifecycle"],
         )
         return strategy, draft
 

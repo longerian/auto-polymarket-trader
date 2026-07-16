@@ -15,11 +15,16 @@ from trader.models import (
     OutcomeQuote,
     ResearchAssessment,
     StrategyCandidate,
+    StrategyLifecycle,
     StrategyMode,
 )
 from trader.research import research_is_tradeable
 from trader.risk import strategy_expiry
-from trader.strategy import build_candidate, normalized_probabilities
+from trader.strategy import normalized_probabilities
+from trader.strategy_versions import (
+    build_versioned_candidate,
+    strategy_code_revision,
+)
 
 BEIJING = timezone(timedelta(hours=8), "Asia/Shanghai")
 RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
@@ -64,6 +69,9 @@ class DailyManifest(BaseModel):
 
 class DailyStrategyComparison(BaseModel):
     strategy_id: str
+    strategy_key: str = "football_1x2_coverage"
+    strategy_version: str = "1.0.0"
+    lifecycle: StrategyLifecycle = StrategyLifecycle.LIVE
     mode: StrategyMode
     ready: bool
     covered_outcomes: tuple[Outcome, ...]
@@ -482,54 +490,78 @@ def _finalize_candidate(
         )
     comparisons = []
     saved_strategy_ids = []
-    for mode in StrategyMode:
-        strategy_id = (
-            f"daily-{run_id}-{candidate.candidate_key}"
-            f"{strategy_infix}-{mode.value}"
-        )
-        try:
-            strategy = build_candidate(
-                market,
-                research,
-                mode,
-                config.trading.balanced_single_threshold,
+    revision = strategy_code_revision()
+    definitions = tuple(
+        definition
+        for definition in config.strategies
+        if definition.lifecycle
+        in (StrategyLifecycle.LIVE, StrategyLifecycle.SHADOW)
+    )
+    for definition in definitions:
+        version_id = definition.version.replace(".", "_")
+        for mode in StrategyMode:
+            strategy_id = (
+                f"daily-{run_id}-{candidate.candidate_key}"
+                f"{strategy_infix}-{version_id}-{mode.value}"
             )
-            storage.save_strategy(
-                strategy_id,
-                research_id,
-                strategy,
-                strategy_expiry(market.kickoff_at, phase),
-            )
-            saved_strategy_ids.append(strategy_id)
-            comparisons.append(
-                _preflight_comparison(
-                    strategy_id=strategy_id,
-                    strategy=strategy,
-                    now=now,
-                    preflight_strategy=preflight_strategy,
-                    global_blocker=candidate_blocker,
+            try:
+                strategy = build_versioned_candidate(
+                    definition,
+                    market,
+                    research,
+                    mode,
                 )
-            )
-        except Exception as exc:
-            comparisons.append(
-                DailyStrategyComparison(
-                    strategy_id=strategy_id,
-                    mode=mode,
-                    ready=False,
-                    covered_outcomes=(),
-                    excluded_outcome=None,
-                    token_id=None,
-                    limit_price=None,
-                    current_ask=None,
-                    min_order_size=None,
-                    minimum_required_cost=None,
-                    risk_budget=None,
-                    target_size=None,
-                    max_loss=None,
-                    profit_if_hit=None,
-                    blockers=(f"strategy unavailable: {type(exc).__name__}",),
+                storage.save_strategy(
+                    strategy_id,
+                    research_id,
+                    strategy,
+                    strategy_expiry(market.kickoff_at, phase),
+                    definition=definition,
+                    code_revision=revision,
                 )
-            )
+                saved_strategy_ids.append(strategy_id)
+                lifecycle_blocker = (
+                    None
+                    if definition.lifecycle is StrategyLifecycle.LIVE
+                    else "strategy definition is not live"
+                )
+                comparisons.append(
+                    _preflight_comparison(
+                        strategy_id=strategy_id,
+                        strategy=strategy,
+                        strategy_key=definition.key,
+                        strategy_version=definition.version,
+                        lifecycle=definition.lifecycle,
+                        now=now,
+                        preflight_strategy=preflight_strategy,
+                        global_blocker=candidate_blocker or lifecycle_blocker,
+                    )
+                )
+            except Exception as exc:
+                comparisons.append(
+                    DailyStrategyComparison(
+                        strategy_id=strategy_id,
+                        strategy_key=definition.key,
+                        strategy_version=definition.version,
+                        lifecycle=definition.lifecycle,
+                        mode=mode,
+                        ready=False,
+                        covered_outcomes=(),
+                        excluded_outcome=None,
+                        token_id=None,
+                        limit_price=None,
+                        current_ask=None,
+                        min_order_size=None,
+                        minimum_required_cost=None,
+                        risk_budget=None,
+                        target_size=None,
+                        max_loss=None,
+                        profit_if_hit=None,
+                        blockers=(
+                            f"strategy unavailable: {type(exc).__name__}",
+                        ),
+                    )
+                )
 
     if phase == "T2" and saved_strategy_ids:
         storage.supersede_strategies(
@@ -538,8 +570,26 @@ def _finalize_candidate(
 
     comparison_tuple = tuple(comparisons)
     conservative = next(
-        row for row in comparison_tuple if row.mode is StrategyMode.CONSERVATIVE
+        (
+            row
+            for row in comparison_tuple
+            if row.mode is StrategyMode.CONSERVATIVE
+            and row.lifecycle is StrategyLifecycle.LIVE
+        ),
+        None,
     )
+    if conservative is None:
+        return DailyCandidateDecision(
+            candidate_key=candidate.candidate_key,
+            market_id=candidate.market_id,
+            match=match,
+            research_status="accepted",
+            research=research,
+            decision="no_trade",
+            blockers=("No live conservative strategy is configured",),
+            strategies=comparison_tuple,
+            recommended_strategy_id=None,
+        )
     if conservative.ready:
         return DailyCandidateDecision(
             candidate_key=candidate.candidate_key,
@@ -615,22 +665,38 @@ def _preflight_comparison(
     *,
     strategy_id: str,
     strategy: StrategyCandidate,
+    strategy_key: str,
+    strategy_version: str,
+    lifecycle: StrategyLifecycle,
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None,
 ) -> DailyStrategyComparison:
     if global_blocker is not None:
-        return _static_comparison(strategy_id, strategy, (global_blocker,))
+        return _static_comparison(
+            strategy_id,
+            strategy,
+            strategy_key,
+            strategy_version,
+            lifecycle,
+            (global_blocker,),
+        )
     try:
         report = preflight_strategy(strategy_id, now)
     except Exception as exc:
         return _static_comparison(
             strategy_id,
             strategy,
+            strategy_key,
+            strategy_version,
+            lifecycle,
             (f"live preflight failed: {type(exc).__name__}",),
         )
     return DailyStrategyComparison(
         strategy_id=strategy_id,
+        strategy_key=strategy_key,
+        strategy_version=strategy_version,
+        lifecycle=lifecycle,
         mode=strategy.mode,
         ready=bool(report.ready),
         covered_outcomes=strategy.covered_outcomes,
@@ -651,10 +717,16 @@ def _preflight_comparison(
 def _static_comparison(
     strategy_id: str,
     strategy: StrategyCandidate,
+    strategy_key: str,
+    strategy_version: str,
+    lifecycle: StrategyLifecycle,
     blockers: tuple[str, ...],
 ) -> DailyStrategyComparison:
     return DailyStrategyComparison(
         strategy_id=strategy_id,
+        strategy_key=strategy_key,
+        strategy_version=strategy_version,
+        lifecycle=lifecycle,
         mode=strategy.mode,
         ready=False,
         covered_outcomes=strategy.covered_outcomes,

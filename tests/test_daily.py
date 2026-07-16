@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from trader.config import AppConfig
+from trader.config import AppConfig, StrategyDefinitionConfig
 from trader.daily import (
     DailyManifest,
     DailyStrategyPlan,
@@ -21,6 +21,7 @@ from trader.models import (
     Outcome,
     OutcomeQuote,
     StrategyMode,
+    StrategyLifecycle,
 )
 from trader.storage import Storage
 
@@ -241,6 +242,61 @@ def test_finalize_saves_and_compares_all_modes_with_conservative_recommendation(
     assert decision.recommended_strategy_id in markdown
     assert "execute --strategy" in markdown
     assert "No order or cancellation was sent" in markdown
+
+
+def test_finalize_generates_live_and_shadow_but_recommends_only_live(
+    tmp_path, storage
+) -> None:
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research(prepared.research_dir / "m001.json", "m1")
+    config = _config().model_copy(
+        update={
+            "strategies": (
+                _definition("1.0.0", StrategyLifecycle.LIVE, "0.60"),
+                _definition("1.1.0", StrategyLifecycle.SHADOW, "0.65"),
+            )
+        }
+    )
+    storage.initialize(config.strategies)
+
+    result = finalize_daily_run(
+        storage=storage,
+        config=config,
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=lambda strategy_id, now: _preflight_report(
+            strategy_id, ready=True
+        ),
+    )
+
+    decision = result.plan.candidates[0]
+    assert len(decision.strategies) == 6
+    assert {row.strategy_version for row in decision.strategies} == {
+        "1.0.0",
+        "1.1.0",
+    }
+    live_rows = [
+        row
+        for row in decision.strategies
+        if row.lifecycle is StrategyLifecycle.LIVE
+    ]
+    shadow_rows = [
+        row
+        for row in decision.strategies
+        if row.lifecycle is StrategyLifecycle.SHADOW
+    ]
+    assert all(row.ready for row in live_rows)
+    assert all(not row.ready for row in shadow_rows)
+    assert all(
+        "strategy definition is not live" in row.blockers for row in shadow_rows
+    )
+    assert decision.recommended_strategy_id == next(
+        row.strategy_id
+        for row in live_rows
+        if row.mode is StrategyMode.CONSERVATIVE
+    )
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 6
 
 
 def test_finalize_marks_missing_research_without_aborting(tmp_path, storage):
@@ -482,7 +538,7 @@ def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
     assert result.plan.phase == "T2"
     assert result.plan.candidates[0].decision == "recommend"
     assert result.plan.candidates[0].recommended_strategy_id.endswith(
-        "-t2-conservative"
+        "-t2-1_0_0-conservative"
     )
     assert all("-t2-" in strategy_id for strategy_id in preflight_ids)
     assert storage.scalar(
@@ -637,6 +693,20 @@ def _config() -> AppConfig:
             "trading": {"strategy_mode": "conservative"},
             "competitions": {"codes": ["epl"]},
         }
+    )
+
+
+def _definition(
+    version: str,
+    lifecycle: StrategyLifecycle,
+    balanced_threshold: str,
+) -> StrategyDefinitionConfig:
+    return StrategyDefinitionConfig(
+        key="football_1x2_coverage",
+        version=version,
+        lifecycle=lifecycle,
+        payload_schema_version=1,
+        parameters={"balanced_single_threshold": balanced_threshold},
     )
 
 

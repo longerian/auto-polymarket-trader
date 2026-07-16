@@ -299,6 +299,11 @@ class ExecutionService:
 
         if strategy.status != "ready":
             blockers.append("strategy is not ready")
+        if (
+            getattr(strategy, "definition_lifecycle", None) != "live"
+            or getattr(strategy, "current_definition_lifecycle", None) != "live"
+        ):
+            blockers.append("strategy definition is not live")
         if strategy.valid_until <= now:
             blockers.append("strategy expired")
         if not strategy.rules_verified:

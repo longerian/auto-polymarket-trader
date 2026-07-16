@@ -31,7 +31,10 @@ from trader.research import research_is_tradeable
 from trader.risk import strategy_expiry
 from trader.settlement import SettlementService
 from trader.storage import Storage
-from trader.strategy import build_candidate
+from trader.strategy_versions import (
+    build_versioned_candidate,
+    strategy_code_revision,
+)
 
 
 def _format_sync_summary(summary: Any) -> str:
@@ -245,22 +248,35 @@ class CodexTraderApp:
         research_id = _research_id(research)
         self.storage.save_research(research_id, "T24", research, datetime.now(UTC))
         selected_modes = (StrategyMode(mode),) if mode else tuple(StrategyMode)
+        definitions = tuple(
+            definition
+            for definition in self.config.strategies
+            if definition.lifecycle.value in ("live", "shadow")
+        )
+        revision = strategy_code_revision()
         saved_ids = []
-        for strategy_mode in selected_modes:
-            candidate = build_candidate(
-                market,
-                research,
-                strategy_mode,
-                self.config.trading.balanced_single_threshold,
-            )
-            strategy_id = _strategy_id(research.market_id, strategy_mode)
-            self.storage.save_strategy(
-                strategy_id,
-                research_id,
-                candidate,
-                strategy_expiry(market.kickoff_at, "T24"),
-            )
-            saved_ids.append(strategy_id)
+        for definition in definitions:
+            for strategy_mode in selected_modes:
+                candidate = build_versioned_candidate(
+                    definition,
+                    market,
+                    research,
+                    strategy_mode,
+                )
+                strategy_id = _strategy_id(
+                    research.market_id,
+                    strategy_mode,
+                    definition.version,
+                )
+                self.storage.save_strategy(
+                    strategy_id,
+                    research_id,
+                    candidate,
+                    strategy_expiry(market.kickoff_at, "T24"),
+                    definition=definition,
+                    code_revision=revision,
+                )
+                saved_ids.append(strategy_id)
         return "saved strategies: " + ", ".join(saved_ids)
 
     def execute(self, *, strategy_id: str, approved: bool) -> str:
@@ -473,8 +489,11 @@ def _latest_market(storage: Storage, market_id: str) -> FootballMarket:
     return FootballMarket.model_validate(json.loads(row["payload_json"]))
 
 
-def _strategy_id(market_id: str, mode: StrategyMode) -> str:
-    return f"{market_id}-{mode.value}"
+def _strategy_id(
+    market_id: str, mode: StrategyMode, version: str = "1.0.0"
+) -> str:
+    version_id = version.replace(".", "_")
+    return f"{market_id}-{version_id}-{mode.value}"
 
 
 def _research_id(research: ResearchAssessment) -> str:
