@@ -34,6 +34,12 @@ CSV_FIELDS = [
     "selected_pnl",
     "baseline_pnl",
     "pnl_uplift",
+    "actual_executed_count",
+    "fee_incomplete_count",
+    "decision_sample_count",
+    "decision_hit_rate",
+    "decision_cumulative_return",
+    "decision_label",
 ]
 
 
@@ -45,11 +51,28 @@ class SelectionUplift:
 
 
 @dataclass(frozen=True)
+class ActualResultMetrics:
+    realized_pnl: Decimal
+    executed_count: int
+    fee_incomplete_count: int
+
+
+@dataclass(frozen=True)
+class DecisionEvaluationMetrics:
+    sample_count: int
+    hit_count: int
+    hit_rate: Decimal
+    cumulative_return: Decimal
+
+
+@dataclass(frozen=True)
 class PerformanceMetrics:
     total_pnl: Decimal
     max_drawdown: Decimal
     sample_count: int
     uplift: SelectionUplift
+    actual: ActualResultMetrics
+    decision_evaluation: DecisionEvaluationMetrics
 
 
 @dataclass(frozen=True)
@@ -83,11 +106,14 @@ def compute_metrics(rows) -> PerformanceMetrics:
     total_pnl = sum(
         (_decimal(_row_value(row, "realized_pnl", "0")) for row in rows), Decimal("0")
     )
+    actual = ActualResultMetrics(total_pnl, len(rows), 0)
     return PerformanceMetrics(
         total_pnl=total_pnl,
         max_drawdown=compute_drawdown(values),
         sample_count=len(rows),
         uplift=compute_selection_uplift([], []),
+        actual=actual,
+        decision_evaluation=DecisionEvaluationMetrics(0, 0, Decimal(0), Decimal(0)),
     )
 
 
@@ -110,10 +136,15 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
     equities = [_decimal(row["equity"]) for row in account_rows]
     max_drawdown = compute_drawdown(equities)
     uplift = _benchmark_uplift(storage, mode, league, cutoff)
-    latest_realized = (
-        _realized_pnl(storage, account_rows[-1]["captured_at"], mode, league, cutoff)
+    latest_actual = (
+        _actual_metrics(storage, account_rows[-1]["captured_at"], mode, league, cutoff)
         if account_rows
-        else Decimal("0")
+        else ActualResultMetrics(Decimal(0), 0, 0)
+    )
+    decision_evaluation = (
+        _decision_metrics(storage, account_rows[-1]["captured_at"], mode, league, cutoff)
+        if account_rows
+        else DecisionEvaluationMetrics(0, 0, Decimal(0), Decimal(0))
     )
     latest_unrealized = (
         _latest_unrealized_pnl(storage, account_rows[-1]["captured_at"])
@@ -121,17 +152,24 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
         else Decimal("0")
     )
     metrics = PerformanceMetrics(
-        total_pnl=latest_realized + latest_unrealized,
+        total_pnl=latest_actual.realized_pnl + latest_unrealized,
         max_drawdown=max_drawdown,
         sample_count=len(account_rows),
         uplift=uplift,
+        actual=latest_actual,
+        decision_evaluation=decision_evaluation,
     )
 
     with csv_path.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
         writer.writeheader()
         for row in account_rows:
-            realized = _realized_pnl(storage, row["captured_at"], mode, league, cutoff)
+            actual = _actual_metrics(
+                storage, row["captured_at"], mode, league, cutoff
+            )
+            decision = _decision_metrics(
+                storage, row["captured_at"], mode, league, cutoff
+            )
             unrealized = _latest_unrealized_pnl(storage, row["captured_at"])
             writer.writerow(
                 {
@@ -139,7 +177,7 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
                     "cash": row["cash"],
                     "position_value": row["position_value"],
                     "equity": row["equity"],
-                    "realized_pnl": _money(realized),
+                    "realized_pnl": _money(actual.realized_pnl),
                     "unrealized_pnl": _money(unrealized),
                     "open_risk": row["open_risk"],
                     "sample_count": str(len(account_rows)),
@@ -147,6 +185,14 @@ def write_report(storage, output_dir: Path, days: int, mode, league) -> ReportPa
                     "selected_pnl": str(uplift.selected_pnl),
                     "baseline_pnl": str(uplift.baseline_pnl),
                     "pnl_uplift": str(uplift.pnl_uplift),
+                    "actual_executed_count": str(actual.executed_count),
+                    "fee_incomplete_count": str(actual.fee_incomplete_count),
+                    "decision_sample_count": str(decision.sample_count),
+                    "decision_hit_rate": str(decision.hit_rate),
+                    "decision_cumulative_return": str(
+                        decision.cumulative_return
+                    ),
+                    "decision_label": "not cash P&L",
                 }
             )
 
@@ -181,11 +227,13 @@ def _account_cutoff(storage, days: int) -> str | None:
     return (latest - timedelta(days=days)).isoformat().replace("+00:00", "Z")
 
 
-def _realized_pnl(storage, as_of: str, mode, league, cutoff: str | None) -> Decimal:
-    conditions = ["settlements.resolved_at <= ?", "strategies.is_baseline = 0"]
+def _actual_metrics(
+    storage, as_of: str, mode, league, cutoff: str | None
+) -> ActualResultMetrics:
+    conditions = ["strategy_results.resolved_at <= ?", "strategies.is_baseline = 0"]
     params = [as_of]
     if cutoff is not None:
-        conditions.append("settlements.resolved_at >= ?")
+        conditions.append("strategy_results.resolved_at >= ?")
         params.append(cutoff)
     if mode is not None:
         conditions.append("strategies.mode = ?")
@@ -195,15 +243,67 @@ def _realized_pnl(storage, as_of: str, mode, league, cutoff: str | None) -> Deci
         params.append(str(league))
     rows = storage.conn.execute(
         f"""
-        SELECT settlements.realized_pnl
-        FROM settlements
-        JOIN strategies ON strategies.market_id = settlements.market_id
-        JOIN markets ON markets.market_id = settlements.market_id
+        SELECT strategy_results.execution_status, strategy_results.realized_pnl
+        FROM strategy_results
+        JOIN strategies ON strategies.id = strategy_results.strategy_id
+        JOIN markets ON markets.market_id = strategy_results.market_id
         WHERE {" AND ".join(conditions)}
         """,
         tuple(params),
     ).fetchall()
-    return sum((_decimal(row["realized_pnl"]) for row in rows), Decimal("0"))
+    exact = [
+        row
+        for row in rows
+        if row["execution_status"] == "executed"
+        and row["realized_pnl"] is not None
+    ]
+    return ActualResultMetrics(
+        realized_pnl=sum(
+            (_decimal(row["realized_pnl"]) for row in exact), Decimal("0")
+        ),
+        executed_count=len(exact),
+        fee_incomplete_count=sum(
+            row["execution_status"] == "fee_incomplete" for row in rows
+        ),
+    )
+
+
+def _decision_metrics(
+    storage, as_of: str, mode, league, cutoff: str | None
+) -> DecisionEvaluationMetrics:
+    conditions = ["strategy_results.resolved_at <= ?", "strategies.is_baseline = 0"]
+    params = [as_of]
+    if cutoff is not None:
+        conditions.append("strategy_results.resolved_at >= ?")
+        params.append(cutoff)
+    if mode is not None:
+        conditions.append("strategies.mode = ?")
+        params.append(str(mode))
+    if league is not None:
+        conditions.append("markets.league = ?")
+        params.append(str(league))
+    rows = storage.conn.execute(
+        f"""
+        SELECT strategy_results.decision_hit,
+               strategy_results.decision_return_per_share
+        FROM strategy_results
+        JOIN strategies ON strategies.id = strategy_results.strategy_id
+        JOIN markets ON markets.market_id = strategy_results.market_id
+        WHERE {" AND ".join(conditions)}
+        """,
+        tuple(params),
+    ).fetchall()
+    count = len(rows)
+    hits = sum(bool(row["decision_hit"]) for row in rows)
+    return DecisionEvaluationMetrics(
+        sample_count=count,
+        hit_count=hits,
+        hit_rate=(Decimal(hits) / Decimal(count) if count else Decimal(0)),
+        cumulative_return=sum(
+            (_decimal(row["decision_return_per_share"]) for row in rows),
+            Decimal(0),
+        ),
+    )
 
 
 def _latest_unrealized_pnl(storage, as_of: str) -> Decimal:
@@ -263,7 +363,7 @@ def _benchmark_uplift(storage, mode, league, cutoff: str | None) -> SelectionUpl
     conditions = []
     params = []
     if cutoff is not None:
-        conditions.append("settlements.resolved_at >= ?")
+        conditions.append("strategy_results.resolved_at >= ?")
         params.append(cutoff)
     if mode is not None:
         conditions.append("strategies.mode = ?")
@@ -274,10 +374,12 @@ def _benchmark_uplift(storage, mode, league, cutoff: str | None) -> SelectionUpl
     where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
     rows = storage.conn.execute(
         f"""
-        SELECT strategies.is_baseline, settlements.realized_pnl AS pnl
+        SELECT strategies.is_baseline, strategy_results.realized_pnl AS pnl
         FROM strategies
         JOIN markets ON markets.market_id = strategies.market_id
-        JOIN settlements ON settlements.market_id = strategies.market_id
+        JOIN strategy_results ON strategy_results.strategy_id = strategies.id
+        AND strategy_results.execution_status = 'executed'
+        AND strategy_results.realized_pnl IS NOT NULL
         {where}
         """,
         tuple(params),

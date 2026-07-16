@@ -253,6 +253,52 @@ def test_compute_metrics_accepts_sqlite_rows(tmp_path) -> None:
     assert compute_metrics(rows).max_drawdown == Decimal("0.1")
 
 
+def test_report_keeps_actual_pnl_separate_from_non_cash_decision_evaluation(
+    tmp_path,
+) -> None:
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    with storage.transaction() as conn:
+        _insert_account(conn, "2026-07-13T23:00:00Z", "102")
+        _insert_strategy_result(
+            conn,
+            strategy_id="executed",
+            execution_status="executed",
+            decision_hit=1,
+            decision_return="0.30",
+            realized_pnl="2.00",
+        )
+        _insert_strategy_result(
+            conn,
+            strategy_id="fee-incomplete",
+            execution_status="fee_incomplete",
+            decision_hit=0,
+            decision_return="-0.40",
+            realized_pnl=None,
+        )
+        _insert_strategy_result(
+            conn,
+            strategy_id="not-executed",
+            execution_status="not_executed",
+            decision_hit=1,
+            decision_return="0.80",
+            realized_pnl=None,
+        )
+
+    paths = write_report(storage, tmp_path / "reports", 30, None, None)
+    rows = paths.csv.read_text(encoding="utf-8").splitlines()
+
+    assert paths.metrics.actual.realized_pnl == Decimal("2.00")
+    assert paths.metrics.actual.executed_count == 1
+    assert paths.metrics.actual.fee_incomplete_count == 1
+    assert paths.metrics.decision_evaluation.sample_count == 3
+    assert paths.metrics.decision_evaluation.hit_count == 2
+    assert paths.metrics.decision_evaluation.hit_rate == Decimal(2) / Decimal(3)
+    assert paths.metrics.decision_evaluation.cumulative_return == Decimal("0.70")
+    assert "decision_label" in rows[0]
+    assert rows[1].endswith("not cash P&L")
+
+
 def _insert_account(conn, captured_at: str, equity: str) -> None:
     conn.execute(
         """
@@ -380,4 +426,80 @@ def _insert_strategy_with_settlement(
         ) VALUES (?, ?, ?, ?, ?)
         """,
         (market_id, resolved_at, "home", pnl, "{}"),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategy_results(
+            strategy_id, market_id, resolved_at, winning_outcome,
+            decision_hit, decision_return_per_share, execution_status,
+            executed_shares, executed_cost, fee_amount, payout,
+            realized_pnl, payload_json
+        ) VALUES (?, ?, ?, 'home', 1, ?, 'executed', '1', '0', '0', '1', ?, ?)
+        """,
+        (
+            strategy_id,
+            market_id,
+            resolved_at,
+            pnl,
+            pnl,
+            json.dumps({"not_cash_pnl": True}),
+        ),
+    )
+
+
+def _insert_strategy_result(
+    conn,
+    *,
+    strategy_id: str,
+    execution_status: str,
+    decision_hit: int,
+    decision_return: str,
+    realized_pnl: str | None,
+) -> None:
+    market_id = f"market-{strategy_id}"
+    conn.execute(
+        """
+        INSERT INTO markets(
+            market_id, event_id, league, title, starts_at, rules,
+            rules_verified, neg_risk, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            market_id, f"event-{strategy_id}", "epl", "Home vs Away",
+            "2026-07-13T20:00:00Z", "90-minute rules", 1, 1, "{}",
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+        VALUES (?, ?, 'T24', ?, '{}')
+        """,
+        (f"research-{strategy_id}", market_id, "2026-07-12T00:00:00Z"),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json
+        ) VALUES (?, ?, ?, 'balanced', 0, 'settled', ?, '{}')
+        """,
+        (
+            strategy_id, f"research-{strategy_id}", market_id,
+            "2026-07-13T18:00:00Z",
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategy_results(
+            strategy_id, market_id, resolved_at, winning_outcome,
+            decision_hit, decision_return_per_share, execution_status,
+            executed_shares, executed_cost, fee_amount, payout,
+            realized_pnl, payload_json
+        ) VALUES (?, ?, ?, 'home', ?, ?, ?, NULL, NULL, NULL, NULL, ?, ?)
+        """,
+        (
+            strategy_id, market_id, "2026-07-13T22:00:00Z", decision_hit,
+            decision_return, execution_status, realized_pnl,
+            json.dumps({"not_cash_pnl": True}),
+        ),
     )
