@@ -9,8 +9,10 @@ from typing import Any
 
 import httpx
 
+from trader.batch import execute_t2_plan
 from trader.config import load_config
 from trader.daily import (
+    RUN_ID_PATTERN,
     finalize_daily_run,
     finalize_t2_run,
     prepare_daily_run,
@@ -188,6 +190,28 @@ class CodexTraderApp:
             f"recommendations={recommendations} plan={result.plan_markdown}"
         )
 
+    def daily_execute(self, *, run_id: str, approved: bool) -> str:
+        if not RUN_ID_PATTERN.fullmatch(run_id):
+            raise ValueError("invalid daily run ID")
+        service = ExecutionService(self.config, self.storage, self.public, self.live)
+        summary = execute_t2_plan(
+            self.runs_dir / run_id,
+            approved=approved,
+            execution_mode=self.config.trading.mode,
+            now=datetime.now(UTC),
+            execute_strategy=service.execute,
+        )
+        if summary.failed_strategy_id is not None:
+            raise ExecutionRejected(
+                f"T2 batch stopped after {len(summary.submitted)} submissions; "
+                f"failed_strategy={summary.failed_strategy_id} "
+                f"error_type={summary.error_type}"
+            )
+        return (
+            f"T2 batch submitted={len(summary.submitted)} "
+            f"remote_orders={','.join(summary.remote_order_ids)}"
+        )
+
     def diagnose_leagues(self, *, days: int) -> str:
         now = datetime.now(UTC)
         rows = self.public.diagnose_leagues(
@@ -298,7 +322,7 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
 
     app = app or CodexTraderApp()
     if (
-        args.command == "execute"
+        args.command in {"execute", "daily-execute"}
         and app.config.trading.mode is ExecutionMode.MANUAL
         and not args.approve
     ):
@@ -349,6 +373,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="finalize T2 Codex research into a fresh read-only plan",
     )
     daily_recheck_finalize.add_argument("--run", required=True)
+
+    daily_execute = subcommands.add_parser(
+        "daily-execute",
+        help="execute only recommended strategies from a finalized T2 plan",
+    )
+    daily_execute.add_argument("--run", required=True)
+    daily_execute.add_argument("--approve", action="store_true")
 
     quote = subcommands.add_parser("quote", help="refresh one market")
     quote.add_argument("--market", required=True)
@@ -402,6 +433,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         )
     if args.command == "daily-recheck-finalize":
         return app.daily_recheck_finalize(run_id=args.run)
+    if args.command == "daily-execute":
+        return app.daily_execute(run_id=args.run, approved=args.approve)
     if args.command == "quote":
         return app.quote(market_id=args.market)
     if args.command == "calculate":

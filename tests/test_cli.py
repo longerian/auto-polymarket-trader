@@ -56,6 +56,10 @@ class FakeCliApp:
         self.calls.append(("daily-recheck-finalize", run_id))
         return "daily recheck finalize ok"
 
+    def daily_execute(self, *, run_id: str, approved: bool) -> str:
+        self.calls.append(("daily-execute", run_id, approved))
+        return "daily execute ok"
+
     def diagnose_leagues(self, *, days: int) -> str:
         self.calls.append(("diagnose-leagues", days))
         return "diagnose ok"
@@ -103,6 +107,26 @@ def test_execute_requires_approve_flag_in_manual_mode(capsys):
     assert code == 2
     assert "--approve" in capsys.readouterr().err
     assert app.calls == []
+
+
+def test_daily_execute_requires_manual_approval_and_dispatches_when_approved(
+    capsys,
+) -> None:
+    from trader.cli import main
+
+    app = FakeCliApp()
+    assert main(["daily-execute", "--run", "20260713T120000Z"], app=app) == 2
+    assert app.calls == []
+    assert "--approve" in capsys.readouterr().err
+
+    assert main(
+        ["daily-execute", "--run", "20260713T120000Z", "--approve"],
+        app=app,
+    ) == 0
+    assert app.calls == [
+        ("daily-execute", "20260713T120000Z", True)
+    ]
+    assert "daily execute ok" in capsys.readouterr().out
 
 
 def test_scan_and_calculate_do_not_initialize_live_gateway(capsys):
@@ -275,6 +299,7 @@ def test_help_lists_all_commands(capsys):
         "daily-finalize",
         "daily-recheck-prepare",
         "daily-recheck-finalize",
+        "daily-execute",
         "settle",
     ):
         assert command in help_text
