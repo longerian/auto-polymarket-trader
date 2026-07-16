@@ -114,6 +114,82 @@ CREATE TABLE IF NOT EXISTS audit_events (
   id INTEGER PRIMARY KEY, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
   kind TEXT NOT NULL, payload_json TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS workflow_runs (
+  id TEXT PRIMARY KEY,
+  source TEXT NOT NULL CHECK(source IN ('interactive','automation')),
+  status TEXT NOT NULL CHECK(status IN ('active','waiting','blocked','failed','completed')),
+  stage TEXT NOT NULL,
+  daily_run_id TEXT,
+  run_dir TEXT,
+  pending_action TEXT,
+  consecutive_failures INTEGER NOT NULL DEFAULT 0 CHECK(consecutive_failures >= 0),
+  last_error TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS workflow_stage_attempts (
+  id INTEGER PRIMARY KEY,
+  workflow_id TEXT NOT NULL REFERENCES workflow_runs(id),
+  stage TEXT NOT NULL,
+  attempt INTEGER NOT NULL CHECK(attempt > 0),
+  input_fingerprint TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('running','completed','failed')),
+  started_at TEXT NOT NULL,
+  completed_at TEXT,
+  output_json TEXT,
+  error TEXT,
+  UNIQUE(workflow_id, stage, attempt)
+);
+CREATE TABLE IF NOT EXISTS automation_runs (
+  id TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('base','t2')),
+  workflow_id TEXT NOT NULL REFERENCES workflow_runs(id),
+  scope_key TEXT NOT NULL,
+  scheduled_for TEXT NOT NULL,
+  started_at TEXT,
+  completed_at TEXT,
+  status TEXT NOT NULL CHECK(status IN ('scheduled','running','completed','failed','missed')),
+  finding_json TEXT NOT NULL,
+  UNIQUE(kind, workflow_id, scope_key, scheduled_for)
+);
+CREATE TABLE IF NOT EXISTS diagnostics (
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL,
+  severity TEXT NOT NULL CHECK(severity IN ('info','warning','blocker','critical')),
+  scope_type TEXT NOT NULL,
+  scope_id TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('open','resolved')),
+  approval_required INTEGER NOT NULL CHECK(approval_required IN (0,1)),
+  evidence_json TEXT NOT NULL,
+  recommendation TEXT NOT NULL,
+  first_seen_at TEXT NOT NULL,
+  last_seen_at TEXT NOT NULL,
+  occurrence_count INTEGER NOT NULL CHECK(occurrence_count > 0),
+  resolved_at TEXT,
+  UNIQUE(code, scope_type, scope_id)
+);
+CREATE TABLE IF NOT EXISTS diagnostic_events (
+  id INTEGER PRIMARY KEY,
+  diagnostic_id INTEGER NOT NULL REFERENCES diagnostics(id),
+  occurred_at TEXT NOT NULL,
+  event_type TEXT NOT NULL CHECK(event_type IN ('opened','repeated','repaired','resolved')),
+  prior_state_json TEXT,
+  evidence_json TEXT NOT NULL,
+  new_state_json TEXT
+);
+CREATE TABLE IF NOT EXISTS execution_approvals (
+  id INTEGER PRIMARY KEY,
+  workflow_id TEXT NOT NULL REFERENCES workflow_runs(id),
+  strategy_id TEXT NOT NULL REFERENCES strategies(id),
+  fingerprint TEXT NOT NULL,
+  phrase TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('approved','invalidated','consumed')),
+  approved_at TEXT NOT NULL,
+  invalidated_at TEXT,
+  invalidation_reason TEXT,
+  order_id INTEGER REFERENCES orders(id),
+  UNIQUE(workflow_id, strategy_id, fingerprint)
+);
 CREATE INDEX IF NOT EXISTS idx_snapshots_market_time ON market_snapshots(market_id, captured_at);
 CREATE INDEX IF NOT EXISTS idx_orders_strategy ON orders(strategy_id);
 CREATE INDEX IF NOT EXISTS idx_order_fills_order ON order_fills(order_id);
