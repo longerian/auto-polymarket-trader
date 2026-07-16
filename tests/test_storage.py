@@ -250,9 +250,58 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "account_snapshots",
         "performance_snapshots",
         "audit_events",
+        "order_fills",
+        "market_resolutions",
+        "strategy_results",
     }
     assert {"idx_snapshots_market_time", "idx_orders_strategy"} <= indexes
     assert db.scalar("PRAGMA foreign_keys") == 1
+
+
+def test_upsert_order_fill_is_idempotent_per_remote_trade_and_order(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+    order_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-12T00:00:00Z"
+    )
+    db.update_order(
+        order_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=datetime(2026, 7, 12, tzinfo=UTC),
+    )
+    fill = {
+        "remote_trade_id": "trade-1",
+        "status": "confirmed",
+        "matched_at": "2026-07-12T00:01:00Z",
+        "token_id": "token-home",
+        "side": "BUY",
+        "price": Decimal("0.40"),
+        "size": Decimal("5"),
+        "liquidity_role": "taker",
+        "fee_rate": None,
+        "fee_amount": None,
+        "raw": {"id": "trade-1", "status": "CONFIRMED"},
+    }
+
+    db.upsert_order_fill(order_id, fill, datetime(2026, 7, 12, 0, 2, tzinfo=UTC))
+    updated = dict(fill, status="failed", raw={"id": "trade-1", "status": "FAILED"})
+    db.upsert_order_fill(
+        order_id, updated, datetime(2026, 7, 12, 0, 3, tzinfo=UTC)
+    )
+
+    rows = db.conn.execute("SELECT * FROM order_fills").fetchall()
+    assert len(rows) == 1
+    assert rows[0]["remote_trade_id"] == "trade-1"
+    assert rows[0]["order_id"] == order_id
+    assert rows[0]["status"] == "failed"
+    assert rows[0]["price"] == "0.40"
+    assert rows[0]["size"] == "5"
+    assert json.loads(rows[0]["payload_json"])["status"] == "FAILED"
 
 
 def test_foreign_keys_are_enforced(tmp_path: Path) -> None:
