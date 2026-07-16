@@ -1,9 +1,14 @@
 import os
+import re
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Protocol
 
+from trader.fees import (
+    PlatformFeeDescriptor,
+    parse_platform_fee_descriptor,
+)
 from trader.models import OrderDraft
 
 POLYGON_CHAIN_ID = 137
@@ -14,6 +19,10 @@ class MissingCredentials(RuntimeError):
 
 
 class CredentialInitializationError(RuntimeError):
+    pass
+
+
+class PlatformFeeUnavailable(RuntimeError):
     pass
 
 
@@ -32,6 +41,7 @@ class LiveGateway(Protocol):
     def trades(self) -> list[dict[str, Any]]: ...
     def positions(self) -> list[dict[str, Any]]: ...
     def account_state(self) -> dict[str, Any]: ...
+    def platform_fee_descriptor(self, token_id: str) -> PlatformFeeDescriptor: ...
 
 
 class PyClobV2Gateway:
@@ -123,23 +133,62 @@ class PyClobV2Gateway:
             return []
         return list(get_positions())
 
+    def platform_fee_descriptor(self, token_id: str) -> PlatformFeeDescriptor:
+        if self.http_client is None:
+            raise PlatformFeeUnavailable(
+                "authoritative platform fee is unavailable"
+            )
+        try:
+            token_market = _json_get(
+                self.http_client,
+                f"https://clob.polymarket.com/markets-by-token/{token_id}",
+                {},
+            )
+            condition_id = (
+                token_market.get("condition_id")
+                if isinstance(token_market, dict)
+                else None
+            )
+            if not condition_id:
+                raise ValueError
+            market = _json_get(
+                self.http_client,
+                f"https://clob.polymarket.com/clob-markets/{condition_id}",
+                {},
+            )
+            if not isinstance(market, dict) or "fd" not in market:
+                raise ValueError
+            return parse_platform_fee_descriptor(market["fd"])
+        except Exception:
+            raise PlatformFeeUnavailable(
+                "authoritative platform fee is unavailable"
+            ) from None
+
     def account_state(self) -> dict[str, Any]:
         if self.http_client is None:
             raise RuntimeError("account sync requires an HTTP client")
-        profile_wallet = self._resolve_profile_wallet()
-        positions = self._data_api_positions(profile_wallet)
-        position_value = self._data_api_position_value(profile_wallet, positions)
+        signer_address = str(_call_first(self.sdk, "get_address"))
+        profile_wallet = self._resolve_profile_wallet(signer_address)
+        identity_matches, identity_reason = _validate_order_identity(
+            configured_funder=self.configured_funder,
+            signature_type=self.configured_signature_type,
+            signer_address=signer_address,
+            profile_wallet=profile_wallet,
+        )
+        data_wallet = profile_wallet or signer_address
+        positions = self._data_api_positions(data_wallet)
+        position_value = self._data_api_position_value(data_wallet, positions)
         (
             balance_response,
             balance_source,
             balance_signature_type,
-            balance_matches_configured_order,
         ) = self._collateral_balance(profile_wallet)
         if balance_response is None:
             raise RuntimeError("Polymarket collateral balance is unavailable")
         cash = _decimal_from_base_units(balance_response.get("balance", "0"), 6)
         collateral_allowance = _collateral_allowance(balance_response)
         return {
+            "signer_address": signer_address,
             "profile_wallet": profile_wallet,
             "positions": positions,
             "cash": cash,
@@ -149,13 +198,13 @@ class PyClobV2Gateway:
             "collateral_allowance": collateral_allowance,
             "balance_source": balance_source,
             "balance_signature_type": balance_signature_type,
-            "balance_matches_configured_order": balance_matches_configured_order,
+            "balance_matches_configured_order": identity_matches,
+            "account_identity_reason": identity_reason,
             "balance_raw": balance_response,
             "source": "polymarket-official-apis",
         }
 
-    def _resolve_profile_wallet(self) -> str:
-        signer_address = _call_first(self.sdk, "get_address")
+    def _resolve_profile_wallet(self, signer_address: str) -> str | None:
         profile = _json_get(
             self.http_client,
             "https://gamma-api.polymarket.com/public-profile",
@@ -165,9 +214,7 @@ class PyClobV2Gateway:
             proxy_wallet = _first(profile, "proxyWallet", "proxy_wallet")
             if proxy_wallet:
                 return str(proxy_wallet)
-        if self.configured_funder:
-            return self.configured_funder
-        return str(signer_address)
+        return None
 
     def _data_api_positions(self, profile_wallet: str) -> list[dict[str, Any]]:
         positions = _json_get(
@@ -197,10 +244,10 @@ class PyClobV2Gateway:
         )
 
     def _collateral_balance(
-        self, profile_wallet: str
-    ) -> tuple[dict[str, Any] | None, str | None, int | None, bool | None]:
+        self, profile_wallet: str | None
+    ) -> tuple[dict[str, Any] | None, str | None, int | None]:
         if self.sdk_factory is None or self.sdk_types is None:
-            return None, None, None, None
+            return None, None, None
         first_success = None
         for source, funder, signature_type in self._balance_candidates(profile_wallet):
             client = self.sdk_factory(signature_type, funder)
@@ -208,23 +255,21 @@ class PyClobV2Gateway:
                 response = self._balance_allowance(client, signature_type)
             except Exception:
                 continue
-            matches_configured = self._matches_configured_order_identity(
-                funder, signature_type
-            )
             if first_success is None:
                 first_success = (
                     response,
                     source,
                     signature_type,
-                    matches_configured,
                 )
             if _decimal_from_base_units(response.get("balance", "0"), 6) != 0:
-                return response, source, signature_type, matches_configured
+                return response, source, signature_type
         if first_success is not None:
             return first_success
-        return None, None, None, None
+        return None, None, None
 
-    def _balance_candidates(self, profile_wallet: str) -> list[tuple[str, str, int]]:
+    def _balance_candidates(
+        self, profile_wallet: str | None
+    ) -> list[tuple[str, str, int]]:
         configured_signature_type = self.configured_signature_type
         configured_funder = self.configured_funder
         candidates: list[tuple[str, str, int]] = []
@@ -246,16 +291,6 @@ class PyClobV2Gateway:
         add("profile_wallet:2", profile_wallet, 2)
         add("profile_wallet:0", profile_wallet, 0)
         return candidates
-
-    def _matches_configured_order_identity(
-        self, funder: str, signature_type: int
-    ) -> bool:
-        if self.configured_funder is None or self.configured_signature_type is None:
-            return False
-        return (
-            funder.lower() == self.configured_funder.lower()
-            and signature_type == self.configured_signature_type
-        )
 
     def _balance_allowance(self, client: Any, signature_type: int) -> dict[str, Any]:
         params = self.sdk_types.BalanceAllowanceParams(
@@ -348,6 +383,40 @@ def _json_get(http_client: Any, url: str, params: dict[str, Any]) -> Any:
     response = http_client.get(url, params=params)
     response.raise_for_status()
     return response.json()
+
+
+def _validate_order_identity(
+    *,
+    configured_funder: str | None,
+    signature_type: int | None,
+    signer_address: str | None,
+    profile_wallet: str | None,
+) -> tuple[bool, str]:
+    funder = _normalize_eth_address(configured_funder)
+    signer = _normalize_eth_address(signer_address)
+    profile = _normalize_eth_address(profile_wallet)
+    if funder is None or signer is None:
+        return False, "invalid_account_address"
+    if signature_type == 0:
+        if funder == signer:
+            return True, "matched_eoa"
+        return False, "funder_signer_mismatch"
+    if signature_type in {1, 2, 3}:
+        if profile is None:
+            return False, "proxy_unresolved"
+        if funder == profile:
+            return True, "matched_proxy"
+        return False, "funder_proxy_mismatch"
+    return False, "unsupported_signature_type"
+
+
+def _normalize_eth_address(value: str | None) -> str | None:
+    if value is None:
+        return None
+    normalized = str(value).strip().lower()
+    if re.fullmatch(r"0x[0-9a-f]{40}", normalized) is None:
+        return None
+    return normalized
 
 
 def _decimal_from_base_units(value: Any, decimals: int) -> Decimal:

@@ -289,6 +289,12 @@ def test_strategy_preflight_formatter_explains_no_trade_without_side_effects():
         minimum_required_cost=Decimal("4.00"),
         risk_budget=Decimal("0.685476"),
         target_size=Decimal("0.85"),
+        principal=Decimal("0.6800"),
+        worst_case_fee=Decimal("0.008824"),
+        maximum_cost=Decimal("0.688824"),
+        fee_rate=Decimal("0.05"),
+        fee_exponent=1,
+        fee_source="clob-market-v2",
         share_shortfall=Decimal("4.15"),
         budget_shortfall=Decimal("3.314524"),
         max_loss=Decimal("0.6800"),
@@ -304,6 +310,11 @@ def test_strategy_preflight_formatter_explains_no_trade_without_side_effects():
     assert "minimum_required_cost=4.00" in message
     assert "share_shortfall=4.15" in message
     assert "budget_shortfall=3.314524" in message
+    assert "principal=0.6800" in message
+    assert "worst_case_fee=0.008824" in message
+    assert "maximum_cost=0.688824" in message
+    assert "fee_rate=0.05" in message
+    assert "fee_source=clob-market-v2" in message
     assert "side_effects=none" in message
     assert "blocker=risk-sized order is below market minimum" in message
 

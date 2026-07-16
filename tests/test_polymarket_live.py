@@ -8,12 +8,17 @@ import pytest
 from trader.models import OrderDraft
 from trader.polymarket_live import (
     MissingCredentials,
+    PlatformFeeUnavailable,
     PyClobV2Gateway,
     RemoteOrder,
     build_live_gateway_from_env,
     normalize_order,
     normalize_trade,
 )
+
+SIGNER = "0x010cdf8cf8b80eca694b179a2be2ecfa4be55f86"
+PROXY = "0x47a758abaae5f64acaece75090cc5bd9acb8a732"
+OTHER = "0x363e000000000000000000000000000000004e93"
 
 
 class FakeSdk:
@@ -75,7 +80,7 @@ class CurrentReadOnlySdk:
         return {"id": order_id, "status": "ORDER_STATUS_LIVE"}
 
     def get_address(self):
-        return "0xsigner"
+        return SIGNER
 
 
 class InvalidApiKeyReadOnlySdk(CurrentReadOnlySdk):
@@ -263,6 +268,67 @@ def test_gateway_derives_api_creds_once_when_read_request_rejects_api_key():
     assert sdk.open_order_calls == 2
 
 
+def test_gateway_reads_authoritative_v2_platform_fee_descriptor():
+    class FeeHttp:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, url, *, params):
+            self.calls.append((url, params))
+            if url.endswith("/markets-by-token/token-1"):
+                return FakeResponse({"condition_id": "condition-1"})
+            if url.endswith("/clob-markets/condition-1"):
+                return FakeResponse({"fd": {"r": 0.05, "e": 1, "to": True}})
+            raise AssertionError(f"unexpected url: {url}")
+
+    http = FeeHttp()
+    gateway = PyClobV2Gateway(CurrentReadOnlySdk(), http_client=http)
+
+    descriptor = gateway.platform_fee_descriptor("token-1")
+
+    assert descriptor.rate == Decimal("0.05")
+    assert descriptor.exponent == 1
+    assert descriptor.taker_only is True
+    assert http.calls == [
+        (
+            "https://clob.polymarket.com/markets-by-token/token-1",
+            {},
+        ),
+        (
+            "https://clob.polymarket.com/clob-markets/condition-1",
+            {},
+        ),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("token_payload", "market_payload"),
+    [
+        ({}, {"fd": {"r": 0.05, "e": 1, "to": True}}),
+        ({"condition_id": "condition-1"}, {}),
+        ({"condition_id": "condition-1"}, {"fd": {"r": -1, "e": 1, "to": True}}),
+    ],
+)
+def test_gateway_fails_closed_when_platform_fee_is_unavailable(
+    token_payload, market_payload
+):
+    class FeeHttp:
+        def get(self, url, *, params):
+            if "/markets-by-token/" in url:
+                return FakeResponse(token_payload)
+            return FakeResponse(market_payload)
+
+    gateway = PyClobV2Gateway(CurrentReadOnlySdk(), http_client=FeeHttp())
+
+    with pytest.raises(
+        PlatformFeeUnavailable,
+        match="authoritative platform fee is unavailable",
+    ) as error:
+        gateway.platform_fee_descriptor("token-1")
+
+    assert error.value.__cause__ is None
+
+
 def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
     sdk_types = _fake_sdk_types()
     balance_calls = []
@@ -274,7 +340,7 @@ def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
 
         def get_balance_allowance(self, params):
             balance_calls.append((self.funder, self.signature_type, params.asset_type))
-            if self.funder == "0xproxy" and self.signature_type == 1:
+            if self.funder == PROXY and self.signature_type == 1:
                 return {
                     "balance": "52553600",
                     "allowances": {"collateral": str(2**256 - 1)},
@@ -286,13 +352,14 @@ def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
         sdk_types,
         sdk_factory=lambda signature_type, funder: BalanceSdk(signature_type, funder),
         http_client=FakePolymarketHttp(),
-        configured_funder="0xconfigured",
+        configured_funder=OTHER,
         configured_signature_type=3,
     )
 
     account = gateway.account_state()
 
-    assert account["profile_wallet"] == "0xproxy"
+    assert account["signer_address"] == SIGNER
+    assert account["profile_wallet"] == PROXY
     assert account["positions"] == [
         {"asset": "token-1", "size": "2", "currentValue": "12.50"}
     ]
@@ -305,10 +372,11 @@ def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
     assert account["balance_source"] == "profile_wallet:1"
     assert account["balance_signature_type"] == 1
     assert account["balance_matches_configured_order"] is False
+    assert account["account_identity_reason"] == "funder_proxy_mismatch"
     assert balance_calls == [
-        ("0xconfigured", 3, "COLLATERAL"),
-        ("0xproxy", 3, "COLLATERAL"),
-        ("0xproxy", 1, "COLLATERAL"),
+        (OTHER, 3, "COLLATERAL"),
+        (PROXY, 3, "COLLATERAL"),
+        (PROXY, 1, "COLLATERAL"),
     ]
 
 
@@ -332,7 +400,7 @@ def test_gateway_prefers_exact_configured_order_identity_for_balance():
             signature_type, funder
         ),
         http_client=FakePolymarketHttp(),
-        configured_funder="0xproxy",
+        configured_funder=PROXY,
         configured_signature_type=1,
     )
 
@@ -341,7 +409,156 @@ def test_gateway_prefers_exact_configured_order_identity_for_balance():
     assert account["balance_source"] == "configured_funder:configured"
     assert account["balance_signature_type"] == 1
     assert account["balance_matches_configured_order"] is True
-    assert balance_calls == [("0xproxy", 1)]
+    assert account["account_identity_reason"] == "matched_proxy"
+    assert balance_calls == [(PROXY, 1)]
+
+
+def test_gateway_rejects_wrong_proxy_funder_even_when_balance_read_succeeds():
+    sdk_types = _fake_sdk_types()
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=FakePolymarketHttp(),
+        configured_funder=OTHER,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["cash"] == Decimal("2.5")
+    assert account["balance_source"] == "configured_funder:configured"
+    assert account["balance_matches_configured_order"] is False
+    assert account["account_identity_reason"] == "funder_proxy_mismatch"
+
+
+@pytest.mark.parametrize("signature_type", [1, 2, 3])
+def test_gateway_accepts_profile_wallet_for_supported_proxy_types(signature_type):
+    sdk_types = _fake_sdk_types()
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda candidate_type, funder: BalanceSdk(),
+        http_client=FakePolymarketHttp(),
+        configured_funder=PROXY,
+        configured_signature_type=signature_type,
+    )
+
+    account = gateway.account_state()
+
+    assert account["balance_matches_configured_order"] is True
+    assert account["account_identity_reason"] == "matched_proxy"
+
+
+def test_gateway_accepts_signer_as_eoa_funder():
+    sdk_types = _fake_sdk_types()
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=FakePolymarketHttp(),
+        configured_funder=SIGNER,
+        configured_signature_type=0,
+    )
+
+    account = gateway.account_state()
+
+    assert account["balance_matches_configured_order"] is True
+    assert account["account_identity_reason"] == "matched_eoa"
+
+
+def test_gateway_rejects_unsupported_signature_type():
+    sdk_types = _fake_sdk_types()
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=FakePolymarketHttp(),
+        configured_funder=PROXY,
+        configured_signature_type=9,
+    )
+
+    account = gateway.account_state()
+
+    assert account["balance_matches_configured_order"] is False
+    assert account["account_identity_reason"] == "unsupported_signature_type"
+
+
+def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
+    sdk_types = _fake_sdk_types()
+
+    class NoProxyHttp:
+        def get(self, url, *, params):
+            if url == "https://gamma-api.polymarket.com/public-profile":
+                return FakeResponse({})
+            if url == "https://data-api.polymarket.com/positions":
+                assert params == {"user": SIGNER, "sizeThreshold": 0}
+                return FakeResponse([])
+            if url == "https://data-api.polymarket.com/value":
+                assert params == {"user": SIGNER}
+                return FakeResponse([])
+            raise AssertionError(f"unexpected url: {url}")
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=NoProxyHttp(),
+        configured_funder=PROXY,
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["profile_wallet"] is None
+    assert account["balance_matches_configured_order"] is False
+    assert account["account_identity_reason"] == "proxy_unresolved"
+
+
+def test_gateway_rejects_malformed_configured_funder():
+    sdk_types = _fake_sdk_types()
+
+    class BalanceSdk:
+        def get_balance_allowance(self, params):
+            return {"balance": "2500000", "allowance": "7500000"}
+
+    gateway = PyClobV2Gateway(
+        CurrentReadOnlySdk(),
+        sdk_types,
+        sdk_factory=lambda signature_type, funder: BalanceSdk(),
+        http_client=FakePolymarketHttp(),
+        configured_funder="not-an-address",
+        configured_signature_type=1,
+    )
+
+    account = gateway.account_state()
+
+    assert account["balance_matches_configured_order"] is False
+    assert account["account_identity_reason"] == "invalid_account_address"
 
 
 def test_gateway_account_state_accepts_singular_allowance_response():
@@ -356,7 +573,7 @@ def test_gateway_account_state_accepts_singular_allowance_response():
         sdk_types,
         sdk_factory=lambda signature_type, funder: BalanceSdk(),
         http_client=FakePolymarketHttp(),
-        configured_funder="0xconfigured",
+        configured_funder=OTHER,
         configured_signature_type=3,
     )
 
@@ -399,7 +616,7 @@ def test_gateway_account_state_derives_api_key_when_balance_read_rejects_it():
         sdk_types,
         sdk_factory=lambda signature_type, funder: BalanceSdk(signature_type, funder),
         http_client=FakePolymarketHttp(),
-        configured_funder="0xconfigured",
+        configured_funder=OTHER,
         configured_signature_type=3,
     )
 
@@ -523,16 +740,16 @@ class FakeResponse:
 class FakePolymarketHttp:
     def get(self, url, *, params):
         if url == "https://gamma-api.polymarket.com/public-profile":
-            assert params == {"address": "0xsigner"}
-            return FakeResponse({"proxyWallet": "0xproxy"})
+            assert params == {"address": SIGNER}
+            return FakeResponse({"proxyWallet": PROXY})
         if url == "https://data-api.polymarket.com/positions":
-            assert params == {"user": "0xproxy", "sizeThreshold": 0}
+            assert params == {"user": PROXY, "sizeThreshold": 0}
             return FakeResponse(
                 [{"asset": "token-1", "size": "2", "currentValue": "12.50"}]
             )
         if url == "https://data-api.polymarket.com/value":
-            assert params == {"user": "0xproxy"}
-            return FakeResponse([{"user": "0xproxy", "value": "12.50"}])
+            assert params == {"user": PROXY}
+            return FakeResponse([{"user": PROXY, "value": "12.50"}])
         raise AssertionError(f"unexpected url: {url}")
 
 

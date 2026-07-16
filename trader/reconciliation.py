@@ -1,6 +1,8 @@
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from decimal import Decimal, InvalidOperation
 from typing import Any
+
+from trader.fees import PlatformFeeDescriptor, platform_fee
 
 
 class ReconciliationError(ValueError):
@@ -55,6 +57,20 @@ def attribute_trade(
     return _fill_from_record(trade, matches[0], "maker")
 
 
+def reconstruct_platform_fee(
+    fill: AttributedFill, descriptor: PlatformFeeDescriptor
+) -> AttributedFill:
+    if fill.fee_amount is not None and fill.fee_amount > 0:
+        return fill
+    amount = platform_fee(
+        descriptor,
+        price=fill.price,
+        shares=fill.size,
+        liquidity_role=fill.liquidity_role,
+    )
+    return replace(fill, fee_amount=amount)
+
+
 def _fill_from_record(
     trade: dict[str, Any], component: dict[str, Any], liquidity_role: str
 ) -> AttributedFill:
@@ -76,11 +92,9 @@ def _fill_from_record(
     fee_amount_value = _optional(component, "fee_amount", "fee")
     if fee_amount_value is None:
         fee_amount_value = _optional(trade, "fee_amount", "fee")
-    fee_amount = (
-        Decimal("0")
-        if liquidity_role == "maker"
-        else _optional_decimal(fee_amount_value, "fee_amount")
-    )
+    fee_amount = _optional_decimal(fee_amount_value, "fee_amount")
+    if fee_amount is None and liquidity_role == "maker":
+        fee_amount = Decimal("0")
     return AttributedFill(
         remote_trade_id=str(trade_id),
         status=normalize_order_status(trade.get("status")),

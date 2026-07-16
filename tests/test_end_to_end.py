@@ -11,6 +11,7 @@ from trader.daily import (
     prepare_t2_run,
 )
 from trader.execution import ExecutionService
+from trader.fees import PlatformFeeDescriptor
 from trader.models import FootballMarket, MarketResolution, Outcome, OutcomeQuote
 from trader.polymarket_live import RemoteOrder
 from trader.reporting import write_report
@@ -88,6 +89,11 @@ class FakeLive:
             "balance_matches_configured_order": True,
             "positions": [],
         }
+
+    def platform_fee_descriptor(self, token_id):
+        return PlatformFeeDescriptor(
+            rate=Decimal("0"), exponent=0, taker_only=True
+        )
 
     def cancel_all(self):
         self.cancel_count += 1

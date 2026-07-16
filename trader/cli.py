@@ -615,6 +615,15 @@ def _format_strategy_preflight(report: Any) -> str:
             f"max_loss={report.max_loss} profit_if_hit={report.profit_if_hit}"
         ),
         (
+            f"principal={report.principal} "
+            f"worst_case_fee={report.worst_case_fee} "
+            f"maximum_cost={report.maximum_cost}"
+        ),
+        (
+            f"fee_rate={report.fee_rate} fee_exponent={report.fee_exponent} "
+            f"fee_source={report.fee_source}"
+        ),
+        (
             f"minimum_required_cost={report.minimum_required_cost} "
             f"share_shortfall={report.share_shortfall} "
             f"budget_shortfall={report.budget_shortfall}"

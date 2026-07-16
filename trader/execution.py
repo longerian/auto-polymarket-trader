@@ -1,17 +1,24 @@
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from decimal import ROUND_DOWN, Decimal
 from hashlib import sha256
 from types import SimpleNamespace
 from typing import Any
 
+from trader.fees import (
+    FeeDescriptorError,
+    fee_inclusive_cost,
+    platform_fee_per_share,
+)
 from trader.models import ExecutionMode, OrderDraft
+from trader.polymarket_live import PlatformFeeUnavailable
 from trader.reconciliation import (
     ReconciliationError,
     attribute_trade,
     normalize_order_status,
+    reconstruct_platform_fee,
 )
 
 
@@ -76,6 +83,12 @@ class StrategyPreflightReport:
     minimum_required_cost: Decimal | None
     risk_budget: Decimal | None
     target_size: Decimal | None
+    principal: Decimal | None
+    worst_case_fee: Decimal | None
+    maximum_cost: Decimal | None
+    fee_rate: Decimal | None
+    fee_exponent: int | None
+    fee_source: str | None
     share_shortfall: Decimal | None
     budget_shortfall: Decimal | None
     max_loss: Decimal | None
@@ -172,6 +185,7 @@ class ExecutionService:
         confirmed_fills = 0
         incomplete_orders = 0
         attribution_errors = 0
+        fee_descriptors: dict[str, Any] = {}
         for tracked in tracked_orders():
             local_id = int(tracked["id"])
             remote_order_id = str(tracked["remote_order_id"])
@@ -197,7 +211,6 @@ class ExecutionService:
                     exc,
                     now,
                 )
-                continue
 
             for trade in trades:
                 try:
@@ -214,6 +227,28 @@ class ExecutionService:
                     continue
                 if fill is None:
                     continue
+                if fill.fee_amount is None or fill.fee_amount == 0:
+                    try:
+                        descriptor = fee_descriptors.get(fill.token_id)
+                        if descriptor is None:
+                            descriptor = self.live.platform_fee_descriptor(
+                                fill.token_id
+                            )
+                            fee_descriptors[fill.token_id] = descriptor
+                        fill = reconstruct_platform_fee(fill, descriptor)
+                    except (
+                        PlatformFeeUnavailable,
+                        FeeDescriptorError,
+                        AttributeError,
+                    ) as exc:
+                        fill = replace(fill, fee_amount=None)
+                        self._audit_reconciliation(
+                            "fill_fee_reconstruction_incomplete",
+                            local_id,
+                            remote_order_id,
+                            exc,
+                            now,
+                        )
                 self.storage.upsert_order_fill(
                     local_id, fill.as_storage_dict(), now
                 )
@@ -345,29 +380,76 @@ class ExecutionService:
             blockers.append("already submitted")
 
         risk_budget = account.next_trade_budget
+        fee_descriptor = None
+        try:
+            fee_descriptor = self.live.platform_fee_descriptor(
+                base_draft.token_id
+            )
+        except (PlatformFeeUnavailable, FeeDescriptorError, AttributeError):
+            blockers.append("authoritative platform fee is unavailable")
+
         target_size = None
         minimum_required_cost = None
+        principal = None
+        worst_case_fee = None
+        maximum_cost = None
+        fee_rate = fee_descriptor.rate if fee_descriptor is not None else None
+        fee_exponent = (
+            fee_descriptor.exponent if fee_descriptor is not None else None
+        )
+        fee_source = fee_descriptor.source if fee_descriptor is not None else None
         share_shortfall = None
         budget_shortfall = None
         max_loss = None
         profit_if_hit = None
+        if (
+            fee_descriptor is not None
+            and valid_minimum
+            and min_order_size is not None
+            and base_draft.price > 0
+        ):
+            minimum_required_cost = fee_inclusive_cost(
+                fee_descriptor,
+                price=base_draft.price,
+                shares=min_order_size,
+            ).maximum_cost
+            if risk_budget is not None:
+                budget_shortfall = max(
+                    Decimal("0"), minimum_required_cost - risk_budget
+                )
         if risk_budget is None or risk_budget <= 0:
             blockers.append("risk budget is unavailable or zero")
         elif base_draft.price <= 0:
             blockers.append("approved limit price is invalid")
-        else:
-            target_size = (risk_budget / base_draft.price).quantize(
+        elif fee_descriptor is not None:
+            unit_cost = base_draft.price + platform_fee_per_share(
+                fee_descriptor,
+                price=base_draft.price,
+                liquidity_role="taker",
+            )
+            target_size = (risk_budget / unit_cost).quantize(
                 Decimal("0.01"), rounding=ROUND_DOWN
             )
-            max_loss = base_draft.price * target_size
-            profit_if_hit = target_size - max_loss
+            cost = fee_inclusive_cost(
+                fee_descriptor,
+                price=base_draft.price,
+                shares=target_size,
+            )
+            while target_size > 0 and cost.maximum_cost > risk_budget:
+                target_size -= Decimal("0.01")
+                cost = fee_inclusive_cost(
+                    fee_descriptor,
+                    price=base_draft.price,
+                    shares=target_size,
+                )
+            principal = cost.principal
+            worst_case_fee = cost.fee
+            maximum_cost = cost.maximum_cost
+            max_loss = maximum_cost
+            profit_if_hit = target_size - maximum_cost
             if valid_minimum and min_order_size is not None:
-                minimum_required_cost = min_order_size * base_draft.price
                 share_shortfall = max(
                     Decimal("0"), min_order_size - target_size
-                )
-                budget_shortfall = max(
-                    Decimal("0"), minimum_required_cost - risk_budget
                 )
                 if target_size < min_order_size:
                     blockers.append("risk-sized order is below market minimum")
@@ -402,6 +484,12 @@ class ExecutionService:
             minimum_required_cost=minimum_required_cost,
             risk_budget=risk_budget,
             target_size=target_size,
+            principal=principal,
+            worst_case_fee=worst_case_fee,
+            maximum_cost=maximum_cost,
+            fee_rate=fee_rate,
+            fee_exponent=fee_exponent,
+            fee_source=fee_source,
             share_shortfall=share_shortfall,
             budget_shortfall=budget_shortfall,
             max_loss=max_loss,

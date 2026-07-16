@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from trader.execution import ExecutionRejected, ExecutionService
+from trader.fees import PlatformFeeDescriptor
 from trader.models import (
     Confidence,
     ExecutionMode,
@@ -18,7 +19,7 @@ from trader.models import (
     StrategyCandidate,
     StrategyMode,
 )
-from trader.polymarket_live import RemoteOrder
+from trader.polymarket_live import PlatformFeeUnavailable, RemoteOrder
 from trader.storage import Storage
 
 NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
@@ -153,6 +154,11 @@ class FakeGateway:
         self.equity = Decimal("65.0536")
         self.cancel_count = 0
         self.last_draft = None
+        self.fee_descriptor = PlatformFeeDescriptor(
+            rate=Decimal("0"), exponent=0, taker_only=True
+        )
+        self.fee_error = None
+        self.fee_calls = 0
 
     def post_gtd(self, draft):
         self.post_count += 1
@@ -190,6 +196,13 @@ class FakeGateway:
             "positions": [{"asset": "token-1"}, {"asset": "token-2"}],
         }
 
+    def platform_fee_descriptor(self, token_id):
+        assert token_id in {"token-1", "no-away"}
+        self.fee_calls += 1
+        if self.fee_error is not None:
+            raise self.fee_error
+        return self.fee_descriptor
+
 
 @pytest.fixture
 def service():
@@ -224,14 +237,153 @@ def test_strategy_preflight_builds_risk_capped_draft_without_side_effects(servic
     assert report.minimum_required_cost == Decimal("0.4000")
     assert report.risk_budget == Decimal("0.650536")
     assert report.target_size == Decimal("0.81")
+    assert report.principal == Decimal("0.6480")
+    assert report.worst_case_fee == Decimal("0.000000")
+    assert report.maximum_cost == Decimal("0.648000")
+    assert report.fee_rate == Decimal("0")
+    assert report.fee_exponent == 0
+    assert report.fee_source == "clob-market-v2"
     assert report.share_shortfall == Decimal("0")
     assert report.budget_shortfall == Decimal("0")
-    assert report.max_loss == Decimal("0.6480")
-    assert report.profit_if_hit == Decimal("0.1620")
+    assert report.max_loss == Decimal("0.648000")
+    assert report.profit_if_hit == Decimal("0.162000")
     assert report.draft is not None
     assert report.draft.size == Decimal("0.81")
     assert gateway.post_count == 0
     assert gateway.cancel_count == 0
+
+
+def test_strategy_preflight_includes_observed_platform_fee_at_minimum_boundary(
+    service,
+):
+    service, gateway = service
+    service.storage.draft = service.storage.draft.model_copy(
+        update={"price": Decimal("0.74")}
+    )
+    service.public.best_ask = Decimal("0.74")
+    service.public.min_order_size = Decimal("5")
+    gateway.equity = Decimal("374.81")
+    gateway.fee_descriptor = PlatformFeeDescriptor(
+        rate=Decimal("0.05"), exponent=1, taker_only=True
+    )
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is True
+    assert report.risk_budget == Decimal("3.7481")
+    assert report.target_size == Decimal("5.00")
+    assert report.minimum_required_cost == Decimal("3.748100")
+    assert report.principal == Decimal("3.7000")
+    assert report.worst_case_fee == Decimal("0.048100")
+    assert report.maximum_cost == Decimal("3.748100")
+    assert report.max_loss == Decimal("3.748100")
+    assert report.profit_if_hit == Decimal("1.251900")
+    assert report.draft is not None
+    assert report.draft.max_loss == Decimal("3.748100")
+
+
+def test_strategy_preflight_blocks_five_share_minimum_with_principal_only_budget(
+    service,
+):
+    service, gateway = service
+    service.storage.draft = service.storage.draft.model_copy(
+        update={"price": Decimal("0.74")}
+    )
+    service.public.best_ask = Decimal("0.74")
+    service.public.min_order_size = Decimal("5")
+    gateway.equity = Decimal("370")
+    gateway.fee_descriptor = PlatformFeeDescriptor(
+        rate=Decimal("0.05"), exponent=1, taker_only=True
+    )
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert report.risk_budget == Decimal("3.70")
+    assert report.target_size == Decimal("4.93")
+    assert report.minimum_required_cost == Decimal("3.748100")
+    assert report.maximum_cost == Decimal("3.695627")
+    assert report.budget_shortfall == Decimal("0.048100")
+    assert "risk-sized order is below market minimum" in report.blockers
+    assert report.draft is None
+
+
+def test_strategy_preflight_reduces_size_when_upward_fee_rounding_exceeds_budget(
+    service,
+):
+    service, gateway = service
+    service.storage.draft = service.storage.draft.model_copy(
+        update={"price": Decimal("0.333")}
+    )
+    service.public.best_ask = Decimal("0.333")
+    gateway.equity = Decimal("33.522111")
+    gateway.fee_descriptor = PlatformFeeDescriptor(
+        rate=Decimal("0.01"), exponent=1, taker_only=True
+    )
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.risk_budget == Decimal("0.33522111")
+    assert report.target_size == Decimal("0.99")
+    assert report.maximum_cost is not None
+    assert report.maximum_cost <= report.risk_budget
+
+
+def test_strategy_preflight_fails_closed_when_platform_fee_is_unavailable(service):
+    service, gateway = service
+    gateway.fee_error = PlatformFeeUnavailable(
+        "authoritative platform fee is unavailable"
+    )
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert report.draft is None
+    assert report.principal is None
+    assert report.worst_case_fee is None
+    assert report.maximum_cost is None
+    assert report.blockers[-1] == "authoritative platform fee is unavailable"
+    assert gateway.post_count == 0
+
+
+def test_strategy_preflight_reports_fee_inclusive_minimum_with_zero_risk_budget(
+    service,
+):
+    service, gateway = service
+    service.storage.draft = service.storage.draft.model_copy(
+        update={"price": Decimal("0.74")}
+    )
+    service.public.best_ask = Decimal("0.74")
+    service.public.min_order_size = Decimal("5")
+    service.storage.daily_remaining = Decimal("0")
+    gateway.fee_descriptor = PlatformFeeDescriptor(
+        rate=Decimal("0.05"), exponent=1, taker_only=True
+    )
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert report.risk_budget == Decimal("0")
+    assert report.minimum_required_cost == Decimal("3.748100")
+    assert report.budget_shortfall == Decimal("3.748100")
+    assert report.target_size is None
+    assert report.draft is None
+
+
+def test_execute_refreshes_fee_after_an_earlier_preview(service):
+    service, gateway = service
+
+    preview = service.preflight_strategy("s1", NOW)
+    gateway.fee_error = PlatformFeeUnavailable(
+        "authoritative platform fee is unavailable"
+    )
+
+    assert preview.ready is True
+    with pytest.raises(ExecutionRejected, match="platform fee"):
+        service.execute("s1", approved=True, now=NOW)
+
+    assert gateway.fee_calls == 2
+    assert gateway.post_count == 0
 
 
 def test_strategy_preflight_blocks_shadow_definition(service):
@@ -770,6 +922,9 @@ def test_sync_reconciles_exact_remote_order_and_confirmed_project_fill(
     )
 
     gateway = FakeGateway()
+    gateway.fee_descriptor = PlatformFeeDescriptor(
+        rate=Decimal("0.05"), exponent=1, taker_only=True
+    )
     gateway.order = lambda order_id: {
         "id": order_id,
         "status": "ORDER_STATUS_MATCHED",
@@ -786,7 +941,7 @@ def test_sync_reconciles_exact_remote_order_and_confirmed_project_fill(
             "size": "5",
             "status": "CONFIRMED",
             "match_time": "2026-07-13T12:00:01Z",
-            "fee_rate_bps": "30",
+            "fee_rate_bps": "0",
         },
         {
             "id": "unrelated",
@@ -809,11 +964,68 @@ def test_sync_reconciles_exact_remote_order_and_confirmed_project_fill(
     assert len(fills) == 1
     assert fills[0]["remote_trade_id"] == "trade-1"
     assert fills[0]["status"] == "confirmed"
+    assert fills[0]["fee_amount"] == "0.040000"
     assert first.reconciled_orders == 1
     assert first.confirmed_fills == 1
     assert first.incomplete_orders == 0
     assert first.attribution_errors == 0
     assert second.confirmed_fills == 1
+
+
+def test_sync_keeps_unavailable_taker_fee_unknown_and_audits(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_MATCHED",
+    }
+    gateway.trades = lambda: [
+        {
+            "id": "trade-unknown-fee",
+            "taker_order_id": "remote-1",
+            "asset_id": "token-1",
+            "side": "BUY",
+            "price": "0.80",
+            "size": "5",
+            "status": "CONFIRMED",
+            "match_time": "2026-07-13T12:00:01Z",
+            "fee_amount": "0",
+        }
+    ]
+    gateway.fee_error = PlatformFeeUnavailable(
+        "authoritative platform fee is unavailable"
+    )
+    service = ExecutionService(
+        SimpleNamespace(
+            trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+            risk=SimpleNamespace(),
+        ),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW)
+
+    fill = db.conn.execute("SELECT * FROM order_fills").fetchone()
+    audit = db.conn.execute(
+        "SELECT kind FROM audit_events ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    assert summary.confirmed_fills == 1
+    assert fill["fee_amount"] is None
+    assert audit["kind"] == "fill_fee_reconstruction_incomplete"
 
 
 def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> None:
@@ -831,6 +1043,22 @@ def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> N
         updated_at=NOW,
     )
     gateway = FakeGateway()
+    gateway.fee_descriptor = PlatformFeeDescriptor(
+        rate=Decimal("0.05"), exponent=1, taker_only=True
+    )
+    gateway.trades = lambda: [
+        {
+            "id": "trade-after-order-expiry",
+            "taker_order_id": "remote-1",
+            "asset_id": "token-1",
+            "side": "BUY",
+            "price": "0.80",
+            "size": "5",
+            "status": "CONFIRMED",
+            "match_time": "2026-07-13T12:00:01Z",
+            "fee_amount": "0",
+        }
+    ]
 
     def fail_lookup(order_id):
         raise RuntimeError("temporary remote error")
@@ -850,6 +1078,9 @@ def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> N
     assert row["payload_json"] == '{"known":true}'
     assert summary.reconciled_orders == 0
     assert summary.incomplete_orders == 1
+    assert summary.confirmed_fills == 1
+    fill = db.conn.execute("SELECT * FROM order_fills").fetchone()
+    assert fill["fee_amount"] == "0.040000"
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:
