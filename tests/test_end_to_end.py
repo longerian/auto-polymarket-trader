@@ -2,9 +2,19 @@ import json
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
+from trader.batch import execute_t2_plan
 from trader.cli import CodexTraderApp, main
-from trader.models import FootballMarket, Outcome, OutcomeQuote
+from trader.daily import (
+    finalize_daily_run,
+    finalize_t2_run,
+    prepare_daily_run,
+    prepare_t2_run,
+)
+from trader.execution import ExecutionService
+from trader.models import FootballMarket, MarketResolution, Outcome, OutcomeQuote
 from trader.polymarket_live import RemoteOrder
+from trader.reporting import write_report
+from trader.settlement import SettlementService
 
 NOW = datetime.now(UTC).replace(microsecond=0)
 
@@ -13,6 +23,7 @@ class FakePublic:
     def __init__(self, market: FootballMarket):
         self.market = market
         self.refresh_identity = None
+        self.resolution = None
 
     def scan(self, leagues, starts_after, starts_before):
         _ = leagues, starts_after, starts_before
@@ -28,21 +39,41 @@ class FakePublic:
     def check_geoblock(self):
         return type("Geo", (), {"blocked": False})()
 
+    def resolve_market(self, market_id, *, event_id, league):
+        assert (market_id, event_id, league) == (
+            self.market.market_id,
+            self.market.event_id,
+            self.market.competition,
+        )
+        return self.resolution
+
 
 class FakeLive:
     def __init__(self):
         self.post_count = 0
         self.cancel_count = 0
+        self.last_draft = None
+        self.remote_trades = []
 
     def post_gtd(self, draft):
         self.post_count += 1
+        self.last_draft = draft
         return RemoteOrder("order-1", "live", {"id": "order-1"})
 
     def open_orders(self):
         return [{"id": "order-1"}]
 
     def trades(self):
-        return []
+        return list(self.remote_trades)
+
+    def order(self, order_id):
+        assert order_id == "order-1"
+        return {
+            "id": order_id,
+            "status": (
+                "ORDER_STATUS_MATCHED" if self.remote_trades else "ORDER_STATUS_LIVE"
+            ),
+        }
 
     def positions(self):
         return []
@@ -206,6 +237,99 @@ def test_daily_flow_from_scan_to_report(tmp_path):
     assert main(["report", "--days", "30"], app=app) == 0
     assert (tmp_path / "reports" / "performance.csv").exists()
     assert live.post_count == 1
+
+
+def test_complete_t24_t2_fill_settlement_and_report_chain_with_fake_gateway(
+    tmp_path,
+) -> None:
+    market = _market().model_copy(update={"kickoff_at": NOW + timedelta(hours=3)})
+    public = FakePublic(market)
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        reports_dir=tmp_path / "reports",
+        runs_dir=tmp_path / "runs",
+        public=public,
+        live_builder=lambda: live,
+    )
+    service = ExecutionService(app.config, app.storage, public, live)
+
+    prepared = prepare_daily_run(
+        app.storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    _write_daily_research(prepared.research_dir / "m001.json")
+    finalize_daily_run(
+        app.storage,
+        app.config,
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        service.preflight_strategy,
+    )
+    t2_now = NOW + timedelta(hours=1, minutes=30)
+    recheck = prepare_t2_run(
+        app.storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        t2_now,
+    )
+    _write_daily_research(recheck.research_dir / "m001.json")
+    t2 = finalize_t2_run(
+        app.storage,
+        app.config,
+        tmp_path / "runs",
+        prepared.run_id,
+        t2_now,
+        service.preflight_strategy,
+    )
+
+    batch = execute_t2_plan(
+        prepared.run_dir,
+        approved=True,
+        execution_mode=app.config.trading.mode,
+        now=t2_now,
+        execute_strategy=service.execute,
+    )
+    assert batch.submitted == (t2.plan.candidates[0].recommended_strategy_id,)
+    assert live.post_count == 1
+    assert live.last_draft is not None
+    live.remote_trades = [
+        {
+            "id": "trade-1",
+            "taker_order_id": "order-1",
+            "asset_id": live.last_draft.token_id,
+            "side": "BUY",
+            "price": str(live.last_draft.price),
+            "size": str(live.last_draft.size),
+            "fee": "0",
+            "status": "CONFIRMED",
+            "match_time": (t2_now + timedelta(minutes=1)).isoformat(),
+        }
+    ]
+    sync = service.sync(t2_now + timedelta(minutes=1))
+    assert sync.confirmed_fills == 1
+
+    public.resolution = MarketResolution(
+        market_id=market.market_id,
+        resolved_at=market.kickoff_at + timedelta(hours=2),
+        winning_outcome=Outcome.AWAY,
+        source_payload={"id": market.event_id, "closed": True},
+    )
+    settlement = SettlementService(app.storage, public).settle(
+        market.kickoff_at + timedelta(hours=2)
+    )
+    service.sync(market.kickoff_at + timedelta(hours=2, minutes=1))
+    paths = write_report(app.storage, tmp_path / "reports", 30, None, None)
+
+    assert settlement.markets_resolved == 1
+    assert settlement.strategy_results == 6
+    assert paths.metrics.actual.executed_count == 1
+    assert paths.metrics.decision_evaluation.sample_count == 6
+    assert paths.metrics.actual.realized_pnl < 0
+    assert "not cash P&L" in paths.csv.read_text(encoding="utf-8")
 
 
 def _seed_account_state(app: CodexTraderApp) -> None:

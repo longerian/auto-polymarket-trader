@@ -67,6 +67,45 @@ or cancels an order. A real order remains a separate explicit command:
 python trader.py execute --strategy STRATEGY_ID --approve
 ```
 
+## T-2 recheck and guarded execution
+
+The T-24 plan is research input, not the final batch-execution artifact. When a
+saved match enters the final two-hour window, refresh public books and create a
+late-news research pass:
+
+```powershell
+python trader.py daily-recheck-prepare --run RUN_ID --hours-before 2
+```
+
+This public-only command writes `t2-candidates.json`,
+`t2-research-brief.md`, and templates under `research-t2/`. Ask Codex to check
+late injuries, lineups, weather, travel, and material news, then save each final
+result as `research-t2/<candidate-key>.json`.
+
+Build the fresh account-aware T-2 plan:
+
+```powershell
+python trader.py daily-recheck-finalize --run RUN_ID
+```
+
+It writes `t2-strategy-plan.json` and `t2-strategy-plan.md`, rebuilds all three
+strategy modes from fresh books, and recommends only a READY conservative
+strategy. An older open project order blocks the new recommendation; the
+program never cancels it automatically.
+
+Only the finalized T-2 plan can be batch executed:
+
+```powershell
+python trader.py daily-execute --run RUN_ID --approve
+```
+
+`daily-execute` can spend real funds when live credentials are configured. It
+re-runs the full live preflight immediately before every strategy, rejects the
+plan from 60 seconds before kickoff, submits sequentially, and stops on the
+first failure. Progress is saved to `t2-execution-result.json`. In manual mode,
+`--approve` is mandatory. Auto mode still requires this command to be invoked
+explicitly; it does not install a scheduler or background trader.
+
 ## Research JSON example
 
 ```json
@@ -199,6 +238,7 @@ Do not execute until the operator approves the exact strategy ID and preview.
 
 ```powershell
 python trader.py sync
+python trader.py settle
 python trader.py preflight-live
 python trader.py preflight-strategy --strategy STRATEGY_ID
 python trader.py report --days 30
@@ -209,6 +249,22 @@ Reports are written to:
 - `reports/performance.csv`
 - `reports/equity.png`
 - `reports/drawdown.png`
+
+`sync` reads each project-owned remote order by exact order ID and attributes
+confirmed maker/taker fills without importing unrelated wallet trades. A
+filled or partially filled position continues to consume risk until settlement.
+
+`settle` is public-only. It records a winner only when all three 90-minute legs
+are resolved and exactly one YES outcome equals 1. Strategy results are kept in
+two visibly separate ledgers:
+
+- actual P&L comes only from confirmed project fills and exact fees;
+- every saved strategy receives a hit/miss and one-share theoretical return,
+  labeled `not cash P&L`.
+
+If a taker fill does not contain an authoritative fee amount, the result is
+`fee_incomplete` and exact realized P&L remains blank. Hypothetical evaluation
+is never added to account P&L or the equity curve.
 
 ## Auto-mode warning
 
