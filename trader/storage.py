@@ -339,6 +339,37 @@ class Storage:
             updated_at=_parse_timestamp(updated_at),
         )
 
+    def tracked_orders(self) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT orders.id, orders.strategy_id, orders.remote_order_id,
+                   orders.status
+            FROM orders
+            LEFT JOIN strategy_results
+              ON strategy_results.strategy_id = orders.strategy_id
+            WHERE orders.remote_order_id IS NOT NULL
+              AND strategy_results.strategy_id IS NULL
+            ORDER BY orders.id
+            """
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
+    def record_audit(
+        self, kind: str, payload: dict[str, Any], created_at: datetime
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO audit_events(created_at, kind, payload_json)
+                VALUES (?, ?, ?)
+                """,
+                (
+                    _normalize_timestamp(created_at),
+                    kind,
+                    json.dumps(_json_ready(payload)),
+                ),
+            )
+
     def sync_remote_state(
         self, open_orders, trades, positions, now: datetime, account=None
     ) -> dict:

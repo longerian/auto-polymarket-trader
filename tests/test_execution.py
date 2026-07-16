@@ -166,6 +166,9 @@ class FakeGateway:
     def open_orders(self):
         return [{"id": "order-123"}]
 
+    def order(self, order_id):
+        return {"id": order_id, "status": "ORDER_STATUS_LIVE"}
+
     def trades(self):
         return [{"id": "trade-1"}]
 
@@ -719,6 +722,10 @@ def test_sync_persists_precise_account_state_when_gateway_supports_it(service):
     assert summary.cash == Decimal("52.5536")
     assert summary.position_value == Decimal("12.50")
     assert summary.equity == Decimal("65.0536")
+    assert summary.reconciled_orders == 0
+    assert summary.confirmed_fills == 0
+    assert summary.incomplete_orders == 0
+    assert summary.attribution_errors == 0
     assert service.storage.synced_account == {
         "cash": Decimal("52.5536"),
         "position_value": Decimal("12.50"),
@@ -728,6 +735,106 @@ def test_sync_persists_precise_account_state_when_gateway_supports_it(service):
         "balance_matches_configured_order": True,
         "positions": [{"asset": "token-1"}, {"asset": "token-2"}],
     }
+
+
+def test_sync_reconciles_exact_remote_order_and_confirmed_project_fill(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_MATCHED",
+        "original_size": "5",
+        "size_matched": "5",
+    }
+    gateway.trades = lambda: [
+        {
+            "id": "trade-1",
+            "taker_order_id": "remote-1",
+            "asset_id": "token-1",
+            "side": "BUY",
+            "price": "0.80",
+            "size": "5",
+            "status": "CONFIRMED",
+            "match_time": "2026-07-13T12:00:01Z",
+            "fee_rate_bps": "30",
+        },
+        {
+            "id": "unrelated",
+            "taker_order_id": "someone-else",
+            "maker_orders": [],
+        },
+    ]
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(),
+    )
+    service = ExecutionService(config, db, FakePublic(), gateway)
+
+    first = service.sync(NOW)
+    second = service.sync(NOW + timedelta(minutes=1))
+
+    order = db.conn.execute("SELECT * FROM orders WHERE id = ?", (local_id,)).fetchone()
+    fills = db.conn.execute("SELECT * FROM order_fills").fetchall()
+    assert order["status"] == "matched"
+    assert len(fills) == 1
+    assert fills[0]["remote_trade_id"] == "trade-1"
+    assert fills[0]["status"] == "confirmed"
+    assert first.reconciled_orders == 1
+    assert first.confirmed_fills == 1
+    assert first.incomplete_orders == 0
+    assert first.attribution_errors == 0
+    assert second.confirmed_fills == 1
+
+
+def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json='{"known":true}',
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+
+    def fail_lookup(order_id):
+        raise RuntimeError("temporary remote error")
+
+    gateway.order = fail_lookup
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW + timedelta(minutes=1))
+
+    row = db.conn.execute("SELECT * FROM orders WHERE id = ?", (local_id,)).fetchone()
+    assert row["status"] == "live"
+    assert row["payload_json"] == '{"known":true}'
+    assert summary.reconciled_orders == 0
+    assert summary.incomplete_orders == 1
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:

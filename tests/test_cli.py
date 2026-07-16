@@ -4,6 +4,30 @@ from types import SimpleNamespace
 from trader.models import ExecutionMode
 
 
+def test_sync_summary_displays_reconciliation_health() -> None:
+    from trader.cli import _format_sync_summary
+
+    message = _format_sync_summary(
+        SimpleNamespace(
+            open_orders=1,
+            trades=3,
+            positions=2,
+            cash=Decimal("10"),
+            position_value=Decimal("4"),
+            equity=Decimal("14"),
+            reconciled_orders=2,
+            confirmed_fills=1,
+            incomplete_orders=1,
+            attribution_errors=0,
+        )
+    )
+
+    assert "reconciled_orders=2" in message
+    assert "confirmed_fills=1" in message
+    assert "incomplete_orders=1" in message
+    assert "attribution_errors=0" in message
+
+
 class FakeCliApp:
     def __init__(self):
         self.live_gateway_build_count = 0

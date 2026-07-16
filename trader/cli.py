@@ -26,6 +26,23 @@ from trader.storage import Storage
 from trader.strategy import build_candidate
 
 
+def _format_sync_summary(summary: Any) -> str:
+    message = (
+        f"synced open_orders={summary.open_orders} "
+        f"trades={summary.trades} positions={summary.positions} "
+        f"reconciled_orders={summary.reconciled_orders} "
+        f"confirmed_fills={summary.confirmed_fills} "
+        f"incomplete_orders={summary.incomplete_orders} "
+        f"attribution_errors={summary.attribution_errors}"
+    )
+    if summary.cash is not None:
+        message += (
+            f" cash={summary.cash} "
+            f"position_value={summary.position_value} equity={summary.equity}"
+        )
+    return message
+
+
 class CodexTraderApp:
     def __init__(
         self,
@@ -178,16 +195,7 @@ class CodexTraderApp:
     def sync(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
         summary = service.sync(datetime.now(UTC))
-        message = (
-            f"synced open_orders={summary.open_orders} "
-            f"trades={summary.trades} positions={summary.positions}"
-        )
-        if summary.cash is not None:
-            message += (
-                f" cash={summary.cash} "
-                f"position_value={summary.position_value} equity={summary.equity}"
-            )
-        return message
+        return _format_sync_summary(summary)
 
     def preflight_live(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)

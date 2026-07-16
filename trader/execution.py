@@ -1,3 +1,4 @@
+import json
 import os
 from dataclasses import dataclass
 from datetime import datetime
@@ -7,6 +8,11 @@ from types import SimpleNamespace
 from typing import Any
 
 from trader.models import ExecutionMode, OrderDraft
+from trader.reconciliation import (
+    ReconciliationError,
+    attribute_trade,
+    normalize_order_status,
+)
 
 
 class ExecutionRejected(RuntimeError):
@@ -23,6 +29,10 @@ class SyncSummary:
     equity: Decimal | None = None
     collateral_allowance: Decimal | None = None
     account_config_matches: bool | None = None
+    reconciled_orders: int = 0
+    confirmed_fills: int = 0
+    incomplete_orders: int = 0
+    attribution_errors: int = 0
 
 
 @dataclass(frozen=True)
@@ -121,6 +131,12 @@ class ExecutionService:
     def sync(self, now: datetime) -> SyncSummary:
         open_orders = self.live.open_orders()
         trades = self.live.trades()
+        (
+            reconciled_orders,
+            confirmed_fills,
+            incomplete_orders,
+            attribution_errors,
+        ) = self._reconcile_project_orders(trades, now)
         account = self._account_state(now)
         positions = account.get("positions") if account else self.live.positions()
         if hasattr(self.storage, "sync_remote_state"):
@@ -140,6 +156,95 @@ class ExecutionService:
             _bool_mapping_value(account, "balance_matches_configured_order")
             if account
             else None,
+            reconciled_orders,
+            confirmed_fills,
+            incomplete_orders,
+            attribution_errors,
+        )
+
+    def _reconcile_project_orders(
+        self, trades: list[dict[str, Any]], now: datetime
+    ) -> tuple[int, int, int, int]:
+        tracked_orders = getattr(self.storage, "tracked_orders", None)
+        if tracked_orders is None:
+            return 0, 0, 0, 0
+        reconciled_orders = 0
+        confirmed_fills = 0
+        incomplete_orders = 0
+        attribution_errors = 0
+        for tracked in tracked_orders():
+            local_id = int(tracked["id"])
+            remote_order_id = str(tracked["remote_order_id"])
+            try:
+                remote = dict(self.live.order(remote_order_id))
+                status = normalize_order_status(remote.get("status"))
+                if not status:
+                    raise ReconciliationError("remote order status is missing")
+                self.storage.update_order(
+                    local_id,
+                    status=status,
+                    remote_order_id=remote_order_id,
+                    payload_json=json.dumps(remote, default=str),
+                    updated_at=now,
+                )
+                reconciled_orders += 1
+            except Exception as exc:
+                incomplete_orders += 1
+                self._audit_reconciliation(
+                    "order_lookup_incomplete",
+                    local_id,
+                    remote_order_id,
+                    exc,
+                    now,
+                )
+                continue
+
+            for trade in trades:
+                try:
+                    fill = attribute_trade(trade, remote_order_id)
+                except ReconciliationError as exc:
+                    attribution_errors += 1
+                    self._audit_reconciliation(
+                        "fill_attribution_error",
+                        local_id,
+                        remote_order_id,
+                        exc,
+                        now,
+                    )
+                    continue
+                if fill is None:
+                    continue
+                self.storage.upsert_order_fill(
+                    local_id, fill.as_storage_dict(), now
+                )
+                if fill.status == "confirmed":
+                    confirmed_fills += 1
+        return (
+            reconciled_orders,
+            confirmed_fills,
+            incomplete_orders,
+            attribution_errors,
+        )
+
+    def _audit_reconciliation(
+        self,
+        kind: str,
+        local_id: int,
+        remote_order_id: str,
+        exc: Exception,
+        now: datetime,
+    ) -> None:
+        record_audit = getattr(self.storage, "record_audit", None)
+        if record_audit is None:
+            return
+        record_audit(
+            kind,
+            {
+                "local_order_id": local_id,
+                "remote_order_id": remote_order_id,
+                "error": self._sanitize(exc),
+            },
+            now,
         )
 
     def preflight_live(self, now: datetime) -> LivePreflightReport:
