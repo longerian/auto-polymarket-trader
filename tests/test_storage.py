@@ -367,6 +367,21 @@ def test_save_strategy_persists_complete_reproducible_snapshot(
     assert row["created_at"] == "2026-07-12T02:00:00Z"
 
 
+def test_load_executable_strategy_rejects_unsupported_payload_schema(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+    db.conn.execute(
+        "UPDATE strategies SET payload_schema_version = 99 WHERE id = 'strategy-1'"
+    )
+    db.conn.commit()
+
+    with pytest.raises(ValueError, match="unsupported strategy payload schema: 99"):
+        db.load_executable_strategy("strategy-1")
+
+
 def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

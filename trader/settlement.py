@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Any
 
 from trader.models import StrategyCandidate
+from trader.strategy_versions import decode_strategy_candidate
 
 
 @dataclass(frozen=True)
@@ -37,9 +38,24 @@ class SettlementService:
             for stored in self.storage.strategies_for_market(
                 resolution.market_id
             ):
-                candidate = StrategyCandidate.model_validate_json(
-                    stored["payload_json"]
-                )
+                try:
+                    candidate = decode_strategy_candidate(
+                        stored["payload_json"],
+                        int(stored["payload_schema_version"]),
+                    )
+                except ValueError as exc:
+                    self.storage.record_audit(
+                        "strategy_payload_blocked",
+                        {
+                            "strategy_id": stored["id"],
+                            "payload_schema_version": stored[
+                                "payload_schema_version"
+                            ],
+                            "error": str(exc),
+                        },
+                        now,
+                    )
+                    continue
                 result = _calculate_strategy_result(
                     strategy_id=stored["id"],
                     research_phase=stored["phase"],

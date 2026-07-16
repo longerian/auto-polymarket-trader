@@ -205,6 +205,46 @@ def test_settlement_keeps_market_unresolved_when_public_source_is_not_final(
     assert db.scalar("SELECT COUNT(*) FROM strategy_results") == 0
 
 
+def test_settlement_skips_unsupported_payload_schema_and_audits_blocker(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_market_and_strategies(db)
+    db.conn.execute(
+        """
+        UPDATE strategies SET payload_schema_version = 99
+        WHERE id = 'not-executed'
+        """
+    )
+    db.conn.commit()
+    resolution = MarketResolution(
+        market_id="market-1",
+        resolved_at=NOW,
+        winning_outcome=Outcome.AWAY,
+        source_payload={"id": "event-1", "closed": True},
+    )
+
+    summary = SettlementService(db, ResolutionPublic(resolution)).settle(NOW)
+
+    assert summary.strategy_results == 3
+    assert db.scalar("SELECT COUNT(*) FROM strategy_results") == 3
+    assert db.scalar(
+        "SELECT COUNT(*) FROM strategy_results WHERE strategy_id = 'not-executed'"
+    ) == 0
+    audit = db.conn.execute(
+        """
+        SELECT kind, payload_json FROM audit_events
+        ORDER BY id DESC LIMIT 1
+        """
+    ).fetchone()
+    assert audit["kind"] == "strategy_payload_blocked"
+    payload = json.loads(audit["payload_json"])
+    assert payload["strategy_id"] == "not-executed"
+    assert payload["payload_schema_version"] == 99
+    assert "unsupported strategy payload schema" in payload["error"]
+
+
 def test_settlement_refuses_to_apply_buy_accounting_to_confirmed_sell_fill(
     tmp_path,
 ) -> None:

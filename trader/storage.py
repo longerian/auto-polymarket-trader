@@ -22,6 +22,7 @@ from trader.strategy_versions import (
     DEFAULT_STRATEGY_DEFINITION,
     DEFAULT_STRATEGY_DEFINITIONS,
     canonical_parameters,
+    decode_strategy_candidate,
     strategy_code_revision,
 )
 
@@ -326,7 +327,9 @@ class Storage:
         ).fetchone()
         if row is None:
             raise LookupError(f"strategy {strategy_id} does not exist")
-        candidate = StrategyCandidate.model_validate_json(row["payload_json"])
+        candidate = decode_strategy_candidate(
+            row["payload_json"], int(row["payload_schema_version"])
+        )
         valid_until = _parse_timestamp(row["valid_until"])
         draft = OrderDraft(
             strategy_id=strategy_id,
@@ -527,7 +530,8 @@ class Storage:
     ) -> tuple[dict[str, Any], ...]:
         rows = self.conn.execute(
             """
-            SELECT strategies.id, strategies.payload_json, research_runs.phase
+            SELECT strategies.id, strategies.payload_json,
+                   strategies.payload_schema_version, research_runs.phase
             FROM strategies
             JOIN research_runs ON research_runs.id = strategies.research_id
             WHERE strategies.market_id = ?
