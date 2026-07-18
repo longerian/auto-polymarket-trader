@@ -400,6 +400,39 @@ def test_load_executable_strategy_rejects_unsupported_payload_schema(
         db.load_executable_strategy("strategy-1")
 
 
+def test_load_executable_strategy_exposes_approval_identity(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+
+    strategy, draft = db.load_executable_strategy("strategy-1")
+
+    assert strategy.research_id == "research-strategy-1"
+    assert strategy.market_snapshot_id == 1
+    assert strategy.instrument_token_id == "token-home"
+    assert draft.token_id == strategy.instrument_token_id
+
+
+def test_local_order_id_is_loaded_by_remote_order_id(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+    local_id = db.reserve_submission(
+        "key-remote-lookup", "strategy-1", "2026-07-12T02:30:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-lookup",
+        payload_json='{"id":"remote-lookup"}',
+        updated_at=datetime(2026, 7, 12, 2, 31, tzinfo=UTC),
+    )
+
+    assert db.local_order_id_for_remote_order("remote-lookup") == local_id
+    with pytest.raises(LookupError, match="remote order 'missing' does not exist"):
+        db.local_order_id_for_remote_order("missing")
+
+
 def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

@@ -344,6 +344,9 @@ class Storage:
         )
         strategy = SimpleNamespace(
             id=strategy_id,
+            research_id=row["research_id"],
+            market_snapshot_id=row["market_snapshot_id"],
+            instrument_token_id=candidate.instrument_token_id,
             market_id=row["market_id"],
             event_id=row["event_id"],
             league=row["league"],
@@ -358,6 +361,15 @@ class Storage:
             current_definition_lifecycle=row["current_definition_lifecycle"],
         )
         return strategy, draft
+
+    def local_order_id_for_remote_order(self, remote_order_id: str) -> int:
+        row = self.conn.execute(
+            "SELECT id FROM orders WHERE remote_order_id = ?",
+            (remote_order_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"remote order {remote_order_id!r} does not exist")
+        return int(row["id"])
 
     def latest_snapshot_at(self, market_id: str) -> datetime:
         row = self.conn.execute(
