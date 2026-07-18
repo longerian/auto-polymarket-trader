@@ -617,7 +617,7 @@ class DailyOperationsService:
                 blockers=("preflight output is missing",),
             )
         preflight = preflight_attempt.output
-        ready = bool(preflight.get("ready"))
+        ready = preflight.get("ready") is True
         blockers = tuple(str(value) for value in preflight.get("blockers", []))
         action: RequiredAction = "approve_trade" if ready else "investigate"
         self._set_pending(run.id, action, now)

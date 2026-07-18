@@ -695,6 +695,39 @@ def test_ready_preflight_still_allows_staggered_trade_approval(tmp_path):
     assert result.preflight["ready"] is True
 
 
+def test_truthy_non_boolean_preflight_readiness_fails_closed(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    actions.preflight_ready = "false"
+    actions.preflight_blockers = ("preflight readiness is not Boolean",)
+
+    result = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert result.required_action == "investigate"
+    assert result.status is not WorkflowStatus.WAITING
+    assert result.preflight["ready"] == "false"
+    assert "preflight readiness is not Boolean" in result.blockers
+
+
 def test_blocked_preflight_never_becomes_approval_after_other_candidate_finishes(
     tmp_path,
 ):
