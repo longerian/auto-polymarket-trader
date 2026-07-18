@@ -48,6 +48,8 @@ class FakeActions:
         self.report_calls = 0
         self.fail_sync = False
         self.recommend_t2 = True
+        self.preflight_ready = True
+        self.preflight_blockers: tuple[str, ...] = ()
         self.t2_dirs: dict[str, Path] = {}
         self.run_id = NOW.strftime("%Y%m%dT%H%M%SZ")
         self.run_dir = root / self.run_id
@@ -175,7 +177,11 @@ class FakeActions:
     def preflight(self, strategy_id, now):
         key = strategy_id.removeprefix("strategy-")
         self.preflight_calls[key] = self.preflight_calls.get(key, 0) + 1
-        return FakePreflight(ready=True, strategy_id=strategy_id)
+        return FakePreflight(
+            ready=self.preflight_ready,
+            strategy_id=strategy_id,
+            blockers=self.preflight_blockers,
+        )
 
     def report(self, now):
         self.report_calls += 1
@@ -678,6 +684,75 @@ def _waiting_approval_workflow(tmp_path):
     return service, actions, operations, created.workflow_id, t24_research
 
 
+def test_ready_preflight_still_allows_staggered_trade_approval(tmp_path):
+    service, _, _, workflow_id, _ = _waiting_approval_workflow(tmp_path)
+
+    result = service.status(workflow_id, candidate_key="m001")
+
+    assert result.status is WorkflowStatus.WAITING
+    assert result.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert result.required_action == "approve_trade"
+    assert result.preflight["ready"] is True
+
+
+def test_blocked_preflight_never_becomes_approval_after_other_candidate_finishes(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    actions.preflight_ready = False
+    actions.preflight_blockers = ("risk controls blocked preflight",)
+    blocked = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert blocked.required_action == "investigate"
+    assert blocked.preflight["ready"] is False
+
+    actions.recommend_t2 = False
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    _write_research(actions, "m002", phase="T2")
+    final = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+
+    assert final.required_action == "investigate"
+    assert final.status is not WorkflowStatus.WAITING
+    assert final.preflight is None
+    assert "risk controls blocked preflight" in final.blockers
+    assert "plan_json" not in final.artifacts
+    persisted = service.status(created.workflow_id, candidate_key="m001")
+    assert persisted.required_action == "investigate"
+    assert persisted.preflight is None
+    assert "risk controls blocked preflight" in persisted.blockers
+
+
 def test_waiting_approval_returns_to_t24_research_when_research_is_missing(
     tmp_path,
 ):
@@ -744,6 +819,46 @@ def test_waiting_approval_fails_closed_when_t24_research_is_malformed(tmp_path):
     ).fetchone()
     assert diagnostic is not None
     assert "m001.json" in diagnostic["evidence_json"]
+
+
+def test_repeated_malformed_t24_lineage_blocks_on_third_failure(tmp_path):
+    service, _, operations, workflow_id, t24_research = (
+        _waiting_approval_workflow(tmp_path)
+    )
+    t24_research.write_text("{malformed", encoding="utf-8")
+
+    first = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+    second = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+    third = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    assert first.status is WorkflowStatus.FAILED
+    assert second.status is WorkflowStatus.FAILED
+    assert third.status is WorkflowStatus.BLOCKED
+    assert third.required_action == "investigate"
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.consecutive_failures == 3
+    assert operations.storage.scalar(
+        "SELECT occurrence_count FROM diagnostics "
+        "WHERE code = 'workflow_t24_lineage_invalid' AND scope_id = ?",
+        (workflow_id,),
+    ) == 3
+    assert operations.storage.scalar(
+        "SELECT COUNT(*) FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' AND scope_id = ?",
+        (workflow_id,),
+    ) == 1
 
 
 def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):

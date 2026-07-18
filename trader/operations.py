@@ -662,6 +662,35 @@ class DailyOperationsService:
                     required_action="approve_trade",
                     automation_directives=directives,
                 )
+            preflight_blockers = self._preflight_blockers(
+                workflow_id, manifest, lineage=lineage
+            )
+            if preflight_blockers:
+                error = "; ".join(preflight_blockers)
+                timestamp = now.astimezone(UTC).isoformat().replace(
+                    "+00:00", "Z"
+                )
+                with self.operations.storage.transaction() as conn:
+                    conn.execute(
+                        "UPDATE workflow_runs SET status = ?, stage = ?, "
+                        "pending_action = 'investigate', last_error = ?, "
+                        "updated_at = ? WHERE id = ?",
+                        (
+                            WorkflowStatus.FAILED.value,
+                            WorkflowStage.AWAITING_TRADE_APPROVAL.value,
+                            error,
+                            timestamp,
+                            workflow_id,
+                        ),
+                    )
+                return self._result(
+                    self.operations.load_workflow(workflow_id),
+                    candidate_key=candidate_key,
+                    required_action="investigate",
+                    blockers=preflight_blockers,
+                    artifacts={},
+                    automation_directives=(),
+                )
             return self._report_and_complete(
                 self.operations.load_workflow(workflow_id), now, candidate_key
             )
@@ -807,7 +836,9 @@ class DailyOperationsService:
         with self.operations.storage.transaction() as conn:
             conn.execute(
                 "UPDATE workflow_runs SET status = ?, stage = ?, "
-                "pending_action = 'investigate', last_error = ?, "
+                "pending_action = 'investigate', "
+                "consecutive_failures = consecutive_failures + 1, "
+                "last_error = ?, "
                 "updated_at = ? WHERE id = ?",
                 (
                     WorkflowStatus.FAILED.value,
@@ -817,8 +848,11 @@ class DailyOperationsService:
                     run.id,
                 ),
             )
+        failed = self.operations.load_workflow(run.id)
+        if failed.consecutive_failures >= 3:
+            return self._block_repeated_failure(failed, now, candidate_key)
         return self._result(
-            self.operations.load_workflow(run.id),
+            failed,
             candidate_key=candidate_key,
             required_action="investigate",
             blockers=(error,),
@@ -875,10 +909,67 @@ class DailyOperationsService:
                 candidate.candidate_key,
                 lineage=lineage,
             )
-            if finalized is not None and finalized.output is not None:
-                if finalized.output.get("recommended_strategy_ids"):
-                    return True
+            if finalized is None or finalized.output is None:
+                continue
+            if not finalized.output.get("recommended_strategy_ids"):
+                continue
+            preflight = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.PREFLIGHT_READY,
+                "preflight",
+                candidate.candidate_key,
+                lineage=lineage,
+            )
+            if (
+                preflight is not None
+                and preflight.output is not None
+                and preflight.output.get("ready") is True
+            ):
+                return True
         return False
+
+    def _preflight_blockers(
+        self,
+        workflow_id: str,
+        manifest: DailyManifest,
+        *,
+        lineage: str,
+    ) -> tuple[str, ...]:
+        blockers: list[str] = []
+        for candidate in manifest.candidates:
+            finalized = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.T2_FINALIZED,
+                "finalize_t2",
+                candidate.candidate_key,
+                lineage=lineage,
+            )
+            if finalized is None or finalized.output is None:
+                continue
+            if not finalized.output.get("recommended_strategy_ids"):
+                continue
+            preflight = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.PREFLIGHT_READY,
+                "preflight",
+                candidate.candidate_key,
+                lineage=lineage,
+            )
+            if preflight is None or preflight.output is None:
+                blockers.append(
+                    f"candidate {candidate.candidate_key} preflight is missing"
+                )
+                continue
+            if preflight.output.get("ready") is True:
+                continue
+            values = preflight.output.get("blockers")
+            if isinstance(values, (list, tuple)) and values:
+                blockers.extend(str(value) for value in values)
+            else:
+                blockers.append(
+                    f"candidate {candidate.candidate_key} preflight is not ready"
+                )
+        return tuple(dict.fromkeys(blockers))
 
     def _latest_attempt(
         self,
@@ -997,7 +1088,13 @@ class DailyOperationsService:
                     lineage=lineage,
                 )
             )
-            preflight = None if attempt is None else attempt.output
+            preflight = (
+                None
+                if attempt is None
+                or attempt.output is None
+                or attempt.output.get("ready") is not True
+                else attempt.output
+            )
         return AdvanceResult(
             workflow_id=run.id,
             source=run.source,
@@ -1160,43 +1257,37 @@ class DailyOperationsService:
                 error="valid T24 lineage assessment is incomplete",
                 evidence={"workflow_id": workflow_id},
             )
-        approval = self._latest_attempt(
-            workflow_id,
-            WorkflowStage.PREFLIGHT_READY,
-            "preflight",
-        )
-        approval_lineage = (
-            None
-            if approval is None or approval.output is None
-            else approval.output.get("t24_fingerprint")
-        )
-        if not isinstance(approval_lineage, str) or not approval_lineage:
-            return _WaitingLineageAssessment(
-                state=_WaitingLineageState.INVALID,
-                error="trade approval lineage evidence is missing",
-                evidence={"operation": "preflight"},
-            )
-        if current.fingerprint != approval_lineage:
-            return _WaitingLineageAssessment(
-                state=_WaitingLineageState.CHANGED,
-                evidence={
-                    "current_lineage": current.fingerprint,
-                    "approval_lineage": approval_lineage,
-                },
-            )
         if not self._all_candidates_terminal(
             workflow_id,
             current.manifest,
             lineage=current.fingerprint,
         ):
             return _WaitingLineageAssessment(
+                state=_WaitingLineageState.CHANGED,
+                evidence={"current_lineage": current.fingerprint},
+            )
+        if not self._has_recommended_candidate(
+            workflow_id,
+            current.manifest,
+            lineage=current.fingerprint,
+        ):
+            blockers = self._preflight_blockers(
+                workflow_id,
+                current.manifest,
+                lineage=current.fingerprint,
+            )
+            return _WaitingLineageAssessment(
                 state=_WaitingLineageState.INVALID,
-                error="trade approval lineage artifacts are inconsistent",
-                evidence={"approval_lineage": approval_lineage},
+                error=(
+                    "; ".join(blockers)
+                    if blockers
+                    else "trade approval has no ready current-lineage preflight"
+                ),
+                evidence={"current_lineage": current.fingerprint},
             )
         return _WaitingLineageAssessment(
             state=_WaitingLineageState.CURRENT,
-            evidence={"approval_lineage": approval_lineage},
+            evidence={"approval_lineage": current.fingerprint},
         )
 
 
