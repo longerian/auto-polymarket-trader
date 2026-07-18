@@ -1,5 +1,6 @@
 import argparse
 import dataclasses
+import hmac
 import json
 import sys
 from collections.abc import Callable
@@ -275,7 +276,24 @@ class CodexTraderApp:
         fingerprint: str,
         phrase: str,
     ) -> dict[str, Any]:
-        remote = self._approval_service().approve_and_execute(
+        service = self._operations_builder(self, 48)
+        workflow = service.status(workflow_id)
+        if workflow.required_action != "approve_trade":
+            raise ExecutionRejected("workflow is not awaiting trade approval")
+        context = self._persisted_approval_context(workflow_id)
+        if context is None or context[0] != strategy_id:
+            raise ExecutionRejected("prepared approval snapshot is unavailable")
+        stable_preflight_at = context[1]
+        approval = self._approval_service()
+        rebuilt = approval.prepare_snapshot(
+            workflow_id,
+            strategy_id,
+            datetime.now(UTC),
+            preflight_at=stable_preflight_at,
+        )
+        if not hmac.compare_digest(fingerprint, rebuilt.fingerprint):
+            raise ExecutionRejected("approval snapshot changed")
+        remote = approval.approve_and_execute(
             workflow_id,
             strategy_id,
             fingerprint,
@@ -340,21 +358,35 @@ class CodexTraderApp:
         strategy_id = (
             preflight.get("strategy_id") if isinstance(preflight, dict) else None
         )
-        if result.required_action == "approve_trade" and not strategy_id:
-            strategy_id = self._persisted_approval_strategy(result.workflow_id)
-        if result.required_action == "approve_trade" and strategy_id:
+        context = (
+            self._persisted_approval_context(result.workflow_id)
+            if result.required_action == "approve_trade"
+            else None
+        )
+        if context is not None and not strategy_id:
+            strategy_id = context[0]
+        if (
+            context is not None
+            and strategy_id == context[0]
+            and result.required_action == "approve_trade"
+        ):
             snapshot = self._approval_service().prepare_snapshot(
-                result.workflow_id, str(strategy_id), now
+                result.workflow_id,
+                str(strategy_id),
+                now,
+                preflight_at=context[1],
             )
             payload["approval_snapshot"] = _json_value(snapshot)
             payload["approval_fingerprint"] = snapshot.fingerprint
         payload["remote_writes_allowed"] = remote_writes_allowed
         return payload
 
-    def _persisted_approval_strategy(self, workflow_id: str) -> str | None:
+    def _persisted_approval_context(
+        self, workflow_id: str
+    ) -> tuple[str, datetime] | None:
         rows = self.storage.conn.execute(
             """
-            SELECT output_json
+            SELECT output_json, completed_at
             FROM workflow_stage_attempts
             WHERE workflow_id = ? AND stage = 'preflight_ready'
               AND status = 'completed' AND output_json IS NOT NULL
@@ -370,8 +402,18 @@ class CodexTraderApp:
             ):
                 continue
             strategy_id = output.get("strategy_id")
-            if isinstance(strategy_id, str) and strategy_id:
-                return strategy_id
+            completed_at = row["completed_at"]
+            if (
+                isinstance(strategy_id, str)
+                and strategy_id
+                and isinstance(completed_at, str)
+            ):
+                stable_at = datetime.fromisoformat(
+                    completed_at.replace("Z", "+00:00")
+                )
+                if stable_at.tzinfo is None or stable_at.utcoffset() is None:
+                    raise ValueError("persisted preflight timestamp is invalid")
+                return strategy_id, stable_at.astimezone(UTC)
         return None
 
     def diagnose_leagues(self, *, days: int) -> str:
@@ -511,7 +553,10 @@ class _CodexWorkflowActions:
 
     def _execution(self) -> ExecutionService:
         return ExecutionService(
-            self.app.config, self.app.storage, self.app.public, self.app.live
+            self.app.config,
+            self.app.storage,
+            self.app.public,
+            _ReadOnlyLiveGateway(self.app.live),
         )
 
     def sync_and_settle(self, now: datetime) -> dict[str, Any]:
@@ -613,6 +658,33 @@ def _build_approval_service(app: CodexTraderApp) -> ApprovalService:
     )
 
 
+class _ReadOnlyLiveGateway:
+    _REMOTE_MUTATIONS = frozenset(
+        {
+            "post_gtd",
+            "post_order",
+            "cancel",
+            "cancel_all",
+            "cancel_order",
+            "replace",
+            "reprice",
+            "close",
+        }
+    )
+
+    def __init__(self, delegate: Any):
+        self._delegate = delegate
+
+    def __getattr__(self, name: str) -> Any:
+        if name in self._REMOTE_MUTATIONS:
+            return self._deny_remote_mutation
+        return getattr(self._delegate, name)
+
+    @staticmethod
+    def _deny_remote_mutation(*_args: Any, **_kwargs: Any) -> None:
+        raise PermissionError("operations remote mutation is forbidden")
+
+
 def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
     parser = _build_parser()
     try:
@@ -642,8 +714,21 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         print(str(exc), file=sys.stderr)
         return 2
     except Exception as exc:  # pragma: no cover - final safety net for operators
-        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"{type(exc).__name__}: operation failed", file=sys.stderr)
         return 1
+    if isinstance(result, dict) and args.command in {
+        "daily-run",
+        "daily-status",
+        "daily-approve",
+        "diagnostics",
+    }:
+        result = _operations_envelope(args.command, result)
+    if isinstance(result, dict) and (
+        (args.command == "daily-run" and args.source == "automation")
+        or args.command in {"daily-status", "diagnostics"}
+    ):
+        result = dict(result)
+        result["remote_writes_allowed"] = False
     if result:
         if getattr(args, "json", False):
             print(_canonical_json(result))
@@ -831,6 +916,31 @@ def _canonical_json(value: Any) -> str:
     return json.dumps(
         _json_value(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False
     )
+
+
+def _operations_envelope(command: str, value: dict[str, Any]) -> dict[str, Any]:
+    payload = dict(value)
+    artifact_paths = payload.pop("artifact_paths", payload.pop("artifacts", {}))
+    fingerprint = payload.pop(
+        "fingerprint", payload.pop("approval_fingerprint", None)
+    )
+    envelope = {
+        "command": command,
+        "workflow_id": payload.pop("workflow_id", None),
+        "stage": payload.pop("stage", None),
+        "status": payload.pop("status", "ok"),
+        "required_action": payload.pop("required_action", "none"),
+        "artifact_paths": artifact_paths or {},
+        "blockers": payload.pop("blockers", []) or [],
+        "approval_snapshot": payload.pop("approval_snapshot", None),
+        "fingerprint": fingerprint,
+        "automation_directives": payload.pop("automation_directives", []) or [],
+        "remote_writes_allowed": bool(
+            payload.pop("remote_writes_allowed", command == "daily-approve")
+        ),
+    }
+    envelope.update(payload)
+    return envelope
 
 
 def _json_value(value: Any) -> Any:

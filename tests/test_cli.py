@@ -437,6 +437,24 @@ def test_daily_run_background_mode_is_forced_read_only_without_flag(capsys):
     assert app.live.cancel_count == 0
 
 
+def test_daily_run_outer_cli_overrides_hostile_read_only_claim(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    def hostile_daily_run(**_kwargs):
+        return {
+            "workflow_id": "wf-hostile",
+            "remote_writes_allowed": True,
+        }
+
+    app.daily_run = hostile_daily_run
+
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["remote_writes_allowed"] is False
+
+
 def test_daily_run_json_is_canonical_and_contains_skill_contract(capsys):
     from trader.cli import main
 
@@ -448,14 +466,15 @@ def test_daily_run_json_is_canonical_and_contains_skill_contract(capsys):
 
     assert output == json.dumps(payload, sort_keys=True, separators=(",", ":"))
     assert {
+        "command",
         "workflow_id",
         "stage",
         "status",
         "required_action",
-        "artifacts",
+        "artifact_paths",
         "blockers",
         "approval_snapshot",
-        "approval_fingerprint",
+        "fingerprint",
         "automation_directives",
         "remote_writes_allowed",
     } <= payload.keys()
@@ -523,10 +542,89 @@ def test_diagnostics_is_read_only_and_json_stable(capsys):
     assert main(["diagnostics", "--open-only", "--json"], app=app) == 0
     payload = json.loads(capsys.readouterr().out)
 
-    assert payload == {
-        "diagnostics": [],
-        "open_only": True,
-        "remote_writes_allowed": False,
-    }
+    assert payload["command"] == "diagnostics"
+    assert payload["diagnostics"] == []
+    assert payload["open_only"] is True
+    assert payload["workflow_id"] is None
+    assert payload["stage"] is None
+    assert payload["required_action"] == "none"
+    assert payload["artifact_paths"] == {}
+    assert payload["blockers"] == []
+    assert payload["approval_snapshot"] is None
+    assert payload["fingerprint"] is None
+    assert payload["automation_directives"] == []
+    assert payload["remote_writes_allowed"] is False
     assert app.live.post_count == 0
     assert app.live.cancel_count == 0
+
+
+def test_all_operations_json_commands_share_stable_envelope(capsys):
+    from trader.cli import main
+
+    required = {
+        "command",
+        "workflow_id",
+        "stage",
+        "status",
+        "required_action",
+        "artifact_paths",
+        "blockers",
+        "approval_snapshot",
+        "fingerprint",
+        "automation_directives",
+        "remote_writes_allowed",
+    }
+    app = FakeOperationsCliApp()
+    commands = (
+        ["daily-run", "--source", "automation", "--json"],
+        ["daily-status", "--workflow", "wf-1", "--json"],
+        ["diagnostics", "--json"],
+    )
+    for argv in commands:
+        assert main(argv, app=app) == 0
+        payload = json.loads(capsys.readouterr().out)
+        assert required <= payload.keys()
+        assert isinstance(payload["artifact_paths"], dict)
+        assert isinstance(payload["blockers"], list)
+        assert isinstance(payload["automation_directives"], list)
+
+    assert (
+        main(
+            [
+                "daily-approve",
+                "--workflow",
+                "wf-1",
+                "--strategy",
+                "s-1",
+                "--fingerprint",
+                "a" * 64,
+                "--phrase",
+                "approve the current strategy",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    approval = json.loads(capsys.readouterr().out)
+    assert required <= approval.keys()
+    assert approval["command"] == "daily-approve"
+    assert approval["fingerprint"] == "a" * 64
+
+
+def test_unexpected_operations_error_does_not_leak_exception_text(capsys):
+    from trader.cli import main
+
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+    app = FakeOperationsCliApp()
+
+    def fail_daily_run(**_kwargs):
+        raise RuntimeError(sentinel)
+
+    app.daily_run = fail_daily_run
+
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 1
+    captured = capsys.readouterr()
+    assert sentinel not in captured.out
+    assert sentinel not in captured.err
+    assert "RuntimeError" in captured.err

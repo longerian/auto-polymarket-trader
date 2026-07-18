@@ -104,9 +104,19 @@ class ApprovalService:
         self._prepared: dict[tuple[str, str], ApprovalSnapshot] = {}
 
     def prepare_snapshot(
-        self, workflow_id: str, strategy_id: str, now: datetime
+        self,
+        workflow_id: str,
+        strategy_id: str,
+        now: datetime,
+        *,
+        preflight_at: datetime | None = None,
     ) -> ApprovalSnapshot:
-        snapshot = self._build_snapshot(workflow_id, strategy_id, now, now)
+        snapshot = self._build_snapshot(
+            workflow_id,
+            strategy_id,
+            now,
+            now if preflight_at is None else preflight_at,
+        )
         self._prepared[(workflow_id, strategy_id)] = snapshot
         return snapshot
 
@@ -156,7 +166,7 @@ class ApprovalService:
             )
         except Exception as exc:
             self._prepared.pop(key, None)
-            reason = str(exc).strip() or type(exc).__name__
+            reason = _safe_failure_reason(exc)
             self.operations.invalidate_approval(approval_id, reason, now)
             raise
 
@@ -169,7 +179,7 @@ class ApprovalService:
         except Exception as exc:
             reason = (
                 "remote submission finalization failed: "
-                f"{str(exc).strip() or type(exc).__name__}"
+                f"{_safe_failure_reason(exc)}"
             )
             self.operations.invalidate_approval(approval_id, reason, now)
             raise
@@ -285,3 +295,10 @@ def _required_text(value: str | None, name: str) -> str:
     if value is None or not value.strip():
         raise ExecutionRejected(f"approval preflight {name} is unavailable")
     return value
+
+
+def _safe_failure_reason(exc: Exception) -> str:
+    if isinstance(exc, (ExecutionRejected, ValueError, LookupError)):
+        message = str(exc).strip()
+        return message or f"{type(exc).__name__}: operation failed"
+    return f"{type(exc).__name__}: operation failed"

@@ -47,6 +47,7 @@ class FakeActions:
         self.preflight_calls: dict[str, int] = {}
         self.report_calls = 0
         self.fail_sync = False
+        self.sync_error = "remote unavailable"
         self.recommend_t2 = True
         self.preflight_ready = True
         self.preflight_blockers: tuple[str, ...] = ()
@@ -57,7 +58,7 @@ class FakeActions:
     def sync_and_settle(self, now):
         self.sync_calls += 1
         if self.fail_sync:
-            raise RuntimeError("remote unavailable")
+            raise RuntimeError(self.sync_error)
         return {"orders": 0}
 
     def health(self, now):
@@ -267,6 +268,28 @@ def test_resume_stops_at_t24_research_and_reuses_completed_stages(harness):
     assert persisted.daily_run_id == actions.run_id
     assert persisted.run_dir == str(actions.run_dir)
     assert persisted.pending_action == "research_t24"
+
+
+def test_unexpected_stage_failure_does_not_persist_or_return_secret(harness):
+    service, actions, operations = harness
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+    actions.fail_sync = True
+    actions.sync_error = sentinel
+
+    result = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    run = operations.load_workflow(result.workflow_id)
+    attempt = operations.conn.execute(
+        """
+        SELECT error FROM workflow_stage_attempts
+        WHERE workflow_id = ? ORDER BY id DESC LIMIT 1
+        """,
+        (result.workflow_id,),
+    ).fetchone()
+
+    assert sentinel not in " ".join(result.blockers)
+    assert sentinel not in str(run.last_error)
+    assert sentinel not in str(attempt["error"])
+    assert result.blockers == ("RuntimeError: operation failed",)
 
 
 def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):

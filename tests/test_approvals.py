@@ -468,6 +468,30 @@ def test_remote_success_then_consume_failure_is_terminal(
     assert fake_execution.post_count == 1
 
 
+def test_unexpected_execution_failure_does_not_persist_secret(
+    approval_service: ApprovalService,
+    fake_execution: FakeExecution,
+    fake_operations: FakeOperations,
+) -> None:
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+    shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
+    fake_execution.execute_error = RuntimeError(sentinel)
+
+    with pytest.raises(RuntimeError, match=sentinel):
+        approval_service.approve_and_execute(
+            "wf-1",
+            "strategy-1",
+            shown.fingerprint,
+            "approve the current strategy",
+            NOW + timedelta(seconds=5),
+        )
+
+    approval = tuple(fake_operations.approvals.values())[0]
+    assert approval["status"] == "invalidated"
+    assert sentinel not in str(approval["reason"])
+    assert approval["reason"] == "RuntimeError: operation failed"
+
+
 @pytest.mark.parametrize("terminal_status", ["invalidated", "consumed"])
 def test_existing_terminal_fingerprint_cannot_post_again(
     terminal_status: str,
@@ -556,3 +580,23 @@ def test_snapshot_requires_aware_utc_preflight_timestamp(
 
     with pytest.raises(ValidationError, match="aware UTC"):
         ApprovalSnapshot(**(snapshot.model_dump() | {"preflight_at": preflight_at}))
+
+
+def test_prepare_snapshot_accepts_stable_persisted_preflight_timestamp(
+    approval_service: ApprovalService,
+) -> None:
+    persisted_at = NOW - timedelta(minutes=5)
+
+    first = approval_service.prepare_snapshot(
+        "wf-1", "strategy-1", NOW, preflight_at=persisted_at
+    )
+    second = approval_service.prepare_snapshot(
+        "wf-1",
+        "strategy-1",
+        NOW + timedelta(seconds=30),
+        preflight_at=persisted_at,
+    )
+
+    assert first.preflight_at == persisted_at
+    assert second.preflight_at == persisted_at
+    assert first.fingerprint == second.fingerprint

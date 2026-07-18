@@ -19,7 +19,7 @@ from trader.daily import (
     T2FinalizeResult,
     T2PrepareResult,
 )
-from trader.execution import StrategyPreflightReport
+from trader.execution import ExecutionRejected, StrategyPreflightReport
 from trader.operations_models import (
     AutomationDirective,
     AutomationKind,
@@ -759,7 +759,7 @@ class DailyOperationsService:
                 required_action="none",
             )
         except Exception as exc:
-            error = f"{type(exc).__name__}: {exc}"
+            error = _safe_operation_error(exc)
             self.operations.fail_stage(attempt.id, error, now)
             failed = self.operations.load_workflow(run.id)
             if failed.consecutive_failures >= 3:
@@ -1330,6 +1330,13 @@ def _recommended_strategy_ids(value: Any) -> list[str]:
         for candidate in candidates
         if getattr(candidate, "recommended_strategy_id", None) is not None
     ]
+
+
+def _safe_operation_error(exc: Exception) -> str:
+    if isinstance(exc, (ExecutionRejected, ValueError, LookupError)):
+        message = str(exc).strip()
+        return f"{type(exc).__name__}: {message or 'operation failed'}"
+    return f"{type(exc).__name__}: operation failed"
 
 
 def _research_inputs(
