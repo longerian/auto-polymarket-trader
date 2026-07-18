@@ -1,3 +1,4 @@
+import json
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -101,6 +102,76 @@ class FakeCliApp:
     def cancel_all(self) -> str:
         self.calls.append(("cancel-all",))
         return "cancel ok"
+
+
+class FakeOperationsCliApp(FakeCliApp):
+    def __init__(self):
+        super().__init__()
+        self.live = SimpleNamespace(post_count=0, cancel_count=0)
+        self.prepared_approval = False
+
+    def daily_run(self, *, workflow_id, source, hours, remote_writes_allowed):
+        self.calls.append(
+            ("daily-run", workflow_id, source, hours, remote_writes_allowed)
+        )
+        return {
+            "workflow_id": workflow_id or "wf-1",
+            "source": source,
+            "status": "waiting",
+            "stage": "awaiting_t24_research",
+            "required_action": "research_t24",
+            "artifacts": {"research_brief": "runs/research-brief.md"},
+            "blockers": [],
+            "approval_snapshot": None,
+            "approval_fingerprint": None,
+            "automation_directives": [],
+            "remote_writes_allowed": remote_writes_allowed,
+        }
+
+    def daily_status(self, *, workflow_id):
+        self.calls.append(("daily-status", workflow_id))
+        self.prepared_approval = True
+        return {
+            "workflow_id": workflow_id or "wf-1",
+            "source": "interactive",
+            "status": "waiting",
+            "stage": "awaiting_trade_approval",
+            "required_action": "approve_trade",
+            "artifacts": {},
+            "blockers": [],
+            "approval_snapshot": {"strategy_id": "s-1"},
+            "approval_fingerprint": "a" * 64,
+            "automation_directives": [],
+            "remote_writes_allowed": False,
+        }
+
+    def daily_approve(
+        self, *, workflow_id, strategy_id, fingerprint, phrase
+    ):
+        from trader.execution import ExecutionRejected
+
+        if phrase != "approve the current strategy":
+            raise ExecutionRejected("execution requires an exact approval phrase")
+        if not self.prepared_approval or fingerprint != "a" * 64:
+            raise ExecutionRejected("approval snapshot changed")
+        self.calls.append(("daily-approve", workflow_id, strategy_id))
+        self.live.post_count += 1
+        return {
+            "workflow_id": workflow_id,
+            "strategy_id": strategy_id,
+            "approval_fingerprint": fingerprint,
+            "status": "submitted",
+            "remote_order_id": "remote-1",
+            "remote_writes_allowed": True,
+        }
+
+    def diagnostics(self, *, open_only):
+        self.calls.append(("diagnostics", open_only))
+        return {
+            "diagnostics": [],
+            "open_only": open_only,
+            "remote_writes_allowed": False,
+        }
 
 
 def test_execute_requires_approve_flag_in_manual_mode(capsys):
@@ -342,6 +413,120 @@ def test_help_lists_all_commands(capsys):
         "daily-recheck-prepare",
         "daily-recheck-finalize",
         "daily-execute",
+        "daily-run",
+        "daily-status",
+        "daily-approve",
+        "diagnostics",
         "settle",
     ):
         assert command in help_text
+
+
+def test_daily_run_background_mode_is_forced_read_only_without_flag(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["source"] == "automation"
+    assert payload["remote_writes_allowed"] is False
+    assert app.calls == [("daily-run", None, "automation", 48, False)]
+    assert app.live.post_count == 0
+    assert app.live.cancel_count == 0
+
+
+def test_daily_run_json_is_canonical_and_contains_skill_contract(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert main(["daily-run", "--source", "interactive", "--json"], app=app) == 0
+    output = capsys.readouterr().out.strip()
+    payload = json.loads(output)
+
+    assert output == json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    assert {
+        "workflow_id",
+        "stage",
+        "status",
+        "required_action",
+        "artifacts",
+        "blockers",
+        "approval_snapshot",
+        "approval_fingerprint",
+        "automation_directives",
+        "remote_writes_allowed",
+    } <= payload.keys()
+
+
+def test_daily_approve_requires_prepared_snapshot_and_exact_phrase(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+    result = main(
+        [
+            "daily-approve",
+            "--workflow",
+            "wf-1",
+            "--strategy",
+            "s-1",
+            "--fingerprint",
+            "bad",
+            "--phrase",
+            "confirm",
+        ],
+        app=app,
+    )
+
+    assert result == 2
+    assert "exact approval phrase" in capsys.readouterr().err
+    assert app.live.post_count == 0
+
+
+def test_daily_approve_uses_snapshot_prepared_by_same_app_lifecycle(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+    assert main(["daily-status", "--workflow", "wf-1", "--json"], app=app) == 0
+    capsys.readouterr()
+
+    assert (
+        main(
+            [
+                "daily-approve",
+                "--workflow",
+                "wf-1",
+                "--strategy",
+                "s-1",
+                "--fingerprint",
+                "a" * 64,
+                "--phrase",
+                "approve the current strategy",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["remote_order_id"] == "remote-1"
+    assert app.live.post_count == 1
+
+
+def test_diagnostics_is_read_only_and_json_stable(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert main(["diagnostics", "--open-only", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload == {
+        "diagnostics": [],
+        "open_only": True,
+        "remote_writes_allowed": False,
+    }
+    assert app.live.post_count == 0
+    assert app.live.cancel_count == 0

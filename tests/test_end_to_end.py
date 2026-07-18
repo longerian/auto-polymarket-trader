@@ -13,6 +13,9 @@ from trader.daily import (
 from trader.execution import ExecutionService
 from trader.fees import PlatformFeeDescriptor
 from trader.models import FootballMarket, MarketResolution, Outcome, OutcomeQuote
+from trader.operations import AdvanceResult
+from trader.operations_models import WorkflowSource, WorkflowStage, WorkflowStatus
+from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import RemoteOrder
 from trader.reporting import write_report
 from trader.settlement import SettlementService
@@ -100,6 +103,90 @@ class FakeLive:
         return {"canceled": ["order-1"], "not_canceled": []}
 
 
+class FakeOperationsService:
+    def __init__(self):
+        self.calls = []
+        self.status_preflight = {"strategy_id": "strategy-1", "ready": True}
+        self.operations = type(
+            "Ops",
+            (),
+            {"latest_active_workflow": lambda self: None},
+        )()
+
+    def create(self, *, source, now):
+        self.calls.append(("create", source, now))
+        return _operations_result(source=source)
+
+    def resume(self, workflow_id, *, now, candidate_key=None):
+        self.calls.append(("resume", workflow_id, now, candidate_key))
+        return _operations_result(
+            source=WorkflowSource.INTERACTIVE,
+            required_action="approve_trade",
+            preflight={"strategy_id": "strategy-1", "ready": True},
+        )
+
+    def status(self, workflow_id, *, candidate_key=None):
+        self.calls.append(("status", workflow_id, candidate_key))
+        return _operations_result(
+            source=WorkflowSource.INTERACTIVE,
+            required_action="approve_trade",
+            preflight=self.status_preflight,
+        )
+
+
+class FakeApprovalService:
+    def __init__(self):
+        self.prepared = False
+        self.calls = []
+
+    def prepare_snapshot(self, workflow_id, strategy_id, now):
+        self.prepared = True
+        self.calls.append(("prepare", workflow_id, strategy_id, now))
+        return type(
+            "Snapshot",
+            (),
+            {
+                "fingerprint": "b" * 64,
+                "model_dump": lambda self, mode: {
+                    "workflow_id": workflow_id,
+                    "strategy_id": strategy_id,
+                    "preflight_at": now.isoformat().replace("+00:00", "Z"),
+                },
+            },
+        )()
+
+    def approve_and_execute(
+        self, workflow_id, strategy_id, fingerprint, phrase, now
+    ):
+        assert self.prepared is True
+        assert fingerprint == "b" * 64
+        self.calls.append(("approve", workflow_id, strategy_id, phrase, now))
+        return type("Remote", (), {"order_id": "remote-1", "status": "live"})()
+
+
+def _operations_result(
+    *,
+    source,
+    required_action="research_t24",
+    preflight=None,
+):
+    return AdvanceResult(
+        workflow_id="wf-1",
+        source=source,
+        status=WorkflowStatus.WAITING,
+        stage=(
+            WorkflowStage.AWAITING_TRADE_APPROVAL
+            if required_action == "approve_trade"
+            else WorkflowStage.AWAITING_T24_RESEARCH
+        ),
+        required_action=required_action,
+        artifacts={"research_brief": "runs/research-brief.md"},
+        blockers=(),
+        automation_directives=(),
+        preflight=preflight,
+    )
+
+
 def test_codex_daily_decision_workflow_is_read_only(tmp_path):
     live = FakeLive()
     runs_dir = tmp_path / "runs"
@@ -124,6 +211,149 @@ def test_codex_daily_decision_workflow_is_read_only(tmp_path):
     assert plan["candidates"][0]["recommended_strategy_id"].endswith(
         "-conservative"
     )
+    assert live.post_count == 0
+    assert live.cancel_count == 0
+
+
+def test_operations_status_prepares_exact_snapshot_in_one_app_lifecycle(tmp_path):
+    operations = FakeOperationsService()
+    approval = FakeApprovalService()
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: approval,
+    )
+
+    status = app.daily_status(workflow_id="wf-1")
+
+    assert status["approval_fingerprint"] == "b" * 64
+    assert status["approval_snapshot"]["strategy_id"] == "strategy-1"
+    assert status["remote_writes_allowed"] is False
+    assert approval.prepared is True
+    assert live.post_count == 0
+    assert live.cancel_count == 0
+
+
+def test_operations_status_finds_persisted_candidate_preflight_for_approval(
+    tmp_path,
+):
+    operations = FakeOperationsService()
+    operations.status_preflight = None
+    approval = FakeApprovalService()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: FakeLive(),
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: approval,
+    )
+    persisted = OperationsStorage(app.storage)
+    persisted.create_workflow("wf-1", WorkflowSource.INTERACTIVE, NOW)
+    attempt = persisted.begin_stage(
+        "wf-1", WorkflowStage.PREFLIGHT_READY, "sha256:preflight", NOW
+    )
+    persisted.complete_stage(
+        attempt.id,
+        {
+            "operation": "preflight",
+            "candidate_key": "m001",
+            "strategy_id": "strategy-1",
+            "ready": True,
+            "blockers": [],
+        },
+        WorkflowStage.AWAITING_TRADE_APPROVAL,
+        NOW,
+    )
+
+    status = app.daily_status(workflow_id="wf-1")
+
+    assert status["approval_fingerprint"] == "b" * 64
+    assert status["approval_snapshot"]["strategy_id"] == "strategy-1"
+
+
+def test_operations_approval_consumes_snapshot_prepared_by_same_app(tmp_path):
+    operations = FakeOperationsService()
+    approval = FakeApprovalService()
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: approval,
+    )
+    app.daily_status(workflow_id="wf-1")
+
+    result = app.daily_approve(
+        workflow_id="wf-1",
+        strategy_id="strategy-1",
+        fingerprint="b" * 64,
+        phrase="approve the current strategy",
+    )
+
+    assert result["remote_order_id"] == "remote-1"
+    assert result["remote_writes_allowed"] is True
+    assert [call[0] for call in approval.calls] == ["prepare", "approve"]
+
+
+def test_automation_daily_run_forces_read_only_inside_app_boundary(tmp_path):
+    operations = FakeOperationsService()
+    approval = FakeApprovalService()
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: approval,
+    )
+
+    result = app.daily_run(
+        workflow_id=None,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=True,
+    )
+
+    assert result["remote_writes_allowed"] is False
+    assert operations.calls[0][0] == "create"
+    assert live.post_count == 0
+    assert live.cancel_count == 0
+
+
+def test_default_operations_adapter_runs_automation_to_research_without_post(
+    tmp_path,
+):
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+    )
+
+    result = app.daily_run(
+        workflow_id=None,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=True,
+    )
+
+    assert result["required_action"] == "research_t24"
+    assert result["remote_writes_allowed"] is False
+    assert result["artifacts"]["research_brief"].endswith("research-brief.md")
     assert live.post_count == 0
     assert live.cancel_count == 0
 
