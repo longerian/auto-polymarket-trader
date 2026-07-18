@@ -269,6 +269,41 @@ def test_scoped_t2_runs_are_additive_for_staggered_candidates(tmp_path, storage)
     assert second_plan.plan_json.name == "strategy-plan.json"
 
 
+def test_scoped_t2_lineages_are_additive_for_same_candidate(tmp_path, storage):
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    public = FakePublic([market])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+
+    first = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+        candidate_key="m001",
+        lineage="sha256:first-t24",
+    )
+    second = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+        candidate_key="m001",
+        lineage="sha256:second-t24",
+    )
+
+    assert first.run_dir != second.run_dir
+    assert first.run_dir.is_dir()
+    assert second.run_dir.is_dir()
+    assert prepared.run_dir / "t2" / "m001" in first.run_dir.parents
+    assert prepared.run_dir / "t2" / "m001" in second.run_dir.parents
+
+
 def test_scoped_t2_changed_research_creates_immutable_attempt(tmp_path, storage):
     market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
     public = FakePublic([market])
@@ -382,6 +417,82 @@ def test_scoped_t2_finalize_rejects_manifest_for_another_candidate(
     )
 
     with pytest.raises(ValueError, match="scoped T2 manifest"):
+        finalize_t2_run(
+            storage,
+            _config(),
+            tmp_path / "runs",
+            prepared.run_id,
+            NOW + timedelta(minutes=30),
+            lambda strategy_id, now: _preflight_report(
+                strategy_id, ready=True
+            ),
+            candidate_key="m001",
+        )
+
+
+@pytest.mark.parametrize(
+    "identity_field",
+    [
+        "market_id",
+        "event_id",
+        "competition",
+        "home_team",
+        "away_team",
+        "kickoff_utc",
+        "rules",
+        "rules_verified",
+        "quote_token",
+    ],
+)
+def test_scoped_t2_finalize_rejects_tampered_candidate_identity(
+    tmp_path, storage, identity_field
+):
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    public = FakePublic([market])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    scoped = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+        candidate_key="m001",
+    )
+    manifest = DailyManifest.model_validate_json(
+        scoped.candidates_json.read_text(encoding="utf-8")
+    )
+    candidate = manifest.candidates[0]
+    if identity_field == "quote_token":
+        quotes = (
+            candidate.quotes[0].model_copy(update={"yes_token_id": "tampered"}),
+            *candidate.quotes[1:],
+        )
+        tampered_candidate = candidate.model_copy(update={"quotes": quotes})
+    else:
+        replacements = {
+            "market_id": "other-market",
+            "event_id": "other-event",
+            "competition": "ucl",
+            "home_team": "Other Home",
+            "away_team": "Other Away",
+            "kickoff_utc": candidate.kickoff_utc + timedelta(minutes=5),
+            "rules": "includes extra time",
+            "rules_verified": False,
+        }
+        tampered_candidate = candidate.model_copy(
+            update={identity_field: replacements[identity_field]}
+        )
+    scoped.candidates_json.write_text(
+        manifest.model_copy(
+            update={"candidates": (tampered_candidate,)}
+        ).model_dump_json(),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="authoritative T24 candidate"):
         finalize_t2_run(
             storage,
             _config(),

@@ -56,6 +56,7 @@ class WorkflowActions(Protocol):
         run_id: str,
         now: datetime,
         candidate_key: str | None = None,
+        lineage: str | None = None,
     ) -> T2PrepareResult: ...
 
     def finalize_t2(
@@ -63,6 +64,7 @@ class WorkflowActions(Protocol):
         run_id: str,
         now: datetime,
         candidate_key: str | None = None,
+        lineage: str | None = None,
     ) -> T2FinalizeResult: ...
 
     def preflight(
@@ -110,6 +112,7 @@ class DailyOperationsService:
             WorkflowStage.AWAITING_T2_RESEARCH: self._advance_t2,
             WorkflowStage.T2_FINALIZED: self._advance_t2,
             WorkflowStage.PREFLIGHT_READY: self._advance_t2,
+            WorkflowStage.AWAITING_TRADE_APPROVAL: self._advance_t2,
             WorkflowStage.REPORTING: self._report_and_complete,
         }
 
@@ -148,7 +151,6 @@ class DailyOperationsService:
         if run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL:
             if candidate_key is None:
                 return self._result(run, required_action="approve_trade")
-            return self._advance_t2(run, now, candidate_key)
 
         while run.status is WorkflowStatus.ACTIVE:
             handler = self._handlers.get(run.stage)
@@ -357,22 +359,24 @@ class DailyOperationsService:
                 automation_directives=directives,
             )
 
+        prepare_fingerprint = _fingerprint(
+            {
+                "stage": "prepare_t2",
+                "workflow_id": run.id,
+                "run_id": prepared.output["run_id"],
+                "candidate_key": candidate_key,
+                "candidate": candidate,
+                "t24_fingerprint": current_t24_fingerprint,
+            }
+        )
         t2_prepared = self._latest_attempt(
             run.id,
             WorkflowStage.AWAITING_T2_RESEARCH,
             "prepare_t2",
             candidate_key,
+            fingerprint=prepare_fingerprint,
         )
         if t2_prepared is None:
-            prepare_fingerprint = _fingerprint(
-                {
-                    "stage": "prepare_t2",
-                    "workflow_id": run.id,
-                    "run_id": prepared.output["run_id"],
-                    "candidate_key": candidate_key,
-                    "candidate": candidate,
-                }
-            )
             t2_prepared, outcome = self._perform(
                 run,
                 stage=WorkflowStage.AWAITING_T2_RESEARCH,
@@ -381,11 +385,13 @@ class DailyOperationsService:
                     str(prepared.output["run_id"]),
                     now,
                     candidate_key=candidate_key,
+                    lineage=current_t24_fingerprint,
                 ),
                 next_stage=WorkflowStage.AWAITING_T2_WINDOW,
                 now=now,
                 operation="prepare_t2",
                 candidate_key=candidate_key,
+                extra_output={"t24_fingerprint": current_t24_fingerprint},
             )
             if outcome.required_action != "none":
                 return outcome
@@ -415,6 +421,7 @@ class DailyOperationsService:
                 "stage": "finalize_t2",
                 "workflow_id": run.id,
                 "candidate_key": candidate_key,
+                "t24_fingerprint": current_t24_fingerprint,
                 "research": t2_research,
             }
         )
@@ -426,12 +433,16 @@ class DailyOperationsService:
                 str(prepared.output["run_id"]),
                 now,
                 candidate_key=candidate_key,
+                lineage=current_t24_fingerprint,
             ),
             next_stage=WorkflowStage.AWAITING_T2_WINDOW,
             now=now,
             operation="finalize_t2",
             candidate_key=candidate_key,
-            extra_output={"research_fingerprint": finalize_fingerprint},
+            extra_output={
+                "research_fingerprint": finalize_fingerprint,
+                "t24_fingerprint": current_t24_fingerprint,
+            },
         )
         if outcome.required_action != "none":
             return outcome
@@ -449,7 +460,11 @@ class DailyOperationsService:
         )
         if not strategy_ids:
             return self._finish_without_recommendation(
-                run.id, now, candidate_key, directives
+                run.id,
+                now,
+                candidate_key,
+                directives,
+                current_t24_fingerprint,
             )
         strategy_id = strategy_ids[0]
         plan_path = Path(str(finalized.output["plan_json"]))
@@ -466,7 +481,10 @@ class DailyOperationsService:
         next_stage = (
             WorkflowStage.AWAITING_TRADE_APPROVAL
             if self._all_candidates_terminal(
-                run.id, manifest, completing_candidate=candidate_key
+                run.id,
+                manifest,
+                lineage=current_t24_fingerprint,
+                completing_candidate=candidate_key,
             )
             else WorkflowStage.AWAITING_T2_WINDOW
         )
@@ -479,6 +497,7 @@ class DailyOperationsService:
             now=now,
             operation="preflight",
             candidate_key=candidate_key,
+            extra_output={"t24_fingerprint": current_t24_fingerprint},
         )
         if outcome.required_action != "none":
             return outcome
@@ -510,13 +529,18 @@ class DailyOperationsService:
         now: datetime,
         candidate_key: str,
         directives: tuple[AutomationDirective, ...],
+        lineage: str,
     ) -> AdvanceResult:
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
-        if self._all_candidates_terminal(workflow_id, manifest):
-            if self._has_recommended_candidate(workflow_id):
+        if self._all_candidates_terminal(
+            workflow_id, manifest, lineage=lineage
+        ):
+            if self._has_recommended_candidate(
+                workflow_id, manifest, lineage=lineage
+            ):
                 self._update_run(
                     workflow_id,
                     status=WorkflowStatus.WAITING,
@@ -649,12 +673,17 @@ class DailyOperationsService:
         workflow_id: str,
         manifest: DailyManifest,
         *,
+        lineage: str,
         completing_candidate: str | None = None,
     ) -> bool:
         for candidate in manifest.candidates:
             key = candidate.candidate_key
             finalized = self._latest_attempt(
-                workflow_id, WorkflowStage.T2_FINALIZED, "finalize_t2", key
+                workflow_id,
+                WorkflowStage.T2_FINALIZED,
+                "finalize_t2",
+                key,
+                lineage=lineage,
             )
             if finalized is None or finalized.output is None:
                 return False
@@ -664,22 +693,35 @@ class DailyOperationsService:
             if key == completing_candidate:
                 continue
             preflight = self._latest_attempt(
-                workflow_id, WorkflowStage.PREFLIGHT_READY, "preflight", key
+                workflow_id,
+                WorkflowStage.PREFLIGHT_READY,
+                "preflight",
+                key,
+                lineage=lineage,
             )
             if preflight is None:
                 return False
         return True
 
-    def _has_recommended_candidate(self, workflow_id: str) -> bool:
-        rows = self.operations.conn.execute(
-            "SELECT output_json FROM workflow_stage_attempts "
-            "WHERE workflow_id = ? AND stage = ? AND status = 'completed'",
-            (workflow_id, WorkflowStage.T2_FINALIZED.value),
-        ).fetchall()
-        return any(
-            json.loads(row["output_json"]).get("recommended_strategy_ids")
-            for row in rows
-        )
+    def _has_recommended_candidate(
+        self,
+        workflow_id: str,
+        manifest: DailyManifest,
+        *,
+        lineage: str,
+    ) -> bool:
+        for candidate in manifest.candidates:
+            finalized = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.T2_FINALIZED,
+                "finalize_t2",
+                candidate.candidate_key,
+                lineage=lineage,
+            )
+            if finalized is not None and finalized.output is not None:
+                if finalized.output.get("recommended_strategy_ids"):
+                    return True
+        return False
 
     def _latest_attempt(
         self,
@@ -689,6 +731,7 @@ class DailyOperationsService:
         candidate_key: str | None = None,
         *,
         fingerprint: str | None = None,
+        lineage: str | None = None,
     ) -> StageAttempt | None:
         rows = self.operations.conn.execute(
             "SELECT id FROM workflow_stage_attempts "
@@ -700,6 +743,8 @@ class DailyOperationsService:
             attempt = self.operations._load_stage_attempt(int(row["id"]))
             output = attempt.output or {}
             if fingerprint is not None and attempt.input_fingerprint != fingerprint:
+                continue
+            if lineage is not None and output.get("t24_fingerprint") != lineage:
                 continue
             if output.get("operation") != operation:
                 continue
@@ -782,8 +827,17 @@ class DailyOperationsService:
         if automation_directives is None:
             automation_directives = self._directives(run.id)
         if preflight is None and candidate_key is not None:
-            attempt = self._latest_attempt(
-                run.id, WorkflowStage.PREFLIGHT_READY, "preflight", candidate_key
+            lineage = self._current_t24_fingerprint(run.id)
+            attempt = (
+                None
+                if lineage is None
+                else self._latest_attempt(
+                    run.id,
+                    WorkflowStage.PREFLIGHT_READY,
+                    "preflight",
+                    candidate_key,
+                    lineage=lineage,
+                )
             )
             preflight = None if attempt is None else attempt.output
         return AdvanceResult(
@@ -828,6 +882,30 @@ class DailyOperationsService:
             return ()
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
         return _t2_directives(workflow_id, manifest)
+
+    def _current_t24_fingerprint(self, workflow_id: str) -> str | None:
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return None
+        try:
+            research = _research_inputs(
+                Path(str(prepared.output["candidates_json"])),
+                Path(str(prepared.output["research_dir"])),
+            )
+        except (OSError, ValueError):
+            return None
+        if research is None:
+            return None
+        return _fingerprint(
+            {
+                "stage": "finalize_t24",
+                "workflow_id": workflow_id,
+                "run_id": prepared.output["run_id"],
+                "research": research,
+            }
+        )
 
 
 def _required_action(run: WorkflowRun) -> RequiredAction:

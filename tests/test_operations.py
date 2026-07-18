@@ -1,6 +1,7 @@
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -46,6 +47,8 @@ class FakeActions:
         self.preflight_calls: dict[str, int] = {}
         self.report_calls = 0
         self.fail_sync = False
+        self.recommend_t2 = True
+        self.t2_dirs: dict[str, Path] = {}
         self.run_id = NOW.strftime("%Y%m%dT%H%M%SZ")
         self.run_dir = root / self.run_id
 
@@ -116,12 +119,13 @@ class FakeActions:
             plan=plan,
         )
 
-    def prepare_t2(self, run_id, now, candidate_key=None):
+    def prepare_t2(self, run_id, now, candidate_key=None, lineage=None):
         assert candidate_key is not None
         self.prepare_t2_calls[candidate_key] = (
             self.prepare_t2_calls.get(candidate_key, 0) + 1
         )
-        scoped = self.run_dir / "t2" / candidate_key
+        scoped = self._t2_dir(candidate_key, lineage)
+        self.t2_dirs[candidate_key] = scoped
         research_dir = scoped / "research"
         research_dir.mkdir(parents=True, exist_ok=True)
         original = DailyManifest.model_validate_json(
@@ -148,12 +152,12 @@ class FakeActions:
             research_dir=research_dir,
         )
 
-    def finalize_t2(self, run_id, now, candidate_key=None):
+    def finalize_t2(self, run_id, now, candidate_key=None, lineage=None):
         assert candidate_key is not None
         self.finalize_t2_calls[candidate_key] = (
             self.finalize_t2_calls.get(candidate_key, 0) + 1
         )
-        scoped = self.run_dir / "t2" / candidate_key
+        scoped = self._t2_dir(candidate_key, lineage)
         plan = self._plan(now, phase="T2", candidate_key=candidate_key)
         attempt = self.finalize_t2_calls[candidate_key]
         plan_json = scoped / f"strategy-plan-{attempt}.json"
@@ -177,6 +181,13 @@ class FakeActions:
         self.report_calls += 1
         return {"status": "complete"}
 
+    def _t2_dir(self, candidate_key, lineage):
+        scoped = self.run_dir / "t2" / candidate_key
+        if lineage is None:
+            return scoped
+        key = sha256(lineage.encode("utf-8")).hexdigest()
+        return scoped / "lineages" / key
+
     def _plan(self, now, *, phase, candidate_key):
         candidates = []
         for key, market_id, _ in self.candidates:
@@ -189,11 +200,17 @@ class FakeActions:
                     match=key,
                     research_status="accepted",
                     research=None,
-                    decision="recommend" if phase == "T2" else "no_trade",
+                    decision=(
+                        "recommend"
+                        if phase == "T2" and self.recommend_t2
+                        else "no_trade"
+                    ),
                     blockers=(),
                     strategies=(),
                     recommended_strategy_id=(
-                        f"strategy-{key}" if phase == "T2" else None
+                        f"strategy-{key}"
+                        if phase == "T2" and self.recommend_t2
+                        else None
                     ),
                 )
             )
@@ -221,7 +238,7 @@ def _write_research(actions: FakeActions, candidate_key: str, *, phase="T24"):
     folder = (
         actions.run_dir / "research"
         if phase == "T24"
-        else actions.run_dir / "t2" / candidate_key / "research"
+        else actions.t2_dirs[candidate_key] / "research"
     )
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{candidate_key}.json"
@@ -304,8 +321,9 @@ def test_staggered_candidates_finalize_independently_across_restarts(tmp_path):
     assert first_done.required_action == "approve_trade"
     assert first_done.stage is WorkflowStage.AWAITING_T2_WINDOW
     assert first_done.candidate_key == "m001"
-    first_t2_plan = actions.run_dir / "t2" / "m001" / "strategy-plan-1.json"
-    first_t2_research = actions.run_dir / "t2" / "m001" / "research" / "m001.json"
+    first_t2_dir = actions.t2_dirs["m001"]
+    first_t2_plan = first_t2_dir / "strategy-plan-1.json"
+    first_t2_research = first_t2_dir / "research" / "m001.json"
     first_t2_research.write_text(
         json.dumps({"candidate_key": "m001", "revision": 2}),
         encoding="utf-8",
@@ -316,7 +334,7 @@ def test_staggered_candidates_finalize_independently_across_restarts(tmp_path):
     assert superseded.required_action == "approve_trade"
     assert actions.finalize_t2_calls["m001"] == 2
     assert first_t2_plan.exists()
-    assert (actions.run_dir / "t2" / "m001" / "strategy-plan-2.json").exists()
+    assert (first_t2_dir / "strategy-plan-2.json").exists()
 
     second = DailyOperationsService(operations, actions).resume(
         created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
@@ -332,7 +350,7 @@ def test_staggered_candidates_finalize_independently_across_restarts(tmp_path):
     assert actions.prepare_t2_calls == {"m001": 1, "m002": 1}
     assert actions.finalize_t2_calls == {"m001": 2, "m002": 1}
     assert first_t2_plan.exists()
-    assert (actions.run_dir / "t2" / "m002" / "strategy-plan-1.json").exists()
+    assert (actions.t2_dirs["m002"] / "strategy-plan-1.json").exists()
 
     repeated = DailyOperationsService(operations, actions).resume(
         created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
@@ -370,6 +388,142 @@ def test_changed_t24_research_creates_new_attempt_and_preserves_prior_output(har
     )
     assert reverted.required_action == "wait_t2"
     assert actions.finalize_t24_calls == 2
+
+
+def test_changed_t24_lineage_requires_new_scoped_t2_preparation(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    first_run_dir = Path(first.artifacts["run_dir"])
+
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    second = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert first.required_action == "research_t2"
+    assert second.required_action == "research_t2"
+    assert actions.prepare_t2_calls == {"m001": 2}
+    assert Path(second.artifacts["run_dir"]) != first_run_dir
+    assert first_run_dir.exists()
+
+
+def test_latest_no_trade_supersedes_older_recommendation(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    recommended = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert recommended.required_action == "approve_trade"
+
+    actions.recommend_t2 = False
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    awaiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert awaiting.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    latest = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert latest.required_action == "none"
+    assert latest.stage is WorkflowStage.COMPLETED
+    assert latest.preflight is None
+
+
+def test_latest_recommendation_supersedes_older_no_trade(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=8)),
+        ),
+    )
+    actions.recommend_t2 = False
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    no_trade = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert no_trade.required_action == "wait_t2"
+
+    actions.recommend_t2 = True
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    awaiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert awaiting.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    latest = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert latest.required_action == "approve_trade"
+    assert latest.stage is WorkflowStage.AWAITING_T2_WINDOW
 
 
 def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):

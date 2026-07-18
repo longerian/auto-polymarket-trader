@@ -218,6 +218,7 @@ def prepare_t2_run(
     hours_before: int,
     now: datetime,
     candidate_key: str | None = None,
+    lineage: str | None = None,
 ) -> T2PrepareResult:
     if hours_before <= 0:
         raise ValueError("hours_before must be positive")
@@ -233,10 +234,10 @@ def prepare_t2_run(
     if original.run_id != run_id:
         raise ValueError("daily manifest run ID does not match directory")
     selected = _t2_scope(original, candidate_key)
-    run_dir = (
-        daily_run_dir
-        if candidate_key is None
-        else daily_run_dir / "t2" / candidate_key
+    run_dir = _scoped_t2_run_dir(
+        daily_run_dir,
+        candidate_key=candidate_key,
+        lineage=lineage,
     )
     candidates_json = run_dir / (
         "t2-candidates.json" if candidate_key is None else "candidates.json"
@@ -373,6 +374,7 @@ def finalize_t2_run(
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None = None,
     candidate_key: str | None = None,
+    lineage: str | None = None,
 ) -> T2FinalizeResult:
     daily_run_dir = _validated_run_dir(Path(runs_dir), run_id)
     manifest_path = daily_run_dir / "candidates.json"
@@ -383,11 +385,11 @@ def finalize_t2_run(
     )
     if original.run_id != run_id:
         raise ValueError("daily manifest run ID does not match directory")
-    _t2_scope(original, candidate_key)
-    scoped_run_dir = (
-        daily_run_dir
-        if candidate_key is None
-        else daily_run_dir / "t2" / candidate_key
+    authoritative_scope = _t2_scope(original, candidate_key)
+    scoped_run_dir = _scoped_t2_run_dir(
+        daily_run_dir,
+        candidate_key=candidate_key,
+        lineage=lineage,
     )
     manifest_path = scoped_run_dir / (
         "t2-candidates.json" if candidate_key is None else "candidates.json"
@@ -407,6 +409,15 @@ def finalize_t2_run(
         )
     ):
         raise ValueError("scoped T2 manifest does not match candidate key")
+    if (
+        candidate_key is not None
+        and manifest.candidates
+        and _candidate_identity(manifest.candidates[0])
+        != _candidate_identity(authoritative_scope[0])
+    ):
+        raise ValueError(
+            "scoped T2 manifest does not match authoritative T24 candidate"
+        )
 
     strategy_infix = "-t2"
     research_folder = "research-t2"
@@ -864,6 +875,50 @@ def _t2_scope(
     if not selected:
         raise LookupError(f"candidate {candidate_key} does not exist")
     return selected
+
+
+def _candidate_identity(candidate: DailyCandidate) -> tuple[object, ...]:
+    quote_tokens = tuple(
+        sorted(
+            (
+                quote.outcome.value,
+                quote.yes_token_id,
+                quote.no_token_id,
+            )
+            for quote in candidate.quotes
+        )
+    )
+    return (
+        candidate.candidate_key,
+        candidate.market_id,
+        candidate.event_id,
+        candidate.competition,
+        candidate.home_team,
+        candidate.away_team,
+        candidate.kickoff_utc.astimezone(UTC),
+        candidate.rules,
+        candidate.rules_verified,
+        quote_tokens,
+    )
+
+
+def _scoped_t2_run_dir(
+    daily_run_dir: Path,
+    *,
+    candidate_key: str | None,
+    lineage: str | None,
+) -> Path:
+    if candidate_key is None:
+        if lineage is not None:
+            raise ValueError("T2 lineage requires a candidate key")
+        return daily_run_dir
+    candidate_dir = daily_run_dir / "t2" / candidate_key
+    if lineage is None:
+        return candidate_dir
+    if not lineage.strip():
+        raise ValueError("T2 lineage must not be empty")
+    lineage_key = sha256(lineage.encode("utf-8")).hexdigest()
+    return candidate_dir / "lineages" / lineage_key
 
 
 def _scoped_t2_input_fingerprint(scoped_run_dir: Path) -> str:
