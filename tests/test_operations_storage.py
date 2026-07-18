@@ -221,6 +221,37 @@ def test_approved_fingerprint_can_be_consumed_once(storage):
         ops.consume_approval(approval_id)
 
 
+@pytest.mark.parametrize("terminal_status", ["invalidated", "consumed"])
+def test_terminal_approval_fingerprint_cannot_be_claimed_again(
+    storage, terminal_status
+):
+    _insert_strategy(storage)
+    ops = OperationsStorage(storage)
+    ops.create_workflow("wf-1", WorkflowSource.INTERACTIVE, NOW)
+    approval_id = ops.claim_approval(
+        "wf-1",
+        "strategy-1",
+        "sha256:terminal",
+        "approve the current strategy",
+        NOW,
+    )
+    if terminal_status == "invalidated":
+        ops.invalidate_approval(approval_id, "snapshot changed", NOW)
+    else:
+        ops.consume_approval(approval_id)
+
+    with pytest.raises(ValueError, match=f"already {terminal_status}"):
+        ops.claim_approval(
+            "wf-1",
+            "strategy-1",
+            "sha256:terminal",
+            "approve the current strategy",
+            NOW,
+        )
+
+    assert storage.scalar("SELECT COUNT(*) FROM execution_approvals") == 1
+
+
 def _insert_strategy(storage):
     storage.conn.execute(
         """

@@ -1,5 +1,6 @@
 import json
 import os
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from decimal import ROUND_DOWN, Decimal, InvalidOperation
@@ -123,13 +124,22 @@ class ExecutionService:
         self.public = public
         self.live = live
 
-    def execute(self, strategy_id: str, approved: bool, now: datetime):
+    def execute(
+        self,
+        strategy_id: str,
+        approved: bool,
+        now: datetime,
+        *,
+        preflight_guard: Callable[[StrategyPreflightReport], None] | None = None,
+    ):
         if self._manual_mode and not approved:
             raise ExecutionRejected("manual mode requires explicit approval")
         preflight = self.preflight_strategy(strategy_id, now)
         if not preflight.ready or preflight.draft is None:
             raise ExecutionRejected("; ".join(preflight.blockers))
         draft = preflight.draft
+        if preflight_guard is not None:
+            preflight_guard(preflight)
 
         local_id = self.storage.reserve_submission(
             idempotency_key(draft), strategy_id, now.isoformat()

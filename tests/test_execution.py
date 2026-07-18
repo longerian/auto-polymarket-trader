@@ -620,6 +620,25 @@ def test_manual_mode_requires_explicit_approval(service):
         service.execute("s1", approved=False, now=NOW)
 
 
+def test_execution_preflight_guard_blocks_before_remote_post(service):
+    service, gateway = service
+
+    def reject_changed_snapshot(preflight):
+        assert preflight.draft is not None
+        raise ExecutionRejected("approval snapshot changed")
+
+    with pytest.raises(ExecutionRejected, match="approval snapshot changed"):
+        service.execute(
+            "s1",
+            approved=True,
+            now=NOW,
+            preflight_guard=reject_changed_snapshot,
+        )
+
+    assert gateway.post_count == 0
+    assert service.storage.submitted == set()
+
+
 def test_execute_uses_the_exact_strategy_preflight_draft(service):
     service, gateway = service
 

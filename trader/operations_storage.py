@@ -540,6 +540,38 @@ class OperationsStorage:
             approval_id = int(cursor.lastrowid)
         return approval_id
 
+    def claim_approval(
+        self,
+        workflow_id: str,
+        strategy_id: str,
+        fingerprint: str,
+        phrase: str,
+        approved_at: datetime,
+    ) -> int:
+        timestamp = _normalize_timestamp(approved_at)
+        with self.storage.transaction() as conn:
+            existing = conn.execute(
+                """
+                SELECT status FROM execution_approvals
+                WHERE workflow_id = ? AND strategy_id = ? AND fingerprint = ?
+                """,
+                (workflow_id, strategy_id, fingerprint),
+            ).fetchone()
+            if existing is not None:
+                raise ValueError(
+                    f"approval fingerprint is already {existing['status']}"
+                )
+            cursor = conn.execute(
+                """
+                INSERT INTO execution_approvals(
+                    workflow_id, strategy_id, fingerprint, phrase, status,
+                    approved_at, invalidated_at, invalidation_reason, order_id
+                ) VALUES (?, ?, ?, ?, 'approved', ?, NULL, NULL, NULL)
+                """,
+                (workflow_id, strategy_id, fingerprint, phrase, timestamp),
+            )
+            return int(cursor.lastrowid)
+
     def invalidate_approval(
         self, approval_id: int, reason: str, invalidated_at: datetime
     ) -> None:

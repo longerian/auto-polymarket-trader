@@ -1,6 +1,6 @@
 import hmac
 import json
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from hashlib import sha256
 from typing import Any
@@ -29,6 +29,14 @@ class ApprovalSnapshot(BaseModel):
     current_ask: Decimal
     maximum_cost: Decimal
     max_loss: Decimal
+    cash: Decimal
+    equity: Decimal
+    collateral_allowance: Decimal
+    open_orders: int
+    positions: int
+    risk_budget: Decimal
+    side: str
+    expires_at: datetime
     research_id: str
     market_snapshot_id: int
     preflight_at: datetime
@@ -42,6 +50,21 @@ class ApprovalSnapshot(BaseModel):
         if value.tzinfo is None or value.utcoffset() != timedelta(0):
             raise ValueError("preflight_at must be an aware UTC timestamp")
         return value
+
+    @field_validator("expires_at")
+    @classmethod
+    def _normalize_aware_expiry(cls, value: datetime) -> datetime:
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("expires_at must be timezone-aware")
+        return value.astimezone(UTC)
+
+    @field_validator("side")
+    @classmethod
+    def _normalize_side(cls, value: str) -> str:
+        normalized = value.strip().upper()
+        if not normalized:
+            raise ValueError("order side is required")
+        return normalized
 
     @field_validator("funder_address")
     @classmethod
@@ -94,19 +117,31 @@ class ApprovalService:
         if shown is None or not hmac.compare_digest(fingerprint, shown.fingerprint):
             raise ExecutionRejected("approval snapshot changed")
 
-        approval_id = self.operations.save_approval(
-            workflow_id, strategy_id, fingerprint, phrase, now
-        )
         try:
-            current = self._build_snapshot(
+            approval_id = self.operations.claim_approval(
+                workflow_id, strategy_id, fingerprint, phrase, now
+            )
+        except Exception:
+            self._prepared.pop(key, None)
+            raise
+
+        def guard(preflight: StrategyPreflightReport) -> None:
+            current = self._snapshot_from_preflight(
                 workflow_id,
                 strategy_id,
-                now,
+                preflight,
                 shown.preflight_at,
             )
             if not hmac.compare_digest(fingerprint, current.fingerprint):
                 raise ExecutionRejected("approval snapshot changed")
-            remote = self.execution.execute(strategy_id, approved=True, now=now)
+
+        try:
+            remote = self.execution.execute(
+                strategy_id,
+                approved=True,
+                now=now,
+                preflight_guard=guard,
+            )
         except Exception as exc:
             self._prepared.pop(key, None)
             reason = str(exc).strip() or type(exc).__name__
@@ -114,10 +149,18 @@ class ApprovalService:
             raise
 
         self._prepared.pop(key, None)
-        local_order_id = self.execution.storage.local_order_id_for_remote_order(
-            str(remote.order_id)
-        )
-        self.operations.consume_approval(approval_id, local_order_id)
+        try:
+            local_order_id = self.execution.storage.local_order_id_for_remote_order(
+                str(remote.order_id)
+            )
+            self.operations.consume_approval(approval_id, local_order_id)
+        except Exception as exc:
+            reason = (
+                "remote submission finalization failed: "
+                f"{str(exc).strip() or type(exc).__name__}"
+            )
+            self.operations.invalidate_approval(approval_id, reason, now)
+            raise
         return remote
 
     def _build_snapshot(
@@ -128,6 +171,20 @@ class ApprovalService:
         preflight_at: datetime,
     ) -> ApprovalSnapshot:
         preflight = self.execution.preflight_strategy(strategy_id, now)
+        return self._snapshot_from_preflight(
+            workflow_id,
+            strategy_id,
+            preflight,
+            preflight_at,
+        )
+
+    def _snapshot_from_preflight(
+        self,
+        workflow_id: str,
+        strategy_id: str,
+        preflight: StrategyPreflightReport,
+        preflight_at: datetime,
+    ) -> ApprovalSnapshot:
         self._require_ready(preflight)
         strategy, _ = self.execution.storage.load_executable_strategy(strategy_id)
         draft = preflight.draft
@@ -160,6 +217,17 @@ class ApprovalService:
             current_ask=_required_decimal(preflight.current_ask, "current ask"),
             maximum_cost=_required_decimal(preflight.maximum_cost, "maximum cost"),
             max_loss=_required_decimal(preflight.max_loss, "maximum loss"),
+            cash=_required_decimal(preflight.cash, "cash"),
+            equity=_required_decimal(preflight.equity, "equity"),
+            collateral_allowance=_required_decimal(
+                preflight.collateral_allowance,
+                "collateral allowance",
+            ),
+            open_orders=preflight.open_orders,
+            positions=preflight.positions,
+            risk_budget=_required_decimal(preflight.risk_budget, "risk budget"),
+            side=draft.side,
+            expires_at=_required_expiry(draft.expires_at),
             research_id=str(getattr(strategy, "research_id", "")),
             market_snapshot_id=int(getattr(strategy, "market_snapshot_id", 0)),
             preflight_at=preflight_at,
@@ -179,4 +247,10 @@ class ApprovalService:
 def _required_decimal(value: Decimal | None, name: str) -> Decimal:
     if value is None:
         raise ExecutionRejected(f"approval preflight {name} is unavailable")
+    return value
+
+
+def _required_expiry(value: datetime | None) -> datetime:
+    if value is None:
+        raise ExecutionRejected("approval order expiry is unavailable")
     return value
