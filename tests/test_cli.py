@@ -425,6 +425,25 @@ def test_help_lists_all_commands(capsys):
         assert command in help_text
 
 
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["daily-run", "--source", "SENTINEL-PRIVATE-CREDENTIAL", "--json"],
+        ["daily-run", "--SENTINEL-PRIVATE-CREDENTIAL", "--json"],
+    ],
+)
+def test_argument_parse_errors_do_not_leak_untrusted_input(capsys, argv):
+    from trader.cli import main
+
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+
+    assert main(argv, app=FakeOperationsCliApp()) == 2
+    captured = capsys.readouterr()
+    assert sentinel not in captured.out
+    assert sentinel not in captured.err
+    assert captured.err.strip() == "argument_parse_error: invalid arguments"
+
+
 def test_daily_run_background_mode_is_forced_read_only_without_flag(capsys):
     from trader.cli import main
 

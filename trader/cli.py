@@ -650,10 +650,22 @@ class _ReadOnlyLiveGateway:
         return getattr(self._delegate, name)
 
 
+class _ArgumentParseError(RuntimeError):
+    pass
+
+
+class _SanitizedArgumentParser(argparse.ArgumentParser):
+    def error(self, _message: str) -> None:
+        raise _ArgumentParseError
+
+
 def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
     parser = _build_parser()
     try:
         args = parser.parse_args(argv)
+    except _ArgumentParseError:
+        print("argument_parse_error: invalid arguments", file=sys.stderr)
+        return 2
     except SystemExit as exc:
         return int(exc.code)
 
@@ -706,7 +718,7 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="trader.py")
+    parser = _SanitizedArgumentParser(prog="trader.py")
     subcommands = parser.add_subparsers(dest="command", required=True)
 
     scan = subcommands.add_parser("scan", help="scan upcoming football markets")
