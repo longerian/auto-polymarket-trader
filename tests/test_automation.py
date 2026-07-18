@@ -1,5 +1,7 @@
 import json
+import threading
 from datetime import UTC, datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -10,6 +12,7 @@ from trader.automation import (
     BackgroundPolicy,
     build_t2_directive,
     record_automation_result,
+    record_automation_result_in_transaction,
     t2_scheduled_for,
 )
 from trader.operations_models import AutomationKind, WorkflowSource
@@ -277,3 +280,96 @@ def test_completed_occurrence_cannot_regress_to_missing(operations):
     assert row["status"] == "completed"
     assert json.loads(row["finding_json"]) == {"result": "ready"}
     assert operations.storage.scalar("SELECT COUNT(*) FROM diagnostics") == 0
+
+
+@pytest.mark.parametrize("non_success_status", ["missed", "failed"])
+@pytest.mark.parametrize("completed_first", [True, False])
+def test_concurrent_t2_terminal_transitions_are_atomic(
+    tmp_path: Path,
+    non_success_status: str,
+    completed_first: bool,
+):
+    db_path = tmp_path / "concurrent.db"
+    primary_storage = Storage.open(db_path)
+    primary_storage.initialize()
+    primary = OperationsStorage(primary_storage)
+    primary.create_workflow("wf-1", WorkflowSource.AUTOMATION, NOW)
+    directive = build_t2_directive(
+        "wf-1", "market-1", datetime(2026, 7, 20, 19, 0, tzinfo=UTC)
+    )
+    worker_started = threading.Event()
+    worker_errors: list[BaseException] = []
+
+    first_status = "completed" if completed_first else non_success_status
+    second_status = non_success_status if completed_first else "completed"
+
+    def run_second_writer() -> None:
+        secondary_storage = Storage.open(db_path)
+        secondary = OperationsStorage(secondary_storage)
+        worker_started.set()
+        try:
+            record_automation_result(
+                secondary,
+                run_id="second-writer",
+                directive=directive,
+                status=second_status,
+                finding={"writer": "second", "status": second_status},
+                now=NOW,
+            )
+        except BaseException as exc:  # surfaced in the parent assertion
+            worker_errors.append(exc)
+        finally:
+            secondary_storage.close()
+
+    thread = threading.Thread(target=run_second_writer)
+    with primary_storage.transaction() as conn:
+        record_automation_result_in_transaction(
+            primary,
+            conn,
+            run_id="first-writer",
+            directive=directive,
+            status=first_status,
+            finding={"writer": "first", "status": first_status},
+            now=NOW,
+        )
+        thread.start()
+        assert worker_started.wait(timeout=2)
+
+    thread.join(timeout=5)
+    assert not thread.is_alive()
+    assert worker_errors == []
+
+    occurrence = primary.conn.execute(
+        "SELECT id, status, finding_json FROM automation_runs"
+    ).fetchone()
+    assert occurrence["id"] == "first-writer"
+    assert occurrence["status"] == "completed"
+    assert primary.storage.scalar("SELECT COUNT(*) FROM automation_runs") == 1
+    assert (
+        primary.storage.scalar(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        )
+        == 0
+    )
+
+    events = primary.conn.execute(
+        """
+        SELECT de.event_type
+        FROM diagnostic_events de
+        JOIN diagnostics d ON d.id = de.diagnostic_id
+        WHERE d.code = 't2_recheck_missing'
+        ORDER BY de.id
+        """
+    ).fetchall()
+    if completed_first:
+        assert events == []
+    else:
+        assert [row["event_type"] for row in events] == ["opened", "resolved"]
+        diagnostic = primary.conn.execute(
+            "SELECT status, occurrence_count FROM diagnostics "
+            "WHERE code = 't2_recheck_missing'"
+        ).fetchone()
+        assert diagnostic["status"] == "resolved"
+        assert diagnostic["occurrence_count"] == 1
+    primary_storage.close()

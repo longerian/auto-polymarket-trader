@@ -1,3 +1,4 @@
+import sqlite3
 from datetime import UTC, datetime, timedelta
 from typing import Literal
 
@@ -87,6 +88,30 @@ def record_automation_result(
 ) -> str:
     """Persist one logical occurrence and maintain the T-2 blocker."""
 
+    with operations.storage.transaction() as conn:
+        return record_automation_result_in_transaction(
+            operations,
+            conn,
+            run_id=run_id,
+            directive=directive,
+            status=status,
+            finding=finding,
+            now=now,
+        )
+
+
+def record_automation_result_in_transaction(
+    operations: OperationsStorage,
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    directive: AutomationDirective,
+    status: Literal["scheduled", "running", "completed", "failed", "missed"],
+    finding: dict[str, object],
+    now: datetime,
+) -> str:
+    """Apply an occurrence and its exact T-2 diagnostic atomically."""
+
     if status not in AUTOMATION_STATUSES:
         raise ValueError(f"unsupported automation status: {status}")
     if now.tzinfo is None or now.utcoffset() is None:
@@ -95,28 +120,9 @@ def record_automation_result(
         raise ValueError("T-2 automation requires a market_id")
 
     scope_key = directive.market_id or "base"
-    existing = operations.conn.execute(
-        """
-        SELECT id, status FROM automation_runs
-        WHERE kind = ? AND workflow_id = ? AND scope_key = ?
-          AND scheduled_for = ?
-        """,
-        (
-            directive.kind.value,
-            directive.workflow_id,
-            scope_key,
-            directive.scheduled_for.isoformat().replace("+00:00", "Z"),
-        ),
-    ).fetchone()
-    if (
-        existing is not None
-        and existing["status"] == "completed"
-        and status != "completed"
-    ):
-        return str(existing["id"])
-
     terminal = status in {"completed", "failed", "missed"}
-    stored_id = operations.record_automation_run(
+    stored_id, effective_status = operations.record_automation_run_in_transaction(
+        conn,
         run_id,
         directive,
         scope_key=scope_key,
@@ -128,8 +134,9 @@ def record_automation_result(
     if directive.kind is not AutomationKind.T2:
         return stored_id
 
-    if status in {"failed", "missed"}:
-        operations.upsert_diagnostic(
+    if effective_status in {"failed", "missed"}:
+        operations.upsert_diagnostic_in_transaction(
+            conn,
             code="t2_recheck_missing",
             severity=DiagnosticSeverity.BLOCKER,
             scope_type="automation_run",
@@ -141,7 +148,7 @@ def record_automation_result(
                 "scheduled_for": directive.scheduled_for.isoformat().replace(
                     "+00:00", "Z"
                 ),
-                "status": status,
+                "status": effective_status,
                 "workflow_id": directive.workflow_id,
             },
             recommendation=(
@@ -150,8 +157,8 @@ def record_automation_result(
             ),
             now=now,
         )
-    elif status == "completed":
-        diagnostic = operations.conn.execute(
+    elif effective_status == "completed":
+        diagnostic = conn.execute(
             """
             SELECT id FROM diagnostics
             WHERE code = 't2_recheck_missing' AND scope_type = 'automation_run'
@@ -160,12 +167,13 @@ def record_automation_result(
             (stored_id,),
         ).fetchone()
         if diagnostic is not None:
-            operations.resolve_diagnostic(
+            operations.resolve_diagnostic_in_transaction(
+                conn,
                 int(diagnostic["id"]),
                 evidence={
                     "automation_run_id": stored_id,
                     "finding": finding,
-                    "status": status,
+                    "status": effective_status,
                     "workflow_id": directive.workflow_id,
                 },
                 now=now,

@@ -442,6 +442,32 @@ class OperationsStorage:
         started_at: datetime | None = None,
         completed_at: datetime | None = None,
     ) -> str:
+        with self.storage.transaction() as conn:
+            stored_id, _ = self.record_automation_run_in_transaction(
+                conn,
+                run_id,
+                directive,
+                scope_key=scope_key,
+                status=status,
+                finding=finding,
+                started_at=started_at,
+                completed_at=completed_at,
+            )
+        return stored_id
+
+    def record_automation_run_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        run_id: str,
+        directive: AutomationDirective,
+        *,
+        scope_key: str,
+        status: str,
+        finding: dict[str, object] | None = None,
+        started_at: datetime | None = None,
+        completed_at: datetime | None = None,
+    ) -> tuple[str, str]:
+        self._require_transaction(conn)
         scheduled_for = _normalize_timestamp(directive.scheduled_for)
         normalized_started_at = (
             None if started_at is None else _normalize_timestamp(started_at)
@@ -454,60 +480,61 @@ class OperationsStorage:
             if finding is not None
             else {"market_id": directive.market_id, "prompt": directive.prompt}
         )
-        with self.storage.transaction() as conn:
-            existing = conn.execute(
+        existing = conn.execute(
+            """
+            SELECT id, status FROM automation_runs
+            WHERE kind = ? AND workflow_id = ? AND scope_key = ?
+              AND scheduled_for = ?
+            """,
+            (
+                directive.kind.value,
+                directive.workflow_id,
+                scope_key,
+                scheduled_for,
+            ),
+        ).fetchone()
+        if existing is not None:
+            stored_id = str(existing["id"])
+            if existing["status"] == "completed" and status != "completed":
+                return stored_id, "completed"
+            conn.execute(
                 """
-                SELECT id FROM automation_runs
-                WHERE kind = ? AND workflow_id = ? AND scope_key = ?
-                  AND scheduled_for = ?
+                UPDATE automation_runs
+                SET started_at = COALESCE(?, started_at),
+                    completed_at = COALESCE(?, completed_at),
+                    status = ?, finding_json = ?
+                WHERE id = ?
                 """,
                 (
+                    normalized_started_at,
+                    normalized_completed_at,
+                    status,
+                    finding_json,
+                    stored_id,
+                ),
+            )
+        else:
+            stored_id = run_id
+            conn.execute(
+                """
+                INSERT INTO automation_runs(
+                    id, kind, workflow_id, scope_key, scheduled_for,
+                    started_at, completed_at, status, finding_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    run_id,
                     directive.kind.value,
                     directive.workflow_id,
                     scope_key,
                     scheduled_for,
+                    normalized_started_at,
+                    normalized_completed_at,
+                    status,
+                    finding_json,
                 ),
-            ).fetchone()
-            if existing is not None:
-                stored_id = str(existing["id"])
-                conn.execute(
-                    """
-                    UPDATE automation_runs
-                    SET started_at = COALESCE(?, started_at),
-                        completed_at = COALESCE(?, completed_at),
-                        status = ?, finding_json = ?
-                    WHERE id = ?
-                    """,
-                    (
-                        normalized_started_at,
-                        normalized_completed_at,
-                        status,
-                        finding_json,
-                        stored_id,
-                    ),
-                )
-            else:
-                stored_id = run_id
-                conn.execute(
-                    """
-                    INSERT INTO automation_runs(
-                        id, kind, workflow_id, scope_key, scheduled_for,
-                        started_at, completed_at, status, finding_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        run_id,
-                        directive.kind.value,
-                        directive.workflow_id,
-                        scope_key,
-                        scheduled_for,
-                        normalized_started_at,
-                        normalized_completed_at,
-                        status,
-                        finding_json,
-                    ),
-                )
-        return stored_id
+            )
+        return stored_id, status
 
     def save_approval(
         self,
