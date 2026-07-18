@@ -3,6 +3,20 @@ import tomllib
 from conftest import PROJECT_ROOT
 
 
+def test_repository_daily_operator_skill_is_checked_in() -> None:
+    root = PROJECT_ROOT / ".agents" / "skills" / "run-polymarket-daily"
+    expected = {
+        root / "SKILL.md",
+        root / "agents" / "openai.yaml",
+        root / "references" / "workflow.md",
+        root / "references" / "research-schema.md",
+        root / "references" / "safety-rules.md",
+        root / "references" / "automation.md",
+    }
+
+    assert all(path.is_file() for path in expected)
+
+
 def test_wheel_explicitly_packages_trader() -> None:
     with (PROJECT_ROOT / "pyproject.toml").open("rb") as pyproject_file:
         pyproject = tomllib.load(pyproject_file)
