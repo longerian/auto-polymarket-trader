@@ -426,6 +426,45 @@ def test_changed_t24_lineage_requires_new_scoped_t2_preparation(tmp_path):
     assert first_run_dir.exists()
 
 
+def test_status_artifacts_follow_reverted_t24_lineage(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    original_research = t24_research.read_text(encoding="utf-8")
+    service.resume(created.workflow_id, now=NOW)
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    first_run_dir = Path(first.artifacts["run_dir"])
+
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    second = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    second_run_dir = Path(second.artifacts["run_dir"])
+    assert second_run_dir != first_run_dir
+
+    t24_research.write_text(original_research, encoding="utf-8")
+    reverted = service.status(created.workflow_id, candidate_key="m001")
+
+    assert Path(reverted.artifacts["run_dir"]) == first_run_dir
+    assert Path(reverted.artifacts["run_dir"]) != second_run_dir
+
+
 def test_latest_no_trade_supersedes_older_recommendation(tmp_path):
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
@@ -524,6 +563,70 @@ def test_latest_recommendation_supersedes_older_no_trade(tmp_path):
 
     assert latest.required_action == "approve_trade"
     assert latest.stage is WorkflowStage.AWAITING_T2_WINDOW
+
+
+def test_scoped_resume_reopens_waiting_approval_for_new_t24_lineage(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    second_t24 = _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert first.required_action == "approve_trade"
+
+    actions.recommend_t2 = False
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    _write_research(actions, "m002", phase="T2")
+    waiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    persisted_waiting = operations.load_workflow(created.workflow_id)
+    assert waiting.required_action == "approve_trade"
+    assert persisted_waiting.status is WorkflowStatus.WAITING
+    assert persisted_waiting.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+
+    second_t24.write_text(
+        json.dumps({"candidate_key": "m002", "revision": 2}),
+        encoding="utf-8",
+    )
+    reopened = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+
+    assert reopened.required_action == "research_t2"
+    persisted_reopened = operations.load_workflow(created.workflow_id)
+    assert persisted_reopened.status is WorkflowStatus.ACTIVE
+    assert persisted_reopened.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert reopened.preflight is None
 
 
 def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):

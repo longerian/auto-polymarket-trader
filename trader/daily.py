@@ -299,6 +299,11 @@ def prepare_t2_run(
             research_dir / f"{candidate.candidate_key}.template.json",
             json.dumps(template, indent=2) + "\n",
         )
+    if candidate_key is not None:
+        _atomic_write(
+            run_dir / "prepared-manifest.sha256",
+            sha256(candidates_json.read_bytes()).hexdigest() + "\n",
+        )
     return T2PrepareResult(
         run_id=run_id,
         run_dir=run_dir,
@@ -396,6 +401,8 @@ def finalize_t2_run(
     )
     if not manifest_path.exists():
         raise LookupError(f"T2 research run does not exist: {run_id}")
+    if candidate_key is not None:
+        _verify_prepared_t2_manifest(scoped_run_dir, manifest_path)
     manifest = DailyManifest.model_validate_json(
         manifest_path.read_text(encoding="utf-8")
     )
@@ -895,7 +902,6 @@ def _candidate_identity(candidate: DailyCandidate) -> tuple[object, ...]:
         candidate.competition,
         candidate.home_team,
         candidate.away_team,
-        candidate.kickoff_utc.astimezone(UTC),
         candidate.rules,
         candidate.rules_verified,
         quote_tokens,
@@ -926,6 +932,7 @@ def _scoped_t2_input_fingerprint(scoped_run_dir: Path) -> str:
     for path in (
         scoped_run_dir / "candidates.json",
         scoped_run_dir / "research-brief.md",
+        scoped_run_dir / "prepared-manifest.sha256",
         *sorted((scoped_run_dir / "research").glob("*.json")),
     ):
         digest.update(path.name.encode("utf-8"))
@@ -949,11 +956,27 @@ def _snapshot_scoped_t2_inputs(source: Path, destination: Path) -> None:
             destination / "research-brief.md",
             brief.read_text(encoding="utf-8"),
         )
+    manifest_fingerprint = source / "prepared-manifest.sha256"
+    if manifest_fingerprint.is_file():
+        _atomic_write(
+            destination / "prepared-manifest.sha256",
+            manifest_fingerprint.read_text(encoding="utf-8"),
+        )
     for path in sorted((source / "research").glob("*.json")):
         _atomic_write(
             research_destination / path.name,
             path.read_text(encoding="utf-8"),
         )
+
+
+def _verify_prepared_t2_manifest(run_dir: Path, manifest_path: Path) -> None:
+    fingerprint_path = run_dir / "prepared-manifest.sha256"
+    if not fingerprint_path.is_file():
+        raise ValueError("prepared T2 manifest fingerprint is missing")
+    expected = fingerprint_path.read_text(encoding="utf-8").strip()
+    actual = sha256(manifest_path.read_bytes()).hexdigest()
+    if expected != actual:
+        raise ValueError("prepared T2 manifest fingerprint does not match")
 
 
 def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:

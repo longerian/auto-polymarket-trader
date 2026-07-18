@@ -137,6 +137,21 @@ class DailyOperationsService:
             return self._result(run, candidate_key=candidate_key)
         if run.status is WorkflowStatus.COMPLETED:
             return self._result(run, candidate_key=candidate_key)
+        if run.status is WorkflowStatus.WAITING:
+            if (
+                run.stage is not WorkflowStage.AWAITING_TRADE_APPROVAL
+                or candidate_key is None
+                or self._waiting_lineage_is_current(run.id)
+            ):
+                return self._result(run, candidate_key=candidate_key)
+            self._update_run(
+                run.id,
+                status=WorkflowStatus.ACTIVE,
+                stage=run.stage,
+                pending_action=None,
+                now=now,
+            )
+            run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.FAILED:
             if run.consecutive_failures >= 3:
                 return self._block_repeated_failure(run, now, candidate_key)
@@ -856,6 +871,7 @@ class DailyOperationsService:
     def _artifacts(
         self, workflow_id: str, candidate_key: str | None
     ) -> Mapping[str, str]:
+        lineage = self._current_t24_fingerprint(workflow_id)
         stages = (
             (WorkflowStage.SCANNED, "prepare_t24", None),
             (WorkflowStage.T24_FINALIZED, "finalize_t24", None),
@@ -864,11 +880,33 @@ class DailyOperationsService:
         )
         artifacts: dict[str, str] = {}
         for stage, operation, key in stages:
-            if key is None and operation.startswith("prepare_t2"):
+            if operation == "finalize_t24":
+                if lineage is None:
+                    continue
+                attempt = self._latest_attempt(
+                    workflow_id,
+                    stage,
+                    operation,
+                    key,
+                    fingerprint=lineage,
+                )
+            elif operation in {"prepare_t2", "finalize_t2"}:
+                if key is None or lineage is None:
+                    continue
+                attempt = self._latest_attempt(
+                    workflow_id,
+                    stage,
+                    operation,
+                    key,
+                    lineage=lineage,
+                )
+            else:
+                attempt = self._latest_attempt(
+                    workflow_id, stage, operation, key
+                )
+            if attempt is None or attempt.output is None:
                 continue
-            attempt = self._latest_attempt(workflow_id, stage, operation, key)
-            if attempt is not None and attempt.output is not None:
-                artifacts.update(_artifact_paths(attempt.output))
+            artifacts.update(_artifact_paths(attempt.output))
         return artifacts
 
     def _directives(self, workflow_id: str) -> tuple[AutomationDirective, ...]:
@@ -905,6 +943,23 @@ class DailyOperationsService:
                 "run_id": prepared.output["run_id"],
                 "research": research,
             }
+        )
+
+    def _waiting_lineage_is_current(self, workflow_id: str) -> bool:
+        lineage = self._current_t24_fingerprint(workflow_id)
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if lineage is None or prepared is None or prepared.output is None:
+            return True
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+        except (OSError, ValueError):
+            return True
+        return self._all_candidates_terminal(
+            workflow_id, manifest, lineage=lineage
         )
 
 

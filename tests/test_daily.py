@@ -416,7 +416,7 @@ def test_scoped_t2_finalize_rejects_manifest_for_another_candidate(
         tampered.model_dump_json(), encoding="utf-8"
     )
 
-    with pytest.raises(ValueError, match="scoped T2 manifest"):
+    with pytest.raises(ValueError, match="prepared T2 manifest"):
         finalize_t2_run(
             storage,
             _config(),
@@ -438,7 +438,6 @@ def test_scoped_t2_finalize_rejects_manifest_for_another_candidate(
         "competition",
         "home_team",
         "away_team",
-        "kickoff_utc",
         "rules",
         "rules_verified",
         "quote_token",
@@ -478,7 +477,6 @@ def test_scoped_t2_finalize_rejects_tampered_candidate_identity(
             "competition": "ucl",
             "home_team": "Other Home",
             "away_team": "Other Away",
-            "kickoff_utc": candidate.kickoff_utc + timedelta(minutes=5),
             "rules": "includes extra time",
             "rules_verified": False,
         }
@@ -492,7 +490,109 @@ def test_scoped_t2_finalize_rejects_tampered_candidate_identity(
         encoding="utf-8",
     )
 
-    with pytest.raises(ValueError, match="authoritative T24 candidate"):
+    with pytest.raises(ValueError, match="prepared T2 manifest"):
+        finalize_t2_run(
+            storage,
+            _config(),
+            tmp_path / "runs",
+            prepared.run_id,
+            NOW + timedelta(minutes=30),
+            lambda strategy_id, now: _preflight_report(
+                strategy_id, ready=True
+            ),
+            candidate_key="m001",
+        )
+
+
+def test_scoped_t2_accepts_untampered_refreshed_kickoff_and_quotes(
+    tmp_path, storage
+):
+    original = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    refreshed_quotes = tuple(
+        quote.model_copy(
+            update={
+                "best_bid": quote.best_bid - Decimal("0.01"),
+                "best_ask": quote.best_ask + Decimal("0.01"),
+            }
+        )
+        for quote in original.quotes
+    )
+    refreshed = original.model_copy(
+        update={
+            "kickoff_at": original.kickoff_at + timedelta(minutes=5),
+            "quotes": refreshed_quotes,
+        }
+    )
+    public = FakePublic([original])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    public.markets = [refreshed]
+    scoped = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+        candidate_key="m001",
+    )
+    _write_research(scoped.research_dir / "m001.json", "m1")
+
+    result = finalize_t2_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=30),
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+        candidate_key="m001",
+    )
+
+    assert result.plan.candidates[0].candidate_key == "m001"
+    assert result.plan.candidates[0].research_status == "accepted"
+
+
+@pytest.mark.parametrize("dynamic_field", ["kickoff", "quote_price"])
+def test_scoped_t2_rejects_dynamic_manifest_tampering_after_prepare(
+    tmp_path, storage, dynamic_field
+):
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    public = FakePublic([market])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    scoped = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+        candidate_key="m001",
+    )
+    manifest = DailyManifest.model_validate_json(
+        scoped.candidates_json.read_text(encoding="utf-8")
+    )
+    candidate = manifest.candidates[0]
+    if dynamic_field == "kickoff":
+        tampered = candidate.model_copy(
+            update={"kickoff_utc": candidate.kickoff_utc + timedelta(minutes=5)}
+        )
+    else:
+        quotes = (
+            candidate.quotes[0].model_copy(update={"best_ask": Decimal("0.99")}),
+            *candidate.quotes[1:],
+        )
+        tampered = candidate.model_copy(update={"quotes": quotes})
+    scoped.candidates_json.write_text(
+        manifest.model_copy(
+            update={"candidates": (tampered,)}
+        ).model_dump_json(),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(ValueError, match="prepared T2 manifest"):
         finalize_t2_run(
             storage,
             _config(),
