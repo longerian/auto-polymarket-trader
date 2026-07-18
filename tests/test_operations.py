@@ -629,6 +629,123 @@ def test_scoped_resume_reopens_waiting_approval_for_new_t24_lineage(tmp_path):
     assert reopened.preflight is None
 
 
+def _waiting_approval_workflow(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    recommended = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert recommended.required_action == "approve_trade"
+    actions.recommend_t2 = False
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    _write_research(actions, "m002", phase="T2")
+    waiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    assert waiting.status is WorkflowStatus.WAITING
+    assert waiting.required_action == "approve_trade"
+    current = service.status(created.workflow_id, candidate_key="m001")
+    assert current.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert current.required_action == "approve_trade"
+    assert current.preflight is not None
+    return service, actions, operations, created.workflow_id, t24_research
+
+
+def test_waiting_approval_returns_to_t24_research_when_research_is_missing(
+    tmp_path,
+):
+    service, _, operations, workflow_id, t24_research = (
+        _waiting_approval_workflow(tmp_path)
+    )
+    t24_research.unlink()
+
+    preview = service.status(workflow_id, candidate_key="m001")
+    assert preview.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert preview.required_action == "research_t24"
+    assert preview.preflight is None
+    assert "plan_json" not in preview.artifacts
+
+    result = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    assert result.status is WorkflowStatus.ACTIVE
+    assert result.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert result.required_action == "research_t24"
+    assert result.preflight is None
+    assert "plan_json" not in result.artifacts
+    assert "plan_markdown" not in result.artifacts
+    assert result.automation_directives == ()
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.pending_action == "research_t24"
+
+
+def test_waiting_approval_fails_closed_when_t24_research_is_malformed(tmp_path):
+    service, _, operations, workflow_id, t24_research = (
+        _waiting_approval_workflow(tmp_path)
+    )
+    t24_research.write_text("{malformed", encoding="utf-8")
+
+    preview = service.status(workflow_id, candidate_key="m001")
+    assert preview.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert preview.required_action == "investigate"
+    assert preview.preflight is None
+    assert "plan_json" not in preview.artifacts
+    assert preview.blockers
+
+    result = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    assert result.status is WorkflowStatus.FAILED
+    assert result.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert result.required_action == "investigate"
+    assert result.preflight is None
+    assert "plan_json" not in result.artifacts
+    assert "plan_markdown" not in result.artifacts
+    assert result.automation_directives == ()
+    assert result.blockers
+    assert "malformed" in result.blockers[0]
+    diagnostic = operations.storage.conn.execute(
+        "SELECT evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_t24_lineage_invalid' AND scope_id = ?",
+        (workflow_id,),
+    ).fetchone()
+    assert diagnostic is not None
+    assert "m001.json" in diagnostic["evidence_json"]
+
+
 def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):
     service, actions, operations = harness
     actions.fail_sync = True

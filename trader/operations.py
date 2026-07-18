@@ -88,6 +88,35 @@ class AdvanceResult:
     preflight: Mapping[str, Any] | None = None
 
 
+class _LineageState(Enum):
+    VALID = "valid"
+    MISSING = "missing"
+    INVALID = "invalid"
+
+
+@dataclass(frozen=True)
+class _T24LineageAssessment:
+    state: _LineageState
+    fingerprint: str | None = None
+    manifest: DailyManifest | None = None
+    error: str | None = None
+    evidence: Mapping[str, Any] | None = None
+
+
+class _WaitingLineageState(Enum):
+    CURRENT = "current"
+    CHANGED = "changed"
+    MISSING = "missing"
+    INVALID = "invalid"
+
+
+@dataclass(frozen=True)
+class _WaitingLineageAssessment:
+    state: _WaitingLineageState
+    error: str | None = None
+    evidence: Mapping[str, Any] | None = None
+
+
 class DailyOperationsService:
     def __init__(
         self,
@@ -138,12 +167,43 @@ class DailyOperationsService:
         if run.status is WorkflowStatus.COMPLETED:
             return self._result(run, candidate_key=candidate_key)
         if run.status is WorkflowStatus.WAITING:
-            if (
-                run.stage is not WorkflowStage.AWAITING_TRADE_APPROVAL
-                or candidate_key is None
-                or self._waiting_lineage_is_current(run.id)
-            ):
+            if run.stage is not WorkflowStage.AWAITING_TRADE_APPROVAL:
                 return self._result(run, candidate_key=candidate_key)
+            lineage = self._waiting_lineage(run.id)
+            if lineage.state is _WaitingLineageState.CURRENT:
+                return self._result(run, candidate_key=candidate_key)
+            if lineage.state is _WaitingLineageState.MISSING:
+                self._update_run(
+                    run.id,
+                    status=WorkflowStatus.ACTIVE,
+                    stage=WorkflowStage.AWAITING_T24_RESEARCH,
+                    pending_action="research_t24",
+                    now=now,
+                )
+                return self._result(
+                    self.operations.load_workflow(run.id),
+                    candidate_key=candidate_key,
+                    required_action="research_t24",
+                    automation_directives=(),
+                )
+            if lineage.state is _WaitingLineageState.INVALID:
+                return self._fail_t24_lineage(
+                    run,
+                    now,
+                    candidate_key,
+                    error=lineage.error or "T24 lineage is invalid",
+                    evidence=lineage.evidence or {},
+                )
+            if candidate_key is None:
+                return self._result(
+                    run,
+                    required_action="investigate",
+                    blockers=(
+                        "T24 lineage changed; resume a candidate-scoped "
+                        "T2 workflow before approving a trade",
+                    ),
+                    automation_directives=(),
+                )
             self._update_run(
                 run.id,
                 status=WorkflowStatus.ACTIVE,
@@ -185,10 +245,41 @@ class DailyOperationsService:
     def status(
         self, workflow_id: str, *, candidate_key: str | None = None
     ) -> AdvanceResult:
-        return self._result(
-            self.operations.load_workflow(workflow_id),
-            candidate_key=candidate_key,
-        )
+        run = self.operations.load_workflow(workflow_id)
+        if (
+            run.status is WorkflowStatus.WAITING
+            and run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+        ):
+            lineage = self._waiting_lineage(run.id)
+            if lineage.state is _WaitingLineageState.MISSING:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    stage=WorkflowStage.AWAITING_T24_RESEARCH,
+                    required_action="research_t24",
+                    automation_directives=(),
+                )
+            if lineage.state is _WaitingLineageState.INVALID:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    stage=WorkflowStage.AWAITING_T24_RESEARCH,
+                    required_action="investigate",
+                    blockers=(lineage.error or "T24 lineage is invalid",),
+                    automation_directives=(),
+                )
+            if lineage.state is _WaitingLineageState.CHANGED:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="investigate",
+                    blockers=(
+                        "T24 lineage changed; resume the candidate-scoped "
+                        "workflow before approving a trade",
+                    ),
+                    automation_directives=(),
+                )
+        return self._result(run, candidate_key=candidate_key)
 
     def _sync(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None
@@ -280,24 +371,26 @@ class DailyOperationsService:
                 required_action="investigate",
                 blockers=("T24 preparation output is missing",),
             )
-        manifest_path = Path(str(prepared.output["candidates_json"]))
-        research_dir = Path(str(prepared.output["research_dir"]))
-        readiness = _research_inputs(manifest_path, research_dir)
-        if readiness is None:
+        lineage = self._assess_t24_lineage(run.id)
+        if lineage.state is _LineageState.MISSING:
             self._set_pending(run.id, "research_t24", now)
             return self._result(
                 self.operations.load_workflow(run.id),
                 required_action="research_t24",
                 artifacts=_artifact_paths(prepared.output),
+                automation_directives=(),
             )
-        fingerprint = _fingerprint(
-            {
-                "stage": "finalize_t24",
-                "workflow_id": run.id,
-                "run_id": prepared.output["run_id"],
-                "research": readiness,
-            }
-        )
+        if lineage.state is _LineageState.INVALID:
+            return self._fail_t24_lineage(
+                run,
+                now,
+                candidate_key,
+                error=lineage.error or "T24 lineage is invalid",
+                evidence=lineage.evidence or {},
+            )
+        if lineage.fingerprint is None:
+            raise AssertionError("valid T24 lineage requires a fingerprint")
+        fingerprint = lineage.fingerprint
         _, outcome = self._perform(
             run,
             stage=WorkflowStage.T24_FINALIZED,
@@ -683,6 +776,55 @@ class DailyOperationsService:
             required_action="investigate",
         )
 
+    def _fail_t24_lineage(
+        self,
+        run: WorkflowRun,
+        now: datetime,
+        candidate_key: str | None,
+        *,
+        error: str,
+        evidence: Mapping[str, Any],
+    ) -> AdvanceResult:
+        self.operations.upsert_diagnostic(
+            code="workflow_t24_lineage_invalid",
+            severity=DiagnosticSeverity.BLOCKER,
+            scope_type="workflow",
+            scope_id=run.id,
+            approval_required=False,
+            evidence={
+                **dict(evidence),
+                "candidate_key": candidate_key,
+                "stage": run.stage.value,
+                "error": error,
+            },
+            recommendation=(
+                "Repair or restore the T24 manifest and research artifacts "
+                "before resuming this workflow."
+            ),
+            now=now,
+        )
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            conn.execute(
+                "UPDATE workflow_runs SET status = ?, stage = ?, "
+                "pending_action = 'investigate', last_error = ?, "
+                "updated_at = ? WHERE id = ?",
+                (
+                    WorkflowStatus.FAILED.value,
+                    WorkflowStage.AWAITING_T24_RESEARCH.value,
+                    error,
+                    timestamp,
+                    run.id,
+                ),
+            )
+        return self._result(
+            self.operations.load_workflow(run.id),
+            candidate_key=candidate_key,
+            required_action="investigate",
+            blockers=(error,),
+            automation_directives=(),
+        )
+
     def _all_candidates_terminal(
         self,
         workflow_id: str,
@@ -827,6 +969,7 @@ class DailyOperationsService:
         run: WorkflowRun,
         *,
         candidate_key: str | None = None,
+        stage: WorkflowStage | None = None,
         required_action: RequiredAction | None = None,
         artifacts: Mapping[str, str] | None = None,
         blockers: tuple[str, ...] | None = None,
@@ -859,7 +1002,7 @@ class DailyOperationsService:
             workflow_id=run.id,
             source=run.source,
             status=run.status,
-            stage=run.stage,
+            stage=run.stage if stage is None else stage,
             required_action=required_action,
             candidate_key=candidate_key,
             artifacts=artifacts,
@@ -922,21 +1065,67 @@ class DailyOperationsService:
         return _t2_directives(workflow_id, manifest)
 
     def _current_t24_fingerprint(self, workflow_id: str) -> str | None:
+        assessment = self._assess_t24_lineage(workflow_id)
+        if assessment.state is not _LineageState.VALID:
+            return None
+        return assessment.fingerprint
+
+    def _assess_t24_lineage(
+        self, workflow_id: str
+    ) -> _T24LineageAssessment:
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
         if prepared is None or prepared.output is None:
-            return None
-        try:
-            research = _research_inputs(
-                Path(str(prepared.output["candidates_json"])),
-                Path(str(prepared.output["research_dir"])),
+            return _T24LineageAssessment(
+                state=_LineageState.INVALID,
+                error="T24 preparation output is missing",
+                evidence={"operation": "prepare_t24"},
             )
-        except (OSError, ValueError):
-            return None
-        if research is None:
-            return None
-        return _fingerprint(
+        manifest_path = Path(str(prepared.output.get("candidates_json", "")))
+        research_dir = Path(str(prepared.output.get("research_dir", "")))
+        try:
+            manifest = _load_manifest(manifest_path)
+        except (OSError, ValueError) as exc:
+            return _T24LineageAssessment(
+                state=_LineageState.INVALID,
+                error=f"T24 manifest is invalid or unreadable: {exc}",
+                evidence={"path": str(manifest_path), "error": str(exc)},
+            )
+        research_files: dict[str, str] = {}
+        missing: list[str] = []
+        for candidate in manifest.candidates:
+            path = research_dir / f"{candidate.candidate_key}.json"
+            if not path.is_file():
+                missing.append(str(path))
+                continue
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(payload, Mapping):
+                    raise ValueError("research document must be a JSON object")
+                research_files[candidate.candidate_key] = _file_digest(path)
+            except FileNotFoundError:
+                missing.append(str(path))
+            except (OSError, UnicodeError, ValueError) as exc:
+                return _T24LineageAssessment(
+                    state=_LineageState.INVALID,
+                    error=(
+                        "T24 research is malformed or unreadable: "
+                        f"{path}: {exc}"
+                    ),
+                    evidence={"path": str(path), "error": str(exc)},
+                )
+        if missing:
+            return _T24LineageAssessment(
+                state=_LineageState.MISSING,
+                manifest=manifest,
+                evidence={"missing_research": missing},
+            )
+        research = {
+            "manifest": _file_digest(manifest_path),
+            "research": research_files,
+        }
+        fingerprint = _fingerprint(
             {
                 "stage": "finalize_t24",
                 "workflow_id": workflow_id,
@@ -944,22 +1133,70 @@ class DailyOperationsService:
                 "research": research,
             }
         )
-
-    def _waiting_lineage_is_current(self, workflow_id: str) -> bool:
-        lineage = self._current_t24_fingerprint(workflow_id)
-        prepared = self._latest_attempt(
-            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        return _T24LineageAssessment(
+            state=_LineageState.VALID,
+            fingerprint=fingerprint,
+            manifest=manifest,
         )
-        if lineage is None or prepared is None or prepared.output is None:
-            return True
-        try:
-            manifest = _load_manifest(
-                Path(str(prepared.output["candidates_json"]))
+
+    def _waiting_lineage(
+        self, workflow_id: str
+    ) -> _WaitingLineageAssessment:
+        current = self._assess_t24_lineage(workflow_id)
+        if current.state is _LineageState.MISSING:
+            return _WaitingLineageAssessment(
+                state=_WaitingLineageState.MISSING,
+                evidence=current.evidence,
             )
-        except (OSError, ValueError):
-            return True
-        return self._all_candidates_terminal(
-            workflow_id, manifest, lineage=lineage
+        if current.state is _LineageState.INVALID:
+            return _WaitingLineageAssessment(
+                state=_WaitingLineageState.INVALID,
+                error=current.error,
+                evidence=current.evidence,
+            )
+        if current.fingerprint is None or current.manifest is None:
+            return _WaitingLineageAssessment(
+                state=_WaitingLineageState.INVALID,
+                error="valid T24 lineage assessment is incomplete",
+                evidence={"workflow_id": workflow_id},
+            )
+        approval = self._latest_attempt(
+            workflow_id,
+            WorkflowStage.PREFLIGHT_READY,
+            "preflight",
+        )
+        approval_lineage = (
+            None
+            if approval is None or approval.output is None
+            else approval.output.get("t24_fingerprint")
+        )
+        if not isinstance(approval_lineage, str) or not approval_lineage:
+            return _WaitingLineageAssessment(
+                state=_WaitingLineageState.INVALID,
+                error="trade approval lineage evidence is missing",
+                evidence={"operation": "preflight"},
+            )
+        if current.fingerprint != approval_lineage:
+            return _WaitingLineageAssessment(
+                state=_WaitingLineageState.CHANGED,
+                evidence={
+                    "current_lineage": current.fingerprint,
+                    "approval_lineage": approval_lineage,
+                },
+            )
+        if not self._all_candidates_terminal(
+            workflow_id,
+            current.manifest,
+            lineage=current.fingerprint,
+        ):
+            return _WaitingLineageAssessment(
+                state=_WaitingLineageState.INVALID,
+                error="trade approval lineage artifacts are inconsistent",
+                evidence={"approval_lineage": approval_lineage},
+            )
+        return _WaitingLineageAssessment(
+            state=_WaitingLineageState.CURRENT,
+            evidence={"approval_lineage": approval_lineage},
         )
 
 
