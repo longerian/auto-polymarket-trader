@@ -29,6 +29,10 @@ class ApprovalSnapshot(BaseModel):
     current_ask: Decimal
     maximum_cost: Decimal
     max_loss: Decimal
+    worst_case_fee: Decimal
+    fee_rate: Decimal
+    fee_exponent: int
+    fee_source: str
     cash: Decimal
     equity: Decimal
     collateral_allowance: Decimal
@@ -64,6 +68,14 @@ class ApprovalSnapshot(BaseModel):
         normalized = value.strip().upper()
         if not normalized:
             raise ValueError("order side is required")
+        return normalized
+
+    @field_validator("fee_source")
+    @classmethod
+    def _normalize_fee_source(cls, value: str) -> str:
+        normalized = value.strip()
+        if not normalized:
+            raise ValueError("fee source is required")
         return normalized
 
     @field_validator("funder_address")
@@ -217,6 +229,13 @@ class ApprovalService:
             current_ask=_required_decimal(preflight.current_ask, "current ask"),
             maximum_cost=_required_decimal(preflight.maximum_cost, "maximum cost"),
             max_loss=_required_decimal(preflight.max_loss, "maximum loss"),
+            worst_case_fee=_required_decimal(
+                preflight.worst_case_fee,
+                "worst-case fee",
+            ),
+            fee_rate=_required_decimal(preflight.fee_rate, "fee rate"),
+            fee_exponent=_required_int(preflight.fee_exponent, "fee exponent"),
+            fee_source=_required_text(preflight.fee_source, "fee source"),
             cash=_required_decimal(preflight.cash, "cash"),
             equity=_required_decimal(preflight.equity, "equity"),
             collateral_allowance=_required_decimal(
@@ -253,4 +272,16 @@ def _required_decimal(value: Decimal | None, name: str) -> Decimal:
 def _required_expiry(value: datetime | None) -> datetime:
     if value is None:
         raise ExecutionRejected("approval order expiry is unavailable")
+    return value
+
+
+def _required_int(value: int | None, name: str) -> int:
+    if value is None:
+        raise ExecutionRejected(f"approval preflight {name} is unavailable")
+    return value
+
+
+def _required_text(value: str | None, name: str) -> str:
+    if value is None or not value.strip():
+        raise ExecutionRejected(f"approval preflight {name} is unavailable")
     return value

@@ -129,12 +129,17 @@ class FakeExecution:
         self.open_orders = 0
         self.positions = 0
         self.risk_budget = Decimal("1.00")
+        self.worst_case_fee = Decimal("0.01")
+        self.fee_rate = Decimal("0.02")
+        self.fee_exponent = 1
+        self.fee_source = "test"
         self.side = "BUY"
         self.expires_at = NOW + timedelta(minutes=30)
         self.post_count = 0
         self.execute_error: Exception | None = None
         self.execute_calls: list[tuple[str, bool, datetime]] = []
         self.mutate_before_post = False
+        self.pre_post_mutation: tuple[str, object] | None = None
 
     def preflight_strategy(
         self, strategy_id: str, now: datetime
@@ -169,11 +174,11 @@ class FakeExecution:
             risk_budget=self.risk_budget,
             target_size=self.target_size,
             principal=self.maximum_cost,
-            worst_case_fee=Decimal("0"),
+            worst_case_fee=self.worst_case_fee,
             maximum_cost=self.maximum_cost,
-            fee_rate=Decimal("0"),
-            fee_exponent=0,
-            fee_source="test",
+            fee_rate=self.fee_rate,
+            fee_exponent=self.fee_exponent,
+            fee_source=self.fee_source,
             share_shortfall=Decimal("0"),
             budget_shortfall=Decimal("0"),
             max_loss=self.max_loss,
@@ -195,6 +200,9 @@ class FakeExecution:
             raise self.execute_error
         if self.mutate_before_post:
             self.target_size += Decimal("0.01")
+        if self.pre_post_mutation is not None:
+            field, changed = self.pre_post_mutation
+            setattr(self, field, changed)
         preflight = self.preflight_strategy(strategy_id, now)
         if preflight_guard is not None:
             preflight_guard(preflight)
@@ -315,6 +323,36 @@ def test_execute_time_preflight_change_is_checked_before_remote_post(
 ) -> None:
     shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
     fake_execution.mutate_before_post = True
+
+    with pytest.raises(ExecutionRejected, match="approval snapshot changed"):
+        approval_service.approve_and_execute(
+            "wf-1",
+            "strategy-1",
+            shown.fingerprint,
+            "批准当前策略",
+            NOW + timedelta(seconds=5),
+        )
+
+    assert fake_execution.post_count == 0
+
+
+@pytest.mark.parametrize(
+    ("field", "changed"),
+    [
+        ("worst_case_fee", Decimal("0.02")),
+        ("fee_rate", Decimal("0.03")),
+        ("fee_exponent", 2),
+        ("fee_source", "changed-source"),
+    ],
+)
+def test_execute_time_fee_change_is_checked_before_remote_post(
+    field: str,
+    changed: object,
+    approval_service: ApprovalService,
+    fake_execution: FakeExecution,
+) -> None:
+    shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
+    fake_execution.pre_post_mutation = (field, changed)
 
     with pytest.raises(ExecutionRejected, match="approval snapshot changed"):
         approval_service.approve_and_execute(
@@ -474,6 +512,28 @@ def test_snapshot_fingerprint_is_canonical_and_keeps_decimal_strings(
     assert snapshot.fingerprint == approval_fingerprint(
         ApprovalSnapshot(**snapshot.model_dump())
     )
+
+
+@pytest.mark.parametrize(
+    ("field", "expected", "changed"),
+    [
+        ("worst_case_fee", Decimal("0.01"), Decimal("0.02")),
+        ("fee_rate", Decimal("0.02"), Decimal("0.03")),
+        ("fee_exponent", 1, 2),
+        ("fee_source", "test", "changed-source"),
+    ],
+)
+def test_snapshot_fingerprint_includes_fee_material(
+    field: str,
+    expected: object,
+    changed: object,
+    approval_service: ApprovalService,
+) -> None:
+    snapshot = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
+
+    assert getattr(snapshot, field) == expected
+    changed_snapshot = snapshot.model_copy(update={field: changed})
+    assert approval_fingerprint(changed_snapshot) != snapshot.fingerprint
 
 
 @pytest.mark.parametrize(
