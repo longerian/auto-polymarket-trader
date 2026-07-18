@@ -19,7 +19,7 @@ from trader.daily import (
     T2FinalizeResult,
     T2PrepareResult,
 )
-from trader.execution import ExecutionRejected, StrategyPreflightReport
+from trader.execution import SafeOperatorError, StrategyPreflightReport
 from trader.operations_models import (
     AutomationDirective,
     AutomationKind,
@@ -86,6 +86,7 @@ class AdvanceResult:
     blockers: tuple[str, ...] = ()
     automation_directives: tuple[AutomationDirective, ...] = ()
     preflight: Mapping[str, Any] | None = None
+    approval_context: Mapping[str, Any] | None = None
 
 
 class _LineageState(Enum):
@@ -582,6 +583,7 @@ class DailyOperationsService:
                 "workflow_id": run.id,
                 "candidate_key": candidate_key,
                 "strategy_id": strategy_id,
+                "t24_fingerprint": current_t24_fingerprint,
                 "plan": _file_digest(plan_path),
                 "now": now,
             }
@@ -1075,6 +1077,11 @@ class DailyOperationsService:
             artifacts = self._artifacts(run.id, candidate_key)
         if automation_directives is None:
             automation_directives = self._directives(run.id)
+        approval_context = (
+            self._approval_context(run.id, candidate_key)
+            if required_action == "approve_trade"
+            else None
+        )
         if preflight is None and candidate_key is not None:
             lineage = self._current_t24_fingerprint(run.id)
             attempt = (
@@ -1095,6 +1102,11 @@ class DailyOperationsService:
                 or attempt.output.get("ready") is not True
                 else attempt.output
             )
+        if preflight is None and approval_context is not None:
+            attempt = self.operations._load_stage_attempt(
+                int(approval_context["preflight_attempt_id"])
+            )
+            preflight = attempt.output
         return AdvanceResult(
             workflow_id=run.id,
             source=run.source,
@@ -1106,7 +1118,64 @@ class DailyOperationsService:
             blockers=blockers,
             automation_directives=automation_directives,
             preflight=preflight,
+            approval_context=approval_context,
         )
+
+    def _approval_context(
+        self, workflow_id: str, candidate_key: str | None
+    ) -> Mapping[str, Any] | None:
+        lineage = self._current_t24_fingerprint(workflow_id)
+        if lineage is None:
+            return None
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return None
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        candidate_keys = (
+            (candidate_key,)
+            if candidate_key is not None
+            else tuple(candidate.candidate_key for candidate in manifest.candidates)
+        )
+        for key in candidate_keys:
+            finalized = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.T2_FINALIZED,
+                "finalize_t2",
+                key,
+                lineage=lineage,
+            )
+            if finalized is None or finalized.output is None:
+                continue
+            recommendations = finalized.output.get("recommended_strategy_ids")
+            if not isinstance(recommendations, list) or not recommendations:
+                continue
+            preflight = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.PREFLIGHT_READY,
+                "preflight",
+                key,
+                lineage=lineage,
+            )
+            if (
+                preflight is None
+                or preflight.output is None
+                or preflight.output.get("ready") is not True
+                or preflight.completed_at is None
+            ):
+                continue
+            strategy_id = preflight.output.get("strategy_id")
+            if not isinstance(strategy_id, str) or strategy_id not in recommendations:
+                continue
+            return {
+                "candidate_key": key,
+                "strategy_id": strategy_id,
+                "t24_fingerprint": lineage,
+                "preflight_attempt_id": preflight.id,
+                "preflight_at": preflight.completed_at,
+            }
+        return None
 
     def _artifacts(
         self, workflow_id: str, candidate_key: str | None
@@ -1186,8 +1255,14 @@ class DailyOperationsService:
         except (OSError, ValueError) as exc:
             return _T24LineageAssessment(
                 state=_LineageState.INVALID,
-                error=f"T24 manifest is invalid or unreadable: {exc}",
-                evidence={"path": str(manifest_path), "error": str(exc)},
+                error=(
+                    "T24 manifest is invalid or unreadable: "
+                    f"{type(exc).__name__}"
+                ),
+                evidence={
+                    "path": str(manifest_path),
+                    "error_type": type(exc).__name__,
+                },
             )
         research_files: dict[str, str] = {}
         missing: list[str] = []
@@ -1208,9 +1283,12 @@ class DailyOperationsService:
                     state=_LineageState.INVALID,
                     error=(
                         "T24 research is malformed or unreadable: "
-                        f"{path}: {exc}"
+                        f"{path}: {type(exc).__name__}"
                     ),
-                    evidence={"path": str(path), "error": str(exc)},
+                    evidence={
+                        "path": str(path),
+                        "error_type": type(exc).__name__,
+                    },
                 )
         if missing:
             return _T24LineageAssessment(
@@ -1333,9 +1411,8 @@ def _recommended_strategy_ids(value: Any) -> list[str]:
 
 
 def _safe_operation_error(exc: Exception) -> str:
-    if isinstance(exc, (ExecutionRejected, ValueError, LookupError)):
-        message = str(exc).strip()
-        return f"{type(exc).__name__}: {message or 'operation failed'}"
+    if isinstance(exc, SafeOperatorError):
+        return f"{exc.code}: {exc.public_message}"
     return f"{type(exc).__name__}: operation failed"
 
 

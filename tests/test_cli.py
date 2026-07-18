@@ -2,6 +2,9 @@ import json
 from decimal import Decimal
 from types import SimpleNamespace
 
+import pytest
+
+from trader.execution import ExecutionRejected
 from trader.models import ExecutionMode
 
 
@@ -612,19 +615,33 @@ def test_all_operations_json_commands_share_stable_envelope(capsys):
     assert approval["fingerprint"] == "a" * 64
 
 
-def test_unexpected_operations_error_does_not_leak_exception_text(capsys):
+@pytest.mark.parametrize(
+    ("error", "expected_exit_code"),
+    [
+        (RuntimeError("SENTINEL-PRIVATE-CREDENTIAL"), 1),
+        (ValueError("SENTINEL-PRIVATE-CREDENTIAL"), 2),
+        (LookupError("SENTINEL-PRIVATE-CREDENTIAL"), 2),
+        (ExecutionRejected("SENTINEL-PRIVATE-CREDENTIAL"), 2),
+    ],
+)
+def test_untrusted_operations_error_does_not_leak_exception_text(
+    capsys, error, expected_exit_code
+):
     from trader.cli import main
 
     sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
     app = FakeOperationsCliApp()
 
     def fail_daily_run(**_kwargs):
-        raise RuntimeError(sentinel)
+        raise error
 
     app.daily_run = fail_daily_run
 
-    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 1
+    assert (
+        main(["daily-run", "--source", "automation", "--json"], app=app)
+        == expected_exit_code
+    )
     captured = capsys.readouterr()
     assert sentinel not in captured.out
     assert sentinel not in captured.err
-    assert "RuntimeError" in captured.err
+    assert type(error).__name__ in captured.err

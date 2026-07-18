@@ -16,6 +16,7 @@ from trader.daily import (
     T2FinalizeResult,
     T2PrepareResult,
 )
+from trader.execution import ExecutionRejected
 from trader.models import StrategyMode
 from trader.operations import DailyOperationsService
 from trader.operations_models import WorkflowSource, WorkflowStage, WorkflowStatus
@@ -48,6 +49,7 @@ class FakeActions:
         self.report_calls = 0
         self.fail_sync = False
         self.sync_error = "remote unavailable"
+        self.sync_exception_type = RuntimeError
         self.recommend_t2 = True
         self.preflight_ready = True
         self.preflight_blockers: tuple[str, ...] = ()
@@ -58,7 +60,7 @@ class FakeActions:
     def sync_and_settle(self, now):
         self.sync_calls += 1
         if self.fail_sync:
-            raise RuntimeError(self.sync_error)
+            raise self.sync_exception_type(self.sync_error)
         return {"orders": 0}
 
     def health(self, now):
@@ -270,11 +272,17 @@ def test_resume_stops_at_t24_research_and_reuses_completed_stages(harness):
     assert persisted.pending_action == "research_t24"
 
 
-def test_unexpected_stage_failure_does_not_persist_or_return_secret(harness):
+@pytest.mark.parametrize(
+    "error_type", [RuntimeError, ValueError, LookupError, ExecutionRejected]
+)
+def test_untrusted_stage_failure_does_not_persist_or_return_secret(
+    harness, error_type
+):
     service, actions, operations = harness
     sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
     actions.fail_sync = True
     actions.sync_error = sentinel
+    actions.sync_exception_type = error_type
 
     result = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
     run = operations.load_workflow(result.workflow_id)
@@ -289,7 +297,7 @@ def test_unexpected_stage_failure_does_not_persist_or_return_secret(harness):
     assert sentinel not in " ".join(result.blockers)
     assert sentinel not in str(run.last_error)
     assert sentinel not in str(attempt["error"])
-    assert result.blockers == ("RuntimeError: operation failed",)
+    assert result.blockers == (f"{error_type.__name__}: operation failed",)
 
 
 def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):
@@ -492,6 +500,65 @@ def test_status_artifacts_follow_reverted_t24_lineage(tmp_path):
 
     assert Path(reverted.artifacts["run_dir"]) == first_run_dir
     assert Path(reverted.artifacts["run_dir"]) != second_run_dir
+
+
+def test_approval_context_follows_current_lineage_after_a_b_a_revert(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    original = t24_research.read_text(encoding="utf-8")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    first_context = first.approval_context
+
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": "B"}),
+        encoding="utf-8",
+    )
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    second = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    second_context = second.approval_context
+
+    t24_research.write_text(original, encoding="utf-8")
+    reverted = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert first_context is not None
+    assert second_context is not None, repr(second)
+    assert reverted.approval_context is not None
+    assert first_context["t24_fingerprint"] != second_context["t24_fingerprint"]
+    assert reverted.approval_context == first_context
+    assert reverted.approval_context != second_context
+    storage.close()
 
 
 def test_latest_no_trade_supersedes_older_recommendation(tmp_path):
@@ -875,6 +942,38 @@ def test_waiting_approval_fails_closed_when_t24_research_is_malformed(tmp_path):
     ).fetchone()
     assert diagnostic is not None
     assert "m001.json" in diagnostic["evidence_json"]
+
+
+def test_t24_lineage_error_does_not_persist_untrusted_exception_text(
+    tmp_path, monkeypatch
+):
+    service, _, operations, workflow_id, _ = _waiting_approval_workflow(tmp_path)
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+
+    def fail_manifest_load(_path):
+        raise ValueError(sentinel)
+
+    monkeypatch.setattr("trader.operations._load_manifest", fail_manifest_load)
+
+    result = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    persisted = operations.load_workflow(workflow_id)
+    diagnostic = operations.storage.conn.execute(
+        "SELECT evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_t24_lineage_invalid' AND scope_id = ?",
+        (workflow_id,),
+    ).fetchone()
+    rendered = " ".join(result.blockers)
+    assert sentinel not in rendered
+    assert persisted.last_error is not None
+    assert sentinel not in persisted.last_error
+    assert diagnostic is not None
+    assert sentinel not in diagnostic["evidence_json"]
+    assert "ValueError" in diagnostic["evidence_json"]
 
 
 def test_repeated_malformed_t24_lineage_blocks_on_third_failure(tmp_path):

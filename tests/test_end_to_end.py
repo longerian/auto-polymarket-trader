@@ -112,6 +112,7 @@ class FakeOperationsService:
     def __init__(self):
         self.calls = []
         self.status_preflight = {"strategy_id": "strategy-1", "ready": True}
+        self.approval_context = None
         self.operations = type(
             "Ops",
             (),
@@ -136,6 +137,7 @@ class FakeOperationsService:
             source=WorkflowSource.INTERACTIVE,
             required_action="approve_trade",
             preflight=self.status_preflight,
+            approval_context=self.approval_context,
         )
 
 
@@ -177,6 +179,7 @@ def _operations_result(
     source,
     required_action="research_t24",
     preflight=None,
+    approval_context=None,
 ):
     return AdvanceResult(
         workflow_id="wf-1",
@@ -192,6 +195,7 @@ def _operations_result(
         blockers=(),
         automation_directives=(),
         preflight=preflight,
+        approval_context=approval_context,
     )
 
 
@@ -215,6 +219,13 @@ def _seed_operations_approval_context(
         WorkflowStage.AWAITING_TRADE_APPROVAL,
         NOW,
     )
+    return {
+        "candidate_key": "m001",
+        "strategy_id": strategy_id,
+        "t24_fingerprint": "sha256:preflight",
+        "preflight_attempt_id": attempt.id,
+        "preflight_at": NOW,
+    }
 
 
 def test_codex_daily_decision_workflow_is_read_only(tmp_path):
@@ -258,7 +269,7 @@ def test_operations_status_prepares_exact_snapshot_in_one_app_lifecycle(tmp_path
         operations_builder=lambda _app, _hours: operations,
         approval_builder=lambda _app: approval,
     )
-    _seed_operations_approval_context(app)
+    operations.approval_context = _seed_operations_approval_context(app)
 
     status = app.daily_status(workflow_id="wf-1")
 
@@ -302,6 +313,13 @@ def test_operations_status_finds_persisted_candidate_preflight_for_approval(
         WorkflowStage.AWAITING_TRADE_APPROVAL,
         NOW,
     )
+    operations.approval_context = {
+        "candidate_key": "m001",
+        "strategy_id": "strategy-1",
+        "t24_fingerprint": "sha256:preflight",
+        "preflight_attempt_id": attempt.id,
+        "preflight_at": NOW,
+    }
 
     status = app.daily_status(workflow_id="wf-1")
 
@@ -322,7 +340,7 @@ def test_operations_approval_consumes_snapshot_prepared_by_same_app(tmp_path):
         operations_builder=lambda _app, _hours: operations,
         approval_builder=lambda _app: approval,
     )
-    _seed_operations_approval_context(app)
+    operations.approval_context = _seed_operations_approval_context(app)
     app.daily_status(workflow_id="wf-1")
 
     result = app.daily_approve(
@@ -374,6 +392,13 @@ def test_operations_approval_rebuilds_stable_snapshot_in_independent_app(
         WorkflowStage.AWAITING_TRADE_APPROVAL,
         NOW,
     )
+    first_operations.approval_context = {
+        "candidate_key": "m001",
+        "strategy_id": "strategy-1",
+        "t24_fingerprint": "sha256:preflight",
+        "preflight_attempt_id": attempt.id,
+        "preflight_at": NOW,
+    }
     shown = first.daily_status(workflow_id="wf-1")
     first.storage.close()
 
@@ -384,7 +409,7 @@ def test_operations_approval_rebuilds_stable_snapshot_in_independent_app(
         runs_dir=tmp_path / "runs",
         public=FakePublic(_market()),
         live_builder=lambda: FakeLive(),
-        operations_builder=lambda _app, _hours: FakeOperationsService(),
+        operations_builder=lambda _app, _hours: first_operations,
         approval_builder=lambda _app: second_approval,
     )
 
@@ -398,6 +423,75 @@ def test_operations_approval_rebuilds_stable_snapshot_in_independent_app(
     assert result["remote_order_id"] == "remote-1"
     assert [call[0] for call in second_approval.calls] == ["prepare", "approve"]
     assert second_approval.calls[0][-1] == NOW
+
+
+def test_cli_uses_service_current_lineage_context_not_newest_stale_row(tmp_path):
+    operations = FakeOperationsService()
+    approval = FakeApprovalService()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: FakeLive(),
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: approval,
+    )
+    persisted = OperationsStorage(app.storage)
+    persisted.create_workflow("wf-1", WorkflowSource.INTERACTIVE, NOW)
+    first = persisted.begin_stage(
+        "wf-1", WorkflowStage.PREFLIGHT_READY, "sha256:A", NOW
+    )
+    persisted.complete_stage(
+        first.id,
+        {
+            "operation": "preflight",
+            "candidate_key": "m001",
+            "strategy_id": "strategy-1",
+            "ready": True,
+            "t24_fingerprint": "sha256:A",
+        },
+        WorkflowStage.AWAITING_TRADE_APPROVAL,
+        NOW,
+    )
+    stale_at = NOW + timedelta(minutes=1)
+    stale = persisted.begin_stage(
+        "wf-1", WorkflowStage.PREFLIGHT_READY, "sha256:B", stale_at
+    )
+    persisted.complete_stage(
+        stale.id,
+        {
+            "operation": "preflight",
+            "candidate_key": "m001",
+            "strategy_id": "strategy-1",
+            "ready": True,
+            "t24_fingerprint": "sha256:B",
+        },
+        WorkflowStage.AWAITING_TRADE_APPROVAL,
+        stale_at,
+    )
+    operations.approval_context = {
+        "candidate_key": "m001",
+        "strategy_id": "strategy-1",
+        "t24_fingerprint": "sha256:A",
+        "preflight_attempt_id": first.id,
+        "preflight_at": NOW,
+    }
+
+    shown = app.daily_status(workflow_id="wf-1")
+    result = app.daily_approve(
+        workflow_id="wf-1",
+        strategy_id="strategy-1",
+        fingerprint=shown["approval_fingerprint"],
+        phrase="approve the current strategy",
+    )
+
+    assert result["remote_order_id"] == "remote-1"
+    assert [call[-1] for call in approval.calls if call[0] == "prepare"] == [
+        NOW,
+        NOW,
+    ]
+    assert stale_at not in [call[-1] for call in approval.calls]
 
 
 def test_two_independent_cli_apps_can_approve_unchanged_persisted_snapshot(
@@ -422,7 +516,8 @@ def test_two_independent_cli_apps_can_approve_unchanged_persisted_snapshot(
     first.calculate(research_path=str(research_path), mode="conservative")
     strategy_id = first.storage.latest_ready_strategy_id("conservative")
     _seed_account_state(first)
-    _seed_operations_approval_context(first, strategy_id=strategy_id)
+    context = _seed_operations_approval_context(first, strategy_id=strategy_id)
+    first_operations.approval_context = context
     first_operations.status_preflight = {
         "strategy_id": strategy_id,
         "ready": True,
@@ -437,6 +532,7 @@ def test_two_independent_cli_apps_can_approve_unchanged_persisted_snapshot(
         "strategy_id": strategy_id,
         "ready": True,
     }
+    second_operations.approval_context = context
     second = CodexTraderApp(
         config_path=config_path,
         db_path=db_path,
@@ -491,7 +587,8 @@ def test_two_independent_cli_apps_reject_material_change_before_post(
     first.calculate(research_path=str(research_path), mode="conservative")
     strategy_id = first.storage.latest_ready_strategy_id("conservative")
     _seed_account_state(first)
-    _seed_operations_approval_context(first, strategy_id=strategy_id)
+    context = _seed_operations_approval_context(first, strategy_id=strategy_id)
+    first_operations.approval_context = context
     first_operations.status_preflight = {
         "strategy_id": strategy_id,
         "ready": True,
@@ -506,6 +603,7 @@ def test_two_independent_cli_apps_reject_material_change_before_post(
         "strategy_id": strategy_id,
         "ready": True,
     }
+    second_operations.approval_context = context
     second = CodexTraderApp(
         config_path=config_path,
         db_path=db_path,
@@ -607,9 +705,37 @@ def test_default_operations_adapter_denies_remote_mutations_downstream(tmp_path)
         execution.live.post_gtd(object())
     with pytest.raises(PermissionError, match="operations remote mutation"):
         execution.live.cancel_all()
+    with pytest.raises(PermissionError, match="operations remote mutation"):
+        execution.live.submit_order(object())
+    with pytest.raises(PermissionError, match="operations remote mutation"):
+        execution.live.close_position("market-1")
 
     assert live.post_count == 0
     assert live.cancel_count == 0
+
+
+def test_default_operations_gateway_allows_only_required_remote_reads(tmp_path):
+    from trader.cli import _CodexWorkflowActions
+
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+    )
+    gateway = _CodexWorkflowActions(app)._execution().live
+
+    assert gateway.open_orders() == [{"id": "order-1"}]
+    assert gateway.trades() == []
+    assert gateway.positions() == []
+    assert gateway.account_state()["cash"] == Decimal("100")
+    assert gateway.platform_fee_descriptor("token").rate == Decimal("0")
+    assert gateway.configured_funder == "0xabcdef"
+    assert gateway.configured_signature_type == 1
+    with pytest.raises(PermissionError, match="not allowed"):
+        gateway.future_read_or_write_method()
 
 
 def test_daily_finalize_sanitizes_missing_live_gateway_into_no_trade(tmp_path):

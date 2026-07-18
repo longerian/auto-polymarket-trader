@@ -7,7 +7,11 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
-from trader.execution import ExecutionRejected, StrategyPreflightReport
+from trader.execution import (
+    ExecutionRejected,
+    SafeOperatorError,
+    StrategyPreflightReport,
+)
 
 EXACT_APPROVAL_PHRASES = frozenset({"批准当前策略", "approve the current strategy"})
 
@@ -298,7 +302,6 @@ def _required_text(value: str | None, name: str) -> str:
 
 
 def _safe_failure_reason(exc: Exception) -> str:
-    if isinstance(exc, (ExecutionRejected, ValueError, LookupError)):
-        message = str(exc).strip()
-        return message or f"{type(exc).__name__}: operation failed"
+    if isinstance(exc, SafeOperatorError):
+        return f"{exc.code}: {exc.public_message}"
     return f"{type(exc).__name__}: operation failed"

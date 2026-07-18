@@ -22,7 +22,7 @@ from trader.daily import (
     prepare_daily_run,
     prepare_t2_run,
 )
-from trader.execution import ExecutionRejected, ExecutionService
+from trader.execution import ExecutionRejected, ExecutionService, SafeOperatorError
 from trader.models import (
     ExecutionMode,
     FootballMarket,
@@ -279,10 +279,16 @@ class CodexTraderApp:
         service = self._operations_builder(self, 48)
         workflow = service.status(workflow_id)
         if workflow.required_action != "approve_trade":
-            raise ExecutionRejected("workflow is not awaiting trade approval")
-        context = self._persisted_approval_context(workflow_id)
+            raise SafeOperatorError(
+                "workflow_not_awaiting_approval",
+                "workflow is not awaiting trade approval",
+            )
+        context = _validated_approval_context(workflow)
         if context is None or context[0] != strategy_id:
-            raise ExecutionRejected("prepared approval snapshot is unavailable")
+            raise SafeOperatorError(
+                "approval_snapshot_unavailable",
+                "prepared approval snapshot is unavailable",
+            )
         stable_preflight_at = context[1]
         approval = self._approval_service()
         rebuilt = approval.prepare_snapshot(
@@ -292,7 +298,9 @@ class CodexTraderApp:
             preflight_at=stable_preflight_at,
         )
         if not hmac.compare_digest(fingerprint, rebuilt.fingerprint):
-            raise ExecutionRejected("approval snapshot changed")
+            raise SafeOperatorError(
+                "approval_snapshot_changed", "approval snapshot changed"
+            )
         remote = approval.approve_and_execute(
             workflow_id,
             strategy_id,
@@ -358,11 +366,7 @@ class CodexTraderApp:
         strategy_id = (
             preflight.get("strategy_id") if isinstance(preflight, dict) else None
         )
-        context = (
-            self._persisted_approval_context(result.workflow_id)
-            if result.required_action == "approve_trade"
-            else None
-        )
+        context = _validated_approval_context(result)
         if context is not None and not strategy_id:
             strategy_id = context[0]
         if (
@@ -380,41 +384,6 @@ class CodexTraderApp:
             payload["approval_fingerprint"] = snapshot.fingerprint
         payload["remote_writes_allowed"] = remote_writes_allowed
         return payload
-
-    def _persisted_approval_context(
-        self, workflow_id: str
-    ) -> tuple[str, datetime] | None:
-        rows = self.storage.conn.execute(
-            """
-            SELECT output_json, completed_at
-            FROM workflow_stage_attempts
-            WHERE workflow_id = ? AND stage = 'preflight_ready'
-              AND status = 'completed' AND output_json IS NOT NULL
-            ORDER BY completed_at DESC, id DESC
-            """,
-            (workflow_id,),
-        ).fetchall()
-        for row in rows:
-            output = json.loads(row["output_json"])
-            if (
-                output.get("operation") != "preflight"
-                or output.get("ready") is not True
-            ):
-                continue
-            strategy_id = output.get("strategy_id")
-            completed_at = row["completed_at"]
-            if (
-                isinstance(strategy_id, str)
-                and strategy_id
-                and isinstance(completed_at, str)
-            ):
-                stable_at = datetime.fromisoformat(
-                    completed_at.replace("Z", "+00:00")
-                )
-                if stable_at.tzinfo is None or stable_at.utcoffset() is None:
-                    raise ValueError("persisted preflight timestamp is invalid")
-                return strategy_id, stable_at.astimezone(UTC)
-        return None
 
     def diagnose_leagues(self, *, days: int) -> str:
         now = datetime.now(UTC)
@@ -659,16 +628,16 @@ def _build_approval_service(app: CodexTraderApp) -> ApprovalService:
 
 
 class _ReadOnlyLiveGateway:
-    _REMOTE_MUTATIONS = frozenset(
+    _ALLOWED_READS = frozenset(
         {
-            "post_gtd",
-            "post_order",
-            "cancel",
-            "cancel_all",
-            "cancel_order",
-            "replace",
-            "reprice",
-            "close",
+            "open_orders",
+            "order",
+            "trades",
+            "positions",
+            "account_state",
+            "platform_fee_descriptor",
+            "configured_funder",
+            "configured_signature_type",
         }
     )
 
@@ -676,13 +645,9 @@ class _ReadOnlyLiveGateway:
         self._delegate = delegate
 
     def __getattr__(self, name: str) -> Any:
-        if name in self._REMOTE_MUTATIONS:
-            return self._deny_remote_mutation
+        if name not in self._ALLOWED_READS:
+            raise PermissionError("operations remote mutation is not allowed")
         return getattr(self._delegate, name)
-
-    @staticmethod
-    def _deny_remote_mutation(*_args: Any, **_kwargs: Any) -> None:
-        raise PermissionError("operations remote mutation is forbidden")
 
 
 def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
@@ -710,8 +675,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
 
     try:
         result = _dispatch(args, app)
+    except SafeOperatorError as exc:
+        print(f"{exc.code}: {exc.public_message}", file=sys.stderr)
+        return 2
     except (ExecutionRejected, ValueError, LookupError) as exc:
-        print(str(exc), file=sys.stderr)
+        print(f"{type(exc).__name__}: request rejected", file=sys.stderr)
         return 2
     except Exception as exc:  # pragma: no cover - final safety net for operators
         print(f"{type(exc).__name__}: operation failed", file=sys.stderr)
@@ -941,6 +909,46 @@ def _operations_envelope(command: str, value: dict[str, Any]) -> dict[str, Any]:
     }
     envelope.update(payload)
     return envelope
+
+
+def _validated_approval_context(
+    result: AdvanceResult,
+) -> tuple[str, datetime] | None:
+    if result.required_action != "approve_trade":
+        return None
+    context = result.approval_context
+    if not isinstance(context, dict):
+        return None
+    strategy_id = context.get("strategy_id")
+    candidate_key = context.get("candidate_key")
+    lineage = context.get("t24_fingerprint")
+    preflight_attempt_id = context.get("preflight_attempt_id")
+    preflight_at = context.get("preflight_at")
+    if (
+        not isinstance(strategy_id, str)
+        or not strategy_id
+        or not isinstance(candidate_key, str)
+        or not candidate_key
+        or not isinstance(lineage, str)
+        or not lineage.startswith("sha256:")
+        or not isinstance(preflight_attempt_id, int)
+        or isinstance(preflight_attempt_id, bool)
+        or preflight_attempt_id <= 0
+        or not isinstance(preflight_at, datetime)
+        or preflight_at.tzinfo is None
+        or preflight_at.utcoffset() is None
+    ):
+        return None
+    if result.candidate_key is not None and result.candidate_key != candidate_key:
+        return None
+    preflight = result.preflight
+    if isinstance(preflight, dict):
+        if preflight.get("strategy_id") != strategy_id:
+            return None
+        preflight_lineage = preflight.get("t24_fingerprint")
+        if preflight_lineage is not None and preflight_lineage != lineage:
+            return None
+    return strategy_id, preflight_at.astimezone(UTC)
 
 
 def _json_value(value: Any) -> Any:

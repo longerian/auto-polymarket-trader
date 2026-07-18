@@ -30,6 +30,13 @@ class ExecutionRejected(RuntimeError):
     pass
 
 
+class SafeOperatorError(ExecutionRejected):
+    def __init__(self, code: str, public_message: str):
+        self.code = code
+        self.public_message = public_message
+        super().__init__(public_message)
+
+
 @dataclass(frozen=True)
 class SyncSummary:
     open_orders: int

@@ -411,7 +411,7 @@ def test_execution_rejection_invalidates_persisted_approval(
 
     approval = tuple(fake_operations.approvals.values())[0]
     assert approval["status"] == "invalidated"
-    assert approval["reason"] == "already submitted"
+    assert approval["reason"] == "ExecutionRejected: operation failed"
 
 
 def test_submitted_snapshot_cannot_be_replayed_when_local_lookup_fails(
@@ -468,16 +468,20 @@ def test_remote_success_then_consume_failure_is_terminal(
     assert fake_execution.post_count == 1
 
 
-def test_unexpected_execution_failure_does_not_persist_secret(
+@pytest.mark.parametrize(
+    "error_type", [RuntimeError, ValueError, LookupError, ExecutionRejected]
+)
+def test_untrusted_execution_failure_does_not_persist_secret(
     approval_service: ApprovalService,
     fake_execution: FakeExecution,
     fake_operations: FakeOperations,
+    error_type,
 ) -> None:
     sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
     shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
-    fake_execution.execute_error = RuntimeError(sentinel)
+    fake_execution.execute_error = error_type(sentinel)
 
-    with pytest.raises(RuntimeError, match=sentinel):
+    with pytest.raises(error_type, match=sentinel):
         approval_service.approve_and_execute(
             "wf-1",
             "strategy-1",
@@ -489,7 +493,7 @@ def test_unexpected_execution_failure_does_not_persist_secret(
     approval = tuple(fake_operations.approvals.values())[0]
     assert approval["status"] == "invalidated"
     assert sentinel not in str(approval["reason"])
-    assert approval["reason"] == "RuntimeError: operation failed"
+    assert approval["reason"] == f"{error_type.__name__}: operation failed"
 
 
 @pytest.mark.parametrize("terminal_status", ["invalidated", "consumed"])
