@@ -2,7 +2,7 @@ import json
 import re
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, is_dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 from decimal import Decimal
 from enum import Enum
 from hashlib import sha256
@@ -12,6 +12,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel
 
+from trader.automation import build_t2_directive, t2_scheduled_for
 from trader.daily import (
     DailyFinalizeResult,
     DailyManifest,
@@ -22,7 +23,6 @@ from trader.daily import (
 from trader.execution import SafeOperatorError, StrategyPreflightReport
 from trader.operations_models import (
     AutomationDirective,
-    AutomationKind,
     DiagnosticSeverity,
     StageAttempt,
     WorkflowRun,
@@ -459,7 +459,7 @@ class DailyOperationsService:
                 automation_directives=directives,
             )
         candidate = _candidate(manifest, candidate_key)
-        scheduled_for = candidate.kickoff_utc.astimezone(UTC) - timedelta(hours=2)
+        scheduled_for = t2_scheduled_for(candidate.kickoff_utc)
         if now < scheduled_for:
             return self._result(
                 run,
@@ -1453,17 +1453,10 @@ def _t2_directives(
     workflow_id: str, manifest: DailyManifest
 ) -> tuple[AutomationDirective, ...]:
     return tuple(
-        AutomationDirective(
-            kind=AutomationKind.T2,
-            workflow_id=workflow_id,
-            scheduled_for=candidate.kickoff_utc.astimezone(UTC)
-            - timedelta(hours=2),
-            market_id=candidate.market_id,
-            prompt=(
-                f"Resume workflow {workflow_id} candidate "
-                f"{candidate.candidate_key} in background read-only mode; "
-                "never submit, cancel, replace, close, or reprice an order."
-            ),
+        build_t2_directive(
+            workflow_id,
+            candidate.market_id,
+            candidate.kickoff_utc,
         )
         for candidate in manifest.candidates
     )
