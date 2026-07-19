@@ -3,13 +3,13 @@ from conftest import PROJECT_ROOT
 SKILL_ROOT = PROJECT_ROOT / ".agents" / "skills" / "run-polymarket-daily"
 
 DESCRIPTION = (
-    "Run, resume, diagnose, report, run read-only preflight, synchronize "
-    "account/orders/fills/settlements, research or report with trading disabled, "
-    "or explicitly approve this repository's Polymarket 90-minute football "
-    "workflow. Use when the user asks to scan matches, research a match, compare "
-    "conservative/balanced/aggressive strategies, check holdings or performance, "
-    "continue an interrupted daily run, open the dashboard, handle a diagnostic, "
-    "or approve the exact displayed strategy."
+    "Use when Codex operates this repository's Polymarket 90-minute football "
+    "workflow by scanning or researching matches, comparing conservative/balanced/"
+    "aggressive strategies, checking holdings or performance, resuming a daily "
+    "run, handling diagnostics, running read-only preflight or synchronization, "
+    "reporting with trading disabled, opening the local read-only dashboard after "
+    "“打开运营面板” or an equivalent request, or explicitly approving the exact "
+    "displayed strategy."
 )
 
 CANONICAL_BASE_PROMPT = (
@@ -36,6 +36,7 @@ def _read(relative_path: str) -> str:
 def test_skill_has_exact_frontmatter_and_routes_all_references() -> None:
     skill = _read("SKILL.md")
 
+    assert skill.splitlines()[2].startswith("description: Use when")
     assert skill.startswith(
         "---\n"
         "name: run-polymarket-daily\n"
@@ -129,6 +130,21 @@ def test_windows_guidance_reads_artifacts_as_utf8() -> None:
 
     assert "Get-Content -Raw -Encoding UTF8" in workflow
     assert "$env:PYTHONUTF8='1'" in workflow
+
+
+def test_skill_opens_dashboard_without_asking_user_to_type_a_command() -> None:
+    skill = _read("SKILL.md")
+    workflow = _read("references/workflow.md")
+    combined = skill + workflow
+
+    assert "打开运营面板" in skill
+    assert "http://127.0.0.1:8765/api/meta" in workflow
+    assert "http://127.0.0.1:8765/" in workflow
+    assert "-WindowStyle Hidden" in workflow
+    assert "in-app browser" in workflow
+    assert "generated_at" in workflow
+    assert "Never ask the user to type the dashboard command" in workflow
+    assert "submit, cancel, replace, close, or reprice" in combined
 
 
 def test_openai_metadata_is_minimal_and_quotes_skill_invocation() -> None:

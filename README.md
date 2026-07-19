@@ -14,6 +14,23 @@ python -m pip install -e ".[dev]"
 The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
 reports are written to `reports/`.
 
+## Local read-only operations dashboard
+
+Ask Codex `打开运营面板`. Codex health-checks the local server, starts it as a
+hidden background process when absent, opens `http://127.0.0.1:8765/` in the
+in-app browser, and reports the dashboard data timestamp. The user does not need
+to open PowerShell or type a command.
+
+For operator diagnostics only, the equivalent manual entry point is:
+
+```powershell
+python trader.py dashboard --host 127.0.0.1 --port 8765
+```
+
+The server accepts only the loopback host, reads the existing SQLite database in
+read-only mode, and exposes only GET routes. It has no approval, order, cancel,
+or other remote-mutation control and does not load trading credentials.
+
 ## Strategy versions and shadow evaluation
 
 Strategy logic and risk mode are separate. `conservative`, `balanced`, and

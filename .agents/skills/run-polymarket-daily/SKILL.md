@@ -1,6 +1,6 @@
 ---
 name: run-polymarket-daily
-description: Run, resume, diagnose, report, run read-only preflight, synchronize account/orders/fills/settlements, research or report with trading disabled, or explicitly approve this repository's Polymarket 90-minute football workflow. Use when the user asks to scan matches, research a match, compare conservative/balanced/aggressive strategies, check holdings or performance, continue an interrupted daily run, open the dashboard, handle a diagnostic, or approve the exact displayed strategy.
+description: Use when Codex operates this repository's Polymarket 90-minute football workflow by scanning or researching matches, comparing conservative/balanced/aggressive strategies, checking holdings or performance, resuming a daily run, handling diagnostics, running read-only preflight or synchronization, reporting with trading disabled, opening the local read-only dashboard after “打开运营面板” or an equivalent request, or explicitly approving the exact displayed strategy.
 ---
 
 # Run Polymarket Daily
@@ -24,6 +24,9 @@ cite every source used in the conversational conclusion.
 4. Present the workflow id, stage, required action, artifacts, freshness, and
    blockers. Keep conservative, balanced, and aggressive comparisons distinct;
    never fall back automatically to a riskier mode.
+5. For “打开运营面板” or an equivalent request, read the dashboard procedure in
+   [references/workflow.md](references/workflow.md), health-check or start it, and
+   open it for the user. Never ask the user to type the server command.
 
 Load only the reference needed for the current action:
 

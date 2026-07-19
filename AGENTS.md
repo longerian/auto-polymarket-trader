@@ -5,6 +5,15 @@ path is research, preview, manual approval, and strict preflight. Live execution
 is never automatic unless the config is explicitly changed to auto mode and the
 operator has already validated the exact wallet, geography, and risk state.
 
+## Local dashboard remains read-only
+
+For `打开运营面板` and equivalent requests, health-check the loopback dashboard,
+start `python trader.py dashboard --host 127.0.0.1 --port 8765` as a hidden
+background process when absent, open it in the in-app browser, and report the
+`/api/meta` data timestamp. Never ask the user to type the command. Never bind to
+a non-loopback host, load trading credentials, add mutation routes, or treat the
+dashboard as trade approval.
+
 ## Supported competitions and 90-minute market only
 
 Only football 90-minute win/draw/loss markets are in scope. Supported

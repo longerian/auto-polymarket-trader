@@ -22,6 +22,7 @@ from trader.daily import (
     prepare_daily_run,
     prepare_t2_run,
 )
+from trader.dashboard_server import serve_dashboard
 from trader.execution import ExecutionRejected, ExecutionService, SafeOperatorError
 from trader.models import (
     ExecutionMode,
@@ -686,6 +687,17 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
     except SystemExit as exc:
         return int(exc.code)
 
+    if args.command == "dashboard":
+        try:
+            serve_dashboard(Path(args.db), host=args.host, port=args.port)
+        except (ValueError, LookupError):
+            print("dashboard_start_rejected: request rejected", file=sys.stderr)
+            return 2
+        except Exception as exc:  # pragma: no cover - final local-server safety net
+            print(f"{type(exc).__name__}: dashboard failed", file=sys.stderr)
+            return 1
+        return 0
+
     app = app or CodexTraderApp()
     if (
         args.command in {"execute", "daily-execute"}
@@ -737,6 +749,13 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
 def _build_parser() -> argparse.ArgumentParser:
     parser = _SanitizedArgumentParser(prog="trader.py")
     subcommands = parser.add_subparsers(dest="command", required=True)
+
+    dashboard = subcommands.add_parser(
+        "dashboard", help="serve the local read-only operations dashboard"
+    )
+    dashboard.add_argument("--db", default="data/trader.db")
+    dashboard.add_argument("--host", default="127.0.0.1")
+    dashboard.add_argument("--port", type=int, default=8765)
 
     scan = subcommands.add_parser("scan", help="scan upcoming football markets")
     scan.add_argument("--hours", type=int, default=24)

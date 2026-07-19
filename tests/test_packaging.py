@@ -1,4 +1,5 @@
 import tomllib
+from importlib import resources
 
 from conftest import PROJECT_ROOT
 
@@ -24,6 +25,16 @@ def test_wheel_explicitly_packages_trader() -> None:
     assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == [
         "trader"
     ]
+
+
+def test_dashboard_static_resources_are_package_readable() -> None:
+    index = (
+        resources.files("trader")
+        .joinpath("dashboard_static", "index.html")
+        .read_text(encoding="utf-8")
+    )
+
+    assert '<main id="app"' in index
 
 
 def test_dev_dependencies_are_available_as_installable_extra() -> None:

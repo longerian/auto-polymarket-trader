@@ -1,11 +1,45 @@
 import json
 from decimal import Decimal
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from trader.execution import ExecutionRejected
 from trader.models import ExecutionMode
+
+
+def test_dashboard_command_does_not_construct_trading_app(monkeypatch) -> None:
+    import trader.cli as cli
+
+    calls: list[tuple[Path, str, int]] = []
+
+    def forbidden_constructor():
+        raise AssertionError("dashboard must not construct the trading app")
+
+    def fake_serve(db_path: Path, host: str, port: int) -> None:
+        calls.append((db_path, host, port))
+
+    monkeypatch.setattr(cli, "CodexTraderApp", forbidden_constructor)
+    monkeypatch.setattr(cli, "serve_dashboard", fake_serve, raising=False)
+
+    assert cli.main(["dashboard", "--db", "data/trader.db", "--port", "8765"]) == 0
+    assert calls == [(Path("data/trader.db"), "127.0.0.1", 8765)]
+
+
+def test_dashboard_command_uses_loopback_defaults(monkeypatch) -> None:
+    import trader.cli as cli
+
+    calls: list[tuple[Path, str, int]] = []
+    monkeypatch.setattr(
+        cli,
+        "serve_dashboard",
+        lambda db_path, host, port: calls.append((db_path, host, port)),
+        raising=False,
+    )
+
+    assert cli.main(["dashboard"], app=None) == 0
+    assert calls == [(Path("data/trader.db"), "127.0.0.1", 8765)]
 
 
 def test_sync_summary_displays_reconciliation_health() -> None:
@@ -401,6 +435,7 @@ def test_help_lists_all_commands(capsys):
     assert code == 0
     help_text = capsys.readouterr().out
     for command in (
+        "dashboard",
         "scan",
         "quote",
         "calculate",
