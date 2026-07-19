@@ -2,6 +2,32 @@ from conftest import PROJECT_ROOT
 
 SKILL_ROOT = PROJECT_ROOT / ".agents" / "skills" / "run-polymarket-daily"
 
+DESCRIPTION = (
+    "Run, resume, diagnose, report, run read-only preflight, synchronize "
+    "account/orders/fills/settlements, research or report with trading disabled, "
+    "or explicitly approve this repository's Polymarket 90-minute football "
+    "workflow. Use when the user asks to scan matches, research a match, compare "
+    "conservative/balanced/aggressive strategies, check holdings or performance, "
+    "continue an interrupted daily run, open the dashboard, handle a diagnostic, "
+    "or approve the exact displayed strategy."
+)
+
+CANONICAL_BASE_PROMPT = (
+    "Use $run-polymarket-daily to resume or create today's workflow in automation "
+    "read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and "
+    "read-only preflight, update local SQLite/reports/diagnostics, and report only "
+    "actionable changes. Never submit, cancel, replace, close, or reprice a real "
+    "order. If approval is required, display the exact snapshot and wait for the "
+    "user in an interactive task."
+)
+
+EXACT_T2_PROMPT = (
+    "Invoke $run-polymarket-daily for workflow {workflow_id} and market "
+    "{market_id} in background-read-only mode. Remote reads and local project "
+    "writes are permitted. Never perform any remote write: do not submit, cancel, "
+    "replace, close, or reprice an order."
+)
+
 
 def _read(relative_path: str) -> str:
     return (SKILL_ROOT / relative_path).read_text(encoding="utf-8")
@@ -13,12 +39,7 @@ def test_skill_has_exact_frontmatter_and_routes_all_references() -> None:
     assert skill.startswith(
         "---\n"
         "name: run-polymarket-daily\n"
-        "description: Run, resume, diagnose, report, or explicitly approve this "
-        "repository's Polymarket 90-minute football workflow. Use when the user "
-        "asks to scan matches, research a match, compare conservative/balanced/"
-        "aggressive strategies, check holdings or performance, continue an "
-        "interrupted daily run, open the dashboard, handle a diagnostic, or "
-        "approve the exact displayed strategy.\n"
+        f"description: {DESCRIPTION}\n"
         "---\n"
     )
     assert "daily-run" in skill
@@ -33,6 +54,14 @@ def test_skill_has_exact_frontmatter_and_routes_all_references() -> None:
     ):
         assert f"references/{reference}" in skill
 
+    assert len(skill.splitlines()) < 65
+    for detailed_section in (
+        "## Research matches",
+        "## Approve exactly one snapshot",
+        "## Run automation read-only",
+    ):
+        assert detailed_section not in skill
+
 
 def test_skill_contains_remote_write_and_approval_guards() -> None:
     skill = _read("SKILL.md")
@@ -45,6 +74,7 @@ def test_skill_contains_remote_write_and_approval_guards() -> None:
     for action in ("cancel", "replace", "close", "reprice"):
         assert action in safety.lower()
     assert "private key" in safety.lower()
+    assert '--phrase "approve the current strategy"' in safety
 
 
 def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
@@ -56,12 +86,13 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert (
         "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0" in text
     )
+    assert CANONICAL_BASE_PROMPT in text
+    assert EXACT_T2_PROMPT in text
     assert (
-        "Invoke $run-polymarket-daily for workflow {workflow_id} and market "
-        "{market_id} in background-read-only mode. Remote reads and local "
-        "project writes are permitted. Never perform any remote write: do not "
-        "submit, cancel, replace, close, or reprice an order."
+        "python trader.py daily-run --workflow <workflow-id> --source automation "
+        "--read-only --hours 48 --json"
     ) in text
+    assert "Never use an unnamed or latest workflow" in text
 
 
 def test_research_reference_preserves_strict_non_probability_contract() -> None:
@@ -83,6 +114,21 @@ def test_research_reference_preserves_strict_non_probability_contract() -> None:
     assert "source_url" in text
     assert "T-24" in text
     assert "T-2" in text
+    assert "```json" not in text
+    assert ".example" not in text
+    assert "2026-" not in text
+    assert '"confidence": "high"' not in text
+    assert '"market_consistency": "aligned"' not in text
+    assert '"veto_reasons": []' not in text
+    assert "<market id copied from the candidate manifest>" in text
+    assert "<current UTC timestamp generated at research time>" in text
+
+
+def test_windows_guidance_reads_artifacts_as_utf8() -> None:
+    workflow = _read("references/workflow.md")
+
+    assert "Get-Content -Raw -Encoding UTF8" in workflow
+    assert "$env:PYTHONUTF8='1'" in workflow
 
 
 def test_openai_metadata_is_minimal_and_quotes_skill_invocation() -> None:

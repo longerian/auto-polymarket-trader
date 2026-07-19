@@ -5,6 +5,17 @@
 Run commands from the repository root. Prefer JSON because the operations
 envelope is the stable interface.
 
+On Windows, explicitly read research and workflow artifacts as UTF-8 instead of
+using the current ANSI code page:
+
+```powershell
+Get-Content -Raw -Encoding UTF8 <artifact-path>
+$env:PYTHONUTF8='1'
+```
+
+Keep Python UTF-8 mode enabled when validating a file containing the Chinese
+approval phrase. Do not alter or transliterate that phrase after reading it.
+
 ```text
 python trader.py daily-run --source interactive --hours 48 --json
 python trader.py daily-run --workflow <workflow-id> --source interactive --hours 48 --json

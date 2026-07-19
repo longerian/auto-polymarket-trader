@@ -5,39 +5,37 @@ probabilities. The research artifact ranks the market's three 90-minute outcomes
 it does not replace market probabilities or calculate a stake.
 
 Write one UTF-8 JSON object at the exact candidate path requested by the
-workflow. Use the full market id from the candidate manifest and a timezone-aware
-UTC `researched_at` timestamp.
+workflow. Build every value from the current candidate or cited research. The
+table is schema guidance, not a copyable artifact:
 
-```json
-{
-  "market_id": "full market ID from candidates.json",
-  "researched_at": "2026-07-20T12:00:00Z",
-  "ranking": ["home", "draw", "away"],
-  "confidence": "high",
-  "market_consistency": "aligned",
-  "evidence": [
-    {
-      "claim": "specific, attributable match fact",
-      "source_url": "https://source.example/item",
-      "source_name": "source name",
-      "published_at": "2026-07-20T10:30:00Z",
-      "supports": "home",
-      "reliability_note": "why this source is usable"
-    }
-  ],
-  "veto_reasons": [],
-  "contrary_case": "strongest evidence against the preferred result",
-  "summary": "concise conclusion"
-}
-```
+| Field | Required source-derived value |
+|---|---|
+| `market_id` | `<market id copied from the candidate manifest>` |
+| `researched_at` | `<current UTC timestamp generated at research time>` |
+| `ranking` | `<complete evidence-based permutation of home, draw, away>` |
+| `confidence` | `<low, medium, or high justified by current source quality>` |
+| `market_consistency` | `<aligned or conflict after comparing the evidence with the current market ranking>` |
+| `evidence` | `<one or more current evidence objects derived from opened sources>` |
+| `veto_reasons` | `<source-derived blockers; use an empty array only after actively checking for vetoes>` |
+| `contrary_case` | `<strongest sourced case against the preferred outcome>` |
+| `summary` | `<concise conclusion supported by the listed evidence>` |
+
+Each `evidence` object must contain these source-derived fields:
+
+| Field | Required source-derived value |
+|---|---|
+| `claim` | `<specific fact supported by the opened source>` |
+| `source_url` | `<actual URL of the opened source>` |
+| `source_name` | `<actual publisher or primary source name>` |
+| `published_at` | `<source publication timestamp in UTC, or null only when unavailable>` |
+| `supports` | `<home, draw, away, or null according to the claim>` |
+| `reliability_note` | `<specific reason the source is usable and any limitation>` |
 
 ## Validate the contract
 
 - Set `ranking` to each of `home`, `draw`, and `away` exactly once.
-- Set `confidence` to `low`, `medium`, or `high`.
-- Set `market_consistency` to `aligned` or `conflict`.
-- Include at least one relevant evidence item. Use `supports` as `home`, `draw`,
-  `away`, or null when the source is contextual.
+- Include at least one relevant evidence item and cite its actual URL in the
+  conversational result.
 - Include a non-empty `contrary_case`, even when the preferred result looks
   strong.
 - Add a `veto_reasons` item for unclear 90-minute settlement, weak or conflicting
@@ -45,6 +43,7 @@ UTC `researched_at` timestamp.
   to make no trade.
 - Never add an AI probability, Kelly fraction, invented numerical edge, stake,
   price, fee, or order instruction. Python/SQLite owns every deterministic value.
+- Validate the finished JSON through the workflow rather than copying a sample.
 
 ## Research at T-24
 

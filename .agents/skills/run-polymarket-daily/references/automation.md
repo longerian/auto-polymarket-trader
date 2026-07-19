@@ -15,7 +15,7 @@ RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
 Use this exact base prompt:
 
 ```text
-Use $run-polymarket-daily in background-read-only mode to run or resume the audited football workflow for the next 48 hours. Remote reads and local project writes are permitted. Use evidence-backed web research with cited sources when research is due. Never perform any remote write: do not submit, cancel, replace, close, or reprice an order. Return a concise finding only for a recommendation, approval request, blocker, missing T-2 check, data mismatch, or repeated failure.
+Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. If approval is required, display the exact snapshot and wait for the user in an interactive task.
 ```
 
 Run the deterministic entry as:
@@ -42,6 +42,14 @@ T-2 research and read-only preflight, and record the result. Do not approve a
 trade. If scheduling or execution fails or is missed, record
 `t2_recheck_missing`; execution stays blocked until a successful current T-2
 recheck is recorded.
+
+Use this exact deterministic command for the T-2 occurrence:
+
+```text
+python trader.py daily-run --workflow <workflow-id> --source automation --read-only --hours 48 --json
+```
+
+Replace `<workflow-id>` with the directive's named workflow. Never use an unnamed or latest workflow for a T-2 directive; that could refresh a different candidate lineage.
 
 ## Runtime boundary
 

@@ -22,6 +22,12 @@ Retrieve a fresh `daily-status --json`, present the complete snapshot, and use:
 python trader.py daily-approve --workflow <workflow-id> --strategy <strategy-id> --fingerprint <fingerprint> --phrase <exact-phrase> --json
 ```
 
+In PowerShell, quote the multi-word English phrase exactly:
+
+```text
+python trader.py daily-approve --workflow <workflow-id> --strategy <strategy-id> --fingerprint <fingerprint> --phrase "approve the current strategy" --json
+```
+
 Any material change invalidates approval. Show the new snapshot and require a
 new exact phrase. Never reuse, broaden, or infer approval.
 
