@@ -864,6 +864,182 @@ select {
   font-size: 10px;
 }
 
+.performance-ledger,
+.performance-groups {
+  margin-bottom: var(--space-8);
+}
+
+.ledger-rule {
+  position: relative;
+}
+
+.ledger-rule::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px dashed var(--touchline-bright);
+  content: "";
+  pointer-events: none;
+}
+
+.metric-grid--five {
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+}
+
+.chart-grid {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chart-panel {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--touchline);
+  background: var(--dugout);
+}
+
+.chart-panel figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--touchline);
+}
+
+.chart-panel figcaption strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.chart-panel figcaption span {
+  color: var(--weathered-blue);
+  font-family: var(--font-data);
+  font-size: 9px;
+}
+
+.chart-plot {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  color: var(--ready);
+}
+
+.chart-axis {
+  stroke: var(--touchline-bright);
+  stroke-width: 1;
+}
+
+.chart-axis-label {
+  fill: var(--weathered-blue);
+  font-family: var(--font-data);
+  font-size: 9px;
+}
+
+.chart-line {
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  stroke-linejoin: bevel;
+}
+
+.chart-table-fallback {
+  border-top: 1px solid var(--touchline);
+}
+
+.chart-table-fallback summary {
+  padding: var(--space-2) var(--space-4);
+  color: var(--weathered-blue);
+  cursor: pointer;
+  font-family: var(--font-data);
+  font-size: 9px;
+}
+
+.chart-table-fallback .data-table {
+  min-width: 420px;
+}
+
+.performance-groups .data-table {
+  min-width: 1280px;
+}
+
+.ledger-note {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--review);
+  background: var(--dugout);
+  color: var(--weathered-blue);
+  font-size: 11px;
+}
+
+.trade-distribution {
+  margin-bottom: var(--space-6);
+  border-top: 1px solid var(--touchline);
+}
+
+.trade-distribution__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trade-distribution__list li {
+  display: grid;
+  min-height: 38px;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--touchline);
+  grid-template-columns: minmax(120px, 0.55fr) minmax(160px, 2fr) minmax(92px, 0.45fr);
+}
+
+.trade-distribution__list time,
+.trade-distribution__list strong {
+  font-family: var(--font-data);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trade-distribution__list time {
+  color: var(--weathered-blue);
+}
+
+.trade-distribution__list strong {
+  text-align: right;
+}
+
+.trade-distribution__track {
+  display: block;
+  height: 5px;
+  background: var(--touchline);
+}
+
+.trade-distribution__bar {
+  display: block;
+  height: 100%;
+  background: var(--weathered-blue);
+}
+
+.trade-distribution__bar[data-result="positive"] {
+  background: var(--ready);
+}
+
+.trade-distribution__bar[data-result="negative"] {
+  background: var(--stop);
+}
+
+.trade-distribution__list strong[data-result="positive"] {
+  color: var(--ready);
+}
+
+.trade-distribution__list strong[data-result="negative"] {
+  color: var(--stop);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -897,6 +1073,14 @@ noscript {
 
   .metric-grid {
     grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+
+  .metric-grid--five {
+    grid-template-columns: repeat(2, minmax(130px, 1fr));
+  }
+
+  .chart-grid {
+    grid-template-columns: 1fr;
   }
 
   .command-grid {
@@ -1026,6 +1210,19 @@ noscript {
 
   .metric-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ledger-rule::after {
+    display: none;
+  }
+
+  .trade-distribution__list li {
+    grid-template-columns: minmax(0, 1fr) 86px;
+  }
+
+  .trade-distribution__track {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
   .empty-state {

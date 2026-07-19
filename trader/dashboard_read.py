@@ -95,10 +95,15 @@ class DashboardReadStore:
         ).fetchall()
         result_rows = self.conn.execute(
             """
-            SELECT strategy_id, resolved_at, execution_status, realized_pnl
+            SELECT strategy_results.strategy_id,
+                   strategy_results.resolved_at,
+                   strategy_results.execution_status,
+                   strategy_results.realized_pnl
             FROM strategy_results
-            WHERE resolved_at <= ?
-            ORDER BY resolved_at, strategy_id
+            JOIN strategies ON strategies.id = strategy_results.strategy_id
+            WHERE strategy_results.resolved_at <= ?
+              AND strategies.is_baseline = 0
+            ORDER BY strategy_results.resolved_at, strategy_results.strategy_id
             """,
             (_timestamp(now),),
         ).fetchall()
@@ -451,12 +456,15 @@ class DashboardReadStore:
         rows = self.conn.execute(
             """
             SELECT
-                COALESCE(strategy_definitions.strategy_key, 'legacy') strategy_key,
-                COALESCE(strategy_definitions.version, 'legacy') strategy_version,
-                COALESCE(strategies.definition_lifecycle, 'legacy') creation_lifecycle,
+                COALESCE(strategy_definitions.strategy_key, 'unknown') strategy_key,
+                COALESCE(strategy_definitions.version, 'unknown') strategy_version,
+                COALESCE(strategies.definition_lifecycle, 'unknown') creation_lifecycle,
                 strategies.mode,
-                COALESCE(strategies.decision_phase, research_runs.phase) phase,
-                markets.league, strategies.payload_json,
+                COALESCE(
+                    strategies.decision_phase, research_runs.phase, 'unknown'
+                ) phase,
+                COALESCE(markets.league, 'unknown') league,
+                strategies.payload_json,
                 strategy_results.decision_hit,
                 strategy_results.decision_return_per_share,
                 strategy_results.execution_status,
@@ -475,10 +483,15 @@ class DashboardReadStore:
         grouped: dict[tuple[str, ...], dict[str, Any]] = {}
         for row in rows:
             payload = _object_json(row["payload_json"])
-            coverage = (
-                "double"
-                if len(payload.get("covered_outcomes", ())) == 2
-                else "single"
+            covered_outcomes = payload.get("covered_outcomes")
+            coverage = {
+                1: "single",
+                2: "double",
+            }.get(
+                len(covered_outcomes)
+                if isinstance(covered_outcomes, list | tuple)
+                else 0,
+                "unknown",
             )
             key = (
                 str(row["strategy_key"]),

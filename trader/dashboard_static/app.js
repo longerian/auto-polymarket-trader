@@ -521,6 +521,328 @@ function setRouteHeader(route) {
   }
 }
 
+function svgElement(tag, attributes = {}) {
+  const namespace = ["http:", "//www.w3.org/2000/svg"].join("");
+  const element = document.createElementNS(namespace, tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, String(value));
+  }
+  return element;
+}
+
+function finiteValues(values) {
+  return values.map(Number).filter(Number.isFinite);
+}
+
+function scaledPath(values, width = 720, height = 220) {
+  const numeric = finiteValues(values);
+  if (!numeric.length) return "";
+  const left = 42;
+  const right = width - 18;
+  const top = 18;
+  const bottom = height - 32;
+  const minimum = Math.min(...numeric);
+  const maximum = Math.max(...numeric);
+  const span = maximum - minimum || 1;
+  return numeric.map((value, index) => {
+    const x = numeric.length === 1
+      ? (left + right) / 2
+      : left + (index / (numeric.length - 1)) * (right - left);
+    const y = bottom - ((value - minimum) / span) * (bottom - top);
+    return `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
+  }).join(" ");
+}
+
+function lineChart(points, { label, valueKey, valueLabel, formatter = money }) {
+  if (!points.length) return emptyState(`${label}暂无数据`, "账本还没有可绘制的精确观测值。", { code: "LEDGER / EMPTY" });
+  const values = points.map((point) => Number(point[valueKey]));
+  if (values.some((value) => !Number.isFinite(value))) {
+    return emptyState(`${label}不可用`, "观测值不完整，图表不会用 0 代替缺失数据。", { code: "LEDGER / UNKNOWN" });
+  }
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const svg = svgElement("svg", { viewBox: "0 0 720 220", role: "img", "aria-label": label });
+  svg.classList.add("chart-plot");
+  svg.append(
+    svgElement("line", { x1: 42, y1: 188, x2: 702, y2: 188, class: "chart-axis" }),
+    svgElement("line", { x1: 42, y1: 18, x2: 42, y2: 188, class: "chart-axis" }),
+  );
+  const maximumLabel = svgElement("text", { x: 42, y: 13, class: "chart-axis-label" });
+  maximumLabel.textContent = formatter(maximum);
+  const minimumLabel = svgElement("text", { x: 42, y: 211, class: "chart-axis-label" });
+  minimumLabel.textContent = formatter(minimum);
+  const path = svgElement("path", {
+    d: scaledPath(values, 720, 220),
+    class: "chart-line",
+    fill: "none",
+    "vector-effect": "non-scaling-stroke",
+  });
+  svg.append(maximumLabel, minimumLabel, path);
+
+  const rows = points.map((point) => ({
+    observed: beijingTime(point.occurred_at),
+    value: formatter(point[valueKey]),
+  }));
+  const columns = [
+    { key: "observed", label: "观测时间" },
+    { key: "value", label: valueLabel },
+  ];
+  return node("figure", {
+    className: "chart-panel",
+    children: [
+      node("figcaption", {
+        children: [
+          node("strong", { text: label }),
+          node("span", { text: `${points.length} 个精确观测` }),
+        ],
+      }),
+      svg,
+      node("details", {
+        className: "chart-table-fallback",
+        children: [
+          node("summary", { text: "查看图表数据表" }),
+          dataTable(columns, rows, `${label}数据表`),
+        ],
+      }),
+    ],
+  });
+}
+
+function latestEquity(points) {
+  return points.length ? points[points.length - 1].equity : null;
+}
+
+function maximumDrawdown(points) {
+  const values = points.map((point) => Number(point.equity));
+  if (!values.length || values.some((value) => !Number.isFinite(value))) return null;
+  let peak = values[0];
+  let worst = 0;
+  for (const value of values) {
+    peak = Math.max(peak, value);
+    if (peak > 0) worst = Math.max(worst, (peak - value) / peak);
+  }
+  return worst;
+}
+
+function actualWinRate(points) {
+  if (!points.length) return null;
+  return points.filter((point) => Number(point.realized_pnl) > 0).length / points.length;
+}
+
+function averagePnl(points, direction) {
+  const values = points
+    .map((point) => Number(point.realized_pnl))
+    .filter((value) => Number.isFinite(value) && (direction === "win" ? value > 0 : value < 0));
+  if (!values.length) return null;
+  return values.reduce((total, value) => total + value, 0) / values.length;
+}
+
+function percentage(value) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? `${(numeric * 100).toFixed(1)}%` : "—";
+}
+
+function cumulativeActualPoints(points) {
+  let cumulative = 0;
+  return points.map((point) => {
+    cumulative += Number(point.realized_pnl);
+    return { occurred_at: point.occurred_at, cumulative };
+  });
+}
+
+function tradeDistribution(points) {
+  if (!points.length) {
+    return node("section", {
+      className: "trade-distribution",
+      attrs: { "aria-labelledby": "distribution-heading" },
+      children: [
+        sectionHeading("单笔盈亏分布", "暂无费用完整的已执行交易", { id: "distribution-heading" }),
+      ],
+    });
+  }
+  const values = points.map((point) => Number(point.realized_pnl));
+  if (values.some((value) => !Number.isFinite(value))) {
+    return emptyState("单笔盈亏分布不可用", "交易结果存在缺失值，不会按 0 绘制。", { code: "TRADES / UNKNOWN" });
+  }
+  const maximum = Math.max(...values.map(Math.abs), 1);
+  const list = node("ol", {
+    className: "trade-distribution__list",
+    attrs: { "aria-label": "费用完整的已执行交易盈亏" },
+  });
+  points.forEach((point, index) => {
+    const value = values[index];
+    const state = value > 0 ? "positive" : value < 0 ? "negative" : "flat";
+    const bar = node("span", {
+      className: "trade-distribution__bar",
+      attrs: {
+        "aria-hidden": "true",
+        "data-result": state,
+        style: `width: ${Math.max((Math.abs(value) / maximum) * 100, 1).toFixed(2)}%`,
+      },
+    });
+    list.append(node("li", {
+      children: [
+        node("time", {
+          text: beijingTime(point.occurred_at),
+          attrs: { datetime: point.occurred_at },
+        }),
+        node("span", { className: "trade-distribution__track", children: [bar] }),
+        node("strong", { text: money(value), attrs: { "data-result": state } }),
+      ],
+    }));
+  });
+  return node("section", {
+    className: "trade-distribution",
+    attrs: { "aria-labelledby": "distribution-heading" },
+    children: [
+      sectionHeading("单笔盈亏分布", "每条仅代表费用完整的真实已执行结果", { id: "distribution-heading" }),
+      list,
+    ],
+  });
+}
+
+function actualPerformance(data) {
+  const equity = data.equity_points || [];
+  const actual = data.actual_points || [];
+  const drawdown = maximumDrawdown(equity);
+  const asOf = equity.length ? `截至 ${beijingTime(equity[equity.length - 1].occurred_at)}` : "没有账户快照";
+  const realized = data.actual_realized_pnl?.value;
+  const wins = actual.filter((point) => Number(point.realized_pnl) > 0).length;
+  const losses = actual.filter((point) => Number(point.realized_pnl) < 0).length;
+  const flat = actual.length - wins - losses;
+  return node("section", {
+    className: "performance-ledger section-block",
+    attrs: { "aria-labelledby": "actual-performance-heading" },
+    children: [
+      sectionHeading("账户真实结果", "仅统计有完整成交与费用证据的现金账本", { id: "actual-performance-heading" }),
+      node("div", {
+        className: "metric-grid ledger-rule",
+        children: [
+          metric("账户权益", money(latestEquity(equity)), asOf, equity.length ? "fresh" : "unavailable"),
+          metric("已实现盈亏", money(realized), "仅 execution_status = executed", realized === null || realized === undefined ? "unavailable" : "fresh"),
+          metric("未实现盈亏", "—", "没有单独且完整的成本基础，保持不可用", "unavailable"),
+          metric("最大回撤", drawdown === null ? "—" : percentage(drawdown), "按账户权益高水位计算", drawdown === null ? "unavailable" : "fresh"),
+        ],
+      }),
+      node("div", {
+        className: "metric-grid metric-grid--five",
+        children: [
+          metric("已执行笔数", String(data.actual_executed_count ?? actual.length), "真实执行且费用完整"),
+          metric("胜率", percentage(actualWinRate(actual)), `${wins} 胜 / ${losses} 负 / ${flat} 持平`),
+          metric("平均盈利", money(averagePnl(actual, "win")), "仅盈利的已执行交易"),
+          metric("平均亏损", money(averagePnl(actual, "loss")), "仅亏损的已执行交易"),
+          metric("手续费不完整", String(data.fee_incomplete_count ?? "—"), "排除在真实盈亏之外", data.fee_incomplete_count ? "stop" : "ready"),
+        ],
+      }),
+      node("div", {
+        className: "chart-grid",
+        children: [
+          lineChart(equity, { label: "账户权益曲线", valueKey: "equity", valueLabel: "权益" }),
+          lineChart(cumulativeActualPoints(actual), {
+            label: "累计已实现盈亏",
+            valueKey: "cumulative",
+            valueLabel: "累计已实现盈亏",
+          }),
+        ],
+      }),
+      tradeDistribution(actual),
+      node("p", {
+        className: "ledger-note",
+        text: `交易分布：盈利 ${wins} · 亏损 ${losses} · 持平 ${flat}。手续费不完整记录不会进入已实现盈亏、胜率或平均盈亏。`,
+      }),
+    ],
+  });
+}
+
+function readableGroupValue(value) {
+  if (value === null || value === undefined || value === "" || value === "unknown") return "未知";
+  return modeCopy[value] || value;
+}
+
+function groupActualResult(group) {
+  const count = Number(group.actual_executed_count);
+  if (!Number.isFinite(count)) return "— / —";
+  const pnl = count > 0 ? money(group.actual_realized_pnl) : "—";
+  return `${count} / ${pnl}`;
+}
+
+function decisionPerformance(groups) {
+  const valuesFor = (key) => groups.map((group) => Number(group[key]));
+  const exactSum = (key) => {
+    const values = valuesFor(key);
+    return values.every(Number.isFinite)
+      ? values.reduce((total, value) => total + value, 0)
+      : null;
+  };
+  const sampleCount = exactSum("sample_count");
+  const hitCount = exactSum("hit_count");
+  const decisionReturn = exactSum("decision_return");
+  const smallSample = groups.some((group) => group.sample_label === "<30");
+  const rows = groups.map((group) => ({
+    version: `${readableGroupValue(group.strategy_key)} / ${readableGroupValue(group.strategy_version)}`,
+    lifecycle: readableGroupValue(group.creation_lifecycle),
+    mode: readableGroupValue(group.mode),
+    phase: readableGroupValue(group.phase),
+    league: readableGroupValue(group.league),
+    coverage: group.coverage === "single" ? "单结果" : group.coverage === "double" ? "双结果" : "未知",
+    sample: group.sample_label === "<30" ? `${group.sample_count}（<30）` : String(group.sample_count),
+    hitRate: percentage(group.hit_rate),
+    decisionReturn: Number.isFinite(Number(group.decision_return)) ? Number(group.decision_return).toFixed(3) : "—",
+    actual: groupActualResult(group),
+    feeIncomplete: group.fee_incomplete_count === null || group.fee_incomplete_count === undefined
+      ? "—"
+      : String(group.fee_incomplete_count),
+    extrapolation: group.annualized_return === null || group.annualized_return === undefined
+      ? "不提供"
+      : percentage(group.annualized_return),
+  }));
+  const columns = [
+    { key: "version", label: "策略 / 版本" },
+    { key: "lifecycle", label: "创建状态" },
+    { key: "mode", label: "模式" },
+    { key: "phase", label: "阶段" },
+    { key: "league", label: "赛事" },
+    { key: "coverage", label: "覆盖" },
+    { key: "sample", label: "样本" },
+    { key: "hitRate", label: "命中率" },
+    { key: "decisionReturn", label: "每份累计回报" },
+    { key: "actual", label: "真实执行 / 盈亏" },
+    { key: "feeIncomplete", label: "费用不完整" },
+    { key: "extrapolation", label: "年化 / 外推" },
+  ];
+  return node("section", {
+    className: "performance-groups section-block",
+    attrs: { "aria-labelledby": "decision-performance-heading" },
+    children: [
+      sectionHeading("策略决策评估", "非现金盈亏；用于验证选择规则，不等于账户收益", { id: "decision-performance-heading" }),
+      node("div", {
+        className: "metric-grid",
+        children: [
+          metric("决策样本", sampleCount === null ? "—" : String(sampleCount), smallSample ? "样本少于 30 场，仅观察" : "按实际版本与策略字段分组"),
+          metric(
+            "决策命中率",
+            sampleCount && hitCount !== null ? percentage(hitCount / sampleCount) : "—",
+            hitCount === null ? "命中数据不可用" : `${hitCount} 次命中`,
+          ),
+          metric(
+            "非现金盈亏",
+            sampleCount && decisionReturn !== null ? decisionReturn.toFixed(3) : "—",
+            "每份合约决策回报累计",
+          ),
+          metric("年化 / 外推", "不提供", "小样本不年化、不推断未来收益"),
+        ],
+      }),
+      groups.length
+        ? dataTable(columns, rows, "策略版本、模式、赛事、阶段与覆盖表现")
+        : emptyState("暂无策略评估", "保存并结算策略后，这里会显示非现金决策评估。", { code: "DECISION / EMPTY" }),
+      node("p", {
+        className: "ledger-note",
+        text: "真实现金结果与决策评估不可相加。未知版本、阶段、赛事或覆盖会明确显示为“未知”，不会归零。",
+      }),
+    ],
+  });
+}
+
 async function renderRoutePlaceholder(route) {
   const copy = routeCopy[route];
   app.setAttribute("aria-busy", "true");
@@ -602,7 +924,38 @@ async function renderOverview() {
 }
 
 async function renderPerformance() {
-  await renderRoutePlaceholder("performance");
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取资产与表现",
+    "从本地只读账本加载真实账户结果与策略决策评估。",
+    { code: "GET / PERFORMANCE" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/performance", activeRequest.signal);
+    updateOperationsStrip(data);
+    app.replaceChildren(
+      node("div", {
+        className: "command-toolbar",
+        children: [node("p", { text: "只读复盘；现金账本与策略评估使用不同口径。" })],
+      }),
+      actualPerformance(data),
+      decisionPerformance(data.groups || []),
+    );
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "资产数据暂时不可用",
+      "返回 Codex 检查本地账本；本页不会用 0 填补缺失结果。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
 }
 
 async function renderDiagnostics() {

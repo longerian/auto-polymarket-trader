@@ -291,7 +291,7 @@ def test_performance_keeps_actual_cash_and_decision_ledgers_separate(tmp_path):
                 valid_until, payload_json, decision_phase, created_at
             ) VALUES (
                 's-paper', 'r-paper', 'm-final', 'aggressive', 0, 'settled',
-                '2026-07-20T17:00:00Z', '{"covered_outcomes":["away"]}',
+                '2026-07-20T17:00:00Z', '{}',
                 'T2', '2026-07-18T09:00:00Z'
             );
             INSERT INTO strategy_results(
@@ -320,6 +320,133 @@ def test_performance_keeps_actual_cash_and_decision_ledgers_separate(tmp_path):
         assert len(view.groups) == 2
         assert all(group.not_cash_pnl is True for group in view.groups)
         assert sum(group.decision_return for group in view.groups) == Decimal("-0.20")
+        assert {group.strategy_key for group in view.groups} == {"unknown"}
+        assert {group.strategy_version for group in view.groups} == {"unknown"}
+        assert {group.coverage for group in view.groups} == {"double", "unknown"}
+    finally:
+        store.close()
+
+
+def test_performance_excludes_baselines_and_incomplete_fees_from_actuals(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.executescript(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-exact', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}');
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES
+                (
+                    's-exact', 'r-exact', 'm-final', 'conservative', 0, 'settled',
+                    '2026-07-20T17:00:00Z', '{"covered_outcomes":["home","draw"]}',
+                    'T24', '2026-07-18T08:00:00Z'
+                ),
+                (
+                    's-baseline', 'r-exact', 'm-final', 'conservative', 1, 'settled',
+                    '2026-07-20T17:00:00Z', '{"covered_outcomes":["home"]}',
+                    'T24', '2026-07-18T08:00:00Z'
+                ),
+                (
+                    's-fee-missing', 'r-exact', 'm-final', 'conservative', 0,
+                    'settled', '2026-07-20T17:00:00Z',
+                    '{"covered_outcomes":["draw"]}', 'T24',
+                    '2026-07-18T08:00:00Z'
+                );
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES
+                (
+                    's-exact', 'm-final', '2026-07-19T07:00:00Z', 'home',
+                    1, '0.20', 'executed', '2.00', '{"not_cash_pnl":true}'
+                ),
+                (
+                    's-baseline', 'm-final', '2026-07-19T07:10:00Z', 'home',
+                    1, '0.50', 'executed', '50.00', '{"not_cash_pnl":true}'
+                ),
+                (
+                    's-fee-missing', 'm-final', '2026-07-19T07:20:00Z', 'home',
+                    0, '-0.29', 'fee_incomplete', NULL, '{"not_cash_pnl":true}'
+                );
+            """
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        view = store.performance(NOW)
+        assert view.actual_realized_pnl.value == Decimal("2.00")
+        assert view.actual_executed_count == 1
+        assert view.fee_incomplete_count == 1
+        assert [point.strategy_id for point in view.actual_points] == ["s-exact"]
+    finally:
+        store.close()
+
+
+def test_performance_groups_by_version_mode_phase_league_and_coverage(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        definition_id = writable.execute(
+            """
+            SELECT id FROM strategy_definitions
+            WHERE strategy_key = 'football_1x2_coverage' AND version = '1.0.0'
+            """
+        ).fetchone()[0]
+        writable.execute(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-versioned', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}')
+            """
+        )
+        writable.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, strategy_definition_id,
+                decision_phase, definition_lifecycle, created_at
+            ) VALUES (
+                's-versioned', 'r-versioned', 'm-final', 'conservative', 0,
+                'settled', '2026-07-20T17:00:00Z',
+                '{"covered_outcomes":["home","draw"]}', ?, 'T24', 'live',
+                '2026-07-18T08:00:00Z'
+            )
+            """,
+            (definition_id,),
+        )
+        writable.execute(
+            """
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES (
+                's-versioned', 'm-final', '2026-07-19T07:00:00Z', 'home',
+                1, '0.20', 'executed', '2.00', '{"not_cash_pnl":true}'
+            )
+            """
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        group = store.performance(NOW).groups[0]
+        assert group.strategy_key == "football_1x2_coverage"
+        assert group.strategy_version == "1.0.0"
+        assert group.mode == "conservative"
+        assert group.phase == "T24"
+        assert group.league == "fifwc"
+        assert group.coverage == "double"
+        assert group.sample_label == "<30"
+        assert group.annualized_return is None
     finally:
         store.close()
 

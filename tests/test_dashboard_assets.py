@@ -130,3 +130,67 @@ def test_overview_keeps_global_workflow_separate_and_labels_sections():
     assert '"aria-labelledby": "strategy-heading"' in script
     assert 'id: "alerts-heading"' in script
     assert 'id: "strategy-heading"' in script
+
+
+def test_performance_renderer_keeps_cash_and_decision_ledgers_visibly_separate():
+    script = asset("app.js")
+
+    for token in (
+        "function lineChart",
+        "function scaledPath",
+        "function actualPerformance",
+        "function decisionPerformance",
+        "function tradeDistribution",
+        "function groupActualResult",
+        "账户真实结果",
+        "策略决策评估",
+        "非现金盈亏",
+        "手续费不完整",
+        "样本少于 30 场",
+        'role: "img"',
+        '"aria-label": label',
+        'dataTable(columns, rows, `${label}数据表`)',
+        "annualized_return",
+        "单笔盈亏分布",
+    ):
+        assert token in script
+
+    assert "canvas" not in script.lower()
+    assert "chart.js" not in script.lower()
+    assert "annualized_return ||" not in script
+    assert "group.sample_count || 0" not in script
+    assert "actual: groupActualResult(group)" in script
+
+
+def test_performance_renderer_uses_exact_series_and_truthful_missing_values():
+    script = asset("app.js")
+
+    for token in (
+        "latestEquity",
+        "maximumDrawdown",
+        "actualWinRate",
+        "averagePnl",
+        'metric("未实现盈亏", "—"',
+        "data.actual_points || []",
+        "data.equity_points || []",
+        'method: "GET"',
+    ):
+        assert token in script
+
+
+def test_performance_styles_define_a_ledger_plot_and_responsive_group_table():
+    styles = asset("styles.css")
+
+    for token in (
+        ".performance-ledger",
+        ".ledger-rule",
+        ".chart-panel",
+        ".chart-plot",
+        ".chart-axis",
+        ".chart-table-fallback",
+        ".performance-groups",
+        ".ledger-note",
+        ".trade-distribution",
+        ".trade-distribution__bar",
+    ):
+        assert token in styles
