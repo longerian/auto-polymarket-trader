@@ -13,6 +13,14 @@ BASE_AUTOMATION_RRULE = (
     "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
 )
 BASE_AUTOMATION_TIMEZONE = "Asia/Shanghai"
+BASE_AUTOMATION_PROMPT = (
+    "Use $run-polymarket-daily to resume or create today's workflow in "
+    "automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 "
+    "research and read-only preflight, update local SQLite/reports/diagnostics, "
+    "and report only actionable changes. Never submit, cancel, replace, close, "
+    "or reprice a real order. If approval is required, display the exact "
+    "snapshot and wait for the user in an interactive task."
+)
 
 REMOTE_MUTATIONS = frozenset({"submit", "cancel", "replace", "close", "reprice"})
 BACKGROUND_ACTIONS = frozenset(
@@ -52,6 +60,23 @@ def t2_scheduled_for(kickoff: datetime) -> datetime:
     if kickoff.tzinfo is None or kickoff.utcoffset() is None:
         raise ValueError("kickoff must be timezone-aware")
     return kickoff.astimezone(UTC) - timedelta(hours=2)
+
+
+def build_base_directive(
+    workflow_id: str,
+    scheduled_for: datetime,
+) -> AutomationDirective:
+    if not workflow_id.strip():
+        raise ValueError("workflow_id must not be empty")
+    if scheduled_for.tzinfo is None or scheduled_for.utcoffset() is None:
+        raise ValueError("scheduled_for must be timezone-aware")
+    return AutomationDirective(
+        kind=AutomationKind.BASE,
+        workflow_id=workflow_id,
+        scheduled_for=scheduled_for.astimezone(UTC),
+        market_id=None,
+        prompt=BASE_AUTOMATION_PROMPT,
+    )
 
 
 def build_t2_directive(

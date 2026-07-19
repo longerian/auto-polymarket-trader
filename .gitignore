@@ -8,6 +8,8 @@ data/*.db
 data/*.db-*
 reports/*
 runs/
+automation-runs/
+.codex/automation-runs/
 
 # Python
 __pycache__/

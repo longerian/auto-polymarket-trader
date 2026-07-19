@@ -240,14 +240,19 @@ class CodexTraderApp:
             remote_writes_allowed = False
         service = self._operations_builder(self, hours)
         now = datetime.now(UTC)
+        background = workflow_source is WorkflowSource.AUTOMATION
         if workflow_id is not None:
-            result = service.resume(workflow_id, now=now)
+            result = service.resume(workflow_id, now=now, background=background)
         else:
             current = service.operations.latest_active_workflow()
             result = (
-                service.resume(current.id, now=now)
+                service.resume(current.id, now=now, background=background)
                 if current is not None
-                else service.create(source=workflow_source, now=now)
+                else service.create(
+                    source=workflow_source,
+                    now=now,
+                    background=background,
+                )
             )
         return self._operations_payload(
             result,

@@ -78,6 +78,27 @@ minimum for the exact selected strategy token, interpret it as contract shares,
 and fail closed when it is missing or non-positive. Do not switch strategy mode
 or token merely to satisfy the minimum.
 
+## Scheduled operations remain read-only
+
+The repository skill `$run-polymarket-daily` is the normal conversational entry.
+The base Scheduled task runs every six hours at 00:00, 06:00, 12:00, and 18:00
+Asia/Shanghai; accepted T-24 candidates create one named T-2 one-shot at kickoff
+minus two hours. Both paths must invoke `daily-run --source automation
+--read-only --hours 48 --json`, persist a base/T-2 automation occurrence, and
+keep `remote_writes_allowed` false. Never submit, cancel, replace, close, or
+reprice from a scheduled task.
+
+Keep the production recurring task paused until this branch is integrated into
+the primary checkout. A worktree dry run is manual, fake/read-only, and its
+local scheduling artifact must be archived afterward. Production requires the
+computer on, Codex desktop running, and the primary project available. Findings
+belong in the Scheduled inbox; pause/resume is managed through Codex Scheduled
+tasks and never grants trade approval.
+
+Only `批准当前策略` or `approve the current strategy` may approve the one exact
+snapshot shown in an interactive task. Ordinary acknowledgements do not count,
+and any material snapshot change requires fresh approval.
+
 ## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
 
 Do not fabricate probabilities, reintroduce Kelly sizing, log private keys,

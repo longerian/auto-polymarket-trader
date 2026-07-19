@@ -1,7 +1,7 @@
 import json
 import re
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass, is_dataclass
+from dataclasses import asdict, dataclass, is_dataclass, replace
 from datetime import UTC, datetime
 from decimal import Decimal
 from enum import Enum
@@ -12,7 +12,12 @@ from uuid import uuid4
 
 from pydantic import BaseModel
 
-from trader.automation import build_t2_directive, t2_scheduled_for
+from trader.automation import (
+    build_base_directive,
+    build_t2_directive,
+    record_automation_result,
+    t2_scheduled_for,
+)
 from trader.daily import (
     DailyFinalizeResult,
     DailyManifest,
@@ -147,14 +152,35 @@ class DailyOperationsService:
         }
 
     def create(
-        self, *, source: WorkflowSource, now: datetime
+        self,
+        *,
+        source: WorkflowSource,
+        now: datetime,
+        background: bool = False,
     ) -> AdvanceResult:
         now = _utc_datetime(now)
         workflow_id = f"wf-{now.strftime('%Y%m%dT%H%M%SZ')}-{uuid4().hex[:12]}"
         self.operations.create_workflow(workflow_id, source, now)
-        return self.resume(workflow_id, now=now)
+        return self.resume(workflow_id, now=now, background=background)
 
     def resume(
+        self,
+        workflow_id: str,
+        *,
+        now: datetime,
+        candidate_key: str | None = None,
+        background: bool = False,
+    ) -> AdvanceResult:
+        result = self._resume(
+            workflow_id,
+            now=now,
+            candidate_key=candidate_key,
+        )
+        if not background:
+            return result
+        return self._record_background_occurrence(result, _utc_datetime(now))
+
+    def _resume(
         self,
         workflow_id: str,
         *,
@@ -242,6 +268,40 @@ class DailyOperationsService:
                 return outcome
             run = self.operations.load_workflow(workflow_id)
         return self._result(run, candidate_key=candidate_key)
+
+    def _record_background_occurrence(
+        self,
+        result: AdvanceResult,
+        now: datetime,
+    ) -> AdvanceResult:
+        visible = result
+        if (
+            result.status is WorkflowStatus.ACTIVE
+            and result.required_action != "none"
+        ):
+            visible = replace(result, status=WorkflowStatus.WAITING)
+        automation_status = (
+            "failed"
+            if visible.status is WorkflowStatus.FAILED
+            else "completed"
+        )
+        occurrence_key = sha256(
+            f"{visible.workflow_id}:{now.isoformat()}".encode()
+        ).hexdigest()[:24]
+        record_automation_result(
+            self.operations,
+            run_id=f"base-{occurrence_key}",
+            directive=build_base_directive(visible.workflow_id, now),
+            status=automation_status,
+            finding={
+                "blockers": list(visible.blockers),
+                "required_action": visible.required_action,
+                "workflow_stage": visible.stage.value,
+                "workflow_status": visible.status.value,
+            },
+            now=now,
+        )
+        return visible
 
     def status(
         self, workflow_id: str, *, candidate_key: str | None = None

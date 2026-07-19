@@ -27,6 +27,13 @@ python trader.py daily-run --source automation --read-only --hours 48 --json
 Treat `remote_writes_allowed: false` as mandatory. An unchanged healthy run may
 update its local heartbeat without generating a noisy finding.
 
+Keep the production recurring task **PAUSED** while this feature branch is not
+integrated into the primary checkout. A development dry run may be triggered
+manually against the feature worktree, but it must remain read-only. After
+integration, bind the recurring task to the primary checkout and resume it from
+Codex Scheduled tasks so its SQLite and run artifacts are the same ones used by
+interactive operation.
+
 ## Match-specific T-2 one-shot
 
 Schedule exactly one current-lineage one-shot at kickoff minus two hours. Convert
@@ -58,3 +65,15 @@ scheduled runs share SQLite, run artifacts, and environment configuration. Keep
 the computer powered on, Codex desktop running, and the project available. Do
 not create the Scheduled task merely by reading this reference; task creation is
 a separate explicit setup step.
+
+Each occurrence appears in the Codex Scheduled inbox. Report actionable changes,
+approval requests, blockers, missing T-2 checks, or repeated failures there;
+healthy unchanged cycles should be quiet apart from their local heartbeat. Pause
+or resume the recurring task through Codex Scheduled tasks. Pausing the base task
+does not authorize any pending one-shot or trade, and resuming it never converts
+ordinary conversation into trade approval.
+
+Generated dry-run scheduling artifacts belong under `automation-runs/` (or
+`.codex/automation-runs/`) and are local-only. Archive and remove fake one-shot
+artifacts after testing; the checked-in `.agents/skills/run-polymarket-daily/`
+skill remains version controlled.

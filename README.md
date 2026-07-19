@@ -67,6 +67,44 @@ reasons.
 
 ## Codex daily decision workflow
 
+### Conversational entry and lightweight automation
+
+Normal operation does not require memorizing commands. In a Codex conversation,
+ask for examples such as:
+
+- `运行今天的足球交易流程，只做只读研究和预检`
+- `扫描未来 48 小时的五大联赛和世界杯 90 分钟胜平负盘口`
+- `继续当前流程，并告诉我下一步需要什么`
+- `比较这场比赛的保守、平衡和激进策略，不要交易`
+- `同步余额、持仓、订单和结算，然后显示诊断`
+
+Codex uses the repository skill
+`$run-polymarket-daily` and the deterministic JSON CLI behind it. Research and
+scheduled runs may read remote data and write SQLite, reports, diagnostics, and
+run artifacts locally. They cannot submit, cancel, replace, close, or reprice a
+real order.
+
+The lightweight recurring task runs at 00:00, 06:00, 12:00, and 18:00
+Asia/Shanghai. An accepted T-24 candidate produces exactly one event-specific
+read-only recheck for kickoff minus two hours. The six-hour cycle and T-2
+one-shot findings appear in the Codex Scheduled inbox; unchanged healthy cycles
+do not need a noisy alert. The computer must stay powered on, Codex desktop must
+be running, and the project directory must remain available.
+
+The production recurring task remains **PAUSED until this branch is integrated
+into the primary checkout**. Development dry runs use the feature worktree and
+remain fake/read-only. After integration, bind the task to the primary checkout
+so interactive and scheduled runs share `data/trader.db` and `runs/`. Pause or
+resume it from Codex Scheduled tasks, or ask Codex to do so. Pausing automation
+does not alter existing orders or authorize any remote action.
+
+If a strategy reaches the live gate, Codex displays its exact snapshot and
+waits in an interactive task. Only the exact phrase `批准当前策略` or
+`approve the current strategy` authorizes that single unchanged snapshot.
+`继续`, `可以`, `确认`, and ordinary conversation never authorize a trade.
+Any price, size, fee, account, research, market, or preflight change invalidates
+the approval and requires a new displayed snapshot.
+
 Prepare the next 48 hours of eligible matches using public data only:
 
 ```powershell
