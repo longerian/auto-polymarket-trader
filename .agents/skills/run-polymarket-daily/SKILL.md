@@ -25,8 +25,9 @@ cite every source used in the conversational conclusion.
    blockers. Keep conservative, balanced, and aggressive comparisons distinct;
    never fall back automatically to a riskier mode.
 5. For “打开运营面板” or an equivalent request, read the dashboard procedure in
-   [references/workflow.md](references/workflow.md), health-check or start it, and
-   open it for the user. Never ask the user to type the server command.
+   [references/workflow.md](references/workflow.md), follow its bounded
+   health-check/start policy, and open it for the user. Never ask the user to type
+   the server command.
 
 Load only the reference needed for the current action:
 

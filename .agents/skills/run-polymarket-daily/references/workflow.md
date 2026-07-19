@@ -20,15 +20,19 @@ approval phrase. Do not alter or transliterate that phrase after reading it.
 
 When the user says “打开运营面板” or asks to open the operations dashboard:
 
-1. Health-check `http://127.0.0.1:8765/api/meta` with a short timeout.
+1. Health-check `http://127.0.0.1:8765/api/meta` with a 2-second timeout.
 2. If it is unavailable, start `python trader.py dashboard --host 127.0.0.1
    --port 8765` from the repository root with PowerShell `Start-Process` and
-   `-WindowStyle Hidden`; do not attach a visible terminal.
-3. Poll the same health endpoint until it succeeds or report a sanitized local
-   startup failure. Do not load wallet credentials or substitute a non-loopback
-   host.
-4. Navigate the in-app browser to `http://127.0.0.1:8765/`.
-5. Report the `generated_at` data timestamp and `freshness` returned by
+   `-WindowStyle Hidden -PassThru`; retain the child process handle and do not
+   attach a visible terminal.
+3. Poll the same health endpoint every 500 milliseconds for at most 20 attempts
+   and 10 seconds overall. Limit each request to the remaining deadline and stop
+   early if the child process exits when that state is observable.
+4. On success, continue. On child exit or deadline expiry, report only a
+   sanitized local startup failure and stop; do not retry indefinitely. Do not
+   load wallet credentials or substitute a non-loopback host.
+5. Navigate the in-app browser to `http://127.0.0.1:8765/`.
+6. Report the `generated_at` data timestamp and `freshness` returned by
    `/api/meta`. Never present unavailable or stale data as current.
 
 Never ask the user to type the dashboard command. The dashboard is GET-only and

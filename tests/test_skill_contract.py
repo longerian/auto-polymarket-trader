@@ -147,6 +147,17 @@ def test_skill_opens_dashboard_without_asking_user_to_type_a_command() -> None:
     assert "submit, cancel, replace, close, or reprice" in combined
 
 
+def test_dashboard_startup_policy_is_exactly_bounded() -> None:
+    workflow = _read("references/workflow.md")
+
+    assert "2-second timeout" in workflow
+    assert "every 500 milliseconds" in workflow
+    assert "at most 20 attempts" in workflow
+    assert "10 seconds overall" in workflow
+    assert "child process exits" in workflow
+    assert "do not retry indefinitely" in workflow
+
+
 def test_openai_metadata_is_minimal_and_quotes_skill_invocation() -> None:
     text = _read("agents/openai.yaml")
 
