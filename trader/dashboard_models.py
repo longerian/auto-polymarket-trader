@@ -1,0 +1,194 @@
+from datetime import datetime, timedelta
+from decimal import Decimal
+from enum import StrEnum
+from typing import Any, Self
+
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+
+
+class Freshness(StrEnum):
+    FRESH = "fresh"
+    STALE = "stale"
+    UNKNOWN = "unknown"
+    UNAVAILABLE = "unavailable"
+
+
+class DashboardModel(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    @field_validator("*", mode="after")
+    @classmethod
+    def _require_utc_datetimes(cls, value: Any) -> Any:
+        if isinstance(value, datetime):
+            if value.tzinfo is None or value.utcoffset() != timedelta(0):
+                raise ValueError("dashboard timestamps must be aware UTC timestamps")
+        return value
+
+
+class MoneyMetric(DashboardModel):
+    value: Decimal | None
+    currency: str = "USDC"
+    as_of: datetime | None
+    freshness: Freshness
+
+
+class AccountOverview(DashboardModel):
+    cash: MoneyMetric
+    position_value: MoneyMetric
+    equity: MoneyMetric
+    open_risk: MoneyMetric
+    freshness: Freshness
+
+
+class StrategyView(DashboardModel):
+    strategy_id: str
+    mode: str
+    covered_outcomes: tuple[str, ...]
+    limit_price: Decimal | None
+    current_ask: Decimal | None
+    maximum_cost: Decimal | None
+    max_loss: Decimal | None
+    status: str
+    freshness: Freshness
+
+
+class UpcomingMatchView(DashboardModel):
+    market_id: str
+    event_id: str
+    league: str
+    title: str
+    kickoff_at: datetime
+    quote_as_of: datetime | None
+    freshness: Freshness
+    strategies: tuple[StrategyView, ...] = ()
+
+
+class WorkflowView(DashboardModel):
+    id: str
+    source: str
+    status: str
+    stage: str
+    next_action: str | None
+    daily_run_id: str | None
+    updated_at: datetime
+    freshness: Freshness
+
+
+class AlertView(DashboardModel):
+    id: str
+    severity: str
+    title: str
+    message: str
+    scope_type: str
+    scope_id: str
+    approval_required: bool
+    updated_at: datetime
+    freshness: Freshness
+
+
+class OverviewView(DashboardModel):
+    generated_at: datetime
+    account: AccountOverview
+    upcoming_matches: tuple[UpcomingMatchView, ...]
+    workflows: tuple[WorkflowView, ...]
+    alerts: tuple[AlertView, ...]
+    next_automation_at: datetime | None
+
+
+class EquityPoint(DashboardModel):
+    occurred_at: datetime
+    equity: Decimal
+
+
+class ActualPnlPoint(DashboardModel):
+    occurred_at: datetime
+    strategy_id: str
+    realized_pnl: Decimal
+
+
+class PerformanceGroup(DashboardModel):
+    strategy_key: str
+    strategy_version: str
+    creation_lifecycle: str
+    mode: str
+    phase: str
+    league: str
+    coverage: str
+    sample_count: int
+    hit_count: int
+    hit_rate: Decimal | None
+    decision_return: Decimal
+    actual_executed_count: int
+    actual_realized_pnl: Decimal
+    fee_incomplete_count: int
+    sample_label: str
+    annualized_return: Decimal | None = None
+    not_cash_pnl: bool = True
+
+    @model_validator(mode="after")
+    def _decision_ledger_is_always_non_cash(self) -> Self:
+        if not self.not_cash_pnl:
+            raise ValueError("decision evaluation must be labeled not cash P&L")
+        return self
+
+
+class PerformanceView(DashboardModel):
+    generated_at: datetime
+    equity_points: tuple[EquityPoint, ...]
+    actual_points: tuple[ActualPnlPoint, ...]
+    actual_realized_pnl: MoneyMetric
+    actual_executed_count: int
+    fee_incomplete_count: int
+    groups: tuple[PerformanceGroup, ...]
+
+
+class DiagnosticView(DashboardModel):
+    id: int
+    code: str
+    severity: str
+    scope_type: str
+    scope_id: str
+    status: str
+    approval_required: bool
+    evidence: dict[str, Any]
+    recommendation: str
+    first_seen_at: datetime
+    last_seen_at: datetime
+    occurrence_count: int
+    resolved_at: datetime | None
+    freshness: Freshness
+
+
+class AutomationRunView(DashboardModel):
+    id: str
+    kind: str
+    workflow_id: str
+    scheduled_for: datetime
+    started_at: datetime | None
+    completed_at: datetime | None
+    status: str
+    freshness: Freshness
+
+
+class DiagnosticsView(DashboardModel):
+    generated_at: datetime
+    open_items: tuple[DiagnosticView, ...]
+    recently_resolved: tuple[DiagnosticView, ...]
+    automation_runs: tuple[AutomationRunView, ...]
+
+
+class OrderTimelineEvent(DashboardModel):
+    kind: str
+    occurred_at: datetime
+    summary: str
+    evidence: dict[str, Any]
+
+
+class OrderTimelineView(DashboardModel):
+    generated_at: datetime
+    order_id: int
+    strategy_id: str
+    remote_order_id: str | None
+    status: str
+    events: tuple[OrderTimelineEvent, ...]
+
