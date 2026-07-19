@@ -136,6 +136,25 @@ def test_overview_route_returns_json_and_security_headers(running_dashboard):
 
 
 @pytest.mark.parametrize(
+    ("path", "content_type", "marker"),
+    [
+        ("/", "text/html", '<nav aria-label="主导航">'),
+        ("/styles.css", "text/css", "--floodlight-ink: #071014"),
+        ("/app.js", "text/javascript", "const routes ="),
+    ],
+)
+def test_fixed_static_routes_serve_packaged_assets(
+    running_dashboard, path, content_type, marker
+):
+    status, headers, body = _request(running_dashboard, "GET", path)
+
+    assert status == 200
+    assert headers["Content-Type"].startswith(content_type)
+    assert headers["Content-Security-Policy"] == "default-src 'self'"
+    assert marker in body
+
+
+@pytest.mark.parametrize(
     ("path", "expected_key"),
     [
         ("/api/meta", "schema_version"),

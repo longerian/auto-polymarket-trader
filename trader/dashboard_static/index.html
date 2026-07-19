@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#071014">
+    <title>Polymarket 赛事运营台</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#app">跳到主内容</a>
+    <div class="app-shell">
+      <aside class="rail">
+        <a class="brand" href="#/overview" aria-label="Polymarket 运营台首页">
+          <span class="brand-mark" aria-hidden="true">PM</span>
+        </a>
+        <nav aria-label="主导航">
+          <a data-route="overview" href="#/overview">
+            <span class="nav-index" aria-hidden="true">01</span>
+            <span class="nav-label">比赛日</span>
+          </a>
+          <a data-route="performance" href="#/performance">
+            <span class="nav-index" aria-hidden="true">02</span>
+            <span class="nav-label">资产与表现</span>
+          </a>
+          <a data-route="diagnostics" href="#/diagnostics">
+            <span class="nav-index" aria-hidden="true">03</span>
+            <span class="nav-label">诊断与恢复</span>
+          </a>
+        </nav>
+        <p class="read-only-mark"><span aria-hidden="true">●</span> 只读</p>
+      </aside>
+
+      <section class="workspace">
+        <div class="operations-strip" aria-label="赛事运营时钟">
+          <div class="clock-cell clock-cell--primary">
+            <span class="strip-label">北京时间</span>
+            <time id="beijing-clock" datetime="">—</time>
+          </div>
+          <div class="clock-cell">
+            <span class="strip-label">数据鲜度</span>
+            <span id="data-freshness" class="strip-value" data-state="unknown">等待数据</span>
+          </div>
+          <div class="clock-cell">
+            <span class="strip-label">下次自动运行</span>
+            <time id="next-automation" class="strip-value" datetime="">—</time>
+          </div>
+          <div class="clock-cell clock-cell--mode">
+            <span class="strip-label">系统边界</span>
+            <span class="strip-value">本地 · 只读</span>
+          </div>
+        </div>
+
+        <header id="page-header" class="page-header">
+          <div>
+            <p id="page-kicker" class="page-kicker">赛事运营 / MATCH OPS</p>
+            <h1 id="page-title">比赛日</h1>
+          </div>
+          <p id="page-summary" class="page-summary">下一场比赛、当前阶段与阻断一目了然。</p>
+        </header>
+
+        <main id="app" tabindex="-1" aria-live="polite" aria-busy="true">
+          <section class="empty-state" aria-label="正在读取运营数据">
+            <p class="empty-state__code">READ / 001</p>
+            <h2>正在读取本地运营账本</h2>
+            <p>面板仅发起 GET 请求，不会批准、下单或修复任何状态。</p>
+          </section>
+        </main>
+      </section>
+    </div>
+    <noscript>该只读运营台需要 JavaScript 来显示本地数据。</noscript>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
