@@ -258,6 +258,79 @@ def test_invalid_decimal_is_sanitized_as_dashboard_unavailable(tmp_path):
     assert "TOP_SECRET" not in body
 
 
+def test_diagnostics_api_recursively_redacts_adversarial_secret_keys(tmp_path):
+    path = _database(tmp_path)
+    evidence = {
+        "apiKey": "LEAK_API_KEY",
+        "Authorization": "LEAK_AUTHORIZATION",
+        "password": "LEAK_PASSWORD",
+        "auth": "LEAK_AUTH",
+        "authentication": "LEAK_AUTHENTICATION",
+        "access-token": "LEAK_ACCESS_TOKEN",
+        "client_secret": "LEAK_CLIENT_SECRET",
+        "passphrase": "LEAK_PASSPHRASE",
+        "privateKey": "LEAK_PRIVATE_KEY",
+        "mnemonic": "LEAK_MNEMONIC",
+        "bearerToken": "LEAK_BEARER",
+        "remote_order_id": "remote-99",
+        "token_id": "public-token-id",
+        "nested": [{"refreshToken": "LEAK_REFRESH_TOKEN"}],
+    }
+    with sqlite3.connect(path) as conn:
+        cursor = conn.execute(
+            """
+            INSERT INTO diagnostics(
+                code, severity, scope_type, scope_id, status,
+                approval_required, evidence_json, recommendation,
+                first_seen_at, last_seen_at, occurrence_count, resolved_at
+            ) VALUES (
+                'adversarial_evidence', 'blocker', 'order', '99', 'open',
+                0, ?, 'Return to Codex', '2026-07-19T07:30:00Z',
+                '2026-07-19T07:59:00Z', 1, NULL
+            )
+            """,
+            (json.dumps(evidence),),
+        )
+        conn.execute(
+            """
+            INSERT INTO diagnostic_events(
+                diagnostic_id, occurred_at, event_type, prior_state_json,
+                evidence_json, new_state_json
+            ) VALUES (?, '2026-07-19T07:59:00Z', 'opened', NULL, ?, NULL)
+            """,
+            (
+                int(cursor.lastrowid),
+                json.dumps({"nested": [{"password": "LEAK_EVENT_PASSWORD"}]}),
+            ),
+        )
+
+    with _running(path) as server:
+        status, _, body = _request(server, "GET", "/api/diagnostics")
+
+    assert status == 200
+    for secret in (
+        "LEAK_API_KEY",
+        "LEAK_AUTHORIZATION",
+        "LEAK_PASSWORD",
+        "LEAK_AUTH",
+        "LEAK_AUTHENTICATION",
+        "LEAK_ACCESS_TOKEN",
+        "LEAK_CLIENT_SECRET",
+        "LEAK_PASSPHRASE",
+        "LEAK_PRIVATE_KEY",
+        "LEAK_MNEMONIC",
+        "LEAK_BEARER",
+        "LEAK_REFRESH_TOKEN",
+        "LEAK_EVENT_PASSWORD",
+    ):
+        assert secret not in body
+    item = json.loads(body)["open_items"][0]
+    assert item["evidence"]["remote_order_id"] == "remote-99"
+    assert item["evidence"]["token_id"] == "public-token-id"
+    assert item["evidence"]["apiKey"] == "[redacted]"
+    assert item["events"][0]["evidence"]["nested"][0]["password"] == "[redacted]"
+
+
 def test_request_log_contains_only_method_path_and_status(running_dashboard, caplog):
     caplog.set_level("INFO", logger="trader.dashboard_server")
 

@@ -24,6 +24,7 @@ def execute_js_segment(start: str, end: str, expression: str):
         check=True,
         capture_output=True,
         text=True,
+        encoding="utf-8",
     )
     return json.loads(result.stdout)
 
@@ -303,3 +304,69 @@ def test_diagnostics_styles_use_incident_tape_progressive_disclosure():
         ".reconciliation-table",
     ):
         assert token in styles
+
+
+def test_schedule_refresh_executes_for_each_route_and_stops_after_navigation():
+    script = asset("app.js")
+    segment = script[
+        script.index("function scheduleRefresh") : script.index(
+            "function commandGrid"
+        )
+    ]
+    program = f"""
+let refreshTimer = null;
+let route = "diagnostics";
+let count = 0;
+const timers = [];
+const window = {{
+  clearTimeout: () => {{}},
+  setTimeout: (callback, delay) => {{
+    timers.push({{callback, delay}});
+    return timers.length;
+  }},
+}};
+function activeRoute() {{ return route; }}
+{segment}
+scheduleRefresh(() => count += 1, 30000);
+timers.shift().callback();
+route = "performance";
+scheduleRefresh(() => count += 10, 30000);
+timers.shift().callback();
+scheduleRefresh(() => count += 100, 30000);
+route = "overview";
+timers.shift().callback();
+console.log(JSON.stringify({{count, delays: timers.map((item) => item.delay)}}));
+"""
+    result = subprocess.run(
+        ["node", "--input-type=module", "--eval", program],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    assert json.loads(result.stdout)["count"] == 11
+    performance = script[
+        script.index("async function renderPerformance") : script.index(
+            "function healthMatrix"
+        )
+    ]
+    assert "scheduleRefresh(renderPerformance, 30_000)" in performance
+
+
+def test_stale_ready_health_is_rendered_as_review_with_visible_freshness():
+    result = execute_js_segment(
+        "function healthDisplayState",
+        "function automationHistory",
+        "({state: healthDisplayState({status:'ready', freshness:'stale'}), "
+        "label: healthDisplayLabel({status:'ready', freshness:'stale'})})",
+    )
+
+    assert result == {"state": "review", "label": "ready · 已过期"}
+    script = asset("app.js")
+    health = script[
+        script.index("function healthDisplayState") : script.index(
+            "function automationHistory"
+        )
+    ]
+    assert 'className: "health-row__freshness"' in health
+    assert 'attrs: { "data-state": row.freshness || "unknown" }' in health

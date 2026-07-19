@@ -1118,6 +1118,12 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
+.health-row__freshness {
+  margin-left: auto;
+  font-family: var(--font-data);
+  font-size: 9px;
+}
+
 .reconciliation-table .data-table {
   min-width: 1080px;
 }

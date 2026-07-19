@@ -1,6 +1,6 @@
 import json
 import sqlite3
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -8,6 +8,7 @@ from pydantic import ValidationError
 
 from trader.dashboard_models import MoneyMetric
 from trader.dashboard_read import DashboardReadStore
+from trader.models import OrderDraft
 from trader.storage import Storage
 
 NOW = datetime(2026, 7, 19, 8, 0, tzinfo=UTC)
@@ -724,5 +725,42 @@ def test_failed_health_attempt_without_output_remains_visible(tmp_path):
         assert health["account_funder_match"]["status"] == "unavailable"
         assert health["geography"]["status"] == "unavailable"
         assert "sanitized failure" not in diagnostics.model_dump_json()
+    finally:
+        store.close()
+
+
+def test_prepared_pending_submit_hash_is_not_presented_as_submitted(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = Storage.open(path)
+    try:
+        local_id = writable.reserve_submission(
+            "pending-key",
+            "s-final-conservative",
+            "2026-07-19T07:57:00Z",
+        )
+        writable.mark_order_prepared(
+            local_id,
+            "prepared-hash",
+            OrderDraft(
+                strategy_id="s-final-conservative",
+                token_id="token-1",
+                side="BUY",
+                price=Decimal("0.74"),
+                size=Decimal("5"),
+                max_loss=Decimal("3.70"),
+                expires_at=NOW + timedelta(hours=1),
+            ),
+            "2026-07-19T07:57:00Z",
+        )
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        view = store.order_timeline(local_id, NOW)
+        assert view.events[0].kind == "prepared"
+        assert view.events[0].summary == "Order prepared locally; submission pending"
+        assert view.events[0].evidence["status"] == "pending_submit"
+        assert "submitted" not in {event.kind for event in view.events}
     finally:
         store.close()

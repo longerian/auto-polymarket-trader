@@ -472,8 +472,9 @@ function manualRefreshControl(callback) {
 
 function scheduleRefresh(callback, delay) {
   if (refreshTimer) window.clearTimeout(refreshTimer);
+  const scheduledRoute = activeRoute();
   refreshTimer = window.setTimeout(() => {
-    if (activeRoute() === "overview") callback();
+    if (activeRoute() === scheduledRoute) callback();
   }, delay);
 }
 
@@ -973,6 +974,7 @@ async function renderPerformance() {
       actualPerformance(data),
       decisionPerformance(data.groups || []),
     );
+    scheduleRefresh(renderPerformance, 30_000);
   } catch (error) {
     if (error.name === "AbortError") return;
     dataFreshness.dataset.state = "unavailable";
@@ -987,12 +989,32 @@ async function renderPerformance() {
   }
 }
 
+function healthDisplayState(row) {
+  const status = row.status || "unknown";
+  if (status === "ready" && row.freshness === "stale") return "review";
+  if (status === "ready" && ["unknown", "unavailable"].includes(row.freshness)) {
+    return "unknown";
+  }
+  return status;
+}
+
+function healthDisplayLabel(row) {
+  const labels = {
+    fresh: "最新",
+    stale: "已过期",
+    unknown: "新鲜度未知",
+    unavailable: "新鲜度不可用",
+  };
+  return `${row.status || "unknown"} · ${labels[row.freshness] || "新鲜度未知"}`;
+}
+
 function healthMatrix(rows) {
   const matrix = node("div", { className: "health-matrix" });
   for (const row of rows) {
+    const displayState = healthDisplayState(row);
     matrix.append(node("article", {
       className: "health-row",
-      attrs: { "data-status": row.status || "unknown" },
+      attrs: { "data-status": displayState },
       children: [
         node("div", {
           children: [
@@ -1003,7 +1025,12 @@ function healthMatrix(rows) {
         node("div", {
           className: "health-row__state",
           children: [
-            statusBadge(row.status || "unknown", row.status || "unknown"),
+            statusBadge(healthDisplayLabel(row), displayState),
+            node("span", {
+              className: "health-row__freshness",
+              text: row.freshness === "stale" ? "已过期" : "",
+              attrs: { "data-state": row.freshness || "unknown" },
+            }),
             node("time", {
               text: beijingTime(row.observed_at),
               attrs: row.observed_at ? { datetime: row.observed_at } : {},

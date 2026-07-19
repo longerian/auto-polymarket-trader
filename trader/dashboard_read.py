@@ -1,5 +1,7 @@
 import json
+import re
 import sqlite3
+from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -30,16 +32,28 @@ _WORKFLOW_FRESH_FOR = timedelta(minutes=15)
 _QUOTE_FRESH_FOR = timedelta(minutes=10)
 _STRATEGY_MODES = ("conservative", "balanced", "aggressive")
 _HEALTH_FRESH_FOR = timedelta(hours=7)
-_SENSITIVE_EVIDENCE_KEYS = (
-    "api_key",
-    "credential",
+_DIRECT_SENSITIVE_KEYS = {
+    "auth",
+    "authorization",
+    "bearer",
+    "mnemonic",
+    "password",
     "passphrase",
-    "private",
     "secret",
-    "signed_order",
     "signature",
     "token",
-)
+}
+_SENSITIVE_KEY_PARTS = {
+    "authentication",
+    "authorization",
+    "bearer",
+    "credential",
+    "credentials",
+    "mnemonic",
+    "password",
+    "passphrase",
+    "secret",
+}
 
 
 class DiagnosticHistoryView(DiagnosticView):
@@ -228,15 +242,39 @@ class DashboardReadStore:
         ).fetchone()
         if order is None:
             raise LookupError(f"order {order_id!r} does not exist")
+        has_durable_fill = self.conn.execute(
+            "SELECT 1 FROM order_fills WHERE order_id = ? LIMIT 1",
+            (order_id,),
+        ).fetchone() is not None
+        status = str(order["status"])
+        has_submitted_status = (
+            order["remote_order_id"] is not None
+            and status not in {"pending_submit", "submitting", "unknown_remote"}
+        )
+        submission_proven = has_durable_fill or has_submitted_status
+        prepared_only = order["remote_order_id"] is not None and not submission_proven
+        if submission_proven:
+            initial_kind = "submitted"
+        elif prepared_only:
+            initial_kind = "prepared"
+        else:
+            initial_kind = "created"
+        initial_summary = {
+            "submitted": "Order submission recorded",
+            "prepared": "Order prepared locally; submission pending",
+            "created": "Order record created",
+        }[initial_kind]
+        initial_evidence = {"status": status}
+        if initial_kind == "submitted":
+            initial_evidence["remote_order_id"] = order["remote_order_id"]
+        elif initial_kind == "prepared":
+            initial_evidence["prepared_order_id"] = order["remote_order_id"]
         events: list[OrderTimelineEvent] = [
             OrderTimelineEvent(
-                kind=("submitted" if order["remote_order_id"] else "created"),
+                kind=initial_kind,
                 occurred_at=_parse_time(order["created_at"]),
-                summary="Order record created",
-                evidence={
-                    "status": str(order["status"]),
-                    "remote_order_id": order["remote_order_id"],
-                },
+                summary=initial_summary,
+                evidence=initial_evidence,
             )
         ]
         for row in self.conn.execute(
@@ -945,12 +983,9 @@ def _safe_optional_object_json(raw: str | None) -> dict[str, Any] | None:
 
 
 def _safe_evidence(value: Any, key: str = "") -> Any:
-    normalized_key = key.lower().replace("-", "_")
-    if normalized_key and any(
-        marker in normalized_key for marker in _SENSITIVE_EVIDENCE_KEYS
-    ):
+    if key and _is_sensitive_evidence_key(key):
         return "[redacted]"
-    if isinstance(value, dict):
+    if isinstance(value, Mapping):
         return {
             str(item_key): _safe_evidence(item_value, str(item_key))
             for item_key, item_value in value.items()
@@ -958,6 +993,34 @@ def _safe_evidence(value: Any, key: str = "") -> Any:
     if isinstance(value, list):
         return [_safe_evidence(item) for item in value]
     return value
+
+
+def _is_sensitive_evidence_key(key: str) -> bool:
+    snake = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", key)
+    normalized = re.sub(r"[^a-z0-9]+", "_", snake.lower()).strip("_")
+    collapsed = normalized.replace("_", "")
+    parts = tuple(part for part in normalized.split("_") if part)
+    if not normalized:
+        return False
+    if normalized in {"token_id", "token_ids", "signature_type"}:
+        return False
+    if normalized in _DIRECT_SENSITIVE_KEYS:
+        return True
+    if normalized == "api_key" or normalized.endswith("_api_key"):
+        return True
+    if collapsed in {"apikey", "privatekey", "signedorder"}:
+        return True
+    if "private_key" in normalized or "signed_order" in normalized:
+        return True
+    if any(part in _SENSITIVE_KEY_PARTS for part in parts):
+        return True
+    if "auth" in parts:
+        return True
+    if parts and parts[-1] == "token":
+        return True
+    if parts and parts[-1] == "signature":
+        return True
+    return False
 
 
 def _attempt_time(row: sqlite3.Row | None) -> datetime | None:
