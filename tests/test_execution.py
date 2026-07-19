@@ -23,7 +23,7 @@ from trader.models import (
 from trader.operations_models import DiagnosticSeverity
 from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import PlatformFeeUnavailable, RemoteOrder
-from trader.storage import Storage
+from trader.storage import DuplicateSubmission, Storage
 
 NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
 
@@ -1442,6 +1442,105 @@ def test_later_authoritative_sync_resolves_unknown_remote_without_resubmission(
     assert diagnostic["status"] == "resolved"
     assert summary.reconciled_orders == 1
     assert gateway.post_count == 0
+
+
+def test_restart_recovery_blocks_duplicate_until_authoritative_cancelled_evidence(
+    tmp_path,
+) -> None:
+    database_path = tmp_path / "trader.db"
+    initial = Storage.open(database_path)
+    initial.initialize()
+    _seed_real_storage_strategy(initial)
+    local_id = initial.reserve_submission(
+        "restart-key", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    # Simulate a process interruption after the remote accepted the submission
+    # and its identity was durably associated, but before terminal state was known.
+    initial.update_order(
+        local_id,
+        status="pending_submit",
+        remote_order_id="remote-before-restart",
+        payload_json='{"remote_identity_recorded":true}',
+        updated_at=NOW,
+    )
+    initial.close()
+
+    reopened = Storage.open(database_path)
+    reopened.initialize()
+    unavailable = FakeGateway()
+    unavailable.open_orders = lambda: []
+    unavailable.trades = lambda: []
+    unavailable.positions = lambda: []
+
+    def fail_lookup(order_id):
+        assert order_id == "remote-before-restart"
+        raise RuntimeError("temporary remote detail failure")
+
+    unavailable.order = fail_lookup
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        reopened,
+        FakePublic(),
+        unavailable,
+    )
+
+    first = service.sync(NOW + timedelta(minutes=1))
+
+    order = reopened.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    diagnostic = reopened.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert first.incomplete_orders == 1
+    assert order["status"] == "unknown_remote"
+    assert diagnostic["status"] == "open"
+    assert reopened.has_active_submission("strategy-1") is True
+    assert reopened.has_open_order_for_market("m1") is True
+    with pytest.raises(DuplicateSubmission):
+        reopened.reserve_submission(
+            "restart-key", "strategy-1", "2026-07-13T12:01:01Z"
+        )
+    assert unavailable.post_count == 0
+    assert unavailable.cancel_count == 0
+
+    authoritative = FakeGateway()
+    authoritative.open_orders = lambda: []
+    authoritative.trades = lambda: []
+    authoritative.positions = lambda: []
+    authoritative.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_CANCELLED",
+    }
+    recovered_service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        reopened,
+        FakePublic(),
+        authoritative,
+    )
+
+    second = recovered_service.sync(NOW + timedelta(minutes=2))
+
+    order = reopened.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    diagnostic = reopened.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert second.reconciled_orders == 1
+    assert order["status"] == "cancelled"
+    assert diagnostic["status"] == "resolved"
+    assert reopened.has_active_submission("strategy-1") is False
+    assert reopened.has_open_order_for_market("m1") is False
+    with pytest.raises(DuplicateSubmission):
+        reopened.reserve_submission(
+            "restart-key", "strategy-1", "2026-07-13T12:02:01Z"
+        )
+    assert authoritative.post_count == 0
+    assert authoritative.cancel_count == 0
+    reopened.close()
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:
