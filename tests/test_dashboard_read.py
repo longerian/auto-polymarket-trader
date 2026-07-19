@@ -109,6 +109,64 @@ def _seeded_operations_database(tmp_path):
             )
             """
         )
+        conn.execute(
+            """
+            INSERT INTO automation_runs(
+                id, kind, workflow_id, scope_key, scheduled_for,
+                started_at, completed_at, status, finding_json
+            ) VALUES (
+                'auto-t2-1', 't2', 'wf-1', 'm-final',
+                '2026-07-19T07:00:00Z', '2026-07-19T07:00:00Z',
+                '2026-07-19T07:02:00Z', 'completed', '{"result":"ready"}'
+            )
+            """
+        )
+        conn.executemany(
+            """
+            INSERT INTO workflow_stage_attempts(
+                workflow_id, stage, attempt, input_fingerprint, status,
+                started_at, completed_at, output_json, error
+            ) VALUES ('wf-1', ?, 1, ?, 'completed', ?, ?, ?, NULL)
+            """,
+            (
+                (
+                    "syncing",
+                    "sync-fingerprint",
+                    "2026-07-19T07:50:00Z",
+                    "2026-07-19T07:52:00Z",
+                    json.dumps(
+                        {
+                            "operation": "sync",
+                            "sync": {
+                                "open_orders": 1,
+                                "trades": 1,
+                                "positions": 1,
+                                "incomplete_orders": 1,
+                                "attribution_errors": 0,
+                            },
+                        }
+                    ),
+                ),
+                (
+                    "health_checked",
+                    "health-fingerprint",
+                    "2026-07-19T07:52:00Z",
+                    "2026-07-19T07:54:00Z",
+                    json.dumps(
+                        {
+                            "operation": "health",
+                            "ready": True,
+                            "geo_blocked": False,
+                            "geo_country": "HK",
+                            "geo_region": "",
+                            "account_config_matches": True,
+                            "open_orders": 1,
+                            "positions": 1,
+                        }
+                    ),
+                ),
+            ),
+        )
         conn.executescript(
             """
             INSERT INTO market_snapshots(market_id, captured_at, payload_json)
@@ -142,6 +200,58 @@ def _seeded_operations_database(tmp_path):
                 ),
                 "2026-07-19T07:56:00Z",
             ),
+        )
+        conn.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, remote_order_id, status,
+                created_at, updated_at, payload_json
+            ) VALUES (
+                'order-key-1', 's-final-conservative', 'order-1',
+                'unknown_remote', '2026-07-19T07:40:00Z',
+                '2026-07-19T07:59:00Z',
+                '{"status":"ORDER_STATUS_LIVE","size_matched":"2"}'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO order_fills(
+                remote_trade_id, order_id, status, matched_at, token_id,
+                side, price, size, liquidity_role, fee_rate, fee_amount,
+                updated_at, payload_json
+            ) VALUES (
+                'trade-1', 1, 'confirmed', '2026-07-19T07:45:00Z',
+                'token-1', 'BUY', '0.74', '2', 'taker', '0', '0',
+                '2026-07-19T07:46:00Z', '{}'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO execution_approvals(
+                workflow_id, strategy_id, fingerprint, phrase, status,
+                approved_at, invalidated_at, invalidation_reason, order_id
+            ) VALUES (
+                'wf-1', 's-final-conservative', 'fp-1',
+                'approve the current strategy', 'consumed',
+                '2026-07-19T07:39:00Z', NULL, NULL, 1
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO diagnostic_events(
+                diagnostic_id, occurred_at, event_type, prior_state_json,
+                evidence_json, new_state_json
+            ) VALUES (
+                (SELECT id FROM diagnostics
+                 WHERE code = 'remote_order_detail_unavailable'),
+                '2026-07-19T07:59:00Z', 'opened', NULL,
+                '{"remote_order_id":"order-1","api_secret":"must-redact"}',
+                '{"status":"open"}'
+            )
+            """
         )
     storage.close()
     return path
@@ -519,3 +629,100 @@ def test_diagnostics_workflow_and_order_timeline_are_typed(dashboard_store):
         dashboard_store.workflow("missing", NOW)
     with pytest.raises(LookupError, match="order"):
         dashboard_store.order_timeline(99, NOW)
+
+
+def test_diagnostics_projects_health_reconciliation_and_immutable_events(
+    dashboard_store,
+):
+    diagnostics = dashboard_store.diagnostics(NOW)
+
+    assert {row["key"] for row in diagnostics.health} == {
+        "public_api",
+        "authenticated_reads",
+        "account_funder_match",
+        "geography",
+        "database_schema",
+        "latest_sync",
+        "base_automation",
+        "t2_automation",
+    }
+    assert next(
+        row for row in diagnostics.health if row["key"] == "geography"
+    )["status"] == "ready"
+    assert diagnostics.reconciliation[0]["local_order_id"] == 1
+    assert diagnostics.reconciliation[0]["remote_order_id"] == "order-1"
+    assert diagnostics.reconciliation[0]["confirmed_fill_count"] == 1
+    assert diagnostics.reconciliation[0]["confirmed_fill_size"] == "2"
+
+    item = diagnostics.open_items[0]
+    assert item.code == "remote_order_detail_unavailable"
+    assert item.severity == "blocker"
+    assert item.approval_required is True
+    assert item.recommendation
+    assert item.evidence["remote_order_id"] == "order-1"
+    assert item.events[0]["event_type"] == "opened"
+    assert item.events[0]["evidence"]["api_secret"] == "[redacted]"
+
+
+def test_order_timeline_is_chronological_and_uses_durable_evidence(
+    dashboard_store,
+):
+    before = dashboard_store.conn.execute(
+        "SELECT COUNT(*) FROM diagnostic_events"
+    ).fetchone()[0]
+
+    timeline_view = dashboard_store.order_timeline(1, NOW)
+
+    assert [event.occurred_at for event in timeline_view.events] == sorted(
+        event.occurred_at for event in timeline_view.events
+    )
+    assert {event.kind for event in timeline_view.events} >= {
+        "submitted",
+        "approval_consumed",
+        "fill",
+        "remote_unknown",
+    }
+    remote_unknown = next(
+        event for event in timeline_view.events if event.kind == "remote_unknown"
+    )
+    assert remote_unknown.evidence["diagnostic_event_id"] == 1
+    assert remote_unknown.evidence["api_secret"] == "[redacted]"
+    after = dashboard_store.conn.execute(
+        "SELECT COUNT(*) FROM diagnostic_events"
+    ).fetchone()[0]
+    assert after == before
+
+
+def test_failed_health_attempt_without_output_remains_visible(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.executemany(
+            """
+            INSERT INTO workflow_stage_attempts(
+                workflow_id, stage, attempt, input_fingerprint, status,
+                started_at, completed_at, output_json, error
+            ) VALUES ('wf-1', ?, 2, ?, 'failed',
+                      '2026-07-19T07:57:00Z', '2026-07-19T07:58:00Z',
+                      NULL, 'sanitized failure')
+            """,
+            (
+                ("syncing", "sync-failed"),
+                ("health_checked", "health-failed"),
+            ),
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        diagnostics = store.diagnostics(NOW)
+        health = {row["key"]: row for row in diagnostics.health}
+        assert health["public_api"]["status"] == "stop"
+        assert health["authenticated_reads"]["status"] == "stop"
+        assert health["account_funder_match"]["status"] == "unavailable"
+        assert health["geography"]["status"] == "unavailable"
+        assert "sanitized failure" not in diagnostics.model_dump_json()
+    finally:
+        store.close()

@@ -251,3 +251,55 @@ def test_drawdown_executes_non_positive_histories_as_unavailable():
     assert result["negative"] is None
     assert result["zero"] is None
     assert result["positive"] == 0.2
+
+
+def test_diagnostics_renderer_is_read_only_and_exposes_durable_evidence():
+    script = asset("app.js")
+    start = script.index("function healthMatrix")
+    end = script.index("const routes =", start)
+    diagnostics = script[start:end]
+
+    for token in (
+        "function healthMatrix",
+        "function automationHistory",
+        "function reconciliationTable",
+        "function diagnosticTable",
+        "function resolvedHistory",
+        "function orderTimelinePanel",
+        "data.health",
+        "data.reconciliation",
+        'api(`/api/orders/${encodeURIComponent(orderId)}/timeline`',
+        "返回 Codex 对话处理",
+        "approval_required",
+        "recommendation",
+        "30_000",
+        'node("details"',
+        'node("code"',
+    ):
+        assert token in diagnostics
+
+    for forbidden in (
+        'method: "POST"',
+        'method: "PUT"',
+        'method: "PATCH"',
+        'method: "DELETE"',
+        "提交订单",
+        "取消订单",
+        "修复订单",
+    ):
+        assert forbidden not in diagnostics
+
+
+def test_diagnostics_styles_use_incident_tape_progressive_disclosure():
+    styles = asset("styles.css")
+
+    for token in (
+        ".health-matrix",
+        ".health-row",
+        ".incident-tape",
+        ".evidence-drawer",
+        ".evidence-grid",
+        ".order-timeline",
+        ".reconciliation-table",
+    ):
+        assert token in styles

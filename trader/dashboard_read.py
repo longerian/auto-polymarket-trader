@@ -29,6 +29,28 @@ _ACCOUNT_FRESH_FOR = timedelta(minutes=15)
 _WORKFLOW_FRESH_FOR = timedelta(minutes=15)
 _QUOTE_FRESH_FOR = timedelta(minutes=10)
 _STRATEGY_MODES = ("conservative", "balanced", "aggressive")
+_HEALTH_FRESH_FOR = timedelta(hours=7)
+_SENSITIVE_EVIDENCE_KEYS = (
+    "api_key",
+    "credential",
+    "passphrase",
+    "private",
+    "secret",
+    "signed_order",
+    "signature",
+    "token",
+)
+
+
+class DiagnosticHistoryView(DiagnosticView):
+    events: tuple[dict[str, Any], ...]
+
+
+class DiagnosticsProjection(DiagnosticsView):
+    open_items: tuple[DiagnosticHistoryView, ...]
+    recently_resolved: tuple[DiagnosticHistoryView, ...]
+    health: tuple[dict[str, Any], ...]
+    reconciliation: tuple[dict[str, Any], ...]
 
 
 def _performance_sample_label(count: int) -> str:
@@ -149,7 +171,7 @@ class DashboardReadStore:
             groups=self._performance_groups(now),
         )
 
-    def diagnostics(self, now: datetime) -> DiagnosticsView:
+    def diagnostics(self, now: datetime) -> DiagnosticsProjection:
         now = _utc(now)
         rows = self.conn.execute(
             "SELECT * FROM diagnostics ORDER BY last_seen_at DESC, id DESC"
@@ -163,7 +185,7 @@ class DashboardReadStore:
             ORDER BY scheduled_for DESC, id DESC LIMIT 100
             """
         ).fetchall()
-        return DiagnosticsView(
+        return DiagnosticsProjection(
             generated_at=now,
             open_items=tuple(item for item in values if item.status == "open"),
             recently_resolved=tuple(
@@ -186,6 +208,8 @@ class DashboardReadStore:
                 )
                 for row in automation_rows
             ),
+            health=self._health(now),
+            reconciliation=self._reconciliation(now),
         )
 
     def workflow(self, workflow_id: str, now: datetime) -> WorkflowView:
@@ -215,15 +239,6 @@ class DashboardReadStore:
                 },
             )
         ]
-        if order["status"] == "unknown_remote":
-            events.append(
-                OrderTimelineEvent(
-                    kind="remote_unknown",
-                    occurred_at=_parse_time(order["updated_at"]),
-                    summary="Remote order state became unknown",
-                    evidence={"status": "unknown_remote"},
-                )
-            )
         for row in self.conn.execute(
             """
             SELECT remote_trade_id, status, matched_at, price, size, fee_amount
@@ -237,6 +252,65 @@ class DashboardReadStore:
                     occurred_at=_parse_time(row["matched_at"]),
                     summary=f"Fill {row['status']}",
                     evidence={key: row[key] for key in row.keys()},
+                )
+            )
+        has_remote_unknown_event = False
+        diagnostic_rows = self.conn.execute(
+            """
+            SELECT diagnostic_events.id, diagnostic_events.occurred_at,
+                   diagnostic_events.event_type,
+                   diagnostic_events.evidence_json,
+                   diagnostics.code, diagnostics.severity
+            FROM diagnostic_events
+            JOIN diagnostics
+              ON diagnostics.id = diagnostic_events.diagnostic_id
+            WHERE diagnostics.scope_type = 'order'
+              AND diagnostics.scope_id = ?
+            ORDER BY diagnostic_events.occurred_at, diagnostic_events.id
+            """,
+            (str(order_id),),
+        ).fetchall()
+        for row in diagnostic_rows:
+            is_remote_unknown = (
+                str(row["code"]) == "remote_order_detail_unavailable"
+                and str(row["event_type"]) in {"opened", "repeated"}
+            )
+            has_remote_unknown_event = has_remote_unknown_event or is_remote_unknown
+            evidence = _safe_evidence(_object_json(row["evidence_json"]))
+            evidence.update(
+                {
+                    "diagnostic_event_id": int(row["id"]),
+                    "diagnostic_code": str(row["code"]),
+                    "event_type": str(row["event_type"]),
+                    "severity": str(row["severity"]),
+                }
+            )
+            events.append(
+                OrderTimelineEvent(
+                    kind=(
+                        "remote_unknown"
+                        if is_remote_unknown
+                        else f"diagnostic_{row['event_type']}"
+                    ),
+                    occurred_at=_parse_time(row["occurred_at"]),
+                    summary=(
+                        "Remote order state became unknown"
+                        if is_remote_unknown
+                        else f"Diagnostic {row['event_type']}: {row['code']}"
+                    ),
+                    evidence=evidence,
+                )
+            )
+        if order["status"] == "unknown_remote" and not has_remote_unknown_event:
+            events.append(
+                OrderTimelineEvent(
+                    kind="remote_unknown",
+                    occurred_at=_parse_time(order["updated_at"]),
+                    summary="Remote order state is unknown",
+                    evidence={
+                        "status": "unknown_remote",
+                        "source": "persisted_order_state",
+                    },
                 )
             )
         for row in self.conn.execute(
@@ -555,9 +629,21 @@ class DashboardReadStore:
             )
         return tuple(result)
 
-    def _diagnostic(self, row: sqlite3.Row, now: datetime) -> DiagnosticView:
+    def _diagnostic(
+        self, row: sqlite3.Row, now: datetime
+    ) -> DiagnosticHistoryView:
         last_seen_at = _parse_time(row["last_seen_at"])
-        return DiagnosticView(
+        event_rows = self.conn.execute(
+            """
+            SELECT id, occurred_at, event_type, prior_state_json,
+                   evidence_json, new_state_json
+            FROM diagnostic_events
+            WHERE diagnostic_id = ?
+            ORDER BY occurred_at, id
+            """,
+            (int(row["id"]),),
+        ).fetchall()
+        return DiagnosticHistoryView(
             id=int(row["id"]),
             code=str(row["code"]),
             severity=str(row["severity"]),
@@ -565,14 +651,255 @@ class DashboardReadStore:
             scope_id=str(row["scope_id"]),
             status=str(row["status"]),
             approval_required=bool(row["approval_required"]),
-            evidence=_object_json(row["evidence_json"]),
+            evidence=_safe_evidence(_object_json(row["evidence_json"])),
             recommendation=str(row["recommendation"]),
             first_seen_at=_parse_time(row["first_seen_at"]),
             last_seen_at=last_seen_at,
             occurrence_count=int(row["occurrence_count"]),
             resolved_at=_optional_time(row["resolved_at"]),
             freshness=_freshness(last_seen_at, now, timedelta(hours=24)),
+            events=tuple(
+                {
+                    "id": int(event["id"]),
+                    "occurred_at": _parse_time(event["occurred_at"]),
+                    "event_type": str(event["event_type"]),
+                    "prior_state": _safe_optional_object_json(
+                        event["prior_state_json"]
+                    ),
+                    "evidence": _safe_evidence(
+                        _object_json(event["evidence_json"])
+                    ),
+                    "new_state": _safe_optional_object_json(
+                        event["new_state_json"]
+                    ),
+                }
+                for event in event_rows
+            ),
         )
+
+    def _health(self, now: datetime) -> tuple[dict[str, Any], ...]:
+        sync = self._latest_stage_attempt("syncing")
+        health = self._latest_stage_attempt("health_checked")
+        sync_output = (
+            _object_json(sync["output_json"])
+            if sync is not None and sync["output_json"] is not None
+            else {}
+        )
+        health_output = (
+            _object_json(health["output_json"])
+            if health is not None and health["output_json"] is not None
+            else {}
+        )
+        sync_value = sync_output.get("sync", sync_output)
+        if not isinstance(sync_value, dict):
+            sync_value = {}
+
+        def attempt_row(
+            key: str,
+            label: str,
+            attempt: sqlite3.Row | None,
+            *,
+            detail_ready: str,
+        ) -> dict[str, Any]:
+            if attempt is None:
+                return _health_row(key, label, "unavailable", "暂无持久化证据")
+            observed_at = _optional_time(
+                attempt["completed_at"] or attempt["started_at"]
+            )
+            status = str(attempt["status"])
+            projected = {
+                "completed": "ready",
+                "running": "review",
+                "failed": "stop",
+            }.get(status, "unknown")
+            detail = detail_ready if status == "completed" else f"最近状态：{status}"
+            return _health_row(
+                key, label, projected, detail, observed_at=observed_at, now=now
+            )
+
+        public_api = attempt_row(
+            "public_api",
+            "公共 API",
+            sync,
+            detail_ready="最近同步已完成公共数据读取",
+        )
+        authenticated_reads = attempt_row(
+            "authenticated_reads",
+            "认证只读接口",
+            sync,
+            detail_ready=(
+                "订单 / 成交 / 持仓读取完成"
+                if sync_value
+                else "同步完成，但缺少认证读取摘要"
+            ),
+        )
+        if sync is not None and sync["status"] == "completed" and not sync_value:
+            authenticated_reads["status"] = "unavailable"
+
+        account_match = health_output.get("account_config_matches")
+        account_row = _boolean_health_row(
+            "account_funder_match",
+            "账户与 Funder",
+            account_match,
+            ready_detail="持久化预检显示账户配置匹配",
+            stop_detail="持久化预检显示账户配置不匹配",
+            observed_at=_attempt_time(health),
+            now=now,
+        )
+        geo_blocked = health_output.get("geo_blocked")
+        geography = _boolean_health_row(
+            "geography",
+            "地区资格",
+            None if not isinstance(geo_blocked, bool) else not geo_blocked,
+            ready_detail=(
+                "最近预检允许；地区 "
+                f"{health_output.get('geo_country') or '未记录'}"
+            ),
+            stop_detail="最近预检显示地区受限",
+            observed_at=_attempt_time(health),
+            now=now,
+        )
+
+        integrity = self.conn.execute("PRAGMA quick_check").fetchone()
+        schema = self.conn.execute(
+            "SELECT MAX(version) AS version FROM schema_migrations"
+        ).fetchone()
+        schema_ok = integrity is not None and str(integrity[0]).lower() == "ok"
+        schema_version = None if schema is None else schema["version"]
+        database = _health_row(
+            "database_schema",
+            "SQLite 账本",
+            "ready" if schema_ok and schema_version is not None else "stop",
+            (
+                f"只读完整性检查通过；schema v{schema_version}"
+                if schema_ok and schema_version is not None
+                else "完整性或 schema 版本不可确认"
+            ),
+            observed_at=now,
+            now=now,
+        )
+        latest_sync = attempt_row(
+            "latest_sync",
+            "最近同步",
+            sync,
+            detail_ready=(
+                f"远端订单 {sync_value.get('open_orders', '—')} / "
+                f"成交 {sync_value.get('trades', '—')} / "
+                f"持仓 {sync_value.get('positions', '—')}"
+            ),
+        )
+        return (
+            public_api,
+            authenticated_reads,
+            account_row,
+            geography,
+            database,
+            latest_sync,
+            self._automation_health("base", "base_automation", "六小时基础自动化", now),
+            self._automation_health("t2", "t2_automation", "T-2 单次复核", now),
+        )
+
+    def _latest_stage_attempt(self, stage: str) -> sqlite3.Row | None:
+        return self.conn.execute(
+            """
+            SELECT * FROM workflow_stage_attempts
+            WHERE stage = ?
+            ORDER BY COALESCE(completed_at, started_at) DESC, id DESC LIMIT 1
+            """,
+            (stage,),
+        ).fetchone()
+
+    def _automation_health(
+        self, kind: str, key: str, label: str, now: datetime
+    ) -> dict[str, Any]:
+        row = self.conn.execute(
+            """
+            SELECT * FROM automation_runs WHERE kind = ?
+            ORDER BY scheduled_for DESC, id DESC LIMIT 1
+            """,
+            (kind,),
+        ).fetchone()
+        if row is None:
+            return _health_row(key, label, "unavailable", "暂无持久化运行记录")
+        status = str(row["status"])
+        projected = {
+            "completed": "ready",
+            "scheduled": "review",
+            "running": "review",
+            "failed": "stop",
+            "missed": "stop",
+        }.get(status, "unknown")
+        observed_at = _optional_time(
+            row["completed_at"] or row["started_at"] or row["scheduled_for"]
+        )
+        return _health_row(
+            key,
+            label,
+            projected,
+            f"{status} · {row['id']}",
+            observed_at=observed_at,
+            now=now,
+        )
+
+    def _reconciliation(self, now: datetime) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT id, strategy_id, remote_order_id, status, created_at,
+                   updated_at, payload_json
+            FROM orders ORDER BY updated_at DESC, id DESC LIMIT 100
+            """
+        ).fetchall()
+        result = []
+        for row in rows:
+            fills = self.conn.execute(
+                """
+                SELECT status, matched_at, size FROM order_fills
+                WHERE order_id = ? ORDER BY matched_at, id
+                """,
+                (int(row["id"]),),
+            ).fetchall()
+            confirmed = [
+                fill for fill in fills if str(fill["status"]).lower() == "confirmed"
+            ]
+            confirmed_size = sum(
+                (Decimal(str(fill["size"])) for fill in confirmed), Decimal("0")
+            )
+            payload = _safe_evidence(_object_json(row["payload_json"]))
+            remote_status = payload.get("status")
+            local_status = str(row["status"])
+            if local_status == "unknown_remote":
+                state = "stop"
+            elif local_status in {"partially_filled", "submitting", "pending_submit"}:
+                state = "review"
+            elif row["remote_order_id"] is None:
+                state = "unavailable"
+            else:
+                state = "ready"
+            updated_at = _parse_time(row["updated_at"])
+            result.append(
+                {
+                    "local_order_id": int(row["id"]),
+                    "strategy_id": str(row["strategy_id"]),
+                    "remote_order_id": row["remote_order_id"],
+                    "local_status": local_status,
+                    "remote_status": (
+                        None if remote_status is None else str(remote_status)
+                    ),
+                    "confirmed_fill_count": len(confirmed),
+                    "confirmed_fill_size": str(confirmed_size),
+                    "latest_fill_at": (
+                        None
+                        if not fills
+                        else _parse_time(fills[-1]["matched_at"])
+                    ),
+                    "updated_at": updated_at,
+                    "state": state,
+                    "freshness": _freshness(
+                        updated_at, now, timedelta(hours=24)
+                    ),
+                }
+            )
+        return tuple(result)
 
 
 def _utc(value: datetime) -> datetime:
@@ -611,6 +938,83 @@ def _freshness(
 def _object_json(raw: str) -> dict[str, Any]:
     value = json.loads(raw)
     return value if isinstance(value, dict) else {}
+
+
+def _safe_optional_object_json(raw: str | None) -> dict[str, Any] | None:
+    return None if raw is None else _safe_evidence(_object_json(raw))
+
+
+def _safe_evidence(value: Any, key: str = "") -> Any:
+    normalized_key = key.lower().replace("-", "_")
+    if normalized_key and any(
+        marker in normalized_key for marker in _SENSITIVE_EVIDENCE_KEYS
+    ):
+        return "[redacted]"
+    if isinstance(value, dict):
+        return {
+            str(item_key): _safe_evidence(item_value, str(item_key))
+            for item_key, item_value in value.items()
+        }
+    if isinstance(value, list):
+        return [_safe_evidence(item) for item in value]
+    return value
+
+
+def _attempt_time(row: sqlite3.Row | None) -> datetime | None:
+    if row is None:
+        return None
+    return _optional_time(row["completed_at"] or row["started_at"])
+
+
+def _health_row(
+    key: str,
+    label: str,
+    status: str,
+    detail: str,
+    *,
+    observed_at: datetime | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    freshness = Freshness.UNAVAILABLE
+    if observed_at is not None and now is not None:
+        freshness = _freshness(observed_at, now, _HEALTH_FRESH_FOR)
+    return {
+        "key": key,
+        "label": label,
+        "status": status,
+        "detail": detail,
+        "observed_at": observed_at,
+        "freshness": freshness,
+    }
+
+
+def _boolean_health_row(
+    key: str,
+    label: str,
+    value: Any,
+    *,
+    ready_detail: str,
+    stop_detail: str,
+    observed_at: datetime | None,
+    now: datetime,
+) -> dict[str, Any]:
+    if not isinstance(value, bool):
+        return _health_row(
+            key,
+            label,
+            "unavailable",
+            "暂无持久化预检证据",
+            observed_at=observed_at,
+            now=now,
+        )
+    return _health_row(
+        key,
+        label,
+        "ready" if value else "stop",
+        ready_detail if value else stop_detail,
+        observed_at=observed_at,
+        now=now,
+    )
 
 
 def _optional_decimal(value: object) -> Decimal | None:

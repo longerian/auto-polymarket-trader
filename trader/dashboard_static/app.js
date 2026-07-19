@@ -987,8 +987,305 @@ async function renderPerformance() {
   }
 }
 
+function healthMatrix(rows) {
+  const matrix = node("div", { className: "health-matrix" });
+  for (const row of rows) {
+    matrix.append(node("article", {
+      className: "health-row",
+      attrs: { "data-status": row.status || "unknown" },
+      children: [
+        node("div", {
+          children: [
+            node("p", { className: "health-row__label", text: row.label || row.key || "未知检查" }),
+            node("p", { className: "health-row__detail", text: row.detail || "暂无持久化证据" }),
+          ],
+        }),
+        node("div", {
+          className: "health-row__state",
+          children: [
+            statusBadge(row.status || "unknown", row.status || "unknown"),
+            node("time", {
+              text: beijingTime(row.observed_at),
+              attrs: row.observed_at ? { datetime: row.observed_at } : {},
+            }),
+          ],
+        }),
+      ],
+    }));
+  }
+  return node("section", {
+    className: "health-section section-block",
+    attrs: { "aria-labelledby": "health-heading" },
+    children: [
+      sectionHeading("系统健康矩阵", "仅显示 SQLite 中已有的检查证据", { id: "health-heading" }),
+      rows.length
+        ? matrix
+        : emptyState("暂无健康证据", "运行只读日常流程后，这里会出现公共接口、认证读取和预检结果。", { code: "HEALTH / EMPTY" }),
+    ],
+  });
+}
+
+function automationHistory(runs) {
+  const rows = runs.map((run) => ({
+    id: run.id,
+    kind: run.kind === "t2" ? "T-2 单次复核" : "六小时基础巡检",
+    workflow: run.workflow_id,
+    scheduled: beijingTime(run.scheduled_for),
+    started: beijingTime(run.started_at),
+    completed: beijingTime(run.completed_at),
+    status: run.status,
+    freshness: freshnessCopy[run.freshness] || run.freshness || "未知",
+  }));
+  const columns = [
+    { key: "kind", label: "运行类型" },
+    { key: "id", label: "运行 ID" },
+    { key: "workflow", label: "工作流 ID" },
+    { key: "scheduled", label: "计划时间（北京）" },
+    { key: "started", label: "开始" },
+    { key: "completed", label: "完成" },
+    { key: "status", label: "状态" },
+    { key: "freshness", label: "新鲜度" },
+  ];
+  return node("section", {
+    className: "automation-history section-block",
+    attrs: { "aria-labelledby": "automation-heading" },
+    children: [
+      sectionHeading("自动化运行史", "基础巡检与每场 T-2 单次复核分开记录", { id: "automation-heading" }),
+      runs.length
+        ? dataTable(columns, rows, "自动化运行历史")
+        : emptyState("暂无自动化记录", "尚未生成基础巡检或 T-2 复核运行。", { code: "AUTOMATION / EMPTY" }),
+    ],
+  });
+}
+
+function evidenceCode(value) {
+  const serialized = JSON.stringify(value ?? {}, null, 2);
+  return node("pre", {
+    className: "evidence-code",
+    children: [node("code", { text: serialized })],
+  });
+}
+
+function orderTimelinePanel(view) {
+  if (!view) return null;
+  const events = (view.events || []).map((event) => ({
+    occurred_at: event.occurred_at,
+    title: event.summary || event.kind,
+    detail: event.kind,
+  }));
+  return node("section", {
+    className: "order-timeline",
+    attrs: { "aria-label": `订单 ${view.order_id} 的不可变时间线` },
+    children: [
+      node("p", {
+        className: "incident-tape__meta",
+        text: `本地订单 ${view.order_id} · 远端 ${view.remote_order_id || "未记录"} · ${view.status}`,
+      }),
+      timeline(events, `订单 ${view.order_id} 时间线`),
+      ...(view.events || []).map((event) => node("details", {
+        className: "event-evidence",
+        children: [
+          node("summary", { text: `${beijingTime(event.occurred_at)} · ${event.kind} 证据` }),
+          evidenceCode(event.evidence),
+        ],
+      })),
+    ],
+  });
+}
+
+function reconciliationTable(rows, timelines = new Map()) {
+  const values = rows.map((row) => ({
+    local: String(row.local_order_id),
+    remote: row.remote_order_id || "—",
+    strategy: row.strategy_id,
+    localStatus: row.local_status,
+    remoteStatus: row.remote_status || "不可确认",
+    fills: `${row.confirmed_fill_count} / ${row.confirmed_fill_size}`,
+    updated: beijingTime(row.updated_at),
+    state: row.state,
+  }));
+  const columns = [
+    { key: "local", label: "本地订单" },
+    { key: "remote", label: "远端订单" },
+    { key: "strategy", label: "策略" },
+    { key: "localStatus", label: "本地状态" },
+    { key: "remoteStatus", label: "远端证据" },
+    { key: "fills", label: "确认成交 笔 / 份" },
+    { key: "updated", label: "最近更新（北京）" },
+    { key: "state", label: "核对结论" },
+  ];
+  const panels = rows
+    .map((row) => orderTimelinePanel(timelines.get(String(row.local_order_id))))
+    .filter(Boolean);
+  return node("section", {
+    className: "reconciliation-table section-block",
+    attrs: { "aria-labelledby": "reconciliation-heading" },
+    children: [
+      sectionHeading("订单与成交核对", "远端状态缺失时明确显示不可确认，不推断为已撤销或已成交", { id: "reconciliation-heading" }),
+      rows.length
+        ? dataTable(columns, values, "本地与远端订单成交核对")
+        : emptyState("暂无订单记录", "当前账本没有可核对的订单。", { code: "RECONCILIATION / EMPTY" }),
+      ...panels,
+    ],
+  });
+}
+
+function incidentItem(item, timelines) {
+  const orderId = item.scope_type === "order" ? String(item.scope_id || "") : "";
+  const identifiers = [
+    ["诊断 ID", item.id],
+    ["范围", item.scope_type],
+    ["范围 ID", item.scope_id],
+    ["远端订单 ID", item.evidence?.remote_order_id],
+    ["工作流 ID", item.evidence?.workflow_id],
+    ["市场 ID", item.evidence?.market_id],
+  ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+  return node("details", {
+    className: "evidence-drawer incident-tape",
+    attrs: {
+      "data-severity": item.severity || "info",
+      "data-status": item.status || "unknown",
+    },
+    children: [
+      node("summary", {
+        children: [
+          node("span", { className: "incident-tape__code", text: item.code }),
+          statusBadge(item.severity, item.severity),
+          node("time", {
+            text: beijingTime(item.last_seen_at),
+            attrs: item.last_seen_at ? { datetime: item.last_seen_at } : {},
+          }),
+        ],
+      }),
+      node("div", {
+        className: "evidence-grid",
+        children: [
+          node("div", {
+            children: [
+              node("p", { className: "command-label", text: "影响与建议" }),
+              node("p", { text: item.recommendation || "暂无建议" }),
+              node("p", {
+                className: "incident-tape__approval",
+                text: item.approval_required
+                  ? "涉及远端操作时必须重新确认；返回 Codex 对话处理"
+                  : "无需在本页操作；返回 Codex 对话处理",
+              }),
+              node("dl", {
+                className: "identifier-list",
+                children: identifiers.flatMap(([label, value]) => [
+                  node("dt", { text: label }),
+                  node("dd", { children: [node("code", { text: value })] }),
+                ]),
+              }),
+            ],
+          }),
+          node("div", {
+            children: [
+              node("p", { className: "command-label", text: "当前证据（已净化）" }),
+              evidenceCode(item.evidence),
+            ],
+          }),
+        ],
+      }),
+      (item.events || []).length
+        ? node("div", {
+            className: "diagnostic-history",
+            children: [
+              node("p", { className: "command-label", text: "不可变诊断事件" }),
+              timeline((item.events || []).map((event) => ({
+                occurred_at: event.occurred_at,
+                title: event.event_type,
+                detail: `事件 ${event.id}`,
+              })), `${item.code} 诊断历史`),
+            ],
+          })
+        : null,
+      orderId ? orderTimelinePanel(timelines.get(orderId)) : null,
+    ],
+  });
+}
+
+function diagnosticTable(items, timelines = new Map()) {
+  return node("section", {
+    className: "diagnostic-incidents section-block",
+    attrs: { "aria-labelledby": "open-diagnostics-heading" },
+    children: [
+      sectionHeading("当前阻断与诊断", "展开查看净化证据；本页不提供任何远端操作控件", { id: "open-diagnostics-heading" }),
+      items.length
+        ? node("div", { className: "incident-list", children: items.map((item) => incidentItem(item, timelines)) })
+        : emptyState("当前没有未解决诊断", "健康状态仍以最近证据与新鲜度为准。", { code: "DIAGNOSTICS / CLEAR" }),
+    ],
+  });
+}
+
+function resolvedHistory(items, timelines = new Map()) {
+  return node("section", {
+    className: "resolved-history section-block",
+    attrs: { "aria-labelledby": "resolved-heading" },
+    children: [
+      sectionHeading("最近已解决", "保留原始事件与解决时间，不删除历史证据", { id: "resolved-heading" }),
+      items.length
+        ? node("div", { className: "incident-list", children: items.map((item) => incidentItem(item, timelines)) })
+        : emptyState("暂无已解决记录", "解决后的诊断会保留在不可变历史中。", { code: "RESOLVED / EMPTY" }),
+    ],
+  });
+}
+
 async function renderDiagnostics() {
-  await renderRoutePlaceholder("diagnostics");
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取诊断与恢复状态",
+    "从本地只读账本加载健康、自动化、核对与不可变事件。",
+    { code: "GET / DIAGNOSTICS" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/diagnostics", activeRequest.signal);
+    const orderIds = [...new Set([
+      ...(data.reconciliation || []).map((row) => String(row.local_order_id)),
+      ...(data.open_items || [])
+        .filter((item) => item.scope_type === "order")
+        .map((item) => String(item.scope_id)),
+      ...(data.recently_resolved || [])
+        .filter((item) => item.scope_type === "order")
+        .map((item) => String(item.scope_id)),
+    ].filter((value) => /^[1-9][0-9]*$/.test(value)))];
+    const timelinePairs = await Promise.all(orderIds.map(async (orderId) => {
+      try {
+        return [orderId, await api(`/api/orders/${encodeURIComponent(orderId)}/timeline`, activeRequest.signal)];
+      } catch (error) {
+        if (error.name === "AbortError") throw error;
+        return [orderId, null];
+      }
+    }));
+    const timelines = new Map(timelinePairs);
+    updateOperationsStrip(data);
+    app.replaceChildren(
+      node("div", {
+        className: "command-toolbar",
+        children: [node("p", { text: "只读证据台 · 所有远端操作均返回 Codex 对话处理" })],
+      }),
+      healthMatrix(data.health || []),
+      automationHistory(data.automation_runs || []),
+      reconciliationTable(data.reconciliation || [], timelines),
+      diagnosticTable(data.open_items || [], timelines),
+      resolvedHistory(data.recently_resolved || [], timelines),
+    );
+    scheduleRefresh(renderDiagnostics, 30_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "诊断数据暂时不可用",
+      "返回 Codex 对话处理；本页不会执行任何远端写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
 }
 
 const routes = {
