@@ -4,6 +4,7 @@ import re
 import sqlite3
 from collections.abc import Callable
 from datetime import UTC, datetime
+from decimal import InvalidOperation
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
@@ -18,6 +19,7 @@ from trader.dashboard_read import DashboardReadStore
 _LOGGER = logging.getLogger(__name__)
 _WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
 _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
+_POSITIVE_ASCII_INTEGER = re.compile(r"[1-9][0-9]*")
 _STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -85,12 +87,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 )
             order_match = _ORDER_TIMELINE_ROUTE.fullmatch(path)
             if order_match:
-                try:
-                    order_id = int(order_match.group(1))
-                except ValueError:
+                raw_order_id = order_match.group(1)
+                if _POSITIVE_ASCII_INTEGER.fullmatch(raw_order_id) is None:
                     return self._json(
                         HTTPStatus.BAD_REQUEST, {"error": "invalid_id"}
                     )
+                order_id = int(raw_order_id)
                 return self._json(
                     HTTPStatus.OK,
                     self.server.dashboard_store.order_timeline(
@@ -99,7 +101,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 )
         except LookupError:
             return self._json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
-        except (sqlite3.Error, ValueError, TypeError):
+        except (sqlite3.Error, InvalidOperation, ValueError, TypeError):
             return self._json(
                 HTTPStatus.SERVICE_UNAVAILABLE,
                 {"error": "dashboard_data_unavailable"},

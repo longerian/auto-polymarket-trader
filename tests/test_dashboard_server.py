@@ -33,6 +33,38 @@ def _database(tmp_path: Path) -> Path:
             )
             """
         )
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'market-99', 'event-99', 'test', 'Home vs Away',
+                '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'
+            );
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES (
+                'research-99', 'market-99', 'T24',
+                '2026-07-19T07:00:00Z', '{}'
+            );
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, status, valid_until,
+                payload_json, created_at
+            ) VALUES (
+                'strategy-99', 'research-99', 'market-99', 'conservative',
+                'candidate', '2026-07-20T10:00:00Z', '{}',
+                '2026-07-19T07:05:00Z'
+            );
+            INSERT INTO orders(
+                id, idempotency_key, strategy_id, remote_order_id, status,
+                created_at, updated_at, payload_json
+            ) VALUES (
+                99, 'order-key-99', 'strategy-99', 'remote-99', 'live',
+                '2026-07-19T07:10:00Z', '2026-07-19T07:10:00Z', '{}'
+            );
+            """
+        )
     storage.close()
     return path
 
@@ -125,7 +157,7 @@ def test_unknown_and_missing_api_resources_return_json_404(running_dashboard):
         "/api",
         "/api/missing",
         "/api/workflows/missing",
-        "/api/orders/99/timeline",
+        "/api/orders/98/timeline",
     ):
         status, headers, body = _request(running_dashboard, "GET", path)
 
@@ -138,6 +170,10 @@ def test_unknown_and_missing_api_resources_return_json_404(running_dashboard):
     "path",
     [
         "/api/orders//timeline",
+        "/api/orders/0/timeline",
+        "/api/orders/%2099/timeline",
+        "/api/orders/+99/timeline",
+        "/api/orders/-99/timeline",
         "/api/orders/not-an-integer/timeline",
         "/api/orders/1.5/timeline",
     ],
@@ -147,6 +183,15 @@ def test_malformed_order_id_returns_json_400(running_dashboard, path):
 
     assert status == 400
     assert json.loads(body) == {"error": "invalid_id"}
+
+
+def test_canonical_positive_order_id_is_preserved(running_dashboard):
+    status, _, body = _request(
+        running_dashboard, "GET", "/api/orders/99/timeline"
+    )
+
+    assert status == 200
+    assert json.loads(body)["order_id"] == 99
 
 
 def test_sqlite_schema_failure_is_a_stable_503(tmp_path):
@@ -171,6 +216,27 @@ def test_invalid_database_value_is_a_stable_503(tmp_path):
 
     assert status == 503
     assert json.loads(body) == {"error": "dashboard_data_unavailable"}
+
+
+def test_invalid_decimal_is_sanitized_as_dashboard_unavailable(tmp_path):
+    path = _database(tmp_path)
+    with sqlite3.connect(path) as conn:
+        conn.execute(
+            """
+            INSERT INTO account_snapshots(
+                captured_at, cash, position_value, equity, open_risk
+            ) VALUES (
+                '2026-07-19T07:59:00Z', '1', '2', 'TOP_SECRET', '0'
+            )
+            """
+        )
+
+    with _running(path) as server:
+        status, _, body = _request(server, "GET", "/api/overview")
+
+    assert status == 503
+    assert json.loads(body) == {"error": "dashboard_data_unavailable"}
+    assert "TOP_SECRET" not in body
 
 
 def test_request_log_contains_only_method_path_and_status(running_dashboard, caplog):
