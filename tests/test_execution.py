@@ -62,6 +62,7 @@ class FakeStorage:
         self.open_remaining = Decimal("5")
         self.submitted = set()
         self.failed_messages = []
+        self.unknown_messages = []
         self.synced = False
         self.synced_account = None
         self.unknown_remote_state = False
@@ -89,6 +90,15 @@ class FakeStorage:
 
     def mark_order_submitted(self, local_id, remote, updated_at):
         self.remote = remote
+
+    def mark_order_prepared(self, local_id, remote_order_id, draft, updated_at):
+        self.prepared = (local_id, remote_order_id, draft, updated_at)
+
+    def mark_order_unknown_remote(
+        self, local_id, remote_order_id, message, updated_at
+    ):
+        self.unknown_remote_state = True
+        self.unknown_messages.append(message)
 
     def mark_order_failed(self, local_id, message, updated_at):
         self.failed_messages.append(message)
@@ -164,11 +174,23 @@ class FakeGateway:
         self.fee_calls = 0
 
     def post_gtd(self, draft):
-        self.post_count += 1
+        return self.post_prepared_gtd(self.prepare_gtd(draft))
+
+    def prepare_gtd(self, draft):
         self.last_draft = draft
+        return SimpleNamespace(
+            order_id="order-123",
+            signed_order={"signed": True},
+            order_type="GTD",
+        )
+
+    def post_prepared_gtd(self, prepared):
+        self.post_count += 1
         if self.raise_error is not None:
             raise self.raise_error
-        return RemoteOrder("order-123", "live", {"id": "order-123"})
+        return RemoteOrder(
+            prepared.order_id, "live", {"id": prepared.order_id}
+        )
 
     def cancel_all(self):
         self.cancel_count += 1
@@ -731,17 +753,21 @@ def test_auto_mode_skips_only_manual_approval(service):
     assert gateway.post_count == 1
 
 
-def test_sdk_errors_are_sanitized_and_marked_failed(service):
+def test_ambiguous_post_errors_are_sanitized_and_marked_unknown(service):
     service, gateway = service
     gateway.raise_error = RuntimeError("private-key-value exploded")
 
     with pytest.raises(RuntimeError):
         service.execute("s1", approved=True, now=NOW)
 
-    assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+    assert service.storage.unknown_messages == [
+        "RuntimeError: <redacted> exploded"
+    ]
 
 
-def test_sdk_errors_redact_sensitive_environment_values(service, monkeypatch):
+def test_ambiguous_post_errors_redact_sensitive_environment_values(
+    service, monkeypatch
+):
     service, gateway = service
     monkeypatch.setenv("POLYMARKET_API_SECRET", "real-secret-value")
     gateway.raise_error = RuntimeError("real-secret-value exploded")
@@ -749,7 +775,9 @@ def test_sdk_errors_redact_sensitive_environment_values(service, monkeypatch):
     with pytest.raises(RuntimeError):
         service.execute("s1", approved=True, now=NOW)
 
-    assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+    assert service.storage.unknown_messages == [
+        "RuntimeError: <redacted> exploded"
+    ]
 
 
 def test_idempotency_key_includes_order_side(service):
@@ -1451,18 +1479,64 @@ def test_restart_recovery_blocks_duplicate_until_authoritative_cancelled_evidenc
     initial = Storage.open(database_path)
     initial.initialize()
     _seed_real_storage_strategy(initial)
-    local_id = initial.reserve_submission(
-        "restart-key", "strategy-1", "2026-07-13T12:00:00Z"
+
+    class InterruptedAfterRemoteAcceptance(FakeGateway):
+        def prepare_gtd(self, draft):
+            self.last_draft = draft
+            return SimpleNamespace(
+                order_id="remote-before-restart",
+                signed_order={"signed": True},
+                order_type="GTD",
+            )
+
+        def post_prepared_gtd(self, prepared):
+            assert prepared.order_id == "remote-before-restart"
+            self.post_count += 1
+            raise RuntimeError("connection dropped after remote acceptance")
+
+        def post_gtd(self, draft):
+            raise AssertionError("execute must use the two-phase gateway")
+
+    interrupted = InterruptedAfterRemoteAcceptance()
+    interrupted.account_state = lambda: {
+        "cash": Decimal("100"),
+        "position_value": Decimal("0"),
+        "equity": Decimal("100"),
+        "open_risk": Decimal("0"),
+        "collateral_allowance": Decimal("100"),
+        "balance_matches_configured_order": True,
+        "positions": [],
+    }
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(
+            per_match_fraction=Decimal("0.01"),
+            per_match_cap_usd=Decimal("5"),
+            daily_fraction=Decimal("0.05"),
+            daily_cap_usd=Decimal("25"),
+            unresolved_fraction=Decimal("0.10"),
+            unresolved_cap_usd=Decimal("50"),
+        ),
     )
-    # Simulate a process interruption after the remote accepted the submission
-    # and its identity was durably associated, but before terminal state was known.
-    initial.update_order(
-        local_id,
-        status="pending_submit",
-        remote_order_id="remote-before-restart",
-        payload_json='{"remote_identity_recorded":true}',
-        updated_at=NOW,
+    interrupted_service = ExecutionService(
+        config, initial, FakePublic(), interrupted
     )
+
+    with pytest.raises(RuntimeError, match="connection dropped"):
+        interrupted_service.execute("strategy-1", approved=True, now=NOW)
+
+    submitted = initial.conn.execute("SELECT * FROM orders").fetchone()
+    local_id = int(submitted["id"])
+    restart_key = str(submitted["idempotency_key"])
+    assert submitted["status"] == "unknown_remote"
+    assert submitted["remote_order_id"] == "remote-before-restart"
+    assert json.loads(submitted["payload_json"])["max_loss"] == "1.000000"
+    assert initial.risk_totals(NOW.date()) == (
+        Decimal("1.000000"),
+        Decimal("1.000000"),
+    )
+    assert interrupted.post_count == 1
+    assert interrupted.cancel_count == 0
     initial.close()
 
     reopened = Storage.open(database_path)
@@ -1498,9 +1572,13 @@ def test_restart_recovery_blocks_duplicate_until_authoritative_cancelled_evidenc
     assert diagnostic["status"] == "open"
     assert reopened.has_active_submission("strategy-1") is True
     assert reopened.has_open_order_for_market("m1") is True
+    assert reopened.risk_totals(NOW.date()) == (
+        Decimal("1.000000"),
+        Decimal("1.000000"),
+    )
     with pytest.raises(DuplicateSubmission):
         reopened.reserve_submission(
-            "restart-key", "strategy-1", "2026-07-13T12:01:01Z"
+            restart_key, "strategy-1", "2026-07-13T12:01:01Z"
         )
     assert unavailable.post_count == 0
     assert unavailable.cancel_count == 0
@@ -1534,13 +1612,66 @@ def test_restart_recovery_blocks_duplicate_until_authoritative_cancelled_evidenc
     assert diagnostic["status"] == "resolved"
     assert reopened.has_active_submission("strategy-1") is False
     assert reopened.has_open_order_for_market("m1") is False
+    assert reopened.risk_totals(NOW.date()) == (Decimal("0"), Decimal("0"))
     with pytest.raises(DuplicateSubmission):
         reopened.reserve_submission(
-            "restart-key", "strategy-1", "2026-07-13T12:02:01Z"
+            restart_key, "strategy-1", "2026-07-13T12:02:01Z"
         )
     assert authoritative.post_count == 0
     assert authoritative.cancel_count == 0
     reopened.close()
+
+
+def test_definite_prepare_error_does_not_reserve_submission(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+
+    class InvalidBeforeSubmission(FakeGateway):
+        def prepare_gtd(self, draft):
+            self.last_draft = draft
+            raise ValueError("invalid order before submission")
+
+        def post_prepared_gtd(self, prepared):
+            raise AssertionError("invalid prepared order must not be posted")
+
+        def post_gtd(self, draft):
+            raise AssertionError("execute must use the two-phase gateway")
+
+    gateway = InvalidBeforeSubmission()
+    gateway.account_state = lambda: {
+        "cash": Decimal("100"),
+        "position_value": Decimal("0"),
+        "equity": Decimal("100"),
+        "open_risk": Decimal("0"),
+        "collateral_allowance": Decimal("100"),
+        "balance_matches_configured_order": True,
+        "positions": [],
+    }
+    service = ExecutionService(
+        SimpleNamespace(
+            trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+            risk=SimpleNamespace(
+                per_match_fraction=Decimal("0.01"),
+                per_match_cap_usd=Decimal("5"),
+                daily_fraction=Decimal("0.05"),
+                daily_cap_usd=Decimal("25"),
+                unresolved_fraction=Decimal("0.10"),
+                unresolved_cap_usd=Decimal("50"),
+            ),
+        ),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    with pytest.raises(ValueError, match="invalid order before submission"):
+        service.execute("strategy-1", approved=True, now=NOW)
+
+    assert db.scalar("SELECT COUNT(*) FROM orders") == 0
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
+    db.close()
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:

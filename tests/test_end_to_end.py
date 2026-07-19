@@ -70,9 +70,25 @@ class FakeLive:
         self.remote_trades = []
 
     def post_gtd(self, draft):
-        self.post_count += 1
+        return self.post_prepared_gtd(self.prepare_gtd(draft))
+
+    def prepare_gtd(self, draft):
         self.last_draft = draft
-        return RemoteOrder("order-1", "live", {"id": "order-1"})
+        return type(
+            "Prepared",
+            (),
+            {
+                "order_id": "order-1",
+                "signed_order": {"signed": True},
+                "order_type": "GTD",
+            },
+        )()
+
+    def post_prepared_gtd(self, prepared):
+        self.post_count += 1
+        return RemoteOrder(
+            prepared.order_id, "live", {"id": prepared.order_id}
+        )
 
     def open_orders(self):
         return [{"id": "order-1"}]

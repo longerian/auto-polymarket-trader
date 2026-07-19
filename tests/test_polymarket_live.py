@@ -150,6 +150,105 @@ def test_post_gtd_maps_draft_without_logging_key(order_draft: OrderDraft):
     assert fake_sdk.last_order["order_type"] == sdk_types.OrderType.GTD
 
 
+@pytest.mark.parametrize(("version", "neg_risk"), [(1, False), (2, True)])
+def test_prepare_gtd_derives_authoritative_eip712_order_id_before_post(
+    order_draft: OrderDraft, version: int, neg_risk: bool
+):
+    from py_clob_client_v2.config import get_contract_config
+    from py_clob_client_v2.order_utils.exchange_order_builder_v1 import (
+        ExchangeOrderBuilderV1,
+    )
+    from py_clob_client_v2.order_utils.exchange_order_builder_v2 import (
+        ExchangeOrderBuilderV2,
+    )
+    from py_clob_client_v2.order_utils.model.order_data_v1 import SignedOrderV1
+    from py_clob_client_v2.order_utils.model.order_data_v2 import SignedOrderV2
+    from py_clob_client_v2.order_utils.model.side import Side
+    from py_clob_client_v2.order_utils.model.signature_type_v1 import SignatureTypeV1
+    from py_clob_client_v2.order_utils.model.signature_type_v2 import SignatureTypeV2
+
+    class ChainSigner:
+        def get_chain_id(self):
+            return 137
+
+    signer = ChainSigner()
+    zero = "0x" + "00" * 32
+    if version == 1:
+        signed = SignedOrderV1(
+            salt="123",
+            maker=SIGNER,
+            signer=SIGNER,
+            taker="0x" + "00" * 20,
+            tokenId="456",
+            makerAmount="800000",
+            takerAmount="1000000",
+            expiration=str(int(order_draft.expires_at.timestamp())),
+            nonce="0",
+            feeRateBps="0",
+            side=Side.BUY,
+            signatureType=SignatureTypeV1.EOA,
+            signature="0xsigned",
+        )
+        contract = get_contract_config(137)
+        builder = ExchangeOrderBuilderV1(
+            contract.neg_risk_exchange if neg_risk else contract.exchange,
+            137,
+            signer,
+        )
+    else:
+        signed = SignedOrderV2(
+            salt="123",
+            maker=SIGNER,
+            signer=SIGNER,
+            tokenId="456",
+            makerAmount="800000",
+            takerAmount="1000000",
+            side=Side.BUY,
+            signatureType=SignatureTypeV2.EOA,
+            timestamp="1783857600000",
+            metadata=zero,
+            builder=zero,
+            expiration=str(int(order_draft.expires_at.timestamp())),
+            signature="0xsigned",
+        )
+        contract = get_contract_config(137)
+        builder = ExchangeOrderBuilderV2(
+            contract.neg_risk_exchange_v2 if neg_risk else contract.exchange_v2,
+            137,
+            signer,
+        )
+    expected_id = builder.build_order_hash(builder.build_order_typed_data(signed))
+
+    class HashingSdk:
+        def __init__(self):
+            self.signer = signer
+            self.post_count = 0
+
+        def get_neg_risk(self, token_id):
+            assert token_id == order_draft.token_id
+            return neg_risk
+
+        def create_order(self, order_args, options):
+            assert options.neg_risk is neg_risk
+            return signed
+
+        def post_order(self, prepared_order, order_type):
+            assert prepared_order is signed
+            self.post_count += 1
+            return {"orderID": expected_id, "status": "live"}
+
+    sdk = HashingSdk()
+    gateway = PyClobV2Gateway(sdk, _fake_sdk_types())
+
+    prepared = gateway.prepare_gtd(order_draft)
+
+    assert prepared.order_id == expected_id
+    assert sdk.post_count == 0
+    remote = gateway.post_prepared_gtd(prepared)
+    assert remote.order_id == expected_id
+    assert sdk.post_count == 1
+
+
 def test_build_live_gateway_from_env_uses_pinned_sdk_module(monkeypatch, tmp_path):
     fake_module = _install_fake_py_clob_client_v2(monkeypatch)
     monkeypatch.chdir(tmp_path)

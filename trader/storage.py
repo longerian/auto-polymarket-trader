@@ -305,6 +305,35 @@ class Storage:
             if cursor.rowcount != 1:
                 raise LookupError(f"order {local_id} does not exist")
 
+    def mark_order_prepared(
+        self,
+        local_id: int,
+        remote_order_id: str,
+        draft: OrderDraft,
+        updated_at: str,
+    ) -> None:
+        payload = {
+            "prepared_order_id": remote_order_id,
+            "token_id": draft.token_id,
+            "side": draft.side,
+            "price": str(draft.price),
+            "size": str(draft.size),
+            "max_loss": str(draft.max_loss),
+            "expires_at": (
+                _normalize_timestamp(draft.expires_at)
+                if draft.expires_at is not None
+                else None
+            ),
+            "execution_mode": draft.execution_mode.value,
+        }
+        self.update_order(
+            local_id,
+            status="pending_submit",
+            remote_order_id=remote_order_id,
+            payload_json=json.dumps(payload, sort_keys=True, separators=(",", ":")),
+            updated_at=_parse_timestamp(updated_at),
+        )
+
     def load_executable_strategy(self, strategy_id: str):
         row = self.conn.execute(
             """

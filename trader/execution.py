@@ -148,15 +148,34 @@ class ExecutionService:
         if preflight_guard is not None:
             preflight_guard(preflight)
 
+        prepared = self.live.prepare_gtd(draft)
         local_id = self.storage.reserve_submission(
             idempotency_key(draft), strategy_id, now.isoformat()
         )
+        self.storage.mark_order_prepared(
+            local_id,
+            prepared.order_id,
+            draft,
+            now.isoformat(),
+        )
         try:
-            remote = self.live.post_gtd(draft)
+            remote = self.live.post_prepared_gtd(prepared)
         except Exception as exc:
-            self.storage.mark_order_failed(
-                local_id, self._sanitize(exc), now.isoformat()
-            )
+            diagnostics = self._diagnostic_service()
+            if diagnostics is not None:
+                diagnostics.mark_remote_unknown(
+                    local_order_id=local_id,
+                    remote_order_id=prepared.order_id,
+                    error=self._sanitize(exc),
+                    now=now,
+                )
+            else:
+                self.storage.mark_order_unknown_remote(
+                    local_id,
+                    prepared.order_id,
+                    self._sanitize(exc),
+                    now.isoformat(),
+                )
             raise
         self.storage.mark_order_submitted(local_id, remote, now.isoformat())
         return remote
