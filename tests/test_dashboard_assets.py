@@ -75,3 +75,39 @@ def test_styles_define_semantic_tokens_mobile_nav_and_reduced_motion():
         "overflow-x: auto",
     ):
         assert token in styles.lower()
+
+
+def test_overview_renderer_exposes_decision_first_states_and_get_only_refresh():
+    script = asset("app.js")
+
+    for token in (
+        "function accountStrip",
+        "function matchTimeline",
+        "function strategyComparison",
+        "function actionRail",
+        "等待 T-24 研究",
+        "等待 T-2 复核",
+        "需要在 Codex 中批准",
+        "暂无符合条件的比赛",
+        "账户快照不可用",
+        "行情已过期",
+        'method: "GET"',
+        "30_000",
+    ):
+        assert token in script
+
+    assert "批准当前策略" not in script
+
+
+def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
+    styles = asset("styles.css")
+
+    for token in (
+        ".command-grid",
+        ".next-action-band",
+        ".strategy-board",
+        ".strategy-cell--primary",
+        ".match-ledger",
+        ".manual-refresh",
+    ):
+        assert token in styles

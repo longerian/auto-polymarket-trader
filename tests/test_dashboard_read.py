@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -73,6 +74,40 @@ def _seeded_operations_database(tmp_path):
             )
             """
         )
+        conn.executescript(
+            """
+            INSERT INTO market_snapshots(market_id, captured_at, payload_json)
+            VALUES ('m-final', '2026-07-19T07:57:00Z', '{}');
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-final', 'm-final', 'T2', '2026-07-19T07:55:00Z', '{}');
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, status, valid_until,
+                payload_json, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "s-final-conservative",
+                "r-final",
+                "m-final",
+                "conservative",
+                "candidate",
+                "2026-07-20T17:00:00Z",
+                json.dumps(
+                    {
+                        "covered_outcomes": ["home", "draw"],
+                        "limit_price": "0.74",
+                        "current_ask": "0.735",
+                        "maximum_cost": "0.704643",
+                        "estimated_max_loss": "0.704643",
+                    }
+                ),
+                "2026-07-19T07:56:00Z",
+            ),
+        )
     storage.close()
     return path
 
@@ -117,6 +152,29 @@ def test_overview_preserves_decimal_strings_and_utc_timestamps(dashboard_store):
     assert payload["upcoming_matches"][0]["kickoff_at"].endswith("Z")
     assert payload["workflows"][0]["freshness"] == "fresh"
     assert payload["next_automation_at"] == "2026-07-19T12:00:00Z"
+
+
+def test_overview_prioritizes_approval_and_blocker_alerts(dashboard_store):
+    view = dashboard_store.overview(NOW)
+
+    assert [item.severity for item in view.alerts][:2] == ["critical", "blocker"]
+    assert view.workflows[0].next_action == "批准当前策略"
+    assert view.upcoming_matches[0].kickoff_at.tzinfo is UTC
+
+
+def test_overview_keeps_all_three_strategy_modes_visible(dashboard_store):
+    match = dashboard_store.overview(NOW).upcoming_matches[0]
+
+    assert [row.mode for row in match.strategies] == [
+        "conservative",
+        "balanced",
+        "aggressive",
+    ]
+    missing = {row.mode: row for row in match.strategies}
+    assert missing["balanced"].status == "unavailable"
+    assert missing["balanced"].current_ask is None
+    assert missing["aggressive"].maximum_cost is None
+    assert missing["conservative"].current_ask == Decimal("0.735")
 
 
 def test_dashboard_models_reject_naive_datetimes():

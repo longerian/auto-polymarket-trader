@@ -28,6 +28,7 @@ from trader.dashboard_models import (
 _ACCOUNT_FRESH_FOR = timedelta(minutes=15)
 _WORKFLOW_FRESH_FOR = timedelta(minutes=15)
 _QUOTE_FRESH_FOR = timedelta(minutes=10)
+_STRATEGY_MODES = ("conservative", "balanced", "aggressive")
 
 
 class DashboardReadStore:
@@ -360,7 +361,21 @@ class DashboardReadStore:
                     else _freshness(created_at, now, timedelta(hours=24))
                 ),
             )
-        return tuple(latest[key] for key in sorted(latest))
+        return tuple(
+            latest.get(mode)
+            or StrategyView(
+                strategy_id=f"unavailable:{market_id}:{mode}",
+                mode=mode,
+                covered_outcomes=(),
+                limit_price=None,
+                current_ask=None,
+                maximum_cost=None,
+                max_loss=None,
+                status="unavailable",
+                freshness=Freshness.UNAVAILABLE,
+            )
+            for mode in _STRATEGY_MODES
+        )
 
     def _workflows(self, now: datetime) -> tuple[WorkflowView, ...]:
         rows = self.conn.execute(
