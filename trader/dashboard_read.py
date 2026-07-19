@@ -31,6 +31,14 @@ _QUOTE_FRESH_FOR = timedelta(minutes=10)
 _STRATEGY_MODES = ("conservative", "balanced", "aggressive")
 
 
+def _performance_sample_label(count: int) -> str:
+    if count < 30:
+        return "<30 observation only"
+    if count <= 100:
+        return "30-100 preliminary"
+    return ">100 parameter review allowed"
+
+
 class DashboardReadStore:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
@@ -542,7 +550,7 @@ class DashboardReadStore:
                     actual_executed_count=item["executed"],
                     actual_realized_pnl=item["realized"],
                     fee_incomplete_count=item["fee_incomplete"],
-                    sample_label=("<30" if count < 30 else f"{count}"),
+                    sample_label=_performance_sample_label(count),
                 )
             )
         return tuple(result)

@@ -1,3 +1,5 @@
+import json
+import subprocess
 from importlib import resources
 
 
@@ -7,6 +9,23 @@ def asset(name: str) -> str:
         .joinpath("dashboard_static", name)
         .read_text(encoding="utf-8")
     )
+
+
+def execute_js_segment(start: str, end: str, expression: str):
+    script = asset("app.js")
+    segment = script[script.index(start) : script.index(end)]
+    result = subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "--eval",
+            f"{segment}\nconsole.log(JSON.stringify({expression}));",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return json.loads(result.stdout)
 
 
 def test_dashboard_shell_has_three_pages_and_accessible_landmarks():
@@ -194,3 +213,41 @@ def test_performance_styles_define_a_ledger_plot_and_responsive_group_table():
         ".trade-distribution__bar",
     ):
         assert token in styles
+
+
+def test_chart_geometry_executes_for_single_point_and_flat_series():
+    result = execute_js_segment(
+        "function finiteValues",
+        "function lineChart",
+        "({one: typeof scaledPoints === 'function' ? scaledPoints([5]) : null, "
+        "flat: typeof scaledPoints === 'function' ? scaledPoints([5, 5]) : null})",
+    )
+
+    assert result["one"] == [{"x": 372, "y": 103}]
+    assert result["flat"] == [{"x": 42, "y": 103}, {"x": 702, "y": 103}]
+    assert 'svgElement("circle"' in asset("app.js")
+
+
+def test_distribution_width_executes_zero_as_zero_magnitude():
+    result = execute_js_segment(
+        "function distributionBarWidth",
+        "function tradeDistribution",
+        "({zero: distributionBarWidth(0, 10), half: distributionBarWidth(5, 10)})",
+    )
+
+    assert result == {"zero": 0, "half": 50}
+
+
+def test_drawdown_executes_non_positive_histories_as_unavailable():
+    result = execute_js_segment(
+        "function maximumDrawdown",
+        "function actualWinRate",
+        "({negative: maximumDrawdown([{equity:-10},{equity:-20}]), "
+        "zero: maximumDrawdown([{equity:0},{equity:-1}]), "
+        "positive: maximumDrawdown([{equity:100},{equity:90},"
+        "{equity:95},{equity:80}])})",
+    )
+
+    assert result["negative"] is None
+    assert result["zero"] is None
+    assert result["positive"] == 0.2

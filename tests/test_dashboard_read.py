@@ -445,7 +445,66 @@ def test_performance_groups_by_version_mode_phase_league_and_coverage(tmp_path):
         assert group.phase == "T24"
         assert group.league == "fifwc"
         assert group.coverage == "double"
-        assert group.sample_label == "<30"
+        assert group.sample_label == "<30 observation only"
+        assert group.annualized_return is None
+    finally:
+        store.close()
+
+
+@pytest.mark.parametrize(
+    ("count", "expected"),
+    (
+        (29, "<30 observation only"),
+        (30, "30-100 preliminary"),
+        (100, "30-100 preliminary"),
+        (101, ">100 parameter review allowed"),
+    ),
+)
+def test_performance_sample_labels_match_reporting_thresholds(
+    tmp_path, count, expected
+):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.execute(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-sample', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}')
+            """
+        )
+        writable.executemany(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES (?, 'r-sample', 'm-final', 'conservative', 0, 'settled',
+                      '2026-07-20T17:00:00Z',
+                      '{"covered_outcomes":["home","draw"]}', 'T24',
+                      '2026-07-18T08:00:00Z')
+            """,
+            ((f"s-sample-{index}",) for index in range(count)),
+        )
+        writable.executemany(
+            """
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES (?, 'm-final', '2026-07-19T07:00:00Z', 'home',
+                      1, '0.20', 'not_executed', NULL,
+                      '{"not_cash_pnl":true}')
+            """,
+            ((f"s-sample-{index}",) for index in range(count)),
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        group = store.performance(NOW).groups[0]
+        assert group.sample_count == count
+        assert group.sample_label == expected
         assert group.annualized_return is None
     finally:
         store.close()

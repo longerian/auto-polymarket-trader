@@ -534,23 +534,31 @@ function finiteValues(values) {
   return values.map(Number).filter(Number.isFinite);
 }
 
-function scaledPath(values, width = 720, height = 220) {
+function scaledPoints(values, width = 720, height = 220) {
   const numeric = finiteValues(values);
-  if (!numeric.length) return "";
+  if (!numeric.length) return [];
   const left = 42;
   const right = width - 18;
   const top = 18;
   const bottom = height - 32;
   const minimum = Math.min(...numeric);
   const maximum = Math.max(...numeric);
-  const span = maximum - minimum || 1;
+  const span = maximum - minimum;
   return numeric.map((value, index) => {
     const x = numeric.length === 1
       ? (left + right) / 2
       : left + (index / (numeric.length - 1)) * (right - left);
-    const y = bottom - ((value - minimum) / span) * (bottom - top);
-    return `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`;
-  }).join(" ");
+    const y = span === 0
+      ? (top + bottom) / 2
+      : bottom - ((value - minimum) / span) * (bottom - top);
+    return { x, y };
+  });
+}
+
+function scaledPath(values, width = 720, height = 220) {
+  return scaledPoints(values, width, height).map(({ x, y }, index) => (
+    `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`
+  )).join(" ");
 }
 
 function lineChart(points, { label, valueKey, valueLabel, formatter = money }) {
@@ -578,6 +586,14 @@ function lineChart(points, { label, valueKey, valueLabel, formatter = money }) {
     "vector-effect": "non-scaling-stroke",
   });
   svg.append(maximumLabel, minimumLabel, path);
+  for (const point of scaledPoints(values, 720, 220)) {
+    svg.append(svgElement("circle", {
+      cx: point.x.toFixed(2),
+      cy: point.y.toFixed(2),
+      r: values.length === 1 ? 4 : 2.5,
+      class: "chart-point",
+    }));
+  }
 
   const rows = points.map((point) => ({
     observed: beijingTime(point.occurred_at),
@@ -615,13 +631,14 @@ function latestEquity(points) {
 function maximumDrawdown(points) {
   const values = points.map((point) => Number(point.equity));
   if (!values.length || values.some((value) => !Number.isFinite(value))) return null;
-  let peak = values[0];
+  let peak = null;
   let worst = 0;
   for (const value of values) {
-    peak = Math.max(peak, value);
-    if (peak > 0) worst = Math.max(worst, (peak - value) / peak);
+    if (peak === null && value <= 0) continue;
+    peak = peak === null ? value : Math.max(peak, value);
+    worst = Math.max(worst, (peak - value) / peak);
   }
-  return worst;
+  return peak === null ? null : worst;
 }
 
 function actualWinRate(points) {
@@ -650,6 +667,13 @@ function cumulativeActualPoints(points) {
   });
 }
 
+function distributionBarWidth(value, maximum) {
+  const numeric = Number(value);
+  const scale = Number(maximum);
+  if (!Number.isFinite(numeric) || !Number.isFinite(scale) || scale <= 0) return null;
+  return (Math.abs(numeric) / scale) * 100;
+}
+
 function tradeDistribution(points) {
   if (!points.length) {
     return node("section", {
@@ -672,12 +696,13 @@ function tradeDistribution(points) {
   points.forEach((point, index) => {
     const value = values[index];
     const state = value > 0 ? "positive" : value < 0 ? "negative" : "flat";
+    const width = distributionBarWidth(value, maximum);
     const bar = node("span", {
       className: "trade-distribution__bar",
       attrs: {
         "aria-hidden": "true",
         "data-result": state,
-        style: `width: ${Math.max((Math.abs(value) / maximum) * 100, 1).toFixed(2)}%`,
+        style: `width: ${width.toFixed(2)}%`,
       },
     });
     list.append(node("li", {
@@ -777,7 +802,7 @@ function decisionPerformance(groups) {
   const sampleCount = exactSum("sample_count");
   const hitCount = exactSum("hit_count");
   const decisionReturn = exactSum("decision_return");
-  const smallSample = groups.some((group) => group.sample_label === "<30");
+  const smallSample = groups.some((group) => group.sample_label === "<30 observation only");
   const rows = groups.map((group) => ({
     version: `${readableGroupValue(group.strategy_key)} / ${readableGroupValue(group.strategy_version)}`,
     lifecycle: readableGroupValue(group.creation_lifecycle),
@@ -785,7 +810,11 @@ function decisionPerformance(groups) {
     phase: readableGroupValue(group.phase),
     league: readableGroupValue(group.league),
     coverage: group.coverage === "single" ? "单结果" : group.coverage === "double" ? "双结果" : "未知",
-    sample: group.sample_label === "<30" ? `${group.sample_count}（<30）` : String(group.sample_count),
+    sample: {
+      "<30 observation only": `${group.sample_count}（<30，仅观察）`,
+      "30-100 preliminary": `${group.sample_count}（初步）`,
+      ">100 parameter review allowed": `${group.sample_count}（可评审参数）`,
+    }[group.sample_label] || "未知",
     hitRate: percentage(group.hit_rate),
     decisionReturn: Number.isFinite(Number(group.decision_return)) ? Number(group.decision_return).toFixed(3) : "—",
     actual: groupActualResult(group),

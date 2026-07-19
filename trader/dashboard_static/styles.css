@@ -947,6 +947,12 @@ select {
   stroke-linejoin: bevel;
 }
 
+.chart-point {
+  fill: var(--dugout);
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
 .chart-table-fallback {
   border-top: 1px solid var(--touchline);
 }
