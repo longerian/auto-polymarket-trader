@@ -191,4 +191,3 @@ class OrderTimelineView(DashboardModel):
     remote_order_id: str | None
     status: str
     events: tuple[OrderTimelineEvent, ...]
-
