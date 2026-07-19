@@ -783,7 +783,7 @@ select {
 }
 
 .strategy-cell--primary {
-  box-shadow: inset 0 3px 0 var(--ready);
+  box-shadow: inset 0 3px 0 var(--touchline-bright);
   background: var(--dugout-raised);
 }
 
@@ -818,9 +818,9 @@ select {
 
 .strategy-cell__preference {
   padding: 6px 0;
-  border-top: 1px solid var(--ready);
+  border-top: 1px solid var(--touchline-bright);
   border-bottom: 1px solid var(--touchline);
-  color: var(--ready);
+  color: var(--weathered-blue);
   font-family: var(--font-data);
   font-size: 9px;
 }

@@ -111,3 +111,22 @@ def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
         ".manual-refresh",
     ):
         assert token in styles
+
+    primary_rule = styles.split(".strategy-cell--primary {", 1)[1].split("}", 1)[0]
+    assert "var(--ready)" not in primary_rule
+    preference_rule = styles.split(".strategy-cell__preference {", 1)[1].split(
+        "}", 1
+    )[0]
+    assert "var(--ready)" not in preference_rule
+
+
+def test_overview_keeps_global_workflow_separate_and_labels_sections():
+    script = asset("app.js")
+
+    assert "全局最近工作流 · 未与比赛绑定" in script
+    assert "matchTimeline(data.upcoming_matches || [], workflow)" not in script
+    assert "actionRail(data.alerts || [], data.next_automation_at, workflow)" in script
+    assert '"aria-labelledby": "alerts-heading"' in script
+    assert '"aria-labelledby": "strategy-heading"' in script
+    assert 'id: "alerts-heading"' in script
+    assert 'id: "strategy-heading"' in script

@@ -104,8 +104,11 @@ function metric(label, value, meta = "", status = "unknown") {
   return node("article", { className: "metric", children });
 }
 
-function sectionHeading(title, note = "") {
-  const children = [node("h2", { text: title })];
+function sectionHeading(title, note = "", options = {}) {
+  const children = [node("h2", {
+    text: title,
+    attrs: options.id ? { id: options.id } : {},
+  })];
   if (note) children.push(node("p", { text: note }));
   return node("header", { className: "section-heading", children });
 }
@@ -253,7 +256,11 @@ function accountStrip(account) {
     className: "account-strip section-block",
     attrs: { "aria-labelledby": "account-heading", "data-state": state },
     children: [
-      sectionHeading("账户状态", state === "unavailable" ? "账户快照不可用" : asOf),
+      sectionHeading(
+        "账户状态",
+        state === "unavailable" ? "账户快照不可用" : asOf,
+        { id: "account-heading" },
+      ),
       node("div", {
         className: "metric-grid",
         children: [
@@ -265,11 +272,10 @@ function accountStrip(account) {
       }),
     ],
   });
-  section.querySelector("h2").id = "account-heading";
   return section;
 }
 
-function workflowSummary(workflow) {
+function workflowCommand(workflow) {
   const stage = workflow ? stageCopy[workflow.stage] || workflow.stage : "尚未创建流程";
   const status = workflow?.status || "waiting";
   return node("div", {
@@ -278,7 +284,7 @@ function workflowSummary(workflow) {
     children: [
       node("div", {
         children: [
-          node("p", { className: "command-label", text: "当前阶段" }),
+          node("p", { className: "command-label", text: "全局最近工作流 · 未与比赛绑定" }),
           node("p", { className: "command-stage", text: stage }),
         ],
       }),
@@ -300,7 +306,7 @@ function workflowSummary(workflow) {
   });
 }
 
-function matchTimeline(matches, workflow) {
+function matchTimeline(matches) {
   if (!matches.length) {
     return emptyState(
       "暂无符合条件的比赛",
@@ -344,7 +350,6 @@ function matchTimeline(matches, workflow) {
           }),
         ],
       }),
-      workflowSummary(workflow),
       timeline([
         { occurred_at: t24, title: "T-24 研究", detail: "赛前资料研究与三策略生成" },
         { occurred_at: t2, title: "T-2 复核", detail: "刷新行情、阵容与只读预检" },
@@ -363,7 +368,7 @@ function matchTimeline(matches, workflow) {
   });
 }
 
-function actionRail(alerts, nextAutomationAt) {
+function actionRail(alerts, nextAutomationAt, workflow) {
   const railAlerts = alerts.length
     ? alerts
     : [{ title: "当前没有阻断", message: "继续等待自动扫描或下一研究窗口。", severity: "info" }];
@@ -371,7 +376,12 @@ function actionRail(alerts, nextAutomationAt) {
     className: "action-rail section-block",
     attrs: { "aria-labelledby": "alerts-heading" },
     children: [
-      sectionHeading("行动与阻断", nextAutomationAt ? `下次运行 ${beijingTime(nextAutomationAt)}` : "尚未安排自动运行"),
+      workflowCommand(workflow),
+      sectionHeading(
+        "行动与阻断",
+        nextAutomationAt ? `下次运行 ${beijingTime(nextAutomationAt)}` : "尚未安排自动运行",
+        { id: "alerts-heading" },
+      ),
       node("div", {
         className: "alert-list",
         children: railAlerts.map((item) => alertItem(
@@ -431,7 +441,11 @@ function strategyComparison(matches) {
     children: [
       node("div", {
         children: [
-          sectionHeading("三种策略对照", `${first.title} · 只展示最新保存方案`),
+          sectionHeading(
+            "三种策略对照",
+            `${first.title} · 只展示最新保存方案`,
+            { id: "strategy-heading" },
+          ),
           node("p", {
             className: "strategy-disclaimer",
             text: "模式决定结果覆盖与资金暴露；状态仍由预检、阻断和人工批准共同决定。",
@@ -565,8 +579,8 @@ async function renderOverview() {
       }),
       accountStrip(data.account),
       commandGrid(
-        matchTimeline(data.upcoming_matches || [], workflow),
-        actionRail(data.alerts || [], data.next_automation_at),
+        matchTimeline(data.upcoming_matches || []),
+        actionRail(data.alerts || [], data.next_automation_at, workflow),
       ),
     ];
     const comparison = strategyComparison(data.upcoming_matches || []);

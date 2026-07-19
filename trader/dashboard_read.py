@@ -299,7 +299,10 @@ class DashboardReadStore:
                    (SELECT captured_at FROM market_snapshots
                     WHERE market_id = markets.market_id
                     ORDER BY captured_at DESC, id DESC LIMIT 1) AS quote_as_of
-            FROM markets WHERE starts_at >= ?
+            FROM markets
+            WHERE starts_at >= ?
+              AND rules_verified = 1
+              AND neg_risk = 0
             ORDER BY starts_at, market_id
             """,
             (_timestamp(now),),
@@ -350,10 +353,8 @@ class DashboardReadStore:
                 ),
                 limit_price=_optional_decimal(payload.get("limit_price")),
                 current_ask=_optional_decimal(payload.get("current_ask")),
-                maximum_cost=_optional_decimal(payload.get("maximum_cost")),
-                max_loss=_optional_decimal(
-                    payload.get("max_loss", payload.get("estimated_max_loss"))
-                ),
+                maximum_cost=None,
+                max_loss=None,
                 status=str(row["status"]),
                 freshness=(
                     Freshness.UNKNOWN

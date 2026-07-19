@@ -32,8 +32,30 @@ def _seeded_operations_database(tmp_path):
                 rules_verified, neg_risk, payload_json
             ) VALUES (
                 'm-final', 'e-final', 'fifwc', 'France vs Spain',
-                '2026-07-20T19:00:00Z', '90-minute result', 1, 1, '{}'
+                '2026-07-20T19:00:00Z', '90-minute result', 1, 0, '{}'
             )
+            """
+        )
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES
+                (
+                    'm-unverified', 'e-unverified', 'fifwc',
+                    'Unverified vs Earlier', '2026-07-20T17:00:00Z',
+                    'winner of match', 0, 0, '{}'
+                ),
+                (
+                    'm-wrong-neg-risk', 'e-wrong-neg-risk', 'fifwc',
+                    'Wrong flag vs Earlier', '2026-07-20T18:00:00Z',
+                    '90-minute result', 1, 1, '{}'
+                ),
+                (
+                    'm-later', 'e-later', 'fifwc', 'Later Home vs Later Away',
+                    '2026-07-20T21:00:00Z', '90-minute result', 1, 0, '{}'
+                );
             """
         )
         conn.execute(
@@ -46,6 +68,19 @@ def _seeded_operations_database(tmp_path):
                 'wf-1', 'interactive', 'waiting', 'awaiting_trade_approval',
                 'run-1', 'runs/run-1', 'approve the current strategy', 0, NULL,
                 '2026-07-19T07:00:00Z', '2026-07-19T07:59:00Z'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO workflow_runs(
+                id, source, status, stage, daily_run_id, run_dir,
+                pending_action, consecutive_failures, last_error,
+                created_at, updated_at
+            ) VALUES (
+                'wf-older', 'automation', 'waiting', 'awaiting_t24_research',
+                'run-older', 'runs/run-older', 'research_t24', 0, NULL,
+                '2026-07-19T06:00:00Z', '2026-07-19T06:30:00Z'
             )
             """
         )
@@ -175,6 +210,28 @@ def test_overview_keeps_all_three_strategy_modes_visible(dashboard_store):
     assert missing["balanced"].current_ask is None
     assert missing["aggressive"].maximum_cost is None
     assert missing["conservative"].current_ask == Decimal("0.735")
+
+
+def test_overview_filters_to_canonical_eligible_markets_before_ordering(
+    dashboard_store,
+):
+    view = dashboard_store.overview(NOW)
+
+    assert [match.market_id for match in view.upcoming_matches] == [
+        "m-final",
+        "m-later",
+    ]
+    assert [workflow.id for workflow in view.workflows] == ["wf-1", "wf-older"]
+
+
+def test_strategy_candidate_unit_cost_is_not_reported_as_position_risk(
+    dashboard_store,
+):
+    strategy = dashboard_store.overview(NOW).upcoming_matches[0].strategies[0]
+
+    assert strategy.limit_price == Decimal("0.74")
+    assert strategy.maximum_cost is None
+    assert strategy.max_loss is None
 
 
 def test_dashboard_models_reject_naive_datetimes():
