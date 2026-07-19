@@ -232,6 +232,23 @@ class FakeActions:
         )
 
 
+class HardenedFakeActions(FakeActions):
+    background_hardened = True
+
+    def for_background(self):
+        return self
+
+
+class UnmarkedMutatingActions(FakeActions):
+    def __init__(self, root):
+        super().__init__(root)
+        self.remote_mutation_calls = 0
+
+    def sync_and_settle(self, now):
+        self.remote_mutation_calls += 1
+        return super().sync_and_settle(now)
+
+
 @pytest.fixture
 def harness(tmp_path):
     storage = Storage.open(tmp_path / "trader.db")
@@ -1035,3 +1052,85 @@ def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):
         "AND scope_id = ? AND status = 'open'",
         (first.workflow_id,),
     ) == 1
+
+
+def test_background_resume_rejects_unmarked_actions_before_any_action(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = UnmarkedMutatingActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions)
+    operations.create_workflow("wf-unmarked", WorkflowSource.AUTOMATION, NOW)
+
+    with pytest.raises(PermissionError, match="hardened background"):
+        service.resume("wf-unmarked", now=NOW, background=True)
+
+    assert actions.remote_mutation_calls == 0
+    assert actions.sync_calls == 0
+    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 0
+    storage.close()
+
+
+def test_background_occurrence_is_stable_within_slot_and_distinct_next_slot(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions)
+    first_at = datetime(2026, 7, 20, 12, 1, tzinfo=UTC)
+    retry_at = datetime(2026, 7, 20, 15, 59, 59, tzinfo=UTC)
+    next_slot_at = datetime(2026, 7, 20, 16, 0, tzinfo=UTC)
+
+    first = service.create(
+        source=WorkflowSource.AUTOMATION,
+        now=first_at,
+        background=True,
+    )
+    service.resume(first.workflow_id, now=retry_at, background=True)
+
+    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 1
+    service.resume(first.workflow_id, now=next_slot_at, background=True)
+    rows = storage.conn.execute(
+        "SELECT scheduled_for FROM automation_runs ORDER BY scheduled_for"
+    ).fetchall()
+    assert [row["scheduled_for"] for row in rows] == [
+        "2026-07-20T10:00:00Z",
+        "2026-07-20T16:00:00Z",
+    ]
+    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 2
+    storage.close()
+
+
+def test_background_failure_exposes_blocked_and_preserves_retry_state(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    service = DailyOperationsService(operations, actions)
+
+    result = service.create(
+        source=WorkflowSource.AUTOMATION,
+        now=NOW,
+        background=True,
+    )
+
+    persisted = operations.load_workflow(result.workflow_id)
+    occurrence = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs"
+    ).fetchone()
+    assert result.status is WorkflowStatus.BLOCKED
+    assert result.required_action == "investigate"
+    assert persisted.status is WorkflowStatus.FAILED
+    assert persisted.consecutive_failures == 1
+    assert occurrence["status"] == "failed"
+    assert json.loads(occurrence["finding_json"]) == {
+        "blockers": ["RuntimeError: operation failed"],
+        "persisted_workflow_status": "failed",
+        "required_action": "investigate",
+        "workflow_stage": "syncing",
+        "workflow_status": "blocked",
+    }
+    storage.close()

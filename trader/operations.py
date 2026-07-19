@@ -13,6 +13,7 @@ from uuid import uuid4
 from pydantic import BaseModel
 
 from trader.automation import (
+    base_scheduled_for,
     build_base_directive,
     build_t2_directive,
     record_automation_result,
@@ -77,6 +78,14 @@ class WorkflowActions(Protocol):
     ) -> StrategyPreflightReport: ...
 
     def report(self, now: datetime) -> Mapping[str, str]: ...
+
+
+class HardenedBackgroundActions(WorkflowActions, Protocol):
+    background_hardened: Literal[True]
+
+
+class BackgroundActionFactory(Protocol):
+    def for_background(self) -> HardenedBackgroundActions: ...
 
 
 @dataclass(frozen=True)
@@ -171,14 +180,37 @@ class DailyOperationsService:
         candidate_key: str | None = None,
         background: bool = False,
     ) -> AdvanceResult:
-        result = self._resume(
+        if not background:
+            return self._resume(
+                workflow_id,
+                now=now,
+                candidate_key=candidate_key,
+            )
+        background_actions = self._require_background_actions()
+        background_service = DailyOperationsService(
+            self.operations,
+            background_actions,
+            horizon_hours=self.horizon_hours,
+        )
+        result = background_service._resume(
             workflow_id,
             now=now,
             candidate_key=candidate_key,
         )
-        if not background:
-            return result
         return self._record_background_occurrence(result, _utc_datetime(now))
+
+    def _require_background_actions(self) -> HardenedBackgroundActions:
+        factory = getattr(self.actions, "for_background", None)
+        if not callable(factory):
+            raise PermissionError(
+                "hardened background workflow actions are required"
+            )
+        actions = factory()
+        if getattr(actions, "background_hardened", False) is not True:
+            raise PermissionError(
+                "hardened background workflow actions are required"
+            )
+        return actions
 
     def _resume(
         self,
@@ -275,26 +307,27 @@ class DailyOperationsService:
         now: datetime,
     ) -> AdvanceResult:
         visible = result
-        if (
-            result.status is WorkflowStatus.ACTIVE
-            and result.required_action != "none"
-        ):
+        if result.status is WorkflowStatus.ACTIVE:
             visible = replace(result, status=WorkflowStatus.WAITING)
+        elif result.status is WorkflowStatus.FAILED:
+            visible = replace(result, status=WorkflowStatus.BLOCKED)
         automation_status = (
             "failed"
-            if visible.status is WorkflowStatus.FAILED
+            if result.status is WorkflowStatus.FAILED
             else "completed"
         )
+        scheduled_for = base_scheduled_for(now)
         occurrence_key = sha256(
-            f"{visible.workflow_id}:{now.isoformat()}".encode()
+            f"{visible.workflow_id}:{scheduled_for.isoformat()}".encode()
         ).hexdigest()[:24]
         record_automation_result(
             self.operations,
             run_id=f"base-{occurrence_key}",
-            directive=build_base_directive(visible.workflow_id, now),
+            directive=build_base_directive(visible.workflow_id, scheduled_for),
             status=automation_status,
             finding={
                 "blockers": list(visible.blockers),
+                "persisted_workflow_status": result.status.value,
                 "required_action": visible.required_action,
                 "workflow_stage": visible.stage.value,
                 "workflow_status": visible.status.value,

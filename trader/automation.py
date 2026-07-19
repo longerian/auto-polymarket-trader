@@ -1,6 +1,7 @@
 import sqlite3
 from datetime import UTC, datetime, timedelta
 from typing import Literal
+from zoneinfo import ZoneInfo
 
 from trader.operations_models import (
     AutomationDirective,
@@ -39,6 +40,7 @@ BACKGROUND_ACTIONS = frozenset(
 AUTOMATION_STATUSES = frozenset(
     {"scheduled", "running", "completed", "failed", "missed"}
 )
+_BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
 
 
 class BackgroundPolicy:
@@ -62,6 +64,21 @@ def t2_scheduled_for(kickoff: datetime) -> datetime:
     return kickoff.astimezone(UTC) - timedelta(hours=2)
 
 
+def base_scheduled_for(now: datetime) -> datetime:
+    """Return the current six-hour Beijing occurrence boundary in UTC."""
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    local = now.astimezone(_BEIJING)
+    slot = local.replace(
+        hour=(local.hour // 6) * 6,
+        minute=0,
+        second=0,
+        microsecond=0,
+    )
+    return slot.astimezone(UTC)
+
+
 def build_base_directive(
     workflow_id: str,
     scheduled_for: datetime,
@@ -73,7 +90,7 @@ def build_base_directive(
     return AutomationDirective(
         kind=AutomationKind.BASE,
         workflow_id=workflow_id,
-        scheduled_for=scheduled_for.astimezone(UTC),
+        scheduled_for=base_scheduled_for(scheduled_for),
         market_id=None,
         prompt=BASE_AUTOMATION_PROMPT,
     )

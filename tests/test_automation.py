@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
+import trader.automation as automation
 from trader.automation import (
     BASE_AUTOMATION_RRULE,
     BASE_AUTOMATION_TIMEZONE,
@@ -39,6 +40,46 @@ def test_base_schedule_is_six_hour_beijing_cadence():
         "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
     )
     assert BASE_AUTOMATION_TIMEZONE == "Asia/Shanghai"
+
+
+@pytest.mark.parametrize(
+    ("instant", "expected"),
+    [
+        (
+            datetime(2026, 7, 20, 5, 59, 59, tzinfo=UTC),
+            datetime(2026, 7, 20, 4, 0, tzinfo=UTC),
+        ),
+        (
+            datetime(2026, 7, 20, 6, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 4, 0, tzinfo=UTC),
+        ),
+        (
+            datetime(2026, 7, 20, 15, 59, 59, tzinfo=UTC),
+            datetime(2026, 7, 20, 10, 0, tzinfo=UTC),
+        ),
+        (
+            datetime(2026, 7, 20, 16, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 16, 0, tzinfo=UTC),
+        ),
+    ],
+)
+def test_base_scheduled_for_uses_current_beijing_six_hour_slot(
+    instant, expected
+):
+    assert automation.base_scheduled_for(instant) == expected
+
+
+def test_base_scheduled_for_handles_beijing_midnight_and_rejects_naive():
+    beijing = ZoneInfo("Asia/Shanghai")
+
+    assert automation.base_scheduled_for(
+        datetime(2026, 7, 21, 0, 0, 0, tzinfo=beijing)
+    ) == datetime(2026, 7, 20, 16, 0, tzinfo=UTC)
+    assert automation.base_scheduled_for(
+        datetime(2026, 7, 20, 23, 59, 59, tzinfo=beijing)
+    ) == datetime(2026, 7, 20, 10, 0, tzinfo=UTC)
+    with pytest.raises(ValueError, match="timezone-aware"):
+        automation.base_scheduled_for(datetime(2026, 7, 21, 0, 0, 0))
 
 
 def test_t2_directive_is_exactly_two_hours_before_kickoff():

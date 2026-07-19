@@ -522,8 +522,20 @@ class CodexTraderApp:
 
 
 class _CodexWorkflowActions:
-    def __init__(self, app: CodexTraderApp):
+    def __init__(
+        self,
+        app: CodexTraderApp,
+        *,
+        background_hardened: bool = False,
+    ):
         self.app = app
+        self.background_hardened = background_hardened
+
+    def for_background(self) -> "_CodexWorkflowActions":
+        return _CodexWorkflowActions(
+            self.app,
+            background_hardened=True,
+        )
 
     def _execution(self) -> ExecutionService:
         return ExecutionService(
