@@ -90,12 +90,15 @@ def test_styles_define_semantic_tokens_mobile_nav_and_reduced_motion():
     styles = asset("styles.css")
 
     for token in (
-        "#071014",
-        "#0d171c",
-        "#e8e2d6",
-        "#58b58a",
-        "#d2a75b",
-        "#d96565",
+        "#e60023",
+        "#f6f6f3",
+        "#fbfbf9",
+        "#33332e",
+        "#62625b",
+        "#0f7a3d",
+        "#9a6200",
+        "#9e0a0a",
+        "#435ee5",
         "@media (max-width: 819px)",
         "@media (prefers-reduced-motion: reduce)",
         ":focus-visible",

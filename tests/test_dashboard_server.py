@@ -139,7 +139,7 @@ def test_overview_route_returns_json_and_security_headers(running_dashboard):
     ("path", "content_type", "marker"),
     [
         ("/", "text/html", '<nav aria-label="主导航">'),
-        ("/styles.css", "text/css", "--floodlight-ink: #071014"),
+        ("/styles.css", "text/css", "--primary: #e60023"),
         ("/app.js", "text/javascript", "const routes ="),
     ],
 )

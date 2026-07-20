@@ -14,6 +14,18 @@ background process when absent, open it in the in-app browser, and report the
 a non-loopback host, load trading credentials, add mutation routes, or treat the
 dashboard as trade approval.
 
+## Frontend follows DESIGN.md
+
+All frontend work (dashboard pages, styles, components, and any future web UI)
+must follow the design system documented in `DESIGN.md`: the warm-cream neutral
+palette, the single `#e60023` accent reserved for primary actions, the active
+navigation indicator, and the brand mark, the 16px/32px/pill radius vocabulary,
+flat surfaces without decorative shadows, and the documented typography
+hierarchy. Project-specific extensions (status semantics, data monospace) are
+listed in the "项目应用约定（本地扩展）" section of `DESIGN.md`. Do not introduce
+new accent colors, radius values, shadows, or external assets (web fonts, CDNs,
+images) without updating `DESIGN.md` first.
+
 ## Supported competitions and 90-minute market only
 
 Only football 90-minute win/draw/loss markets are in scope. Supported
