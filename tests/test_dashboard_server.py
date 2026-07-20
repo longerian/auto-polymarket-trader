@@ -141,6 +141,7 @@ def test_overview_route_returns_json_and_security_headers(running_dashboard):
         ("/", "text/html", '<nav aria-label="主导航">'),
         ("/styles.css", "text/css", "--primary: #e60023"),
         ("/app.js", "text/javascript", "const routes ="),
+        ("/favicon.svg", "image/svg+xml", "<svg"),
     ],
 )
 def test_fixed_static_routes_serve_packaged_assets(
