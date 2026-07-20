@@ -11,6 +11,13 @@ def asset(name: str) -> str:
     )
 
 
+def css_rule(styles: str, selector: str) -> str:
+    marker = f"{selector} {{"
+    if marker not in styles:
+        return ""
+    return styles.split(marker, 1)[1].split("}", 1)[0]
+
+
 def execute_js_segment(start: str, end: str, expression: str):
     script = asset("app.js")
     segment = script[script.index(start) : script.index(end)]
@@ -138,6 +145,20 @@ def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
         "}", 1
     )[0]
     assert "var(--ready)" not in preference_rule
+
+
+def test_wide_tables_are_contained_by_local_scrollers_on_narrow_viewports():
+    styles = asset("styles.css")
+
+    section_rule = css_rule(styles, ".section-block")
+    command_children_rule = css_rule(styles, ".command-grid > *")
+    scroller_rule = css_rule(styles, ".table-scroll")
+
+    assert "min-width: 0" in section_rule
+    assert "min-width: 0" in command_children_rule
+    assert "width: 100%" in scroller_rule
+    assert "min-width: 0" in scroller_rule
+    assert "overflow-x: auto" in scroller_rule
 
 
 def test_overview_keeps_global_workflow_separate_and_labels_sections():

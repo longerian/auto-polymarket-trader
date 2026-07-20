@@ -293,6 +293,7 @@ select {
 }
 
 .section-block {
+  min-width: 0;
   border-top: 1px solid var(--touchline-bright);
   border-bottom: 1px solid var(--touchline);
 }
@@ -377,6 +378,8 @@ select {
 }
 
 .table-scroll {
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
   overflow-x: auto;
   border-top: 1px solid var(--touchline);
@@ -576,6 +579,10 @@ select {
   align-items: start;
   gap: var(--space-6);
   grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.75fr);
+}
+
+.command-grid > * {
+  min-width: 0;
 }
 
 .command-label {
