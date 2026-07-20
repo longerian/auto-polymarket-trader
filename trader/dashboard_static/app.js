@@ -79,6 +79,11 @@ function node(tag, options = {}) {
       element.setAttribute(name, String(value));
     }
   }
+  if (options.style) {
+    for (const [property, value] of Object.entries(options.style)) {
+      element.style.setProperty(property, String(value));
+    }
+  }
   if (options.children) element.append(...options.children.filter(Boolean));
   return element;
 }
@@ -703,8 +708,8 @@ function tradeDistribution(points) {
       attrs: {
         "aria-hidden": "true",
         "data-result": state,
-        style: `width: ${width.toFixed(2)}%`,
       },
+      style: { width: `${width.toFixed(2)}%` },
     });
     list.append(node("li", {
       children: [
