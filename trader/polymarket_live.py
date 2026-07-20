@@ -33,7 +33,16 @@ class RemoteOrder:
     raw: dict[str, Any]
 
 
+@dataclass(frozen=True)
+class PreparedOrder:
+    order_id: str
+    signed_order: Any
+    order_type: Any
+
+
 class LiveGateway(Protocol):
+    def prepare_gtd(self, draft: OrderDraft) -> PreparedOrder: ...
+    def post_prepared_gtd(self, prepared: PreparedOrder) -> RemoteOrder: ...
     def post_gtd(self, draft: OrderDraft) -> RemoteOrder: ...
     def cancel_all(self) -> dict[str, Any]: ...
     def open_orders(self) -> list[dict[str, Any]]: ...
@@ -62,6 +71,47 @@ class PyClobV2Gateway:
         self.configured_funder = configured_funder
         self.configured_signature_type = configured_signature_type
         self._derived_api_creds = False
+
+    def prepare_gtd(self, draft: OrderDraft) -> PreparedOrder:
+        if draft.expires_at is None:
+            raise ValueError("GTD order requires expires_at")
+        if self.sdk_types is None:
+            raise TypeError("two-phase order preparation requires the pinned v2 SDK")
+        expiration = int(draft.expires_at.timestamp())
+        side = getattr(self.sdk_types.Side, draft.side)
+        order_args = self.sdk_types.OrderArgs(
+            token_id=draft.token_id,
+            price=draft.price,
+            size=draft.size,
+            side=side,
+            expiration=expiration,
+        )
+        neg_risk = bool(self.sdk.get_neg_risk(draft.token_id))
+        options = self.sdk_types.PartialCreateOrderOptions(neg_risk=neg_risk)
+        signed_order = self.sdk.create_order(order_args, options)
+        order_id = _authoritative_order_id(
+            self.sdk, signed_order, neg_risk=neg_risk
+        )
+        return PreparedOrder(
+            order_id=order_id,
+            signed_order=signed_order,
+            order_type=self.sdk_types.OrderType.GTD,
+        )
+
+    def post_prepared_gtd(self, prepared: PreparedOrder) -> RemoteOrder:
+        response = self.sdk.post_order(prepared.signed_order, prepared.order_type)
+        response_id = response.get("orderID") or response.get("id")
+        if response_id is None:
+            raise ValueError("remote order response missing order id")
+        if str(response_id).casefold() != prepared.order_id.casefold():
+            raise ValueError(
+                "remote order response identity does not match signed order"
+            )
+        return RemoteOrder(
+            order_id=str(response_id),
+            status=str(response.get("status", "")).lower(),
+            raw=response,
+        )
 
     def post_gtd(self, draft: OrderDraft) -> RemoteOrder:
         if draft.expires_at is None:
@@ -408,6 +458,40 @@ def _validate_order_identity(
             return True, "matched_proxy"
         return False, "funder_proxy_mismatch"
     return False, "unsupported_signature_type"
+
+
+def _authoritative_order_id(
+    sdk: Any, signed_order: Any, *, neg_risk: bool
+) -> str:
+    from py_clob_client_v2.config import get_contract_config
+    from py_clob_client_v2.order_utils.exchange_order_builder_v1 import (
+        ExchangeOrderBuilderV1,
+    )
+    from py_clob_client_v2.order_utils.exchange_order_builder_v2 import (
+        ExchangeOrderBuilderV2,
+    )
+    from py_clob_client_v2.order_utils.model.order_data_v1 import SignedOrderV1
+    from py_clob_client_v2.order_utils.model.order_data_v2 import SignedOrderV2
+
+    signer = getattr(sdk, "signer", None)
+    if signer is None:
+        raise TypeError("SDK signer is unavailable for order identity derivation")
+    chain_id = int(signer.get_chain_id())
+    contracts = get_contract_config(chain_id)
+    if isinstance(signed_order, SignedOrderV1):
+        contract = (
+            contracts.neg_risk_exchange if neg_risk else contracts.exchange
+        )
+        builder = ExchangeOrderBuilderV1(contract, chain_id, signer)
+    elif isinstance(signed_order, SignedOrderV2):
+        contract = (
+            contracts.neg_risk_exchange_v2 if neg_risk else contracts.exchange_v2
+        )
+        builder = ExchangeOrderBuilderV2(contract, chain_id, signer)
+    else:
+        raise TypeError("unsupported signed order type")
+    typed_data = builder.build_order_typed_data(signed_order)
+    return str(builder.build_order_hash(typed_data))
 
 
 def _normalize_eth_address(value: str | None) -> str | None:

@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -19,8 +20,10 @@ from trader.models import (
     StrategyCandidate,
     StrategyMode,
 )
+from trader.operations_models import DiagnosticSeverity
+from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import PlatformFeeUnavailable, RemoteOrder
-from trader.storage import Storage
+from trader.storage import DuplicateSubmission, Storage
 
 NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
 
@@ -59,6 +62,7 @@ class FakeStorage:
         self.open_remaining = Decimal("5")
         self.submitted = set()
         self.failed_messages = []
+        self.unknown_messages = []
         self.synced = False
         self.synced_account = None
         self.unknown_remote_state = False
@@ -86,6 +90,15 @@ class FakeStorage:
 
     def mark_order_submitted(self, local_id, remote, updated_at):
         self.remote = remote
+
+    def mark_order_prepared(self, local_id, remote_order_id, draft, updated_at):
+        self.prepared = (local_id, remote_order_id, draft, updated_at)
+
+    def mark_order_unknown_remote(
+        self, local_id, remote_order_id, message, updated_at
+    ):
+        self.unknown_remote_state = True
+        self.unknown_messages.append(message)
 
     def mark_order_failed(self, local_id, message, updated_at):
         self.failed_messages.append(message)
@@ -161,11 +174,23 @@ class FakeGateway:
         self.fee_calls = 0
 
     def post_gtd(self, draft):
-        self.post_count += 1
+        return self.post_prepared_gtd(self.prepare_gtd(draft))
+
+    def prepare_gtd(self, draft):
         self.last_draft = draft
+        return SimpleNamespace(
+            order_id="order-123",
+            signed_order={"signed": True},
+            order_type="GTD",
+        )
+
+    def post_prepared_gtd(self, prepared):
+        self.post_count += 1
         if self.raise_error is not None:
             raise self.raise_error
-        return RemoteOrder("order-123", "live", {"id": "order-123"})
+        return RemoteOrder(
+            prepared.order_id, "live", {"id": prepared.order_id}
+        )
 
     def cancel_all(self):
         self.cancel_count += 1
@@ -617,6 +642,25 @@ def test_manual_mode_requires_explicit_approval(service):
         service.execute("s1", approved=False, now=NOW)
 
 
+def test_execution_preflight_guard_blocks_before_remote_post(service):
+    service, gateway = service
+
+    def reject_changed_snapshot(preflight):
+        assert preflight.draft is not None
+        raise ExecutionRejected("approval snapshot changed")
+
+    with pytest.raises(ExecutionRejected, match="approval snapshot changed"):
+        service.execute(
+            "s1",
+            approved=True,
+            now=NOW,
+            preflight_guard=reject_changed_snapshot,
+        )
+
+    assert gateway.post_count == 0
+    assert service.storage.submitted == set()
+
+
 def test_execute_uses_the_exact_strategy_preflight_draft(service):
     service, gateway = service
 
@@ -709,17 +753,21 @@ def test_auto_mode_skips_only_manual_approval(service):
     assert gateway.post_count == 1
 
 
-def test_sdk_errors_are_sanitized_and_marked_failed(service):
+def test_ambiguous_post_errors_are_sanitized_and_marked_unknown(service):
     service, gateway = service
     gateway.raise_error = RuntimeError("private-key-value exploded")
 
     with pytest.raises(RuntimeError):
         service.execute("s1", approved=True, now=NOW)
 
-    assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+    assert service.storage.unknown_messages == [
+        "RuntimeError: <redacted> exploded"
+    ]
 
 
-def test_sdk_errors_redact_sensitive_environment_values(service, monkeypatch):
+def test_ambiguous_post_errors_redact_sensitive_environment_values(
+    service, monkeypatch
+):
     service, gateway = service
     monkeypatch.setenv("POLYMARKET_API_SECRET", "real-secret-value")
     gateway.raise_error = RuntimeError("real-secret-value exploded")
@@ -727,7 +775,9 @@ def test_sdk_errors_redact_sensitive_environment_values(service, monkeypatch):
     with pytest.raises(RuntimeError):
         service.execute("s1", approved=True, now=NOW)
 
-    assert service.storage.failed_messages == ["RuntimeError: <redacted> exploded"]
+    assert service.storage.unknown_messages == [
+        "RuntimeError: <redacted> exploded"
+    ]
 
 
 def test_idempotency_key_includes_order_side(service):
@@ -1023,9 +1073,287 @@ def test_sync_keeps_unavailable_taker_fee_unknown_and_audits(tmp_path) -> None:
     audit = db.conn.execute(
         "SELECT kind FROM audit_events ORDER BY id DESC LIMIT 1"
     ).fetchone()
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("fill_fee_reconstruction_incomplete", str(local_id)),
+    ).fetchone()
     assert summary.confirmed_fills == 1
     assert fill["fee_amount"] is None
     assert audit["kind"] == "fill_fee_reconstruction_incomplete"
+    assert diagnostic["status"] == "open"
+    assert json.loads(diagnostic["evidence_json"])["remote_trade_ids"] == [
+        "trade-unknown-fee"
+    ]
+
+
+def test_sync_opens_attribution_diagnostic_separate_from_fee_diagnostic(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.trades = lambda: [
+        {
+            "id": "ambiguous-trade",
+            "taker_order_id": "other",
+            "maker_orders": [
+                {"order_id": "remote-1"},
+                {"order_id": "remote-1"},
+            ],
+        }
+    ]
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW)
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE status = 'open'"
+    ).fetchone()
+    assert summary.attribution_errors == 1
+    assert diagnostic["code"] == "fill_attribution_error"
+    assert json.loads(diagnostic["evidence_json"])["remote_trade_ids"] == [
+        "ambiguous-trade"
+    ]
+
+
+def test_sync_opens_partial_fill_diagnostic_under_its_own_code(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "original_size": "5",
+        "size_matched": "2",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    service.sync(NOW)
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("partial_fill", str(local_id)),
+    ).fetchone()
+    assert diagnostic is not None
+    assert diagnostic["status"] == "open"
+    assert diagnostic["severity"] == "warning"
+
+
+def test_sync_resolves_partial_fill_after_authoritative_full_match(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "original_size": "5",
+        "size_matched": "2",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+    service.sync(NOW)
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_MATCHED",
+        "original_size": "5",
+        "size_matched": "5",
+    }
+
+    service.sync(NOW + timedelta(minutes=1))
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("partial_fill", str(local_id)),
+    ).fetchone()
+    event = db.conn.execute(
+        "SELECT evidence_json FROM diagnostic_events "
+        "WHERE diagnostic_id = ? AND event_type = 'resolved' ORDER BY id DESC",
+        (diagnostic["id"],),
+    ).fetchone()
+    evidence = json.loads(event["evidence_json"])
+    assert diagnostic["status"] == "resolved"
+    assert evidence["remote_order_id"] == "remote-1"
+    assert evidence["authoritative_status"] == "matched"
+    assert evidence["matched_size"] == "5"
+
+
+def test_sync_ignores_malformed_optional_partial_fill_sizes(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "original_size": "invalid",
+        "size_matched": "2",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW)
+
+    assert summary.reconciled_orders == 1
+    assert summary.incomplete_orders == 0
+    assert db.scalar("SELECT COUNT(*) FROM diagnostics") == 0
+
+
+def test_sync_opens_stale_open_order_diagnostic_under_its_own_code(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "expiration": str(int((NOW - timedelta(minutes=1)).timestamp())),
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    service.sync(NOW)
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("stale_open_order", str(local_id)),
+    ).fetchone()
+    order = db.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    assert diagnostic is not None
+    assert diagnostic["status"] == "open"
+    assert order["status"] == "live"
+
+
+def test_sync_resolves_stale_order_after_authoritative_future_expiration(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "expiration": str(int((NOW - timedelta(minutes=1)).timestamp())),
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+    service.sync(NOW)
+    future = NOW + timedelta(hours=1)
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_LIVE",
+        "expiration": str(int(future.timestamp())),
+    }
+
+    service.sync(NOW + timedelta(minutes=1))
+
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("stale_open_order", str(local_id)),
+    ).fetchone()
+    event = db.conn.execute(
+        "SELECT evidence_json FROM diagnostic_events "
+        "WHERE diagnostic_id = ? AND event_type = 'resolved' ORDER BY id DESC",
+        (diagnostic["id"],),
+    ).fetchone()
+    evidence = json.loads(event["evidence_json"])
+    assert diagnostic["status"] == "resolved"
+    assert evidence["remote_order_id"] == "remote-1"
+    assert evidence["authoritative_status"] == "live"
+    assert evidence["expiration"] == future.isoformat().replace("+00:00", "Z")
 
 
 def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> None:
@@ -1074,13 +1402,276 @@ def test_sync_does_not_guess_status_when_exact_order_lookup_fails(tmp_path) -> N
     summary = service.sync(NOW + timedelta(minutes=1))
 
     row = db.conn.execute("SELECT * FROM orders WHERE id = ?", (local_id,)).fetchone()
-    assert row["status"] == "live"
+    assert row["status"] == "unknown_remote"
     assert row["payload_json"] == '{"known":true}'
     assert summary.reconciled_orders == 0
     assert summary.incomplete_orders == 1
     assert summary.confirmed_fills == 1
     fill = db.conn.execute("SELECT * FROM order_fills").fetchone()
     assert fill["fee_amount"] == "0.040000"
+    diagnostic = db.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert diagnostic is not None
+    assert diagnostic["status"] == "open"
+    assert db.has_open_order_for_market("m1") is True
+
+
+def test_later_authoritative_sync_resolves_unknown_remote_without_resubmission(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-1", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="unknown_remote",
+        remote_order_id="remote-1",
+        payload_json='{"known":true}',
+        updated_at=NOW,
+    )
+    operations = OperationsStorage(db)
+    operations.upsert_diagnostic(
+        code="remote_order_detail_unavailable",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="order",
+        scope_id=str(local_id),
+        approval_required=True,
+        evidence={"remote_order_id": "remote-1", "error": "timeout"},
+        recommendation="Synchronize again.",
+        now=NOW,
+    )
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_CANCELLED",
+    }
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    summary = service.sync(NOW + timedelta(minutes=1))
+
+    order = db.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    diagnostic = db.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert order["status"] == "cancelled"
+    assert diagnostic["status"] == "resolved"
+    assert summary.reconciled_orders == 1
+    assert gateway.post_count == 0
+
+
+def test_restart_recovery_blocks_duplicate_until_authoritative_cancelled_evidence(
+    tmp_path,
+) -> None:
+    database_path = tmp_path / "trader.db"
+    initial = Storage.open(database_path)
+    initial.initialize()
+    _seed_real_storage_strategy(initial)
+
+    class InterruptedAfterRemoteAcceptance(FakeGateway):
+        def prepare_gtd(self, draft):
+            self.last_draft = draft
+            return SimpleNamespace(
+                order_id="remote-before-restart",
+                signed_order={"signed": True},
+                order_type="GTD",
+            )
+
+        def post_prepared_gtd(self, prepared):
+            assert prepared.order_id == "remote-before-restart"
+            self.post_count += 1
+            raise RuntimeError("connection dropped after remote acceptance")
+
+        def post_gtd(self, draft):
+            raise AssertionError("execute must use the two-phase gateway")
+
+    interrupted = InterruptedAfterRemoteAcceptance()
+    interrupted.account_state = lambda: {
+        "cash": Decimal("100"),
+        "position_value": Decimal("0"),
+        "equity": Decimal("100"),
+        "open_risk": Decimal("0"),
+        "collateral_allowance": Decimal("100"),
+        "balance_matches_configured_order": True,
+        "positions": [],
+    }
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(
+            per_match_fraction=Decimal("0.01"),
+            per_match_cap_usd=Decimal("5"),
+            daily_fraction=Decimal("0.05"),
+            daily_cap_usd=Decimal("25"),
+            unresolved_fraction=Decimal("0.10"),
+            unresolved_cap_usd=Decimal("50"),
+        ),
+    )
+    interrupted_service = ExecutionService(
+        config, initial, FakePublic(), interrupted
+    )
+
+    with pytest.raises(RuntimeError, match="connection dropped"):
+        interrupted_service.execute("strategy-1", approved=True, now=NOW)
+
+    submitted = initial.conn.execute("SELECT * FROM orders").fetchone()
+    local_id = int(submitted["id"])
+    restart_key = str(submitted["idempotency_key"])
+    assert submitted["status"] == "unknown_remote"
+    assert submitted["remote_order_id"] == "remote-before-restart"
+    assert json.loads(submitted["payload_json"])["max_loss"] == "1.000000"
+    assert initial.risk_totals(NOW.date()) == (
+        Decimal("1.000000"),
+        Decimal("1.000000"),
+    )
+    assert interrupted.post_count == 1
+    assert interrupted.cancel_count == 0
+    initial.close()
+
+    reopened = Storage.open(database_path)
+    reopened.initialize()
+    unavailable = FakeGateway()
+    unavailable.open_orders = lambda: []
+    unavailable.trades = lambda: []
+    unavailable.positions = lambda: []
+
+    def fail_lookup(order_id):
+        assert order_id == "remote-before-restart"
+        raise RuntimeError("temporary remote detail failure")
+
+    unavailable.order = fail_lookup
+    service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        reopened,
+        FakePublic(),
+        unavailable,
+    )
+
+    first = service.sync(NOW + timedelta(minutes=1))
+
+    order = reopened.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    diagnostic = reopened.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert first.incomplete_orders == 1
+    assert order["status"] == "unknown_remote"
+    assert diagnostic["status"] == "open"
+    assert reopened.has_active_submission("strategy-1") is True
+    assert reopened.has_open_order_for_market("m1") is True
+    assert reopened.risk_totals(NOW.date()) == (
+        Decimal("1.000000"),
+        Decimal("1.000000"),
+    )
+    with pytest.raises(DuplicateSubmission):
+        reopened.reserve_submission(
+            restart_key, "strategy-1", "2026-07-13T12:01:01Z"
+        )
+    assert unavailable.post_count == 0
+    assert unavailable.cancel_count == 0
+
+    authoritative = FakeGateway()
+    authoritative.open_orders = lambda: []
+    authoritative.trades = lambda: []
+    authoritative.positions = lambda: []
+    authoritative.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_CANCELLED",
+    }
+    recovered_service = ExecutionService(
+        SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.MANUAL)),
+        reopened,
+        FakePublic(),
+        authoritative,
+    )
+
+    second = recovered_service.sync(NOW + timedelta(minutes=2))
+
+    order = reopened.conn.execute(
+        "SELECT status FROM orders WHERE id = ?", (local_id,)
+    ).fetchone()
+    diagnostic = reopened.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = ? AND scope_id = ?",
+        ("remote_order_detail_unavailable", str(local_id)),
+    ).fetchone()
+    assert second.reconciled_orders == 1
+    assert order["status"] == "cancelled"
+    assert diagnostic["status"] == "resolved"
+    assert reopened.has_active_submission("strategy-1") is False
+    assert reopened.has_open_order_for_market("m1") is False
+    assert reopened.risk_totals(NOW.date()) == (Decimal("0"), Decimal("0"))
+    with pytest.raises(DuplicateSubmission):
+        reopened.reserve_submission(
+            restart_key, "strategy-1", "2026-07-13T12:02:01Z"
+        )
+    assert authoritative.post_count == 0
+    assert authoritative.cancel_count == 0
+    reopened.close()
+
+
+def test_definite_prepare_error_does_not_reserve_submission(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+
+    class InvalidBeforeSubmission(FakeGateway):
+        def prepare_gtd(self, draft):
+            self.last_draft = draft
+            raise ValueError("invalid order before submission")
+
+        def post_prepared_gtd(self, prepared):
+            raise AssertionError("invalid prepared order must not be posted")
+
+        def post_gtd(self, draft):
+            raise AssertionError("execute must use the two-phase gateway")
+
+    gateway = InvalidBeforeSubmission()
+    gateway.account_state = lambda: {
+        "cash": Decimal("100"),
+        "position_value": Decimal("0"),
+        "equity": Decimal("100"),
+        "open_risk": Decimal("0"),
+        "collateral_allowance": Decimal("100"),
+        "balance_matches_configured_order": True,
+        "positions": [],
+    }
+    service = ExecutionService(
+        SimpleNamespace(
+            trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+            risk=SimpleNamespace(
+                per_match_fraction=Decimal("0.01"),
+                per_match_cap_usd=Decimal("5"),
+                daily_fraction=Decimal("0.05"),
+                daily_cap_usd=Decimal("25"),
+                unresolved_fraction=Decimal("0.10"),
+                unresolved_cap_usd=Decimal("50"),
+            ),
+        ),
+        db,
+        FakePublic(),
+        gateway,
+    )
+
+    with pytest.raises(ValueError, match="invalid order before submission"):
+        service.execute("strategy-1", approved=True, now=NOW)
+
+    assert db.scalar("SELECT COUNT(*) FROM orders") == 0
+    assert gateway.post_count == 0
+    assert gateway.cancel_count == 0
+    db.close()
 
 
 def _seed_real_storage_strategy(db: Storage) -> None:

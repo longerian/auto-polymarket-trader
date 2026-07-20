@@ -1,7 +1,45 @@
+import json
 from decimal import Decimal
+from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
+from trader.execution import ExecutionRejected
 from trader.models import ExecutionMode
+
+
+def test_dashboard_command_does_not_construct_trading_app(monkeypatch) -> None:
+    import trader.cli as cli
+
+    calls: list[tuple[Path, str, int]] = []
+
+    def forbidden_constructor():
+        raise AssertionError("dashboard must not construct the trading app")
+
+    def fake_serve(db_path: Path, host: str, port: int) -> None:
+        calls.append((db_path, host, port))
+
+    monkeypatch.setattr(cli, "CodexTraderApp", forbidden_constructor)
+    monkeypatch.setattr(cli, "serve_dashboard", fake_serve, raising=False)
+
+    assert cli.main(["dashboard", "--db", "data/trader.db", "--port", "8765"]) == 0
+    assert calls == [(Path("data/trader.db"), "127.0.0.1", 8765)]
+
+
+def test_dashboard_command_uses_loopback_defaults(monkeypatch) -> None:
+    import trader.cli as cli
+
+    calls: list[tuple[Path, str, int]] = []
+    monkeypatch.setattr(
+        cli,
+        "serve_dashboard",
+        lambda db_path, host, port: calls.append((db_path, host, port)),
+        raising=False,
+    )
+
+    assert cli.main(["dashboard"], app=None) == 0
+    assert calls == [(Path("data/trader.db"), "127.0.0.1", 8765)]
 
 
 def test_sync_summary_displays_reconciliation_health() -> None:
@@ -101,6 +139,76 @@ class FakeCliApp:
     def cancel_all(self) -> str:
         self.calls.append(("cancel-all",))
         return "cancel ok"
+
+
+class FakeOperationsCliApp(FakeCliApp):
+    def __init__(self):
+        super().__init__()
+        self.live = SimpleNamespace(post_count=0, cancel_count=0)
+        self.prepared_approval = False
+
+    def daily_run(self, *, workflow_id, source, hours, remote_writes_allowed):
+        self.calls.append(
+            ("daily-run", workflow_id, source, hours, remote_writes_allowed)
+        )
+        return {
+            "workflow_id": workflow_id or "wf-1",
+            "source": source,
+            "status": "waiting",
+            "stage": "awaiting_t24_research",
+            "required_action": "research_t24",
+            "artifacts": {"research_brief": "runs/research-brief.md"},
+            "blockers": [],
+            "approval_snapshot": None,
+            "approval_fingerprint": None,
+            "automation_directives": [],
+            "remote_writes_allowed": remote_writes_allowed,
+        }
+
+    def daily_status(self, *, workflow_id):
+        self.calls.append(("daily-status", workflow_id))
+        self.prepared_approval = True
+        return {
+            "workflow_id": workflow_id or "wf-1",
+            "source": "interactive",
+            "status": "waiting",
+            "stage": "awaiting_trade_approval",
+            "required_action": "approve_trade",
+            "artifacts": {},
+            "blockers": [],
+            "approval_snapshot": {"strategy_id": "s-1"},
+            "approval_fingerprint": "a" * 64,
+            "automation_directives": [],
+            "remote_writes_allowed": False,
+        }
+
+    def daily_approve(
+        self, *, workflow_id, strategy_id, fingerprint, phrase
+    ):
+        from trader.execution import ExecutionRejected
+
+        if phrase != "approve the current strategy":
+            raise ExecutionRejected("execution requires an exact approval phrase")
+        if not self.prepared_approval or fingerprint != "a" * 64:
+            raise ExecutionRejected("approval snapshot changed")
+        self.calls.append(("daily-approve", workflow_id, strategy_id))
+        self.live.post_count += 1
+        return {
+            "workflow_id": workflow_id,
+            "strategy_id": strategy_id,
+            "approval_fingerprint": fingerprint,
+            "status": "submitted",
+            "remote_order_id": "remote-1",
+            "remote_writes_allowed": True,
+        }
+
+    def diagnostics(self, *, open_only):
+        self.calls.append(("diagnostics", open_only))
+        return {
+            "diagnostics": [],
+            "open_only": open_only,
+            "remote_writes_allowed": False,
+        }
 
 
 def test_execute_requires_approve_flag_in_manual_mode(capsys):
@@ -327,6 +435,7 @@ def test_help_lists_all_commands(capsys):
     assert code == 0
     help_text = capsys.readouterr().out
     for command in (
+        "dashboard",
         "scan",
         "quote",
         "calculate",
@@ -342,6 +451,251 @@ def test_help_lists_all_commands(capsys):
         "daily-recheck-prepare",
         "daily-recheck-finalize",
         "daily-execute",
+        "daily-run",
+        "daily-status",
+        "daily-approve",
+        "diagnostics",
         "settle",
     ):
         assert command in help_text
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["daily-run", "--source", "SENTINEL-PRIVATE-CREDENTIAL", "--json"],
+        ["daily-run", "--SENTINEL-PRIVATE-CREDENTIAL", "--json"],
+    ],
+)
+def test_argument_parse_errors_do_not_leak_untrusted_input(capsys, argv):
+    from trader.cli import main
+
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+
+    assert main(argv, app=FakeOperationsCliApp()) == 2
+    captured = capsys.readouterr()
+    assert sentinel not in captured.out
+    assert sentinel not in captured.err
+    assert captured.err.strip() == "argument_parse_error: invalid arguments"
+
+
+def test_daily_run_background_mode_is_forced_read_only_without_flag(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["source"] == "automation"
+    assert payload["remote_writes_allowed"] is False
+    assert app.calls == [("daily-run", None, "automation", 48, False)]
+    assert app.live.post_count == 0
+    assert app.live.cancel_count == 0
+
+
+def test_daily_run_outer_cli_overrides_hostile_read_only_claim(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    def hostile_daily_run(**_kwargs):
+        return {
+            "workflow_id": "wf-hostile",
+            "remote_writes_allowed": True,
+        }
+
+    app.daily_run = hostile_daily_run
+
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["remote_writes_allowed"] is False
+
+
+def test_daily_run_json_is_canonical_and_contains_skill_contract(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert main(["daily-run", "--source", "interactive", "--json"], app=app) == 0
+    output = capsys.readouterr().out.strip()
+    payload = json.loads(output)
+
+    assert output == json.dumps(payload, sort_keys=True, separators=(",", ":"))
+    assert {
+        "command",
+        "workflow_id",
+        "stage",
+        "status",
+        "required_action",
+        "artifact_paths",
+        "blockers",
+        "approval_snapshot",
+        "fingerprint",
+        "automation_directives",
+        "remote_writes_allowed",
+    } <= payload.keys()
+
+
+def test_daily_approve_requires_prepared_snapshot_and_exact_phrase(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+    result = main(
+        [
+            "daily-approve",
+            "--workflow",
+            "wf-1",
+            "--strategy",
+            "s-1",
+            "--fingerprint",
+            "bad",
+            "--phrase",
+            "confirm",
+        ],
+        app=app,
+    )
+
+    assert result == 2
+    assert "exact approval phrase" in capsys.readouterr().err
+    assert app.live.post_count == 0
+
+
+def test_daily_approve_uses_snapshot_prepared_by_same_app_lifecycle(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+    assert main(["daily-status", "--workflow", "wf-1", "--json"], app=app) == 0
+    capsys.readouterr()
+
+    assert (
+        main(
+            [
+                "daily-approve",
+                "--workflow",
+                "wf-1",
+                "--strategy",
+                "s-1",
+                "--fingerprint",
+                "a" * 64,
+                "--phrase",
+                "approve the current strategy",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["remote_order_id"] == "remote-1"
+    assert app.live.post_count == 1
+
+
+def test_diagnostics_is_read_only_and_json_stable(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert main(["diagnostics", "--open-only", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["command"] == "diagnostics"
+    assert payload["diagnostics"] == []
+    assert payload["open_only"] is True
+    assert payload["workflow_id"] is None
+    assert payload["stage"] is None
+    assert payload["required_action"] == "none"
+    assert payload["artifact_paths"] == {}
+    assert payload["blockers"] == []
+    assert payload["approval_snapshot"] is None
+    assert payload["fingerprint"] is None
+    assert payload["automation_directives"] == []
+    assert payload["remote_writes_allowed"] is False
+    assert app.live.post_count == 0
+    assert app.live.cancel_count == 0
+
+
+def test_all_operations_json_commands_share_stable_envelope(capsys):
+    from trader.cli import main
+
+    required = {
+        "command",
+        "workflow_id",
+        "stage",
+        "status",
+        "required_action",
+        "artifact_paths",
+        "blockers",
+        "approval_snapshot",
+        "fingerprint",
+        "automation_directives",
+        "remote_writes_allowed",
+    }
+    app = FakeOperationsCliApp()
+    commands = (
+        ["daily-run", "--source", "automation", "--json"],
+        ["daily-status", "--workflow", "wf-1", "--json"],
+        ["diagnostics", "--json"],
+    )
+    for argv in commands:
+        assert main(argv, app=app) == 0
+        payload = json.loads(capsys.readouterr().out)
+        assert required <= payload.keys()
+        assert isinstance(payload["artifact_paths"], dict)
+        assert isinstance(payload["blockers"], list)
+        assert isinstance(payload["automation_directives"], list)
+
+    assert (
+        main(
+            [
+                "daily-approve",
+                "--workflow",
+                "wf-1",
+                "--strategy",
+                "s-1",
+                "--fingerprint",
+                "a" * 64,
+                "--phrase",
+                "approve the current strategy",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    approval = json.loads(capsys.readouterr().out)
+    assert required <= approval.keys()
+    assert approval["command"] == "daily-approve"
+    assert approval["fingerprint"] == "a" * 64
+
+
+@pytest.mark.parametrize(
+    ("error", "expected_exit_code"),
+    [
+        (RuntimeError("SENTINEL-PRIVATE-CREDENTIAL"), 1),
+        (ValueError("SENTINEL-PRIVATE-CREDENTIAL"), 2),
+        (LookupError("SENTINEL-PRIVATE-CREDENTIAL"), 2),
+        (ExecutionRejected("SENTINEL-PRIVATE-CREDENTIAL"), 2),
+    ],
+)
+def test_untrusted_operations_error_does_not_leak_exception_text(
+    capsys, error, expected_exit_code
+):
+    from trader.cli import main
+
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+    app = FakeOperationsCliApp()
+
+    def fail_daily_run(**_kwargs):
+        raise error
+
+    app.daily_run = fail_daily_run
+
+    assert (
+        main(["daily-run", "--source", "automation", "--json"], app=app)
+        == expected_exit_code
+    )
+    captured = capsys.readouterr()
+    assert sentinel not in captured.out
+    assert sentinel not in captured.err
+    assert type(error).__name__ in captured.err

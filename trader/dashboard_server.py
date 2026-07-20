@@ -1,0 +1,247 @@
+import json
+import logging
+import re
+import sqlite3
+from collections.abc import Callable
+from datetime import UTC, datetime
+from decimal import InvalidOperation
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from importlib import resources
+from pathlib import Path
+from typing import Any
+from urllib.parse import unquote, urlsplit
+
+from pydantic import BaseModel
+
+from trader.dashboard_read import DashboardReadStore
+
+_LOGGER = logging.getLogger(__name__)
+_WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
+_ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
+_POSITIVE_ASCII_INTEGER = re.compile(r"[1-9][0-9]*")
+_STATIC_FILES = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+    "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+}
+
+
+class DashboardHTTPServer(ThreadingHTTPServer):
+    daemon_threads = True
+
+    def __init__(
+        self,
+        server_address: tuple[str, int],
+        store: DashboardReadStore,
+    ) -> None:
+        self.dashboard_store = store
+        self.dashboard_clock: Callable[[], datetime] = lambda: datetime.now(UTC)
+        try:
+            super().__init__(server_address, DashboardHandler)
+        except BaseException:
+            store.close()
+            raise
+
+    def server_close(self) -> None:
+        try:
+            super().server_close()
+        finally:
+            self.dashboard_store.close()
+
+
+class DashboardHandler(BaseHTTPRequestHandler):
+    server: DashboardHTTPServer
+
+    def do_GET(self) -> None:
+        path = unquote(urlsplit(self.path).path)
+        try:
+            if path == "/api/meta":
+                return self._json(HTTPStatus.OK, self._meta())
+            if path == "/api/overview":
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.overview(self.server.dashboard_clock()),
+                )
+            if path == "/api/performance":
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.performance(
+                        self.server.dashboard_clock()
+                    ),
+                )
+            if path == "/api/diagnostics":
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.diagnostics(
+                        self.server.dashboard_clock()
+                    ),
+                )
+            workflow_match = _WORKFLOW_ROUTE.fullmatch(path)
+            if workflow_match:
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.workflow(
+                        workflow_match.group(1), self.server.dashboard_clock()
+                    ),
+                )
+            order_match = _ORDER_TIMELINE_ROUTE.fullmatch(path)
+            if order_match:
+                raw_order_id = order_match.group(1)
+                if _POSITIVE_ASCII_INTEGER.fullmatch(raw_order_id) is None:
+                    return self._json(
+                        HTTPStatus.BAD_REQUEST, {"error": "invalid_id"}
+                    )
+                order_id = int(raw_order_id)
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.order_timeline(
+                        order_id, self.server.dashboard_clock()
+                    ),
+                )
+        except LookupError:
+            return self._json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
+        except (sqlite3.Error, InvalidOperation, ValueError, TypeError):
+            return self._json(
+                HTTPStatus.SERVICE_UNAVAILABLE,
+                {"error": "dashboard_data_unavailable"},
+            )
+        if path == "/api" or path.startswith("/api/"):
+            return self._json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
+        return self._static(path)
+
+    def do_POST(self) -> None:
+        self._json(
+            HTTPStatus.METHOD_NOT_ALLOWED,
+            {"error": "method_not_allowed"},
+            extra_headers={"Allow": "GET"},
+        )
+
+    do_PUT = do_POST
+    do_PATCH = do_POST
+    do_DELETE = do_POST
+    do_OPTIONS = do_POST
+
+    def do_HEAD(self) -> None:
+        self._json(
+            HTTPStatus.METHOD_NOT_ALLOWED,
+            {"error": "method_not_allowed"},
+            extra_headers={"Allow": "GET"},
+            include_body=False,
+        )
+
+    def _meta(self) -> dict[str, Any]:
+        row = self.server.dashboard_store.conn.execute(
+            "SELECT MAX(version) AS schema_version FROM schema_migrations"
+        ).fetchone()
+        return {
+            "generated_at": self.server.dashboard_clock(),
+            "schema_version": row["schema_version"],
+            "freshness": "fresh",
+        }
+
+    def _json(
+        self,
+        status: HTTPStatus,
+        payload: BaseModel | dict[str, Any],
+        *,
+        extra_headers: dict[str, str] | None = None,
+        include_body: bool = True,
+    ) -> None:
+        value = (
+            payload.model_dump(mode="json")
+            if isinstance(payload, BaseModel)
+            else payload
+        )
+        body = json.dumps(
+            value,
+            ensure_ascii=False,
+            separators=(",", ":"),
+            default=_json_default,
+        ).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Security-Policy", "default-src 'self'")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cache-Control", "no-store")
+        for name, value in (extra_headers or {}).items():
+            self.send_header(name, value)
+        self.end_headers()
+        if include_body:
+            self.wfile.write(body)
+
+    def _static(self, path: str) -> None:
+        static = _STATIC_FILES.get(path)
+        if static is None:
+            return self._plain_not_found()
+        filename, content_type = static
+        try:
+            body = (
+                resources.files("trader")
+                .joinpath("dashboard_static", filename)
+                .read_bytes()
+            )
+        except (FileNotFoundError, IsADirectoryError):
+            return self._plain_not_found()
+        self.send_response(HTTPStatus.OK)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Security-Policy", "default-src 'self'")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _plain_not_found(self) -> None:
+        body = b"not found"
+        self.send_response(HTTPStatus.NOT_FOUND)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Content-Security-Policy", "default-src 'self'")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_request(self, code: int | str = "-", size: int | str = "-") -> None:
+        del size
+        _LOGGER.info(
+            "dashboard_request method=%s path=%s status=%s",
+            self.command,
+            urlsplit(self.path).path,
+            code,
+        )
+
+    def log_message(self, format: str, *args: object) -> None:
+        del format, args
+
+
+def create_dashboard_server(
+    db_path: Path,
+    host: str = "127.0.0.1",
+    port: int = 0,
+) -> ThreadingHTTPServer:
+    if host != "127.0.0.1":
+        raise ValueError("dashboard server must bind to the loopback address")
+    store = DashboardReadStore.open(Path(db_path))
+    return DashboardHTTPServer((host, port), store)
+
+
+def serve_dashboard(
+    db_path: Path = Path("data/trader.db"),
+    host: str = "127.0.0.1",
+    port: int = 8765,
+) -> None:
+    server = create_dashboard_server(db_path, host=host, port=port)
+    try:
+        server.serve_forever()
+    finally:
+        server.server_close()
+
+
+def _json_default(value: object) -> str:
+    if isinstance(value, datetime):
+        return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
+    raise TypeError(f"not JSON serializable: {type(value).__name__}")

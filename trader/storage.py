@@ -26,7 +26,7 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit")
+ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit", "unknown_remote")
 UNRESOLVED_SUBMISSION_STATUSES = (*ACTIVE_ORDER_STATUSES, "matched")
 
 
@@ -305,6 +305,35 @@ class Storage:
             if cursor.rowcount != 1:
                 raise LookupError(f"order {local_id} does not exist")
 
+    def mark_order_prepared(
+        self,
+        local_id: int,
+        remote_order_id: str,
+        draft: OrderDraft,
+        updated_at: str,
+    ) -> None:
+        payload = {
+            "prepared_order_id": remote_order_id,
+            "token_id": draft.token_id,
+            "side": draft.side,
+            "price": str(draft.price),
+            "size": str(draft.size),
+            "max_loss": str(draft.max_loss),
+            "expires_at": (
+                _normalize_timestamp(draft.expires_at)
+                if draft.expires_at is not None
+                else None
+            ),
+            "execution_mode": draft.execution_mode.value,
+        }
+        self.update_order(
+            local_id,
+            status="pending_submit",
+            remote_order_id=remote_order_id,
+            payload_json=json.dumps(payload, sort_keys=True, separators=(",", ":")),
+            updated_at=_parse_timestamp(updated_at),
+        )
+
     def load_executable_strategy(self, strategy_id: str):
         row = self.conn.execute(
             """
@@ -344,6 +373,9 @@ class Storage:
         )
         strategy = SimpleNamespace(
             id=strategy_id,
+            research_id=row["research_id"],
+            market_snapshot_id=row["market_snapshot_id"],
+            instrument_token_id=candidate.instrument_token_id,
             market_id=row["market_id"],
             event_id=row["event_id"],
             league=row["league"],
@@ -358,6 +390,15 @@ class Storage:
             current_definition_lifecycle=row["current_definition_lifecycle"],
         )
         return strategy, draft
+
+    def local_order_id_for_remote_order(self, remote_order_id: str) -> int:
+        row = self.conn.execute(
+            "SELECT id FROM orders WHERE remote_order_id = ?",
+            (remote_order_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"remote order {remote_order_id!r} does not exist")
+        return int(row["id"])
 
     def latest_snapshot_at(self, market_id: str) -> datetime:
         row = self.conn.execute(
@@ -386,13 +427,14 @@ class Storage:
         return row is not None
 
     def has_open_order_for_market(self, market_id: str) -> bool:
+        placeholders = ",".join("?" for _ in ACTIVE_ORDER_STATUSES)
         row = self.conn.execute(
-            """
+            f"""
             SELECT 1
             FROM orders
             JOIN strategies ON strategies.id = orders.strategy_id
             WHERE strategies.market_id = ?
-              AND orders.status IN (?, ?, ?)
+              AND orders.status IN ({placeholders})
             LIMIT 1
             """,
             (market_id, *ACTIVE_ORDER_STATUSES),
@@ -668,44 +710,57 @@ class Storage:
         updated_at: datetime,
     ) -> None:
         with self.transaction() as conn:
-            conn.execute(
-                """
-                INSERT INTO order_fills(
-                    remote_trade_id, order_id, status, matched_at, token_id,
-                    side, price, size, liquidity_role, fee_rate, fee_amount,
-                    updated_at, payload_json
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(remote_trade_id, order_id) DO UPDATE SET
-                    status = excluded.status,
-                    matched_at = excluded.matched_at,
-                    token_id = excluded.token_id,
-                    side = excluded.side,
-                    price = excluded.price,
-                    size = excluded.size,
-                    liquidity_role = excluded.liquidity_role,
-                    fee_rate = excluded.fee_rate,
-                    fee_amount = excluded.fee_amount,
-                    updated_at = excluded.updated_at,
-                    payload_json = excluded.payload_json
-                """,
-                (
-                    str(fill["remote_trade_id"]),
-                    order_id,
-                    str(fill["status"]),
-                    _normalize_timestamp(str(fill["matched_at"])),
-                    str(fill["token_id"]),
-                    str(fill["side"]),
-                    str(fill["price"]),
-                    str(fill["size"]),
-                    str(fill["liquidity_role"]),
-                    None if fill.get("fee_rate") is None else str(fill["fee_rate"]),
-                    None
-                    if fill.get("fee_amount") is None
-                    else str(fill["fee_amount"]),
-                    _normalize_timestamp(updated_at),
-                    json.dumps(_json_ready(fill["raw"])),
-                ),
+            self.upsert_order_fill_in_transaction(
+                conn, order_id, fill, updated_at
             )
+
+    def upsert_order_fill_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        order_id: int,
+        fill: dict[str, Any],
+        updated_at: datetime,
+    ) -> None:
+        if conn is not self.conn or not conn.in_transaction:
+            raise RuntimeError("an active storage transaction is required")
+        conn.execute(
+            """
+            INSERT INTO order_fills(
+                remote_trade_id, order_id, status, matched_at, token_id,
+                side, price, size, liquidity_role, fee_rate, fee_amount,
+                updated_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(remote_trade_id, order_id) DO UPDATE SET
+                status = excluded.status,
+                matched_at = excluded.matched_at,
+                token_id = excluded.token_id,
+                side = excluded.side,
+                price = excluded.price,
+                size = excluded.size,
+                liquidity_role = excluded.liquidity_role,
+                fee_rate = excluded.fee_rate,
+                fee_amount = excluded.fee_amount,
+                updated_at = excluded.updated_at,
+                payload_json = excluded.payload_json
+            """,
+            (
+                str(fill["remote_trade_id"]),
+                order_id,
+                str(fill["status"]),
+                _normalize_timestamp(str(fill["matched_at"])),
+                str(fill["token_id"]),
+                str(fill["side"]),
+                str(fill["price"]),
+                str(fill["size"]),
+                str(fill["liquidity_role"]),
+                None if fill.get("fee_rate") is None else str(fill["fee_rate"]),
+                None
+                if fill.get("fee_amount") is None
+                else str(fill["fee_amount"]),
+                _normalize_timestamp(updated_at),
+                json.dumps(_json_ready(fill["raw"])),
+            ),
+        )
 
     def latest_account_snapshot(self) -> sqlite3.Row | None:
         return self.conn.execute(

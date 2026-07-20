@@ -1,0 +1,766 @@
+import json
+import sqlite3
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+
+import pytest
+from pydantic import ValidationError
+
+from trader.dashboard_models import MoneyMetric
+from trader.dashboard_read import DashboardReadStore
+from trader.models import OrderDraft
+from trader.storage import Storage
+
+NOW = datetime(2026, 7, 19, 8, 0, tzinfo=UTC)
+
+
+def _seeded_operations_database(tmp_path):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO account_snapshots(
+                captured_at, cash, position_value, equity, open_risk
+            ) VALUES ('2026-07-19T07:58:00Z', '56.00', '24.93', '80.93', '3.70')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'm-final', 'e-final', 'fifwc', 'France vs Spain',
+                '2026-07-20T19:00:00Z', '90-minute result', 1, 0, '{}'
+            )
+            """
+        )
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES
+                (
+                    'm-unverified', 'e-unverified', 'fifwc',
+                    'Unverified vs Earlier', '2026-07-20T17:00:00Z',
+                    'winner of match', 0, 0, '{}'
+                ),
+                (
+                    'm-wrong-neg-risk', 'e-wrong-neg-risk', 'fifwc',
+                    'Wrong flag vs Earlier', '2026-07-20T18:00:00Z',
+                    '90-minute result', 1, 1, '{}'
+                ),
+                (
+                    'm-later', 'e-later', 'fifwc', 'Later Home vs Later Away',
+                    '2026-07-20T21:00:00Z', '90-minute result', 1, 0, '{}'
+                );
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO workflow_runs(
+                id, source, status, stage, daily_run_id, run_dir,
+                pending_action, consecutive_failures, last_error,
+                created_at, updated_at
+            ) VALUES (
+                'wf-1', 'interactive', 'waiting', 'awaiting_trade_approval',
+                'run-1', 'runs/run-1', 'approve the current strategy', 0, NULL,
+                '2026-07-19T07:00:00Z', '2026-07-19T07:59:00Z'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO workflow_runs(
+                id, source, status, stage, daily_run_id, run_dir,
+                pending_action, consecutive_failures, last_error,
+                created_at, updated_at
+            ) VALUES (
+                'wf-older', 'automation', 'waiting', 'awaiting_t24_research',
+                'run-older', 'runs/run-older', 'research_t24', 0, NULL,
+                '2026-07-19T06:00:00Z', '2026-07-19T06:30:00Z'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO diagnostics(
+                code, severity, scope_type, scope_id, status,
+                approval_required, evidence_json, recommendation,
+                first_seen_at, last_seen_at, occurrence_count, resolved_at
+            ) VALUES (
+                'remote_order_detail_unavailable', 'blocker', 'order', '1',
+                'open', 1, '{"remote_order_id":"order-1"}',
+                'Return to Codex conversation', '2026-07-19T07:30:00Z',
+                '2026-07-19T07:59:00Z', 2, NULL
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO automation_runs(
+                id, kind, workflow_id, scope_key, scheduled_for,
+                started_at, completed_at, status, finding_json
+            ) VALUES (
+                'auto-1', 'base', 'wf-1', 'slot-1', '2026-07-19T12:00:00Z',
+                NULL, NULL, 'scheduled', '{}'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO automation_runs(
+                id, kind, workflow_id, scope_key, scheduled_for,
+                started_at, completed_at, status, finding_json
+            ) VALUES (
+                'auto-t2-1', 't2', 'wf-1', 'm-final',
+                '2026-07-19T07:00:00Z', '2026-07-19T07:00:00Z',
+                '2026-07-19T07:02:00Z', 'completed', '{"result":"ready"}'
+            )
+            """
+        )
+        conn.executemany(
+            """
+            INSERT INTO workflow_stage_attempts(
+                workflow_id, stage, attempt, input_fingerprint, status,
+                started_at, completed_at, output_json, error
+            ) VALUES ('wf-1', ?, 1, ?, 'completed', ?, ?, ?, NULL)
+            """,
+            (
+                (
+                    "syncing",
+                    "sync-fingerprint",
+                    "2026-07-19T07:50:00Z",
+                    "2026-07-19T07:52:00Z",
+                    json.dumps(
+                        {
+                            "operation": "sync",
+                            "sync": {
+                                "open_orders": 1,
+                                "trades": 1,
+                                "positions": 1,
+                                "incomplete_orders": 1,
+                                "attribution_errors": 0,
+                            },
+                        }
+                    ),
+                ),
+                (
+                    "health_checked",
+                    "health-fingerprint",
+                    "2026-07-19T07:52:00Z",
+                    "2026-07-19T07:54:00Z",
+                    json.dumps(
+                        {
+                            "operation": "health",
+                            "ready": True,
+                            "geo_blocked": False,
+                            "geo_country": "HK",
+                            "geo_region": "",
+                            "account_config_matches": True,
+                            "open_orders": 1,
+                            "positions": 1,
+                        }
+                    ),
+                ),
+            ),
+        )
+        conn.executescript(
+            """
+            INSERT INTO market_snapshots(market_id, captured_at, payload_json)
+            VALUES ('m-final', '2026-07-19T07:57:00Z', '{}');
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-final', 'm-final', 'T2', '2026-07-19T07:55:00Z', '{}');
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, status, valid_until,
+                payload_json, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "s-final-conservative",
+                "r-final",
+                "m-final",
+                "conservative",
+                "candidate",
+                "2026-07-20T17:00:00Z",
+                json.dumps(
+                    {
+                        "covered_outcomes": ["home", "draw"],
+                        "limit_price": "0.74",
+                        "current_ask": "0.735",
+                        "maximum_cost": "0.704643",
+                        "estimated_max_loss": "0.704643",
+                    }
+                ),
+                "2026-07-19T07:56:00Z",
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, remote_order_id, status,
+                created_at, updated_at, payload_json
+            ) VALUES (
+                'order-key-1', 's-final-conservative', 'order-1',
+                'unknown_remote', '2026-07-19T07:40:00Z',
+                '2026-07-19T07:59:00Z',
+                '{"status":"ORDER_STATUS_LIVE","size_matched":"2"}'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO order_fills(
+                remote_trade_id, order_id, status, matched_at, token_id,
+                side, price, size, liquidity_role, fee_rate, fee_amount,
+                updated_at, payload_json
+            ) VALUES (
+                'trade-1', 1, 'confirmed', '2026-07-19T07:45:00Z',
+                'token-1', 'BUY', '0.74', '2', 'taker', '0', '0',
+                '2026-07-19T07:46:00Z', '{}'
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO execution_approvals(
+                workflow_id, strategy_id, fingerprint, phrase, status,
+                approved_at, invalidated_at, invalidation_reason, order_id
+            ) VALUES (
+                'wf-1', 's-final-conservative', 'fp-1',
+                'approve the current strategy', 'consumed',
+                '2026-07-19T07:39:00Z', NULL, NULL, 1
+            )
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO diagnostic_events(
+                diagnostic_id, occurred_at, event_type, prior_state_json,
+                evidence_json, new_state_json
+            ) VALUES (
+                (SELECT id FROM diagnostics
+                 WHERE code = 'remote_order_detail_unavailable'),
+                '2026-07-19T07:59:00Z', 'opened', NULL,
+                '{"remote_order_id":"order-1","api_secret":"must-redact"}',
+                '{"status":"open"}'
+            )
+            """
+        )
+    storage.close()
+    return path
+
+
+@pytest.fixture
+def dashboard_store(tmp_path):
+    store = DashboardReadStore.open(_seeded_operations_database(tmp_path))
+    try:
+        yield store
+    finally:
+        store.close()
+
+
+def test_dashboard_connection_is_read_only_and_does_not_migrate(tmp_path):
+    db_path = _seeded_operations_database(tmp_path)
+    before = db_path.stat().st_mtime_ns
+
+    store = DashboardReadStore.open(db_path)
+    try:
+        assert store.conn.execute("PRAGMA query_only").fetchone()[0] == 1
+        with pytest.raises(sqlite3.OperationalError, match="readonly|read-only"):
+            store.conn.execute(
+                "INSERT INTO audit_events(kind, payload_json) VALUES ('x','{}')"
+            )
+        assert db_path.stat().st_mtime_ns == before
+    finally:
+        store.close()
+
+
+def test_dashboard_open_requires_an_existing_database(tmp_path):
+    with pytest.raises(FileNotFoundError):
+        DashboardReadStore.open(tmp_path / "missing.db")
+
+
+def test_overview_preserves_decimal_strings_and_utc_timestamps(dashboard_store):
+    view = dashboard_store.overview(NOW)
+    payload = view.model_dump(mode="json")
+
+    assert payload["account"]["equity"]["value"] == "80.93"
+    assert payload["account"]["equity"]["as_of"].endswith("Z")
+    assert payload["account"]["equity"]["freshness"] == "fresh"
+    assert payload["upcoming_matches"][0]["kickoff_at"].endswith("Z")
+    assert payload["workflows"][0]["freshness"] == "fresh"
+    assert payload["next_automation_at"] == "2026-07-19T12:00:00Z"
+
+
+def test_overview_prioritizes_approval_and_blocker_alerts(dashboard_store):
+    view = dashboard_store.overview(NOW)
+
+    assert [item.severity for item in view.alerts][:2] == ["critical", "blocker"]
+    assert view.workflows[0].next_action == "批准当前策略"
+    assert view.upcoming_matches[0].kickoff_at.tzinfo is UTC
+
+
+def test_overview_keeps_all_three_strategy_modes_visible(dashboard_store):
+    match = dashboard_store.overview(NOW).upcoming_matches[0]
+
+    assert [row.mode for row in match.strategies] == [
+        "conservative",
+        "balanced",
+        "aggressive",
+    ]
+    missing = {row.mode: row for row in match.strategies}
+    assert missing["balanced"].status == "unavailable"
+    assert missing["balanced"].current_ask is None
+    assert missing["aggressive"].maximum_cost is None
+    assert missing["conservative"].current_ask == Decimal("0.735")
+
+
+def test_overview_filters_to_canonical_eligible_markets_before_ordering(
+    dashboard_store,
+):
+    view = dashboard_store.overview(NOW)
+
+    assert [match.market_id for match in view.upcoming_matches] == [
+        "m-final",
+        "m-later",
+    ]
+    assert [workflow.id for workflow in view.workflows] == ["wf-1", "wf-older"]
+
+
+def test_strategy_candidate_unit_cost_is_not_reported_as_position_risk(
+    dashboard_store,
+):
+    strategy = dashboard_store.overview(NOW).upcoming_matches[0].strategies[0]
+
+    assert strategy.limit_price == Decimal("0.74")
+    assert strategy.maximum_cost is None
+    assert strategy.max_loss is None
+
+
+def test_dashboard_models_reject_naive_datetimes():
+    with pytest.raises(ValidationError, match="UTC"):
+        MoneyMetric(
+            value=Decimal("1.00"),
+            as_of=datetime(2026, 7, 19, 8, 0),
+            freshness="fresh",
+        )
+
+
+def test_missing_account_is_unavailable_not_zero(tmp_path):
+    path = tmp_path / "empty.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    storage.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        account = store.overview(NOW).account
+        assert account.equity.value is None
+        assert account.equity.freshness == "unavailable"
+        assert account.cash.value is None
+    finally:
+        store.close()
+
+
+def test_performance_keeps_actual_cash_and_decision_ledgers_separate(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.executescript(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-actual', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}');
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES (
+                's-actual', 'r-actual', 'm-final', 'conservative', 0, 'settled',
+                '2026-07-20T17:00:00Z',
+                '{"covered_outcomes":["home","draw"]}', 'T24',
+                '2026-07-18T08:00:00Z'
+            );
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES (
+                's-actual', 'm-final', '2026-07-19T07:00:00Z', 'home',
+                1, '0.20', 'executed', '2.00', '{"not_cash_pnl":true}'
+            );
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-paper', 'm-final', 'T2', '2026-07-18T09:00:00Z', '{}');
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES (
+                's-paper', 'r-paper', 'm-final', 'aggressive', 0, 'settled',
+                '2026-07-20T17:00:00Z', '{}',
+                'T2', '2026-07-18T09:00:00Z'
+            );
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES (
+                's-paper', 'm-final', '2026-07-19T07:30:00Z', 'home',
+                0, '-0.40', 'not_executed', NULL, '{"not_cash_pnl":true}'
+            );
+            """
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        view = store.performance(NOW)
+        assert view.actual_realized_pnl.value == Decimal("2.00")
+        assert view.actual_executed_count == 1
+        assert view.fee_incomplete_count == 0
+        assert sum(point.realized_pnl for point in view.actual_points) == Decimal(
+            "2.00"
+        )
+        assert len(view.groups) == 2
+        assert all(group.not_cash_pnl is True for group in view.groups)
+        assert sum(group.decision_return for group in view.groups) == Decimal("-0.20")
+        assert {group.strategy_key for group in view.groups} == {"unknown"}
+        assert {group.strategy_version for group in view.groups} == {"unknown"}
+        assert {group.coverage for group in view.groups} == {"double", "unknown"}
+    finally:
+        store.close()
+
+
+def test_performance_excludes_baselines_and_incomplete_fees_from_actuals(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.executescript(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-exact', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}');
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES
+                (
+                    's-exact', 'r-exact', 'm-final', 'conservative', 0, 'settled',
+                    '2026-07-20T17:00:00Z', '{"covered_outcomes":["home","draw"]}',
+                    'T24', '2026-07-18T08:00:00Z'
+                ),
+                (
+                    's-baseline', 'r-exact', 'm-final', 'conservative', 1, 'settled',
+                    '2026-07-20T17:00:00Z', '{"covered_outcomes":["home"]}',
+                    'T24', '2026-07-18T08:00:00Z'
+                ),
+                (
+                    's-fee-missing', 'r-exact', 'm-final', 'conservative', 0,
+                    'settled', '2026-07-20T17:00:00Z',
+                    '{"covered_outcomes":["draw"]}', 'T24',
+                    '2026-07-18T08:00:00Z'
+                );
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES
+                (
+                    's-exact', 'm-final', '2026-07-19T07:00:00Z', 'home',
+                    1, '0.20', 'executed', '2.00', '{"not_cash_pnl":true}'
+                ),
+                (
+                    's-baseline', 'm-final', '2026-07-19T07:10:00Z', 'home',
+                    1, '0.50', 'executed', '50.00', '{"not_cash_pnl":true}'
+                ),
+                (
+                    's-fee-missing', 'm-final', '2026-07-19T07:20:00Z', 'home',
+                    0, '-0.29', 'fee_incomplete', NULL, '{"not_cash_pnl":true}'
+                );
+            """
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        view = store.performance(NOW)
+        assert view.actual_realized_pnl.value == Decimal("2.00")
+        assert view.actual_executed_count == 1
+        assert view.fee_incomplete_count == 1
+        assert [point.strategy_id for point in view.actual_points] == ["s-exact"]
+    finally:
+        store.close()
+
+
+def test_performance_groups_by_version_mode_phase_league_and_coverage(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        definition_id = writable.execute(
+            """
+            SELECT id FROM strategy_definitions
+            WHERE strategy_key = 'football_1x2_coverage' AND version = '1.0.0'
+            """
+        ).fetchone()[0]
+        writable.execute(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-versioned', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}')
+            """
+        )
+        writable.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, strategy_definition_id,
+                decision_phase, definition_lifecycle, created_at
+            ) VALUES (
+                's-versioned', 'r-versioned', 'm-final', 'conservative', 0,
+                'settled', '2026-07-20T17:00:00Z',
+                '{"covered_outcomes":["home","draw"]}', ?, 'T24', 'live',
+                '2026-07-18T08:00:00Z'
+            )
+            """,
+            (definition_id,),
+        )
+        writable.execute(
+            """
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES (
+                's-versioned', 'm-final', '2026-07-19T07:00:00Z', 'home',
+                1, '0.20', 'executed', '2.00', '{"not_cash_pnl":true}'
+            )
+            """
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        group = store.performance(NOW).groups[0]
+        assert group.strategy_key == "football_1x2_coverage"
+        assert group.strategy_version == "1.0.0"
+        assert group.mode == "conservative"
+        assert group.phase == "T24"
+        assert group.league == "fifwc"
+        assert group.coverage == "double"
+        assert group.sample_label == "<30 observation only"
+        assert group.annualized_return is None
+    finally:
+        store.close()
+
+
+@pytest.mark.parametrize(
+    ("count", "expected"),
+    (
+        (29, "<30 observation only"),
+        (30, "30-100 preliminary"),
+        (100, "30-100 preliminary"),
+        (101, ">100 parameter review allowed"),
+    ),
+)
+def test_performance_sample_labels_match_reporting_thresholds(
+    tmp_path, count, expected
+):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.execute(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-sample', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}')
+            """
+        )
+        writable.executemany(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES (?, 'r-sample', 'm-final', 'conservative', 0, 'settled',
+                      '2026-07-20T17:00:00Z',
+                      '{"covered_outcomes":["home","draw"]}', 'T24',
+                      '2026-07-18T08:00:00Z')
+            """,
+            ((f"s-sample-{index}",) for index in range(count)),
+        )
+        writable.executemany(
+            """
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES (?, 'm-final', '2026-07-19T07:00:00Z', 'home',
+                      1, '0.20', 'not_executed', NULL,
+                      '{"not_cash_pnl":true}')
+            """,
+            ((f"s-sample-{index}",) for index in range(count)),
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        group = store.performance(NOW).groups[0]
+        assert group.sample_count == count
+        assert group.sample_label == expected
+        assert group.annualized_return is None
+    finally:
+        store.close()
+
+
+def test_diagnostics_workflow_and_order_timeline_are_typed(dashboard_store):
+    diagnostics = dashboard_store.diagnostics(NOW)
+    assert diagnostics.open_items[0].evidence["remote_order_id"] == "order-1"
+    assert diagnostics.open_items[0].approval_required is True
+    assert dashboard_store.workflow("wf-1", NOW).id == "wf-1"
+    with pytest.raises(LookupError, match="workflow"):
+        dashboard_store.workflow("missing", NOW)
+    with pytest.raises(LookupError, match="order"):
+        dashboard_store.order_timeline(99, NOW)
+
+
+def test_diagnostics_projects_health_reconciliation_and_immutable_events(
+    dashboard_store,
+):
+    diagnostics = dashboard_store.diagnostics(NOW)
+
+    assert {row["key"] for row in diagnostics.health} == {
+        "public_api",
+        "authenticated_reads",
+        "account_funder_match",
+        "geography",
+        "database_schema",
+        "latest_sync",
+        "base_automation",
+        "t2_automation",
+    }
+    assert next(
+        row for row in diagnostics.health if row["key"] == "geography"
+    )["status"] == "ready"
+    assert diagnostics.reconciliation[0]["local_order_id"] == 1
+    assert diagnostics.reconciliation[0]["remote_order_id"] == "order-1"
+    assert diagnostics.reconciliation[0]["confirmed_fill_count"] == 1
+    assert diagnostics.reconciliation[0]["confirmed_fill_size"] == "2"
+
+    item = diagnostics.open_items[0]
+    assert item.code == "remote_order_detail_unavailable"
+    assert item.severity == "blocker"
+    assert item.approval_required is True
+    assert item.recommendation
+    assert item.evidence["remote_order_id"] == "order-1"
+    assert item.events[0]["event_type"] == "opened"
+    assert item.events[0]["evidence"]["api_secret"] == "[redacted]"
+
+
+def test_order_timeline_is_chronological_and_uses_durable_evidence(
+    dashboard_store,
+):
+    before = dashboard_store.conn.execute(
+        "SELECT COUNT(*) FROM diagnostic_events"
+    ).fetchone()[0]
+
+    timeline_view = dashboard_store.order_timeline(1, NOW)
+
+    assert [event.occurred_at for event in timeline_view.events] == sorted(
+        event.occurred_at for event in timeline_view.events
+    )
+    assert {event.kind for event in timeline_view.events} >= {
+        "submitted",
+        "approval_consumed",
+        "fill",
+        "remote_unknown",
+    }
+    remote_unknown = next(
+        event for event in timeline_view.events if event.kind == "remote_unknown"
+    )
+    assert remote_unknown.evidence["diagnostic_event_id"] == 1
+    assert remote_unknown.evidence["api_secret"] == "[redacted]"
+    after = dashboard_store.conn.execute(
+        "SELECT COUNT(*) FROM diagnostic_events"
+    ).fetchone()[0]
+    assert after == before
+
+
+def test_failed_health_attempt_without_output_remains_visible(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.executemany(
+            """
+            INSERT INTO workflow_stage_attempts(
+                workflow_id, stage, attempt, input_fingerprint, status,
+                started_at, completed_at, output_json, error
+            ) VALUES ('wf-1', ?, 2, ?, 'failed',
+                      '2026-07-19T07:57:00Z', '2026-07-19T07:58:00Z',
+                      NULL, 'sanitized failure')
+            """,
+            (
+                ("syncing", "sync-failed"),
+                ("health_checked", "health-failed"),
+            ),
+        )
+        writable.commit()
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        diagnostics = store.diagnostics(NOW)
+        health = {row["key"]: row for row in diagnostics.health}
+        assert health["public_api"]["status"] == "stop"
+        assert health["authenticated_reads"]["status"] == "stop"
+        assert health["account_funder_match"]["status"] == "unavailable"
+        assert health["geography"]["status"] == "unavailable"
+        assert "sanitized failure" not in diagnostics.model_dump_json()
+    finally:
+        store.close()
+
+
+def test_prepared_pending_submit_hash_is_not_presented_as_submitted(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = Storage.open(path)
+    try:
+        local_id = writable.reserve_submission(
+            "pending-key",
+            "s-final-conservative",
+            "2026-07-19T07:57:00Z",
+        )
+        writable.mark_order_prepared(
+            local_id,
+            "prepared-hash",
+            OrderDraft(
+                strategy_id="s-final-conservative",
+                token_id="token-1",
+                side="BUY",
+                price=Decimal("0.74"),
+                size=Decimal("5"),
+                max_loss=Decimal("3.70"),
+                expires_at=NOW + timedelta(hours=1),
+            ),
+            "2026-07-19T07:57:00Z",
+        )
+    finally:
+        writable.close()
+
+    store = DashboardReadStore.open(path)
+    try:
+        view = store.order_timeline(local_id, NOW)
+        assert view.events[0].kind == "prepared"
+        assert view.events[0].summary == "Order prepared locally; submission pending"
+        assert view.events[0].evidence["status"] == "pending_submit"
+        assert "submitted" not in {event.kind for event in view.events}
+    finally:
+        store.close()

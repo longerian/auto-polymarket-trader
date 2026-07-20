@@ -1,0 +1,396 @@
+import json
+import subprocess
+from importlib import resources
+
+
+def asset(name: str) -> str:
+    return (
+        resources.files("trader")
+        .joinpath("dashboard_static", name)
+        .read_text(encoding="utf-8")
+    )
+
+
+def css_rule(styles: str, selector: str) -> str:
+    marker = f"{selector} {{"
+    if marker not in styles:
+        return ""
+    return styles.split(marker, 1)[1].split("}", 1)[0]
+
+
+def execute_js_segment(start: str, end: str, expression: str):
+    script = asset("app.js")
+    segment = script[script.index(start) : script.index(end)]
+    result = subprocess.run(
+        [
+            "node",
+            "--input-type=module",
+            "--eval",
+            f"{segment}\nconsole.log(JSON.stringify({expression}));",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    return json.loads(result.stdout)
+
+
+def test_dashboard_shell_has_three_pages_and_accessible_landmarks():
+    html = asset("index.html")
+
+    assert '<nav aria-label="主导航">' in html
+    assert 'data-route="overview"' in html
+    assert 'data-route="performance"' in html
+    assert 'data-route="diagnostics"' in html
+    assert '<main id="app"' in html
+    assert 'aria-label="Polymarket 运营台首页"' in html
+
+
+def test_dashboard_assets_have_no_external_dependencies_or_unsafe_html():
+    combined = asset("index.html") + asset("styles.css") + asset("app.js")
+
+    assert "https://" not in combined
+    assert "http://" not in combined
+    assert "cdn" not in combined.lower()
+    assert "gradient" not in combined.lower()
+    assert "innerHTML" not in combined
+    assert "outerHTML" not in combined
+
+
+def test_shell_has_match_clock_and_accessible_live_regions():
+    html = asset("index.html")
+
+    assert 'class="operations-strip"' in html
+    assert 'id="beijing-clock"' in html
+    assert 'id="data-freshness"' in html
+    assert 'id="next-automation"' in html
+    assert 'aria-live="polite"' in html
+    assert 'class="skip-link"' in html
+
+
+def test_app_defines_safe_primitives_and_all_route_endpoints():
+    script = asset("app.js")
+
+    for token in (
+        'overview: renderOverview',
+        'performance: renderPerformance',
+        'diagnostics: renderDiagnostics',
+        '"/api/overview"',
+        '"/api/performance"',
+        '"/api/diagnostics"',
+        "replaceChildren",
+        "textContent",
+        "Asia/Shanghai",
+    ):
+        assert token in script
+
+
+def test_styles_define_semantic_tokens_mobile_nav_and_reduced_motion():
+    styles = asset("styles.css")
+
+    for token in (
+        "#e60023",
+        "#f6f6f3",
+        "#fbfbf9",
+        "#33332e",
+        "#62625b",
+        "#0f7a3d",
+        "#9a6200",
+        "#9e0a0a",
+        "#435ee5",
+        "@media (max-width: 819px)",
+        "@media (prefers-reduced-motion: reduce)",
+        ":focus-visible",
+        "overflow-x: auto",
+    ):
+        assert token in styles.lower()
+
+
+def test_overview_renderer_exposes_decision_first_states_and_get_only_refresh():
+    script = asset("app.js")
+
+    for token in (
+        "function accountStrip",
+        "function matchTimeline",
+        "function strategyComparison",
+        "function actionRail",
+        "等待 T-24 研究",
+        "等待 T-2 复核",
+        "需要在 Codex 中批准",
+        "暂无符合条件的比赛",
+        "账户快照不可用",
+        "行情已过期",
+        'method: "GET"',
+        "30_000",
+    ):
+        assert token in script
+
+    assert "批准当前策略" not in script
+
+
+def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
+    styles = asset("styles.css")
+
+    for token in (
+        ".command-grid",
+        ".next-action-band",
+        ".strategy-board",
+        ".strategy-cell--primary",
+        ".match-ledger",
+        ".manual-refresh",
+    ):
+        assert token in styles
+
+    primary_rule = styles.split(".strategy-cell--primary {", 1)[1].split("}", 1)[0]
+    assert "var(--ready)" not in primary_rule
+    preference_rule = styles.split(".strategy-cell__preference {", 1)[1].split(
+        "}", 1
+    )[0]
+    assert "var(--ready)" not in preference_rule
+
+
+def test_wide_tables_are_contained_by_local_scrollers_on_narrow_viewports():
+    styles = asset("styles.css")
+
+    section_rule = css_rule(styles, ".section-block")
+    command_children_rule = css_rule(styles, ".command-grid > *")
+    scroller_rule = css_rule(styles, ".table-scroll")
+
+    assert "min-width: 0" in section_rule
+    assert "min-width: 0" in command_children_rule
+    assert "width: 100%" in scroller_rule
+    assert "min-width: 0" in scroller_rule
+    assert "overflow-x: auto" in scroller_rule
+
+
+def test_overview_keeps_global_workflow_separate_and_labels_sections():
+    script = asset("app.js")
+
+    assert "全局最近工作流 · 未与比赛绑定" in script
+    assert "matchTimeline(data.upcoming_matches || [], workflow)" not in script
+    assert "actionRail(data.alerts || [], data.next_automation_at, workflow)" in script
+    assert '"aria-labelledby": "alerts-heading"' in script
+    assert '"aria-labelledby": "strategy-heading"' in script
+    assert 'id: "alerts-heading"' in script
+    assert 'id: "strategy-heading"' in script
+
+
+def test_performance_renderer_keeps_cash_and_decision_ledgers_visibly_separate():
+    script = asset("app.js")
+
+    for token in (
+        "function lineChart",
+        "function scaledPath",
+        "function actualPerformance",
+        "function decisionPerformance",
+        "function tradeDistribution",
+        "function groupActualResult",
+        "账户真实结果",
+        "策略决策评估",
+        "非现金盈亏",
+        "手续费不完整",
+        "样本少于 30 场",
+        'role: "img"',
+        '"aria-label": label',
+        'dataTable(columns, rows, `${label}数据表`)',
+        "annualized_return",
+        "单笔盈亏分布",
+    ):
+        assert token in script
+
+    assert "canvas" not in script.lower()
+    assert "chart.js" not in script.lower()
+    assert "annualized_return ||" not in script
+    assert "group.sample_count || 0" not in script
+    assert "actual: groupActualResult(group)" in script
+
+
+def test_performance_renderer_uses_exact_series_and_truthful_missing_values():
+    script = asset("app.js")
+
+    for token in (
+        "latestEquity",
+        "maximumDrawdown",
+        "actualWinRate",
+        "averagePnl",
+        'metric("未实现盈亏", "—"',
+        "data.actual_points || []",
+        "data.equity_points || []",
+        'method: "GET"',
+    ):
+        assert token in script
+
+
+def test_performance_styles_define_a_ledger_plot_and_responsive_group_table():
+    styles = asset("styles.css")
+
+    for token in (
+        ".performance-ledger",
+        ".ledger-rule",
+        ".chart-panel",
+        ".chart-plot",
+        ".chart-axis",
+        ".chart-table-fallback",
+        ".performance-groups",
+        ".ledger-note",
+        ".trade-distribution",
+        ".trade-distribution__bar",
+    ):
+        assert token in styles
+
+
+def test_chart_geometry_executes_for_single_point_and_flat_series():
+    result = execute_js_segment(
+        "function finiteValues",
+        "function lineChart",
+        "({one: typeof scaledPoints === 'function' ? scaledPoints([5]) : null, "
+        "flat: typeof scaledPoints === 'function' ? scaledPoints([5, 5]) : null})",
+    )
+
+    assert result["one"] == [{"x": 372, "y": 103}]
+    assert result["flat"] == [{"x": 42, "y": 103}, {"x": 702, "y": 103}]
+    assert 'svgElement("circle"' in asset("app.js")
+
+
+def test_distribution_width_executes_zero_as_zero_magnitude():
+    result = execute_js_segment(
+        "function distributionBarWidth",
+        "function tradeDistribution",
+        "({zero: distributionBarWidth(0, 10), half: distributionBarWidth(5, 10)})",
+    )
+
+    assert result == {"zero": 0, "half": 50}
+
+
+def test_drawdown_executes_non_positive_histories_as_unavailable():
+    result = execute_js_segment(
+        "function maximumDrawdown",
+        "function actualWinRate",
+        "({negative: maximumDrawdown([{equity:-10},{equity:-20}]), "
+        "zero: maximumDrawdown([{equity:0},{equity:-1}]), "
+        "positive: maximumDrawdown([{equity:100},{equity:90},"
+        "{equity:95},{equity:80}])})",
+    )
+
+    assert result["negative"] is None
+    assert result["zero"] is None
+    assert result["positive"] == 0.2
+
+
+def test_diagnostics_renderer_is_read_only_and_exposes_durable_evidence():
+    script = asset("app.js")
+    start = script.index("function healthMatrix")
+    end = script.index("const routes =", start)
+    diagnostics = script[start:end]
+
+    for token in (
+        "function healthMatrix",
+        "function automationHistory",
+        "function reconciliationTable",
+        "function diagnosticTable",
+        "function resolvedHistory",
+        "function orderTimelinePanel",
+        "data.health",
+        "data.reconciliation",
+        'api(`/api/orders/${encodeURIComponent(orderId)}/timeline`',
+        "返回 Codex 对话处理",
+        "approval_required",
+        "recommendation",
+        "30_000",
+        'node("details"',
+        'node("code"',
+    ):
+        assert token in diagnostics
+
+    for forbidden in (
+        'method: "POST"',
+        'method: "PUT"',
+        'method: "PATCH"',
+        'method: "DELETE"',
+        "提交订单",
+        "取消订单",
+        "修复订单",
+    ):
+        assert forbidden not in diagnostics
+
+
+def test_diagnostics_styles_use_incident_tape_progressive_disclosure():
+    styles = asset("styles.css")
+
+    for token in (
+        ".health-matrix",
+        ".health-row",
+        ".incident-tape",
+        ".evidence-drawer",
+        ".evidence-grid",
+        ".order-timeline",
+        ".reconciliation-table",
+    ):
+        assert token in styles
+
+
+def test_schedule_refresh_executes_for_each_route_and_stops_after_navigation():
+    script = asset("app.js")
+    segment = script[
+        script.index("function scheduleRefresh") : script.index(
+            "function commandGrid"
+        )
+    ]
+    program = f"""
+let refreshTimer = null;
+let route = "diagnostics";
+let count = 0;
+const timers = [];
+const window = {{
+  clearTimeout: () => {{}},
+  setTimeout: (callback, delay) => {{
+    timers.push({{callback, delay}});
+    return timers.length;
+  }},
+}};
+function activeRoute() {{ return route; }}
+{segment}
+scheduleRefresh(() => count += 1, 30000);
+timers.shift().callback();
+route = "performance";
+scheduleRefresh(() => count += 10, 30000);
+timers.shift().callback();
+scheduleRefresh(() => count += 100, 30000);
+route = "overview";
+timers.shift().callback();
+console.log(JSON.stringify({{count, delays: timers.map((item) => item.delay)}}));
+"""
+    result = subprocess.run(
+        ["node", "--input-type=module", "--eval", program],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    assert json.loads(result.stdout)["count"] == 11
+    performance = script[
+        script.index("async function renderPerformance") : script.index(
+            "function healthMatrix"
+        )
+    ]
+    assert "scheduleRefresh(renderPerformance, 30_000)" in performance
+
+
+def test_stale_ready_health_is_rendered_as_review_with_visible_freshness():
+    result = execute_js_segment(
+        "function healthDisplayState",
+        "function automationHistory",
+        "({state: healthDisplayState({status:'ready', freshness:'stale'}), "
+        "label: healthDisplayLabel({status:'ready', freshness:'stale'})})",
+    )
+
+    assert result == {"state": "review", "label": "ready · 已过期"}
+    script = asset("app.js")
+    health = script[
+        script.index("function healthDisplayState") : script.index(
+            "function automationHistory"
+        )
+    ]
+    assert 'className: "health-row__freshness"' in health
+    assert 'attrs: { "data-state": row.freshness || "unknown" }' in health

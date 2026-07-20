@@ -14,6 +14,23 @@ python -m pip install -e ".[dev]"
 The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
 reports are written to `reports/`.
 
+## Local read-only operations dashboard
+
+Ask Codex `打开运营面板`. Codex health-checks the local server, starts it as a
+hidden background process when absent, opens `http://127.0.0.1:8765/` in the
+in-app browser, and reports the dashboard data timestamp. The user does not need
+to open PowerShell or type a command.
+
+For operator diagnostics only, the equivalent manual entry point is:
+
+```powershell
+python trader.py dashboard --host 127.0.0.1 --port 8765
+```
+
+The server accepts only the loopback host, reads the existing SQLite database in
+read-only mode, and exposes only GET routes. It has no approval, order, cancel,
+or other remote-mutation control and does not load trading credentials.
+
 ## Strategy versions and shadow evaluation
 
 Strategy logic and risk mode are separate. `conservative`, `balanced`, and
@@ -66,6 +83,44 @@ how many qualified as 90-minute three-way markets, and the most common rejection
 reasons.
 
 ## Codex daily decision workflow
+
+### Conversational entry and lightweight automation
+
+Normal operation does not require memorizing commands. In a Codex conversation,
+ask for examples such as:
+
+- `运行今天的足球交易流程，只做只读研究和预检`
+- `扫描未来 48 小时的五大联赛和世界杯 90 分钟胜平负盘口`
+- `继续当前流程，并告诉我下一步需要什么`
+- `比较这场比赛的保守、平衡和激进策略，不要交易`
+- `同步余额、持仓、订单和结算，然后显示诊断`
+
+Codex uses the repository skill
+`$run-polymarket-daily` and the deterministic JSON CLI behind it. Research and
+scheduled runs may read remote data and write SQLite, reports, diagnostics, and
+run artifacts locally. They cannot submit, cancel, replace, close, or reprice a
+real order.
+
+The lightweight recurring task runs at 00:00, 06:00, 12:00, and 18:00
+Asia/Shanghai. An accepted T-24 candidate produces exactly one event-specific
+read-only recheck for kickoff minus two hours. The six-hour cycle and T-2
+one-shot findings appear in the Codex Scheduled inbox; unchanged healthy cycles
+do not need a noisy alert. The computer must stay powered on, Codex desktop must
+be running, and the project directory must remain available.
+
+The production recurring task remains **PAUSED until this branch is integrated
+into the primary checkout**. Development dry runs use the feature worktree and
+remain fake/read-only. After integration, bind the task to the primary checkout
+so interactive and scheduled runs share `data/trader.db` and `runs/`. Pause or
+resume it from Codex Scheduled tasks, or ask Codex to do so. Pausing automation
+does not alter existing orders or authorize any remote action.
+
+If a strategy reaches the live gate, Codex displays its exact snapshot and
+waits in an interactive task. Only the exact phrase `批准当前策略` or
+`approve the current strategy` authorizes that single unchanged snapshot.
+`继续`, `可以`, `确认`, and ordinary conversation never authorize a trade.
+Any price, size, fee, account, research, market, or preflight change invalidates
+the approval and requires a new displayed snapshot.
 
 Prepare the next 48 hours of eligible matches using public data only:
 

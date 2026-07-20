@@ -5,6 +5,27 @@ path is research, preview, manual approval, and strict preflight. Live execution
 is never automatic unless the config is explicitly changed to auto mode and the
 operator has already validated the exact wallet, geography, and risk state.
 
+## Local dashboard remains read-only
+
+For `打开运营面板` and equivalent requests, health-check the loopback dashboard,
+start `python trader.py dashboard --host 127.0.0.1 --port 8765` as a hidden
+background process when absent, open it in the in-app browser, and report the
+`/api/meta` data timestamp. Never ask the user to type the command. Never bind to
+a non-loopback host, load trading credentials, add mutation routes, or treat the
+dashboard as trade approval.
+
+## Frontend follows DESIGN.md
+
+All frontend work (dashboard pages, styles, components, and any future web UI)
+must follow the design system documented in `DESIGN.md`: the warm-cream neutral
+palette, the single `#e60023` accent reserved for primary actions, the active
+navigation indicator, and the brand mark, the 16px/32px/pill radius vocabulary,
+flat surfaces without decorative shadows, and the documented typography
+hierarchy. Project-specific extensions (status semantics, data monospace) are
+listed in the "项目应用约定（本地扩展）" section of `DESIGN.md`. Do not introduce
+new accent colors, radius values, shadows, or external assets (web fonts, CDNs,
+images) without updating `DESIGN.md` first.
+
 ## Supported competitions and 90-minute market only
 
 Only football 90-minute win/draw/loss markets are in scope. Supported
@@ -77,6 +98,27 @@ never round the risk budget upward to make an order eligible. Read the live
 minimum for the exact selected strategy token, interpret it as contract shares,
 and fail closed when it is missing or non-positive. Do not switch strategy mode
 or token merely to satisfy the minimum.
+
+## Scheduled operations remain read-only
+
+The repository skill `$run-polymarket-daily` is the normal conversational entry.
+The base Scheduled task runs every six hours at 00:00, 06:00, 12:00, and 18:00
+Asia/Shanghai; accepted T-24 candidates create one named T-2 one-shot at kickoff
+minus two hours. Both paths must invoke `daily-run --source automation
+--read-only --hours 48 --json`, persist a base/T-2 automation occurrence, and
+keep `remote_writes_allowed` false. Never submit, cancel, replace, close, or
+reprice from a scheduled task.
+
+Keep the production recurring task paused until this branch is integrated into
+the primary checkout. A worktree dry run is manual, fake/read-only, and its
+local scheduling artifact must be archived afterward. Production requires the
+computer on, Codex desktop running, and the primary project available. Findings
+belong in the Scheduled inbox; pause/resume is managed through Codex Scheduled
+tasks and never grants trade approval.
+
+Only `批准当前策略` or `approve the current strategy` may approve the one exact
+snapshot shown in an interactive task. Ordinary acknowledgements do not count,
+and any material snapshot change requires fresh approval.
 
 ## Never fabricate probabilities, use Kelly, log secrets, or bypass preflight
 

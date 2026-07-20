@@ -1,0 +1,1136 @@
+import json
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+from hashlib import sha256
+from pathlib import Path
+
+import pytest
+
+from trader.daily import (
+    DailyCandidate,
+    DailyCandidateDecision,
+    DailyFinalizeResult,
+    DailyManifest,
+    DailyPrepareResult,
+    DailyStrategyPlan,
+    T2FinalizeResult,
+    T2PrepareResult,
+)
+from trader.execution import ExecutionRejected
+from trader.models import StrategyMode
+from trader.operations import DailyOperationsService
+from trader.operations_models import WorkflowSource, WorkflowStage, WorkflowStatus
+from trader.operations_storage import OperationsStorage
+from trader.storage import Storage
+
+NOW = datetime(2026, 7, 20, 12, 0, tzinfo=UTC)
+
+
+@dataclass(frozen=True)
+class FakePreflight:
+    ready: bool
+    strategy_id: str
+    blockers: tuple[str, ...] = ()
+
+
+class FakeActions:
+    def __init__(self, root: Path, candidates=None):
+        self.root = root
+        self.candidates = candidates or (
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+        )
+        self.sync_calls = 0
+        self.health_calls = 0
+        self.prepare_t24_calls = 0
+        self.finalize_t24_calls = 0
+        self.prepare_t2_calls: dict[str, int] = {}
+        self.finalize_t2_calls: dict[str, int] = {}
+        self.preflight_calls: dict[str, int] = {}
+        self.report_calls = 0
+        self.fail_sync = False
+        self.sync_error = "remote unavailable"
+        self.sync_exception_type = RuntimeError
+        self.recommend_t2 = True
+        self.preflight_ready = True
+        self.preflight_blockers: tuple[str, ...] = ()
+        self.t2_dirs: dict[str, Path] = {}
+        self.run_id = NOW.strftime("%Y%m%dT%H%M%SZ")
+        self.run_dir = root / self.run_id
+
+    def sync_and_settle(self, now):
+        self.sync_calls += 1
+        if self.fail_sync:
+            raise self.sync_exception_type(self.sync_error)
+        return {"orders": 0}
+
+    def health(self, now):
+        self.health_calls += 1
+        return {"ready": True}
+
+    def prepare_t24(self, hours, now):
+        self.prepare_t24_calls += 1
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        research_dir = self.run_dir / "research"
+        research_dir.mkdir(exist_ok=True)
+        manifest = DailyManifest(
+            run_id=self.run_id,
+            created_at=now,
+            horizon_hours=hours,
+            candidates=tuple(
+                DailyCandidate(
+                    candidate_key=key,
+                    market_id=market_id,
+                    event_id=f"event-{market_id}",
+                    question=f"{key} winner?",
+                    competition="epl",
+                    home_team=f"Home {key}",
+                    away_team=f"Away {key}",
+                    kickoff_utc=kickoff,
+                    kickoff_beijing=kickoff + timedelta(hours=8),
+                    rules="90 minutes",
+                    rules_verified=True,
+                    quotes=(),
+                )
+                for key, market_id, kickoff in self.candidates
+            ),
+        )
+        candidates_json = self.run_dir / "candidates.json"
+        candidates_json.write_text(manifest.model_dump_json(), encoding="utf-8")
+        candidates_markdown = self.run_dir / "candidates.md"
+        candidates_markdown.write_text("candidates", encoding="utf-8")
+        research_brief = self.run_dir / "research-brief.md"
+        research_brief.write_text("research", encoding="utf-8")
+        return DailyPrepareResult(
+            run_id=self.run_id,
+            run_dir=self.run_dir,
+            candidates_json=candidates_json,
+            candidates_markdown=candidates_markdown,
+            research_brief=research_brief,
+            research_dir=research_dir,
+        )
+
+    def finalize_t24(self, run_id, now):
+        self.finalize_t24_calls += 1
+        plan = self._plan(now, phase="T24", candidate_key=None)
+        plan_json = self.run_dir / f"strategy-plan-{self.finalize_t24_calls}.json"
+        plan_json.write_text(plan.model_dump_json(), encoding="utf-8")
+        plan_markdown = plan_json.with_suffix(".md")
+        plan_markdown.write_text("plan", encoding="utf-8")
+        return DailyFinalizeResult(
+            run_id=run_id,
+            run_dir=self.run_dir,
+            plan_json=plan_json,
+            plan_markdown=plan_markdown,
+            plan=plan,
+        )
+
+    def prepare_t2(self, run_id, now, candidate_key=None, lineage=None):
+        assert candidate_key is not None
+        self.prepare_t2_calls[candidate_key] = (
+            self.prepare_t2_calls.get(candidate_key, 0) + 1
+        )
+        scoped = self._t2_dir(candidate_key, lineage)
+        self.t2_dirs[candidate_key] = scoped
+        research_dir = scoped / "research"
+        research_dir.mkdir(parents=True, exist_ok=True)
+        original = DailyManifest.model_validate_json(
+            (self.run_dir / "candidates.json").read_text(encoding="utf-8")
+        )
+        candidate = next(
+            row for row in original.candidates if row.candidate_key == candidate_key
+        )
+        manifest = DailyManifest(
+            run_id=run_id,
+            created_at=now,
+            horizon_hours=2,
+            candidates=(candidate,),
+        )
+        candidates_json = scoped / "candidates.json"
+        candidates_json.write_text(manifest.model_dump_json(), encoding="utf-8")
+        research_brief = scoped / "research-brief.md"
+        research_brief.write_text("late research", encoding="utf-8")
+        return T2PrepareResult(
+            run_id=run_id,
+            run_dir=scoped,
+            candidates_json=candidates_json,
+            research_brief=research_brief,
+            research_dir=research_dir,
+        )
+
+    def finalize_t2(self, run_id, now, candidate_key=None, lineage=None):
+        assert candidate_key is not None
+        self.finalize_t2_calls[candidate_key] = (
+            self.finalize_t2_calls.get(candidate_key, 0) + 1
+        )
+        scoped = self._t2_dir(candidate_key, lineage)
+        plan = self._plan(now, phase="T2", candidate_key=candidate_key)
+        attempt = self.finalize_t2_calls[candidate_key]
+        plan_json = scoped / f"strategy-plan-{attempt}.json"
+        plan_json.write_text(plan.model_dump_json(), encoding="utf-8")
+        plan_markdown = scoped / f"strategy-plan-{attempt}.md"
+        plan_markdown.write_text("t2 plan", encoding="utf-8")
+        return T2FinalizeResult(
+            run_id=run_id,
+            run_dir=scoped,
+            plan_json=plan_json,
+            plan_markdown=plan_markdown,
+            plan=plan,
+        )
+
+    def preflight(self, strategy_id, now):
+        key = strategy_id.removeprefix("strategy-")
+        self.preflight_calls[key] = self.preflight_calls.get(key, 0) + 1
+        return FakePreflight(
+            ready=self.preflight_ready,
+            strategy_id=strategy_id,
+            blockers=self.preflight_blockers,
+        )
+
+    def report(self, now):
+        self.report_calls += 1
+        return {"status": "complete"}
+
+    def _t2_dir(self, candidate_key, lineage):
+        scoped = self.run_dir / "t2" / candidate_key
+        if lineage is None:
+            return scoped
+        key = sha256(lineage.encode("utf-8")).hexdigest()
+        return scoped / "lineages" / key
+
+    def _plan(self, now, *, phase, candidate_key):
+        candidates = []
+        for key, market_id, _ in self.candidates:
+            if candidate_key is not None and key != candidate_key:
+                continue
+            candidates.append(
+                DailyCandidateDecision(
+                    candidate_key=key,
+                    market_id=market_id,
+                    match=key,
+                    research_status="accepted",
+                    research=None,
+                    decision=(
+                        "recommend"
+                        if phase == "T2" and self.recommend_t2
+                        else "no_trade"
+                    ),
+                    blockers=(),
+                    strategies=(),
+                    recommended_strategy_id=(
+                        f"strategy-{key}"
+                        if phase == "T2" and self.recommend_t2
+                        else None
+                    ),
+                )
+            )
+        return DailyStrategyPlan(
+            run_id=self.run_id,
+            created_at=now,
+            preferred_mode=StrategyMode.CONSERVATIVE,
+            candidates=tuple(candidates),
+            phase=phase,
+        )
+
+
+class HardenedFakeActions(FakeActions):
+    background_hardened = True
+
+    def for_background(self):
+        return self
+
+
+class UnmarkedMutatingActions(FakeActions):
+    def __init__(self, root):
+        super().__init__(root)
+        self.remote_mutation_calls = 0
+
+    def sync_and_settle(self, now):
+        self.remote_mutation_calls += 1
+        return super().sync_and_settle(now)
+
+
+@pytest.fixture
+def harness(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    yield service, actions, operations
+    storage.close()
+
+
+def _write_research(actions: FakeActions, candidate_key: str, *, phase="T24"):
+    folder = (
+        actions.run_dir / "research"
+        if phase == "T24"
+        else actions.t2_dirs[candidate_key] / "research"
+    )
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{candidate_key}.json"
+    path.write_text(json.dumps({"candidate_key": candidate_key}), encoding="utf-8")
+    return path
+
+
+def test_resume_stops_at_t24_research_and_reuses_completed_stages(harness):
+    service, actions, operations = harness
+
+    first = service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    second = service.resume(first.workflow_id, now=NOW)
+
+    assert first.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert first.required_action == "research_t24"
+    assert second.required_action == "research_t24"
+    assert actions.sync_calls == 1
+    assert actions.prepare_t24_calls == 1
+    persisted = operations.load_workflow(first.workflow_id)
+    assert persisted.daily_run_id == actions.run_id
+    assert persisted.run_dir == str(actions.run_dir)
+    assert persisted.pending_action == "research_t24"
+
+
+@pytest.mark.parametrize(
+    "error_type", [RuntimeError, ValueError, LookupError, ExecutionRejected]
+)
+def test_untrusted_stage_failure_does_not_persist_or_return_secret(
+    harness, error_type
+):
+    service, actions, operations = harness
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+    actions.fail_sync = True
+    actions.sync_error = sentinel
+    actions.sync_exception_type = error_type
+
+    result = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    run = operations.load_workflow(result.workflow_id)
+    attempt = operations.conn.execute(
+        """
+        SELECT error FROM workflow_stage_attempts
+        WHERE workflow_id = ? ORDER BY id DESC LIMIT 1
+        """,
+        (result.workflow_id,),
+    ).fetchone()
+
+    assert sentinel not in " ".join(result.blockers)
+    assert sentinel not in str(run.last_error)
+    assert sentinel not in str(attempt["error"])
+    assert result.blockers == (f"{error_type.__name__}: operation failed",)
+
+
+def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    service = DailyOperationsService(OperationsStorage(storage), actions)
+    first = service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+
+    result = service.resume(first.workflow_id, now=NOW)
+
+    assert result.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert [row.market_id for row in result.automation_directives] == [
+        "market-1",
+        "market-2",
+    ]
+    assert [row.scheduled_for for row in result.automation_directives] == [
+        NOW + timedelta(hours=22),
+        NOW + timedelta(hours=28),
+    ]
+    storage.close()
+
+
+def test_staggered_candidates_finalize_independently_across_restarts(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=8)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+
+    restarted = DailyOperationsService(operations, actions)
+    first = restarted.resume(
+        created.workflow_id, now=NOW + timedelta(hours=2), candidate_key="m001"
+    )
+    assert first.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    first_done = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=2), candidate_key="m001"
+    )
+    assert first_done.required_action == "approve_trade"
+    assert first_done.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert first_done.candidate_key == "m001"
+    first_t2_dir = actions.t2_dirs["m001"]
+    first_t2_plan = first_t2_dir / "strategy-plan-1.json"
+    first_t2_research = first_t2_dir / "research" / "m001.json"
+    first_t2_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    superseded = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=2), candidate_key="m001"
+    )
+    assert superseded.required_action == "approve_trade"
+    assert actions.finalize_t2_calls["m001"] == 2
+    assert first_t2_plan.exists()
+    assert (first_t2_dir / "strategy-plan-2.json").exists()
+
+    second = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
+    )
+    assert second.required_action == "research_t2"
+    _write_research(actions, "m002", phase="T2")
+    second_done = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
+    )
+
+    assert second_done.required_action == "approve_trade"
+    assert second_done.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert actions.prepare_t2_calls == {"m001": 1, "m002": 1}
+    assert actions.finalize_t2_calls == {"m001": 2, "m002": 1}
+    assert first_t2_plan.exists()
+    assert (actions.t2_dirs["m002"] / "strategy-plan-1.json").exists()
+
+    repeated = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=NOW + timedelta(hours=6), candidate_key="m002"
+    )
+    assert repeated.required_action == "approve_trade"
+    assert actions.prepare_t2_calls == {"m001": 1, "m002": 1}
+    assert actions.finalize_t2_calls == {"m001": 2, "m002": 1}
+    assert actions.preflight_calls == {"m001": 1, "m002": 1}
+    storage.close()
+
+
+def test_changed_t24_research_creates_new_attempt_and_preserves_prior_output(harness):
+    service, actions, operations = harness
+    created = service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    research = _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    first_output = actions.run_dir / "strategy-plan-1.json"
+
+    research.write_text(json.dumps({"candidate_key": "m001", "revision": 2}))
+    result = service.resume(created.workflow_id, now=NOW)
+
+    assert result.required_action == "wait_t2"
+    assert actions.finalize_t24_calls == 2
+    assert first_output.exists()
+    assert (actions.run_dir / "strategy-plan-2.json").exists()
+    assert operations.storage.scalar(
+        "SELECT COUNT(*) FROM workflow_stage_attempts "
+        "WHERE workflow_id = ? AND stage = 't24_finalized'",
+        (created.workflow_id,),
+    ) == 2
+
+    research.write_text(json.dumps({"candidate_key": "m001"}))
+    reverted = service._advance_t2(
+        operations.load_workflow(created.workflow_id), NOW, None
+    )
+    assert reverted.required_action == "wait_t2"
+    assert actions.finalize_t24_calls == 2
+
+
+def test_changed_t24_lineage_requires_new_scoped_t2_preparation(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    first_run_dir = Path(first.artifacts["run_dir"])
+
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    second = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert first.required_action == "research_t2"
+    assert second.required_action == "research_t2"
+    assert actions.prepare_t2_calls == {"m001": 2}
+    assert Path(second.artifacts["run_dir"]) != first_run_dir
+    assert first_run_dir.exists()
+
+
+def test_status_artifacts_follow_reverted_t24_lineage(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    original_research = t24_research.read_text(encoding="utf-8")
+    service.resume(created.workflow_id, now=NOW)
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    first_run_dir = Path(first.artifacts["run_dir"])
+
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    second = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    second_run_dir = Path(second.artifacts["run_dir"])
+    assert second_run_dir != first_run_dir
+
+    t24_research.write_text(original_research, encoding="utf-8")
+    reverted = service.status(created.workflow_id, candidate_key="m001")
+
+    assert Path(reverted.artifacts["run_dir"]) == first_run_dir
+    assert Path(reverted.artifacts["run_dir"]) != second_run_dir
+
+
+def test_approval_context_follows_current_lineage_after_a_b_a_revert(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    original = t24_research.read_text(encoding="utf-8")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    first_context = first.approval_context
+
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": "B"}),
+        encoding="utf-8",
+    )
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    second = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    second_context = second.approval_context
+
+    t24_research.write_text(original, encoding="utf-8")
+    reverted = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert first_context is not None
+    assert second_context is not None, repr(second)
+    assert reverted.approval_context is not None
+    assert first_context["t24_fingerprint"] != second_context["t24_fingerprint"]
+    assert reverted.approval_context == first_context
+    assert reverted.approval_context != second_context
+    storage.close()
+
+
+def test_latest_no_trade_supersedes_older_recommendation(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    recommended = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert recommended.required_action == "approve_trade"
+
+    actions.recommend_t2 = False
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    awaiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert awaiting.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    latest = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert latest.required_action == "none"
+    assert latest.stage is WorkflowStage.COMPLETED
+    assert latest.preflight is None
+
+
+def test_latest_recommendation_supersedes_older_no_trade(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=8)),
+        ),
+    )
+    actions.recommend_t2 = False
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    no_trade = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert no_trade.required_action == "wait_t2"
+
+    actions.recommend_t2 = True
+    t24_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    awaiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert awaiting.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    latest = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert latest.required_action == "approve_trade"
+    assert latest.stage is WorkflowStage.AWAITING_T2_WINDOW
+
+
+def test_scoped_resume_reopens_waiting_approval_for_new_t24_lineage(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    second_t24 = _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    first = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert first.required_action == "approve_trade"
+
+    actions.recommend_t2 = False
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    _write_research(actions, "m002", phase="T2")
+    waiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    persisted_waiting = operations.load_workflow(created.workflow_id)
+    assert waiting.required_action == "approve_trade"
+    assert persisted_waiting.status is WorkflowStatus.WAITING
+    assert persisted_waiting.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+
+    second_t24.write_text(
+        json.dumps({"candidate_key": "m002", "revision": 2}),
+        encoding="utf-8",
+    )
+    reopened = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+
+    assert reopened.required_action == "research_t2"
+    persisted_reopened = operations.load_workflow(created.workflow_id)
+    assert persisted_reopened.status is WorkflowStatus.ACTIVE
+    assert persisted_reopened.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert reopened.preflight is None
+
+
+def _waiting_approval_workflow(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research = _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    recommended = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert recommended.required_action == "approve_trade"
+    actions.recommend_t2 = False
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    _write_research(actions, "m002", phase="T2")
+    waiting = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    assert waiting.status is WorkflowStatus.WAITING
+    assert waiting.required_action == "approve_trade"
+    current = service.status(created.workflow_id, candidate_key="m001")
+    assert current.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert current.required_action == "approve_trade"
+    assert current.preflight is not None
+    return service, actions, operations, created.workflow_id, t24_research
+
+
+def test_ready_preflight_still_allows_staggered_trade_approval(tmp_path):
+    service, _, _, workflow_id, _ = _waiting_approval_workflow(tmp_path)
+
+    result = service.status(workflow_id, candidate_key="m001")
+
+    assert result.status is WorkflowStatus.WAITING
+    assert result.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert result.required_action == "approve_trade"
+    assert result.preflight["ready"] is True
+
+
+def test_truthy_non_boolean_preflight_readiness_fails_closed(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    actions.preflight_ready = "false"
+    actions.preflight_blockers = ("preflight readiness is not Boolean",)
+
+    result = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+
+    assert result.required_action == "investigate"
+    assert result.status is not WorkflowStatus.WAITING
+    assert result.preflight["ready"] == "false"
+    assert "preflight readiness is not Boolean" in result.blockers
+
+
+def test_blocked_preflight_never_becomes_approval_after_other_candidate_finishes(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    _write_research(actions, "m001", phase="T2")
+    actions.preflight_ready = False
+    actions.preflight_blockers = ("risk controls blocked preflight",)
+    blocked = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=2),
+        candidate_key="m001",
+    )
+    assert blocked.required_action == "investigate"
+    assert blocked.preflight["ready"] is False
+
+    actions.recommend_t2 = False
+    service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+    _write_research(actions, "m002", phase="T2")
+    final = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m002",
+    )
+
+    assert final.required_action == "investigate"
+    assert final.status is not WorkflowStatus.WAITING
+    assert final.preflight is None
+    assert "risk controls blocked preflight" in final.blockers
+    assert "plan_json" not in final.artifacts
+    persisted = service.status(created.workflow_id, candidate_key="m001")
+    assert persisted.required_action == "investigate"
+    assert persisted.preflight is None
+    assert "risk controls blocked preflight" in persisted.blockers
+
+
+def test_waiting_approval_returns_to_t24_research_when_research_is_missing(
+    tmp_path,
+):
+    service, _, operations, workflow_id, t24_research = (
+        _waiting_approval_workflow(tmp_path)
+    )
+    t24_research.unlink()
+
+    preview = service.status(workflow_id, candidate_key="m001")
+    assert preview.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert preview.required_action == "research_t24"
+    assert preview.preflight is None
+    assert "plan_json" not in preview.artifacts
+
+    result = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    assert result.status is WorkflowStatus.ACTIVE
+    assert result.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert result.required_action == "research_t24"
+    assert result.preflight is None
+    assert "plan_json" not in result.artifacts
+    assert "plan_markdown" not in result.artifacts
+    assert result.automation_directives == ()
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.pending_action == "research_t24"
+
+
+def test_waiting_approval_fails_closed_when_t24_research_is_malformed(tmp_path):
+    service, _, operations, workflow_id, t24_research = (
+        _waiting_approval_workflow(tmp_path)
+    )
+    t24_research.write_text("{malformed", encoding="utf-8")
+
+    preview = service.status(workflow_id, candidate_key="m001")
+    assert preview.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert preview.required_action == "investigate"
+    assert preview.preflight is None
+    assert "plan_json" not in preview.artifacts
+    assert preview.blockers
+
+    result = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    assert result.status is WorkflowStatus.FAILED
+    assert result.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    assert result.required_action == "investigate"
+    assert result.preflight is None
+    assert "plan_json" not in result.artifacts
+    assert "plan_markdown" not in result.artifacts
+    assert result.automation_directives == ()
+    assert result.blockers
+    assert "malformed" in result.blockers[0]
+    diagnostic = operations.storage.conn.execute(
+        "SELECT evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_t24_lineage_invalid' AND scope_id = ?",
+        (workflow_id,),
+    ).fetchone()
+    assert diagnostic is not None
+    assert "m001.json" in diagnostic["evidence_json"]
+
+
+def test_t24_lineage_error_does_not_persist_untrusted_exception_text(
+    tmp_path, monkeypatch
+):
+    service, _, operations, workflow_id, _ = _waiting_approval_workflow(tmp_path)
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+
+    def fail_manifest_load(_path):
+        raise ValueError(sentinel)
+
+    monkeypatch.setattr("trader.operations._load_manifest", fail_manifest_load)
+
+    result = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    persisted = operations.load_workflow(workflow_id)
+    diagnostic = operations.storage.conn.execute(
+        "SELECT evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_t24_lineage_invalid' AND scope_id = ?",
+        (workflow_id,),
+    ).fetchone()
+    rendered = " ".join(result.blockers)
+    assert sentinel not in rendered
+    assert persisted.last_error is not None
+    assert sentinel not in persisted.last_error
+    assert diagnostic is not None
+    assert sentinel not in diagnostic["evidence_json"]
+    assert "ValueError" in diagnostic["evidence_json"]
+
+
+def test_repeated_malformed_t24_lineage_blocks_on_third_failure(tmp_path):
+    service, _, operations, workflow_id, t24_research = (
+        _waiting_approval_workflow(tmp_path)
+    )
+    t24_research.write_text("{malformed", encoding="utf-8")
+
+    first = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+    second = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+    third = service.resume(
+        workflow_id,
+        now=NOW + timedelta(hours=4),
+        candidate_key="m001",
+    )
+
+    assert first.status is WorkflowStatus.FAILED
+    assert second.status is WorkflowStatus.FAILED
+    assert third.status is WorkflowStatus.BLOCKED
+    assert third.required_action == "investigate"
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.consecutive_failures == 3
+    assert operations.storage.scalar(
+        "SELECT occurrence_count FROM diagnostics "
+        "WHERE code = 'workflow_t24_lineage_invalid' AND scope_id = ?",
+        (workflow_id,),
+    ) == 3
+    assert operations.storage.scalar(
+        "SELECT COUNT(*) FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' AND scope_id = ?",
+        (workflow_id,),
+    ) == 1
+
+
+def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):
+    service, actions, operations = harness
+    actions.fail_sync = True
+
+    first = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    second = service.resume(first.workflow_id, now=NOW)
+    third = service.resume(first.workflow_id, now=NOW)
+
+    assert first.required_action == "investigate"
+    assert second.required_action == "investigate"
+    assert third.status is WorkflowStatus.BLOCKED
+    assert third.required_action == "investigate"
+    assert actions.sync_calls == 3
+    assert operations.storage.scalar(
+        "SELECT COUNT(*) FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_id = ? AND status = 'open'",
+        (first.workflow_id,),
+    ) == 1
+
+
+def test_background_resume_rejects_unmarked_actions_before_any_action(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = UnmarkedMutatingActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions)
+    operations.create_workflow("wf-unmarked", WorkflowSource.AUTOMATION, NOW)
+
+    with pytest.raises(PermissionError, match="hardened background"):
+        service.resume("wf-unmarked", now=NOW, background=True)
+
+    assert actions.remote_mutation_calls == 0
+    assert actions.sync_calls == 0
+    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 0
+    storage.close()
+
+
+def test_background_occurrence_is_stable_within_slot_and_distinct_next_slot(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions)
+    first_at = datetime(2026, 7, 20, 12, 1, tzinfo=UTC)
+    retry_at = datetime(2026, 7, 20, 15, 59, 59, tzinfo=UTC)
+    next_slot_at = datetime(2026, 7, 20, 16, 0, tzinfo=UTC)
+
+    first = service.create(
+        source=WorkflowSource.AUTOMATION,
+        now=first_at,
+        background=True,
+    )
+    service.resume(first.workflow_id, now=retry_at, background=True)
+
+    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 1
+    service.resume(first.workflow_id, now=next_slot_at, background=True)
+    rows = storage.conn.execute(
+        "SELECT scheduled_for FROM automation_runs ORDER BY scheduled_for"
+    ).fetchall()
+    assert [row["scheduled_for"] for row in rows] == [
+        "2026-07-20T10:00:00Z",
+        "2026-07-20T16:00:00Z",
+    ]
+    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 2
+    storage.close()
+
+
+def test_background_failure_exposes_blocked_and_preserves_retry_state(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    service = DailyOperationsService(operations, actions)
+
+    result = service.create(
+        source=WorkflowSource.AUTOMATION,
+        now=NOW,
+        background=True,
+    )
+
+    persisted = operations.load_workflow(result.workflow_id)
+    occurrence = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs"
+    ).fetchone()
+    assert result.status is WorkflowStatus.BLOCKED
+    assert result.required_action == "investigate"
+    assert persisted.status is WorkflowStatus.FAILED
+    assert persisted.consecutive_failures == 1
+    assert occurrence["status"] == "failed"
+    assert json.loads(occurrence["finding_json"]) == {
+        "blockers": ["RuntimeError: operation failed"],
+        "persisted_workflow_status": "failed",
+        "required_action": "investigate",
+        "workflow_stage": "syncing",
+        "workflow_status": "blocked",
+    }
+    storage.close()

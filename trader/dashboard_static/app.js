@@ -1,0 +1,1360 @@
+const app = document.querySelector("#app");
+const pageTitle = document.querySelector("#page-title");
+const pageKicker = document.querySelector("#page-kicker");
+const pageSummary = document.querySelector("#page-summary");
+const beijingClock = document.querySelector("#beijing-clock");
+const dataFreshness = document.querySelector("#data-freshness");
+const nextAutomation = document.querySelector("#next-automation");
+const navigation = [...document.querySelectorAll("[data-route]")];
+
+const routeCopy = {
+  overview: {
+    title: "比赛日",
+    kicker: "赛事运营 / MATCH OPS",
+    summary: "下一场比赛、当前阶段与阻断一目了然。",
+    endpoint: "/api/overview",
+  },
+  performance: {
+    title: "资产与表现",
+    kicker: "账本复盘 / LEDGER REVIEW",
+    summary: "现金损益与非现金决策评估独立呈现。",
+    endpoint: "/api/performance",
+  },
+  diagnostics: {
+    title: "诊断与恢复",
+    kicker: "运行健康 / SYSTEM HEALTH",
+    summary: "检查自动运行、对账状态与需要回到 Codex 处理的阻断。",
+    endpoint: "/api/diagnostics",
+  },
+};
+
+const freshnessCopy = {
+  fresh: "最新",
+  stale: "已过期",
+  unknown: "未知",
+  unavailable: "不可用",
+};
+
+let activeRequest = null;
+let refreshTimer = null;
+
+async function api(path, signal) {
+  const response = await fetch(path, { method: "GET", cache: "no-store", signal });
+  if (!response.ok) {
+    throw new Error(`${response.status}:${path}`);
+  }
+  return response.json();
+}
+
+function beijingTime(value) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.valueOf())) return "—";
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    dateStyle: "medium",
+    timeStyle: "short",
+    hour12: false,
+  }).format(date);
+}
+
+function currentBeijingTime(value = new Date()) {
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(value);
+}
+
+function node(tag, options = {}) {
+  const element = document.createElement(tag);
+  if (options.className) element.className = options.className;
+  if (options.text !== undefined) element.textContent = String(options.text);
+  if (options.attrs) {
+    for (const [name, value] of Object.entries(options.attrs)) {
+      element.setAttribute(name, String(value));
+    }
+  }
+  if (options.children) element.append(...options.children.filter(Boolean));
+  return element;
+}
+
+function statusBadge(label, status = "unknown") {
+  return node("span", {
+    className: "status-badge",
+    text: label || "未知",
+    attrs: { "data-status": status },
+  });
+}
+
+function metric(label, value, meta = "", status = "unknown") {
+  const children = [
+    node("p", { className: "metric__label", text: label }),
+    node("p", {
+      className: "metric__value",
+      text: value ?? "—",
+      attrs: { "data-status": status },
+    }),
+  ];
+  if (meta) children.push(node("p", { className: "metric__meta", text: meta }));
+  return node("article", { className: "metric", children });
+}
+
+function sectionHeading(title, note = "", options = {}) {
+  const children = [node("h2", {
+    text: title,
+    attrs: options.id ? { id: options.id } : {},
+  })];
+  if (note) children.push(node("p", { text: note }));
+  return node("header", { className: "section-heading", children });
+}
+
+function dataTable(columns, rows, caption) {
+  const table = node("table", { className: "data-table" });
+  table.append(node("caption", { className: "visually-hidden", text: caption }));
+  const headerRow = node("tr");
+  for (const column of columns) {
+    headerRow.append(node("th", { text: column.label, attrs: { scope: "col" } }));
+  }
+  table.append(node("thead", { children: [headerRow] }));
+  const body = node("tbody");
+  for (const row of rows) {
+    const tableRow = node("tr");
+    for (const column of columns) {
+      tableRow.append(node("td", { text: row[column.key] ?? "—" }));
+    }
+    body.append(tableRow);
+  }
+  table.append(body);
+  return node("div", { className: "table-scroll", children: [table] });
+}
+
+function timeline(items, label = "运营时间线") {
+  const list = node("ol", { className: "timeline", attrs: { "aria-label": label } });
+  for (const item of items) {
+    list.append(node("li", {
+      className: "timeline__item",
+      children: [
+        node("time", {
+          className: "timeline__time",
+          text: beijingTime(item.occurred_at),
+          attrs: item.occurred_at ? { datetime: item.occurred_at } : {},
+        }),
+        node("span", { className: "timeline__marker", attrs: { "aria-hidden": "true" } }),
+        node("div", {
+          children: [
+            node("p", { className: "timeline__title", text: item.title || "未命名事件" }),
+            item.detail ? node("p", { className: "timeline__detail", text: item.detail }) : null,
+          ],
+        }),
+      ],
+    }));
+  }
+  return list;
+}
+
+function alertItem(title, detail, severity = "review") {
+  return node("article", {
+    className: "alert",
+    attrs: { "data-severity": severity },
+    children: [node("div", {
+      className: "alert__body",
+      children: [
+        node("h3", { text: title }),
+        detail ? node("p", { text: detail }) : null,
+      ],
+    })],
+  });
+}
+
+function emptyState(title, detail, options = {}) {
+  return node("section", {
+    className: "empty-state",
+    attrs: {
+      "aria-label": title,
+      "data-state": options.state || "empty",
+    },
+    children: [
+      node("p", { className: "empty-state__code", text: options.code || "READ ONLY" }),
+      node("h2", { text: title }),
+      node("p", { text: detail }),
+    ],
+  });
+}
+
+const stageCopy = {
+  created: "准备开始",
+  syncing: "同步账户",
+  health_checked: "健康检查完成",
+  scanned: "扫描完成",
+  awaiting_t24_research: "等待 T-24 研究",
+  t24_finalized: "T-24 研究完成",
+  awaiting_t2_window: "等待 T-2 复核窗口",
+  awaiting_t2_research: "等待 T-2 复核",
+  t2_finalized: "T-2 复核完成",
+  preflight_ready: "只读预检完成",
+  awaiting_trade_approval: "需要在 Codex 中批准",
+  executing: "执行中",
+  monitoring: "订单监控",
+  reporting: "生成报告",
+  completed: "流程完成",
+};
+
+const actionCopy = {
+  research_t24: "返回 Codex 完成 T-24 研究",
+  wait_t2: "等待 T-2 复核窗口",
+  research_t2: "返回 Codex 完成 T-2 复核",
+  approve_trade: "需要在 Codex 中批准",
+  investigate: "返回 Codex 查看阻断原因",
+  none: "无需操作",
+};
+
+const modeCopy = {
+  conservative: "保守",
+  balanced: "平衡",
+  aggressive: "激进",
+};
+
+const outcomeCopy = {
+  home: "主胜",
+  draw: "平局",
+  away: "客胜",
+};
+
+function money(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  const numeric = Number(value);
+  if (!Number.isFinite(numeric)) return "—";
+  return `${numeric.toFixed(2)} USDC`;
+}
+
+function price(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric.toFixed(3) : "—";
+}
+
+function actionLabel(workflow) {
+  if (!workflow) return "等待下一次扫描";
+  if (workflow.status === "blocked" || workflow.status === "failed") {
+    return actionCopy.investigate;
+  }
+  if (workflow.stage === "awaiting_trade_approval") {
+    return stageCopy.awaiting_trade_approval;
+  }
+  return actionCopy[workflow.next_action] || stageCopy[workflow.stage] || "查看流程状态";
+}
+
+function accountStrip(account) {
+  const state = account?.freshness || "unavailable";
+  const asOf = account?.equity?.as_of ? `更新于 ${beijingTime(account.equity.as_of)}` : "没有账户快照";
+  const section = node("section", {
+    className: "account-strip section-block",
+    attrs: { "aria-labelledby": "account-heading", "data-state": state },
+    children: [
+      sectionHeading(
+        "账户状态",
+        state === "unavailable" ? "账户快照不可用" : asOf,
+        { id: "account-heading" },
+      ),
+      node("div", {
+        className: "metric-grid",
+        children: [
+          metric("账户权益", money(account?.equity?.value), asOf, state),
+          metric("可用资金", money(account?.cash?.value), "可用于风险预算", state),
+          metric("持仓价值", money(account?.position_value?.value), "按最近一次同步", state),
+          metric("当前敞口", money(account?.open_risk?.value), "已占用最大亏损", state),
+        ],
+      }),
+    ],
+  });
+  return section;
+}
+
+function workflowCommand(workflow) {
+  const stage = workflow ? stageCopy[workflow.stage] || workflow.stage : "尚未创建流程";
+  const status = workflow?.status || "waiting";
+  return node("div", {
+    className: "next-action-band",
+    attrs: { "data-status": status },
+    children: [
+      node("div", {
+        children: [
+          node("p", { className: "command-label", text: "全局最近工作流 · 未与比赛绑定" }),
+          node("p", { className: "command-stage", text: stage }),
+        ],
+      }),
+      node("div", {
+        className: "next-action-band__action",
+        children: [
+          node("p", { className: "command-label", text: "下一步" }),
+          node("p", { className: "command-action", text: actionLabel(workflow) }),
+          workflow?.updated_at
+            ? node("time", {
+              className: "command-updated",
+              text: `流程更新 ${beijingTime(workflow.updated_at)}`,
+              attrs: { datetime: workflow.updated_at },
+            })
+            : null,
+        ],
+      }),
+    ],
+  });
+}
+
+function matchTimeline(matches) {
+  if (!matches.length) {
+    return emptyState(
+      "暂无符合条件的比赛",
+      "当前扫描范围内没有已验证的 90 分钟胜平负盘口。下一次自动扫描后这里会更新。",
+      { code: "MATCH / EMPTY" },
+    );
+  }
+  const nextMatch = matches[0];
+  const kickoff = new Date(nextMatch.kickoff_at);
+  const t24 = new Date(kickoff.valueOf() - 24 * 60 * 60 * 1000).toISOString();
+  const t2 = new Date(kickoff.valueOf() - 2 * 60 * 60 * 1000).toISOString();
+  const quoteNote = nextMatch.freshness === "stale"
+    ? "行情已过期"
+    : `行情 ${freshnessCopy[nextMatch.freshness] || freshnessCopy.unknown}`;
+  const rows = matches.map((match) => ({
+    match: match.title,
+    league: match.league,
+    kickoff: beijingTime(match.kickoff_at),
+    quote: match.freshness === "stale" ? "行情已过期" : (freshnessCopy[match.freshness] || "未知"),
+  }));
+  return node("section", {
+    className: "match-ledger section-block",
+    attrs: { "aria-labelledby": "next-match-heading" },
+    children: [
+      node("header", {
+        className: "match-ledger__header",
+        children: [
+          node("div", {
+            children: [
+              node("p", { className: "command-label", text: `下一场 · ${nextMatch.league}` }),
+              node("h2", { text: nextMatch.title, attrs: { id: "next-match-heading" } }),
+            ],
+          }),
+          node("div", {
+            className: "kickoff-lockup",
+            children: [
+              node("span", { text: "北京时间开赛" }),
+              node("time", { text: beijingTime(nextMatch.kickoff_at), attrs: { datetime: nextMatch.kickoff_at } }),
+              statusBadge(quoteNote, nextMatch.freshness === "fresh" ? "ready" : "stop"),
+            ],
+          }),
+        ],
+      }),
+      timeline([
+        { occurred_at: t24, title: "T-24 研究", detail: "赛前资料研究与三策略生成" },
+        { occurred_at: t2, title: "T-2 复核", detail: "刷新行情、阵容与只读预检" },
+        { occurred_at: nextMatch.kickoff_at, title: "90 分钟赛果", detail: "主胜 / 平局 / 客胜" },
+      ], "比赛研究时间线"),
+      node("div", {
+        className: "match-ledger__table",
+        children: [dataTable([
+          { key: "match", label: "比赛" },
+          { key: "league", label: "赛事" },
+          { key: "kickoff", label: "开赛" },
+          { key: "quote", label: "行情" },
+        ], rows, "未来符合条件的比赛" )],
+      }),
+    ],
+  });
+}
+
+function actionRail(alerts, nextAutomationAt, workflow) {
+  const railAlerts = alerts.length
+    ? alerts
+    : [{ title: "当前没有阻断", message: "继续等待自动扫描或下一研究窗口。", severity: "info" }];
+  return node("aside", {
+    className: "action-rail section-block",
+    attrs: { "aria-labelledby": "alerts-heading" },
+    children: [
+      workflowCommand(workflow),
+      sectionHeading(
+        "行动与阻断",
+        nextAutomationAt ? `下次运行 ${beijingTime(nextAutomationAt)}` : "尚未安排自动运行",
+        { id: "alerts-heading" },
+      ),
+      node("div", {
+        className: "alert-list",
+        children: railAlerts.map((item) => alertItem(
+          item.title,
+          item.message,
+          item.severity === "blocker" ? "blocker" : item.severity,
+        )),
+      }),
+    ],
+  });
+}
+
+function strategyCell(strategy) {
+  const isPrimary = strategy.mode === "conservative";
+  const hasPlan = strategy.status !== "unavailable";
+  const coverage = strategy.covered_outcomes?.length
+    ? strategy.covered_outcomes.map((item) => outcomeCopy[item] || item).join(" + ")
+    : "尚未生成";
+  const status = hasPlan ? strategy.status : "unavailable";
+  return node("article", {
+    className: `strategy-cell${isPrimary ? " strategy-cell--primary" : ""}`,
+    attrs: { "data-mode": strategy.mode, "data-status": status },
+    children: [
+      node("header", {
+        className: "strategy-cell__header",
+        children: [
+          node("div", {
+            children: [
+              node("p", { className: "strategy-cell__mode", text: modeCopy[strategy.mode] || strategy.mode }),
+              node("p", { className: "strategy-cell__coverage", text: coverage }),
+            ],
+          }),
+          statusBadge(hasPlan ? status : "未生成", hasPlan ? "review" : "stop"),
+        ],
+      }),
+      isPrimary ? node("p", { className: "strategy-cell__preference", text: "默认首选 · 不代表可交易" }) : null,
+      node("dl", {
+        className: "strategy-cell__figures",
+        children: [
+          node("div", { children: [node("dt", { text: "目标限价" }), node("dd", { text: price(strategy.limit_price) })] }),
+          node("div", { children: [node("dt", { text: "当前卖价" }), node("dd", { text: price(strategy.current_ask) })] }),
+          node("div", { children: [node("dt", { text: "最大成本" }), node("dd", { text: money(strategy.maximum_cost) })] }),
+          node("div", { children: [node("dt", { text: "最大亏损" }), node("dd", { text: money(strategy.max_loss) })] }),
+        ],
+      }),
+      !hasPlan ? node("p", { className: "strategy-cell__note", text: "该模式没有最新策略，所有价格与成本保持为空。" }) : null,
+    ],
+  });
+}
+
+function strategyComparison(matches) {
+  const first = matches[0];
+  if (!first) return null;
+  return node("section", {
+    className: "strategy-comparison section-block",
+    attrs: { "aria-labelledby": "strategy-heading" },
+    children: [
+      node("div", {
+        children: [
+          sectionHeading(
+            "三种策略对照",
+            `${first.title} · 只展示最新保存方案`,
+            { id: "strategy-heading" },
+          ),
+          node("p", {
+            className: "strategy-disclaimer",
+            text: "模式决定结果覆盖与资金暴露；状态仍由预检、阻断和人工批准共同决定。",
+          }),
+        ],
+      }),
+      node("div", {
+        className: "strategy-board",
+        children: first.strategies.map(strategyCell),
+      }),
+    ],
+  });
+}
+
+function manualRefreshControl(callback) {
+  const button = node("button", {
+    className: "manual-refresh",
+    text: "刷新只读数据",
+    attrs: { type: "button" },
+  });
+  button.addEventListener("click", callback);
+  return button;
+}
+
+function scheduleRefresh(callback, delay) {
+  if (refreshTimer) window.clearTimeout(refreshTimer);
+  const scheduledRoute = activeRoute();
+  refreshTimer = window.setTimeout(() => {
+    if (activeRoute() === scheduledRoute) callback();
+  }, delay);
+}
+
+function commandGrid(main, rail) {
+  return node("div", { className: "command-grid", children: [main, rail] });
+}
+
+function updateClock() {
+  const now = new Date();
+  beijingClock.dateTime = now.toISOString();
+  beijingClock.textContent = currentBeijingTime(now);
+}
+
+function updateOperationsStrip(data) {
+  const state = freshnessState(data);
+  dataFreshness.dataset.state = state;
+  const generated = data.generated_at ? ` · ${beijingTime(data.generated_at)}` : "";
+  dataFreshness.textContent = `${freshnessCopy[state] || freshnessCopy.unknown}${generated}`;
+
+  const nextRun = data.next_automation_at || null;
+  nextAutomation.dateTime = nextRun || "";
+  nextAutomation.textContent = beijingTime(nextRun);
+}
+
+function freshnessState(data) {
+  const direct = data.freshness;
+  if (Object.hasOwn(freshnessCopy, direct)) return direct;
+  const accountState = data.account?.equity?.freshness;
+  if (Object.hasOwn(freshnessCopy, accountState)) return accountState;
+  return "unknown";
+}
+
+function setRouteHeader(route) {
+  const copy = routeCopy[route];
+  pageTitle.textContent = copy.title;
+  pageKicker.textContent = copy.kicker;
+  pageSummary.textContent = copy.summary;
+  document.title = `${copy.title} · Polymarket 赛事运营台`;
+  for (const link of navigation) {
+    if (link.dataset.route === route) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
+function svgElement(tag, attributes = {}) {
+  const namespace = ["http:", "//www.w3.org/2000/svg"].join("");
+  const element = document.createElementNS(namespace, tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, String(value));
+  }
+  return element;
+}
+
+function finiteValues(values) {
+  return values.map(Number).filter(Number.isFinite);
+}
+
+function scaledPoints(values, width = 720, height = 220) {
+  const numeric = finiteValues(values);
+  if (!numeric.length) return [];
+  const left = 42;
+  const right = width - 18;
+  const top = 18;
+  const bottom = height - 32;
+  const minimum = Math.min(...numeric);
+  const maximum = Math.max(...numeric);
+  const span = maximum - minimum;
+  return numeric.map((value, index) => {
+    const x = numeric.length === 1
+      ? (left + right) / 2
+      : left + (index / (numeric.length - 1)) * (right - left);
+    const y = span === 0
+      ? (top + bottom) / 2
+      : bottom - ((value - minimum) / span) * (bottom - top);
+    return { x, y };
+  });
+}
+
+function scaledPath(values, width = 720, height = 220) {
+  return scaledPoints(values, width, height).map(({ x, y }, index) => (
+    `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`
+  )).join(" ");
+}
+
+function lineChart(points, { label, valueKey, valueLabel, formatter = money }) {
+  if (!points.length) return emptyState(`${label}暂无数据`, "账本还没有可绘制的精确观测值。", { code: "LEDGER / EMPTY" });
+  const values = points.map((point) => Number(point[valueKey]));
+  if (values.some((value) => !Number.isFinite(value))) {
+    return emptyState(`${label}不可用`, "观测值不完整，图表不会用 0 代替缺失数据。", { code: "LEDGER / UNKNOWN" });
+  }
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const svg = svgElement("svg", { viewBox: "0 0 720 220", role: "img", "aria-label": label });
+  svg.classList.add("chart-plot");
+  svg.append(
+    svgElement("line", { x1: 42, y1: 188, x2: 702, y2: 188, class: "chart-axis" }),
+    svgElement("line", { x1: 42, y1: 18, x2: 42, y2: 188, class: "chart-axis" }),
+  );
+  const maximumLabel = svgElement("text", { x: 42, y: 13, class: "chart-axis-label" });
+  maximumLabel.textContent = formatter(maximum);
+  const minimumLabel = svgElement("text", { x: 42, y: 211, class: "chart-axis-label" });
+  minimumLabel.textContent = formatter(minimum);
+  const path = svgElement("path", {
+    d: scaledPath(values, 720, 220),
+    class: "chart-line",
+    fill: "none",
+    "vector-effect": "non-scaling-stroke",
+  });
+  svg.append(maximumLabel, minimumLabel, path);
+  for (const point of scaledPoints(values, 720, 220)) {
+    svg.append(svgElement("circle", {
+      cx: point.x.toFixed(2),
+      cy: point.y.toFixed(2),
+      r: values.length === 1 ? 4 : 2.5,
+      class: "chart-point",
+    }));
+  }
+
+  const rows = points.map((point) => ({
+    observed: beijingTime(point.occurred_at),
+    value: formatter(point[valueKey]),
+  }));
+  const columns = [
+    { key: "observed", label: "观测时间" },
+    { key: "value", label: valueLabel },
+  ];
+  return node("figure", {
+    className: "chart-panel",
+    children: [
+      node("figcaption", {
+        children: [
+          node("strong", { text: label }),
+          node("span", { text: `${points.length} 个精确观测` }),
+        ],
+      }),
+      svg,
+      node("details", {
+        className: "chart-table-fallback",
+        children: [
+          node("summary", { text: "查看图表数据表" }),
+          dataTable(columns, rows, `${label}数据表`),
+        ],
+      }),
+    ],
+  });
+}
+
+function latestEquity(points) {
+  return points.length ? points[points.length - 1].equity : null;
+}
+
+function maximumDrawdown(points) {
+  const values = points.map((point) => Number(point.equity));
+  if (!values.length || values.some((value) => !Number.isFinite(value))) return null;
+  let peak = null;
+  let worst = 0;
+  for (const value of values) {
+    if (peak === null && value <= 0) continue;
+    peak = peak === null ? value : Math.max(peak, value);
+    worst = Math.max(worst, (peak - value) / peak);
+  }
+  return peak === null ? null : worst;
+}
+
+function actualWinRate(points) {
+  if (!points.length) return null;
+  return points.filter((point) => Number(point.realized_pnl) > 0).length / points.length;
+}
+
+function averagePnl(points, direction) {
+  const values = points
+    .map((point) => Number(point.realized_pnl))
+    .filter((value) => Number.isFinite(value) && (direction === "win" ? value > 0 : value < 0));
+  if (!values.length) return null;
+  return values.reduce((total, value) => total + value, 0) / values.length;
+}
+
+function percentage(value) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? `${(numeric * 100).toFixed(1)}%` : "—";
+}
+
+function cumulativeActualPoints(points) {
+  let cumulative = 0;
+  return points.map((point) => {
+    cumulative += Number(point.realized_pnl);
+    return { occurred_at: point.occurred_at, cumulative };
+  });
+}
+
+function distributionBarWidth(value, maximum) {
+  const numeric = Number(value);
+  const scale = Number(maximum);
+  if (!Number.isFinite(numeric) || !Number.isFinite(scale) || scale <= 0) return null;
+  return (Math.abs(numeric) / scale) * 100;
+}
+
+function tradeDistribution(points) {
+  if (!points.length) {
+    return node("section", {
+      className: "trade-distribution",
+      attrs: { "aria-labelledby": "distribution-heading" },
+      children: [
+        sectionHeading("单笔盈亏分布", "暂无费用完整的已执行交易", { id: "distribution-heading" }),
+      ],
+    });
+  }
+  const values = points.map((point) => Number(point.realized_pnl));
+  if (values.some((value) => !Number.isFinite(value))) {
+    return emptyState("单笔盈亏分布不可用", "交易结果存在缺失值，不会按 0 绘制。", { code: "TRADES / UNKNOWN" });
+  }
+  const maximum = Math.max(...values.map(Math.abs), 1);
+  const list = node("ol", {
+    className: "trade-distribution__list",
+    attrs: { "aria-label": "费用完整的已执行交易盈亏" },
+  });
+  points.forEach((point, index) => {
+    const value = values[index];
+    const state = value > 0 ? "positive" : value < 0 ? "negative" : "flat";
+    const width = distributionBarWidth(value, maximum);
+    const bar = node("span", {
+      className: "trade-distribution__bar",
+      attrs: {
+        "aria-hidden": "true",
+        "data-result": state,
+        style: `width: ${width.toFixed(2)}%`,
+      },
+    });
+    list.append(node("li", {
+      children: [
+        node("time", {
+          text: beijingTime(point.occurred_at),
+          attrs: { datetime: point.occurred_at },
+        }),
+        node("span", { className: "trade-distribution__track", children: [bar] }),
+        node("strong", { text: money(value), attrs: { "data-result": state } }),
+      ],
+    }));
+  });
+  return node("section", {
+    className: "trade-distribution",
+    attrs: { "aria-labelledby": "distribution-heading" },
+    children: [
+      sectionHeading("单笔盈亏分布", "每条仅代表费用完整的真实已执行结果", { id: "distribution-heading" }),
+      list,
+    ],
+  });
+}
+
+function actualPerformance(data) {
+  const equity = data.equity_points || [];
+  const actual = data.actual_points || [];
+  const drawdown = maximumDrawdown(equity);
+  const asOf = equity.length ? `截至 ${beijingTime(equity[equity.length - 1].occurred_at)}` : "没有账户快照";
+  const realized = data.actual_realized_pnl?.value;
+  const wins = actual.filter((point) => Number(point.realized_pnl) > 0).length;
+  const losses = actual.filter((point) => Number(point.realized_pnl) < 0).length;
+  const flat = actual.length - wins - losses;
+  return node("section", {
+    className: "performance-ledger section-block",
+    attrs: { "aria-labelledby": "actual-performance-heading" },
+    children: [
+      sectionHeading("账户真实结果", "仅统计有完整成交与费用证据的现金账本", { id: "actual-performance-heading" }),
+      node("div", {
+        className: "metric-grid ledger-rule",
+        children: [
+          metric("账户权益", money(latestEquity(equity)), asOf, equity.length ? "fresh" : "unavailable"),
+          metric("已实现盈亏", money(realized), "仅 execution_status = executed", realized === null || realized === undefined ? "unavailable" : "fresh"),
+          metric("未实现盈亏", "—", "没有单独且完整的成本基础，保持不可用", "unavailable"),
+          metric("最大回撤", drawdown === null ? "—" : percentage(drawdown), "按账户权益高水位计算", drawdown === null ? "unavailable" : "fresh"),
+        ],
+      }),
+      node("div", {
+        className: "metric-grid metric-grid--five",
+        children: [
+          metric("已执行笔数", String(data.actual_executed_count ?? actual.length), "真实执行且费用完整"),
+          metric("胜率", percentage(actualWinRate(actual)), `${wins} 胜 / ${losses} 负 / ${flat} 持平`),
+          metric("平均盈利", money(averagePnl(actual, "win")), "仅盈利的已执行交易"),
+          metric("平均亏损", money(averagePnl(actual, "loss")), "仅亏损的已执行交易"),
+          metric("手续费不完整", String(data.fee_incomplete_count ?? "—"), "排除在真实盈亏之外", data.fee_incomplete_count ? "stop" : "ready"),
+        ],
+      }),
+      node("div", {
+        className: "chart-grid",
+        children: [
+          lineChart(equity, { label: "账户权益曲线", valueKey: "equity", valueLabel: "权益" }),
+          lineChart(cumulativeActualPoints(actual), {
+            label: "累计已实现盈亏",
+            valueKey: "cumulative",
+            valueLabel: "累计已实现盈亏",
+          }),
+        ],
+      }),
+      tradeDistribution(actual),
+      node("p", {
+        className: "ledger-note",
+        text: `交易分布：盈利 ${wins} · 亏损 ${losses} · 持平 ${flat}。手续费不完整记录不会进入已实现盈亏、胜率或平均盈亏。`,
+      }),
+    ],
+  });
+}
+
+function readableGroupValue(value) {
+  if (value === null || value === undefined || value === "" || value === "unknown") return "未知";
+  return modeCopy[value] || value;
+}
+
+function groupActualResult(group) {
+  const count = Number(group.actual_executed_count);
+  if (!Number.isFinite(count)) return "— / —";
+  const pnl = count > 0 ? money(group.actual_realized_pnl) : "—";
+  return `${count} / ${pnl}`;
+}
+
+function decisionPerformance(groups) {
+  const valuesFor = (key) => groups.map((group) => Number(group[key]));
+  const exactSum = (key) => {
+    const values = valuesFor(key);
+    return values.every(Number.isFinite)
+      ? values.reduce((total, value) => total + value, 0)
+      : null;
+  };
+  const sampleCount = exactSum("sample_count");
+  const hitCount = exactSum("hit_count");
+  const decisionReturn = exactSum("decision_return");
+  const smallSample = groups.some((group) => group.sample_label === "<30 observation only");
+  const rows = groups.map((group) => ({
+    version: `${readableGroupValue(group.strategy_key)} / ${readableGroupValue(group.strategy_version)}`,
+    lifecycle: readableGroupValue(group.creation_lifecycle),
+    mode: readableGroupValue(group.mode),
+    phase: readableGroupValue(group.phase),
+    league: readableGroupValue(group.league),
+    coverage: group.coverage === "single" ? "单结果" : group.coverage === "double" ? "双结果" : "未知",
+    sample: {
+      "<30 observation only": `${group.sample_count}（<30，仅观察）`,
+      "30-100 preliminary": `${group.sample_count}（初步）`,
+      ">100 parameter review allowed": `${group.sample_count}（可评审参数）`,
+    }[group.sample_label] || "未知",
+    hitRate: percentage(group.hit_rate),
+    decisionReturn: Number.isFinite(Number(group.decision_return)) ? Number(group.decision_return).toFixed(3) : "—",
+    actual: groupActualResult(group),
+    feeIncomplete: group.fee_incomplete_count === null || group.fee_incomplete_count === undefined
+      ? "—"
+      : String(group.fee_incomplete_count),
+    extrapolation: group.annualized_return === null || group.annualized_return === undefined
+      ? "不提供"
+      : percentage(group.annualized_return),
+  }));
+  const columns = [
+    { key: "version", label: "策略 / 版本" },
+    { key: "lifecycle", label: "创建状态" },
+    { key: "mode", label: "模式" },
+    { key: "phase", label: "阶段" },
+    { key: "league", label: "赛事" },
+    { key: "coverage", label: "覆盖" },
+    { key: "sample", label: "样本" },
+    { key: "hitRate", label: "命中率" },
+    { key: "decisionReturn", label: "每份累计回报" },
+    { key: "actual", label: "真实执行 / 盈亏" },
+    { key: "feeIncomplete", label: "费用不完整" },
+    { key: "extrapolation", label: "年化 / 外推" },
+  ];
+  return node("section", {
+    className: "performance-groups section-block",
+    attrs: { "aria-labelledby": "decision-performance-heading" },
+    children: [
+      sectionHeading("策略决策评估", "非现金盈亏；用于验证选择规则，不等于账户收益", { id: "decision-performance-heading" }),
+      node("div", {
+        className: "metric-grid",
+        children: [
+          metric("决策样本", sampleCount === null ? "—" : String(sampleCount), smallSample ? "样本少于 30 场，仅观察" : "按实际版本与策略字段分组"),
+          metric(
+            "决策命中率",
+            sampleCount && hitCount !== null ? percentage(hitCount / sampleCount) : "—",
+            hitCount === null ? "命中数据不可用" : `${hitCount} 次命中`,
+          ),
+          metric(
+            "非现金盈亏",
+            sampleCount && decisionReturn !== null ? decisionReturn.toFixed(3) : "—",
+            "每份合约决策回报累计",
+          ),
+          metric("年化 / 外推", "不提供", "小样本不年化、不推断未来收益"),
+        ],
+      }),
+      groups.length
+        ? dataTable(columns, rows, "策略版本、模式、赛事、阶段与覆盖表现")
+        : emptyState("暂无策略评估", "保存并结算策略后，这里会显示非现金决策评估。", { code: "DECISION / EMPTY" }),
+      node("p", {
+        className: "ledger-note",
+        text: "真实现金结果与决策评估不可相加。未知版本、阶段、赛事或覆盖会明确显示为“未知”，不会归零。",
+      }),
+    ],
+  });
+}
+
+async function renderRoutePlaceholder(route) {
+  const copy = routeCopy[route];
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    `正在读取${copy.title}`,
+    "正在从本地只读账本加载最新状态。",
+    { code: "GET / LOCAL" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api(copy.endpoint, activeRequest.signal);
+    updateOperationsStrip(data);
+    app.replaceChildren(emptyState(
+      `${copy.title}数据已就绪`,
+      "当前为安全的页面骨架，后续视图将只读呈现该账本。",
+      { code: "READ / READY" },
+    ));
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "本地数据暂时不可用",
+      "可返回 Codex 对话查看服务或 SQLite 诊断；本页不会尝试修复。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+async function renderOverview() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取比赛日状态",
+    "从本地只读账本加载账户、比赛、研究阶段与阻断。",
+    { code: "GET / OVERVIEW" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/overview", activeRequest.signal);
+    updateOperationsStrip(data);
+    const workflow = data.workflows?.[0] || null;
+    const refresh = manualRefreshControl(() => renderOverview());
+    const page = [
+      node("div", {
+        className: "command-toolbar",
+        children: [
+          node("p", { text: "本页只读；批准与交易仍需返回 Codex。" }),
+          refresh,
+        ],
+      }),
+      accountStrip(data.account),
+      commandGrid(
+        matchTimeline(data.upcoming_matches || []),
+        actionRail(data.alerts || [], data.next_automation_at, workflow),
+      ),
+    ];
+    const comparison = strategyComparison(data.upcoming_matches || []);
+    if (comparison) page.push(comparison);
+    app.replaceChildren(...page);
+    scheduleRefresh(renderOverview, 30_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "本地数据暂时不可用",
+      "返回 Codex 查看服务或 SQLite 诊断；本页不会尝试修复。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+async function renderPerformance() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取资产与表现",
+    "从本地只读账本加载真实账户结果与策略决策评估。",
+    { code: "GET / PERFORMANCE" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/performance", activeRequest.signal);
+    updateOperationsStrip(data);
+    app.replaceChildren(
+      node("div", {
+        className: "command-toolbar",
+        children: [node("p", { text: "只读复盘；现金账本与策略评估使用不同口径。" })],
+      }),
+      actualPerformance(data),
+      decisionPerformance(data.groups || []),
+    );
+    scheduleRefresh(renderPerformance, 30_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "资产数据暂时不可用",
+      "返回 Codex 检查本地账本；本页不会用 0 填补缺失结果。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+function healthDisplayState(row) {
+  const status = row.status || "unknown";
+  if (status === "ready" && row.freshness === "stale") return "review";
+  if (status === "ready" && ["unknown", "unavailable"].includes(row.freshness)) {
+    return "unknown";
+  }
+  return status;
+}
+
+function healthDisplayLabel(row) {
+  const labels = {
+    fresh: "最新",
+    stale: "已过期",
+    unknown: "新鲜度未知",
+    unavailable: "新鲜度不可用",
+  };
+  return `${row.status || "unknown"} · ${labels[row.freshness] || "新鲜度未知"}`;
+}
+
+function healthMatrix(rows) {
+  const matrix = node("div", { className: "health-matrix" });
+  for (const row of rows) {
+    const displayState = healthDisplayState(row);
+    matrix.append(node("article", {
+      className: "health-row",
+      attrs: { "data-status": displayState },
+      children: [
+        node("div", {
+          children: [
+            node("p", { className: "health-row__label", text: row.label || row.key || "未知检查" }),
+            node("p", { className: "health-row__detail", text: row.detail || "暂无持久化证据" }),
+          ],
+        }),
+        node("div", {
+          className: "health-row__state",
+          children: [
+            statusBadge(healthDisplayLabel(row), displayState),
+            node("span", {
+              className: "health-row__freshness",
+              text: row.freshness === "stale" ? "已过期" : "",
+              attrs: { "data-state": row.freshness || "unknown" },
+            }),
+            node("time", {
+              text: beijingTime(row.observed_at),
+              attrs: row.observed_at ? { datetime: row.observed_at } : {},
+            }),
+          ],
+        }),
+      ],
+    }));
+  }
+  return node("section", {
+    className: "health-section section-block",
+    attrs: { "aria-labelledby": "health-heading" },
+    children: [
+      sectionHeading("系统健康矩阵", "仅显示 SQLite 中已有的检查证据", { id: "health-heading" }),
+      rows.length
+        ? matrix
+        : emptyState("暂无健康证据", "运行只读日常流程后，这里会出现公共接口、认证读取和预检结果。", { code: "HEALTH / EMPTY" }),
+    ],
+  });
+}
+
+function automationHistory(runs) {
+  const rows = runs.map((run) => ({
+    id: run.id,
+    kind: run.kind === "t2" ? "T-2 单次复核" : "六小时基础巡检",
+    workflow: run.workflow_id,
+    scheduled: beijingTime(run.scheduled_for),
+    started: beijingTime(run.started_at),
+    completed: beijingTime(run.completed_at),
+    status: run.status,
+    freshness: freshnessCopy[run.freshness] || run.freshness || "未知",
+  }));
+  const columns = [
+    { key: "kind", label: "运行类型" },
+    { key: "id", label: "运行 ID" },
+    { key: "workflow", label: "工作流 ID" },
+    { key: "scheduled", label: "计划时间（北京）" },
+    { key: "started", label: "开始" },
+    { key: "completed", label: "完成" },
+    { key: "status", label: "状态" },
+    { key: "freshness", label: "新鲜度" },
+  ];
+  return node("section", {
+    className: "automation-history section-block",
+    attrs: { "aria-labelledby": "automation-heading" },
+    children: [
+      sectionHeading("自动化运行史", "基础巡检与每场 T-2 单次复核分开记录", { id: "automation-heading" }),
+      runs.length
+        ? dataTable(columns, rows, "自动化运行历史")
+        : emptyState("暂无自动化记录", "尚未生成基础巡检或 T-2 复核运行。", { code: "AUTOMATION / EMPTY" }),
+    ],
+  });
+}
+
+function evidenceCode(value) {
+  const serialized = JSON.stringify(value ?? {}, null, 2);
+  return node("pre", {
+    className: "evidence-code",
+    children: [node("code", { text: serialized })],
+  });
+}
+
+function orderTimelinePanel(view) {
+  if (!view) return null;
+  const events = (view.events || []).map((event) => ({
+    occurred_at: event.occurred_at,
+    title: event.summary || event.kind,
+    detail: event.kind,
+  }));
+  return node("section", {
+    className: "order-timeline",
+    attrs: { "aria-label": `订单 ${view.order_id} 的不可变时间线` },
+    children: [
+      node("p", {
+        className: "incident-tape__meta",
+        text: `本地订单 ${view.order_id} · 远端 ${view.remote_order_id || "未记录"} · ${view.status}`,
+      }),
+      timeline(events, `订单 ${view.order_id} 时间线`),
+      ...(view.events || []).map((event) => node("details", {
+        className: "event-evidence",
+        children: [
+          node("summary", { text: `${beijingTime(event.occurred_at)} · ${event.kind} 证据` }),
+          evidenceCode(event.evidence),
+        ],
+      })),
+    ],
+  });
+}
+
+function reconciliationTable(rows, timelines = new Map()) {
+  const values = rows.map((row) => ({
+    local: String(row.local_order_id),
+    remote: row.remote_order_id || "—",
+    strategy: row.strategy_id,
+    localStatus: row.local_status,
+    remoteStatus: row.remote_status || "不可确认",
+    fills: `${row.confirmed_fill_count} / ${row.confirmed_fill_size}`,
+    updated: beijingTime(row.updated_at),
+    state: row.state,
+  }));
+  const columns = [
+    { key: "local", label: "本地订单" },
+    { key: "remote", label: "远端订单" },
+    { key: "strategy", label: "策略" },
+    { key: "localStatus", label: "本地状态" },
+    { key: "remoteStatus", label: "远端证据" },
+    { key: "fills", label: "确认成交 笔 / 份" },
+    { key: "updated", label: "最近更新（北京）" },
+    { key: "state", label: "核对结论" },
+  ];
+  const panels = rows
+    .map((row) => orderTimelinePanel(timelines.get(String(row.local_order_id))))
+    .filter(Boolean);
+  return node("section", {
+    className: "reconciliation-table section-block",
+    attrs: { "aria-labelledby": "reconciliation-heading" },
+    children: [
+      sectionHeading("订单与成交核对", "远端状态缺失时明确显示不可确认，不推断为已撤销或已成交", { id: "reconciliation-heading" }),
+      rows.length
+        ? dataTable(columns, values, "本地与远端订单成交核对")
+        : emptyState("暂无订单记录", "当前账本没有可核对的订单。", { code: "RECONCILIATION / EMPTY" }),
+      ...panels,
+    ],
+  });
+}
+
+function incidentItem(item, timelines) {
+  const orderId = item.scope_type === "order" ? String(item.scope_id || "") : "";
+  const identifiers = [
+    ["诊断 ID", item.id],
+    ["范围", item.scope_type],
+    ["范围 ID", item.scope_id],
+    ["远端订单 ID", item.evidence?.remote_order_id],
+    ["工作流 ID", item.evidence?.workflow_id],
+    ["市场 ID", item.evidence?.market_id],
+  ].filter(([, value]) => value !== null && value !== undefined && value !== "");
+  return node("details", {
+    className: "evidence-drawer incident-tape",
+    attrs: {
+      "data-severity": item.severity || "info",
+      "data-status": item.status || "unknown",
+    },
+    children: [
+      node("summary", {
+        children: [
+          node("span", { className: "incident-tape__code", text: item.code }),
+          statusBadge(item.severity, item.severity),
+          node("time", {
+            text: beijingTime(item.last_seen_at),
+            attrs: item.last_seen_at ? { datetime: item.last_seen_at } : {},
+          }),
+        ],
+      }),
+      node("div", {
+        className: "evidence-grid",
+        children: [
+          node("div", {
+            children: [
+              node("p", { className: "command-label", text: "影响与建议" }),
+              node("p", { text: item.recommendation || "暂无建议" }),
+              node("p", {
+                className: "incident-tape__approval",
+                text: item.approval_required
+                  ? "涉及远端操作时必须重新确认；返回 Codex 对话处理"
+                  : "无需在本页操作；返回 Codex 对话处理",
+              }),
+              node("dl", {
+                className: "identifier-list",
+                children: identifiers.flatMap(([label, value]) => [
+                  node("dt", { text: label }),
+                  node("dd", { children: [node("code", { text: value })] }),
+                ]),
+              }),
+            ],
+          }),
+          node("div", {
+            children: [
+              node("p", { className: "command-label", text: "当前证据（已净化）" }),
+              evidenceCode(item.evidence),
+            ],
+          }),
+        ],
+      }),
+      (item.events || []).length
+        ? node("div", {
+            className: "diagnostic-history",
+            children: [
+              node("p", { className: "command-label", text: "不可变诊断事件" }),
+              timeline((item.events || []).map((event) => ({
+                occurred_at: event.occurred_at,
+                title: event.event_type,
+                detail: `事件 ${event.id}`,
+              })), `${item.code} 诊断历史`),
+            ],
+          })
+        : null,
+      orderId ? orderTimelinePanel(timelines.get(orderId)) : null,
+    ],
+  });
+}
+
+function diagnosticTable(items, timelines = new Map()) {
+  return node("section", {
+    className: "diagnostic-incidents section-block",
+    attrs: { "aria-labelledby": "open-diagnostics-heading" },
+    children: [
+      sectionHeading("当前阻断与诊断", "展开查看净化证据；本页不提供任何远端操作控件", { id: "open-diagnostics-heading" }),
+      items.length
+        ? node("div", { className: "incident-list", children: items.map((item) => incidentItem(item, timelines)) })
+        : emptyState("当前没有未解决诊断", "健康状态仍以最近证据与新鲜度为准。", { code: "DIAGNOSTICS / CLEAR" }),
+    ],
+  });
+}
+
+function resolvedHistory(items, timelines = new Map()) {
+  return node("section", {
+    className: "resolved-history section-block",
+    attrs: { "aria-labelledby": "resolved-heading" },
+    children: [
+      sectionHeading("最近已解决", "保留原始事件与解决时间，不删除历史证据", { id: "resolved-heading" }),
+      items.length
+        ? node("div", { className: "incident-list", children: items.map((item) => incidentItem(item, timelines)) })
+        : emptyState("暂无已解决记录", "解决后的诊断会保留在不可变历史中。", { code: "RESOLVED / EMPTY" }),
+    ],
+  });
+}
+
+async function renderDiagnostics() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取诊断与恢复状态",
+    "从本地只读账本加载健康、自动化、核对与不可变事件。",
+    { code: "GET / DIAGNOSTICS" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/diagnostics", activeRequest.signal);
+    const orderIds = [...new Set([
+      ...(data.reconciliation || []).map((row) => String(row.local_order_id)),
+      ...(data.open_items || [])
+        .filter((item) => item.scope_type === "order")
+        .map((item) => String(item.scope_id)),
+      ...(data.recently_resolved || [])
+        .filter((item) => item.scope_type === "order")
+        .map((item) => String(item.scope_id)),
+    ].filter((value) => /^[1-9][0-9]*$/.test(value)))];
+    const timelinePairs = await Promise.all(orderIds.map(async (orderId) => {
+      try {
+        return [orderId, await api(`/api/orders/${encodeURIComponent(orderId)}/timeline`, activeRequest.signal)];
+      } catch (error) {
+        if (error.name === "AbortError") throw error;
+        return [orderId, null];
+      }
+    }));
+    const timelines = new Map(timelinePairs);
+    updateOperationsStrip(data);
+    app.replaceChildren(
+      node("div", {
+        className: "command-toolbar",
+        children: [node("p", { text: "只读证据台 · 所有远端操作均返回 Codex 对话处理" })],
+      }),
+      healthMatrix(data.health || []),
+      automationHistory(data.automation_runs || []),
+      reconciliationTable(data.reconciliation || [], timelines),
+      diagnosticTable(data.open_items || [], timelines),
+      resolvedHistory(data.recently_resolved || [], timelines),
+    );
+    scheduleRefresh(renderDiagnostics, 30_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "诊断数据暂时不可用",
+      "返回 Codex 对话处理；本页不会执行任何远端写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+const routes = {
+  overview: renderOverview,
+  performance: renderPerformance,
+  diagnostics: renderDiagnostics,
+};
+
+function activeRoute() {
+  const route = window.location.hash.replace(/^#\//, "");
+  return Object.hasOwn(routes, route) ? route : "overview";
+}
+
+async function renderCurrentRoute({ moveFocus = false } = {}) {
+  const route = activeRoute();
+  if (refreshTimer) {
+    window.clearTimeout(refreshTimer);
+    refreshTimer = null;
+  }
+  if (window.location.hash !== `#/${route}`) {
+    window.history.replaceState(null, "", `#/${route}`);
+  }
+  setRouteHeader(route);
+  await routes[route]();
+  if (moveFocus) app.focus({ preventScroll: true });
+}
+
+window.addEventListener("hashchange", () => renderCurrentRoute({ moveFocus: true }));
+updateClock();
+window.setInterval(updateClock, 1_000);
+renderCurrentRoute();
+
+// Reusable, safe DOM primitives used by the page renderers added in later tasks.
+export {
+  alertItem,
+  api,
+  beijingTime,
+  dataTable,
+  emptyState,
+  metric,
+  node,
+  sectionHeading,
+  statusBadge,
+  timeline,
+};

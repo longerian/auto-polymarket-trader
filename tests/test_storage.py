@@ -277,7 +277,7 @@ def test_initialize_backfills_legacy_strategy_version_metadata(
     )
     assert row["code_revision"] == "legacy-import"
     assert row["created_at"] == "2026-07-12T02:00:00Z"
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 1
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 2
 
 
 def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> None:
@@ -286,7 +286,7 @@ def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> 
     db.initialize()
     db.initialize()
 
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 1
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 2
     assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 1
 
 
@@ -400,6 +400,39 @@ def test_load_executable_strategy_rejects_unsupported_payload_schema(
         db.load_executable_strategy("strategy-1")
 
 
+def test_load_executable_strategy_exposes_approval_identity(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+
+    strategy, draft = db.load_executable_strategy("strategy-1")
+
+    assert strategy.research_id == "research-strategy-1"
+    assert strategy.market_snapshot_id == 1
+    assert strategy.instrument_token_id == "token-home"
+    assert draft.token_id == strategy.instrument_token_id
+
+
+def test_local_order_id_is_loaded_by_remote_order_id(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+    local_id = db.reserve_submission(
+        "key-remote-lookup", "strategy-1", "2026-07-12T02:30:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-lookup",
+        payload_json='{"id":"remote-lookup"}',
+        updated_at=datetime(2026, 7, 12, 2, 31, tzinfo=UTC),
+    )
+
+    assert db.local_order_id_for_remote_order("remote-lookup") == local_id
+    with pytest.raises(LookupError, match="remote order 'missing' does not exist"):
+        db.local_order_id_for_remote_order("missing")
+
+
 def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()
@@ -493,6 +526,12 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "strategy_results",
         "schema_migrations",
         "strategy_definitions",
+        "workflow_runs",
+        "workflow_stage_attempts",
+        "automation_runs",
+        "diagnostics",
+        "diagnostic_events",
+        "execution_approvals",
     }
     assert {
         "idx_snapshots_market_time",
@@ -1004,7 +1043,37 @@ def test_risk_totals_count_active_strategy_once_and_exclude_inactive(
         Decimal("2.80"),
         Decimal("4.00"),
     )
-    assert set(ACTIVE_ORDER_STATUSES) == {"pending_submit", "live", "delayed"}
+    assert set(ACTIVE_ORDER_STATUSES) == {
+        "pending_submit",
+        "live",
+        "delayed",
+        "unknown_remote",
+    }
+
+
+def test_unknown_remote_blocks_same_strategy_and_market_and_reserves_risk(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db, max_loss="2.00")
+    order_id = db.reserve_submission(
+        "key-unknown", "strategy-1", "2026-07-12T00:00:00Z"
+    )
+    db.update_order(
+        order_id,
+        status="unknown_remote",
+        remote_order_id="remote-unknown",
+        payload_json='{"max_loss":"2.00"}',
+        updated_at=datetime(2026, 7, 12, 1, tzinfo=UTC),
+    )
+
+    assert db.has_active_submission("strategy-1") is True
+    assert db.has_open_order_for_market("market-1") is True
+    assert db.risk_totals(date(2026, 7, 12)) == (
+        Decimal("2.00"),
+        Decimal("2.00"),
+    )
 
 
 def test_matched_order_without_confirmed_fill_blocks_resubmit_and_keeps_risk(

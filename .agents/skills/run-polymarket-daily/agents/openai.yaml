@@ -1,0 +1,4 @@
+interface:
+  display_name: "Polymarket Daily Operator"
+  short_description: "Run the audited football research and trading workflow"
+  default_prompt: "Use $run-polymarket-daily to run or resume today's read-only football workflow."

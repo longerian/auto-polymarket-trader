@@ -1,4 +1,6 @@
 import argparse
+import dataclasses
+import hmac
 import json
 import sys
 from collections.abc import Callable
@@ -8,7 +10,9 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+from pydantic import BaseModel
 
+from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.batch import execute_t2_plan
 from trader.config import load_config
 from trader.daily import (
@@ -18,13 +22,17 @@ from trader.daily import (
     prepare_daily_run,
     prepare_t2_run,
 )
-from trader.execution import ExecutionRejected, ExecutionService
+from trader.dashboard_server import serve_dashboard
+from trader.execution import ExecutionRejected, ExecutionService, SafeOperatorError
 from trader.models import (
     ExecutionMode,
     FootballMarket,
     ResearchAssessment,
     StrategyMode,
 )
+from trader.operations import AdvanceResult, DailyOperationsService
+from trader.operations_models import WorkflowSource
+from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import build_live_gateway_from_env
 from trader.polymarket_public import PublicPolymarket
 from trader.research import research_is_tradeable
@@ -64,6 +72,8 @@ class CodexTraderApp:
         runs_dir: str | Path = "runs",
         public: Any | None = None,
         live_builder: Callable[[], Any] = build_live_gateway_from_env,
+        operations_builder: Callable[[Any, int], Any] | None = None,
+        approval_builder: Callable[[Any], Any] | None = None,
     ):
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
@@ -73,6 +83,9 @@ class CodexTraderApp:
         self._public: Any | None = public
         self._live: Any | None = None
         self._live_builder = live_builder
+        self._operations_builder = operations_builder or _build_operations_service
+        self._approval_builder = approval_builder or _build_approval_service
+        self._approval: Any | None = None
 
     @property
     def public(self) -> PublicPolymarket:
@@ -215,6 +228,169 @@ class CodexTraderApp:
             f"remote_orders={','.join(summary.remote_order_ids)}"
         )
 
+    def daily_run(
+        self,
+        *,
+        workflow_id: str | None,
+        source: str,
+        hours: int,
+        remote_writes_allowed: bool,
+    ) -> dict[str, Any]:
+        workflow_source = WorkflowSource(source)
+        if workflow_source is WorkflowSource.AUTOMATION:
+            remote_writes_allowed = False
+        service = self._operations_builder(self, hours)
+        now = datetime.now(UTC)
+        background = workflow_source is WorkflowSource.AUTOMATION
+        if workflow_id is not None:
+            result = service.resume(workflow_id, now=now, background=background)
+        else:
+            current = service.operations.latest_active_workflow()
+            result = (
+                service.resume(current.id, now=now, background=background)
+                if current is not None
+                else service.create(
+                    source=workflow_source,
+                    now=now,
+                    background=background,
+                )
+            )
+        return self._operations_payload(
+            result,
+            now=now,
+            remote_writes_allowed=remote_writes_allowed,
+        )
+
+    def daily_status(self, *, workflow_id: str | None) -> dict[str, Any]:
+        service = self._operations_builder(self, 48)
+        if workflow_id is None:
+            current = service.operations.latest_active_workflow()
+            if current is None:
+                raise LookupError("no active operations workflow")
+            workflow_id = current.id
+        now = datetime.now(UTC)
+        result = service.status(workflow_id)
+        return self._operations_payload(
+            result, now=now, remote_writes_allowed=False
+        )
+
+    def daily_approve(
+        self,
+        *,
+        workflow_id: str,
+        strategy_id: str,
+        fingerprint: str,
+        phrase: str,
+    ) -> dict[str, Any]:
+        service = self._operations_builder(self, 48)
+        workflow = service.status(workflow_id)
+        if workflow.required_action != "approve_trade":
+            raise SafeOperatorError(
+                "workflow_not_awaiting_approval",
+                "workflow is not awaiting trade approval",
+            )
+        context = _validated_approval_context(workflow)
+        if context is None or context[0] != strategy_id:
+            raise SafeOperatorError(
+                "approval_snapshot_unavailable",
+                "prepared approval snapshot is unavailable",
+            )
+        stable_preflight_at = context[1]
+        approval = self._approval_service()
+        rebuilt = approval.prepare_snapshot(
+            workflow_id,
+            strategy_id,
+            datetime.now(UTC),
+            preflight_at=stable_preflight_at,
+        )
+        if not hmac.compare_digest(fingerprint, rebuilt.fingerprint):
+            raise SafeOperatorError(
+                "approval_snapshot_changed", "approval snapshot changed"
+            )
+        remote = approval.approve_and_execute(
+            workflow_id,
+            strategy_id,
+            fingerprint,
+            phrase,
+            datetime.now(UTC),
+        )
+        return {
+            "workflow_id": workflow_id,
+            "strategy_id": strategy_id,
+            "approval_fingerprint": fingerprint,
+            "status": str(remote.status),
+            "remote_order_id": str(remote.order_id),
+            "remote_writes_allowed": True,
+        }
+
+    def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
+        where = "WHERE status = 'open'" if open_only else ""
+        rows = self.storage.conn.execute(
+            f"SELECT * FROM diagnostics {where} ORDER BY last_seen_at DESC, id DESC"
+        ).fetchall()
+        diagnostics = []
+        for row in rows:
+            diagnostics.append(
+                {
+                    "id": int(row["id"]),
+                    "code": str(row["code"]),
+                    "severity": str(row["severity"]),
+                    "scope_type": str(row["scope_type"]),
+                    "scope_id": str(row["scope_id"]),
+                    "status": str(row["status"]),
+                    "approval_required": bool(row["approval_required"]),
+                    "evidence": json.loads(row["evidence_json"]),
+                    "recommendation": str(row["recommendation"]),
+                    "first_seen_at": str(row["first_seen_at"]),
+                    "last_seen_at": str(row["last_seen_at"]),
+                    "occurrence_count": int(row["occurrence_count"]),
+                    "resolved_at": row["resolved_at"],
+                }
+            )
+        return {
+            "diagnostics": diagnostics,
+            "open_only": open_only,
+            "remote_writes_allowed": False,
+        }
+
+    def _approval_service(self) -> Any:
+        if self._approval is None:
+            self._approval = self._approval_builder(self)
+        return self._approval
+
+    def _operations_payload(
+        self,
+        result: AdvanceResult,
+        *,
+        now: datetime,
+        remote_writes_allowed: bool,
+    ) -> dict[str, Any]:
+        payload = _json_value(result)
+        payload["approval_snapshot"] = None
+        payload["approval_fingerprint"] = None
+        preflight = payload.get("preflight")
+        strategy_id = (
+            preflight.get("strategy_id") if isinstance(preflight, dict) else None
+        )
+        context = _validated_approval_context(result)
+        if context is not None and not strategy_id:
+            strategy_id = context[0]
+        if (
+            context is not None
+            and strategy_id == context[0]
+            and result.required_action == "approve_trade"
+        ):
+            snapshot = self._approval_service().prepare_snapshot(
+                result.workflow_id,
+                str(strategy_id),
+                now,
+                preflight_at=context[1],
+            )
+            payload["approval_snapshot"] = _json_value(snapshot)
+            payload["approval_fingerprint"] = snapshot.fingerprint
+        payload["remote_writes_allowed"] = remote_writes_allowed
+        return payload
+
     def diagnose_leagues(self, *, days: int) -> str:
         now = datetime.now(UTC)
         rows = self.public.diagnose_leagues(
@@ -346,12 +522,181 @@ class CodexTraderApp:
         )
 
 
+class _CodexWorkflowActions:
+    def __init__(
+        self,
+        app: CodexTraderApp,
+        *,
+        background_hardened: bool = False,
+    ):
+        self.app = app
+        self.background_hardened = background_hardened
+
+    def for_background(self) -> "_CodexWorkflowActions":
+        return _CodexWorkflowActions(
+            self.app,
+            background_hardened=True,
+        )
+
+    def _execution(self) -> ExecutionService:
+        return ExecutionService(
+            self.app.config,
+            self.app.storage,
+            self.app.public,
+            _ReadOnlyLiveGateway(self.app.live),
+        )
+
+    def sync_and_settle(self, now: datetime) -> dict[str, Any]:
+        sync = self._execution().sync(now)
+        settlement = SettlementService(self.app.storage, self.app.public).settle(
+            now, None
+        )
+        return {"sync": _json_value(sync), "settlement": _json_value(settlement)}
+
+    def health(self, now: datetime) -> dict[str, Any]:
+        return _json_value(self._execution().preflight_live(now))
+
+    def prepare_t24(self, hours: int, now: datetime):
+        return prepare_daily_run(
+            storage=self.app.storage,
+            public=self.app.public,
+            competition_codes=self.app.config.competitions.codes,
+            runs_dir=self.app.runs_dir,
+            hours=hours,
+            now=now,
+        )
+
+    def finalize_t24(self, run_id: str, now: datetime):
+        return finalize_daily_run(
+            storage=self.app.storage,
+            config=self.app.config,
+            runs_dir=self.app.runs_dir,
+            run_id=run_id,
+            now=now,
+            preflight_strategy=self._execution().preflight_strategy,
+        )
+
+    def prepare_t2(
+        self,
+        run_id: str,
+        now: datetime,
+        candidate_key: str | None = None,
+        lineage: str | None = None,
+    ):
+        return prepare_t2_run(
+            self.app.storage,
+            self.app.public,
+            self.app.runs_dir,
+            run_id,
+            self.app.config.trading.t2_hours,
+            now,
+            candidate_key=candidate_key,
+            lineage=lineage,
+        )
+
+    def finalize_t2(
+        self,
+        run_id: str,
+        now: datetime,
+        candidate_key: str | None = None,
+        lineage: str | None = None,
+    ):
+        return finalize_t2_run(
+            self.app.storage,
+            self.app.config,
+            self.app.runs_dir,
+            run_id,
+            now,
+            self._execution().preflight_strategy,
+            candidate_key=candidate_key,
+            lineage=lineage,
+        )
+
+    def preflight(self, strategy_id: str, now: datetime):
+        return self._execution().preflight_strategy(strategy_id, now)
+
+    def report(self, now: datetime) -> dict[str, str]:
+        from trader.reporting import write_report
+
+        _ = now
+        paths = write_report(
+            self.app.storage, self.app.reports_dir, 30, None, None
+        )
+        return {
+            "performance_csv": str(paths.csv),
+            "strategy_versions_csv": str(paths.strategy_versions_csv),
+        }
+
+
+def _build_operations_service(
+    app: CodexTraderApp, horizon_hours: int
+) -> DailyOperationsService:
+    return DailyOperationsService(
+        OperationsStorage(app.storage),
+        _CodexWorkflowActions(app),
+        horizon_hours=horizon_hours,
+    )
+
+
+def _build_approval_service(app: CodexTraderApp) -> ApprovalService:
+    return ApprovalService(
+        ExecutionService(app.config, app.storage, app.public, app.live),
+        OperationsStorage(app.storage),
+    )
+
+
+class _ReadOnlyLiveGateway:
+    _ALLOWED_READS = frozenset(
+        {
+            "open_orders",
+            "order",
+            "trades",
+            "positions",
+            "account_state",
+            "platform_fee_descriptor",
+            "configured_funder",
+            "configured_signature_type",
+        }
+    )
+
+    def __init__(self, delegate: Any):
+        self._delegate = delegate
+
+    def __getattr__(self, name: str) -> Any:
+        if name not in self._ALLOWED_READS:
+            raise PermissionError("operations remote mutation is not allowed")
+        return getattr(self._delegate, name)
+
+
+class _ArgumentParseError(RuntimeError):
+    pass
+
+
+class _SanitizedArgumentParser(argparse.ArgumentParser):
+    def error(self, _message: str) -> None:
+        raise _ArgumentParseError
+
+
 def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
     parser = _build_parser()
     try:
         args = parser.parse_args(argv)
+    except _ArgumentParseError:
+        print("argument_parse_error: invalid arguments", file=sys.stderr)
+        return 2
     except SystemExit as exc:
         return int(exc.code)
+
+    if args.command == "dashboard":
+        try:
+            serve_dashboard(Path(args.db), host=args.host, port=args.port)
+        except (ValueError, LookupError):
+            print("dashboard_start_rejected: request rejected", file=sys.stderr)
+            return 2
+        except Exception as exc:  # pragma: no cover - final local-server safety net
+            print(f"{type(exc).__name__}: dashboard failed", file=sys.stderr)
+            return 1
+        return 0
 
     app = app or CodexTraderApp()
     if (
@@ -361,23 +706,56 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
     ):
         print("manual mode requires --approve before execute", file=sys.stderr)
         return 2
+    if (
+        args.command == "daily-approve"
+        and app.config.trading.mode is ExecutionMode.MANUAL
+        and args.phrase not in EXACT_APPROVAL_PHRASES
+    ):
+        print("manual mode requires an exact approval phrase", file=sys.stderr)
+        return 2
 
     try:
         result = _dispatch(args, app)
+    except SafeOperatorError as exc:
+        print(f"{exc.code}: {exc.public_message}", file=sys.stderr)
+        return 2
     except (ExecutionRejected, ValueError, LookupError) as exc:
-        print(str(exc), file=sys.stderr)
+        print(f"{type(exc).__name__}: request rejected", file=sys.stderr)
         return 2
     except Exception as exc:  # pragma: no cover - final safety net for operators
-        print(f"{type(exc).__name__}: {exc}", file=sys.stderr)
+        print(f"{type(exc).__name__}: operation failed", file=sys.stderr)
         return 1
+    if isinstance(result, dict) and args.command in {
+        "daily-run",
+        "daily-status",
+        "daily-approve",
+        "diagnostics",
+    }:
+        result = _operations_envelope(args.command, result)
+    if isinstance(result, dict) and (
+        (args.command == "daily-run" and args.source == "automation")
+        or args.command in {"daily-status", "diagnostics"}
+    ):
+        result = dict(result)
+        result["remote_writes_allowed"] = False
     if result:
-        print(result)
+        if getattr(args, "json", False):
+            print(_canonical_json(result))
+        else:
+            print(result)
     return 0
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="trader.py")
+    parser = _SanitizedArgumentParser(prog="trader.py")
     subcommands = parser.add_subparsers(dest="command", required=True)
+
+    dashboard = subcommands.add_parser(
+        "dashboard", help="serve the local read-only operations dashboard"
+    )
+    dashboard.add_argument("--db", default="data/trader.db")
+    dashboard.add_argument("--host", default="127.0.0.1")
+    dashboard.add_argument("--port", type=int, default=8765)
 
     scan = subcommands.add_parser("scan", help="scan upcoming football markets")
     scan.add_argument("--hours", type=int, default=24)
@@ -413,6 +791,38 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     daily_execute.add_argument("--run", required=True)
     daily_execute.add_argument("--approve", action="store_true")
+
+    daily_run = subcommands.add_parser(
+        "daily-run", help="advance or resume the operations workflow"
+    )
+    daily_run.add_argument("--workflow")
+    daily_run.add_argument(
+        "--source", choices=("interactive", "automation"), default="interactive"
+    )
+    daily_run.add_argument("--hours", type=int, default=48)
+    daily_run.add_argument("--read-only", action="store_true")
+    daily_run.add_argument("--json", action="store_true")
+
+    daily_status = subcommands.add_parser(
+        "daily-status", help="show the current operations workflow state"
+    )
+    daily_status.add_argument("--workflow")
+    daily_status.add_argument("--json", action="store_true")
+
+    daily_approve = subcommands.add_parser(
+        "daily-approve", help="execute one exact prepared approval snapshot"
+    )
+    daily_approve.add_argument("--workflow", required=True)
+    daily_approve.add_argument("--strategy", required=True)
+    daily_approve.add_argument("--fingerprint", required=True)
+    daily_approve.add_argument("--phrase", required=True)
+    daily_approve.add_argument("--json", action="store_true")
+
+    diagnostics = subcommands.add_parser(
+        "diagnostics", help="show structured operations diagnostics"
+    )
+    diagnostics.add_argument("--open-only", action="store_true")
+    diagnostics.add_argument("--json", action="store_true")
 
     quote = subcommands.add_parser("quote", help="refresh one market")
     quote.add_argument("--market", required=True)
@@ -455,7 +865,7 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _dispatch(args: argparse.Namespace, app: Any) -> str:
+def _dispatch(args: argparse.Namespace, app: Any) -> Any:
     if args.command == "scan":
         return app.scan(hours=args.hours)
     if args.command == "daily-prepare":
@@ -470,6 +880,27 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
         return app.daily_recheck_finalize(run_id=args.run)
     if args.command == "daily-execute":
         return app.daily_execute(run_id=args.run, approved=args.approve)
+    if args.command == "daily-run":
+        remote_writes_allowed = (
+            args.source != "automation" and not args.read_only
+        )
+        return app.daily_run(
+            workflow_id=args.workflow,
+            source=args.source,
+            hours=args.hours,
+            remote_writes_allowed=remote_writes_allowed,
+        )
+    if args.command == "daily-status":
+        return app.daily_status(workflow_id=args.workflow)
+    if args.command == "daily-approve":
+        return app.daily_approve(
+            workflow_id=args.workflow,
+            strategy_id=args.strategy,
+            fingerprint=args.fingerprint,
+            phrase=args.phrase,
+        )
+    if args.command == "diagnostics":
+        return app.diagnostics(open_only=args.open_only)
     if args.command == "quote":
         return app.quote(market_id=args.market)
     if args.command == "calculate":
@@ -495,6 +926,101 @@ def _dispatch(args: argparse.Namespace, app: Any) -> str:
     if args.command == "diagnose-leagues":
         return app.diagnose_leagues(days=args.days)
     raise ValueError(f"unknown command: {args.command}")
+
+
+def _canonical_json(value: Any) -> str:
+    return json.dumps(
+        _json_value(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
+
+
+def _operations_envelope(command: str, value: dict[str, Any]) -> dict[str, Any]:
+    payload = dict(value)
+    artifact_paths = payload.pop("artifact_paths", payload.pop("artifacts", {}))
+    fingerprint = payload.pop(
+        "fingerprint", payload.pop("approval_fingerprint", None)
+    )
+    envelope = {
+        "command": command,
+        "workflow_id": payload.pop("workflow_id", None),
+        "stage": payload.pop("stage", None),
+        "status": payload.pop("status", "ok"),
+        "required_action": payload.pop("required_action", "none"),
+        "artifact_paths": artifact_paths or {},
+        "blockers": payload.pop("blockers", []) or [],
+        "approval_snapshot": payload.pop("approval_snapshot", None),
+        "fingerprint": fingerprint,
+        "automation_directives": payload.pop("automation_directives", []) or [],
+        "remote_writes_allowed": bool(
+            payload.pop("remote_writes_allowed", command == "daily-approve")
+        ),
+    }
+    envelope.update(payload)
+    return envelope
+
+
+def _validated_approval_context(
+    result: AdvanceResult,
+) -> tuple[str, datetime] | None:
+    if result.required_action != "approve_trade":
+        return None
+    context = result.approval_context
+    if not isinstance(context, dict):
+        return None
+    strategy_id = context.get("strategy_id")
+    candidate_key = context.get("candidate_key")
+    lineage = context.get("t24_fingerprint")
+    preflight_attempt_id = context.get("preflight_attempt_id")
+    preflight_at = context.get("preflight_at")
+    if (
+        not isinstance(strategy_id, str)
+        or not strategy_id
+        or not isinstance(candidate_key, str)
+        or not candidate_key
+        or not isinstance(lineage, str)
+        or not lineage.startswith("sha256:")
+        or not isinstance(preflight_attempt_id, int)
+        or isinstance(preflight_attempt_id, bool)
+        or preflight_attempt_id <= 0
+        or not isinstance(preflight_at, datetime)
+        or preflight_at.tzinfo is None
+        or preflight_at.utcoffset() is None
+    ):
+        return None
+    if result.candidate_key is not None and result.candidate_key != candidate_key:
+        return None
+    preflight = result.preflight
+    if isinstance(preflight, dict):
+        if preflight.get("strategy_id") != strategy_id:
+            return None
+        preflight_lineage = preflight.get("t24_fingerprint")
+        if preflight_lineage is not None and preflight_lineage != lineage:
+            return None
+    return strategy_id, preflight_at.astimezone(UTC)
+
+
+def _json_value(value: Any) -> Any:
+    if isinstance(value, BaseModel):
+        return value.model_dump(mode="json")
+    if callable(getattr(value, "model_dump", None)):
+        return _json_value(value.model_dump(mode="json"))
+    if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        return _json_value(dataclasses.asdict(value))
+    if isinstance(value, dict):
+        return {str(key): _json_value(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_value(item) for item in value]
+    if isinstance(value, Decimal):
+        return str(value)
+    if isinstance(value, datetime):
+        if value.tzinfo is None or value.utcoffset() is None:
+            raise ValueError("JSON timestamps must be timezone-aware")
+        return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
+    if isinstance(value, str) or value is None or isinstance(value, (bool, int, float)):
+        return value
+    if hasattr(value, "value"):
+        return _json_value(value.value)
+    raise TypeError(f"unsupported JSON value: {type(value).__name__}")
 
 
 def _latest_market(storage: Storage, market_id: str) -> FootballMarket:
