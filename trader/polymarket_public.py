@@ -15,19 +15,24 @@ CLOB = "https://clob.polymarket.com"
 
 SUPPORTED_LEAGUES = {
     "epl",
-    "la_liga",
-    "bundesliga",
-    "serie_a",
-    "ligue_1",
+    "lal",
+    "bun",
+    "sea",
+    "fl1",
     "ucl",
     "uel",
     "fifa",
-    "fifa_world_cup",
 }
 
 LEAGUE_ALIASES = {
     "world_cup": "fifa",
     "fifa_world_cup": "fifa",
+    "la_liga": "lal",
+    "laliga": "lal",
+    "bundesliga": "bun",
+    "serie_a": "sea",
+    "ligue_1": "fl1",
+    "ligue1": "fl1",
 }
 
 SERIES_SLUGS = {
@@ -128,20 +133,22 @@ class PublicPolymarket:
         starts_before: datetime,
     ) -> list[FootballMarket]:
         sports = self.request_json(f"{GAMMA}/sports")
-        requested_leagues = tuple(_normalize_league(league) for league in leagues)
-        tags = {
-            row["sport"]: row["tags"].split(",")[-1]
-            for row in sports
-            if row["sport"] in requested_leagues and row["sport"] in SUPPORTED_LEAGUES
-        }
+        requested: list[tuple[str, str]] = []
+        seen: set[str] = set()
+        for original in leagues:
+            slug = _normalize_league(original)
+            if slug not in seen:
+                seen.add(slug)
+                requested.append((slug, original))
+        slug_tags = _league_tags(sports, {slug for slug, _ in requested})
         results: list[FootballMarket] = []
-        for league in requested_leagues:
-            events = self._scan_events(league, tags, starts_after, starts_before)
+        for slug, _original in requested:
+            events = self._scan_events(slug, slug_tags, starts_after, starts_before)
             for event in events:
                 try:
-                    parsed = self._parse_three_way_event(event, league)
+                    parsed = self._parse_three_way_event(event, slug)
                 except MarketRejected:
-                    if league in SERIES_SLUGS:
+                    if slug in SERIES_SLUGS:
                         continue
                     raise
                 if parsed is not None:
@@ -157,24 +164,20 @@ class PublicPolymarket:
         starts_before: datetime,
     ) -> list[dict[str, Any]]:
         sports = self.request_json(f"{GAMMA}/sports")
-        requested_leagues = tuple(_normalize_league(league) for league in leagues)
-        tags = {
-            row["sport"]: row["tags"].split(",")[-1]
-            for row in sports
-            if row["sport"] in requested_leagues and row["sport"] in SUPPORTED_LEAGUES
-        }
+        requested = [(_normalize_league(league), league) for league in leagues]
+        slug_tags = _league_tags(sports, {slug for slug, _ in requested})
         rows = []
-        for league in requested_leagues:
-            discovery = _discovery_label(league, tags)
+        for slug, original in requested:
+            discovery = _discovery_label(slug, slug_tags)
             if discovery == "missing_sports_code":
-                rows.append(_diagnosis_row(league, discovery, events=0, eligible=0))
+                rows.append(_diagnosis_row(original, discovery, events=0, eligible=0))
                 continue
-            events = self._scan_events(league, tags, starts_after, starts_before)
+            events = self._scan_events(slug, slug_tags, starts_after, starts_before)
             eligible = 0
             rejections: dict[str, int] = {}
             for event in events:
                 try:
-                    parsed = self._parse_three_way_event(event, league)
+                    parsed = self._parse_three_way_event(event, slug)
                 except MarketRejected as exc:
                     reason = str(exc)
                     rejections[reason] = rejections.get(reason, 0) + 1
@@ -187,7 +190,7 @@ class PublicPolymarket:
                     rejections[reason] = rejections.get(reason, 0) + 1
             rows.append(
                 _diagnosis_row(
-                    league,
+                    original,
                     discovery,
                     events=len(events),
                     eligible=eligible,
@@ -524,6 +527,40 @@ def _parse_outcome(market: dict[str, Any], home_team: str, away_team: str) -> Ou
 
 def _normalize_league(value: str) -> str:
     return LEAGUE_ALIASES.get(value, value)
+
+
+def _league_tags(
+    sports_rows: Iterable[dict[str, Any]], requested_slugs: set[str]
+) -> dict[str, str]:
+    """Map each requested sport slug to its most specific tag id.
+
+    Gamma's ``/sports`` returns a comma-separated tag chain per sport whose
+    trailing entries are shared/generic (universe, soccer, ...) while the
+    league-specific tag sits earlier in the chain. Taking the last tag (as
+    earlier versions did) resolves to a generic tag that blends every
+    league's events under one query. Instead, count how many sports reference
+    each tag and pick the one shared with the fewest other sports — the
+    league-specific tag — tie-broken by earliest position. This survives
+    Polymarket renumbering the generic tag ids.
+    """
+    frequency: dict[str, int] = {}
+    for row in sports_rows:
+        for tag in (row.get("tags") or "").split(","):
+            tag = tag.strip()
+            if tag:
+                frequency[tag] = frequency.get(tag, 0) + 1
+    selected: dict[str, str] = {}
+    for row in sports_rows:
+        slug = row.get("sport")
+        if slug not in requested_slugs or slug not in SUPPORTED_LEAGUES:
+            continue
+        tags = [tag for tag in (row.get("tags") or "").split(",") if tag.strip()]
+        if not tags:
+            continue
+        selected[slug] = min(
+            tags, key=lambda tag: (frequency.get(tag, 0), tags.index(tag))
+        )
+    return selected
 
 
 def _discovery_label(league: str, tags: dict[str, str]) -> str:
