@@ -665,6 +665,56 @@ def test_diagnostics_projects_health_reconciliation_and_immutable_events(
     assert item.events[0]["evidence"]["api_secret"] == "[redacted]"
 
 
+def test_diagnostics_exposes_external_activity_for_platform_trades(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    conn = sqlite3.connect(path)
+    conn.executescript(
+        """
+        INSERT INTO external_fills(
+            remote_trade_id, status, matched_at, token_id, side, price,
+            size, liquidity_role, fee_rate, fee_amount, updated_at,
+            payload_json
+        ) VALUES
+            ('ext-a', 'confirmed', '2026-07-21T11:00:00Z', 'token-a',
+             'BUY', '0.62', '8', 'taker', NULL, NULL,
+             '2026-07-21T11:00:00Z', '{}'),
+            ('ext-b', 'confirmed', '2026-07-21T10:00:00Z', 'token-b',
+             'SELL', '0.40', '5', 'taker', NULL, NULL,
+             '2026-07-21T10:00:00Z', '{}');
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    store = DashboardReadStore.open(path)
+    activity = store.diagnostics(NOW).external_activity
+
+    assert activity["count"] == 2
+    assert [row["remote_trade_id"] for row in activity["recent"]] == [
+        "ext-a",
+        "ext-b",
+    ]
+    assert activity["recent"][0]["side"] == "BUY"
+    assert activity["recent"][0]["price"] == "0.62"
+
+
+def test_diagnostics_external_activity_is_empty_when_table_absent(tmp_path):
+    # A database last synced before this feature has the operations tables
+    # but not external_fills; the dashboard must not error on it.
+    path = _seeded_operations_database(tmp_path)
+    conn = sqlite3.connect(path)
+    conn.execute("DROP TABLE external_fills")
+    conn.commit()
+    conn.close()
+
+    store = DashboardReadStore.open(path)
+
+    assert store.diagnostics(NOW).external_activity == {
+        "count": 0,
+        "recent": [],
+    }
+
+
 def test_order_timeline_is_chronological_and_uses_durable_evidence(
     dashboard_store,
 ):

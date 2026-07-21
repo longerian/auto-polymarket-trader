@@ -1263,6 +1263,51 @@ function resolvedHistory(items, timelines = new Map()) {
   });
 }
 
+function externalActivity(activity) {
+  const count = Number(activity?.count ?? 0);
+  const recent = Array.isArray(activity?.recent) ? activity.recent : [];
+  const children = [
+    sectionHeading(
+      "平台直接交易",
+      count
+        ? `共 ${count} 笔未由本系统提交的外部成交`
+        : "未由本系统提交的平台交易",
+      { id: "external-heading" },
+    ),
+  ];
+  if (!count) {
+    children.push(node("p", {
+      className: "strategy-disclaimer",
+      text: "暂无外部成交。在 Polymarket 平台直接下单后，下次同步会在此处只读记录，不计入策略盈亏。",
+    }));
+  } else {
+    children.push(dataTable(
+      [
+        { label: "时间", key: "time" },
+        { label: "方向", key: "side" },
+        { label: "价格", key: "price" },
+        { label: "数量", key: "size" },
+        { label: "手续费", key: "fee" },
+        { label: "成交号", key: "trade" },
+      ],
+      recent.map((trade) => ({
+        time: beijingTime(trade.matched_at),
+        side: trade.side,
+        price: trade.price,
+        size: trade.size,
+        fee: trade.fee_amount === null || trade.fee_amount === undefined ? "—" : trade.fee_amount,
+        trade: String(trade.remote_trade_id || "").slice(0, 8),
+      })),
+      "外部成交数据表",
+    ));
+  }
+  return node("section", {
+    className: "external-activity section-block",
+    attrs: { "aria-labelledby": "external-heading" },
+    children,
+  });
+}
+
 async function renderDiagnostics() {
   app.setAttribute("aria-busy", "true");
   app.replaceChildren(emptyState(
@@ -1304,6 +1349,7 @@ async function renderDiagnostics() {
       reconciliationTable(data.reconciliation || [], timelines),
       diagnosticTable(data.open_items || [], timelines),
       resolvedHistory(data.recently_resolved || [], timelines),
+      externalActivity(data.external_activity),
     );
     scheduleRefresh(renderDiagnostics, 30_000);
   } catch (error) {

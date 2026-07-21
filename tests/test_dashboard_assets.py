@@ -330,7 +330,17 @@ def test_diagnostics_renderer_is_read_only_and_exposes_durable_evidence():
         assert forbidden not in diagnostics
 
 
-def test_diagnostics_styles_use_incident_tape_progressive_disclosure():
+def test_diagnostics_renderer_exposes_external_platform_trades():
+    script = asset("app.js")
+
+    assert "function externalActivity" in script
+    assert "externalActivity(data.external_activity)" in script
+    assert "平台直接交易" in script
+    # external trades are displayed honestly (side/price/size) without
+    # synthesizing a per-trade realized P&L
+    assert "realized_pnl" not in script.split("function externalActivity")[1].split(
+        "async function renderDiagnostics"
+    )[0]
     styles = asset("styles.css")
 
     for token in (
