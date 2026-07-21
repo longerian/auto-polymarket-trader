@@ -78,6 +78,7 @@ class CodexTraderApp:
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
         self.storage.initialize(self.config.strategies)
+        self.db_path = Path(db_path)
         self.reports_dir = Path(reports_dir)
         self.runs_dir = Path(runs_dir)
         self._public: Any | None = public
@@ -521,6 +522,26 @@ class CodexTraderApp:
             f"canceled={len(summary.canceled)} not_canceled={len(summary.not_canceled)}"
         )
 
+    def health(self) -> str:
+        from trader.health import HealthService
+
+        report = HealthService(self.storage).check(datetime.now(UTC))
+        lines = [f"health: {report.status}"]
+        for item in report.checks:
+            lines.append(f"  {item.status:<9} {item.name}: {item.detail}")
+        return "\n".join(lines)
+
+    def db_backup(self, *, backup_dir: str | Path, keep: int) -> str:
+        from trader.health import backup_database
+
+        summary = backup_database(
+            self.db_path, Path(backup_dir), keep=keep, now=datetime.now(UTC)
+        )
+        return (
+            f"backed up {self.db_path} -> {summary.destination} "
+            f"bytes={summary.bytes_copied} pruned={summary.pruned}"
+        )
+
 
 class _CodexWorkflowActions:
     def __init__(
@@ -862,6 +883,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="diagnose public sports discovery and market parsing",
     )
     diagnose.add_argument("--days", type=int, default=30)
+    subcommands.add_parser("health", help="check database and operations health")
+    db_backup = subcommands.add_parser(
+        "db-backup", help="copy the database to a timestamped backup file"
+    )
+    db_backup.add_argument("--dir", default="backups")
+    db_backup.add_argument("--keep", type=int, default=10)
     return parser
 
 
@@ -925,6 +952,10 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.cancel_all()
     if args.command == "diagnose-leagues":
         return app.diagnose_leagues(days=args.days)
+    if args.command == "health":
+        return app.health()
+    if args.command == "db-backup":
+        return app.db_backup(backup_dir=args.dir, keep=args.keep)
     raise ValueError(f"unknown command: {args.command}")
 
 
