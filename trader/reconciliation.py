@@ -57,6 +57,21 @@ def attribute_trade(
     return _fill_from_record(trade, matches[0], "maker")
 
 
+def external_fill_from_trade(trade: dict[str, Any]) -> AttributedFill | None:
+    """Normalize a platform trade that is not attributable to a local order.
+
+    Uses the trade's own taker-level fields (id, asset_id, side, price, size,
+    match_time) so trades placed directly on Polymarket - never submitted by
+    this system - are recorded with the same shape as attributed fills, minus
+    any strategy/order link. Returns ``None`` when the trade lacks the fields
+    needed for a trustworthy normalized fill.
+    """
+    try:
+        return _fill_from_record(trade, trade, "taker")
+    except (ReconciliationError, InvalidOperation, TypeError):
+        return None
+
+
 def reconstruct_platform_fee(
     fill: AttributedFill, descriptor: PlatformFeeDescriptor
 ) -> AttributedFill:

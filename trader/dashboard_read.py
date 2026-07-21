@@ -65,6 +65,7 @@ class DiagnosticsProjection(DiagnosticsView):
     recently_resolved: tuple[DiagnosticHistoryView, ...]
     health: tuple[dict[str, Any], ...]
     reconciliation: tuple[dict[str, Any], ...]
+    external_activity: dict[str, Any]
 
 
 def _performance_sample_label(count: int) -> str:
@@ -224,6 +225,7 @@ class DashboardReadStore:
             ),
             health=self._health(now),
             reconciliation=self._reconciliation(now),
+            external_activity=self._external_activity(),
         )
 
     def workflow(self, workflow_id: str, now: datetime) -> WorkflowView:
@@ -938,6 +940,50 @@ class DashboardReadStore:
                 }
             )
         return tuple(result)
+
+    def _external_activity(self) -> dict[str, Any]:
+        """Summary of platform trades this system never submitted.
+
+        Exposed on the read-only diagnostics projection so the operator can
+        confirm trades placed directly on Polymarket are recorded. No P&L is
+        synthesized per trade; realized P&L still flows through strategy
+        settlement for this-system trades.
+        """
+        existing = self.conn.execute(
+            "SELECT name FROM sqlite_master "
+            "WHERE type='table' AND name='external_fills'"
+        ).fetchone()
+        if existing is None:
+            return {"count": 0, "recent": []}
+        count_row = self.conn.execute(
+            "SELECT COUNT(*) FROM external_fills"
+        ).fetchone()
+        total = int(count_row[0]) if count_row else 0
+        recent_rows = self.conn.execute(
+            """
+            SELECT remote_trade_id, status, matched_at, token_id, side,
+                   price, size, fee_amount
+            FROM external_fills
+            ORDER BY matched_at DESC, id DESC
+            LIMIT 10
+            """
+        ).fetchall()
+        recent = [
+            {
+                "remote_trade_id": str(row["remote_trade_id"]),
+                "status": str(row["status"]),
+                "matched_at": _parse_time(row["matched_at"]),
+                "token_id": str(row["token_id"]),
+                "side": str(row["side"]),
+                "price": str(row["price"]),
+                "size": str(row["size"]),
+                "fee_amount": (
+                    None if row["fee_amount"] is None else str(row["fee_amount"])
+                ),
+            }
+            for row in recent_rows
+        ]
+        return {"count": total, "recent": recent}
 
 
 def _utc(value: datetime) -> datetime:

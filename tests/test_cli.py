@@ -57,6 +57,7 @@ def test_sync_summary_displays_reconciliation_health() -> None:
             confirmed_fills=1,
             incomplete_orders=1,
             attribution_errors=0,
+            external_fills=4,
         )
     )
 
@@ -64,6 +65,7 @@ def test_sync_summary_displays_reconciliation_health() -> None:
     assert "confirmed_fills=1" in message
     assert "incomplete_orders=1" in message
     assert "attribution_errors=0" in message
+    assert "external_fills=4" in message
 
 
 class FakeCliApp:
