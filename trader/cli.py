@@ -52,7 +52,8 @@ def _format_sync_summary(summary: Any) -> str:
         f"reconciled_orders={summary.reconciled_orders} "
         f"confirmed_fills={summary.confirmed_fills} "
         f"incomplete_orders={summary.incomplete_orders} "
-        f"attribution_errors={summary.attribution_errors}"
+        f"attribution_errors={summary.attribution_errors} "
+        f"external_fills={summary.external_fills}"
     )
     if summary.cash is not None:
         message += (

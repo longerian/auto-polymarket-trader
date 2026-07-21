@@ -21,6 +21,7 @@ from trader.polymarket_live import PlatformFeeUnavailable
 from trader.reconciliation import (
     ReconciliationError,
     attribute_trade,
+    external_fill_from_trade,
     normalize_order_status,
     reconstruct_platform_fee,
 )
@@ -51,6 +52,7 @@ class SyncSummary:
     confirmed_fills: int = 0
     incomplete_orders: int = 0
     attribution_errors: int = 0
+    external_fills: int = 0
 
 
 @dataclass(frozen=True)
@@ -189,6 +191,7 @@ class ExecutionService:
             incomplete_orders,
             attribution_errors,
         ) = self._reconcile_project_orders(trades, now)
+        external_fills = self._ingest_external_fills(trades, now)
         account = self._account_state(now)
         positions = account.get("positions") if account else self.live.positions()
         if hasattr(self.storage, "sync_remote_state"):
@@ -212,6 +215,7 @@ class ExecutionService:
             confirmed_fills,
             incomplete_orders,
             attribution_errors,
+            external_fills,
         )
 
     def _reconcile_project_orders(
@@ -396,6 +400,36 @@ class ExecutionService:
             incomplete_orders,
             attribution_errors,
         )
+
+    def _ingest_external_fills(
+        self, trades: list[dict[str, Any]], now: datetime
+    ) -> int:
+        """Record platform trades this system never submitted.
+
+        A trade is external when none of its order ids (taker plus maker)
+        match any order this system has ever submitted (settled, cancelled,
+        or failed); those are recorded into ``external_fills`` with the same
+        normalized shape as attributed fills but no strategy/order link.
+        Idempotent by remote_trade_id.
+        """
+        local_ids_fn = getattr(self.storage, "local_order_remote_ids", None)
+        upsert = getattr(self.storage, "upsert_external_fill_in_transaction", None)
+        if local_ids_fn is None or upsert is None:
+            return 0
+        tracked_ids = local_ids_fn()
+        if not tracked_ids and not trades:
+            return 0
+        ingested = 0
+        with self.storage.transaction() as conn:
+            for trade in trades:
+                if _trade_belongs_to_tracked_order(trade, tracked_ids):
+                    continue
+                fill = external_fill_from_trade(trade)
+                if fill is None:
+                    continue
+                upsert(conn, fill.as_storage_dict(), now)
+                ingested += 1
+        return ingested
 
     def _audit_reconciliation(
         self,
@@ -924,6 +958,24 @@ def _remote_trade_id(trade: dict[str, Any]) -> str | None:
         if value is not None and str(value).strip():
             return str(value)
     return None
+
+
+def _trade_belongs_to_tracked_order(
+    trade: dict[str, Any], tracked_ids: set[str]
+) -> bool:
+    """True if the trade's taker or any maker order id is locally tracked."""
+    if not tracked_ids:
+        return False
+    taker = trade.get("taker_order_id")
+    if taker is not None and str(taker) in tracked_ids:
+        return True
+    for item in trade.get("maker_orders") or []:
+        if not isinstance(item, dict):
+            continue
+        order_id = item.get("order_id") or item.get("orderID")
+        if order_id is not None and str(order_id) in tracked_ids:
+            return True
+    return False
 
 
 def _bool_mapping_value(target: Any, name: str) -> bool | None:

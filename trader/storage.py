@@ -505,6 +505,18 @@ class Storage:
         ).fetchall()
         return tuple(dict(row) for row in rows)
 
+    def local_order_remote_ids(self) -> set[str]:
+        """All remote order ids ever submitted by this system.
+
+        Includes settled, cancelled, and failed orders - any trade whose
+        taker or maker order id appears here originated from a local order,
+        so it must not be re-recorded as an external platform trade.
+        """
+        rows = self.conn.execute(
+            "SELECT remote_order_id FROM orders WHERE remote_order_id IS NOT NULL"
+        ).fetchall()
+        return {str(row[0]) for row in rows if row[0]}
+
     def record_audit(
         self, kind: str, payload: dict[str, Any], created_at: datetime
     ) -> None:
@@ -761,6 +773,84 @@ class Storage:
                 json.dumps(_json_ready(fill["raw"])),
             ),
         )
+
+    def upsert_external_fill(
+        self,
+        fill: dict[str, Any],
+        updated_at: datetime,
+    ) -> None:
+        with self.transaction() as conn:
+            self.upsert_external_fill_in_transaction(conn, fill, updated_at)
+
+    def upsert_external_fill_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        fill: dict[str, Any],
+        updated_at: datetime,
+    ) -> None:
+        if conn is not self.conn or not conn.in_transaction:
+            raise RuntimeError("an active storage transaction is required")
+        if conn is not self.conn or not conn.in_transaction:
+            raise RuntimeError("an active storage transaction is required")
+        conn.execute(
+            """
+            INSERT INTO external_fills(
+                remote_trade_id, status, matched_at, token_id,
+                side, price, size, liquidity_role, fee_rate, fee_amount,
+                updated_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(remote_trade_id) DO UPDATE SET
+                status = excluded.status,
+                matched_at = excluded.matched_at,
+                token_id = excluded.token_id,
+                side = excluded.side,
+                price = excluded.price,
+                size = excluded.size,
+                liquidity_role = excluded.liquidity_role,
+                fee_rate = excluded.fee_rate,
+                fee_amount = excluded.fee_amount,
+                updated_at = excluded.updated_at,
+                payload_json = excluded.payload_json
+            """,
+            (
+                str(fill["remote_trade_id"]),
+                str(fill["status"]),
+                _normalize_timestamp(str(fill["matched_at"])),
+                str(fill["token_id"]),
+                str(fill["side"]),
+                str(fill["price"]),
+                str(fill["size"]),
+                str(fill["liquidity_role"]),
+                None if fill.get("fee_rate") is None else str(fill["fee_rate"]),
+                None
+                if fill.get("fee_amount") is None
+                else str(fill["fee_amount"]),
+                _normalize_timestamp(updated_at),
+                json.dumps(_json_ready(fill["raw"])),
+            ),
+        )
+
+    def external_fill_count(self) -> int:
+        row = self.conn.execute(
+            "SELECT COUNT(*) FROM external_fills"
+        ).fetchone()
+        return int(row[0]) if row else 0
+
+    def external_fills(
+        self, limit: int = 100
+    ) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT remote_trade_id, status, matched_at, token_id, side,
+                   price, size, liquidity_role, fee_rate, fee_amount,
+                   updated_at, payload_json
+            FROM external_fills
+            ORDER BY matched_at DESC, id DESC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
 
     def latest_account_snapshot(self) -> sqlite3.Row | None:
         return self.conn.execute(

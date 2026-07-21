@@ -9,9 +9,10 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-CURRENT_SCHEMA_VERSION = 2
+CURRENT_SCHEMA_VERSION = 3
 STRATEGY_VERSIONING_MIGRATION = (1, "strategy-versioning")
 OPERATIONS_LAYER_MIGRATION = (2, "operations-layer")
+EXTERNAL_FILLS_MIGRATION = (3, "external-fills")
 
 STRATEGY_COLUMNS = {
     "strategy_definition_id": (
@@ -46,6 +47,8 @@ def apply_migrations(
         _record_migration(conn, STRATEGY_VERSIONING_MIGRATION)
         _create_operations_tables(conn)
         _record_migration(conn, OPERATIONS_LAYER_MIGRATION)
+        _create_external_fills_table(conn)
+        _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
         conn.commit()
     except BaseException:
         conn.rollback()
@@ -92,6 +95,41 @@ def _record_migration(
         """,
         (*migration, _utc_now()),
     )
+
+
+def _create_external_fills_table(conn: sqlite3.Connection) -> None:
+    """Additive table for platform trades not originated by this system.
+
+    Mirrors the normalized ``order_fills`` columns but has no order foreign
+    key and a unique remote_trade_id, so trades placed directly on Polymarket
+    are recorded with the same shape as attributed fills minus any
+    strategy/order link. Additive (CREATE IF NOT EXISTS); existing rows are
+    never touched.
+    """
+    for statement in (
+        """
+        CREATE TABLE IF NOT EXISTS external_fills (
+          id INTEGER PRIMARY KEY,
+          remote_trade_id TEXT NOT NULL UNIQUE,
+          status TEXT NOT NULL,
+          matched_at TEXT NOT NULL,
+          token_id TEXT NOT NULL,
+          side TEXT NOT NULL,
+          price TEXT NOT NULL,
+          size TEXT NOT NULL,
+          liquidity_role TEXT NOT NULL,
+          fee_rate TEXT,
+          fee_amount TEXT,
+          updated_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        )
+        """,
+        """
+        CREATE INDEX IF NOT EXISTS idx_external_fills_matched
+        ON external_fills(matched_at)
+        """,
+    ):
+        conn.execute(statement)
 
 
 def _create_operations_tables(conn: sqlite3.Connection) -> None:

@@ -6,6 +6,7 @@ from trader.fees import PlatformFeeDescriptor
 from trader.reconciliation import (
     ReconciliationError,
     attribute_trade,
+    external_fill_from_trade,
     normalize_order_status,
     reconstruct_platform_fee,
 )
@@ -207,3 +208,41 @@ def test_reconstruct_platform_fee_keeps_maker_zero_on_taker_only_market() -> Non
     )
 
     assert rebuilt.fee_amount == Decimal("0")
+
+
+def test_external_fill_from_trade_normalizes_taker_level_fields() -> None:
+    trade = {
+        "id": "ext-1",
+        "taker_order_id": "0xnottracked",
+        "asset_id": "token-x",
+        "side": "BUY",
+        "price": "0.42",
+        "size": "10",
+        "status": "CONFIRMED",
+        "match_time": "2026-07-21T10:00:00Z",
+        "fee_rate_bps": "0",
+    }
+
+    fill = external_fill_from_trade(trade)
+
+    assert fill is not None
+    assert fill.remote_trade_id == "ext-1"
+    assert fill.token_id == "token-x"
+    assert fill.side == "BUY"
+    assert fill.price == Decimal("0.42")
+    assert fill.size == Decimal("10")
+    assert fill.liquidity_role == "taker"
+    assert fill.status == "confirmed"
+    assert fill.raw == trade
+
+
+@pytest.mark.parametrize(
+    "trade",
+    [
+        {},
+        {"id": "x", "taker_order_id": "y"},
+        {"id": "x", "asset_id": "t", "side": "BUY", "price": "0.1"},
+    ],
+)
+def test_external_fill_from_trade_returns_none_when_unparseable(trade) -> None:
+    assert external_fill_from_trade(trade) is None

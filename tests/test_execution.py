@@ -1022,6 +1022,77 @@ def test_sync_reconciles_exact_remote_order_and_confirmed_project_fill(
     assert second.confirmed_fills == 1
 
 
+def test_sync_ingests_external_trades_not_from_local_orders(tmp_path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_real_storage_strategy(db)
+    local_id = db.reserve_submission(
+        "key-ext", "strategy-1", "2026-07-13T12:00:00Z"
+    )
+    db.update_order(
+        local_id,
+        status="live",
+        remote_order_id="remote-1",
+        payload_json="{}",
+        updated_at=NOW,
+    )
+
+    gateway = FakeGateway()
+    gateway.order = lambda order_id: {
+        "id": order_id,
+        "status": "ORDER_STATUS_MATCHED",
+        "original_size": "5",
+        "size_matched": "5",
+    }
+    gateway.trades = lambda: [
+        {
+            "id": "trade-project",
+            "taker_order_id": "remote-1",
+            "asset_id": "token-1",
+            "side": "BUY",
+            "price": "0.80",
+            "size": "5",
+            "status": "CONFIRMED",
+            "match_time": "2026-07-13T12:00:01Z",
+            "fee_rate_bps": "0",
+        },
+        {
+            # placed directly on Polymarket; no local order references it
+            "id": "trade-external",
+            "taker_order_id": "0xnottracked",
+            "asset_id": "token-other",
+            "side": "SELL",
+            "price": "0.33",
+            "size": "20",
+            "status": "CONFIRMED",
+            "match_time": "2026-07-13T13:00:00Z",
+            "fee_rate_bps": "0",
+        },
+    ]
+    config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.MANUAL),
+        risk=SimpleNamespace(),
+    )
+    service = ExecutionService(config, db, FakePublic(), gateway)
+
+    first = service.sync(NOW)
+    second = service.sync(NOW + timedelta(minutes=1))
+
+    # project fill attributed to the local order
+    project_fills = db.conn.execute("SELECT * FROM order_fills").fetchall()
+    assert len(project_fills) == 1
+    assert project_fills[0]["remote_trade_id"] == "trade-project"
+
+    # external trade recorded separately, idempotent across syncs
+    assert first.external_fills == 1
+    assert second.external_fills == 1
+    externals = db.external_fills()
+    assert len(externals) == 1
+    assert externals[0]["remote_trade_id"] == "trade-external"
+    assert externals[0]["side"] == "SELL"
+    assert externals[0]["price"] == "0.33"
+
+
 def test_sync_keeps_unavailable_taker_fee_unknown_and_audits(tmp_path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

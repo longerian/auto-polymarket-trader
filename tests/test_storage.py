@@ -277,7 +277,7 @@ def test_initialize_backfills_legacy_strategy_version_metadata(
     )
     assert row["code_revision"] == "legacy-import"
     assert row["created_at"] == "2026-07-12T02:00:00Z"
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 2
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 3
 
 
 def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> None:
@@ -286,7 +286,7 @@ def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> 
     db.initialize()
     db.initialize()
 
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 2
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 3
     assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 1
 
 
@@ -532,12 +532,14 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "diagnostics",
         "diagnostic_events",
         "execution_approvals",
+        "external_fills",
     }
     assert {
         "idx_snapshots_market_time",
         "idx_orders_strategy",
         "idx_one_live_strategy_definition",
         "idx_strategies_definition",
+        "idx_external_fills_matched",
     } <= indexes
     assert db.scalar("PRAGMA foreign_keys") == 1
 
@@ -1190,3 +1192,96 @@ def test_risk_totals_reserve_confirmed_unresolved_fill_cost_without_double_count
         Decimal("4.10"),
         Decimal("4.10"),
     )
+
+
+def test_local_order_remote_ids_includes_all_orders_regardless_of_status(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+    matched = db.reserve_submission("k1", "strategy-1", "2026-07-12T00:00:00Z")
+    db.update_order(
+        matched,
+        status="matched",
+        remote_order_id="remote-matched",
+        payload_json="{}",
+        updated_at=datetime(2026, 7, 12, tzinfo=UTC),
+    )
+    failed = db.reserve_submission("k2", "strategy-1", "2026-07-12T01:00:00Z")
+    db.update_order(
+        failed,
+        status="failed",
+        remote_order_id="remote-failed",
+        payload_json="{}",
+        updated_at=datetime(2026, 7, 12, tzinfo=UTC),
+    )
+    never_submitted = db.reserve_submission(
+        "k3", "strategy-1", "2026-07-12T02:00:00Z"
+    )
+    db.update_order(
+        never_submitted,
+        status="pending_submit",
+        remote_order_id=None,
+        payload_json="{}",
+        updated_at=datetime(2026, 7, 12, tzinfo=UTC),
+    )
+
+    assert db.local_order_remote_ids() == {"remote-matched", "remote-failed"}
+
+
+def test_external_fills_table_created_by_migration(tmp_path: Path) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+
+    tables = {
+        row[0]
+        for row in db.conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='table'"
+        )
+    }
+    assert "external_fills" in tables
+    versions = {
+        int(row[0])
+        for row in db.conn.execute("SELECT version FROM schema_migrations")
+    }
+    assert 3 in versions
+
+
+def _external_fill(trade_id: str, **overrides) -> dict:
+    fill = {
+        "remote_trade_id": trade_id,
+        "status": "confirmed",
+        "matched_at": "2026-07-21T10:00:00Z",
+        "token_id": "token-x",
+        "side": "BUY",
+        "price": "0.42",
+        "size": "10",
+        "liquidity_role": "taker",
+        "fee_rate": None,
+        "fee_amount": None,
+        "raw": {"id": trade_id},
+    }
+    fill.update(overrides)
+    return fill
+
+
+def test_upsert_external_fill_is_idempotent_by_remote_trade_id(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    now = datetime(2026, 7, 21, 12, tzinfo=UTC)
+
+    db.upsert_external_fill(_external_fill("ext-1", price="0.42"), now)
+    db.upsert_external_fill(_external_fill("ext-1", price="0.50"), now)
+    db.upsert_external_fill(_external_fill("ext-2"), now)
+
+    rows = db.external_fills()
+    assert db.external_fill_count() == 2
+    by_id = {row["remote_trade_id"]: row for row in rows}
+    assert set(by_id) == {"ext-1", "ext-2"}
+    # the re-upsert updated ext-1 in place rather than duplicating
+    assert by_id["ext-1"]["price"] == "0.50"
+    assert by_id["ext-1"]["side"] == "BUY"
+    assert by_id["ext-1"]["liquidity_role"] == "taker"

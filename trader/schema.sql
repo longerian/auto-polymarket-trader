@@ -193,6 +193,22 @@ CREATE TABLE IF NOT EXISTS execution_approvals (
 CREATE INDEX IF NOT EXISTS idx_snapshots_market_time ON market_snapshots(market_id, captured_at);
 CREATE INDEX IF NOT EXISTS idx_orders_strategy ON orders(strategy_id);
 CREATE INDEX IF NOT EXISTS idx_order_fills_order ON order_fills(order_id);
+CREATE TABLE IF NOT EXISTS external_fills (
+  id INTEGER PRIMARY KEY,
+  remote_trade_id TEXT NOT NULL UNIQUE,
+  status TEXT NOT NULL,
+  matched_at TEXT NOT NULL,
+  token_id TEXT NOT NULL,
+  side TEXT NOT NULL,
+  price TEXT NOT NULL,
+  size TEXT NOT NULL,
+  liquidity_role TEXT NOT NULL,
+  fee_rate TEXT,
+  fee_amount TEXT,
+  updated_at TEXT NOT NULL,
+  payload_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_external_fills_matched ON external_fills(matched_at);
 CREATE INDEX IF NOT EXISTS idx_strategy_results_market ON strategy_results(market_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_one_live_strategy_definition
   ON strategy_definitions(strategy_key) WHERE lifecycle = 'live';
