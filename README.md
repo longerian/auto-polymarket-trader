@@ -31,6 +31,11 @@ The server accepts only the loopback host, reads the existing SQLite database in
 read-only mode, and exposes only GET routes. It has no approval, order, cancel,
 or other remote-mutation control and does not load trading credentials.
 
+The dashboard UI follows the design system in `DESIGN.md` (warm-cream palette,
+single `#e60023` accent, 16px/32px/pill radii, no external assets). Any change
+to the dashboard's styles, components, or pages must stay within that system —
+see `AGENTS.md` for the frontend governance rule.
+
 ## Strategy versions and shadow evaluation
 
 Strategy logic and risk mode are separate. `conservative`, `balanced`, and

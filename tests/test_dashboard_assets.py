@@ -58,6 +58,21 @@ def test_dashboard_assets_have_no_external_dependencies_or_unsafe_html():
     assert "outerHTML" not in combined
 
 
+def test_dynamic_styles_use_cssom_not_inline_attributes():
+    """CSP default-src 'self' blocks the inline style attribute, so dynamic
+    styles must go through the CSSOM (.style.setProperty) instead of a
+    ``style`` content attribute set via setAttribute."""
+    script = asset("app.js")
+
+    assert "element.style.setProperty" in script
+    assert "style: `width:" not in script
+    for segment in (
+        "style: `",
+        'style: "',
+    ):
+        assert segment not in script
+
+
 def test_shell_has_match_clock_and_accessible_live_regions():
     html = asset("index.html")
 
