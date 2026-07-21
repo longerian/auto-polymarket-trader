@@ -78,6 +78,7 @@ class CodexTraderApp:
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
         self.storage.initialize(self.config.strategies)
+        self.config_path = Path(config_path)
         self.db_path = Path(db_path)
         self.reports_dir = Path(reports_dir)
         self.runs_dir = Path(runs_dir)
@@ -542,6 +543,63 @@ class CodexTraderApp:
             f"bytes={summary.bytes_copied} pruned={summary.pruned}"
         )
 
+    def strategy_versions(self) -> str:
+        from trader.strategy_management import list_strategy_versions
+
+        rows = list_strategy_versions(self.config, self.storage)
+        if not rows:
+            return "strategy versions: none configured"
+        lines = ["strategy versions:"]
+        for row in rows:
+            params = ",".join(f"{k}={v}" for k, v in row.parameters.items())
+            lines.append(
+                f"  {row.key}/{row.version} lifecycle={row.lifecycle} "
+                f"schema={row.payload_schema_version} "
+                f"generated={row.generated_count} executed={row.executed_count} "
+                f"params={params}"
+            )
+        return "\n".join(lines)
+
+    def _apply_strategy_lifecycle(
+        self, *, key: str, version: str, new_text: str, action: str
+    ) -> str:
+        from trader.config import load_config_from_text
+
+        # Validate before writing so a bad edit never lands on disk.
+        new_config = load_config_from_text(new_text)
+        self.config_path.write_text(new_text, encoding="utf-8")
+        self.config = new_config
+        self.storage.initialize(self.config.strategies)
+        self.storage.record_audit(
+            "strategy_lifecycle_change",
+            {"action": action, "key": key, "version": version},
+            datetime.now(UTC),
+        )
+        return (
+            f"{action} {key}/{version}; config updated and re-registered "
+            f"({self.config_path})"
+        )
+
+    def strategy_promote(self, *, key: str, version: str) -> str:
+        from trader.strategy_management import promote_strategy
+
+        new_text = promote_strategy(
+            self.config_path.read_text(encoding="utf-8"), key, version
+        )
+        return self._apply_strategy_lifecycle(
+            key=key, version=version, new_text=new_text, action="promoted"
+        )
+
+    def strategy_retire(self, *, key: str, version: str) -> str:
+        from trader.strategy_management import retire_strategy
+
+        new_text = retire_strategy(
+            self.config_path.read_text(encoding="utf-8"), key, version
+        )
+        return self._apply_strategy_lifecycle(
+            key=key, version=version, new_text=new_text, action="retired"
+        )
+
 
 class _CodexWorkflowActions:
     def __init__(
@@ -889,6 +947,21 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     db_backup.add_argument("--dir", default="backups")
     db_backup.add_argument("--keep", type=int, default=10)
+    subcommands.add_parser(
+        "strategy-versions", help="list configured strategy definitions"
+    )
+    promote = subcommands.add_parser(
+        "strategy-promote",
+        help="promote a strategy version to live in config.toml",
+    )
+    promote.add_argument("--key", required=True)
+    promote.add_argument("--version", required=True)
+    retire = subcommands.add_parser(
+        "strategy-retire",
+        help="retire a strategy version in config.toml",
+    )
+    retire.add_argument("--key", required=True)
+    retire.add_argument("--version", required=True)
     return parser
 
 
@@ -956,6 +1029,12 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.health()
     if args.command == "db-backup":
         return app.db_backup(backup_dir=args.dir, keep=args.keep)
+    if args.command == "strategy-versions":
+        return app.strategy_versions()
+    if args.command == "strategy-promote":
+        return app.strategy_promote(key=args.key, version=args.version)
+    if args.command == "strategy-retire":
+        return app.strategy_retire(key=args.key, version=args.version)
     raise ValueError(f"unknown command: {args.command}")
 
 

@@ -148,6 +148,18 @@ class FakeCliApp:
         self.calls.append(("db-backup", backup_dir, keep))
         return "db-backup ok"
 
+    def strategy_versions(self) -> str:
+        self.calls.append(("strategy-versions",))
+        return "strategy-versions ok"
+
+    def strategy_promote(self, *, key, version) -> str:
+        self.calls.append(("strategy-promote", key, version))
+        return "strategy-promote ok"
+
+    def strategy_retire(self, *, key, version) -> str:
+        self.calls.append(("strategy-retire", key, version))
+        return "strategy-retire ok"
+
 
 class FakeOperationsCliApp(FakeCliApp):
     def __init__(self):
@@ -395,6 +407,28 @@ def test_db_backup_dispatches_with_dir_and_keep(capsys):
     assert "db-backup ok" in capsys.readouterr().out
 
 
+def test_strategy_commands_dispatch(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    assert main(["strategy-versions"], app=app) == 0
+    assert main(
+        ["strategy-promote", "--key", "k", "--version", "1.0.0"], app=app
+    ) == 0
+    assert main(
+        ["strategy-retire", "--key", "k", "--version", "1.0.0"], app=app
+    ) == 0
+    assert app.calls == [
+        ("strategy-versions",),
+        ("strategy-promote", "k", "1.0.0"),
+        ("strategy-retire", "k", "1.0.0"),
+    ]
+    out = capsys.readouterr().out
+    assert "strategy-versions ok" in out
+    assert "strategy-promote ok" in out
+    assert "strategy-retire ok" in out
+
+
 def test_preflight_strategy_dispatches_without_approval_flag(capsys):
     from trader.cli import main
 
@@ -489,6 +523,9 @@ def test_help_lists_all_commands(capsys):
         "settle",
         "health",
         "db-backup",
+        "strategy-versions",
+        "strategy-promote",
+        "strategy-retire",
     ):
         assert command in help_text
 
