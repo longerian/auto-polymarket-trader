@@ -232,10 +232,46 @@ def test_scan_parses_world_cup_series_events_with_kickoff_end_date():
     assert markets[0].kickoff_at == datetime(2026, 8, 2, 15, tzinfo=UTC)
 
 
+def test_normalize_league_maps_config_aliases_to_api_slugs():
+    from trader.polymarket_public import _normalize_league
+
+    assert _normalize_league("epl") == "epl"
+    assert _normalize_league("ucl") == "ucl"
+    assert _normalize_league("la_liga") == "lal"
+    assert _normalize_league("bundesliga") == "bun"
+    assert _normalize_league("serie_a") == "sea"
+    assert _normalize_league("ligue_1") == "fl1"
+    assert _normalize_league("world_cup") == "fifa"
+    assert _normalize_league("fifa_world_cup") == "fifa"
+
+
+def test_league_tags_picks_most_specific_tag_not_generic():
+    from trader.polymarket_public import _league_tags
+
+    # Mirrors the real Gamma /sports shape: every football sport shares the
+    # trailing generic tags (1, 100639, 100350) and carries one or two
+    # league-specific tags. The selector must return the league-specific tag,
+    # not the generic trailing one.
+    sports = [
+        {"sport": "epl", "tags": "1,82,306,100639,100350"},
+        {"sport": "lal", "tags": "1,780,100639,100350"},
+        {"sport": "bun", "tags": "1,1494,100639,100350"},
+        {"sport": "ucl", "tags": "1,100977,100639,1234,100350"},
+    ]
+    tags = _league_tags(sports, {"epl", "lal", "bun", "ucl"})
+
+    assert tags["epl"] == "82"
+    assert tags["lal"] == "780"
+    assert tags["bun"] == "1494"
+    assert tags["ucl"] == "100977"
+    assert "100350" not in tags.values()
+
+
 def test_diagnose_leagues_reports_discovery_and_rejections():
     gamma, clob = load_payloads()
     gamma["sports"] = [
         {"sport": "epl", "tags": "1,82,306,100639,100350"},
+        {"sport": "lal", "tags": "1,780,100639,100350"},
         {"sport": "fifa", "tags": "1,64,100639"},
     ]
     gamma["events"].append(
@@ -255,16 +291,20 @@ def test_diagnose_leagues_reports_discovery_and_rejections():
     client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
 
     rows = client.diagnose_leagues(
-        ("epl", "la_liga", "fifa"),
+        ("epl", "la_liga", "mls", "fifa"),
         starts_after=START,
         starts_before=END,
     )
 
     by_league = {row["league"]: row for row in rows}
-    assert by_league["epl"]["discovery"] == "tag:100350"
+    # epl resolves to its league-specific tag (82), not the generic 100350.
+    assert by_league["epl"]["discovery"] == "tag:82"
     assert by_league["epl"]["events"] == 2
     assert by_league["epl"]["eligible"] == 1
-    assert by_league["la_liga"]["discovery"] == "missing_sports_code"
+    # la_liga is an alias for the real "lal" slug, so it now resolves.
+    assert by_league["la_liga"]["discovery"] == "tag:780"
+    # An unsupported/absent league still reports missing_sports_code.
+    assert by_league["mls"]["discovery"] == "missing_sports_code"
     assert by_league["fifa"]["discovery"] == "series:soccer-fifwc"
     assert by_league["fifa"]["rejections"]["negative-risk event required"] == 1
 
