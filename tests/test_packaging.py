@@ -57,3 +57,17 @@ def test_docs_describe_strategy_versioning_and_shadow_execution_gate() -> None:
     assert "shadow" in readme
     assert "cannot be executed" in readme
     assert "strategy definition is not live" in agents
+
+
+def test_operations_and_scheduling_artifacts_ship() -> None:
+    readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "python trader.py health" in readme
+    assert "python trader.py db-backup" in readme
+    assert "python trader.py strategy-promote" in readme
+    assert "python trader.py notify" in readme
+    assert (PROJECT_ROOT / "scripts" / "daily-cycle.ps1").is_file()
+    scheduling = (
+        PROJECT_ROOT / "docs" / "scheduling.md"
+    ).read_text(encoding="utf-8")
+    assert "daily-cycle.ps1" in scheduling
+    assert "Register-ScheduledTask" in scheduling

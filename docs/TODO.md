@@ -65,39 +65,44 @@
 - `$5` 兑付尚未落到 cash（Polymarket UMA 赎回有延迟），属平台侧时序，
   不影响本地决策账本（`not_cash_pnl: true` 标记已区分）。
 
-### B2. 策略版本管理 CLI
+### B2. 策略版本管理 CLI ✅ 已完成 (2026-07-22)
 
-- 目前晋升 shadow、退役旧版本只能改 `config.toml`。
-- 新增命令：列出版本、晋升 shadow→live、退役 live→retired，带二次确认
-  和审计记录。
+- 新增 `strategy-versions` / `strategy-promote` / `strategy-retire`。
+- lifecycle 由 `config.toml` 拥有，promote/retire 原地编辑 config、
+  校验 one-live-per-key、立即重新注册到 DB，并记审计；promote 同时
+  退役同 key 的旧 live 版本。
 
-### B3. 数据库备份 + 健康检查
+### B3. 数据库备份 + 健康检查 ✅ 已完成 (2026-07-22)
 
-- `python trader.py db-backup`：把 `data/trader.db` 复制到带时间戳的备份
-  文件（保留最近 N 份）。
-- `python trader.py health`：检查 schema 迁移版本、未关闭诊断、长期
-  `unknown_remote` 订单、风险额度一致性等，输出红黄绿状态。
+- `db-backup` 用 SQLite backup API 写带时间戳的副本，按 `--keep` 裁剪。
+- `health` 从迁移版本、open diagnostics、stuck orders
+  （`pending_submit`、stale/fresh `unknown_remote`）、failed workflows、
+  近 24h 失败 audit 汇总 worst-case `ok/warn/degraded`。
 
-### B4. SELL 成交会计
+### B4. SELL 成交会计 ✅ 已完成 (2026-07-22)
 
-- 现有 `_calculate_strategy_result` 遇到 SELL 成交直接标
-  `fee_incomplete`，不计算已实现盈亏。
-- 支持 SELL 腿：按卖出价减买入成本计算已实现 P&L，手续费双向计入。
-- 覆盖手续费缺失时按市场描述符重建的逻辑。
+- `_calculate_strategy_result` 拆分 BUY/SELL，按
+  `sell_proceeds + settlement_payout(remaining) - buy_cost - fees`
+  计算已实现盈亏；纯 BUY 行为不变，部分/全部提前卖出纳入计算。
+- 卖超过买仍 fail-closed（`sell exceeds buy`），缺费仍 `fee_incomplete`。
+- 后续待办：手续费缺失时按市场描述符重建（目前依赖 fill 自带 fee）。
 
-### B5. 通知
+### B5. 通知 ✅ 已完成 (2026-07-22)
 
-- 触点：新候选、预检失败、成交、撤单、结算、诊断告警。
-- 第一版走 Telegram bot（或本地 webhook），凭据走环境变量，默认关闭。
-- 通知内容不得包含私钥/secret；金额标注数据时间。
+- `notify` 发送自上次通知以来的 digest（新成交、结算、open 诊断）。
+- sink 走环境变量（Telegram 或 webhook），默认 NullSink，不影响交易流。
+- secret 不进消息体：Telegram token 只在 URL，webhook token 只在
+  Authorization header。
 
-### B6. Windows 定时 / 无人值守执行
+### B6. Windows 定时 / 无人值守执行 ✅ 已完成 (2026-07-22)
 
-- 现状：Automation `polymarket` 已建但 PAUSED；auto 模式默认关闭。
-- 目标：Windows 任务计划程序（或等价）按北京时间 00/06/12/18 触发
-  `daily-run`，每场 T-2 触发复核。
-- 启用前必须先有 B5 通知 + B3 健康检查，保证无人值守时异常可见。
-- auto 模式只省略人工确认，限价与风险上限不变。
+- `scripts/daily-cycle.ps1`：health 门控的只读循环
+  （`health -> db-backup -> daily-run --read-only -> sync -> settle -> notify`），
+  degraded 即中止，永不下单。
+- `docs/scheduling.md`：Windows Task Scheduler 注册步骤、前置条件
+  （health + 通知 + 先手动 sync/settle）、以及无人值守研究的来源
+  （Codex Automation 或 A2 LLM 适配器）。
+- auto 模式只省略人工确认，限价与风险上限不变；启用前需通知 + 健康检查。
 
 ### B7. 样本积累与策略有效性验证（非开发任务）
 
