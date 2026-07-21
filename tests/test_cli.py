@@ -160,6 +160,10 @@ class FakeCliApp:
         self.calls.append(("strategy-retire", key, version))
         return "strategy-retire ok"
 
+    def notify(self) -> str:
+        self.calls.append(("notify",))
+        return "notify ok"
+
 
 class FakeOperationsCliApp(FakeCliApp):
     def __init__(self):
@@ -429,6 +433,15 @@ def test_strategy_commands_dispatch(capsys):
     assert "strategy-retire ok" in out
 
 
+def test_notify_dispatches(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    assert main(["notify"], app=app) == 0
+    assert app.calls == [("notify",)]
+    assert "notify ok" in capsys.readouterr().out
+
+
 def test_preflight_strategy_dispatches_without_approval_flag(capsys):
     from trader.cli import main
 
@@ -526,6 +539,7 @@ def test_help_lists_all_commands(capsys):
         "strategy-versions",
         "strategy-promote",
         "strategy-retire",
+        "notify",
     ):
         assert command in help_text
 

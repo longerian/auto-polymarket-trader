@@ -600,6 +600,40 @@ class CodexTraderApp:
             key=key, version=version, new_text=new_text, action="retired"
         )
 
+    def notify(self) -> str:
+        from trader.notifications import build_digest, build_notifier_from_env
+
+        now = datetime.now(UTC)
+        row = self.storage.conn.execute(
+            "SELECT payload_json FROM audit_events WHERE kind = 'notification_sent' "
+            "ORDER BY created_at DESC, id DESC LIMIT 1"
+        ).fetchone()
+        if row is None:
+            since = datetime.fromisoformat("1970-01-01T00:00:00+00:00")
+        else:
+            since = datetime.fromisoformat(
+                json.loads(row["payload_json"])["sent_up_to"]
+            )
+        message = build_digest(self.storage, since=since, now=now)
+        notifier = build_notifier_from_env()
+        sink_name = notifier.sink.__class__.__name__
+        if message is None:
+            return (
+                f"notify: no new events since {since.isoformat()} "
+                f"(sink={sink_name})"
+            )
+        notifier.send(message)
+        self.storage.record_audit(
+            "notification_sent",
+            {
+                "sent_up_to": now.isoformat(),
+                "level": message.level,
+                "title": message.title,
+            },
+            now,
+        )
+        return f"notify: sent {message.level} digest via {sink_name}"
+
 
 class _CodexWorkflowActions:
     def __init__(
@@ -962,6 +996,10 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     retire.add_argument("--key", required=True)
     retire.add_argument("--version", required=True)
+    subcommands.add_parser(
+        "notify",
+        help="send a digest of new fills, settlements, and diagnostics",
+    )
     return parser
 
 
@@ -1035,6 +1073,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.strategy_promote(key=args.key, version=args.version)
     if args.command == "strategy-retire":
         return app.strategy_retire(key=args.key, version=args.version)
+    if args.command == "notify":
+        return app.notify()
     raise ValueError(f"unknown command: {args.command}")
 
 
