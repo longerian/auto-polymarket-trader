@@ -116,21 +116,24 @@ def _add_fill(
     size: str,
     fee: str | None,
     side: str = "BUY",
+    index: int = 0,
 ) -> None:
     order_id = db.reserve_submission(
-        f"key-{strategy_id}", strategy_id, (NOW - timedelta(hours=4)).isoformat()
+        f"key-{strategy_id}-{index}",
+        strategy_id,
+        (NOW - timedelta(hours=4)).isoformat(),
     )
     db.update_order(
         order_id,
         status="matched",
-        remote_order_id=f"remote-{strategy_id}",
+        remote_order_id=f"remote-{strategy_id}-{index}",
         payload_json="{}",
         updated_at=NOW - timedelta(hours=2),
     )
     db.upsert_order_fill(
         order_id,
         {
-            "remote_trade_id": f"trade-{strategy_id}",
+            "remote_trade_id": f"trade-{strategy_id}-{index}",
             "status": "confirmed",
             "matched_at": (NOW - timedelta(hours=2)).isoformat(),
             "token_id": strategy_id,
@@ -140,7 +143,7 @@ def _add_fill(
             "liquidity_role": "maker" if fee == "0" else "taker",
             "fee_rate": Decimal("30"),
             "fee_amount": None if fee is None else Decimal(fee),
-            "raw": {"id": f"trade-{strategy_id}"},
+            "raw": {"id": f"trade-{strategy_id}-{index}"},
         },
         NOW - timedelta(hours=2),
     )
@@ -245,9 +248,75 @@ def test_settlement_skips_unsupported_payload_schema_and_audits_blocker(
     assert "unsupported strategy payload schema" in payload["error"]
 
 
-def test_settlement_refuses_to_apply_buy_accounting_to_confirmed_sell_fill(
+def test_settlement_realizes_pnl_when_position_fully_sold_before_resolution(
     tmp_path,
 ) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_market_and_strategies(db)
+    # buy 5 @ 0.70 (fee 0.05), then sell 5 @ 0.90 (fee 0.05) before resolution
+    _add_fill(db, "executed-hit", price="0.70", size="5", fee="0.05", index=0)
+    _add_fill(
+        db, "executed-hit", price="0.90", size="5", fee="0.05", side="SELL", index=1
+    )
+    resolution = MarketResolution(
+        market_id="market-1",
+        resolved_at=NOW,
+        winning_outcome=Outcome.AWAY,
+        source_payload={"id": "event-1", "closed": True},
+    )
+
+    SettlementService(db, ResolutionPublic(resolution)).settle(NOW)
+
+    row = db.conn.execute(
+        "SELECT * FROM strategy_results WHERE strategy_id = ?",
+        ("executed-hit",),
+    ).fetchone()
+    # sell_proceeds 4.50 + settlement 0 (none left) - buy_cost 3.50 - fees 0.10
+    assert row["execution_status"] == "executed"
+    assert row["executed_shares"] == "0"
+    assert row["executed_cost"] == "3.50"
+    assert row["fee_amount"] == "0.10"
+    assert row["payout"] == "0"
+    assert row["realized_pnl"] == "0.90"
+    payload = json.loads(row["payload_json"])
+    assert payload["sell_proceeds"] == "4.50"
+    assert payload["buy_shares"] == "5"
+    assert payload["sell_shares"] == "5"
+
+
+def test_settlement_blends_partial_sale_with_remaining_settlement_payout(
+    tmp_path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _seed_market_and_strategies(db)
+    # executed-hit covers (HOME, AWAY); buy 5 @ 0.70, sell 2 @ 0.90, AWAY wins
+    _add_fill(db, "executed-hit", price="0.70", size="5", fee="0", index=0)
+    _add_fill(
+        db, "executed-hit", price="0.90", size="2", fee="0", side="SELL", index=1
+    )
+    resolution = MarketResolution(
+        market_id="market-1",
+        resolved_at=NOW,
+        winning_outcome=Outcome.AWAY,
+        source_payload={"id": "event-1", "closed": True},
+    )
+
+    SettlementService(db, ResolutionPublic(resolution)).settle(NOW)
+
+    row = db.conn.execute(
+        "SELECT realized_pnl, executed_shares, payout FROM strategy_results "
+        "WHERE strategy_id = ?",
+        ("executed-hit",),
+    ).fetchone()
+    # sell_proceeds 1.80 + settlement 3.00 (3 remaining hit) - buy_cost 3.50 - 0
+    assert row["realized_pnl"] == "1.30"
+    assert row["executed_shares"] == "3"
+    assert row["payout"] == "3"
+
+
+def test_settlement_blocks_sell_without_matching_buy(tmp_path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()
     _seed_market_and_strategies(db)
@@ -264,11 +333,12 @@ def test_settlement_refuses_to_apply_buy_accounting_to_confirmed_sell_fill(
     SettlementService(db, ResolutionPublic(resolution)).settle(NOW)
 
     row = db.conn.execute(
-        "SELECT * FROM strategy_results WHERE strategy_id = ?",
+        "SELECT execution_status, realized_pnl, payload_json "
+        "FROM strategy_results WHERE strategy_id = ?",
         ("executed-hit",),
     ).fetchone()
     assert row["execution_status"] == "fee_incomplete"
     assert row["realized_pnl"] is None
     assert json.loads(row["payload_json"])["actual_result_blocker"] == (
-        "SELL fill unsupported"
+        "sell exceeds buy"
     )
