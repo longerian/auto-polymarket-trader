@@ -1,23 +1,30 @@
 #!/usr/bin/env python3
-"""Drive an agentic CLI (Kimi CLI by default) to produce daily research.
+"""Produce daily research via an agentic CLI, optionally backed by a deep
+research engine.
 
-This wrapper deliberately does NOT do any research itself. Research quality
-comes from the agent's own deep-research ability (web search, source
-cross-checking, iterative reasoning). The wrapper only:
+Two engines, same fail-closed contract:
 
-1. renders the task prompt from ``scripts/research-agent-prompt.md``;
-2. invokes the agent headless (``kimi -p "<prompt>"``) in the project root;
-3. validates whatever research files appeared against the strict
-   ``ResearchAssessment`` schema via ``trader.research.load_research``.
+- ``agent`` (default): invoke an agentic CLI (Kimi CLI by default) headless
+  with ``scripts/research-agent-prompt.md``. The agent does the web research
+  itself. Free beyond the agent's own subscription.
 
-Everything fails closed: a missing agent, a non-zero agent exit, or an
-invalid research file leaves the candidate unresearched, which keeps it
-NO TRADE in ``daily-finalize``. The wrapper never touches trading
-credentials, orders, or the live gateway.
+- ``gpt-researcher``: two stages. First the GPT Researcher package
+  (https://github.com/assafelovic/gpt-researcher) runs a real deep-research
+  pipeline per candidate and writes a markdown report to
+  ``runs/<RUN_ID>/reports/<candidate-key>.md``; then the agentic CLI converts
+  each report into a schema-valid ``research/<candidate-key>.json`` using
+  ``scripts/research-convert-prompt.md``. LLM and search access are configured
+  through GPT Researcher's environment variables (see ``.env.example``).
+
+The wrapper itself never does research and never touches trading credentials,
+orders, or the live gateway. Every produced file is validated with
+``trader.research.load_research``; missing or invalid output leaves the
+candidate in ``awaiting_research`` and therefore NO TRADE.
 
 Usage (between daily-prepare and daily-finalize):
 
     python scripts/kimi_research.py --run <RUN_ID>
+    python scripts/kimi_research.py --run <RUN_ID> --engine gpt-researcher
     python scripts/kimi_research.py --run <RUN_ID> --t2
 
 Unattended file writes require the agent's auto-approval mode (Kimi CLI
@@ -27,6 +34,7 @@ YOLO mode); pass it through explicitly, e.g.:
 """
 
 import argparse
+import asyncio
 import shutil
 import subprocess
 import sys
@@ -37,11 +45,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from trader.daily import DailyManifest  # noqa: E402
+from trader.daily import DailyCandidate, DailyManifest  # noqa: E402
 from trader.research import ResearchError, load_research  # noqa: E402
 
 DEFAULT_TEMPLATE = PROJECT_ROOT / "scripts" / "research-agent-prompt.md"
+DEFAULT_CONVERT_TEMPLATE = PROJECT_ROOT / "scripts" / "research-convert-prompt.md"
 DEFAULT_TIMEOUT_SECONDS = 1800
+DR_REPORT_DIR_NAME = "reports"
+
+
+class DrEngineError(RuntimeError):
+    """Fail-closed error raised by the deep-research engine stage."""
 
 
 @dataclass(frozen=True)
@@ -58,11 +72,13 @@ def render_prompt(
     run_id: str,
     research_dir: str,
     candidates: list[tuple[str, str]],
+    report_dir: str = "",
 ) -> str:
     listing = "\n".join(f"- {key}: {match}" for key, match in candidates)
     return (
         template.replace("{RUN_ID}", run_id)
         .replace("{RESEARCH_DIR}", research_dir)
+        .replace("{REPORT_DIR}", report_dir)
         .replace("{CANDIDATES}", listing or "- (none)")
     )
 
@@ -120,12 +136,93 @@ def run_agent(
     return process.returncode
 
 
+def build_dr_query(candidate: DailyCandidate) -> str:
+    return (
+        f"Pre-match research for a 90-minute football prediction market: "
+        f"{candidate.home_team} vs {candidate.away_team} "
+        f"({candidate.competition}), kickoff "
+        f"{candidate.kickoff_beijing:%Y-%m-%d %H:%M} Beijing time. "
+        f"Investigate recent form, injuries, suspensions, expected or "
+        f"confirmed lineups, schedule congestion, travel, weather, and "
+        f"head-to-head. Assess the most likely 90-minute result "
+        f"(home win / draw / away win) and the strongest case against it. "
+        f"Market question: {candidate.question}"
+    )
+
+
+def run_dr_research(query: str, report_path: Path) -> None:
+    """Run GPT Researcher for one query and save the markdown report."""
+    try:
+        from gpt_researcher import GPTResearcher
+    except ImportError as exc:
+        raise DrEngineError(
+            "gpt-researcher is not installed; run "
+            "`pip install gpt-researcher` and configure the environment "
+            "(see .env.example)"
+        ) from exc
+
+    async def _research() -> str:
+        researcher = GPTResearcher(query=query, report_type="research_report")
+        await researcher.conduct_research()
+        return await researcher.write_report()
+
+    try:
+        report = asyncio.run(_research())
+    except DrEngineError:
+        raise
+    except Exception as exc:
+        raise DrEngineError(
+            f"gpt-researcher failed: {type(exc).__name__}: {exc}"
+        ) from exc
+    if not report or not report.strip():
+        raise DrEngineError("gpt-researcher returned an empty report")
+    _atomic_write(report_path, report.rstrip() + "\n")
+
+
+def _atomic_write(path: Path, content: str) -> None:
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(content, encoding="utf-8")
+    temporary.replace(path)
+
+
+def _run_dr_stage(
+    pending: list[ResearchCheck],
+    manifest: DailyManifest,
+    reports_dir: Path,
+) -> tuple[list[DailyCandidate], list[tuple[str, str]]]:
+    """Run deep research for each pending candidate.
+
+    Returns the candidates that got a report, and (key, reason) failures.
+    """
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    pending_keys = {check.candidate_key for check in pending}
+    succeeded: list[DailyCandidate] = []
+    failed: list[tuple[str, str]] = []
+    for candidate in manifest.candidates:
+        if candidate.candidate_key not in pending_keys:
+            continue
+        report_path = reports_dir / f"{candidate.candidate_key}.md"
+        print(f"deep research: {candidate.candidate_key}...")
+        try:
+            run_dr_research(build_dr_query(candidate), report_path)
+        except DrEngineError as exc:
+            print(
+                f"deep research failed: {candidate.candidate_key}: {exc}",
+                file=sys.stderr,
+            )
+            failed.append((candidate.candidate_key, str(exc)))
+            continue
+        succeeded.append(candidate)
+    return succeeded, failed
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="kimi_research",
         description=(
-            "Invoke an agentic CLI headless to write daily-run research "
-            "JSON, then validate the result fail-closed."
+            "Produce daily-run research JSON via an agentic CLI, optionally "
+            "backed by the GPT Researcher deep-research engine. Validates "
+            "every output fail-closed."
         ),
     )
     parser.add_argument("--run", required=True, help="daily run ID")
@@ -135,6 +232,15 @@ def main(argv: list[str] | None = None) -> int:
         help="research the T-2 manifest instead of the T-24 manifest",
     )
     parser.add_argument("--runs-dir", default="runs", help="runs directory")
+    parser.add_argument(
+        "--engine",
+        choices=("agent", "gpt-researcher"),
+        default="agent",
+        help=(
+            "research engine: 'agent' = the agent CLI researches directly; "
+            "'gpt-researcher' = deep-research reports + agent conversion"
+        ),
+    )
     parser.add_argument(
         "--agent",
         default="kimi",
@@ -154,13 +260,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--prompt-template",
-        default=str(DEFAULT_TEMPLATE),
-        help="prompt template file",
+        default=None,
+        help="prompt template file (default depends on --engine)",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="print the rendered prompt without invoking the agent",
+        help="print the rendered prompt without invoking anything",
     )
     args = parser.parse_args(argv)
 
@@ -180,33 +286,69 @@ def main(argv: list[str] | None = None) -> int:
     if not pending:
         print("all candidates already have valid research; nothing to do")
         return 0
+    pending_keys = {check.candidate_key for check in pending}
+    pending_candidates = [
+        (
+            candidate.candidate_key,
+            f"{candidate.home_team} vs {candidate.away_team}",
+        )
+        for candidate in manifest.candidates
+        if candidate.candidate_key in pending_keys
+    ]
 
-    template_path = Path(args.prompt_template)
+    if args.prompt_template is not None:
+        template_path = Path(args.prompt_template)
+    elif args.engine == "gpt-researcher":
+        template_path = DEFAULT_CONVERT_TEMPLATE
+    else:
+        template_path = DEFAULT_TEMPLATE
     try:
         template = template_path.read_text(encoding="utf-8")
     except OSError as exc:
         print(f"prompt template unreadable: {exc}", file=sys.stderr)
         return 2
 
-    pending_keys = {check.candidate_key for check in pending}
-    prompt = render_prompt(
-        template,
-        run_id=args.run,
-        research_dir=research_dir_name,
-        candidates=[
+    if args.engine == "gpt-researcher":
+        if args.dry_run:
+            for candidate in manifest.candidates:
+                if candidate.candidate_key in pending_keys:
+                    print(build_dr_query(candidate))
+                    print("---")
+            return 0
+        succeeded, dr_failed = _run_dr_stage(
+            pending, manifest, run_dir / DR_REPORT_DIR_NAME
+        )
+        if not succeeded:
+            print(
+                "deep research produced no reports; nothing to convert",
+                file=sys.stderr,
+            )
+            return 1
+        prompt_candidates = [
             (
                 candidate.candidate_key,
                 f"{candidate.home_team} vs {candidate.away_team}",
             )
-            for candidate in manifest.candidates
-            if candidate.candidate_key in pending_keys
-        ],
+            for candidate in succeeded
+        ]
+        report_dir = f"runs/{args.run}/{DR_REPORT_DIR_NAME}"
+    else:
+        dr_failed = []
+        prompt_candidates = pending_candidates
+        report_dir = ""
+
+    prompt = render_prompt(
+        template,
+        run_id=args.run,
+        research_dir=research_dir_name,
+        candidates=prompt_candidates,
+        report_dir=report_dir,
     )
     if args.dry_run:
         print(prompt)
         return 0
 
-    print(f"invoking {args.agent} for {len(pending)} candidate(s)...")
+    print(f"invoking {args.agent} for {len(prompt_candidates)} candidate(s)...")
     try:
         returncode = run_agent(args.agent, prompt, args.agent_arg, args.timeout)
     except FileNotFoundError as exc:
@@ -230,6 +372,8 @@ def main(argv: list[str] | None = None) -> int:
         print(line, file=sys.stderr if check.status != "valid" else sys.stdout)
         if check.status != "valid" and check.candidate_key in pending_keys:
             unresolved += 1
+    for key, reason in dr_failed:
+        print(f"deep research failed: {key}: {reason}", file=sys.stderr)
     if unresolved:
         print(
             f"{unresolved} candidate(s) still unresearched; they stay NO TRADE",
