@@ -8,24 +8,28 @@
 ## A. 非 Codex 研究路径 ✅ 已完成 (2026-07-22)
 
 交易/风控/执行代码与「谁做研究」完全解耦：唯一契约是符合
-`ResearchAssessment` schema 的 `research_*.json`。两条路径均已落地，
-执行与审批闸门不变：
+`ResearchAssessment` schema 的 `research_*.json`。执行与审批闸门不变。
 
 - **A1 手动 Kimi 流程**：已写入 README「Research without Codex」一节，
   空白契约模板见 `docs/research-template.json`。追求 App 级报告质量时，
   用 Kimi App 的「深度研究」跑候选，再转成 research JSON。
-- **A2 自动化**：未采用自建 LLM 研究模块的方案——手写 prompt + 裸 API
-  循环的研究质量不如 agentic CLI 自带的搜索推理。改为薄封装
-  `scripts/kimi_research.py`：渲染 `scripts/research-agent-prompt.md`，
-  headless 调用 Kimi CLI（`kimi -p`，无人值守加 `--agent-arg --yolo`），
-  产出研究 JSON 后用 `load_research` 严格校验，失败即 fail-closed
-  （候选保持 `awaiting_research` 即 NO TRADE）。
+- **A2 自动化**：未采用自建 LLM 研究模块的方案。`scripts/kimi_research.py`
+  提供两个引擎，产出统一经 `load_research` 严格校验，失败即 fail-closed
+  （候选保持 `awaiting_research` 即 NO TRADE）：
+  - `--engine agent`（默认）：headless 调 Kimi CLI（`kimi -p`，无人值守加
+    `--agent-arg --yolo`），由其自带的联网搜索完成研究。零 API 费用，
+    全走 CLI 会员额度；prompt 模板即事实上的 deep-research skill。
+  - `--engine gpt-researcher`：GPT Researcher 跑真深度研究流水线，
+    每场产出 `reports/<key>.md`，再由 Kimi CLI 按
+    `scripts/research-convert-prompt.md` 转成 schema JSON（只许用报告
+    里的 claim 和 URL）。LLM/搜索走环境变量，可把 `OPENAI_BASE_URL`
+    指到 Kimi Code 端点（`https://api.kimi.com/coding/v1`）用会员额度；
+    embedding 需另配（该端点无 embeddings 接口）。
 - **能力边界（重要）**：Kimi CLI 是带联网搜索的通用 agent，**不是**
   Kimi App 的「深度研究」（Kimi-Researcher）流水线；后者仅 App/网页端
-  可用，无 API。窄口径的赛前事实核查 CLI 通常够用；高 stakes 场次走
-  A1 + App 深度研究。
-- 后续评估要点：搜索质量、来源可核验性、schema 稳定性、成本与限流；
-  若官方开放 Deep Research API，经 `--agent` 口子接入。
+  可用，无 API。高 stakes 场次走 A1 + App 深度研究。
+- 后续评估要点：两引擎对比（搜索质量、来源可核验性、schema 稳定性、
+  成本与限流）；若官方开放 Deep Research API，经 `--agent` 口子接入。
 
 ---
 
