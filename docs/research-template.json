@@ -1,0 +1,21 @@
+{
+  "template_only": true,
+  "market_id": "<market id copied exactly from candidates.json>",
+  "researched_at": "<current UTC timestamp, ISO-8601>",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "<low|medium|high>",
+  "market_consistency": "<aligned|conflict>",
+  "evidence": [
+    {
+      "claim": "<specific factual claim>",
+      "source_url": "<real https URL>",
+      "source_name": "<publication name>",
+      "published_at": "<UTC ISO-8601 or null>",
+      "supports": "<home|draw|away|null>",
+      "reliability_note": "<why this source is usable>"
+    }
+  ],
+  "veto_reasons": [],
+  "contrary_case": "<strongest evidence against the preferred result; required>",
+  "summary": "<concise conclusion>"
+}
