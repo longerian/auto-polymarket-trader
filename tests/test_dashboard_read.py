@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from trader.dashboard_models import MoneyMetric
+from trader.dashboard_models import Freshness, MoneyMetric
 from trader.dashboard_read import DashboardReadStore
 from trader.models import OrderDraft
 from trader.storage import Storage
@@ -713,6 +713,61 @@ def test_diagnostics_external_activity_is_empty_when_table_absent(tmp_path):
         "count": 0,
         "recent": [],
     }
+
+
+def _manual_sync_database(tmp_path, captured_at):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO account_snapshots("
+            "captured_at, cash, position_value, equity, open_risk"
+            ") VALUES (?, '55.34', '20.12', '75.46', '0.74')",
+            (captured_at,),
+        )
+    return path
+
+
+def test_latest_sync_health_falls_back_to_recent_account_snapshot(tmp_path):
+    # Manual `python trader.py sync` writes no workflow "syncing" attempt,
+    # so the health cell must derive freshness from the account snapshot.
+    path = _manual_sync_database(tmp_path, "2026-07-19T07:58:00Z")
+
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+
+    assert health["latest_sync"]["status"] == "ready"
+    assert health["latest_sync"]["freshness"] == Freshness.FRESH
+    assert health["latest_sync"]["detail"] == "手动同步账户快照"
+    assert health["latest_sync"]["observed_at"] is not None
+
+
+def test_latest_sync_health_review_when_manual_snapshot_is_stale(tmp_path):
+    path = _manual_sync_database(tmp_path, "2026-07-18T20:00:00Z")
+
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+
+    assert health["latest_sync"]["status"] == "review"
+    assert health["latest_sync"]["detail"] == "手动同步已过期，建议重新 sync"
+
+
+def test_latest_sync_health_unavailable_without_any_sync_evidence(tmp_path):
+    path = tmp_path / "trader.db"
+    Storage.open(path).initialize()
+
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+
+    assert health["latest_sync"]["status"] == "unavailable"
+    assert health["latest_sync"]["detail"] == "暂无持久化证据"
 
 
 def test_order_timeline_is_chronological_and_uses_durable_evidence(
