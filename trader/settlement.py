@@ -111,39 +111,69 @@ def _calculate_strategy_result(
             "realized_pnl": None,
         }
 
-    shares = sum((Decimal(row["size"]) for row in fills), Decimal(0))
-    cost = sum(
-        (Decimal(row["price"]) * Decimal(row["size"]) for row in fills),
+    buys = [row for row in fills if str(row["side"]).upper() == "BUY"]
+    sells = [row for row in fills if str(row["side"]).upper() == "SELL"]
+    buy_shares = sum((Decimal(row["size"]) for row in buys), Decimal(0))
+    sell_shares = sum((Decimal(row["size"]) for row in sells), Decimal(0))
+    buy_cost = sum(
+        (Decimal(row["price"]) * Decimal(row["size"]) for row in buys),
         Decimal(0),
     )
-    payout = shares if hit else Decimal(0)
+    sell_proceeds = sum(
+        (Decimal(row["price"]) * Decimal(row["size"]) for row in sells),
+        Decimal(0),
+    )
+    remaining = buy_shares - sell_shares
     exact_fees = all(row["fee_amount"] is not None for row in fills)
-    buy_only = all(str(row["side"]).upper() == "BUY" for row in fills)
-    if not exact_fees or not buy_only:
-        reason = "fee amount unavailable" if not exact_fees else "SELL fill unsupported"
+    if remaining < 0:
         return {
             **base,
             "execution_status": "fee_incomplete",
-            "executed_shares": shares,
-            "executed_cost": cost,
+            "executed_shares": None,
+            "executed_cost": None,
             "fee_amount": None,
-            "payout": payout,
+            "payout": None,
             "realized_pnl": None,
             "payload": {
                 **base["payload"],
-                "actual_result_blocker": reason,
+                "actual_result_blocker": "sell exceeds buy",
+                "buy_shares": str(buy_shares),
+                "sell_shares": str(sell_shares),
+            },
+        }
+    if not exact_fees:
+        return {
+            **base,
+            "execution_status": "fee_incomplete",
+            "executed_shares": remaining,
+            "executed_cost": buy_cost,
+            "fee_amount": None,
+            "payout": remaining if hit else Decimal("0"),
+            "realized_pnl": None,
+            "payload": {
+                **base["payload"],
+                "actual_result_blocker": "fee amount unavailable",
+                "buy_shares": str(buy_shares),
+                "sell_shares": str(sell_shares),
             },
         }
 
     fee_amount = sum(
         (Decimal(row["fee_amount"]) for row in fills), Decimal(0)
     )
+    settlement_payout = remaining if hit else Decimal("0")
     return {
         **base,
         "execution_status": "executed",
-        "executed_shares": shares,
-        "executed_cost": cost,
+        "executed_shares": remaining,
+        "executed_cost": buy_cost,
         "fee_amount": fee_amount,
-        "payout": payout,
-        "realized_pnl": payout - cost - fee_amount,
+        "payout": settlement_payout,
+        "realized_pnl": sell_proceeds + settlement_payout - buy_cost - fee_amount,
+        "payload": {
+            **base["payload"],
+            "buy_shares": str(buy_shares),
+            "sell_shares": str(sell_shares),
+            "sell_proceeds": str(sell_proceeds),
+        },
     }

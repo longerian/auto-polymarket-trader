@@ -79,6 +79,8 @@ class CodexTraderApp:
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
         self.storage.initialize(self.config.strategies)
+        self.config_path = Path(config_path)
+        self.db_path = Path(db_path)
         self.reports_dir = Path(reports_dir)
         self.runs_dir = Path(runs_dir)
         self._public: Any | None = public
@@ -522,6 +524,117 @@ class CodexTraderApp:
             f"canceled={len(summary.canceled)} not_canceled={len(summary.not_canceled)}"
         )
 
+    def health(self) -> str:
+        from trader.health import HealthService
+
+        report = HealthService(self.storage).check(datetime.now(UTC))
+        lines = [f"health: {report.status}"]
+        for item in report.checks:
+            lines.append(f"  {item.status:<9} {item.name}: {item.detail}")
+        return "\n".join(lines)
+
+    def db_backup(self, *, backup_dir: str | Path, keep: int) -> str:
+        from trader.health import backup_database
+
+        summary = backup_database(
+            self.db_path, Path(backup_dir), keep=keep, now=datetime.now(UTC)
+        )
+        return (
+            f"backed up {self.db_path} -> {summary.destination} "
+            f"bytes={summary.bytes_copied} pruned={summary.pruned}"
+        )
+
+    def strategy_versions(self) -> str:
+        from trader.strategy_management import list_strategy_versions
+
+        rows = list_strategy_versions(self.config, self.storage)
+        if not rows:
+            return "strategy versions: none configured"
+        lines = ["strategy versions:"]
+        for row in rows:
+            params = ",".join(f"{k}={v}" for k, v in row.parameters.items())
+            lines.append(
+                f"  {row.key}/{row.version} lifecycle={row.lifecycle} "
+                f"schema={row.payload_schema_version} "
+                f"generated={row.generated_count} executed={row.executed_count} "
+                f"params={params}"
+            )
+        return "\n".join(lines)
+
+    def _apply_strategy_lifecycle(
+        self, *, key: str, version: str, new_text: str, action: str
+    ) -> str:
+        from trader.config import load_config_from_text
+
+        # Validate before writing so a bad edit never lands on disk.
+        new_config = load_config_from_text(new_text)
+        self.config_path.write_text(new_text, encoding="utf-8")
+        self.config = new_config
+        self.storage.initialize(self.config.strategies)
+        self.storage.record_audit(
+            "strategy_lifecycle_change",
+            {"action": action, "key": key, "version": version},
+            datetime.now(UTC),
+        )
+        return (
+            f"{action} {key}/{version}; config updated and re-registered "
+            f"({self.config_path})"
+        )
+
+    def strategy_promote(self, *, key: str, version: str) -> str:
+        from trader.strategy_management import promote_strategy
+
+        new_text = promote_strategy(
+            self.config_path.read_text(encoding="utf-8"), key, version
+        )
+        return self._apply_strategy_lifecycle(
+            key=key, version=version, new_text=new_text, action="promoted"
+        )
+
+    def strategy_retire(self, *, key: str, version: str) -> str:
+        from trader.strategy_management import retire_strategy
+
+        new_text = retire_strategy(
+            self.config_path.read_text(encoding="utf-8"), key, version
+        )
+        return self._apply_strategy_lifecycle(
+            key=key, version=version, new_text=new_text, action="retired"
+        )
+
+    def notify(self) -> str:
+        from trader.notifications import build_digest, build_notifier_from_env
+
+        now = datetime.now(UTC)
+        row = self.storage.conn.execute(
+            "SELECT payload_json FROM audit_events WHERE kind = 'notification_sent' "
+            "ORDER BY created_at DESC, id DESC LIMIT 1"
+        ).fetchone()
+        if row is None:
+            since = datetime.fromisoformat("1970-01-01T00:00:00+00:00")
+        else:
+            since = datetime.fromisoformat(
+                json.loads(row["payload_json"])["sent_up_to"]
+            )
+        message = build_digest(self.storage, since=since, now=now)
+        notifier = build_notifier_from_env()
+        sink_name = notifier.sink.__class__.__name__
+        if message is None:
+            return (
+                f"notify: no new events since {since.isoformat()} "
+                f"(sink={sink_name})"
+            )
+        notifier.send(message)
+        self.storage.record_audit(
+            "notification_sent",
+            {
+                "sent_up_to": now.isoformat(),
+                "level": message.level,
+                "title": message.title,
+            },
+            now,
+        )
+        return f"notify: sent {message.level} digest via {sink_name}"
+
 
 class _CodexWorkflowActions:
     def __init__(
@@ -863,6 +976,31 @@ def _build_parser() -> argparse.ArgumentParser:
         help="diagnose public sports discovery and market parsing",
     )
     diagnose.add_argument("--days", type=int, default=30)
+    subcommands.add_parser("health", help="check database and operations health")
+    db_backup = subcommands.add_parser(
+        "db-backup", help="copy the database to a timestamped backup file"
+    )
+    db_backup.add_argument("--dir", default="backups")
+    db_backup.add_argument("--keep", type=int, default=10)
+    subcommands.add_parser(
+        "strategy-versions", help="list configured strategy definitions"
+    )
+    promote = subcommands.add_parser(
+        "strategy-promote",
+        help="promote a strategy version to live in config.toml",
+    )
+    promote.add_argument("--key", required=True)
+    promote.add_argument("--version", required=True)
+    retire = subcommands.add_parser(
+        "strategy-retire",
+        help="retire a strategy version in config.toml",
+    )
+    retire.add_argument("--key", required=True)
+    retire.add_argument("--version", required=True)
+    subcommands.add_parser(
+        "notify",
+        help="send a digest of new fills, settlements, and diagnostics",
+    )
     return parser
 
 
@@ -926,6 +1064,18 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.cancel_all()
     if args.command == "diagnose-leagues":
         return app.diagnose_leagues(days=args.days)
+    if args.command == "health":
+        return app.health()
+    if args.command == "db-backup":
+        return app.db_backup(backup_dir=args.dir, keep=args.keep)
+    if args.command == "strategy-versions":
+        return app.strategy_versions()
+    if args.command == "strategy-promote":
+        return app.strategy_promote(key=args.key, version=args.version)
+    if args.command == "strategy-retire":
+        return app.strategy_retire(key=args.key, version=args.version)
+    if args.command == "notify":
+        return app.notify()
     raise ValueError(f"unknown command: {args.command}")
 
 

@@ -142,6 +142,30 @@ class FakeCliApp:
         self.calls.append(("cancel-all",))
         return "cancel ok"
 
+    def health(self) -> str:
+        self.calls.append(("health",))
+        return "health ok"
+
+    def db_backup(self, *, backup_dir, keep) -> str:
+        self.calls.append(("db-backup", backup_dir, keep))
+        return "db-backup ok"
+
+    def strategy_versions(self) -> str:
+        self.calls.append(("strategy-versions",))
+        return "strategy-versions ok"
+
+    def strategy_promote(self, *, key, version) -> str:
+        self.calls.append(("strategy-promote", key, version))
+        return "strategy-promote ok"
+
+    def strategy_retire(self, *, key, version) -> str:
+        self.calls.append(("strategy-retire", key, version))
+        return "strategy-retire ok"
+
+    def notify(self) -> str:
+        self.calls.append(("notify",))
+        return "notify ok"
+
 
 class FakeOperationsCliApp(FakeCliApp):
     def __init__(self):
@@ -366,6 +390,60 @@ def test_settle_dispatches_as_public_only_command(capsys):
     assert "settle ok" in capsys.readouterr().out
 
 
+def test_health_dispatches_without_live_gateway(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(["health"], app=app) == 0
+    assert app.calls == [("health",)]
+    assert app.live_gateway_build_count == 0
+    assert "health ok" in capsys.readouterr().out
+
+
+def test_db_backup_dispatches_with_dir_and_keep(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(
+        ["db-backup", "--dir", "backups", "--keep", "7"], app=app
+    ) == 0
+    assert app.calls == [("db-backup", "backups", 7)]
+    assert "db-backup ok" in capsys.readouterr().out
+
+
+def test_strategy_commands_dispatch(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    assert main(["strategy-versions"], app=app) == 0
+    assert main(
+        ["strategy-promote", "--key", "k", "--version", "1.0.0"], app=app
+    ) == 0
+    assert main(
+        ["strategy-retire", "--key", "k", "--version", "1.0.0"], app=app
+    ) == 0
+    assert app.calls == [
+        ("strategy-versions",),
+        ("strategy-promote", "k", "1.0.0"),
+        ("strategy-retire", "k", "1.0.0"),
+    ]
+    out = capsys.readouterr().out
+    assert "strategy-versions ok" in out
+    assert "strategy-promote ok" in out
+    assert "strategy-retire ok" in out
+
+
+def test_notify_dispatches(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    assert main(["notify"], app=app) == 0
+    assert app.calls == [("notify",)]
+    assert "notify ok" in capsys.readouterr().out
+
+
 def test_preflight_strategy_dispatches_without_approval_flag(capsys):
     from trader.cli import main
 
@@ -458,6 +536,12 @@ def test_help_lists_all_commands(capsys):
         "daily-approve",
         "diagnostics",
         "settle",
+        "health",
+        "db-backup",
+        "strategy-versions",
+        "strategy-promote",
+        "strategy-retire",
+        "notify",
     ):
         assert command in help_text
 

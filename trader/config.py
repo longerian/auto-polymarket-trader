@@ -105,3 +105,8 @@ def load_config(path: str | Path = "config.toml") -> AppConfig:
     with Path(path).open("rb") as config_file:
         config_data = tomllib.load(config_file)
     return AppConfig.model_validate(config_data)
+
+
+def load_config_from_text(text: str) -> AppConfig:
+    """Validate a config document without writing it to disk."""
+    return AppConfig.model_validate(tomllib.loads(text))

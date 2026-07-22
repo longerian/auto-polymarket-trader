@@ -373,6 +373,51 @@ If a taker fill does not contain an authoritative fee amount, the result is
 `fee_incomplete` and exact realized P&L remains blank. Hypothetical evaluation
 is never added to account P&L or the equity curve.
 
+SELL fills are accounted for: realized P&L blends sale proceeds with the
+settlement payout of any shares still held at resolution
+(`sell_proceeds + settlement_payout - buy_cost - fees`). Selling more than was
+bought stays fail-closed as `fee_incomplete`.
+
+## Operations: health, backup, strategy versions, notifications
+
+```powershell
+python trader.py health
+python trader.py db-backup --dir backups --keep 14
+python trader.py strategy-versions
+python trader.py strategy-promote --key football_1x2_coverage --version 1.1.0
+python trader.py strategy-retire --key football_1x2_coverage --version 1.0.0
+python trader.py notify
+```
+
+`health` reports a worst-case `ok`/`warn`/`degraded` status from migrations,
+open diagnostics, stuck orders (`pending_submit`, stale/fresh
+`unknown_remote`), failed workflows, and recent failure audit events. Use it
+as the gate before any unattended run.
+
+`db-backup` copies the database via the SQLite backup API to a timestamped
+file and prunes old copies to `--keep`.
+
+Strategy lifecycle is owned by `config.toml` (the database re-syncs from it on
+every startup), so `strategy-promote` and `strategy-retire` edit the config
+file in place — promote also retires the previously live version of the same
+key — validate the result, and re-register immediately. `strategy-versions`
+lists each definition with generated and executed counts.
+
+`notify` sends a digest of new fills, settlements, and open diagnostics since
+the last notification. Configure a sink via environment variables
+(`TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID`, or `NOTIFICATION_WEBHOOK_URL`
+optionally with `NOTIFICATION_WEBHOOK_TOKEN`); without credentials it is a
+no-op and the digest is printed locally.
+
+## Unattended scheduling
+
+`scripts/daily-cycle.ps1` runs the safe read-only cycle
+(`health -> db-backup -> daily-run --read-only -> sync -> settle -> notify`),
+aborting on degraded health and never submitting orders. See
+[docs/scheduling.md](docs/scheduling.md) for the Windows Task Scheduler setup,
+the prerequisites (health + notifications + a manual sync/settle first), and
+how research is supplied unattended (Codex Automation or an LLM adapter).
+
 ## Auto-mode warning
 
 Auto mode is not a shortcut around safety. It only removes the manual
