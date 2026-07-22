@@ -205,6 +205,35 @@ Use `--dry-run` to inspect the exact prompt before invoking the agent. Any
 agent CLI with a `-p "<prompt>"` headless mode can be substituted via
 `--agent`.
 
+### Engine choice: `--engine agent` vs `--engine gpt-researcher`
+
+The default `agent` engine asks the CLI to do the web research itself — free
+beyond the agent subscription and good for narrow fact checks. The optional
+`gpt-researcher` engine puts a real deep-research pipeline in front
+([GPT Researcher](https://github.com/assafelovic/gpt-researcher), pip
+installable):
+
+```powershell
+pip install gpt-researcher
+python scripts/kimi_research.py --run RUN_ID --engine gpt-researcher
+```
+
+Stage one runs GPT Researcher per candidate and writes
+`runs/<RUN_ID>/reports/<candidate-key>.md`; stage two asks the agent CLI to
+convert each report into the strict research JSON using
+`scripts/research-convert-prompt.md` — it may only use claims and URLs from
+the report. Engine failures skip that candidate fail-closed, and if no report
+exists the agent is never invoked.
+
+LLM and search access are configured through environment variables (see
+`.env.example`). To bill LLM usage against a Kimi membership instead of
+per-token platform billing, point `OPENAI_BASE_URL` at the OpenAI-compatible
+Kimi Code endpoint (`https://api.kimi.com/coding/v1`, key from the Kimi Code
+Console, e.g. `SMART_LLM=openai:k3`). Two caveats: that endpoint is intended
+for third-party development tools, and it has **no embeddings API** — GPT
+Researcher needs embeddings for context compression, so configure `EMBEDDING`
+against a separate provider (for example a local Ollama embedding model).
+
 ### Manual: any AI chat (including the app's Deep Research)
 
 1. Run `python trader.py daily-prepare --hours 48`.
