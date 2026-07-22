@@ -132,13 +132,15 @@ def _template(tmp_path: Path) -> Path:
 
 def test_render_prompt_substitutes_placeholders():
     prompt = kimi_research.render_prompt(
-        "run={RUN_ID} dir={RESEARCH_DIR}\n{CANDIDATES}",
+        "run={RUN_ID} dir={RESEARCH_DIR} reports={REPORT_DIR}\n{CANDIDATES}",
         run_id="R1",
         research_dir="research",
+        report_dir="reports",
         candidates=[("m001", "Home vs Away")],
     )
     assert "run=R1" in prompt
     assert "dir=research" in prompt
+    assert "reports=reports" in prompt
     assert "- m001: Home vs Away" in prompt
 
 
@@ -268,3 +270,127 @@ def test_main_no_pending_work_exits_zero(tmp_path: Path, capsys):
     )
     assert code == 0
     assert "nothing to do" in capsys.readouterr().out
+
+
+def test_dr_engine_dry_run_prints_queries(tmp_path: Path, capsys):
+    run_dir = _write_run(tmp_path, [_candidate()])
+    code = kimi_research.main(
+        [
+            "--run",
+            run_dir.name,
+            "--runs-dir",
+            str(tmp_path),
+            "--engine",
+            "gpt-researcher",
+            "--dry-run",
+        ]
+    )
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "Home vs Away" in out
+    assert "90-minute" in out
+
+
+@posix_only
+def test_dr_engine_success_writes_report_then_validates(
+    tmp_path: Path, monkeypatch, capsys
+):
+    run_dir = _write_run(tmp_path, [_candidate()])
+    agent = _stub_agent(tmp_path)
+    template = _template(tmp_path)
+    target = run_dir / "research" / "m001.json"
+    monkeypatch.setenv("STUB_WRITE_PATH", str(target))
+    monkeypatch.setenv("STUB_PAYLOAD", json.dumps(VALID_ASSESSMENT))
+
+    def fake_dr(query, report_path):
+        assert "Home vs Away" in query
+        report_path.write_text("# fake report\n", encoding="utf-8")
+
+    monkeypatch.setattr(kimi_research, "run_dr_research", fake_dr)
+    code = kimi_research.main(
+        [
+            "--run",
+            run_dir.name,
+            "--runs-dir",
+            str(tmp_path),
+            "--engine",
+            "gpt-researcher",
+            "--prompt-template",
+            str(template),
+            "--agent",
+            str(agent),
+        ]
+    )
+    assert code == 0
+    assert (run_dir / "reports" / "m001.md").exists()
+    assert target.exists()
+
+
+@posix_only
+def test_dr_engine_failure_continues_and_stays_no_trade(
+    tmp_path: Path, monkeypatch
+):
+    run_dir = _write_run(
+        tmp_path,
+        [_candidate("m001", "market-1"), _candidate("m002", "market-2")],
+    )
+    template = _template(tmp_path)
+
+    calls = []
+
+    def fake_dr(query, report_path):
+        calls.append(report_path.name)
+        if report_path.name == "m001.md":
+            raise kimi_research.DrEngineError("engine boom")
+        report_path.write_text("# report m002\n", encoding="utf-8")
+
+    monkeypatch.setattr(kimi_research, "run_dr_research", fake_dr)
+    agent = _stub_agent(tmp_path)
+    payload = dict(VALID_ASSESSMENT, market_id="market-2")
+    monkeypatch.setenv("STUB_WRITE_PATH", str(run_dir / "research" / "m002.json"))
+    monkeypatch.setenv("STUB_PAYLOAD", json.dumps(payload))
+
+    code = kimi_research.main(
+        [
+            "--run",
+            run_dir.name,
+            "--runs-dir",
+            str(tmp_path),
+            "--engine",
+            "gpt-researcher",
+            "--prompt-template",
+            str(template),
+            "--agent",
+            str(agent),
+        ]
+    )
+    assert code == 1
+    assert calls == ["m001.md", "m002.md"]
+    assert not (run_dir / "research" / "m001.json").exists()
+    assert (run_dir / "research" / "m002.json").exists()
+
+
+def test_dr_engine_all_failed_skips_agent(tmp_path: Path, monkeypatch, capsys):
+    run_dir = _write_run(tmp_path, [_candidate()])
+
+    def fake_dr(query, report_path):
+        raise kimi_research.DrEngineError("not installed")
+
+    monkeypatch.setattr(kimi_research, "run_dr_research", fake_dr)
+
+    def forbidden_agent(*args, **kwargs):
+        raise AssertionError("agent must not run when no reports exist")
+
+    monkeypatch.setattr(kimi_research, "run_agent", forbidden_agent)
+    code = kimi_research.main(
+        [
+            "--run",
+            run_dir.name,
+            "--runs-dir",
+            str(tmp_path),
+            "--engine",
+            "gpt-researcher",
+        ]
+    )
+    assert code == 1
+    assert "nothing to convert" in capsys.readouterr().err
