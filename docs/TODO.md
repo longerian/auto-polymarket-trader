@@ -12,14 +12,20 @@
 执行与审批闸门不变：
 
 - **A1 手动 Kimi 流程**：已写入 README「Research without Codex」一节，
-  空白契约模板见 `docs/research-template.json`。
+  空白契约模板见 `docs/research-template.json`。追求 App 级报告质量时，
+  用 Kimi App 的「深度研究」跑候选，再转成 research JSON。
 - **A2 自动化**：未采用自建 LLM 研究模块的方案——手写 prompt + 裸 API
-  循环的研究质量不如 agentic CLI 自带的深度研究。改为薄封装
+  循环的研究质量不如 agentic CLI 自带的搜索推理。改为薄封装
   `scripts/kimi_research.py`：渲染 `scripts/research-agent-prompt.md`，
   headless 调用 Kimi CLI（`kimi -p`，无人值守加 `--agent-arg --yolo`），
-  由 Kimi 原生联网/深研能力产出研究 JSON，再用 `load_research` 严格
-  校验，失败即 fail-closed（候选保持 `awaiting_research` 即 NO TRADE）。
-- 后续评估要点：搜索质量、来源可核验性、schema 稳定性、成本与限流。
+  产出研究 JSON 后用 `load_research` 严格校验，失败即 fail-closed
+  （候选保持 `awaiting_research` 即 NO TRADE）。
+- **能力边界（重要）**：Kimi CLI 是带联网搜索的通用 agent，**不是**
+  Kimi App 的「深度研究」（Kimi-Researcher）流水线；后者仅 App/网页端
+  可用，无 API。窄口径的赛前事实核查 CLI 通常够用；高 stakes 场次走
+  A1 + App 深度研究。
+- 后续评估要点：搜索质量、来源可核验性、schema 稳定性、成本与限流；
+  若官方开放 Deep Research API，经 `--agent` 口子接入。
 
 ---
 

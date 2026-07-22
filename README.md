@@ -184,8 +184,15 @@ The wrapper renders `scripts/research-agent-prompt.md`, invokes
 `kimi -p "<prompt>"` headless in the project root, and then validates every
 research file that appeared against the strict schema. It does no research
 itself — match analysis, web searching, and source judgement all come from
-the agent's own deep-research capability. Missing or invalid files fail
+the agent's own web search and reasoning. Missing or invalid files fail
 closed: the candidate stays `awaiting_research` and therefore NO TRADE.
+
+Be clear about the ceiling: Kimi CLI is a general agent with web search,
+**not** the Kimi app's Deep Research (Kimi-Researcher) pipeline, which is
+app/web-only and has no API. For the narrow per-match fact-finding this
+workflow needs (form, injuries, lineups, late news), CLI search is usually
+sufficient. For high-stakes matches where you want the full Deep Research
+report grade, use the manual path below with the app.
 
 For unattended operation the agent needs its auto-approval mode for file
 writes (Kimi CLI YOLO mode); pass it through explicitly:
@@ -198,12 +205,13 @@ Use `--dry-run` to inspect the exact prompt before invoking the agent. Any
 agent CLI with a `-p "<prompt>"` headless mode can be substituted via
 `--agent`.
 
-### Manual: any AI chat
+### Manual: any AI chat (including the app's Deep Research)
 
 1. Run `python trader.py daily-prepare --hours 48`.
 2. Give `runs/<RUN_ID>/candidates.json` and `research-brief.md` to any AI
-   with web access (for example a Kimi chat) and ask it to research the
-   candidates following the brief.
+   with web access — for the highest report grade, start a Deep Research
+   session in the Kimi app — and ask it to research the candidates
+   following the brief.
 3. Save each result as `runs/<RUN_ID>/research/<candidate-key>.json`;
    `docs/research-template.json` is a blank copy of the contract.
 4. Continue with `daily-finalize` as usual.
