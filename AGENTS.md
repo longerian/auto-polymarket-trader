@@ -73,6 +73,14 @@ Research must include evidence links and a non-empty `contrary_case`. Low confid
 market disagreement, unclear rules, stale data, missing prices, or veto reasons
 must stop strategy generation. "No trade" is always acceptable.
 
+## Research producer is interchangeable
+
+Research JSON may be produced by Codex, by Kimi CLI through
+`scripts/kimi_research.py` (headless; YOLO mode for unattended file writes), or
+by any manual AI session. The producer is interchangeable; the schema, evidence,
+veto, and contrary-case requirements are not. Approval phrases and execution
+gates are unchanged regardless of who wrote the research.
+
 ## Research JSON contract: ranking, confidence, consistency, veto, evidence
 
 Research JSON must contain a complete ranking of `home`, `draw`, and `away`, a

@@ -5,46 +5,21 @@
 
 ---
 
-## A. 非 Codex 研究路径（备忘）
+## A. 非 Codex 研究路径 ✅ 已完成 (2026-07-22)
 
 交易/风控/执行代码与「谁做研究」完全解耦：唯一契约是符合
-`ResearchAssessment` schema 的 `research_*.json`。`daily-run` 状态机跑到
-需要研究时暂停并生成研究任务，等 JSON 落盘后再次运行同一命令即继续。
-因此研究部分可以无痛替换为任意 AI，代价只是失去 Codex「直接调本地 CLI」
-的编排便利。
+`ResearchAssessment` schema 的 `research_*.json`。两条路径均已落地，
+执行与审批闸门不变：
 
-### A1. 手动 Kimi 研究流程（短期，最快落地）
-
-适用：想立刻脱离 Codex、少量交易。
-
-1. 终端运行 `python trader.py daily-prepare --hours 48`，生成候选清单 JSON
-   和研究任务（位于 `runs/<RUN_ID>/`）。
-2. 把候选清单 JSON 交给 Kimi 对话（Kimi 自带联网搜索），要求它按
-   `ResearchAssessment` schema 输出研究结果：三项排名、`low/medium/high`
-   置信度、`market_consistency`、`veto`、`evidence`（含来源 URL/发布时间/
-   摘要/可靠性）、以及必填的反方分析。
-3. 把结果存为 `runs/<RUN_ID>/research/<MARKET_ID>.json`。
-4. 终端运行 `python trader.py daily-finalize --run <RUN_ID>`，生成三策略
-   对比和只读预检。
-5. 确认后 `python trader.py daily-execute --run <RUN_ID> --approve`。
-
-需要补充：把上述步骤写成 README 的「非 Codex 操作手册」一节，并附一份
-空白 `research_*.json` 模板，方便直接粘贴。
-
-### A2. LLM 研究适配器（长期，真正无人值守）
-
-适用：要彻底无人值守、不再依赖任何 agentic CLI 做编排。
-
-- 新增 `trader/research_provider.py`：调用 LLM API（Kimi/Moonshot 平台为
-  OpenAI 兼容接口，或 OpenAI/Anthropic 等）+ 搜索工具，直接生成
-  `research_*.json`。
-- `daily-run` 检测到适配器已配置时，自动调用它产出研究，不再暂停等待
-  人工或外部 AI。
-- 凭据走环境变量，永不入库；适配器输出的 JSON 仍要过 `load_research`
-  的严格校验，校验失败即 fail-closed，不放宽 schema。
-- 保留「Codex/手动」与「LLM 适配器」两条路径并存，用配置切换，不互斥。
-
-评估要点：搜索质量、来源可核验性、输出 schema 稳定性、成本与限流。
+- **A1 手动 Kimi 流程**：已写入 README「Research without Codex」一节，
+  空白契约模板见 `docs/research-template.json`。
+- **A2 自动化**：未采用自建 LLM 研究模块的方案——手写 prompt + 裸 API
+  循环的研究质量不如 agentic CLI 自带的深度研究。改为薄封装
+  `scripts/kimi_research.py`：渲染 `scripts/research-agent-prompt.md`，
+  headless 调用 Kimi CLI（`kimi -p`，无人值守加 `--agent-arg --yolo`），
+  由 Kimi 原生联网/深研能力产出研究 JSON，再用 `load_research` 严格
+  校验，失败即 fail-closed（候选保持 `awaiting_research` 即 NO TRADE）。
+- 后续评估要点：搜索质量、来源可核验性、schema 稳定性、成本与限流。
 
 ---
 
@@ -133,4 +108,3 @@
   **能归属到我们订单**的那些 token 的持仓/赎回变动比对，差异写诊断
   并通过 `notify` 告警。复用现有 orders/order_fills/strategy_results，
   不需要专用钱包。
-
