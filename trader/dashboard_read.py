@@ -757,46 +757,79 @@ class DashboardReadStore:
                 key, label, projected, detail, observed_at=observed_at, now=now
             )
 
-        public_api = attempt_row(
-            "public_api",
-            "公共 API",
-            sync,
-            detail_ready="最近同步已完成公共数据读取",
-        )
-        authenticated_reads = attempt_row(
-            "authenticated_reads",
-            "认证只读接口",
-            sync,
-            detail_ready=(
-                "订单 / 成交 / 持仓读取完成"
-                if sync_value
-                else "同步完成，但缺少认证读取摘要"
-            ),
-        )
-        if sync is not None and sync["status"] == "completed" and not sync_value:
-            authenticated_reads["status"] = "unavailable"
+        if sync is not None:
+            public_api = attempt_row(
+                "public_api",
+                "公共 API",
+                sync,
+                detail_ready="最近同步已完成公共数据读取",
+            )
+            authenticated_reads = attempt_row(
+                "authenticated_reads",
+                "认证只读接口",
+                sync,
+                detail_ready=(
+                    "订单 / 成交 / 持仓读取完成"
+                    if sync_value
+                    else "同步完成，但缺少认证读取摘要"
+                ),
+            )
+            if sync["status"] == "completed" and not sync_value:
+                authenticated_reads["status"] = "unavailable"
+        else:
+            # No workflow sync stage; fall back to evidence written by the
+            # standalone scan/quote (public market data) and sync (authenticated
+            # reads) commands, mirroring the manual-sync fallback below.
+            public_api = self._freshness_row(
+                "public_api",
+                "公共 API",
+                self._latest_market_snapshot_time(),
+                ready_detail="最近扫描已读取公共市场数据",
+                review_detail="公共市场数据已过期，建议重新 scan",
+                now=now,
+            )
+            authenticated_reads = self._freshness_row(
+                "authenticated_reads",
+                "认证只读接口",
+                self._latest_account_snapshot_time(),
+                ready_detail="最近同步已读取订单 / 成交 / 持仓",
+                review_detail="同步已过期，建议重新 sync",
+                now=now,
+            )
 
-        account_match = health_output.get("account_config_matches")
+        preflight_output: dict[str, Any] = {}
+        preflight_observed_at: datetime | None = None
+        if health is None:
+            audit = self._latest_audit("preflight_live_observed")
+            if audit is not None:
+                preflight_output = _object_json(audit["payload_json"])
+                preflight_observed_at = _optional_time(audit["created_at"])
+        health_source = health_output if health is not None else preflight_output
+        health_observed_at = (
+            _attempt_time(health) if health is not None else preflight_observed_at
+        )
+
+        account_match = health_source.get("account_config_matches")
         account_row = _boolean_health_row(
             "account_funder_match",
             "账户与 Funder",
             account_match,
             ready_detail="持久化预检显示账户配置匹配",
             stop_detail="持久化预检显示账户配置不匹配",
-            observed_at=_attempt_time(health),
+            observed_at=health_observed_at,
             now=now,
         )
-        geo_blocked = health_output.get("geo_blocked")
+        geo_blocked = health_source.get("geo_blocked")
         geography = _boolean_health_row(
             "geography",
             "地区资格",
             None if not isinstance(geo_blocked, bool) else not geo_blocked,
             ready_detail=(
                 "最近预检允许；地区 "
-                f"{health_output.get('geo_country') or '未记录'}"
+                f"{health_source.get('geo_country') or '未记录'}"
             ),
             stop_detail="最近预检显示地区受限",
-            observed_at=_attempt_time(health),
+            observed_at=health_observed_at,
             now=now,
         )
 
@@ -851,6 +884,51 @@ class DashboardReadStore:
             """,
             (stage,),
         ).fetchone()
+
+    def _latest_audit(self, kind: str) -> sqlite3.Row | None:
+        return self.conn.execute(
+            """
+            SELECT created_at, payload_json FROM audit_events
+            WHERE kind = ?
+            ORDER BY created_at DESC, id DESC LIMIT 1
+            """,
+            (kind,),
+        ).fetchone()
+
+    def _latest_market_snapshot_time(self) -> datetime | None:
+        row = self.conn.execute(
+            "SELECT captured_at FROM market_snapshots "
+            "ORDER BY captured_at DESC, id DESC LIMIT 1"
+        ).fetchone()
+        return None if row is None else _optional_time(row["captured_at"])
+
+    def _latest_account_snapshot_time(self) -> datetime | None:
+        row = self.conn.execute(
+            "SELECT captured_at FROM account_snapshots "
+            "ORDER BY captured_at DESC, id DESC LIMIT 1"
+        ).fetchone()
+        return None if row is None else _optional_time(row["captured_at"])
+
+    def _freshness_row(
+        self,
+        key: str,
+        label: str,
+        observed_at: datetime | None,
+        *,
+        ready_detail: str,
+        review_detail: str,
+        now: datetime,
+    ) -> dict[str, Any]:
+        if observed_at is None:
+            return _health_row(key, label, "unavailable", "暂无持久化证据")
+        fresh = _freshness(observed_at, now, _HEALTH_FRESH_FOR)
+        if fresh == Freshness.FRESH:
+            return _health_row(
+                key, label, "ready", ready_detail, observed_at=observed_at, now=now
+            )
+        return _health_row(
+            key, label, "review", review_detail, observed_at=observed_at, now=now
+        )
 
     def _manual_sync_health(self, now: datetime) -> dict[str, Any]:
         """Latest-sync health when no workflow pipeline attempt exists.
