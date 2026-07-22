@@ -818,16 +818,19 @@ class DashboardReadStore:
             observed_at=now,
             now=now,
         )
-        latest_sync = attempt_row(
-            "latest_sync",
-            "最近同步",
-            sync,
-            detail_ready=(
-                f"远端订单 {sync_value.get('open_orders', '—')} / "
-                f"成交 {sync_value.get('trades', '—')} / "
-                f"持仓 {sync_value.get('positions', '—')}"
-            ),
-        )
+        if sync is None:
+            latest_sync = self._manual_sync_health(now)
+        else:
+            latest_sync = attempt_row(
+                "latest_sync",
+                "最近同步",
+                sync,
+                detail_ready=(
+                    f"远端订单 {sync_value.get('open_orders', '—')} / "
+                    f"成交 {sync_value.get('trades', '—')} / "
+                    f"持仓 {sync_value.get('positions', '—')}"
+                ),
+            )
         return (
             public_api,
             authenticated_reads,
@@ -848,6 +851,43 @@ class DashboardReadStore:
             """,
             (stage,),
         ).fetchone()
+
+    def _manual_sync_health(self, now: datetime) -> dict[str, Any]:
+        """Latest-sync health when no workflow pipeline attempt exists.
+
+        A manual ``python trader.py sync`` refreshes account_snapshots but
+        does not write a workflow ``syncing`` stage attempt, so the health
+        cell previously read "unavailable" even right after a sync. Fall back
+        to the most recent account snapshot: ready while fresh, review once
+        stale, unavailable only when no snapshot exists at all.
+        """
+        row = self.conn.execute(
+            "SELECT captured_at FROM account_snapshots "
+            "ORDER BY captured_at DESC, id DESC LIMIT 1"
+        ).fetchone()
+        if row is None:
+            return _health_row(
+                "latest_sync", "最近同步", "unavailable", "暂无持久化证据"
+            )
+        observed_at = _parse_time(row["captured_at"])
+        fresh = _freshness(observed_at, now, _HEALTH_FRESH_FOR)
+        if fresh == Freshness.FRESH:
+            return _health_row(
+                "latest_sync",
+                "最近同步",
+                "ready",
+                "手动同步账户快照",
+                observed_at=observed_at,
+                now=now,
+            )
+        return _health_row(
+            "latest_sync",
+            "最近同步",
+            "review",
+            "手动同步已过期，建议重新 sync",
+            observed_at=observed_at,
+            now=now,
+        )
 
     def _automation_health(
         self, kind: str, key: str, label: str, now: datetime
