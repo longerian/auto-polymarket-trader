@@ -23,6 +23,7 @@ from trader.research import research_is_tradeable
 from trader.risk import strategy_expiry
 from trader.strategy import normalized_probabilities
 from trader.strategy_versions import (
+    STRATEGY_KEY,
     build_versioned_candidate,
     strategy_code_revision,
 )
@@ -87,6 +88,9 @@ class DailyStrategyComparison(BaseModel):
     max_loss: Decimal | None
     profit_if_hit: Decimal | None
     blockers: tuple[str, ...]
+    max_loss_fraction: Decimal | None = None
+    reference_capital: Decimal | None = None
+    cash_reserve: Decimal | None = None
 
 
 class DailyCandidateDecision(BaseModel):
@@ -575,16 +579,21 @@ def _finalize_candidate(
         )
     comparisons = []
     saved_strategy_ids = []
-    revision = strategy_code_revision()
     definitions = tuple(
         definition
         for definition in config.strategies
-        if definition.lifecycle
+        if definition.key == config.trading.active_strategy_key
+        and definition.lifecycle
         in (StrategyLifecycle.LIVE, StrategyLifecycle.SHADOW)
     )
     for definition in definitions:
         version_id = definition.version.replace(".", "_")
-        for mode in StrategyMode:
+        modes = (
+            (StrategyMode.CONSERVATIVE,)
+            if definition.key == STRATEGY_KEY
+            else tuple(StrategyMode)
+        )
+        for mode in modes:
             strategy_id = (
                 f"daily-{run_id}-{candidate.candidate_key}"
                 f"{strategy_infix}-{version_id}-{mode.value}"
@@ -602,7 +611,7 @@ def _finalize_candidate(
                     strategy,
                     strategy_expiry(market.kickoff_at, phase),
                     definition=definition,
-                    code_revision=revision,
+                    code_revision=strategy_code_revision(definition.key),
                 )
                 saved_strategy_ids.append(strategy_id)
                 lifecycle_blocker = (
@@ -796,6 +805,9 @@ def _preflight_comparison(
         max_loss=report.max_loss,
         profit_if_hit=report.profit_if_hit,
         blockers=tuple(report.blockers),
+        max_loss_fraction=report.max_loss_fraction,
+        reference_capital=report.reference_capital,
+        cash_reserve=report.cash_reserve,
     )
 
 
@@ -1004,8 +1016,8 @@ def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:
                 (
                     "",
                     "| Mode | Status | Covered | Limit | Ask | Minimum | "
-                    "Target | Max loss | Profit |",
-                    "|---|---|---|---:|---:|---:|---:|---:|---:|",
+                    "Target | Reference capital | Cash reserve | Max loss | Profit |",
+                    "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
                 )
             )
             for strategy in candidate.strategies:
@@ -1021,6 +1033,8 @@ def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:
                             _display(strategy.current_ask),
                             _display(strategy.min_order_size),
                             _display(strategy.target_size),
+                            _display(strategy.reference_capital),
+                            _display(strategy.cash_reserve),
                             _display(strategy.max_loss),
                             _display(strategy.profit_if_hit),
                         )

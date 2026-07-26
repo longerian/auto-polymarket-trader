@@ -22,8 +22,8 @@ cite every source used in the conversational conclusion.
    `automation_directives`. Never infer missing fields or recompute values in
    prose. Stop on every blocker.
 4. Present the workflow id, stage, required action, artifacts, freshness, and
-   blockers. Keep conservative, balanced, and aggressive comparisons distinct;
-   never fall back automatically to a riskier mode.
+   blockers. Use only the configured active strategy key. Never fall back to
+   the inactive legacy coverage strategy or another risk mode.
 5. For “打开运营面板” or an equivalent request, read the dashboard procedure in
    [references/workflow.md](references/workflow.md), follow its bounded
    health-check/start policy, and open it for the user. Never ask the user to type

@@ -430,6 +430,7 @@ function strategyCell(strategy) {
           node("div", { children: [node("dt", { text: "当前卖价" }), node("dd", { text: price(strategy.current_ask) })] }),
           node("div", { children: [node("dt", { text: "最大成本" }), node("dd", { text: money(strategy.maximum_cost) })] }),
           node("div", { children: [node("dt", { text: "最大亏损" }), node("dd", { text: money(strategy.max_loss) })] }),
+          node("div", { children: [node("dt", { text: "损失上限" }), node("dd", { text: strategy.max_loss_fraction == null ? "—" : `${(Number(strategy.max_loss_fraction) * 100).toFixed(0)}%` })] }),
         ],
       }),
       !hasPlan ? node("p", { className: "strategy-cell__note", text: "该模式没有最新策略，所有价格与成本保持为空。" }) : null,

@@ -311,7 +311,7 @@ def test_initialize_rejects_changed_code_for_existing_strategy_version(
     db.initialize()
     monkeypatch.setattr(
         "trader.migrations.strategy_code_revision",
-        lambda: "sha256:different-strategy-source",
+        lambda strategy_key=None: "sha256:different-strategy-source",
     )
 
     with pytest.raises(

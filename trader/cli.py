@@ -41,6 +41,7 @@ from trader.risk import strategy_expiry
 from trader.settlement import SettlementService
 from trader.storage import Storage
 from trader.strategy_versions import (
+    STRATEGY_KEY,
     build_versioned_candidate,
     strategy_code_revision,
 )
@@ -456,12 +457,22 @@ class CodexTraderApp:
         definitions = tuple(
             definition
             for definition in self.config.strategies
-            if definition.lifecycle.value in ("live", "shadow")
+            if definition.key == self.config.trading.active_strategy_key
+            and definition.lifecycle.value in ("live", "shadow")
         )
-        revision = strategy_code_revision()
         saved_ids = []
         for definition in definitions:
-            for strategy_mode in selected_modes:
+            definition_modes = selected_modes
+            if definition.key == STRATEGY_KEY:
+                if (
+                    mode is not None
+                    and StrategyMode(mode) is not StrategyMode.CONSERVATIVE
+                ):
+                    raise ValueError(
+                        "bounded-loss strategy supports conservative mode only"
+                    )
+                definition_modes = (StrategyMode.CONSERVATIVE,)
+            for strategy_mode in definition_modes:
                 candidate = build_versioned_candidate(
                     definition,
                     market,
@@ -479,7 +490,7 @@ class CodexTraderApp:
                     candidate,
                     strategy_expiry(market.kickoff_at, "T24"),
                     definition=definition,
-                    code_revision=revision,
+                    code_revision=strategy_code_revision(definition.key),
                 )
                 saved_ids.append(strategy_id)
         return "saved strategies: " + ", ".join(saved_ids)
@@ -1343,6 +1354,11 @@ def _format_strategy_preflight(report: Any) -> str:
         (
             f"risk_budget={report.risk_budget} target_size={report.target_size} "
             f"max_loss={report.max_loss} profit_if_hit={report.profit_if_hit}"
+        ),
+        (
+            f"max_loss_fraction={getattr(report, 'max_loss_fraction', None)} "
+            f"reference_capital={getattr(report, 'reference_capital', None)} "
+            f"cash_reserve={getattr(report, 'cash_reserve', None)}"
         ),
         (
             f"principal={report.principal} "

@@ -1,14 +1,15 @@
 [risk]
 per_match_fraction = "0.01"
-per_match_cap_usd = "5"
+per_match_cap_usd = "8"
 daily_fraction = "0.05"
-daily_cap_usd = "25"
-unresolved_fraction = "0.10"
-unresolved_cap_usd = "50"
+daily_cap_usd = "40"
+unresolved_fraction = "0.08"
+unresolved_cap_usd = "62"
 
 [trading]
 mode = "manual"
 strategy_mode = "conservative"
+active_strategy_key = "football_1x2_bounded_loss"
 balanced_single_threshold = "0.60"
 t24_hours = 24
 t2_hours = 2
@@ -22,3 +23,10 @@ version = "1.0.0"
 lifecycle = "live"
 payload_schema_version = 1
 parameters = { balanced_single_threshold = "0.60" }
+
+[[strategies]]
+key = "football_1x2_bounded_loss"
+version = "1.0.0"
+lifecycle = "live"
+payload_schema_version = 1
+parameters = { max_loss_fraction = "0.20" }

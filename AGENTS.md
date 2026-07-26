@@ -48,9 +48,10 @@ Codex researches selected candidates into runs/<RUN_ID>/research/*.json
 python trader.py daily-finalize --run RUN_ID
 ```
 
-Prepare is public-only. Finalize is read-only and compares all three modes, but
-only conservative may be recommended. If conservative is blocked, do not fall
-back to balanced or aggressive. Execution remains a separate manual command.
+Prepare is public-only. Finalize is read-only and builds the live bounded-loss
+directional candidate only. If it is blocked, do not fall back to the inactive
+legacy coverage strategy or another risk mode. Execution remains a separate manual
+command.
 
 ## Strategy definitions are immutable and shadow cannot execute
 
@@ -85,8 +86,9 @@ gates are unchanged regardless of who wrote the research.
 
 Research JSON must contain a complete ranking of `home`, `draw`, and `away`, a
 confidence level, market-consistency judgment, veto reasons, evidence items, and
-a short summary. The system uses this to choose coverage structure; it does not
-invent new probabilities.
+a short summary. The live strategy buys only the first-ranked YES result; it
+does not invent new probabilities. The fee-inclusive order cost is the actual
+maximum loss and the rest of the wallet cash remains reusable.
 
 ## T-2 workflow: cancel/expire -> refresh -> revalidate -> preview
 

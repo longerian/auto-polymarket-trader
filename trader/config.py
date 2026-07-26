@@ -21,11 +21,11 @@ class RiskConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     per_match_fraction: UnitFraction = Decimal("0.01")
-    per_match_cap_usd: PositiveDecimal = Decimal("5")
+    per_match_cap_usd: PositiveDecimal = Decimal("8")
     daily_fraction: UnitFraction = Decimal("0.05")
-    daily_cap_usd: PositiveDecimal = Decimal("25")
-    unresolved_fraction: UnitFraction = Decimal("0.10")
-    unresolved_cap_usd: PositiveDecimal = Decimal("50")
+    daily_cap_usd: PositiveDecimal = Decimal("40")
+    unresolved_fraction: UnitFraction = Decimal("0.08")
+    unresolved_cap_usd: PositiveDecimal = Decimal("62")
 
 
 class TradingConfig(BaseModel):
@@ -33,6 +33,7 @@ class TradingConfig(BaseModel):
 
     mode: ExecutionMode = ExecutionMode.MANUAL
     strategy_mode: StrategyMode = StrategyMode.CONSERVATIVE
+    active_strategy_key: NonEmptyString = "football_1x2_bounded_loss"
     balanced_single_threshold: UnitFraction = Decimal("0.60")
     t24_hours: PositiveInt = 24
     t2_hours: PositiveInt = 2
@@ -66,11 +67,11 @@ class StrategyDefinitionConfig(BaseModel):
 def _default_strategy_definitions() -> tuple[StrategyDefinitionConfig, ...]:
     return (
         StrategyDefinitionConfig(
-            key="football_1x2_coverage",
+            key="football_1x2_bounded_loss",
             version="1.0.0",
             lifecycle=StrategyLifecycle.LIVE,
             payload_schema_version=1,
-            parameters={"balanced_single_threshold": "0.60"},
+            parameters={"max_loss_fraction": "0.20"},
         ),
     )
 

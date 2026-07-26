@@ -22,6 +22,7 @@ from trader.models import (
 from trader.strategy_versions import (
     DEFAULT_STRATEGY_DEFINITION,
     DEFAULT_STRATEGY_DEFINITIONS,
+    LEGACY_STRATEGY_DEFINITION,
     canonical_parameters,
     decode_strategy_candidate,
     strategy_code_revision,
@@ -206,7 +207,12 @@ class Storage:
         definition: StrategyDefinitionConfig | None = None,
         code_revision: str | None = None,
     ) -> None:
-        definition = definition or DEFAULT_STRATEGY_DEFINITION
+        if definition is None:
+            definition = (
+                DEFAULT_STRATEGY_DEFINITION
+                if candidate.max_loss_fraction < Decimal("1")
+                else LEGACY_STRATEGY_DEFINITION
+            )
         with self.transaction() as conn:
             research = conn.execute(
                 """
@@ -274,7 +280,7 @@ class Storage:
                     registered["payload_schema_version"],
                     registered["lifecycle"],
                     parameters_json,
-                    code_revision or strategy_code_revision(),
+                    code_revision or strategy_code_revision(definition.key),
                     research["created_at"],
                 ),
             )
@@ -387,6 +393,7 @@ class Storage:
             covered_outcomes=candidate.covered_outcomes,
             strategy_key=row["strategy_key"],
             strategy_version=row["strategy_version"],
+            max_loss_fraction=candidate.max_loss_fraction,
             definition_lifecycle=row["definition_lifecycle"],
             current_definition_lifecycle=row["current_definition_lifecycle"],
         )

@@ -37,7 +37,7 @@ def test_budget_applies_percentage_and_dollar_caps(risk_config: RiskConfig) -> N
         open_used=Decimal("49"),
     )
 
-    assert match_budget(risk_config, state) == Decimal("1")
+    assert match_budget(risk_config, state) == Decimal("8")
 
 
 def test_five_dollar_conservative_example_buys_6_25_shares(
@@ -72,8 +72,8 @@ def test_strategy_expiries_are_before_known_catalysts() -> None:
     "state",
     [
         RiskState(Decimal("0"), Decimal("0"), Decimal("0")),
-        RiskState(Decimal("1000"), Decimal("25"), Decimal("0")),
-        RiskState(Decimal("1000"), Decimal("0"), Decimal("50")),
+        RiskState(Decimal("1000"), Decimal("40"), Decimal("0")),
+        RiskState(Decimal("1000"), Decimal("0"), Decimal("62")),
     ],
 )
 def test_exhausted_budget_is_zero(risk_config: RiskConfig, state: RiskState) -> None:
@@ -88,7 +88,7 @@ def test_match_used_reduces_remaining_match_budget(risk_config: RiskConfig) -> N
         match_used=Decimal("4"),
     )
 
-    assert match_budget(risk_config, state) == Decimal("1")
+    assert match_budget(risk_config, state) == Decimal("4")
 
 
 def test_zero_budget_is_rejected(candidate_home_draw: StrategyCandidate) -> None:

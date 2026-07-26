@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 from trader.config import StrategyDefinitionConfig
 from trader.strategy_versions import (
-    DEFAULT_STRATEGY_DEFINITION,
+    LEGACY_STRATEGY_DEFINITION,
     canonical_parameters,
     strategy_code_revision,
 )
@@ -276,26 +276,25 @@ def _register_definitions(
 ) -> None:
     if not definitions:
         raise ValueError("at least one strategy definition is required")
-    revision = strategy_code_revision()
-
     configured = {(item.key, item.version): item for item in definitions}
     if (
-        DEFAULT_STRATEGY_DEFINITION.key,
-        DEFAULT_STRATEGY_DEFINITION.version,
+        LEGACY_STRATEGY_DEFINITION.key,
+        LEGACY_STRATEGY_DEFINITION.version,
     ) not in configured:
-        legacy_lifecycle = DEFAULT_STRATEGY_DEFINITION.lifecycle
+        legacy_lifecycle = LEGACY_STRATEGY_DEFINITION.lifecycle
         if any(
-            item.key == DEFAULT_STRATEGY_DEFINITION.key
+            item.key == LEGACY_STRATEGY_DEFINITION.key
             and item.lifecycle.value == "live"
             for item in definitions
         ):
             legacy_lifecycle = type(legacy_lifecycle).RETIRED
-        legacy = DEFAULT_STRATEGY_DEFINITION.model_copy(
+        legacy = LEGACY_STRATEGY_DEFINITION.model_copy(
             update={"lifecycle": legacy_lifecycle}
         )
         definitions = (legacy, *definitions)
 
     for definition in definitions:
+        revision = strategy_code_revision(definition.key)
         existing = conn.execute(
             """
             SELECT id, payload_schema_version, parameters_json, code_revision
@@ -330,6 +329,7 @@ def _register_definitions(
 
     for definition in definitions:
         parameters_json = canonical_parameters(definition.parameters)
+        revision = strategy_code_revision(definition.key)
         existing = conn.execute(
             """
             SELECT id FROM strategy_definitions
@@ -373,8 +373,8 @@ def _backfill_legacy_strategies(conn: sqlite3.Connection) -> None:
         WHERE strategy_key = ? AND version = ?
         """,
         (
-            DEFAULT_STRATEGY_DEFINITION.key,
-            DEFAULT_STRATEGY_DEFINITION.version,
+            LEGACY_STRATEGY_DEFINITION.key,
+            LEGACY_STRATEGY_DEFINITION.version,
         ),
     ).fetchone()
     if definition is None:

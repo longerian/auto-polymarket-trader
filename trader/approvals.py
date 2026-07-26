@@ -51,6 +51,9 @@ class ApprovalSnapshot(BaseModel):
     funder_address: str
     signature_type: int
     execution_mode: str
+    max_loss_fraction: Decimal = Decimal("1")
+    reference_capital: Decimal | None = None
+    cash_reserve: Decimal | None = None
 
     @field_validator("preflight_at")
     @classmethod
@@ -228,6 +231,17 @@ class ApprovalService:
         if not isinstance(signature_type, int) or isinstance(signature_type, bool):
             raise ExecutionRejected("configured signature type is unavailable")
 
+        maximum_cost = _required_decimal(preflight.maximum_cost, "maximum cost")
+        loss_fraction = preflight.max_loss_fraction or Decimal("1")
+        reference_capital = preflight.reference_capital or (
+            maximum_cost / loss_fraction
+        )
+        cash_reserve = (
+            preflight.cash_reserve
+            if preflight.cash_reserve is not None
+            else reference_capital - maximum_cost
+        )
+
         return ApprovalSnapshot(
             workflow_id=workflow_id,
             strategy_id=strategy_id,
@@ -241,7 +255,7 @@ class ApprovalService:
             target_size=_required_decimal(preflight.target_size, "target size"),
             limit_price=preflight.limit_price,
             current_ask=_required_decimal(preflight.current_ask, "current ask"),
-            maximum_cost=_required_decimal(preflight.maximum_cost, "maximum cost"),
+            maximum_cost=maximum_cost,
             max_loss=_required_decimal(preflight.max_loss, "maximum loss"),
             worst_case_fee=_required_decimal(
                 preflight.worst_case_fee,
@@ -267,6 +281,9 @@ class ApprovalService:
             funder_address=funder,
             signature_type=signature_type,
             execution_mode=preflight.execution_mode,
+            max_loss_fraction=loss_fraction,
+            reference_capital=reference_capital,
+            cash_reserve=cash_reserve,
         )
 
     @staticmethod

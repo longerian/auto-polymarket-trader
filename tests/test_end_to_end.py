@@ -1065,7 +1065,7 @@ def test_daily_flow_from_scan_to_report(tmp_path):
 
     assert main(["scan", "--hours", "24"], app=app) == 0
     assert main(["calculate", "--research", str(research_file)], app=app) == 0
-    strategy_id = app.storage.latest_ready_strategy_id("balanced")
+    strategy_id = app.storage.latest_ready_strategy_id("conservative")
     _seed_account_state(app)
     assert main(["execute", "--strategy", strategy_id, "--approve"], app=app) == 0
     assert main(["sync"], app=app) == 0
@@ -1160,9 +1160,9 @@ def test_complete_t24_t2_fill_settlement_and_report_chain_with_fake_gateway(
     paths = write_report(app.storage, tmp_path / "reports", 30, None, None)
 
     assert settlement.markets_resolved == 1
-    assert settlement.strategy_results == 6
+    assert settlement.strategy_results == 2
     assert paths.metrics.actual.executed_count == 1
-    assert paths.metrics.decision_evaluation.sample_count == 6
+    assert paths.metrics.decision_evaluation.sample_count == 2
     assert paths.metrics.actual.realized_pnl < 0
     assert "not cash P&L" in paths.csv.read_text(encoding="utf-8")
 
