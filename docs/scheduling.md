@@ -13,7 +13,7 @@ before submitting any order**. Three things can fill the research pause:
    `daily-run` from the cloud on a 6-hour cadence and produces the research
    JSON itself.
 2. **Kimi CLI** — `python scripts/kimi_research.py --run <RUN_ID>` invokes
-   Kimi CLI headless (add `--agent-arg --yolo` for unattended file writes),
+   Kimi CLI headless (add `--agent-arg=--yolo` for unattended file writes),
    lets the agent's own deep-research capability produce the research JSON,
    then validates every file fail-closed. Chain it between `daily-prepare`
    and `daily-finalize`; see README "Research without Codex".

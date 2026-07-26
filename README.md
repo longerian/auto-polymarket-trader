@@ -198,7 +198,7 @@ For unattended operation the agent needs its auto-approval mode for file
 writes (Kimi CLI YOLO mode); pass it through explicitly:
 
 ```powershell
-python scripts/kimi_research.py --run RUN_ID --agent-arg --yolo
+python scripts/kimi_research.py --run RUN_ID --agent-arg=--yolo
 ```
 
 Use `--dry-run` to inspect the exact prompt before invoking the agent. Any

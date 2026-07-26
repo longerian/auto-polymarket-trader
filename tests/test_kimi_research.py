@@ -394,3 +394,31 @@ def test_dr_engine_all_failed_skips_agent(tmp_path: Path, monkeypatch, capsys):
     )
     assert code == 1
     assert "nothing to convert" in capsys.readouterr().err
+
+
+def test_agent_arg_equals_form_accepts_dash_value():
+    # Regression: docs mandate `--agent-arg=--yolo` because argparse rejects the
+    # space form for values that start with '-'.
+    args = kimi_research.build_parser().parse_args(
+        ["--run", "r1", "--agent-arg=--yolo"]
+    )
+    assert args.agent_arg == ["--yolo"]
+
+
+def test_agent_arg_space_form_rejects_dash_value():
+    with pytest.raises(SystemExit):
+        kimi_research.build_parser().parse_args(
+            ["--run", "r1", "--agent-arg", "--yolo"]
+        )
+
+
+def test_agent_arg_repeats_and_preserves_order():
+    args = kimi_research.build_parser().parse_args(
+        ["--run", "r1", "--agent-arg=--yolo", "--agent-arg=--full-auto"]
+    )
+    assert args.agent_arg == ["--yolo", "--full-auto"]
+
+
+def test_agent_arg_defaults_to_empty():
+    args = kimi_research.build_parser().parse_args(["--run", "r1"])
+    assert args.agent_arg == []

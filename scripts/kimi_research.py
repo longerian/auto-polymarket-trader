@@ -30,7 +30,7 @@ Usage (between daily-prepare and daily-finalize):
 Unattended file writes require the agent's auto-approval mode (Kimi CLI
 YOLO mode); pass it through explicitly, e.g.:
 
-    python scripts/kimi_research.py --run <RUN_ID> --agent-arg --yolo
+    python scripts/kimi_research.py --run <RUN_ID> --agent-arg=--yolo
 """
 
 import argparse
@@ -216,7 +216,7 @@ def _run_dr_stage(
     return succeeded, failed
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="kimi_research",
         description=(
@@ -250,7 +250,10 @@ def main(argv: list[str] | None = None) -> int:
         "--agent-arg",
         action="append",
         default=[],
-        help="extra argument passed to the agent (repeatable), e.g. --yolo",
+        help=(
+            "extra argument passed to the agent (repeatable); values that "
+            "start with '-' must use the '=' form, e.g. --agent-arg=--yolo"
+        ),
     )
     parser.add_argument(
         "--timeout",
@@ -268,6 +271,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="print the rendered prompt without invoking anything",
     )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
 
     run_dir = Path(args.runs_dir) / args.run
