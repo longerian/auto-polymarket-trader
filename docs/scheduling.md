@@ -9,7 +9,7 @@ The `daily-run` state machine orchestrates the deterministic steps (scan,
 calculate, preflight) but **pauses whenever it needs research** and **pauses
 before submitting any order**. Three things can fill the research pause:
 
-1. **Codex** — the existing `polymarket` Automation (created PAUSED) drives
+1. **Codex** — the active `polymarket` Automation drives
    `daily-run` from the cloud on a 6-hour cadence and produces the research
    JSON itself.
 2. **Kimi CLI** — `python scripts/kimi_research.py --run <RUN_ID>` invokes
@@ -31,17 +31,19 @@ hand:
 
 - `python trader.py health` returns `ok` or `warn` (not `degraded`).
 - `python trader.py notify` is configured (Telegram or webhook) so you can
-  actually see what the unattended run did — see `docs/TODO.md` B5.
+  actually see what the unattended run did.
 - `python trader.py sync`, `settle`, and `report` have been run manually at
   least once and the SQLite state matches Polymarket.
-- A dedicated small-value wallet is in use and `preflight-live` passes.
+- `preflight-live` passes. A mixed wallet is supported by token-level cash
+  reconciliation, but a platform-direct trade in the same condition/outcome is
+  intentionally reported as ambiguous.
 
 ## The wrapper
 
 `scripts/daily-cycle.ps1` runs the safe read-only cycle in one shot:
 
 ```
-health -> db-backup -> daily-run --read-only -> sync -> settle -> notify
+health -> db-backup -> daily-run --read-only -> sync -> settle -> reconcile -> notify
 ```
 
 It aborts before `sync`/`settle` if health is degraded, backs up the database

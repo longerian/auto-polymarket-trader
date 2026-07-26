@@ -1162,6 +1162,41 @@ function reconciliationTable(rows, timelines = new Map()) {
   });
 }
 
+function cashReconciliationTable(rows) {
+  const values = rows.map((row) => ({
+    condition: String(row.condition_id || "").slice(0, 10),
+    token: String(row.token_id || "").slice(0, 10),
+    project: row.project_shares,
+    external: row.external_shares,
+    remote: row.remote_shares,
+    expected: row.expected_payout ?? "—",
+    redeemed: row.observed_redemption,
+    status: row.status,
+    updated: beijingTime(row.captured_at),
+  }));
+  const columns = [
+    { key: "condition", label: "Condition" },
+    { key: "token", label: "Token" },
+    { key: "project", label: "项目份额" },
+    { key: "external", label: "平台直接份额" },
+    { key: "remote", label: "当前持仓" },
+    { key: "expected", label: "预期兑付" },
+    { key: "redeemed", label: "已观测兑付" },
+    { key: "status", label: "对账结论" },
+    { key: "updated", label: "更新时间（北京）" },
+  ];
+  return node("section", {
+    className: "reconciliation-table section-block",
+    attrs: { "aria-labelledby": "cash-reconciliation-heading" },
+    children: [
+      sectionHeading("Token 现金对账", "按 condition 隔离机器人交易与平台直接交易；混合归属不会猜测", { id: "cash-reconciliation-heading" }),
+      rows.length
+        ? dataTable(columns, values, "Token 现金对账数据表")
+        : emptyState("暂无 Token 对账记录", "完成账户同步和结算后，这里会显示预期兑付与实际赎回。", { code: "CASH RECONCILIATION / EMPTY" }),
+    ],
+  });
+}
+
 function incidentItem(item, timelines) {
   const orderId = item.scope_type === "order" ? String(item.scope_id || "") : "";
   const identifiers = [
@@ -1346,6 +1381,7 @@ async function renderDiagnostics() {
       }),
       healthMatrix(data.health || []),
       automationHistory(data.automation_runs || []),
+      cashReconciliationTable(data.cash_reconciliation || []),
       reconciliationTable(data.reconciliation || [], timelines),
       diagnosticTable(data.open_items || [], timelines),
       resolvedHistory(data.recently_resolved || [], timelines),

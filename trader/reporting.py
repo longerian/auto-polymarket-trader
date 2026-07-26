@@ -62,6 +62,18 @@ STRATEGY_VERSION_FIELDS = [
     "sample_label",
 ]
 
+TOKEN_RECONCILIATION_FIELDS = [
+    "captured_at",
+    "condition_id",
+    "token_id",
+    "project_shares",
+    "external_shares",
+    "remote_shares",
+    "expected_payout",
+    "observed_redemption",
+    "status",
+]
+
 
 @dataclass(frozen=True)
 class SelectionUplift:
@@ -99,6 +111,7 @@ class PerformanceMetrics:
 class ReportPaths:
     csv: Path
     strategy_versions_csv: Path
+    token_reconciliation_csv: Path
     equity_png: Path
     drawdown_png: Path
     metrics: PerformanceMetrics
@@ -159,6 +172,7 @@ def write_report(
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "performance.csv"
     strategy_versions_csv = output_dir / "strategy_versions.csv"
+    token_reconciliation_csv = output_dir / "token_reconciliation.csv"
     equity_png = output_dir / "equity.png"
     drawdown_png = output_dir / "drawdown.png"
 
@@ -274,16 +288,30 @@ def write_report(
         strategy_key=strategy_key,
         strategy_version=strategy_version,
     )
+    _write_token_reconciliation_csv(storage, token_reconciliation_csv)
 
     _write_chart(equity_png, equities, "Equity")
     _write_chart(drawdown_png, _drawdown_series(equities), "Drawdown")
     return ReportPaths(
         csv_path,
         strategy_versions_csv,
+        token_reconciliation_csv,
         equity_png,
         drawdown_png,
         metrics,
     )
+
+
+def _write_token_reconciliation_csv(storage, path: Path) -> None:
+    rows = storage.latest_token_reconciliations()
+    with path.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, fieldnames=TOKEN_RECONCILIATION_FIELDS)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(
+                {field: "" if row.get(field) is None else str(row.get(field))
+                 for field in TOKEN_RECONCILIATION_FIELDS}
+            )
 
 
 def _write_strategy_versions_csv(

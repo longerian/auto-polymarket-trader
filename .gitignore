@@ -10,6 +10,7 @@ reports/*
 runs/
 automation-runs/
 .codex/automation-runs/
+backups/
 
 # Python
 __pycache__/

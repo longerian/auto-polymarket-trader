@@ -7,6 +7,7 @@ from trader.models import StrategyLifecycle
 from trader.reporting import (
     CSV_FIELDS,
     STRATEGY_VERSION_FIELDS,
+    TOKEN_RECONCILIATION_FIELDS,
     compute_drawdown,
     compute_metrics,
     compute_selection_uplift,
@@ -48,6 +49,9 @@ def test_report_files_and_empty_database(tmp_path) -> None:
     assert paths.strategy_versions_csv.read_text(
         encoding="utf-8"
     ).splitlines()[0] == ",".join(STRATEGY_VERSION_FIELDS)
+    assert paths.token_reconciliation_csv.read_text(
+        encoding="utf-8"
+    ).splitlines()[0] == ",".join(TOKEN_RECONCILIATION_FIELDS)
     assert paths.equity_png.stat().st_size > 0
     assert paths.drawdown_png.stat().st_size > 0
     assert paths.metrics.total_pnl == Decimal("0")

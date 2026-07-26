@@ -9,10 +9,11 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-CURRENT_SCHEMA_VERSION = 3
+CURRENT_SCHEMA_VERSION = 4
 STRATEGY_VERSIONING_MIGRATION = (1, "strategy-versioning")
 OPERATIONS_LAYER_MIGRATION = (2, "operations-layer")
 EXTERNAL_FILLS_MIGRATION = (3, "external-fills")
+TOKEN_RECONCILIATION_MIGRATION = (4, "token-cash-reconciliation")
 
 STRATEGY_COLUMNS = {
     "strategy_definition_id": (
@@ -49,6 +50,8 @@ def apply_migrations(
         _record_migration(conn, OPERATIONS_LAYER_MIGRATION)
         _create_external_fills_table(conn)
         _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
+        _create_token_reconciliation_tables(conn)
+        _record_migration(conn, TOKEN_RECONCILIATION_MIGRATION)
         conn.commit()
     except BaseException:
         conn.rollback()
@@ -130,6 +133,47 @@ def _create_external_fills_table(conn: sqlite3.Connection) -> None:
         """,
     ):
         conn.execute(statement)
+
+
+def _create_token_reconciliation_tables(conn: sqlite3.Connection) -> None:
+    statements = """
+        CREATE TABLE IF NOT EXISTS account_activities (
+          id INTEGER PRIMARY KEY,
+          fingerprint TEXT NOT NULL UNIQUE,
+          occurred_at TEXT NOT NULL,
+          activity_type TEXT NOT NULL,
+          condition_id TEXT,
+          asset_id TEXT,
+          side TEXT,
+          size TEXT NOT NULL,
+          usdc_size TEXT NOT NULL,
+          transaction_hash TEXT,
+          observed_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_account_activities_condition
+          ON account_activities(condition_id, occurred_at);
+        CREATE TABLE IF NOT EXISTS token_reconciliations (
+          id INTEGER PRIMARY KEY,
+          captured_at TEXT NOT NULL,
+          condition_id TEXT NOT NULL,
+          token_id TEXT NOT NULL,
+          project_shares TEXT NOT NULL,
+          external_shares TEXT NOT NULL,
+          remote_shares TEXT NOT NULL,
+          expected_payout TEXT,
+          observed_redemption TEXT NOT NULL,
+          status TEXT NOT NULL CHECK(
+            status IN ('matched','pending','mismatch','ambiguous','unavailable')
+          ),
+          evidence_json TEXT NOT NULL
+        );
+        CREATE INDEX IF NOT EXISTS idx_token_reconciliations_latest
+          ON token_reconciliations(condition_id, token_id, captured_at);
+        """
+    for statement in statements.split(";"):
+        if statement.strip():
+            conn.execute(statement)
 
 
 def _create_operations_tables(conn: sqlite3.Connection) -> None:

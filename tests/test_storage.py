@@ -277,7 +277,7 @@ def test_initialize_backfills_legacy_strategy_version_metadata(
     )
     assert row["code_revision"] == "legacy-import"
     assert row["created_at"] == "2026-07-12T02:00:00Z"
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 3
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 4
 
 
 def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> None:
@@ -286,7 +286,7 @@ def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> 
     db.initialize()
     db.initialize()
 
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 3
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 4
     assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 1
 
 
@@ -533,6 +533,8 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "diagnostic_events",
         "execution_approvals",
         "external_fills",
+        "account_activities",
+        "token_reconciliations",
     }
     assert {
         "idx_snapshots_market_time",
@@ -540,6 +542,8 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "idx_one_live_strategy_definition",
         "idx_strategies_definition",
         "idx_external_fills_matched",
+        "idx_account_activities_condition",
+        "idx_token_reconciliations_latest",
     } <= indexes
     assert db.scalar("PRAGMA foreign_keys") == 1
 

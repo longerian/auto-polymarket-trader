@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.batch import execute_t2_plan
+from trader.cash_reconciliation import CashReconciliationService
 from trader.config import load_config
 from trader.daily import (
     RUN_ID_PATTERN,
@@ -45,7 +46,7 @@ from trader.strategy_versions import (
 )
 
 
-def _format_sync_summary(summary: Any) -> str:
+def _format_sync_summary(summary: Any, cash_reconciliation: Any | None = None) -> str:
     message = (
         f"synced open_orders={summary.open_orders} "
         f"trades={summary.trades} positions={summary.positions} "
@@ -59,6 +60,14 @@ def _format_sync_summary(summary: Any) -> str:
         message += (
             f" cash={summary.cash} "
             f"position_value={summary.position_value} equity={summary.equity}"
+        )
+    if cash_reconciliation is not None:
+        message += (
+            f" cash_reconcile_checked={cash_reconciliation.checked}"
+            f" cash_reconcile_matched={cash_reconciliation.matched}"
+            f" cash_reconcile_pending={cash_reconciliation.pending}"
+            f" cash_reconcile_mismatch={cash_reconciliation.mismatched}"
+            f" cash_reconcile_ambiguous={cash_reconciliation.ambiguous}"
         )
     return message
 
@@ -482,17 +491,31 @@ class CodexTraderApp:
 
     def sync(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
-        summary = service.sync(datetime.now(UTC))
-        return _format_sync_summary(summary)
+        now = datetime.now(UTC)
+        summary = service.sync(now)
+        cash_reconciliation = CashReconciliationService(self.storage).reconcile(now)
+        return _format_sync_summary(summary, cash_reconciliation)
 
     def settle(self, *, market_id: str | None) -> str:
-        summary = SettlementService(self.storage, self.public).settle(
-            datetime.now(UTC), market_id
-        )
+        now = datetime.now(UTC)
+        summary = SettlementService(self.storage, self.public).settle(now, market_id)
+        cash_reconciliation = CashReconciliationService(self.storage).reconcile(now)
         return (
             f"settled checked={summary.markets_checked} "
             f"resolved={summary.markets_resolved} "
-            f"strategy_results={summary.strategy_results}"
+            f"strategy_results={summary.strategy_results} "
+            f"cash_reconcile_matched={cash_reconciliation.matched} "
+            f"cash_reconcile_mismatch={cash_reconciliation.mismatched} "
+            f"cash_reconcile_ambiguous={cash_reconciliation.ambiguous}"
+        )
+
+    def reconcile(self) -> str:
+        summary = CashReconciliationService(self.storage).reconcile(datetime.now(UTC))
+        return (
+            f"cash reconciliation checked={summary.checked} "
+            f"matched={summary.matched} pending={summary.pending} "
+            f"mismatch={summary.mismatched} ambiguous={summary.ambiguous} "
+            f"unavailable={summary.unavailable}"
         )
 
     def preflight_live(self) -> str:
@@ -531,7 +554,8 @@ class CodexTraderApp:
         )
         return (
             f"report csv: {paths.csv}; "
-            f"strategy versions: {paths.strategy_versions_csv}"
+            f"strategy versions: {paths.strategy_versions_csv}; "
+            f"token reconciliation: {paths.token_reconciliation_csv}"
         )
 
     def cancel_all(self) -> str:
@@ -682,7 +706,14 @@ class _CodexWorkflowActions:
         settlement = SettlementService(self.app.storage, self.app.public).settle(
             now, None
         )
-        return {"sync": _json_value(sync), "settlement": _json_value(settlement)}
+        cash_reconciliation = CashReconciliationService(
+            self.app.storage
+        ).reconcile(now)
+        return {
+            "sync": _json_value(sync),
+            "settlement": _json_value(settlement),
+            "cash_reconciliation": _json_value(cash_reconciliation),
+        }
 
     def health(self, now: datetime) -> dict[str, Any]:
         return _json_value(self._execution().preflight_live(now))
@@ -972,6 +1003,9 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     settle.add_argument("--market-id")
     subcommands.add_parser(
+        "reconcile", help="reconcile project token payouts with wallet activity"
+    )
+    subcommands.add_parser(
         "preflight-live",
         help="run read-only live account and risk checks",
     )
@@ -1067,6 +1101,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.sync()
     if args.command == "settle":
         return app.settle(market_id=args.market_id)
+    if args.command == "reconcile":
+        return app.reconcile()
     if args.command == "preflight-live":
         return app.preflight_live()
     if args.command == "preflight-strategy":

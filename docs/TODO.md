@@ -17,7 +17,7 @@
   提供两个引擎，产出统一经 `load_research` 严格校验，失败即 fail-closed
   （候选保持 `awaiting_research` 即 NO TRADE）：
   - `--engine agent`（默认）：headless 调 Kimi CLI（`kimi -p`，无人值守加
-    `--agent-arg --yolo`），由其自带的联网搜索完成研究。零 API 费用，
+    `--agent-arg=--yolo`），由其自带的联网搜索完成研究。零 API 费用，
     全走 CLI 会员额度；prompt 模板即事实上的 deep-research skill。
   - `--engine gpt-researcher`：GPT Researcher 跑真深度研究流水线，
     每场产出 `reports/<key>.md`，再由 Kimi CLI 按
@@ -82,7 +82,7 @@
 ### B6. Windows 定时 / 无人值守执行 ✅ 已完成 (2026-07-22)
 
 - `scripts/daily-cycle.ps1`：health 门控的只读循环
-  （`health -> db-backup -> daily-run --read-only -> sync -> settle -> notify`），
+  （`health -> db-backup -> daily-run --read-only -> sync -> settle -> reconcile -> notify`），
   degraded 即中止，永不下单。
 - `docs/scheduling.md`：Windows Task Scheduler 注册步骤、前置条件
   （health + 通知 + 先手动 sync/settle）、以及无人值守研究的来源
@@ -96,25 +96,15 @@
   AI 筛选是否优于机械购买市场热门结果。
 - 短期连续盈利不得自动提高限额。
 
-### B8. 现金账本与策略账本的对账
+### B8. 现金账本与策略账本的对账 ✅ 已完成 (2026-07-26)
 
-**背景**：`account_snapshots`（cash/equity）是**钱包级**的，把机器人
-交易和同一钱包里的手动交易混在一起。`strategy_results.realized_pnl`
-（带 `not_cash_pnl: true`）是干净的按单策略账本。两者目前**没有对账**：
-如果某笔兑付静默失败，策略账本仍显示盈利，而现金不会反映，系统不会
-告警。首单决赛 draw 后 Argentina NO 的 $5 实际已赎回（仓位已清），但
-因钱包里有大量其他手动交易，cash delta 看不出干净的 +5——这正是该
-限制的现实体现。
+同钱包下的 token 级现金对账已经实现：
 
-两条解决路径（可任选或都做）：
+- `sync` 持久化 Data API activity（含 `REDEEM`）和当前持仓；
+- `reconcile` 按 condition、outcome、token 汇总项目成交、平台直接成交、
+  预期兑付与实际赎回；
+- 同 condition/outcome 有手动交易时标记 `ambiguous`，不做比例猜测；
+- 超过宽限期仍少兑付时写 blocker 诊断并通过 `notify` 告警；
+- `reports/token_reconciliation.csv` 和 Dashboard 诊断页展示最新结果。
 
-- **运营路径（最简单、最干净）**：给机器人用一个**独立专用钱包**，
-  其中只跑机器人交易。这样 cash/equity 不再被手动交易污染，可直接用
-  现金账本校验策略账本。需在 README 增补「强烈建议专用钱包」一节，
-  说明混用钱包会让 report 的净值曲线失真。
-- **工程路径（不换钱包也能对账）**：新增**按 token 的现金对账**——
-  系统已知自己提交过哪些 `orders`/`order_fills`、对应哪些 token、按
-  `market_resolutions` 该收到多少；拿这个「预期现金影响」去和钱包里
-  **能归属到我们订单**的那些 token 的持仓/赎回变动比对，差异写诊断
-  并通过 `notify` 告警。复用现有 orders/order_fills/strategy_results，
-  不需要专用钱包。
+真实首单已验证：项目份额 5、预期兑付 5、官方赎回 5，状态 `matched`。

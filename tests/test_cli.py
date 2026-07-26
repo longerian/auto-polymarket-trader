@@ -120,6 +120,10 @@ class FakeCliApp:
         self.calls.append(("settle", market_id))
         return "settle ok"
 
+    def reconcile(self) -> str:
+        self.calls.append(("reconcile",))
+        return "reconcile ok"
+
     def preflight_live(self) -> str:
         self.calls.append(("preflight-live",))
         return "preflight ready"
@@ -388,6 +392,17 @@ def test_settle_dispatches_as_public_only_command(capsys):
     assert app.calls == [("settle", "market-1")]
     assert app.live_gateway_build_count == 0
     assert "settle ok" in capsys.readouterr().out
+
+
+def test_reconcile_dispatches_without_remote_mutation(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+
+    assert main(["reconcile"], app=app) == 0
+    assert app.calls == [("reconcile",)]
+    assert app.live_gateway_build_count == 0
+    assert "reconcile ok" in capsys.readouterr().out
 
 
 def test_health_dispatches_without_live_gateway(capsys):

@@ -4,7 +4,7 @@
 
 .DESCRIPTION
   Runs the safe, deterministic parts of the daily cycle in one shot:
-  health -> backup -> daily-run (read-only) -> sync -> settle -> notify.
+  health -> backup -> daily-run (read-only) -> sync -> settle -> reconcile -> notify.
   Intended to be invoked by Windows Task Scheduler (see docs/scheduling.md).
 
   This wrapper NEVER submits, cancels, or approves real orders. Auto trading
@@ -69,6 +69,7 @@ Invoke-Trader "daily-run (read-only)" $dailyArgs | Out-Null
 # 4. Reconcile remote state and settle resolved markets (read remote, write local).
 Invoke-Trader "sync remote state" "sync" | Out-Null
 Invoke-Trader "settle resolved markets" "settle" | Out-Null
+Invoke-Trader "reconcile token cash ledger" "reconcile" | Out-Null
 
 # 5. Push a digest of anything that happened.
 Invoke-Trader "notify digest" "notify" | Out-Null

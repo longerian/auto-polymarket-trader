@@ -462,6 +462,7 @@ def test_gateway_account_state_resolves_proxy_positions_and_pusd_balance():
     assert account["positions"] == [
         {"asset": "token-1", "size": "2", "currentValue": "12.50"}
     ]
+    assert account["activities"] == []
     assert account["cash"] == Decimal("52.5536")
     assert account["position_value"] == Decimal("12.50")
     assert account["equity"] == Decimal("65.0536")
@@ -615,6 +616,9 @@ def test_gateway_rejects_proxy_type_when_profile_wallet_is_unresolved():
                 return FakeResponse([])
             if url == "https://data-api.polymarket.com/value":
                 assert params == {"user": SIGNER}
+                return FakeResponse([])
+            if url == "https://data-api.polymarket.com/activity":
+                assert params == {"user": SIGNER, "limit": 500, "offset": 0}
                 return FakeResponse([])
             raise AssertionError(f"unexpected url: {url}")
 
@@ -849,6 +853,9 @@ class FakePolymarketHttp:
         if url == "https://data-api.polymarket.com/value":
             assert params == {"user": PROXY}
             return FakeResponse([{"user": PROXY, "value": "12.50"}])
+        if url == "https://data-api.polymarket.com/activity":
+            assert params == {"user": PROXY, "limit": 500, "offset": 0}
+            return FakeResponse([])
         raise AssertionError(f"unexpected url: {url}")
 
 
