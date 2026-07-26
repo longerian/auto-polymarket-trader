@@ -109,6 +109,10 @@ class CodexTraderApp:
             starts_after=now,
             starts_before=now + timedelta(hours=hours),
         )
+        # Record a heartbeat after the public API responded so the read-only
+        # dashboard can surface "public API reachable" even when off-season
+        # scans find zero eligible markets (no market_snapshot would be written).
+        self._record_public_scan_heartbeat("scan", len(markets), now)
         for market in markets:
             self.storage.save_market_snapshot(market, now)
         return f"eligible markets: {len(markets)}"
@@ -401,7 +405,20 @@ class CodexTraderApp:
             starts_after=now,
             starts_before=now + timedelta(days=days),
         )
+        self._record_public_scan_heartbeat("diagnose-leagues", len(rows), now)
         return _format_diagnosis(rows)
+
+    def _record_public_scan_heartbeat(
+        self, source: str, count: int, now: datetime
+    ) -> None:
+        record_audit = getattr(self.storage, "record_audit", None)
+        if record_audit is None:
+            return
+        record_audit(
+            "public_scan_completed",
+            {"source": source, "count": count},
+            now,
+        )
 
     def quote(self, *, market_id: str) -> str:
         now = datetime.now(UTC)

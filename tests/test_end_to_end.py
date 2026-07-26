@@ -260,6 +260,54 @@ def _seed_operations_approval_context(
     }
 
 
+def test_scan_records_public_api_heartbeat_even_with_zero_markets(tmp_path):
+    import json as _json
+
+    class EmptyPublic:
+        def scan(self, leagues, starts_after, starts_before):
+            _ = leagues, starts_after, starts_before
+            return []
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        public=EmptyPublic(),
+    )
+    result = app.scan(hours=48)
+    assert result == "eligible markets: 0"
+    row = app.storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'public_scan_completed' ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    assert row is not None
+    payload = _json.loads(row["payload_json"])
+    assert payload["source"] == "scan"
+    assert payload["count"] == 0
+
+
+def test_diagnose_leagues_records_public_api_heartbeat(tmp_path):
+    import json as _json
+
+    class DiagnosePublic:
+        def diagnose_leagues(self, codes, starts_after, starts_before):
+            _ = codes, starts_after, starts_before
+            return []
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        public=DiagnosePublic(),
+    )
+    app.diagnose_leagues(days=30)
+    row = app.storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'public_scan_completed' ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    assert row is not None
+    payload = _json.loads(row["payload_json"])
+    assert payload["source"] == "diagnose-leagues"
+
+
 def test_codex_daily_decision_workflow_is_read_only(tmp_path):
     live = FakeLive()
     runs_dir = tmp_path / "runs"

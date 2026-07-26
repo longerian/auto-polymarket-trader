@@ -828,6 +828,56 @@ def test_public_api_falls_back_to_market_snapshot_evidence(tmp_path):
     assert health["public_api"]["freshness"] == Freshness.FRESH
 
 
+def test_public_api_falls_back_to_scan_heartbeat_without_markets(tmp_path):
+    # Off-season: scan reaches the public API but finds 0 markets, so no
+    # market_snapshot is written. A public_scan_completed heartbeat must still
+    # surface as fresh evidence that the API is reachable.
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO audit_events(created_at, kind, payload_json) "
+            "VALUES ('2026-07-19T07:55:00Z', 'public_scan_completed', ?)",
+            (json.dumps({"source": "scan", "eligible_markets": 0}),),
+        )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["public_api"]["status"] == "ready"
+    assert health["public_api"]["freshness"] == Freshness.FRESH
+
+
+def test_public_api_prefers_newer_market_snapshot_over_scan_heartbeat(tmp_path):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO markets(market_id, event_id, league, title, starts_at, "
+            "rules, rules_verified, neg_risk, payload_json) VALUES "
+            "('m1','e1','epl','A v B','2026-07-19T00:00:00Z','90-minute',1,0,'{}')"
+        )
+        conn.execute(
+            "INSERT INTO audit_events(created_at, kind, payload_json) "
+            "VALUES ('2026-07-19T07:50:00Z', 'public_scan_completed', ?)",
+            (json.dumps({"source": "scan", "eligible_markets": 0}),),
+        )
+        conn.execute(
+            "INSERT INTO market_snapshots(market_id, captured_at, payload_json) "
+            "VALUES ('m1','2026-07-19T07:55:00Z','{}')"
+        )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["public_api"]["status"] == "ready"
+    assert health["public_api"]["observed_at"] == datetime.fromisoformat(
+        "2026-07-19T07:55:00+00:00"
+    )
+
+
 def test_authenticated_reads_falls_back_to_account_snapshot(tmp_path):
     path = _standalone_evidence_database(
         tmp_path,
