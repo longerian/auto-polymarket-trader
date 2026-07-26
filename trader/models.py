@@ -126,6 +126,7 @@ class StrategyCandidate(BaseModel):
     side: OrderSide
     limit_price: UnitPrice
     estimated_max_loss: PositiveDecimal
+    max_loss_fraction: Annotated[Decimal, Field(gt=0, le=1)] = Decimal("1")
     rationale: NonEmptyString
 
 

@@ -490,6 +490,9 @@ class DashboardReadStore:
                     if created_at is None
                     else _freshness(created_at, now, timedelta(hours=24))
                 ),
+                max_loss_fraction=_optional_decimal(
+                    payload.get("max_loss_fraction")
+                ),
             )
         return tuple(
             latest.get(mode)
@@ -503,6 +506,7 @@ class DashboardReadStore:
                 max_loss=None,
                 status="unavailable",
                 freshness=Freshness.UNAVAILABLE,
+                max_loss_fraction=None,
             )
             for mode in _STRATEGY_MODES
         )

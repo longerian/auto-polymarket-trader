@@ -24,7 +24,7 @@ from trader.strategy_versions import (
 )
 
 
-def test_registry_builds_existing_candidate_contract() -> None:
+def test_registry_builds_bounded_loss_candidate_contract() -> None:
     candidate = build_versioned_candidate(
         DEFAULT_STRATEGY_DEFINITION,
         _market(),
@@ -32,9 +32,10 @@ def test_registry_builds_existing_candidate_contract() -> None:
         StrategyMode.CONSERVATIVE,
     )
 
-    assert candidate.covered_outcomes == (Outcome.HOME, Outcome.DRAW)
-    assert candidate.excluded_outcome is Outcome.AWAY
-    assert candidate.instrument_token_id == "no-away"
+    assert candidate.covered_outcomes == (Outcome.HOME,)
+    assert candidate.excluded_outcome is None
+    assert candidate.instrument_token_id == "home"
+    assert candidate.max_loss_fraction == Decimal("0.20")
 
 
 def test_registry_rejects_unknown_strategy_key() -> None:
@@ -57,7 +58,7 @@ def test_registry_rejects_unknown_strategy_key() -> None:
 def test_registry_rejects_missing_required_parameter() -> None:
     definition = DEFAULT_STRATEGY_DEFINITION.model_copy(update={"parameters": {}})
 
-    with pytest.raises(ValueError, match="balanced_single_threshold"):
+    with pytest.raises(ValueError, match="max_loss_fraction"):
         build_versioned_candidate(
             definition,
             _market(),

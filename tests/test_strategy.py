@@ -3,6 +3,7 @@ from decimal import Decimal
 
 import pytest
 
+from trader.bounded_loss_strategy import build_bounded_loss_candidate
 from trader.models import (
     Confidence,
     FootballMarket,
@@ -93,6 +94,37 @@ def test_confirmed_example_builds_conservative_home_or_draw(
     assert candidate.side == "BUY"
     assert candidate.limit_price == Decimal("0.80")
     assert candidate.estimated_max_loss == Decimal("0.80")
+
+
+def test_bounded_loss_strategy_selects_rank_one_yes_and_keeps_loss_fraction(
+    market_51_29_20: FootballMarket,
+    research_home_draw_away: ResearchAssessment,
+) -> None:
+    candidate = build_bounded_loss_candidate(
+        market_51_29_20,
+        research_home_draw_away,
+        Decimal("0.20"),
+    )
+
+    assert candidate.mode is StrategyMode.CONSERVATIVE
+    assert candidate.covered_outcomes == (Outcome.HOME,)
+    assert candidate.instrument_token_id == "yes-home"
+    assert candidate.limit_price == Decimal("0.51")
+    assert candidate.max_loss_fraction == Decimal("0.20")
+
+
+@pytest.mark.parametrize("fraction", [Decimal("0"), Decimal("1")])
+def test_bounded_loss_strategy_rejects_non_bounded_fraction(
+    market_51_29_20: FootballMarket,
+    research_home_draw_away: ResearchAssessment,
+    fraction: Decimal,
+) -> None:
+    with pytest.raises(ValueError, match="max_loss_fraction"):
+        build_bounded_loss_candidate(
+            market_51_29_20,
+            research_home_draw_away,
+            fraction,
+        )
 
 
 def test_balanced_uses_two_results_below_sixty_percent(

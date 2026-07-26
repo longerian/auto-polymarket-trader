@@ -19,15 +19,16 @@ def test_load_config_uses_default_risk_limits() -> None:
     config = load_config(PROJECT_ROOT / "config.toml")
 
     assert config.risk.per_match_fraction == Decimal("0.01")
-    assert config.risk.per_match_cap_usd == Decimal("5")
+    assert config.risk.per_match_cap_usd == Decimal("8")
     assert config.risk.daily_fraction == Decimal("0.05")
-    assert config.risk.daily_cap_usd == Decimal("25")
-    assert config.risk.unresolved_fraction == Decimal("0.10")
-    assert config.risk.unresolved_cap_usd == Decimal("50")
+    assert config.risk.daily_cap_usd == Decimal("40")
+    assert config.risk.unresolved_fraction == Decimal("0.08")
+    assert config.risk.unresolved_cap_usd == Decimal("62")
 
 
 def test_trading_config_defaults_to_conservative() -> None:
     assert TradingConfig().strategy_mode is StrategyMode.CONSERVATIVE
+    assert TradingConfig().active_strategy_key == "football_1x2_bounded_loss"
 
 
 def test_default_config_has_one_live_strategy_version() -> None:
@@ -41,7 +42,12 @@ def test_default_config_has_one_live_strategy_version() -> None:
             "football_1x2_coverage",
             "1.0.0",
             StrategyLifecycle.LIVE,
-        )
+        ),
+        (
+            "football_1x2_bounded_loss",
+            "1.0.0",
+            StrategyLifecycle.LIVE,
+        ),
     ]
 
 

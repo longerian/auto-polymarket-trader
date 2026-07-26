@@ -46,7 +46,7 @@ class FakePublic:
 @pytest.fixture
 def storage(tmp_path):
     db = Storage.open(tmp_path / "trader.db")
-    db.initialize()
+    db.initialize(_config().strategies)
     yield db
     db.close()
 
@@ -606,7 +606,7 @@ def test_scoped_t2_rejects_dynamic_manifest_tampering_after_prepare(
         )
 
 
-def test_finalize_saves_and_compares_all_modes_with_conservative_recommendation(
+def test_finalize_saves_and_recommends_bounded_loss_strategy(
     tmp_path, storage
 ):
     prepared = _prepare_one(tmp_path, storage)
@@ -627,12 +627,14 @@ def test_finalize_saves_and_compares_all_modes_with_conservative_recommendation(
     )
 
     decision = result.plan.candidates[0]
-    assert [row.mode for row in decision.strategies] == list(StrategyMode)
+    assert [row.mode for row in decision.strategies] == [
+        StrategyMode.CONSERVATIVE
+    ]
     assert decision.decision == "recommend"
     assert decision.recommended_strategy_id is not None
     assert decision.recommended_strategy_id.endswith("-conservative")
     assert preflight_ids == [row.strategy_id for row in decision.strategies]
-    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 3
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 1
     saved = DailyStrategyPlan.model_validate_json(
         result.plan_json.read_text(encoding="utf-8")
     )
@@ -650,6 +652,9 @@ def test_finalize_generates_live_and_shadow_but_recommends_only_live(
     _write_research(prepared.research_dir / "m001.json", "m1")
     config = _config().model_copy(
         update={
+            "trading": _config().trading.model_copy(
+                update={"active_strategy_key": "football_1x2_coverage"}
+            ),
             "strategies": (
                 _definition("1.0.0", StrategyLifecycle.LIVE, "0.60"),
                 _definition("1.1.0", StrategyLifecycle.SHADOW, "0.65"),
@@ -743,7 +748,7 @@ def test_finalize_isolates_invalid_research_from_valid_candidate(tmp_path, stora
     ]
     assert result.plan.candidates[0].strategies == ()
     assert result.plan.candidates[1].decision == "recommend"
-    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 3
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 1
 
 
 def test_finalize_rejects_submitted_ranking_that_disagrees_with_market(
@@ -826,7 +831,8 @@ def test_finalize_never_falls_back_when_conservative_is_blocked(tmp_path, storag
     decision = result.plan.candidates[0]
     assert decision.decision == "no_trade"
     assert decision.recommended_strategy_id is None
-    assert decision.strategies[2].ready is True
+    assert len(decision.strategies) == 1
+    assert decision.strategies[0].ready is False
     assert "Preferred conservative strategy is blocked" in decision.blockers
 
 
@@ -848,7 +854,7 @@ def test_finalize_global_blocker_writes_no_trade_without_preflight(
 
     decision = result.plan.candidates[0]
     assert decision.decision == "no_trade"
-    assert len(decision.strategies) == 3
+    assert len(decision.strategies) == 1
     assert all(not strategy.ready for strategy in decision.strategies)
     assert all(
         strategy.blockers == (
@@ -946,8 +952,8 @@ def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
     statuses = storage.conn.execute(
         "SELECT id, status FROM strategies ORDER BY id"
     ).fetchall()
-    assert sum(row["status"] == "superseded" for row in statuses) == 3
-    assert sum(row["status"] == "candidate" for row in statuses) == 3
+    assert sum(row["status"] == "superseded" for row in statuses) == 1
+    assert sum(row["status"] == "candidate" for row in statuses) == 1
     assert result.plan_json.name == "t2-strategy-plan.json"
     assert "daily-execute" in result.plan_markdown.read_text(encoding="utf-8")
 

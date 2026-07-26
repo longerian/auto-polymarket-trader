@@ -74,7 +74,7 @@ Read these common envelope fields without substituting guessed values:
 - For `approve_trade`, show the exact current snapshot and fingerprint. Follow
   the approval procedure in `SKILL.md` and the safety reference.
 - For a blocker, run diagnostics, explain the evidence and recommendation, and
-  stop. Never switch automatically from conservative to balanced or aggressive.
+  stop. Never switch away from the configured active bounded-loss strategy.
 - For `none`, report the final stage and relevant report paths.
 
 Resume completed stages rather than replaying commands manually. Same-input

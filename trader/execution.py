@@ -108,6 +108,9 @@ class StrategyPreflightReport:
     profit_if_hit: Decimal | None
     blockers: tuple[str, ...]
     draft: OrderDraft | None
+    max_loss_fraction: Decimal | None = None
+    reference_capital: Decimal | None = None
+    cash_reserve: Decimal | None = None
 
 
 @dataclass(frozen=True)
@@ -579,6 +582,14 @@ class ExecutionService:
             or getattr(strategy, "current_definition_lifecycle", None) != "live"
         ):
             blockers.append("strategy definition is not live")
+        active_strategy_key = getattr(
+            self.config.trading, "active_strategy_key", None
+        )
+        if (
+            active_strategy_key is not None
+            and getattr(strategy, "strategy_key", None) != active_strategy_key
+        ):
+            blockers.append("strategy is not the active trading strategy")
         if strategy.valid_until <= now:
             blockers.append("strategy expired")
         if not strategy.rules_verified:
@@ -701,6 +712,15 @@ class ExecutionService:
                 update={"size": target_size, "max_loss": max_loss}
             )
 
+        max_loss_fraction = Decimal(
+            str(getattr(strategy, "max_loss_fraction", Decimal("1")))
+        )
+        reference_capital = None
+        cash_reserve = None
+        if maximum_cost is not None and max_loss_fraction > 0:
+            reference_capital = maximum_cost / max_loss_fraction
+            cash_reserve = reference_capital - maximum_cost
+
         return StrategyPreflightReport(
             ready=not unique_blockers,
             strategy_id=strategy_id,
@@ -736,6 +756,9 @@ class ExecutionService:
             profit_if_hit=profit_if_hit,
             blockers=unique_blockers,
             draft=draft,
+            max_loss_fraction=max_loss_fraction,
+            reference_capital=reference_capital,
+            cash_reserve=cash_reserve,
         )
 
     def cancel_all(self, now: datetime) -> CancelSummary:

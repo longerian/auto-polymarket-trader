@@ -38,20 +38,30 @@ see `AGENTS.md` for the frontend governance rule.
 
 ## Strategy versions and shadow evaluation
 
-Strategy logic and risk mode are separate. `conservative`, `balanced`, and
-`aggressive` describe result coverage and capital exposure; the strategy key
-and semantic version identify the decision rules that produced a candidate.
+The live strategy is a bounded-loss directional strategy. Codex ranks the
+three 90-minute outcomes, the engine buys only the first-ranked YES token, and
+account-level caps limit the entire fee-inclusive order cost. The remaining
+cash stays in the wallet and can support other matches; it is not locked.
 
-The default configuration registers one live definition:
+The default configuration selects the bounded-loss key as the only active
+trading strategy:
 
 ```toml
+[trading]
+active_strategy_key = "football_1x2_bounded_loss"
+
 [[strategies]]
-key = "football_1x2_coverage"
+key = "football_1x2_bounded_loss"
 version = "1.0.0"
 lifecycle = "live"
 payload_schema_version = 1
-parameters = { balanced_single_threshold = "0.60" }
+parameters = { max_loss_fraction = "0.20" }
 ```
+
+The historical `football_1x2_coverage/1.0.0` definition remains registered
+with its immutable original lifecycle metadata so existing strategies can be
+decoded and settled. The active-key gate prevents it from being newly generated,
+recommended, or executed.
 
 To compare a changed parameter without risking funds, add a second definition
 with a new version and `lifecycle = "shadow"`. Daily finalization generates the
@@ -150,11 +160,11 @@ Then generate the account-aware read-only comparison:
 python trader.py daily-finalize --run RUN_ID
 ```
 
-The result is written to `strategy-plan.json` and `strategy-plan.md`. All three
-strategy modes are visible, but only conservative mode can be recommended. If
-conservative mode is blocked, the match is `NO TRADE` even when a riskier mode
-could be submitted. Finalize may read the account and market but never submits
-or cancels an order. A real order remains a separate explicit command:
+The result is written to `strategy-plan.json` and `strategy-plan.md`. The live
+bounded-loss strategy is shown as the sole recommendation candidate. If it is
+blocked, the match is `NO TRADE`; the workflow never falls back to a legacy
+coverage mode. Finalize may read the account and market but never submits or
+cancels an order. A real order remains a separate explicit command:
 
 ```powershell
 python trader.py execute --strategy STRATEGY_ID --approve
@@ -264,10 +274,10 @@ Build the fresh account-aware T-2 plan:
 python trader.py daily-recheck-finalize --run RUN_ID
 ```
 
-It writes `t2-strategy-plan.json` and `t2-strategy-plan.md`, rebuilds all three
-strategy modes from fresh books, and recommends only a READY conservative
-strategy. An older open project order blocks the new recommendation; the
-program never cancels it automatically.
+It writes `t2-strategy-plan.json` and `t2-strategy-plan.md`, rebuilds the live
+bounded-loss candidate from fresh books, and recommends it only when READY. An
+older open project order blocks the new recommendation; the program never
+cancels it automatically.
 
 Only the finalized T-2 plan can be batch executed:
 
@@ -313,9 +323,10 @@ Then preview strategies:
 python trader.py calculate --research path\to\research.json
 ```
 
-The system stores conservative, balanced, and aggressive candidates when the
-research is tradeable. It does not use Kelly sizing; fixed maximum-loss caps and
-preflight checks control exposure.
+The system stores one bounded-loss directional candidate when the research is
+tradeable. It does not use Kelly sizing. The fee-inclusive order cost is the
+actual maximum loss; per-match, daily, and unresolved-account caps control the
+portfolio exposure.
 
 ## Manual execution gate
 
@@ -386,11 +397,11 @@ For a saved strategy, run the full read-only preview before execution:
 python trader.py preflight-strategy --strategy STRATEGY_ID
 ```
 
-This prints the covered results, current ask, approved limit, tick size,
+This prints the selected result, current ask, approved limit, tick size,
 exchange minimum size, current risk budget, target shares, maximum loss, profit
-if hit, minimum required cost, share shortfall, budget shortfall, and every
-`NO TRADE` reason. Polymarket's `min_order_size` is a number of contract shares,
-so the conservative funding requirement is calculated as:
+if hit, reference capital, reusable cash reserve, minimum required cost, share
+shortfall, budget shortfall, and every `NO TRADE` reason. Polymarket's
+`min_order_size` is a number of contract shares, so the funding requirement is:
 
 ```text
 minimum_required_cost = min_order_size * limit_price
@@ -408,7 +419,7 @@ Before the first live order, also confirm:
 - cash, open orders, and positions match Polymarket;
 - collateral allowance and the displayed next-trade budget are positive;
 - the strategy preview still has fresh market data;
-- the first live order has maximum loss of `$5` or less.
+- the live order remains within the dynamic 1% per-match cap and `$8` hard cap.
 
 Do not execute until the operator approves the exact strategy ID and preview.
 
@@ -438,8 +449,8 @@ T-24/T-2 phase, and league. Filter the grouped export when comparing releases:
 
 ```powershell
 python trader.py report --days 30 `
-  --strategy-key football_1x2_coverage `
-  --strategy-version 1.1.0
+  --strategy-key football_1x2_bounded_loss `
+  --strategy-version 1.0.0
 ```
 
 `sync` reads each project-owned remote order by exact order ID and attributes

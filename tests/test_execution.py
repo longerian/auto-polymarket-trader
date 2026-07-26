@@ -41,6 +41,7 @@ class FakeStrategy:
     covered_outcomes: tuple[Outcome, ...] = (Outcome.HOME,)
     definition_lifecycle: str = "live"
     current_definition_lifecycle: str = "live"
+    strategy_key: str = "football_1x2_bounded_loss"
 
 
 class FakeStorage:
@@ -280,6 +281,30 @@ def test_strategy_preflight_builds_risk_capped_draft_without_side_effects(servic
     assert report.draft.size == Decimal("0.81")
     assert gateway.post_count == 0
     assert gateway.cancel_count == 0
+
+
+def test_bounded_loss_preflight_reports_reusable_cash_reference(service):
+    service, _ = service
+    service.storage.strategy.max_loss_fraction = Decimal("0.20")
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is True
+    assert report.max_loss == Decimal("0.648000")
+    assert report.max_loss_fraction == Decimal("0.20")
+    assert report.reference_capital == Decimal("3.2400")
+    assert report.cash_reserve == Decimal("2.592000")
+
+
+def test_preflight_blocks_inactive_legacy_strategy(service):
+    service, _ = service
+    service.config.trading.active_strategy_key = "football_1x2_bounded_loss"
+    service.storage.strategy.strategy_key = "football_1x2_coverage"
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert "strategy is not the active trading strategy" in report.blockers
 
 
 def test_strategy_preflight_includes_observed_platform_fee_at_minimum_boundary(

@@ -50,6 +50,7 @@ class StrategyView(DashboardModel):
     max_loss: Decimal | None
     status: str
     freshness: Freshness
+    max_loss_fraction: Decimal | None = None
 
 
 class UpcomingMatchView(DashboardModel):
