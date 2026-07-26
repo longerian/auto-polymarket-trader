@@ -114,7 +114,8 @@ def test_styles_define_semantic_tokens_mobile_nav_and_reduced_motion():
         "#9a6200",
         "#9e0a0a",
         "#435ee5",
-        "@media (max-width: 819px)",
+        "@media (max-width: 768px)",
+        "@media (max-width: 480px)",
         "@media (prefers-reduced-motion: reduce)",
         ":focus-visible",
         "overflow-x: auto",
@@ -163,6 +164,40 @@ def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
         "}", 1
     )[0]
     assert "var(--ready)" not in preference_rule
+
+
+def test_command_grid_owns_consistent_spacing_around_empty_match_state():
+    styles = asset("styles.css")
+
+    command_grid_rule = css_rule(styles, ".command-grid")
+    command_children_rule = css_rule(styles, ".command-grid > *")
+
+    assert "margin-top: var(--space-section)" in command_grid_rule
+    assert "gap: var(--space-6)" in command_grid_rule
+    assert "margin-top: 0" in command_children_rule
+
+
+def test_dashboard_follows_design_system_spacing_type_and_touch_targets():
+    styles = asset("styles.css")
+
+    section_rule = css_rule(styles, ".section-block")
+    action_heading_rule = css_rule(styles, ".action-rail .section-heading")
+    refresh_rule = css_rule(styles, ".manual-refresh")
+    chart_summary_rule = css_rule(styles, ".chart-table-fallback summary")
+    evidence_summary_rule = css_rule(styles, ".event-evidence summary")
+
+    assert "--space-section: 64px" in styles
+    assert "--space-section: 48px" in styles
+    assert "--space-section: 32px" in styles
+    assert "margin-top: var(--space-section)" in section_rule
+    assert "margin-top: var(--space-8)" in action_heading_rule
+    assert "min-height: 44px" in refresh_rule
+    assert "min-height: 44px" in chart_summary_rule
+    assert "min-height: 44px" in evidence_summary_rule
+    assert "font-size: 13px" not in styles
+    assert "font-size: 19px" not in styles
+    assert "linear-gradient" not in styles
+    assert "radial-gradient" not in styles
 
 
 def test_wide_tables_are_contained_by_local_scrollers_on_narrow_viewports():
