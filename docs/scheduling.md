@@ -7,17 +7,18 @@ gates that must be in place before you do.
 
 The `daily-run` state machine orchestrates the deterministic steps (scan,
 calculate, preflight) but **pauses whenever it needs research** and **pauses
-before submitting any order**. Two things can fill the research pause:
+before submitting any order**. Three things can fill the research pause:
 
 1. **Codex** — the existing `polymarket` Automation (created PAUSED) drives
    `daily-run` from the cloud on a 6-hour cadence and produces the research
    JSON itself.
-2. **An LLM research adapter** — see `docs/TODO.md` A2. With that adapter,
-   `daily-run` can produce research locally and run fully unattended.
-
-A pure local schedule **without** either of those advances scan/calculate/
-preflight and then stalls waiting for research. That is a valid, safe mode
-(research still happens interactively), but it is not end-to-end unattended.
+2. **Kimi CLI** — `python scripts/kimi_research.py --run <RUN_ID>` invokes
+   Kimi CLI headless (add `--agent-arg=--yolo` for unattended file writes),
+   lets the agent's own deep-research capability produce the research JSON,
+   then validates every file fail-closed. Chain it between `daily-prepare`
+   and `daily-finalize`; see README "Research without Codex".
+3. **Manual** — any AI chat following the README manual path. The run simply
+   stalls at `awaiting_research`, which is safe but not unattended.
 
 Order submission is always gated by `execution.mode` in `config.toml`
 (default `manual`) plus a manual `--approve`. The wrapper below never flips
@@ -86,8 +87,8 @@ Notes:
 Only after the schedule has run cleanly for several cycles and `notify` is
 proven to reach you:
 
-1. Connect research to an unattended source (Codex Automation unpause, or the
-   A2 LLM adapter).
+1. Connect research to an unattended source (Codex Automation unpause, or
+   the Kimi CLI research wrapper above).
 2. Set `execution.mode = "auto"` in `config.toml`. Auto mode only skips the
    manual `--approve`; every price, size, fee, geo, and risk gate still
    applies and fail-closes.

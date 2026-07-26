@@ -162,6 +162,89 @@ or cancels an order. A real order remains a separate explicit command:
 python trader.py execute --strategy STRATEGY_ID --approve
 ```
 
+## Research without Codex (Kimi CLI or any AI)
+
+The pipeline is agent-agnostic: the only contract between research and trading
+is a schema-valid `research/<candidate-key>.json`. Codex is one possible
+producer; any assistant that can browse the web and write that file works just
+as well. The deterministic gates (finalize, preflight, approval, execution) do
+not change, no matter who wrote the research.
+
+### Automated: Kimi CLI as the research worker
+
+With [Kimi CLI](https://github.com/MoonshotAI/kimi-cli) installed and logged
+in, run the wrapper between `daily-prepare` and `daily-finalize`:
+
+```powershell
+python scripts/kimi_research.py --run RUN_ID
+python scripts/kimi_research.py --run RUN_ID --t2   # T-2 recheck pass
+```
+
+The wrapper renders `scripts/research-agent-prompt.md`, invokes
+`kimi -p "<prompt>"` headless in the project root, and then validates every
+research file that appeared against the strict schema. It does no research
+itself — match analysis, web searching, and source judgement all come from
+the agent's own web search and reasoning. Missing or invalid files fail
+closed: the candidate stays `awaiting_research` and therefore NO TRADE.
+
+Be clear about the ceiling: Kimi CLI is a general agent with web search,
+**not** the Kimi app's Deep Research (Kimi-Researcher) pipeline, which is
+app/web-only and has no API. For the narrow per-match fact-finding this
+workflow needs (form, injuries, lineups, late news), CLI search is usually
+sufficient. For high-stakes matches where you want the full Deep Research
+report grade, use the manual path below with the app.
+
+For unattended operation the agent needs its auto-approval mode for file
+writes (Kimi CLI YOLO mode); pass it through explicitly:
+
+```powershell
+python scripts/kimi_research.py --run RUN_ID --agent-arg=--yolo
+```
+
+Use `--dry-run` to inspect the exact prompt before invoking the agent. Any
+agent CLI with a `-p "<prompt>"` headless mode can be substituted via
+`--agent`.
+
+### Engine choice: `--engine agent` vs `--engine gpt-researcher`
+
+The default `agent` engine asks the CLI to do the web research itself — free
+beyond the agent subscription and good for narrow fact checks. The optional
+`gpt-researcher` engine puts a real deep-research pipeline in front
+([GPT Researcher](https://github.com/assafelovic/gpt-researcher), pip
+installable):
+
+```powershell
+pip install gpt-researcher
+python scripts/kimi_research.py --run RUN_ID --engine gpt-researcher
+```
+
+Stage one runs GPT Researcher per candidate and writes
+`runs/<RUN_ID>/reports/<candidate-key>.md`; stage two asks the agent CLI to
+convert each report into the strict research JSON using
+`scripts/research-convert-prompt.md` — it may only use claims and URLs from
+the report. Engine failures skip that candidate fail-closed, and if no report
+exists the agent is never invoked.
+
+LLM and search access are configured through environment variables (see
+`.env.example`). To bill LLM usage against a Kimi membership instead of
+per-token platform billing, point `OPENAI_BASE_URL` at the OpenAI-compatible
+Kimi Code endpoint (`https://api.kimi.com/coding/v1`, key from the Kimi Code
+Console, e.g. `SMART_LLM=openai:k3`). Two caveats: that endpoint is intended
+for third-party development tools, and it has **no embeddings API** — GPT
+Researcher needs embeddings for context compression, so configure `EMBEDDING`
+against a separate provider (for example a local Ollama embedding model).
+
+### Manual: any AI chat (including the app's Deep Research)
+
+1. Run `python trader.py daily-prepare --hours 48`.
+2. Give `runs/<RUN_ID>/candidates.json` and `research-brief.md` to any AI
+   with web access — for the highest report grade, start a Deep Research
+   session in the Kimi app — and ask it to research the candidates
+   following the brief.
+3. Save each result as `runs/<RUN_ID>/research/<candidate-key>.json`;
+   `docs/research-template.json` is a blank copy of the contract.
+4. Continue with `daily-finalize` as usual.
+
 ## T-2 recheck and guarded execution
 
 The T-24 plan is research input, not the final batch-execution artifact. When a
@@ -416,7 +499,8 @@ no-op and the digest is printed locally.
 aborting on degraded health and never submitting orders. See
 [docs/scheduling.md](docs/scheduling.md) for the Windows Task Scheduler setup,
 the prerequisites (health + notifications + a manual sync/settle first), and
-how research is supplied unattended (Codex Automation or an LLM adapter).
+how research is supplied unattended (Codex Automation, the Kimi CLI research
+wrapper, or a manual AI session).
 
 ## Auto-mode warning
 
