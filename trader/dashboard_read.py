@@ -758,13 +758,13 @@ class DashboardReadStore:
             )
 
         if sync is not None:
-            public_api = attempt_row(
+            public_workflow = attempt_row(
                 "public_api",
                 "公共 API",
                 sync,
                 detail_ready="最近同步已完成公共数据读取",
             )
-            authenticated_reads = attempt_row(
+            auth_workflow = attempt_row(
                 "authenticated_reads",
                 "认证只读接口",
                 sync,
@@ -775,39 +775,52 @@ class DashboardReadStore:
                 ),
             )
             if sync["status"] == "completed" and not sync_value:
-                authenticated_reads["status"] = "unavailable"
+                auth_workflow["status"] = "unavailable"
         else:
-            # No workflow sync stage; fall back to evidence written by the
-            # standalone scan/quote (public market data) and sync (authenticated
-            # reads) commands, mirroring the manual-sync fallback below.
-            public_api = self._freshness_row(
+            public_workflow = None
+            auth_workflow = None
+        # Pick the newer evidence by observed time so a stale workflow stage
+        # never masks fresh standalone scan/sync evidence.
+        public_api = _newer_of(
+            public_workflow,
+            self._freshness_row(
                 "public_api",
                 "公共 API",
                 self._latest_market_snapshot_time(),
                 ready_detail="最近扫描已读取公共市场数据",
                 review_detail="公共市场数据已过期，建议重新 scan",
                 now=now,
-            )
-            authenticated_reads = self._freshness_row(
+            ),
+        )
+        authenticated_reads = _newer_of(
+            auth_workflow,
+            self._freshness_row(
                 "authenticated_reads",
                 "认证只读接口",
                 self._latest_account_snapshot_time(),
                 ready_detail="最近同步已读取订单 / 成交 / 持仓",
                 review_detail="同步已过期，建议重新 sync",
                 now=now,
-            )
-
-        preflight_output: dict[str, Any] = {}
-        preflight_observed_at: datetime | None = None
-        if health is None:
-            audit = self._latest_audit("preflight_live_observed")
-            if audit is not None:
-                preflight_output = _object_json(audit["payload_json"])
-                preflight_observed_at = _optional_time(audit["created_at"])
-        health_source = health_output if health is not None else preflight_output
-        health_observed_at = (
-            _attempt_time(health) if health is not None else preflight_observed_at
+            ),
         )
+
+        # Account/geo: pick the newer of the workflow health_checked stage and
+        # the latest persisted preflight-live observation.
+        health_time = _attempt_time(health)
+        audit = self._latest_audit("preflight_live_observed")
+        audit_time = _optional_time(audit["created_at"]) if audit else None
+        audit_output = _object_json(audit["payload_json"]) if audit else {}
+        if audit_time is not None and (
+            health_time is None or audit_time > health_time
+        ):
+            health_source = audit_output
+            health_observed_at = audit_time
+        elif health is not None:
+            health_source = health_output
+            health_observed_at = health_time
+        else:
+            health_source = audit_output
+            health_observed_at = audit_time
 
         account_match = health_source.get("account_config_matches")
         account_row = _boolean_health_row(
@@ -851,10 +864,8 @@ class DashboardReadStore:
             observed_at=now,
             now=now,
         )
-        if sync is None:
-            latest_sync = self._manual_sync_health(now)
-        else:
-            latest_sync = attempt_row(
+        if sync is not None:
+            latest_workflow = attempt_row(
                 "latest_sync",
                 "最近同步",
                 sync,
@@ -864,6 +875,9 @@ class DashboardReadStore:
                     f"持仓 {sync_value.get('positions', '—')}"
                 ),
             )
+        else:
+            latest_workflow = None
+        latest_sync = _newer_of(latest_workflow, self._manual_sync_health(now))
         return (
             public_api,
             authenticated_reads,
@@ -1191,6 +1205,28 @@ def _attempt_time(row: sqlite3.Row | None) -> datetime | None:
     if row is None:
         return None
     return _optional_time(row["completed_at"] or row["started_at"])
+
+
+def _newer_of(
+    a: dict[str, Any] | None, b: dict[str, Any] | None
+) -> dict[str, Any] | None:
+    """Return whichever health row carries the more recent observation time.
+
+    Used to choose between a workflow stage attempt and standalone command
+    evidence (snapshots, audit) so a stale workflow stage can never mask
+    newer standalone evidence. Ties go to ``a`` (the workflow candidate).
+    """
+    if a is None:
+        return b
+    if b is None:
+        return a
+    ta = a.get("observed_at")
+    tb = b.get("observed_at")
+    if ta is None:
+        return b
+    if tb is None:
+        return a
+    return a if ta >= tb else b
 
 
 def _health_row(

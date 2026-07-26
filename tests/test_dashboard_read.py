@@ -889,6 +889,87 @@ def test_standalone_evidence_review_when_stale(tmp_path):
     assert health["account_funder_match"]["freshness"] == Freshness.STALE
 
 
+def _stale_workflow_plus_fresh_standalone_database(tmp_path):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO workflow_runs(id, source, status, stage, "
+            "daily_run_id, run_dir, pending_action, consecutive_failures, "
+            "last_error, created_at, updated_at) VALUES "
+            "('wf-1','interactive','waiting','awaiting_trade_approval','r1',"
+            "'runs/r1','x',0,NULL,'2026-07-18T06:00:00Z','2026-07-18T06:30:00Z')"
+        )
+        # stale workflow stages from 2026-07-18 (sync ok, but account/geo bad)
+        conn.execute(
+            "INSERT INTO workflow_stage_attempts(workflow_id, stage, attempt, "
+            "input_fingerprint, status, started_at, completed_at, output_json, "
+            "error) VALUES ('wf-1','syncing',1,'fp','completed',"
+            "'2026-07-18T06:00:00Z','2026-07-18T06:02:00Z',?,NULL)",
+            (json.dumps({"sync": {"open_orders": 1, "trades": 1, "positions": 1}}),),
+        )
+        conn.execute(
+            "INSERT INTO workflow_stage_attempts(workflow_id, stage, attempt, "
+            "input_fingerprint, status, started_at, completed_at, output_json, "
+            "error) VALUES ('wf-1','health_checked',1,'fp','completed',"
+            "'2026-07-18T06:02:00Z','2026-07-18T06:03:00Z',?,NULL)",
+            (
+                json.dumps({
+                    "account_config_matches": False,
+                    "geo_blocked": True,
+                    "geo_country": "XX",
+                }),
+            ),
+        )
+        # fresh standalone evidence near NOW (2026-07-19 08:00)
+        conn.execute(
+            "INSERT INTO markets(market_id, event_id, league, title, "
+            "starts_at, rules, rules_verified, neg_risk, payload_json) VALUES "
+            "('m1','e1','epl','A v B','2026-07-19T00:00:00Z','90-minute',1,0,'{}')"
+        )
+        conn.execute(
+            "INSERT INTO market_snapshots(market_id, captured_at, "
+            "payload_json) VALUES ('m1','2026-07-19T07:55:00Z','{}')"
+        )
+        conn.execute(
+            "INSERT INTO account_snapshots(captured_at, cash, "
+            "position_value, equity, open_risk) VALUES "
+            "('2026-07-19T07:58:00Z','56','24','80','0')"
+        )
+        conn.execute(
+            "INSERT INTO audit_events(created_at, kind, payload_json) "
+            "VALUES ('2026-07-19T07:50:00Z','preflight_live_observed',?)",
+            (
+                json.dumps({
+                    "ready": True,
+                    "account_config_matches": True,
+                    "geo_blocked": False,
+                    "geo_country": "CN",
+                }),
+            ),
+        )
+    return path
+
+
+def test_fresh_standalone_evidence_overrides_stale_workflow_stage(tmp_path):
+    # Regression: a stale workflow syncing/health_checked stage must NOT mask
+    # newer standalone scan/sync/preflight evidence. Selection is by time.
+    path = _stale_workflow_plus_fresh_standalone_database(tmp_path)
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["public_api"]["freshness"] == Freshness.FRESH
+    assert health["authenticated_reads"]["freshness"] == Freshness.FRESH
+    assert health["latest_sync"]["freshness"] == Freshness.FRESH
+    # fresh preflight audit (account ok, geo ok) wins over stale health_checked
+    # stage that recorded account mismatch + geo blocked
+    assert health["account_funder_match"]["status"] == "ready"
+    assert health["geography"]["status"] == "ready"
+    assert "CN" in health["geography"]["detail"]
+
+
 def test_order_timeline_is_chronological_and_uses_durable_evidence(
     dashboard_store,
 ):
