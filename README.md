@@ -113,12 +113,10 @@ one-shot findings appear in the Codex Scheduled inbox; unchanged healthy cycles
 do not need a noisy alert. The computer must stay powered on, Codex desktop must
 be running, and the project directory must remain available.
 
-The production recurring task remains **PAUSED until this branch is integrated
-into the primary checkout**. Development dry runs use the feature worktree and
-remain fake/read-only. After integration, bind the task to the primary checkout
-so interactive and scheduled runs share `data/trader.db` and `runs/`. Pause or
-resume it from Codex Scheduled tasks, or ask Codex to do so. Pausing automation
-does not alter existing orders or authorize any remote action.
+The production recurring task is bound to the primary checkout so interactive
+and scheduled runs share `data/trader.db` and `runs/`. Pause or resume it from
+Codex Scheduled tasks, or ask Codex to do so. Pausing automation does not alter
+existing orders or authorize any remote action.
 
 If a strategy reaches the live gate, Codex displays its exact snapshot and
 waits in an interactive task. Only the exact phrase `批准当前策略` or
@@ -331,7 +329,9 @@ Without `--approve`, the command exits with code `2`.
 
 ## Wallet environment variables
 
-Live commands require a small dedicated wallet and these variables:
+Live commands require a small-value wallet and these variables. A wallet shared
+with manual trades is supported; token cash reconciliation reports same
+condition/outcome overlap as ambiguous instead of guessing attribution:
 
 ```powershell
 $env:POLYMARKET_PRIVATE_KEY = "..."
@@ -417,6 +417,7 @@ Do not execute until the operator approves the exact strategy ID and preview.
 ```powershell
 python trader.py sync
 python trader.py settle
+python trader.py reconcile
 python trader.py preflight-live
 python trader.py preflight-strategy --strategy STRATEGY_ID
 python trader.py report --days 30
@@ -426,6 +427,7 @@ Reports are written to:
 
 - `reports/performance.csv`
 - `reports/strategy_versions.csv`
+- `reports/token_reconciliation.csv`
 - `reports/equity.png`
 - `reports/drawdown.png`
 
@@ -461,6 +463,13 @@ settlement payout of any shares still held at resolution
 (`sell_proceeds + settlement_payout - buy_cost - fees`). Selling more than was
 bought stays fail-closed as `fee_incomplete`.
 
+`reconcile` compares project-attributed fills and expected settlement payouts
+with current token positions and the Data API's `REDEEM` activity. Direct
+platform trades are isolated by condition and outcome. A manual trade in the
+same condition/outcome makes attribution `ambiguous`; the system never guesses
+a proportional split. A missing payout after the grace period opens a blocking
+diagnostic and flows through `notify`.
+
 ## Operations: health, backup, strategy versions, notifications
 
 ```powershell
@@ -495,7 +504,7 @@ no-op and the digest is printed locally.
 ## Unattended scheduling
 
 `scripts/daily-cycle.ps1` runs the safe read-only cycle
-(`health -> db-backup -> daily-run --read-only -> sync -> settle -> notify`),
+(`health -> db-backup -> daily-run --read-only -> sync -> settle -> reconcile -> notify`),
 aborting on degraded health and never submitting orders. See
 [docs/scheduling.md](docs/scheduling.md) for the Windows Task Scheduler setup,
 the prerequisites (health + notifications + a manual sync/settle first), and

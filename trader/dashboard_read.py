@@ -65,6 +65,7 @@ class DiagnosticsProjection(DiagnosticsView):
     recently_resolved: tuple[DiagnosticHistoryView, ...]
     health: tuple[dict[str, Any], ...]
     reconciliation: tuple[dict[str, Any], ...]
+    cash_reconciliation: tuple[dict[str, Any], ...]
     external_activity: dict[str, Any]
 
 
@@ -225,6 +226,7 @@ class DashboardReadStore:
             ),
             health=self._health(now),
             reconciliation=self._reconciliation(now),
+            cash_reconciliation=self._cash_reconciliation(now),
             external_activity=self._external_activity(),
         )
 
@@ -1132,6 +1134,49 @@ class DashboardReadStore:
             for row in recent_rows
         ]
         return {"count": total, "recent": recent}
+
+    def _cash_reconciliation(self, now: datetime) -> tuple[dict[str, Any], ...]:
+        existing = self.conn.execute(
+            "SELECT name FROM sqlite_master "
+            "WHERE type='table' AND name='token_reconciliations'"
+        ).fetchone()
+        if existing is None:
+            return ()
+        rows = self.conn.execute(
+            """
+            SELECT token_reconciliations.*
+            FROM token_reconciliations
+            JOIN (
+                SELECT condition_id, token_id, MAX(id) AS max_id
+                FROM token_reconciliations
+                GROUP BY condition_id, token_id
+            ) latest ON latest.max_id = token_reconciliations.id
+            ORDER BY token_reconciliations.captured_at DESC,
+                     token_reconciliations.condition_id,
+                     token_reconciliations.token_id
+            """
+        ).fetchall()
+        return tuple(
+            {
+                "captured_at": _parse_time(row["captured_at"]),
+                "condition_id": str(row["condition_id"]),
+                "token_id": str(row["token_id"]),
+                "project_shares": str(row["project_shares"]),
+                "external_shares": str(row["external_shares"]),
+                "remote_shares": str(row["remote_shares"]),
+                "expected_payout": (
+                    None
+                    if row["expected_payout"] is None
+                    else str(row["expected_payout"])
+                ),
+                "observed_redemption": str(row["observed_redemption"]),
+                "status": str(row["status"]),
+                "freshness": _freshness(
+                    _parse_time(row["captured_at"]), now, _HEALTH_FRESH_FOR
+                ),
+            }
+            for row in rows
+        )
 
 
 def _utc(value: datetime) -> datetime:

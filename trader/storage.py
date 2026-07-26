@@ -1,3 +1,4 @@
+import hashlib
 import json
 import sqlite3
 from collections.abc import Iterator
@@ -686,6 +687,8 @@ class Storage:
                 ),
             )
             if account_payload is not None:
+                for activity in account_payload.get("activities", []):
+                    self._upsert_account_activity(conn, activity, now)
                 conn.execute(
                     """
                     INSERT INTO account_snapshots(
@@ -714,6 +717,97 @@ class Storage:
                 }
             )
         return result
+
+    def _upsert_account_activity(
+        self,
+        conn: sqlite3.Connection,
+        activity: dict[str, Any],
+        observed_at: datetime,
+    ) -> None:
+        if conn is not self.conn or not conn.in_transaction:
+            raise RuntimeError("an active storage transaction is required")
+        payload = _json_ready(activity)
+        canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+        fingerprint = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        timestamp = activity.get("timestamp") or activity.get("occurred_at")
+        if timestamp is None:
+            raise ValueError("account activity timestamp is required")
+        conn.execute(
+            """
+            INSERT INTO account_activities(
+                fingerprint, occurred_at, activity_type, condition_id,
+                asset_id, side, size, usdc_size, transaction_hash,
+                observed_at, payload_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(fingerprint) DO UPDATE SET
+                observed_at = excluded.observed_at,
+                payload_json = excluded.payload_json
+            """,
+            (
+                fingerprint,
+                _normalize_timestamp(str(timestamp)),
+                str(activity.get("type") or "UNKNOWN").upper(),
+                _optional_text(
+                    activity.get("conditionId")
+                    or activity.get("condition_id")
+                ),
+                _optional_text(activity.get("asset") or activity.get("asset_id")),
+                _optional_text(activity.get("side")),
+                str(activity.get("size") or "0"),
+                str(activity.get("usdcSize") or activity.get("usdc_size") or "0"),
+                _optional_text(
+                    activity.get("transactionHash")
+                    or activity.get("transaction_hash")
+                ),
+                _normalize_timestamp(observed_at),
+                canonical,
+            ),
+        )
+
+    def save_token_reconciliation(
+        self, result: dict[str, Any], captured_at: datetime
+    ) -> None:
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO token_reconciliations(
+                    captured_at, condition_id, token_id, project_shares,
+                    external_shares, remote_shares, expected_payout,
+                    observed_redemption, status, evidence_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    _normalize_timestamp(captured_at),
+                    str(result["condition_id"]),
+                    str(result["token_id"]),
+                    str(result["project_shares"]),
+                    str(result["external_shares"]),
+                    str(result["remote_shares"]),
+                    None
+                    if result.get("expected_payout") is None
+                    else str(result["expected_payout"]),
+                    str(result["observed_redemption"]),
+                    str(result["status"]),
+                    json.dumps(_json_ready(result.get("evidence", {}))),
+                ),
+            )
+
+    def latest_token_reconciliations(self) -> tuple[dict[str, Any], ...]:
+        rows = self.conn.execute(
+            """
+            SELECT token_reconciliations.*
+            FROM token_reconciliations
+            JOIN (
+                SELECT condition_id, token_id, MAX(id) AS max_id
+                FROM token_reconciliations
+                GROUP BY condition_id, token_id
+            ) latest ON latest.max_id = token_reconciliations.id
+            ORDER BY token_reconciliations.captured_at DESC,
+                     token_reconciliations.condition_id,
+                     token_reconciliations.token_id
+            """
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
 
     def upsert_order_fill(
         self,
@@ -969,6 +1063,13 @@ def _normalize_timestamp(value: datetime | str) -> str:
     else:
         parsed = value
     return _utc_datetime(parsed).isoformat().replace("+00:00", "Z")
+
+
+def _optional_text(value: Any) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
 
 
 def _parse_timestamp(value: str) -> datetime:

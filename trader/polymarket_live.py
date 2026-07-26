@@ -227,6 +227,7 @@ class PyClobV2Gateway:
         )
         data_wallet = profile_wallet or signer_address
         positions = self._data_api_positions(data_wallet)
+        activities = self._data_api_activity(data_wallet)
         position_value = self._data_api_position_value(data_wallet, positions)
         (
             balance_response,
@@ -241,6 +242,7 @@ class PyClobV2Gateway:
             "signer_address": signer_address,
             "profile_wallet": profile_wallet,
             "positions": positions,
+            "activities": activities,
             "cash": cash,
             "position_value": position_value,
             "equity": cash + position_value,
@@ -292,6 +294,21 @@ class PyClobV2Gateway:
             (Decimal(str(position.get("currentValue", "0"))) for position in positions),
             Decimal("0"),
         )
+
+    def _data_api_activity(self, profile_wallet: str) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        limit = 500
+        for offset in range(0, 10_000, limit):
+            response = _json_get(
+                self.http_client,
+                "https://data-api.polymarket.com/activity",
+                {"user": profile_wallet, "limit": limit, "offset": offset},
+            )
+            page = list(response or [])
+            rows.extend(item for item in page if isinstance(item, dict))
+            if len(page) < limit:
+                break
+        return rows
 
     def _collateral_balance(
         self, profile_wallet: str | None

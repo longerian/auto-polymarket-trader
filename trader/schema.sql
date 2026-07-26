@@ -209,6 +209,39 @@ CREATE TABLE IF NOT EXISTS external_fills (
   payload_json TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_external_fills_matched ON external_fills(matched_at);
+CREATE TABLE IF NOT EXISTS account_activities (
+  id INTEGER PRIMARY KEY,
+  fingerprint TEXT NOT NULL UNIQUE,
+  occurred_at TEXT NOT NULL,
+  activity_type TEXT NOT NULL,
+  condition_id TEXT,
+  asset_id TEXT,
+  side TEXT,
+  size TEXT NOT NULL,
+  usdc_size TEXT NOT NULL,
+  transaction_hash TEXT,
+  observed_at TEXT NOT NULL,
+  payload_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_account_activities_condition
+  ON account_activities(condition_id, occurred_at);
+CREATE TABLE IF NOT EXISTS token_reconciliations (
+  id INTEGER PRIMARY KEY,
+  captured_at TEXT NOT NULL,
+  condition_id TEXT NOT NULL,
+  token_id TEXT NOT NULL,
+  project_shares TEXT NOT NULL,
+  external_shares TEXT NOT NULL,
+  remote_shares TEXT NOT NULL,
+  expected_payout TEXT,
+  observed_redemption TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(
+    status IN ('matched','pending','mismatch','ambiguous','unavailable')
+  ),
+  evidence_json TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_token_reconciliations_latest
+  ON token_reconciliations(condition_id, token_id, captured_at);
 CREATE INDEX IF NOT EXISTS idx_strategy_results_market ON strategy_results(market_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_one_live_strategy_definition
   ON strategy_definitions(strategy_key) WHERE lifecycle = 'live';

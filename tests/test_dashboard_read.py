@@ -715,6 +715,36 @@ def test_diagnostics_external_activity_is_empty_when_table_absent(tmp_path):
     }
 
 
+def test_diagnostics_exposes_latest_token_cash_reconciliation(tmp_path):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    storage.save_token_reconciliation(
+        {
+            "condition_id": "condition-1",
+            "token_id": "token-1",
+            "project_shares": "5",
+            "external_shares": "0",
+            "remote_shares": "0",
+            "expected_payout": "5",
+            "observed_redemption": "5",
+            "status": "matched",
+            "evidence": {},
+        },
+        NOW,
+    )
+    storage.close()
+
+    with DashboardReadStore.open(path) as store:
+        rows = store.diagnostics(NOW).cash_reconciliation
+
+    assert len(rows) == 1
+    assert rows[0]["condition_id"] == "condition-1"
+    assert rows[0]["expected_payout"] == "5"
+    assert rows[0]["observed_redemption"] == "5"
+    assert rows[0]["status"] == "matched"
+
+
 def _manual_sync_database(tmp_path, captured_at):
     path = tmp_path / "trader.db"
     storage = Storage.open(path)
