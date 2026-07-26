@@ -518,7 +518,7 @@ class ExecutionService:
             sync, daily_remaining, open_remaining
         )
 
-        return LivePreflightReport(
+        report = LivePreflightReport(
             ready=not blockers,
             execution_mode=self.config.trading.mode.value,
             geo_blocked=bool(getattr(geo, "blocked", True)),
@@ -535,6 +535,34 @@ class ExecutionService:
             open_remaining=open_remaining,
             next_trade_budget=next_trade_budget,
             blockers=tuple(blockers),
+        )
+        self._record_preflight_observation(report, now)
+        return report
+
+    def _record_preflight_observation(
+        self, report: LivePreflightReport, now: datetime
+    ) -> None:
+        """Persist a sanitized preflight snapshot so the read-only dashboard
+        can surface account/geo health even when no workflow health_checked
+        stage attempt exists (i.e. the operator runs `preflight-live` rather
+        than `daily-run`). Mirrors the reconciliation audit's defensive
+        storage lookup so fake storages without record_audit are unaffected.
+        """
+        record_audit = getattr(self.storage, "record_audit", None)
+        if record_audit is None:
+            return
+        record_audit(
+            "preflight_live_observed",
+            {
+                "ready": report.ready,
+                "execution_mode": report.execution_mode,
+                "geo_blocked": report.geo_blocked,
+                "geo_country": report.geo_country,
+                "account_config_matches": report.account_config_matches,
+                "open_orders": report.open_orders,
+                "positions": report.positions,
+            },
+            now,
         )
 
     def preflight_strategy(

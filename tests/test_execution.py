@@ -67,6 +67,10 @@ class FakeStorage:
         self.synced_account = None
         self.unknown_remote_state = False
         self.active_submission = False
+        self.audits: list[tuple[str, dict, datetime]] = []
+
+    def record_audit(self, kind, payload, created_at):
+        self.audits.append((kind, dict(payload), created_at))
 
     def load_executable_strategy(self, strategy_id):
         assert strategy_id == self.strategy.id
@@ -593,6 +597,21 @@ def test_live_preflight_is_read_only_and_reports_current_capacity(service):
     assert report.next_trade_budget == Decimal("0.650536")
     assert report.blockers == ()
     assert gateway.post_count == 0
+
+
+def test_live_preflight_records_observation_audit_for_dashboard(service):
+    service, gateway = service
+
+    service.preflight_live(NOW)
+
+    matches = [a for a in service.storage.audits if a[0] == "preflight_live_observed"]
+    assert len(matches) == 1
+    _, payload, observed_at = matches[0]
+    assert observed_at == NOW
+    assert payload["account_config_matches"] is True
+    assert payload["geo_blocked"] is False
+    assert "geo_country" in payload
+    assert payload["ready"] is True
 
 
 def test_strategy_preflight_refreshes_persisted_event_identity(service):

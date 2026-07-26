@@ -770,6 +770,206 @@ def test_latest_sync_health_unavailable_without_any_sync_evidence(tmp_path):
     assert health["latest_sync"]["detail"] == "暂无持久化证据"
 
 
+def _standalone_evidence_database(tmp_path, snapshot_at, market_at, preflight_at,
+                                  *, account_matches=True, geo_blocked=False):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO markets(market_id, event_id, league, title, starts_at, "
+            "rules, rules_verified, neg_risk, payload_json) VALUES "
+            "('m1', 'e1', 'epl', 'A v B', '2026-07-19T00:00:00Z', '90-minute', "
+            "1, 0, '{}')"
+        )
+        if market_at is not None:
+            conn.execute(
+                "INSERT INTO market_snapshots(market_id, captured_at, "
+                "payload_json) VALUES ('m1', ?, '{}')",
+                (market_at,),
+            )
+        if snapshot_at is not None:
+            conn.execute(
+                "INSERT INTO account_snapshots(captured_at, cash, "
+                "position_value, equity, open_risk) VALUES "
+                "(?, '55.34', '20.12', '75.46', '0.74')",
+                (snapshot_at,),
+            )
+        if preflight_at is not None:
+            import json as _json
+            conn.execute(
+                "INSERT INTO audit_events(created_at, kind, payload_json) "
+                "VALUES (?, 'preflight_live_observed', ?)",
+                (
+                    preflight_at,
+                    _json.dumps({
+                        "ready": True,
+                        "account_config_matches": account_matches,
+                        "geo_blocked": geo_blocked,
+                        "geo_country": "CN",
+                    }),
+                ),
+            )
+    return path
+
+
+def test_public_api_falls_back_to_market_snapshot_evidence(tmp_path):
+    path = _standalone_evidence_database(
+        tmp_path,
+        snapshot_at=None,
+        market_at="2026-07-19T07:55:00Z",
+        preflight_at=None,
+    )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["public_api"]["status"] == "ready"
+    assert health["public_api"]["freshness"] == Freshness.FRESH
+
+
+def test_authenticated_reads_falls_back_to_account_snapshot(tmp_path):
+    path = _standalone_evidence_database(
+        tmp_path,
+        snapshot_at="2026-07-19T07:58:00Z",
+        market_at=None,
+        preflight_at=None,
+    )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["authenticated_reads"]["status"] == "ready"
+
+
+def test_account_and_geo_fall_back_to_preflight_live_audit(tmp_path):
+    path = _standalone_evidence_database(
+        tmp_path,
+        snapshot_at=None,
+        market_at=None,
+        preflight_at="2026-07-19T07:50:00Z",
+    )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["account_funder_match"]["status"] == "ready"
+    assert health["geography"]["status"] == "ready"
+    assert "CN" in health["geography"]["detail"]
+
+
+def test_geo_falls_back_to_preflight_audit_showing_blocked(tmp_path):
+    path = _standalone_evidence_database(
+        tmp_path,
+        snapshot_at=None,
+        market_at=None,
+        preflight_at="2026-07-19T07:50:00Z",
+        geo_blocked=True,
+    )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["geography"]["status"] == "stop"
+
+
+def test_standalone_evidence_review_when_stale(tmp_path):
+    path = _standalone_evidence_database(
+        tmp_path,
+        snapshot_at="2026-07-18T20:00:00Z",
+        market_at="2026-07-18T20:00:00Z",
+        preflight_at="2026-07-18T20:00:00Z",
+    )
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["public_api"]["status"] == "review"
+    assert health["authenticated_reads"]["status"] == "review"
+    assert health["account_funder_match"]["freshness"] == Freshness.STALE
+
+
+def _stale_workflow_plus_fresh_standalone_database(tmp_path):
+    path = tmp_path / "trader.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO workflow_runs(id, source, status, stage, "
+            "daily_run_id, run_dir, pending_action, consecutive_failures, "
+            "last_error, created_at, updated_at) VALUES "
+            "('wf-1','interactive','waiting','awaiting_trade_approval','r1',"
+            "'runs/r1','x',0,NULL,'2026-07-18T06:00:00Z','2026-07-18T06:30:00Z')"
+        )
+        # stale workflow stages from 2026-07-18 (sync ok, but account/geo bad)
+        conn.execute(
+            "INSERT INTO workflow_stage_attempts(workflow_id, stage, attempt, "
+            "input_fingerprint, status, started_at, completed_at, output_json, "
+            "error) VALUES ('wf-1','syncing',1,'fp','completed',"
+            "'2026-07-18T06:00:00Z','2026-07-18T06:02:00Z',?,NULL)",
+            (json.dumps({"sync": {"open_orders": 1, "trades": 1, "positions": 1}}),),
+        )
+        conn.execute(
+            "INSERT INTO workflow_stage_attempts(workflow_id, stage, attempt, "
+            "input_fingerprint, status, started_at, completed_at, output_json, "
+            "error) VALUES ('wf-1','health_checked',1,'fp','completed',"
+            "'2026-07-18T06:02:00Z','2026-07-18T06:03:00Z',?,NULL)",
+            (
+                json.dumps({
+                    "account_config_matches": False,
+                    "geo_blocked": True,
+                    "geo_country": "XX",
+                }),
+            ),
+        )
+        # fresh standalone evidence near NOW (2026-07-19 08:00)
+        conn.execute(
+            "INSERT INTO markets(market_id, event_id, league, title, "
+            "starts_at, rules, rules_verified, neg_risk, payload_json) VALUES "
+            "('m1','e1','epl','A v B','2026-07-19T00:00:00Z','90-minute',1,0,'{}')"
+        )
+        conn.execute(
+            "INSERT INTO market_snapshots(market_id, captured_at, "
+            "payload_json) VALUES ('m1','2026-07-19T07:55:00Z','{}')"
+        )
+        conn.execute(
+            "INSERT INTO account_snapshots(captured_at, cash, "
+            "position_value, equity, open_risk) VALUES "
+            "('2026-07-19T07:58:00Z','56','24','80','0')"
+        )
+        conn.execute(
+            "INSERT INTO audit_events(created_at, kind, payload_json) "
+            "VALUES ('2026-07-19T07:50:00Z','preflight_live_observed',?)",
+            (
+                json.dumps({
+                    "ready": True,
+                    "account_config_matches": True,
+                    "geo_blocked": False,
+                    "geo_country": "CN",
+                }),
+            ),
+        )
+    return path
+
+
+def test_fresh_standalone_evidence_overrides_stale_workflow_stage(tmp_path):
+    # Regression: a stale workflow syncing/health_checked stage must NOT mask
+    # newer standalone scan/sync/preflight evidence. Selection is by time.
+    path = _stale_workflow_plus_fresh_standalone_database(tmp_path)
+    health = {
+        row["key"]: row
+        for row in DashboardReadStore.open(path).diagnostics(NOW).health
+    }
+    assert health["public_api"]["freshness"] == Freshness.FRESH
+    assert health["authenticated_reads"]["freshness"] == Freshness.FRESH
+    assert health["latest_sync"]["freshness"] == Freshness.FRESH
+    # fresh preflight audit (account ok, geo ok) wins over stale health_checked
+    # stage that recorded account mismatch + geo blocked
+    assert health["account_funder_match"]["status"] == "ready"
+    assert health["geography"]["status"] == "ready"
+    assert "CN" in health["geography"]["detail"]
+
+
 def test_order_timeline_is_chronological_and_uses_durable_evidence(
     dashboard_store,
 ):
