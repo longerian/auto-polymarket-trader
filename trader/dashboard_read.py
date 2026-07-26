@@ -780,16 +780,32 @@ class DashboardReadStore:
             public_workflow = None
             auth_workflow = None
         # Pick the newer evidence by observed time so a stale workflow stage
-        # never masks fresh standalone scan/sync evidence.
+        # never masks fresh standalone scan/sync evidence. The public-scan
+        # heartbeat proves the public API is reachable even when an off-season
+        # scan wrote no market_snapshot.
+        scan_heartbeat = self._latest_audit("public_scan_completed")
+        scan_heartbeat_time = (
+            _optional_time(scan_heartbeat["created_at"]) if scan_heartbeat else None
+        )
         public_api = _newer_of(
             public_workflow,
-            self._freshness_row(
-                "public_api",
-                "公共 API",
-                self._latest_market_snapshot_time(),
-                ready_detail="最近扫描已读取公共市场数据",
-                review_detail="公共市场数据已过期，建议重新 scan",
-                now=now,
+            _newer_of(
+                self._freshness_row(
+                    "public_api",
+                    "公共 API",
+                    self._latest_market_snapshot_time(),
+                    ready_detail="最近扫描已读取公共市场数据",
+                    review_detail="公共市场数据已过期，建议重新 scan",
+                    now=now,
+                ),
+                self._freshness_row(
+                    "public_api",
+                    "公共 API",
+                    scan_heartbeat_time,
+                    ready_detail="最近 scan 已访问公共 API",
+                    review_detail="公共 API 访问已过期，建议重新 scan",
+                    now=now,
+                ),
             ),
         )
         authenticated_reads = _newer_of(
