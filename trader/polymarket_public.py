@@ -2,7 +2,7 @@ import json
 import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
@@ -22,6 +22,10 @@ SUPPORTED_LEAGUES = {
     "ucl",
     "uel",
     "fifa",
+    "mls",
+    "mex",
+    "bra",
+    "kor",
 }
 
 LEAGUE_ALIASES = {
@@ -147,14 +151,16 @@ class PublicPolymarket:
             for event in events:
                 try:
                     parsed = self._parse_three_way_event(event, slug)
-                except MarketRejected:
-                    if slug in SERIES_SLUGS:
+                    if parsed is None:
                         continue
-                    raise
-                if parsed is not None:
                     kickoff = parsed.market.kickoff_at
                     if starts_after <= kickoff <= starts_before:
                         results.append(self._attach_books(parsed))
+                except MarketRejected:
+                    # A league tag may also contain props, period markets,
+                    # futures, or incomplete books. Excluding that event is
+                    # fail-closed; it must not suppress other valid fixtures.
+                    continue
         return results
 
     def diagnose_leagues(
@@ -224,8 +230,9 @@ class PublicPolymarket:
                 "tag_id": tags[league],
                 "active": "true",
                 "closed": "false",
-                "start_date_min": starts_after.isoformat(),
-                "start_date_max": starts_before.isoformat(),
+                "start_time_min": _gamma_timestamp(starts_after),
+                "start_time_max": _gamma_timestamp(starts_before),
+                "limit": "100",
             },
         )
 
@@ -527,6 +534,12 @@ def _parse_outcome(market: dict[str, Any], home_team: str, away_team: str) -> Ou
 
 def _normalize_league(value: str) -> str:
     return LEAGUE_ALIASES.get(value, value)
+
+
+def _gamma_timestamp(value: datetime) -> str:
+    if value.tzinfo is None:
+        raise ValueError("Gamma timestamps must be timezone-aware")
+    return value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _league_tags(

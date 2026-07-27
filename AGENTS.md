@@ -29,9 +29,10 @@ images) without updating `DESIGN.md` first.
 ## Supported competitions and 90-minute market only
 
 Only football 90-minute win/draw/loss markets are in scope. Supported
-competitions are the European major leagues, UEFA competitions, and FIFA World
-Cup style tags configured in `config.toml`. Extra time, penalties, player props,
-totals, corners, cards, scorers, and other derivative markets are out of scope.
+competitions are the European major leagues, UEFA competitions, FIFA World Cup
+style tags, and explicitly configured trial leagues such as K League 1 in
+`config.toml`. Extra time, penalties, player props, totals, corners, cards,
+scorers, and other derivative markets are out of scope.
 
 ## T-24 workflow: scan -> research -> calculate -> preview
 

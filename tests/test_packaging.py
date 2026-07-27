@@ -48,6 +48,13 @@ def test_dev_dependencies_are_available_as_installable_extra() -> None:
     }
 
 
+def test_http_client_supports_sandbox_socks_proxy() -> None:
+    with (PROJECT_ROOT / "pyproject.toml").open("rb") as pyproject_file:
+        pyproject = tomllib.load(pyproject_file)
+
+    assert "httpx[socks]>=0.28,<1" in pyproject["project"]["dependencies"]
+
+
 def test_docs_describe_strategy_versioning_and_shadow_execution_gate() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     agents = (PROJECT_ROOT / "AGENTS.md").read_text(encoding="utf-8")

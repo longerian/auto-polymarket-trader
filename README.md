@@ -92,6 +92,12 @@ python trader.py diagnose-leagues --days 30
 Scanning uses public Polymarket data only. It must not require wallet secrets or
 initialize the live gateway.
 
+The default competition set includes MLS (`mls`), Liga MX (`mex`), Brazil Serie A
+(`bra`), and K League 1 (`kor`) as trial leagues while the European major leagues
+are out of season. Trial competitions pass through the same strict 90-minute
+three-way market and verified-rules filters; no totals, handicaps, props, or
+season-winner markets are admitted.
+
 `diagnose-leagues` shows, for every configured competition, whether discovery is
 using a Gamma sport tag or a series slug, how many public events were returned,
 how many qualified as 90-minute three-way markets, and the most common rejection

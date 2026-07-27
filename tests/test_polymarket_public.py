@@ -59,8 +59,9 @@ class FakeHttp:
             assert params["active"] == "true"
             assert params["closed"] == "false"
             if "series_slug" not in params:
-                assert params["start_date_min"] == START.isoformat()
-                assert params["start_date_max"] == END.isoformat()
+                assert params["start_time_min"] == "2026-08-01T00:00:00Z"
+                assert params["start_time_max"] == "2026-08-03T00:00:00Z"
+                assert params["limit"] == "100"
             return FakeResponse(self.gamma_payload["events"])
         if url == f"{GAMMA}/events/event-ars-che-2026-08-02":
             return FakeResponse(self.gamma_payload["events"][0])
@@ -257,13 +258,23 @@ def test_league_tags_picks_most_specific_tag_not_generic():
         {"sport": "lal", "tags": "1,780,100639,100350"},
         {"sport": "bun", "tags": "1,1494,100639,100350"},
         {"sport": "ucl", "tags": "1,100977,100639,1234,100350"},
+        {"sport": "mls", "tags": "1,100100,100639,100350"},
+        {"sport": "mex", "tags": "1,102448,100639,100350"},
+        {"sport": "bra", "tags": "1,102648,100639,100350"},
+        {"sport": "kor", "tags": "1,101121,100639,100350"},
     ]
-    tags = _league_tags(sports, {"epl", "lal", "bun", "ucl"})
+    tags = _league_tags(
+        sports, {"epl", "lal", "bun", "ucl", "mls", "mex", "bra", "kor"}
+    )
 
     assert tags["epl"] == "82"
     assert tags["lal"] == "780"
     assert tags["bun"] == "1494"
     assert tags["ucl"] == "100977"
+    assert tags["mls"] == "100100"
+    assert tags["mex"] == "102448"
+    assert tags["bra"] == "102648"
+    assert tags["kor"] == "101121"
     assert "100350" not in tags.values()
 
 
@@ -272,6 +283,7 @@ def test_diagnose_leagues_reports_discovery_and_rejections():
     gamma["sports"] = [
         {"sport": "epl", "tags": "1,82,306,100639,100350"},
         {"sport": "lal", "tags": "1,780,100639,100350"},
+        {"sport": "kor", "tags": "1,101121,100639,100350"},
         {"sport": "fifa", "tags": "1,64,100639"},
     ]
     gamma["events"].append(
@@ -291,7 +303,7 @@ def test_diagnose_leagues_reports_discovery_and_rejections():
     client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
 
     rows = client.diagnose_leagues(
-        ("epl", "la_liga", "mls", "fifa"),
+        ("epl", "la_liga", "kor", "mls", "fifa"),
         starts_after=START,
         starts_before=END,
     )
@@ -303,6 +315,8 @@ def test_diagnose_leagues_reports_discovery_and_rejections():
     assert by_league["epl"]["eligible"] == 1
     # la_liga is an alias for the real "lal" slug, so it now resolves.
     assert by_league["la_liga"]["discovery"] == "tag:780"
+    # K League 1 is an explicitly supported trial competition.
+    assert by_league["kor"]["discovery"] == "tag:101121"
     # An unsupported/absent league still reports missing_sports_code.
     assert by_league["mls"]["discovery"] == "missing_sports_code"
     assert by_league["fifa"]["discovery"] == "series:soccer-fifwc"
@@ -310,19 +324,32 @@ def test_diagnose_leagues_reports_discovery_and_rejections():
 
 
 @pytest.mark.parametrize(
-    ("mutation", "reason"),
+    "mutation",
     [
-        ("missing_draw", "requires exactly three outcomes"),
-        ("empty_book", "missing order book"),
-        ("non_moneyline", "unsupported sports market type"),
-        ("unclear_rules", "90-minute rules not verified"),
+        "missing_draw",
+        "empty_book",
+        "non_moneyline",
+        "unclear_rules",
     ],
 )
-def test_invalid_events_fail_closed(public_client_factory, mutation, reason):
+def test_invalid_events_are_excluded_fail_closed(public_client_factory, mutation):
     client = public_client_factory(mutation)
 
-    with pytest.raises(MarketRejected, match=reason):
-        client.scan(("epl",), START, END)
+    assert client.scan(("epl",), START, END) == []
+
+
+def test_invalid_tag_event_does_not_suppress_valid_fixture():
+    gamma, clob = load_payloads()
+    invalid = copy.deepcopy(gamma["events"][0])
+    invalid["id"] = "unsupported-prop-event"
+    invalid["rules"] = "Winner of the match."
+    gamma["events"].insert(0, invalid)
+    client = PublicPolymarket(FakeHttp(gamma, clob), sleep=lambda _: None)
+
+    markets = client.scan(("epl",), START, END)
+
+    assert len(markets) == 1
+    assert markets[0].event_id == "event-ars-che-2026-08-02"
 
 
 def test_refresh_market_refetches_single_event(public_client_factory):
