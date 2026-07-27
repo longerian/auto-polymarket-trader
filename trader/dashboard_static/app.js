@@ -298,13 +298,19 @@ function workflowCommand(workflow) {
         children: [
           node("p", { className: "command-label", text: "下一步" }),
           node("p", { className: "command-action", text: actionLabel(workflow) }),
+        ],
+      }),
+      node("div", {
+        className: "next-action-band__meta",
+        children: [
+          node("p", { className: "command-label", text: "更新时间" }),
           workflow?.updated_at
             ? node("time", {
               className: "command-updated",
-              text: `流程更新 ${beijingTime(workflow.updated_at)}`,
+              text: beijingTime(workflow.updated_at),
               attrs: { datetime: workflow.updated_at },
             })
-            : null,
+            : node("p", { className: "command-updated", text: "尚无记录" }),
         ],
       }),
     ],
@@ -382,18 +388,25 @@ function actionRail(alerts, nextAutomationAt, workflow) {
     attrs: { "aria-labelledby": "alerts-heading" },
     children: [
       workflowCommand(workflow),
-      sectionHeading(
-        "行动与阻断",
-        nextAutomationAt ? `下次运行 ${beijingTime(nextAutomationAt)}` : "尚未安排自动运行",
-        { id: "alerts-heading" },
-      ),
       node("div", {
-        className: "alert-list",
-        children: railAlerts.map((item) => alertItem(
-          item.title,
-          item.message,
-          item.severity === "blocker" ? "blocker" : item.severity,
-        )),
+        className: "action-rail__alerts",
+        children: [
+          sectionHeading(
+            "行动与阻断",
+            nextAutomationAt
+              ? `已登记运行 ${beijingTime(nextAutomationAt)}`
+              : "基础巡检每 6 小时 · 暂无比赛专属运行",
+            { id: "alerts-heading" },
+          ),
+          node("div", {
+            className: "alert-list",
+            children: railAlerts.map((item) => alertItem(
+              item.title,
+              item.message,
+              item.severity === "blocker" ? "blocker" : item.severity,
+            )),
+          }),
+        ],
       }),
     ],
   });
@@ -502,7 +515,7 @@ function updateOperationsStrip(data) {
 
   const nextRun = data.next_automation_at || null;
   nextAutomation.dateTime = nextRun || "";
-  nextAutomation.textContent = beijingTime(nextRun);
+  nextAutomation.textContent = nextRun ? beijingTime(nextRun) : "每 6 小时";
 }
 
 function freshnessState(data) {
@@ -935,11 +948,11 @@ async function renderOverview() {
           refresh,
         ],
       }),
-      accountStrip(data.account),
       commandGrid(
         matchTimeline(data.upcoming_matches || []),
         actionRail(data.alerts || [], data.next_automation_at, workflow),
       ),
+      accountStrip(data.account),
     ];
     const comparison = strategyComparison(data.upcoming_matches || []);
     if (comparison) page.push(comparison);

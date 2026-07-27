@@ -80,6 +80,7 @@ def test_shell_has_match_clock_and_accessible_live_regions():
     assert 'id="beijing-clock"' in html
     assert 'id="data-freshness"' in html
     assert 'id="next-automation"' in html
+    assert "自动运行计划" in html
     assert 'aria-live="polite"' in html
     assert 'class="skip-link"' in html
 
@@ -177,6 +178,30 @@ def test_command_grid_owns_consistent_spacing_around_empty_match_state():
     assert "margin-top: 0" in command_children_rule
 
 
+def test_overview_command_area_uses_wide_compact_workflow_layout():
+    styles = asset("styles.css")
+    script = asset("app.js")
+
+    command_grid_rule = css_rule(styles, ".command-grid")
+    action_rail_rule = css_rule(styles, ".action-rail")
+    workflow_rule = css_rule(styles, ".next-action-band")
+    compact_empty_rule = css_rule(styles, ".command-grid > .empty-state")
+
+    assert "grid-template-columns: minmax(0, 1fr)" in command_grid_rule
+    assert "order: -1" in action_rail_rule
+    assert "minmax(180px, 0.8fr)" in workflow_rule
+    assert "minmax(138px, 0.55fr)" in workflow_rule
+    assert "min-height: clamp(220px, 30vh, 320px)" in compact_empty_rule
+    assert 'className: "next-action-band__meta"' in script
+    assert 'className: "action-rail__alerts"' in script
+    overview_segment = script.split("async function renderOverview()", 1)[1].split(
+        "async function renderPerformance()", 1
+    )[0]
+    assert overview_segment.index("commandGrid(") < overview_segment.index(
+        "accountStrip(data.account)"
+    )
+
+
 def test_dashboard_follows_design_system_spacing_type_and_touch_targets():
     styles = asset("styles.css")
 
@@ -190,7 +215,7 @@ def test_dashboard_follows_design_system_spacing_type_and_touch_targets():
     assert "--space-section: 48px" in styles
     assert "--space-section: 32px" in styles
     assert "margin-top: var(--space-section)" in section_rule
-    assert "margin-top: var(--space-8)" in action_heading_rule
+    assert "margin-top: 0" in action_heading_rule
     assert "min-height: 44px" in refresh_rule
     assert "min-height: 44px" in chart_summary_rule
     assert "min-height: 44px" in evidence_summary_rule
@@ -224,6 +249,9 @@ def test_overview_keeps_global_workflow_separate_and_labels_sections():
     assert '"aria-labelledby": "strategy-heading"' in script
     assert 'id: "alerts-heading"' in script
     assert 'id: "strategy-heading"' in script
+    assert 'nextRun ? beijingTime(nextRun) : "每 6 小时"' in script
+    assert "基础巡检每 6 小时 · 暂无比赛专属运行" in script
+    assert "尚未安排自动运行" not in script
 
 
 def test_performance_renderer_keeps_cash_and_decision_ledgers_visibly_separate():
