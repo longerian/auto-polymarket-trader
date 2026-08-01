@@ -53,10 +53,13 @@ recheck is recorded.
 Use this exact deterministic command for the T-2 occurrence:
 
 ```text
-python trader.py daily-run --workflow <workflow-id> --source automation --read-only --hours 48 --json
+python trader.py daily-run --workflow <workflow-id> --market <market-id> --source automation --read-only --hours 48 --json
 ```
 
-Replace `<workflow-id>` with the directive's named workflow. Never use an unnamed or latest workflow for a T-2 directive; that could refresh a different candidate lineage.
+Replace both identifiers with the directive's named workflow and market. Never
+use an unnamed workflow or omit the market scope for a T-2 directive; either
+could refresh the wrong lineage or leave the workflow waiting without running
+the match-specific recheck.
 
 ## Runtime boundary
 

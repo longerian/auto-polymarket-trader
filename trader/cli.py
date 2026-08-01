@@ -252,6 +252,7 @@ class CodexTraderApp:
         source: str,
         hours: int,
         remote_writes_allowed: bool,
+        market_id: str | None = None,
     ) -> dict[str, Any]:
         workflow_source = WorkflowSource(source)
         if workflow_source is WorkflowSource.AUTOMATION:
@@ -259,8 +260,18 @@ class CodexTraderApp:
         service = self._operations_builder(self, hours)
         now = datetime.now(UTC)
         background = workflow_source is WorkflowSource.AUTOMATION
+        candidate_key = None
+        if market_id is not None:
+            if workflow_id is None:
+                raise ValueError("--market requires --workflow")
+            candidate_key = service.candidate_key_for_market(workflow_id, market_id)
         if workflow_id is not None:
-            result = service.resume(workflow_id, now=now, background=background)
+            result = service.resume(
+                workflow_id,
+                now=now,
+                candidate_key=candidate_key,
+                background=background,
+            )
         else:
             current = service.operations.latest_active_workflow()
             result = (
@@ -970,6 +981,10 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     daily_run.add_argument("--workflow")
     daily_run.add_argument(
+        "--market",
+        help="scope a named workflow to one exact T-2 market",
+    )
+    daily_run.add_argument(
         "--source", choices=("interactive", "automation"), default="interactive"
     )
     daily_run.add_argument("--hours", type=int, default=48)
@@ -1087,6 +1102,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
         return app.daily_run(
             workflow_id=args.workflow,
+            market_id=args.market,
             source=args.source,
             hours=args.hours,
             remote_writes_allowed=remote_writes_allowed,

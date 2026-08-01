@@ -90,10 +90,10 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert CANONICAL_BASE_PROMPT in text
     assert EXACT_T2_PROMPT in text
     assert (
-        "python trader.py daily-run --workflow <workflow-id> --source automation "
-        "--read-only --hours 48 --json"
+        "python trader.py daily-run --workflow <workflow-id> --market <market-id> "
+        "--source automation --read-only --hours 48 --json"
     ) in text
-    assert "Never use an unnamed or latest workflow" in text
+    assert "Never\nuse an unnamed workflow or omit the market scope" in text
 
 
 def test_research_reference_preserves_strict_non_probability_contract() -> None:

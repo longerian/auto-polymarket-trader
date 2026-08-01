@@ -199,6 +199,27 @@ class DailyOperationsService:
         )
         return self._record_background_occurrence(result, _utc_datetime(now))
 
+    def candidate_key_for_market(self, workflow_id: str, market_id: str) -> str:
+        """Resolve one immutable T-24 candidate from its public market id."""
+        if not market_id.strip():
+            raise ValueError("market id must not be empty")
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            raise LookupError("T24 preparation output is missing")
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        matches = tuple(
+            candidate.candidate_key
+            for candidate in manifest.candidates
+            if candidate.market_id == market_id
+        )
+        if not matches:
+            raise LookupError(f"market {market_id} does not exist in workflow")
+        if len(matches) != 1:
+            raise ValueError(f"market {market_id} is ambiguous in workflow")
+        return matches[0]
+
     def _require_background_actions(self) -> HardenedBackgroundActions:
         factory = getattr(self.actions, "for_background", None)
         if not callable(factory):
@@ -316,14 +337,22 @@ class DailyOperationsService:
             if result.status is WorkflowStatus.FAILED
             else "completed"
         )
-        scheduled_for = base_scheduled_for(now)
+        directive = (
+            self._t2_directive(result.workflow_id, result.candidate_key)
+            if result.candidate_key is not None
+            else build_base_directive(result.workflow_id, base_scheduled_for(now))
+        )
+        scheduled_for = directive.scheduled_for
         occurrence_key = sha256(
-            f"{visible.workflow_id}:{scheduled_for.isoformat()}".encode()
+            (
+                f"{directive.kind.value}:{visible.workflow_id}:"
+                f"{directive.market_id or 'base'}:{scheduled_for.isoformat()}"
+            ).encode()
         ).hexdigest()[:24]
         record_automation_result(
             self.operations,
-            run_id=f"base-{occurrence_key}",
-            directive=build_base_directive(visible.workflow_id, scheduled_for),
+            run_id=f"{directive.kind.value}-{occurrence_key}",
+            directive=directive,
             status=automation_status,
             finding={
                 "blockers": list(visible.blockers),
@@ -335,6 +364,20 @@ class DailyOperationsService:
             now=now,
         )
         return visible
+
+    def _t2_directive(
+        self, workflow_id: str, candidate_key: str
+    ) -> AutomationDirective:
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            raise LookupError("T24 preparation output is missing")
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        candidate = _candidate(manifest, candidate_key)
+        return build_t2_directive(
+            workflow_id, candidate.market_id, candidate.kickoff_utc
+        )
 
     def status(
         self, workflow_id: str, *, candidate_key: str | None = None

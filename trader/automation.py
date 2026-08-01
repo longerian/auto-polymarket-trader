@@ -114,7 +114,10 @@ def build_t2_directive(
             f"Invoke $run-polymarket-daily for workflow {workflow_id} and "
             f"market {market_id} in background-read-only mode. Remote reads "
             "and local project writes are permitted. Never perform any remote "
-            "write: do not submit, cancel, replace, close, or reprice an order."
+            "write: do not submit, cancel, replace, close, or reprice an order. "
+            "Run `python trader.py daily-run "
+            f"--workflow {workflow_id} --market {market_id} "
+            "--source automation --read-only --hours 48 --json`."
         ),
     )
 

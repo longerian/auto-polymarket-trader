@@ -177,9 +177,18 @@ class FakeOperationsCliApp(FakeCliApp):
         self.live = SimpleNamespace(post_count=0, cancel_count=0)
         self.prepared_approval = False
 
-    def daily_run(self, *, workflow_id, source, hours, remote_writes_allowed):
+    def daily_run(
+        self, *, workflow_id, market_id, source, hours, remote_writes_allowed
+    ):
         self.calls.append(
-            ("daily-run", workflow_id, source, hours, remote_writes_allowed)
+            (
+                "daily-run",
+                workflow_id,
+                market_id,
+                source,
+                hours,
+                remote_writes_allowed,
+            )
         )
         return {
             "workflow_id": workflow_id or "wf-1",
@@ -590,9 +599,37 @@ def test_daily_run_background_mode_is_forced_read_only_without_flag(capsys):
 
     assert payload["source"] == "automation"
     assert payload["remote_writes_allowed"] is False
-    assert app.calls == [("daily-run", None, "automation", 48, False)]
+    assert app.calls == [("daily-run", None, None, "automation", 48, False)]
     assert app.live.post_count == 0
     assert app.live.cancel_count == 0
+
+
+def test_daily_run_passes_exact_t2_market_scope(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert (
+        main(
+            [
+                "daily-run",
+                "--workflow",
+                "wf-1",
+                "--market",
+                "market-1",
+                "--source",
+                "automation",
+                "--read-only",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+
+    assert app.calls == [
+        ("daily-run", "wf-1", "market-1", "automation", 48, False)
+    ]
 
 
 def test_daily_run_outer_cli_overrides_hostile_read_only_claim(capsys):

@@ -118,6 +118,7 @@ def test_t2_directive_names_scope_skill_and_read_only_boundary():
     assert "market-1" in prompt
     assert "$run-polymarket-daily" in prompt
     assert "background-read-only" in prompt
+    assert "--workflow wf-1 --market market-1" in prompt
     assert "remote write" in prompt.lower()
     for action in ("submit", "cancel", "replace", "close", "reprice"):
         assert action in prompt.lower()
