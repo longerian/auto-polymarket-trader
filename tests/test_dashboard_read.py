@@ -204,6 +204,53 @@ def _seeded_operations_database(tmp_path):
         )
         conn.execute(
             """
+            INSERT INTO audit_events(created_at, kind, payload_json)
+            VALUES (?, 'strategy_preflight_observed', ?)
+            """,
+            (
+                "2026-07-19T07:58:00Z",
+                json.dumps(
+                    {
+                        "strategy_id": "s-final-conservative",
+                        "ready": True,
+                        "active_strategy": True,
+                        "mode": "conservative",
+                        "covered_outcomes": ["home", "draw"],
+                        "limit_price": "0.74",
+                        "current_ask": "0.735",
+                        "target_size": "0.95",
+                        "principal": "0.698250",
+                        "worst_case_fee": "0.006393",
+                        "maximum_cost": "0.704643",
+                        "max_loss": "0.704643",
+                        "profit_if_hit": "0.245357",
+                        "max_loss_fraction": "0.20",
+                        "blockers": [],
+                        "remote_writes_allowed": False,
+                    }
+                ),
+            ),
+        )
+        conn.execute(
+            """
+            INSERT INTO audit_events(created_at, kind, payload_json)
+            VALUES (?, 'strategy_preflight_observed', ?)
+            """,
+            (
+                "2026-07-19T07:59:00Z",
+                json.dumps(
+                    {
+                        "strategy_id": "s-final-conservative",
+                        "ready": True,
+                        "active_strategy": True,
+                        "maximum_cost": "999",
+                        "remote_writes_allowed": True,
+                    }
+                ),
+            ),
+        )
+        conn.execute(
+            """
             INSERT INTO orders(
                 idempotency_key, strategy_id, remote_order_id, status,
                 created_at, updated_at, payload_json
@@ -335,14 +382,25 @@ def test_overview_filters_to_canonical_eligible_markets_before_ordering(
     assert [workflow.id for workflow in view.workflows] == ["wf-1", "wf-older"]
 
 
-def test_strategy_candidate_unit_cost_is_not_reported_as_position_risk(
+def test_strategy_preflight_snapshot_replaces_candidate_unit_cost_with_position_risk(
     dashboard_store,
 ):
     strategy = dashboard_store.overview(NOW).upcoming_matches[0].strategies[0]
 
     assert strategy.limit_price == Decimal("0.74")
-    assert strategy.maximum_cost is None
-    assert strategy.max_loss is None
+    assert strategy.current_ask == Decimal("0.735")
+    assert strategy.target_size == Decimal("0.95")
+    assert strategy.principal == Decimal("0.698250")
+    assert strategy.worst_case_fee == Decimal("0.006393")
+    assert strategy.maximum_cost == Decimal("0.704643")
+    assert strategy.max_loss == Decimal("0.704643")
+    assert strategy.profit_if_hit == Decimal("0.245357")
+    assert strategy.max_loss_fraction == Decimal("0.20")
+    assert strategy.preview_ready is True
+    assert strategy.active_strategy is True
+    assert strategy.preview_as_of == datetime(2026, 7, 19, 7, 58, tzinfo=UTC)
+    assert strategy.preview_freshness is Freshness.FRESH
+    assert strategy.blockers == ()
 
 
 def test_dashboard_models_reject_naive_datetimes():

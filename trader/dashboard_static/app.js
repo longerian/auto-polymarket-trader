@@ -243,6 +243,12 @@ function price(value) {
   return Number.isFinite(numeric) ? numeric.toFixed(3) : "—";
 }
 
+function shares(value) {
+  if (value === null || value === undefined || value === "") return "—";
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? `${numeric.toFixed(2)} 份` : "—";
+}
+
 function actionLabel(workflow) {
   if (!workflow) return "等待下一次扫描";
   if (workflow.status === "blocked" || workflow.status === "failed") {
@@ -413,15 +419,37 @@ function actionRail(alerts, nextAutomationAt, workflow) {
 }
 
 function strategyCell(strategy) {
-  const isPrimary = strategy.mode === "conservative";
   const hasPlan = strategy.status !== "unavailable";
+  const hasPreview = Boolean(strategy.preview_as_of);
+  const isPrimary = strategy.active_strategy === true
+    || (strategy.mode === "conservative" && hasPlan);
   const coverage = strategy.covered_outcomes?.length
     ? strategy.covered_outcomes.map((item) => outcomeCopy[item] || item).join(" + ")
-    : "尚未生成";
-  const status = hasPlan ? strategy.status : "unavailable";
+    : "未启用";
+  let badgeLabel = "未启用";
+  let badgeState = "stop";
+  if (hasPlan && !hasPreview) {
+    badgeLabel = "待预检";
+    badgeState = "review";
+  } else if (strategy.preview_ready === true && strategy.preview_freshness === "fresh") {
+    badgeLabel = "只读就绪";
+    badgeState = "ready";
+  } else if (strategy.preview_ready === true) {
+    badgeLabel = "预览过期";
+    badgeState = "review";
+  } else if (hasPreview) {
+    badgeLabel = "预检阻断";
+    badgeState = "stop";
+  }
+  const snapshotNote = hasPreview
+    ? `预览于 ${beijingTime(strategy.preview_as_of)} · ${freshnessCopy[strategy.preview_freshness] || "未知"}`
+    : "尚无只读预检快照";
+  const blockerNote = strategy.blockers?.length
+    ? `阻断：${strategy.blockers[0]}`
+    : "只读预览，不代表批准或已下单。";
   return node("article", {
     className: `strategy-cell${isPrimary ? " strategy-cell--primary" : ""}`,
-    attrs: { "data-mode": strategy.mode, "data-status": status },
+    attrs: { "data-mode": strategy.mode, "data-status": badgeState },
     children: [
       node("header", {
         className: "strategy-cell__header",
@@ -432,21 +460,33 @@ function strategyCell(strategy) {
               node("p", { className: "strategy-cell__coverage", text: coverage }),
             ],
           }),
-          statusBadge(hasPlan ? status : "未生成", hasPlan ? "review" : "stop"),
+          statusBadge(badgeLabel, badgeState),
         ],
       }),
-      isPrimary ? node("p", { className: "strategy-cell__preference", text: "默认首选 · 不代表可交易" }) : null,
-      node("dl", {
+      isPrimary ? node("p", { className: "strategy-cell__preference", text: "当前 live 策略 · 仅展示只读执行预览" }) : null,
+      hasPlan ? node("dl", {
         className: "strategy-cell__figures",
         children: [
           node("div", { children: [node("dt", { text: "目标限价" }), node("dd", { text: price(strategy.limit_price) })] }),
           node("div", { children: [node("dt", { text: "当前卖价" }), node("dd", { text: price(strategy.current_ask) })] }),
+          node("div", { children: [node("dt", { text: "目标份额" }), node("dd", { text: shares(strategy.target_size) })] }),
+          node("div", { children: [node("dt", { text: "合约本金" }), node("dd", { text: money(strategy.principal) })] }),
+          node("div", { children: [node("dt", { text: "最坏手续费" }), node("dd", { text: money(strategy.worst_case_fee) })] }),
           node("div", { children: [node("dt", { text: "最大成本" }), node("dd", { text: money(strategy.maximum_cost) })] }),
           node("div", { children: [node("dt", { text: "最大亏损" }), node("dd", { text: money(strategy.max_loss) })] }),
+          node("div", { children: [node("dt", { text: "命中盈利" }), node("dd", { text: money(strategy.profit_if_hit) })] }),
           node("div", { children: [node("dt", { text: "损失上限" }), node("dd", { text: strategy.max_loss_fraction == null ? "—" : `${(Number(strategy.max_loss_fraction) * 100).toFixed(0)}%` })] }),
         ],
+      }) : null,
+      hasPlan ? node("p", { className: "strategy-cell__snapshot", text: snapshotNote }) : null,
+      hasPlan ? node("p", {
+        className: "strategy-cell__note",
+        text: blockerNote,
+        attrs: { "data-state": strategy.blockers?.length ? "stop" : "neutral" },
+      }) : node("p", {
+        className: "strategy-cell__note",
+        text: "该模式未启用，不参与预检、批准或下单。",
       }),
-      !hasPlan ? node("p", { className: "strategy-cell__note", text: "该模式没有最新策略，所有价格与成本保持为空。" }) : null,
     ],
   });
 }
@@ -461,13 +501,13 @@ function strategyComparison(matches) {
       node("div", {
         children: [
           sectionHeading(
-            "三种策略对照",
-            `${first.title} · 只展示最新保存方案`,
+            "策略执行预览",
+            `${first.title} · 当前 live 策略与未启用模式`,
             { id: "strategy-heading" },
           ),
           node("p", {
             className: "strategy-disclaimer",
-            text: "模式决定结果覆盖与资金暴露；状态仍由预检、阻断和人工批准共同决定。",
+            text: "只有标记为当前 live 的策略能够进入审批；其他模式仅说明未启用状态。所有数据均为只读快照，最终仍须通过 T-2 复核和人工批准。",
           }),
         ],
       }),

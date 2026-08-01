@@ -138,6 +138,10 @@ def test_overview_renderer_exposes_decision_first_states_and_get_only_refresh():
         "暂无符合条件的比赛",
         "账户快照不可用",
         "行情已过期",
+        "策略执行预览",
+        "当前 live 策略 · 仅展示只读执行预览",
+        "该模式未启用，不参与预检、批准或下单。",
+        "只读预览，不代表批准或已下单。",
         'method: "GET"',
         "30_000",
     ):
@@ -148,6 +152,7 @@ def test_overview_renderer_exposes_decision_first_states_and_get_only_refresh():
 
 def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
     styles = asset("styles.css")
+    script = asset("app.js")
 
     for token in (
         ".command-grid",
@@ -165,6 +170,10 @@ def test_overview_styles_use_a_match_sheet_grid_not_generic_cards():
         "}", 1
     )[0]
     assert "var(--ready)" not in preference_rule
+    board_rule = css_rule(styles, ".strategy-board")
+    assert "repeat(4, minmax(0, 1fr))" in board_rule
+    assert "grid-column: span 2" in primary_rule
+    assert "function shares" in script
 
 
 def test_command_grid_owns_consistent_spacing_around_empty_match_state():
@@ -210,6 +219,7 @@ def test_dashboard_follows_design_system_spacing_type_and_touch_targets():
     refresh_rule = css_rule(styles, ".manual-refresh")
     chart_summary_rule = css_rule(styles, ".chart-table-fallback summary")
     evidence_summary_rule = css_rule(styles, ".event-evidence summary")
+    strip_value_rule = css_rule(styles, ".strip-value,\n#beijing-clock")
 
     assert "--space-section: 64px" in styles
     assert "--space-section: 48px" in styles
@@ -219,6 +229,8 @@ def test_dashboard_follows_design_system_spacing_type_and_touch_targets():
     assert "min-height: 44px" in refresh_rule
     assert "min-height: 44px" in chart_summary_rule
     assert "min-height: 44px" in evidence_summary_rule
+    assert "min-width: 0" in strip_value_rule
+    assert "text-overflow: ellipsis" in strip_value_rule
     assert "font-size: 13px" not in styles
     assert "font-size: 19px" not in styles
     assert "linear-gradient" not in styles

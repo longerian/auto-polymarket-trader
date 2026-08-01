@@ -51,6 +51,15 @@ class StrategyView(DashboardModel):
     status: str
     freshness: Freshness
     max_loss_fraction: Decimal | None = None
+    target_size: Decimal | None = None
+    principal: Decimal | None = None
+    worst_case_fee: Decimal | None = None
+    profit_if_hit: Decimal | None = None
+    preview_ready: bool | None = None
+    active_strategy: bool | None = None
+    preview_as_of: datetime | None = None
+    preview_freshness: Freshness = Freshness.UNAVAILABLE
+    blockers: tuple[str, ...] = ()
 
 
 class UpcomingMatchView(DashboardModel):

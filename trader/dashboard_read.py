@@ -474,6 +474,9 @@ class DashboardReadStore:
                 continue
             payload = _object_json(row["payload_json"])
             created_at = _optional_time(row["created_at"])
+            preview = self._latest_strategy_preflight(str(row["id"]))
+            preview_payload = preview[0] if preview is not None else {}
+            preview_as_of = preview[1] if preview is not None else None
             latest[mode] = StrategyView(
                 strategy_id=str(row["id"]),
                 mode=mode,
@@ -481,9 +484,13 @@ class DashboardReadStore:
                     str(value) for value in payload.get("covered_outcomes", ())
                 ),
                 limit_price=_optional_decimal(payload.get("limit_price")),
-                current_ask=_optional_decimal(payload.get("current_ask")),
-                maximum_cost=None,
-                max_loss=None,
+                current_ask=_optional_decimal(
+                    preview_payload.get("current_ask", payload.get("current_ask"))
+                ),
+                maximum_cost=_optional_decimal(
+                    preview_payload.get("maximum_cost")
+                ),
+                max_loss=_optional_decimal(preview_payload.get("max_loss")),
                 status=str(row["status"]),
                 freshness=(
                     Freshness.UNKNOWN
@@ -491,8 +498,29 @@ class DashboardReadStore:
                     else _freshness(created_at, now, timedelta(hours=24))
                 ),
                 max_loss_fraction=_optional_decimal(
-                    payload.get("max_loss_fraction")
+                    preview_payload.get(
+                        "max_loss_fraction", payload.get("max_loss_fraction")
+                    )
                 ),
+                target_size=_optional_decimal(preview_payload.get("target_size")),
+                principal=_optional_decimal(preview_payload.get("principal")),
+                worst_case_fee=_optional_decimal(
+                    preview_payload.get("worst_case_fee")
+                ),
+                profit_if_hit=_optional_decimal(
+                    preview_payload.get("profit_if_hit")
+                ),
+                preview_ready=_optional_bool(preview_payload.get("ready")),
+                active_strategy=_optional_bool(
+                    preview_payload.get("active_strategy")
+                ),
+                preview_as_of=preview_as_of,
+                preview_freshness=(
+                    Freshness.UNAVAILABLE
+                    if preview_as_of is None
+                    else _freshness(preview_as_of, now, _QUOTE_FRESH_FOR)
+                ),
+                blockers=_string_tuple(preview_payload.get("blockers")),
             )
         return tuple(
             latest.get(mode)
@@ -510,6 +538,26 @@ class DashboardReadStore:
             )
             for mode in _STRATEGY_MODES
         )
+
+    def _latest_strategy_preflight(
+        self, strategy_id: str
+    ) -> tuple[dict[str, Any], datetime] | None:
+        rows = self.conn.execute(
+            """
+            SELECT created_at, payload_json
+            FROM audit_events
+            WHERE kind = 'strategy_preflight_observed'
+            ORDER BY created_at DESC, id DESC
+            """
+        ).fetchall()
+        for row in rows:
+            payload = _safe_optional_object_json(row["payload_json"])
+            if payload is None or payload.get("strategy_id") != strategy_id:
+                continue
+            if payload.get("remote_writes_allowed") is not False:
+                continue
+            return payload, _parse_time(row["created_at"])
+        return None
 
     def _workflows(self, now: datetime) -> tuple[WorkflowView, ...]:
         rows = self.conn.execute(
@@ -1347,3 +1395,13 @@ def _boolean_health_row(
 
 def _optional_decimal(value: object) -> Decimal | None:
     return None if value is None else Decimal(str(value))
+
+
+def _optional_bool(value: object) -> bool | None:
+    return value if isinstance(value, bool) else None
+
+
+def _string_tuple(value: object) -> tuple[str, ...]:
+    if not isinstance(value, (list, tuple)):
+        return ()
+    return tuple(str(item) for item in value)

@@ -281,6 +281,16 @@ def test_strategy_preflight_builds_risk_capped_draft_without_side_effects(servic
     assert report.draft.size == Decimal("0.81")
     assert gateway.post_count == 0
     assert gateway.cancel_count == 0
+    kind, payload, observed_at = service.storage.audits[-1]
+    assert kind == "strategy_preflight_observed"
+    assert observed_at == NOW
+    assert payload["strategy_id"] == "s1"
+    assert payload["ready"] is True
+    assert payload["active_strategy"] is True
+    assert payload["target_size"] == Decimal("0.81")
+    assert payload["maximum_cost"] == Decimal("0.648000")
+    assert payload["profit_if_hit"] == Decimal("0.162000")
+    assert payload["remote_writes_allowed"] is False
 
 
 def test_bounded_loss_preflight_reports_reusable_cash_reference(service):

@@ -721,7 +721,7 @@ class ExecutionService:
             reference_capital = maximum_cost / max_loss_fraction
             cash_reserve = reference_capital - maximum_cost
 
-        return StrategyPreflightReport(
+        report = StrategyPreflightReport(
             ready=not unique_blockers,
             strategy_id=strategy_id,
             mode=str(getattr(strategy, "mode", "")),
@@ -759,6 +759,63 @@ class ExecutionService:
             max_loss_fraction=max_loss_fraction,
             reference_capital=reference_capital,
             cash_reserve=cash_reserve,
+        )
+        self._record_strategy_preflight_observation(
+            report,
+            now,
+            active_strategy=(
+                getattr(strategy, "definition_lifecycle", None) == "live"
+                and getattr(strategy, "current_definition_lifecycle", None) == "live"
+                and (
+                    active_strategy_key is None
+                    or getattr(strategy, "strategy_key", None)
+                    == active_strategy_key
+                )
+            ),
+        )
+        return report
+
+    def _record_strategy_preflight_observation(
+        self,
+        report: StrategyPreflightReport,
+        now: datetime,
+        *,
+        active_strategy: bool,
+    ) -> None:
+        """Persist an append-only, sanitized, read-only strategy preview.
+
+        The dashboard never performs authenticated reads or recomputes order
+        sizing.  It projects this observation exactly as produced by the
+        guarded preflight path.  Fake storages used by unit tests may omit the
+        audit interface, so persistence remains capability-based.
+        """
+        record_audit = getattr(self.storage, "record_audit", None)
+        if record_audit is None:
+            return
+        record_audit(
+            "strategy_preflight_observed",
+            {
+                "strategy_id": report.strategy_id,
+                "ready": report.ready,
+                "active_strategy": active_strategy,
+                "mode": report.mode,
+                "covered_outcomes": report.covered_outcomes,
+                "limit_price": report.limit_price,
+                "current_ask": report.current_ask,
+                "min_order_size": report.min_order_size,
+                "minimum_required_cost": report.minimum_required_cost,
+                "risk_budget": report.risk_budget,
+                "target_size": report.target_size,
+                "principal": report.principal,
+                "worst_case_fee": report.worst_case_fee,
+                "maximum_cost": report.maximum_cost,
+                "max_loss": report.max_loss,
+                "profit_if_hit": report.profit_if_hit,
+                "max_loss_fraction": report.max_loss_fraction,
+                "blockers": report.blockers,
+                "remote_writes_allowed": False,
+            },
+            now,
         )
 
     def cancel_all(self, now: datetime) -> CancelSummary:

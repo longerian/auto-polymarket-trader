@@ -250,10 +250,13 @@ select {
 
 .strip-value,
 #beijing-clock {
+  min-width: 0;
+  overflow: hidden;
   color: var(--ink);
   font-family: var(--font-data);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -837,7 +840,8 @@ select {
 .strategy-board {
   display: grid;
   gap: var(--space-2);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .strategy-cell {
@@ -850,6 +854,7 @@ select {
 }
 
 .strategy-cell--primary {
+  grid-column: span 2;
   border-color: var(--ink);
   background: var(--canvas);
 }
@@ -865,6 +870,7 @@ select {
 .strategy-cell__mode,
 .strategy-cell__coverage,
 .strategy-cell__preference,
+.strategy-cell__snapshot,
 .strategy-cell__note {
   margin: 0;
 }
@@ -929,6 +935,20 @@ select {
   margin-top: var(--space-3);
   color: var(--mute);
   font-size: 11px;
+}
+
+.strategy-cell__snapshot {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline-soft);
+  color: var(--mute);
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.strategy-cell__note[data-state="stop"] {
+  color: var(--stop);
 }
 
 .performance-ledger,
@@ -1423,6 +1443,10 @@ noscript {
 
   .strategy-board {
     grid-template-columns: 1fr;
+  }
+
+  .strategy-cell--primary {
+    grid-column: span 1;
   }
 
   .health-matrix {
