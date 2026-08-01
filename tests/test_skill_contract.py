@@ -101,6 +101,18 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert "Never\nuse an unnamed workflow or omit the market scope" in text
 
 
+def test_research_contract_requires_local_language_source_ladder() -> None:
+    text = (
+        SKILL_ROOT / "references" / "research-schema.md"
+    ).read_text(encoding="utf-8")
+
+    assert "primary local language" in text
+    assert "official competition" in text
+    assert "single prediction" in text
+    assert "leave the candidate artifact missing" in text
+    assert "confirmed lineup" in text
+
+
 def test_research_reference_preserves_strict_non_probability_contract() -> None:
     text = _read("references/research-schema.md")
 

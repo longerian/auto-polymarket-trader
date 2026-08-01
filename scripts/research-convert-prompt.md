@@ -28,6 +28,11 @@ Hard rules:
   aligned.
 - If the report is thin, contradictory, or off-topic, set `confidence` to
   `"low"` or add a `veto_reasons` entry. No trade is a valid outcome.
+- Do not promote confidence when the report relies on a single betting or
+  prediction site. Preserve any missing local-language, primary-source, or
+  both-team coverage limitation in the summary and veto reasons.
+- At T-24, absence of a confirmed lineup alone is not a veto when the report
+  contains current availability and reliable expected-lineup evidence.
 - `contrary_case` is mandatory and non-empty; take it from the report's own
   counter-arguments.
 - Do not run any trading command (`execute`, `daily-execute`, `cancel-all`,

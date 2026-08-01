@@ -4,6 +4,35 @@ Use Codex web access and cite evidence-backed sources. Do not invent sources or
 probabilities. The research artifact ranks the market's three 90-minute outcomes;
 it does not replace market probabilities or calculate a stake.
 
+Search in the competition's primary local language first. Prefer official
+league and club sources in that language for match identity, availability,
+suspensions, press conferences, squads, and match centres; use English or
+other-language reporting only to supplement them. For K League this means Korean
+queries and Korean official club/K League sources; for Liga MX, Spanish sources.
+Keep the original source URL and describe any translation or availability limit
+in `reliability_note`.
+
+Before assigning confidence, follow the candidate-specific language plan in the
+generated research brief and exhaust this source ladder:
+
+1. official competition, disciplinary, and both clubs' local-language pages;
+2. reliable local beat reporters or established local sports publications;
+3. independent form/statistics sources and venue weather;
+4. betting previews only as weak context or a lead to verify elsewhere.
+
+Aim for at least three material evidence items from at least two independent
+publishers, including a primary/local source when available. A single prediction
+site cannot support medium or high confidence. If the current run has not
+completed the source ladder, leave the candidate artifact missing so a later
+run can continue; do not create a shallow low-confidence file just to finish the
+batch. After a genuine full search, low confidence / no trade remains valid.
+
+At T-24, do not require a confirmed lineup that is not normally released yet.
+Current availability plus a reliable expected lineup and both teams' match-cycle
+reporting can be sufficient. Missing a dedicated travel or weather article is
+also not an automatic veto: verify rest/travel from the schedule and venue, and
+weather from a reliable forecast, then record only material effects.
+
 Write one UTF-8 JSON object at the exact candidate path requested by the
 workflow. Build every value from the current candidate or cited research. The
 table is schema guidance, not a copyable artifact:

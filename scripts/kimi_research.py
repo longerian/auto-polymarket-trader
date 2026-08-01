@@ -47,6 +47,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from trader.daily import DailyCandidate, DailyManifest  # noqa: E402
 from trader.research import ResearchError, load_research  # noqa: E402
+from trader.research_guidance import competition_research_guidance  # noqa: E402
 
 DEFAULT_TEMPLATE = PROJECT_ROOT / "scripts" / "research-agent-prompt.md"
 DEFAULT_CONVERT_TEMPLATE = PROJECT_ROOT / "scripts" / "research-convert-prompt.md"
@@ -137,6 +138,7 @@ def run_agent(
 
 
 def build_dr_query(candidate: DailyCandidate) -> str:
+    guidance = competition_research_guidance(candidate.competition)
     return (
         f"Pre-match research for a 90-minute football prediction market: "
         f"{candidate.home_team} vs {candidate.away_team} "
@@ -146,6 +148,10 @@ def build_dr_query(candidate: DailyCandidate) -> str:
         f"confirmed lineups, schedule congestion, travel, weather, and "
         f"head-to-head. Assess the most likely 90-minute result "
         f"(home win / draw / away win) and the strongest case against it. "
+        "First identify both clubs' official local-language names and search "
+        "the competition's primary local language. Follow this competition "
+        f"plan: {guidance.prompt_text()}. Prefer official and reliable local "
+        "sources over translated aggregators or betting prediction sites. "
         f"Market question: {candidate.question}"
     )
 

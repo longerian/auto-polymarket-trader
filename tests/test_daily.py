@@ -86,6 +86,34 @@ def test_prepare_writes_sorted_machine_and_operator_artifacts(tmp_path, storage)
     assert result.research_dir.is_dir()
 
 
+def test_research_brief_embeds_candidate_local_language_source_plans(
+    tmp_path, storage
+):
+    korean = _market(
+        "m-kor", "Daejeon", "Gwangju", NOW + timedelta(hours=4)
+    ).model_copy(update={"competition": "kor"})
+    mexican = _market(
+        "m-mex", "Cruz Azul", "Atlante", NOW + timedelta(hours=5)
+    ).model_copy(update={"competition": "mex"})
+
+    result = prepare_daily_run(
+        storage,
+        FakePublic([korean, mexican]),
+        ("kor", "mex"),
+        tmp_path / "runs",
+        48,
+        NOW,
+    )
+
+    brief = result.research_brief.read_text(encoding="utf-8")
+    assert "m001 (kor; Daejeon vs Gwangju)" in brief
+    assert "부상" in brief
+    assert "m002 (mex; Cruz Azul vs Atlante)" in brief
+    assert "alineacion probable" in brief
+    assert "single prediction site is never sufficient" in brief
+    assert "leave the rest missing" in brief
+
+
 def test_prepare_preserves_missing_quotes_explicitly(tmp_path, storage):
     market = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
     quotes = list(market.quotes)
@@ -138,6 +166,24 @@ def test_prepare_excludes_markets_owned_by_an_active_workflow_but_refreshes_them
     assert [candidate.market_id for candidate in manifest.candidates] == ["m-new"]
     assert manifest.candidates[0].candidate_key == "m001"
     assert storage.scalar("SELECT COUNT(*) FROM market_snapshots") == 2
+
+
+def test_t2_research_brief_uses_only_t2_folder_and_stage_checks(tmp_path, storage):
+    prepared = _prepare_one(tmp_path, storage)
+    result = prepare_t2_run(
+        storage,
+        FakePublic([_market("m1", "Home", "Away", NOW + timedelta(hours=5))]),
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(hours=3),
+    )
+
+    brief = result.research_brief.read_text(encoding="utf-8")
+    assert "Codex T-2 research brief" in brief
+    assert "as `research-t2/<candidate-key>.json`" in brief
+    assert "as `research/<candidate-key>.json`" not in brief
+    assert "Do not reuse stale T-24 claims" in brief
 
 
 def test_prepare_refuses_existing_run_before_scanning_or_saving(tmp_path, storage):

@@ -20,6 +20,7 @@ from trader.models import (
     StrategyMode,
 )
 from trader.research import research_is_tradeable
+from trader.research_guidance import competition_research_guidance
 from trader.risk import strategy_expiry
 from trader.strategy import normalized_probabilities
 from trader.strategy_versions import (
@@ -1159,13 +1160,59 @@ def _candidate_markdown(manifest: DailyManifest) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _research_brief(manifest: DailyManifest) -> str:
+def _research_brief(
+    manifest: DailyManifest,
+    *,
+    phase: str = "T-24",
+    research_folder: str = "research",
+) -> str:
     keys = ", ".join(candidate.candidate_key for candidate in manifest.candidates)
-    return f"""# Codex research brief {manifest.run_id}
+    local_plans = "\n".join(
+        f"- {candidate.candidate_key} ({candidate.competition}; "
+        f"{candidate.home_team} vs {candidate.away_team}): "
+        f"{competition_research_guidance(candidate.competition).prompt_text()}"
+        for candidate in manifest.candidates
+    )
+    stage_checks = (
+        "At T-24, a confirmed lineup is normally unavailable. Do not veto solely "
+        "for that reason when current availability, a reliable expected lineup, "
+        "and both teams' match-cycle reporting have been checked."
+        if phase == "T-24"
+        else "At T-2, refresh late injuries, same-day availability, suspensions, "
+        "official squad news, the latest reliable or confirmed lineup, venue "
+        "weather, and any material late change. Do not reuse stale T-24 claims."
+    )
+    return f"""# Codex {phase} research brief {manifest.run_id}
 
-Research any useful subset of these candidates: {keys or 'none'}.
+Research these candidates thoroughly: {keys or 'none'}. If one run cannot finish
+all candidates, complete a smaller subset well and leave the rest missing for the
+next run. Do not create a shallow low-confidence file merely to mark a candidate
+complete.
+
+## Required source process
+
+1. Find each team's official local-language name from the league or club site.
+2. Search the competition's primary local language before supplementing in
+   English. Check the league and both clubs before aggregators.
+3. Use this source ladder: official league/club and disciplinary pages; reliable
+   local beat or major local sports reporting; independent form/statistics;
+   venue weather and the published schedule for travel/rest context.
+4. Betting previews and prediction sites may provide a contrary lead, but a
+   single prediction site is never sufficient evidence for medium/high confidence.
+5. {stage_checks} Weather or travel need not have a dedicated news article:
+   verify them from forecast, venue, and schedule data and report only material
+   effects.
+6. Target at least three material evidence items from at least two independent
+   publishers, including a primary/local source when available. A genuine full
+   search that remains thin is still low confidence / no trade; a time-limited
+   or incomplete search should remain unfinished instead.
+
+## Candidate local-language plans
+
+{local_plans or '- none'}
+
 Use Codex web access; do not invent sources or probabilities. Save each result
-as `research/<candidate-key>.json` with this contract:
+as `{research_folder}/<candidate-key>.json` with this contract:
 
 ```json
 {{
@@ -1193,13 +1240,10 @@ as `research/<candidate-key>.json` with this contract:
 
 
 def _t2_research_brief(manifest: DailyManifest) -> str:
-    return (
-        f"# Codex T-2 research brief {manifest.run_id}\n\n"
-        "Recheck late injuries, confirmed or likely starting lineups, weather, "
-        "travel, and material late news. Do not invent a probability. Replace "
-        "each `research-t2/<candidate-key>.json` using the same strict schema "
-        "shown below. Template files are references only.\n\n"
-        + _research_brief(manifest).split("\n", 2)[-1]
+    return _research_brief(
+        manifest,
+        phase="T-2",
+        research_folder="research-t2",
     )
 
 

@@ -16,6 +16,28 @@ Task:
 
 Hard rules:
 
+- Search in the competition's primary local language first, then in English
+  where useful. For example, search K League sources in Korean, Liga MX
+  sources in Spanish, and major European leagues in the league/club's local
+  language as well as English. Prefer the official league and both clubs'
+  local-language news, match centre, press conference, medical, suspension,
+  and squad pages before aggregators or betting previews.
+- Do not treat a translated English preview as a substitute for available
+  local-language primary reporting. Record the original source URL and state
+  any translation or availability limitation in `reliability_note`.
+- Follow the candidate-specific search plan in `research-brief.md`. Check the
+  official league and both clubs, then reliable local reporting, then form,
+  schedule/travel, and venue weather. A single prediction site is not enough
+  for medium or high confidence.
+- If the current invocation cannot complete that source ladder, leave the
+  candidate file missing for the next run instead of writing a shallow
+  low-confidence artifact merely to finish the batch. Use low confidence and a
+  veto only after a genuine search still leaves material uncertainty.
+- At T-24, do not veto solely because confirmed lineups are not released yet.
+  Reliable expected lineups and current availability are the relevant checks.
+  Verify travel/rest from schedules and weather from forecasts rather than
+  requiring a news article about them.
+
 - Cite only sources you actually found. Never invent a URL, a quote, or a
   probability.
 - `market_id` must be copied exactly from `candidates.json`.

@@ -75,6 +75,16 @@ Research must include evidence links and a non-empty `contrary_case`. Low confid
 market disagreement, unclear rules, stale data, missing prices, or veto reasons
 must stop strategy generation. "No trade" is always acceptable.
 
+Research must start in the competition's primary local language and follow the
+candidate-specific source plan in the generated research brief. Check the
+official competition and both clubs before reliable local reporting and
+aggregators. A single prediction site is never enough for medium/high confidence.
+If an automation run cannot complete the source ladder, leave that candidate
+unfinished for the next run instead of writing a shallow artifact just to close
+the batch. At T-24, unavailable confirmed lineups are not by themselves a veto;
+use current availability and reliable expected lineups, and derive non-material
+travel/weather checks from schedules, venues, and forecasts.
+
 ## Research producer is interchangeable
 
 Research JSON may be produced by Codex, by Kimi CLI through

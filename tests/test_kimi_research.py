@@ -63,13 +63,13 @@ exec "{python}" "{stub}" "$@"
 """
 
 
-def _candidate(candidate_key="m001", market_id="market-1"):
+def _candidate(candidate_key="m001", market_id="market-1", competition="epl"):
     return DailyCandidate(
         candidate_key=candidate_key,
         market_id=market_id,
         event_id="event-1",
         question="Will Home win vs Away?",
-        competition="epl",
+        competition=competition,
         home_team="Home",
         away_team="Away",
         kickoff_utc=KICKOFF,
@@ -289,6 +289,21 @@ def test_dr_engine_dry_run_prints_queries(tmp_path: Path, capsys):
     out = capsys.readouterr().out
     assert "Home vs Away" in out
     assert "90-minute" in out
+
+
+def test_deep_research_query_contains_competition_local_language_plan():
+    korean = kimi_research.build_dr_query(
+        _candidate(competition="kor")
+    )
+    mexican = kimi_research.build_dr_query(
+        _candidate(competition="mex")
+    )
+
+    assert "Korean" in korean
+    assert "부상" in korean
+    assert "Spanish" in mexican
+    assert "alineacion probable" in mexican
+    assert "official local-language names" in korean
 
 
 @posix_only
