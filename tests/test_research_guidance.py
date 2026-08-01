@@ -15,6 +15,8 @@ def test_liga_mx_guidance_requires_spanish_primary_search():
     assert guidance.languages[0] == "Spanish"
     assert "alineacion probable" in guidance.query_terms
     assert "Liga MX" in guidance.source_focus
+    assert "official squad" in guidance.source_focus
+    assert "disciplinary" in guidance.source_focus
 
 
 def test_major_league_aliases_share_the_same_guidance():

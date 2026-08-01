@@ -947,14 +947,27 @@ def test_finalize_rejects_invalid_run_ids(tmp_path, storage, run_id):
         )
 
 
-def test_finalize_refuses_to_overwrite_existing_plan(tmp_path, storage):
+def test_finalize_reuses_existing_plan_when_t24_inputs_are_unchanged(
+    tmp_path, storage
+):
     prepared = _prepare_one(tmp_path, storage)
     _write_research(prepared.research_dir / "m001.json", "m1")
 
     def callback(strategy_id, now):
         return _preflight_report(strategy_id, ready=True)
 
-    finalize_daily_run(
+    first = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        callback,
+    )
+    fingerprint_path = prepared.run_dir / "strategy-plan.inputs.sha256"
+    fingerprint_path.unlink()
+
+    second = finalize_daily_run(
         storage,
         _config(),
         tmp_path / "runs",
@@ -963,15 +976,59 @@ def test_finalize_refuses_to_overwrite_existing_plan(tmp_path, storage):
         callback,
     )
 
-    with pytest.raises(FileExistsError, match="strategy plan already exists"):
-        finalize_daily_run(
-            storage,
-            _config(),
-            tmp_path / "runs",
-            prepared.run_id,
-            NOW,
-            callback,
-        )
+    assert second.plan_json == first.plan_json
+    assert second.plan == first.plan
+    assert fingerprint_path.is_file()
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 1
+
+
+def test_finalize_changed_t24_research_creates_immutable_attempt(
+    tmp_path, storage
+):
+    prepared = _prepare_one(tmp_path, storage)
+    research_path = prepared.research_dir / "m001.json"
+    _write_research(research_path, "m1")
+
+    def callback(strategy_id, now):
+        return _preflight_report(strategy_id, ready=True)
+
+    first = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        callback,
+    )
+    first_bytes = first.plan_json.read_bytes()
+    revised = json.loads(research_path.read_text(encoding="utf-8"))
+    revised["summary"] = "Revised after deeper local-language research."
+    research_path.write_text(json.dumps(revised), encoding="utf-8")
+
+    second = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=5),
+        callback,
+    )
+    repeated = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=6),
+        callback,
+    )
+
+    assert second.plan_json != first.plan_json
+    assert second.plan_json.parent.parent.name == "t24-attempts"
+    assert second.plan_json.read_bytes() == repeated.plan_json.read_bytes()
+    assert repeated.plan_json == second.plan_json
+    assert first.plan_json.read_bytes() == first_bytes
+    assert (second.run_dir / "strategy-plan.inputs.sha256").is_file()
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 2
 
 
 def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(

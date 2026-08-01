@@ -114,7 +114,9 @@ _GUIDANCE = {
             "previa",
         ),
         source_focus=(
-            "Liga MX and both clubs' Spanish pages, then reliable Mexican sports media"
+            "official Liga MX fixture/disciplinary pages and both clubs' Spanish "
+            "official squad, medical, press-conference, and match-news pages; "
+            "then reliable Mexican sports media"
         ),
     ),
     "mls": CompetitionResearchGuidance(

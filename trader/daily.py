@@ -333,13 +333,8 @@ def finalize_daily_run(
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None = None,
 ) -> DailyFinalizeResult:
-    run_dir = _validated_run_dir(Path(runs_dir), run_id)
-    plan_json = run_dir / "strategy-plan.json"
-    plan_markdown = run_dir / "strategy-plan.md"
-    if plan_json.exists() or plan_markdown.exists():
-        raise FileExistsError(f"strategy plan already exists: {run_id}")
-
-    manifest_path = run_dir / "candidates.json"
+    daily_run_dir = _validated_run_dir(Path(runs_dir), run_id)
+    manifest_path = daily_run_dir / "candidates.json"
     if not manifest_path.exists():
         raise LookupError(f"daily run does not exist: {run_id}")
     manifest = DailyManifest.model_validate_json(
@@ -347,6 +342,60 @@ def finalize_daily_run(
     )
     if manifest.run_id != run_id:
         raise ValueError("daily manifest run ID does not match directory")
+
+    input_fingerprint = _t24_input_fingerprint(daily_run_dir, manifest)
+    run_dir = daily_run_dir
+    plan_json = run_dir / "strategy-plan.json"
+    plan_markdown = run_dir / "strategy-plan.md"
+    fingerprint_path = run_dir / "strategy-plan.inputs.sha256"
+    strategy_infix = ""
+    if plan_json.exists() != plan_markdown.exists():
+        raise FileExistsError(f"incomplete T24 strategy plan exists: {run_id}")
+    if plan_json.exists():
+        existing = DailyStrategyPlan.model_validate_json(
+            plan_json.read_text(encoding="utf-8")
+        )
+        recorded_fingerprint = (
+            fingerprint_path.read_text(encoding="utf-8").strip()
+            if fingerprint_path.is_file()
+            else None
+        )
+        if recorded_fingerprint == input_fingerprint or (
+            recorded_fingerprint is None
+            and _plan_matches_t24_inputs(existing, manifest, daily_run_dir)
+        ):
+            if recorded_fingerprint is None:
+                _atomic_write(fingerprint_path, input_fingerprint + "\n")
+            return DailyFinalizeResult(
+                run_id=run_id,
+                run_dir=run_dir,
+                plan_json=plan_json,
+                plan_markdown=plan_markdown,
+                plan=existing,
+            )
+
+        run_dir = daily_run_dir / "t24-attempts" / input_fingerprint
+        plan_json = run_dir / "strategy-plan.json"
+        plan_markdown = run_dir / "strategy-plan.md"
+        fingerprint_path = run_dir / "strategy-plan.inputs.sha256"
+        if plan_json.exists() and plan_markdown.exists():
+            plan = DailyStrategyPlan.model_validate_json(
+                plan_json.read_text(encoding="utf-8")
+            )
+            return DailyFinalizeResult(
+                run_id=run_id,
+                run_dir=run_dir,
+                plan_json=plan_json,
+                plan_markdown=plan_markdown,
+                plan=plan,
+            )
+        if run_dir.exists():
+            raise FileExistsError(f"incomplete T24 strategy attempt exists: {run_id}")
+        _snapshot_t24_inputs(daily_run_dir, run_dir, manifest)
+        manifest = DailyManifest.model_validate_json(
+            (run_dir / "candidates.json").read_text(encoding="utf-8")
+        )
+        strategy_infix = f"-t24-{input_fingerprint[:12]}"
 
     decisions = tuple(
         _finalize_candidate(
@@ -360,7 +409,7 @@ def finalize_daily_run(
             global_blocker=global_blocker,
             phase="T24",
             research_folder="research",
-            strategy_infix="",
+            strategy_infix=strategy_infix,
         )
         for candidate in manifest.candidates
     )
@@ -372,6 +421,7 @@ def finalize_daily_run(
     )
     _atomic_write(plan_json, plan.model_dump_json(indent=2) + "\n")
     _atomic_write(plan_markdown, _strategy_plan_markdown(plan))
+    _atomic_write(fingerprint_path, input_fingerprint + "\n")
     return DailyFinalizeResult(
         run_id=run_id,
         run_dir=run_dir,
@@ -960,6 +1010,75 @@ def _scoped_t2_input_fingerprint(scoped_run_dir: Path) -> str:
         else:
             digest.update(b"<missing>")
     return digest.hexdigest()
+
+
+def _t24_input_fingerprint(
+    daily_run_dir: Path, manifest: DailyManifest
+) -> str:
+    digest = sha256()
+    paths = [daily_run_dir / "candidates.json"]
+    paths.extend(
+        daily_run_dir / "research" / f"{candidate.candidate_key}.json"
+        for candidate in manifest.candidates
+    )
+    for path in paths:
+        digest.update(path.relative_to(daily_run_dir).as_posix().encode("utf-8"))
+        if path.is_file():
+            digest.update(path.read_bytes())
+        else:
+            digest.update(b"<missing>")
+    return digest.hexdigest()
+
+
+def _plan_matches_t24_inputs(
+    plan: DailyStrategyPlan,
+    manifest: DailyManifest,
+    daily_run_dir: Path,
+) -> bool:
+    decisions = {decision.candidate_key: decision for decision in plan.candidates}
+    if set(decisions) != {
+        candidate.candidate_key for candidate in manifest.candidates
+    }:
+        return False
+    for candidate in manifest.candidates:
+        path = daily_run_dir / "research" / f"{candidate.candidate_key}.json"
+        if not path.is_file():
+            return False
+        try:
+            research = ResearchAssessment.model_validate_json(
+                path.read_text(encoding="utf-8")
+            )
+        except (OSError, ValueError):
+            return False
+        if decisions[candidate.candidate_key].research != research:
+            return False
+    return True
+
+
+def _snapshot_t24_inputs(
+    source: Path,
+    destination: Path,
+    manifest: DailyManifest,
+) -> None:
+    research_destination = destination / "research"
+    research_destination.mkdir(parents=True)
+    _atomic_write(
+        destination / "candidates.json",
+        (source / "candidates.json").read_text(encoding="utf-8"),
+    )
+    brief = source / "research-brief.md"
+    if brief.is_file():
+        _atomic_write(
+            destination / "research-brief.md",
+            brief.read_text(encoding="utf-8"),
+        )
+    for candidate in manifest.candidates:
+        path = source / "research" / f"{candidate.candidate_key}.json"
+        if path.is_file():
+            _atomic_write(
+                research_destination / path.name,
+                path.read_text(encoding="utf-8"),
+            )
 
 
 def _snapshot_scoped_t2_inputs(source: Path, destination: Path) -> None:

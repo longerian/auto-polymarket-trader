@@ -85,6 +85,10 @@ the batch. At T-24, unavailable confirmed lineups are not by themselves a veto;
 use current availability and reliable expected lineups, and derive non-material
 travel/weather checks from schedules, venues, and forecasts.
 
+For Liga MX (`mex`), research in Spanish and explicitly check official Liga MX
+disciplinary/fixture information plus both clubs' Spanish official squad,
+medical/team-news, press-conference, and match pages before secondary sources.
+
 ## Research producer is interchangeable
 
 Research JSON may be produced by Codex, by Kimi CLI through

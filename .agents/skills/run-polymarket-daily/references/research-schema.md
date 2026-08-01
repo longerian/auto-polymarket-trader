@@ -12,6 +12,10 @@ queries and Korean official club/K League sources; for Liga MX, Spanish sources.
 Keep the original source URL and describe any translation or availability limit
 in `reliability_note`.
 
+For Liga MX specifically, check the official Liga MX fixture/disciplinary pages
+and both clubs' Spanish-language official squad, medical/team-news, press
+conference, and match-centre pages before Mexican media or prediction sites.
+
 Before assigning confidence, follow the candidate-specific language plan in the
 generated research brief and exhaust this source ladder:
 
