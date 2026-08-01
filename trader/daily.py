@@ -19,13 +19,12 @@ from trader.models import (
     StrategyLifecycle,
     StrategyMode,
 )
-from trader.research import research_is_tradeable
 from trader.research_guidance import competition_research_guidance
 from trader.risk import strategy_expiry
-from trader.strategy import normalized_probabilities
 from trader.strategy_versions import (
     STRATEGY_KEY,
     build_versioned_candidate,
+    research_blockers_for_definition,
     strategy_code_revision,
 )
 
@@ -90,6 +89,7 @@ class DailyStrategyComparison(BaseModel):
     profit_if_hit: Decimal | None
     blockers: tuple[str, ...]
     max_loss_fraction: Decimal | None = None
+    risk_budget_multiplier: Decimal | None = None
     reference_capital: Decimal | None = None
     cash_reserve: Decimal | None = None
 
@@ -609,7 +609,27 @@ def _finalize_candidate(
         )
 
     market = _market_from_candidate(candidate)
-    validation_blockers = _research_blockers(market, research)
+    active_definition = next(
+        (
+            definition
+            for definition in config.strategies
+            if definition.key == config.trading.active_strategy_key
+            and definition.lifecycle is StrategyLifecycle.LIVE
+        ),
+        None,
+    )
+    if active_definition is None:
+        return _invalid_research_decision(
+            candidate,
+            match,
+            "No live strategy definition is configured",
+            research,
+        )
+    validation_blockers = _research_blockers(
+        market,
+        research,
+        active_definition,
+    )
     if validation_blockers:
         return DailyCandidateDecision(
             candidate_key=candidate.candidate_key,
@@ -668,7 +688,10 @@ def _finalize_candidate(
                     strategy,
                     strategy_expiry(market.kickoff_at, phase),
                     definition=definition,
-                    code_revision=strategy_code_revision(definition.key),
+                    code_revision=strategy_code_revision(
+                        definition.key,
+                        definition.version,
+                    ),
                 )
                 saved_strategy_ids.append(strategy_id)
                 lifecycle_blocker = (
@@ -791,25 +814,9 @@ def _invalid_research_decision(
 def _research_blockers(
     market: FootballMarket,
     research: ResearchAssessment,
+    definition,
 ) -> tuple[str, ...]:
-    tradeable, reasons = research_is_tradeable(research)
-    blockers = list(reasons if not tradeable else ())
-    if not research.evidence:
-        blockers.append("research requires at least one evidence source")
-    try:
-        probabilities = normalized_probabilities(market)
-    except ValueError as exc:
-        blockers.append(str(exc))
-        return tuple(dict.fromkeys(blockers))
-    if len(set(probabilities.values())) != len(Outcome):
-        blockers.append("market midpoint ordering is ambiguous")
-    else:
-        ordering = tuple(
-            sorted(Outcome, key=lambda outcome: probabilities[outcome], reverse=True)
-        )
-        if research.ranking != ordering:
-            blockers.append("research ranking does not match market ordering")
-    return tuple(dict.fromkeys(blockers))
+    return research_blockers_for_definition(definition, market, research)
 
 
 def _preflight_comparison(
@@ -863,6 +870,7 @@ def _preflight_comparison(
         profit_if_hit=report.profit_if_hit,
         blockers=tuple(report.blockers),
         max_loss_fraction=report.max_loss_fraction,
+        risk_budget_multiplier=strategy.risk_budget_multiplier,
         reference_capital=report.reference_capital,
         cash_reserve=report.cash_reserve,
     )
@@ -895,6 +903,8 @@ def _static_comparison(
         max_loss=None,
         profit_if_hit=None,
         blockers=blockers,
+        max_loss_fraction=strategy.max_loss_fraction,
+        risk_budget_multiplier=strategy.risk_budget_multiplier,
     )
 
 
@@ -1142,8 +1152,9 @@ def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:
                 (
                     "",
                     "| Mode | Status | Covered | Limit | Ask | Minimum | "
-                    "Target | Reference capital | Cash reserve | Max loss | Profit |",
-                    "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+                    "Target | Risk scale | Reference capital | Cash reserve | "
+                    "Max loss | Profit |",
+                    "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
                 )
             )
             for strategy in candidate.strategies:
@@ -1159,6 +1170,7 @@ def _strategy_plan_markdown(plan: DailyStrategyPlan) -> str:
                             _display(strategy.current_ask),
                             _display(strategy.min_order_size),
                             _display(strategy.target_size),
+                            _display(strategy.risk_budget_multiplier),
                             _display(strategy.reference_capital),
                             _display(strategy.cash_reserve),
                             _display(strategy.max_loss),
@@ -1323,8 +1335,8 @@ complete.
    effects.
 6. Target at least three material evidence items from at least two independent
    publishers, including a primary/local source when available. A genuine full
-   search that remains thin is still low confidence / no trade; a time-limited
-   or incomplete search should remain unfinished instead.
+   search that remains thin should use low confidence plus `limitations`; a
+   time-limited or incomplete search should remain unfinished instead.
 
 ## Candidate local-language plans
 
@@ -1351,6 +1363,7 @@ as `{research_folder}/<candidate-key>.json` with this contract:
     }}
   ],
   "veto_reasons": [],
+  "limitations": ["non-material uncertainty or source limitation"],
   "contrary_case": "strongest evidence against the preferred result",
   "summary": "concise conclusion"
 }}

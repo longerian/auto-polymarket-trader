@@ -42,6 +42,7 @@ class FakeStrategy:
     definition_lifecycle: str = "live"
     current_definition_lifecycle: str = "live"
     strategy_key: str = "football_1x2_bounded_loss"
+    risk_budget_multiplier: Decimal = Decimal("1")
 
 
 class FakeStorage:
@@ -304,6 +305,19 @@ def test_bounded_loss_preflight_reports_reusable_cash_reference(service):
     assert report.max_loss_fraction == Decimal("0.20")
     assert report.reference_capital == Decimal("3.2400")
     assert report.cash_reserve == Decimal("2.592000")
+
+
+def test_standard_signal_scales_per_match_risk_budget_to_half(service):
+    service, _ = service
+    service.storage.strategy.risk_budget_multiplier = Decimal("0.50")
+
+    report = service.preflight_strategy("s1", NOW)
+
+    assert report.ready is False
+    assert report.risk_budget == Decimal("0.3252680")
+    assert report.target_size == Decimal("0.40")
+    assert report.maximum_cost == Decimal("0.320000")
+    assert "risk-sized order is below market minimum" in report.blockers
 
 
 def test_preflight_blocks_inactive_legacy_strategy(service):

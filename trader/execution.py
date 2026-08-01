@@ -630,7 +630,16 @@ class ExecutionService:
         if has_active_submission is not None and has_active_submission(strategy_id):
             blockers.append("already submitted")
 
-        risk_budget = account.next_trade_budget
+        risk_budget_multiplier = Decimal(
+            str(getattr(strategy, "risk_budget_multiplier", Decimal("1")))
+        )
+        if not Decimal("0") < risk_budget_multiplier <= Decimal("1"):
+            blockers.append("strategy risk budget multiplier is invalid")
+        risk_budget = (
+            account.next_trade_budget * risk_budget_multiplier
+            if account.next_trade_budget is not None
+            else None
+        )
         fee_descriptor = None
         try:
             fee_descriptor = self.live.platform_fee_descriptor(

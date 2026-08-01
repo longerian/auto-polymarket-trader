@@ -69,9 +69,41 @@ def _default_strategy_definitions() -> tuple[StrategyDefinitionConfig, ...]:
         StrategyDefinitionConfig(
             key="football_1x2_bounded_loss",
             version="1.0.0",
-            lifecycle=StrategyLifecycle.LIVE,
+            lifecycle=StrategyLifecycle.RETIRED,
             payload_schema_version=1,
             parameters={"max_loss_fraction": "0.20"},
+        ),
+        StrategyDefinitionConfig(
+            key="football_1x2_bounded_loss",
+            version="1.1.0",
+            lifecycle=StrategyLifecycle.RETIRED,
+            payload_schema_version=2,
+            parameters={
+                "max_loss_fraction": "0.20",
+                "minimum_top_probability": "0.42",
+                "minimum_top_gap": "0.10",
+                "strong_top_probability": "0.55",
+                "strong_top_gap": "0.15",
+                "standard_risk_multiplier": "0.50",
+                "strong_risk_multiplier": "1.00",
+                "minimum_evidence_sources": "2",
+            },
+        ),
+        StrategyDefinitionConfig(
+            key="football_1x2_bounded_loss",
+            version="1.1.1",
+            lifecycle=StrategyLifecycle.LIVE,
+            payload_schema_version=2,
+            parameters={
+                "max_loss_fraction": "0.20",
+                "minimum_top_probability": "0.42",
+                "minimum_top_gap": "0.10",
+                "strong_top_probability": "0.55",
+                "strong_top_gap": "0.15",
+                "standard_risk_multiplier": "0.50",
+                "strong_risk_multiplier": "1.00",
+                "minimum_evidence_sources": "2",
+            },
         ),
     )
 

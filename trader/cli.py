@@ -39,13 +39,13 @@ from trader.polymarket_live import (
     build_live_gateway_from_env,
 )
 from trader.polymarket_public import PublicDataUnavailable, PublicPolymarket
-from trader.research import research_is_tradeable
 from trader.risk import strategy_expiry
 from trader.settlement import SettlementService
 from trader.storage import Storage
 from trader.strategy_versions import (
     STRATEGY_KEY,
     build_versioned_candidate,
+    research_blockers_for_definition,
     strategy_code_revision,
 )
 
@@ -484,21 +484,33 @@ class CodexTraderApp:
         research = ResearchAssessment.model_validate_json(
             Path(research_path).read_text(encoding="utf-8")
         )
-        if not research.evidence:
-            raise ValueError("research requires at least one evidence source")
-        tradeable, reasons = research_is_tradeable(research)
-        if not tradeable:
-            raise ValueError("; ".join(reasons))
         market = _latest_market(self.storage, research.market_id)
-        research_id = _research_id(research)
-        self.storage.save_research(research_id, "T24", research, datetime.now(UTC))
-        selected_modes = (StrategyMode(mode),) if mode else tuple(StrategyMode)
         definitions = tuple(
             definition
             for definition in self.config.strategies
             if definition.key == self.config.trading.active_strategy_key
             and definition.lifecycle.value in ("live", "shadow")
         )
+        live_definition = next(
+            (
+                definition
+                for definition in definitions
+                if definition.lifecycle.value == "live"
+            ),
+            None,
+        )
+        if live_definition is None:
+            raise ValueError("No live strategy definition is configured")
+        blockers = research_blockers_for_definition(
+            live_definition,
+            market,
+            research,
+        )
+        if blockers:
+            raise ValueError("; ".join(blockers))
+        research_id = _research_id(research)
+        self.storage.save_research(research_id, "T24", research, datetime.now(UTC))
+        selected_modes = (StrategyMode(mode),) if mode else tuple(StrategyMode)
         saved_ids = []
         for definition in definitions:
             definition_modes = selected_modes
@@ -529,7 +541,10 @@ class CodexTraderApp:
                     candidate,
                     strategy_expiry(market.kickoff_at, "T24"),
                     definition=definition,
-                    code_revision=strategy_code_revision(definition.key),
+                    code_revision=strategy_code_revision(
+                        definition.key,
+                        definition.version,
+                    ),
                 )
                 saved_ids.append(strategy_id)
         return "saved strategies: " + ", ".join(saved_ids)

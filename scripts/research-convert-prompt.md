@@ -23,14 +23,16 @@ Hard rules:
   quote, or a probability, and do not add outside knowledge.
 - `market_id` must be copied exactly from `candidates.json`.
 - `ranking` is the honest home/draw/away ordering supported by the report.
-  If it disagrees with the market-implied ordering, set
-  `market_consistency` to `"conflict"` — do not copy the market to look
-  aligned.
-- If the report is thin, contradictory, or off-topic, set `confidence` to
-  `"low"` or add a `veto_reasons` entry. No trade is a valid outcome.
+  Compare its first result with the market-implied leader. Set
+  `market_consistency` to `"conflict"` only when those leaders differ; a
+  different ordering of second and third belongs in `limitations`.
+- If the report is thin or unusual, set `confidence` to `"low"` and preserve
+  the gap in `limitations`. Use `veto_reasons` only for a hard reason that
+  should prevent any trade, including material contradiction or off-topic
+  research. No trade is a valid outcome.
 - Do not promote confidence when the report relies on a single betting or
   prediction site. Preserve any missing local-language, primary-source, or
-  both-team coverage limitation in the summary and veto reasons.
+  both-team coverage limitation in the summary and `limitations`.
 - At T-24, absence of a confirmed lineup alone is not a veto when the report
   contains current availability and reliable expected-lineup evidence.
 - `contrary_case` is mandatory and non-empty; take it from the report's own

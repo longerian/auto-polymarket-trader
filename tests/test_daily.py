@@ -842,7 +842,7 @@ def test_finalize_rejects_submitted_ranking_that_disagrees_with_market(
 
     decision = result.plan.candidates[0]
     assert decision.research_status == "invalid"
-    assert any("ranking does not match" in item for item in decision.blockers)
+    assert any("top outcome conflicts" in item for item in decision.blockers)
     assert storage.scalar("SELECT COUNT(*) FROM strategies") == 0
 
 
@@ -872,7 +872,7 @@ def test_finalize_rejects_ambiguous_midpoint_tie(tmp_path, storage):
     )
 
     assert any(
-        "midpoint ordering is ambiguous" in blocker
+        "market leader is ambiguous" in blocker
         for blocker in result.plan.candidates[0].blockers
     )
 
@@ -1070,7 +1070,7 @@ def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
     assert result.plan.phase == "T2"
     assert result.plan.candidates[0].decision == "recommend"
     assert result.plan.candidates[0].recommended_strategy_id.endswith(
-        "-t2-1_0_0-conservative"
+        "-t2-1_1_1-conservative"
     )
     assert all("-t2-" in strategy_id for strategy_id in preflight_ids)
     assert storage.scalar(
@@ -1207,9 +1207,18 @@ def _write_research(path, market_id, *, ranking=None):
                         "published_at": NOW.isoformat().replace("+00:00", "Z"),
                         "supports": "home",
                         "reliability_note": "Independent test fixture.",
-                    }
+                    },
+                    {
+                        "claim": "The away side has a shorter recovery window.",
+                        "source_url": "https://example.org/schedule",
+                        "source_name": "Example Schedule",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                        "supports": "home",
+                        "reliability_note": "Second independent test fixture.",
+                    },
                 ],
                 "veto_reasons": [],
+                "limitations": [],
                 "contrary_case": "Away transitions remain the main threat.",
                 "summary": "Home or draw is preferred.",
             }

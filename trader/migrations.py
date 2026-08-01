@@ -294,7 +294,7 @@ def _register_definitions(
         definitions = (legacy, *definitions)
 
     for definition in definitions:
-        revision = strategy_code_revision(definition.key)
+        revision = strategy_code_revision(definition.key, definition.version)
         existing = conn.execute(
             """
             SELECT id, payload_schema_version, parameters_json, code_revision
@@ -329,7 +329,7 @@ def _register_definitions(
 
     for definition in definitions:
         parameters_json = canonical_parameters(definition.parameters)
-        revision = strategy_code_revision(definition.key)
+        revision = strategy_code_revision(definition.key, definition.version)
         existing = conn.execute(
             """
             SELECT id FROM strategy_definitions

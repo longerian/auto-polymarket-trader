@@ -20,6 +20,12 @@ from trader.models import (
     StrategyMode,
 )
 from trader.storage import ACTIVE_ORDER_STATUSES, DuplicateSubmission, Storage
+from trader.strategy_versions import (
+    BOUNDED_LOSS_V1_0_DEFINITION,
+    BOUNDED_LOSS_V1_1_0_DEFINITION,
+    DEFAULT_STRATEGY_DEFINITION,
+    strategy_code_revision,
+)
 
 
 def _market(market_id: str = "market-1") -> FootballMarket:
@@ -311,7 +317,9 @@ def test_initialize_rejects_changed_code_for_existing_strategy_version(
     db.initialize()
     monkeypatch.setattr(
         "trader.migrations.strategy_code_revision",
-        lambda strategy_key=None: "sha256:different-strategy-source",
+        lambda strategy_key=None, strategy_version=None: (
+            "sha256:different-strategy-source"
+        ),
     )
 
     with pytest.raises(
@@ -337,6 +345,63 @@ def test_initialize_registers_live_and_shadow_definitions(tmp_path: Path) -> Non
         ("1.0.0", "live"),
         ("1.1.0", "shadow"),
     ]
+
+
+def test_bounded_loss_upgrade_preserves_version_1_0_strategy_snapshot(
+    tmp_path: Path,
+) -> None:
+    old_live = BOUNDED_LOSS_V1_0_DEFINITION.model_copy(
+        update={"lifecycle": StrategyLifecycle.LIVE}
+    )
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize((old_live,))
+    db.save_market_snapshot(
+        _market(),
+        datetime(2026, 7, 12, 1, tzinfo=UTC),
+    )
+    db.save_research(
+        "research-old",
+        "T24",
+        _assessment(),
+        datetime(2026, 7, 12, 2, tzinfo=UTC),
+    )
+    old_candidate = _candidate().model_copy(
+        update={"max_loss_fraction": Decimal("0.20")}
+    )
+    db.save_strategy(
+        "strategy-old",
+        "research-old",
+        old_candidate,
+        datetime(2026, 7, 12, 3, tzinfo=UTC),
+        definition=old_live,
+        code_revision=strategy_code_revision(old_live.key, old_live.version),
+    )
+
+    db.initialize(
+        (
+            BOUNDED_LOSS_V1_0_DEFINITION,
+            BOUNDED_LOSS_V1_1_0_DEFINITION,
+            DEFAULT_STRATEGY_DEFINITION,
+        )
+    )
+
+    strategy = db.conn.execute(
+        """
+        SELECT strategies.definition_lifecycle, strategy_definitions.version,
+               strategy_definitions.lifecycle AS current_lifecycle
+        FROM strategies
+        JOIN strategy_definitions
+          ON strategy_definitions.id = strategies.strategy_definition_id
+        WHERE strategies.id = 'strategy-old'
+        """
+    ).fetchone()
+    assert strategy["definition_lifecycle"] == "live"
+    assert strategy["version"] == "1.0.0"
+    assert strategy["current_lifecycle"] == "retired"
+    assert db.scalar(
+        "SELECT COUNT(*) FROM strategy_definitions "
+        "WHERE strategy_key = 'football_1x2_bounded_loss'"
+    ) == 3
 
 
 def test_database_rejects_second_live_definition_for_same_key(tmp_path: Path) -> None:

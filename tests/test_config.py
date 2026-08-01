@@ -46,6 +46,16 @@ def test_default_config_has_one_live_strategy_version() -> None:
         (
             "football_1x2_bounded_loss",
             "1.0.0",
+            StrategyLifecycle.RETIRED,
+        ),
+        (
+            "football_1x2_bounded_loss",
+            "1.1.0",
+            StrategyLifecycle.RETIRED,
+        ),
+        (
+            "football_1x2_bounded_loss",
+            "1.1.1",
             StrategyLifecycle.LIVE,
         ),
     ]
