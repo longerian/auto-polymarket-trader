@@ -71,9 +71,15 @@ makes an older shadow-created candidate executable; generate a fresh candidate.
 
 ## Required evidence and contrary review
 
-Research must include evidence links and a non-empty `contrary_case`. Low confidence,
-market disagreement, unclear rules, stale data, missing prices, or veto reasons
-must stop strategy generation. "No trade" is always acceptable.
+Research must include evidence links and a non-empty `contrary_case`. Under the
+retired 1.0.0 gate, low confidence or any full-ranking disagreement stops
+generation. Under live `football_1x2_bounded_loss/1.1.1`, low confidence and
+non-material information gaps are soft `limitations`: they may proceed only
+after the source ladder was genuinely completed, the configured independent
+source minimum is met, the first-ranked result matches the market leader, and
+the market-strength thresholds pass. Unclear rules, stale or missing prices,
+material contradictory evidence, and every `veto_reasons` item remain hard
+blockers. "No trade" is always acceptable.
 
 Research must start in the competition's primary local language and follow the
 candidate-specific source plan in the generated research brief. Check the
@@ -100,10 +106,13 @@ gates are unchanged regardless of who wrote the research.
 ## Research JSON contract: ranking, confidence, consistency, veto, evidence
 
 Research JSON must contain a complete ranking of `home`, `draw`, and `away`, a
-confidence level, market-consistency judgment, veto reasons, evidence items, and
-a short summary. The live strategy buys only the first-ranked YES result; it
-does not invent new probabilities. The fee-inclusive order cost is the actual
-maximum loss and the rest of the wallet cash remains reusable.
+confidence level, market-consistency judgment, hard veto reasons, soft
+limitations, evidence items, and a short summary. For 1.1.1,
+`market_consistency` compares the first-ranked result with the market leader;
+the relative order of the other two outcomes is not a blocker. The live
+strategy buys only that market-leading first-ranked YES result; it does not
+invent new probabilities. The fee-inclusive order cost is the actual maximum
+loss and the rest of the wallet cash remains reusable.
 
 ## T-2 workflow: cancel/expire -> refresh -> revalidate -> preview
 

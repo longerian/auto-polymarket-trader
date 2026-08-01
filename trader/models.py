@@ -69,6 +69,7 @@ class ResearchAssessment(BaseModel):
     market_consistency: MarketConsistency
     evidence: tuple[Evidence, ...] = ()
     veto_reasons: tuple[str, ...] = ()
+    limitations: tuple[str, ...] = ()
     contrary_case: NonEmptyString
     summary: NonEmptyString
 
@@ -127,6 +128,7 @@ class StrategyCandidate(BaseModel):
     limit_price: UnitPrice
     estimated_max_loss: PositiveDecimal
     max_loss_fraction: Annotated[Decimal, Field(gt=0, le=1)] = Decimal("1")
+    risk_budget_multiplier: Annotated[Decimal, Field(gt=0, le=1)] = Decimal("1")
     rationale: NonEmptyString
 
 

@@ -31,8 +31,9 @@ Hard rules:
   for medium or high confidence.
 - If the current invocation cannot complete that source ladder, leave the
   candidate file missing for the next run instead of writing a shallow
-  low-confidence artifact merely to finish the batch. Use low confidence and a
-  veto only after a genuine search still leaves material uncertainty.
+  low-confidence artifact merely to finish the batch. After a genuine search,
+  use low confidence plus `limitations` for ordinary uncertainty and a veto
+  only for a material reason that should prevent every trade.
 - At T-24, do not veto solely because confirmed lineups are not released yet.
   Reliable expected lineups and current availability are the relevant checks.
   Verify travel/rest from schedules and weather from forecasts rather than
@@ -41,11 +42,16 @@ Hard rules:
 - Cite only sources you actually found. Never invent a URL, a quote, or a
   probability.
 - `market_id` must be copied exactly from `candidates.json`.
-- `ranking` is your honest home/draw/away ordering. If it disagrees with the
-  market-implied ordering, set `market_consistency` to `"conflict"` — do not
-  copy the market to look aligned.
-- If evidence is thin or the context is unusual, set `confidence` to `"low"`
-  or add a `veto_reasons` entry. No trade is a valid outcome.
+- `ranking` is your honest home/draw/away ordering. Compare its first result
+  with the market-implied leader. Set `market_consistency` to `"conflict"` only
+  when those leaders differ; a different ordering of second and third is a
+  soft limitation, not a conflict. Do not copy the market to look aligned.
+- Reserve `veto_reasons` for hard reasons that should prevent any trade, such
+  as unclear 90-minute settlement, a material late absence not reflected by
+  the market, contradictory match identity, or stale/missing tradable prices.
+  Record ordinary uncertainty, missing confirmed T-24 lineups, thin local
+  reporting, or unusual context in `limitations` and lower `confidence`.
+  No trade is still a valid outcome.
 - `contrary_case` is mandatory and non-empty.
 - Do not run any trading command (`execute`, `daily-execute`, `cancel-all`,
   `preflight-live`), do not edit code or config, and do not write outside

@@ -1,38 +1,71 @@
 import hashlib
 import json
-import subprocess
 from collections.abc import Mapping
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from trader.bounded_loss_strategy import build_bounded_loss_candidate
+from trader.bounded_loss_strategy_v1_1 import (
+    build_market_consensus_candidate,
+)
+from trader.bounded_loss_strategy_v1_1 import (
+    research_blockers as v1_1_research_blockers,
+)
 from trader.config import StrategyDefinitionConfig
 from trader.models import (
     FootballMarket,
+    Outcome,
     ResearchAssessment,
     StrategyCandidate,
     StrategyLifecycle,
     StrategyMode,
 )
-from trader.strategy import build_candidate
+from trader.research import research_is_tradeable
+from trader.strategy import build_candidate, normalized_probabilities
 
 LEGACY_STRATEGY_KEY = "football_1x2_coverage"
 STRATEGY_KEY = "football_1x2_bounded_loss"
 LEGACY_CODE_REVISION = "git:1ac4c9d90f6d4c38d9590416f8d01ed336c305e6"
-PAYLOAD_SCHEMA_VERSION = 1
+BOUNDED_LOSS_V1_0_CODE_REVISION = (
+    "git:d6a5b09656f92c734f4cd8eb40208cc67059ee12"
+)
+BOUNDED_LOSS_V1_1_0_CODE_REVISION = (
+    "sha256:76811ab6924f4c2e14ac657cdf385e6934722adb175f0b3745b3ebfa3e0fdebf"
+)
+PAYLOAD_SCHEMA_VERSION = 2
+SUPPORTED_PAYLOAD_SCHEMA_VERSIONS = (1, 2)
 
-DEFAULT_STRATEGY_DEFINITION = StrategyDefinitionConfig(
+BOUNDED_LOSS_V1_0_DEFINITION = StrategyDefinitionConfig(
     key=STRATEGY_KEY,
     version="1.0.0",
-    lifecycle=StrategyLifecycle.LIVE,
-    payload_schema_version=PAYLOAD_SCHEMA_VERSION,
+    lifecycle=StrategyLifecycle.RETIRED,
+    payload_schema_version=1,
     parameters={"max_loss_fraction": "0.20"},
+)
+BOUNDED_LOSS_V1_1_0_DEFINITION = StrategyDefinitionConfig(
+    key=STRATEGY_KEY,
+    version="1.1.0",
+    lifecycle=StrategyLifecycle.RETIRED,
+    payload_schema_version=PAYLOAD_SCHEMA_VERSION,
+    parameters={
+        "max_loss_fraction": "0.20",
+        "minimum_top_probability": "0.42",
+        "minimum_top_gap": "0.10",
+        "strong_top_probability": "0.55",
+        "strong_top_gap": "0.15",
+        "standard_risk_multiplier": "0.50",
+        "strong_risk_multiplier": "1.00",
+        "minimum_evidence_sources": "2",
+    },
+)
+DEFAULT_STRATEGY_DEFINITION = BOUNDED_LOSS_V1_1_0_DEFINITION.model_copy(
+    update={"version": "1.1.1", "lifecycle": StrategyLifecycle.LIVE}
 )
 LEGACY_STRATEGY_DEFINITION = StrategyDefinitionConfig(
     key=LEGACY_STRATEGY_KEY,
     version="1.0.0",
     lifecycle=StrategyLifecycle.LIVE,
-    payload_schema_version=PAYLOAD_SCHEMA_VERSION,
+    payload_schema_version=1,
     parameters={"balanced_single_threshold": "0.60"},
 )
 # Bare Storage instances are primarily used by migrations and tests that predate
@@ -53,16 +86,27 @@ def build_versioned_candidate(
     mode: StrategyMode,
 ) -> StrategyCandidate:
     if definition.key == STRATEGY_KEY:
-        raw_fraction = definition.parameters.get("max_loss_fraction")
-        if raw_fraction is None:
-            raise ValueError("max_loss_fraction parameter is required")
-        try:
-            fraction = Decimal(raw_fraction)
-        except InvalidOperation as exc:
-            raise ValueError("max_loss_fraction must be a decimal") from exc
+        fraction = _decimal_parameter(definition, "max_loss_fraction")
         if not Decimal("0") < fraction < Decimal("1"):
             raise ValueError("max_loss_fraction must be between zero and one")
-        return build_bounded_loss_candidate(market, research, fraction)
+        if definition.version == "1.0.0":
+            return build_bounded_loss_candidate(market, research, fraction)
+        if definition.version in ("1.1.0", "1.1.1"):
+            parameters = _v1_1_parameters(definition)
+            return build_market_consensus_candidate(
+                market,
+                research,
+                max_loss_fraction=fraction,
+                minimum_top_probability=parameters["minimum_top_probability"],
+                minimum_top_gap=parameters["minimum_top_gap"],
+                strong_top_probability=parameters["strong_top_probability"],
+                strong_top_gap=parameters["strong_top_gap"],
+                standard_risk_multiplier=parameters[
+                    "standard_risk_multiplier"
+                ],
+                strong_risk_multiplier=parameters["strong_risk_multiplier"],
+            )
+        raise LookupError(f"unknown strategy version: {definition.version}")
     if definition.key != LEGACY_STRATEGY_KEY:
         raise LookupError(f"unknown strategy key: {definition.key}")
     raw_threshold = definition.parameters.get("balanced_single_threshold")
@@ -80,50 +124,133 @@ def build_versioned_candidate(
 def decode_strategy_candidate(
     payload_json: str, schema_version: int
 ) -> StrategyCandidate:
-    if schema_version != PAYLOAD_SCHEMA_VERSION:
+    if schema_version not in SUPPORTED_PAYLOAD_SCHEMA_VERSIONS:
         raise ValueError(f"unsupported strategy payload schema: {schema_version}")
     return StrategyCandidate.model_validate_json(payload_json)
 
 
-def strategy_code_revision(strategy_key: str = STRATEGY_KEY) -> str:
+def research_blockers_for_definition(
+    definition: StrategyDefinitionConfig,
+    market: FootballMarket,
+    research: ResearchAssessment,
+) -> tuple[str, ...]:
+    if not research.evidence:
+        return ("research requires at least one evidence source",)
+    if definition.key != STRATEGY_KEY or definition.version == "1.0.0":
+        tradeable, reasons = research_is_tradeable(research)
+        blockers = list(reasons if not tradeable else ())
+        try:
+            probabilities = normalized_probabilities(market)
+        except ValueError as exc:
+            blockers.append(str(exc))
+            return tuple(dict.fromkeys(blockers))
+        if len(set(probabilities.values())) != len(Outcome):
+            blockers.append("market midpoint ordering is ambiguous")
+        else:
+            ordering = tuple(
+                sorted(
+                    Outcome,
+                    key=lambda outcome: probabilities[outcome],
+                    reverse=True,
+                )
+            )
+            if research.ranking != ordering:
+                blockers.append("research ranking does not match market ordering")
+        return tuple(dict.fromkeys(blockers))
+
+    if definition.version not in ("1.1.0", "1.1.1"):
+        return (f"unsupported research gate for {definition.version}",)
+
+    minimum_sources = _integer_parameter(definition, "minimum_evidence_sources")
+    parameters = _v1_1_parameters(definition)
+    return v1_1_research_blockers(
+        market,
+        research,
+        minimum_evidence_sources=minimum_sources,
+        minimum_top_probability=parameters["minimum_top_probability"],
+        minimum_top_gap=parameters["minimum_top_gap"],
+        strong_top_probability=parameters["strong_top_probability"],
+        strong_top_gap=parameters["strong_top_gap"],
+        standard_risk_multiplier=parameters["standard_risk_multiplier"],
+        strong_risk_multiplier=parameters["strong_risk_multiplier"],
+    )
+
+
+def strategy_code_revision(
+    strategy_key: str = STRATEGY_KEY,
+    strategy_version: str | None = None,
+) -> str:
     if strategy_key == LEGACY_STRATEGY_KEY:
         # The legacy definition is inactive but remains registered so historic
         # candidates can be decoded and settled. Its persisted revision was
         # computed from these two files before strategy families were split.
         # Preserve that committed identity while the new family evolves.
         return LEGACY_CODE_REVISION
-    else:
-        paths = (
-            Path(__file__).with_name("bounded_loss_strategy.py"),
-            Path(__file__),
-        )
-    project_root = Path(__file__).resolve().parent.parent
-    relative_paths = [str(path.relative_to(project_root)) for path in paths]
-    try:
-        status = subprocess.run(
-            ["git", "status", "--porcelain", "--", *relative_paths],
-            cwd=project_root,
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=2,
-        )
-        if not status.stdout.strip():
-            revision = subprocess.run(
-                ["git", "log", "-1", "--format=%H", "--", *relative_paths],
-                cwd=project_root,
-                check=True,
-                capture_output=True,
-                text=True,
-                timeout=2,
-            ).stdout.strip()
-            if revision:
-                return f"git:{revision}"
-    except (OSError, subprocess.SubprocessError):
-        pass
+    version = strategy_version or DEFAULT_STRATEGY_DEFINITION.version
+    if strategy_key != STRATEGY_KEY:
+        raise LookupError(f"unknown strategy key: {strategy_key}")
+    if version == "1.0.0":
+        return BOUNDED_LOSS_V1_0_CODE_REVISION
+    if version == "1.1.0":
+        return BOUNDED_LOSS_V1_1_0_CODE_REVISION
+    if version != "1.1.1":
+        raise LookupError(f"unknown strategy version: {version}")
+    paths = (
+        Path(__file__).with_name("bounded_loss_strategy.py"),
+        Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
+    )
+    return _content_revision(paths)
 
+
+def _content_revision(paths: tuple[Path, ...]) -> str:
+    project_root = Path(__file__).resolve().parent.parent
     digest = hashlib.sha256()
     for path in paths:
-        digest.update(path.name.encode("utf-8"))
+        digest.update(str(path.relative_to(project_root)).encode("utf-8"))
         digest.update(path.read_bytes())
     return f"sha256:{digest.hexdigest()}"
+
+
+def _v1_1_parameters(
+    definition: StrategyDefinitionConfig,
+) -> dict[str, Decimal]:
+    return {
+        name: _decimal_parameter(definition, name)
+        for name in (
+            "minimum_top_probability",
+            "minimum_top_gap",
+            "strong_top_probability",
+            "strong_top_gap",
+            "standard_risk_multiplier",
+            "strong_risk_multiplier",
+        )
+    }
+
+
+def _decimal_parameter(
+    definition: StrategyDefinitionConfig,
+    name: str,
+) -> Decimal:
+    raw_value = definition.parameters.get(name)
+    if raw_value is None:
+        raise ValueError(f"{name} parameter is required")
+    try:
+        return Decimal(raw_value)
+    except InvalidOperation as exc:
+        raise ValueError(f"{name} must be a decimal") from exc
+
+
+def _integer_parameter(
+    definition: StrategyDefinitionConfig,
+    name: str,
+) -> int:
+    raw_value = definition.parameters.get(name)
+    if raw_value is None:
+        raise ValueError(f"{name} parameter is required")
+    try:
+        value = int(raw_value)
+    except ValueError as exc:
+        raise ValueError(f"{name} must be an integer") from exc
+    if value <= 0:
+        raise ValueError(f"{name} must be positive")
+    return value

@@ -1037,7 +1037,7 @@ def test_daily_flow_from_scan_to_report(tmp_path):
     config_path.write_text(
         """
         [risk]
-        per_match_fraction = "0.01"
+        per_match_fraction = "0.02"
         per_match_cap_usd = "5"
         daily_fraction = "0.05"
         daily_cap_usd = "25"
@@ -1073,9 +1073,18 @@ def test_daily_flow_from_scan_to_report(tmp_path):
               "published_at": "2026-07-13T08:00:00Z",
               "supports": "home",
               "reliability_note": "Fixture source for end-to-end dry run."
+            },
+            {
+              "claim": "Away has the shorter recovery window.",
+              "source_url": "https://example.org/schedule",
+              "source_name": "Example Schedule",
+              "published_at": "2026-07-13T09:00:00Z",
+              "supports": "home",
+              "reliability_note": "Second independent dry-run source."
             }
           ],
           "veto_reasons": [],
+          "limitations": [],
           "contrary_case": "Away transitions remain the main threat.",
           "summary": "Home or draw is preferred."
         }
@@ -1262,7 +1271,7 @@ def _daily_config(tmp_path):
     path.write_text(
         """
         [risk]
-        per_match_fraction = "0.01"
+        per_match_fraction = "0.02"
         per_match_cap_usd = "5"
         daily_fraction = "0.05"
         daily_cap_usd = "25"
@@ -1301,9 +1310,18 @@ def _write_daily_research(path):
                         "published_at": NOW.isoformat().replace("+00:00", "Z"),
                         "supports": "home",
                         "reliability_note": "Independent integration fixture.",
-                    }
+                    },
+                    {
+                        "claim": "Away has the shorter recovery window.",
+                        "source_url": "https://example.org/schedule",
+                        "source_name": "Example Schedule",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                        "supports": "home",
+                        "reliability_note": "Second independent fixture.",
+                    },
                 ],
                 "veto_reasons": [],
+                "limitations": [],
                 "contrary_case": "Away transitions remain the main threat.",
                 "summary": "Home or draw is preferred.",
             }

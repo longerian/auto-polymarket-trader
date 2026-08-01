@@ -29,7 +29,10 @@ publishers, including a primary/local source when available. A single prediction
 site cannot support medium or high confidence. If the current run has not
 completed the source ladder, leave the candidate artifact missing so a later
 run can continue; do not create a shallow low-confidence file just to finish the
-batch. After a genuine full search, low confidence / no trade remains valid.
+batch. After a genuine full search, low confidence remains valid. For live
+strategy 1.1.1 it is a soft limitation rather than an automatic blocker, but it
+can only proceed when the independent-source minimum, market-leader alignment,
+and market-strength thresholds all pass and no hard veto exists.
 
 At T-24, do not require a confirmed lineup that is not normally released yet.
 Current availability plus a reliable expected lineup and both teams' match-cycle
@@ -47,9 +50,10 @@ table is schema guidance, not a copyable artifact:
 | `researched_at` | `<current UTC timestamp generated at research time>` |
 | `ranking` | `<complete evidence-based permutation of home, draw, away>` |
 | `confidence` | `<low, medium, or high justified by current source quality>` |
-| `market_consistency` | `<aligned or conflict after comparing the evidence with the current market ranking>` |
+| `market_consistency` | `<aligned or conflict after comparing the first-ranked result with the current market leader>` |
 | `evidence` | `<one or more current evidence objects derived from opened sources>` |
-| `veto_reasons` | `<source-derived blockers; use an empty array only after actively checking for vetoes>` |
+| `veto_reasons` | `<hard source-derived blockers; use an empty array only after actively checking for vetoes>` |
+| `limitations` | `<soft uncertainty or information gaps that do not independently forbid a trade>` |
 | `contrary_case` | `<strongest sourced case against the preferred outcome>` |
 | `summary` | `<concise conclusion supported by the listed evidence>` |
 
@@ -71,9 +75,11 @@ Each `evidence` object must contain these source-derived fields:
   conversational result.
 - Include a non-empty `contrary_case`, even when the preferred result looks
   strong.
-- Add a `veto_reasons` item for unclear 90-minute settlement, weak or conflicting
-  evidence, stale material facts, material price uncertainty, or another reason
-  to make no trade.
+- Add a `veto_reasons` item for unclear 90-minute settlement, material evidence
+  contradicting the market leader, stale material facts, missing tradable
+  prices, or another hard reason to make no trade. Put ordinary weak evidence,
+  unavailable confirmed T-24 lineups, and non-material context gaps in
+  `limitations`; lower `confidence` accordingly.
 - Never add an AI probability, Kelly fraction, invented numerical edge, stake,
   price, fee, or order instruction. Python/SQLite owns every deterministic value.
 - Validate the finished JSON through the workflow rather than copying a sample.

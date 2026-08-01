@@ -38,10 +38,12 @@ see `AGENTS.md` for the frontend governance rule.
 
 ## Strategy versions and shadow evaluation
 
-The live strategy is a bounded-loss directional strategy. Codex ranks the
-three 90-minute outcomes, the engine buys only the first-ranked YES token, and
-account-level caps limit the entire fee-inclusive order cost. The remaining
-cash stays in the wallet and can support other matches; it is not locked.
+The live strategy is the 1.1.1 market-consensus bounded-loss directional
+strategy. The market supplies the direction, Codex looks for material contrary
+evidence, and the engine buys only the market-leading YES token when Codex's
+first-ranked result agrees. Account-level caps limit the entire fee-inclusive
+order cost. The remaining cash stays in the wallet and can support other
+matches; it is not locked.
 
 The default configuration selects the bounded-loss key as the only active
 trading strategy:
@@ -52,11 +54,19 @@ active_strategy_key = "football_1x2_bounded_loss"
 
 [[strategies]]
 key = "football_1x2_bounded_loss"
-version = "1.0.0"
+version = "1.1.1"
 lifecycle = "live"
-payload_schema_version = 1
-parameters = { max_loss_fraction = "0.20" }
+payload_schema_version = 2
+parameters = { max_loss_fraction = "0.20", minimum_top_probability = "0.42", minimum_top_gap = "0.10", strong_top_probability = "0.55", strong_top_gap = "0.15", standard_risk_multiplier = "0.50", strong_risk_multiplier = "1.00", minimum_evidence_sources = "2" }
 ```
+
+The retired 1.0.0 definition required high/medium confidence and an exact
+three-way ranking match. Version 1.1.1 distinguishes hard `veto_reasons` from
+soft `limitations`, requires at least two independent evidence URLs, and only
+requires the researched first result to match the market leader. A standard
+signal (normalized leader at least 42% and at least 10 percentage points ahead)
+uses half of the per-match risk budget. A strong signal (at least 55% and 15
+points ahead) uses the full risk budget. Anything weaker is `NO TRADE`.
 
 The historical `football_1x2_coverage/1.0.0` definition remains registered
 with its immutable original lifecycle metadata so existing strategies can be
@@ -69,7 +79,7 @@ live and shadow versions from the same market and research context. Shadow
 candidates are saved and evaluated after settlement, but cannot be executed or
 recommended. Exact preflight reports `strategy definition is not live`.
 
-Changing selection, coverage, limit-price, or sizing parameters requires a new
+Changing selection, coverage, limit-price, evidence gates, or sizing parameters requires a new
 minor strategy version. Do not edit parameters under an existing version.
 Promoting a tested shadow version is an explicit configuration change: mark the
 old version `retired` and the new version `live`. Candidates created while a
@@ -315,11 +325,20 @@ explicitly; it does not install a scheduler or background trader.
       "published_at": "2026-07-13T08:30:00Z",
       "supports": "home",
       "reliability_note": "Independent pre-match preview."
+    },
+    {
+      "claim": "The away side has a shorter recovery window.",
+      "source_url": "https://example.org/official-schedule",
+      "source_name": "Example Competition",
+      "published_at": "2026-07-13T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official schedule used for rest comparison."
     }
   ],
   "veto_reasons": [],
+  "limitations": [],
   "contrary_case": "The away side's transition threat could punish the favorite.",
-  "summary": "High-confidence assessment aligned with market ranking."
+  "summary": "Assessment supports the current market leader."
 }
 ```
 

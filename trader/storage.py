@@ -280,7 +280,8 @@ class Storage:
                     registered["payload_schema_version"],
                     registered["lifecycle"],
                     parameters_json,
-                    code_revision or strategy_code_revision(definition.key),
+                    code_revision
+                    or strategy_code_revision(definition.key, definition.version),
                     research["created_at"],
                 ),
             )
@@ -394,6 +395,7 @@ class Storage:
             strategy_key=row["strategy_key"],
             strategy_version=row["strategy_version"],
             max_loss_fraction=candidate.max_loss_fraction,
+            risk_budget_multiplier=candidate.risk_budget_multiplier,
             definition_lifecycle=row["definition_lifecycle"],
             current_definition_lifecycle=row["current_definition_lifecycle"],
         )

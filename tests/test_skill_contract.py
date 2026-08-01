@@ -124,6 +124,7 @@ def test_research_reference_preserves_strict_non_probability_contract() -> None:
         "market_consistency",
         "evidence",
         "veto_reasons",
+        "limitations",
         "contrary_case",
         "summary",
     ):
