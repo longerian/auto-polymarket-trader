@@ -19,8 +19,10 @@ BASE_AUTOMATION_PROMPT = (
     "automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 "
     "research and read-only preflight, update local SQLite/reports/diagnostics, "
     "and report only actionable changes. Never submit, cancel, replace, close, "
-    "or reprice a real order. If approval is required, display the exact "
-    "snapshot and wait for the user in an interactive task."
+    "or reprice a real order. Materialize every returned future T-2 automation "
+    "directive as exactly one idempotent local one-shot Scheduled task; never "
+    "turn it into a recurring task. If approval is required, display the exact "
+    "snapshot and tell the user to reply in that match-specific task."
 )
 
 REMOTE_MUTATIONS = frozenset({"submit", "cancel", "replace", "close", "reprice"})
@@ -117,7 +119,10 @@ def build_t2_directive(
             "write: do not submit, cancel, replace, close, or reprice an order. "
             "Run `python trader.py daily-run "
             f"--workflow {workflow_id} --market {market_id} "
-            "--source automation --read-only --hours 48 --json`."
+            "--source automation --read-only --hours 48 --json`. If an exact "
+            "approval snapshot is produced, display it and tell the user to "
+            "reply `批准当前策略` in this task; this scheduled turn must never "
+            "approve or execute it."
         ),
     )
 

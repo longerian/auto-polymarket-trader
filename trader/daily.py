@@ -157,6 +157,7 @@ def prepare_daily_run(
     runs_dir: Path,
     hours: int,
     now: datetime,
+    excluded_market_ids: tuple[str, ...] = (),
 ) -> DailyPrepareResult:
     if hours <= 0:
         raise ValueError("hours must be positive")
@@ -173,7 +174,7 @@ def prepare_daily_run(
         starts_after=now,
         starts_before=now + timedelta(hours=hours),
     )
-    ordered = sorted(
+    ordered_markets = sorted(
         markets,
         key=lambda market: (
             market.kickoff_at,
@@ -182,8 +183,13 @@ def prepare_daily_run(
             market.away_team,
         ),
     )
-    for market in ordered:
+    for market in ordered_markets:
         storage.save_market_snapshot(market, now)
+
+    excluded = frozenset(excluded_market_ids)
+    ordered = tuple(
+        market for market in ordered_markets if market.market_id not in excluded
+    )
 
     candidates = tuple(
         _candidate(f"m{index:03d}", market)

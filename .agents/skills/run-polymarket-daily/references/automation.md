@@ -15,7 +15,7 @@ RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
 Use this exact base prompt:
 
 ```text
-Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. If approval is required, display the exact snapshot and wait for the user in an interactive task.
+Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Materialize every returned future T-2 automation directive as exactly one idempotent local one-shot Scheduled task; never turn it into a recurring task. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
 ```
 
 Run the deterministic entry as:
@@ -26,6 +26,13 @@ python trader.py daily-run --source automation --read-only --hours 48 --json
 
 Treat `remote_writes_allowed: false` as mandatory. An unchanged healthy run may
 update its local heartbeat without generating a noisy finding.
+
+The returned T-2 directives are limited to the next 24 hours and include all
+active workflow lineages, not only the workflow created by the current scan.
+Use a stable task identity derived from workflow id plus market id. Before
+creating a task, inspect existing Scheduled tasks and update the matching task
+instead of creating a duplicate. A T-2 task must have one-shot semantics and
+must be removed or archived after its only run.
 
 Keep the production recurring task **PAUSED** while this feature branch is not
 integrated into the primary checkout. A development dry run may be triggered
@@ -49,6 +56,11 @@ T-2 research and read-only preflight, and record the result. Do not approve a
 trade. If scheduling or execution fails or is missed, record
 `t2_recheck_missing`; execution stays blocked until a successful current T-2
 recheck is recorded.
+
+When a valid approval snapshot is produced, display it in that match-specific
+Scheduled run. Tell the user to reply `批准当前策略` in the same task. The scheduled
+turn itself remains read-only; only the later explicit user reply is interactive
+approval.
 
 Use this exact deterministic command for the T-2 occurrence:
 

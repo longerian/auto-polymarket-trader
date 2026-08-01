@@ -106,6 +106,27 @@ def test_latest_active_workflow_returns_most_recent_nonterminal_run(storage):
     assert ops.latest_active_workflow() == latest
 
 
+def test_latest_automation_pre_t2_workflow_ignores_interactive_and_t2_runs(storage):
+    ops = OperationsStorage(storage)
+    ops.create_workflow("wf-interactive", WorkflowSource.INTERACTIVE, NOW)
+    selected = ops.create_workflow(
+        "wf-base", WorkflowSource.AUTOMATION, NOW.replace(minute=1)
+    )
+    ops.create_workflow("wf-t2", WorkflowSource.AUTOMATION, NOW.replace(minute=2))
+    with storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET stage = 'awaiting_t2_window' WHERE id = 'wf-t2'"
+        )
+
+    assert ops.latest_automation_pre_t2_workflow() == selected
+    assert (
+        ops.latest_automation_pre_t2_workflow(
+            updated_after=NOW.replace(minute=2)
+        )
+        is None
+    )
+
+
 def test_repeated_diagnostic_increments_count_and_resolution_appends_event(storage):
     ops = OperationsStorage(storage)
     first = ops.upsert_diagnostic(

@@ -2,7 +2,7 @@ import json
 import re
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, is_dataclass, replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from enum import Enum
 from hashlib import sha256
@@ -53,7 +53,13 @@ class WorkflowActions(Protocol):
 
     def health(self, now: datetime) -> Mapping[str, Any]: ...
 
-    def prepare_t24(self, hours: int, now: datetime) -> DailyPrepareResult: ...
+    def prepare_t24(
+        self,
+        hours: int,
+        now: datetime,
+        *,
+        excluded_market_ids: tuple[str, ...] = (),
+    ) -> DailyPrepareResult: ...
 
     def finalize_t24(self, run_id: str, now: datetime) -> DailyFinalizeResult: ...
 
@@ -219,6 +225,29 @@ class DailyOperationsService:
         if len(matches) != 1:
             raise ValueError(f"market {market_id} is ambiguous in workflow")
         return matches[0]
+
+    def pending_t2_directives(
+        self, now: datetime, *, horizon_hours: int = 24
+    ) -> tuple[AutomationDirective, ...]:
+        """Return one current future T-2 directive per market for scheduling."""
+        now = _utc_datetime(now)
+        if horizon_hours <= 0:
+            raise ValueError("horizon_hours must be positive")
+        deadline = now + timedelta(hours=horizon_hours)
+        by_market: dict[str, AutomationDirective] = {}
+        for workflow in self.operations.active_workflows():
+            for directive in self._directives(workflow.id):
+                if directive.market_id is None:
+                    continue
+                if not now < directive.scheduled_for <= deadline:
+                    continue
+                by_market[directive.market_id] = directive
+        return tuple(
+            sorted(
+                by_market.values(),
+                key=lambda item: (item.scheduled_for, item.market_id or ""),
+            )
+        )
 
     def _require_background_actions(self) -> HardenedBackgroundActions:
         factory = getattr(self.actions, "for_background", None)
@@ -459,19 +488,25 @@ class DailyOperationsService:
     def _prepare_t24(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None
     ) -> AdvanceResult:
+        excluded_market_ids = self._covered_market_ids(run.id, now)
         fingerprint = _fingerprint(
             {
                 "stage": "prepare_t24",
                 "workflow_id": run.id,
                 "hours": self.horizon_hours,
                 "now": now,
+                "excluded_market_ids": excluded_market_ids,
             }
         )
         completed, outcome = self._perform(
             run,
             stage=WorkflowStage.SCANNED,
             fingerprint=fingerprint,
-            action=lambda: self.actions.prepare_t24(self.horizon_hours, now),
+            action=lambda: self.actions.prepare_t24(
+                self.horizon_hours,
+                now,
+                excluded_market_ids=excluded_market_ids,
+            ),
             next_stage=WorkflowStage.AWAITING_T24_RESEARCH,
             now=now,
             operation="prepare_t24",
@@ -490,11 +525,34 @@ class DailyOperationsService:
             run_dir=str(completed.output["run_dir"]),
             now=now,
         )
+        manifest = _load_manifest(Path(str(completed.output["candidates_json"])))
+        if not manifest.candidates:
+            return self._await_t24_research(
+                self.operations.load_workflow(run.id), now, candidate_key
+            )
         self._set_pending(run.id, "research_t24", now)
         return self._result(
             self.operations.load_workflow(run.id),
             required_action="research_t24",
         )
+
+    def _covered_market_ids(
+        self, workflow_id: str, now: datetime
+    ) -> tuple[str, ...]:
+        covered: set[str] = set()
+        for other in self.operations.active_workflows(exclude_id=workflow_id):
+            prepared = self._latest_attempt(
+                other.id, WorkflowStage.SCANNED, "prepare_t24"
+            )
+            if prepared is None or prepared.output is None:
+                continue
+            manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+            covered.update(
+                candidate.market_id
+                for candidate in manifest.candidates
+                if candidate.kickoff_utc > now
+            )
+        return tuple(sorted(covered))
 
     def _await_t24_research(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None

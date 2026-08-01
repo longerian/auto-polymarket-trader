@@ -67,11 +67,12 @@ class FakeActions:
         self.health_calls += 1
         return {"ready": True}
 
-    def prepare_t24(self, hours, now):
+    def prepare_t24(self, hours, now, *, excluded_market_ids=()):
         self.prepare_t24_calls += 1
         self.run_dir.mkdir(parents=True, exist_ok=True)
         research_dir = self.run_dir / "research"
         research_dir.mkdir(exist_ok=True)
+        excluded = frozenset(excluded_market_ids)
         manifest = DailyManifest(
             run_id=self.run_id,
             created_at=now,
@@ -92,6 +93,7 @@ class FakeActions:
                     quotes=(),
                 )
                 for key, market_id, kickoff in self.candidates
+                if market_id not in excluded
             ),
         )
         candidates_json = self.run_dir / "candidates.json"
@@ -343,6 +345,43 @@ def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):
         NOW + timedelta(hours=22),
         NOW + timedelta(hours=28),
     ]
+    pending = service.pending_t2_directives(NOW)
+    assert [row.market_id for row in pending] == ["market-1"]
+    storage.close()
+
+
+def test_new_base_workflow_only_contains_markets_not_owned_by_active_workflows(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    first_actions = FakeActions(tmp_path / "runs")
+    first_service = DailyOperationsService(operations, first_actions)
+    first = first_service.create(source=WorkflowSource.INTERACTIVE, now=NOW)
+    _write_research(first_actions, "m001")
+    first_service.resume(first.workflow_id, now=NOW)
+
+    second_actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    second_actions.run_id = (NOW + timedelta(hours=6)).strftime("%Y%m%dT%H%M%SZ")
+    second_actions.run_dir = tmp_path / "runs" / second_actions.run_id
+    second_service = DailyOperationsService(operations, second_actions)
+
+    second = second_service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW + timedelta(hours=6)
+    )
+
+    manifest = DailyManifest.model_validate_json(
+        Path(second.artifacts["candidates_json"]).read_text(encoding="utf-8")
+    )
+    assert second.required_action == "research_t24"
+    assert [candidate.market_id for candidate in manifest.candidates] == ["market-2"]
     storage.close()
 
 

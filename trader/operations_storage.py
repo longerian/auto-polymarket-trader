@@ -76,6 +76,48 @@ class OperationsStorage:
         ).fetchone()
         return None if row is None else _workflow_run(row)
 
+    def latest_automation_pre_t2_workflow(
+        self, *, updated_after: datetime | None = None
+    ) -> WorkflowRun | None:
+        """Return an unfinished base run that still needs T-24 completion."""
+        freshness = ""
+        parameters: tuple[object, ...] = ()
+        if updated_after is not None:
+            freshness = " AND updated_at >= ?"
+            parameters = (_normalize_timestamp(updated_after),)
+        row = self.conn.execute(
+            f"""
+            SELECT * FROM workflow_runs
+            WHERE source = 'automation'
+              AND status IN ('active', 'waiting', 'failed')
+              AND stage IN (
+                  'created', 'syncing', 'health_checked', 'scanned',
+                  'awaiting_t24_research', 't24_finalized'
+              )
+              {freshness}
+            ORDER BY updated_at DESC, id DESC
+            LIMIT 1
+            """,
+            parameters,
+        ).fetchone()
+        return None if row is None else _workflow_run(row)
+
+    def active_workflows(
+        self, *, exclude_id: str | None = None
+    ) -> tuple[WorkflowRun, ...]:
+        parameters: tuple[object, ...] = ()
+        exclusion = ""
+        if exclude_id is not None:
+            exclusion = " AND id != ?"
+            parameters = (exclude_id,)
+        rows = self.conn.execute(
+            "SELECT * FROM workflow_runs "
+            "WHERE status IN ('active', 'waiting')"
+            f"{exclusion} ORDER BY created_at, id",
+            parameters,
+        ).fetchall()
+        return tuple(_workflow_run(row) for row in rows)
+
     def begin_stage(
         self,
         workflow_id: str,

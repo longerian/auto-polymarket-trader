@@ -34,8 +34,11 @@ from trader.models import (
 from trader.operations import AdvanceResult, DailyOperationsService
 from trader.operations_models import WorkflowSource
 from trader.operations_storage import OperationsStorage
-from trader.polymarket_live import build_live_gateway_from_env
-from trader.polymarket_public import PublicPolymarket
+from trader.polymarket_live import (
+    CredentialInitializationError,
+    build_live_gateway_from_env,
+)
+from trader.polymarket_public import PublicDataUnavailable, PublicPolymarket
 from trader.research import research_is_tradeable
 from trader.risk import strategy_expiry
 from trader.settlement import SettlementService
@@ -44,6 +47,14 @@ from trader.strategy_versions import (
     STRATEGY_KEY,
     build_versioned_candidate,
     strategy_code_revision,
+)
+
+_BACKGROUND_READ_ERRORS = (
+    CredentialInitializationError,
+    PublicDataUnavailable,
+    httpx.HTTPError,
+    TimeoutError,
+    OSError,
 )
 
 
@@ -273,7 +284,17 @@ class CodexTraderApp:
                 background=background,
             )
         else:
-            current = service.operations.latest_active_workflow()
+            if workflow_source is WorkflowSource.AUTOMATION:
+                select_base = getattr(
+                    service.operations, "latest_automation_pre_t2_workflow", None
+                )
+                current = (
+                    select_base(updated_after=now - timedelta(hours=12))
+                    if callable(select_base)
+                    else service.operations.latest_active_workflow()
+                )
+            else:
+                current = service.operations.latest_active_workflow()
             result = (
                 service.resume(current.id, now=now, background=background)
                 if current is not None
@@ -283,6 +304,13 @@ class CodexTraderApp:
                     background=background,
                 )
             )
+        if workflow_source is WorkflowSource.AUTOMATION and market_id is None:
+            pending_directives = getattr(service, "pending_t2_directives", None)
+            if callable(pending_directives):
+                result = dataclasses.replace(
+                    result,
+                    automation_directives=pending_directives(now),
+                )
         return self._operations_payload(
             result,
             now=now,
@@ -724,10 +752,20 @@ class _CodexWorkflowActions:
         )
 
     def sync_and_settle(self, now: datetime) -> dict[str, Any]:
-        sync = self._execution().sync(now)
-        settlement = SettlementService(self.app.storage, self.app.public).settle(
-            now, None
-        )
+        try:
+            sync: Any = self._execution().sync(now)
+        except _BACKGROUND_READ_ERRORS as exc:
+            if not self.background_hardened:
+                raise
+            sync = _background_unavailable(exc)
+        try:
+            settlement: Any = SettlementService(
+                self.app.storage, self.app.public
+            ).settle(now, None)
+        except _BACKGROUND_READ_ERRORS as exc:
+            if not self.background_hardened:
+                raise
+            settlement = _background_unavailable(exc)
         cash_reconciliation = CashReconciliationService(
             self.app.storage
         ).reconcile(now)
@@ -738,9 +776,25 @@ class _CodexWorkflowActions:
         }
 
     def health(self, now: datetime) -> dict[str, Any]:
-        return _json_value(self._execution().preflight_live(now))
+        try:
+            return _json_value(self._execution().preflight_live(now))
+        except _BACKGROUND_READ_ERRORS as exc:
+            if not self.background_hardened:
+                raise
+            unavailable = _background_unavailable(exc)
+            return {
+                "ready": False,
+                "blockers": ["background account state is unavailable"],
+                **unavailable,
+            }
 
-    def prepare_t24(self, hours: int, now: datetime):
+    def prepare_t24(
+        self,
+        hours: int,
+        now: datetime,
+        *,
+        excluded_market_ids: tuple[str, ...] = (),
+    ):
         return prepare_daily_run(
             storage=self.app.storage,
             public=self.app.public,
@@ -748,6 +802,7 @@ class _CodexWorkflowActions:
             runs_dir=self.app.runs_dir,
             hours=hours,
             now=now,
+            excluded_market_ids=excluded_market_ids,
         )
 
     def finalize_t24(self, run_id: str, now: datetime):
@@ -1163,6 +1218,14 @@ def _canonical_json(value: Any) -> str:
     return json.dumps(
         _json_value(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False
     )
+
+
+def _background_unavailable(exc: Exception) -> dict[str, Any]:
+    return {
+        "available": False,
+        "error_type": type(exc).__name__,
+        "remote_writes_allowed": False,
+    }
 
 
 def _operations_envelope(command: str, value: dict[str, Any]) -> dict[str, Any]:

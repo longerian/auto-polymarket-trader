@@ -17,8 +17,10 @@ CANONICAL_BASE_PROMPT = (
     "read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and "
     "read-only preflight, update local SQLite/reports/diagnostics, and report only "
     "actionable changes. Never submit, cancel, replace, close, or reprice a real "
-    "order. If approval is required, display the exact snapshot and wait for the "
-    "user in an interactive task."
+    "order. Materialize every returned future T-2 automation directive as "
+    "exactly one idempotent local one-shot Scheduled task; never turn it into a "
+    "recurring task. If approval is required, display the exact snapshot and "
+    "tell the user to reply in that match-specific task."
 )
 
 EXACT_T2_PROMPT = (
@@ -89,6 +91,9 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     )
     assert CANONICAL_BASE_PROMPT in text
     assert EXACT_T2_PROMPT in text
+    assert "next 24 hours" in text
+    assert "workflow id plus market id" in text
+    assert "same task" in text
     assert (
         "python trader.py daily-run --workflow <workflow-id> --market <market-id> "
         "--source automation --read-only --hours 48 --json"

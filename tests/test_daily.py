@@ -116,6 +116,30 @@ def test_prepare_empty_scan_still_writes_complete_run(tmp_path, storage):
     assert result.research_dir.is_dir()
 
 
+def test_prepare_excludes_markets_owned_by_an_active_workflow_but_refreshes_them(
+    tmp_path, storage
+):
+    covered = _market("m-covered", "Old", "Match", NOW + timedelta(hours=5))
+    new = _market("m-new", "New", "Match", NOW + timedelta(hours=6))
+
+    result = prepare_daily_run(
+        storage,
+        FakePublic([covered, new]),
+        ("epl",),
+        tmp_path / "runs",
+        24,
+        NOW,
+        excluded_market_ids=("m-covered",),
+    )
+
+    manifest = DailyManifest.model_validate_json(
+        result.candidates_json.read_text(encoding="utf-8")
+    )
+    assert [candidate.market_id for candidate in manifest.candidates] == ["m-new"]
+    assert manifest.candidates[0].candidate_key == "m001"
+    assert storage.scalar("SELECT COUNT(*) FROM market_snapshots") == 2
+
+
 def test_prepare_refuses_existing_run_before_scanning_or_saving(tmp_path, storage):
     run_dir = tmp_path / "runs" / "20260713T120000Z"
     run_dir.mkdir(parents=True)

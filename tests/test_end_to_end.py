@@ -20,7 +20,7 @@ from trader.models import FootballMarket, MarketResolution, Outcome, OutcomeQuot
 from trader.operations import AdvanceResult
 from trader.operations_models import WorkflowSource, WorkflowStage, WorkflowStatus
 from trader.operations_storage import OperationsStorage
-from trader.polymarket_live import RemoteOrder
+from trader.polymarket_live import CredentialInitializationError, RemoteOrder
 from trader.reporting import write_report
 from trader.settlement import SettlementService
 
@@ -781,6 +781,34 @@ def test_scheduled_prompt_completes_read_only_cycle_without_remote_mutation(
     assert live.replace_count == 0
     assert live.close_count == 0
     assert live.reprice_count == 0
+
+
+def test_background_account_read_failure_does_not_block_public_t24_scan(tmp_path):
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+
+    def unavailable_live():
+        raise CredentialInitializationError(sentinel)
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=unavailable_live,
+    )
+
+    result = app.daily_run(
+        workflow_id=None,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=True,
+    )
+
+    assert result["required_action"] == "research_t24"
+    assert result["stage"] == "awaiting_t24_research"
+    assert result["remote_writes_allowed"] is False
+    assert sentinel not in json.dumps(result)
+    assert Path(result["artifacts"]["candidates_json"]).is_file()
 
 
 def test_fake_t24_candidate_materializes_one_idempotent_t2_and_archives_it(
