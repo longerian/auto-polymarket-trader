@@ -24,6 +24,7 @@ dist/
 *.egg-info/
 
 # Editors and operating systems
+.codex-remote-attachments/
 .superpowers/
 .review-tmp/
 .worktrees/
