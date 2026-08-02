@@ -273,7 +273,11 @@ class DailyOperationsService:
         now = _utc_datetime(now)
         run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.BLOCKED:
-            return self._result(run, candidate_key=candidate_key)
+            if not self._recover_for_distinct_future_candidate(
+                run, now, candidate_key
+            ):
+                return self._result(run, candidate_key=candidate_key)
+            run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.COMPLETED:
             return self._result(run, candidate_key=candidate_key)
         if run.status is WorkflowStatus.WAITING:
@@ -324,15 +328,20 @@ class DailyOperationsService:
             run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.FAILED:
             if run.consecutive_failures >= 3:
-                return self._block_repeated_failure(run, now, candidate_key)
-            self._update_run(
-                run.id,
-                status=WorkflowStatus.ACTIVE,
-                stage=run.stage,
-                pending_action=None,
-                now=now,
-            )
-            run = self.operations.load_workflow(workflow_id)
+                if not self._recover_for_distinct_future_candidate(
+                    run, now, candidate_key
+                ):
+                    return self._block_repeated_failure(run, now, candidate_key)
+                run = self.operations.load_workflow(workflow_id)
+            else:
+                self._update_run(
+                    run.id,
+                    status=WorkflowStatus.ACTIVE,
+                    stage=run.stage,
+                    pending_action=None,
+                    now=now,
+                )
+                run = self.operations.load_workflow(workflow_id)
         if run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL:
             if candidate_key is None:
                 return self._result(run, required_action="approve_trade")
@@ -351,6 +360,70 @@ class DailyOperationsService:
                 return outcome
             run = self.operations.load_workflow(workflow_id)
         return self._result(run, candidate_key=candidate_key)
+
+    def _recover_for_distinct_future_candidate(
+        self,
+        run: WorkflowRun,
+        now: datetime,
+        candidate_key: str | None,
+    ) -> bool:
+        """Release a workflow-wide retry lock for a different future match.
+
+        Consecutive transient failures remain blocked for the same candidate,
+        but they must not consume later match-specific T-2 occurrences in the
+        same immutable T-24 lineage.
+        """
+
+        if candidate_key is None:
+            return False
+        diagnostic = self.operations.conn.execute(
+            """
+            SELECT * FROM diagnostics
+            WHERE code = 'workflow_stage_repeated_failure'
+              AND scope_type = 'workflow' AND scope_id = ? AND status = 'open'
+            """,
+            (run.id,),
+        ).fetchone()
+        if diagnostic is None:
+            return False
+        try:
+            evidence = json.loads(str(diagnostic["evidence_json"]))
+        except (TypeError, ValueError):
+            return False
+        failed_candidate = evidence.get("candidate_key")
+        if not failed_candidate or str(failed_candidate) == candidate_key:
+            return False
+        prepared = self._latest_attempt(
+            run.id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return False
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        candidate = _candidate(manifest, candidate_key)
+        if now >= candidate.kickoff_utc:
+            return False
+        timestamp = now.isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            conn.execute(
+                """
+                UPDATE workflow_runs
+                SET status = 'active', consecutive_failures = 0,
+                    last_error = NULL, pending_action = NULL, updated_at = ?
+                WHERE id = ?
+                """,
+                (timestamp, run.id),
+            )
+            self.operations.resolve_diagnostic_in_transaction(
+                conn,
+                int(diagnostic["id"]),
+                evidence={
+                    "failed_candidate_key": str(failed_candidate),
+                    "recovered_for_candidate_key": candidate_key,
+                    "reason": "distinct future T-2 occurrence",
+                },
+                now=now,
+            )
+        return True
 
     def _record_background_occurrence(
         self,
