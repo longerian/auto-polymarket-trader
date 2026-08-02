@@ -12,6 +12,7 @@ from trader.automation import (
     BASE_AUTOMATION_TIMEZONE,
     BackgroundPolicy,
     build_t2_directive,
+    one_shot_rrule,
     record_automation_result,
     record_automation_result_in_transaction,
     t2_scheduled_for,
@@ -91,6 +92,19 @@ def test_t2_directive_is_exactly_two_hours_before_kickoff():
     assert directive.workflow_id == "wf-1"
     assert directive.market_id == "market-1"
     assert directive.scheduled_for == datetime(2026, 7, 20, 17, 0, tzinfo=UTC)
+    assert directive.rrule == (
+        "RRULE:FREQ=YEARLY;COUNT=1;BYMONTH=7;BYMONTHDAY=21;"
+        "BYHOUR=1;BYMINUTE=0;BYSECOND=0"
+    )
+
+
+def test_one_shot_rrule_pins_local_month_day_and_time():
+    assert one_shot_rrule(datetime(2026, 8, 2, 8, 30, tzinfo=UTC)) == (
+        "RRULE:FREQ=YEARLY;COUNT=1;BYMONTH=8;BYMONTHDAY=2;"
+        "BYHOUR=16;BYMINUTE=30;BYSECOND=0"
+    )
+    with pytest.raises(ValueError, match="timezone-aware"):
+        one_shot_rrule(datetime(2026, 8, 2, 16, 30))
 
 
 def test_t2_schedule_converts_aware_local_kickoff_to_utc_before_subtraction():
@@ -121,6 +135,8 @@ def test_t2_directive_names_scope_skill_and_read_only_boundary():
     assert "--workflow wf-1 --market market-1" in prompt
     assert "批准当前策略" in prompt
     assert "this task" in prompt
+    assert "Do not stop after preparing T-2 templates" in prompt
+    assert "Continue until the result is approve_trade" in prompt
     assert "remote write" in prompt.lower()
     for action in ("submit", "cancel", "replace", "close", "reprice"):
         assert action in prompt.lower()

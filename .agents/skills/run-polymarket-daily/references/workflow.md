@@ -70,7 +70,9 @@ Read these common envelope fields without substituting guessed values:
 - For `wait_t2`, report the kickoff and scheduled recheck. Do not fabricate an
   early T-2 result.
 - For `research_t2`, refresh evidence for the exact candidate and lineage, write
-  only its scoped T-2 JSON, then resume the same workflow.
+  only its scoped T-2 JSON, then resume the same workflow in the same turn. An
+  automation occurrence must not stop after creating the template; continue to
+  `approve_trade`, terminal `no_trade`/`none`, or a blocker.
 - For `approve_trade`, show the exact current snapshot and fingerprint. Follow
   the approval procedure in `SKILL.md` and the safety reference.
 - For a blocker, run diagnostics, explain the evidence and recommendation, and

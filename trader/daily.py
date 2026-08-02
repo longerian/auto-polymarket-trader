@@ -1298,6 +1298,13 @@ def _research_brief(
     research_folder: str = "research",
 ) -> str:
     keys = ", ".join(candidate.candidate_key for candidate in manifest.candidates)
+    priority_candidates = _automation_research_priority(manifest, limit=3)
+    priority_lines = "\n".join(
+        f"- {candidate.candidate_key}: {candidate.home_team} vs "
+        f"{candidate.away_team} ({candidate.competition}; kickoff "
+        f"{candidate.kickoff_beijing.isoformat()})"
+        for candidate in priority_candidates
+    )
     local_plans = "\n".join(
         f"- {candidate.candidate_key} ({candidate.competition}; "
         f"{candidate.home_team} vs {candidate.away_team}): "
@@ -1319,6 +1326,16 @@ Research these candidates thoroughly: {keys or 'none'}. If one run cannot finish
 all candidates, complete a smaller subset well and leave the rest missing for the
 next run. Do not create a shallow low-confidence file merely to mark a candidate
 complete.
+
+## Automation priority batch
+
+An unattended occurrence must complete at most the first three unfinished
+candidates from this batch before considering any lower-priority candidate. The
+order favors clearer current market leadership and then an earlier kickoff so
+bounded-loss strategy has a realistic chance to pass its deterministic market
+strength gate.
+
+{priority_lines or '- none'}
 
 ## Required source process
 
@@ -1369,6 +1386,46 @@ as `{research_folder}/<candidate-key>.json` with this contract:
 }}
 ```
 """
+
+
+def _automation_research_priority(
+    manifest: DailyManifest,
+    *,
+    limit: int,
+) -> tuple[DailyCandidate, ...]:
+    if limit <= 0:
+        return ()
+
+    def market_signal(candidate: DailyCandidate) -> tuple[Decimal, Decimal]:
+        prices: list[Decimal] = []
+        for quote in candidate.quotes:
+            if quote.best_bid is not None and quote.best_ask is not None:
+                prices.append((quote.best_bid + quote.best_ask) / Decimal("2"))
+            elif quote.best_bid is not None:
+                prices.append(quote.best_bid)
+            elif quote.best_ask is not None:
+                prices.append(quote.best_ask)
+        ordered = sorted(prices, reverse=True)
+        if not ordered:
+            return Decimal("0"), Decimal("0")
+        top = ordered[0]
+        gap = top - ordered[1] if len(ordered) > 1 else Decimal("0")
+        return top, gap
+
+    signals = {
+        candidate.candidate_key: market_signal(candidate)
+        for candidate in manifest.candidates
+    }
+    ranked = sorted(
+        manifest.candidates,
+        key=lambda candidate: (
+            -signals[candidate.candidate_key][1],
+            -signals[candidate.candidate_key][0],
+            candidate.kickoff_utc,
+            candidate.candidate_key,
+        ),
+    )
+    return tuple(ranked[:limit])
 
 
 def _t2_research_brief(manifest: DailyManifest) -> str:
