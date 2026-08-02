@@ -143,6 +143,25 @@ def test_t2_directive_names_scope_skill_and_read_only_boundary():
         assert action in prompt.lower()
 
 
+def test_auto_t2_directive_uses_only_dedicated_bounded_execution_command():
+    directive = build_t2_directive(
+        "wf-1",
+        "market-1",
+        datetime(2026, 7, 20, 19, 0, tzinfo=UTC),
+        auto_execute=True,
+    )
+
+    prompt = directive.prompt
+    assert (
+        "daily-auto-execute --workflow wf-1 --market market-1 --json" in prompt
+    )
+    assert "Never call execute or daily-approve from automation" in prompt
+    assert "For manual_review" in prompt
+    assert "eligible and an order id" in prompt
+    assert "research and preflight phase must remain read-only" in prompt.lower()
+    assert "Only the dedicated daily-auto-execute command" in prompt
+
+
 @pytest.mark.parametrize(
     "action", ["submit", "cancel", "replace", "close", "reprice"]
 )

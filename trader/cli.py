@@ -13,6 +13,7 @@ import httpx
 from pydantic import BaseModel
 
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
+from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import reconcile_t2_occurrences
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
@@ -33,7 +34,7 @@ from trader.models import (
     StrategyMode,
 )
 from trader.operations import AdvanceResult, DailyOperationsService
-from trader.operations_models import WorkflowSource
+from trader.operations_models import DiagnosticSeverity, WorkflowSource
 from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import (
     CredentialInitializationError,
@@ -379,6 +380,120 @@ class CodexTraderApp:
             "remote_order_id": str(remote.order_id),
             "remote_writes_allowed": True,
         }
+
+    def daily_auto_execute(
+        self,
+        *,
+        workflow_id: str,
+        market_id: str,
+    ) -> dict[str, Any]:
+        if (
+            self.config.trading.mode is not ExecutionMode.AUTO
+            or not self.config.auto_trading.enabled
+        ):
+            return {
+                "workflow_id": workflow_id,
+                "market_id": market_id,
+                "status": AutoDecisionStatus.DISABLED.value,
+                "required_action": "none",
+                "blockers": ["automatic trading is disabled"],
+                "remote_writes_allowed": False,
+            }
+        service = self._operations_builder(self, 48)
+        candidate_key = service.candidate_key_for_market(workflow_id, market_id)
+        workflow = service.status(workflow_id, candidate_key=candidate_key)
+        if workflow.required_action != "approve_trade":
+            return {
+                "workflow_id": workflow_id,
+                "market_id": market_id,
+                "candidate_key": candidate_key,
+                "status": "no_action",
+                "required_action": workflow.required_action,
+                "blockers": list(workflow.blockers),
+                "remote_writes_allowed": False,
+            }
+        context = _validated_approval_context(workflow)
+        if context is None:
+            raise SafeOperatorError(
+                "auto_snapshot_unavailable",
+                "automatic execution snapshot is unavailable",
+            )
+        strategy_id, preflight_at = context
+        approval = self._approval_service()
+        operations_storage = OperationsStorage(self.storage)
+        automatic = AutoExecutionService(
+            self.config,
+            self.storage,
+            operations_storage,
+            approval,
+        )
+        result = automatic.execute(
+            workflow_id,
+            strategy_id,
+            preflight_at=preflight_at,
+            now=datetime.now(UTC),
+        )
+        decision = result.decision
+        payload: dict[str, Any] = {
+            "workflow_id": workflow_id,
+            "market_id": market_id,
+            "candidate_key": candidate_key,
+            "strategy_id": strategy_id,
+            "status": decision.status.value,
+            "required_action": (
+                "approve_trade"
+                if decision.status is AutoDecisionStatus.MANUAL_REVIEW
+                else "none"
+            ),
+            "blockers": list(decision.reasons),
+            "policy": _json_value(decision),
+            "remote_order_id": result.remote_order_id,
+            "remote_status": result.remote_status,
+            "remote_writes_allowed": result.remote_order_id is not None,
+        }
+        if decision.status is AutoDecisionStatus.MANUAL_REVIEW:
+            payload["approval_snapshot"] = _json_value(result.snapshot)
+            payload["approval_fingerprint"] = result.snapshot.fingerprint
+        if result.remote_order_id is not None:
+            try:
+                payload["sync"] = self.sync()
+            except Exception as exc:
+                now = datetime.now(UTC)
+                operations_storage.upsert_diagnostic(
+                    code="auto_execution_halted",
+                    severity=DiagnosticSeverity.CRITICAL,
+                    scope_type="system",
+                    scope_id="auto-trading",
+                    approval_required=True,
+                    evidence={
+                        "workflow_id": workflow_id,
+                        "strategy_id": strategy_id,
+                        "remote_order_id": result.remote_order_id,
+                        "error_type": type(exc).__name__,
+                    },
+                    recommendation=(
+                        "The order was submitted but post-submit synchronization "
+                        "failed. Inspect the exact remote order and explicitly "
+                        "resolve the automatic halt before another attempt."
+                    ),
+                    now=now,
+                )
+                self.storage.record_audit(
+                    "auto_execution_sync_failed",
+                    {
+                        "workflow_id": workflow_id,
+                        "strategy_id": strategy_id,
+                        "remote_order_id": result.remote_order_id,
+                        "error_type": type(exc).__name__,
+                    },
+                    now,
+                )
+                payload["status"] = "submitted_unverified"
+                payload["required_action"] = "diagnose_auto_halt"
+                payload["blockers"] = [
+                    "automatic post-submit synchronization failed"
+                ]
+        return payload
 
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
         repaired_occurrences = reconcile_t2_occurrences(
@@ -901,6 +1016,10 @@ def _build_operations_service(
         OperationsStorage(app.storage),
         _CodexWorkflowActions(app),
         horizon_hours=horizon_hours,
+        auto_execute=(
+            app.config.auto_trading.enabled
+            and app.config.trading.mode is ExecutionMode.AUTO
+        ),
     )
 
 
@@ -965,13 +1084,17 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         return 0
 
     app = app or CodexTraderApp()
-    if (
-        args.command in {"execute", "daily-execute"}
-        and app.config.trading.mode is ExecutionMode.MANUAL
-        and not args.approve
-    ):
-        print("manual mode requires --approve before execute", file=sys.stderr)
-        return 2
+    if args.command in {"execute", "daily-execute"}:
+        if app.config.trading.mode is ExecutionMode.AUTO:
+            print(
+                "auto mode forbids generic execution; use the scoped "
+                "daily-auto-execute or daily-approve workflow",
+                file=sys.stderr,
+            )
+            return 2
+        if not args.approve:
+            print("manual mode requires --approve before execute", file=sys.stderr)
+            return 2
     if (
         args.command == "daily-approve"
         and app.config.trading.mode is ExecutionMode.MANUAL
@@ -995,6 +1118,7 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         "daily-run",
         "daily-status",
         "daily-approve",
+        "daily-auto-execute",
         "diagnostics",
     }:
         result = _operations_envelope(args.command, result)
@@ -1087,6 +1211,14 @@ def _build_parser() -> argparse.ArgumentParser:
     daily_approve.add_argument("--fingerprint", required=True)
     daily_approve.add_argument("--phrase", required=True)
     daily_approve.add_argument("--json", action="store_true")
+
+    daily_auto_execute = subcommands.add_parser(
+        "daily-auto-execute",
+        help="apply the bounded automatic policy to one exact T2 candidate",
+    )
+    daily_auto_execute.add_argument("--workflow", required=True)
+    daily_auto_execute.add_argument("--market", required=True)
+    daily_auto_execute.add_argument("--json", action="store_true")
 
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
@@ -1197,6 +1329,11 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             strategy_id=args.strategy,
             fingerprint=args.fingerprint,
             phrase=args.phrase,
+        )
+    if args.command == "daily-auto-execute":
+        return app.daily_auto_execute(
+            workflow_id=args.workflow,
+            market_id=args.market,
         )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)

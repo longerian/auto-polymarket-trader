@@ -718,7 +718,11 @@ class ExecutionService:
         draft = None
         if not unique_blockers and target_size is not None and max_loss is not None:
             draft = base_draft.model_copy(
-                update={"size": target_size, "max_loss": max_loss}
+                update={
+                    "size": target_size,
+                    "max_loss": max_loss,
+                    "execution_mode": self.config.trading.mode,
+                }
             )
 
         max_loss_fraction = Decimal(

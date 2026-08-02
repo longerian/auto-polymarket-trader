@@ -276,6 +276,19 @@ class FakeOperationsCliApp(FakeCliApp):
             "remote_writes_allowed": True,
         }
 
+    def daily_auto_execute(self, *, workflow_id, market_id):
+        self.calls.append(("daily-auto-execute", workflow_id, market_id))
+        self.live.post_count += 1
+        return {
+            "workflow_id": workflow_id,
+            "market_id": market_id,
+            "status": "eligible",
+            "required_action": "none",
+            "blockers": [],
+            "remote_order_id": "remote-auto-1",
+            "remote_writes_allowed": True,
+        }
+
     def diagnostics(self, *, open_only):
         self.calls.append(("diagnostics", open_only))
         return {
@@ -294,6 +307,24 @@ def test_execute_requires_approve_flag_in_manual_mode(capsys):
 
     assert code == 2
     assert "--approve" in capsys.readouterr().err
+    assert app.calls == []
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["execute", "--strategy", "s1", "--approve"],
+        ["daily-execute", "--run", "20260713T120000Z", "--approve"],
+    ],
+)
+def test_auto_mode_forbids_legacy_generic_execution_paths(capsys, argv):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    app.config.trading.mode = ExecutionMode.AUTO
+
+    assert main(argv, app=app) == 2
+    assert "daily-auto-execute" in capsys.readouterr().err
     assert app.calls == []
 
 
@@ -593,6 +624,7 @@ def test_help_lists_all_commands(capsys):
         "daily-run",
         "daily-status",
         "daily-approve",
+        "daily-auto-execute",
         "diagnostics",
         "settle",
         "health",
@@ -761,6 +793,34 @@ def test_daily_approve_uses_snapshot_prepared_by_same_app_lifecycle(capsys):
     )
     payload = json.loads(capsys.readouterr().out)
     assert payload["remote_order_id"] == "remote-1"
+    assert app.live.post_count == 1
+
+
+def test_daily_auto_execute_passes_exact_scope_and_preserves_write_result(capsys):
+    from trader.cli import main
+
+    app = FakeOperationsCliApp()
+
+    assert (
+        main(
+            [
+                "daily-auto-execute",
+                "--workflow",
+                "wf-1",
+                "--market",
+                "market-1",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["command"] == "daily-auto-execute"
+    assert payload["remote_order_id"] == "remote-auto-1"
+    assert payload["remote_writes_allowed"] is True
+    assert app.calls == [("daily-auto-execute", "wf-1", "market-1")]
     assert app.live.post_count == 1
 
 

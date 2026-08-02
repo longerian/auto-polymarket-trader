@@ -7,12 +7,25 @@ unresolved_fraction = "0.08"
 unresolved_cap_usd = "62"
 
 [trading]
-mode = "manual"
+mode = "auto"
 strategy_mode = "conservative"
 active_strategy_key = "football_1x2_bounded_loss"
 balanced_single_threshold = "0.60"
 t24_hours = 24
 t2_hours = 2
+
+[auto_trading]
+enabled = true
+max_trade_fraction = "0.01"
+max_trade_cap_usd = "8"
+hard_trade_fraction = "0.02"
+hard_trade_cap_usd = "16"
+daily_fraction = "0.03"
+daily_cap_usd = "24"
+unresolved_fraction = "0.03"
+unresolved_cap_usd = "24"
+max_orders_per_day = 3
+max_preflight_age_seconds = 120
 
 [competitions]
 codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fifa", "mls", "mex", "bra", "kor"]

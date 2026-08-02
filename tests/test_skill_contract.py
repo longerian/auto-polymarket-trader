@@ -4,11 +4,10 @@ SKILL_ROOT = PROJECT_ROOT / ".agents" / "skills" / "run-polymarket-daily"
 
 DESCRIPTION = (
     "Use when Codex operates this repository's Polymarket 90-minute football "
-    "workflow by scanning or researching matches, comparing conservative/balanced/"
-    "aggressive strategies, checking holdings or performance, resuming a daily "
-    "run, handling diagnostics, running read-only preflight or synchronization, "
-    "reporting with trading disabled, opening the local read-only dashboard after "
-    "“打开运营面板” or an equivalent request, or explicitly approving the exact "
+    "workflow by scanning or researching matches, comparing strategies, checking "
+    "holdings or performance, resuming a daily run, handling diagnostics, running "
+    "preflight or synchronization, operating the bounded automatic T-2 pilot, "
+    "opening the local read-only dashboard, or explicitly approving the exact "
     "displayed strategy."
 )
 
@@ -108,6 +107,10 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
         "--source automation --read-only --hours 48 --json"
     ) in text
     assert "Never\nuse an unnamed workflow or omit the market scope" in text
+    assert "daily-auto-execute --workflow <workflow-id> --market <market-id>" in text
+    assert "of 1% of equity or 8 USDC" in text
+    assert "lower of 3% or 24 USDC" in text
+    assert "auto_execution_halted" in text
 
 
 def test_research_contract_requires_local_language_source_ladder() -> None:

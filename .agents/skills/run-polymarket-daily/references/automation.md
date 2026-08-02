@@ -1,7 +1,10 @@
 # Automation contract
 
-Use automation only for remote reads, evidence-backed web research, deterministic
-preflight, and local project writes. Never approve or perform a remote mutation.
+The six-hour base task and every research/preflight phase are limited to remote
+reads, evidence-backed web research, deterministic preflight, and local project
+writes. A future auto-enabled T-2 directive may additionally invoke only the
+dedicated deterministic `daily-auto-execute` command described below. No other
+scheduled remote mutation is permitted.
 
 ## Six-hour base task
 
@@ -87,6 +90,38 @@ use an unnamed workflow or omit the market scope for a T-2 directive; either
 could refresh the wrong lineage or leave the workflow waiting without running
 the match-specific recheck.
 
+### Future auto-enabled T-2 variant
+
+Changing configuration never rewrites an existing Scheduled task. A T-2
+directive emitted after both `[trading].mode = "auto"` and
+`[auto_trading].enabled = true` includes an explicit automatic tail. Its
+research and preflight phase still uses the exact read-only command above. Only
+after it reaches an exact `approve_trade` snapshot may it run:
+
+```text
+python trader.py daily-auto-execute --workflow <workflow-id> --market <market-id> --json
+```
+
+Use the directive's exact workflow id and market id; never substitute a latest
+workflow or another candidate. Never call generic `execute` or `daily-approve`.
+The dedicated command must independently re-prepare the immutable snapshot and
+return `eligible` plus a remote order id before reporting a submission.
+
+The deterministic pilot policy automatically submits only at or below the lower
+of 1% of equity or 8 USDC fee-inclusive maximum loss. A candidate above that
+limit but at or below the lower of 2% or 16 USDC returns `manual_review` and the
+exact snapshot must be shown for explicit approval. Anything above the hard
+limit is rejected. Automatic daily additions and unresolved-risk additions are
+each capped at the lower of 3% or 24 USDC, with no more than three automatic
+orders per UTC day.
+
+For `manual_review`, display the exact snapshot. For `disabled`, `rejected`,
+`halted`, or any error, make no remote mutation and report the reason. Never
+cancel, replace, close, reprice, chase, top up, or retry from automation. A
+submission error or failed post-submit synchronization opens
+`auto_execution_halted`; all later automatic attempts must stop until the remote
+state is diagnosed and the halt is explicitly resolved.
+
 ## Runtime boundary
 
 Bind production automation to the primary project checkout so interactive and
@@ -95,8 +130,9 @@ the computer powered on, Codex desktop running, and the project available. Do
 not create the Scheduled task merely by reading this reference; task creation is
 a separate explicit setup step.
 
-Each occurrence appears in the Codex Scheduled inbox. Report actionable changes,
-approval requests, blockers, missing T-2 checks, or repeated failures there;
+Each occurrence appears in the Codex Scheduled inbox. Report automatic
+submissions, actionable changes, manual approval requests, blockers, missing
+T-2 checks, or repeated failures there;
 healthy unchanged cycles should be quiet apart from their local heartbeat. Pause
 or resume the recurring task through Codex Scheduled tasks. Pausing the base task
 does not authorize any pending one-shot or trade, and resuming it never converts

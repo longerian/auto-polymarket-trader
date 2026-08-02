@@ -124,6 +124,13 @@ Before kickoff, cancel stale orders if needed, refresh market data, revalidate
 Manual mode requires `python trader.py execute --strategy STRATEGY_ID --approve`.
 Auto mode is a separate operational choice and still must pass preflight,
 geoblock, balance, allowance, stale-data, tick-size, idempotency, and risk gates.
+The pilot automatic policy may submit only a single-outcome BUY produced by the
+currently live bounded-loss strategy. Fee-inclusive maximum loss must be at or
+below both 1% of current equity and 8 USDC. A trade above that automatic limit
+but at or below both 2% and 16 USDC requires manual approval; anything larger is
+rejected. Automatic daily and unresolved-risk additions are each capped at the
+lower of 3% of equity or 24 USDC, with at most three automatic orders per UTC
+day. These automatic caps are stricter than the account-wide 5% daily hard stop.
 Run `python trader.py preflight-live` before the first live order in a session;
 it is read-only and does not replace the strategy-specific `execute` gates.
 Run `python trader.py preflight-strategy --strategy STRATEGY_ID` for the exact
@@ -133,15 +140,27 @@ minimum for the exact selected strategy token, interpret it as contract shares,
 and fail closed when it is missing or non-positive. Do not switch strategy mode
 or token merely to satisfy the minimum.
 
-## Scheduled operations remain read-only
+## Scheduled research remains read-only; automatic submission is narrowly bounded
 
 The repository skill `$run-polymarket-daily` is the normal conversational entry.
 The base Scheduled task runs every six hours at 00:00, 06:00, 12:00, and 18:00
 Asia/Shanghai; accepted T-24 candidates create one named T-2 one-shot at kickoff
-minus two hours. Both paths must invoke `daily-run --source automation
---read-only --hours 48 --json`, persist a base/T-2 automation occurrence, and
-keep `remote_writes_allowed` false. Never submit, cancel, replace, close, or
-reprice from a scheduled task.
+minus two hours. The base task and every T-24/T-2 research/preflight phase must
+invoke `daily-run --source automation --read-only --hours 48 --json`, persist a
+base/T-2 automation occurrence, and keep `remote_writes_allowed` false.
+
+Only a future T-2 directive generated while both `[trading].mode = "auto"` and
+`[auto_trading].enabled = true` may invoke the dedicated
+`daily-auto-execute --workflow WORKFLOW --market MARKET --json` command after an
+exact approval snapshot exists. That command is the sole scheduled mutation
+exception: it re-prepares the immutable snapshot, applies the pilot automatic
+caps, and reuses every normal execution/preflight gate. Never invoke generic
+`execute`, `daily-approve`, cancel, replace, close, reprice, chase, top up, or
+retry from automation. A submission error, unknown result, or post-submit sync
+failure opens `auto_execution_halted` and blocks all later automatic attempts
+until an operator diagnoses and explicitly resolves it. Existing manual T-2
+tasks do not become automatic when config changes; only newly emitted directives
+carry the automatic command.
 
 The production recurring task is active only in the integrated primary
 checkout. A worktree dry run is manual, fake/read-only, and its local scheduling

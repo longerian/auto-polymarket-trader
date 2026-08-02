@@ -46,7 +46,8 @@ python trader.py daily-status --workflow <workflow-id> --json
 python trader.py diagnostics --open-only --json
 ```
 
-For an unattended run, force both automation source and read-only mode:
+For an unattended research/preflight run, force both automation source and
+read-only mode:
 
 ```text
 python trader.py daily-run --source automation --read-only --hours 48 --json
@@ -61,7 +62,9 @@ Read these common envelope fields without substituting guessed values:
 - `blockers`: fail-closed conditions; do not bypass any item.
 - `approval_snapshot` and `fingerprint`: immutable trade-approval boundary.
 - `automation_directives`: event-specific scheduling requests.
-- `remote_writes_allowed`: outer safety assertion; automation must return false.
+- `remote_writes_allowed`: outer safety assertion. `daily-run` automation must
+  return false. Only a successful, explicitly auto-enabled
+  `daily-auto-execute` result may return true together with its remote order id.
 
 ## Advance by required action
 

@@ -12,8 +12,10 @@ from trader.execution import (
     SafeOperatorError,
     StrategyPreflightReport,
 )
+from trader.models import ExecutionMode
 
 EXACT_APPROVAL_PHRASES = frozenset({"批准当前策略", "approve the current strategy"})
+AUTO_POLICY_PHRASE = "auto-policy:pilot-v1"
 
 
 class ApprovalSnapshot(BaseModel):
@@ -141,6 +143,45 @@ class ApprovalService:
                 "批准当前策略 or approve the current strategy"
             )
 
+        return self._execute_prepared(
+            workflow_id,
+            strategy_id,
+            fingerprint,
+            phrase,
+            now,
+            approved=True,
+        )
+
+    def execute_automatic(
+        self,
+        workflow_id: str,
+        strategy_id: str,
+        fingerprint: str,
+        now: datetime,
+    ):
+        trading = getattr(getattr(self.execution, "config", None), "trading", None)
+        if trading is None or trading.mode is not ExecutionMode.AUTO:
+            raise ExecutionRejected("automatic execution mode is disabled")
+        return self._execute_prepared(
+            workflow_id,
+            strategy_id,
+            fingerprint,
+            AUTO_POLICY_PHRASE,
+            now,
+            approved=False,
+        )
+
+    def _execute_prepared(
+        self,
+        workflow_id: str,
+        strategy_id: str,
+        fingerprint: str,
+        phrase: str,
+        now: datetime,
+        *,
+        approved: bool,
+    ):
+
         key = (workflow_id, strategy_id)
         shown = self._prepared.get(key)
         if shown is None or not hmac.compare_digest(fingerprint, shown.fingerprint):
@@ -167,7 +208,7 @@ class ApprovalService:
         try:
             remote = self.execution.execute(
                 strategy_id,
-                approved=True,
+                approved=approved,
                 now=now,
                 preflight_guard=guard,
             )

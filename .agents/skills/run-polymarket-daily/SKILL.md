@@ -1,6 +1,6 @@
 ---
 name: run-polymarket-daily
-description: Use when Codex operates this repository's Polymarket 90-minute football workflow by scanning or researching matches, comparing conservative/balanced/aggressive strategies, checking holdings or performance, resuming a daily run, handling diagnostics, running read-only preflight or synchronization, reporting with trading disabled, opening the local read-only dashboard after “打开运营面板” or an equivalent request, or explicitly approving the exact displayed strategy.
+description: Use when Codex operates this repository's Polymarket 90-minute football workflow by scanning or researching matches, comparing strategies, checking holdings or performance, resuming a daily run, handling diagnostics, running preflight or synchronization, operating the bounded automatic T-2 pilot, opening the local read-only dashboard, or explicitly approving the exact displayed strategy.
 ---
 
 # Run Polymarket Daily
@@ -37,11 +37,14 @@ Load only the reference needed for the current action:
 - Read [references/research-schema.md](references/research-schema.md) before
   writing a T-24 or T-2 artifact.
 - Read [references/safety-rules.md](references/safety-rules.md) before read-only
-  preflight or an exact displayed-snapshot approval.
+  preflight, the bounded automatic T-2 command, or an exact displayed-snapshot
+  approval.
 - Read [references/automation.md](references/automation.md) for a six-hour base
   run or a match-specific T-2 directive.
 
 For research/report-only requests, keep trading disabled and finish after local
-artifacts and an evidence-backed summary. For unresolved health or recovery
-findings, run `python trader.py diagnostics --open-only --json`, explain the
-evidence and recommendation, and leave remote state unchanged.
+artifacts and an evidence-backed summary. An auto-enabled T-2 task may use only
+the exact `daily-auto-execute` command emitted in its directive; never infer or
+broaden that authority. For unresolved health or recovery findings, run `python
+trader.py diagnostics --open-only --json`, explain the evidence and
+recommendation, and leave remote state unchanged.
