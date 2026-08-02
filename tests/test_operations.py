@@ -19,7 +19,12 @@ from trader.daily import (
 from trader.execution import ExecutionRejected
 from trader.models import StrategyMode
 from trader.operations import DailyOperationsService
-from trader.operations_models import WorkflowSource, WorkflowStage, WorkflowStatus
+from trader.operations_models import (
+    DiagnosticSeverity,
+    WorkflowSource,
+    WorkflowStage,
+    WorkflowStatus,
+)
 from trader.operations_storage import OperationsStorage
 from trader.storage import Storage
 
@@ -1091,6 +1096,63 @@ def test_third_consecutive_same_stage_failure_blocks_and_diagnoses(harness):
         "AND scope_id = ? AND status = 'open'",
         (first.workflow_id,),
     ) == 1
+
+
+def test_blocked_workflow_recovers_for_distinct_future_t2_candidate(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=26)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    with storage.transaction() as conn:
+        conn.execute(
+            """
+            UPDATE workflow_runs
+            SET status = 'blocked', stage = 'awaiting_t2_research',
+                pending_action = 'investigate', consecutive_failures = 3,
+                last_error = 'PublicDataUnavailable', updated_at = ?
+            WHERE id = ?
+            """,
+            (NOW.isoformat().replace("+00:00", "Z"), created.workflow_id),
+        )
+    operations.upsert_diagnostic(
+        code="workflow_stage_repeated_failure",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="workflow",
+        scope_id=created.workflow_id,
+        approval_required=False,
+        evidence={"candidate_key": "m001", "consecutive_failures": 3},
+        recommendation="Investigate before resuming.",
+        now=NOW,
+    )
+
+    result = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=1),
+        candidate_key="m002",
+    )
+
+    recovered = operations.load_workflow(created.workflow_id)
+    diagnostic = operations.conn.execute(
+        "SELECT status FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure'"
+    ).fetchone()
+    assert result.required_action == "wait_t2"
+    assert recovered.status is WorkflowStatus.ACTIVE
+    assert recovered.consecutive_failures == 0
+    assert recovered.last_error is None
+    assert diagnostic["status"] == "resolved"
+    storage.close()
 
 
 def test_background_resume_rejects_unmarked_actions_before_any_action(tmp_path):
