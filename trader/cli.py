@@ -427,6 +427,13 @@ class CodexTraderApp:
         remote_writes_allowed: bool,
     ) -> dict[str, Any]:
         payload = _json_value(result)
+        payload["automation_directives"] = _json_value(
+            tuple(
+                directive
+                for directive in result.automation_directives
+                if directive.scheduled_for > now
+            )
+        )
         payload["approval_snapshot"] = None
         payload["approval_fingerprint"] = None
         preflight = payload.get("preflight")
