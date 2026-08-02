@@ -13,6 +13,7 @@ import httpx
 from pydantic import BaseModel
 
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
+from trader.automation import reconcile_t2_occurrences
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
 from trader.config import load_config
@@ -380,6 +381,9 @@ class CodexTraderApp:
         }
 
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
+        repaired_occurrences = reconcile_t2_occurrences(
+            OperationsStorage(self.storage), now=datetime.now(UTC)
+        )
         where = "WHERE status = 'open'" if open_only else ""
         rows = self.storage.conn.execute(
             f"SELECT * FROM diagnostics {where} ORDER BY last_seen_at DESC, id DESC"
@@ -406,6 +410,7 @@ class CodexTraderApp:
         return {
             "diagnostics": diagnostics,
             "open_only": open_only,
+            "reconciled_t2_occurrences": list(repaired_occurrences),
             "remote_writes_allowed": False,
         }
 

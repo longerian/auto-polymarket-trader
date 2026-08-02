@@ -524,7 +524,7 @@ class OperationsStorage:
         )
         existing = conn.execute(
             """
-            SELECT id, status FROM automation_runs
+            SELECT id, status, finding_json FROM automation_runs
             WHERE kind = ? AND workflow_id = ? AND scope_key = ?
               AND scheduled_for = ?
             """,
@@ -537,7 +537,17 @@ class OperationsStorage:
         ).fetchone()
         if existing is not None:
             stored_id = str(existing["id"])
-            if existing["status"] == "completed" and status != "completed":
+            existing_finding = _automation_finding(existing["finding_json"])
+            existing_is_terminal = existing_finding.get("required_action") not in {
+                "wait_t2",
+                "research_t2",
+                "investigate",
+            }
+            if (
+                existing["status"] == "completed"
+                and existing_is_terminal
+                and status != "completed"
+            ):
                 return stored_id, "completed"
             conn.execute(
                 """
@@ -782,6 +792,14 @@ def _parse_timestamp(value: str) -> datetime:
 
 def _canonical_json(value: Any) -> str:
     return json.dumps(_json_ready(value), sort_keys=True, separators=(",", ":"))
+
+
+def _automation_finding(raw: object) -> dict[str, object]:
+    try:
+        value = json.loads(str(raw))
+    except (TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
 
 
 def _json_ready(value: Any) -> Any:

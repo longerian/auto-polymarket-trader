@@ -29,6 +29,7 @@ from trader.daily import (
 from trader.execution import SafeOperatorError, StrategyPreflightReport
 from trader.operations_models import (
     AutomationDirective,
+    AutomationKind,
     DiagnosticSeverity,
     StageAttempt,
     WorkflowRun,
@@ -361,17 +362,31 @@ class DailyOperationsService:
             visible = replace(result, status=WorkflowStatus.WAITING)
         elif result.status is WorkflowStatus.FAILED:
             visible = replace(result, status=WorkflowStatus.BLOCKED)
-        automation_status = (
-            "failed"
-            if result.status is WorkflowStatus.FAILED
-            else "completed"
-        )
         directive = (
             self._t2_directive(result.workflow_id, result.candidate_key)
             if result.candidate_key is not None
             else build_base_directive(result.workflow_id, base_scheduled_for(now))
         )
         scheduled_for = directive.scheduled_for
+        if (
+            result.status is WorkflowStatus.FAILED
+            or result.required_action == "investigate"
+            or bool(result.blockers)
+        ):
+            automation_status = "failed"
+        elif (
+            directive.kind is AutomationKind.T2
+            and result.required_action == "wait_t2"
+            and now < scheduled_for
+        ):
+            automation_status = "scheduled"
+        elif (
+            directive.kind is AutomationKind.T2
+            and result.required_action == "research_t2"
+        ):
+            automation_status = "running"
+        else:
+            automation_status = "completed"
         occurrence_key = sha256(
             (
                 f"{directive.kind.value}:{visible.workflow_id}:"
