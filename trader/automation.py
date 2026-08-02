@@ -1,3 +1,4 @@
+import json
 import sqlite3
 from datetime import UTC, datetime, timedelta
 from typing import Literal
@@ -48,6 +49,12 @@ AUTOMATION_STATUSES = frozenset(
     {"scheduled", "running", "completed", "failed", "missed"}
 )
 _BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
+_NON_TERMINAL_T2_ACTIONS = frozenset(
+    {"wait_t2", "research_t2", "investigate"}
+)
+_T2_SCHEDULE_GRACE = timedelta(minutes=30)
+_T2_RUNNING_TIMEOUT = timedelta(hours=1)
+_T2_EXPIRY_AFTER_SCHEDULE = timedelta(hours=2)
 
 
 class BackgroundPolicy:
@@ -256,3 +263,139 @@ def record_automation_result_in_transaction(
                 now=now,
             )
     return stored_id
+
+
+def reconcile_t2_occurrences(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+) -> tuple[str, ...]:
+    """Repair premature T-2 completions and flag genuinely missed checks.
+
+    Older schedulers could consume a date-less one-shot before its intended
+    day.  Those runs returned ``wait_t2`` but were persisted as completed,
+    which hid the later missed occurrence from diagnostics.  Future premature
+    rows are re-armed as scheduled; overdue non-terminal rows fail closed as
+    missed and open the normal T-2 blocker.
+    """
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    repaired: list[str] = []
+    with operations.storage.transaction() as conn:
+        rows = conn.execute(
+            """
+            SELECT * FROM automation_runs
+            WHERE kind = 't2' AND status IN ('scheduled','running','completed')
+            ORDER BY scheduled_for, id
+            """
+        ).fetchall()
+        for row in rows:
+            scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
+            finding = _finding(str(row["finding_json"]))
+            required_action = str(finding.get("required_action") or "")
+            premature_completion = (
+                row["status"] == "completed"
+                and required_action in _NON_TERMINAL_T2_ACTIONS
+            )
+            if premature_completion and now < scheduled_for:
+                conn.execute(
+                    """
+                    UPDATE automation_runs
+                    SET status = 'scheduled', started_at = NULL,
+                        completed_at = NULL
+                    WHERE id = ?
+                    """,
+                    (row["id"],),
+                )
+                repaired.append(str(row["id"]))
+                continue
+
+            overdue = False
+            if premature_completion or row["status"] == "scheduled":
+                overdue = now >= scheduled_for + _T2_SCHEDULE_GRACE
+            elif row["status"] == "running":
+                started_at = (
+                    scheduled_for
+                    if row["started_at"] is None
+                    else _parse_timestamp(str(row["started_at"]))
+                )
+                overdue = now >= started_at + _T2_RUNNING_TIMEOUT
+            if not overdue:
+                continue
+
+            evidence = {
+                "automation_run_id": str(row["id"]),
+                "finding": finding,
+                "scheduled_for": scheduled_for.isoformat().replace("+00:00", "Z"),
+                "status": "missed",
+                "workflow_id": str(row["workflow_id"]),
+            }
+            conn.execute(
+                """
+                UPDATE automation_runs
+                SET status = 'missed', completed_at = ?, finding_json = ?
+                WHERE id = ?
+                """,
+                (
+                    now.isoformat().replace("+00:00", "Z"),
+                    json.dumps(evidence, sort_keys=True, separators=(",", ":")),
+                    row["id"],
+                ),
+            )
+            operations.upsert_diagnostic_in_transaction(
+                conn,
+                code="t2_recheck_missing",
+                severity=DiagnosticSeverity.BLOCKER,
+                scope_type="automation_run",
+                scope_id=str(row["id"]),
+                approval_required=False,
+                evidence=evidence,
+                recommendation=(
+                    "Run the T-2 recheck manually before kickoff; execution "
+                    "remains blocked until a successful current recheck is recorded."
+                ),
+                now=now,
+            )
+            repaired.append(str(row["id"]))
+        expired = conn.execute(
+            """
+            SELECT d.id, d.scope_id, a.scheduled_for
+            FROM diagnostics AS d
+            JOIN automation_runs AS a ON a.id = d.scope_id
+            WHERE d.code = 't2_recheck_missing'
+              AND d.scope_type = 'automation_run'
+              AND d.status = 'open'
+              AND a.status = 'missed'
+            """
+        ).fetchall()
+        for diagnostic in expired:
+            scheduled_for = _parse_timestamp(str(diagnostic["scheduled_for"]))
+            if now < scheduled_for + _T2_EXPIRY_AFTER_SCHEDULE:
+                continue
+            operations.resolve_diagnostic_in_transaction(
+                conn,
+                int(diagnostic["id"]),
+                evidence={
+                    "automation_run_id": str(diagnostic["scope_id"]),
+                    "expired_without_execution": True,
+                    "scheduled_for": scheduled_for.isoformat().replace(
+                        "+00:00", "Z"
+                    ),
+                },
+                now=now,
+            )
+    return tuple(repaired)
+
+
+def _finding(raw: str) -> dict[str, object]:
+    try:
+        value = json.loads(raw)
+    except (TypeError, ValueError):
+        return {}
+    return value if isinstance(value, dict) else {}
+
+
+def _parse_timestamp(value: str) -> datetime:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(UTC)

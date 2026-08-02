@@ -1,6 +1,6 @@
 import json
 import threading
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -13,6 +13,7 @@ from trader.automation import (
     BackgroundPolicy,
     build_t2_directive,
     one_shot_rrule,
+    reconcile_t2_occurrences,
     record_automation_result,
     record_automation_result_in_transaction,
     t2_scheduled_for,
@@ -184,6 +185,85 @@ def test_repeated_t2_result_updates_one_scheduled_occurrence(operations):
 
     assert repeated == first
     assert operations.storage.scalar("SELECT COUNT(*) FROM automation_runs") == 1
+
+
+def test_reconcile_rearms_future_premature_t2_completion(operations):
+    directive = build_t2_directive(
+        "wf-1", "market-1", datetime(2026, 7, 20, 19, 0, tzinfo=UTC)
+    )
+    stored_id = record_automation_result(
+        operations,
+        run_id="premature",
+        directive=directive,
+        status="completed",
+        finding={"required_action": "wait_t2"},
+        now=NOW,
+    )
+
+    repaired = reconcile_t2_occurrences(operations, now=NOW + timedelta(hours=1))
+
+    row = operations.conn.execute(
+        "SELECT status, started_at, completed_at FROM automation_runs WHERE id = ?",
+        (stored_id,),
+    ).fetchone()
+    assert repaired == (stored_id,)
+    assert tuple(row) == ("scheduled", None, None)
+    assert operations.storage.scalar("SELECT COUNT(*) FROM diagnostics") == 0
+
+
+def test_reconcile_marks_overdue_nonterminal_t2_as_missed(operations):
+    directive = build_t2_directive(
+        "wf-1", "market-1", datetime(2026, 7, 20, 19, 0, tzinfo=UTC)
+    )
+    stored_id = record_automation_result(
+        operations,
+        run_id="premature",
+        directive=directive,
+        status="completed",
+        finding={"required_action": "investigate", "blockers": ["network"]},
+        now=NOW,
+    )
+
+    repaired = reconcile_t2_occurrences(
+        operations,
+        now=directive.scheduled_for + timedelta(minutes=31),
+    )
+
+    row = operations.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (stored_id,)
+    ).fetchone()
+    diagnostic = operations.conn.execute(
+        "SELECT status FROM diagnostics WHERE code = 't2_recheck_missing'"
+    ).fetchone()
+    assert repaired == (stored_id,)
+    assert row["status"] == "missed"
+    assert diagnostic["status"] == "open"
+
+
+def test_reconcile_resolves_missed_t2_after_kickoff(operations):
+    directive = build_t2_directive(
+        "wf-1", "market-1", datetime(2026, 7, 20, 19, 0, tzinfo=UTC)
+    )
+    record_automation_result(
+        operations,
+        run_id="missed",
+        directive=directive,
+        status="missed",
+        finding={"required_action": "research_t2"},
+        now=directive.scheduled_for + timedelta(minutes=31),
+    )
+
+    reconcile_t2_occurrences(
+        operations,
+        now=directive.scheduled_for + timedelta(hours=2),
+    )
+
+    diagnostic = operations.conn.execute(
+        "SELECT status, resolved_at FROM diagnostics "
+        "WHERE code = 't2_recheck_missing'"
+    ).fetchone()
+    assert diagnostic["status"] == "resolved"
+    assert diagnostic["resolved_at"] is not None
 
 
 def test_missing_t2_result_opens_diagnostic_and_completion_resolves_it(operations):

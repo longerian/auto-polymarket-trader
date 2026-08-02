@@ -1161,7 +1161,7 @@ def test_candidate_scoped_background_run_records_exact_t2_occurrence(tmp_path):
     )
 
     occurrence = storage.conn.execute(
-        "SELECT kind, scope_key, scheduled_for, finding_json "
+        "SELECT kind, scope_key, scheduled_for, status, finding_json "
         "FROM automation_runs WHERE kind = 't2'"
     ).fetchone()
     assert result.candidate_key == "m001"
@@ -1169,7 +1169,38 @@ def test_candidate_scoped_background_run_records_exact_t2_occurrence(tmp_path):
     assert occurrence["kind"] == "t2"
     assert occurrence["scope_key"] == "market-1"
     assert occurrence["scheduled_for"] == "2026-07-21T10:00:00Z"
+    assert occurrence["status"] == "running"
     assert json.loads(occurrence["finding_json"])["required_action"] == "research_t2"
+    storage.close()
+
+
+def test_early_candidate_background_run_keeps_t2_occurrence_scheduled(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(tmp_path / "runs")
+    service = DailyOperationsService(operations, actions)
+    first = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(first.workflow_id, now=NOW)
+    candidate_key = service.candidate_key_for_market(first.workflow_id, "market-1")
+
+    result = service.resume(
+        first.workflow_id,
+        now=NOW + timedelta(hours=1),
+        candidate_key=candidate_key,
+        background=True,
+    )
+
+    occurrence = storage.conn.execute(
+        "SELECT status, started_at, completed_at, finding_json "
+        "FROM automation_runs WHERE kind = 't2'"
+    ).fetchone()
+    assert result.required_action == "wait_t2"
+    assert occurrence["status"] == "scheduled"
+    assert occurrence["started_at"] is None
+    assert occurrence["completed_at"] is None
+    assert json.loads(occurrence["finding_json"])["required_action"] == "wait_t2"
     storage.close()
 
 
