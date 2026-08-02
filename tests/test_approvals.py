@@ -392,6 +392,31 @@ def test_exact_phrase_executes_once_and_consumes_approval(
     assert approval["order_id"] == 17
 
 
+def test_auto_policy_execution_uses_same_snapshot_guard_and_audit_row(
+    approval_service: ApprovalService,
+    fake_execution: FakeExecution,
+    fake_operations: FakeOperations,
+) -> None:
+    from types import SimpleNamespace
+
+    from trader.models import ExecutionMode
+
+    fake_execution.config = SimpleNamespace(
+        trading=SimpleNamespace(mode=ExecutionMode.AUTO)
+    )
+    shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
+
+    remote = approval_service.execute_automatic(
+        "wf-1", "strategy-1", shown.fingerprint, NOW
+    )
+
+    assert remote.order_id == "remote-1"
+    assert fake_execution.execute_calls[-1][1] is False
+    approval = tuple(fake_operations.approvals.values())[0]
+    assert approval["phrase"] == "auto-policy:pilot-v1"
+    assert approval["status"] == "consumed"
+
+
 def test_execution_rejection_invalidates_persisted_approval(
     approval_service: ApprovalService,
     fake_execution: FakeExecution,

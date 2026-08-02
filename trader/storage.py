@@ -1057,6 +1057,26 @@ class Storage:
                 daily_risk += risk
         return daily_risk, unresolved_risk
 
+    def auto_order_count(self, day: date) -> int:
+        day_text = day.isoformat()
+        rows = self.conn.execute(
+            """
+            SELECT created_at, payload_json
+            FROM orders
+            WHERE substr(created_at, 1, 10) = ?
+            """,
+            (day_text,),
+        ).fetchall()
+        count = 0
+        for row in rows:
+            try:
+                payload = json.loads(row["payload_json"])
+            except (TypeError, json.JSONDecodeError):
+                continue
+            if payload.get("execution_mode") == "auto":
+                count += 1
+        return count
+
     def scalar(self, sql: str, params: tuple[Any, ...] = ()) -> Any:
         row = self.conn.execute(sql, params).fetchone()
         return None if row is None else row[0]

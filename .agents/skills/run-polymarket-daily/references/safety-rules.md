@@ -31,12 +31,29 @@ python trader.py daily-approve --workflow <workflow-id> --strategy <strategy-id>
 Any material change invalidates approval. Show the new snapshot and require a
 new exact phrase. Never reuse, broaden, or infer approval.
 
-## Forbid unattended and recovery mutations
+## Bound the sole unattended submission path
 
-Never submit a real order in automation, scheduled work, diagnostics, recovery,
-testing, or verification. Never cancel, replace, close, reprice, chase, top up,
-or resubmit a real order in those paths. Never call an exchange endpoint
-directly; use only the deterministic guarded workflow.
+The six-hour base task and all T-24/T-2 research and preflight commands remain
+read-only. The sole unattended mutation is one new order submitted by the
+dedicated `daily-auto-execute --workflow <workflow-id> --market <market-id>
+--json` command from a future auto-enabled T-2 directive. It is allowed only
+when auto mode is explicitly enabled, the exact immutable snapshot still
+matches, every normal execution gate passes, and the pilot policy classifies the
+trade `eligible`.
+
+The pilot limits fee-inclusive maximum loss to the lower of 1% of equity or 8
+USDC per automatic trade. Between 1% and the lower of 2% or 16 USDC requires the
+same exact manual approval described above; above 2% is rejected. Automatic
+daily additions and unresolved-risk additions are each capped at the lower of
+3% or 24 USDC, with at most three automatic orders per UTC day.
+
+Never call generic `execute`, `daily-approve`, or an exchange endpoint directly
+from automation. Never cancel, replace, close, reprice, chase, top up, resubmit,
+or retry a real order in automation, diagnostics, recovery, testing, or
+verification. An exception, unknown submission result, or failed post-submit
+sync must open `auto_execution_halted`; do not attempt another automatic order
+until an operator diagnoses the remote state and explicitly resolves the halt.
+Never submit through any other unattended command or path.
 
 Automatic recovery may repair derived local state only when backed by
 authoritative remote-read evidence and an audit event. An unavailable remote

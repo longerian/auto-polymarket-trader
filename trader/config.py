@@ -45,6 +45,34 @@ class TradingConfig(BaseModel):
         return self
 
 
+class AutoTradingConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    max_trade_fraction: UnitFraction = Decimal("0.01")
+    max_trade_cap_usd: PositiveDecimal = Decimal("8")
+    hard_trade_fraction: UnitFraction = Decimal("0.02")
+    hard_trade_cap_usd: PositiveDecimal = Decimal("16")
+    daily_fraction: UnitFraction = Decimal("0.03")
+    daily_cap_usd: PositiveDecimal = Decimal("24")
+    unresolved_fraction: UnitFraction = Decimal("0.03")
+    unresolved_cap_usd: PositiveDecimal = Decimal("24")
+    max_orders_per_day: PositiveInt = 3
+    max_preflight_age_seconds: PositiveInt = 120
+
+    @model_validator(mode="after")
+    def require_ordered_trade_limits(self) -> Self:
+        if self.max_trade_fraction > self.hard_trade_fraction:
+            raise ValueError(
+                "auto max_trade_fraction must not exceed hard_trade_fraction"
+            )
+        if self.max_trade_cap_usd > self.hard_trade_cap_usd:
+            raise ValueError(
+                "auto max_trade_cap_usd must not exceed hard_trade_cap_usd"
+            )
+        return self
+
+
 class CompetitionConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -113,6 +141,7 @@ class AppConfig(BaseModel):
 
     risk: RiskConfig
     trading: TradingConfig
+    auto_trading: AutoTradingConfig = Field(default_factory=AutoTradingConfig)
     competitions: CompetitionConfig
     strategies: tuple[StrategyDefinitionConfig, ...] = Field(
         default_factory=_default_strategy_definitions,

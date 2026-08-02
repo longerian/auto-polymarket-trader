@@ -508,6 +508,32 @@ def test_schema_and_submission_idempotency(tmp_path: Path) -> None:
         db.reserve_submission("key-1", "strategy-1", "2026-07-12T00:00:01Z")
 
 
+def test_auto_order_count_uses_persisted_execution_mode_and_utc_day(
+    tmp_path: Path,
+) -> None:
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _insert_strategy(db)
+    auto_id = db.reserve_submission(
+        "auto-key", "strategy-1", "2026-07-12T00:00:00Z"
+    )
+    manual_id = db.reserve_submission(
+        "manual-key", "strategy-1", "2026-07-12T01:00:00Z"
+    )
+    with db.transaction() as conn:
+        conn.execute(
+            "UPDATE orders SET payload_json = ? WHERE id = ?",
+            ('{"execution_mode":"auto"}', auto_id),
+        )
+        conn.execute(
+            "UPDATE orders SET payload_json = ? WHERE id = ?",
+            ('{"execution_mode":"manual"}', manual_id),
+        )
+
+    assert db.auto_order_count(date(2026, 7, 12)) == 1
+    assert db.auto_order_count(date(2026, 7, 13)) == 0
+
+
 def test_transaction_rolls_back_on_failure(tmp_path: Path) -> None:
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()

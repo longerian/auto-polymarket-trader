@@ -819,6 +819,7 @@ def test_auto_mode_skips_only_manual_approval(service):
     service.execute("s1", approved=False, now=NOW)
 
     assert gateway.post_count == 1
+    assert gateway.last_draft.execution_mode is ExecutionMode.AUTO
 
 
 def test_ambiguous_post_errors_are_sanitized_and_marked_unknown(service):

@@ -146,12 +146,14 @@ class DailyOperationsService:
         actions: WorkflowActions,
         *,
         horizon_hours: int = 48,
+        auto_execute: bool = False,
     ):
         if horizon_hours <= 0:
             raise ValueError("horizon_hours must be positive")
         self.operations = operations
         self.actions = actions
         self.horizon_hours = horizon_hours
+        self.auto_execute = auto_execute
         self._handlers = {
             WorkflowStage.CREATED: self._sync,
             WorkflowStage.SYNCING: self._sync,
@@ -198,6 +200,7 @@ class DailyOperationsService:
             self.operations,
             background_actions,
             horizon_hours=self.horizon_hours,
+            auto_execute=self.auto_execute,
         )
         result = background_service._resume(
             workflow_id,
@@ -493,7 +496,10 @@ class DailyOperationsService:
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
         candidate = _candidate(manifest, candidate_key)
         return build_t2_directive(
-            workflow_id, candidate.market_id, candidate.kickoff_utc
+            workflow_id,
+            candidate.market_id,
+            candidate.kickoff_utc,
+            auto_execute=self.auto_execute,
         )
 
     def status(
@@ -730,7 +736,9 @@ class DailyOperationsService:
         if current_t24 is None:
             return self._await_t24_research(run, now, candidate_key)
 
-        directives = _t2_directives(run.id, manifest)
+        directives = _t2_directives(
+            run.id, manifest, auto_execute=self.auto_execute
+        )
         if not manifest.candidates:
             return self._report_and_complete(run, now, None)
         if candidate_key is None:
@@ -1510,7 +1518,9 @@ class DailyOperationsService:
         if prepared is None or prepared.output is None or finalized is None:
             return ()
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
-        return _t2_directives(workflow_id, manifest)
+        return _t2_directives(
+            workflow_id, manifest, auto_execute=self.auto_execute
+        )
 
     def _current_t24_fingerprint(self, workflow_id: str) -> str | None:
         assessment = self._assess_t24_lineage(workflow_id)
@@ -1732,13 +1742,17 @@ def _candidate(manifest: DailyManifest, candidate_key: str):
 
 
 def _t2_directives(
-    workflow_id: str, manifest: DailyManifest
+    workflow_id: str,
+    manifest: DailyManifest,
+    *,
+    auto_execute: bool = False,
 ) -> tuple[AutomationDirective, ...]:
     return tuple(
         build_t2_directive(
             workflow_id,
             candidate.market_id,
             candidate.kickoff_utc,
+            auto_execute=auto_execute,
         )
         for candidate in manifest.candidates
     )

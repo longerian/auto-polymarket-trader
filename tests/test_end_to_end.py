@@ -153,6 +153,10 @@ class FakeOperationsService:
         self.calls.append(("create", source, now, background))
         return _operations_result(source=source)
 
+    def candidate_key_for_market(self, workflow_id, market_id):
+        self.calls.append(("candidate", workflow_id, market_id))
+        return "m001"
+
     def resume(self, workflow_id, *, now, candidate_key=None, background=False):
         self.calls.append(
             ("resume", workflow_id, now, candidate_key, background)
@@ -437,6 +441,150 @@ def test_operations_approval_consumes_snapshot_prepared_by_same_app(tmp_path):
         "prepare",
         "approve",
     ]
+
+
+def test_daily_auto_execute_uses_exact_candidate_context_and_syncs(
+    tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.models import ExecutionMode
+
+    operations = FakeOperationsService()
+    approval = FakeApprovalService()
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: approval,
+    )
+    app.config.trading.mode = ExecutionMode.AUTO
+    app.config.auto_trading.enabled = True
+    operations.approval_context = _seed_operations_approval_context(app)
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    class FakeAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            assert (workflow_id, strategy_id, preflight_at) == (
+                "wf-1",
+                "strategy-1",
+                NOW,
+            )
+            assert now.tzinfo is not None
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(fingerprint="f" * 64),
+                remote_order_id="remote-1",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FakeAutoExecutionService)
+
+    result = app.daily_auto_execute(workflow_id="wf-1", market_id="market-1")
+
+    assert result["status"] == "eligible"
+    assert result["remote_order_id"] == "remote-1"
+    assert result["remote_writes_allowed"] is True
+    assert result["sync"].startswith("synced open_orders=")
+    assert operations.calls[0] == ("candidate", "wf-1", "market-1")
+
+
+def test_daily_auto_execute_halts_when_post_submit_sync_fails(
+    tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.models import ExecutionMode
+
+    operations = FakeOperationsService()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: FakeLive(),
+        operations_builder=lambda _app, _hours: operations,
+        approval_builder=lambda _app: FakeApprovalService(),
+    )
+    app.config.trading.mode = ExecutionMode.AUTO
+    app.config.auto_trading.enabled = True
+    operations.approval_context = _seed_operations_approval_context(app)
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    class FakeAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, *_args, **_kwargs):
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(fingerprint="f" * 64),
+                remote_order_id="remote-unknown",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FakeAutoExecutionService)
+
+    def fail_sync():
+        raise TimeoutError("secret remote response must not be persisted")
+
+    monkeypatch.setattr(app, "sync", fail_sync)
+
+    result = app.daily_auto_execute(workflow_id="wf-1", market_id="market-1")
+
+    assert result["status"] == "submitted_unverified"
+    assert result["required_action"] == "diagnose_auto_halt"
+    assert result["remote_order_id"] == "remote-unknown"
+    assert result["remote_writes_allowed"] is True
+    diagnostic = app.storage.conn.execute(
+        "SELECT * FROM diagnostics WHERE code = 'auto_execution_halted'"
+    ).fetchone()
+    assert diagnostic is not None
+    assert "secret remote response" not in str(dict(diagnostic))
+    assert diagnostic["status"] == "open"
 
 
 def test_operations_approval_rebuilds_stable_snapshot_in_independent_app(

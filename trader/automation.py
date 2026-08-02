@@ -129,22 +129,53 @@ def build_t2_directive(
     workflow_id: str,
     market_id: str,
     kickoff: datetime,
+    *,
+    auto_execute: bool = False,
 ) -> AutomationDirective:
     if not workflow_id.strip():
         raise ValueError("workflow_id must not be empty")
     if not market_id.strip():
         raise ValueError("market_id must not be empty")
     scheduled_for = t2_scheduled_for(kickoff)
+    manual_tail = (
+        "If an exact approval snapshot is produced, display it and tell the "
+        "user to reply `批准当前策略` in this task; this scheduled turn must "
+        "never approve or execute it."
+    )
+    auto_tail = (
+        "If an exact approval snapshot is produced, run only `python trader.py "
+        f"daily-auto-execute --workflow {workflow_id} --market {market_id} "
+        "--json`. Never call execute or daily-approve from automation. The "
+        "dedicated command must return eligible and an order id before this "
+        "task may report an automatic submission. For manual_review, display "
+        "the exact snapshot and request `批准当前策略`; for disabled, rejected, "
+        "halted, or any error, perform no remote mutation and report the reason."
+    )
+    execution_boundary = (
+        "The research and preflight phase must remain read-only: do not submit, "
+        "cancel, replace, close, or reprice an order. Only the dedicated "
+        "daily-auto-execute command described below may submit one new order "
+        "after every automatic policy gate passes. "
+        if auto_execute
+        else (
+            "Never perform any remote write: do not submit, cancel, replace, "
+            "close, or reprice an order. "
+        )
+    )
+    prompt_prefix = (
+        f"Invoke $run-polymarket-daily for workflow {workflow_id} and "
+        f"market {market_id} in background-read-only mode. Remote reads "
+        "and local project writes are permitted. "
+        + execution_boundary
+    )
     return AutomationDirective(
         kind=AutomationKind.T2,
         workflow_id=workflow_id,
         scheduled_for=scheduled_for,
         market_id=market_id,
         prompt=(
-            f"Invoke $run-polymarket-daily for workflow {workflow_id} and "
-            f"market {market_id} in background-read-only mode. Remote reads "
-            "and local project writes are permitted. Never perform any remote "
-            "write: do not submit, cancel, replace, close, or reprice an order. "
+            prompt_prefix
+            +
             "Run `python trader.py daily-run "
             f"--workflow {workflow_id} --market {market_id} "
             "--source automation --read-only --hours 48 --json`. Do not stop "
@@ -152,10 +183,8 @@ def build_t2_directive(
             "read the returned candidate, brief, and template; complete the "
             "local-language source ladder; write the exact research JSON; and "
             "rerun the same command. Continue until the result is approve_trade, "
-            "a terminal no_trade/none result, or a blocker. If an exact approval "
-            "snapshot is produced, display it and tell the user to reply "
-            "`批准当前策略` in this task; this scheduled turn must never approve "
-            "or execute it."
+            "a terminal no_trade/none result, or a blocker. "
+            + (auto_tail if auto_execute else manual_tail)
         ),
         rrule=one_shot_rrule(scheduled_for),
     )

@@ -129,27 +129,39 @@ ask for examples such as:
 Codex uses the repository skill
 `$run-polymarket-daily` and the deterministic JSON CLI behind it. Research and
 scheduled runs may read remote data and write SQLite, reports, diagnostics, and
-run artifacts locally. They cannot submit, cancel, replace, close, or reprice a
-real order.
+run artifacts locally. The six-hour task and all research/preflight phases stay
+read-only. A future auto-enabled T-2 task may submit one new order only through
+the dedicated `daily-auto-execute` guard; automation can never cancel, replace,
+close, reprice, chase, top up, or retry an order.
 
 The lightweight recurring task runs at 00:00, 06:00, 12:00, and 18:00
 Asia/Shanghai. An accepted T-24 candidate produces exactly one event-specific
-read-only recheck for kickoff minus two hours. The six-hour cycle and T-2
-one-shot findings appear in the Codex Scheduled inbox; unchanged healthy cycles
-do not need a noisy alert. The computer must stay powered on, Codex desktop must
-be running, and the project directory must remain available.
+recheck for kickoff minus two hours. Existing tasks preserve the mode embedded
+in their prompt; enabling auto mode affects only future T-2 directives. The
+six-hour cycle and T-2 one-shot findings appear in the Codex Scheduled inbox;
+unchanged healthy cycles do not need a noisy alert. The computer must stay
+powered on, Codex desktop must be running, and the project directory must remain
+available.
 
 The production recurring task is bound to the primary checkout so interactive
 and scheduled runs share `data/trader.db` and `runs/`. Pause or resume it from
 Codex Scheduled tasks, or ask Codex to do so. Pausing automation does not alter
 existing orders or authorize any remote action.
 
-If a strategy reaches the live gate, Codex displays its exact snapshot and
-waits in an interactive task. Only the exact phrase `批准当前策略` or
+In manual mode, if a strategy reaches the live gate, Codex displays its exact
+snapshot and waits in an interactive task. Only the exact phrase `批准当前策略` or
 `approve the current strategy` authorizes that single unchanged snapshot.
-`继续`, `可以`, `确认`, and ordinary conversation never authorize a trade.
-Any price, size, fee, account, research, market, or preflight change invalidates
-the approval and requires a new displayed snapshot.
+`继续`, `可以`, `确认`, and ordinary conversation never authorize a trade. Any
+price, size, fee, account, research, market, or preflight change invalidates the
+approval and requires a new displayed snapshot.
+
+In the bounded automatic pilot, fee-inclusive maximum loss must be at or below
+the lower of 1% of current equity or 8 USDC. Between that limit and the lower of
+2% or 16 USDC requires manual approval; larger candidates are rejected.
+Automatic daily additions and unresolved-risk additions are each capped at the
+lower of 3% or 24 USDC, with no more than three automatic orders per UTC day.
+Any submission exception or post-submit sync failure opens a global automatic
+halt; no automatic retry is attempted.
 
 Prepare the next 48 hours of eligible matches using public data only:
 
@@ -547,11 +559,22 @@ the prerequisites (health + notifications + a manual sync/settle first), and
 how research is supplied unattended (Codex Automation, the Kimi CLI research
 wrapper, or a manual AI session).
 
-## Auto-mode warning
+## Auto-mode pilot
 
 Auto mode is not a shortcut around safety. It only removes the manual
 `--approve` requirement. Geoblock, stale market data, allowance, balance, risk
-caps, idempotency, and tick-size checks still apply.
+caps, idempotency, live strategy/schema, minimum size, and tick-size checks still
+apply. The only scheduled submission entry is:
+
+```powershell
+python trader.py daily-auto-execute --workflow WORKFLOW_ID --market MARKET_ID --json
+```
+
+Do not run this command as a general operator shortcut. It is scoped to the
+exact approval-ready workflow and market emitted by a future auto-enabled T-2
+directive. A manual-review result still requires the normal exact approval
+flow; rejected, disabled, halted, or errored results must not be retried by
+automation.
 
 ## Emergency
 
