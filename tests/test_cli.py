@@ -1,4 +1,5 @@
 import json
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
@@ -7,6 +8,40 @@ import pytest
 
 from trader.execution import ExecutionRejected
 from trader.models import ExecutionMode
+
+
+def test_operations_payload_omits_expired_automation_directives(tmp_path) -> None:
+    import trader.cli as cli
+    from trader.automation import build_t2_directive
+    from trader.operations import AdvanceResult
+    from trader.operations_models import (
+        WorkflowSource,
+        WorkflowStage,
+        WorkflowStatus,
+    )
+
+    now = datetime(2026, 8, 2, 12, tzinfo=UTC)
+    expired = build_t2_directive("wf-1", "expired", now + timedelta(hours=1))
+    future = build_t2_directive("wf-1", "future", now + timedelta(hours=3))
+    result = AdvanceResult(
+        workflow_id="wf-1",
+        source=WorkflowSource.AUTOMATION,
+        status=WorkflowStatus.WAITING,
+        stage=WorkflowStage.AWAITING_T2_WINDOW,
+        required_action="wait_t2",
+        automation_directives=(expired, future),
+    )
+    app = object.__new__(cli.CodexTraderApp)
+
+    payload = app._operations_payload(
+        result,
+        now=now,
+        remote_writes_allowed=False,
+    )
+
+    assert [row["market_id"] for row in payload["automation_directives"]] == [
+        "future"
+    ]
 
 
 def test_dashboard_command_does_not_construct_trading_app(monkeypatch) -> None:
