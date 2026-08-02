@@ -18,9 +18,14 @@ CANONICAL_BASE_PROMPT = (
     "read-only preflight, update local SQLite/reports/diagnostics, and report only "
     "actionable changes. Never submit, cancel, replace, close, or reprice a real "
     "order. Materialize every returned future T-2 automation directive as "
-    "exactly one idempotent local one-shot Scheduled task; never turn it into a "
-    "recurring task. If approval is required, display the exact snapshot and "
-    "tell the user to reply in that match-specific task."
+    "exactly one idempotent local one-shot Scheduled task using the directive's "
+    "rrule verbatim; never rebuild the schedule or turn it into a recurring "
+    "task. Complete at most the first three unfinished candidates from the "
+    "research brief's automation priority batch per occurrence before considering "
+    "lower-priority candidates. If a legacy brief lacks that batch, rank "
+    "unfinished candidates by clearer market leadership and then earlier kickoff, "
+    "and complete at most three. If approval is required, display the exact "
+    "snapshot and tell the user to reply in that match-specific task."
 )
 
 EXACT_T2_PROMPT = (
@@ -94,6 +99,10 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert "next 24 hours" in text
     assert "workflow id plus market id" in text
     assert "same task" in text
+    assert "FREQ=YEARLY" in text
+    assert "FREQ=DAILY;COUNT=1" in text
+    assert "Pass this\nfield verbatim" in text
+    assert "Do not stop merely because preparation created a\ntemplate" in text
     assert (
         "python trader.py daily-run --workflow <workflow-id> --market <market-id> "
         "--source automation --read-only --hours 48 --json"

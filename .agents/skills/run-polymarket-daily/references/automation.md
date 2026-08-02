@@ -15,7 +15,7 @@ RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
 Use this exact base prompt:
 
 ```text
-Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Materialize every returned future T-2 automation directive as exactly one idempotent local one-shot Scheduled task; never turn it into a recurring task. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
+Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Materialize every returned future T-2 automation directive as exactly one idempotent local one-shot Scheduled task using the directive's rrule verbatim; never rebuild the schedule or turn it into a recurring task. Complete at most the first three unfinished candidates from the research brief's automation priority batch per occurrence before considering lower-priority candidates. If a legacy brief lacks that batch, rank unfinished candidates by clearer market leadership and then earlier kickoff, and complete at most three. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
 ```
 
 Run the deterministic entry as:
@@ -33,6 +33,11 @@ Use a stable task identity derived from workflow id plus market id. Before
 creating a task, inspect existing Scheduled tasks and update the matching task
 instead of creating a duplicate. A T-2 task must have one-shot semantics and
 must be removed or archived after its only run.
+
+Each T-2 directive includes a date-anchored `rrule` using `FREQ=YEARLY`,
+`COUNT=1`, and the exact Beijing month, day, hour, minute, and second. Pass this
+field verbatim to Scheduled tasks. Never reconstruct a T-2 rule as
+`FREQ=DAILY;COUNT=1`; that form can consume the only occurrence one day early.
 
 Keep the production recurring task **PAUSED** while this feature branch is not
 integrated into the primary checkout. A development dry run may be triggered
@@ -56,6 +61,15 @@ T-2 research and read-only preflight, and record the result. Do not approve a
 trade. If scheduling or execution fails or is missed, record
 `t2_recheck_missing`; execution stays blocked until a successful current T-2
 recheck is recorded.
+
+The scheduled task must drive the returned state machine to a terminal read-only
+decision. After the first command, if `required_action` is `research_t2`, read
+the returned scoped candidate, research brief, and template; complete the
+candidate's local-language source ladder; write the exact research JSON; and
+rerun the same command. Do not stop merely because preparation created a
+template. Continue until the result is `approve_trade`, terminal `no_trade` or
+`none`, or a blocker. If the source ladder genuinely cannot be completed, leave
+the artifact missing and report that blocker rather than fabricating research.
 
 When a valid approval snapshot is produced, display it in that match-specific
 Scheduled run. Tell the user to reply `批准当前策略` in the same task. The scheduled

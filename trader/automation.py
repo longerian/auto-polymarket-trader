@@ -20,9 +20,14 @@ BASE_AUTOMATION_PROMPT = (
     "research and read-only preflight, update local SQLite/reports/diagnostics, "
     "and report only actionable changes. Never submit, cancel, replace, close, "
     "or reprice a real order. Materialize every returned future T-2 automation "
-    "directive as exactly one idempotent local one-shot Scheduled task; never "
-    "turn it into a recurring task. If approval is required, display the exact "
-    "snapshot and tell the user to reply in that match-specific task."
+    "directive as exactly one idempotent local one-shot Scheduled task using "
+    "the directive's rrule verbatim; never rebuild the schedule or turn it into "
+    "a recurring task. Complete at most the first three unfinished candidates "
+    "from the research brief's automation priority batch per occurrence before "
+    "considering lower-priority candidates. If a legacy brief lacks that batch, "
+    "rank unfinished candidates by clearer market leadership and then earlier "
+    "kickoff, and complete at most three. If approval is required, display the "
+    "exact snapshot and tell the user to reply in that match-specific task."
 )
 
 REMOTE_MUTATIONS = frozenset({"submit", "cancel", "replace", "close", "reprice"})
@@ -66,6 +71,20 @@ def t2_scheduled_for(kickoff: datetime) -> datetime:
     return kickoff.astimezone(UTC) - timedelta(hours=2)
 
 
+def one_shot_rrule(scheduled_for: datetime) -> str:
+    """Return a date-anchored one-shot rule in the production timezone."""
+
+    if scheduled_for.tzinfo is None or scheduled_for.utcoffset() is None:
+        raise ValueError("scheduled_for must be timezone-aware")
+    local = scheduled_for.astimezone(_BEIJING)
+    return (
+        "RRULE:FREQ=YEARLY;COUNT=1"
+        f";BYMONTH={local.month};BYMONTHDAY={local.day}"
+        f";BYHOUR={local.hour};BYMINUTE={local.minute}"
+        f";BYSECOND={local.second}"
+    )
+
+
 def base_scheduled_for(now: datetime) -> datetime:
     """Return the current six-hour Beijing occurrence boundary in UTC."""
 
@@ -95,6 +114,7 @@ def build_base_directive(
         scheduled_for=base_scheduled_for(scheduled_for),
         market_id=None,
         prompt=BASE_AUTOMATION_PROMPT,
+        rrule=BASE_AUTOMATION_RRULE,
     )
 
 
@@ -107,10 +127,11 @@ def build_t2_directive(
         raise ValueError("workflow_id must not be empty")
     if not market_id.strip():
         raise ValueError("market_id must not be empty")
+    scheduled_for = t2_scheduled_for(kickoff)
     return AutomationDirective(
         kind=AutomationKind.T2,
         workflow_id=workflow_id,
-        scheduled_for=t2_scheduled_for(kickoff),
+        scheduled_for=scheduled_for,
         market_id=market_id,
         prompt=(
             f"Invoke $run-polymarket-daily for workflow {workflow_id} and "
@@ -119,11 +140,17 @@ def build_t2_directive(
             "write: do not submit, cancel, replace, close, or reprice an order. "
             "Run `python trader.py daily-run "
             f"--workflow {workflow_id} --market {market_id} "
-            "--source automation --read-only --hours 48 --json`. If an exact "
-            "approval snapshot is produced, display it and tell the user to "
-            "reply `批准当前策略` in this task; this scheduled turn must never "
-            "approve or execute it."
+            "--source automation --read-only --hours 48 --json`. Do not stop "
+            "after preparing T-2 templates. If required_action is research_t2, "
+            "read the returned candidate, brief, and template; complete the "
+            "local-language source ladder; write the exact research JSON; and "
+            "rerun the same command. Continue until the result is approve_trade, "
+            "a terminal no_trade/none result, or a blocker. If an exact approval "
+            "snapshot is produced, display it and tell the user to reply "
+            "`批准当前策略` in this task; this scheduled turn must never approve "
+            "or execute it."
         ),
+        rrule=one_shot_rrule(scheduled_for),
     )
 
 

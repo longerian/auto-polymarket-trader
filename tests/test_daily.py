@@ -114,6 +114,51 @@ def test_research_brief_embeds_candidate_local_language_source_plans(
     assert "leave the rest missing" in brief
 
 
+def test_research_brief_prioritizes_only_three_clear_market_leaders(
+    tmp_path, storage
+):
+    def market(market_id: str, team: str, home_bid: str, home_ask: str):
+        value = _market(
+            market_id,
+            team,
+            f"{team} Away",
+            NOW + timedelta(hours=8),
+        )
+        return value.model_copy(
+            update={
+                "quotes": (
+                    _quote(Outcome.HOME, home_bid, home_ask),
+                    _quote(Outcome.DRAW, "0.23", "0.25"),
+                    _quote(Outcome.AWAY, "0.18", "0.20"),
+                )
+            }
+        )
+
+    result = prepare_daily_run(
+        storage,
+        FakePublic(
+            [
+                market("m-a", "Alpha", "0.44", "0.46"),
+                market("m-b", "Bravo", "0.69", "0.71"),
+                market("m-c", "Charlie", "0.54", "0.56"),
+                market("m-d", "Delta", "0.59", "0.61"),
+            ]
+        ),
+        ("epl",),
+        tmp_path / "runs",
+        48,
+        NOW,
+    )
+
+    brief = result.research_brief.read_text(encoding="utf-8")
+    priority = brief.split("## Automation priority batch", 1)[1].split(
+        "## Required source process", 1
+    )[0]
+    assert priority.index("m002: Bravo") < priority.index("m004: Delta")
+    assert priority.index("m004: Delta") < priority.index("m003: Charlie")
+    assert "m001: Alpha" not in priority
+
+
 def test_prepare_preserves_missing_quotes_explicitly(tmp_path, storage):
     market = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
     quotes = list(market.quotes)
@@ -184,6 +229,8 @@ def test_t2_research_brief_uses_only_t2_folder_and_stage_checks(tmp_path, storag
     assert "as `research-t2/<candidate-key>.json`" in brief
     assert "as `research/<candidate-key>.json`" not in brief
     assert "Do not reuse stale T-24 claims" in brief
+    assert "Automation priority batch" in brief
+    assert "at most the first three unfinished" in brief
 
 
 def test_prepare_refuses_existing_run_before_scanning_or_saving(tmp_path, storage):

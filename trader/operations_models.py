@@ -121,3 +121,4 @@ class AutomationDirective(_UTCDateTimes):
     scheduled_for: datetime
     market_id: str | None
     prompt: str
+    rrule: str | None = None

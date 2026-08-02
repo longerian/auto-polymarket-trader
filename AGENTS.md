@@ -150,6 +150,15 @@ Codex desktop running, and the primary project available. Findings belong in
 the Scheduled inbox; pause/resume is managed through Codex Scheduled tasks and
 never grants trade approval.
 
+Materialize each T-2 directive with its emitted date-anchored `rrule` verbatim;
+never reconstruct it as `FREQ=DAILY;COUNT=1`, which can consume the occurrence
+on the wrong date. A T-2 task must continue in the same turn after preparation:
+when `required_action` is `research_t2`, complete the scoped local-language
+research artifact and rerun the exact command until it reaches an approval
+snapshot, terminal no-trade result, or blocker. It must not stop at the template.
+For T-24 automation, complete at most the first three unfinished candidates in
+the generated automation priority batch before attempting lower-priority work.
+
 Only `批准当前策略` or `approve the current strategy` may approve the one exact
 snapshot shown in an interactive task. Ordinary acknowledgements do not count,
 and any material snapshot change requires fresh approval.
