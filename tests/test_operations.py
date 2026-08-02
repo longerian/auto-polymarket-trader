@@ -296,6 +296,37 @@ def test_resume_stops_at_t24_research_and_reuses_completed_stages(harness):
     assert persisted.pending_action == "research_t24"
 
 
+def test_resume_completes_t24_workflow_when_every_candidate_has_expired(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW - timedelta(hours=2)),
+            ("m002", "market-2", NOW - timedelta(minutes=1)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+
+    result = service.resume(created.workflow_id, now=NOW)
+
+    assert result.status is WorkflowStatus.COMPLETED
+    assert result.stage is WorkflowStage.COMPLETED
+    assert result.required_action == "none"
+    assert result.automation_directives == ()
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.pending_action is None
+    audit = storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'workflow_expired_no_future_candidates'"
+    ).fetchone()
+    assert audit is not None
+    assert json.loads(str(audit["payload_json"]))["candidate_count"] == 2
+    storage.close()
+
+
 @pytest.mark.parametrize(
     "error_type", [RuntimeError, ValueError, LookupError, ExecutionRejected]
 )
