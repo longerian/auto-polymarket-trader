@@ -660,6 +660,31 @@ class DailyOperationsService:
                 required_action="investigate",
                 blockers=("T24 preparation output is missing",),
             )
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        if not any(candidate.kickoff_utc > now for candidate in manifest.candidates):
+            self._update_run(
+                run.id,
+                status=WorkflowStatus.COMPLETED,
+                stage=WorkflowStage.COMPLETED,
+                pending_action=None,
+                now=now,
+            )
+            self.operations.storage.record_audit(
+                "workflow_expired_no_future_candidates",
+                {
+                    "workflow_id": run.id,
+                    "run_id": prepared.output.get("run_id"),
+                    "candidate_count": len(manifest.candidates),
+                },
+                now,
+            )
+            return self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="none",
+                artifacts=_artifact_paths(prepared.output),
+                automation_directives=(),
+            )
         lineage = self._assess_t24_lineage(run.id)
         if lineage.state is _LineageState.MISSING:
             self._set_pending(run.id, "research_t24", now)
