@@ -3,11 +3,24 @@
 How to run the trader without an operator at the keyboard, and the safety
 gates that must be in place before you do.
 
+## Platform support
+
+The project supports two execution environments:
+
+| Platform | Scheduler script | Research driver | Shell |
+|---|---|---|---|
+| **Windows + Codex** | `scripts/daily-cycle.ps1` | Codex Automation / Kimi CLI | PowerShell |
+| **Linux + OpenClaw** | `scripts/daily-cycle.sh` | OpenClaw cron + web_search / Tavily | Bash |
+
+Both wrappers run the identical safe read-only cycle and share the same
+Python engine, SQLite database, and strategy definitions. Pick the platform
+that matches your deployment; both can coexist on different machines.
+
 ## What "unattended" can and cannot do
 
 The `daily-run` state machine orchestrates the deterministic steps (scan,
 calculate, preflight) but **pauses whenever it needs research** and **pauses
-before submitting any order**. Three things can fill the research pause:
+before submitting any order**. Four things can fill the research pause:
 
 1. **Codex** — the active `polymarket` Automation drives
    `daily-run` from the cloud on a 6-hour cadence and produces the research
@@ -17,7 +30,12 @@ before submitting any order**. Three things can fill the research pause:
    lets the agent's own deep-research capability produce the research JSON,
    then validates every file fail-closed. Chain it between `daily-prepare`
    and `daily-finalize`; see README "Research without Codex".
-3. **Manual** — any AI chat following the README manual path. The run simply
+3. **OpenClaw** — `python scripts/openclaw_research.py --run <RUN_ID>` renders
+   the research prompt with OpenClaw-specific instructions, then OpenClaw uses
+   its built-in `web_search` (Brave), `web_fetch`, and Tavily skill to conduct
+   research and write the JSON files. Validate with `--validate-only`. Suitable
+   for unattended operation via OpenClaw cron jobs.
+4. **Manual** — any AI chat following the README manual path. The run simply
    stalls at `awaiting_research`, which is safe but not unattended.
 
 Order submission is always gated by `execution.mode` in `config.toml`
@@ -40,21 +58,30 @@ hand:
 
 ## The wrapper
 
-`scripts/daily-cycle.ps1` runs the safe read-only cycle in one shot:
+Two equivalent wrappers run the safe read-only cycle in one shot:
 
 ```
 health -> db-backup -> daily-run --read-only -> sync -> settle -> reconcile -> notify
 ```
 
-It aborts before `sync`/`settle` if health is degraded, backs up the database
-first, and never submits, cancels, or approves orders. Run it manually to
-verify:
+Both abort before `sync`/`settle` if health is degraded, back up the database
+first, and never submit, cancel, or approve orders.
+
+### Windows (PowerShell)
 
 ```powershell
 pwsh scripts/daily-cycle.ps1
 ```
 
-## Registering a Windows Scheduled Task
+### Linux (Bash)
+
+```bash
+bash scripts/daily-cycle.sh
+# or with a venv:
+source .venv/bin/activate && bash scripts/daily-cycle.sh
+```
+
+## Registering a Windows Scheduled Task (Windows + Codex)
 
 This runs the wrapper every six hours at Beijing time 00:00, 06:00, 12:00,
 18:00 (the task scheduler uses local time; set the machine timezone to
@@ -84,13 +111,52 @@ Notes:
 - `.env.local` is loaded by the trader; confirm the scheduled user can read it.
 - Keep `execution.mode = "manual"`. The schedule only observes and records.
 
+## Registering a Linux cron job (Linux + OpenClaw)
+
+This runs the wrapper every six hours at Beijing time 00:00, 06:00, 12:00,
+18:00. Edit the crontab with `crontab -e` (set the machine timezone to
+Asia/Shanghai or adjust the times):
+
+```bash
+# Polymarket daily cycle — every 6 hours at 00/06/12/18 Beijing time
+0 0,6,12,18 * * * cd /home/$USER/Documents/auto-polymarket-trader && bash scripts/daily-cycle.sh >> logs/daily-cycle.log 2>&1
+```
+
+For OpenClaw-managed scheduling, use an OpenClaw cron job instead of system
+crontab — see the OpenClaw section below.
+
+Notes:
+
+- Ensure the venv is activated or the `python` on PATH is Python 3.12+.
+- Wallet environment variables (`POLYMARKET_*`) must be available, e.g. via
+  `.env.local` in the project directory.
+- Keep `execution.mode = "manual"`. The schedule only observes and records.
+
+### OpenClaw cron integration
+
+Instead of system cron, use OpenClaw's built-in cron system. The cron job
+can run the daily cycle AND conduct research using OpenClaw's tools:
+
+```text
+# OpenClaw cron job (isolated agentTurn)
+Schedule: every 6 hours (00:00, 06:00, 12:00, 18:00 Asia/Shanghai)
+Prompt: "Run the Polymarket daily cycle: cd to ~/Documents/auto-polymarket-trader,
+  activate .venv, run 'python trader.py health'. If healthy, run
+  'python trader.py daily-run --source automation --read-only --hours 48 --json'.
+  Complete research for any awaiting candidates using web_search and web_fetch.
+  Run sync, settle, reconcile. Report actionable changes only."
+```
+
+This integrates the scheduler, researcher, and engine into one OpenClaw
+workflow without needing Codex desktop or Windows Task Scheduler.
+
 ## Enabling auto execution (do this last)
 
 Only after the schedule has run cleanly for several cycles and `notify` is
 proven to reach you:
 
-1. Connect research to an unattended source (Codex Automation unpause, or
-   the Kimi CLI research wrapper above).
+1. Connect research to an unattended source (Codex Automation unpause, the
+   Kimi CLI research wrapper, or the OpenClaw research adapter above).
 2. Set `execution.mode = "auto"` in `config.toml`. Auto mode only skips the
    manual `--approve`; every price, size, fee, geo, and risk gate still
    applies and fail-closes.

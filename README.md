@@ -1,18 +1,38 @@
 # auto-polymarket-trader
 
-Lightweight Codex-operated workflow for Polymarket football 90-minute
-win/draw/loss markets. The project is intentionally script-first: Codex can run
-the workflow, inspect results, and iterate, while Python code handles storage,
-preflight, sizing caps, reporting, and the optional live SDK boundary.
+Lightweight Polymarket football 90-minute win/draw/loss trading system. The
+project is script-first and platform-agnostic: it runs on **Windows + Codex**
+or **Linux + OpenClaw**, while Python code handles storage, preflight, sizing
+caps, reporting, and the optional live SDK boundary.
+
+## Supported platforms
+
+| Platform | Scheduler | Research driver | Shell |
+|---|---|---|---|
+| Windows + Codex | `scripts/daily-cycle.ps1` + Task Scheduler | Codex Automation / Kimi CLI | PowerShell |
+| Linux + OpenClaw | `scripts/daily-cycle.sh` + cron / OpenClaw cron | OpenClaw web_search + Tavily | Bash |
+
+Both modes share the same Python engine, SQLite database schema, strategy
+definitions, and research JSON contract.
 
 ## Setup
 
-```powershell
-python -m pip install -e ".[dev]"
+### Linux (Ubuntu + OpenClaw)
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
 ```
 
 The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
 reports are written to `reports/`.
+
+### Windows (Codex)
+
+```powershell
+python -m pip install -e ".[dev]"
+```
 
 ## Local read-only operations dashboard
 
@@ -198,7 +218,7 @@ cancels an order. A real order remains a separate explicit command:
 python trader.py execute --strategy STRATEGY_ID --approve
 ```
 
-## Research without Codex (Kimi CLI or any AI)
+## Research without Codex (Kimi CLI, OpenClaw, or any AI)
 
 The pipeline is agent-agnostic: the only contract between research and trading
 is a schema-valid `research/<candidate-key>.json`. Codex is one possible
@@ -240,6 +260,31 @@ python scripts/kimi_research.py --run RUN_ID --agent-arg=--yolo
 Use `--dry-run` to inspect the exact prompt before invoking the agent. Any
 agent CLI with a `-p "<prompt>"` headless mode can be substituted via
 `--agent`.
+
+### Automated: OpenClaw as the research worker
+
+On Linux + OpenClaw deployments, the research step can be fully automated
+using OpenClaw's built-in search tools (Brave Search via `web_search`, Tavily
+via the tavily skill, and `web_fetch` for article extraction):
+
+```bash
+# Between daily-prepare and daily-finalize:
+python scripts/openclaw_research.py --run RUN_ID
+python scripts/openclaw_research.py --run RUN_ID --t2   # T-2 recheck pass
+```
+
+The adapter renders the research prompt with OpenClaw-specific instructions.
+OpenClaw then uses `web_search`, `web_fetch`, and the Tavily skill to conduct
+research per the candidate brief, and writes each result as
+`runs/<RUN_ID>/research/<candidate-key>.json`. Validate after completion:
+
+```bash
+python scripts/openclaw_research.py --run RUN_ID --validate-only
+```
+
+For fully unattended operation, an OpenClaw cron job can orchestrate the
+entire cycle: daily-run → research → finalize → sync/settle. See
+[docs/scheduling.md](docs/scheduling.md) for the OpenClaw cron configuration.
 
 ### Engine choice: `--engine agent` vs `--engine gpt-researcher`
 
