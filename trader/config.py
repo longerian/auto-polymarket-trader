@@ -37,6 +37,7 @@ class TradingConfig(BaseModel):
     balanced_single_threshold: UnitFraction = Decimal("0.60")
     t24_hours: PositiveInt = 24
     t2_hours: PositiveInt = 2
+    paper_trading: bool = False  # dry-run mode: run full pipeline but skip actual order placement
 
     @model_validator(mode="after")
     def require_t24_after_t2(self) -> Self:

@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from collections.abc import Callable
 from dataclasses import dataclass, replace
@@ -7,6 +8,28 @@ from decimal import ROUND_DOWN, Decimal, InvalidOperation
 from hashlib import sha256
 from types import SimpleNamespace
 from typing import Any
+
+logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class PaperTradeResult:
+    """Returned by ExecutionService when paper_trading=True.
+
+    Mimics the remote order response shape so upstream code
+    (approvals, operations) can treat it like a real fill.
+    """
+    order_id: str
+    token_id: str
+    side: str
+    price: Decimal
+    size: Decimal
+    status: str = "PAPER"
+    created_at: datetime = None  # type: ignore[assignment]
+
+    @property
+    def taking_order_id(self) -> str:
+        return self.order_id
 
 from trader.diagnostics import REMOTE_DETAIL_CODE, DiagnosticService
 from trader.fees import (
@@ -152,6 +175,26 @@ class ExecutionService:
         draft = preflight.draft
         if preflight_guard is not None:
             preflight_guard(preflight)
+
+        # ── paper-trading intercept ──────────────────────────────
+        paper = getattr(getattr(self, 'config', None), 'trading', None)
+        if paper is not None and getattr(paper, 'paper_trading', False):
+            from trader.execution import PaperTradeResult
+            logger.info(
+                "PAPER MODE — skipping real order for strategy %s "
+                "(token=%s side=%s price=%s size=%s)",
+                strategy_id, draft.token_id, draft.side, draft.price, draft.size,
+            )
+            return PaperTradeResult(
+                order_id=f"paper-{strategy_id}-{int(now.timestamp())}",
+                token_id=draft.token_id,
+                side=draft.side,
+                price=draft.price,
+                size=draft.size,
+                status="PAPER",
+                created_at=now,
+            )
+        # ── end paper-trading intercept ───────────────────────────
 
         prepared = self.live.prepare_gtd(draft)
         local_id = self.storage.reserve_submission(

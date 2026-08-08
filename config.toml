@@ -13,6 +13,7 @@ active_strategy_key = "football_1x2_bounded_loss"
 balanced_single_threshold = "0.60"
 t24_hours = 24
 t2_hours = 2
+paper_trading = true   # ← 设为 true 纸盘模式（不下真单），false 实盘
 
 [auto_trading]
 enabled = true
