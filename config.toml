@@ -7,7 +7,7 @@ unresolved_fraction = "0.08"
 unresolved_cap_usd = "62"
 
 [trading]
-mode = "manual"
+mode = "auto"
 strategy_mode = "conservative"
 active_strategy_key = "football_1x2_bounded_loss"
 balanced_single_threshold = "0.60"
@@ -15,7 +15,7 @@ t24_hours = 24
 t2_hours = 2
 
 [auto_trading]
-enabled = false
+enabled = true
 max_trade_fraction = "0.01"
 max_trade_cap_usd = "8"
 hard_trade_fraction = "0.02"
