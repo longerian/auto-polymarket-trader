@@ -392,6 +392,15 @@ def required_env(name: str) -> str:
     return value
 
 
+# Keys in .env.local that should override the global environment (both upper
+# and lower case variants) so the trader can fix proxy scheme issues without
+# touching system env.  httpx on Linux reads the lower-case variant first.
+_FORCE_OVERRIDE_KEYS = frozenset({
+    "ALL_PROXY", "HTTP_PROXY", "HTTPS_PROXY",
+    "all_proxy", "http_proxy", "https_proxy",
+})
+
+
 def load_local_env(path: Path | None = None) -> None:
     env_path = path or Path.cwd() / ".env.local"
     if not env_path.exists():
@@ -406,7 +415,7 @@ def load_local_env(path: Path | None = None) -> None:
         if not separator:
             continue
         name = name.strip()
-        if not name or name in os.environ:
+        if not name or (name in os.environ and name not in _FORCE_OVERRIDE_KEYS):
             continue
         os.environ[name] = _unquote_env_value(value.strip())
 
