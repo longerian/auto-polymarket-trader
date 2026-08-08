@@ -573,12 +573,23 @@ def build_live_gateway_from_env() -> LiveGateway:
         signature_type=signature_type,
         funder=funder,
     )
-    try:
-        creds = sdk.derive_api_key()
-    except Exception:
-        raise CredentialInitializationError(
-            "unable to derive Polymarket CLOB API credentials"
-        ) from None
+    api_key = os.getenv("POLYMARKET_API_KEY")
+    api_secret = os.getenv("POLYMARKET_API_SECRET")
+    api_passphrase = os.getenv("POLYMARKET_API_PASSPHRASE")
+    if api_key and api_secret and api_passphrase:
+        from py_clob_client_v2 import ApiCreds
+        creds = ApiCreds(
+            api_key=api_key,
+            api_secret=api_secret,
+            api_passphrase=api_passphrase,
+        )
+    else:
+        try:
+            creds = sdk.derive_api_key()
+        except Exception:
+            raise CredentialInitializationError(
+                "unable to derive Polymarket CLOB API credentials"
+            ) from None
     sdk.set_api_creds(creds)
 
     def sdk_factory(candidate_signature_type: int, candidate_funder: str):
