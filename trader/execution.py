@@ -177,22 +177,44 @@ class ExecutionService:
             preflight_guard(preflight)
 
         # ── paper-trading intercept ──────────────────────────────
-        paper = getattr(getattr(self, 'config', None), 'trading', None)
-        if paper is not None and getattr(paper, 'paper_trading', False):
-            from trader.execution import PaperTradeResult
+        paper_cfg = getattr(getattr(self, 'config', None), 'trading', None)
+        if paper_cfg is not None and getattr(paper_cfg, 'paper_trading', False):
             logger.info(
                 "PAPER MODE — skipping real order for strategy %s "
                 "(token=%s side=%s price=%s size=%s)",
                 strategy_id, draft.token_id, draft.side, draft.price, draft.size,
             )
-            return PaperTradeResult(
-                order_id=f"paper-{strategy_id}-{int(now.timestamp())}",
-                token_id=draft.token_id,
-                side=draft.side,
-                price=draft.price,
-                size=draft.size,
+            paper_order_id = f"paper-{strategy_id}-{int(now.timestamp())}"
+            paper_raw = {
+                "paper_trading": True,
+                "token_id": draft.token_id,
+                "side": str(draft.side),
+                "price": str(draft.price),
+                "size": str(draft.size),
+                "strategy_id": strategy_id,
+                "created_at": now.isoformat(),
+            }
+            # Write to DB so the full chain (settle/reconcile/review) works
+            local_id = self.storage.reserve_submission(
+                idempotency_key(draft) + "|paper", strategy_id, now.isoformat()
+            )
+            self.storage.mark_order_prepared(
+                local_id, paper_order_id, draft, now.isoformat()
+            )
+            self.storage.mark_order_submitted(
+                local_id,
+                SimpleNamespace(
+                    order_id=paper_order_id,
+                    status="PAPER",
+                    raw=paper_raw,
+                ),
+                now.isoformat(),
+            )
+            logger.info("PAPER MODE — recorded order %s in DB (local_id=%s)", paper_order_id, local_id)
+            return SimpleNamespace(
+                order_id=paper_order_id,
                 status="PAPER",
-                created_at=now,
+                raw=paper_raw,
             )
         # ── end paper-trading intercept ───────────────────────────
 
