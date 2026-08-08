@@ -42,11 +42,11 @@ def test_auto_trading_defaults_to_disabled_one_percent_policy() -> None:
     assert policy.max_orders_per_day == 3
 
 
-def test_production_config_enables_bounded_auto_pilot() -> None:
+def test_checked_in_config_defaults_to_manual_review_only() -> None:
     config = load_config(PROJECT_ROOT / "config.toml")
 
-    assert config.trading.mode is ExecutionMode.AUTO
-    assert config.auto_trading.enabled is True
+    assert config.trading.mode is ExecutionMode.MANUAL
+    assert config.auto_trading.enabled is False
     assert config.auto_trading.max_trade_fraction == Decimal("0.01")
     assert config.auto_trading.hard_trade_fraction == Decimal("0.02")
     assert config.auto_trading.daily_fraction == Decimal("0.03")

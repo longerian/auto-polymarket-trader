@@ -1,0 +1,35 @@
+# Normalize all repository text to LF in Git and in working trees.
+* text=auto eol=lf
+
+# Source and configuration files are text.
+*.py text eol=lf
+*.ps1 text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.svg text eol=lf
+*.sql text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.example text eol=lf
+
+# Binary/runtime artifacts should never be line-ending normalized.
+*.db binary
+*.db-* binary
+*.sqlite binary
+*.sqlite3 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
