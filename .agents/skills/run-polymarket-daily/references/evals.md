@@ -9,6 +9,25 @@ The Eval Harness is a project-local verification layer. It does not grant tradin
 authority and it never replaces Python risk, preflight, strategy versioning, or
 SQLite as the production source of truth.
 
+## OpenClaw runtime scope
+
+Phase 0 intentionally uses an explicit project bootstrap rather than changing the
+shared OpenClaw workspace or creating a separate OpenClaw agent.
+
+OpenClaw does not automatically treat every Git repository entered with `cd` as a
+new workspace, so a Polymarket cron/task must explicitly:
+
+1. enter `~/Documents/auto-polymarket-trader`;
+2. read the repository `AGENTS.md`;
+3. read this project Eval policy when the task needs eval behavior;
+4. keep those instructions scoped to the current Polymarket task.
+
+Do not rely on this repository's `.agents/skills` being auto-discovered by a
+shared OpenClaw workspace. They are the versioned project policy and are loaded
+explicitly by Polymarket runtime prompts in Phase 0. A future dedicated
+`polymarket` OpenClaw agent/workspace may make this native, but that migration is
+out of scope until the current paper workflow is stable.
+
 ## When to run evals
 
 ### Daily review
