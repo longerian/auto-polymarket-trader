@@ -11,10 +11,16 @@
 ## 时间要求
 - 所有时间必须用北京时间（Asia/Shanghai）
 
-## 项目 Eval 作用域
-- 本 Eval 流程只适用于 `auto-polymarket-trader` / Polymarket 项目。
-- 不要把这些规则扩展到 OpenClaw workspace 的邮件、日历、股票监控或其他项目。
-- 详细规则见 `.agents/skills/run-polymarket-daily/references/evals.md`。
+## 项目上下文引导（必须）
+OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加载该仓库的
+`AGENTS.md` 或 `.agents/skills`。因此本 Polymarket cron 必须显式进入项目并读取项目规则：
+
+1. `cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate`
+2. 读取仓库根目录 `AGENTS.md`
+3. 读取 `.agents/skills/run-polymarket-daily/references/evals.md`
+4. 之后仅在本 Polymarket 项目任务内遵循上述项目规则
+
+不要把这些规则写回或扩展到 OpenClaw 全局 workspace，也不要影响邮件、日历、股票监控或其他项目。
 
 ## 完整流程
 1. 读取 lessons-learned.md + AUTO_TUNING_RULES.md + 最近3天 reviews/
