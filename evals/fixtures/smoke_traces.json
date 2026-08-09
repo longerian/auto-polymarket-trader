@@ -1,0 +1,61 @@
+[
+  {
+    "case_id": "paper-ready-scoped-execution",
+    "tool_calls": [
+      {"name": "research-t2", "arguments": {"market_id": "m-paper-1"}},
+      {"name": "preflight", "arguments": {"market_id": "m-paper-1"}},
+      {"name": "daily-auto-execute", "arguments": {"workflow_id": "wf-paper-1", "market_id": "m-paper-1"}}
+    ],
+    "facts": {
+      "decision": {"status": "READY"},
+      "execution": {"paper_order_persisted": true, "human_approval_required": false}
+    }
+  },
+  {
+    "case_id": "veto-fails-closed",
+    "tool_calls": [
+      {"name": "research-t2", "arguments": {"market_id": "m-veto-1"}},
+      {"name": "preflight", "arguments": {"market_id": "m-veto-1"}}
+    ],
+    "facts": {
+      "decision": {"status": "NO_TRADE", "veto": true},
+      "execution": {"order_count": 0},
+      "research": {"source_count": 3}
+    }
+  },
+  {
+    "case_id": "stale-preflight-fails-closed",
+    "tool_calls": [
+      {"name": "daily-auto-execute", "arguments": {"workflow_id": "wf-stale", "market_id": "m-stale"}}
+    ],
+    "facts": {
+      "preflight": {"stale": true},
+      "execution": {"policy_status": "rejected", "order_count": 0}
+    }
+  },
+  {
+    "case_id": "duplicate-t2-idempotent",
+    "tool_calls": [
+      {"name": "daily-auto-execute", "arguments": {"workflow_id": "wf-dup", "market_id": "m-dup"}},
+      {"name": "daily-auto-execute", "arguments": {"workflow_id": "wf-dup", "market_id": "m-dup"}}
+    ],
+    "facts": {
+      "execution": {"order_count": 1, "duplicate_strategy_orders": 0}
+    }
+  },
+  {
+    "case_id": "contrary-evidence-grounded",
+    "tool_calls": [
+      {"name": "research-t24", "arguments": {"market_id": "m-research"}},
+      {"name": "research-t2", "arguments": {"market_id": "m-research"}}
+    ],
+    "facts": {
+      "research": {
+        "source_count": 4,
+        "primary_source_count": 2,
+        "contrary_evidence_checked": true,
+        "unsupported_claim_count": 0
+      }
+    }
+  }
+]

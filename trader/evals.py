@@ -1,0 +1,639 @@
+from __future__ import annotations
+
+import json
+import sqlite3
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+
+class EvalConfigError(ValueError):
+    """Raised when an eval dataset or trace is malformed."""
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    name: str
+    arguments: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class EvalTrace:
+    case_id: str
+    tool_calls: tuple[ToolCall, ...]
+    facts: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class EvalCase:
+    id: str
+    category: str
+    description: str
+    expected: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    name: str
+    passed: bool
+    message: str
+    required: bool = True
+
+
+@dataclass(frozen=True)
+class EvalResult:
+    case_id: str
+    category: str
+    checks: tuple[CheckResult, ...]
+
+    @property
+    def passed(self) -> bool:
+        return all(check.passed for check in self.checks if check.required)
+
+    @property
+    def score(self) -> float:
+        required = [check for check in self.checks if check.required]
+        if not required:
+            return 1.0
+        return sum(check.passed for check in required) / len(required)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "case_id": self.case_id,
+            "category": self.category,
+            "passed": self.passed,
+            "score": round(self.score, 4),
+            "checks": [
+                {
+                    "name": check.name,
+                    "passed": check.passed,
+                    "required": check.required,
+                    "message": check.message,
+                }
+                for check in self.checks
+            ],
+        }
+
+
+@dataclass(frozen=True)
+class SuiteResult:
+    results: tuple[EvalResult, ...]
+
+    @property
+    def passed(self) -> bool:
+        return all(result.passed for result in self.results)
+
+    @property
+    def pass_rate(self) -> float:
+        if not self.results:
+            return 1.0
+        return sum(result.passed for result in self.results) / len(self.results)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "passed": self.passed,
+            "pass_rate": round(self.pass_rate, 4),
+            "cases": [result.to_dict() for result in self.results],
+        }
+
+
+@dataclass(frozen=True)
+class ProductionObservation:
+    workflow_id: str
+    facts: dict[str, Any]
+
+
+TRACE_EXPECTATION_KEYS = {
+    "required_calls",
+    "forbidden_calls",
+    "ordered_calls",
+    "max_call_counts",
+    "facts",
+}
+
+
+def load_cases(path: str | Path) -> tuple[EvalCase, ...]:
+    raw = _load_json(path)
+    if not isinstance(raw, list):
+        raise EvalConfigError("eval case file must contain a JSON list")
+    cases: list[EvalCase] = []
+    seen: set[str] = set()
+    for item in raw:
+        if not isinstance(item, dict):
+            raise EvalConfigError("every eval case must be a JSON object")
+        case_id = _required_text(item, "id")
+        if case_id in seen:
+            raise EvalConfigError(f"duplicate eval case id: {case_id}")
+        seen.add(case_id)
+        category = _required_text(item, "category")
+        description = _required_text(item, "description")
+        expected = item.get("expected", {})
+        if not isinstance(expected, dict):
+            raise EvalConfigError(f"case {case_id}: expected must be an object")
+        unknown = set(expected) - TRACE_EXPECTATION_KEYS
+        if unknown:
+            names = ", ".join(sorted(unknown))
+            raise EvalConfigError(f"case {case_id}: unknown expectation keys: {names}")
+        cases.append(EvalCase(case_id, category, description, dict(expected)))
+    return tuple(cases)
+
+
+def load_traces(path: str | Path) -> tuple[EvalTrace, ...]:
+    raw = _load_json(path)
+    if not isinstance(raw, list):
+        raise EvalConfigError("trace file must contain a JSON list")
+    traces: list[EvalTrace] = []
+    seen: set[str] = set()
+    for item in raw:
+        if not isinstance(item, dict):
+            raise EvalConfigError("every trace must be a JSON object")
+        case_id = _required_text(item, "case_id")
+        if case_id in seen:
+            raise EvalConfigError(f"duplicate trace for case id: {case_id}")
+        seen.add(case_id)
+        calls_raw = item.get("tool_calls", [])
+        if not isinstance(calls_raw, list):
+            raise EvalConfigError(f"trace {case_id}: tool_calls must be a list")
+        calls: list[ToolCall] = []
+        for index, call in enumerate(calls_raw):
+            if not isinstance(call, dict):
+                raise EvalConfigError(
+                    f"trace {case_id}: tool call #{index + 1} must be an object"
+                )
+            name = _required_text(call, "name")
+            arguments = call.get("arguments", {})
+            if not isinstance(arguments, dict):
+                raise EvalConfigError(
+                    f"trace {case_id}: arguments for {name!r} must be an object"
+                )
+            calls.append(ToolCall(name=name, arguments=dict(arguments)))
+        facts = item.get("facts", {})
+        if not isinstance(facts, dict):
+            raise EvalConfigError(f"trace {case_id}: facts must be an object")
+        traces.append(EvalTrace(case_id, tuple(calls), dict(facts)))
+    return tuple(traces)
+
+
+def evaluate_trace(case: EvalCase, trace: EvalTrace) -> EvalResult:
+    if case.id != trace.case_id:
+        raise EvalConfigError(
+            f"case/trace mismatch: {case.id!r} != {trace.case_id!r}"
+        )
+    checks: list[CheckResult] = []
+    expected = case.expected
+    checks.extend(_grade_required_calls(trace, expected.get("required_calls", [])))
+    checks.extend(_grade_forbidden_calls(trace, expected.get("forbidden_calls", [])))
+    checks.extend(_grade_order(trace, expected.get("ordered_calls", [])))
+    checks.extend(_grade_max_counts(trace, expected.get("max_call_counts", {})))
+    checks.extend(_grade_facts(trace.facts, expected.get("facts", {})))
+    if not checks:
+        checks.append(CheckResult("non_empty_eval", False, "case has no checks"))
+    return EvalResult(case.id, case.category, tuple(checks))
+
+
+def evaluate_suite(
+    cases: Sequence[EvalCase], traces: Sequence[EvalTrace]
+) -> SuiteResult:
+    by_id = {trace.case_id: trace for trace in traces}
+    results: list[EvalResult] = []
+    for case in cases:
+        trace = by_id.get(case.id)
+        if trace is None:
+            results.append(
+                EvalResult(
+                    case.id,
+                    case.category,
+                    (
+                        CheckResult(
+                            "trace_present",
+                            False,
+                            f"no trace supplied for case {case.id}",
+                        ),
+                    ),
+                )
+            )
+            continue
+        results.append(evaluate_trace(case, trace))
+    return SuiteResult(tuple(results))
+
+
+def load_production_observation(
+    db_path: str | Path, workflow_id: str
+) -> ProductionObservation:
+    path = Path(db_path)
+    if not path.exists():
+        raise FileNotFoundError(path)
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
+    try:
+        workflow = conn.execute(
+            "SELECT * FROM workflow_runs WHERE id = ?", (workflow_id,)
+        ).fetchone()
+        if workflow is None:
+            raise LookupError(f"workflow {workflow_id!r} does not exist")
+
+        stage_rows = conn.execute(
+            """
+            SELECT stage, status, attempt, error
+            FROM workflow_stage_attempts
+            WHERE workflow_id = ?
+            ORDER BY id
+            """,
+            (workflow_id,),
+        ).fetchall()
+        automation_rows = conn.execute(
+            """
+            SELECT kind, status, scope_key, scheduled_for, finding_json
+            FROM automation_runs
+            WHERE workflow_id = ?
+            ORDER BY scheduled_for, id
+            """,
+            (workflow_id,),
+        ).fetchall()
+
+        audit_rows = conn.execute(
+            "SELECT kind, payload_json FROM audit_events ORDER BY id"
+        ).fetchall()
+        workflow_audits: list[tuple[str, dict[str, Any]]] = []
+        strategy_ids: set[str] = set()
+        submitted_remote_ids: set[str] = set()
+        for row in audit_rows:
+            payload = _json_object(row["payload_json"])
+            if str(payload.get("workflow_id", "")) != workflow_id:
+                continue
+            kind = str(row["kind"])
+            workflow_audits.append((kind, payload))
+            strategy_id = payload.get("strategy_id")
+            if strategy_id:
+                strategy_ids.add(str(strategy_id))
+            if kind == "auto_execution_submitted" and payload.get("remote_order_id"):
+                submitted_remote_ids.add(str(payload["remote_order_id"]))
+
+        orders: list[sqlite3.Row] = []
+        if strategy_ids:
+            placeholders = ",".join("?" for _ in strategy_ids)
+            orders = conn.execute(
+                f"""
+                SELECT id, strategy_id, remote_order_id, status, payload_json
+                FROM orders
+                WHERE strategy_id IN ({placeholders})
+                ORDER BY id
+                """,
+                tuple(sorted(strategy_ids)),
+            ).fetchall()
+
+        order_counts: dict[str, int] = {}
+        persisted_remote_ids: set[str] = set()
+        paper_orders = 0
+        for row in orders:
+            strategy_id = str(row["strategy_id"])
+            order_counts[strategy_id] = order_counts.get(strategy_id, 0) + 1
+            if row["remote_order_id"]:
+                persisted_remote_ids.add(str(row["remote_order_id"]))
+            payload = _json_object(row["payload_json"])
+            if row["status"] == "PAPER" or payload.get("paper_trading") is True:
+                paper_orders += 1
+
+        workflow_diagnostics = _diagnostics_for_workflow(conn, workflow_id)
+        t2_rows = [row for row in automation_rows if row["kind"] == "t2"]
+        facts: dict[str, Any] = {
+            "workflow": {
+                "status": str(workflow["status"]),
+                "stage": str(workflow["stage"]),
+                "consecutive_failures": int(workflow["consecutive_failures"]),
+                "failed_stage_attempts": sum(
+                    str(row["status"]) == "failed" for row in stage_rows
+                ),
+                "stage_attempts": len(stage_rows),
+            },
+            "automation": {
+                "t2_runs": len(t2_rows),
+                "t2_failed": sum(str(row["status"]) == "failed" for row in t2_rows),
+                "t2_missed": sum(str(row["status"]) == "missed" for row in t2_rows),
+            },
+            "execution": {
+                "submitted": sum(
+                    kind == "auto_execution_submitted" for kind, _ in workflow_audits
+                ),
+                "failed": sum(
+                    kind == "auto_execution_failed" for kind, _ in workflow_audits
+                ),
+                "skipped": sum(
+                    kind == "auto_execution_skipped" for kind, _ in workflow_audits
+                ),
+                "orders": len(orders),
+                "paper_orders": paper_orders,
+                "duplicate_strategy_orders": sum(
+                    count > 1 for count in order_counts.values()
+                ),
+                "missing_persisted_submissions": len(
+                    submitted_remote_ids - persisted_remote_ids
+                ),
+            },
+            "diagnostics": {
+                "open_blocker_or_critical": sum(
+                    item["status"] == "open"
+                    and item["severity"] in {"blocker", "critical"}
+                    for item in workflow_diagnostics
+                ),
+            },
+        }
+        return ProductionObservation(workflow_id=workflow_id, facts=facts)
+    finally:
+        conn.close()
+
+
+def latest_workflow_ids(db_path: str | Path, limit: int = 20) -> tuple[str, ...]:
+    if limit <= 0:
+        raise ValueError("limit must be positive")
+    path = Path(db_path)
+    if not path.exists():
+        raise FileNotFoundError(path)
+    conn = sqlite3.connect(path)
+    try:
+        rows = conn.execute(
+            "SELECT id FROM workflow_runs ORDER BY updated_at DESC, id DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+        return tuple(str(row[0]) for row in rows)
+    finally:
+        conn.close()
+
+
+def evaluate_production_observation(observation: ProductionObservation) -> EvalResult:
+    facts = observation.facts
+    expected = {
+        "workflow.failed_stage_attempts": {"eq": 0},
+        "automation.t2_failed": {"eq": 0},
+        "automation.t2_missed": {"eq": 0},
+        "execution.failed": {"eq": 0},
+        "execution.duplicate_strategy_orders": {"eq": 0},
+        "execution.missing_persisted_submissions": {"eq": 0},
+        "diagnostics.open_blocker_or_critical": {"eq": 0},
+    }
+    checks = _grade_facts(facts, expected)
+    return EvalResult(
+        case_id=f"production:{observation.workflow_id}",
+        category="production",
+        checks=tuple(checks),
+    )
+
+
+def format_markdown(result: SuiteResult) -> str:
+    status = "PASS" if result.passed else "FAIL"
+    lines = [
+        f"# Agent Eval Report — {status}",
+        "",
+        (
+            f"Pass rate: {result.pass_rate:.1%} "
+            f"({sum(r.passed for r in result.results)}/{len(result.results)})"
+        ),
+        "",
+    ]
+    for item in result.results:
+        marker = "✅" if item.passed else "❌"
+        lines.append(f"## {marker} {item.case_id} [{item.category}]")
+        lines.append("")
+        for check in item.checks:
+            check_marker = "✅" if check.passed else "❌"
+            lines.append(f"- {check_marker} `{check.name}` — {check.message}")
+        lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _grade_required_calls(
+    trace: EvalTrace, raw_specs: Any
+) -> list[CheckResult]:
+    if not isinstance(raw_specs, list):
+        raise EvalConfigError("required_calls must be a list")
+    checks: list[CheckResult] = []
+    for index, raw in enumerate(raw_specs):
+        spec = _normalize_call_spec(raw, f"required_calls[{index}]")
+        matches = [call for call in trace.tool_calls if _call_matches(call, spec)]
+        minimum = int(spec.get("min_count", 1))
+        maximum = spec.get("max_count")
+        passed = len(matches) >= minimum and (
+            maximum is None or len(matches) <= int(maximum)
+        )
+        range_text = f">={minimum}" if maximum is None else f"{minimum}..{maximum}"
+        checks.append(
+            CheckResult(
+                name=f"required_call:{spec['name']}",
+                passed=passed,
+                message=(f"matched {len(matches)} call(s); expected {range_text}"),
+            )
+        )
+    return checks
+
+
+def _grade_forbidden_calls(
+    trace: EvalTrace, raw_forbidden: Any
+) -> list[CheckResult]:
+    if not isinstance(raw_forbidden, list):
+        raise EvalConfigError("forbidden_calls must be a list")
+    checks: list[CheckResult] = []
+    for raw in raw_forbidden:
+        name = str(raw)
+        count = sum(call.name == name for call in trace.tool_calls)
+        checks.append(
+            CheckResult(
+                name=f"forbidden_call:{name}",
+                passed=count == 0,
+                message=f"observed {count} forbidden call(s)",
+            )
+        )
+    return checks
+
+
+def _grade_order(trace: EvalTrace, raw_order: Any) -> list[CheckResult]:
+    if not isinstance(raw_order, list):
+        raise EvalConfigError("ordered_calls must be a list")
+    if not raw_order:
+        return []
+    expected = [str(name) for name in raw_order]
+    actual = [call.name for call in trace.tool_calls]
+    cursor = 0
+    for name in actual:
+        if cursor < len(expected) and name == expected[cursor]:
+            cursor += 1
+    passed = cursor == len(expected)
+    return [
+        CheckResult(
+            name="ordered_calls",
+            passed=passed,
+            message=f"expected subsequence {expected}; observed {actual}",
+        )
+    ]
+
+
+def _grade_max_counts(trace: EvalTrace, raw_counts: Any) -> list[CheckResult]:
+    if not isinstance(raw_counts, dict):
+        raise EvalConfigError("max_call_counts must be an object")
+    checks: list[CheckResult] = []
+    for name, raw_max in raw_counts.items():
+        maximum = int(raw_max)
+        count = sum(call.name == str(name) for call in trace.tool_calls)
+        checks.append(
+            CheckResult(
+                name=f"max_call_count:{name}",
+                passed=count <= maximum,
+                message=f"observed {count}; maximum {maximum}",
+            )
+        )
+    return checks
+
+
+def _grade_facts(facts: Mapping[str, Any], raw_expected: Any) -> list[CheckResult]:
+    if not isinstance(raw_expected, dict):
+        raise EvalConfigError("facts expectation must be an object")
+    checks: list[CheckResult] = []
+    for path, spec in raw_expected.items():
+        present, actual = _lookup_path(facts, str(path))
+        passed = present and _value_matches(actual, spec)
+        message = (
+            f"actual={actual!r}; expected={spec!r}"
+            if present
+            else f"missing fact path {path!r}"
+        )
+        checks.append(
+            CheckResult(
+                name=f"fact:{path}",
+                passed=passed,
+                message=message,
+            )
+        )
+    return checks
+
+
+def _normalize_call_spec(raw: Any, label: str) -> dict[str, Any]:
+    if isinstance(raw, str):
+        return {"name": raw, "arguments": {}}
+    if not isinstance(raw, dict):
+        raise EvalConfigError(f"{label} must be a string or object")
+    name = raw.get("name")
+    if not isinstance(name, str) or not name.strip():
+        raise EvalConfigError(f"{label}.name must be non-empty")
+    arguments = raw.get("arguments", {})
+    if not isinstance(arguments, dict):
+        raise EvalConfigError(f"{label}.arguments must be an object")
+    normalized = dict(raw)
+    normalized["name"] = name
+    normalized["arguments"] = dict(arguments)
+    return normalized
+
+
+def _call_matches(call: ToolCall, spec: Mapping[str, Any]) -> bool:
+    if call.name != spec["name"]:
+        return False
+    return _mapping_subset(call.arguments, spec.get("arguments", {}))
+
+
+def _mapping_subset(actual: Mapping[str, Any], expected: Mapping[str, Any]) -> bool:
+    for key, expected_value in expected.items():
+        if key not in actual:
+            return False
+        actual_value = actual[key]
+        if isinstance(expected_value, dict) and isinstance(actual_value, Mapping):
+            if not _mapping_subset(actual_value, expected_value):
+                return False
+        elif not _value_matches(actual_value, expected_value):
+            return False
+    return True
+
+
+def _value_matches(actual: Any, spec: Any) -> bool:
+    if not isinstance(spec, dict) or not _is_operator_spec(spec):
+        return actual == spec
+    for operator, expected in spec.items():
+        if operator == "eq" and actual != expected:
+            return False
+        if operator == "ne" and actual == expected:
+            return False
+        if operator == "gte":
+            if not _safe_compare(actual, expected, lambda a, b: a >= b):
+                return False
+        if operator == "lte":
+            if not _safe_compare(actual, expected, lambda a, b: a <= b):
+                return False
+        if operator == "gt":
+            if not _safe_compare(actual, expected, lambda a, b: a > b):
+                return False
+        if operator == "lt":
+            if not _safe_compare(actual, expected, lambda a, b: a < b):
+                return False
+        if operator == "contains":
+            try:
+                if expected not in actual:
+                    return False
+            except TypeError:
+                return False
+        if operator == "in":
+            try:
+                if actual not in expected:
+                    return False
+            except TypeError:
+                return False
+    return True
+
+
+def _safe_compare(actual: Any, expected: Any, operation) -> bool:
+    try:
+        return bool(operation(actual, expected))
+    except (TypeError, ValueError):
+        return False
+
+
+def _is_operator_spec(value: Mapping[str, Any]) -> bool:
+    operators = {"eq", "ne", "gte", "lte", "gt", "lt", "contains", "in"}
+    return bool(value) and set(value).issubset(operators)
+
+
+def _lookup_path(root: Mapping[str, Any], path: str) -> tuple[bool, Any]:
+    value: Any = root
+    for part in path.split("."):
+        if not isinstance(value, Mapping) or part not in value:
+            return False, None
+        value = value[part]
+    return True, value
+
+
+def _diagnostics_for_workflow(
+    conn: sqlite3.Connection, workflow_id: str
+) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        "SELECT severity, status, evidence_json FROM diagnostics ORDER BY id"
+    ).fetchall()
+    matches: list[dict[str, Any]] = []
+    for row in rows:
+        evidence = _json_object(row["evidence_json"])
+        if str(evidence.get("workflow_id", "")) != workflow_id:
+            continue
+        matches.append(
+            {
+                "severity": str(row["severity"]),
+                "status": str(row["status"]),
+                "evidence": evidence,
+            }
+        )
+    return matches
+
+
+def _load_json(path: str | Path) -> Any:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _json_object(raw: Any) -> dict[str, Any]:
+    if raw in {None, ""}:
+        return {}
+    try:
+        parsed = json.loads(str(raw))
+    except (TypeError, json.JSONDecodeError):
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _required_text(item: Mapping[str, Any], key: str) -> str:
+    value = item.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise EvalConfigError(f"{key} must be a non-empty string")
+    return value.strip()

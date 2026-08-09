@@ -1,6 +1,6 @@
 ---
 name: run-polymarket-daily
-description: Use when Codex operates this repository's Polymarket 90-minute football workflow by scanning or researching matches, comparing strategies, checking holdings or performance, resuming a daily run, handling diagnostics, running preflight or synchronization, operating the bounded automatic T-2 pilot, opening the local read-only dashboard, or explicitly approving the exact displayed strategy.
+description: Use when operating or maintaining this repository's Polymarket 90-minute football Agent workflow: scanning or researching matches, comparing strategies, checking holdings or performance, resuming a daily run, handling diagnostics, running preflight or synchronization, operating the bounded automatic T-2 pilot, opening the local read-only dashboard, explicitly approving the exact displayed strategy, or changing this project's OpenClaw prompts, skills, cron/orchestration, or eval behavior.
 ---
 
 # Run Polymarket Daily
@@ -41,6 +41,10 @@ Load only the reference needed for the current action:
   approval.
 - Read [references/automation.md](references/automation.md) for a six-hour base
   run or a match-specific T-2 directive.
+- Read [references/evals.md](references/evals.md) when running the Polymarket
+  daily review, diagnosing a production anomaly, or changing this repository's
+  OpenClaw prompt/skill/cron/orchestration/eval behavior. This eval policy is
+  project-scoped and must not be applied to unrelated OpenClaw workspace tasks.
 
 For research/report-only requests, keep trading disabled and finish after local
 artifacts and an evidence-backed summary. An auto-enabled T-2 task may use only
