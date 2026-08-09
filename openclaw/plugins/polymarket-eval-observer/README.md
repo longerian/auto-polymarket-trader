@@ -2,9 +2,12 @@
 
 Phase 1 read-only OpenClaw runtime observer.
 
-The plugin activates only when `before_agent_run` sees the exact marker
-`POLYMARKET_EVAL_TRACE_V1` in the current prompt. It never blocks a tool call,
-rewrites parameters, requests approval, or changes a model/tool surface.
+The plugin activates only when `before_agent_run` sees an existing Polymarket
+prompt signature (scan, daily review, or T-2). An optional explicit marker is also
+supported, but no production prompt change is required for Phase 1 deployment.
+
+It never blocks a tool call, rewrites parameters, requests approval, or changes a
+model/tool surface.
 
 It records bounded metadata only:
 
@@ -34,7 +37,6 @@ plugins: {
     "polymarket-eval-observer": {
       hooks: { allowConversationAccess: true },
       config: {
-        marker: "POLYMARKET_EVAL_TRACE_V1",
         outputDir: "~/Documents/auto-polymarket-trader/data/eval-traces/raw"
       }
     }
@@ -48,5 +50,14 @@ Then restart/reload the Gateway and verify:
 openclaw plugins inspect polymarket-eval-observer --runtime --json
 ```
 
-Do not deploy the observer by editing the T-2 execution command. Scoping is done
-by the prompt marker already versioned in the Polymarket cron prompts.
+No cron message, T-2 command, or trading policy needs to change. The observer
+scopes itself from the existing Polymarket prompt signatures and records only
+matching runs.
+
+Normalize one captured run with:
+
+```bash
+python scripts/normalize_openclaw_trace.py \
+  data/eval-traces/raw/<run-id>.jsonl \
+  --output data/eval-traces/normalized/<run-id>.json
+```
