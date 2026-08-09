@@ -9,6 +9,13 @@
 原因：isolated session 没有 cron add 权限（2026-08-09 实测确认，wake 和 add 都失败）。
 扫描需要能直接创建 T-2 one-shot 任务，所以必须跑在有完整权限的主 session 上。
 
+## 大标题（必须）
+报告开头必须有：# 🔍 每日扫描报告 | YYYY-MM-DD HH:00（📝纸盘模式）
+
+## 时间要求
+- 所有时间必须用北京时间（Asia/Shanghai）
+- 比赛开赛时间、T-2 触发时间、报告时间戳全部标注北京时间
+
 ## 完整流程
 1. health + db-backup
 2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md + 检查熔断
@@ -18,6 +25,7 @@
 6. sync + settle + reconcile
 7. T-2 调度：cron list 检查 → 缺失则 cron add 创建 one-shot（isolated, deleteAfterRun）
    T-2 prompt 内含 daily-auto-execute（不是 execute --paper）
+   T-2 大标题：# ⚽ T-2 确认：队名A（English A）vs 队名B（English B）
 8. 决策日志 + 记忆备份 + 汇总报告
 
 ## T-2 执行命令（重要！）

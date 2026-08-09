@@ -1,5 +1,5 @@
 # OpenClaw Cron Manifest — Polymarket Trading Bot
-# Exported: 2026-08-09 (updated)
+# Exported: 2026-08-09 (latest sync)
 # Secret-free: contains NO API keys, tokens, or private keys
 
 # ============================================================
@@ -24,12 +24,13 @@
     每6小时扫描 Polymarket 赛事，执行 T-24 研究、策略评估。
     自动创建 T-2 one-shot cron 任务。
     纸盘模式：daily-auto-execute 自动执行，无需人工 approve。
+    大标题：# 🔍 每日扫描报告
 
 - name: "Polymarket 每日赛后复盘"
   id: "dec9d961-20b6-496c-881d-d39ebe05606e"
   schedule:
     kind: cron
-    expr: "0 17 * * *"
+    expr: "0 21 * * *"  # 每天晚上 21:00 北京时间
     tz: Asia/Shanghai
   sessionTarget: isolated
   delivery:
@@ -40,7 +41,8 @@
   timeoutSeconds: 600
   prompt_file: prompts/daily-review.md
   description: >
-    每天下午17:00执行赛后复盘：纸盘结算、归因分析、策略调优。
+    每天晚上21:00执行赛后复盘：纸盘结算、归因分析、策略调优。
+    大标题：# 📊 每日复盘
 
 # ============================================================
 # One-Shot T-2 Jobs (template — recreated per match cycle)
@@ -49,11 +51,13 @@
 # T-2 本身跑在 isolated session。
 # 执行命令：daily-auto-execute --workflow <wf> --market <market> --json
 # ❌ 不要用 execute --strategy xxx --paper（无效命令）
+# 大标题：# ⚽ T-2 确认：队名A（English A）vs 队名B（English B）
+# 所有时间标注北京时间
 
 - name_template: "Polymarket T-2: {home_team_zh}（{home_team_en}）vs {away_team_zh}（{away_team_en}）{date} {time}"
   schedule_template:
     kind: at
-    at: "{match_start_iso_minus_2h}"
+    at: "{match_start_iso_minus_2h}"  # UTC ISO 格式，OpenClaw 按 UTC 解释
   sessionTarget: isolated
   delivery:
     mode: announce
