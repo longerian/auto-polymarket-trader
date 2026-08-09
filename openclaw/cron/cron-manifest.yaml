@@ -1,0 +1,115 @@
+# OpenClaw Cron Manifest — Polymarket Trading Bot
+# Exported: 2026-08-09
+# Secret-free: contains NO API keys, tokens, or private keys
+# Purpose: Reconstruct Agent scheduling behavior on a new machine
+
+# ============================================================
+# Recurring Jobs
+# ============================================================
+
+- name: "Polymarket 6小时周期扫描"
+  id: "21732329-dde6-4434-b956-0fe9f5d5d905"
+  schedule:
+    kind: cron
+    expr: "0 0,6,12,18 * * *"
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+  deleteAfterRun: false
+  timeoutSeconds: 600
+  prompt_file: prompts/scan-6h.md
+  description: >
+    每6小时扫描 Polymarket 赛事，执行 T-24 研究、策略评估。
+    纸盘模式：运行完整流程但不下真单。
+    输出中文报告到 #polymarket 频道。
+
+- name: "Polymarket 每日赛后复盘"
+  id: "dec9d961-20b6-496c-881d-d39ebe05606e"
+  schedule:
+    kind: cron
+    expr: "0 17 * * *"
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+  deleteAfterRun: false
+  timeoutSeconds: 600
+  prompt_file: prompts/daily-review.md
+  description: >
+    每天下午17:00执行赛后复盘：纸盘结算、归因分析、策略调优。
+    更新 lessons-learned.md 和 AUTO_TUNING_RULES.md。
+    备份记忆到 GitHub。
+
+# ============================================================
+# One-Shot T-2 Jobs (template — recreated per match cycle)
+# ============================================================
+# T-2 任务由主 session 在每次扫描发现 READY 比赛后手动创建。
+# isolated session 无创建 cron 权限。
+# 每个任务 deleteAfterRun=true，跑完自动删除。
+# 以下为模板，实际任务按比赛信息填充。
+
+- name_template: "Polymarket T-2: {home_team_zh}（{home_team_en}）vs {away_team_zh}（{away_team_en}）{date} {time}"
+  schedule_template:
+    kind: at
+    at: "{match_start_iso_minus_2h}"
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1535132427918385212"
+  deleteAfterRun: true
+  timeoutSeconds: 300
+  prompt_file: prompts/t2-confirm.md
+  description: >
+    开赛前2小时二次确认：搜索最新伤停/首发，对比 T-24 研究结果，
+    运行 preflight 检查策略状态。如出现重大变化标记 NO_TRADE。
+    否则报告 READY 等待人工 approve。
+
+# ============================================================
+# Current Active T-2 Jobs (as of 2026-08-09 12:00 UTC)
+# ============================================================
+
+- name: "T-2: 科里蒂巴（Coritiba）vs 沙佩科恩斯（Chapecoense）"
+  id: "3984a2be-7bf6-455f-b54a-05732b426e82"
+  match: m009, 巴甲
+  schedule:
+    kind: at
+    at: "2026-08-09T17:00:00+08:00"
+  status: pending
+
+- name: "T-2: 克鲁塞罗（Cruzeiro）vs 米拉索尔（Mirassol）"
+  id: "99fe7f64-c6a2-4a7b-b9b9-136f78178a1f"
+  match: m011, 巴甲
+  schedule:
+    kind: at
+    at: "2026-08-09T20:00:00+08:00"
+  status: pending
+
+- name: "T-2: 巴伊亚（Bahia）vs 达伽马（Vasco da Gama）"
+  id: "ee8de717-7e59-44e4-a882-5aedafae6fc4"
+  match: m012, 巴甲
+  schedule:
+    kind: at
+    at: "2026-08-10T01:00:00+08:00"
+  status: pending
+
+- name: "T-2: 帕尔梅拉斯（Palmeiras）vs 国际（Internacional）"
+  id: "1c0018e9-978a-4837-aac6-da993e1032e3"
+  match: m013, 巴甲
+  schedule:
+    kind: at
+    at: "2026-08-10T01:00:00+08:00"
+  status: pending
+
+- name: "T-2: 弗拉门戈（Flamengo）vs 维多利亚（Vitória）"
+  id: "ee9585ad-43a6-4c56-9c08-a76688d31332"
+  match: m016, 巴甲
+  schedule:
+    kind: at
+    at: "2026-08-10T04:30:00+08:00"
+  status: pending
