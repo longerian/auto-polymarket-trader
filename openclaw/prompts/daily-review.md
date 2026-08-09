@@ -22,6 +22,12 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 
 不要把这些规则写回或扩展到 OpenClaw 全局 workspace，也不要影响邮件、日历、股票监控或其他项目。
 
+## ⚠️ 统计数据原则（重要！）
+- **DB（strategy_results 表）是唯一 source of truth**
+- 统计数据（场次、胜率、盈亏）必须从 DB 聚合查询，禁止 AI 估算或手写
+- 复盘文件（reviews/）只做定性归因分析，不做定量统计
+- lessons-learned.md 的数字必须可追溯回 DB 查询结果
+
 ## 完整流程
 1. 读取 lessons-learned.md + AUTO_TUNING_RULES.md + 最近3天 reviews/
 2. 纸盘结算：python scripts/paper_settle.py --dry-run → 搜比赛结果 → 写 strategy_results
@@ -43,5 +49,5 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 ### 归因分析
 ### 🧪 Agent Production Eval
 ### 🎚️ 策略调优
-### 📈 胜率追踪
+### 📈 胜率追踪（DB 聚合数据）
 ### 经验教训
