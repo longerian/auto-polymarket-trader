@@ -434,16 +434,34 @@ class PublicPolymarket:
             self.sleep(seconds)
 
     def request_books(self, token_ids: list[str]) -> Any:
-        try:
-            response = self.http.post(
-                f"{CLOB}/books",
-                json=[{"token_id": token_id} for token_id in token_ids],
-            )
-            if response.status_code >= 400:
-                response.raise_for_status()
-            return response.json()
-        except httpx.HTTPError as exc:
-            raise PublicDataUnavailable("public data unavailable") from exc
+        delays = (0.50, 1.00)
+        last_error: BaseException | None = None
+        for attempt in range(3):
+            try:
+                response = self.http.post(
+                    f"{CLOB}/books",
+                    json=[{"token_id": token_id} for token_id in token_ids],
+                )
+                if response.status_code == 429 or response.status_code >= 500:
+                    raise _RetryableStatus(response.status_code)
+                if response.status_code >= 400:
+                    response.raise_for_status()
+                data = response.json()
+                # Verify books are not empty (bids/asks can be [] but book must exist)
+                if not data or not isinstance(data, list):
+                    raise _RetryableStatus(503)
+                return data
+            except (httpx.TimeoutException, _RetryableStatus) as exc:
+                last_error = exc
+                if attempt == 2:
+                    break
+                self._delay(delays[attempt])
+            except httpx.HTTPError as exc:
+                last_error = exc
+                if attempt == 2:
+                    break
+                self._delay(delays[attempt])
+        raise PublicDataUnavailable("public data unavailable") from last_error
 
 
 class _RetryableStatus(Exception):

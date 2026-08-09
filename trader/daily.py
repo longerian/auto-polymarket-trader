@@ -390,7 +390,9 @@ def finalize_daily_run(
                 plan=plan,
             )
         if run_dir.exists():
-            raise FileExistsError(f"incomplete T24 strategy attempt exists: {run_id}")
+            # Incomplete attempt directory — clean up and retry (idempotent)
+            import shutil
+            shutil.rmtree(run_dir, ignore_errors=True)
         _snapshot_t24_inputs(daily_run_dir, run_dir, manifest)
         manifest = DailyManifest.model_validate_json(
             (run_dir / "candidates.json").read_text(encoding="utf-8")
