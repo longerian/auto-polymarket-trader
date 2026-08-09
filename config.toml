@@ -25,7 +25,7 @@ daily_fraction = "0.03"
 daily_cap_usd = "24"
 unresolved_fraction = "0.03"
 unresolved_cap_usd = "24"
-max_orders_per_day = 3
+max_orders_per_day = 10  # 纸盘模式放宽到10，实盘恢复3
 max_preflight_age_seconds = 120
 
 [competitions]
