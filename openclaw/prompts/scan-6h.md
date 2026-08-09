@@ -5,7 +5,7 @@
 
 执行 Polymarket 每日交易周期（每6小时）。所有内容必须用中文。所有时间使用北京时间（Asia/Shanghai）显示和调度。
 
-⚠️ 当前为纸盘模式（paper_trading=true）：运行完整流程但不下真单。
+⚠️ 当前为纸盘模式（paper_trading=true）：运行完整流程，自动执行纸盘交易，无需人工 approve。
 
 ## 语言要求（重要！）
 - 所有输出必须用中文
@@ -29,7 +29,11 @@
 7. 对 awaiting_research 比赛执行多层研究（Tavily → Twitter → web_search）
 8. python trader.py daily-finalize --run <RUN_ID>
 9. python trader.py sync && python trader.py settle && python trader.py reconcile
-10. T-2 状态检查（cron list 对比，报告 ✅已有/⚠️需创建）
+10. T-2 调度（全自动）：cron list 检查 → 缺失则 cron add 创建 one-shot（含纸盘自动 execute）
 11. 决策日志写入
 12. 记忆备份
 13. 汇总报告发送 #polymarket
+
+## 交易模式策略
+- 纸盘模式（当前）：T-2 READY 后自动执行 trader.py execute --paper，无需人工 approve
+- 实盘模式：T-2 READY 后等待人工 approve（未来可通过 config 切换为全自动）
