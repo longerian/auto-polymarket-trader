@@ -743,6 +743,12 @@ def _finalize_candidate(
         storage.supersede_strategies(
             candidate.market_id, tuple(saved_strategy_ids)
         )
+    elif phase == "T24" and saved_strategy_ids:
+        # Supersede older T24 candidate strategies for the same market
+        # to prevent duplicate strategy accumulation across fingerprints
+        storage.supersede_strategies(
+            candidate.market_id, tuple(saved_strategy_ids)
+        )
 
     comparison_tuple = tuple(comparisons)
     conservative = next(
