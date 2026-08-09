@@ -6,13 +6,14 @@
 # Recurring Jobs
 # ============================================================
 
-- name: "Polymarket 6小时周期扫描"
+- name: "Polymarket 每日扫描（08:00主力+20:00补充）"
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
   schedule:
     kind: cron
-    expr: "0 0,6,12,18 * * *"
+    expr: "0 8,20 * * *"
     tz: Asia/Shanghai
   sessionTarget: current  # 绑定主 session（isolated 无 cron add 权限）
+  # ⚠️ sessionTarget 必须单独 patch，不能和 schedule 一起改
   delivery:
     mode: announce
     channel: discord
@@ -21,10 +22,8 @@
   timeoutSeconds: 600
   prompt_file: prompts/scan-6h.md
   description: >
-    每6小时扫描 Polymarket 赛事，执行 T-24 研究、策略评估。
-    自动创建 T-2 one-shot cron 任务。
-    纸盘模式：daily-auto-execute 自动执行，无需人工 approve。
-    大标题：# 🔍 每日扫描报告
+    每天2次扫描（08:00+20:00 北京时间）。T-24研究+策略生成+T-2调度。
+    纸盘模式全自动。大标题：# 🔍 每日扫描报告
 
 - name: "Polymarket 每日赛后复盘"
   id: "dec9d961-20b6-496c-881d-d39ebe05606e"
@@ -41,7 +40,7 @@
   timeoutSeconds: 600
   prompt_file: prompts/daily-review.md
   description: >
-    每天晚上21:00执行赛后复盘：纸盘结算、归因分析、策略调优。
+    每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。
     大标题：# 📊 每日复盘
 
 # ============================================================
@@ -53,16 +52,17 @@
 # ❌ 不要用 execute --strategy xxx --paper（无效命令）
 # 大标题：# ⚽ T-2 确认：队名A（English A）vs 队名B（English B）
 # 所有时间标注北京时间
+# timeout: 600s
 
 - name_template: "Polymarket T-2: {home_team_zh}（{home_team_en}）vs {away_team_zh}（{away_team_en}）{date} {time}"
   schedule_template:
     kind: at
-    at: "{match_start_iso_minus_2h}"  # UTC ISO 格式，OpenClaw 按 UTC 解释
+    at: "{match_start_iso_minus_2h}"  # UTC ISO 格式
   sessionTarget: isolated
   delivery:
     mode: announce
     channel: discord
     to: "1535132427918385212"
   deleteAfterRun: true
-  timeoutSeconds: 300
+  timeoutSeconds: 600
   prompt_file: prompts/t2-confirm.md
