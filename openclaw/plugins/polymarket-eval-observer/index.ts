@@ -47,7 +47,9 @@ function isPolymarketPrompt(prompt: unknown, config: ObserverConfig): boolean {
   const marker = config.marker ?? DEFAULT_MARKER;
   if (marker && prompt.includes(marker)) return true;
   const signatures = config.promptSignatures ?? DEFAULT_SIGNATURES;
-  return signatures.some((signature) => signature.length > 0 && prompt.includes(signature));
+  return signatures.some(
+    (signature) => signature.length > 0 && prompt.includes(signature),
+  );
 }
 
 function shouldRedact(key: string, configured?: string[]): boolean {
@@ -67,18 +69,28 @@ function shouldRedact(key: string, configured?: string[]): boolean {
 
 function sanitize(value: unknown, redactKeys?: string[], depth = 0): unknown {
   if (depth > 5) return "[truncated-depth]";
-  if (value === null || typeof value === "number" || typeof value === "boolean") {
+  if (
+    value === null ||
+    typeof value === "number" ||
+    typeof value === "boolean"
+  ) {
     return value;
   }
   if (typeof value === "string") {
-    return value.length <= 4096 ? value : `${value.slice(0, 4096)}...[truncated]`;
+    return value.length <= 4096
+      ? value
+      : `${value.slice(0, 4096)}...[truncated]`;
   }
   if (Array.isArray(value)) {
-    return value.slice(0, 100).map((item) => sanitize(item, redactKeys, depth + 1));
+    return value
+      .slice(0, 100)
+      .map((item) => sanitize(item, redactKeys, depth + 1));
   }
   if (typeof value === "object") {
     const output: Record<string, unknown> = {};
-    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+    for (const [key, item] of Object.entries(
+      value as Record<string, unknown>,
+    )) {
       output[key] = shouldRedact(key, redactKeys)
         ? "[REDACTED]"
         : sanitize(item, redactKeys, depth + 1);
@@ -88,13 +100,30 @@ function sanitize(value: unknown, redactKeys?: string[], depth = 0): unknown {
   return String(value);
 }
 
-async function writeEvent(run: ActiveRun, payload: Record<string, unknown>): Promise<void> {
+async function writeEvent(
+  run: ActiveRun,
+  payload: Record<string, unknown>,
+): Promise<void> {
   await mkdir(dirname(run.outputPath), { recursive: true });
   await appendFile(
     run.outputPath,
     `${JSON.stringify({ ts: new Date().toISOString(), ...payload })}\n`,
     "utf8",
   );
+}
+
+async function safeWrite(
+  api: any,
+  run: ActiveRun,
+  payload: Record<string, unknown>,
+): Promise<void> {
+  try {
+    await writeEvent(run, payload);
+  } catch (error) {
+    api.logger.warn(
+      `polymarket eval observer write failed for ${run.runId}: ${String(error)}`,
+    );
+  }
 }
 
 function outputPathFor(runId: string, config: ObserverConfig): string {
@@ -120,7 +149,7 @@ export default definePluginEntry({
         outputPath: outputPathFor(runId, config),
       };
       activeRuns.set(runId, active);
-      await writeEvent(active, {
+      await safeWrite(api, active, {
         type: "run_started",
         run_id: runId,
         job_id: active.jobId,
@@ -136,7 +165,7 @@ export default definePluginEntry({
       const active = activeRuns.get(runId);
       if (!active) return;
       const config = configFrom(event);
-      await writeEvent(active, {
+      await safeWrite(api, active, {
         type: "tool_call_started",
         run_id: runId,
         tool_call_id: event?.toolCallId,
@@ -151,7 +180,7 @@ export default definePluginEntry({
       if (!runId) return;
       const active = activeRuns.get(runId);
       if (!active) return;
-      await writeEvent(active, {
+      await safeWrite(api, active, {
         type: "tool_call_ended",
         run_id: runId,
         tool_call_id: event?.toolCallId,
@@ -166,7 +195,7 @@ export default definePluginEntry({
       if (!runId) return;
       const active = activeRuns.get(runId);
       if (!active) return;
-      await writeEvent(active, {
+      await safeWrite(api, active, {
         type: "model_call_started",
         run_id: runId,
         call_id: event?.callId,
@@ -180,7 +209,7 @@ export default definePluginEntry({
       if (!runId) return;
       const active = activeRuns.get(runId);
       if (!active) return;
-      await writeEvent(active, {
+      await safeWrite(api, active, {
         type: "model_call_ended",
         run_id: runId,
         call_id: event?.callId,
@@ -197,7 +226,7 @@ export default definePluginEntry({
       if (!runId) return;
       const active = activeRuns.get(runId);
       if (!active) return;
-      await writeEvent(active, {
+      await safeWrite(api, active, {
         type: "run_ended",
         run_id: runId,
         success: event?.success,
