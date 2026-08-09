@@ -1,5 +1,4 @@
 # Polymarket 每日扫描 Prompt
-# POLYMARKET_EVAL_TRACE_V1
 # ID: 21732329-dde6-4434-b956-0fe9f5d5d905
 # Schedule: 0 8,20 * * * Asia/Shanghai（每天2次：08:00主力+20:00补充）
 # sessionTarget: current (绑定主 session，因为 isolated 无 cron 创建权限)
