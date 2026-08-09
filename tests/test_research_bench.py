@@ -74,7 +74,11 @@ def test_judge_disagreement_requires_human_review():
 
 def test_blind_packet_removes_hindsight_fields_recursively():
     packet = make_blind_packet(
-        {"id": "c1", "final_score": "2-1", "context": {"closing_price": 0.7, "team": "A"}}
+        {
+            "id": "c1",
+            "final_score": "2-1",
+            "context": {"closing_price": 0.7, "team": "A"},
+        }
     )
     assert "final_score" not in packet
     assert "closing_price" not in packet["context"]
