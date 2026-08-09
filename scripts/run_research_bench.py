@@ -21,7 +21,9 @@ from trader.research_bench import (  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run ResearchBench / VetoBench workflows.")
+    parser = argparse.ArgumentParser(
+        description="Run ResearchBench / VetoBench workflows."
+    )
     sub = parser.add_subparsers(dest="command", required=True)
 
     grade = sub.add_parser("grade")
@@ -47,7 +49,11 @@ def main() -> int:
         )
         _write(args.silver_output, silver)
         _write(args.review_output, review)
-        print(json.dumps({"silver": len(silver), "needs_review": len(review)}, indent=2))
+        print(
+            json.dumps(
+                {"silver": len(silver), "needs_review": len(review)}, indent=2
+            )
+        )
         return 0
     if args.command == "blind-packet":
         payload = make_blind_packet(load_json(args.case))
@@ -56,9 +62,14 @@ def main() -> int:
         return 0
 
     cases = {str(item["id"]): item for item in load_json(args.cases)}
-    attempts = {str(item["case_id"]): item["research"] for item in load_json(args.attempts)}
+    attempts = {
+        str(item["case_id"]): item["research"]
+        for item in load_json(args.attempts)
+    }
     labels = (
-        {str(item["case_id"]): item for item in load_json(args.labels)} if args.labels else {}
+        {str(item["case_id"]): item for item in load_json(args.labels)}
+        if args.labels
+        else {}
     )
     grades = [
         grade_research_case(case, attempts[case_id], labels.get(case_id))
@@ -77,7 +88,10 @@ def main() -> int:
 
 def _write(path: Path, payload: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":
