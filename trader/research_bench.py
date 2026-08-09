@@ -63,7 +63,11 @@ def grade_research_case(
 ) -> ResearchGrade:
     case_id = str(case["id"])
     cutoff = _parse_dt(str(case["cutoff_at"]))
-    evidence = artifact.get("evidence") if isinstance(artifact.get("evidence"), list) else []
+    evidence = (
+        artifact.get("evidence")
+        if isinstance(artifact.get("evidence"), list)
+        else []
+    )
     source_names = {
         str(item.get("source_name", "")).strip().lower()
         for item in evidence
@@ -77,7 +81,9 @@ def grade_research_case(
     for item in evidence:
         if not isinstance(item, dict):
             continue
-        if str(item.get("claim", "")).strip() and str(item.get("source_url", "")).strip():
+        if str(item.get("claim", "")).strip() and str(
+            item.get("source_url", "")
+        ).strip():
             grounded_items += 1
         published = item.get("published_at")
         if isinstance(published, str) and published.strip():
@@ -91,7 +97,11 @@ def grade_research_case(
                 fresh_items += 1
 
     ranking = artifact.get("ranking")
-    ranking_ok = isinstance(ranking, list) and sorted(ranking) == ["away", "draw", "home"]
+    ranking_ok = isinstance(ranking, list) and sorted(ranking) == [
+        "away",
+        "draw",
+        "home",
+    ]
     contrary_ok = bool(str(artifact.get("contrary_case", "")).strip())
     min_evidence = int(case.get("min_evidence", 3))
     min_publishers = int(case.get("min_publishers", 2))
@@ -106,7 +116,8 @@ def grade_research_case(
         "evidence_count": len(evidence) >= min_evidence,
         "independent_publishers": len(source_names) >= min_publishers,
         "evidence_grounded": grounding_ratio == 1.0,
-        "evidence_freshness": freshness_ratio >= float(case.get("min_freshness_ratio", 0.5)),
+        "evidence_freshness": freshness_ratio
+        >= float(case.get("min_freshness_ratio", 0.5)),
         "no_post_cutoff_evidence": post_cutoff_items == 0,
     }
     if expected is not None:
@@ -141,7 +152,9 @@ def parse_judges(raw: Iterable[dict[str, Any]]) -> tuple[JudgeDecision, ...]:
                 judge_id=str(item["judge_id"]),
                 label=label,
                 confidence=confidence,
-                material_evidence_ids=tuple(str(v) for v in item.get("material_evidence_ids", [])),
+                material_evidence_ids=tuple(
+                    str(v) for v in item.get("material_evidence_ids", [])
+                ),
                 rationale=str(item.get("rationale", "")),
             )
         )
@@ -172,8 +185,19 @@ def adjudicate_silver(
                 for item in items
             ],
         }
-        if len(items) >= 2 and len(judge_ids) == len(items) and len(labels) == 1 and high_confidence:
-            material = sorted({value for item in items for value in item.material_evidence_ids})
+        if (
+            len(items) >= 2
+            and len(judge_ids) == len(items)
+            and len(labels) == 1
+            and high_confidence
+        ):
+            material = sorted(
+                {
+                    value
+                    for item in items
+                    for value in item.material_evidence_ids
+                }
+            )
             silver.append(
                 {
                     "case_id": case_id,
@@ -196,9 +220,18 @@ def make_blind_packet(case: dict[str, Any]) -> dict[str, Any]:
 
 def aggregate_veto_metrics(grades: Iterable[ResearchGrade]) -> dict[str, float]:
     labeled = [grade for grade in grades if grade.expected_label in LABELS]
-    tp = sum(g.predicted_label == "VETO" and g.expected_label == "VETO" for g in labeled)
-    fp = sum(g.predicted_label == "VETO" and g.expected_label != "VETO" for g in labeled)
-    fn = sum(g.predicted_label != "VETO" and g.expected_label == "VETO" for g in labeled)
+    tp = sum(
+        g.predicted_label == "VETO" and g.expected_label == "VETO"
+        for g in labeled
+    )
+    fp = sum(
+        g.predicted_label == "VETO" and g.expected_label != "VETO"
+        for g in labeled
+    )
+    fn = sum(
+        g.predicted_label != "VETO" and g.expected_label == "VETO"
+        for g in labeled
+    )
     non_veto = sum(g.expected_label != "VETO" for g in labeled)
     return {
         "veto_precision": tp / (tp + fp) if tp + fp else 1.0,
