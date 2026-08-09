@@ -5,6 +5,7 @@ import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 
 type ObserverConfig = {
   marker?: string;
+  promptSignatures?: string[];
   outputDir?: string;
   redactKeys?: string[];
 };
@@ -18,6 +19,11 @@ type ActiveRun = {
 };
 
 const DEFAULT_MARKER = "POLYMARKET_EVAL_TRACE_V1";
+const DEFAULT_SIGNATURES = [
+  "Polymarket 每日扫描 Prompt",
+  "Polymarket 每日赛后复盘 Prompt",
+  "Polymarket T-2 二次确认 Prompt",
+];
 const DEFAULT_OUTPUT = "~/Documents/auto-polymarket-trader/data/eval-traces/raw";
 const activeRuns = new Map<string, ActiveRun>();
 
@@ -34,6 +40,14 @@ function expandHome(value: string): string {
 function runIdOf(event: any, ctx: any): string | undefined {
   const value = event?.runId ?? ctx?.runId;
   return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
+function isPolymarketPrompt(prompt: unknown, config: ObserverConfig): boolean {
+  if (typeof prompt !== "string") return false;
+  const marker = config.marker ?? DEFAULT_MARKER;
+  if (marker && prompt.includes(marker)) return true;
+  const signatures = config.promptSignatures ?? DEFAULT_SIGNATURES;
+  return signatures.some((signature) => signature.length > 0 && prompt.includes(signature));
 }
 
 function shouldRedact(key: string, configured?: string[]): boolean {
@@ -91,12 +105,11 @@ function outputPathFor(runId: string, config: ObserverConfig): string {
 export default definePluginEntry({
   id: "polymarket-eval-observer",
   name: "Polymarket Eval Observer",
-  description: "Observe explicitly marked Polymarket runs without modifying execution.",
+  description: "Observe scoped Polymarket runs without modifying execution.",
   register(api) {
     api.on("before_agent_run", async (event: any, ctx: any) => {
       const config = configFrom(event);
-      const marker = config.marker ?? DEFAULT_MARKER;
-      if (typeof event?.prompt !== "string" || !event.prompt.includes(marker)) return;
+      if (!isPolymarketPrompt(event?.prompt, config)) return;
       const runId = runIdOf(event, ctx);
       if (!runId) return;
       const active: ActiveRun = {
@@ -113,7 +126,7 @@ export default definePluginEntry({
         job_id: active.jobId,
         session_id: active.sessionId,
         agent_id: active.agentId,
-        marker,
+        scope: "polymarket",
       });
     });
 
