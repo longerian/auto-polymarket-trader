@@ -51,6 +51,7 @@
 - K联赛平局率极高（3场中2场平局），需要加入平局 veto 规则
 - 巴甲主场优势策略有效，但样本仅1场需继续观察
 - 执行层面问题（strategy expired / MarketRejected）是当前最大瓶颈
+- **统计数据必须从 DB 聚合，禁止手写估算**。DB（strategy_results）是唯一 source of truth
 
 ## 🔍 发现的规律
 
