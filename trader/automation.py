@@ -56,6 +56,11 @@ _T2_SCHEDULE_GRACE = timedelta(minutes=30)
 _T2_RUNNING_TIMEOUT = timedelta(hours=1)
 _T2_EXPIRY_AFTER_SCHEDULE = timedelta(hours=2)
 
+# Shared constants for use by other modules (e.g. evals.py)
+T2_SCHEDULE_GRACE_MINUTES = int(_T2_SCHEDULE_GRACE.total_seconds() / 60)  # 30
+T2_RUNNING_TIMEOUT_MINUTES = int(_T2_RUNNING_TIMEOUT.total_seconds() / 60)  # 60
+T2_EXPIRY_HOURS = int(_T2_EXPIRY_AFTER_SCHEDULE.total_seconds() / 3600)  # 2
+
 
 class BackgroundPolicy:
     """Fail-closed permission policy for unattended operations."""

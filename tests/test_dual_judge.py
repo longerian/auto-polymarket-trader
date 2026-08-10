@@ -48,6 +48,12 @@ def _case():
                 "source_name": "League",
                 "published_at": "2026-08-08T12:00:00Z",
             },
+            {
+                "claim": "Home team in good form",
+                "source_url": "https://stats.example/form",
+                "source_name": "Stats",
+                "published_at": "2026-08-08T18:00:00Z",
+            },
         ],
         "veto_reasons": [],
         "limitations": [],
@@ -289,7 +295,11 @@ def test_persist_judge_results(tmp_path: Path):
         errors=(),
     )
     out_dir = tmp_path / "judges"
-    paths = persist_judge_results("case-persist-1", result, out_dir)
+    provenance = {
+        "judge-a": {"session_key": "s-a", "run_id": "r-a", "model": "m-a"},
+        "judge-b": {"session_key": "s-b", "run_id": "r-b", "model": "m-b"},
+    }
+    paths = persist_judge_results("case-persist-1", result, out_dir, provenance=provenance)
     assert len(paths) == 2
     for path in paths:
         assert path.exists()
@@ -379,7 +389,12 @@ def test_format_blind_packet_for_prompt_includes_evidence():
 
 
 def test_production_research_artifact_dual_judge():
-    """End-to-end offline adjudication on a production-shaped artifact."""
+    """End-to-end offline adjudication on a production-shaped artifact.
+
+    Uses canonical ResearchBench structural thresholds (3 evidence,
+    2 publishers, 0.5 freshness).  The test artifact has 3 evidence
+    items from 2 distinct publishers.
+    """
     production_artifact = {
         "id": "daily-20260810T005207Z-m007-t24",
         "cutoff_at": "2026-08-10T08:34:00Z",
@@ -394,6 +409,18 @@ def test_production_research_artifact_dual_judge():
                 "source_url": "https://sportsmole.example/preview",
                 "source_name": "Sports Mole",
                 "published_at": "2026-08-10T00:00:00Z",
+            },
+            {
+                "claim": "Beer Sheva away struggles",
+                "source_url": "https://uefa.example/preview",
+                "source_name": "UEFA",
+                "published_at": "2026-08-09T20:00:00Z",
+            },
+            {
+                "claim": "Red Star unbeaten at home",
+                "source_url": "https://fotmob.example/stats",
+                "source_name": "Fotmob",
+                "published_at": "2026-08-09T18:00:00Z",
             },
         ],
         "veto_reasons": [],

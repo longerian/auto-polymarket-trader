@@ -802,21 +802,39 @@ def _load_json(path: str | Path) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
-# T2 grace period in hours: if a scheduled/running T2's scheduled_for
-# is older than this many hours from now, it is considered overdue.
-T2_OVERDUE_GRACE_HOURS = 4
+# T2 grace/timeout semantics shared with real automation kernel
+# (trader.automation).  We import the canonical constants to avoid
+# duplicating state-machine logic.
+try:
+    from trader.automation import (
+        T2_SCHEDULE_GRACE_MINUTES,
+        T2_RUNNING_TIMEOUT_MINUTES,
+        T2_EXPIRY_HOURS,
+    )
+except ImportError:
+    # Fallback if automation module is unavailable during testing
+    T2_SCHEDULE_GRACE_MINUTES = 30
+    T2_RUNNING_TIMEOUT_MINUTES = 60
+    T2_EXPIRY_HOURS = 2
 
 
 def _check_overdue_pending_t2(t2_rows: list[sqlite3.Row]) -> bool:
-    """Check if any scheduled/running T2 row is past the grace period.
+    """Check if any scheduled/running T2 row is past the grace/timeout period.
 
-    Compares ``scheduled_for`` against current UTC time.  If
-    ``scheduled_for`` is older than ``T2_OVERDUE_GRACE_HOURS`` (default
-    4h), the row is overdue.
+    Uses the **same constants** as the real automation state machine
+    (``trader.automation``):
+    - ``scheduled`` rows: overdue if ``now >= scheduled_for + T2_SCHEDULE_GRACE_MINUTES``
+    - ``running`` rows: overdue if ``now >= started_at + T2_RUNNING_TIMEOUT_MINUTES``
+      (falls back to ``scheduled_for`` if ``started_at`` is NULL)
+
+    This replaces the former ``T2_OVERDUE_GRACE_HOURS = 4`` which applied
+    a single flat grace to both scheduled and running rows and was
+    inconsistent with production state-machine semantics.
     """
     from datetime import datetime, timezone, timedelta
     now = datetime.now(timezone.utc)
-    grace = timedelta(hours=T2_OVERDUE_GRACE_HOURS)
+    schedule_grace = timedelta(minutes=T2_SCHEDULE_GRACE_MINUTES)
+    running_timeout = timedelta(minutes=T2_RUNNING_TIMEOUT_MINUTES)
     for row in t2_rows:
         status = str(row["status"])
         if status not in ("scheduled", "running"):
@@ -828,10 +846,28 @@ def _check_overdue_pending_t2(t2_rows: list[sqlite3.Row]) -> bool:
             dt = datetime.fromisoformat(str(scheduled_for).replace("Z", "+00:00"))
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=timezone.utc)
-            if now - dt > grace:
-                return True
         except (ValueError, TypeError):
             continue
+
+        if status == "scheduled":
+            if now - dt > schedule_grace:
+                return True
+        elif status == "running":
+            # Use started_at if available, otherwise fall back to scheduled_for
+            started_raw = row["started_at"] if "started_at" in row.keys() else None
+            if started_raw:
+                try:
+                    started_dt = datetime.fromisoformat(
+                        str(started_raw).replace("Z", "+00:00")
+                    )
+                    if started_dt.tzinfo is None:
+                        started_dt = started_dt.replace(tzinfo=timezone.utc)
+                except (ValueError, TypeError):
+                    started_dt = dt  # fallback to scheduled_for
+            else:
+                started_dt = dt
+            if now - started_dt > running_timeout:
+                return True
     return False
 
 

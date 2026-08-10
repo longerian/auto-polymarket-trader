@@ -67,30 +67,60 @@ See `evals/research/judge-prompt-template.md` for the versioned prompt.
 
 ## Judge sub-agent tool isolation
 
-Judge sub-agents MUST be spawned **without** web/search/browser tools. The
-``sessions_spawn`` call for each judge must only include the minimal tools
-needed to read the blind packet and return structured JSON.
+Judge sub-agents MUST operate **without** web/search/browser/exec tools.
+Tool isolation is enforced via **dedicated judge agent configurations**
+in OpenClaw, not via per-spawn parameters.
 
-**Forbidden tools for judge sub-agents:**
+**Architecture: dedicated judge agents**
+
+Configure two dedicated OpenClaw agents (e.g. `polymarket-judge-a`,
+`polymarket-judge-b`) in the gateway config.  Each agent's
+`agents.entries.*.tools` policy allows only the minimal tools needed to
+read a blind packet and return structured JSON.
+
+**Forbidden tools for judge agents** (must NOT appear in the agent's
+`tools.allow` list):
 
 - `web_search`, `web_fetch`, `browser`
 - `tavily`, `twitter`
+- `exec`, or any shell/runtime tool
+- Any filesystem tool that could escape the blind packet directory
 - Any tool that could access external information beyond the blind packet
+
+**Spawning judge sub-agents**:
+
+```
+sessions_spawn(
+  agentId: "polymarket-judge-a",
+  task: <judge prompt with blind packet>,
+  model: <model-a>
+)
+sessions_spawn(
+  agentId: "polymarket-judge-b",
+  task: <judge prompt with blind packet>,
+  model: <model-b>
+)
+```
+
+The `agentId` parameter selects the pre-configured agent entry, whose
+`tools` policy is defined in the gateway config and cannot be overridden
+by the spawning session.  This ensures tool restriction is enforced at
+the agent policy level, not by per-call parameters.
 
 **Rationale**: A judge with web access could discover the match result
 (hindsight), violating the core no-hindsight constraint of the dual-judge
-system.
+system.  Dedicated agents with scoped tool policies provide defence in
+depth — even if the daily-review prompt is buggy, the judge agent
+cannot access forbidden tools.
 
-**Enforcement**: Judge sub-agents must be spawned with an explicit
-restricted tool policy.  The `sessions_spawn` call **must not** include
-`web_search`, `web_fetch`, `browser`, `tavily`, `twitter`, `exec`, or
-any retrieval/exec tool in `toolsAllow`.  Use `toolsAllow: []` (or the
-equivalent minimal read-only set) so the sub-agent literally cannot
-access external information or execute shell commands.
+**Runtime verification**: After configuring judge agents, verify the
+effective tool list once via `/tools` or equivalent inspection in a
+test spawn.  The effective tool list must NOT include any of the
+forbidden tools listed above.
 
 The Python side cannot enforce tool availability at the OpenClaw level,
-but the daily-review prompt and orchestration code must specify
-`toolsAllow: []` when spawning judge sub-agents.
+but the daily-review prompt must spawn judge sub-agents using the
+correct `agentId` values (`polymarket-judge-a` / `polymarket-judge-b`).
 
 **Provenance**: Each judge result persisted to
 `data/research-bench/judges/` must include an external provenance

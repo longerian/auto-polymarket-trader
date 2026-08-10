@@ -56,13 +56,14 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - **幂等检查**：文件名使用确定性格式 `{case_id}_{judge_id}_v{template_version}.json`，同 case+version 二次运行覆盖而非创建副本
    - 对 pending list 中的每个 case，执行 Dual-Judge 流程：
      a. prepare blind packet（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs，cutoff_at 从 DB assessment_json 的 researched_at 提取）
-     b. OpenClaw spawn 两个 isolated judge subagent（`toolsAllow: []`，**禁止 web/search/browser/exec/tavily/twitter 工具**），每个收到相同的 blind packet
+     b. OpenClaw spawn 两个 isolated judge subagent，使用 dedicated judge agent（`agentId: "polymarket-judge-a"` / `agentId: "polymarket-judge-b"`，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter），每个收到相同的 blind packet
      c. 收集两个 judge 的 JSON output
      d. Python validate（schema/no-hindsight/evidence ID grounding，空 evidence 用空 set 禁止任意 ID）+ adjudicate（agreement + confidence → Silver or human-review）
      e. Silver 写入 data/research-bench/silver/，human-review 写入 data/research-bench/review/
+     f. **完成标记**: 当且仅当 result.all_succeeded == True 时，调用 `mark_case_completed(case_id, template_version, result, case_hash)` 写入 adjudication-state.json；partial/error run 不标记完成，保持可重试
    - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
    - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
-   - **Tool isolation**：judge subagent 不得拥有 web/search/browser/tavily/twitter 工具
+   - **Tool isolation**：judge subagent 使用 dedicated agent config（`polymarket-judge-a` / `polymarket-judge-b`），agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter 工具
 6. 策略调优：检查5条调优规则；任何提案仍遵循 shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
 7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh

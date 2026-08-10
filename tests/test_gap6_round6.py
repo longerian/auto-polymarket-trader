@@ -120,7 +120,11 @@ class TestGap1JudgeDiscovery:
             silver=[], review=[], errors=(),
         )
         out_dir = tmp_path / "judges"
-        paths = persist_judge_results("case-det-1", result, out_dir, template_version="1")
+        provenance = {
+            "judge-a": {"session_key": "s-a", "run_id": "r-a", "model": "m-a"},
+            "judge-b": {"session_key": "s-b", "run_id": "r-b", "model": "m-b"},
+        }
+        paths = persist_judge_results("case-det-1", result, out_dir, template_version="1", provenance=provenance)
         # Verify filenames are deterministic (no timestamp)
         assert paths[0].name == "case-det-1_judge-a_v1.json"
         assert paths[1].name == "case-det-1_judge-b_v1.json"
@@ -141,9 +145,10 @@ class TestGap1JudgeDiscovery:
                 raw_response='{"case_id":"case-overwrite"}',
             ),
         )
+        # Use error result so provenance is not required
         result = DualJudgeResult(
             case_id="case-overwrite", decisions=decisions,
-            silver=[], review=[], errors=(),
+            silver=[], review=[], errors=("partial"),
         )
         out_dir = tmp_path / "judges"
         persist_judge_results("case-overwrite", result, out_dir, template_version="1")
@@ -262,15 +267,18 @@ class TestGap2CutoffPropagation:
         assert any("unknown IDs" in e for e in result.errors)
 
     def test_tool_isolation_documented(self):
-        """Acceptance point 3: tool isolation constraint documented."""
+        """Acceptance point 3: tool isolation constraint documented via dedicated agents."""
         doc = Path(__file__).resolve().parent.parent / "docs/evals/dual-judge-orchestration.md"
         content = doc.read_text(encoding="utf-8")
+        assert "polymarket-judge-a" in content
+        assert "agentId" in content
         assert "web_search" in content
         assert "forbidden" in content.lower() or "without" in content.lower()
 
         prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review.md"
         prompt_content = prompt.read_text(encoding="utf-8")
-        assert "禁止 web/search/browser" in prompt_content or "web/search/browser" in prompt_content
+        assert "polymarket-judge-a" in prompt_content
+        assert "polymarket-judge-b" in prompt_content
 
 
 # ===========================================================================
@@ -434,11 +442,15 @@ class TestGap4T2ThreeState:
             "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
             ("wf-t2-3s", "active", "awaiting_t2", 0, "2026-08-10T00:00:00Z"),
         )
+        # Use recent timestamp (10 min ago) so the T2 is NOT overdue
+        # with the 30-minute schedule grace from real automation.
+        from datetime import datetime, timezone, timedelta
+        recent = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
         for i, status in enumerate(t2_statuses):
             conn.execute(
                 "INSERT INTO automation_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
                 (f"auto-{i}", "t2", "wf-t2-3s", "m-1",
-                 "2026-08-10T12:00:00Z", status, "{}"),
+                 recent, status, "{}"),
             )
         conn.commit()
         conn.close()

@@ -270,7 +270,16 @@ def run_dual_judge_offline(
         )
 
     # Build blind packet to derive valid evidence IDs
-    blind = prepare_blind_packet(case, cutoff_at=effective_cutoff)
+    try:
+        blind = prepare_blind_packet(case, cutoff_at=effective_cutoff)
+    except ValueError as exc:
+        return DualJudgeResult(
+            case_id=case_id,
+            decisions=(),
+            silver=[],
+            review=[],
+            errors=(f"UNJUDGEABLE: {exc}",),
+        )
     # Use empty set (not None) when evidence is empty so that judges
     # cannot reference arbitrary IDs.
     valid_evidence_ids: frozenset[str]
@@ -321,19 +330,24 @@ def run_dual_judge_offline(
     # case (e.g., insufficient evidence, bad ranking) is diverted to
     # review/invalid-case queue even if both judges agree with high
     # confidence.
+    #
+    # Production path uses **canonical ResearchBench thresholds**
+    # (min_evidence=3, min_publishers=2, min_freshness_ratio=0.5).
+    # Do not silently reduce these — threshold changes are Eval
+    # governance and must be visible/versioned.
     structural_pass = True
     structural_checks: dict[str, bool] = {}
     if require_structural_pass:
         try:
             from trader.research_bench import grade_research_case
-            # Build a minimal eval case for structural grading
+            # Build eval case with canonical ResearchBench thresholds
             eval_case = {
                 "id": case_id,
                 "cutoff_at": str(effective_cutoff),
                 "max_evidence_age_hours": 168,
-                "min_evidence": 1,
-                "min_publishers": 1,
-                "min_freshness_ratio": 0.0,
+                "min_evidence": 3,
+                "min_publishers": 2,
+                "min_freshness_ratio": 0.5,
             }
             grade = grade_research_case(eval_case, blind)
             structural_pass = grade.passed
@@ -408,26 +422,36 @@ def mark_case_completed(
     case_id: str,
     template_version: str,
     result: DualJudgeResult,
+    case_hash: str | None = None,
     state_path: str | Path = "data/research-bench/adjudication-state.json",
 ) -> None:
     """Mark a case as fully completed in the adjudication state.
 
     A case is ``completed`` only when:
-    - Both judge outputs validate
+    - Both judge outputs validated (``result.all_succeeded == True``)
     - Adjudication finished (Silver or review persisted)
 
     Partial/error runs are NOT marked completed, allowing retry.
+    Raises ``ValueError`` if caller attempts to mark an unsuccessful result.
     """
+    if not result.all_succeeded:
+        raise ValueError(
+            f"mark_case_completed: refusing to mark case {case_id!r} "
+            f"completed with {len(result.errors)} error(s); "
+            "only fully successful results can be completed"
+        )
     path = Path(state_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     state = load_adjudication_state(path)
     key = f"{case_id}_v{template_version}"
     state[key] = {
         "completed": True,
-        "all_succeeded": result.all_succeeded,
+        "all_succeeded": True,
         "silver_count": len(result.silver),
         "review_count": len(result.review),
-        "error_count": len(result.errors),
+        "error_count": 0,
+        "case_hash": case_hash,
+        "template_version": template_version,
         "completed_at": _now_iso(),
     }
     path.write_text(
@@ -441,11 +465,20 @@ def is_case_completed(
     template_version: str,
     state_path: str | Path = "data/research-bench/adjudication-state.json",
 ) -> bool:
-    """Check if a case is fully completed per adjudication state."""
+    """Check if a case is fully completed per adjudication state.
+
+    A case is completed only if ``completed == True`` AND ``all_succeeded == True``.
+    Entries with ``all_succeeded == False`` are stale/error results and
+    must NOT be treated as completed.
+    """
     state = load_adjudication_state(state_path)
     key = f"{case_id}_v{template_version}"
     entry = state.get(key)
-    return isinstance(entry, dict) and entry.get("completed") is True
+    return (
+        isinstance(entry, dict)
+        and entry.get("completed") is True
+        and entry.get("all_succeeded") is True
+    )
 
 
 def _now_iso() -> str:
@@ -459,6 +492,8 @@ def persist_judge_results(
     output_dir: str | Path = "data/research-bench/judges",
     template_version: str | None = None,
     provenance: dict[str, dict[str, str]] | None = None,
+    *,
+    require_provenance: bool = True,
 ) -> list[Path]:
     """Persist validated judge outputs to disk with deterministic filenames.
 
@@ -476,6 +511,20 @@ def persist_judge_results(
         template_version = get_judge_template_version()
     if provenance is None:
         provenance = {}
+    # Validate provenance: for completed production judge runs, each judge
+    # must have non-empty session_key, run_id, and model.
+    if require_provenance and result.all_succeeded:
+        for decision in result.decisions:
+            prov = provenance.get(decision.judge_id, {})
+            missing = [
+                field for field in ("session_key", "run_id", "model")
+                if not prov.get(field)
+            ]
+            if missing:
+                raise ValueError(
+                    f"persist_judge_results: judge {decision.judge_id} "
+                    f"missing required provenance fields: {missing}"
+                )
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []

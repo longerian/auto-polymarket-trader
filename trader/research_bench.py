@@ -247,17 +247,31 @@ def make_blind_packet(case: dict[str, Any], cutoff_at: str | None = None) -> dic
     3. Assign deterministic evidence IDs: ``evidence-{index}-{source_name_slug}``.
     4. Apply whitelist: only keep judge-approved research fields.
     5. Strip all extended hindsight keys recursively.
+
+    **Fail-closed on invalid cutoff**: If ``cutoff_at`` is explicitly provided
+    but cannot be parsed as a datetime, raises ``ValueError``.  If
+    ``cutoff_at`` is None, falls back to ``case['cutoff_at']`` or
+    ``case['researched_at']``.  If no cutoff can be determined from any
+    source, raises ``ValueError`` (no silent pass-through).
     """
     import re as _re
 
-    # Determine cutoff
+    # Determine cutoff: explicit param > case field
     effective_cutoff = cutoff_at or case.get("cutoff_at") or case.get("researched_at")
     cutoff_dt = None
     if effective_cutoff:
         try:
             cutoff_dt = _parse_dt(str(effective_cutoff))
-        except (ValueError, TypeError):
-            pass
+        except (ValueError, TypeError) as exc:
+            # Fail-closed: explicit but unparseable cutoff → reject
+            raise ValueError(
+                f"make_blind_packet: invalid cutoff_at value {effective_cutoff!r}: {exc}"
+            ) from exc
+    if cutoff_dt is None:
+        raise ValueError(
+            "make_blind_packet: no cutoff_at or researched_at available; "
+            "cannot build blind packet without evidence filtering boundary"
+        )
 
     # Filter and ID evidence
     raw_evidence = case.get("evidence", [])

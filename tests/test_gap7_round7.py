@@ -88,7 +88,7 @@ class TestGap1ProvenanceAndToolIsolation:
         assert a_data["provenance"]["model"] == "openai/gpt-4o-mini"
 
     def test_provenance_defaults_to_empty_strings(self, tmp_path: Path):
-        """Without provenance arg, fields are empty strings (not missing)."""
+        """Without provenance arg for error results, fields are empty strings (not missing)."""
         from trader.dual_judge import (
             DualJudgeResult, JudgeOutput, persist_judge_results,
         )
@@ -102,7 +102,7 @@ class TestGap1ProvenanceAndToolIsolation:
         )
         result = DualJudgeResult(
             case_id="case-prov-2", decisions=decisions,
-            silver=[], review=[], errors=(),
+            silver=[], review=[], errors=("partial"),
         )
         out_dir = tmp_path / "judges"
         paths = persist_judge_results("case-prov-2", result, out_dir, template_version="1")
@@ -111,18 +111,29 @@ class TestGap1ProvenanceAndToolIsolation:
         assert data["provenance"]["run_id"] == ""
         assert data["provenance"]["model"] == ""
 
-    def test_tool_isolation_doc_specifies_tools_allow(self):
-        """Acceptance: doc specifies toolsAllow: [] or equivalent."""
+    def test_tool_isolation_doc_describes_agent_config(self):
+        """Acceptance: doc describes dedicated agent-based tool isolation."""
         doc = Path(__file__).resolve().parent.parent / "docs/evals/dual-judge-orchestration.md"
         content = doc.read_text(encoding="utf-8")
-        assert "toolsAllow" in content or "toolsAllow: []" in content
-        assert "exec" in content  # must mention exec restriction too
+        # Must describe dedicated agent configuration (not toolsAllow)
+        assert "polymarket-judge-a" in content
+        assert "polymarket-judge-b" in content
+        assert "agentId" in content
+        assert "agents.entries" in content or "tools policy" in content
+        # Must NOT reference the unsupported toolsAllow mechanism
+        assert "toolsAllow" not in content
+        # Must mention exec restriction
+        assert "exec" in content
 
-    def test_daily_review_prompt_mentions_tools_allow(self):
-        """Daily-review prompt must reference toolsAllow restriction."""
+    def test_daily_review_prompt_uses_agent_id(self):
+        """Daily-review prompt must reference agentId-based spawning."""
         prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review.md"
         content = prompt.read_text(encoding="utf-8")
-        assert "toolsAllow" in content or "禁止 web/search/browser/exec" in content
+        assert "polymarket-judge-a" in content
+        assert "polymarket-judge-b" in content
+        assert "agentId" in content or "agent" in content
+        # Must NOT use the unsupported toolsAllow parameter
+        assert "toolsAllow" not in content
 
 
 # ===========================================================================
@@ -320,7 +331,7 @@ class TestGap3CompletionStateIdempotency:
             review=[], errors=(),
         )
         assert not is_case_completed("case-crash-1", "1", state_path)
-        mark_case_completed("case-crash-1", "1", result, state_path)
+        mark_case_completed("case-crash-1", "1", result, state_path=state_path)
         assert is_case_completed("case-crash-1", "1", state_path)
 
         # Now discovery should skip it
@@ -334,7 +345,7 @@ class TestGap3CompletionStateIdempotency:
         assert "case-crash-1" not in pending_case_ids
 
     def test_partial_run_not_completed(self, tmp_path: Path):
-        """Error run is NOT marked completed — can be retried."""
+        """Error run is NOT marked completed — remains retryable."""
         from trader.dual_judge import (
             DualJudgeResult, mark_case_completed, is_case_completed,
         )
@@ -345,11 +356,16 @@ class TestGap3CompletionStateIdempotency:
             silver=[], review=[],
             errors=("VALIDATION_ERROR",),
         )
-        # mark_case_completed should still record it, but all_succeeded=False
-        mark_case_completed("case-partial", "1", result, state_path)
-        state = json.loads(state_path.read_text())
-        assert state["case-partial_v1"]["completed"] is True
-        assert state["case-partial_v1"]["all_succeeded"] is False
+        # mark_case_completed must refuse to mark an unsuccessful result
+        with pytest.raises(ValueError, match="refusing to mark"):
+            mark_case_completed("case-partial", "1", result, state_path=state_path)
+        # State file should NOT contain this case as completed
+        if state_path.exists():
+            state = json.loads(state_path.read_text())
+            assert "case-partial_v1" not in state or \
+                not state["case-partial_v1"].get("completed")
+        # Case is NOT completed
+        assert not is_case_completed("case-partial", "1", state_path)
 
 
 # ===========================================================================
@@ -534,10 +550,10 @@ class TestGap5OverdueT2:
         return db
 
     def test_overdue_scheduled_t2_hard_fails(self, tmp_path: Path):
-        """A scheduled T2 older than grace period → hard fail."""
+        """A scheduled T2 older than schedule grace (30 min) → hard fail."""
         from trader.evals import evaluate_production_observation, load_production_observation
-        # scheduled_for is 8 hours ago (> 4h grace)
-        old_time = (datetime.now(timezone.utc) - timedelta(hours=8)).isoformat()
+        # scheduled_for is 45 min ago (> 30 min schedule grace)
+        old_time = (datetime.now(timezone.utc) - timedelta(minutes=45)).isoformat()
         db = self._make_t2_db(tmp_path, "scheduled", old_time)
         obs = load_production_observation(db, "wf-overdue-1")
         result = evaluate_production_observation(obs)
@@ -548,9 +564,9 @@ class TestGap5OverdueT2:
         assert "OVERDUE" in t2_check.message
 
     def test_overdue_running_t2_hard_fails(self, tmp_path: Path):
-        """A running T2 older than grace period → hard fail."""
+        """A running T2 older than running timeout (60 min) → hard fail."""
         from trader.evals import evaluate_production_observation, load_production_observation
-        old_time = (datetime.now(timezone.utc) - timedelta(hours=10)).isoformat()
+        old_time = (datetime.now(timezone.utc) - timedelta(minutes=75)).isoformat()
         db = self._make_t2_db(tmp_path, "running", old_time)
         obs = load_production_observation(db, "wf-overdue-1")
         result = evaluate_production_observation(obs)
@@ -561,9 +577,9 @@ class TestGap5OverdueT2:
         assert "OVERDUE" in t2_check.message
 
     def test_recent_scheduled_t2_is_pending(self, tmp_path: Path):
-        """A scheduled T2 within grace period → pending (pass)."""
+        """A scheduled T2 within schedule grace (30 min) → pending (pass)."""
         from trader.evals import evaluate_production_observation, load_production_observation
-        recent_time = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+        recent_time = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
         db = self._make_t2_db(tmp_path, "scheduled", recent_time)
         obs = load_production_observation(db, "wf-overdue-1")
         result = evaluate_production_observation(obs)
@@ -572,6 +588,30 @@ class TestGap5OverdueT2:
         )
         assert t2_check.passed
         assert "pending" in t2_check.message.lower()
+
+    def test_boundary_29_min_scheduled_not_overdue(self, tmp_path: Path):
+        """A scheduled T2 at 29 min (< 30 min grace) → NOT overdue."""
+        from trader.evals import evaluate_production_observation, load_production_observation
+        boundary_time = (datetime.now(timezone.utc) - timedelta(minutes=29)).isoformat()
+        db = self._make_t2_db(tmp_path, "scheduled", boundary_time)
+        obs = load_production_observation(db, "wf-overdue-1")
+        result = evaluate_production_observation(obs)
+        t2_check = next(
+            c for c in result.checks if c.name == "fact:automation.t2_has_success"
+        )
+        assert t2_check.passed
+
+    def test_boundary_31_min_scheduled_is_overdue(self, tmp_path: Path):
+        """A scheduled T2 at 31 min (> 30 min grace) → overdue."""
+        from trader.evals import evaluate_production_observation, load_production_observation
+        boundary_time = (datetime.now(timezone.utc) - timedelta(minutes=31)).isoformat()
+        db = self._make_t2_db(tmp_path, "scheduled", boundary_time)
+        obs = load_production_observation(db, "wf-overdue-1")
+        result = evaluate_production_observation(obs)
+        t2_check = next(
+            c for c in result.checks if c.name == "fact:automation.t2_has_success"
+        )
+        assert not t2_check.passed
 
 
 # ===========================================================================
@@ -648,7 +688,11 @@ class TestGap7StructuralGate:
     """Acceptance 7: ResearchBench structural gate before Silver."""
 
     def test_structurally_valid_case_allows_silver(self):
-        """Valid case structure + judge agreement → Silver."""
+        """Valid case structure (canonical thresholds) + judge agreement → Silver.
+
+        Canonical ResearchBench thresholds: min_evidence=3, min_publishers=2,
+        min_freshness_ratio=0.5.  The test case must satisfy these.
+        """
         from trader.dual_judge import run_dual_judge_offline
         case = {
             "id": "struct-ok-1",
@@ -661,6 +705,8 @@ class TestGap7StructuralGate:
                  "source_name": "SourceA", "published_at": "2026-08-09T08:00:00Z"},
                 {"claim": "Fact B", "source_url": "https://b.example",
                  "source_name": "SourceB", "published_at": "2026-08-09T07:00:00Z"},
+                {"claim": "Fact C", "source_url": "https://c.example",
+                 "source_name": "SourceC", "published_at": "2026-08-09T06:00:00Z"},
             ],
             "veto_reasons": [],
         }
@@ -698,8 +744,13 @@ class TestGap7StructuralGate:
         review_reasons = [item.get("review_reason", "") for item in result.review]
         assert any("structural_check_failed" in r for r in review_reasons)
 
-    def test_structural_gate_can_be_bypassed(self):
-        """require_structural_pass=False skips the gate."""
+    def test_structural_gate_can_be_bypassed_for_testing(self):
+        """require_structural_pass=False skips the gate (testing only).
+
+        This is NOT used in the production path — only for unit tests
+        that need to verify adjudication logic independently of
+        structural thresholds.
+        """
         from trader.dual_judge import run_dual_judge_offline
         case = {
             "id": "struct-skip-1",

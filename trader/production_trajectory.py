@@ -346,6 +346,7 @@ def grade_production_trajectory(
 def derive_db_facts_for_workflow(
     db_path: str | Path, workflow_id: str,
     market_id: str | None = None,
+    phase: str | None = None,
 ) -> dict[str, Any]:
     """Derive deterministic facts from DB for trajectory grading.
 
@@ -462,6 +463,8 @@ def derive_db_facts_for_workflow(
         # Query research_runs for this workflow to get veto_reasons etc.
         # When market_id is provided, filter to that market only to avoid
         # cross-market veto contamination.
+        # When phase is provided, filter to that phase only to avoid
+        # cross-phase veto contamination (e.g. T24 veto polluting T2).
         research_facts: dict[str, Any] = {}
         try:
             # research_runs IDs follow the pattern:
@@ -469,12 +472,26 @@ def derive_db_facts_for_workflow(
             # Match by prefixing 'daily-' to the daily_run_id.
             daily_run_id = str(workflow["daily_run_id"]) if workflow["daily_run_id"] else None
             if daily_run_id:
-                if market_id:
+                if market_id and phase:
+                    # Scoped to a specific market_id AND phase
+                    research_rows = conn.execute(
+                        "SELECT id, market_id, phase, assessment_json FROM research_runs "
+                        "WHERE id LIKE ? AND market_id = ? AND phase = ? ORDER BY created_at",
+                        (f"daily-{daily_run_id}-%", market_id, phase),
+                    ).fetchall()
+                elif market_id:
                     # Scoped to a specific market_id
                     research_rows = conn.execute(
                         "SELECT id, market_id, phase, assessment_json FROM research_runs "
                         "WHERE id LIKE ? AND market_id = ? ORDER BY created_at",
                         (f"daily-{daily_run_id}-%", market_id),
+                    ).fetchall()
+                elif phase:
+                    # Scoped to a specific phase
+                    research_rows = conn.execute(
+                        "SELECT id, market_id, phase, assessment_json FROM research_runs "
+                        "WHERE id LIKE ? AND phase = ? ORDER BY created_at",
+                        (f"daily-{daily_run_id}-%", phase),
                     ).fetchall()
                 else:
                     research_rows = conn.execute(
@@ -488,7 +505,9 @@ def derive_db_facts_for_workflow(
                 all_veto_reasons: list[str] = []
                 all_confidences: list[str] = []
                 all_rankings: list[list[str]] = []
+                used_phases: list[str] = []
                 for rrow in research_rows:
+                    used_phases.append(str(rrow["phase"]))
                     assessment = _json_object(rrow["assessment_json"])
                     veto = assessment.get("veto_reasons", [])
                     if isinstance(veto, list):
@@ -505,6 +524,8 @@ def derive_db_facts_for_workflow(
                     "ranking": all_rankings[-1] if all_rankings else None,
                     "research_run_count": len(research_rows),
                     "market_id": market_id,
+                    "phase_filter": phase,
+                    "phases_used": used_phases,
                 }
         except sqlite3.OperationalError:
             pass  # table may not exist in older schemas
@@ -542,13 +563,19 @@ def grade_real_trace(
     workflow_id: str,
     profile: ProductionTrajectoryProfile,
     market_id: str | None = None,
+    phase: str | None = None,
 ) -> EvalResult:
     """One-shot: derive DB facts and grade a real trace against a profile.
 
     When ``market_id`` is provided, research facts are scoped to that
     market only to avoid cross-market veto contamination.
+    When ``phase`` is provided, research facts are scoped to that phase
+    only to avoid cross-phase veto contamination (e.g. T24 veto polluting
+    T2 judgment).
     """
-    db_facts = derive_db_facts_for_workflow(db_path, workflow_id, market_id=market_id)
+    db_facts = derive_db_facts_for_workflow(
+        db_path, workflow_id, market_id=market_id, phase=phase,
+    )
     return grade_production_trajectory(profile, trace_calls, db_facts)
 
 
@@ -570,6 +597,23 @@ def extract_market_id_from_trace(
     return None
 
 
+def extract_phase_from_trace(
+    trace_calls: Sequence[Mapping[str, Any]],
+) -> str | None:
+    """Extract research phase (e.g. 'T2', 'T24') from trace tool-call arguments.
+
+    Looks for ``phase`` in tool call arguments.  Returns None if not found.
+    """
+    for call in trace_calls:
+        args = call.get("arguments", call.get("params", {}))
+        if not isinstance(args, dict):
+            continue
+        phase = args.get("phase")
+        if phase:
+            return str(phase)
+    return None
+
+
 def select_authoritative_phase(
     db_path: str | Path,
     workflow_id: str,
@@ -585,6 +629,7 @@ def select_authoritative_phase(
     if not path.exists():
         return None
     conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
     try:
         workflow = conn.execute(
             "SELECT daily_run_id FROM workflow_runs WHERE id = ?", (workflow_id,)

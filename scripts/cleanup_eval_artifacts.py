@@ -98,12 +98,16 @@ def build_protection_manifest(
     protected artifacts.
     """
     protected_ids: set[str] = set()
-    # Map of run_uuid → workflow_id from trace index
+    # Map of run_uuid → workflow_id from trace index (correlation only)
     trace_workflow_map: dict[str, str] = {}
     db_read_ok = True
     corrupt_review_files: list[Path] = []
 
     # 0. Load trace index for run_uuid → workflow_id correlation
+    #    NOTE: The index is used ONLY for correlation, NOT for populating
+    #    protected_ids.  Workflow IDs from the index are NOT added to
+    #    protected_ids here — only genuinely protected workflows (from
+    #    Steps 1-4 below) should be protected.
     trace_index_path = base / "data/eval-traces/index.json"
     if trace_index_path.exists():
         try:
@@ -111,8 +115,6 @@ def build_protection_manifest(
             if isinstance(index_data, dict):
                 for run_uuid, wf_id in index_data.items():
                     trace_workflow_map[str(run_uuid)] = str(wf_id)
-                    # Also protect the workflow_id so substring matching works
-                    protected_ids.add(str(wf_id))
         except (json.JSONDecodeError, OSError):
             # Corrupt index → conservatively protect all trace files
             # by adding a marker that check_protection will treat as

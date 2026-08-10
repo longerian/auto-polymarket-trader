@@ -364,6 +364,7 @@ def test_t2_scheduled_not_counted_as_success(tmp_path: Path):
       scheduled/running (not overdue) → pending (not counted as fail)
       missed/terminal failure → hard failure
     """
+    from datetime import datetime, timezone, timedelta
     db = tmp_path / "trader.db"
     conn = sqlite3.connect(db)
     conn.executescript(
@@ -396,14 +397,16 @@ def test_t2_scheduled_not_counted_as_success(tmp_path: Path):
         "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
         ("wf-t2-test", "active", "awaiting_t2_research", 0, "2026-08-10T00:00:00Z"),
     )
+    # Use recent timestamps so T2 is NOT overdue with the 30-min schedule grace
+    recent = (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat()
     # Two T2 automation runs, both in 'scheduled'/'running' (pending, not completed)
     conn.execute(
         "INSERT INTO automation_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
-        ("auto-t2-1", "t2", "wf-t2-test", "m-1", "2026-08-10T12:00:00Z", "scheduled", "{}"),
+        ("auto-t2-1", "t2", "wf-t2-test", "m-1", recent, "scheduled", "{}"),
     )
     conn.execute(
         "INSERT INTO automation_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
-        ("auto-t2-2", "t2", "wf-t2-test", "m-1", "2026-08-10T12:00:00Z", "running", "{}"),
+        ("auto-t2-2", "t2", "wf-t2-test", "m-1", recent, "running", "{}"),
     )
     conn.commit()
     conn.close()

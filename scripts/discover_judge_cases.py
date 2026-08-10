@@ -104,7 +104,11 @@ def discover_pending_judge_cases(
         try:
             state = json.loads(completion_state_path.read_text(encoding="utf-8"))
             for key, val in state.items():
-                if isinstance(val, dict) and val.get("completed") is True:
+                if (
+                    isinstance(val, dict)
+                    and val.get("completed") is True
+                    and val.get("all_succeeded") is True
+                ):
                     completed_cases.add(key)
         except (json.JSONDecodeError, OSError):
             pass  # corrupt state → don't skip anything
