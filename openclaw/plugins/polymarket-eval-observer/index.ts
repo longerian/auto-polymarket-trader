@@ -20,9 +20,10 @@ type ActiveRun = {
 
 const DEFAULT_MARKER = "POLYMARKET_EVAL_TRACE_V1";
 const DEFAULT_SIGNATURES = [
-  "Polymarket 每日扫描 Prompt",
-  "Polymarket 每日赛后复盘 Prompt",
-  "Polymarket T-2 二次确认 Prompt",
+  "执行 Polymarket 每日交易周期",
+  "执行 Polymarket T-2 二次确认",
+  "执行 Polymarket 每日赛后复盘",
+  "POLYMARKET_EVAL_TRACE_V1",
 ];
 const DEFAULT_OUTPUT = "~/Documents/auto-polymarket-trader/data/eval-traces/raw";
 const activeRuns = new Map<string, ActiveRun>();

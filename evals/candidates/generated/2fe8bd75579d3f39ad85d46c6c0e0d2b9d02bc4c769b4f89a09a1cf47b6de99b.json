@@ -1,0 +1,28 @@
+{
+  "failure": {
+    "check": "fact:workflow.failed_stage_attempts",
+    "message": "actual=4; expected={'eq': 0}"
+  },
+  "fingerprint": "2fe8bd75579d3f39ad85d46c6c0e0d2b9d02bc4c769b4f89a09a1cf47b6de99b",
+  "governance": {
+    "may_auto_promote_to_gold": false,
+    "may_modify_live_state": false
+  },
+  "id": "candidate-2fe8bd75579d3f39",
+  "proposed_expectation": {
+    "check": "fact:workflow.failed_stage_attempts",
+    "review_required": true,
+    "should_pass": true
+  },
+  "schema_version": 1,
+  "source": {
+    "case_id": "production:wf-20260807T220017Z-3d2e32ee9557",
+    "category": "production",
+    "observed_at": "2026-08-10T08:23:12.599835+00:00",
+    "source_hash": "ef2860f0634789775a573f6b40557a938963214da423f921f0b8be7475aead9d",
+    "type": "eval_failure",
+    "workflow_id": "wf-20260807T220017Z-3d2e32ee9557"
+  },
+  "status": "needs_review",
+  "tier": "candidate"
+}

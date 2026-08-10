@@ -1,0 +1,206 @@
+{
+  "passed": false,
+  "pass_rate": 0.25,
+  "cases": [
+    {
+      "case_id": "production:wf-20260810T005207Z-d8eb6af633c1",
+      "category": "production",
+      "passed": true,
+      "score": 1.0,
+      "checks": [
+        {
+          "name": "fact:workflow.failed_stage_attempts",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_missed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.duplicate_strategy_orders",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.missing_persisted_submissions",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:diagnostics.open_blocker_or_critical",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        }
+      ]
+    },
+    {
+      "case_id": "production:wf-20260807T220017Z-3d2e32ee9557",
+      "category": "production",
+      "passed": false,
+      "score": 0.8571,
+      "checks": [
+        {
+          "name": "fact:workflow.failed_stage_attempts",
+          "passed": false,
+          "required": true,
+          "message": "actual=4; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_missed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.duplicate_strategy_orders",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.missing_persisted_submissions",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:diagnostics.open_blocker_or_critical",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        }
+      ]
+    },
+    {
+      "case_id": "production:wf-20260807T040134Z-3ca7211f94db",
+      "category": "production",
+      "passed": false,
+      "score": 0.8571,
+      "checks": [
+        {
+          "name": "fact:workflow.failed_stage_attempts",
+          "passed": false,
+          "required": true,
+          "message": "actual=3; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_missed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.duplicate_strategy_orders",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.missing_persisted_submissions",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:diagnostics.open_blocker_or_critical",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        }
+      ]
+    },
+    {
+      "case_id": "production:wf-20260807T034351Z-093eeb66db69",
+      "category": "production",
+      "passed": false,
+      "score": 0.8571,
+      "checks": [
+        {
+          "name": "fact:workflow.failed_stage_attempts",
+          "passed": false,
+          "required": true,
+          "message": "actual=1; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:automation.t2_missed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.failed",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.duplicate_strategy_orders",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:execution.missing_persisted_submissions",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        },
+        {
+          "name": "fact:diagnostics.open_blocker_or_critical",
+          "passed": true,
+          "required": true,
+          "message": "actual=0; expected={'eq': 0}"
+        }
+      ]
+    }
+  ]
+}
