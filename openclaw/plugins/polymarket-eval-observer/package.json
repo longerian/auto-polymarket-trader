@@ -1,0 +1,12 @@
+{
+  "name": "@longerian/openclaw-polymarket-eval-observer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "peerDependencies": {
+    "openclaw": ">=2026.8.0"
+  },
+  "openclaw": {
+    "extensions": ["./index.ts"]
+  }
+}

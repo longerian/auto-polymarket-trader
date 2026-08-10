@@ -1,0 +1,27 @@
+{
+  "id": "polymarket-eval-observer",
+  "name": "Polymarket Eval Observer",
+  "description": "Read-only runtime trace observer for explicitly scoped Polymarket agent runs.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "marker": {"type": "string", "default": "POLYMARKET_EVAL_TRACE_V1"},
+      "promptSignatures": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": [
+          "Polymarket 每日扫描 Prompt",
+          "Polymarket 每日赛后复盘 Prompt",
+          "Polymarket T-2 二次确认 Prompt"
+        ]
+      },
+      "outputDir": {"type": "string", "default": "~/Documents/auto-polymarket-trader/data/eval-traces/raw"},
+      "redactKeys": {
+        "type": "array",
+        "items": {"type": "string"},
+        "default": ["token", "api_key", "apikey", "authorization", "password", "secret", "private_key", "cookie"]
+      }
+    }
+  }
+}
