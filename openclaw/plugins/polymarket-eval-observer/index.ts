@@ -139,7 +139,9 @@ export default definePluginEntry({
   register(api) {
     api.on("before_agent_run", async (event: any, ctx: any) => {
       const config = configFrom(event);
-      if (!isPolymarketPrompt(event?.prompt, config)) return;
+      // Check both prompt and message for signature match
+      const promptText = event?.prompt ?? event?.message ?? "";
+      if (!isPolymarketPrompt(promptText, config)) return;
       const runId = runIdOf(event, ctx);
       if (!runId) return;
       const active: ActiveRun = {
