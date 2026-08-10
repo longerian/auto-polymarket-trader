@@ -1080,6 +1080,13 @@ class DailyOperationsService:
             self.operations.fail_stage(attempt.id, error, now)
             failed = self.operations.load_workflow(run.id)
             if failed.consecutive_failures >= 3:
+                if self._is_retryable_failure(failed):
+                    self._auto_recover_workflow(failed, now, candidate_key)
+                    return None, self._result(
+                        self.operations.load_workflow(run.id),
+                        candidate_key=candidate_key,
+                        required_action="none",
+                    )
                 return None, self._block_repeated_failure(
                     failed, now, candidate_key
                 )
@@ -1089,6 +1096,55 @@ class DailyOperationsService:
                 candidate_key=candidate_key,
                 required_action="investigate",
                 blockers=(error,),
+            )
+
+    _RETRYABLE_ERROR_PREFIXES = (
+        "FileExistsError",
+        "IntegrityError",
+        "PublicDataUnavailable",
+        "TimeoutException",
+        "httpx.TimeoutException",
+        "ConnectionError",
+        "ValueError: operation failed",
+    )
+
+    def _is_retryable_failure(self, run: WorkflowRun) -> bool:
+        """Check if the repeated failure is from a transient/infrastructure issue
+        that can be cleared by resetting state."""
+        if not run.last_error:
+            return False
+        return any(run.last_error.startswith(p) or p in run.last_error
+                   for p in self._RETRYABLE_ERROR_PREFIXES)
+
+    def _auto_recover_workflow(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> None:
+        """Reset a workflow stuck on transient failures: clear error state,
+        resolve the diagnostic, and let the next advance retry from scratch."""
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            # Resolve open diagnostics for this workflow
+            rows = conn.execute(
+                """SELECT id FROM diagnostics
+                   WHERE scope_type='workflow' AND scope_id=? AND status='open'""",
+                (run.id,),
+            ).fetchall()
+            for row in rows:
+                self.operations.resolve_diagnostic_in_transaction(
+                    conn,
+                    int(row["id"]),
+                    evidence={
+                        "auto_recovered": True,
+                        "last_error": run.last_error,
+                    },
+                    now=now,
+                )
+            # Reset workflow to active so the next advance retries
+            conn.execute(
+                "UPDATE workflow_runs SET status = ?, stage = ?, "
+                "pending_action = NULL, consecutive_failures = 0, "
+                "last_error = NULL, updated_at = ? WHERE id = ?",
+                (WorkflowStatus.ACTIVE.value, run.stage.value, timestamp, run.id),
             )
 
     def _block_repeated_failure(
