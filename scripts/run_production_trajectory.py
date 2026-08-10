@@ -24,6 +24,7 @@ from trader.production_trajectory import (
     ALL_PROFILES,
     auto_select_profile,
     derive_db_facts_for_workflow,
+    extract_market_id_from_trace,
     grade_production_trajectory,
     grade_real_trace,
 )
@@ -176,10 +177,14 @@ def grade_single_trace(
         update_artifact_index(run_id, workflow_id)
 
     # Derive DB facts if we found a workflow
+    # Extract market_id from trace for scoped research facts
+    market_id = extract_market_id_from_trace(tool_calls)
     db_facts = {}
     if workflow_id and db_path.exists():
         try:
-            db_facts = derive_db_facts_for_workflow(db_path, workflow_id)
+            db_facts = derive_db_facts_for_workflow(
+                db_path, workflow_id, market_id=market_id,
+            )
         except (LookupError, FileNotFoundError):
             pass
 

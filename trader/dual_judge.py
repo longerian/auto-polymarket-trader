@@ -231,6 +231,7 @@ def run_dual_judge_offline(
     judge_a_id: str = "judge-a",
     judge_b_id: str = "judge-b",
     cutoff_at: str | None = None,
+    require_structural_pass: bool = True,
 ) -> DualJudgeResult:
     """Adjudicate pre-collected judge outputs.
 
@@ -315,7 +316,43 @@ def run_dual_judge_offline(
             errors=("judges must have distinct IDs for independence",),
         )
 
+    # ResearchBench structural gate: before Silver eligibility, the case
+    # must pass deterministic structural checks.  A structurally invalid
+    # case (e.g., insufficient evidence, bad ranking) is diverted to
+    # review/invalid-case queue even if both judges agree with high
+    # confidence.
+    structural_pass = True
+    structural_checks: dict[str, bool] = {}
+    if require_structural_pass:
+        try:
+            from trader.research_bench import grade_research_case
+            # Build a minimal eval case for structural grading
+            eval_case = {
+                "id": case_id,
+                "cutoff_at": str(effective_cutoff),
+                "max_evidence_age_hours": 168,
+                "min_evidence": 1,
+                "min_publishers": 1,
+                "min_freshness_ratio": 0.0,
+            }
+            grade = grade_research_case(eval_case, blind)
+            structural_pass = grade.passed
+            structural_checks = grade.checks
+        except Exception:
+            # If structural check fails to run, fail-safe: no Silver
+            structural_pass = False
+            structural_checks = {"structural_check_error": False}
+
     silver, review = adjudicate(decisions[0], decisions[1])
+
+    # Gate Silver: only promote if structural checks pass
+    if silver and not structural_pass:
+        # Divert to review/invalid-case queue
+        for item in silver:
+            item["review_reason"] = "structural_check_failed"
+            item["structural_checks"] = structural_checks
+        review.extend(silver)
+        silver = []
 
     return DualJudgeResult(
         case_id=case_id,
@@ -348,21 +385,97 @@ def get_judge_template_version() -> str:
     return "1"
 
 
+def load_adjudication_state(
+    state_path: str | Path = "data/research-bench/adjudication-state.json",
+) -> dict[str, dict[str, Any]]:
+    """Load the adjudication completion state.
+
+    Returns a dict mapping ``{case_id}_v{template_version}`` → state dict.
+    A state dict with ``completed: True`` means the case is fully adjudicated
+    and should not be re-judged.
+    """
+    path = Path(state_path)
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def mark_case_completed(
+    case_id: str,
+    template_version: str,
+    result: DualJudgeResult,
+    state_path: str | Path = "data/research-bench/adjudication-state.json",
+) -> None:
+    """Mark a case as fully completed in the adjudication state.
+
+    A case is ``completed`` only when:
+    - Both judge outputs validate
+    - Adjudication finished (Silver or review persisted)
+
+    Partial/error runs are NOT marked completed, allowing retry.
+    """
+    path = Path(state_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    state = load_adjudication_state(path)
+    key = f"{case_id}_v{template_version}"
+    state[key] = {
+        "completed": True,
+        "all_succeeded": result.all_succeeded,
+        "silver_count": len(result.silver),
+        "review_count": len(result.review),
+        "error_count": len(result.errors),
+        "completed_at": _now_iso(),
+    }
+    path.write_text(
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def is_case_completed(
+    case_id: str,
+    template_version: str,
+    state_path: str | Path = "data/research-bench/adjudication-state.json",
+) -> bool:
+    """Check if a case is fully completed per adjudication state."""
+    state = load_adjudication_state(state_path)
+    key = f"{case_id}_v{template_version}"
+    entry = state.get(key)
+    return isinstance(entry, dict) and entry.get("completed") is True
+
+
+def _now_iso() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat()
+
+
 def persist_judge_results(
     case_id: str,
     result: DualJudgeResult,
     output_dir: str | Path = "data/research-bench/judges",
     template_version: str | None = None,
+    provenance: dict[str, dict[str, str]] | None = None,
 ) -> list[Path]:
     """Persist validated judge outputs to disk with deterministic filenames.
 
     Uses ``{case_id}_{judge_id}_v{template_version}.json`` naming (no timestamp)
     so re-running the same case+version overwrites instead of creating duplicates.
 
+    Args:
+        provenance: Optional dict mapping judge_id → {session_key, run_id, model}.
+            These externally-bound fields are injected into each stored file
+            to provide non-self-reported provenance.
+
     Returns list of written file paths. Creates directory if needed.
     """
     if template_version is None:
         template_version = get_judge_template_version()
+    if provenance is None:
+        provenance = {}
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []
@@ -372,6 +485,13 @@ def persist_judge_results(
         # Inject template version into stored output
         stored = json.loads(decision.raw_response)
         stored["judge_template_version"] = template_version
+        # Inject externally-bound provenance (not model self-reported)
+        judge_provenance = provenance.get(decision.judge_id, {})
+        stored["provenance"] = {
+            "session_key": judge_provenance.get("session_key", ""),
+            "run_id": judge_provenance.get("run_id", ""),
+            "model": judge_provenance.get("model", ""),
+        }
         path.write_text(
             json.dumps(stored, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",

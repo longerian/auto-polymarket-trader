@@ -90,6 +90,7 @@ def build_protection_manifest(
     2. Unresolved Research/Veto human review items
     3. Pending Benchmark Review candidates (status=pending)
     4. Pending Strategy Promotion decisions (shadow/paper strategies in DB)
+    5. Trace index correlation (data/eval-traces/index.json)
 
     **Fail-closed**: When ``fail_closed=True`` (default), if the DB is
     unreadable, raises ``ProtectionManifestError``. This prevents cleanup
@@ -97,7 +98,29 @@ def build_protection_manifest(
     protected artifacts.
     """
     protected_ids: set[str] = set()
+    # Map of run_uuid → workflow_id from trace index
+    trace_workflow_map: dict[str, str] = {}
     db_read_ok = True
+    corrupt_review_files: list[Path] = []
+
+    # 0. Load trace index for run_uuid → workflow_id correlation
+    trace_index_path = base / "data/eval-traces/index.json"
+    if trace_index_path.exists():
+        try:
+            index_data = json.loads(trace_index_path.read_text(encoding="utf-8"))
+            if isinstance(index_data, dict):
+                for run_uuid, wf_id in index_data.items():
+                    trace_workflow_map[str(run_uuid)] = str(wf_id)
+                    # Also protect the workflow_id so substring matching works
+                    protected_ids.add(str(wf_id))
+        except (json.JSONDecodeError, OSError):
+            # Corrupt index → conservatively protect all trace files
+            # by adding a marker that check_protection will treat as
+            # "protect all traces" mode
+            protected_ids.add("__ALL_TRACES__")
+    # If index doesn't exist → we can't correlate trace UUIDs.
+    # Conservative: don't add anything special, but substring matching
+    # still works for non-UUID filenames.
 
     # 1. Unresolved safety incidents from DB
     if db_path and db_path.exists():
@@ -144,6 +167,11 @@ def build_protection_manifest(
             try:
                 data = json.loads(review_file.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError):
+                # Corrupt review JSON: fail-closed — protect this file
+                # and abort cleanup in non-dry-run mode.
+                if fail_closed:
+                    protected_ids.add(str(review_file.stem))
+                    corrupt_review_files.append(review_file)
                 continue
             items = data if isinstance(data, list) else [data]
             for item in items:
@@ -156,6 +184,14 @@ def build_protection_manifest(
                         val = item.get(key)
                         if val:
                             protected_ids.add(str(val))
+
+    # Abort if corrupt review files were found in fail-closed mode
+    if corrupt_review_files:
+        raise ProtectionManifestError(
+            f"Corrupt review JSON found in {len(corrupt_review_files)} file(s); "
+            "refusing to proceed with cleanup (fail-closed). "
+            f"Files: {[str(f.name) for f in corrupt_review_files]}"
+        )
 
     # 3. Pending Benchmark Review candidates
     # Support two schemas:
@@ -204,37 +240,59 @@ def build_protection_manifest(
 
 
 def check_protection(
-    stale: list[Path], protected_ids: set[str], base: Path
+    stale: list[Path], protected_ids: set[str], base: Path,
+    trace_workflow_map: dict[str, str] | None = None,
 ) -> set[Path]:
     """Check which stale files are protected by the manifest.
 
-    A file is protected if any protected_id appears as a path component
-    or token within the filename. Uses path-segment matching (split on /
-    and check each segment for exact or substring match) rather than
-    arbitrary substring of the full path, to reduce false positives.
-
-    For trace UUIDs (which are filenames), the match checks both the
-    full filename stem and the original filename.
+    A file is protected if:
+    - Any protected_id appears in the file's relative path, OR
+    - The file stem (a run UUID) maps via trace_workflow_map to a
+      protected workflow_id, OR
+    - The manifest contains ``__ALL_TRACES__`` (conservative mode when
+      index is corrupt) and the file is under eval-traces.
     """
     protected: set[Path] = set()
+    all_traces_mode = "__ALL_TRACES__" in protected_ids
+    effective_ids = protected_ids - {"__ALL_TRACES__"}
+
     for path in stale:
         try:
             rel = str(path.relative_to(base))
         except ValueError:
             protected.add(path)  # can't determine — protect
             continue
-        # Use path-segment matching: split on / and check each segment
         rel_lower = rel.lower()
         path_parts = rel.replace("\\", "/").split("/")
-        # Also check filename stem (without extension)
         stems = [Path(part).stem.lower() for part in path_parts]
-        for prot_id in protected_ids:
+
+        # Check trace UUID mapping
+        if trace_workflow_map:
+            for part in path_parts:
+                stem = Path(part).stem
+                wf_id = trace_workflow_map.get(stem)
+                if wf_id and wf_id in effective_ids:
+                    protected.add(path)
+                    break
+                # Also check if stem itself is a run_uuid that maps
+                for run_uuid, mapped_wf in trace_workflow_map.items():
+                    if stem == run_uuid and mapped_wf in effective_ids:
+                        protected.add(path)
+                        break
+
+        if path in protected:
+            continue
+
+        # Conservative: protect all trace files when index is corrupt
+        if all_traces_mode and "eval-traces" in rel:
+            protected.add(path)
+            continue
+
+        # Standard substring/segment matching
+        for prot_id in effective_ids:
             if not prot_id:
                 continue
             prot_lower = prot_id.lower()
-            # Check if prot_id matches any path segment exactly
-            # or if prot_id is contained within a path segment
-            # (file names often contain workflow_id + other tokens)
             if prot_lower in rel_lower:
                 protected.add(path)
                 break
@@ -278,6 +336,21 @@ def main() -> int:
         print("WARNING: proceeding with empty manifest in dry-run mode.", file=sys.stderr)
         protected_ids = set()
 
+    # Load trace index for UUID-based correlation
+    trace_workflow_map: dict[str, str] = {}
+    trace_index_path = args.cwd / "data/eval-traces/index.json"
+    if trace_index_path.exists():
+        try:
+            index_data = json.loads(trace_index_path.read_text(encoding="utf-8"))
+            if isinstance(index_data, dict):
+                trace_workflow_map = {str(k): str(v) for k, v in index_data.items()}
+        except (json.JSONDecodeError, OSError):
+            # Corrupt index → conservatively protect all trace files
+            protected_ids.add("__ALL_TRACES__")
+    elif any(p.exists() for p in [(args.cwd / "data/eval-traces/raw"), (args.cwd / "data/eval-traces/normalized")]):
+        # Traces exist but no index → conservative: protect all traces
+        protected_ids.add("__ALL_TRACES__")
+
     print(f"Eval Artifact Cleanup — {'DRY RUN' if args.dry_run else 'EXECUTE'}")
     print(f"Current time: {now.isoformat()}")
     print(f"Protection manifest: {len(protected_ids)} protected identifiers")
@@ -300,7 +373,7 @@ def main() -> int:
             all_stale.extend(stale)
 
     # Protect files referenced by unresolved items
-    protected = check_protection(all_stale, protected_ids, args.cwd)
+    protected = check_protection(all_stale, protected_ids, args.cwd, trace_workflow_map=trace_workflow_map)
     if protected:
         print(f"\n  Protected (unresolved reference): {len(protected)}")
         for path in sorted(protected):

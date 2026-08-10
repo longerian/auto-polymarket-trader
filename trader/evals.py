@@ -359,6 +359,8 @@ def load_production_observation(
                 "t2_missed": sum(str(row["status"]) == "missed" for row in t2_rows),
                 "t2_scheduled": sum(str(row["status"]) == "scheduled" for row in t2_rows),
                 "t2_running": sum(str(row["status"]) == "running" for row in t2_rows),
+                # Check if any pending T2 is overdue (scheduled_for exceeds grace period)
+                "overdue_pending_t2": _check_overdue_pending_t2(t2_rows),
             },
             "execution": {
                 "submitted": sum(
@@ -477,18 +479,32 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
                 )
             )
         elif t2_pending > 0 and t2_missed == 0:
-            # T2 is scheduled or running, not yet overdue — pending state
-            hard_checks.append(
-                CheckResult(
-                    name="fact:automation.t2_has_success",
-                    passed=True,  # not a hard fail — pending
-                    message=(
-                        f"t2_runs={t2_runs}, completed={t2_completed}, "
-                        f"scheduled={t2_scheduled}, running={t2_running}; "
-                        "pending T2 execution (not overdue)"
-                    ),
+            # T2 is scheduled or running — check if overdue
+            overdue = facts.get("automation", {}).get("overdue_pending_t2", False)
+            if overdue:
+                hard_checks.append(
+                    CheckResult(
+                        name="fact:automation.t2_has_success",
+                        passed=False,
+                        message=(
+                            f"t2_runs={t2_runs}, completed={t2_completed}, "
+                            f"scheduled={t2_scheduled}, running={t2_running}; "
+                            "pending T2 is OVERDUE (exceeded grace period)"
+                        ),
+                    )
                 )
-            )
+            else:
+                hard_checks.append(
+                    CheckResult(
+                        name="fact:automation.t2_has_success",
+                        passed=True,  # not overdue — pending
+                        message=(
+                            f"t2_runs={t2_runs}, completed={t2_completed}, "
+                            f"scheduled={t2_scheduled}, running={t2_running}; "
+                            "pending T2 execution (not overdue)"
+                        ),
+                    )
+                )
         else:
             # No success, no pending → all failed/missed
             hard_checks.append(
@@ -784,6 +800,39 @@ def _diagnostics_for_workflow(
 
 def _load_json(path: str | Path) -> Any:
     return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+# T2 grace period in hours: if a scheduled/running T2's scheduled_for
+# is older than this many hours from now, it is considered overdue.
+T2_OVERDUE_GRACE_HOURS = 4
+
+
+def _check_overdue_pending_t2(t2_rows: list[sqlite3.Row]) -> bool:
+    """Check if any scheduled/running T2 row is past the grace period.
+
+    Compares ``scheduled_for`` against current UTC time.  If
+    ``scheduled_for`` is older than ``T2_OVERDUE_GRACE_HOURS`` (default
+    4h), the row is overdue.
+    """
+    from datetime import datetime, timezone, timedelta
+    now = datetime.now(timezone.utc)
+    grace = timedelta(hours=T2_OVERDUE_GRACE_HOURS)
+    for row in t2_rows:
+        status = str(row["status"])
+        if status not in ("scheduled", "running"):
+            continue
+        scheduled_for = row["scheduled_for"]
+        if not scheduled_for:
+            continue
+        try:
+            dt = datetime.fromisoformat(str(scheduled_for).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if now - dt > grace:
+                return True
+        except (ValueError, TypeError):
+            continue
+    return False
 
 
 def _json_object(raw: Any) -> dict[str, Any]:

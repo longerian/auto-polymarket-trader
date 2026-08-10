@@ -56,7 +56,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - **幂等检查**：文件名使用确定性格式 `{case_id}_{judge_id}_v{template_version}.json`，同 case+version 二次运行覆盖而非创建副本
    - 对 pending list 中的每个 case，执行 Dual-Judge 流程：
      a. prepare blind packet（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs，cutoff_at 从 DB assessment_json 的 researched_at 提取）
-     b. OpenClaw spawn 两个 isolated judge subagent（**禁止 web/search/browser 工具**），每个收到相同的 blind packet
+     b. OpenClaw spawn 两个 isolated judge subagent（`toolsAllow: []`，**禁止 web/search/browser/exec/tavily/twitter 工具**），每个收到相同的 blind packet
      c. 收集两个 judge 的 JSON output
      d. Python validate（schema/no-hindsight/evidence ID grounding，空 evidence 用空 set 禁止任意 ID）+ adjudicate（agreement + confidence → Silver or human-review）
      e. Silver 写入 data/research-bench/silver/，human-review 写入 data/research-bench/review/

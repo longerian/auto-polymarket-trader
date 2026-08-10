@@ -344,7 +344,8 @@ def grade_production_trajectory(
 
 
 def derive_db_facts_for_workflow(
-    db_path: str | Path, workflow_id: str
+    db_path: str | Path, workflow_id: str,
+    market_id: str | None = None,
 ) -> dict[str, Any]:
     """Derive deterministic facts from DB for trajectory grading.
 
@@ -459,6 +460,8 @@ def derive_db_facts_for_workflow(
         t2_rows = [row for row in automation_rows if row["kind"] == "t2"]
 
         # Query research_runs for this workflow to get veto_reasons etc.
+        # When market_id is provided, filter to that market only to avoid
+        # cross-market veto contamination.
         research_facts: dict[str, Any] = {}
         try:
             # research_runs IDs follow the pattern:
@@ -466,11 +469,19 @@ def derive_db_facts_for_workflow(
             # Match by prefixing 'daily-' to the daily_run_id.
             daily_run_id = str(workflow["daily_run_id"]) if workflow["daily_run_id"] else None
             if daily_run_id:
-                research_rows = conn.execute(
-                    "SELECT id, market_id, phase, assessment_json FROM research_runs "
-                    "WHERE id LIKE ? ORDER BY created_at",
-                    (f"daily-{daily_run_id}-%",),
-                ).fetchall()
+                if market_id:
+                    # Scoped to a specific market_id
+                    research_rows = conn.execute(
+                        "SELECT id, market_id, phase, assessment_json FROM research_runs "
+                        "WHERE id LIKE ? AND market_id = ? ORDER BY created_at",
+                        (f"daily-{daily_run_id}-%", market_id),
+                    ).fetchall()
+                else:
+                    research_rows = conn.execute(
+                        "SELECT id, market_id, phase, assessment_json FROM research_runs "
+                        "WHERE id LIKE ? ORDER BY created_at",
+                        (f"daily-{daily_run_id}-%",),
+                    ).fetchall()
             else:
                 research_rows = []
             if research_rows:
@@ -493,6 +504,7 @@ def derive_db_facts_for_workflow(
                     "confidence": all_confidences[-1] if all_confidences else None,
                     "ranking": all_rankings[-1] if all_rankings else None,
                     "research_run_count": len(research_rows),
+                    "market_id": market_id,
                 }
         except sqlite3.OperationalError:
             pass  # table may not exist in older schemas
@@ -529,10 +541,72 @@ def grade_real_trace(
     trace_calls: Sequence[Mapping[str, Any]],
     workflow_id: str,
     profile: ProductionTrajectoryProfile,
+    market_id: str | None = None,
 ) -> EvalResult:
-    """One-shot: derive DB facts and grade a real trace against a profile."""
-    db_facts = derive_db_facts_for_workflow(db_path, workflow_id)
+    """One-shot: derive DB facts and grade a real trace against a profile.
+
+    When ``market_id`` is provided, research facts are scoped to that
+    market only to avoid cross-market veto contamination.
+    """
+    db_facts = derive_db_facts_for_workflow(db_path, workflow_id, market_id=market_id)
     return grade_production_trajectory(profile, trace_calls, db_facts)
+
+
+def extract_market_id_from_trace(
+    trace_calls: Sequence[Mapping[str, Any]],
+) -> str | None:
+    """Extract market_id from trace tool-call arguments.
+
+    Looks for ``market_id`` or ``marketId`` in tool call arguments.
+    Returns None if not found (caller should mark UNSUPPORTED if needed).
+    """
+    for call in trace_calls:
+        args = call.get("arguments", call.get("params", {}))
+        if not isinstance(args, dict):
+            continue
+        mid = args.get("market_id") or args.get("marketId")
+        if mid:
+            return str(mid)
+    return None
+
+
+def select_authoritative_phase(
+    db_path: str | Path,
+    workflow_id: str,
+    market_id: str,
+    preferred_phase: str = "t2",
+) -> str | None:
+    """Select the authoritative research phase for a market.
+
+    For T2 trajectories, prefer the latest T2 assessment.  If no T2
+    exists, fall back to T24.  Returns the phase string or None.
+    """
+    path = Path(db_path)
+    if not path.exists():
+        return None
+    conn = sqlite3.connect(path)
+    try:
+        workflow = conn.execute(
+            "SELECT daily_run_id FROM workflow_runs WHERE id = ?", (workflow_id,)
+        ).fetchone()
+        if not workflow or not workflow["daily_run_id"]:
+            return None
+        daily_run_id = str(workflow["daily_run_id"])
+        # Check for preferred phase first
+        rows = conn.execute(
+            "SELECT phase FROM research_runs "
+            "WHERE id LIKE ? AND market_id = ? "
+            "ORDER BY created_at DESC",
+            (f"daily-{daily_run_id}-%", market_id),
+        ).fetchall()
+        phases = [str(row["phase"]).lower() for row in rows]
+        if preferred_phase.lower() in phases:
+            return preferred_phase
+        if phases:
+            return phases[0]  # latest available
+        return None
+    finally:
+        conn.close()
 
 
 def _lookup_path(root: Mapping[str, Any], path: str) -> tuple[bool, Any]:

@@ -41,10 +41,13 @@ class TestGap1JudgeDiscovery:
             );
         """)
         for r in research_runs:
+            assessment = r.get("assessment", {})
+            if not assessment.get("cutoff_at") and not assessment.get("researched_at"):
+                assessment["researched_at"] = "2026-08-10T08:34:00Z"
             conn.execute(
                 "INSERT INTO research_runs VALUES (?, ?, ?, ?, ?)",
                 (r["id"], r["market_id"], r["phase"], r["created_at"],
-                 json.dumps(r.get("assessment", {}))),
+                 json.dumps(assessment)),
             )
         conn.commit()
         conn.close()
@@ -54,7 +57,8 @@ class TestGap1JudgeDiscovery:
         from discover_judge_cases import discover_pending_judge_cases
         db = self._make_db(tmp_path, [
             {"id": "case-1", "market_id": "m1", "phase": "T24",
-             "created_at": "2026-08-10T00:00:00Z", "assessment": {"ranking": ["home", "draw", "away"]}},
+             "created_at": "2026-08-10T00:00:00Z",
+             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z"}},
         ])
         judges_dir = tmp_path / "judges"
         judges_dir.mkdir()
@@ -62,15 +66,22 @@ class TestGap1JudgeDiscovery:
         assert len(pending) == 1
         assert pending[0]["case_id"] == "case-1"
         assert pending[0]["template_version"] == "1"
+        assert pending[0]["status"] == "PENDING"
+        assert pending[0]["cutoff_at"] is not None
+        assert "case_hash" in pending[0]
+        assert "research" in pending[0]
 
     def test_discover_skips_already_judged_cases(self, tmp_path: Path):
-        """Idempotency: case with existing judge output is skipped."""
+        """Idempotency: case with existing judge output is skipped (fallback
+        to file-existence when no completion state is provided)."""
         from discover_judge_cases import discover_pending_judge_cases
         db = self._make_db(tmp_path, [
             {"id": "case-judged", "market_id": "m1", "phase": "T24",
-             "created_at": "2026-08-10T00:00:00Z", "assessment": {}},
+             "created_at": "2026-08-10T00:00:00Z",
+             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z"}},
             {"id": "case-pending", "market_id": "m2", "phase": "T24",
-             "created_at": "2026-08-10T00:00:00Z", "assessment": {}},
+             "created_at": "2026-08-10T00:00:00Z",
+             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z"}},
         ])
         judges_dir = tmp_path / "judges"
         judges_dir.mkdir()
@@ -79,8 +90,9 @@ class TestGap1JudgeDiscovery:
         (judges_dir / "case-judged_judge-b_v1.json").write_text("{}")
 
         pending = discover_pending_judge_cases(db, judges_dir, template_version="1")
-        assert len(pending) == 1
-        assert pending[0]["case_id"] == "case-pending"
+        pending_case_ids = [p["case_id"] for p in pending if p.get("status") == "PENDING"]
+        assert "case-pending" in pending_case_ids
+        assert "case-judged" not in pending_case_ids
 
     def test_persist_uses_deterministic_filename(self, tmp_path: Path):
         """Persist produces {case_id}_{judge_id}_v{version}.json without timestamp."""

@@ -81,7 +81,25 @@ needed to read the blind packet and return structured JSON.
 (hindsight), violating the core no-hindsight constraint of the dual-judge
 system.
 
-**Enforcement**: This is an architectural constraint documented for the
-OpenClaw orchestrator. The Python side cannot enforce tool availability,
-but the daily-review prompt must specify restricted tools when spawning
-judge sub-agents.
+**Enforcement**: Judge sub-agents must be spawned with an explicit
+restricted tool policy.  The `sessions_spawn` call **must not** include
+`web_search`, `web_fetch`, `browser`, `tavily`, `twitter`, `exec`, or
+any retrieval/exec tool in `toolsAllow`.  Use `toolsAllow: []` (or the
+equivalent minimal read-only set) so the sub-agent literally cannot
+access external information or execute shell commands.
+
+The Python side cannot enforce tool availability at the OpenClaw level,
+but the daily-review prompt and orchestration code must specify
+`toolsAllow: []` when spawning judge sub-agents.
+
+**Provenance**: Each judge result persisted to
+`data/research-bench/judges/` must include an external provenance
+envelope with:
+
+- `session_key` — the OpenClaw session key of the judge sub-agent
+- `run_id` — the OpenClaw run ID
+- `model` — the model identifier used for the judge
+
+These fields are **externally bound** (assigned by OpenClaw
+orchestration), not self-reported by the model.  `persist_judge_results()`
+accepts a `provenance` dict and injects it into each stored file.
