@@ -219,7 +219,16 @@ def build_protection_manifest(
             if isinstance(candidates_list, list) and candidates_list:
                 for candidate in candidates_list:
                     if isinstance(candidate, dict):
-                        status = candidate.get("status", "pending")
+                        # Only protect candidates that are explicitly
+                        # pending/needs_review. A missing status field
+                        # does NOT default to pending — historical
+                        # reliability records without an active review
+                        # status should not be protected.
+                        status = candidate.get("status")
+                        classification = candidate.get("classification", "")
+                        # Skip historical/classified records
+                        if classification and "historical" in classification:
+                            continue
                         if status in ("pending", "needs_review"):
                             cid = candidate.get("id")
                             if cid:
