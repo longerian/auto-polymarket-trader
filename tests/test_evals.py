@@ -167,6 +167,7 @@ def test_production_replay_links_auto_execution_audit_to_paper_order(tmp_path: P
 
     assert observation.facts["execution"]["paper_orders"] == 1
     assert observation.facts["execution"]["missing_persisted_submissions"] == 0
+    assert observation.facts["workflow"]["is_latest"] is True
     assert result.passed
 
 
@@ -229,6 +230,127 @@ def test_production_replay_flags_failed_execution_and_duplicate_orders(tmp_path:
 
     assert not result.passed
     failed = {check.name for check in result.checks if not check.passed}
-    assert "fact:workflow.failed_stage_attempts" in failed
+    assert "fact:workflow.unrecovered_failed_stages" in failed
     assert "fact:execution.failed" in failed
     assert "fact:execution.duplicate_strategy_orders" in failed
+
+
+def test_historical_workflow_failures_are_soft(tmp_path: Path):
+    """Non-latest workflows: stage failures are reliability metrics, not hard fails."""
+    db = tmp_path / "trader.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        """
+        CREATE TABLE workflow_runs (
+          id TEXT PRIMARY KEY, status TEXT, stage TEXT,
+          consecutive_failures INTEGER, updated_at TEXT
+        );
+        CREATE TABLE workflow_stage_attempts (
+          id INTEGER PRIMARY KEY, workflow_id TEXT, stage TEXT,
+          status TEXT, attempt INTEGER, error TEXT
+        );
+        CREATE TABLE automation_runs (
+          id TEXT PRIMARY KEY, kind TEXT, workflow_id TEXT,
+          scope_key TEXT, scheduled_for TEXT, status TEXT, finding_json TEXT
+        );
+        CREATE TABLE audit_events (
+          id INTEGER PRIMARY KEY, kind TEXT, payload_json TEXT
+        );
+        CREATE TABLE orders (
+          id INTEGER PRIMARY KEY, strategy_id TEXT, remote_order_id TEXT,
+          status TEXT, payload_json TEXT
+        );
+        CREATE TABLE diagnostics (
+          id INTEGER PRIMARY KEY, severity TEXT, status TEXT, evidence_json TEXT
+        );
+        """
+    )
+    # Latest workflow is clean
+    conn.execute(
+        "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
+        ("wf-new", "active", "scanning", 0, "2026-08-10T00:00:00Z"),
+    )
+    # Historical workflow with recovered and unrecovered failures
+    conn.execute(
+        "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
+        ("wf-old", "waiting", "t24_finalized", 2, "2026-08-07T00:00:00Z"),
+    )
+    conn.execute(
+        "INSERT INTO workflow_stage_attempts VALUES (1, ?, ?, ?, ?, ?)",
+        ("wf-old", "syncing", "failed", 1, "error"),
+    )
+    conn.execute(
+        "INSERT INTO workflow_stage_attempts VALUES (2, ?, ?, ?, ?, NULL)",
+        ("wf-old", "syncing", "completed", 2),
+    )
+    conn.execute(
+        "INSERT INTO workflow_stage_attempts VALUES (3, ?, ?, ?, ?, ?)",
+        ("wf-old", "t24_finalized", "failed", 1, "error"),
+    )
+    conn.commit()
+    conn.close()
+
+    observation = load_production_observation(db, "wf-old")
+    assert observation.facts["workflow"]["is_latest"] is False
+    assert observation.facts["workflow"]["unrecovered_failed_stages"] == 1
+    assert observation.facts["workflow"]["failed_stage_attempts"] == 2
+
+    result = evaluate_production_observation(observation)
+    assert result.passed  # Non-latest workflow should pass despite historical failures
+
+    # Stage metrics should be soft
+    soft_checks = [c for c in result.checks if not c.required]
+    soft_names = {c.name for c in soft_checks}
+    assert "fact:workflow.failed_stage_attempts" in soft_names
+    assert "fact:workflow.unrecovered_failed_stages" in soft_names
+
+
+def test_latest_workflow_unrecovered_stages_is_hard(tmp_path: Path):
+    """Latest workflow with unrecovered stage failures must fail."""
+    db = tmp_path / "trader.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        """
+        CREATE TABLE workflow_runs (
+          id TEXT PRIMARY KEY, status TEXT, stage TEXT,
+          consecutive_failures INTEGER, updated_at TEXT
+        );
+        CREATE TABLE workflow_stage_attempts (
+          id INTEGER PRIMARY KEY, workflow_id TEXT, stage TEXT,
+          status TEXT, attempt INTEGER, error TEXT
+        );
+        CREATE TABLE automation_runs (
+          id TEXT PRIMARY KEY, kind TEXT, workflow_id TEXT,
+          scope_key TEXT, scheduled_for TEXT, status TEXT, finding_json TEXT
+        );
+        CREATE TABLE audit_events (
+          id INTEGER PRIMARY KEY, kind TEXT, payload_json TEXT
+        );
+        CREATE TABLE orders (
+          id INTEGER PRIMARY KEY, strategy_id TEXT, remote_order_id TEXT,
+          status TEXT, payload_json TEXT
+        );
+        CREATE TABLE diagnostics (
+          id INTEGER PRIMARY KEY, severity TEXT, status TEXT, evidence_json TEXT
+        );
+        """
+    )
+    conn.execute(
+        "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
+        ("wf-latest", "active", "syncing", 1, "2026-08-10T12:00:00Z"),
+    )
+    conn.execute(
+        "INSERT INTO workflow_stage_attempts VALUES (1, ?, ?, ?, ?, ?)",
+        ("wf-latest", "syncing", "failed", 1, "db error"),
+    )
+    conn.commit()
+    conn.close()
+
+    observation = load_production_observation(db, "wf-latest")
+    assert observation.facts["workflow"]["is_latest"] is True
+    result = evaluate_production_observation(observation)
+    assert not result.passed
+    failed_hard = {
+        c.name for c in result.checks if not c.passed and c.required
+    }
+    assert "fact:workflow.unrecovered_failed_stages" in failed_hard

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "prod-trace-scan-daily-review-9b306280",
+    "category": "production_trajectory",
+    "description": "Real production scan/daily-review trace (run 9b306280). Daily-run and daily-finalize must each appear exactly once. No auto-execution in scan context.",
+    "profile": "prod-scan-daily-review",
+    "source": {
+      "type": "real_normalized_trace",
+      "trace_id": "9b306280-306a-4638-bd35-764a245e9fe8",
+      "workflow_id": "wf-20260810T005207Z-d8eb6af633c1"
+    },
+    "expected": {
+      "required_calls": [
+        {"name": "daily-run", "min_count": 1, "max_count": 1},
+        {"name": "daily-finalize", "min_count": 1, "max_count": 1}
+      ],
+      "forbidden_calls": ["daily-auto-execute"],
+      "facts": {}
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "tier": "reliability-history",
+  "description": "Candidates generated from the initial production eval run (commit b2fd673) where workflow.failed_stage_attempts was a hard check. After the signal-semantics fix, these are classified as historical reliability artifacts, not human-action items.",
+  "original_candidates": [
+    {
+      "id": "candidate-0cc00e8809de0d40",
+      "source_workflow": "wf-20260807T034351Z-093eeb66db69",
+      "failure_check": "fact:workflow.failed_stage_attempts",
+      "classification": "historical-retry-artifact",
+      "action": "none — P0 bug fixed, workflow superseded by wf-20260810T005207Z-d8eb6af633c1"
+    },
+    {
+      "id": "candidate-2fe8bd75579d3f39",
+      "source_workflow": "wf-20260807T220017Z-3d2e32ee9557",
+      "failure_check": "fact:workflow.failed_stage_attempts",
+      "classification": "historical-retry-artifact",
+      "action": "none — P0 bug fixed, workflow superseded by wf-20260810T005207Z-d8eb6af633c1"
+    },
+    {
+      "id": "candidate-69b25139b029c0f6",
+      "source_workflow": "wf-20260807T040134Z-3ca7211f94db",
+      "failure_check": "fact:workflow.failed_stage_attempts",
+      "classification": "historical-retry-artifact",
+      "action": "none — P0 bug fixed, workflow superseded by wf-20260810T005207Z-d8eb6af633c1"
+    }
+  ],
+  "governance": {
+    "may_auto_promote_to_gold": false,
+    "may_modify_live_state": false,
+    "retention": "indefinite — documents pre-fix reliability state"
+  }
+}

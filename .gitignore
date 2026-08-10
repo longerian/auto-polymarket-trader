@@ -12,6 +12,14 @@ automation-runs/
 .codex/automation-runs/
 backups/
 
+# Runtime eval telemetry (Class B — not committed to Git)
+data/eval-traces/
+data/eval-reports/
+data/research-bench/
+
+# Runtime candidate queue (Class C — local until promoted)
+evals/candidates/generated/
+
 # Python
 __pycache__/
 *.py[cod]

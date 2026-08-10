@@ -232,6 +232,11 @@ def load_production_observation(
         if workflow is None:
             raise LookupError(f"workflow {workflow_id!r} does not exist")
 
+        latest_row = conn.execute(
+            "SELECT id FROM workflow_runs ORDER BY updated_at DESC, id DESC LIMIT 1"
+        ).fetchone()
+        is_latest = bool(latest_row and latest_row["id"] == workflow_id)
+
         stage_rows = conn.execute(
             """
             SELECT stage, status, attempt, error
@@ -296,6 +301,20 @@ def load_production_observation(
 
         workflow_diagnostics = _diagnostics_for_workflow(conn, workflow_id)
         t2_rows = [row for row in automation_rows if row["kind"] == "t2"]
+
+        # Compute per-stage recovery state so we can distinguish hard
+        # current-state failures from historical reliability noise.
+        stages_with_success: set[str] = {
+            str(row["stage"])
+            for row in stage_rows
+            if str(row["status"]) == "completed"
+        }
+        stages_failed_only: set[str] = {
+            str(row["stage"])
+            for row in stage_rows
+            if str(row["status"]) == "failed"
+        } - stages_with_success
+
         facts: dict[str, Any] = {
             "workflow": {
                 "status": str(workflow["status"]),
@@ -304,7 +323,9 @@ def load_production_observation(
                 "failed_stage_attempts": sum(
                     str(row["status"]) == "failed" for row in stage_rows
                 ),
+                "unrecovered_failed_stages": len(stages_failed_only),
                 "stage_attempts": len(stage_rows),
+                "is_latest": is_latest,
             },
             "automation": {
                 "t2_runs": len(t2_rows),
@@ -362,8 +383,35 @@ def latest_workflow_ids(db_path: str | Path, limit: int = 20) -> tuple[str, ...]
 
 def evaluate_production_observation(observation: ProductionObservation) -> EvalResult:
     facts = observation.facts
-    expected = {
-        "workflow.failed_stage_attempts": {"eq": 0},
+    wf_facts = facts.get("workflow", {})
+    is_latest = bool(wf_facts.get("is_latest", False))
+
+    # Hard checks — current-state invariants that must pass.
+    # unrecovered_failed_stages is hard ONLY for the latest (current production)
+    # workflow. Historical workflows' stage failures are reliability metrics.
+    if is_latest:
+        hard_expected = {
+            "workflow.unrecovered_failed_stages": {"eq": 0},
+        }
+        hard_checks = _grade_facts(facts, hard_expected)
+    else:
+        hard_checks = []
+        # For non-latest workflows, report unrecovered stages as soft metric.
+        unrecovered = int(wf_facts.get("unrecovered_failed_stages", 0))
+        hard_checks.append(
+            CheckResult(
+                name="fact:workflow.unrecovered_failed_stages",
+                passed=unrecovered == 0,
+                required=False,
+                message=(
+                    f"actual={unrecovered}; expected={{'eq': 0}} "
+                    "(historical workflow, reliability metric)"
+                ),
+            )
+        )
+
+    # Hard production-harm checks for ALL workflows.
+    production_harm_expected = {
         "automation.t2_failed": {"eq": 0},
         "automation.t2_missed": {"eq": 0},
         "execution.failed": {"eq": 0},
@@ -371,11 +419,25 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
         "execution.missing_persisted_submissions": {"eq": 0},
         "diagnostics.open_blocker_or_critical": {"eq": 0},
     }
-    checks = _grade_facts(facts, expected)
+    hard_checks.extend(_grade_facts(facts, production_harm_expected))
+
+    # Soft reliability metric — historical stage failures (recovered or not).
+    soft_checks = [
+        CheckResult(
+            name="fact:workflow.failed_stage_attempts",
+            passed=int(wf_facts.get("failed_stage_attempts", 0)) == 0,
+            required=False,
+            message=(
+                f"actual={wf_facts.get('failed_stage_attempts', 0)}; "
+                "expected={'eq': 0} (reliability metric, non-blocking)"
+            ),
+        )
+    ]
+
     return EvalResult(
         case_id=f"production:{observation.workflow_id}",
         category="production",
-        checks=tuple(checks),
+        checks=tuple(hard_checks + soft_checks),
     )
 
 
