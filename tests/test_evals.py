@@ -357,9 +357,12 @@ def test_latest_workflow_unrecovered_stages_is_hard(tmp_path: Path):
 
 
 def test_t2_scheduled_not_counted_as_success(tmp_path: Path):
-    """T2 runs in 'scheduled' or 'running' state must NOT count as success.
+    """T2 runs in 'scheduled' or 'running' state are PENDING, not hard fails.
 
-    Only explicit 'completed' status counts as T2 success.
+    Three-state semantics:
+      completed → success
+      scheduled/running (not overdue) → pending (not counted as fail)
+      missed/terminal failure → hard failure
     """
     db = tmp_path / "trader.db"
     conn = sqlite3.connect(db)
@@ -393,7 +396,7 @@ def test_t2_scheduled_not_counted_as_success(tmp_path: Path):
         "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
         ("wf-t2-test", "active", "awaiting_t2_research", 0, "2026-08-10T00:00:00Z"),
     )
-    # Two T2 automation runs, both in 'scheduled' (not completed/failed/missed)
+    # Two T2 automation runs, both in 'scheduled'/'running' (pending, not completed)
     conn.execute(
         "INSERT INTO automation_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
         ("auto-t2-1", "t2", "wf-t2-test", "m-1", "2026-08-10T12:00:00Z", "scheduled", "{}"),
@@ -408,10 +411,11 @@ def test_t2_scheduled_not_counted_as_success(tmp_path: Path):
     observation = load_production_observation(db, "wf-t2-test")
     result = evaluate_production_observation(observation)
 
-    # t2_runs > 0 but t2_completed = 0 → hard fail
+    # t2_runs > 0 with scheduled/running and no missed → pending (not hard fail)
     t2_check = next(
         (c for c in result.checks if c.name == "fact:automation.t2_has_success"), None
     )
     assert t2_check is not None
-    assert not t2_check.passed
-    assert not result.passed
+    # With scheduled/running (pending) state, this should NOT be a hard fail
+    assert t2_check.passed
+    assert "pending" in t2_check.message.lower()

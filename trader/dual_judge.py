@@ -30,7 +30,6 @@ This module must NOT become a second LLM runtime/provider layer.
 from __future__ import annotations
 
 import json
-import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -231,6 +230,7 @@ def run_dual_judge_offline(
     judge_b_output: dict[str, Any],
     judge_a_id: str = "judge-a",
     judge_b_id: str = "judge-b",
+    cutoff_at: str | None = None,
 ) -> DualJudgeResult:
     """Adjudicate pre-collected judge outputs.
 
@@ -244,18 +244,43 @@ def run_dual_judge_offline(
     **Judge identity binding**: ``judge_a_id`` and ``judge_b_id`` (external
     parameters) override any ``judge_id`` field in the model output.  The
     model cannot self-assign a judge_id.
+
+    **Cutoff propagation**: If ``cutoff_at`` is provided, it is propagated
+    to ``prepare_blind_packet`` for evidence filtering. Otherwise, the
+    case's ``cutoff_at`` or ``researched_at`` is used. If no cutoff can
+    be determined, the result is ``UNJUDGEABLE`` (fail-closed).
     """
     case_id = case.get("id") or case.get("case_id", "unknown")
     errors: list[str] = []
     decisions: list[JudgeOutput] = []
 
+    # Determine effective cutoff: explicit param > case field
+    effective_cutoff = cutoff_at or case.get("cutoff_at") or case.get("researched_at")
+    if not effective_cutoff:
+        return DualJudgeResult(
+            case_id=case_id,
+            decisions=(),
+            silver=[],
+            review=[],
+            errors=(
+                "UNJUDGEABLE: no cutoff_at or researched_at available; "
+                "cannot determine evidence filtering boundary",
+            ),
+        )
+
     # Build blind packet to derive valid evidence IDs
-    blind = prepare_blind_packet(case)
-    valid_evidence_ids = frozenset(
-        str(item.get("evidence_id", ""))
-        for item in blind.get("evidence", [])
-        if isinstance(item, dict) and item.get("evidence_id")
-    ) if blind.get("evidence") else None
+    blind = prepare_blind_packet(case, cutoff_at=effective_cutoff)
+    # Use empty set (not None) when evidence is empty so that judges
+    # cannot reference arbitrary IDs.
+    valid_evidence_ids: frozenset[str]
+    if blind.get("evidence"):
+        valid_evidence_ids = frozenset(
+            str(item.get("evidence_id", ""))
+            for item in blind.get("evidence", [])
+            if isinstance(item, dict) and item.get("evidence_id")
+        )
+    else:
+        valid_evidence_ids = frozenset()  # empty set, not None
 
     for raw, external_judge_id in (
         (judge_a_output, judge_a_id),
@@ -305,23 +330,52 @@ def run_dual_judge_offline(
 # Persistence helpers
 # ---------------------------------------------------------------------------
 
+def get_judge_template_version() -> str:
+    """Extract the template version from the judge prompt template file.
+
+    Falls back to '1' if the file or line is not found.
+    """
+    template_path = (
+        Path(__file__).resolve().parent.parent
+        / "evals/research/judge-prompt-template.md"
+    )
+    if not template_path.exists():
+        return "1"
+    for line in template_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line.startswith("- **Template version**:"):
+            return line.split(":", 1)[1].strip()
+    return "1"
+
+
 def persist_judge_results(
     case_id: str,
     result: DualJudgeResult,
     output_dir: str | Path = "data/research-bench/judges",
+    template_version: str | None = None,
 ) -> list[Path]:
-    """Persist validated judge outputs to disk.
+    """Persist validated judge outputs to disk with deterministic filenames.
+
+    Uses ``{case_id}_{judge_id}_v{template_version}.json`` naming (no timestamp)
+    so re-running the same case+version overwrites instead of creating duplicates.
 
     Returns list of written file paths. Creates directory if needed.
     """
+    if template_version is None:
+        template_version = get_judge_template_version()
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    timestamp = int(time.time())
     paths: list[Path] = []
     for decision in result.decisions:
-        filename = f"{case_id}_{decision.judge_id}_{timestamp}.json"
+        filename = f"{case_id}_{decision.judge_id}_v{template_version}.json"
         path = out / filename
-        path.write_text(decision.raw_response, encoding="utf-8")
+        # Inject template version into stored output
+        stored = json.loads(decision.raw_response)
+        stored["judge_template_version"] = template_version
+        path.write_text(
+            json.dumps(stored, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         paths.append(path)
     return paths
 
@@ -330,20 +384,24 @@ def persist_adjudication(
     case_id: str,
     result: DualJudgeResult,
     output_dir: str | Path = "data/research-bench",
+    template_version: str | None = None,
 ) -> tuple[Path | None, Path | None]:
-    """Persist Silver and human-review results.
+    """Persist Silver and human-review results with deterministic filenames.
+
+    Uses ``{case_id}_v{template_version}.json`` naming (no timestamp).
 
     Returns (silver_path, review_path). None if the list is empty.
     """
+    if template_version is None:
+        template_version = get_judge_template_version()
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    timestamp = int(time.time())
 
     silver_path = None
     review_path = None
 
     if result.silver:
-        silver_path = out / "silver" / f"{case_id}_{timestamp}.json"
+        silver_path = out / "silver" / f"{case_id}_v{template_version}.json"
         silver_path.parent.mkdir(parents=True, exist_ok=True)
         silver_path.write_text(
             json.dumps(result.silver, ensure_ascii=False, indent=2) + "\n",
@@ -351,7 +409,7 @@ def persist_adjudication(
         )
 
     if result.review:
-        review_path = out / "review" / f"{case_id}_{timestamp}.json"
+        review_path = out / "review" / f"{case_id}_v{template_version}.json"
         review_path.parent.mkdir(parents=True, exist_ok=True)
         review_path.write_text(
             json.dumps(result.review, ensure_ascii=False, indent=2) + "\n",
@@ -388,8 +446,11 @@ def format_blind_packet_for_prompt(
 
     OpenClaw can use this to build the message sent to an isolated judge
     sub-agent.  Returns a formatted string.
+
+    The ``cutoff_at`` parameter is propagated to ``prepare_blind_packet``
+    for evidence filtering.
     """
-    blind = prepare_blind_packet(case)
+    blind = prepare_blind_packet(case, cutoff_at=cutoff_at)
     case_id = blind.get("id", "unknown")
 
     evidence_lines: list[str] = []

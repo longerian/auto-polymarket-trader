@@ -212,7 +212,7 @@ def test_blocked_preflight_not_misclassified_as_veto_in_auto_select():
     }
     profile = auto_select_profile(trace_calls, db_facts)
     assert profile is not None
-    assert profile.profile_id == "prod-stale-preflight-no-order"
+    assert profile.profile_id == "prod-preflight-rejected-no-order"
     assert profile.profile_id != "prod-veto-fails-closed"
 
 

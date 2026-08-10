@@ -44,11 +44,24 @@ def load_jsonl(path: str | Path) -> tuple[dict[str, Any], ...]:
 
 
 def normalize_openclaw_events(
-    events: Iterable[dict[str, Any]], *, case_id: str | None = None
-) -> dict[str, Any]:
+    events: Iterable[dict[str, Any]], *, case_id: str | None = None,
+    skip_if_active: bool = False,
+) -> dict[str, Any] | None:
+    """Normalize a sequence of OpenClaw runtime events.
+
+    If ``skip_if_active`` is True and the trace has no ``run_ended`` event,
+    returns ``None`` to indicate the trace is still active and should not
+    be normalized yet.
+    """
     raw = tuple(events)
     start = next((item for item in raw if item.get("type") == "run_started"), {})
     run_id = str(start.get("run_id") or _first_value(raw, "run_id") or "unknown")
+
+    # Check if trace is still active (no run_ended event)
+    has_ended = any(item.get("type") == "run_ended" for item in raw)
+    if skip_if_active and not has_ended:
+        return None
+
     calls: list[CanonicalCall] = []
     for item in raw:
         if item.get("type") != "tool_call_started":

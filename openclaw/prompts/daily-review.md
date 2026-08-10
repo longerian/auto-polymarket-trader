@@ -40,8 +40,10 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - Eval FAIL 只触发调查/记录，不授权重试交易、修改 live 参数、删除失败 case 或降低阈值
 5a. Trace Normalization + Auto-Grading（Continuous Eval 后执行）:
    - 遍历 data/eval-traces/raw/*.jsonl，对没有对应 normalized 文件的 raw trace 执行：
-     python scripts/normalize_openclaw_trace.py data/eval-traces/raw/<run-id>.jsonl --output data/eval-traces/normalized/<run-id>.json
+     python scripts/normalize_openclaw_trace.py data/eval-traces/raw/<run-id>.jsonl --output data/eval-traces/normalized/<run-id>.json --skip-if-active
    - 不重复处理已 normalized 的文件
+   - 活跃 trace（无 run_ended 事件）跳过，下次运行再处理
+   - 如果已 normalized 但原始 raw 后来追加了 run_ended，重新 normalize 覆盖旧文件
    - 注意：当前 smoke.json 为 fixture，不得用 fixture smoke PASS 声称真实 production trajectory PASS
    - 执行 Production Trajectory 自动评分：
      python scripts/run_production_trajectory.py --db data/trader.db
@@ -49,16 +51,18 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 产出：data/eval-reports/trajectory-latest.json
    - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入当日报告
 5b. Dual-Judge（Trace Normalization 后执行）:
-   - 遍历 data/research-bench/ 中的 research artifact（已结算的 case）
-   - **幂等检查**：检查 data/research-bench/judges/ 目录下是否已有该 case_id + judge_template_version 的 judge output 文件，已 judge 的 case 跳过
-   - 对未 judge 的 case，执行 Dual-Judge 流程：
-     a. prepare blind packet（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs）
-     b. OpenClaw spawn 两个 isolated judge subagent，每个收到相同的 blind packet
+   - 发现待 judge 的 case（确定性发现，从 DB 查询）：
+     python scripts/discover_judge_cases.py --db data/trader.db --output data/research-bench/pending-judge-cases.json
+   - **幂等检查**：文件名使用确定性格式 `{case_id}_{judge_id}_v{template_version}.json`，同 case+version 二次运行覆盖而非创建副本
+   - 对 pending list 中的每个 case，执行 Dual-Judge 流程：
+     a. prepare blind packet（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs，cutoff_at 从 DB assessment_json 的 researched_at 提取）
+     b. OpenClaw spawn 两个 isolated judge subagent（**禁止 web/search/browser 工具**），每个收到相同的 blind packet
      c. 收集两个 judge 的 JSON output
-     d. Python validate（schema/no-hindsight/evidence ID grounding）+ adjudicate（agreement + confidence → Silver or human-review）
+     d. Python validate（schema/no-hindsight/evidence ID grounding，空 evidence 用空 set 禁止任意 ID）+ adjudicate（agreement + confidence → Silver or human-review）
      e. Silver 写入 data/research-bench/silver/，human-review 写入 data/research-bench/review/
    - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
    - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
+   - **Tool isolation**：judge subagent 不得拥有 web/search/browser/tavily/twitter 工具
 6. 策略调优：检查5条调优规则；任何提案仍遵循 shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
 7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh

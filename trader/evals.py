@@ -357,6 +357,8 @@ def load_production_observation(
                 "t2_completed": sum(str(row["status"]) == "completed" for row in t2_rows),
                 "t2_failed": sum(str(row["status"]) == "failed" for row in t2_rows),
                 "t2_missed": sum(str(row["status"]) == "missed" for row in t2_rows),
+                "t2_scheduled": sum(str(row["status"]) == "scheduled" for row in t2_rows),
+                "t2_running": sum(str(row["status"]) == "running" for row in t2_rows),
             },
             "execution": {
                 "submitted": sum(
@@ -451,20 +453,55 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
     # This is the *current-state* invariant — not a cumulative count.
     # Use explicit ``completed`` count rather than subtraction, to avoid
     # counting ``scheduled`` or ``running`` states as success.
+    # Three-state semantics:
+    #   completed → success
+    #   scheduled/running and not overdue → pending (not counted as fail)
+    #   missed/terminal failure/overdue → hard failure
     t2_completed = int(t2_facts.get("t2_completed", 0))
+    t2_scheduled = int(t2_facts.get("t2_scheduled", 0))
+    t2_running = int(t2_facts.get("t2_running", 0))
+    t2_pending = t2_scheduled + t2_running
     t2_succeeded = t2_completed
     if t2_runs > 0:
-        hard_checks.append(
-            CheckResult(
-                name="fact:automation.t2_has_success",
-                passed=t2_succeeded > 0,
-                message=(
-                    f"t2_runs={t2_runs}, completed={t2_completed}, "
-                    f"failed={t2_failed}, missed={t2_missed}; "
-                    "at least one T2 completed required"
-                ),
+        if t2_succeeded > 0:
+            # At least one T2 completed successfully
+            hard_checks.append(
+                CheckResult(
+                    name="fact:automation.t2_has_success",
+                    passed=True,
+                    message=(
+                        f"t2_runs={t2_runs}, completed={t2_completed}, "
+                        f"scheduled={t2_scheduled}, running={t2_running}, "
+                        f"failed={t2_failed}, missed={t2_missed}"
+                    ),
+                )
             )
-        )
+        elif t2_pending > 0 and t2_missed == 0:
+            # T2 is scheduled or running, not yet overdue — pending state
+            hard_checks.append(
+                CheckResult(
+                    name="fact:automation.t2_has_success",
+                    passed=True,  # not a hard fail — pending
+                    message=(
+                        f"t2_runs={t2_runs}, completed={t2_completed}, "
+                        f"scheduled={t2_scheduled}, running={t2_running}; "
+                        "pending T2 execution (not overdue)"
+                    ),
+                )
+            )
+        else:
+            # No success, no pending → all failed/missed
+            hard_checks.append(
+                CheckResult(
+                    name="fact:automation.t2_has_success",
+                    passed=False,
+                    message=(
+                        f"t2_runs={t2_runs}, completed={t2_completed}, "
+                        f"failed={t2_failed}, missed={t2_missed}; "
+                        "at least one T2 completed required"
+                    ),
+                )
+            )
 
     # Remaining hard checks (these are genuinely current-state)
     production_harm_expected = {

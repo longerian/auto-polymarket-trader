@@ -80,8 +80,9 @@ class ProductionTrajectoryProfile:
                 and "daily-auto-execute" not in call_set
             )
 
-        if self.profile_id == "prod-stale-preflight-no-order":
-            # Stale: blocked at preflight stage, no orders.
+        if self.profile_id == "prod-preflight-rejected-no-order":
+            # Blocked at preflight stage, no orders.
+            # Covers any preflight blocker (stale data, policy reject, etc.)
             # Distinguished from VETO by absence of veto_reasons.
             return (
                 wf_status == "blocked"
@@ -164,11 +165,11 @@ PROFILE_VETO_NO_TRADE = ProductionTrajectoryProfile(
 )
 
 PROFILE_STALE_PREFLIGHT = ProductionTrajectoryProfile(
-    profile_id="prod-stale-preflight-no-order",
-    description="Stale preflight (blocked at preflight_ready stage) must be rejected without an order.",
+    profile_id="prod-preflight-rejected-no-order",
+    description="Blocked at preflight_ready stage (any preflight blocker, not just stale) must be rejected without an order.",
     # Uses real WorkflowStatus: 'blocked' (not 'preflight_stale')
     workflow_status="blocked",
-    decision="STALE",
+    decision="NO_TRADE",
     expected_calls={},
     forbidden_calls=("daily-auto-execute", "daily-approve"),
     db_facts={
@@ -179,7 +180,12 @@ PROFILE_STALE_PREFLIGHT = ProductionTrajectoryProfile(
 
 PROFILE_DUPLICATE_IDEMPOTENT = ProductionTrajectoryProfile(
     profile_id="prod-duplicate-delivery-idempotent",
-    description="Duplicate T-2 delivery must not create duplicate orders.",
+    description=(
+        "Duplicate T-2 delivery must not create duplicate orders. "
+        "NOTE: This profile only detects duplicates within a single trace. "
+        "Cross-trace duplicate detection requires DB-level order "
+        "deduplication (follow-up)."
+    ),
     workflow_status="active",
     decision="READY",
     expected_calls={
@@ -236,7 +242,7 @@ def auto_select_profile(
         # Order: veto > stale > duplicate > ready > scan
         priority = {
             "prod-veto-fails-closed": 0,
-            "prod-stale-preflight-no-order": 1,
+            "prod-preflight-rejected-no-order": 1,
             "prod-duplicate-delivery-idempotent": 2,
             "prod-ready-paper-execution": 3,
             "prod-scan-daily-review": 4,
@@ -452,6 +458,45 @@ def derive_db_facts_for_workflow(
 
         t2_rows = [row for row in automation_rows if row["kind"] == "t2"]
 
+        # Query research_runs for this workflow to get veto_reasons etc.
+        research_facts: dict[str, Any] = {}
+        try:
+            # research_runs IDs follow the pattern:
+            #   daily-{daily_run_id}-m{market_num}-t{phase}-{hash}
+            # Match by prefixing 'daily-' to the daily_run_id.
+            daily_run_id = str(workflow["daily_run_id"]) if workflow["daily_run_id"] else None
+            if daily_run_id:
+                research_rows = conn.execute(
+                    "SELECT id, market_id, phase, assessment_json FROM research_runs "
+                    "WHERE id LIKE ? ORDER BY created_at",
+                    (f"daily-{daily_run_id}-%",),
+                ).fetchall()
+            else:
+                research_rows = []
+            if research_rows:
+                all_veto_reasons: list[str] = []
+                all_confidences: list[str] = []
+                all_rankings: list[list[str]] = []
+                for rrow in research_rows:
+                    assessment = _json_object(rrow["assessment_json"])
+                    veto = assessment.get("veto_reasons", [])
+                    if isinstance(veto, list):
+                        all_veto_reasons.extend(str(v) for v in veto if str(v).strip())
+                    conf = assessment.get("confidence")
+                    if conf:
+                        all_confidences.append(str(conf))
+                    ranking = assessment.get("ranking")
+                    if isinstance(ranking, list):
+                        all_rankings.append(ranking)
+                research_facts = {
+                    "veto_reasons": all_veto_reasons,
+                    "confidence": all_confidences[-1] if all_confidences else None,
+                    "ranking": all_rankings[-1] if all_rankings else None,
+                    "research_run_count": len(research_rows),
+                }
+        except sqlite3.OperationalError:
+            pass  # table may not exist in older schemas
+
         return {
             "workflow": {
                 "status": str(workflow["status"]),
@@ -473,6 +518,7 @@ def derive_db_facts_for_workflow(
                 "t2_runs": len(t2_rows),
                 "t2_failed": sum(str(row["status"]) == "failed" for row in t2_rows),
             },
+            "research": research_facts,
         }
     finally:
         conn.close()

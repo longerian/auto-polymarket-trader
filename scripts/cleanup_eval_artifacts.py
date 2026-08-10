@@ -158,25 +158,47 @@ def build_protection_manifest(
                             protected_ids.add(str(val))
 
     # 3. Pending Benchmark Review candidates
-    # Also protect ALL generated candidate files (not just RELIABILITY-HISTORY)
+    # Support two schemas:
+    #   a) Envelope format: {"original_candidates": [...]}
+    #   b) Direct candidate: {"status": "needs_review", "id": "...", ...}
     candidates_dir = base / "evals/candidates/generated"
     if candidates_dir.exists():
         for cand_file in candidates_dir.glob("*.json"):
             try:
                 data = json.loads(cand_file.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError):
+                # Corrupt JSON: fail-closed — protect this file if it
+                # appears to be an unresolved candidate (can't determine
+                # status, so protect to be safe).
+                if fail_closed:
+                    protected_ids.add(str(cand_file.stem))
                 continue
-            candidates = data.get("original_candidates", []) if isinstance(data, dict) else []
-            for candidate in candidates:
-                if isinstance(candidate, dict):
-                    status = candidate.get("status", "pending")
-                    if status == "pending":
-                        cid = candidate.get("id")
-                        if cid:
-                            protected_ids.add(str(cid))
-                        wf = candidate.get("source_workflow")
-                        if wf:
-                            protected_ids.add(str(wf))
+            if not isinstance(data, dict):
+                continue
+
+            # Schema (a): envelope format with original_candidates list
+            candidates_list = data.get("original_candidates", [])
+            if isinstance(candidates_list, list) and candidates_list:
+                for candidate in candidates_list:
+                    if isinstance(candidate, dict):
+                        status = candidate.get("status", "pending")
+                        if status in ("pending", "needs_review"):
+                            cid = candidate.get("id")
+                            if cid:
+                                protected_ids.add(str(cid))
+                            wf = candidate.get("source_workflow")
+                            if wf:
+                                protected_ids.add(str(wf))
+            else:
+                # Schema (b): direct candidate format
+                status = data.get("status")
+                if status in ("pending", "needs_review"):
+                    cid = data.get("id")
+                    if cid:
+                        protected_ids.add(str(cid))
+                    wf = data.get("source", {}).get("workflow_id") if isinstance(data.get("source"), dict) else None
+                    if wf:
+                        protected_ids.add(str(wf))
 
     return protected_ids
 
@@ -187,8 +209,12 @@ def check_protection(
     """Check which stale files are protected by the manifest.
 
     A file is protected if any protected_id appears as a path component
-    or substring of the file's relative path. This uses path-segment
-    matching (not arbitrary substring) to reduce false positives.
+    or token within the filename. Uses path-segment matching (split on /
+    and check each segment for exact or substring match) rather than
+    arbitrary substring of the full path, to reduce false positives.
+
+    For trace UUIDs (which are filenames), the match checks both the
+    full filename stem and the original filename.
     """
     protected: set[Path] = set()
     for path in stale:
@@ -199,11 +225,15 @@ def check_protection(
             continue
         # Use path-segment matching: split on / and check each segment
         rel_lower = rel.lower()
+        path_parts = rel.replace("\\", "/").split("/")
+        # Also check filename stem (without extension)
+        stems = [Path(part).stem.lower() for part in path_parts]
         for prot_id in protected_ids:
             if not prot_id:
                 continue
             prot_lower = prot_id.lower()
-            # Check if prot_id appears as a substring of the full rel path
+            # Check if prot_id matches any path segment exactly
+            # or if prot_id is contained within a path segment
             # (file names often contain workflow_id + other tokens)
             if prot_lower in rel_lower:
                 protected.add(path)

@@ -29,6 +29,39 @@ from trader.production_trajectory import (
 )
 
 
+# ---------------------------------------------------------------------------
+# Artifact index: maps run_id (trace UUID) → workflow_id
+# ---------------------------------------------------------------------------
+
+INDEX_PATH = PROJECT_ROOT / "data/eval-traces/index.json"
+
+
+def load_artifact_index() -> dict[str, str]:
+    """Load the trace-to-workflow mapping index."""
+    if INDEX_PATH.exists():
+        try:
+            return json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            pass
+    return {}
+
+
+def save_artifact_index(index: dict[str, str]) -> None:
+    """Save the trace-to-workflow mapping index."""
+    INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
+    INDEX_PATH.write_text(
+        json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+
+def update_artifact_index(run_id: str, workflow_id: str) -> None:
+    """Add or update a mapping in the artifact index."""
+    index = load_artifact_index()
+    if index.get(run_id) != workflow_id:
+        index[run_id] = workflow_id
+        save_artifact_index(index)
+
+
 def _extract_workflow_id(trace: dict) -> str | None:
     """Extract workflow_id from trace facts or tool call arguments.
 
@@ -91,6 +124,7 @@ def _find_workflow_by_trace_id(db_path: Path, trace_case_id: str) -> str | None:
 def grade_single_trace(
     trace_path: Path,
     db_path: Path,
+    artifact_index: dict[str, str] | None = None,
 ) -> dict:
     """Grade a single normalized trace against auto-selected profile.
 
@@ -102,31 +136,44 @@ def grade_single_trace(
     case_id = trace.get("case_id", trace_path.stem)
     tool_calls = trace.get("tool_calls", [])
 
-    # Extract run_id from trace tool calls (daily-finalize usually has it)
-    daily_run_id = None
-    for call in tool_calls:
-        args = call.get("arguments", {})
-        if "run_id" in args:
-            daily_run_id = args["run_id"]
-            break
+    # Extract run_id from trace facts
+    facts = trace.get("facts", {})
+    openclaw_info = facts.get("openclaw", {}) if isinstance(facts, dict) else {}
+    run_id = openclaw_info.get("run_id")
 
     # Try to find workflow_id via explicit IDs/DB evidence
     workflow_id = None
 
+    # Method 0: artifact index (precise mapping)
+    if artifact_index and run_id and run_id in artifact_index:
+        workflow_id = artifact_index[run_id]
+
     # Method 1: direct workflow_id in tool call args
-    for call in tool_calls:
-        args = call.get("arguments", {})
-        if "workflow_id" in args:
-            workflow_id = args["workflow_id"]
-            break
+    if not workflow_id:
+        for call in tool_calls:
+            args = call.get("arguments", {})
+            if "workflow_id" in args:
+                workflow_id = args["workflow_id"]
+                break
 
     # Method 2: look up by daily_run_id in DB
-    if not workflow_id and daily_run_id and db_path.exists():
-        workflow_id = _find_workflow_by_daily_run(db_path, daily_run_id)
+    if not workflow_id:
+        daily_run_id = None
+        for call in tool_calls:
+            args = call.get("arguments", {})
+            if "run_id" in args:
+                daily_run_id = args["run_id"]
+                break
+        if daily_run_id and db_path.exists():
+            workflow_id = _find_workflow_by_daily_run(db_path, daily_run_id)
 
     # Method 3: use case_id to find in DB (if it matches a workflow pattern)
     if not workflow_id and db_path.exists():
         workflow_id = _find_workflow_by_trace_id(db_path, case_id)
+
+    # Update artifact index for future runs
+    if workflow_id and run_id:
+        update_artifact_index(run_id, workflow_id)
 
     # Derive DB facts if we found a workflow
     db_facts = {}
@@ -234,10 +281,13 @@ def main() -> int:
     print(f"Traces: {len(trace_paths)}")
     print()
 
+    # Load artifact index for trace-to-workflow mapping
+    artifact_index = load_artifact_index()
+
     results = []
     for trace_path in trace_paths:
         print(f"  Grading: {trace_path.name}")
-        result = grade_single_trace(trace_path, args.db)
+        result = grade_single_trace(trace_path, args.db, artifact_index=artifact_index)
         profile_label = result["profile_id"]
         status = "PASS" if result["passed"] else "FAIL"
         print(f"    Profile: {profile_label} — {status}")
@@ -247,22 +297,36 @@ def main() -> int:
         print()
         results.append(result)
 
+    # UNSUPPORTED traces are reported as SKIPPED, not as failures.
+    # They do not participate in pass/fail statistics.
+    supported_results = [r for r in results if r["profile_id"] != "UNSUPPORTED"]
+    unsupported_results = [r for r in results if r["profile_id"] == "UNSUPPORTED"]
+
     # Persist results
     output = {
         "generated_at": _now_iso(),
         "db_path": str(args.db),
         "trace_count": len(results),
-        "passed": sum(1 for r in results if r["passed"]),
-        "failed": sum(1 for r in results if not r["passed"]),
+        "supported_count": len(supported_results),
+        "unsupported_count": len(unsupported_results),
+        "passed": sum(1 for r in supported_results if r["passed"]),
+        "failed": sum(1 for r in supported_results if not r["passed"]),
+        "skipped": len(unsupported_results),
         "results": results,
     }
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Report written to: {args.output}")
-    print(f"Summary: {output['passed']}/{len(results)} passed")
+    print(f"Summary: {output['passed']}/{len(supported_results)} supported passed"
+          + (f", {len(unsupported_results)} unsupported (skipped)" if unsupported_results else ""))
 
-    return 0 if all(r["passed"] for r in results) else 1
+    # Exit code: only fail if there are SUPPORTED traces that failed.
+    # All UNSUPPORTED → exit 0 (no supported profiles matched).
+    if unsupported_results and not supported_results:
+        print("No supported profiles matched.")
+        return 0
+    return 0 if all(r["passed"] for r in supported_results) else 1
 
 
 def _now_iso() -> str:

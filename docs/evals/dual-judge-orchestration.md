@@ -64,3 +64,24 @@ Disagreement / low confidence / duplicate judge IDs → human review queue.
 ## Judge prompt template
 
 See `evals/research/judge-prompt-template.md` for the versioned prompt.
+
+## Judge sub-agent tool isolation
+
+Judge sub-agents MUST be spawned **without** web/search/browser tools. The
+``sessions_spawn`` call for each judge must only include the minimal tools
+needed to read the blind packet and return structured JSON.
+
+**Forbidden tools for judge sub-agents:**
+
+- `web_search`, `web_fetch`, `browser`
+- `tavily`, `twitter`
+- Any tool that could access external information beyond the blind packet
+
+**Rationale**: A judge with web access could discover the match result
+(hindsight), violating the core no-hindsight constraint of the dual-judge
+system.
+
+**Enforcement**: This is an architectural constraint documented for the
+OpenClaw orchestrator. The Python side cannot enforce tool availability,
+but the daily-review prompt must specify restricted tools when spawning
+judge sub-agents.
