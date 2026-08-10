@@ -1167,7 +1167,7 @@ def _build_parser() -> argparse.ArgumentParser:
         help="refresh public markets and prepare T2 Codex research",
     )
     daily_recheck_prepare.add_argument("--run", required=True)
-    daily_recheck_prepare.add_argument("--hours-before", type=int, default=2)
+    daily_recheck_prepare.add_argument("--hours-before", type=int, default=6)
 
     daily_recheck_finalize = subcommands.add_parser(
         "daily-recheck-finalize",

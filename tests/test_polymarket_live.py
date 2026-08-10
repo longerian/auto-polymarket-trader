@@ -320,7 +320,7 @@ def test_build_live_gateway_from_env_sanitizes_credential_derivation_error(
         build_live_gateway_from_env()
 
     assert type(error.value).__name__ == "CredentialInitializationError"
-    assert str(error.value) == "unable to derive Polymarket CLOB API credentials"
+    assert str(error.value) == "unable to derive Polymarket CLOB API credentials after retries"
     assert "private material" not in str(error.value)
     assert error.value.__cause__ is None
 

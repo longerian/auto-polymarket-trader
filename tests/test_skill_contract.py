@@ -3,12 +3,13 @@ from conftest import PROJECT_ROOT
 SKILL_ROOT = PROJECT_ROOT / ".agents" / "skills" / "run-polymarket-daily"
 
 DESCRIPTION = (
-    "Use when Codex operates this repository's Polymarket 90-minute football "
-    "workflow by scanning or researching matches, comparing strategies, checking "
+    "Use when operating or maintaining this repository's Polymarket 90-minute football "
+    "Agent workflow: scanning or researching matches, comparing strategies, checking "
     "holdings or performance, resuming a daily run, handling diagnostics, running "
     "preflight or synchronization, operating the bounded automatic T-2 pilot, "
-    "opening the local read-only dashboard, or explicitly approving the exact "
-    "displayed strategy."
+    "opening the local read-only dashboard, explicitly approving the exact "
+    "displayed strategy, or changing this project's OpenClaw prompts, skills, "
+    "cron/orchestration, or eval behavior."
 )
 
 CANONICAL_BASE_PROMPT = (
@@ -214,6 +215,7 @@ def test_skill_folder_contains_only_declared_files() -> None:
         "SKILL.md",
         "agents/openai.yaml",
         "references/automation.md",
+        "references/evals.md",
         "references/research-schema.md",
         "references/safety-rules.md",
         "references/workflow.md",

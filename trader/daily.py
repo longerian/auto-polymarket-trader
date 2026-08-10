@@ -847,16 +847,26 @@ def _preflight_comparison(
             lifecycle,
             (global_blocker,),
         )
-    try:
-        report = preflight_strategy(strategy_id, now)
-    except Exception as exc:
+    import time as _time
+    _preflight_delays = (1.0, 2.0)
+    report = None
+    last_exc: Exception | None = None
+    for _attempt in range(3):
+        try:
+            report = preflight_strategy(strategy_id, now)
+            break
+        except Exception as exc:
+            last_exc = exc
+            if _attempt < 2:
+                _time.sleep(_preflight_delays[_attempt])
+    if report is None:
         return _static_comparison(
             strategy_id,
             strategy,
             strategy_key,
             strategy_version,
             lifecycle,
-            (f"live preflight failed: {type(exc).__name__}",),
+            (f"live preflight failed: {type(last_exc).__name__}",),
         )
     return DailyStrategyComparison(
         strategy_id=strategy_id,

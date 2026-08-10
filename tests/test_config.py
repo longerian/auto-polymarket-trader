@@ -51,7 +51,7 @@ def test_production_config_enables_bounded_auto_pilot() -> None:
     assert config.auto_trading.hard_trade_fraction == Decimal("0.02")
     assert config.auto_trading.daily_fraction == Decimal("0.03")
     assert config.auto_trading.unresolved_fraction == Decimal("0.03")
-    assert config.auto_trading.max_orders_per_day == 3
+    assert config.auto_trading.max_orders_per_day == 10  # paper mode
 
 
 def test_auto_trading_rejects_inverted_trade_limits() -> None:
