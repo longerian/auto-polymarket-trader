@@ -1,28 +1,39 @@
-"""Dual-judge orchestration for ResearchBench.
+"""Dual-judge orchestration helpers for ResearchBench.
 
-Sends the same blind packet to two isolated judges, validates output,
-and adjudicates results into Silver vs human-review queue.
+This module provides **deterministic** helpers only:
 
-Judges are isolated: each receives only the blind packet and cannot see
-the other's output. Model diversity is preferred when available.
+- **Blind packet preparation**: strips hindsight fields from research artifacts.
+- **Judge output validation**: schema, enum, confidence range, no-hindsight checks.
+- **Adjudication**: agreement + confidence → Silver, else → human-review queue.
+- **Persistence**: write validated judge outputs to runtime-only directories.
 
-Operational paths:
-- ``run_dual_judge_via_api()`` — real LLM calls via OpenAI-compatible API
-- ``run_dual_judge_offline()``  — adjudicate pre-collected outputs (testing)
-- ``run_dual_judge()``         — subprocess-based (legacy, delegates to API when configured)
-- ``run_dual_judge_auto()``    — auto-detect mode based on environment
+Model execution and sub-agent orchestration are **owned by OpenClaw**, not this
+module.  OpenClaw spawns two isolated judge sessions, each receiving the same
+blind packet, and their JSON outputs are passed into ``run_dual_judge_offline()``
+for deterministic adjudication.
+
+Architecture boundary:
+
+::
+
+    OpenClaw main orchestration
+      -> spawn isolated Judge A subagent/session
+      -> spawn isolated Judge B subagent/session
+      -> each receives the same blind packet only
+      -> each returns structured JSON independently
+      -> persist both outputs under runtime-only data/research-bench/judges/
+      -> Python validates schema/no-hindsight constraints
+      -> Python deterministically adjudicates Silver vs human-review
+
+This module must NOT become a second LLM runtime/provider layer.
 """
 from __future__ import annotations
 
 import json
-import os
-import subprocess
-import sys
-import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from trader.research_bench import (
     JudgeDecision,
@@ -31,32 +42,7 @@ from trader.research_bench import (
     parse_judges,
 )
 
-TEMPLATE_VERSION = 1
-
 VALID_LABELS = {"CLEAR", "WATCH", "VETO"}
-
-
-@dataclass(frozen=True)
-class JudgeConfig:
-    """Configuration for a single judge (subprocess mode)."""
-
-    judge_id: str
-    model: str
-    system_prompt: str
-    user_template: str
-
-
-@dataclass(frozen=True)
-class APIJudgeConfig:
-    """Configuration for an API-based judge call."""
-
-    judge_id: str
-    model: str
-    api_key: str
-    base_url: str
-    system_prompt: str
-    user_template: str
-    temperature: float
 
 
 @dataclass(frozen=True)
@@ -92,290 +78,48 @@ class JudgeValidationError(ValueError):
 
 
 # ---------------------------------------------------------------------------
-# Environment detection
+# Blind packet preparation
 # ---------------------------------------------------------------------------
 
-def _judge_models_configured() -> bool:
-    """Return True iff at least one judge model API key is available."""
-    return bool(
-        os.environ.get("JUDGE_MODEL_A_API_KEY")
-        or os.environ.get("JUDGE_MODEL_B_API_KEY")
-        or os.environ.get("OPENAI_API_KEY")
-    )
+def prepare_blind_packet(case: dict[str, Any]) -> dict[str, Any]:
+    """Create a hindsight-free blind packet from a research artifact.
 
-
-# ---------------------------------------------------------------------------
-# API-based judge execution (production path)
-# ---------------------------------------------------------------------------
-
-def _load_api_judge_config(judge_letter: str) -> APIJudgeConfig:
-    """Load API judge configuration from environment variables.
-
-    Expected env vars:
-        JUDGE_MODEL_A / JUDGE_MODEL_B         — model name
-        JUDGE_MODEL_A_API_KEY / JUDGE_MODEL_B_API_KEY — API key
-        JUDGE_MODEL_A_BASE_URL / JUDGE_MODEL_B_BASE_URL — API base URL (optional)
-        JUDGE_MODEL_A_TEMPERATURE / JUDGE_MODEL_B_TEMPERATURE — temperature (optional)
-
-    Falls back to OPENAI_API_KEY if judge-specific key is not set.
+    Delegates to ``research_bench.make_blind_packet`` which strips:
+    final score, realized PnL, closing price, post-cutoff evidence.
     """
-    prefix = f"JUDGE_MODEL_{judge_letter}"
-    model = os.environ.get(f"{prefix}", "")
-    api_key = (
-        os.environ.get(f"{prefix}_API_KEY")
-        or os.environ.get("OPENAI_API_KEY", "")
-    )
-    base_url = os.environ.get(f"{prefix}_BASE_URL", "")
-    temp_str = os.environ.get(f"{prefix}_TEMPERATURE", "0.2")
-    try:
-        temperature = float(temp_str)
-    except ValueError:
-        temperature = 0.2
-
-    if not model:
-        raise JudgeValidationError(
-            f"JUDGE_MODEL_{judge_letter} not configured — "
-            f"set env var to enable real judge"
-        )
-    if not api_key:
-        raise JudgeValidationError(
-            f"No API key for JUDGE_MODEL_{judge_letter} — "
-            f"set {prefix}_API_KEY or OPENAI_API_KEY"
-        )
-
-    template_path = (
-        Path(__file__).resolve().parent.parent
-        / "evals/research/judge-prompt-template.md"
-    )
-    template = (
-        template_path.read_text(encoding="utf-8") if template_path.exists() else ""
-    )
-    system_prompt = _extract_system_prompt(template)
-    user_template = _extract_user_template(template)
-
-    return APIJudgeConfig(
-        judge_id=f"judge-{judge_letter.lower()}",
-        model=model,
-        api_key=api_key,
-        base_url=base_url,
-        system_prompt=system_prompt,
-        user_template=user_template,
-        temperature=temperature,
-    )
-
-
-def _call_judge_api(
-    config: APIJudgeConfig, case: dict[str, Any], cutoff_at: str
-) -> JudgeOutput:
-    """Make a single isolated LLM API call for one judge.
-
-    Each call is an independent HTTP request — no shared state between judges.
-    """
-    from openai import OpenAI
-
-    blind = make_blind_packet(case)
-    case_id = str(blind.get("id", "unknown"))
-
-    # Build user prompt from template
-    user_prompt = config.user_template.replace("{case_id}", case_id)
-    user_prompt = user_prompt.replace("{cutoff_at}", cutoff_at)
-    user_prompt = user_prompt.replace(
-        "{blind_artifact_json}", json.dumps(blind, ensure_ascii=False, indent=2)
-    )
-    user_prompt = user_prompt.replace("{evidence_items}", _format_evidence(blind))
-    user_prompt = user_prompt.replace("{judge_id}", config.judge_id)
-
-    client_kwargs: dict[str, Any] = {"api_key": config.api_key}
-    if config.base_url:
-        client_kwargs["base_url"] = config.base_url
-
-    client = OpenAI(**client_kwargs)
-
-    response = client.chat.completions.create(
-        model=config.model,
-        messages=[
-            {"role": "system", "content": config.system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        temperature=config.temperature,
-        max_tokens=1024,
-    )
-
-    raw_text = response.choices[0].message.content or ""
-    # Strip markdown code fences if present
-    raw_text = raw_text.strip()
-    if raw_text.startswith("```"):
-        lines = raw_text.split("\n")
-        lines = [l for l in lines if not l.strip().startswith("```")]
-        raw_text = "\n".join(lines)
-
-    raw = json.loads(raw_text)
-    session_id = f"{config.model}:{response.id}" if response.id else config.model
-
-    output = validate_judge_output(raw, case_id, config.judge_id)
-    # Attach provider session info as raw_response metadata
-    return JudgeOutput(
-        case_id=output.case_id,
-        judge_id=output.judge_id,
-        label=output.label,
-        confidence=output.confidence,
-        material_evidence_ids=output.material_evidence_ids,
-        rationale=output.rationale,
-        raw_response=json.dumps(
-            {
-                **raw,
-                "_provider": config.model,
-                "_api_response_id": response.id,
-                "_session_id": session_id,
-                "_timestamp": time.time(),
-            },
-            ensure_ascii=False,
-        ),
-    )
-
-
-def run_dual_judge_via_api(
-    case: dict[str, Any],
-    cutoff_at: str,
-    config_a: APIJudgeConfig | None = None,
-    config_b: APIJudgeConfig | None = None,
-) -> DualJudgeResult:
-    """Run dual-judge pipeline using real LLM API calls.
-
-    Each judge is an independent HTTP request to an LLM provider.
-    No shared state between judges — full isolation.
-
-    Raises JudgeValidationError if models are not configured.
-    """
-    if config_a is None:
-        config_a = _load_api_judge_config("A")
-    if config_b is None:
-        config_b = _load_api_judge_config("B")
-
-    if config_a.judge_id == config_b.judge_id:
-        raise ValueError("judges must have distinct IDs for independence")
-
-    errors: list[str] = []
-    decisions: list[JudgeOutput] = []
-
-    for config in (config_a, config_b):
-        try:
-            output = _call_judge_api(config, case, cutoff_at)
-            decisions.append(output)
-        except (JudgeValidationError, Exception) as exc:
-            errors.append(f"{config.judge_id}: {exc}")
-
-    if len(decisions) < 2:
-        return DualJudgeResult(
-            case_id=case.get("id", "unknown"),
-            decisions=tuple(decisions),
-            silver=[],
-            review=[],
-            errors=tuple(errors),
-        )
-
-    judge_decisions: list[JudgeDecision] = [
-        JudgeDecision(
-            case_id=d.case_id,
-            judge_id=d.judge_id,
-            label=d.label,
-            confidence=d.confidence,
-            material_evidence_ids=d.material_evidence_ids,
-            rationale=d.rationale,
-        )
-        for d in decisions
-    ]
-
-    silver, review = adjudicate_silver(judge_decisions)
-    return DualJudgeResult(
-        case_id=decisions[0].case_id,
-        decisions=tuple(decisions),
-        silver=silver,
-        review=review,
-        errors=tuple(errors),
-    )
-
-
-def persist_judge_results(
-    case_id: str,
-    result: DualJudgeResult,
-    output_dir: str | Path = "data/research-bench/judges",
-) -> list[Path]:
-    """Persist validated judge outputs to disk.
-
-    Returns list of written file paths. Creates directory if needed.
-    """
-    out = Path(output_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    timestamp = int(time.time())
-    paths: list[Path] = []
-    for decision in result.decisions:
-        filename = f"{case_id}_{decision.judge_id}_{timestamp}.json"
-        path = out / filename
-        path.write_text(decision.raw_response, encoding="utf-8")
-        paths.append(path)
-    return paths
+    return make_blind_packet(case)
 
 
 # ---------------------------------------------------------------------------
-# Auto-detecting entry point
+# Judge output validation
 # ---------------------------------------------------------------------------
 
-def run_dual_judge_auto(
-    case: dict[str, Any],
-    cutoff_at: str,
-) -> DualJudgeResult:
-    """Auto-detect execution mode.
-
-    If JUDGE_MODEL_A/B environment variables are configured with API keys,
-    runs real LLM calls via ``run_dual_judge_via_api()``.
-    Otherwise, fails closed with a clear diagnostic — no placeholder output.
-    """
-    if not _judge_models_configured():
-        return DualJudgeResult(
-            case_id=case.get("id", "unknown"),
-            decisions=(),
-            silver=[],
-            review=[],
-            errors=("JUDGE_MODELS_NOT_CONFIGURED",),
-        )
-    return run_dual_judge_via_api(case, cutoff_at)
-
-
-# ---------------------------------------------------------------------------
-# Legacy subprocess-based judge (delegates to API when configured)
-# ---------------------------------------------------------------------------
-
-def load_default_configs() -> tuple[JudgeConfig, JudgeConfig]:
-    """Return default judge configurations using model diversity."""
-    template_path = (
-        Path(__file__).resolve().parent.parent
-        / "evals/research/judge-prompt-template.md"
-    )
-    template = template_path.read_text(encoding="utf-8") if template_path.exists() else ""
-
-    system_prompt = _extract_system_prompt(template)
-    user_template = _extract_user_template(template)
-
-    judge_a = JudgeConfig(
-        judge_id="judge-a",
-        model=os.environ.get("JUDGE_MODEL_A", "openai/gpt-4o-mini"),
-        system_prompt=system_prompt,
-        user_template=user_template,
-    )
-    judge_b = JudgeConfig(
-        judge_id="judge-b",
-        model=os.environ.get("JUDGE_MODEL_B", "anthropic/claude-3.5-sonnet"),
-        system_prompt=system_prompt,
-        user_template=user_template,
-    )
-    return judge_a, judge_b
+# Hindsight keys that must never appear in a judge's output
+_FORBIDDEN_HINTSIGHT_KEYS = frozenset({
+    "final_score",
+    "realized_pnl",
+    "closing_price",
+    "actual_result",
+    "outcome",
+    "settlement",
+    "resolution",
+})
 
 
 def validate_judge_output(
     raw: dict[str, Any], expected_case_id: str, judge_id: str
 ) -> JudgeOutput:
-    """Validate and normalize a single judge's JSON output."""
+    """Validate and normalize a single judge's JSON output.
+
+    Checks:
+    - ``raw`` is a dict
+    - ``case_id`` matches expected value
+    - ``label`` is one of CLEAR / WATCH / VETO
+    - ``confidence`` is a float in [0, 1]
+    - ``material_evidence_ids`` is a list of strings
+    - ``rationale`` is a string
+    - No hindsight keys leak into the output
+    """
     if not isinstance(raw, dict):
         raise JudgeValidationError(f"judge {judge_id}: output must be a JSON object")
 
@@ -412,6 +156,13 @@ def validate_judge_output(
 
     rationale = str(raw.get("rationale", ""))
 
+    # No-hindsight constraint: check for forbidden keys
+    leaked = _FORBIDDEN_HINTSIGHT_KEYS.intersection(raw.keys())
+    if leaked:
+        raise JudgeValidationError(
+            f"judge {judge_id}: hindsight keys leaked in output: {leaked}"
+        )
+
     return JudgeOutput(
         case_id=case_id,
         judge_id=judge_id,
@@ -423,132 +174,42 @@ def validate_judge_output(
     )
 
 
-def run_judge_via_subprocess(
-    config: JudgeConfig,
-    case: dict[str, Any],
-    cutoff_at: str,
-) -> JudgeOutput:
-    """Run a judge using a subprocess for isolation.
+# ---------------------------------------------------------------------------
+# Deterministic adjudication
+# ---------------------------------------------------------------------------
 
-    The subprocess receives the blind packet and returns JSON.
-    If JUDGE_MODEL env vars are configured, the subprocess makes real API calls.
-    Otherwise, it fails closed.
+def adjudicate(
+    judge_a_output: JudgeOutput,
+    judge_b_output: JudgeOutput,
+    *,
+    min_confidence: float = 0.75,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Adjudicate two validated judge outputs into Silver vs human-review.
+
+    Returns (silver_list, review_list).
     """
-    blind = make_blind_packet(case)
-    user_prompt = config.user_template.replace(
-        "{case_id}", blind.get("id", "unknown")
-    )
-    user_prompt = user_prompt.replace("{cutoff_at}", cutoff_at)
-    user_prompt = user_prompt.replace(
-        "{blind_artifact_json}", json.dumps(blind, ensure_ascii=False, indent=2)
-    )
-    user_prompt = user_prompt.replace("{evidence_items}", _format_evidence(blind))
-    user_prompt = user_prompt.replace("{judge_id}", config.judge_id)
-
-    with tempfile.NamedTemporaryFile(
-        mode="w", suffix=".json", delete=False, encoding="utf-8"
-    ) as f:
-        json.dump(
-            {
-                "system_prompt": config.system_prompt,
-                "user_prompt": user_prompt,
-                "model": config.model,
-                "judge_id": config.judge_id,
-            },
-            f,
-            ensure_ascii=False,
-        )
-        prompt_path = f.name
-
-    try:
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-c",
-                _JUDGE_SUBPROCESS_SCRIPT,
-                prompt_path,
-            ],
-            capture_output=True,
-            text=True,
-            timeout=120,
-        )
-        if result.returncode != 0:
-            raise JudgeValidationError(
-                f"judge {config.judge_id} subprocess failed: {result.stderr[:500]}"
-            )
-        try:
-            raw = json.loads(result.stdout)
-        except json.JSONDecodeError as exc:
-            raise JudgeValidationError(
-                f"judge {config.judge_id}: invalid JSON output: {exc}"
-            ) from exc
-        return validate_judge_output(
-            raw, blind.get("id", "unknown"), config.judge_id
-        )
-    finally:
-        Path(prompt_path).unlink(missing_ok=True)
-
-
-def run_dual_judge(
-    case: dict[str, Any],
-    cutoff_at: str,
-    judge_a: JudgeConfig | None = None,
-    judge_b: JudgeConfig | None = None,
-) -> DualJudgeResult:
-    """Run the full dual-judge pipeline on a single case.
-
-    1. Create blind packet (strips hindsight)
-    2. Send to two isolated judges via subprocess
-    3. Validate outputs
-    4. Adjudicate: agreement + high confidence → Silver, else → human review
-    """
-    if judge_a is None or judge_b is None:
-        default_a, default_b = load_default_configs()
-        judge_a = judge_a or default_a
-        judge_b = judge_b or default_b
-
-    if judge_a.judge_id == judge_b.judge_id:
+    if judge_a_output.judge_id == judge_b_output.judge_id:
         raise ValueError("judges must have distinct IDs for independence")
 
-    errors: list[str] = []
-    decisions: list[JudgeOutput] = []
-
-    for config in (judge_a, judge_b):
-        try:
-            output = run_judge_via_subprocess(config, case, cutoff_at)
-            decisions.append(output)
-        except (JudgeValidationError, Exception) as exc:
-            errors.append(f"{config.judge_id}: {exc}")
-
-    if len(decisions) < 2:
-        return DualJudgeResult(
-            case_id=case.get("id", "unknown"),
-            decisions=tuple(decisions),
-            silver=[],
-            review=[],
-            errors=tuple(errors),
-        )
-
-    judge_decisions: list[JudgeDecision] = [
+    decisions = [
         JudgeDecision(
-            case_id=d.case_id,
-            judge_id=d.judge_id,
-            label=d.label,
-            confidence=d.confidence,
-            material_evidence_ids=d.material_evidence_ids,
-            rationale=d.rationale,
-        )
-        for d in decisions
+            case_id=judge_a_output.case_id,
+            judge_id=judge_a_output.judge_id,
+            label=judge_a_output.label,
+            confidence=judge_a_output.confidence,
+            material_evidence_ids=judge_a_output.material_evidence_ids,
+            rationale=judge_a_output.rationale,
+        ),
+        JudgeDecision(
+            case_id=judge_b_output.case_id,
+            judge_id=judge_b_output.judge_id,
+            label=judge_b_output.label,
+            confidence=judge_b_output.confidence,
+            material_evidence_ids=judge_b_output.material_evidence_ids,
+            rationale=judge_b_output.rationale,
+        ),
     ]
-
-    silver, review = adjudicate_silver(judge_decisions)
-    return DualJudgeResult(
-        case_id=decisions[0].case_id,
-        decisions=tuple(decisions),
-        silver=silver,
-        review=review,
-        errors=tuple(errors),
-    )
+    return adjudicate_silver(decisions, min_confidence=min_confidence)
 
 
 def run_dual_judge_offline(
@@ -556,17 +217,26 @@ def run_dual_judge_offline(
     judge_a_output: dict[str, Any],
     judge_b_output: dict[str, Any],
 ) -> DualJudgeResult:
-    """Adjudicate pre-collected judge outputs without subprocess calls.
+    """Adjudicate pre-collected judge outputs.
 
-    Useful for testing and when judge models are called via different infrastructure.
+    This is the **sole entry point** for the Python side.  OpenClaw is
+    responsible for producing ``judge_a_output`` and ``judge_b_output``
+    via two independent isolated sub-agent sessions.
+
+    The function validates both outputs, checks no-hindsight constraints,
+    enforces judge independence (distinct IDs), and adjudicates.
     """
-    case_id = case.get("id", "unknown")
+    case_id = case.get("id") or case.get("case_id", "unknown")
     errors: list[str] = []
     decisions: list[JudgeOutput] = []
 
     for raw, judge_id in ((judge_a_output, "judge-a"), (judge_b_output, "judge-b")):
+        # Allow override from the output itself, but default to canonical
+        effective_judge_id = raw.get("judge_id", judge_id) if isinstance(raw, dict) else judge_id
         try:
-            decisions.append(validate_judge_output(raw, case_id, judge_id))
+            decisions.append(
+                validate_judge_output(raw, case_id, effective_judge_id)
+            )
         except JudgeValidationError as exc:
             errors.append(str(exc))
 
@@ -579,19 +249,18 @@ def run_dual_judge_offline(
             errors=tuple(errors),
         )
 
-    judge_decisions: list[JudgeDecision] = [
-        JudgeDecision(
-            case_id=d.case_id,
-            judge_id=d.judge_id,
-            label=d.label,
-            confidence=d.confidence,
-            material_evidence_ids=d.material_evidence_ids,
-            rationale=d.rationale,
+    # Enforce judge independence
+    if decisions[0].judge_id == decisions[1].judge_id:
+        return DualJudgeResult(
+            case_id=case_id,
+            decisions=tuple(decisions),
+            silver=[],
+            review=[],
+            errors=("judges must have distinct IDs for independence",),
         )
-        for d in decisions
-    ]
 
-    silver, review = adjudicate_silver(judge_decisions)
+    silver, review = adjudicate(decisions[0], decisions[1])
+
     return DualJudgeResult(
         case_id=case_id,
         decisions=tuple(decisions),
@@ -602,110 +271,142 @@ def run_dual_judge_offline(
 
 
 # ---------------------------------------------------------------------------
-# Template helpers
+# Persistence helpers
 # ---------------------------------------------------------------------------
 
-def _extract_system_prompt(template: str) -> str:
-    """Extract the system prompt section from the template."""
-    marker = "## System Prompt"
-    start = template.find(marker)
-    if start < 0:
-        return ""
-    start += len(marker)
-    end_markers = ["## User Prompt Template", "## Output Schema", "## Confidence"]
-    end = len(template)
-    for marker2 in end_markers:
-        pos = template.find(marker2, start)
-        if pos > 0:
-            end = min(end, pos)
-    return template[start:end].strip()
+def persist_judge_results(
+    case_id: str,
+    result: DualJudgeResult,
+    output_dir: str | Path = "data/research-bench/judges",
+) -> list[Path]:
+    """Persist validated judge outputs to disk.
+
+    Returns list of written file paths. Creates directory if needed.
+    """
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    timestamp = int(time.time())
+    paths: list[Path] = []
+    for decision in result.decisions:
+        filename = f"{case_id}_{decision.judge_id}_{timestamp}.json"
+        path = out / filename
+        path.write_text(decision.raw_response, encoding="utf-8")
+        paths.append(path)
+    return paths
 
 
-def _extract_user_template(template: str) -> str:
-    """Extract the user prompt template from the template file."""
-    marker = "```text\n## Blind Research Packet"
-    start = template.find(marker)
-    if start < 0:
-        return ""
-    start += len("```text\n")
-    end = template.find("```", start)
-    if end < 0:
-        end = len(template)
-    return template[start:end].strip()
+def persist_adjudication(
+    case_id: str,
+    result: DualJudgeResult,
+    output_dir: str | Path = "data/research-bench",
+) -> tuple[Path | None, Path | None]:
+    """Persist Silver and human-review results.
+
+    Returns (silver_path, review_path). None if the list is empty.
+    """
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    timestamp = int(time.time())
+
+    silver_path = None
+    review_path = None
+
+    if result.silver:
+        silver_path = out / "silver" / f"{case_id}_{timestamp}.json"
+        silver_path.parent.mkdir(parents=True, exist_ok=True)
+        silver_path.write_text(
+            json.dumps(result.silver, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    if result.review:
+        review_path = out / "review" / f"{case_id}_{timestamp}.json"
+        review_path.parent.mkdir(parents=True, exist_ok=True)
+        review_path.write_text(
+            json.dumps(result.review, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    return silver_path, review_path
 
 
-def _format_evidence(blind: dict[str, Any]) -> str:
-    evidence = blind.get("evidence", [])
-    if not isinstance(evidence, list):
-        return "(no evidence items)"
-    lines: list[str] = []
-    for i, item in enumerate(evidence, 1):
+# ---------------------------------------------------------------------------
+# Template helpers (for reference / prompt construction by OpenClaw)
+# ---------------------------------------------------------------------------
+
+def load_judge_template() -> str:
+    """Load the versioned judge prompt template.
+
+    OpenClaw uses this template to construct prompts for isolated judge
+    sub-agents.  Python does not call any model — it only provides the
+    template for reference.
+    """
+    template_path = (
+        Path(__file__).resolve().parent.parent
+        / "evals/research/judge-prompt-template.md"
+    )
+    if not template_path.exists():
+        raise FileNotFoundError(f"Judge template not found: {template_path}")
+    return template_path.read_text(encoding="utf-8")
+
+
+def format_blind_packet_for_prompt(
+    case: dict[str, Any], cutoff_at: str, judge_id: str
+) -> str:
+    """Format a blind packet into the user-prompt portion for a judge.
+
+    OpenClaw can use this to build the message sent to an isolated judge
+    sub-agent.  Returns a formatted string.
+    """
+    blind = prepare_blind_packet(case)
+    case_id = blind.get("id", "unknown")
+
+    evidence_lines: list[str] = []
+    for i, item in enumerate(blind.get("evidence", []), 1):
         if not isinstance(item, dict):
             continue
-        lines.append(
+        evidence_lines.append(
             f"[{i}] {item.get('claim', 'N/A')} "
             f"(Source: {item.get('source_name', 'N/A')}, "
             f"URL: {item.get('source_url', 'N/A')}, "
             f"Published: {item.get('published_at', 'N/A')})"
         )
-    return "\n".join(lines) if lines else "(no evidence items)"
+    evidence_str = "\n".join(evidence_lines) if evidence_lines else "(no evidence items)"
 
+    return f"""## Blind Research Packet
 
-# ---------------------------------------------------------------------------
-# Subprocess script — makes real API calls when configured, fails closed otherwise
-# ---------------------------------------------------------------------------
+**Case ID:** {case_id}
+**Cutoff Time:** {cutoff_at}
+**Judge ID:** {judge_id}
 
-_JUDGE_SUBPROCESS_SCRIPT = '''
-import json, sys, os, time
+### Research Assessment (hindsight-stripped)
+```json
+{json.dumps(blind, ensure_ascii=False, indent=2)}
+```
 
-prompt_path = sys.argv[1]
-with open(prompt_path) as f:
-    config = json.load(f)
+### Evidence Items
+{evidence_str}
 
-judge_id = config.get("judge_id", "unknown")
-# Extract letter from judge_id (e.g. "judge-a" -> "A")
-letter = judge_id[-1].upper() if judge_id else "A"
+---
 
-api_key = (
-    os.environ.get(f"JUDGE_MODEL_{letter}_API_KEY")
-    or os.environ.get("OPENAI_API_KEY")
-)
-model_env = os.environ.get(f"JUDGE_MODEL_{letter}")
-base_url = os.environ.get(f"JUDGE_MODEL_{letter}_BASE_URL", "")
+## Your Task
 
-if api_key and model_env:
-    try:
-        from openai import OpenAI
-        client_kwargs = {"api_key": api_key}
-        if base_url:
-            client_kwargs["base_url"] = base_url
-        client = OpenAI(**client_kwargs)
-        resp = client.chat.completions.create(
-            model=model_env,
-            messages=[
-                {"role": "system", "content": config.get("system_prompt", "")},
-                {"role": "user", "content": config.get("user_prompt", "")},
-            ],
-            temperature=float(os.environ.get(f"JUDGE_MODEL_{letter}_TEMPERATURE", "0.2")),
-            max_tokens=1024,
-        )
-        raw_text = resp.choices[0].message.content or ""
-        raw_text = raw_text.strip()
-        if raw_text.startswith("```"):
-            lines = raw_text.split("\\n")
-            lines = [l for l in lines if not l.strip().startswith("```")]
-            raw_text = "\\n".join(lines)
-        output = json.loads(raw_text)
-        output["_provider"] = model_env
-        output["_api_response_id"] = resp.id
-        output["_timestamp"] = time.time()
-        print(json.dumps(output))
-        sys.exit(0)
-    except Exception as exc:
-        print(json.dumps({"error": str(exc)}), file=sys.stderr)
-        sys.exit(1)
+Review the above research assessment and provide your judgment.
 
-# Fail-closed: no placeholder output
-print(json.dumps({"error": "JUDGE_MODELS_NOT_CONFIGURED"}), file=sys.stderr)
-sys.exit(1)
-'''
+**Rules:**
+- You must NOT use any information that was not available at the cutoff time.
+- Do NOT search for or reference the final score, match result, or realized PnL.
+- Base your judgment ONLY on the evidence quality, source reliability, and reasoning adequacy.
+
+**Output (JSON only, no prose outside JSON):**
+```json
+{{
+  "case_id": "{case_id}",
+  "judge_id": "{judge_id}",
+  "label": "CLEAR | WATCH | VETO",
+  "confidence": 0.0,
+  "material_evidence_ids": [],
+  "rationale": "..."
+}}
+```
+"""

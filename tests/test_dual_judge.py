@@ -1,18 +1,28 @@
-"""Tests for dual-judge orchestration.
+"""Tests for dual-judge deterministic helpers.
 
-Covers: agreement, disagreement, low confidence, malformed output,
-no-hindsight constraints, and offline adjudication.
+Covers: blind packet preparation, judge output validation, no-hindsight
+constraints, independence enforcement, offline adjudication, persistence.
+
+Model execution is NOT tested here — OpenClaw owns sub-agent orchestration.
+Python provides deterministic validation and adjudication only.
 """
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
 from trader.dual_judge import (
     DualJudgeResult,
-    JudgeConfig,
+    JudgeOutput,
     JudgeValidationError,
+    adjudicate,
+    format_blind_packet_for_prompt,
+    load_judge_template,
+    persist_adjudication,
+    persist_judge_results,
+    prepare_blind_packet,
     run_dual_judge_offline,
     validate_judge_output,
 )
@@ -63,6 +73,18 @@ def _judge_output(
     }
 
 
+# === Blind packet preparation ===
+
+
+def test_prepare_blind_packet_strips_hindsight():
+    """Blind packet must not contain hindsight fields."""
+    case = _case()
+    assert "final_score" in case
+    blind = prepare_blind_packet(case)
+    assert "final_score" not in blind
+    assert blind["ranking"] == case["ranking"]  # non-hindsight preserved
+
+
 # === Validation tests ===
 
 
@@ -98,6 +120,19 @@ def test_validate_rejects_non_list_evidence_ids():
         validate_judge_output(raw, "match-1-t2", "judge-a")
 
 
+def test_validate_rejects_non_dict():
+    with pytest.raises(JudgeValidationError, match="must be a JSON object"):
+        validate_judge_output("not-a-dict", "match-1-t2", "judge-a")  # type: ignore
+
+
+def test_validate_rejects_hindsight_leak():
+    """Judge output must not contain hindsight fields."""
+    raw = _judge_output()
+    raw["final_score"] = "3-0"  # hindsight leak
+    with pytest.raises(JudgeValidationError, match="hindsight"):
+        validate_judge_output(raw, "match-1-t2", "judge-a")
+
+
 # === Adjudication tests via offline mode ===
 
 
@@ -121,7 +156,7 @@ def test_dual_judge_disagreement_goes_to_review():
         _judge_output(judge_id="judge-a", label="VETO", confidence=0.9),
         _judge_output(judge_id="judge-b", label="CLEAR", confidence=0.9),
     )
-    assert result.all_succeeded  # Both judges ran successfully
+    assert result.all_succeeded
     assert len(result.silver) == 0
     assert len(result.review) == 1
     assert result.review[0]["reason"] == "judge_disagreement"
@@ -164,35 +199,23 @@ def test_dual_judge_both_malformed_all_errors():
     assert len(result.decisions) == 0
 
 
-def test_dual_judge_duplicate_judge_id_goes_to_review():
+def test_dual_judge_duplicate_judge_id_fails():
+    """Two outputs with the same judge_id must fail the independence check."""
     case = _case()
     result = run_dual_judge_offline(
         case,
-        _judge_output(judge_id="judge-a", label="CLEAR", confidence=0.9),
-        _judge_output(judge_id="judge-a", label="CLEAR", confidence=0.9),  # same ID
+        _judge_output(judge_id="same-id", label="CLEAR", confidence=0.9),
+        _judge_output(judge_id="same-id", label="CLEAR", confidence=0.9),
     )
-    # Validation will pass (both have same judge_id) but adjudication detects duplicate
-    # Actually validate_judge_output uses the passed judge_id, so let's test the real scenario
-    # by having both outputs claim the same judge_id
-    assert len(result.decisions) == 2
+    # Validation passes but independence check fails
+    assert not result.all_succeeded
+    assert any("distinct IDs" in e or "independence" in e for e in result.errors)
 
 
-# === No-hindsight constraint tests ===
-
-
-def test_blind_packet_strips_hindsight_from_case():
-    """The case has final_score (hindsight) — judges must not see it."""
-    from trader.research_bench import make_blind_packet
-
-    case = _case()
-    assert "final_score" in case
-    blind = make_blind_packet(case)
-    assert "final_score" not in blind
-    assert blind["ranking"] == case["ranking"]  # non-hindsight preserved
+# === No-hindsight constraint ===
 
 
 def test_judge_output_does_not_contain_hindsight_fields():
-    """Judge outputs should not echo hindsight fields."""
     case = _case()
     result = run_dual_judge_offline(
         case,
@@ -206,26 +229,129 @@ def test_judge_output_does_not_contain_hindsight_fields():
         assert "closing_price" not in raw
 
 
-# === Independence constraint ===
+# === Persistence ===
 
 
-def test_judges_must_have_distinct_ids():
-    """The dual judge system requires two distinct judge IDs."""
-    from trader.dual_judge import run_dual_judge
+def test_persist_judge_results(tmp_path: Path):
+    decisions = (
+        JudgeOutput(
+            case_id="case-persist-1",
+            judge_id="judge-a",
+            label="CLEAR",
+            confidence=0.9,
+            material_evidence_ids=("ev-1",),
+            rationale="Good",
+            raw_response='{"case_id":"case-persist-1"}',
+        ),
+        JudgeOutput(
+            case_id="case-persist-1",
+            judge_id="judge-b",
+            label="CLEAR",
+            confidence=0.85,
+            material_evidence_ids=("ev-1",),
+            rationale="Good",
+            raw_response='{"case_id":"case-persist-1"}',
+        ),
+    )
+    result = DualJudgeResult(
+        case_id="case-persist-1",
+        decisions=decisions,
+        silver=[{"case_id": "case-persist-1", "label": "CLEAR"}],
+        review=[],
+        errors=(),
+    )
+    out_dir = tmp_path / "judges"
+    paths = persist_judge_results("case-persist-1", result, out_dir)
+    assert len(paths) == 2
+    for path in paths:
+        assert path.exists()
 
-    # This is enforced at the run_dual_judge level
+
+def test_persist_adjudication(tmp_path: Path):
+    decisions = (
+        JudgeOutput(
+            case_id="case-adj-1",
+            judge_id="judge-a",
+            label="CLEAR",
+            confidence=0.9,
+            material_evidence_ids=(),
+            rationale="OK",
+            raw_response='{"case_id":"case-adj-1"}',
+        ),
+        JudgeOutput(
+            case_id="case-adj-1",
+            judge_id="judge-b",
+            label="CLEAR",
+            confidence=0.85,
+            material_evidence_ids=(),
+            rationale="OK",
+            raw_response='{"case_id":"case-adj-1"}',
+        ),
+    )
+    result = DualJudgeResult(
+        case_id="case-adj-1",
+        decisions=decisions,
+        silver=[{"case_id": "case-adj-1", "label": "CLEAR"}],
+        review=[{"case_id": "case-adj-1", "reason": "disagreement"}],
+        errors=(),
+    )
+    silver_path, review_path = persist_adjudication(
+        "case-adj-1", result, tmp_path
+    )
+    assert silver_path is not None and silver_path.exists()
+    assert review_path is not None and review_path.exists()
+    silver_data = json.loads(silver_path.read_text())
+    assert silver_data[0]["label"] == "CLEAR"
+
+
+def test_persist_adjudication_empty_lists(tmp_path: Path):
+    result = DualJudgeResult(
+        case_id="case-empty",
+        decisions=(),
+        silver=[],
+        review=[],
+        errors=("NO_DATA",),
+    )
+    silver_path, review_path = persist_adjudication(
+        "case-empty", result, tmp_path
+    )
+    assert silver_path is None
+    assert review_path is None
+
+
+# === Template / prompt formatting ===
+
+
+def test_load_judge_template():
+    template = load_judge_template()
+    assert "System Prompt" in template or "CLEAR" in template
+
+
+def test_format_blind_packet_for_prompt_strips_hindsight():
     case = _case()
-    config_a = JudgeConfig("same-id", "model-a", "", "")
-    config_b = JudgeConfig("same-id", "model-b", "", "")
-    with pytest.raises(ValueError, match="distinct IDs"):
-        run_dual_judge(case, "2026-08-09T12:00:00Z", config_a, config_b)
+    formatted = format_blind_packet_for_prompt(
+        case, "2026-08-09T12:00:00Z", "judge-a"
+    )
+    assert "final_score" not in formatted
+    assert "2-1" not in formatted
+    assert "match-1-t2" in formatted
+    assert "judge-a" in formatted
+
+
+def test_format_blind_packet_for_prompt_includes_evidence():
+    case = _case()
+    formatted = format_blind_packet_for_prompt(
+        case, "2026-08-09T12:00:00Z", "judge-a"
+    )
+    assert "Home starter available" in formatted
+    assert "Club" in formatted
 
 
 # === Production artifact end-to-end ===
 
 
 def test_production_research_artifact_dual_judge():
-    """End-to-end test on a production-shaped research artifact."""
+    """End-to-end offline adjudication on a production-shaped artifact."""
     production_artifact = {
         "id": "daily-20260810T005207Z-m007-t24",
         "cutoff_at": "2026-08-10T08:34:00Z",
@@ -241,18 +367,6 @@ def test_production_research_artifact_dual_judge():
                 "source_name": "Sports Mole",
                 "published_at": "2026-08-10T00:00:00Z",
             },
-            {
-                "claim": "First leg 1-0 to H Beer Sheva",
-                "source_url": "https://bbc.example/live",
-                "source_name": "BBC Sport",
-                "published_at": "2026-08-10T00:00:00Z",
-            },
-            {
-                "claim": "Paddy Power tips Red Star",
-                "source_url": "https://paddypower.example/tips",
-                "source_name": "Paddy Power",
-                "published_at": "2026-08-09T00:00:00Z",
-            },
         ],
         "veto_reasons": [],
         "limitations": ["First leg 0-1 behind"],
@@ -267,14 +381,12 @@ def test_production_research_artifact_dual_judge():
             judge_id="judge-a",
             label="CLEAR",
             confidence=0.85,
-            evidence_ids=["evidence-1", "evidence-2"],
         ),
         _judge_output(
             case_id="daily-20260810T005207Z-m007-t24",
             judge_id="judge-b",
             label="CLEAR",
             confidence=0.80,
-            evidence_ids=["evidence-1"],
         ),
     )
     assert result.all_succeeded
