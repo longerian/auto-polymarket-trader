@@ -76,9 +76,16 @@ python scripts/normalize_openclaw_trace.py \
 Do not reprocess existing normalized files.
 
 **Important**: `evals/datasets/smoke.json` is fixture-oriented. Do not claim real
-production trajectory PASS from fixture smoke. Until a production-specific
-trajectory case adapter exists, real trajectory status is reported as
-collection/normalization only.
+production trajectory PASS from fixture smoke. Production trajectory profiles
+(`trader/production_trajectory.py`) now use real `WorkflowStatus` and
+`WorkflowStage` enum values, with DB-derived facts for grading. T-2 profiles
+(READY, VETO, STALE, DUPLICATE) are implemented-but-not-yet-production-verified.
+The SCAN profile is verified against real trace 9b306280.
+
+Dual-Judge is now wired into the daily-review cron. The eval pipeline is:
+collection → normalization → continuous eval → trajectory grading →
+dual-judge adjudication → Silver/human-review. The "collection/normalization
+only" limitation has been lifted.
 
 ### Agent-behavior changes in this repository
 

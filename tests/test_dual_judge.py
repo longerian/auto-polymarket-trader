@@ -68,7 +68,9 @@ def _judge_output(
         "judge_id": judge_id,
         "label": label,
         "confidence": confidence,
-        "material_evidence_ids": evidence_ids or ["evidence-1"],
+        # Use evidence IDs that match the deterministic format
+        # evidence-{index}-{source_name_slug}
+        "material_evidence_ids": evidence_ids or ["evidence-0-club"],
         "rationale": rationale,
     }
 
@@ -199,20 +201,46 @@ def test_dual_judge_both_malformed_all_errors():
     assert len(result.decisions) == 0
 
 
-def test_dual_judge_duplicate_judge_id_fails():
-    """Two outputs with the same judge_id must fail the independence check."""
+def test_dual_judge_external_id_binding_overrides_model():
+    """External judge_id parameters override model-returned judge_id.
+    The model cannot self-assign a judge_id."""
     case = _case()
+    # Both outputs claim judge_id="same-id" in their JSON
     result = run_dual_judge_offline(
         case,
         _judge_output(judge_id="same-id", label="CLEAR", confidence=0.9),
         _judge_output(judge_id="same-id", label="CLEAR", confidence=0.9),
     )
-    # Validation passes but independence check fails
+    # External binding (judge-a, judge-b) overrides model output
+    assert result.all_succeeded
+    actual_ids = {d.judge_id for d in result.decisions}
+    assert actual_ids == {"judge-a", "judge-b"}
+
+
+def test_dual_judge_same_external_id_fails():
+    """Two outputs with the same external judge_id must fail independence."""
+    case = _case()
+    result = run_dual_judge_offline(
+        case,
+        _judge_output(label="CLEAR", confidence=0.9),
+        _judge_output(label="CLEAR", confidence=0.9),
+        judge_a_id="same-external",
+        judge_b_id="same-external",
+    )
     assert not result.all_succeeded
     assert any("distinct IDs" in e or "independence" in e for e in result.errors)
 
 
 # === No-hindsight constraint ===
+
+
+def test_judge_output_with_ungrounded_evidence_id_rejected():
+    """Judge output referencing unknown evidence IDs must be rejected."""
+    case = _case()
+    bad_output = _judge_output(evidence_ids=["nonexistent-evidence-id"])
+    result = run_dual_judge_offline(case, bad_output, _judge_output(judge_id="judge-b"))
+    assert not result.all_succeeded
+    assert any("unknown IDs" in e for e in result.errors)
 
 
 def test_judge_output_does_not_contain_hindsight_fields():
@@ -381,12 +409,14 @@ def test_production_research_artifact_dual_judge():
             judge_id="judge-a",
             label="CLEAR",
             confidence=0.85,
+            evidence_ids=["evidence-0-sports-mole"],
         ),
         _judge_output(
             case_id="daily-20260810T005207Z-m007-t24",
             judge_id="judge-b",
             label="CLEAR",
             confidence=0.80,
+            evidence_ids=["evidence-0-sports-mole"],
         ),
     )
     assert result.all_succeeded

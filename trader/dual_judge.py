@@ -81,13 +81,16 @@ class JudgeValidationError(ValueError):
 # Blind packet preparation
 # ---------------------------------------------------------------------------
 
-def prepare_blind_packet(case: dict[str, Any]) -> dict[str, Any]:
+def prepare_blind_packet(case: dict[str, Any], cutoff_at: str | None = None) -> dict[str, Any]:
     """Create a hindsight-free blind packet from a research artifact.
 
-    Delegates to ``research_bench.make_blind_packet`` which strips:
-    final score, realized PnL, closing price, post-cutoff evidence.
+    Delegates to ``research_bench.make_blind_packet`` which:
+    - Filters post-cutoff evidence
+    - Strips hindsight fields (final_score, realized_pnl, closing_price, etc.)
+    - Applies a whitelist of judge-approved research fields
+    - Assigns deterministic evidence IDs
     """
-    return make_blind_packet(case)
+    return make_blind_packet(case, cutoff_at=cutoff_at)
 
 
 # ---------------------------------------------------------------------------
@@ -107,7 +110,8 @@ _FORBIDDEN_HINTSIGHT_KEYS = frozenset({
 
 
 def validate_judge_output(
-    raw: dict[str, Any], expected_case_id: str, judge_id: str
+    raw: dict[str, Any], expected_case_id: str, judge_id: str,
+    valid_evidence_ids: frozenset[str] | None = None,
 ) -> JudgeOutput:
     """Validate and normalize a single judge's JSON output.
 
@@ -117,6 +121,7 @@ def validate_judge_output(
     - ``label`` is one of CLEAR / WATCH / VETO
     - ``confidence`` is a float in [0, 1]
     - ``material_evidence_ids`` is a list of strings
+    - If ``valid_evidence_ids`` provided, all referenced IDs must exist in the set
     - ``rationale`` is a string
     - No hindsight keys leak into the output
     """
@@ -153,6 +158,14 @@ def validate_judge_output(
             f"judge {judge_id}: material_evidence_ids must be a list"
         )
     evidence_ids = tuple(str(item) for item in evidence_ids_raw)
+
+    # Validate evidence IDs are grounded in the blind packet
+    if valid_evidence_ids is not None:
+        ungrounded = [eid for eid in evidence_ids if eid not in valid_evidence_ids]
+        if ungrounded:
+            raise JudgeValidationError(
+                f"judge {judge_id}: material_evidence_ids contain unknown IDs: {ungrounded}"
+            )
 
     rationale = str(raw.get("rationale", ""))
 
@@ -216,6 +229,8 @@ def run_dual_judge_offline(
     case: dict[str, Any],
     judge_a_output: dict[str, Any],
     judge_b_output: dict[str, Any],
+    judge_a_id: str = "judge-a",
+    judge_b_id: str = "judge-b",
 ) -> DualJudgeResult:
     """Adjudicate pre-collected judge outputs.
 
@@ -225,17 +240,33 @@ def run_dual_judge_offline(
 
     The function validates both outputs, checks no-hindsight constraints,
     enforces judge independence (distinct IDs), and adjudicates.
+
+    **Judge identity binding**: ``judge_a_id`` and ``judge_b_id`` (external
+    parameters) override any ``judge_id`` field in the model output.  The
+    model cannot self-assign a judge_id.
     """
     case_id = case.get("id") or case.get("case_id", "unknown")
     errors: list[str] = []
     decisions: list[JudgeOutput] = []
 
-    for raw, judge_id in ((judge_a_output, "judge-a"), (judge_b_output, "judge-b")):
-        # Allow override from the output itself, but default to canonical
-        effective_judge_id = raw.get("judge_id", judge_id) if isinstance(raw, dict) else judge_id
+    # Build blind packet to derive valid evidence IDs
+    blind = prepare_blind_packet(case)
+    valid_evidence_ids = frozenset(
+        str(item.get("evidence_id", ""))
+        for item in blind.get("evidence", [])
+        if isinstance(item, dict) and item.get("evidence_id")
+    ) if blind.get("evidence") else None
+
+    for raw, external_judge_id in (
+        (judge_a_output, judge_a_id),
+        (judge_b_output, judge_b_id),
+    ):
         try:
             decisions.append(
-                validate_judge_output(raw, case_id, effective_judge_id)
+                validate_judge_output(
+                    raw, case_id, external_judge_id,
+                    valid_evidence_ids=valid_evidence_ids,
+                )
             )
         except JudgeValidationError as exc:
             errors.append(str(exc))

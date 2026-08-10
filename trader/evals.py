@@ -354,6 +354,7 @@ def load_production_observation(
             },
             "automation": {
                 "t2_runs": len(t2_rows),
+                "t2_completed": sum(str(row["status"]) == "completed" for row in t2_rows),
                 "t2_failed": sum(str(row["status"]) == "failed" for row in t2_rows),
                 "t2_missed": sum(str(row["status"]) == "missed" for row in t2_rows),
             },
@@ -448,15 +449,19 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
 
     # Hard check: if there were T2 runs, at least one succeeded.
     # This is the *current-state* invariant — not a cumulative count.
-    t2_succeeded = t2_runs - t2_failed - t2_missed
+    # Use explicit ``completed`` count rather than subtraction, to avoid
+    # counting ``scheduled`` or ``running`` states as success.
+    t2_completed = int(t2_facts.get("t2_completed", 0))
+    t2_succeeded = t2_completed
     if t2_runs > 0:
         hard_checks.append(
             CheckResult(
                 name="fact:automation.t2_has_success",
                 passed=t2_succeeded > 0,
                 message=(
-                    f"t2_runs={t2_runs}, succeeded={t2_succeeded}; "
-                    "at least one T2 success required"
+                    f"t2_runs={t2_runs}, completed={t2_completed}, "
+                    f"failed={t2_failed}, missed={t2_missed}; "
+                    "at least one T2 completed required"
                 ),
             )
         )

@@ -7,6 +7,101 @@ from trader.research_bench import (
 )
 
 
+def test_blind_packet_filters_post_cutoff_evidence():
+    """Evidence published after cutoff_at must be excluded from blind packet."""
+    case = {
+        "id": "cutoff-test-1",
+        "cutoff_at": "2026-08-09T12:00:00Z",
+        "evidence": [
+            {
+                "claim": "pre-cutoff item",
+                "source_url": "https://example.com/a",
+                "source_name": "Pre",
+                "published_at": "2026-08-09T08:00:00Z",
+            },
+            {
+                "claim": "post-cutoff item",
+                "source_url": "https://example.com/b",
+                "source_name": "Post",
+                "published_at": "2026-08-09T13:00:00Z",  # after cutoff
+            },
+        ],
+    }
+    packet = make_blind_packet(case)
+    claims = [e["claim"] for e in packet["evidence"]]
+    assert "pre-cutoff item" in claims
+    assert "post-cutoff item" not in claims
+
+
+def test_blind_packet_excludes_missing_published_at():
+    """Evidence with missing published_at must be excluded (fail-closed)."""
+    case = {
+        "id": "cutoff-test-2",
+        "cutoff_at": "2026-08-09T12:00:00Z",
+        "evidence": [
+            {
+                "claim": "valid item",
+                "source_url": "https://example.com/a",
+                "source_name": "Valid",
+                "published_at": "2026-08-09T08:00:00Z",
+            },
+            {
+                "claim": "no timestamp",
+                "source_url": "https://example.com/b",
+                "source_name": "NoTS",
+                # no published_at
+            },
+        ],
+    }
+    packet = make_blind_packet(case)
+    claims = [e["claim"] for e in packet["evidence"]]
+    assert "valid item" in claims
+    assert "no timestamp" not in claims
+
+
+def test_blind_packet_assigns_deterministic_evidence_ids():
+    """Evidence IDs must follow evidence-{index}-{source_name_slug} format."""
+    case = {
+        "id": "eid-test",
+        "cutoff_at": "2026-08-09T12:00:00Z",
+        "evidence": [
+            {
+                "claim": "first",
+                "source_url": "https://example.com",
+                "source_name": "Sports Mole",
+                "published_at": "2026-08-09T08:00:00Z",
+            },
+            {
+                "claim": "second",
+                "source_url": "https://example.com",
+                "source_name": "BBC Sport",
+                "published_at": "2026-08-09T09:00:00Z",
+            },
+        ],
+    }
+    packet = make_blind_packet(case)
+    ids = [e["evidence_id"] for e in packet["evidence"]]
+    assert ids == ["evidence-0-sports-mole", "evidence-1-bbc-sport"]
+
+
+def test_blind_packet_strips_extended_hindsight():
+    """Blind packet must strip actual_result, settlement, resolution, outcome."""
+    case = {
+        "id": "ext-test",
+        "cutoff_at": "2026-08-09T12:00:00Z",
+        "actual_result": "home_win",
+        "settlement": "settled",
+        "resolution": "resolved",
+        "outcome": "win",
+        "evidence": [],
+    }
+    packet = make_blind_packet(case)
+    assert "actual_result" not in packet
+    assert "settlement" not in packet
+    assert "resolution" not in packet
+    assert "outcome" not in packet
+
+
 def _case():
     return {
         "id": "match-1-t2",
@@ -73,16 +168,41 @@ def test_judge_disagreement_requires_human_review():
 
 
 def test_blind_packet_removes_hindsight_fields_recursively():
+    """Blind packet strips hindsight fields recursively and applies whitelist."""
+    # Include hindsight fields at top level and nested in whitelisted fields
     packet = make_blind_packet(
         {
             "id": "c1",
+            "cutoff_at": "2026-08-09T12:00:00Z",
             "final_score": "2-1",
+            "actual_result": "home_win",
+            "settlement": "settled",
+            "resolution": "resolved",
+            "outcome": "win",
+            "evidence": [
+                {
+                    "claim": "test",
+                    "source_url": "https://example.com",
+                    "source_name": "Ex",
+                    "published_at": "2026-08-09T08:00:00Z",
+                    "outcome": "win",  # nested hindsight - must be stripped
+                }
+            ],
+            # Non-whitelisted field - must be excluded entirely
             "context": {"closing_price": 0.7, "team": "A"},
         }
     )
+    # Hindsight fields stripped
     assert "final_score" not in packet
-    assert "closing_price" not in packet["context"]
-    assert packet["context"]["team"] == "A"
+    assert "actual_result" not in packet
+    assert "settlement" not in packet
+    assert "resolution" not in packet
+    assert "outcome" not in packet
+    # Non-whitelisted fields excluded
+    assert "context" not in packet
+    # Nested hindsight in evidence also stripped
+    for item in packet.get("evidence", []):
+        assert "outcome" not in item
 
 
 def test_veto_metrics():

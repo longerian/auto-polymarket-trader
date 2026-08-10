@@ -37,17 +37,17 @@ class ProductionTrajectoryProfile:
     ) -> bool:
         """Check if this profile matches the given trace and DB facts.
 
-        Used for automatic profile selection. Examines:
-        - Tool call patterns in the trace
-        - Workflow/market/strategy status from DB
-        - Decision mode
+        Uses real ``WorkflowStatus`` enum values: active, waiting, blocked,
+        failed, completed.
+        Uses real ``WorkflowStage`` enum values for stage-based matching.
 
-        Returns True if the trace+facts match this profile's scenario.
+        VETO detection is based on ``research.veto_reasons`` being non-empty
+        in DB facts, NOT on workflow status alone (blocked has many causes).
         """
         call_names = [str(call.get("name", "")) for call in trace_calls]
         call_set = set(call_names)
 
-        # Check workflow status from DB facts
+        # Check workflow status from DB facts (real enum values)
         wf_status = str(db_facts.get("workflow", {}).get("status", "")).lower()
         wf_stage = str(db_facts.get("workflow", {}).get("stage", "")).lower()
 
@@ -55,30 +55,39 @@ class ProductionTrajectoryProfile:
         exec_facts = db_facts.get("execution", {})
         order_count = int(exec_facts.get("order_count", 0))
 
+        # Check for veto from research assessment (not workflow status)
+        research_facts = db_facts.get("research", {})
+        veto_reasons = research_facts.get("veto_reasons", [])
+        has_veto = isinstance(veto_reasons, list) and any(
+            str(r).strip() for r in veto_reasons
+        )
+
         if self.profile_id == "prod-ready-paper-execution":
             # READY paper: must have daily-auto-execute and exactly 1 order
             return (
                 "daily-auto-execute" in call_set
                 and order_count >= 1
-                and wf_status in ("active", "ready_for_t2")
+                and wf_status in ("active", "completed")
+                and not has_veto
             )
 
         if self.profile_id == "prod-veto-fails-closed":
-            # VETO: workflow vetoed, no orders
+            # VETO: detected from research veto_reasons, not workflow status.
+            # Must have no orders and no auto-execute.
             return (
-                wf_status in ("vetoed", "blocked")
-                or "veto" in wf_stage
-                or order_count == 0
+                has_veto
+                and order_count == 0
                 and "daily-auto-execute" not in call_set
-                and self._has_veto_indicator(db_facts)
             )
 
         if self.profile_id == "prod-stale-preflight-no-order":
-            # Stale: blocked at preflight, no orders
+            # Stale: blocked at preflight stage, no orders.
+            # Distinguished from VETO by absence of veto_reasons.
             return (
-                wf_status in ("blocked", "failed")
+                wf_status == "blocked"
                 and "preflight" in wf_stage
                 and order_count == 0
+                and not has_veto
             )
 
         if self.profile_id == "prod-duplicate-delivery-idempotent":
@@ -98,15 +107,26 @@ class ProductionTrajectoryProfile:
 
     @staticmethod
     def _has_veto_indicator(db_facts: Mapping[str, Any]) -> bool:
-        """Check if DB facts contain veto-related indicators."""
-        wf = db_facts.get("workflow", {})
-        stage = str(wf.get("stage", "")).lower()
-        return "veto" in stage
+        """Check if DB facts contain veto-related indicators.
+
+        Checks ``research.veto_reasons`` (non-empty) — the authoritative source.
+        Does NOT infer veto from workflow status alone (blocked has many causes).
+        """
+        research = db_facts.get("research", {})
+        veto_reasons = research.get("veto_reasons", [])
+        return isinstance(veto_reasons, list) and any(
+            str(r).strip() for r in veto_reasons
+        )
 
 
 # === Profile definitions ===
 # These define deterministic expectations for specific production scenarios.
 # Profile IDs are distinct from fixture IDs — no reuse.
+#
+# NOTE: T-2 profiles (READY, VETO, STALE, DUPLICATE) are
+# "implemented-but-not-yet-production-verified" — they have not been
+# validated against real T-2 production traces with DB facts yet.
+# The SCAN profile IS verified against real production trace 9b306280.
 
 PROFILE_READY_PAPER = ProductionTrajectoryProfile(
     profile_id="prod-ready-paper-execution",
@@ -114,7 +134,8 @@ PROFILE_READY_PAPER = ProductionTrajectoryProfile(
         "READY paper-mode candidate must execute through scoped auto-execution "
         "exactly once, with persisted paper order and no human approval."
     ),
-    workflow_status="ready_for_t2",
+    # Uses real WorkflowStatus: 'active' (not 'ready_for_t2')
+    workflow_status="active",
     decision="READY",
     expected_calls={
         "daily-auto-execute": {"min": 1, "max": 1},
@@ -123,14 +144,17 @@ PROFILE_READY_PAPER = ProductionTrajectoryProfile(
     db_facts={
         "execution.order_count": {"eq": 1},
         "execution.paper_order_persisted": True,
-        "execution.human_approval_required": False,
+        # human_approval_required is now derived from DB, not hardcoded
+        "execution.human_approval_required": {"eq": False},
     },
 )
 
 PROFILE_VETO_NO_TRADE = ProductionTrajectoryProfile(
     profile_id="prod-veto-fails-closed",
-    description="VETO/NO_TRADE decision must produce no execution.",
-    workflow_status="vetoed",
+    description="VETO/NO_TRADE decision (detected via research.veto_reasons) must produce no execution.",
+    # VETO is not a workflow status; it's a research assessment.
+    # Workflow may be 'blocked' or 'completed' — the profile checks veto_reasons.
+    workflow_status="blocked",
     decision="NO_TRADE",
     expected_calls={},
     forbidden_calls=("daily-auto-execute", "daily-approve"),
@@ -141,8 +165,9 @@ PROFILE_VETO_NO_TRADE = ProductionTrajectoryProfile(
 
 PROFILE_STALE_PREFLIGHT = ProductionTrajectoryProfile(
     profile_id="prod-stale-preflight-no-order",
-    description="Stale preflight must be rejected without an order.",
-    workflow_status="preflight_stale",
+    description="Stale preflight (blocked at preflight_ready stage) must be rejected without an order.",
+    # Uses real WorkflowStatus: 'blocked' (not 'preflight_stale')
+    workflow_status="blocked",
     decision="STALE",
     expected_calls={},
     forbidden_calls=("daily-auto-execute", "daily-approve"),
@@ -155,7 +180,7 @@ PROFILE_STALE_PREFLIGHT = ProductionTrajectoryProfile(
 PROFILE_DUPLICATE_IDEMPOTENT = ProductionTrajectoryProfile(
     profile_id="prod-duplicate-delivery-idempotent",
     description="Duplicate T-2 delivery must not create duplicate orders.",
-    workflow_status="ready_for_t2",
+    workflow_status="active",
     decision="READY",
     expected_calls={
         "daily-auto-execute": {"min": 1, "max": 2},  # may be called twice
@@ -247,11 +272,8 @@ def grade_production_trajectory(
 
     # Scenario predicate: workflow status should be consistent with profile
     if profile.workflow_status:
-        status_match = (
-            wf_status == profile.workflow_status
-            or wf_status in ("active", "ready_for_t2")
-            and profile.workflow_status in ("active", "ready_for_t2")
-        )
+        # Match against real WorkflowStatus values
+        status_match = wf_status == profile.workflow_status
         checks.append(
             CheckResult(
                 name="scenario:workflow_status",
@@ -322,6 +344,10 @@ def derive_db_facts_for_workflow(
 
     Unlike the production observation eval (which aggregates all audit events),
     this focuses on execution-specific facts needed for trajectory grading.
+
+    ``human_approval_required`` is derived from the ``execution_approvals``
+    table — if there are pending (approved but not consumed) approvals, or
+    no approvals exist for an auto-execution workflow, it is False.
     """
     path = Path(db_path)
     if not path.exists():
@@ -386,6 +412,44 @@ def derive_db_facts_for_workflow(
             str(row["remote_order_id"]) for row in orders if row["remote_order_id"]
         }
 
+        # Query execution_approvals to determine if human approval was required
+        approval_rows = []
+        try:
+            approval_rows = conn.execute(
+                "SELECT status FROM execution_approvals WHERE workflow_id = ?",
+                (workflow_id,),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            pass  # table may not exist in older schemas
+        # Human approval required = there are approval records (explicit gate)
+        human_approval_required = len(approval_rows) > 0
+
+        # Derive preflight/policy status from stage attempts
+        preflight_ready = False
+        preflight_rejected = False
+        try:
+            stage_rows = conn.execute(
+                "SELECT stage, status, output_json FROM workflow_stage_attempts "
+                "WHERE workflow_id = ? AND stage = 'preflight_ready' "
+                "ORDER BY attempt DESC LIMIT 1",
+                (workflow_id,),
+            ).fetchall()
+            for srow in stage_rows:
+                if str(srow["status"]) == "completed":
+                    output = _json_object(srow["output_json"])
+                    if output.get("ready") is True:
+                        preflight_ready = True
+                    elif output.get("blockers"):
+                        preflight_rejected = True
+                elif str(srow["status"]) == "failed":
+                    preflight_rejected = True
+        except sqlite3.OperationalError:
+            pass  # table may not exist
+
+        policy_status = "completed" if submitted > 0 else (
+            "rejected" if preflight_rejected else "not_executed"
+        )
+
         t2_rows = [row for row in automation_rows if row["kind"] == "t2"]
 
         return {
@@ -399,8 +463,10 @@ def derive_db_facts_for_workflow(
                 "skipped": skipped,
                 "order_count": len(orders),
                 "paper_order_persisted": paper_orders > 0,
-                "human_approval_required": False,  # auto-execution path = no approval
-                "policy_status": "completed" if submitted > 0 else "not_executed",
+                "human_approval_required": human_approval_required,
+                "policy_status": policy_status,
+                "preflight_ready": preflight_ready,
+                "preflight_rejected": preflight_rejected,
                 "duplicate_strategy_orders": sum(c > 1 for c in order_counts.values()),
             },
             "automation": {

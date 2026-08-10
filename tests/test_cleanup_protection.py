@@ -213,6 +213,36 @@ def test_shadow_paper_strategy_protects(tmp_path: Path):
 # === Fail-safe: uncertain artifacts preserved ===
 
 
+def test_fail_closed_on_unreadable_db(tmp_path: Path):
+    """When DB is specified but unreadable, cleanup must abort (fail-closed).
+
+    The protection manifest must NOT silently fall back to an empty set.
+    """
+    from cleanup_eval_artifacts import ProtectionManifestError
+
+    db_path = tmp_path / "nonexistent.db"
+    # DB specified but doesn't exist
+    with pytest.raises(ProtectionManifestError):
+        build_protection_manifest(tmp_path, db_path)
+
+
+def test_fail_closed_allows_dry_run_with_warning(tmp_path: Path):
+    """In dry-run mode, unreadable DB reports error but continues with empty manifest."""
+    import sys
+    from cleanup_eval_artifacts import ProtectionManifestError
+
+    db_path = tmp_path / "nonexistent.db"
+    # fail_closed=False returns empty set instead of raising
+    manifest = build_protection_manifest(tmp_path, db_path, fail_closed=False)
+    assert len(manifest) == 0
+
+
+def test_no_db_does_not_crash_protection_manifest(tmp_path: Path):
+    """When no DB path is provided, manifest is built from non-DB sources only."""
+    manifest = build_protection_manifest(tmp_path, None)
+    assert isinstance(manifest, set)
+
+
 def test_fail_safe_preserves_uncertain_artifacts(tmp_path: Path):
     """When protection status is unclear, artifacts are preserved."""
     # No DB, no review files — manifest is empty

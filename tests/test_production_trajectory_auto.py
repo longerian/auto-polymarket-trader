@@ -51,13 +51,37 @@ def test_ready_paper_matches_scenario():
 
 
 def test_veto_matches_scenario():
-    """VETO profile matches vetoed workflow with no orders."""
+    """VETO profile matches when research.veto_reasons is non-empty."""
     trace_calls = [{"name": "preflight", "arguments": {}}]
     db_facts = {
-        "workflow": {"status": "vetoed", "stage": "vetoed"},
+        "workflow": {"status": "blocked", "stage": "preflight_ready"},
         "execution": {"order_count": 0},
+        "research": {"veto_reasons": ["material late absence"]},
     }
     assert PROFILE_VETO_NO_TRADE.matches_scenario(trace_calls, db_facts)
+
+
+def test_veto_does_not_match_without_veto_reasons():
+    """VETO profile must not match blocked workflow without veto_reasons."""
+    trace_calls = [{"name": "preflight", "arguments": {}}]
+    db_facts = {
+        "workflow": {"status": "blocked", "stage": "preflight_ready"},
+        "execution": {"order_count": 0},
+    }
+    assert not PROFILE_VETO_NO_TRADE.matches_scenario(trace_calls, db_facts)
+
+
+def test_blocked_preflight_not_misclassified_as_veto():
+    """A blocked+preflight workflow WITHOUT veto_reasons must NOT match VETO.
+    It should match STALE instead. This is the conflict test."""
+    trace_calls = [{"name": "preflight", "arguments": {}}]
+    db_facts = {
+        "workflow": {"status": "blocked", "stage": "preflight_ready"},
+        "execution": {"order_count": 0},
+        # NO veto_reasons
+    }
+    assert not PROFILE_VETO_NO_TRADE.matches_scenario(trace_calls, db_facts)
+    assert PROFILE_STALE_PREFLIGHT.matches_scenario(trace_calls, db_facts)
 
 
 def test_stale_preflight_matches_scenario():
@@ -171,3 +195,35 @@ def test_grade_includes_scenario_predicate_check():
     result = grade_production_trajectory(PROFILE_SCAN_DAILY_REVIEW, trace_calls, db_facts)
     check_names = {c.name for c in result.checks}
     assert "scenario:workflow_status" in check_names
+
+
+# === Conflict tests: blocked + preflight must NOT be misclassified as VETO ===
+
+
+def test_blocked_preflight_not_misclassified_as_veto_in_auto_select():
+    """Auto-select must not match VETO profile for blocked+preflight without veto_reasons.
+    It should match STALE profile instead.
+    """
+    trace_calls = [{"name": "preflight", "arguments": {}}]
+    db_facts = {
+        "workflow": {"status": "blocked", "stage": "preflight_ready"},
+        "execution": {"order_count": 0},
+        # No veto_reasons — this is NOT a VETO
+    }
+    profile = auto_select_profile(trace_calls, db_facts)
+    assert profile is not None
+    assert profile.profile_id == "prod-stale-preflight-no-order"
+    assert profile.profile_id != "prod-veto-fails-closed"
+
+
+def test_veto_with_blocked_status_matches_veto_not_stale():
+    """Blocked+preflight WITH veto_reasons must match VETO, not STALE."""
+    trace_calls = [{"name": "preflight", "arguments": {}}]
+    db_facts = {
+        "workflow": {"status": "blocked", "stage": "preflight_ready"},
+        "execution": {"order_count": 0},
+        "research": {"veto_reasons": ["material late absence"]},
+    }
+    profile = auto_select_profile(trace_calls, db_facts)
+    assert profile is not None
+    assert profile.profile_id == "prod-veto-fails-closed"

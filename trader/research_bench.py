@@ -9,6 +9,30 @@ from typing import Any, Iterable
 LABELS = {"CLEAR", "WATCH", "VETO"}
 HINDSIGHT_KEYS = {"final_score", "realized_pnl", "closing_price", "result", "outcome"}
 
+# Whitelist of judge-approved research fields for blind packets.
+# Anything NOT in this set is stripped.
+_BLIND_PACKET_WHITELIST: frozenset[str] = frozenset({
+    "id",
+    "case_id",
+    "market_id",
+    "cutoff_at",
+    "researched_at",
+    "ranking",
+    "confidence",
+    "market_consistency",
+    "contrary_case",
+    "summary",
+    "evidence",
+    "veto_reasons",
+    "limitations",
+    "ranking_rationale",
+    "source_count",
+    "timestamp",
+})
+
+# Additional hindsight/result fields to strip beyond the original set
+_EXTENDED_HINDSIGHT_KEYS = HINDSIGHT_KEYS | {"actual_result", "settlement", "resolution"}
+
 
 @dataclass(frozen=True)
 class JudgeDecision:
@@ -214,8 +238,73 @@ def adjudicate_silver(
     return silver, review
 
 
-def make_blind_packet(case: dict[str, Any]) -> dict[str, Any]:
-    return _strip_hindsight(case)
+def make_blind_packet(case: dict[str, Any], cutoff_at: str | None = None) -> dict[str, Any]:
+    """Create a hindsight-free blind packet from a research artifact.
+
+    1. Determine cutoff time from parameter, case's ``cutoff_at``, or ``researched_at``.
+    2. Filter evidence: only keep items with ``published_at <= cutoff_at``.
+       Evidence with missing/invalid ``published_at`` is excluded (fail-closed).
+    3. Assign deterministic evidence IDs: ``evidence-{index}-{source_name_slug}``.
+    4. Apply whitelist: only keep judge-approved research fields.
+    5. Strip all extended hindsight keys recursively.
+    """
+    import re as _re
+
+    # Determine cutoff
+    effective_cutoff = cutoff_at or case.get("cutoff_at") or case.get("researched_at")
+    cutoff_dt = None
+    if effective_cutoff:
+        try:
+            cutoff_dt = _parse_dt(str(effective_cutoff))
+        except (ValueError, TypeError):
+            pass
+
+    # Filter and ID evidence
+    raw_evidence = case.get("evidence", [])
+    if not isinstance(raw_evidence, list):
+        raw_evidence = []
+    filtered_evidence: list[dict[str, Any]] = []
+    for index, item in enumerate(raw_evidence):
+        if not isinstance(item, dict):
+            continue
+        published = item.get("published_at")
+        if cutoff_dt and isinstance(published, str) and published.strip():
+            try:
+                pub_dt = _parse_dt(published)
+                if pub_dt > cutoff_dt:
+                    continue  # post-cutoff evidence excluded
+            except (ValueError, TypeError):
+                continue  # invalid published_at excluded (fail-closed)
+        elif cutoff_dt:
+            # missing/invalid published_at with a known cutoff → exclude
+            continue
+        # Assign deterministic evidence ID
+        source_name = str(item.get("source_name", "unknown"))
+        slug = _re.sub(r"[^a-z0-9]+", "-", source_name.lower()).strip("-") or "unknown"
+        evidence_id = f"evidence-{index}-{slug}"
+        item_with_id = dict(item)
+        item_with_id["evidence_id"] = evidence_id
+        # Strip hindsight from evidence items too
+        item_with_id = _strip_extended_hindsight(item_with_id)
+        filtered_evidence.append(item_with_id)
+
+    # Build whitelist packet
+    result: dict[str, Any] = {}
+    for key, value in case.items():
+        if key in _EXTENDED_HINDSIGHT_KEYS:
+            continue
+        if key not in _BLIND_PACKET_WHITELIST:
+            continue
+        if key == "evidence":
+            result["evidence"] = filtered_evidence
+        else:
+            result[key] = _strip_extended_hindsight(value)
+
+    # Ensure evidence is always present even if not in original
+    if "evidence" not in result:
+        result["evidence"] = filtered_evidence
+
+    return result
 
 
 def aggregate_veto_metrics(grades: Iterable[ResearchGrade]) -> dict[str, float]:
@@ -262,6 +351,19 @@ def _strip_hindsight(value: Any) -> Any:
         }
     if isinstance(value, list):
         return [_strip_hindsight(item) for item in value]
+    return value
+
+
+def _strip_extended_hindsight(value: Any) -> Any:
+    """Strip extended hindsight keys (including actual_result, settlement, resolution)."""
+    if isinstance(value, dict):
+        return {
+            key: _strip_extended_hindsight(item)
+            for key, item in value.items()
+            if key not in _EXTENDED_HINDSIGHT_KEYS
+        }
+    if isinstance(value, list):
+        return [_strip_extended_hindsight(item) for item in value]
     return value
 
 

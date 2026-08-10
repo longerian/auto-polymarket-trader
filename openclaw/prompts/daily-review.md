@@ -48,6 +48,17 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 自动评分会：扫描 normalized traces，自动选择 profile，验证 scenario predicates（decision/workflow mode/status），关联 DB facts
    - 产出：data/eval-reports/trajectory-latest.json
    - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入当日报告
+5b. Dual-Judge（Trace Normalization 后执行）:
+   - 遍历 data/research-bench/ 中的 research artifact（已结算的 case）
+   - **幂等检查**：检查 data/research-bench/judges/ 目录下是否已有该 case_id + judge_template_version 的 judge output 文件，已 judge 的 case 跳过
+   - 对未 judge 的 case，执行 Dual-Judge 流程：
+     a. prepare blind packet（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs）
+     b. OpenClaw spawn 两个 isolated judge subagent，每个收到相同的 blind packet
+     c. 收集两个 judge 的 JSON output
+     d. Python validate（schema/no-hindsight/evidence ID grounding）+ adjudicate（agreement + confidence → Silver or human-review）
+     e. Silver 写入 data/research-bench/silver/，human-review 写入 data/research-bench/review/
+   - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
+   - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
 6. 策略调优：检查5条调优规则；任何提案仍遵循 shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
 7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh

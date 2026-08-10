@@ -354,3 +354,64 @@ def test_latest_workflow_unrecovered_stages_is_hard(tmp_path: Path):
         c.name for c in result.checks if not c.passed and c.required
     }
     assert "fact:workflow.unrecovered_failed_stages" in failed_hard
+
+
+def test_t2_scheduled_not_counted_as_success(tmp_path: Path):
+    """T2 runs in 'scheduled' or 'running' state must NOT count as success.
+
+    Only explicit 'completed' status counts as T2 success.
+    """
+    db = tmp_path / "trader.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        """
+        CREATE TABLE workflow_runs (
+          id TEXT PRIMARY KEY, status TEXT, stage TEXT,
+          consecutive_failures INTEGER, updated_at TEXT
+        );
+        CREATE TABLE workflow_stage_attempts (
+          id INTEGER PRIMARY KEY, workflow_id TEXT, stage TEXT,
+          status TEXT, attempt INTEGER, error TEXT
+        );
+        CREATE TABLE automation_runs (
+          id TEXT PRIMARY KEY, kind TEXT, workflow_id TEXT,
+          scope_key TEXT, scheduled_for TEXT, status TEXT, finding_json TEXT
+        );
+        CREATE TABLE audit_events (
+          id INTEGER PRIMARY KEY, kind TEXT, payload_json TEXT
+        );
+        CREATE TABLE orders (
+          id INTEGER PRIMARY KEY, strategy_id TEXT, remote_order_id TEXT,
+          status TEXT, payload_json TEXT
+        );
+        CREATE TABLE diagnostics (
+          id INTEGER PRIMARY KEY, severity TEXT, status TEXT, evidence_json TEXT
+        );
+        """
+    )
+    conn.execute(
+        "INSERT INTO workflow_runs VALUES (?, ?, ?, ?, ?)",
+        ("wf-t2-test", "active", "awaiting_t2_research", 0, "2026-08-10T00:00:00Z"),
+    )
+    # Two T2 automation runs, both in 'scheduled' (not completed/failed/missed)
+    conn.execute(
+        "INSERT INTO automation_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
+        ("auto-t2-1", "t2", "wf-t2-test", "m-1", "2026-08-10T12:00:00Z", "scheduled", "{}"),
+    )
+    conn.execute(
+        "INSERT INTO automation_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
+        ("auto-t2-2", "t2", "wf-t2-test", "m-1", "2026-08-10T12:00:00Z", "running", "{}"),
+    )
+    conn.commit()
+    conn.close()
+
+    observation = load_production_observation(db, "wf-t2-test")
+    result = evaluate_production_observation(observation)
+
+    # t2_runs > 0 but t2_completed = 0 → hard fail
+    t2_check = next(
+        (c for c in result.checks if c.name == "fact:automation.t2_has_success"), None
+    )
+    assert t2_check is not None
+    assert not t2_check.passed
+    assert not result.passed

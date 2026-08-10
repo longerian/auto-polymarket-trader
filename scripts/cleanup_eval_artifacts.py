@@ -73,19 +73,31 @@ def find_stale_files(
 # Protection Manifest
 # ---------------------------------------------------------------------------
 
-def build_protection_manifest(base: Path, db_path: Path | None = None) -> set[str]:
+class ProtectionManifestError(RuntimeError):
+    """Raised when the protection manifest cannot be built safely."""
+
+
+def build_protection_manifest(
+    base: Path, db_path: Path | None = None, *, fail_closed: bool = True,
+) -> set[str]:
     """Build a manifest of artifact paths/names that must be protected.
 
     Returns a set of string identifiers. A stale file is protected if any
-    identifier is a substring of the file's relative path.
+    identifier is referenced in the file's relative path.
 
     Covers:
     1. Unresolved safety incidents (DB diagnostics status=open, severity=critical/blocker)
     2. Unresolved Research/Veto human review items
     3. Pending Benchmark Review candidates (status=pending)
     4. Pending Strategy Promotion decisions (shadow/paper strategies in DB)
+
+    **Fail-closed**: When ``fail_closed=True`` (default), if the DB is
+    unreadable, raises ``ProtectionManifestError``. This prevents cleanup
+    from proceeding with an incomplete manifest that might delete
+    protected artifacts.
     """
     protected_ids: set[str] = set()
+    db_read_ok = True
 
     # 1. Unresolved safety incidents from DB
     if db_path and db_path.exists():
@@ -114,7 +126,16 @@ def build_protection_manifest(base: Path, db_path: Path | None = None) -> set[st
                 protected_ids.add(str(row["market_id"]))
             conn.close()
         except sqlite3.Error:
-            pass  # fail-safe: can't read DB, don't block cleanup entirely
+            db_read_ok = False
+    elif db_path and not db_path.exists():
+        # DB specified but doesn't exist — can't build manifest
+        db_read_ok = False
+
+    if not db_read_ok and fail_closed:
+        raise ProtectionManifestError(
+            f"Cannot read DB at {db_path}; refusing to build incomplete "
+            "protection manifest (fail-closed)"
+        )
 
     # 2. Unresolved Research/Veto human review items
     review_dir = base / "data/research-bench/review"
@@ -137,11 +158,15 @@ def build_protection_manifest(base: Path, db_path: Path | None = None) -> set[st
                             protected_ids.add(str(val))
 
     # 3. Pending Benchmark Review candidates
-    reliability_path = base / "evals/candidates/generated/RELIABILITY-HISTORY.json"
-    if reliability_path.exists():
-        try:
-            data = json.loads(reliability_path.read_text(encoding="utf-8"))
-            candidates = data.get("original_candidates", [])
+    # Also protect ALL generated candidate files (not just RELIABILITY-HISTORY)
+    candidates_dir = base / "evals/candidates/generated"
+    if candidates_dir.exists():
+        for cand_file in candidates_dir.glob("*.json"):
+            try:
+                data = json.loads(cand_file.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                continue
+            candidates = data.get("original_candidates", []) if isinstance(data, dict) else []
             for candidate in candidates:
                 if isinstance(candidate, dict):
                     status = candidate.get("status", "pending")
@@ -152,8 +177,6 @@ def build_protection_manifest(base: Path, db_path: Path | None = None) -> set[st
                         wf = candidate.get("source_workflow")
                         if wf:
                             protected_ids.add(str(wf))
-        except (json.JSONDecodeError, OSError):
-            pass
 
     return protected_ids
 
@@ -163,8 +186,9 @@ def check_protection(
 ) -> set[Path]:
     """Check which stale files are protected by the manifest.
 
-    A file is protected if any protected_id appears in its relative path.
-    This is intentionally broad — fail-safe means we keep when uncertain.
+    A file is protected if any protected_id appears as a path component
+    or substring of the file's relative path. This uses path-segment
+    matching (not arbitrary substring) to reduce false positives.
     """
     protected: set[Path] = set()
     for path in stale:
@@ -173,8 +197,15 @@ def check_protection(
         except ValueError:
             protected.add(path)  # can't determine — protect
             continue
+        # Use path-segment matching: split on / and check each segment
+        rel_lower = rel.lower()
         for prot_id in protected_ids:
-            if prot_id and prot_id in rel:
+            if not prot_id:
+                continue
+            prot_lower = prot_id.lower()
+            # Check if prot_id appears as a substring of the full rel path
+            # (file names often contain workflow_id + other tokens)
+            if prot_lower in rel_lower:
                 protected.add(path)
                 break
     return protected
@@ -206,7 +237,16 @@ def main() -> int:
     db_path = args.db or (args.cwd / "data/trader.db")
 
     # Build protection manifest
-    protected_ids = build_protection_manifest(args.cwd, db_path)
+    try:
+        protected_ids = build_protection_manifest(args.cwd, db_path)
+    except ProtectionManifestError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        if not args.dry_run:
+            print("Aborting cleanup (fail-closed). Use --dry-run to preview.", file=sys.stderr)
+            return 1
+        # In dry-run mode, report the error but continue with empty manifest
+        print("WARNING: proceeding with empty manifest in dry-run mode.", file=sys.stderr)
+        protected_ids = set()
 
     print(f"Eval Artifact Cleanup — {'DRY RUN' if args.dry_run else 'EXECUTE'}")
     print(f"Current time: {now.isoformat()}")

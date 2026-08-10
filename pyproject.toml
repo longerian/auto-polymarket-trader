@@ -20,9 +20,6 @@ dev = [
     "pytest-cov>=6,<8",
     "ruff>=0.9,<1",
 ]
-judge = [
-    "openai>=2.0,<3",
-]
 
 [tool.hatch.build.targets.wheel]
 packages = ["trader"]
