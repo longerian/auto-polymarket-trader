@@ -1,0 +1,156 @@
+{
+  "case_id": "openclaw:9b306280-306a-4638-bd35-764a245e9fe8",
+  "tool_calls": [
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py health"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py db-backup --dir backups --keep 14"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "find ~/Documents/auto-polymarket-trader -maxdepth 2 -name \"*.md\" -o -name \"AUTO_TUNING*\" -o -name \"lessons*\" | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "find ~/Documents/auto-polymarket-trader/memory -name \"*.md\" | head -20"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "find ~/Documents/auto-polymarket-trader -maxdepth 1 -name \"*.md\" | head -20"
+      }
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "read",
+      "arguments": {}
+    },
+    {
+      "name": "daily-run",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/candidates.json 2>&1 | head -200"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/candidates.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat runs/20260810T005207Z/t24-attempts/be0348e29da4b27d26bc83003a844a4bb76da97be818fcfae6dfa4a3d296abf5/strategy-plan.md 2>&1"
+      }
+    },
+    {
+      "name": "daily-finalize",
+      "arguments": {
+        "run_id": "20260810T005207Z"
+      }
+    },
+    {
+      "name": "sync",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python trader.py settle 2>&1 && python trader.py reconcile 2>&1"
+      }
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "cron",
+      "arguments": {}
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && python -c \"\nimport json\nwith open('runs/20260810T005207Z/candidates.json') as f:\n    data = json.load(f)\nfor c in data['candidates']:\n    print(f\\\"{c['candidate_key']}: market={c['market_id']} | {c['home_team']} vs {c['away_team']} | {c['competition']}\\\")\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate && python -c \"\nimport json\nwith open('runs/20260810T005207Z/candidates.json') as f:\n    data = json.load(f)\nfor c in data['candidates']:\n    print(f\\\"{c['candidate_key']}: market={c['market_id']} | {c['home_team']} vs {c['away_team']} | {c['competition']}\\\")\n\""
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "cd ~/Documents/auto-polymarket-trader && cat memory/decisions/2026-08-10_1600_scan.md 2>&1"
+      }
+    },
+    {
+      "name": "exec",
+      "arguments": {
+        "command": "bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh 2>&1"
+      }
+    },
+    {
+      "name": "process",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    },
+    {
+      "name": "message",
+      "arguments": {}
+    }
+  ],
+  "facts": {
+    "openclaw": {
+      "run_id": "9b306280-306a-4638-bd35-764a245e9fe8",
+      "job_id": null,
+      "agent_id": "main",
+      "success": true,
+      "duration_ms": 207040,
+      "model_calls": 21,
+      "tool_calls": 28
+    }
+  }
+}

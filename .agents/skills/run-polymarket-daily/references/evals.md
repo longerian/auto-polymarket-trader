@@ -11,8 +11,8 @@ SQLite as the production source of truth.
 
 ## OpenClaw runtime scope
 
-Phase 0 intentionally uses an explicit project bootstrap rather than changing the
-shared OpenClaw workspace or creating a separate OpenClaw agent.
+The project uses an explicit project bootstrap rather than changing the shared
+OpenClaw workspace or creating a separate OpenClaw agent.
 
 OpenClaw does not automatically treat every Git repository entered with `cd` as a
 new workspace, so a Polymarket cron/task must explicitly:
@@ -24,9 +24,21 @@ new workspace, so a Polymarket cron/task must explicitly:
 
 Do not rely on this repository's `.agents/skills` being auto-discovered by a
 shared OpenClaw workspace. They are the versioned project policy and are loaded
-explicitly by Polymarket runtime prompts in Phase 0. A future dedicated
-`polymarket` OpenClaw agent/workspace may make this native, but that migration is
-out of scope until the current paper workflow is stable.
+explicitly by Polymarket runtime prompts.
+
+## Implemented phases
+
+Phase 0–4 are implemented:
+
+- **Phase 0**: Project bootstrap, observer plugin, prompt signatures.
+- **Phase 1**: Runtime trace observer (`polymarket-eval-observer`), raw trace
+  collection, and normalization pipeline
+  (`scripts/normalize_openclaw_trace.py`).
+- **Phase 2**: ResearchBench / VetoBench grading and adjudication
+  (`scripts/run_research_bench.py`).
+- **Phase 3**: Regression and shadow-promotion evidence gate.
+- **Phase 4**: Continuous eval with candidate mining
+  (`scripts/run_continuous_eval.py`).
 
 ## When to run evals
 
@@ -35,10 +47,14 @@ out of scope until the current paper workflow is stable.
 After settlement/reconciliation and before strategy-tuning conclusions, run:
 
 ```bash
-python scripts/run_agent_evals.py production \
+python scripts/run_continuous_eval.py \
   --db data/trader.db \
   --limit 20
 ```
+
+This produces:
+- `data/eval-reports/production-latest.json`
+- Review-only candidates under `evals/candidates/generated/`
 
 Include the production-eval summary in the Polymarket daily report. A failed
 production eval is evidence to investigate, not permission to mutate live
@@ -48,6 +64,21 @@ Do **not** insert eval execution into the T-2 trading critical path. Normal scan
 T-24 research, T-2 research, preflight, and `daily-auto-execute` remain governed
 by their existing deterministic workflow. Production eval runs after the fact or
 when diagnosing an anomaly.
+
+After continuous eval, normalize any new raw traces:
+
+```bash
+python scripts/normalize_openclaw_trace.py \
+  data/eval-traces/raw/<run-id>.jsonl \
+  --output data/eval-traces/normalized/<run-id>.json
+```
+
+Do not reprocess existing normalized files.
+
+**Important**: `evals/datasets/smoke.json` is fixture-oriented. Do not claim real
+production trajectory PASS from fixture smoke. Until a production-specific
+trajectory case adapter exists, real trajectory status is reported as
+collection/normalization only.
 
 ### Agent-behavior changes in this repository
 
@@ -68,9 +99,9 @@ python scripts/run_agent_evals.py trace \
   --traces evals/fixtures/smoke_traces.json
 ```
 
-Phase 0 uses fixture traces. Do not claim this proves real OpenClaw trajectory
-behavior. Phase 1 will replace/augment fixture evidence with runtime-observed,
-normalized OpenClaw traces.
+Smoke uses fixture traces. Do not claim this proves real OpenClaw trajectory
+behavior. Runtime-observed normalized traces augment fixture evidence for
+real-run diagnostics.
 
 Pure trading-kernel code changes should continue to run their relevant Python
 unit/integration tests. Use Agent evals in addition when the change affects Agent
@@ -82,13 +113,52 @@ When a Polymarket production anomaly occurs:
 
 1. Preserve `workflow_id`, `market_id`, relevant Agent/runtime evidence, and DB
    facts before changing prompts or code.
-2. Run the production eval for the affected workflow.
+2. Run the continuous eval for the affected workflow.
 3. Fix the root cause.
 4. Add or propose a regression case when the failure represents a reusable Agent
    capability requirement.
 
 OpenClaw may create a **candidate** eval case, but must not silently promote it to
 a Gold benchmark case.
+
+## ResearchBench / VetoBench orchestration
+
+The operational flow for real T-24/T-2 research cases:
+
+```text
+saved production research artifact
+→ blind packet using cutoff-time evidence only
+→ two independent isolated judges
+→ run_research_bench.py adjudicate
+→ Silver or human-review queue
+```
+
+Judges must not see:
+- final score;
+- realized PnL;
+- closing price;
+- post-cutoff evidence;
+- each other's output.
+
+Expected judge result:
+
+```json
+{
+  "case_id": "...",
+  "judge_id": "...",
+  "label": "CLEAR|WATCH|VETO",
+  "confidence": 0.0,
+  "material_evidence_ids": [],
+  "rationale": "..."
+}
+```
+
+Two distinct judges agreeing with confidence >= 0.75 may become Silver
+automatically. Disagreement / low confidence / promotion-critical cases go to
+human review.
+
+If there is not yet enough real production data to run this end-to-end, the
+mechanism is wired and the exact missing input is documented.
 
 ## Benchmark governance
 
@@ -97,16 +167,47 @@ a Gold benchmark case.
   merely to obtain PASS.
 - OpenClaw may propose new cases or label changes, but must not autonomously
   modify/delete Gold labels.
-- Research/Veto Silver labels may be generated by independent model judges in a
-  later phase; disagreements and promotion-critical cases require human review.
+- Research/Veto Silver labels may be generated by independent model judges;
+  disagreements and promotion-critical cases require human review.
 - Gold research/veto annotation must use only information available at the
   decision cutoff (T-24/T-2) and must hide final score, realized PnL, and other
   hindsight information during labeling.
 
+## Human notification protocol
+
+Use the existing Polymarket Discord delivery surface. Notify the human **only**
+for the cases below. Do not notify for routine automation (production Eval PASS,
+smoke PASS, observer normal operation, trace normalization success, auto-Silver
+creation, ordinary candidate creation, Research structural PASS, Promotion
+HOLD/REJECT — these belong in daily reporting only).
+
+### A. Research/Veto Gold review
+Trigger: judges disagree, confidence below threshold, or promotion-critical
+subjective label needs Gold adjudication.
+
+### B. Regression candidate → permanent Gold benchmark
+Trigger: root cause investigated, targeted/full regression run, recommending
+permanent benchmark promotion.
+
+### C. Strategy promotion
+Trigger: Phase 3 gate result is `READY_FOR_HUMAN_REVIEW` for a real
+shadow/paper candidate.
+
+### D. Eval-governance changes
+Human approval required before changing Gold labels, Gold benchmark
+expectations, hard safety invariants, Judge threshold, sample floor, promotion
+tolerance or similar evaluator rules.
+
+### E. Urgent safety alerts
+Trigger: genuinely new incidents — duplicate order, missing persisted
+submission, unexpected live order, risk bypass, VETO followed by execution,
+stale-preflight execution, open blocker/critical diagnostic, or unknown
+execution state. Do not repeatedly alert for known historical failures.
+
 ## Source of truth and references
 
 - Production execution/workflow facts: SQLite DB.
-- Agent trajectory facts: OpenClaw runtime observer/normalized trace (Phase 1).
+- Agent trajectory facts: OpenClaw runtime observer/normalized trace.
 - Benchmark expectations: `evals/datasets/`.
 - Full architecture and phased plan:
   `docs/evals/2026-08-09-agent-eval-engineering.md`.

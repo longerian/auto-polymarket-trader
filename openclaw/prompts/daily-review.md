@@ -33,10 +33,17 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 2. 纸盘结算：python scripts/paper_settle.py --dry-run → 搜比赛结果 → 写 strategy_results
 3. 归因复盘：赛后分析（xG、控球、关键事件）→ 写复盘报告到 memory/reviews/
 4. 量化统计：从 SQLite/strategy_results 读取并更新 lessons-learned.md；DB 是统计唯一事实源
-5. Agent Production Eval：
-   - python scripts/run_agent_evals.py production --db data/trader.db --limit 20
-   - 将 PASS/FAIL、失败 workflow 和失败 check 写入当日报告
+5. Continuous Eval（替代旧 run_agent_evals.py）：
+   - python scripts/run_continuous_eval.py --db data/trader.db --limit 20
+   - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例
+   - 将 PASS/FAIL、pass_rate、失败 workflow 和失败 check 写入当日报告
    - Eval FAIL 只触发调查/记录，不授权重试交易、修改 live 参数、删除失败 case 或降低阈值
+5a. Trace Normalization（Continuous Eval 后执行）：
+   - 遍历 data/eval-traces/raw/*.jsonl，对没有对应 normalized 文件的 raw trace 执行：
+     python scripts/normalize_openclaw_trace.py data/eval-traces/raw/<run-id>.jsonl --output data/eval-traces/normalized/<run-id>.json
+   - 不重复处理已 normalized 的文件
+   - 注意：当前 smoke.json 为 fixture，不得用 fixture smoke PASS 声称真实 production trajectory PASS
+   - 在 production trajectory 自动评分适配器就绪前，trajectory 状态仅报告为 collection/normalization only
 6. 策略调优：检查5条调优规则；任何提案仍遵循 shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
 7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh
