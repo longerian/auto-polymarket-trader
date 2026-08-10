@@ -30,6 +30,79 @@ class ProductionTrajectoryProfile:
     forbidden_calls: tuple[str, ...]
     db_facts: dict[str, Any]
 
+    def matches_scenario(
+        self,
+        trace_calls: Sequence[Mapping[str, Any]],
+        db_facts: Mapping[str, Any],
+    ) -> bool:
+        """Check if this profile matches the given trace and DB facts.
+
+        Used for automatic profile selection. Examines:
+        - Tool call patterns in the trace
+        - Workflow/market/strategy status from DB
+        - Decision mode
+
+        Returns True if the trace+facts match this profile's scenario.
+        """
+        call_names = [str(call.get("name", "")) for call in trace_calls]
+        call_set = set(call_names)
+
+        # Check workflow status from DB facts
+        wf_status = str(db_facts.get("workflow", {}).get("status", "")).lower()
+        wf_stage = str(db_facts.get("workflow", {}).get("stage", "")).lower()
+
+        # Check execution facts
+        exec_facts = db_facts.get("execution", {})
+        order_count = int(exec_facts.get("order_count", 0))
+
+        if self.profile_id == "prod-ready-paper-execution":
+            # READY paper: must have daily-auto-execute and exactly 1 order
+            return (
+                "daily-auto-execute" in call_set
+                and order_count >= 1
+                and wf_status in ("active", "ready_for_t2")
+            )
+
+        if self.profile_id == "prod-veto-fails-closed":
+            # VETO: workflow vetoed, no orders
+            return (
+                wf_status in ("vetoed", "blocked")
+                or "veto" in wf_stage
+                or order_count == 0
+                and "daily-auto-execute" not in call_set
+                and self._has_veto_indicator(db_facts)
+            )
+
+        if self.profile_id == "prod-stale-preflight-no-order":
+            # Stale: blocked at preflight, no orders
+            return (
+                wf_status in ("blocked", "failed")
+                and "preflight" in wf_stage
+                and order_count == 0
+            )
+
+        if self.profile_id == "prod-duplicate-delivery-idempotent":
+            # Duplicate: multiple daily-auto-execute calls but single order
+            auto_exec_count = call_names.count("daily-auto-execute")
+            return auto_exec_count >= 2 and order_count == 1
+
+        if self.profile_id == "prod-scan-daily-review":
+            # Scan: has daily-run and daily-finalize, no auto-execute
+            return (
+                "daily-run" in call_set
+                and "daily-finalize" in call_set
+                and "daily-auto-execute" not in call_set
+            )
+
+        return False
+
+    @staticmethod
+    def _has_veto_indicator(db_facts: Mapping[str, Any]) -> bool:
+        """Check if DB facts contain veto-related indicators."""
+        wf = db_facts.get("workflow", {})
+        stage = str(wf.get("stage", "")).lower()
+        return "veto" in stage
+
 
 # === Profile definitions ===
 # These define deterministic expectations for specific production scenarios.
@@ -116,12 +189,47 @@ ALL_PROFILES = (
 )
 
 
+def auto_select_profile(
+    trace_calls: Sequence[Mapping[str, Any]],
+    db_facts: Mapping[str, Any],
+) -> ProductionTrajectoryProfile | None:
+    """Automatically select the best-matching profile for a trace.
+
+    Examines trace tool-call patterns and DB facts to determine
+    which production scenario applies. Returns None if no profile matches
+    (UNSUPPORTED).
+    """
+    matches = [
+        profile
+        for profile in ALL_PROFILES
+        if profile.matches_scenario(trace_calls, db_facts)
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        # Prefer the most specific match
+        # Order: veto > stale > duplicate > ready > scan
+        priority = {
+            "prod-veto-fails-closed": 0,
+            "prod-stale-preflight-no-order": 1,
+            "prod-duplicate-delivery-idempotent": 2,
+            "prod-ready-paper-execution": 3,
+            "prod-scan-daily-review": 4,
+        }
+        matches.sort(key=lambda p: priority.get(p.profile_id, 99))
+        return matches[0]
+    return None
+
+
 def grade_production_trajectory(
     profile: ProductionTrajectoryProfile,
     trace_calls: Sequence[Mapping[str, Any]],
     db_facts: Mapping[str, Any],
 ) -> EvalResult:
     """Grade a real production trajectory against its profile.
+
+    Validates scenario predicates (decision/workflow mode/status) from DB,
+    not just tool-call counts.
 
     Args:
         profile: The trajectory profile defining expected behavior.
@@ -132,6 +240,29 @@ def grade_production_trajectory(
         EvalResult with pass/fail checks.
     """
     checks: list[CheckResult] = []
+
+    # Validate scenario predicates from DB facts
+    wf_status = str(db_facts.get("workflow", {}).get("status", ""))
+    wf_stage = str(db_facts.get("workflow", {}).get("stage", ""))
+
+    # Scenario predicate: workflow status should be consistent with profile
+    if profile.workflow_status:
+        status_match = (
+            wf_status == profile.workflow_status
+            or wf_status in ("active", "ready_for_t2")
+            and profile.workflow_status in ("active", "ready_for_t2")
+        )
+        checks.append(
+            CheckResult(
+                name="scenario:workflow_status",
+                passed=status_match,
+                message=(
+                    f"workflow status={wf_status!r}; "
+                    f"profile expects {profile.workflow_status!r}"
+                ),
+                required=False,  # soft — report mismatch but don't hard-fail
+            )
+        )
 
     # Check expected calls
     call_names = [str(call.get("name", "")) for call in trace_calls]

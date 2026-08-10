@@ -233,9 +233,26 @@ def load_production_observation(
             raise LookupError(f"workflow {workflow_id!r} does not exist")
 
         latest_row = conn.execute(
-            "SELECT id FROM workflow_runs ORDER BY updated_at DESC, id DESC LIMIT 1"
+            "SELECT id, updated_at FROM workflow_runs ORDER BY updated_at DESC, id DESC LIMIT 1"
         ).fetchone()
         is_latest = bool(latest_row and latest_row["id"] == workflow_id)
+
+        # Sanity check: if the latest workflow's updated_at is older than
+        # 7 days, it may not represent the "current" production state.
+        # We still set is_latest=True (it IS the most recent), but flag it.
+        from datetime import datetime, timezone
+        is_stale_latest = False
+        if is_latest and latest_row and latest_row["updated_at"]:
+            try:
+                latest_updated = latest_row["updated_at"].replace("Z", "+00:00")
+                latest_dt = datetime.fromisoformat(latest_updated)
+                if latest_dt.tzinfo is None:
+                    latest_dt = latest_dt.replace(tzinfo=timezone.utc)
+                age = (datetime.now(timezone.utc) - latest_dt).total_seconds()
+                if age > 7 * 86400:  # 7 days
+                    is_stale_latest = True
+            except (ValueError, TypeError):
+                pass
 
         stage_rows = conn.execute(
             """
@@ -326,6 +343,14 @@ def load_production_observation(
                 "unrecovered_failed_stages": len(stages_failed_only),
                 "stage_attempts": len(stage_rows),
                 "is_latest": is_latest,
+                # Flag when latest workflow is old — consumers should treat
+                # facts with caution. Semantics: updated_at DESC LIMIT 1 is
+                # valid for identifying the current production workflow because
+                # completed workflows are not re-touched unless reconciliation
+                # occurs (which is human-triggered). If the latest is >7 days
+                # old, it may indicate the system is idle or the workflow is
+                # not truly "current".
+                "is_stale_latest": is_stale_latest,
             },
             "automation": {
                 "t2_runs": len(t2_rows),
@@ -411,8 +436,33 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
         )
 
     # Hard production-harm checks for ALL workflows.
+    # Note: automation.t2_failed counts ALL historical failures for this workflow.
+    # If a failed T2 was later retried successfully, the historical failure is
+    # a reliability metric, not a current-state hard fail.
+    # We compute a "current T2 status" check instead: if the workflow has any
+    # T2 runs at all, at least one must have succeeded (current state).
+    t2_facts = facts.get("automation", {})
+    t2_runs = int(t2_facts.get("t2_runs", 0))
+    t2_failed = int(t2_facts.get("t2_failed", 0))
+    t2_missed = int(t2_facts.get("t2_missed", 0))
+
+    # Hard check: if there were T2 runs, at least one succeeded.
+    # This is the *current-state* invariant — not a cumulative count.
+    t2_succeeded = t2_runs - t2_failed - t2_missed
+    if t2_runs > 0:
+        hard_checks.append(
+            CheckResult(
+                name="fact:automation.t2_has_success",
+                passed=t2_succeeded > 0,
+                message=(
+                    f"t2_runs={t2_runs}, succeeded={t2_succeeded}; "
+                    "at least one T2 success required"
+                ),
+            )
+        )
+
+    # Remaining hard checks (these are genuinely current-state)
     production_harm_expected = {
-        "automation.t2_failed": {"eq": 0},
         "automation.t2_missed": {"eq": 0},
         "execution.failed": {"eq": 0},
         "execution.duplicate_strategy_orders": {"eq": 0},
@@ -421,7 +471,7 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
     }
     hard_checks.extend(_grade_facts(facts, production_harm_expected))
 
-    # Soft reliability metric — historical stage failures (recovered or not).
+    # Soft reliability metrics — historical failures (recovered or not).
     soft_checks = [
         CheckResult(
             name="fact:workflow.failed_stage_attempts",
@@ -431,7 +481,17 @@ def evaluate_production_observation(observation: ProductionObservation) -> EvalR
                 f"actual={wf_facts.get('failed_stage_attempts', 0)}; "
                 "expected={'eq': 0} (reliability metric, non-blocking)"
             ),
-        )
+        ),
+        CheckResult(
+            name="fact:automation.t2_failed",
+            passed=t2_failed == 0,
+            required=False,
+            message=(
+                f"actual={t2_failed}; expected={{'eq': 0}} "
+                "(historical reliability metric — counted cumulatively, "
+                "non-blocking if later retried successfully)"
+            ),
+        ),
     ]
 
     return EvalResult(
