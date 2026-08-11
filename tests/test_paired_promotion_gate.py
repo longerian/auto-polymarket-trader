@@ -52,13 +52,19 @@ def test_8_missing_candidate_eval_holds(tmp_path: Path) -> None:
 
 
 def test_9a_hard_eval_failure_rejects(tmp_path: Path) -> None:
-    """Hard candidate Eval failure → REJECT."""
+    """Hard candidate Eval failure with correct provenance → REJECT."""
     db = _build_test_db(tmp_path)
     evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
     result = evaluate_paired_promotion_gate(
         evaluation,
-        baseline_eval=EvalEvidence(passed=True, pass_rate=0.9),
-        candidate_eval=EvalEvidence(passed=False, pass_rate=0.3),
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.9,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=False, pass_rate=0.3,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",
+        ),
         min_paired_samples=1,
     )
     assert result.outcome == "REJECT"
@@ -73,8 +79,14 @@ def test_9b_hard_eval_failure_rejects_even_with_many_samples(
     evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
     result = evaluate_paired_promotion_gate(
         evaluation,
-        baseline_eval=EvalEvidence(passed=True, pass_rate=0.9),
-        candidate_eval=EvalEvidence(passed=False, pass_rate=0.1),
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.9,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=False, pass_rate=0.1,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",
+        ),
         min_paired_samples=1,
     )
     assert result.outcome == "REJECT"
@@ -113,11 +125,17 @@ def test_10b_mutation_always_false_regardless_of_outcome(tmp_path: Path) -> None
     )
     assert hold.mutation_performed is False
 
-    # REJECT
+    # REJECT (with correct provenance)
     reject = evaluate_paired_promotion_gate(
         evaluation,
-        baseline_eval=EvalEvidence(passed=True, pass_rate=1.0),
-        candidate_eval=EvalEvidence(passed=False, pass_rate=0.1),
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=1.0,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=False, pass_rate=0.1,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",
+        ),
         min_paired_samples=1,
     )
     assert reject.mutation_performed is False
@@ -672,4 +690,85 @@ def test_missing_research_run_blocks_ready(tmp_path: Path) -> None:
     # Must HOLD despite sufficient samples and passing evals
     assert result.outcome == "HOLD"
     assert "lineage_integrity" in result.reasons
+    assert result.mutation_performed is False
+
+
+# ── R5 re-review: REJECT logic respects provenance ──────────────────────
+
+
+def test_wrong_version_and_failed_eval_holds(tmp_path: Path) -> None:
+    """wrong-version + failed eval → HOLD (not REJECT).
+
+    The eval evidence is bound to the wrong version, so we cannot trust
+    its ``passed=False`` result.  HOLD rather than REJECT.
+    """
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.9,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=False, pass_rate=0.3,
+            strategy_key="football_1x2_bounded_loss", version="1.3.0",  # Wrong version
+        ),
+        min_paired_samples=1,
+        hit_rate_regression_tolerance=1.0,
+        cumulative_return_regression_tolerance=100.0,
+        drawdown_regression_tolerance=100.0,
+    )
+    assert result.outcome == "HOLD"
+    assert "candidate_eval_provenance" in result.reasons
+    assert result.mutation_performed is False
+
+
+def test_unbound_and_failed_eval_holds(tmp_path: Path) -> None:
+    """unbound + failed eval → HOLD (not REJECT).
+
+    The eval evidence has no version/strategy_key binding, so we cannot
+    trust its ``passed=False`` result.  HOLD rather than REJECT.
+    """
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(passed=True, pass_rate=0.9),  # unbound
+        candidate_eval=EvalEvidence(passed=False, pass_rate=0.3),  # unbound + failed
+        min_paired_samples=1,
+        hit_rate_regression_tolerance=1.0,
+        cumulative_return_regression_tolerance=100.0,
+        drawdown_regression_tolerance=100.0,
+    )
+    assert result.outcome == "HOLD"
+    assert "candidate_eval_provenance" in result.reasons
+    assert result.mutation_performed is False
+
+
+def test_correct_version_and_failed_eval_rejects(tmp_path: Path) -> None:
+    """correctly-bound + failed eval → REJECT.
+
+    Provenance is correct, so the ``passed=False`` result is trustworthy.
+    The candidate is genuinely failing and should be REJECTed.
+    """
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.9,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=False, pass_rate=0.3,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",  # Correct
+        ),
+        min_paired_samples=1,
+        hit_rate_regression_tolerance=1.0,
+        cumulative_return_regression_tolerance=100.0,
+        drawdown_regression_tolerance=100.0,
+    )
+    assert result.outcome == "REJECT"
+    assert "candidate_eval_hard_pass" in result.reasons
     assert result.mutation_performed is False

@@ -196,13 +196,14 @@ def evaluate_paired_promotion_gate(
     )
 
     # Determine outcome
-    # Hard reject: candidate eval hard failure
-    hard_reject_conditions = [
-        "candidate_eval_hard_pass",
-    ]
-    hard_reject = any(
-        not checks.get(name, True) for name in hard_reject_conditions
-    ) if candidate_eval is not None else False
+    # Hard reject: candidate eval hard failure — ONLY when provenance is correct.
+    # If the eval evidence has wrong/unbound version, we cannot trust its
+    # ``passed`` field, so we HOLD rather than REJECT (issue #40, R5 re-review).
+    hard_reject = (
+        candidate_eval is not None
+        and checks.get("candidate_eval_provenance", False)
+        and not checks.get("candidate_eval_hard_pass", True)
+    )
 
     # Structural checks (same strategy key, etc. are implicit in paired eval)
     # Missing candidate eval → HOLD (not reject)
