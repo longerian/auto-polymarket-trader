@@ -70,8 +70,8 @@ def _implementation_generation_for(
     if re.fullmatch(r"1\.0\.\d+", version):
         return ImplementationGeneration.BOUNDED_LOSS_V1_0
 
-    # v1.1.x and v1.2.x (parameter-only shadow variants) → market_consensus engine
-    if re.fullmatch(r"1\.[12]\.\d+", version):
+    # v1.1+ (parameter-only shadow variants) → market_consensus engine
+    if re.fullmatch(r"1\.[1-9]\d*\.\d+", version):
         return ImplementationGeneration.MARKET_CONSENSUS_V1_1
 
     raise LookupError(
@@ -254,16 +254,20 @@ def strategy_code_revision(
     strategy_key: str = STRATEGY_KEY,
     strategy_version: str | None = None,
 ) -> str:
+    """Return the deterministic code revision for a strategy.
+
+    For historical pinned versions (1.0.0, 1.1.0) the revision is a
+    frozen git hash. For all newer versions the revision is derived
+    from the implementation generation's engine files, making it
+    independent of the semantic version string.
+    """
     if strategy_key == LEGACY_STRATEGY_KEY:
-        # The legacy definition is inactive but remains registered so historic
-        # candidates can be decoded and settled. Its persisted revision was
-        # computed from these two files before strategy families were split.
-        # Preserve that committed identity while the new family evolves.
         return LEGACY_CODE_REVISION
 
-    version = strategy_version or DEFAULT_STRATEGY_DEFINITION.version
     if strategy_key != STRATEGY_KEY:
         raise LookupError(f"unknown strategy key: {strategy_key}")
+
+    version = strategy_version or DEFAULT_STRATEGY_DEFINITION.version
 
     # Historical pinned revisions for retired versions
     if version == "1.0.0":
@@ -271,20 +275,32 @@ def strategy_code_revision(
     if version == "1.1.0":
         return BOUNDED_LOSS_V1_1_0_CODE_REVISION
 
-    # 1.1.1+ and all future parameter-only versions reuse the content-based
-    # revision of the v1.1 engine files. This keeps the revision auditable
-    # while allowing new shadow versions without hard-coded branches.
-    # The implementation generation is resolved from explicit definition
-    # fields elsewhere; for code revision purposes any version >= 1.1.1
-    # that is not a historical pin uses the market-consensus engine files.
-    if re.fullmatch(r"1\.[1-9]\d*\.\d+", version) or version == "1.1.1":
-        paths = (
-            Path(__file__).with_name("bounded_loss_strategy.py"),
-            Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
-        )
-        return _content_revision(paths)
+    # All newer versions (1.1.1+, shadow variants) resolve their code
+    # revision from the implementation generation rather than a version
+    # regex. This ensures that parameter-only shadows share the same
+    # revision as their parent engine without hard-coded branches.
+    try:
+        gen = _implementation_generation_for(strategy_key, version)
+    except LookupError:
+        raise LookupError(f"unknown strategy version: {version}") from None
 
-    raise LookupError(f"unknown strategy version: {version}")
+    return _code_revision_for_generation(gen)
+
+
+def _code_revision_for_generation(
+    gen: ImplementationGeneration,
+) -> str:
+    """Map an implementation generation to a content-based revision."""
+    if gen is ImplementationGeneration.LEGACY_COVERAGE:
+        return LEGACY_CODE_REVISION
+    if gen is ImplementationGeneration.BOUNDED_LOSS_V1_0:
+        return BOUNDED_LOSS_V1_0_CODE_REVISION
+    # MARKET_CONSENSUS_V1_1 — content hash of the engine files
+    paths = (
+        Path(__file__).with_name("bounded_loss_strategy.py"),
+        Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
+    )
+    return _content_revision(paths)
 
 
 def _content_revision(paths: tuple[Path, ...]) -> str:

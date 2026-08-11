@@ -80,6 +80,12 @@ def _decimal_param(parameters: Mapping[str, str], name: str) -> Decimal:
         raise ValueError(f"{name} must be a decimal, got '{raw}'") from exc
 
 
+def _validate_finite(value: Decimal, name: str) -> None:
+    """Fail-closed guard for non-finite Decimal values (NaN/Infinity)."""
+    if not value.is_finite():
+        raise ValueError(f"{name} must be a finite number, got '{value}'")
+
+
 def _positive_int_param(parameters: Mapping[str, str], name: str) -> int:
     raw = parameters.get(name)
     if raw is None:
@@ -106,46 +112,56 @@ def validate_resolved_parameters(
 
     if gen is ImplementationGeneration.LEGACY_COVERAGE:
         threshold = _decimal_param(parameters, "balanced_single_threshold")
-        if not Decimal("0") <= threshold <= Decimal("1"):
+        _validate_finite(threshold, "balanced_single_threshold")
+        if not Decimal("0") < threshold <= Decimal("1"):
             raise ValueError(
-                "balanced_single_threshold must be between zero and one"
+                "balanced_single_threshold must be in (0, 1]"
             )
         return
 
     if gen is ImplementationGeneration.BOUNDED_LOSS_V1_0:
         fraction = _decimal_param(parameters, "max_loss_fraction")
+        _validate_finite(fraction, "max_loss_fraction")
         if not Decimal("0") < fraction < Decimal("1"):
             raise ValueError("max_loss_fraction must be strictly between zero and one")
         return
 
     # MARKET_CONSENSUS_V1_1
+    # Validate all parameters with fail-closed for non-finite values
     max_loss = _decimal_param(parameters, "max_loss_fraction")
+    _validate_finite(max_loss, "max_loss_fraction")
     if not Decimal("0") < max_loss < Decimal("1"):
         raise ValueError("max_loss_fraction must be strictly between zero and one")
 
     min_top_prob = _decimal_param(parameters, "minimum_top_probability")
-    if not Decimal("0") <= min_top_prob <= Decimal("1"):
-        raise ValueError("minimum_top_probability must be between zero and one")
+    _validate_finite(min_top_prob, "minimum_top_probability")
+    if not Decimal("0") < min_top_prob <= Decimal("1"):
+        raise ValueError("minimum_top_probability must be in (0, 1]")
 
     min_top_gap = _decimal_param(parameters, "minimum_top_gap")
-    if not Decimal("0") <= min_top_gap <= Decimal("1"):
-        raise ValueError("minimum_top_gap must be between zero and one")
+    _validate_finite(min_top_gap, "minimum_top_gap")
+    if not Decimal("0") < min_top_gap <= Decimal("1"):
+        raise ValueError("minimum_top_gap must be in (0, 1]")
 
     strong_top_prob = _decimal_param(parameters, "strong_top_probability")
-    if not Decimal("0") <= strong_top_prob <= Decimal("1"):
-        raise ValueError("strong_top_probability must be between zero and one")
+    _validate_finite(strong_top_prob, "strong_top_probability")
+    if not Decimal("0") < strong_top_prob <= Decimal("1"):
+        raise ValueError("strong_top_probability must be in (0, 1]")
 
     strong_top_gap = _decimal_param(parameters, "strong_top_gap")
-    if not Decimal("0") <= strong_top_gap <= Decimal("1"):
-        raise ValueError("strong_top_gap must be between zero and one")
+    _validate_finite(strong_top_gap, "strong_top_gap")
+    if not Decimal("0") < strong_top_gap <= Decimal("1"):
+        raise ValueError("strong_top_gap must be in (0, 1]")
 
     std_mult = _decimal_param(parameters, "standard_risk_multiplier")
-    if not std_mult > 0:
-        raise ValueError("standard_risk_multiplier must be positive")
+    _validate_finite(std_mult, "standard_risk_multiplier")
+    if not Decimal("0") < std_mult <= Decimal("1"):
+        raise ValueError("standard_risk_multiplier must be in (0, 1]")
 
     strong_mult = _decimal_param(parameters, "strong_risk_multiplier")
-    if not strong_mult > 0:
-        raise ValueError("strong_risk_multiplier must be positive")
+    _validate_finite(strong_mult, "strong_risk_multiplier")
+    if not Decimal("0") < strong_mult <= Decimal("1"):
+        raise ValueError("strong_risk_multiplier must be in (0, 1]")
 
     _positive_int_param(parameters, "minimum_evidence_sources")
 
@@ -219,18 +235,33 @@ def _has_active_shadow(
     )
 
 
+# Statuses whose fingerprints count toward dedup.
+# ``blocked`` and ``invalid`` receipts are kept for audit but do NOT
+# prevent a corrected or unblocked retry.
+_DEDUP_STATUSES: frozenset[str] = frozenset({"active_shadow"})
+
+
 def _existing_fingerprints(receipts_dir: Path) -> frozenset[str]:
+    """Return fingerprints from receipts that count toward dedup.
+
+    Only ``active_shadow`` receipts block retries. ``blocked`` and
+    ``invalid`` receipts remain on disk for audit but are excluded so
+    that a proposal blocked by a transient condition (e.g. another
+    active shadow) can be retried after the blocker clears.
+    """
     if not receipts_dir.exists():
         return frozenset()
     fingerprints: set[str] = set()
     for path in receipts_dir.glob("*.json"):
         try:
             data = json.loads(path.read_text())
+        except (json.JSONDecodeError, OSError):
+            continue
+        status = data.get("status")
+        if status in _DEDUP_STATUSES:
             fp = data.get("fingerprint")
             if fp:
                 fingerprints.add(fp)
-        except (json.JSONDecodeError, OSError):
-            continue
     return frozenset(fingerprints)
 
 
@@ -317,6 +348,17 @@ def _receipt_filename(
     return f"{fingerprint[:16]}_{safe_ts}.json"
 
 
+def _atomic_write_json(path: Path, data: Mapping[str, object]) -> None:
+    """Write JSON to *path* atomically (temp + rename).
+
+    Ensures that a crash mid-write cannot corrupt the audit receipt.
+    The temp file uses the same directory so the rename is atomic on POSIX.
+    """
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+    tmp.replace(path)
+
+
 def _write_audit_receipt(
     receipt_dir: Path,
     *,
@@ -364,7 +406,7 @@ def _write_audit_receipt(
 
     filename = _receipt_filename(fingerprint, timestamp)
     path = receipt_dir / filename
-    path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    _atomic_write_json(path, receipt)
     return path
 
 
@@ -396,8 +438,76 @@ def _write_terminal_receipt(
 
     filename = _receipt_filename(fingerprint, timestamp)
     path = receipt_dir / filename
-    path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+    _atomic_write_json(path, receipt)
     return path
+
+
+# Statuses that mark a receipt as terminal and immutable.
+# Once a receipt reaches one of these states it must never be overwritten.
+_IMMUTABLE_STATUSES: frozenset[str] = frozenset({
+    "active_shadow",
+    "blocked",
+    "invalid",
+})
+
+
+def _reject_proposal_id_reuse(
+    receipts_dir: Path,
+    proposal_id: str,
+    fingerprint: str,
+) -> str | None:
+    """Return an error message if *proposal_id* was already finalized
+    with a *different* fingerprint.
+
+    This prevents an agent from silently swapping the hypothesis behind
+    an already-materialized shadow by reusing the same proposal_id.
+    """
+    if not receipts_dir.exists():
+        return None
+    for path in receipts_dir.glob("*.json"):
+        try:
+            data = json.loads(path.read_text())
+        except (json.JSONDecodeError, OSError):
+            continue
+        if data.get("proposal_id") != proposal_id:
+            continue
+        if data.get("status") not in _IMMUTABLE_STATUSES:
+            continue
+        existing_fp = data.get("fingerprint")
+        if existing_fp is not None and existing_fp != fingerprint:
+            return (
+                f"proposal_id '{proposal_id}' was already used with "
+                f"a different fingerprint"
+            )
+    return None
+
+
+def _ensure_immutable_receipt(
+    receipts_dir: Path,
+    fingerprint: str,
+    timestamp: str,
+) -> str | None:
+    """Return an error message if a receipt with the same fingerprint
+    already exists in a terminal state.
+
+    This guards against accidental overwrite of completed audit records.
+    """
+    if not receipts_dir.exists():
+        return None
+    filename = _receipt_filename(fingerprint, timestamp)
+    target = receipts_dir / filename
+    if not target.exists():
+        return None
+    try:
+        data = json.loads(target.read_text())
+    except (json.JSONDecodeError, OSError):
+        return None  # corrupt file — allow overwrite via fresh timestamp
+    if data.get("status") in _IMMUTABLE_STATUSES:
+        return (
+            f"receipt '{filename}' is immutable "
+            f"(status='{data.get("status")}')"
+        )
+    return None
 
 
 def _recover_prepared_receipts(
@@ -433,9 +543,7 @@ def _recover_prepared_receipts(
         )
         if has_shadow:
             data["status"] = "active_shadow"
-            path.write_text(
-                json.dumps(data, indent=2, sort_keys=True) + "\n"
-            )
+            _atomic_write_json(path, data)
         else:
             path.unlink(missing_ok=True)
 
@@ -610,6 +718,39 @@ def _materialize_shadow_inner(
 
     assert live_def is not None  # validated above
 
+    # Gap 3: Reject proposal_id reuse with different fingerprint
+    reuse_error = _reject_proposal_id_reuse(
+        receipts_dir, proposal.proposal_id, result.fingerprint
+    )
+    if reuse_error is not None:
+        _write_terminal_receipt(
+            receipts_dir,
+            proposal=proposal,
+            fingerprint=result.fingerprint,
+            live_def=live_def,
+            timestamp=timestamp,
+            status="invalid",
+            message=reuse_error,
+        )
+        return MaterializationResult(
+            status=MaterializationStatus.INVALID,
+            proposal_id=proposal.proposal_id,
+            fingerprint=result.fingerprint,
+            message=reuse_error,
+        )
+
+    # Gap 3: Ensure we don't overwrite an immutable receipt
+    immutability_error = _ensure_immutable_receipt(
+        receipts_dir, result.fingerprint, timestamp
+    )
+    if immutability_error is not None:
+        return MaterializationResult(
+            status=MaterializationStatus.INVALID,
+            proposal_id=proposal.proposal_id,
+            fingerprint=result.fingerprint,
+            message=immutability_error,
+        )
+
     # Compute next minor version
     try:
         shadow_version = next_minor_version(
@@ -737,12 +878,10 @@ def _materialize_shadow_inner(
     tmp_path.write_text(new_config_text)
     tmp_path.replace(config_path)
 
-    # 3. Finalize receipt to active_shadow
+    # 3. Finalize receipt to active_shadow (atomic write)
     receipt_data = json.loads(receipt_path.read_text())
     receipt_data["status"] = "active_shadow"
-    receipt_path.write_text(
-        json.dumps(receipt_data, indent=2, sort_keys=True) + "\n"
-    )
+    _atomic_write_json(receipt_path, receipt_data)
 
     return MaterializationResult(
         status=MaterializationStatus.CREATED,

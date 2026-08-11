@@ -873,3 +873,563 @@ class TestGap6CliBootstrap:
         )
         assert result.returncode == 1
         assert "not found" in result.stderr
+
+
+# ── R2 Gap 1: Parameter validation ranges match engine ─────────────────
+
+
+class TestR2Gap1ParameterValidationRanges:
+    """Materializer validation must match the authoritative engine constraints."""
+
+    def test_probability_zero_rejected(self) -> None:
+        """minimum_top_probability = 0 must be rejected (engine requires 0 < x <= 1)."""
+        params = {
+            "max_loss_fraction": "0.20",
+            "minimum_top_probability": "0",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="minimum_top_probability"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_gap_zero_rejected(self) -> None:
+        """minimum_top_gap = 0 must be rejected (engine requires 0 < x <= 1)."""
+        params = {
+            "max_loss_fraction": "0.20",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="minimum_top_gap"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_multiplier_above_one_rejected(self) -> None:
+        """standard_risk_multiplier > 1 must be rejected (engine requires 0 < x <= 1)."""
+        params = {
+            "max_loss_fraction": "0.20",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "1.5",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="standard_risk_multiplier"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_strong_multiplier_above_one_rejected(self) -> None:
+        """strong_risk_multiplier > 1 must be rejected."""
+        params = {
+            "max_loss_fraction": "0.20",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "2.0",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="strong_risk_multiplier"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_multiplier_equal_one_accepted(self) -> None:
+        """standard_risk_multiplier = 1 is valid (0 < x <= 1)."""
+        params = {
+            "max_loss_fraction": "0.20",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "1.00",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        validate_resolved_parameters(
+            "bounded_loss_market_consensus_v1_1", params
+        )  # should not raise
+
+    def test_nan_value_rejected(self) -> None:
+        """NaN Decimal values must be rejected (fail-closed)."""
+        params = {
+            "max_loss_fraction": "NaN",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="max_loss_fraction"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_infinity_value_rejected(self) -> None:
+        """Infinity Decimal values must be rejected (fail-closed)."""
+        params = {
+            "max_loss_fraction": "Infinity",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="max_loss_fraction"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_nan_multiplier_rejected(self) -> None:
+        """NaN in multiplier must be rejected."""
+        params = {
+            "max_loss_fraction": "0.20",
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.10",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.15",
+            "standard_risk_multiplier": "NaN",
+            "strong_risk_multiplier": "1.00",
+            "minimum_evidence_sources": "2",
+        }
+        with pytest.raises(ValueError, match="standard_risk_multiplier"):
+            validate_resolved_parameters(
+                "bounded_loss_market_consensus_v1_1", params
+            )
+
+    def test_legacy_coverage_threshold_zero_rejected(self) -> None:
+        """Legacy coverage threshold = 0 should now be rejected (0 < x <= 1)."""
+        params = {"balanced_single_threshold": "0"}
+        with pytest.raises(ValueError, match="balanced_single_threshold"):
+            validate_resolved_parameters("legacy_coverage", params)
+
+    def test_legacy_coverage_threshold_one_accepted(self) -> None:
+        """Legacy coverage threshold = 1 should be accepted (0 < x <= 1)."""
+        params = {"balanced_single_threshold": "1"}
+        validate_resolved_parameters("legacy_coverage", params)  # should not raise
+
+
+# ── R2 Gap 2: Atomic receipt writes ─────────────────────────────────────
+
+
+class TestR2Gap2AtomicReceiptWrites:
+    """Receipt state transitions use atomic writes (temp + rename)."""
+
+    def test_receipt_finalization_is_atomic(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """Finalized receipt is a complete, valid JSON file."""
+        proposal = StrategyProposal.model_validate(_proposal_data())
+        result = materialize_shadow(
+            proposal,
+            config_path=temp_config,
+            receipts_dir=temp_receipts_dir,
+            lock_dir=temp_lock_dir,
+        )
+        assert result.status is MaterializationStatus.CREATED
+
+        # Receipt should be valid JSON with correct status
+        receipt_path = Path(result.receipt_path)  # type: ignore[arg-type]
+        data = json.loads(receipt_path.read_text())
+        assert data["status"] == "active_shadow"
+
+        # No .tmp file left
+        tmp_files = list(temp_receipts_dir.glob("*.tmp"))
+        assert tmp_files == [], f"Leftover .tmp files: {tmp_files}"
+
+    def test_recovery_from_corrupted_receipt_does_not_crash(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A corrupted receipt file should not crash the materializer."""
+        # Write a corrupted receipt
+        temp_receipts_dir.mkdir(parents=True, exist_ok=True)
+        corrupted_path = temp_receipts_dir / "corrupted_receipt.json"
+        corrupted_path.write_text("{broken json content !!!")
+
+        proposal = StrategyProposal.model_validate(_proposal_data())
+        result = materialize_shadow(
+            proposal,
+            config_path=temp_config,
+            receipts_dir=temp_receipts_dir,
+            lock_dir=temp_lock_dir,
+        )
+        # Should succeed despite corrupted receipt
+        assert result.status is MaterializationStatus.CREATED
+
+    def test_blocked_receipt_write_is_atomic(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """Blocked receipts are also written atomically."""
+        # Create first shadow
+        p1 = StrategyProposal.model_validate(_proposal_data())
+        materialize_shadow(
+            p1, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+
+        # Second proposal should be blocked
+        p2 = StrategyProposal.model_validate(
+            _proposal_data(
+                proposal_id="evo-blocked-atomic",
+                changes={"minimum_top_probability": "0.44"},
+            )
+        )
+        result = materialize_shadow(
+            p2, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert result.status is MaterializationStatus.BLOCKED
+
+        # Find the blocked receipt and verify it's valid JSON
+        for path in temp_receipts_dir.glob("*.json"):
+            data = json.loads(path.read_text())  # should not raise
+            if data.get("status") == "blocked":
+                assert data["proposal_id"] == "evo-blocked-atomic"
+                return
+
+        pytest.fail("No blocked receipt found")
+
+
+# ── R2 Gap 3: Audit claim enforcement ───────────────────────────────────
+
+
+class TestR2Gap3AuditEnforcement:
+    """Enforce claims made in the audit documentation."""
+
+    def test_same_proposal_id_different_fingerprint_rejected(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A proposal_id already finalized with a different fingerprint is rejected."""
+        # First proposal succeeds
+        p1 = StrategyProposal.model_validate(
+            _proposal_data(proposal_id="evo-reuse-001")
+        )
+        r1 = materialize_shadow(
+            p1, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r1.status is MaterializationStatus.CREATED
+
+        # Remove the shadow to allow a new one (simulate lifecycle promotion)
+        config_text = temp_config.read_text()
+        # Remove the shadow [[strategies]] block
+        import re as _re
+        # Find and remove the last [[strategies]] block (the shadow)
+        blocks = list(_re.finditer(r"\n\[\[strategies\]\]", config_text))
+        if blocks:
+            last_start = blocks[-1].start()
+            config_text = config_text[:last_start].rstrip() + "\n"
+            temp_config.write_text(config_text)
+
+        # Second proposal with SAME proposal_id but DIFFERENT changes (different fingerprint)
+        p2 = StrategyProposal.model_validate(
+            _proposal_data(
+                proposal_id="evo-reuse-001",
+                changes={"minimum_top_probability": "0.50"},  # different change
+            )
+        )
+        r2 = materialize_shadow(
+            p2, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r2.status is MaterializationStatus.INVALID
+        assert "proposal_id" in r2.message
+        assert "different fingerprint" in r2.message
+
+    def test_completed_receipt_not_overwritten(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A completed receipt cannot be overwritten by a re-materialization."""
+        from trader.shadow_materializer import _ensure_immutable_receipt
+
+        # Create a fake completed receipt
+        temp_receipts_dir.mkdir(parents=True, exist_ok=True)
+        fp = "abc123def456"
+        timestamp = "2026-08-11T12:00:00+00:00"
+        filename = _receipt_filename(fp, timestamp)
+        receipt_path = temp_receipts_dir / filename
+        receipt_data = {
+            "proposal_id": "evo-completed",
+            "fingerprint": fp,
+            "status": "active_shadow",
+            "created_at": timestamp,
+        }
+        receipt_path.write_text(json.dumps(receipt_data))
+
+        error = _ensure_immutable_receipt(temp_receipts_dir, fp, timestamp)
+        assert error is not None
+        assert "immutable" in error
+
+    def test_prepared_receipt_can_be_overwritten(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A 'prepared' (non-terminal) receipt does NOT block overwriting."""
+        from trader.shadow_materializer import _ensure_immutable_receipt
+
+        temp_receipts_dir.mkdir(parents=True, exist_ok=True)
+        fp = "xyz789abc012"
+        timestamp = "2026-08-11T12:00:00+00:00"
+        filename = _receipt_filename(fp, timestamp)
+        receipt_path = temp_receipts_dir / filename
+        receipt_data = {
+            "proposal_id": "evo-prepared",
+            "fingerprint": fp,
+            "status": "prepared",
+            "created_at": timestamp,
+        }
+        receipt_path.write_text(json.dumps(receipt_data))
+
+        error = _ensure_immutable_receipt(temp_receipts_dir, fp, timestamp)
+        assert error is None
+
+
+# ── R2 Gap 4: Blocked-retry semantics ───────────────────────────────────
+
+
+class TestR2Gap4BlockedRetrySemantics:
+    """Blocked and invalid receipts do NOT count toward dedup."""
+
+    def test_blocked_then_retry_succeeds_after_blocker_clears(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A proposal blocked by an active shadow can retry after the shadow is removed."""
+        # Step 1: Create first shadow
+        p1 = StrategyProposal.model_validate(_proposal_data())
+        r1 = materialize_shadow(
+            p1, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r1.status is MaterializationStatus.CREATED
+
+        # Step 2: Try a different proposal — should be BLOCKED
+        p2 = StrategyProposal.model_validate(
+            _proposal_data(
+                proposal_id="evo-blocked-retry",
+                changes={"minimum_top_probability": "0.44"},
+            )
+        )
+        r2 = materialize_shadow(
+            p2, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r2.status is MaterializationStatus.BLOCKED
+
+        # Step 3: Remove the shadow from config (simulate promotion/retirement)
+        import re as _re
+        config_text = temp_config.read_text()
+        blocks = list(_re.finditer(r"\n\[\[strategies\]\]", config_text))
+        if blocks:
+            last_start = blocks[-1].start()
+            config_text = config_text[:last_start].rstrip() + "\n"
+            temp_config.write_text(config_text)
+
+        # Step 4: Retry p2 — should now succeed (not DUPLICATE)
+        r3 = materialize_shadow(
+            p2, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r3.status is MaterializationStatus.CREATED
+        assert r3.shadow_version == "1.2.0"
+
+    def test_invalid_receipt_does_not_block_retry(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A proposal that was once invalid doesn't block a valid retry."""
+        # Create an invalid receipt (uses a different proposal_id)
+        bad_proposal = StrategyProposal.model_validate(
+            _proposal_data(
+                proposal_id="evo-invalid-attempt",
+                changes={"max_loss_fraction": "1.5"},
+            )
+        )
+        r1 = materialize_shadow(
+            bad_proposal, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r1.status is MaterializationStatus.INVALID
+
+        # Now retry with a different proposal (different proposal_id, valid params)
+        good_proposal = StrategyProposal.model_validate(_proposal_data())
+        r2 = materialize_shadow(
+            good_proposal, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+        assert r2.status is MaterializationStatus.CREATED
+
+    def test_existing_fingerprints_excludes_blocked_and_invalid(
+        self, tmp_path: Path
+    ) -> None:
+        """_existing_fingerprints only returns active_shadow fingerprints."""
+        from trader.shadow_materializer import _existing_fingerprints
+
+        receipts_dir = tmp_path / "receipts"
+        receipts_dir.mkdir(parents=True)
+
+        # Write receipts with different statuses
+        for status, fp in [
+            ("active_shadow", "fp_active_001"),
+            ("blocked", "fp_blocked_002"),
+            ("invalid", "fp_invalid_003"),
+            ("prepared", "fp_prepared_004"),
+        ]:
+            path = receipts_dir / f"{fp}.json"
+            path.write_text(json.dumps({"fingerprint": fp, "status": status}))
+
+        result = _existing_fingerprints(receipts_dir)
+        assert "fp_active_001" in result
+        assert "fp_blocked_002" not in result
+        assert "fp_invalid_003" not in result
+        assert "fp_prepared_004" not in result
+
+
+# ── R2 Gap 5: Inter-process concurrency test ────────────────────────────
+
+
+def _worker_materialize(
+    proposal_file: str, config_file: str,
+    receipts: str, locks: str, result_queue: object,
+) -> None:
+    """Module-level worker for multiprocessing.spawn (must be picklable)."""
+    import json as _json
+    import sys as _sys
+    from pathlib import Path as _Path
+
+    _sys.path.insert(0, str(PROJECT_ROOT))
+    from trader.proposal import StrategyProposal as _SP
+    from trader.shadow_materializer import materialize_shadow as _ms
+
+    p = _SP.model_validate(_json.loads(_Path(proposal_file).read_text()))
+    r = _ms(
+        p, config_path=config_file,
+        receipts_dir=_Path(receipts),
+        lock_dir=_Path(locks),
+    )
+    result_queue.put(r.status.value)  # type: ignore[union-attr]
+
+
+class TestR2Gap5ProcessLevelConcurrency:
+    """Concurrency control via fcntl.flock requires multi-process testing."""
+
+    def test_two_processes_dont_both_create_shadow(
+        self, tmp_path: Path
+    ) -> None:
+        """Two independent processes materializing different proposals:
+        only one should CREATED, the other should be BLOCKED."""
+        import multiprocessing as mp
+
+        # Copy config to shared temp location
+        config_path = tmp_path / "config.toml"
+        shutil.copy2(PROJECT_ROOT / "config.toml", config_path)
+        receipts_dir = tmp_path / "receipts"
+        lock_dir = tmp_path / "locks"
+
+        # Write proposals to files
+        prop1_path = tmp_path / "prop1.json"
+        prop2_path = tmp_path / "prop2.json"
+        prop1_path.write_text(json.dumps(_proposal_data(
+            proposal_id="evo-proc-1",
+            changes={"minimum_top_gap": "0.12"},
+        )))
+        prop2_path.write_text(json.dumps(_proposal_data(
+            proposal_id="evo-proc-2",
+            changes={"minimum_top_probability": "0.44"},
+        )))
+
+        ctx = mp.get_context("spawn")
+        queue: mp.Queue = ctx.Queue()
+
+        p1 = ctx.Process(
+            target=_worker_materialize,
+            args=(str(prop1_path), str(config_path),
+                  str(receipts_dir), str(lock_dir), queue),
+        )
+        p2 = ctx.Process(
+            target=_worker_materialize,
+            args=(str(prop2_path), str(config_path),
+                  str(receipts_dir), str(lock_dir), queue),
+        )
+
+        p1.start()
+        p2.start()
+        p1.join(timeout=30)
+        p2.join(timeout=30)
+
+        assert not p1.is_alive(), "process 1 did not finish"
+        assert not p2.is_alive(), "process 2 did not finish"
+
+        results = []
+        while not queue.empty():
+            results.append(queue.get())
+
+        assert len(results) == 2, f"Expected 2 results, got {results}"
+        assert "created" in results
+        assert "blocked" in results
+
+        # Verify only one shadow in config
+        config = load_config(config_path)
+        shadows = [
+            d for d in config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.lifecycle is StrategyLifecycle.SHADOW
+        ]
+        assert len(shadows) == 1
+
+
+# ── R2 Architecture: strategy_code_revision is generation-derived ────────
+
+
+class TestR2ArchitectureCodeRevision:
+    """strategy_code_revision should derive from implementation generation,
+    not semantic version regex."""
+
+    def test_shadow_version_revision_matches_engine_generation(self) -> None:
+        """A shadow version's code revision should match its implementation
+        generation's engine, not depend on the version string."""
+        from trader.strategy_versions import _code_revision_for_generation
+
+        # All MARKET_CONSENSUS_V1_1 versions should produce the same revision
+        rev_111 = strategy_code_revision("football_1x2_bounded_loss", "1.1.1")
+        rev_120 = strategy_code_revision("football_1x2_bounded_loss", "1.2.0")
+        rev_130 = strategy_code_revision("football_1x2_bounded_loss", "1.3.0")
+        rev_999 = strategy_code_revision("football_1x2_bounded_loss", "1.99.0")
+
+        assert rev_111 == rev_120 == rev_130 == rev_999
+
+        # Should match the generation-based computation
+        expected = _code_revision_for_generation(
+            ImplementationGeneration.MARKET_CONSENSUS_V1_1
+        )
+        assert rev_120 == expected
+
+    def test_unknown_version_raises_lookup_error(self) -> None:
+        """Versions that don't map to any generation should raise LookupError."""
+        with pytest.raises(LookupError, match="unknown strategy version"):
+            strategy_code_revision("football_1x2_bounded_loss", "2.0.0")
+
+    def test_legacy_key_returns_legacy_revision(self) -> None:
+        """Legacy strategy key always returns the legacy revision."""
+        from trader.strategy_versions import LEGACY_CODE_REVISION
+
+        rev = strategy_code_revision(
+            "football_1x2_coverage", "1.0.0"
+        )
+        assert rev == LEGACY_CODE_REVISION
