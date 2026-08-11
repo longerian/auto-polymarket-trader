@@ -1,0 +1,227 @@
+"""Evolution notification logic (issue #41).
+
+Determines when and what to notify humans about evolution experiments.
+
+Policy:
+- READY_FOR_HUMAN_REVIEW → send a dedicated notification (once per evidence change)
+- HOLD / REJECT → report in daily review, no separate ping
+- Safety conditions (material regression) → urgent notification
+
+All READY notifications must include:
+- hypothesis + parameter diff + versions
+- paired sample count/tier + performance delta
+- subgroup caveats + Eval/Veto evidence
+- evidence gaps + mutation_performed=false
+- choices (PROMOTE / KEEP SHADOW / RETIRE)
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from typing import Any
+
+from trader.experiment_tracker import (
+    ExperimentRecord,
+    READY_FOR_HUMAN_REVIEW,
+    HOLD,
+    REJECTED,
+    check_ready_notification_spam,
+    compute_evidence_hash,
+)
+
+# Re-export for convenience
+READY = READY_FOR_HUMAN_REVIEW
+
+
+@dataclass(frozen=True)
+class NotificationDecision:
+    """Decision on whether to send a notification."""
+
+    should_send: bool
+    kind: str  # "ready_for_human_review" | "safety_alert" | "none"
+    message: str
+    payload: dict[str, Any] | None = None
+
+
+def should_notify(
+    experiment: ExperimentRecord,
+    evaluation: dict[str, Any],
+    *,
+    tracker_dir: Any = None,
+) -> NotificationDecision:
+    """Determine if a notification should be sent.
+
+    Only sends for:
+    - READY_FOR_HUMAN_REVIEW with new evidence
+    - Safety alerts (material regression detected)
+
+    HOLD/REJECT do not trigger separate notifications.
+    """
+    outcome = evaluation.get("outcome", "")
+    # Normalise: promotion gate returns uppercase, tracker uses lowercase
+    outcome_lower = outcome.lower()
+    evidence_hash = compute_evidence_hash(evaluation)
+
+    # READY_FOR_HUMAN_REVIEW
+    if outcome_lower == READY and experiment.status != READY:
+        if check_ready_notification_spam(
+            experiment.experiment_id, evidence_hash, tracker_dir
+        ):
+            return NotificationDecision(
+                should_send=False,
+                kind="none",
+                message="suppressed: unchanged READY evidence",
+            )
+        return NotificationDecision(
+            should_send=True,
+            kind="ready_for_human_review",
+            message=f"experiment {experiment.experiment_id} ready for human review",
+            payload=build_ready_notification(experiment, evaluation),
+        )
+
+    # Already READY but evidence changed
+    if outcome_lower == READY and experiment.status == READY:
+        if check_ready_notification_spam(
+            experiment.experiment_id, evidence_hash, tracker_dir
+        ):
+            return NotificationDecision(
+                should_send=False,
+                kind="none",
+                message="suppressed: unchanged READY evidence",
+            )
+        return NotificationDecision(
+            should_send=True,
+            kind="ready_for_human_review",
+            message=f"experiment {experiment.experiment_id} evidence updated, still ready",
+            payload=build_ready_notification(experiment, evaluation),
+        )
+
+    # Safety alert: material regression
+    checks = evaluation.get("checks", {})
+    if isinstance(checks, dict):
+        material_regressions = [
+            name for name, passed in checks.items()
+            if not passed and "regression" in name
+        ]
+        if material_regressions and experiment.status == READY:
+            return NotificationDecision(
+                should_send=True,
+                kind="safety_alert",
+                message=(
+                    f"material regression in experiment "
+                    f"{experiment.experiment_id}: "
+                    f"{', '.join(material_regressions)}"
+                ),
+                payload=build_ready_notification(experiment, evaluation),
+            )
+
+    # HOLD/REJECT: no separate notification
+    return NotificationDecision(
+        should_send=False,
+        kind="none",
+        message=f"outcome {outcome_lower}: reported in daily review",
+    )
+
+
+def build_ready_notification(
+    experiment: ExperimentRecord,
+    evaluation: dict[str, Any],
+) -> dict[str, Any]:
+    """Build a complete READY_FOR_HUMAN_REVIEW notification payload.
+
+    Includes all required fields per issue #41 specification.
+    """
+    paired_metrics = evaluation.get("paired_metrics", evaluation)
+    overall = paired_metrics.get("overall", {})
+    evidence_gaps = paired_metrics.get("evidence_gaps", [])
+    candidate_eval = paired_metrics.get("candidate_eval")
+    baseline_eval = paired_metrics.get("baseline_eval")
+
+    return {
+        "experiment_id": experiment.experiment_id,
+        "proposal_id": experiment.proposal_id,
+        "hypothesis": experiment.hypothesis,
+        "falsification": experiment.falsification,
+        "parameter_changes": experiment.parameter_changes,
+        "base_version": experiment.base_version,
+        "shadow_version": experiment.shadow_version,
+        "strategy_key": experiment.strategy_key,
+        "paired_samples": experiment.paired_samples,
+        "sample_tier": experiment.sample_tier,
+        "performance_delta": {
+            "delta_hit_rate": overall.get("delta_hit_rate"),
+            "delta_cumulative_return": overall.get("delta_cumulative_return"),
+            "delta_max_drawdown": overall.get("delta_max_drawdown"),
+        },
+        "subgroup_caveats": _extract_subgroup_caveats(paired_metrics),
+        "eval_evidence": {
+            "candidate_eval": candidate_eval,
+            "baseline_eval": baseline_eval,
+        },
+        "evidence_gaps": evidence_gaps,
+        "mutation_performed": False,
+        "outcome": evaluation.get("outcome", READY),
+        "choices": ["PROMOTE", "KEEP_SHADOW", "RETIRE"],
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def _extract_subgroup_caveats(metrics: dict[str, Any]) -> list[str]:
+    """Extract caveats from subgroup analysis."""
+    caveats: list[str] = []
+    for phase in ("subgroup_t24", "subgroup_t2"):
+        sg = metrics.get(phase)
+        if sg and sg.get("sample_count", 0) < 30:
+            caveats.append(
+                f"{phase}: only {sg.get('sample_count')} paired samples "
+                f"(insufficient tier)"
+            )
+    leagues = metrics.get("subgroup_leagues", {})
+    for league, sg in leagues.items():
+        if sg.get("sample_count", 0) < 30:
+            caveats.append(
+                f"league '{league}': only {sg.get('sample_count')} "
+                f"paired samples"
+            )
+    return caveats
+
+
+def format_notification_message(notification: dict[str, Any]) -> str:
+    """Format a notification payload as a human-readable message."""
+    lines = [
+        f"🔔 Evolution Experiment Ready for Human Review",
+        f"",
+        f"Experiment: {notification['experiment_id']}",
+        f"Strategy: {notification['strategy_key']}",
+        f"Versions: {notification['base_version']} → {notification['shadow_version']}",
+        f"",
+        f"Hypothesis: {notification['hypothesis']}",
+        f"Falsification: {notification['falsification']}",
+        f"",
+        f"Parameter changes:",
+    ]
+    for param, value in notification.get("parameter_changes", {}).items():
+        lines.append(f"  - {param}: {value}")
+    lines.extend([
+        f"",
+        f"Evidence:",
+        f"  Paired samples: {notification['paired_samples']} ({notification['sample_tier']})",
+    ])
+    delta = notification.get("performance_delta", {})
+    if delta.get("delta_hit_rate") is not None:
+        lines.append(f"  Δ hit rate: {delta['delta_hit_rate']:+.4f}")
+    if delta.get("delta_cumulative_return") is not None:
+        lines.append(f"  Δ cumulative return: {delta['delta_cumulative_return']:+.4f}")
+    lines.append(f"  mutation_performed: {notification['mutation_performed']}")
+    if notification.get("evidence_gaps"):
+        lines.append(f"  Evidence gaps: {', '.join(notification['evidence_gaps'][:5])}")
+    if notification.get("subgroup_caveats"):
+        lines.append(f"  Subgroup caveats:")
+        for caveat in notification["subgroup_caveats"]:
+            lines.append(f"    - {caveat}")
+    lines.extend([
+        f"",
+        f"Choices: {' / '.join(notification.get('choices', []))}",
+    ])
+    return "\n".join(lines)

@@ -1,0 +1,338 @@
+"""Experiment state tracking (issue #41).
+
+Tracks the lifecycle of shadow experiments from creation through
+evaluation to resolution. This is **reporting state only** — it is
+not a second source of truth for strategy definitions. The canonical
+strategy state lives in config.toml and the DB.
+
+Persistence: data/evolution/experiments/tracker/<experiment_id>.json
+
+States:
+    collecting            — shadow just created, gathering paired samples
+    hold                  — promotion gate says HOLD (not enough evidence yet)
+    rejected              — promotion gate says REJECT (hard regression)
+    ready_for_human_review — promotion gate says READY
+    retired               — experiment ended without promotion
+    promoted              — shadow was promoted to live (manual action)
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from trader.proposal import StrategyProposal, proposal_fingerprint
+
+TRACKER_DIR = Path("data/evolution/experiments/tracker")
+
+
+# ── Experiment statuses ─────────────────────────────────────────────────
+
+
+# We use string constants for experiment status
+COLLECTING = "collecting"
+HOLD = "hold"
+REJECTED = "rejected"
+READY_FOR_HUMAN_REVIEW = "ready_for_human_review"
+RETIRED = "retired"
+PROMOTED = "promoted"
+
+ACTIVE_STATUSES = frozenset({COLLECTING, HOLD, READY_FOR_HUMAN_REVIEW})
+
+# ── Sample confidence tiers ─────────────────────────────────────────────
+
+
+def sample_tier(n: int) -> str:
+    """Classify paired sample count into a confidence tier."""
+    if n < 30:
+        return "insufficient"
+    if n < 100:
+        return "low_confidence"
+    return "stronger_evidence"
+
+
+# ── Data structures ─────────────────────────────────────────────────────
+
+
+@dataclass
+class ExperimentRecord:
+    """Lifecycle record for a single shadow experiment."""
+
+    experiment_id: str
+    proposal_id: str
+    proposal_fingerprint: str
+    strategy_key: str
+    base_version: str
+    shadow_version: str
+    hypothesis: str
+    falsification: str
+    parameter_changes: dict[str, str]
+    created_at: str
+    status: str = COLLECTING
+    paired_samples: int = 0
+    sample_tier: str = "insufficient"
+    last_evaluation: dict[str, Any] | None = None
+    last_notification: str | None = None  # ISO timestamp of last READY notification
+    last_evidence_hash: str | None = None  # Hash of last evaluation evidence for spam control
+    updated_at: str | None = None
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExperimentRecord:
+        return cls(**{
+            k: v for k, v in data.items()
+            if k in cls.__dataclass_fields__  # type: ignore[attr-defined]
+        })
+
+
+# ── Persistence ─────────────────────────────────────────────────────────
+
+
+def _tracker_path(experiment_id: str, tracker_dir: Path | None = None) -> Path:
+    base = tracker_dir or TRACKER_DIR
+    return base / f"{experiment_id}.json"
+
+
+def _atomic_write_json(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(
+        json.dumps(data, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    tmp.replace(path)
+
+
+def save_experiment(
+    record: ExperimentRecord,
+    tracker_dir: Path | None = None,
+) -> Path:
+    """Persist an experiment record to disk."""
+    record.updated_at = datetime.now(timezone.utc).isoformat()
+    path = _tracker_path(record.experiment_id, tracker_dir)
+    _atomic_write_json(path, record.to_dict())
+    return path
+
+
+def load_experiment(
+    experiment_id: str,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord | None:
+    """Load an experiment record by ID."""
+    path = _tracker_path(experiment_id, tracker_dir)
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return ExperimentRecord.from_dict(data)
+    except (json.JSONDecodeError, OSError, TypeError):
+        return None
+
+
+def list_experiments(
+    tracker_dir: Path | None = None,
+    *,
+    status: str | None = None,
+) -> list[ExperimentRecord]:
+    """List all experiment records, optionally filtered by status."""
+    base = tracker_dir or TRACKER_DIR
+    if not base.exists():
+        return []
+    records: list[ExperimentRecord] = []
+    for path in sorted(base.glob("*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            record = ExperimentRecord.from_dict(data)
+            if status is None or record.status == status:
+                records.append(record)
+        except (json.JSONDecodeError, OSError, TypeError):
+            continue
+    return records
+
+
+def find_by_fingerprint(
+    fingerprint: str,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord | None:
+    """Find an experiment by its proposal fingerprint."""
+    records = list_experiments(tracker_dir)
+    for record in records:
+        if record.proposal_fingerprint == fingerprint:
+            return record
+    return None
+
+
+def find_by_strategy_key(
+    strategy_key: str,
+    tracker_dir: Path | None = None,
+) -> list[ExperimentRecord]:
+    """Find all experiments for a given strategy key."""
+    return [
+        r for r in list_experiments(tracker_dir)
+        if r.strategy_key == strategy_key
+    ]
+
+
+def find_active_by_strategy_key(
+    strategy_key: str,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord | None:
+    """Find the active (non-terminal) experiment for a strategy key."""
+    for record in list_experiments(tracker_dir):
+        if (
+            record.strategy_key == strategy_key
+            and record.status in ACTIVE_STATUSES
+        ):
+            return record
+    return None
+
+
+# ── Lifecycle operations ────────────────────────────────────────────────
+
+
+def register_experiment(
+    proposal: StrategyProposal,
+    shadow_version: str,
+    *,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord:
+    """Register a new experiment when a shadow is created.
+
+    Raises:
+        ValueError: If an experiment with the same fingerprint already exists.
+    """
+    fingerprint = proposal_fingerprint(proposal)
+    existing = find_by_fingerprint(fingerprint, tracker_dir)
+    if existing is not None:
+        raise ValueError(
+            f"experiment with fingerprint {fingerprint[:16]}… already exists "
+            f"(id={existing.experiment_id})"
+        )
+
+    experiment_id = f"exp-{fingerprint[:16]}"
+    now = datetime.now(timezone.utc).isoformat()
+
+    record = ExperimentRecord(
+        experiment_id=experiment_id,
+        proposal_id=proposal.proposal_id,
+        proposal_fingerprint=fingerprint,
+        strategy_key=proposal.strategy_key,
+        base_version=proposal.base_version,
+        shadow_version=shadow_version,
+        hypothesis=proposal.hypothesis,
+        falsification=proposal.falsification,
+        parameter_changes=dict(proposal.changes),
+        created_at=now,
+    )
+    save_experiment(record, tracker_dir)
+    return record
+
+
+def update_experiment_status(
+    experiment_id: str,
+    *,
+    paired_samples: int | None = None,
+    last_evaluation: dict[str, Any] | None = None,
+    status: str | None = None,
+    last_notification: str | None = None,
+    last_evidence_hash: str | None = None,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord | None:
+    """Update an experiment record with fresh evaluation data."""
+    record = load_experiment(experiment_id, tracker_dir)
+    if record is None:
+        return None
+
+    if paired_samples is not None:
+        record.paired_samples = paired_samples
+        record.sample_tier = sample_tier(paired_samples)
+
+    if last_evaluation is not None:
+        record.last_evaluation = last_evaluation
+
+    if status is not None:
+        record.status = status
+
+    if last_notification is not None:
+        record.last_notification = last_notification
+
+    if last_evidence_hash is not None:
+        record.last_evidence_hash = last_evidence_hash
+
+    save_experiment(record, tracker_dir)
+    return record
+
+
+def retire_experiment(
+    experiment_id: str,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord | None:
+    """Mark an experiment as retired (ended without promotion)."""
+    return update_experiment_status(
+        experiment_id,
+        status=RETIRED,
+        tracker_dir=tracker_dir,
+    )
+
+
+def promote_experiment(
+    experiment_id: str,
+    tracker_dir: Path | None = None,
+) -> ExperimentRecord | None:
+    """Mark an experiment as promoted (shadow was manually promoted)."""
+    return update_experiment_status(
+        experiment_id,
+        status=PROMOTED,
+        tracker_dir=tracker_dir,
+    )
+
+
+# ── Spam control ────────────────────────────────────────────────────────
+
+
+def check_ready_notification_spam(
+    experiment_id: str,
+    evidence_hash: str,
+    tracker_dir: Path | None = None,
+) -> bool:
+    """Check if a READY notification would be spam.
+
+    Returns True if the notification should be suppressed (same evidence
+    hash as the last notification).
+    """
+    record = load_experiment(experiment_id, tracker_dir)
+    if record is None:
+        return False
+
+    # If no previous notification, not spam
+    if record.last_notification is None:
+        return False
+
+    # If evidence hasn't changed since last notification, it's spam
+    if record.last_evidence_hash is not None and record.last_evidence_hash == evidence_hash:
+        return True
+
+    return False
+
+
+def compute_evidence_hash(evaluation: dict[str, Any]) -> str:
+    """Compute a stable hash over the material evidence fields of an evaluation.
+
+    Only fields that should trigger a new notification when changed
+    participate in the hash.
+    """
+    import hashlib
+
+    material_fields = {
+        "pair_count": evaluation.get("pair_count"),
+        "confidence_tier": evaluation.get("confidence_tier"),
+        "outcome": evaluation.get("outcome"),
+        "checks": evaluation.get("checks"),
+    }
+    canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
