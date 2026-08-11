@@ -285,8 +285,8 @@ class TestGap1ExplicitImplementationGeneration:
         assert cand_130.covered_outcomes == (Outcome.HOME,)
 
         # Code revisions are the same (same engine files)
-        rev_120 = strategy_code_revision("football_1x2_bounded_loss", "1.2.0")
-        rev_130 = strategy_code_revision("football_1x2_bounded_loss", "1.3.0")
+        rev_120 = strategy_code_revision(v120_shadow)
+        rev_130 = strategy_code_revision(v130_shadow)
         assert rev_120 == rev_130
 
 
@@ -1406,11 +1406,16 @@ class TestR2ArchitectureCodeRevision:
         generation's engine, not depend on the version string."""
         from trader.strategy_versions import _code_revision_for_generation
 
-        # All MARKET_CONSENSUS_V1_1 versions should produce the same revision
-        rev_111 = strategy_code_revision("football_1x2_bounded_loss", "1.1.1")
-        rev_120 = strategy_code_revision("football_1x2_bounded_loss", "1.2.0")
-        rev_130 = strategy_code_revision("football_1x2_bounded_loss", "1.3.0")
-        rev_999 = strategy_code_revision("football_1x2_bounded_loss", "1.99.0")
+        # Build definitions with explicit implementation_generation
+        def make_def(version: str) -> StrategyDefinitionConfig:
+            return DEFAULT_STRATEGY_DEFINITION.model_copy(
+                update={"version": version, "lifecycle": StrategyLifecycle.SHADOW}
+            )
+
+        rev_111 = strategy_code_revision(make_def("1.1.1"))
+        rev_120 = strategy_code_revision(make_def("1.2.0"))
+        rev_130 = strategy_code_revision(make_def("1.3.0"))
+        rev_999 = strategy_code_revision(make_def("1.99.0"))
 
         assert rev_111 == rev_120 == rev_130 == rev_999
 
@@ -1421,9 +1426,18 @@ class TestR2ArchitectureCodeRevision:
         assert rev_120 == expected
 
     def test_unknown_version_raises_lookup_error(self) -> None:
-        """Versions that don't map to any generation should raise LookupError."""
+        """A definition without implementation_generation and unknown version
+        should raise LookupError."""
+        defn = StrategyDefinitionConfig(
+            key="football_1x2_bounded_loss",
+            version="2.0.0",
+            lifecycle=StrategyLifecycle.SHADOW,
+            payload_schema_version=2,
+            parameters=dict(DEFAULT_STRATEGY_DEFINITION.parameters),
+            implementation_generation=None,
+        )
         with pytest.raises(LookupError, match="unknown strategy version"):
-            strategy_code_revision("football_1x2_bounded_loss", "2.0.0")
+            strategy_code_revision(defn)
 
     def test_legacy_key_returns_legacy_revision(self) -> None:
         """Legacy strategy key always returns the legacy revision."""
@@ -1433,3 +1447,212 @@ class TestR2ArchitectureCodeRevision:
             "football_1x2_coverage", "1.0.0"
         )
         assert rev == LEGACY_CODE_REVISION
+
+
+# ── R3 Blocker 1: Dry-run strictly no side effects ─────────────────────
+
+
+class TestR3DryRunNoSideEffects:
+    """Dry-run must be strictly side-effect free.
+
+    No receipts written, no config changes, no recovery mutations.
+    """
+
+    @staticmethod
+    def _snapshot(config_path: Path, receipts_dir: Path) -> dict:
+        """Capture byte-level state of config and receipts."""
+        snap: dict[str, object] = {
+            "config": config_path.read_bytes(),
+            "receipts": {},
+        }
+        if receipts_dir.exists():
+            for f in receipts_dir.glob("*.json"):
+                snap["receipts"][f.name] = f.read_bytes()  # type: ignore
+        return snap
+
+    @staticmethod
+    def _assert_unchanged(
+        before: dict[str, object],
+        config_path: Path,
+        receipts_dir: Path,
+    ) -> None:
+        """Assert that config and receipts match the pre-state exactly."""
+        assert config_path.read_bytes() == before["config"]
+        current_files = {
+            f.name for f in receipts_dir.glob("*.json")
+        } if receipts_dir.exists() else set()
+        before_files = set(before["receipts"].keys())  # type: ignore
+        # No new files
+        new_files = current_files - before_files
+        assert not new_files, f"dry-run created new receipts: {new_files}"
+        # No deleted files
+        deleted = before_files - current_files
+        assert not deleted, f"dry-run deleted receipts: {deleted}"
+        # Existing files unchanged
+        for name in before_files:
+            assert (receipts_dir / name).read_bytes() == before["receipts"][name]  # type: ignore
+
+    def test_dry_run_valid_no_side_effects(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A valid proposal in dry-run mode leaves config and receipts untouched."""
+        proposal = StrategyProposal.model_validate(_proposal_data())
+        before = self._snapshot(temp_config, temp_receipts_dir)
+
+        result = materialize_shadow(
+            proposal,
+            config_path=temp_config,
+            dry_run=True,
+            receipts_dir=temp_receipts_dir,
+            lock_dir=temp_lock_dir,
+        )
+        assert result.status is MaterializationStatus.CREATED
+        assert result.shadow_version is not None
+
+        self._assert_unchanged(before, temp_config, temp_receipts_dir)
+
+    def test_dry_run_blocked_no_side_effects(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """A blocked proposal in dry-run mode writes no receipt."""
+        # First create a shadow (real run)
+        p1 = StrategyProposal.model_validate(_proposal_data())
+        materialize_shadow(
+            p1, config_path=temp_config,
+            receipts_dir=temp_receipts_dir, lock_dir=temp_lock_dir,
+        )
+
+        # Now dry-run a second proposal that would be blocked
+        p2 = StrategyProposal.model_validate(
+            _proposal_data(
+                proposal_id="evo-dry-blocked",
+                changes={"minimum_top_probability": "0.44"},
+            )
+        )
+        before = self._snapshot(temp_config, temp_receipts_dir)
+
+        result = materialize_shadow(
+            p2, config_path=temp_config,
+            dry_run=True,
+            receipts_dir=temp_receipts_dir,
+            lock_dir=temp_lock_dir,
+        )
+        assert result.status is MaterializationStatus.BLOCKED
+
+        self._assert_unchanged(before, temp_config, temp_receipts_dir)
+
+    def test_dry_run_invalid_no_side_effects(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """An invalid proposal in dry-run mode writes no receipt."""
+        proposal = StrategyProposal.model_validate(
+            _proposal_data(changes={"max_loss_fraction": "1.5"})
+        )
+        before = self._snapshot(temp_config, temp_receipts_dir)
+
+        result = materialize_shadow(
+            proposal, config_path=temp_config,
+            dry_run=True,
+            receipts_dir=temp_receipts_dir,
+            lock_dir=temp_lock_dir,
+        )
+        assert result.status is MaterializationStatus.INVALID
+
+        self._assert_unchanged(before, temp_config, temp_receipts_dir)
+
+    def test_dry_run_with_existing_prepared_no_side_effects(
+        self, temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
+    ) -> None:
+        """Dry-run must not modify or delete existing prepared receipts."""
+        # Seed a fake prepared receipt
+        temp_receipts_dir.mkdir(parents=True, exist_ok=True)
+        fake_receipt = {
+            "proposal_id": "evo-prepared-stale",
+            "fingerprint": "deadbeef1234",
+            "base_strategy": {
+                "key": "football_1x2_bounded_loss",
+                "version": "1.1.1",
+                "lifecycle": "live",
+            },
+            "shadow_strategy": {
+                "key": "football_1x2_bounded_loss",
+                "version": "1.2.0",
+                "lifecycle": "shadow",
+            },
+            "status": "prepared",
+            "created_at": "2026-01-01T00:00:00Z",
+        }
+        fake_path = temp_receipts_dir / "deadbeef1234_2026-01-01T000000Z.json"
+        fake_path.write_text(
+            json.dumps(fake_receipt, indent=2, sort_keys=True) + "\n"
+        )
+
+        proposal = StrategyProposal.model_validate(_proposal_data())
+        before = self._snapshot(temp_config, temp_receipts_dir)
+
+        result = materialize_shadow(
+            proposal, config_path=temp_config,
+            dry_run=True,
+            receipts_dir=temp_receipts_dir,
+            lock_dir=temp_lock_dir,
+        )
+        # The dry-run should succeed (valid proposal)
+        assert result.status is MaterializationStatus.CREATED
+
+        self._assert_unchanged(before, temp_config, temp_receipts_dir)
+        # Specifically, the prepared receipt must still be there and unchanged
+        assert fake_path.exists()
+        assert json.loads(fake_path.read_text())["status"] == "prepared"
+
+
+# ── R3 Blocker 2: strategy_code_revision uses explicit generation ───────
+
+
+class TestR3CodeRevisionExplicitGeneration:
+    """strategy_code_revision must use explicit implementation_generation
+    instead of broad version-regex matching."""
+
+    def test_code_revision_uses_explicit_generation(self) -> None:
+        """A definition with explicit implementation_generation uses that field."""
+        # Create a definition with a custom generation
+        defn = StrategyDefinitionConfig(
+            key="football_1x2_bounded_loss",
+            version="99.0.0",
+            lifecycle=StrategyLifecycle.SHADOW,
+            payload_schema_version=2,
+            parameters=dict(DEFAULT_STRATEGY_DEFINITION.parameters),
+            implementation_generation="bounded_loss_v1_0",
+        )
+        rev = strategy_code_revision(defn)
+        # Should use BOUNDED_LOSS_V1_0 engine, not fail on version
+        from trader.strategy_versions import BOUNDED_LOSS_V1_0_CODE_REVISION
+        assert rev == BOUNDED_LOSS_V1_0_CODE_REVISION
+
+    def test_code_revision_historical_fallback_still_works(self) -> None:
+        """A historical definition (1.0.0) without explicit field still resolves."""
+        defn = StrategyDefinitionConfig(
+            key="football_1x2_bounded_loss",
+            version="1.0.0",
+            lifecycle=StrategyLifecycle.RETIRED,
+            payload_schema_version=1,
+            parameters={"max_loss_fraction": "0.20"},
+            implementation_generation=None,
+        )
+        from trader.strategy_versions import BOUNDED_LOSS_V1_0_CODE_REVISION
+        rev = strategy_code_revision(defn)
+        assert rev == BOUNDED_LOSS_V1_0_CODE_REVISION
+
+    def test_code_revision_new_version_without_explicit_field_fails_closed(
+        self,
+    ) -> None:
+        """A new version (1.5.0) without explicit field must fail closed."""
+        defn = StrategyDefinitionConfig(
+            key="football_1x2_bounded_loss",
+            version="1.5.0",
+            lifecycle=StrategyLifecycle.SHADOW,
+            payload_schema_version=2,
+            parameters=dict(DEFAULT_STRATEGY_DEFINITION.parameters),
+            implementation_generation=None,
+        )
+        with pytest.raises(LookupError, match="unknown strategy version"):
+            strategy_code_revision(defn)

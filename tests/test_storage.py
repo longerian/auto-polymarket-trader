@@ -24,6 +24,7 @@ from trader.strategy_versions import (
     BOUNDED_LOSS_V1_0_DEFINITION,
     BOUNDED_LOSS_V1_1_0_DEFINITION,
     DEFAULT_STRATEGY_DEFINITION,
+    STRATEGY_KEY,
     strategy_code_revision,
 )
 
@@ -317,7 +318,7 @@ def test_initialize_rejects_changed_code_for_existing_strategy_version(
     db.initialize()
     monkeypatch.setattr(
         "trader.migrations.strategy_code_revision",
-        lambda strategy_key=None, strategy_version=None: (
+        lambda definition_or_key=STRATEGY_KEY, strategy_version=None: (
             "sha256:different-strategy-source"
         ),
     )
@@ -374,7 +375,7 @@ def test_bounded_loss_upgrade_preserves_version_1_0_strategy_snapshot(
         old_candidate,
         datetime(2026, 7, 12, 3, tzinfo=UTC),
         definition=old_live,
-        code_revision=strategy_code_revision(old_live.key, old_live.version),
+        code_revision=strategy_code_revision(old_live),
     )
 
     db.initialize(

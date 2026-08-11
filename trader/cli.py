@@ -669,8 +669,7 @@ class CodexTraderApp:
                     strategy_expiry(market.kickoff_at, "T24"),
                     definition=definition,
                     code_revision=strategy_code_revision(
-                        definition.key,
-                        definition.version,
+                        definition,
                     ),
                 )
                 saved_ids.append(strategy_id)

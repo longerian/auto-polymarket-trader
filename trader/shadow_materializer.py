@@ -652,8 +652,9 @@ def _materialize_shadow_inner(
     """Inner materializer — assumes lock is already held (non-dry-run)."""
     config = load_config(config_path)
 
-    # Recover any interrupted prepared receipts
-    _recover_prepared_receipts(receipts_dir, config, proposal.strategy_key)
+    # Recover any interrupted prepared receipts (skip in dry-run — no side effects)
+    if not dry_run:
+        _recover_prepared_receipts(receipts_dir, config, proposal.strategy_key)
 
     # Determine validation inputs
     live_def = _find_live_definition(config, proposal.strategy_key)
@@ -683,32 +684,34 @@ def _materialize_shadow_inner(
                 message=result.message,
             )
         if result.status is ProposalValidationStatus.ACTIVE_EXPERIMENT_EXISTS:
-            # Write blocked receipt
-            _write_terminal_receipt(
-                receipts_dir,
-                proposal=proposal,
-                fingerprint=result.fingerprint,
-                live_def=live_def,
-                timestamp=timestamp,
-                status="blocked",
-                message=result.message,
-            )
+            # Write blocked receipt (skip in dry-run — no side effects)
+            if not dry_run:
+                _write_terminal_receipt(
+                    receipts_dir,
+                    proposal=proposal,
+                    fingerprint=result.fingerprint,
+                    live_def=live_def,
+                    timestamp=timestamp,
+                    status="blocked",
+                    message=result.message,
+                )
             return MaterializationResult(
                 status=MaterializationStatus.BLOCKED,
                 proposal_id=proposal.proposal_id,
                 fingerprint=result.fingerprint,
                 message=result.message,
             )
-        # Write invalid receipt
-        _write_terminal_receipt(
-            receipts_dir,
-            proposal=proposal,
-            fingerprint=result.fingerprint,
-            live_def=live_def,
-            timestamp=timestamp,
-            status="invalid",
-            message=result.message,
-        )
+        # Write invalid receipt (skip in dry-run — no side effects)
+        if not dry_run:
+            _write_terminal_receipt(
+                receipts_dir,
+                proposal=proposal,
+                fingerprint=result.fingerprint,
+                live_def=live_def,
+                timestamp=timestamp,
+                status="invalid",
+                message=result.message,
+            )
         return MaterializationResult(
             status=MaterializationStatus.INVALID,
             proposal_id=proposal.proposal_id,
@@ -723,15 +726,16 @@ def _materialize_shadow_inner(
         receipts_dir, proposal.proposal_id, result.fingerprint
     )
     if reuse_error is not None:
-        _write_terminal_receipt(
-            receipts_dir,
-            proposal=proposal,
-            fingerprint=result.fingerprint,
-            live_def=live_def,
-            timestamp=timestamp,
-            status="invalid",
-            message=reuse_error,
-        )
+        if not dry_run:
+            _write_terminal_receipt(
+                receipts_dir,
+                proposal=proposal,
+                fingerprint=result.fingerprint,
+                live_def=live_def,
+                timestamp=timestamp,
+                status="invalid",
+                message=reuse_error,
+            )
         return MaterializationResult(
             status=MaterializationStatus.INVALID,
             proposal_id=proposal.proposal_id,
@@ -757,15 +761,16 @@ def _materialize_shadow_inner(
             proposal.strategy_key, config.strategies
         )
     except ValueError as exc:
-        _write_terminal_receipt(
-            receipts_dir,
-            proposal=proposal,
-            fingerprint=result.fingerprint,
-            live_def=live_def,
-            timestamp=timestamp,
-            status="invalid",
-            message=str(exc),
-        )
+        if not dry_run:
+            _write_terminal_receipt(
+                receipts_dir,
+                proposal=proposal,
+                fingerprint=result.fingerprint,
+                live_def=live_def,
+                timestamp=timestamp,
+                status="invalid",
+                message=str(exc),
+            )
         return MaterializationResult(
             status=MaterializationStatus.INVALID,
             proposal_id=proposal.proposal_id,
@@ -792,15 +797,16 @@ def _materialize_shadow_inner(
     try:
         validate_resolved_parameters(gen.value, resolved_params)
     except ValueError as exc:
-        _write_terminal_receipt(
-            receipts_dir,
-            proposal=proposal,
-            fingerprint=result.fingerprint,
-            live_def=live_def,
-            timestamp=timestamp,
-            status="invalid",
-            message=str(exc),
-        )
+        if not dry_run:
+            _write_terminal_receipt(
+                receipts_dir,
+                proposal=proposal,
+                fingerprint=result.fingerprint,
+                live_def=live_def,
+                timestamp=timestamp,
+                status="invalid",
+                message=str(exc),
+            )
         return MaterializationResult(
             status=MaterializationStatus.INVALID,
             proposal_id=proposal.proposal_id,
@@ -818,15 +824,16 @@ def _materialize_shadow_inner(
     try:
         new_config = load_config_from_text(new_config_text)
     except Exception as exc:
-        _write_terminal_receipt(
-            receipts_dir,
-            proposal=proposal,
-            fingerprint=result.fingerprint,
-            live_def=live_def,
-            timestamp=timestamp,
-            status="invalid",
-            message=f"resulting config is invalid: {exc}",
-        )
+        if not dry_run:
+            _write_terminal_receipt(
+                receipts_dir,
+                proposal=proposal,
+                fingerprint=result.fingerprint,
+                live_def=live_def,
+                timestamp=timestamp,
+                status="invalid",
+                message=f"resulting config is invalid: {exc}",
+            )
         return MaterializationResult(
             status=MaterializationStatus.INVALID,
             proposal_id=proposal.proposal_id,
@@ -859,9 +866,7 @@ def _materialize_shadow_inner(
 
     # Crash-safe transaction:
     # 1. Write prepared receipt
-    code_revision = strategy_code_revision(
-        proposal.strategy_key, shadow_version
-    )
+    code_revision = strategy_code_revision(shadow_def)
     receipt_path = _write_audit_receipt(
         receipts_dir,
         proposal=proposal,

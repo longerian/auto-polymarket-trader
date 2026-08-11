@@ -146,12 +146,10 @@ def test_version_1_0_gate_remains_strict_and_revision_is_frozen() -> None:
     assert "low research confidence" in blockers
     assert "research ranking does not match market ordering" in blockers
     assert strategy_code_revision(
-        BOUNDED_LOSS_V1_0_DEFINITION.key,
-        BOUNDED_LOSS_V1_0_DEFINITION.version,
+        BOUNDED_LOSS_V1_0_DEFINITION,
     ) == BOUNDED_LOSS_V1_0_CODE_REVISION
     assert strategy_code_revision(
-        BOUNDED_LOSS_V1_1_0_DEFINITION.key,
-        BOUNDED_LOSS_V1_1_0_DEFINITION.version,
+        BOUNDED_LOSS_V1_1_0_DEFINITION,
     ) == BOUNDED_LOSS_V1_1_0_CODE_REVISION
 
 
@@ -220,8 +218,8 @@ def test_canonical_parameters_sorts_keys_and_stringifies_decimals() -> None:
 
 
 def test_strategy_code_revision_is_reproducible_and_nonempty() -> None:
-    first = strategy_code_revision()
-    second = strategy_code_revision()
+    first = strategy_code_revision(DEFAULT_STRATEGY_DEFINITION)
+    second = strategy_code_revision(DEFAULT_STRATEGY_DEFINITION)
 
     assert first == second
     assert first.startswith(("git:", "sha256:"))
@@ -306,11 +304,29 @@ def test_implementation_generation_for_bounded_loss_v1_0() -> None:
 
 
 def test_implementation_generation_for_market_consensus_v1_1() -> None:
-    for version in ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.1.5"):
-        gen = _implementation_generation_for("football_1x2_bounded_loss", version)
-        assert gen is ImplementationGeneration.MARKET_CONSENSUS_V1_1, (
-            f"version {version} should map to MARKET_CONSENSUS_V1_1"
+    gen = _implementation_generation_for("football_1x2_bounded_loss", "1.1.0")
+    assert gen is ImplementationGeneration.MARKET_CONSENSUS_V1_1
+
+
+@pytest.mark.parametrize("version", ["1.1.1", "1.2.0", "1.2.1", "1.1.5"])
+def test_implementation_generation_rejects_new_version_without_explicit_field(
+    version: str,
+) -> None:
+    """Newer versions must carry explicit implementation_generation.
+
+    1.1.1 is a known historical version (covered by narrow fallback).
+    Versions beyond that require the explicit field.
+    """
+    if version == "1.1.1":
+        gen = _implementation_generation_for(
+            "football_1x2_bounded_loss", version
         )
+        assert gen is ImplementationGeneration.MARKET_CONSENSUS_V1_1
+    else:
+        with pytest.raises(LookupError, match="no implementation generation"):
+            _implementation_generation_for(
+                "football_1x2_bounded_loss", version
+            )
 
 
 def test_implementation_generation_rejects_unknown_version_pattern() -> None:
@@ -376,10 +392,13 @@ def test_shadow_version_research_blockers_detect_problems() -> None:
 
 def test_code_revision_for_shadow_version_is_auditable() -> None:
     """Shadow versions produce a sha256 content-based revision."""
-    revision = strategy_code_revision("football_1x2_bounded_loss", "1.2.0")
+    shadow_def = DEFAULT_STRATEGY_DEFINITION.model_copy(
+        update={"version": "1.2.0", "lifecycle": StrategyLifecycle.SHADOW}
+    )
+    revision = strategy_code_revision(shadow_def)
     assert revision.startswith("sha256:")
     # Same as 1.1.1 because same engine files
-    revision_111 = strategy_code_revision("football_1x2_bounded_loss", "1.1.1")
+    revision_111 = strategy_code_revision(DEFAULT_STRATEGY_DEFINITION)
     assert revision == revision_111
 
 

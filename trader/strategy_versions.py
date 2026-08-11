@@ -58,7 +58,9 @@ def _implementation_generation_for(
     """Historical hard-coded version → generation mapping (backward compat).
 
     Used only when ``definition.implementation_generation`` is ``None``.
-    New definitions should always carry an explicit field.
+    Only known historical versions are mapped.  Newer versions MUST
+    carry an explicit ``implementation_generation`` field — they will
+    NOT be silently mapped via regex.
     """
     if strategy_key == LEGACY_STRATEGY_KEY:
         return ImplementationGeneration.LEGACY_COVERAGE
@@ -70,12 +72,18 @@ def _implementation_generation_for(
     if re.fullmatch(r"1\.0\.\d+", version):
         return ImplementationGeneration.BOUNDED_LOSS_V1_0
 
-    # v1.1+ (parameter-only shadow variants) → market_consensus engine
-    if re.fullmatch(r"1\.[1-9]\d*\.\d+", version):
+    # v1.1.0 only → market_consensus engine (narrow historical match)
+    if version == "1.1.0":
+        return ImplementationGeneration.MARKET_CONSENSUS_V1_1
+
+    # v1.1.1 — the current live version that predates the explicit
+    # implementation_generation field in config.toml.
+    if version == "1.1.1":
         return ImplementationGeneration.MARKET_CONSENSUS_V1_1
 
     raise LookupError(
-        f"no implementation generation for {strategy_key} v{version}"
+        f"no implementation generation for {strategy_key} v{version}; "
+        f"set implementation_generation explicitly"
     )
 
 
@@ -251,16 +259,45 @@ def research_blockers_for_definition(
 
 
 def strategy_code_revision(
-    strategy_key: str = STRATEGY_KEY,
+    definition_or_key: StrategyDefinitionConfig | str = STRATEGY_KEY,
     strategy_version: str | None = None,
 ) -> str:
     """Return the deterministic code revision for a strategy.
 
-    For historical pinned versions (1.0.0, 1.1.0) the revision is a
-    frozen git hash. For all newer versions the revision is derived
-    from the implementation generation's engine files, making it
-    independent of the semantic version string.
+    Preferred call form: ``strategy_code_revision(definition)`` where
+    *definition* carries an explicit ``implementation_generation`` field.
+
+    Legacy call form: ``strategy_code_revision(key, version)`` — only
+    works for historical pinned versions (1.0.0, 1.1.0).  Newer
+    versions require a ``StrategyDefinitionConfig`` with an explicit
+    ``implementation_generation`` field.
     """
+    # ── Definition-based call (preferred) ──────────────────────────
+    if isinstance(definition_or_key, StrategyDefinitionConfig):
+        defn = definition_or_key
+        if defn.key == LEGACY_STRATEGY_KEY:
+            return LEGACY_CODE_REVISION
+        # Historical pinned revisions for retired versions
+        if defn.key == STRATEGY_KEY:
+            if defn.version == "1.0.0":
+                return BOUNDED_LOSS_V1_0_CODE_REVISION
+            if defn.version == "1.1.0":
+                return BOUNDED_LOSS_V1_1_0_CODE_REVISION
+        # Use explicit implementation_generation when available
+        if defn.implementation_generation is not None:
+            gen = ImplementationGeneration(defn.implementation_generation)
+            return _code_revision_for_generation(gen)
+        # Fall back to narrow historical mapping
+        try:
+            gen = _implementation_generation_for(defn.key, defn.version)
+        except LookupError:
+            raise LookupError(
+                f"unknown strategy version: {defn.key} v{defn.version}"
+            ) from None
+        return _code_revision_for_generation(gen)
+
+    # ── Legacy string-based call ───────────────────────────────────
+    strategy_key = definition_or_key
     if strategy_key == LEGACY_STRATEGY_KEY:
         return LEGACY_CODE_REVISION
 
@@ -275,16 +312,19 @@ def strategy_code_revision(
     if version == "1.1.0":
         return BOUNDED_LOSS_V1_1_0_CODE_REVISION
 
-    # All newer versions (1.1.1+, shadow variants) resolve their code
-    # revision from the implementation generation rather than a version
-    # regex. This ensures that parameter-only shadows share the same
-    # revision as their parent engine without hard-coded branches.
-    try:
-        gen = _implementation_generation_for(strategy_key, version)
-    except LookupError:
-        raise LookupError(f"unknown strategy version: {version}") from None
+    # 1.1.1 is a known historical version that predates explicit fields.
+    # It maps to MARKET_CONSENSUS_V1_1 for backward compat with config.toml.
+    if version == "1.1.1":
+        return _code_revision_for_generation(
+            ImplementationGeneration.MARKET_CONSENSUS_V1_1
+        )
 
-    return _code_revision_for_generation(gen)
+    # Newer versions require a StrategyDefinitionConfig with explicit
+    # implementation_generation — fail closed instead of regex matching.
+    raise LookupError(
+        f"strategy_code_revision requires a StrategyDefinitionConfig for "
+        f"version {version}; use strategy_code_revision(definition)"
+    )
 
 
 def _code_revision_for_generation(

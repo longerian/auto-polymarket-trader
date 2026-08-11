@@ -98,6 +98,17 @@ validated proposal and appends a new `shadow` strategy definition to `config.tom
 - Idempotent: same fingerprint → no duplicate
 - At most one active shadow per strategy key
 
+### Dry-run guarantee
+
+`materialize_shadow(..., dry_run=True)` is **strictly side-effect free**:
+
+- Does **not** acquire the inter-process lock
+- Does **not** call `_recover_prepared_receipts()` — no receipt mutation
+- Does **not** write any receipt (blocked, invalid, or active)
+- Does **not** modify or delete existing prepared receipts
+- The config file and receipts directory are **byte-for-byte identical**
+  before and after a dry-run
+
 ### Version policy
 
 The next version is auto-generated as `{major}.{minor+1}.0` from the highest
@@ -106,7 +117,8 @@ existing version for the strategy key. Example: live `1.1.1` → shadow `1.2.0`.
 ### Audit receipt
 
 Each successful materialization writes a receipt to
-`data/evolution/receipts/{proposal_id}.json` containing:
+`data/evolution/receipts/{fingerprint[:16]}_{sanitized_timestamp}.json`
+containing:
 
 - Proposal ID + fingerprint
 - Base/shadow strategy identities
@@ -114,10 +126,13 @@ Each successful materialization writes a receipt to
 - Implementation generation + code revision
 - Timestamp + status
 
+Receipt filenames use a fingerprint prefix and sanitized timestamp (not the
+proposal_id) to prevent path traversal and ensure immutability.
+
 ## CLI
 
 ```bash
-# Dry run (validate only, no write)
+# Dry run (validate only, no write, no side effects)
 python scripts/create_shadow_strategy.py \
   --proposal data/evolution/proposals/evo-20260811-001.json \
   --config config.toml \
@@ -131,14 +146,41 @@ python scripts/create_shadow_strategy.py \
 
 ## Implementation generation decoupling
 
-`trader/strategy_versions.py` now uses an `ImplementationGeneration` enum to
-dispatch strategy logic instead of hard-coded version strings:
+`trader/strategy_versions.py` uses an `ImplementationGeneration` enum to
+dispatch strategy logic instead of hard-coded version strings. Each
+`StrategyDefinitionConfig` carries an explicit `implementation_generation`
+field that binds it to a specific engine.
 
-| Generation | Versions | Engine |
-|------------|----------|--------|
-| `bounded_loss_v1_0` | 1.0.x | `bounded_loss_strategy.py` |
-| `bounded_loss_market_consensus_v1_1` | 1.1.x, 1.2.x | `bounded_loss_strategy_v1_1.py` |
-| `legacy_coverage` | legacy | `strategy.py` |
+### Explicit field (preferred)
 
-New parameter-only shadow versions (e.g. `1.2.0`) reuse the same tested engine
-without requiring a new `if version == ...` branch.
+New definitions (including all shadow variants created by the materializer)
+carry an `implementation_generation` field:
+
+```toml
+implementation_generation = "bounded_loss_market_consensus_v1_1"
+```
+
+### Historical fallback (narrow)
+
+Only known historical versions that predate the explicit field use a
+hard-coded mapping:
+
+| Version | Generation | Engine |
+|---------|------------|--------|
+| 1.0.x | `bounded_loss_v1_0` | `bounded_loss_strategy.py` |
+| 1.1.0 | `bounded_loss_market_consensus_v1_1` | `bounded_loss_strategy_v1_1.py` |
+| 1.1.1 | `bounded_loss_market_consensus_v1_1` | `bounded_loss_strategy_v1_1.py` |
+| legacy | `legacy_coverage` | `strategy.py` |
+
+Newer versions (1.2.0+, 1.5.0+, etc.) **must** carry an explicit
+`implementation_generation` field — there is no broad version-regex
+fallback. This ensures that incompatible engine changes are always
+deliberately tagged rather than silently inherited.
+
+### `strategy_code_revision(definition)`
+
+The preferred call form accepts a `StrategyDefinitionConfig` and uses its
+explicit `implementation_generation` field to compute the content-based code
+revision. The legacy `(strategy_key, version)` string form only works for
+historical pinned versions (1.0.0, 1.1.0) and the known live version (1.1.1);
+newer versions require the definition-based call.
