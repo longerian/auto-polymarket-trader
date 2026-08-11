@@ -22,6 +22,8 @@ from trader.strategy_versions import (
     BOUNDED_LOSS_V1_1_0_CODE_REVISION,
     BOUNDED_LOSS_V1_1_0_DEFINITION,
     DEFAULT_STRATEGY_DEFINITION,
+    ImplementationGeneration,
+    _implementation_generation_for,
     build_versioned_candidate,
     canonical_parameters,
     decode_strategy_candidate,
@@ -288,3 +290,120 @@ def _assessment() -> ResearchAssessment:
         contrary_case="Away transitions remain a threat.",
         summary="Home is ranked first.",
     )
+
+
+# ── Implementation generation decoupling tests (#39) ────────────────────
+
+
+def test_implementation_generation_for_legacy_key() -> None:
+    gen = _implementation_generation_for("football_1x2_coverage", "1.0.0")
+    assert gen is ImplementationGeneration.LEGACY_COVERAGE
+
+
+def test_implementation_generation_for_bounded_loss_v1_0() -> None:
+    gen = _implementation_generation_for("football_1x2_bounded_loss", "1.0.0")
+    assert gen is ImplementationGeneration.BOUNDED_LOSS_V1_0
+
+
+def test_implementation_generation_for_market_consensus_v1_1() -> None:
+    for version in ("1.1.0", "1.1.1", "1.2.0", "1.2.1", "1.1.5"):
+        gen = _implementation_generation_for("football_1x2_bounded_loss", version)
+        assert gen is ImplementationGeneration.MARKET_CONSENSUS_V1_1, (
+            f"version {version} should map to MARKET_CONSENSUS_V1_1"
+        )
+
+
+def test_implementation_generation_rejects_unknown_version_pattern() -> None:
+    with pytest.raises(LookupError, match="no implementation generation"):
+        _implementation_generation_for("football_1x2_bounded_loss", "2.0.0")
+
+
+def test_implementation_generation_rejects_unknown_key() -> None:
+    with pytest.raises(LookupError, match="unknown strategy key"):
+        _implementation_generation_for("nonexistent", "1.0.0")
+
+
+def test_shadow_version_uses_same_engine_as_live() -> None:
+    """A parameter-only shadow (e.g. 1.2.0) reuses the same v1.1 engine."""
+    shadow_def = DEFAULT_STRATEGY_DEFINITION.model_copy(
+        update={"version": "1.2.0", "lifecycle": StrategyLifecycle.SHADOW}
+    )
+    candidate = build_versioned_candidate(
+        shadow_def,
+        _market(),
+        _assessment(),
+        StrategyMode.CONSERVATIVE,
+    )
+    # Same behavior as live 1.1.1 with same parameters
+    live_candidate = build_versioned_candidate(
+        DEFAULT_STRATEGY_DEFINITION,
+        _market(),
+        _assessment(),
+        StrategyMode.CONSERVATIVE,
+    )
+    assert candidate.covered_outcomes == live_candidate.covered_outcomes
+    assert candidate.risk_budget_multiplier == live_candidate.risk_budget_multiplier
+
+
+def test_shadow_version_research_blockers_work() -> None:
+    """Research blockers function correctly for shadow versions."""
+    shadow_def = DEFAULT_STRATEGY_DEFINITION.model_copy(
+        update={"version": "1.2.0", "lifecycle": StrategyLifecycle.SHADOW}
+    )
+    blockers = research_blockers_for_definition(
+        shadow_def,
+        _market(),
+        _assessment(),
+    )
+    assert blockers == ()  # clean assessment
+
+
+def test_shadow_version_research_blockers_detect_problems() -> None:
+    """Shadow versions correctly detect research problems."""
+    shadow_def = DEFAULT_STRATEGY_DEFINITION.model_copy(
+        update={"version": "1.2.0", "lifecycle": StrategyLifecycle.SHADOW}
+    )
+    hard_veto = _assessment().model_copy(
+        update={"veto_reasons": ("90-minute settlement is unclear",)}
+    )
+    blockers = research_blockers_for_definition(
+        shadow_def,
+        _market(),
+        hard_veto,
+    )
+    assert "90-minute settlement is unclear" in blockers
+
+
+def test_code_revision_for_shadow_version_is_auditable() -> None:
+    """Shadow versions produce a sha256 content-based revision."""
+    revision = strategy_code_revision("football_1x2_bounded_loss", "1.2.0")
+    assert revision.startswith("sha256:")
+    # Same as 1.1.1 because same engine files
+    revision_111 = strategy_code_revision("football_1x2_bounded_loss", "1.1.1")
+    assert revision == revision_111
+
+
+def test_live_behavior_1_1_1_is_identical_to_pre_decoupling() -> None:
+    """Ensuring the refactored dispatch produces identical candidates."""
+    candidate = build_versioned_candidate(
+        DEFAULT_STRATEGY_DEFINITION,
+        _market(),
+        _assessment(),
+        StrategyMode.CONSERVATIVE,
+    )
+    assert candidate.covered_outcomes == (Outcome.HOME,)
+    assert candidate.instrument_token_id == "home"
+    assert candidate.max_loss_fraction == Decimal("0.20")
+    assert candidate.risk_budget_multiplier == Decimal("0.50")
+
+
+def test_unknown_strategy_version_still_raises() -> None:
+    """Version 2.0.0 (no implementation generation) still raises LookupError."""
+    unknown_def = DEFAULT_STRATEGY_DEFINITION.model_copy(update={"version": "2.0.0"})
+    with pytest.raises(LookupError, match="no implementation generation"):
+        build_versioned_candidate(
+            unknown_def,
+            _market(),
+            _assessment(),
+            StrategyMode.CONSERVATIVE,
+        )

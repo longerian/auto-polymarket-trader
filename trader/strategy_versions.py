@@ -1,7 +1,9 @@
 import hashlib
 import json
+import re
 from collections.abc import Mapping
 from decimal import Decimal, InvalidOperation
+from enum import StrEnum
 from pathlib import Path
 
 from trader.bounded_loss_strategy import build_bounded_loss_candidate
@@ -34,6 +36,49 @@ BOUNDED_LOSS_V1_1_0_CODE_REVISION = (
 )
 PAYLOAD_SCHEMA_VERSION = 2
 SUPPORTED_PAYLOAD_SCHEMA_VERSIONS = (1, 2)
+
+
+# ── Implementation generations ───────────────────────────────────────────
+#
+# Decouple implementation identity from exact semantic-version strings.
+# Multiple parameter-only versions (e.g. 1.1.0, 1.1.1, 1.2.0 shadow) can
+# reuse the same tested engine without adding hard-coded `if version == …`
+# branches.  Incompatible strategy logic requires a new generation.
+
+class ImplementationGeneration(StrEnum):
+    BOUNDED_LOSS_V1_0 = "bounded_loss_v1_0"
+    MARKET_CONSENSUS_V1_1 = "bounded_loss_market_consensus_v1_1"
+    LEGACY_COVERAGE = "legacy_coverage"
+
+
+def _implementation_generation_for(
+    strategy_key: str,
+    version: str,
+) -> ImplementationGeneration:
+    """Map a (key, version) pair to its implementation generation.
+
+    Historical exact-version branches are preserved for reproducibility.
+    Future parameter-only versions within the same minor series reuse
+    the same implementation generation without code changes.
+    """
+    if strategy_key == LEGACY_STRATEGY_KEY:
+        return ImplementationGeneration.LEGACY_COVERAGE
+
+    if strategy_key != STRATEGY_KEY:
+        raise LookupError(f"unknown strategy key: {strategy_key}")
+
+    # v1.0.x → bounded_loss_v1_0 engine
+    if re.fullmatch(r"1\.0\.\d+", version):
+        return ImplementationGeneration.BOUNDED_LOSS_V1_0
+
+    # v1.1.x and v1.2.x (parameter-only shadow variants) → market_consensus engine
+    if re.fullmatch(r"1\.[12]\.\d+", version):
+        return ImplementationGeneration.MARKET_CONSENSUS_V1_1
+
+    raise LookupError(
+        f"no implementation generation for {strategy_key} v{version}"
+    )
+
 
 BOUNDED_LOSS_V1_0_DEFINITION = StrategyDefinitionConfig(
     key=STRATEGY_KEY,
@@ -85,40 +130,44 @@ def build_versioned_candidate(
     research: ResearchAssessment,
     mode: StrategyMode,
 ) -> StrategyCandidate:
-    if definition.key == STRATEGY_KEY:
+    generation = _implementation_generation_for(definition.key, definition.version)
+
+    if generation is ImplementationGeneration.LEGACY_COVERAGE:
+        raw_threshold = definition.parameters.get("balanced_single_threshold")
+        if raw_threshold is None:
+            raise ValueError("balanced_single_threshold parameter is required")
+        try:
+            threshold = Decimal(raw_threshold)
+        except InvalidOperation as exc:
+            raise ValueError("balanced_single_threshold must be a decimal") from exc
+        if not Decimal("0") <= threshold <= Decimal("1"):
+            raise ValueError(
+                "balanced_single_threshold must be between zero and one"
+            )
+        return build_candidate(market, research, mode, threshold)
+
+    if generation is ImplementationGeneration.BOUNDED_LOSS_V1_0:
         fraction = _decimal_parameter(definition, "max_loss_fraction")
         if not Decimal("0") < fraction < Decimal("1"):
             raise ValueError("max_loss_fraction must be between zero and one")
-        if definition.version == "1.0.0":
-            return build_bounded_loss_candidate(market, research, fraction)
-        if definition.version in ("1.1.0", "1.1.1"):
-            parameters = _v1_1_parameters(definition)
-            return build_market_consensus_candidate(
-                market,
-                research,
-                max_loss_fraction=fraction,
-                minimum_top_probability=parameters["minimum_top_probability"],
-                minimum_top_gap=parameters["minimum_top_gap"],
-                strong_top_probability=parameters["strong_top_probability"],
-                strong_top_gap=parameters["strong_top_gap"],
-                standard_risk_multiplier=parameters[
-                    "standard_risk_multiplier"
-                ],
-                strong_risk_multiplier=parameters["strong_risk_multiplier"],
-            )
-        raise LookupError(f"unknown strategy version: {definition.version}")
-    if definition.key != LEGACY_STRATEGY_KEY:
-        raise LookupError(f"unknown strategy key: {definition.key}")
-    raw_threshold = definition.parameters.get("balanced_single_threshold")
-    if raw_threshold is None:
-        raise ValueError("balanced_single_threshold parameter is required")
-    try:
-        threshold = Decimal(raw_threshold)
-    except InvalidOperation as exc:
-        raise ValueError("balanced_single_threshold must be a decimal") from exc
-    if not Decimal("0") <= threshold <= Decimal("1"):
-        raise ValueError("balanced_single_threshold must be between zero and one")
-    return build_candidate(market, research, mode, threshold)
+        return build_bounded_loss_candidate(market, research, fraction)
+
+    # ImplementationGeneration.MARKET_CONSENSUS_V1_1
+    fraction = _decimal_parameter(definition, "max_loss_fraction")
+    if not Decimal("0") < fraction < Decimal("1"):
+        raise ValueError("max_loss_fraction must be between zero and one")
+    parameters = _v1_1_parameters(definition)
+    return build_market_consensus_candidate(
+        market,
+        research,
+        max_loss_fraction=fraction,
+        minimum_top_probability=parameters["minimum_top_probability"],
+        minimum_top_gap=parameters["minimum_top_gap"],
+        strong_top_probability=parameters["strong_top_probability"],
+        strong_top_gap=parameters["strong_top_gap"],
+        standard_risk_multiplier=parameters["standard_risk_multiplier"],
+        strong_risk_multiplier=parameters["strong_risk_multiplier"],
+    )
 
 
 def decode_strategy_candidate(
@@ -136,7 +185,13 @@ def research_blockers_for_definition(
 ) -> tuple[str, ...]:
     if not research.evidence:
         return ("research requires at least one evidence source",)
-    if definition.key != STRATEGY_KEY or definition.version == "1.0.0":
+
+    generation = _implementation_generation_for(definition.key, definition.version)
+
+    if (
+        generation is ImplementationGeneration.LEGACY_COVERAGE
+        or generation is ImplementationGeneration.BOUNDED_LOSS_V1_0
+    ):
         tradeable, reasons = research_is_tradeable(research)
         blockers = list(reasons if not tradeable else ())
         try:
@@ -158,9 +213,7 @@ def research_blockers_for_definition(
                 blockers.append("research ranking does not match market ordering")
         return tuple(dict.fromkeys(blockers))
 
-    if definition.version not in ("1.1.0", "1.1.1"):
-        return (f"unsupported research gate for {definition.version}",)
-
+    # ImplementationGeneration.MARKET_CONSENSUS_V1_1
     minimum_sources = _integer_parameter(definition, "minimum_evidence_sources")
     parameters = _v1_1_parameters(definition)
     return v1_1_research_blockers(
@@ -186,20 +239,29 @@ def strategy_code_revision(
         # computed from these two files before strategy families were split.
         # Preserve that committed identity while the new family evolves.
         return LEGACY_CODE_REVISION
+
     version = strategy_version or DEFAULT_STRATEGY_DEFINITION.version
     if strategy_key != STRATEGY_KEY:
         raise LookupError(f"unknown strategy key: {strategy_key}")
+
+    # Historical pinned revisions for retired versions
     if version == "1.0.0":
         return BOUNDED_LOSS_V1_0_CODE_REVISION
     if version == "1.1.0":
         return BOUNDED_LOSS_V1_1_0_CODE_REVISION
-    if version != "1.1.1":
-        raise LookupError(f"unknown strategy version: {version}")
-    paths = (
-        Path(__file__).with_name("bounded_loss_strategy.py"),
-        Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
-    )
-    return _content_revision(paths)
+
+    # 1.1.1+ and all future parameter-only versions reuse the content-based
+    # revision of the v1.1 engine files. This keeps the revision auditable
+    # while allowing new shadow versions without hard-coded branches.
+    generation = _implementation_generation_for(strategy_key, version)
+    if generation is ImplementationGeneration.MARKET_CONSENSUS_V1_1:
+        paths = (
+            Path(__file__).with_name("bounded_loss_strategy.py"),
+            Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
+        )
+        return _content_revision(paths)
+
+    raise LookupError(f"unknown strategy version: {version}")
 
 
 def _content_revision(paths: tuple[Path, ...]) -> str:
