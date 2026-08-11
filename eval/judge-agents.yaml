@@ -1,27 +1,52 @@
 # Judge Agent Configuration for Polymarket Research Dual-Judge Pipeline
 #
 # These agent configs define two isolated judge agents used by the
-# dual-judge pipeline. Each agent must be deployed as a separate OpenClaw
+# dual-judge pipeline. Each agent is deployed as a separate OpenClaw
 # agent to guarantee A/B independence (different sessions, different run_ids).
 #
-# Deployment (run by human operator on the OpenClaw host):
+# ── Deployment Guide (OpenClaw 2026.6.x) ──────────────────────────────
 #
-#   openclaw agent add polymarket-judge-a --model zai/glm-5.2
-#   openclaw agent add polymarket-judge-b --model zai/glm-5.2
+# 1. Create dedicated workspaces:
+#    mkdir -p ~/.openclaw/workspace-polymarket-judge-a
+#    mkdir -p ~/.openclaw/workspace-polymarket-judge-b
 #
-# After adding, restrict tools via:
+# 2. Add agents (plural "agents"):
+#    openclaw agents add polymarket-judge-a \
+#      --workspace ~/.openclaw/workspace-polymarket-judge-a \
+#      --model zai/glm-5.2 --non-interactive
 #
-#   openclaw agent update polymarket-judge-a --tools-allow ""
-#   openclaw agent update polymarket-judge-b --tools-allow ""
+#    openclaw agents add polymarket-judge-b \
+#      --workspace ~/.openclaw/workspace-polymarket-judge-b \
+#      --model zai/glm-5.2 --non-interactive
 #
-# (Judges receive a blind packet via prompt only — they do NOT need
-#  web/search/exec/filesystem tools. Their sole output is structured JSON.)
+# 3. Edit ~/.openclaw/openclaw.json agents.list entries to add:
+#    - "tools": { "deny": ["*"] }     ← prompt-only, no tools at all
+#    - "identity": { "name": "...", "emoji": "⚖️" }
 #
-# Alternatively, edit ~/.openclaw/config.yaml agents: section directly.
+#    Do NOT use tools.allow: [] — an empty allowlist can fail before
+#    the model prompt is submitted. Use tools.deny: ["*"] instead.
+#
+# 4. Add judge IDs to main agent's subagents.allowAgents:
+#    "subagents": {
+#      "allowAgents": ["polymarket-judge-a", "polymarket-judge-b"]
+#    }
+#
+# 5. Restart Gateway:
+#    openclaw gateway restart   (or use the gateway tool)
+#
+# 6. Verify:
+#    openclaw agents list --json
+#    → Confirm both judge agents appear with correct model/workspace.
+#
+#    Spawn a test session for each and confirm no tools are available:
+#      (via sessions_spawn agentId=polymarket-judge-a / -b)
+#
+# 7. Record distinct child session_key + run_id for A/B and store as
+#    provenance proof. The Python persistence layer (trader/dual_judge.py
+#    persist_judge_results) rejects same-session/same-run provenance.
 #
 # IMPORTANT: Same model is allowed for both judges, but they MUST run
-# in different sessions (different session_key and run_id). This is
-# enforced by trader/dual_judge.py persist_judge_results().
+# in different sessions (different session_key and run_id).
 
 agents:
   - id: polymarket-judge-a
@@ -33,7 +58,11 @@ agents:
       shell execution, or filesystem tools — the blind packet is the
       sole input.
     model: zai/glm-5.2
-    tools_allow: []  # no tools — prompt-only agent
+    tools:
+      deny: ["*"]  # prompt-only agent — no tools whatsoever
+    identity:
+      name: "Polymarket Judge A"
+      emoji: "⚖️"
     system_prompt: |
       You are an isolated research quality judge. You will receive a
       blind research packet (evidence with no hindsight data). Your
@@ -50,7 +79,11 @@ agents:
       agent to guarantee session independence. Must NOT have access
       to web search, shell execution, or filesystem tools.
     model: zai/glm-5.2
-    tools_allow: []  # no tools — prompt-only agent
+    tools:
+      deny: ["*"]  # prompt-only agent — no tools whatsoever
+    identity:
+      name: "Polymarket Judge B"
+      emoji: "⚖️"
     system_prompt: |
       You are an isolated research quality judge. You will receive a
       blind research packet (evidence with no hindsight data). Your
