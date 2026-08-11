@@ -93,8 +93,8 @@ class GroupMetrics:
     baseline_max_drawdown: float
     shadow_max_drawdown: float
     delta_max_drawdown: float
-    coverage_rate: float
-    no_trade_rate: float
+    coverage_rate: float | None  # None = unavailable (no authoritative recommendation source)
+    no_trade_rate: float | None  # None = unavailable
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -132,8 +132,8 @@ class GroupMetrics:
             "baseline_max_drawdown": round(self.baseline_max_drawdown, 6),
             "shadow_max_drawdown": round(self.shadow_max_drawdown, 6),
             "delta_max_drawdown": round(self.delta_max_drawdown, 6),
-            "coverage_rate": round(self.coverage_rate, 6),
-            "no_trade_rate": round(self.no_trade_rate, 6),
+            "coverage_rate": (None if self.coverage_rate is None else round(self.coverage_rate, 6)),
+            "no_trade_rate": (None if self.no_trade_rate is None else round(self.no_trade_rate, 6)),
         }
 
 
@@ -190,6 +190,7 @@ class PairedEvaluationResult:
     evidence_gaps: list[str]
     sample_window_start: str | None  # Earliest strategy created_at
     sample_window_end: str | None    # Latest resolved_at
+    pair_keys: list[str] = field(default_factory=list)  # Sorted deterministic pair identity keys
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -216,6 +217,7 @@ class PairedEvaluationResult:
             "evidence_gaps": self.evidence_gaps,
             "sample_window_start": self.sample_window_start,
             "sample_window_end": self.sample_window_end,
+            "pair_keys": self.pair_keys,
             "mutation_performed": False,
         }
 
@@ -256,6 +258,55 @@ class PairedEvidenceBundle:
 
 
 # ── Core evaluation ─────────────────────────────────────────────────────
+
+
+def _detect_duplicate_pairs(paired_rows: list[PairRow]) -> None:
+    """Detect duplicate authoritative pair identities.
+
+    If duplicate pair identities are found, raise ``ValueError`` so the
+    evaluation fails closed rather than silently inflating pair_count.
+    """
+    seen: set[str] = set()
+    for row in paired_rows:
+        if row.pair_key in seen:
+            raise ValueError(
+                f"Duplicate pair identity detected: {row.pair_key}. "
+                "Paired evaluation fails closed on duplicate pair identities."
+            )
+        seen.add(row.pair_key)
+
+
+def _validate_research_lineage(
+    conn: sqlite3.Connection,
+    paired_rows: list[PairRow],
+) -> list[str]:
+    """Validate research_run market/phase lineage.
+
+    Returns a list of mismatch descriptions. An empty list means all
+    lineages are consistent.
+    """
+    mismatches: list[str] = []
+    for row in paired_rows:
+        rr = conn.execute(
+            "SELECT market_id, phase FROM research_runs WHERE id = ?",
+            (row.research_id,),
+        ).fetchone()
+        if rr is None:
+            mismatches.append(
+                f"research_run {row.research_id} not found (pair {row.pair_key})"
+            )
+            continue
+        if rr["market_id"] != row.market_id:
+            mismatches.append(
+                f"research_run {row.research_id} market_id "
+                f"'{rr['market_id']}' != strategy market_id '{row.market_id}'"
+            )
+        if rr["phase"] != row.decision_phase:
+            mismatches.append(
+                f"research_run {row.research_id} phase "
+                f"'{rr['phase']}' != strategy decision_phase '{row.decision_phase}'"
+            )
+    return mismatches
 
 
 def load_paired_rows(
@@ -417,6 +468,7 @@ def load_paired_rows(
               WHERE s.market_id = l.market_id
                 AND s.decision_phase = l.decision_phase
                 AND s.research_id = l.research_id
+                AND s.market_snapshot_id = l.market_snapshot_id
                 AND s.strategy_definition_id = ?
           )
         """,
@@ -437,6 +489,7 @@ def load_paired_rows(
               WHERE l.market_id = s.market_id
                 AND l.decision_phase = s.decision_phase
                 AND l.research_id = s.research_id
+                AND l.market_snapshot_id = s.market_snapshot_id
                 AND l.strategy_definition_id = ?
           )
         """,
@@ -480,21 +533,12 @@ def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
     baseline_dd = float(_max_drawdown(baseline_returns))
     shadow_dd = float(_max_drawdown(shadow_returns))
 
-    # Coverage: execution_status != 'not_executed' means a trade/recommendation
-    # NOTE: execution_status represents fills/cash execution, not recommendation/block state
-    # We do NOT use execution_status as a proxy for live-vs-shadow recommendation coverage
-    # because coverage requires an authoritative decision source which we don't have here.
-    # Instead, we calculate what fraction had at least one executed strategy.
-    covered = sum(
-        1 for r in rows
-        if r.baseline_execution_status != "not_executed"
-        or r.shadow_execution_status != "not_executed"
-    )
-    no_trade = sum(
-        1 for r in rows
-        if r.baseline_execution_status == "not_executed"
-        and r.shadow_execution_status == "not_executed"
-    )
+    # Coverage/no-trade: execution_status represents fills/cash execution, not
+    # recommendation/block state. We do NOT compute coverage from execution_status
+    # because there is no authoritative persistent decision/recommendation source.
+    # These metrics are marked as unavailable (None).
+    coverage_rate: float | None = None
+    no_trade_rate: float | None = None
 
     return GroupMetrics(
         sample_count=n,
@@ -521,8 +565,8 @@ def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
         baseline_max_drawdown=baseline_dd,
         shadow_max_drawdown=shadow_dd,
         delta_max_drawdown=shadow_dd - baseline_dd,
-        coverage_rate=covered / n,
-        no_trade_rate=no_trade / n,
+        coverage_rate=coverage_rate,
+        no_trade_rate=no_trade_rate,
     )
 
 
@@ -565,6 +609,9 @@ def evaluate_paired(
     This is the main entry point. It queries the DB, computes paired metrics,
     and returns a structured result. It performs no writes.
 
+    All DB reads happen inside a single read-only transaction so the
+    report is built from one consistent snapshot.
+
     Args:
         db_path: Path to the SQLite database.
         strategy_key: Strategy key (e.g. 'football_1x2_bounded_loss').
@@ -585,9 +632,18 @@ def evaluate_paired(
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA query_only=ON")
     try:
+        # All reads in one transaction for snapshot consistency
+        conn.execute("BEGIN")
         paired_rows, unpaired_b, unpaired_s = load_paired_rows(
             conn, strategy_key, baseline_version, candidate_version
         )
+
+        # Fail-closed: detect duplicate pair identities
+        _detect_duplicate_pairs(paired_rows)
+
+        # Validate research_run market/phase lineage
+        lineage_mismatches = _validate_research_lineage(conn, paired_rows)
+        conn.execute("COMMIT")
     finally:
         conn.close()
 
@@ -651,6 +707,13 @@ def evaluate_paired(
         evidence_gaps.append("paired_sample_count_insufficient")
     if not actual_exec.cost_available:
         evidence_gaps.append("execution_cost_unavailable")
+    # Coverage metric unavailable: no authoritative recommendation/decision source
+    evidence_gaps.append(
+        "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+    )
+    # Report any lineage mismatches discovered
+    for mismatch in lineage_mismatches:
+        evidence_gaps.append(f"research_lineage_mismatch: {mismatch}")
 
     return PairedEvaluationResult(
         strategy_key=strategy_key,
@@ -670,12 +733,13 @@ def evaluate_paired(
         evidence_gaps=evidence_gaps,
         sample_window_start=sample_window_start,
         sample_window_end=sample_window_end,
+        pair_keys=sorted([r.pair_key for r in paired_rows]),
     )
 
 
 def build_evidence_bundle(
     evaluation: PairedEvaluationResult,
-    paired_rows: list[PairRow],
+    paired_rows: list[PairRow] | None = None,
     *,
     baseline_eval: EvalEvidence | None = None,
     candidate_eval: EvalEvidence | None = None,
@@ -684,8 +748,9 @@ def build_evidence_bundle(
     """Build an evidence bundle binding paired metrics with Eval/ResearchBench.
 
     Args:
-        evaluation: The paired evaluation result.
-        paired_rows: List of paired rows (for populating pair_keys).
+        evaluation: The paired evaluation result (includes pair_keys).
+        paired_rows: Optional list of paired rows. If provided, pair_keys are
+            derived from them; otherwise, ``evaluation.pair_keys`` is used.
         baseline_eval: Optional Eval evidence for the baseline.
         candidate_eval: Optional Eval evidence for the candidate.
         researchbench_metrics: Optional ResearchBench/VetoBench metrics.
@@ -697,18 +762,24 @@ def build_evidence_bundle(
 
     # Validate Eval evidence version/provenance binding
     if candidate_eval is not None:
-        evidence_gaps.append("candidate_eval_incomplete" if not _eval_version_matches(candidate_eval, evaluation.candidate_version) else "candidate_eval_bound")
+        if _eval_version_matches(candidate_eval, evaluation.strategy_key, evaluation.candidate_version):
+            evidence_gaps.append("candidate_eval_bound")
+        else:
+            evidence_gaps.append("candidate_eval_provenance_mismatch")
     else:
         evidence_gaps.append("candidate_eval_missing")
 
     if baseline_eval is not None:
-        evidence_gaps.append("baseline_eval_bound")
+        if _eval_version_matches(baseline_eval, evaluation.strategy_key, evaluation.baseline_version):
+            evidence_gaps.append("baseline_eval_bound")
+        else:
+            evidence_gaps.append("baseline_eval_provenance_mismatch")
     else:
         evidence_gaps.append("baseline_eval_missing")
 
     if researchbench_metrics is None:
         evidence_gaps.append("researchbench_vetobench_unavailable")
-    elif not _researchbench_provenance_ok(researchbench_metrics, evaluation.candidate_version):
+    elif not _researchbench_provenance_ok(researchbench_metrics, evaluation.strategy_key, evaluation.candidate_version):
         evidence_gaps.append("researchbench_provenance_mismatch")
     else:
         evidence_gaps.append("researchbench_bound")
@@ -716,8 +787,12 @@ def build_evidence_bundle(
     # Deduplicate
     evidence_gaps = list(dict.fromkeys(evidence_gaps))
 
-    # Extract deterministic pair_keys from paired_rows
-    pair_keys = sorted([r.pair_key for r in paired_rows])
+    # Extract deterministic pair_keys: prefer evaluation.pair_keys (single
+    # read snapshot), fall back to paired_rows for backward compatibility.
+    if paired_rows is not None:
+        pair_keys = sorted([r.pair_key for r in paired_rows])
+    else:
+        pair_keys = list(evaluation.pair_keys)
 
     return PairedEvidenceBundle(
         baseline_strategy_version=evaluation.baseline_version,
@@ -776,29 +851,48 @@ def _empty_group_metrics() -> GroupMetrics:
         baseline_max_drawdown=0.0,
         shadow_max_drawdown=0.0,
         delta_max_drawdown=0.0,
-        coverage_rate=0.0,
-        no_trade_rate=0.0,
+        coverage_rate=None,
+        no_trade_rate=None,
     )
 
 
-def _eval_version_matches(eval_evidence: EvalEvidence, version: str) -> bool:
+def _eval_version_matches(
+    eval_evidence: EvalEvidence,
+    expected_strategy_key: str,
+    expected_version: str,
+) -> bool:
     """Check if Eval evidence is bound to the correct strategy version.
 
-    This is a placeholder for proper version binding. In a real implementation,
-    the Eval evidence would include a version field that we would check.
-    For now, we assume any Eval evidence is potentially mismatched.
+    Eval evidence must include ``strategy_key`` and ``version`` fields that
+    match the expected baseline/candidate.  Unbound Eval (no version info)
+    returns False so the promotion gate holds.
     """
-    # TODO: Implement proper version checking when Eval evidence structure includes version
-    return True  # Assume match for now - this should be enhanced
+    if eval_evidence.strategy_key is None or eval_evidence.version is None:
+        return False
+    return (
+        eval_evidence.strategy_key == expected_strategy_key
+        and eval_evidence.version == expected_version
+    )
 
 
 def _researchbench_provenance_ok(
-    metrics: dict[str, Any], version: str
+    metrics: dict[str, Any],
+    expected_strategy_key: str,
+    expected_version: str,
 ) -> bool:
     """Check if ResearchBench/VetoBench metrics are attributable to the correct version.
 
-    This is a placeholder for proper provenance validation. In a real implementation,
-    the metrics would include provenance information.
+    Expected keys in *metrics*:
+    - ``strategy_key`` – must match.
+    - ``version`` – must match.
+
+    If provenance keys are absent the metrics are considered unbound → False.
     """
-    # TODO: Implement proper provenance checking when ResearchBench structure includes provenance
-    return True  # Assume OK for now - this should be enhanced
+    rb_strategy_key = metrics.get("strategy_key")
+    rb_version = metrics.get("version")
+    if rb_strategy_key is None or rb_version is None:
+        return False
+    return (
+        str(rb_strategy_key) == expected_strategy_key
+        and str(rb_version) == expected_version
+    )

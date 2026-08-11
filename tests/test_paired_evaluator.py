@@ -474,8 +474,8 @@ def test_group_metrics_computation_basic() -> None:
     assert metrics.delta_hit_rate == 0.5
     assert metrics.baseline_cumulative_return == 0.0
     assert metrics.shadow_cumulative_return == 1.0
-    assert metrics.coverage_rate == 0.5  # one pair has executed baseline
-    assert metrics.no_trade_rate == 0.5  # one pair both not_executed
+    assert metrics.coverage_rate is None  # coverage unavailable (no authoritative recommendation source)
+    assert metrics.no_trade_rate is None  # no_trade unavailable
 
 
 def test_group_metrics_empty_returns_none() -> None:
@@ -584,31 +584,27 @@ def test_read_only_mode(tmp_path: Path) -> None:
 def test_pair_keys_in_bundle(tmp_path: Path) -> None:
     """Test that evidence bundle includes populated pair_keys."""
     db_path = _build_test_db(tmp_path)
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    try:
-        paired_rows, _, _ = load_paired_rows(
-            conn, "football_1x2_bounded_loss", "1.1.1", "1.2.0"
-        )
-    finally:
-        conn.close()
-    
+
     evaluation = evaluate_paired(db_path, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # build_evidence_bundle gets pair_keys from evaluation (single-read-snapshot)
     bundle = build_evidence_bundle(
         evaluation,
-        paired_rows,
-        baseline_eval=EvalEvidence(passed=True, pass_rate=0.95),
-        candidate_eval=EvalEvidence(passed=True, pass_rate=0.96),
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.95,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=True, pass_rate=0.96,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",
+        ),
     )
-    
+
     assert len(bundle.pair_keys) > 0
-    assert all(
-        ":" in key and "market_snapshot_id" not in key
-        for key in bundle.pair_keys
-    )  # Pair keys should be deterministic
     # Check that pair_keys are sorted and unique
     assert len(bundle.pair_keys) == len(set(bundle.pair_keys))
     assert bundle.pair_keys == sorted(bundle.pair_keys)
+    # Verify evaluation also carries pair_keys
+    assert len(evaluation.pair_keys) == len(bundle.pair_keys)
 
 
 def test_sample_window_metadata(tmp_path: Path) -> None:
@@ -866,3 +862,224 @@ def test_shadow_version_not_found_raises(tmp_path: Path) -> None:
     db = _build_test_db(tmp_path)
     with pytest.raises(LookupError):
         evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "99.0.0")
+
+
+# ── Blocker 2: Coverage/no-trade unavailable tests ───────────────────────
+
+
+def test_coverage_rate_is_none(tmp_path: Path) -> None:
+    """coverage_rate must be None (unavailable, not fabricated from execution_status)."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.overall.coverage_rate is None
+    assert result.overall.no_trade_rate is None
+
+
+def test_coverage_metric_unavailable_in_evidence_gaps(tmp_path: Path) -> None:
+    """evidence_gaps must include coverage_metric_unavailable."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert any("coverage_metric_unavailable" in gap for gap in result.evidence_gaps)
+
+
+def test_coverage_none_in_to_dict(tmp_path: Path) -> None:
+    """to_dict() must show coverage_rate/no_trade_rate as None."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    d = result.to_dict()
+    assert d["overall"]["coverage_rate"] is None
+    assert d["overall"]["no_trade_rate"] is None
+
+
+# ── Blocker 3: Evidence snapshot / pair integrity tests ──────────────────
+
+
+def test_duplicate_pair_identity_fails_closed(tmp_path: Path) -> None:
+    """Duplicate pair identity → ValueError (fail-closed)."""
+    from trader.paired_evaluator import _detect_duplicate_pairs, PairRow
+    rows = [
+        PairRow(
+            pair_key="dup", market_id="m1", decision_phase="T24",
+            research_id="r1", market_snapshot_id=1, league="epl",
+            baseline_strategy_id="b1", shadow_strategy_id="s1",
+            baseline_decision_hit=1, shadow_decision_hit=1,
+            baseline_decision_return=Decimal("0.5"),
+            shadow_decision_return=Decimal("0.5"),
+            baseline_execution_status="not_executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=None,
+            baseline_executed_cost=None,
+            baseline_risk_budget_multiplier=Decimal("1"),
+            shadow_risk_budget_multiplier=Decimal("1"),
+            created_at="2026-08-01", resolved_at="2026-08-02",
+        ),
+        PairRow(
+            pair_key="dup", market_id="m1", decision_phase="T24",
+            research_id="r1", market_snapshot_id=1, league="epl",
+            baseline_strategy_id="b2", shadow_strategy_id="s2",
+            baseline_decision_hit=0, shadow_decision_hit=0,
+            baseline_decision_return=Decimal("-0.5"),
+            shadow_decision_return=Decimal("-0.5"),
+            baseline_execution_status="not_executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=None,
+            baseline_executed_cost=None,
+            baseline_risk_budget_multiplier=Decimal("1"),
+            shadow_risk_budget_multiplier=Decimal("1"),
+            created_at="2026-08-01", resolved_at="2026-08-02",
+        ),
+    ]
+    with pytest.raises(ValueError, match="Duplicate pair identity"):
+        _detect_duplicate_pairs(rows)
+
+
+def test_no_duplicate_pairs_passes() -> None:
+    """No duplicate pair identities → no error."""
+    from trader.paired_evaluator import _detect_duplicate_pairs, PairRow
+    rows = [
+        PairRow(
+            pair_key="k1", market_id="m1", decision_phase="T24",
+            research_id="r1", market_snapshot_id=1, league="epl",
+            baseline_strategy_id="b1", shadow_strategy_id="s1",
+            baseline_decision_hit=1, shadow_decision_hit=1,
+            baseline_decision_return=Decimal("0.5"),
+            shadow_decision_return=Decimal("0.5"),
+            baseline_execution_status="not_executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=None,
+            baseline_executed_cost=None,
+            baseline_risk_budget_multiplier=Decimal("1"),
+            shadow_risk_budget_multiplier=Decimal("1"),
+            created_at="2026-08-01", resolved_at="2026-08-02",
+        ),
+        PairRow(
+            pair_key="k2", market_id="m2", decision_phase="T24",
+            research_id="r2", market_snapshot_id=2, league="epl",
+            baseline_strategy_id="b2", shadow_strategy_id="s2",
+            baseline_decision_hit=0, shadow_decision_hit=0,
+            baseline_decision_return=Decimal("-0.5"),
+            shadow_decision_return=Decimal("-0.5"),
+            baseline_execution_status="not_executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=None,
+            baseline_executed_cost=None,
+            baseline_risk_budget_multiplier=Decimal("1"),
+            shadow_risk_budget_multiplier=Decimal("1"),
+            created_at="2026-08-01", resolved_at="2026-08-02",
+        ),
+    ]
+    _detect_duplicate_pairs(rows)  # Should not raise
+
+
+def test_single_read_snapshot_consistency(tmp_path: Path) -> None:
+    """All evaluation data comes from one read — pair_keys in evaluation match bundle."""
+    db = _build_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    bundle = build_evidence_bundle(evaluation)
+    # pair_keys from evaluation (single read) match pair_keys in bundle
+    assert evaluation.pair_keys == bundle.pair_keys
+    assert len(evaluation.pair_keys) == evaluation.pair_count
+
+
+def test_evaluation_includes_pair_keys(tmp_path: Path) -> None:
+    """PairedEvaluationResult carries pair_keys from single-read snapshot."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert hasattr(result, "pair_keys")
+    assert len(result.pair_keys) == result.pair_count
+    assert result.pair_keys == sorted(result.pair_keys)
+    # pair_keys include market_snapshot_id component
+    assert all("market_snapshot_id" not in k for k in result.pair_keys)  # pair_key format uses snapshot_id as component, not the literal string
+
+
+def test_snapshot_mismatch_counted_as_unpaired(tmp_path: Path) -> None:
+    """Rows with different market_snapshot_id are counted as unpaired."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+    conn.row_factory = sqlite3.Row
+
+    # Insert a baseline strategy with a different snapshot_id
+    # This should NOT pair with the existing shadow strategies (different snapshot)
+    conn.execute(
+        """INSERT INTO markets(market_id, event_id, league, title, starts_at,
+           rules, rules_verified, neg_risk, payload_json)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("market_snap_mismatch", "event_sm", "epl", "Snap Mismatch",
+         "2026-08-01T00:00:00Z", "rules", 1, 0, "{}"),
+    )
+    conn.execute(
+        """INSERT INTO market_snapshots(id, market_id, captured_at, payload_json)
+           VALUES(?, ?, ?, ?)""",
+        (777, "market_snap_mismatch", "2026-08-01T00:00:00Z", "{}"),
+    )
+    conn.execute(
+        """INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+           VALUES(?, ?, ?, ?, ?)""",
+        ("research_snap_mismatch", "market_snap_mismatch", "T24",
+         "2026-08-01T00:00:00Z", "{}"),
+    )
+    conn.execute(
+        """INSERT INTO market_resolutions(market_id, resolved_at, winning_outcome, source, payload_json)
+           VALUES(?, ?, ?, ?, ?)""",
+        ("market_snap_mismatch", "2026-08-02T00:00:00Z", "home", "gamma", "{}"),
+    )
+
+    # Baseline strategy with snapshot 777
+    import json as _json
+    baseline_payload = _json.dumps({"risk_budget_multiplier": "1.0"})
+    conn.execute(
+        """INSERT INTO strategies(id, research_id, market_id, mode, is_baseline, status,
+           valid_until, payload_json, strategy_definition_id, market_snapshot_id,
+           decision_phase, payload_schema_version, definition_lifecycle,
+           parameters_json, code_revision, created_at)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("strat-snap-b", "research_snap_mismatch", "market_snap_mismatch",
+         "conservative", 1, "candidate", "2026-08-02T00:00:00Z",
+         baseline_payload, 1, 777, "T24", 2, "live", "{}", "rev1",
+         "2026-08-01T00:00:00Z"),
+    )
+    conn.execute(
+        """INSERT INTO strategy_results(strategy_id, market_id, resolved_at, winning_outcome,
+           decision_hit, decision_return_per_share, execution_status, realized_pnl, executed_cost, payload_json)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("strat-snap-b", "market_snap_mismatch", "2026-08-02T00:00:00Z",
+         "home", 1, "0.50", "not_executed", None, None, "{}"),
+    )
+
+    # Shadow strategy with DIFFERENT snapshot (888) — same market/phase/research
+    conn.execute(
+        """INSERT INTO market_snapshots(id, market_id, captured_at, payload_json)
+           VALUES(?, ?, ?, ?)""",
+        (888, "market_snap_mismatch", "2026-08-01T00:00:00Z", "{}"),
+    )
+    shadow_payload = _json.dumps({"risk_budget_multiplier": "1.0"})
+    conn.execute(
+        """INSERT INTO strategies(id, research_id, market_id, mode, is_baseline, status,
+           valid_until, payload_json, strategy_definition_id, market_snapshot_id,
+           decision_phase, payload_schema_version, definition_lifecycle,
+           parameters_json, code_revision, created_at)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("strat-snap-s", "research_snap_mismatch", "market_snap_mismatch",
+         "conservative", 0, "candidate", "2026-08-02T00:00:00Z",
+         shadow_payload, 2, 888, "T24", 2, "shadow", "{}", "rev2",
+         "2026-08-01T00:00:00Z"),
+    )
+    conn.execute(
+        """INSERT INTO strategy_results(strategy_id, market_id, resolved_at, winning_outcome,
+           decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("strat-snap-s", "market_snap_mismatch", "2026-08-02T00:00:00Z",
+         "home", 0, "-0.50", "not_executed", None, "{}"),
+    )
+
+    conn.commit()
+    conn.close()
+
+    # Evaluate — the snapshot-mismatch pair should be counted as unpaired, not paired
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # The original 17 pairs are unchanged
+    assert result.pair_count == 17
+    # The snapshot-mismatch baseline should be counted as unpaired
+    assert result.unpaired_baseline_count >= 2  # original unpaired + new snapshot mismatch
+    # The snapshot-mismatch shadow should be counted as unpaired
+    assert result.unpaired_shadow_count >= 1

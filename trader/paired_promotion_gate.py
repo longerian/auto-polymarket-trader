@@ -92,6 +92,28 @@ def evaluate_paired_promotion_gate(
     # Check: baseline eval present (for regression checks)
     checks["baseline_eval_present"] = baseline_eval is not None
 
+    # Check: candidate eval provenance (version binding)
+    # Unbound or mismatched eval → HOLD (not READY)
+    from trader.paired_evaluator import _eval_version_matches
+    if candidate_eval is not None:
+        checks["candidate_eval_provenance"] = _eval_version_matches(
+            candidate_eval,
+            evaluation.strategy_key,
+            evaluation.candidate_version,
+        )
+    else:
+        checks["candidate_eval_provenance"] = False
+
+    # Check: baseline eval provenance (version binding)
+    if baseline_eval is not None:
+        checks["baseline_eval_provenance"] = _eval_version_matches(
+            baseline_eval,
+            evaluation.strategy_key,
+            evaluation.baseline_version,
+        )
+    else:
+        checks["baseline_eval_provenance"] = False
+
     # Check: candidate eval hard pass
     if candidate_eval is not None:
         checks["candidate_eval_hard_pass"] = candidate_eval.passed
@@ -152,6 +174,14 @@ def evaluate_paired_promotion_gate(
         evaluation.overall.shadow_max_drawdown
         <= evaluation.overall.baseline_max_drawdown
         + drawdown_regression_tolerance
+    )
+
+    # Check: coverage evidence available
+    # Coverage is currently unavailable (no authoritative recommendation source)
+    # If unavailable and required, gate holds.
+    checks["coverage_evidence_available"] = (
+        evaluation.overall.coverage_rate is not None
+        and evaluation.overall.no_trade_rate is not None
     )
 
     # Determine outcome

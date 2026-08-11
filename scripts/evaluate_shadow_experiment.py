@@ -23,7 +23,6 @@ if str(ROOT) not in sys.path:
 from trader.paired_evaluator import (
     evaluate_paired,
     build_evidence_bundle,
-    load_paired_rows,
 )  # noqa: E402
 from trader.paired_promotion_gate import evaluate_paired_promotion_gate  # noqa: E402
 from trader.promotion_gate import load_eval_evidence  # noqa: E402
@@ -61,23 +60,8 @@ def main() -> int:
         load_eval_evidence(args.candidate_eval) if args.candidate_eval else None
     )
 
-    # Run paired evaluation
-    # We need to open the DB to get paired_rows for the evidence bundle
-    import sqlite3
-    from pathlib import Path
-    db_path_str = str(Path(args.db).resolve())
-    if not Path(db_path_str).exists():
-        raise FileNotFoundError(f"Database not found: {db_path_str}")
-    conn = sqlite3.connect(f"file:{db_path_str}?mode=ro", uri=True)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA query_only=ON")
-    try:
-        paired_rows, _, _ = load_paired_rows(
-            conn, args.strategy_key, args.baseline_version, args.candidate_version
-        )
-    finally:
-        conn.close()
-
+    # Run paired evaluation — all DB reads happen inside one read-only
+    # transaction in evaluate_paired(), ensuring snapshot consistency.
     evaluation = evaluate_paired(
         args.db,
         args.strategy_key,
@@ -87,10 +71,10 @@ def main() -> int:
         candidate_eval=candidate_eval,
     )
 
-    # Build evidence bundle with paired_rows for pair_keys
+    # Build evidence bundle using pair_keys from the same evaluation result
+    # (no separate DB read needed — single-read-snapshot design)
     bundle = build_evidence_bundle(
         evaluation,
-        paired_rows,
         baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
     )

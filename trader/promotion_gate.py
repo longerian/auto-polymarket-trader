@@ -49,6 +49,8 @@ class EvalEvidence:
     veto_precision: float | None = None
     veto_recall: float | None = None
     false_veto_rate: float | None = None
+    strategy_key: str | None = None
+    version: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -57,6 +59,8 @@ class EvalEvidence:
             "veto_precision": self.veto_precision,
             "veto_recall": self.veto_recall,
             "false_veto_rate": self.false_veto_rate,
+            "strategy_key": self.strategy_key,
+            "version": self.version,
         }
 
 
@@ -160,12 +164,16 @@ def load_eval_evidence(path: str | Path) -> EvalEvidence:
             else (1.0 if passed else 0.0)
         )
     veto = raw.get("veto_metrics") if isinstance(raw.get("veto_metrics"), dict) else {}
+    strategy_key = raw.get("strategy_key")
+    version = raw.get("version")
     return EvalEvidence(
         passed=passed,
         pass_rate=float(pass_rate),
         veto_precision=_optional_float(veto.get("veto_precision")),
         veto_recall=_optional_float(veto.get("veto_recall")),
         false_veto_rate=_optional_float(veto.get("false_veto_rate")),
+        strategy_key=str(strategy_key) if strategy_key is not None else None,
+        version=str(version) if version is not None else None,
     )
 
 

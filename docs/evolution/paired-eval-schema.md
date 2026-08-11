@@ -35,10 +35,10 @@ The output JSON has two top-level keys:
 | `baseline_strategy_version` | string | Baseline (live) version |
 | `candidate_strategy_version` | string | Candidate (shadow) version |
 | `pair_count` | int | Number of paired observations |
-| `pair_keys` | string[] | Pair identity keys |
+| `pair_keys` | string[] | Pair identity keys (from single-read snapshot) |
 | `paired_metrics` | object | Full paired evaluation (see below) |
-| `baseline_eval` | object\|null | Baseline Eval evidence |
-| `candidate_eval` | object\|null | Candidate Eval evidence |
+| `baseline_eval` | object\|null | Baseline Eval evidence (with provenance) |
+| `candidate_eval` | object\|null | Candidate Eval evidence (with provenance) |
 | `researchbench_metrics` | object\|null | ResearchBench/VetoBench metrics |
 | `evidence_gaps` | string[] | Identified evidence gaps |
 | `clv_status` | string | Always "unavailable/not_authoritative" |
@@ -77,8 +77,20 @@ Each group (overall, subgroups) contains:
 | `baseline_max_drawdown` | float | Max drawdown on baseline return sequence |
 | `shadow_max_drawdown` | float | Max drawdown on shadow return sequence |
 | `delta_max_drawdown` | float | Shadow - baseline drawdown |
-| `coverage_rate` | float | Fraction of pairs with a trade/recommendation |
-| `no_trade_rate` | float | Fraction of pairs blocked by both |
+| `coverage_rate` | null | **Unavailable** — no authoritative recommendation/decision source persisted |
+| `no_trade_rate` | null | **Unavailable** — no authoritative recommendation/decision source persisted |
+
+### Coverage / No-Trade Metric Status
+
+Coverage and no-trade rates are **unavailable** (`null`). These metrics
+would require an authoritative persistent decision/recommendation source
+to distinguish "no recommendation issued" from "recommendation blocked".
+`execution_status` is **not** a valid proxy because it represents
+fills/cash execution, not recommendation/block state.
+
+The evidence gap `coverage_metric_unavailable` is always reported.
+The promotion gate holds (`coverage_evidence_available` check) when
+coverage is unavailable.
 
 ## Subgroups
 
@@ -101,11 +113,49 @@ Each group (overall, subgroups) contains:
 A pair is defined by:
 
 ```
-strategy_key + market_id + decision_phase + research_run_id
+strategy_key + market_id + decision_phase + research_run_id + market_snapshot_id
 ```
 
-Both baseline and shadow must share the same market, decision phase, and
-research lineage to be paired. T24 and T2 decisions are never cross-paired.
+Both baseline and shadow must share the same market, decision phase,
+research lineage, **and authoritative market snapshot** to be paired.
+T24 and T2 decisions are never cross-paired. Different market snapshots
+for the same market/phase/research are correctly treated as unpaired.
+
+### Duplicate Pair Detection
+
+If two or more rows produce the same pair identity, the evaluation
+**fails closed** (raises `ValueError`) rather than silently inflating
+`pair_count`.
+
+### Single-Read Snapshot Consistency
+
+The entire report is built from a **single read-only transaction**.
+The CLI does not issue separate DB queries for pair keys and metrics,
+eliminating the risk of inconsistent data if settlements change between
+reads.
+
+## Eval Evidence Provenance
+
+Eval evidence **must** include `strategy_key` and `version` fields that
+match the expected baseline/candidate. This ensures the eval was actually
+run against the strategy version under consideration.
+
+| Field | Type | Description |
+|---|---|---|
+| `strategy_key` | string\|null | Strategy key (e.g. `football_1x2_bounded_loss`) |
+| `version` | string\|null | Strategy version (e.g. `1.2.0`) |
+
+- **Bound eval** (correct `strategy_key` + `version`): eligible for READY
+- **Unbound eval** (missing `strategy_key`/`version`): → HOLD
+- **Version mismatch**: → HOLD
+
+The promotion gate checks both `candidate_eval_provenance` and
+`baseline_eval_provenance`.
+
+### ResearchBench Provenance
+
+ResearchBench/VetoBench metrics similarly require `strategy_key` and
+`version` for provenance validation.
 
 ## Actual Execution Metrics
 
@@ -118,8 +168,11 @@ metrics are reported.
 The paired promotion gate is read-only and extends the existing promotion gate:
 
 - Missing/incomplete candidate evidence → **HOLD**
+- Unbound or version-mismatched candidate eval → **HOLD**
+- Coverage metric unavailable → **HOLD**
 - Hard Eval failure → **REJECT**
 - Enough paired samples + no configured regressions + required Eval pass
+  + all provenance checks pass + coverage available
   → **READY_FOR_HUMAN_REVIEW**
 - `mutation_performed` is always `false`
 - No auto-promote

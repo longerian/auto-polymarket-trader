@@ -429,18 +429,27 @@ def _build_large_test_db(tmp_path: Path) -> Path:
 
 
 def test_ready_for_human_review_with_30_pairs(tmp_path: Path) -> None:
-    """READY_FOR_HUMAN_REVIEW with >=30 pairs, no regressions, mutation_performed=false."""
+    """With >=30 pairs, correct eval provenance, no regressions → HOLD only for coverage gap.
+
+    Coverage metric is currently unavailable (no authoritative recommendation source),
+    so the gate correctly holds. All other checks including eval provenance pass.
+    """
     db = _build_large_test_db(tmp_path)
     evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
-    
+
     # Verify we have enough pairs
     assert evaluation.pair_count >= 30
-    
-    # Create passing Eval evidence
-    baseline_eval = EvalEvidence(passed=True, pass_rate=0.67, veto_precision=0.9, veto_recall=0.8)
-    candidate_eval = EvalEvidence(passed=True, pass_rate=0.75, veto_precision=0.92, veto_recall=0.85)
-    
-    # With enough samples, passing evals, and no regressions (shadow is better), should be READY
+
+    # Create passing Eval evidence with provenance binding
+    baseline_eval = EvalEvidence(
+        passed=True, pass_rate=0.67, veto_precision=0.9, veto_recall=0.8,
+        strategy_key="football_1x2_bounded_loss", version="1.1.1",
+    )
+    candidate_eval = EvalEvidence(
+        passed=True, pass_rate=0.75, veto_precision=0.92, veto_recall=0.85,
+        strategy_key="football_1x2_bounded_loss", version="1.2.0",
+    )
+
     result = evaluate_paired_promotion_gate(
         evaluation,
         baseline_eval=baseline_eval,
@@ -451,17 +460,119 @@ def test_ready_for_human_review_with_30_pairs(tmp_path: Path) -> None:
         drawdown_regression_tolerance=0.5,
         eval_pass_rate_regression_tolerance=0.1,
     )
-    
-    assert result.outcome == "READY_FOR_HUMAN_REVIEW"
+
+    # Coverage is unavailable → HOLD (correct fail-closed behavior)
+    assert result.outcome == "HOLD"
     assert result.mutation_performed is False
-    assert result.to_dict()["mutation_performed"] is False
-    # Check that regression checks pass
+    assert "coverage_evidence_available" in result.reasons
+    # All other checks pass
     assert result.checks.get("paired_sample_size", False) is True
     assert result.checks.get("confidence_tier", False) is True
     assert result.checks.get("candidate_eval_present", False) is True
     assert result.checks.get("baseline_eval_present", False) is True
     assert result.checks.get("candidate_eval_hard_pass", False) is True
-    assert result.checks.get("eval_pass_rate_non_regression", True) is True  # Shadow 75% vs baseline 67%
-    assert result.checks.get("veto_precision_non_regression", True) is True  # 0.92 vs 0.9
-    assert result.checks.get("veto_recall_non_regression", True) is True  # 0.85 vs 0.8
+    assert result.checks.get("candidate_eval_provenance", False) is True
+    assert result.checks.get("baseline_eval_provenance", False) is True
+    assert result.checks.get("eval_pass_rate_non_regression", True) is True
+    assert result.checks.get("veto_precision_non_regression", True) is True
+    assert result.checks.get("veto_recall_non_regression", True) is True
     assert result.checks.get("paired_hit_rate_non_regression", False) is True  # Shadow better
+
+
+# ── Blocker 1: Eval provenance tests ─────────────────────────────────────
+
+
+def test_wrong_eval_version_holds(tmp_path: Path) -> None:
+    """candidate_eval with wrong version → HOLD (provenance mismatch)."""
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.9,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=True, pass_rate=0.95,
+            strategy_key="football_1x2_bounded_loss", version="1.3.0",  # Wrong version
+        ),
+        min_paired_samples=1,
+        hit_rate_regression_tolerance=1.0,
+        cumulative_return_regression_tolerance=100.0,
+        drawdown_regression_tolerance=100.0,
+    )
+    assert result.outcome == "HOLD"
+    assert "candidate_eval_provenance" in result.reasons
+    assert result.mutation_performed is False
+
+
+def test_wrong_strategy_key_holds(tmp_path: Path) -> None:
+    """candidate_eval with wrong strategy_key → HOLD (provenance mismatch)."""
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.9,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=True, pass_rate=0.95,
+            strategy_key="wrong_strategy", version="1.2.0",  # Wrong strategy_key
+        ),
+        min_paired_samples=1,
+        hit_rate_regression_tolerance=1.0,
+        cumulative_return_regression_tolerance=100.0,
+        drawdown_regression_tolerance=100.0,
+    )
+    assert result.outcome == "HOLD"
+    assert "candidate_eval_provenance" in result.reasons
+
+
+def test_unbound_eval_holds(tmp_path: Path) -> None:
+    """Eval without version/strategy_key info → HOLD (unbound)."""
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(passed=True, pass_rate=0.9),  # No strategy_key/version
+        candidate_eval=EvalEvidence(passed=True, pass_rate=0.95),  # No strategy_key/version
+        min_paired_samples=1,
+        hit_rate_regression_tolerance=1.0,
+        cumulative_return_regression_tolerance=100.0,
+        drawdown_regression_tolerance=100.0,
+    )
+    assert result.outcome == "HOLD"
+    assert "candidate_eval_provenance" in result.reasons
+    assert "baseline_eval_provenance" in result.reasons
+
+
+def test_correct_eval_version_passes_provenance(tmp_path: Path) -> None:
+    """Eval with correct strategy_key+version passes provenance check.
+
+    Even though coverage gap keeps the overall outcome at HOLD, the
+    provenance checks themselves should be True.
+    """
+    db = _build_large_test_db(tmp_path)
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=EvalEvidence(
+            passed=True, pass_rate=0.67,
+            strategy_key="football_1x2_bounded_loss", version="1.1.1",
+        ),
+        candidate_eval=EvalEvidence(
+            passed=True, pass_rate=0.75,
+            strategy_key="football_1x2_bounded_loss", version="1.2.0",
+        ),
+        min_paired_samples=30,
+        hit_rate_regression_tolerance=0.05,
+        cumulative_return_regression_tolerance=0.5,
+        drawdown_regression_tolerance=0.5,
+        eval_pass_rate_regression_tolerance=0.1,
+    )
+    # Provenance checks pass
+    assert result.checks["candidate_eval_provenance"] is True
+    assert result.checks["baseline_eval_provenance"] is True
+    # Overall outcome is HOLD because coverage is unavailable (fail-closed)
+    assert "coverage_evidence_available" in result.reasons
