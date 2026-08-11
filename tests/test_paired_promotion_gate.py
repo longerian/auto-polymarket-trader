@@ -429,10 +429,12 @@ def _build_large_test_db(tmp_path: Path) -> Path:
 
 
 def test_ready_for_human_review_with_30_pairs(tmp_path: Path) -> None:
-    """With >=30 pairs, correct eval provenance, no regressions → HOLD only for coverage gap.
+    """With >=30 pairs, correct eval provenance, no regressions → READY_FOR_HUMAN_REVIEW.
 
     Coverage metric is currently unavailable (no authoritative recommendation source),
-    so the gate correctly holds. All other checks including eval provenance pass.
+    but per issue #40 it must not permanently block READY_FOR_HUMAN_REVIEW.
+    The authoritative coverage/no-trade persistence is deferred to #41.
+    All checks including eval provenance pass, and mutation_performed is False.
     """
     db = _build_large_test_db(tmp_path)
     evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
@@ -461,10 +463,12 @@ def test_ready_for_human_review_with_30_pairs(tmp_path: Path) -> None:
         eval_pass_rate_regression_tolerance=0.1,
     )
 
-    # Coverage is unavailable → HOLD (correct fail-closed behavior)
-    assert result.outcome == "HOLD"
+    # Coverage is unavailable but NOT a hard blocker — outcome is READY_FOR_HUMAN_REVIEW
+    assert result.outcome == "READY_FOR_HUMAN_REVIEW"
     assert result.mutation_performed is False
-    assert "coverage_evidence_available" in result.reasons
+    assert result.to_dict()["mutation_performed"] is False
+    # Coverage check is recorded as False but does not block outcome
+    assert result.checks.get("coverage_evidence_available", True) is False
     # All other checks pass
     assert result.checks.get("paired_sample_size", False) is True
     assert result.checks.get("confidence_tier", False) is True
@@ -550,8 +554,8 @@ def test_unbound_eval_holds(tmp_path: Path) -> None:
 def test_correct_eval_version_passes_provenance(tmp_path: Path) -> None:
     """Eval with correct strategy_key+version passes provenance check.
 
-    Even though coverage gap keeps the overall outcome at HOLD, the
-    provenance checks themselves should be True.
+    With coverage excluded from blocking, all checks passing means the
+    outcome reaches READY_FOR_HUMAN_REVIEW.
     """
     db = _build_large_test_db(tmp_path)
     evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
@@ -574,5 +578,6 @@ def test_correct_eval_version_passes_provenance(tmp_path: Path) -> None:
     # Provenance checks pass
     assert result.checks["candidate_eval_provenance"] is True
     assert result.checks["baseline_eval_provenance"] is True
-    # Overall outcome is HOLD because coverage is unavailable (fail-closed)
-    assert "coverage_evidence_available" in result.reasons
+    # Coverage is informational, not blocking → READY_FOR_HUMAN_REVIEW
+    assert result.outcome == "READY_FOR_HUMAN_REVIEW"
+    assert result.mutation_performed is False

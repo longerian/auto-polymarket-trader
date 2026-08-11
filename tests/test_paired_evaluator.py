@@ -1083,3 +1083,165 @@ def test_snapshot_mismatch_counted_as_unpaired(tmp_path: Path) -> None:
     assert result.unpaired_baseline_count >= 2  # original unpaired + new snapshot mismatch
     # The snapshot-mismatch shadow should be counted as unpaired
     assert result.unpaired_shadow_count >= 1
+
+
+# ── R3 review: Research lineage exclusion tests (P0-2) ─────────────────────
+
+
+def test_research_lineage_mismatch_excluded_from_metrics(tmp_path: Path) -> None:
+    """Pairs with research lineage corruption must be excluded from metrics.
+
+    If a research_run's market_id or phase differs from the strategy record,
+    the pair is excluded from metrics computation entirely (fail-closed
+    exclusion). Evidence gaps report the mismatch.
+    """
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+
+    # Corrupt the lineage for the first research run: change its phase
+    conn.execute(
+        "UPDATE research_runs SET phase = 'T2' WHERE id = 'research_t24_0'"
+    )
+    conn.commit()
+    conn.close()
+
+    # Re-evaluate — the corrupted pair should be excluded
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+
+    # Original pair_count was 17, now one is excluded → 16
+    assert result.pair_count == 16
+    # The mismatched pair should appear in evidence gaps
+    assert any("research_lineage_mismatch" in gap for gap in result.evidence_gaps)
+    # Overall sample_count reflects the exclusion
+    assert result.overall.sample_count == 16
+
+
+def test_research_lineage_not_found_excluded_from_metrics(tmp_path: Path) -> None:
+    """Pairs with missing research_run are silently excluded via SQL INNER JOIN.
+
+    When a research_run is deleted, the paired SQL's INNER JOIN on
+    research_runs filters the pair out before Python-level validation runs.
+    The pair_count drops accordingly.
+    """
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+
+    # Delete a research run entirely
+    conn.execute("DELETE FROM research_runs WHERE id = 'research_t24_0'")
+    conn.commit()
+    conn.close()
+
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # The INNER JOIN on research_runs filters the pair out at SQL level
+    assert result.pair_count == 16
+
+
+def test_research_lineage_market_id_mismatch_excluded(tmp_path: Path) -> None:
+    """Research run with different market_id must be excluded."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+
+    # Change a research_run's market_id to something different
+    conn.execute(
+        "UPDATE research_runs SET market_id = 'wrong_market' WHERE id = 'research_t24_0'"
+    )
+    conn.commit()
+    conn.close()
+
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.pair_count == 16
+    assert any("research_lineage_mismatch" in gap for gap in result.evidence_gaps)
+
+
+# ── R3 review: Resolved outcome consistency tests (P0-3) ─────────────────
+
+
+def test_resolved_outcome_mismatch_fails_closed(tmp_path: Path) -> None:
+    """Winning outcome mismatch between baseline/shadow/resolution must fail closed."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+
+    # Change the shadow strategy_result winning_outcome to differ from baseline
+    conn.execute(
+        "UPDATE strategy_results SET winning_outcome = 'away' WHERE strategy_id = 'strat-s-1'"
+    )
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(ValueError, match="winning_outcome mismatch"):
+        evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+
+
+def test_resolved_outcome_resolution_mismatch_fails_closed(tmp_path: Path) -> None:
+    """If market_resolution winning_outcome differs from strategy_results, fail closed."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+
+    # Change the market_resolution winning_outcome for a market
+    conn.execute(
+        "UPDATE market_resolutions SET winning_outcome = 'draw' WHERE market_id = 'market_t24_0'"
+    )
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(ValueError, match="winning_outcome mismatch"):
+        evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+
+
+def test_resolved_outcome_market_id_mismatch_fails_closed(tmp_path: Path) -> None:
+    """If strategy_results market_id differs from strategy market_id, fail closed."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+
+    # Change the strategy_results market_id for a baseline strategy
+    conn.execute(
+        "UPDATE strategy_results SET market_id = 'wrong_market' WHERE strategy_id = 'strat-b-1'"
+    )
+    conn.commit()
+    conn.close()
+
+    with pytest.raises(ValueError, match="market_id mismatch"):
+        evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+
+
+# ── R3 review: wrap_eval_with_version helper test (P1) ───────────────────
+
+
+def test_wrap_eval_with_version_injects_provenance() -> None:
+    """wrap_eval_with_version injects strategy_key and version into EvalEvidence."""
+    from trader.paired_evaluator import wrap_eval_with_version
+
+    raw_eval = {
+        "passed": True,
+        "pass_rate": 0.85,
+        "veto_precision": 0.9,
+        "veto_recall": 0.8,
+    }
+    evidence = wrap_eval_with_version(
+        raw_eval,
+        strategy_key="football_1x2_bounded_loss",
+        version="1.2.0",
+    )
+    assert evidence.passed is True
+    assert evidence.pass_rate == 0.85
+    assert evidence.veto_precision == 0.9
+    assert evidence.veto_recall == 0.8
+    assert evidence.strategy_key == "football_1x2_bounded_loss"
+    assert evidence.version == "1.2.0"
+
+
+def test_wrap_eval_with_version_defaults() -> None:
+    """wrap_eval_with_version handles missing fields gracefully."""
+    from trader.paired_evaluator import wrap_eval_with_version
+
+    raw_eval = {"passed": True, "pass_rate": 0.7}
+    evidence = wrap_eval_with_version(
+        raw_eval,
+        strategy_key="test_strategy",
+        version="2.0.0",
+    )
+    assert evidence.passed is True
+    assert evidence.pass_rate == 0.7
+    assert evidence.veto_precision is None
+    assert evidence.veto_recall is None
+    assert evidence.false_veto_rate is None

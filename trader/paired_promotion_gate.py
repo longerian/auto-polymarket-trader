@@ -176,9 +176,16 @@ def evaluate_paired_promotion_gate(
         + drawdown_regression_tolerance
     )
 
-    # Check: coverage evidence available
-    # Coverage is currently unavailable (no authoritative recommendation source)
-    # If unavailable and required, gate holds.
+    # Coverage evidence: informational, NOT a hard gate blocker.
+    #
+    # Coverage/no-trade metrics are currently unavailable because no authoritative
+    # recommendation/decision source is persisted.  Per issue #40, missing coverage
+    # must not permanently block READY_FOR_HUMAN_REVIEW — the authoritative
+    # coverage/no-trade persistence is deferred to #41, at which point this check
+    # can be tightened.
+    #
+    # We still record the gap so reviewers know coverage is absent, but it does
+    # not participate in the outcome decision.
     checks["coverage_evidence_available"] = (
         evaluation.overall.coverage_rate is not None
         and evaluation.overall.no_trade_rate is not None
@@ -198,7 +205,13 @@ def evaluate_paired_promotion_gate(
     if candidate_eval is None:
         checks["candidate_eval_hard_pass"] = False
 
-    reasons = tuple(name for name, passed in checks.items() if not passed)
+    # coverage_evidence_available is informational only — it must NOT block
+    # READY_FOR_HUMAN_REVIEW.  Exclude it from the blocking-reasons tuple.
+    _non_blocking_checks = {"coverage_evidence_available"}
+    reasons = tuple(
+        name for name, passed in checks.items()
+        if not passed and name not in _non_blocking_checks
+    )
 
     if hard_reject:
         outcome = "REJECT"

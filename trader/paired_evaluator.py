@@ -283,7 +283,8 @@ def _validate_research_lineage(
     """Validate research_run market/phase lineage.
 
     Returns a list of mismatch descriptions. An empty list means all
-    lineages are consistent.
+    lineages are consistent.  Each mismatch string includes ``(pair <key>)``
+    so callers can identify which pairs to exclude.
     """
     mismatches: list[str] = []
     for row in paired_rows:
@@ -293,20 +294,119 @@ def _validate_research_lineage(
         ).fetchone()
         if rr is None:
             mismatches.append(
-                f"research_run {row.research_id} not found (pair {row.pair_key})"
+                f"research_run {row.research_id} not found "
+                f"(pair {row.pair_key})"
             )
             continue
         if rr["market_id"] != row.market_id:
+            rr_mid = rr["market_id"]
             mismatches.append(
                 f"research_run {row.research_id} market_id "
-                f"'{rr['market_id']}' != strategy market_id '{row.market_id}'"
+                f"'{rr_mid}' != strategy market_id '{row.market_id}' "
+                f"(pair {row.pair_key})"
             )
-        if rr["phase"] != row.decision_phase:
+        rr_phase = rr["phase"]
+        if rr_phase != row.decision_phase:
             mismatches.append(
                 f"research_run {row.research_id} phase "
-                f"'{rr['phase']}' != strategy decision_phase '{row.decision_phase}'"
+                f"'{rr_phase}' != strategy decision_phase '{row.decision_phase}' "
+                f"(pair {row.pair_key})"
             )
     return mismatches
+
+
+def _validate_resolved_outcome_consistency(
+    conn: sqlite3.Connection,
+    paired_rows: list[PairRow],
+) -> None:
+    """Validate that baseline/shadow/resolution winning outcomes agree.
+
+    For each pair, ``strategy_results.winning_outcome`` for both baseline and
+    shadow, plus ``market_resolutions.winning_outcome``, must be identical.
+    If any differ, raise ``ValueError`` (fail-closed).
+    """
+    for row in paired_rows:
+        lr = conn.execute(
+            "SELECT market_id, winning_outcome FROM strategy_results WHERE strategy_id = ?",
+            (row.baseline_strategy_id,),
+        ).fetchone()
+        sr = conn.execute(
+            "SELECT market_id, winning_outcome FROM strategy_results WHERE strategy_id = ?",
+            (row.shadow_strategy_id,),
+        ).fetchone()
+        mr = conn.execute(
+            "SELECT winning_outcome FROM market_resolutions WHERE market_id = ?",
+            (row.market_id,),
+        ).fetchone()
+
+        if lr is None or sr is None or mr is None:
+            raise ValueError(
+                f"Missing strategy_results or market_resolutions for pair {row.pair_key}"
+            )
+
+        lr_mid = lr["market_id"]
+        sr_mid = sr["market_id"]
+        lr_wo = lr["winning_outcome"]
+        sr_wo = sr["winning_outcome"]
+        mr_wo = mr["winning_outcome"]
+
+        # Validate market_id consistency between baseline and shadow results
+        if lr_mid != row.market_id or sr_mid != row.market_id:
+            raise ValueError(
+                f"pair market_id mismatch for {row.pair_key}: "
+                f"baseline result market_id='{lr_mid}', "
+                f"shadow result market_id='{sr_mid}', "
+                f"strategy market_id='{row.market_id}'"
+            )
+
+        # Validate winning_outcome consistency
+        if (
+            lr_wo != sr_wo
+            or lr_wo != mr_wo
+        ):
+            raise ValueError(
+                f"pair winning_outcome mismatch for {row.pair_key}: "
+                f"baseline='{lr_wo}', "
+                f"shadow='{sr_wo}', "
+                f"resolution='{mr_wo}'"
+            )
+
+
+def wrap_eval_with_version(
+    eval_result: dict[str, Any],
+    strategy_key: str,
+    version: str,
+) -> EvalEvidence:
+    """Wrap a raw Eval result dict with strategy provenance.
+
+    Current canonical Eval producers (``trader.evals.SuiteResult`` /
+    ``scripts/run_agent_evals.py``) do not emit ``strategy_key``/``version``
+    fields.  This helper bridges the gap by injecting provenance so the
+    paired promotion gate can perform version-bound checks.
+
+    Producers that already emit these fields do not need this wrapper.
+
+    Issue #41 will add ``strategy_key``/``version`` emission directly to
+    Eval producers, at which point this wrapper becomes a no-op.
+
+    Args:
+        eval_result: Raw Eval result dict with at least ``passed`` and
+            ``pass_rate`` keys.
+        strategy_key: Strategy key to bind.
+        version: Strategy version to bind.
+
+    Returns:
+        EvalEvidence with provenance fields populated.
+    """
+    return EvalEvidence(
+        passed=bool(eval_result.get("passed", False)),
+        pass_rate=float(eval_result.get("pass_rate", 0.0)),
+        veto_precision=eval_result.get("veto_precision"),
+        veto_recall=eval_result.get("veto_recall"),
+        false_veto_rate=eval_result.get("false_veto_rate"),
+        strategy_key=strategy_key,
+        version=version,
+    )
 
 
 def load_paired_rows(
@@ -641,8 +741,31 @@ def evaluate_paired(
         # Fail-closed: detect duplicate pair identities
         _detect_duplicate_pairs(paired_rows)
 
-        # Validate research_run market/phase lineage
+        # Validate research_run market/phase lineage and EXCLUDE mismatched
+        # pairs from metrics computation.  A pair whose research_run market_id
+        # or phase differs from the strategy record is corrupted evidence —
+        # it must not participate in sample counts, returns, or drawdown.
         lineage_mismatches = _validate_research_lineage(conn, paired_rows)
+        mismatched_keys: set[str] = set()
+        for mismatch in lineage_mismatches:
+            # Each mismatch string contains the pair_key in parentheses
+            # Extract it to identify which pair to exclude
+            if "(pair " in mismatch:
+                # pair_key is between "(pair " and ")"
+                start = mismatch.index("(pair ") + len("(pair ")
+                end = mismatch.index(")", start)
+                mismatched_keys.add(mismatch[start:end])
+
+        if mismatched_keys:
+            paired_rows = [
+                r for r in paired_rows if r.pair_key not in mismatched_keys
+            ]
+
+        # Validate resolved-outcome consistency (fail-closed).
+        # All of lr.winning_outcome, sr.winning_outcome, mr.winning_outcome
+        # must agree for each pair.
+        _validate_resolved_outcome_consistency(conn, paired_rows)
+
         conn.execute("COMMIT")
     finally:
         conn.close()
