@@ -263,15 +263,27 @@ def load_production_observation(
             """,
             (workflow_id,),
         ).fetchall()
-        automation_rows = conn.execute(
-            """
-            SELECT kind, status, scope_key, scheduled_for, finding_json
-            FROM automation_runs
-            WHERE workflow_id = ?
-            ORDER BY scheduled_for, id
-            """,
-            (workflow_id,),
-        ).fetchall()
+        try:
+            automation_rows = conn.execute(
+                """
+                SELECT kind, status, scope_key, scheduled_for, started_at, finding_json
+                FROM automation_runs
+                WHERE workflow_id = ?
+                ORDER BY scheduled_for, id
+                """,
+                (workflow_id,),
+            ).fetchall()
+        except sqlite3.OperationalError:
+            # Older schemas may not have started_at column
+            automation_rows = conn.execute(
+                """
+                SELECT kind, status, scope_key, scheduled_for, NULL AS started_at, finding_json
+                FROM automation_runs
+                WHERE workflow_id = ?
+                ORDER BY scheduled_for, id
+                """,
+                (workflow_id,),
+            ).fetchall()
 
         audit_rows = conn.execute(
             "SELECT kind, payload_json FROM audit_events ORDER BY id"

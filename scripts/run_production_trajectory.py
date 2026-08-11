@@ -25,6 +25,8 @@ from trader.production_trajectory import (
     auto_select_profile,
     derive_db_facts_for_workflow,
     extract_market_id_from_trace,
+    extract_phase_from_trace,
+    select_authoritative_phase,
     grade_production_trajectory,
     grade_real_trace,
 )
@@ -179,11 +181,27 @@ def grade_single_trace(
     # Derive DB facts if we found a workflow
     # Extract market_id from trace for scoped research facts
     market_id = extract_market_id_from_trace(tool_calls)
+
+    # Extract and resolve the research phase to avoid cross-phase
+    # contamination (e.g. T24 VETO polluting T2 grading).
+    trace_phase = extract_phase_from_trace(tool_calls)
+    authoritative_phase = None
+    if trace_phase and workflow_id and market_id and db_path.exists():
+        try:
+            authoritative_phase = select_authoritative_phase(
+                db_path, workflow_id, market_id, preferred_phase=trace_phase,
+            )
+        except (LookupError, FileNotFoundError):
+            pass
+    if not authoritative_phase:
+        authoritative_phase = trace_phase  # fall back to trace-level phase
+
     db_facts = {}
     if workflow_id and db_path.exists():
         try:
             db_facts = derive_db_facts_for_workflow(
                 db_path, workflow_id, market_id=market_id,
+                phase=authoritative_phase,
             )
         except (LookupError, FileNotFoundError):
             pass
@@ -221,6 +239,8 @@ def grade_single_trace(
         "workflow_id": workflow_id,
         "profile_id": profile.profile_id,
         "profile_description": profile.description,
+        "market_id": market_id,
+        "phase": authoritative_phase,
         "passed": result.passed,
         "score": round(result.score, 4),
         "checks": [

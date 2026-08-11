@@ -525,6 +525,29 @@ def persist_judge_results(
                     f"persist_judge_results: judge {decision.judge_id} "
                     f"missing required provenance fields: {missing}"
                 )
+        # Enforce A/B session independence: the two judges must have
+        # DIFFERENT session_key AND different run_id.  Same model is
+        # allowed (e.g. both gpt-4o), but same child execution is not.
+        judge_ids = [d.judge_id for d in result.decisions]
+        if len(judge_ids) >= 2:
+            prov_a = provenance.get(judge_ids[0], {})
+            prov_b = provenance.get(judge_ids[1], {})
+            session_a = prov_a.get("session_key", "")
+            session_b = prov_b.get("session_key", "")
+            run_a = prov_a.get("run_id", "")
+            run_b = prov_b.get("run_id", "")
+            if session_a and session_a == session_b:
+                raise ValueError(
+                    f"persist_judge_results: judges {judge_ids[0]!r} and "
+                    f"{judge_ids[1]!r} share the same session_key "
+                    f"{session_a!r} — A/B independence violated"
+                )
+            if run_a and run_a == run_b:
+                raise ValueError(
+                    f"persist_judge_results: judges {judge_ids[0]!r} and "
+                    f"{judge_ids[1]!r} share the same run_id "
+                    f"{run_a!r} — A/B independence violated"
+                )
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths: list[Path] = []

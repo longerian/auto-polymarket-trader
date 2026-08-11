@@ -57,8 +57,17 @@ def _parse_cutoff(assessment: dict[str, Any]) -> str | None:
 
 
 def _compute_case_hash(case_id: str, market_id: str, phase: str, cutoff_at: str, research_json: str) -> str:
-    """Compute a deterministic SHA-256 hash for a judge case."""
-    payload = f"{case_id}|{market_id}|{phase}|{cutoff_at}|{research_json}"
+    """Compute a deterministic SHA-256 hash for a judge case.
+
+    Uses canonical (sorted-key) JSON serialization so that the hash is
+    invariant to whitespace/key-order differences in the raw stored JSON.
+    """
+    try:
+        parsed = json.loads(research_json)
+        canonical = json.dumps(parsed, sort_keys=True, ensure_ascii=False)
+    except (json.JSONDecodeError, TypeError):
+        canonical = research_json  # fallback to raw if unparseable
+    payload = f"{case_id}|{market_id}|{phase}|{cutoff_at}|{canonical}"
     return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
 
@@ -97,19 +106,19 @@ def discover_pending_judge_cases(
     if template_version is None:
         template_version = get_judge_template_version()
 
-    # Load completion state for idempotency
-    completed_cases: set[str] = set()
+    # Load completion state for idempotency.
+    # State entries are dicts: {"completed": bool, "all_succeeded": bool, "case_hash": str|None, ...}.
+    # A case is suppressed ONLY when completed=True, all_succeeded=True,
+    # AND the stored case_hash matches the current case_hash.
+    completed_state: dict[str, dict] = {}
     use_completion_state = completion_state_path is not None
     if use_completion_state and completion_state_path and completion_state_path.exists():
         try:
-            state = json.loads(completion_state_path.read_text(encoding="utf-8"))
-            for key, val in state.items():
-                if (
-                    isinstance(val, dict)
-                    and val.get("completed") is True
-                    and val.get("all_succeeded") is True
-                ):
-                    completed_cases.add(key)
+            raw_state = json.loads(completion_state_path.read_text(encoding="utf-8"))
+            if isinstance(raw_state, dict):
+                for key, val in raw_state.items():
+                    if isinstance(val, dict):
+                        completed_state[key] = val
         except (json.JSONDecodeError, OSError):
             pass  # corrupt state → don't skip anything
 
@@ -175,11 +184,19 @@ def discover_pending_judge_cases(
 
         # Idempotency check:
         # - When completion_state_path is provided, use ONLY completion state
-        #   (crash recovery: files may exist but case is not completed)
-        # - When no completion_state_path, fall back to file existence
+        #   (crash recovery: files may exist but case is not completed).
+        #   A case is skipped ONLY when completed=True, all_succeeded=True,
+        #   AND stored case_hash == current case_hash.
+        # - When no completion_state_path, fall back to file existence.
         state_key = f"{case_id}_v{template_version}"
         if use_completion_state:
-            if state_key in completed_cases:
+            entry = completed_state.get(state_key)
+            if (
+                entry
+                and entry.get("completed") is True
+                and entry.get("all_succeeded") is True
+                and entry.get("case_hash") == case_hash
+            ):
                 continue
         else:
             # Fallback: check judge file existence

@@ -1,0 +1,60 @@
+# Judge Agent Configuration for Polymarket Research Dual-Judge Pipeline
+#
+# These agent configs define two isolated judge agents used by the
+# dual-judge pipeline. Each agent must be deployed as a separate OpenClaw
+# agent to guarantee A/B independence (different sessions, different run_ids).
+#
+# Deployment (run by human operator on the OpenClaw host):
+#
+#   openclaw agent add polymarket-judge-a --model zai/glm-5.2
+#   openclaw agent add polymarket-judge-b --model zai/glm-5.2
+#
+# After adding, restrict tools via:
+#
+#   openclaw agent update polymarket-judge-a --tools-allow ""
+#   openclaw agent update polymarket-judge-b --tools-allow ""
+#
+# (Judges receive a blind packet via prompt only — they do NOT need
+#  web/search/exec/filesystem tools. Their sole output is structured JSON.)
+#
+# Alternatively, edit ~/.openclaw/config.yaml agents: section directly.
+#
+# IMPORTANT: Same model is allowed for both judges, but they MUST run
+# in different sessions (different session_key and run_id). This is
+# enforced by trader/dual_judge.py persist_judge_results().
+
+agents:
+  - id: polymarket-judge-a
+    name: "Polymarket Judge A"
+    description: >
+      Isolated judge agent for ResearchBench dual-judge pipeline.
+      Receives a blind research packet (hindsight-stripped) and returns
+      a structured JSON judgment. Must NOT have access to web search,
+      shell execution, or filesystem tools — the blind packet is the
+      sole input.
+    model: zai/glm-5.2
+    tools_allow: []  # no tools — prompt-only agent
+    system_prompt: |
+      You are an isolated research quality judge. You will receive a
+      blind research packet (evidence with no hindsight data). Your
+      task is to evaluate the research quality and return a structured
+      JSON judgment. You must NOT search for external information.
+      You must NOT reference match results, final scores, or any data
+      after the cutoff time. Output JSON only.
+
+  - id: polymarket-judge-b
+    name: "Polymarket Judge B"
+    description: >
+      Isolated judge agent for ResearchBench dual-judge pipeline.
+      Identical configuration to Judge A but deployed as a separate
+      agent to guarantee session independence. Must NOT have access
+      to web search, shell execution, or filesystem tools.
+    model: zai/glm-5.2
+    tools_allow: []  # no tools — prompt-only agent
+    system_prompt: |
+      You are an isolated research quality judge. You will receive a
+      blind research packet (evidence with no hindsight data). Your
+      task is to evaluate the research quality and return a structured
+      JSON judgment. You must NOT search for external information.
+      You must NOT reference match results, final scores, or any data
+      after the cutoff time. Output JSON only.

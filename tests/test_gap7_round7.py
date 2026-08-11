@@ -289,12 +289,18 @@ class TestGap3CompletionStateIdempotency:
         assert "case-crash-1" in case_ids
 
     def test_completed_case_is_skipped(self, tmp_path: Path):
-        """Case marked completed in adjudication-state.json is skipped."""
-        from discover_judge_cases import discover_pending_judge_cases
+        """Case marked completed in adjudication-state.json with matching hash is skipped."""
+        from discover_judge_cases import discover_pending_judge_cases, _compute_case_hash, _parse_cutoff
         db = self._make_db(tmp_path)
         judges_dir = tmp_path / "judges"
         judges_dir.mkdir()
         state_path = tmp_path / "adjudication-state.json"
+        # Compute the correct hash using the normalized cutoff (same as discover)
+        assessment_raw = json.dumps({"researched_at": "2026-08-10T08:34:00Z"})
+        normalized_cutoff = _parse_cutoff(json.loads(assessment_raw))
+        case_hash = _compute_case_hash(
+            "case-crash-1", "m1", "T24", normalized_cutoff, assessment_raw
+        )
         state_path.write_text(json.dumps({
             "case-crash-1_v1": {
                 "completed": True,
@@ -302,6 +308,7 @@ class TestGap3CompletionStateIdempotency:
                 "silver_count": 1,
                 "review_count": 0,
                 "error_count": 0,
+                "case_hash": case_hash,
             }
         }))
         pending = discover_pending_judge_cases(
@@ -313,12 +320,12 @@ class TestGap3CompletionStateIdempotency:
         assert "case-crash-1" not in case_ids
 
     def test_mark_case_completed_and_skip(self, tmp_path: Path):
-        """Full flow: mark completed → case skipped on next discovery."""
+        """Full flow: mark completed with hash → case skipped on next discovery."""
         from trader.dual_judge import (
             DualJudgeResult, JudgeOutput, mark_case_completed,
             is_case_completed,
         )
-        from discover_judge_cases import discover_pending_judge_cases
+        from discover_judge_cases import discover_pending_judge_cases, _compute_case_hash
 
         state_path = tmp_path / "adjudication-state.json"
         result = DualJudgeResult(
@@ -331,10 +338,17 @@ class TestGap3CompletionStateIdempotency:
             review=[], errors=(),
         )
         assert not is_case_completed("case-crash-1", "1", state_path)
-        mark_case_completed("case-crash-1", "1", result, state_path=state_path)
+        # Compute matching hash using normalized cutoff (same as discover)
+        assessment_raw = json.dumps({"researched_at": "2026-08-10T08:34:00Z"})
+        from discover_judge_cases import _parse_cutoff
+        normalized_cutoff = _parse_cutoff(json.loads(assessment_raw))
+        case_hash = _compute_case_hash(
+            "case-crash-1", "m1", "T24", normalized_cutoff, assessment_raw
+        )
+        mark_case_completed("case-crash-1", "1", result, case_hash=case_hash, state_path=state_path)
         assert is_case_completed("case-crash-1", "1", state_path)
 
-        # Now discovery should skip it
+        # Now discovery should skip it (hash matches)
         db = self._make_db(tmp_path)
         pending = discover_pending_judge_cases(
             db, tmp_path / "judges",

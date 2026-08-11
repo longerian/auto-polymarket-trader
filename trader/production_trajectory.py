@@ -644,11 +644,15 @@ def select_authoritative_phase(
             "ORDER BY created_at DESC",
             (f"daily-{daily_run_id}-%", market_id),
         ).fetchall()
-        phases = [str(row["phase"]).lower() for row in rows]
-        if preferred_phase.lower() in phases:
-            return preferred_phase
+        phases = [str(row["phase"]) for row in rows]  # keep canonical case
+        preferred_lower = preferred_phase.lower()
+        if preferred_lower in [p.lower() for p in phases]:
+            # Return the canonical DB form (uppercase) of the preferred phase
+            for p in phases:
+                if p.lower() == preferred_lower:
+                    return p  # canonical case from DB
         if phases:
-            return phases[0]  # latest available
+            return phases[0]  # latest available (canonical case)
         return None
     finally:
         conn.close()
