@@ -15,6 +15,9 @@ import json
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from trader.proposal import StrategyProposal
 from trader.shadow_materializer import MaterializationStatus, materialize_shadow
 
@@ -43,6 +46,11 @@ def main() -> int:
         default=None,
         help="Override audit receipt directory (default: data/evolution/receipts)",
     )
+    parser.add_argument(
+        "--lock-dir",
+        default=None,
+        help="Override lock file directory (default: data/evolution)",
+    )
     args = parser.parse_args()
 
     # Load proposal
@@ -65,11 +73,13 @@ def main() -> int:
 
     # Materialize
     receipts_dir = Path(args.receipts_dir) if args.receipts_dir else None
+    lock_dir = Path(args.lock_dir) if args.lock_dir else None
     result = materialize_shadow(
         proposal,
         config_path=args.config,
         dry_run=args.dry_run,
         receipts_dir=receipts_dir,
+        lock_dir=lock_dir,
     )
 
     # Report

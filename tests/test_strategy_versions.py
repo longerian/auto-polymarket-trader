@@ -399,7 +399,9 @@ def test_live_behavior_1_1_1_is_identical_to_pre_decoupling() -> None:
 
 def test_unknown_strategy_version_still_raises() -> None:
     """Version 2.0.0 (no implementation generation) still raises LookupError."""
-    unknown_def = DEFAULT_STRATEGY_DEFINITION.model_copy(update={"version": "2.0.0"})
+    unknown_def = DEFAULT_STRATEGY_DEFINITION.model_copy(
+        update={"version": "2.0.0", "implementation_generation": None}
+    )
     with pytest.raises(LookupError, match="no implementation generation"):
         build_versioned_candidate(
             unknown_def,

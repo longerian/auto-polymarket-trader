@@ -55,11 +55,10 @@ def _implementation_generation_for(
     strategy_key: str,
     version: str,
 ) -> ImplementationGeneration:
-    """Map a (key, version) pair to its implementation generation.
+    """Historical hard-coded version → generation mapping (backward compat).
 
-    Historical exact-version branches are preserved for reproducibility.
-    Future parameter-only versions within the same minor series reuse
-    the same implementation generation without code changes.
+    Used only when ``definition.implementation_generation`` is ``None``.
+    New definitions should always carry an explicit field.
     """
     if strategy_key == LEGACY_STRATEGY_KEY:
         return ImplementationGeneration.LEGACY_COVERAGE
@@ -80,12 +79,32 @@ def _implementation_generation_for(
     )
 
 
+def resolve_implementation_generation(
+    definition: StrategyDefinitionConfig,
+) -> ImplementationGeneration:
+    """Resolve the implementation generation for a strategy definition.
+
+    Priority:
+    1. Explicit ``implementation_generation`` field on the definition.
+    2. Historical hard-coded mapping for known versions (backward compat).
+
+    Parameter-only shadow versions created by the materializer always
+    carry an explicit ``implementation_generation`` copied from their
+    base definition, so they never rely on regex matching.
+    """
+    if definition.implementation_generation is not None:
+        return ImplementationGeneration(definition.implementation_generation)
+
+    return _implementation_generation_for(definition.key, definition.version)
+
+
 BOUNDED_LOSS_V1_0_DEFINITION = StrategyDefinitionConfig(
     key=STRATEGY_KEY,
     version="1.0.0",
     lifecycle=StrategyLifecycle.RETIRED,
     payload_schema_version=1,
     parameters={"max_loss_fraction": "0.20"},
+    implementation_generation=ImplementationGeneration.BOUNDED_LOSS_V1_0.value,
 )
 BOUNDED_LOSS_V1_1_0_DEFINITION = StrategyDefinitionConfig(
     key=STRATEGY_KEY,
@@ -102,6 +121,7 @@ BOUNDED_LOSS_V1_1_0_DEFINITION = StrategyDefinitionConfig(
         "strong_risk_multiplier": "1.00",
         "minimum_evidence_sources": "2",
     },
+    implementation_generation=ImplementationGeneration.MARKET_CONSENSUS_V1_1.value,
 )
 DEFAULT_STRATEGY_DEFINITION = BOUNDED_LOSS_V1_1_0_DEFINITION.model_copy(
     update={"version": "1.1.1", "lifecycle": StrategyLifecycle.LIVE}
@@ -112,6 +132,7 @@ LEGACY_STRATEGY_DEFINITION = StrategyDefinitionConfig(
     lifecycle=StrategyLifecycle.LIVE,
     payload_schema_version=1,
     parameters={"balanced_single_threshold": "0.60"},
+    implementation_generation=ImplementationGeneration.LEGACY_COVERAGE.value,
 )
 # Bare Storage instances are primarily used by migrations and tests that predate
 # application config loading. Keep their historical default stable; production
@@ -130,7 +151,7 @@ def build_versioned_candidate(
     research: ResearchAssessment,
     mode: StrategyMode,
 ) -> StrategyCandidate:
-    generation = _implementation_generation_for(definition.key, definition.version)
+    generation = resolve_implementation_generation(definition)
 
     if generation is ImplementationGeneration.LEGACY_COVERAGE:
         raw_threshold = definition.parameters.get("balanced_single_threshold")
@@ -186,7 +207,7 @@ def research_blockers_for_definition(
     if not research.evidence:
         return ("research requires at least one evidence source",)
 
-    generation = _implementation_generation_for(definition.key, definition.version)
+    generation = resolve_implementation_generation(definition)
 
     if (
         generation is ImplementationGeneration.LEGACY_COVERAGE
@@ -253,8 +274,10 @@ def strategy_code_revision(
     # 1.1.1+ and all future parameter-only versions reuse the content-based
     # revision of the v1.1 engine files. This keeps the revision auditable
     # while allowing new shadow versions without hard-coded branches.
-    generation = _implementation_generation_for(strategy_key, version)
-    if generation is ImplementationGeneration.MARKET_CONSENSUS_V1_1:
+    # The implementation generation is resolved from explicit definition
+    # fields elsewhere; for code revision purposes any version >= 1.1.1
+    # that is not a historical pin uses the market-consensus engine files.
+    if re.fullmatch(r"1\.[1-9]\d*\.\d+", version) or version == "1.1.1":
         paths = (
             Path(__file__).with_name("bounded_loss_strategy.py"),
             Path(__file__).with_name("bounded_loss_strategy_v1_1.py"),
