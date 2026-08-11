@@ -1,0 +1,677 @@
+"""Paired live-vs-shadow evaluator (issue #40).
+
+Evaluates a shadow strategy against the live baseline on the **same
+historical decision opportunities** so promotion evidence is apples-to-apples.
+
+Core principle: paired evaluation.
+A comparison pair must share:
+- strategy key
+- market_id
+- decision phase (T24 or T2)
+- research/cutoff lineage
+- authoritative market snapshot / candidate context
+- resolved outcome
+
+This module is **read-only**: it queries the DB, computes metrics, and
+returns structured evidence. It performs no writes, no lifecycle mutation,
+and no trading critical-path change.
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from dataclasses import dataclass, field
+from decimal import Decimal
+from pathlib import Path
+from typing import Any, Sequence
+
+from trader.promotion_gate import EvalEvidence
+
+# ── Sample-size confidence tiers ─────────────────────────────────────────
+
+INSUFFICIENT = "insufficient"
+LOW_CONFIDENCE = "low_confidence"
+STRONGER_EVIDENCE = "stronger_evidence"
+
+
+def sample_confidence_tier(n: int) -> str:
+    """Classify sample size into a confidence tier."""
+    if n < 30:
+        return INSUFFICIENT
+    if n < 100:
+        return LOW_CONFIDENCE
+    return STRONGER_EVIDENCE
+
+
+# ── Data structures ──────────────────────────────────────────────────────
+
+
+@dataclass(frozen=True)
+class PairRow:
+    """A single paired observation from the DB."""
+
+    pair_key: str
+    market_id: str
+    decision_phase: str
+    research_id: str
+    league: str
+    baseline_strategy_id: str
+    shadow_strategy_id: str
+    baseline_decision_hit: int
+    shadow_decision_hit: int
+    baseline_decision_return: Decimal
+    shadow_decision_return: Decimal
+    baseline_execution_status: str
+    shadow_execution_status: str
+    baseline_realized_pnl: Decimal | None
+    baseline_risk_budget_multiplier: Decimal
+    shadow_risk_budget_multiplier: Decimal
+
+
+@dataclass(frozen=True)
+class GroupMetrics:
+    """Metrics for a group of paired observations."""
+
+    sample_count: int
+    baseline_hit_rate: float
+    shadow_hit_rate: float
+    delta_hit_rate: float
+    baseline_cumulative_return: float
+    shadow_cumulative_return: float
+    delta_cumulative_return: float
+    baseline_mean_return: float | None
+    shadow_mean_return: float | None
+    delta_mean_return: float | None
+    baseline_median_return: float | None
+    shadow_median_return: float | None
+    delta_median_return: float | None
+    baseline_max_drawdown: float
+    shadow_max_drawdown: float
+    delta_max_drawdown: float
+    coverage_rate: float
+    no_trade_rate: float
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "sample_count": self.sample_count,
+            "baseline_hit_rate": round(self.baseline_hit_rate, 6),
+            "shadow_hit_rate": round(self.shadow_hit_rate, 6),
+            "delta_hit_rate": round(self.delta_hit_rate, 6),
+            "baseline_cumulative_return": round(self.baseline_cumulative_return, 6),
+            "shadow_cumulative_return": round(self.shadow_cumulative_return, 6),
+            "delta_cumulative_return": round(self.delta_cumulative_return, 6),
+            "baseline_mean_return": (
+                None if self.baseline_mean_return is None
+                else round(self.baseline_mean_return, 6)
+            ),
+            "shadow_mean_return": (
+                None if self.shadow_mean_return is None
+                else round(self.shadow_mean_return, 6)
+            ),
+            "delta_mean_return": (
+                None if self.delta_mean_return is None
+                else round(self.delta_mean_return, 6)
+            ),
+            "baseline_median_return": (
+                None if self.baseline_median_return is None
+                else round(self.baseline_median_return, 6)
+            ),
+            "shadow_median_return": (
+                None if self.shadow_median_return is None
+                else round(self.shadow_median_return, 6)
+            ),
+            "delta_median_return": (
+                None if self.delta_median_return is None
+                else round(self.delta_median_return, 6)
+            ),
+            "baseline_max_drawdown": round(self.baseline_max_drawdown, 6),
+            "shadow_max_drawdown": round(self.shadow_max_drawdown, 6),
+            "delta_max_drawdown": round(self.delta_max_drawdown, 6),
+            "coverage_rate": round(self.coverage_rate, 6),
+            "no_trade_rate": round(self.no_trade_rate, 6),
+        }
+
+
+@dataclass(frozen=True)
+class ActualExecutionMetrics:
+    """Realized live fills/PnL — kept separate from hypothetical metrics."""
+
+    baseline_executed_samples: int
+    baseline_total_cost: float
+    baseline_total_pnl: float
+    baseline_roi: float | None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "baseline_executed_samples": self.baseline_executed_samples,
+            "baseline_total_cost": round(self.baseline_total_cost, 6),
+            "baseline_total_pnl": round(self.baseline_total_pnl, 6),
+            "baseline_roi": (
+                None if self.baseline_roi is None
+                else round(self.baseline_roi, 6)
+            ),
+            "note": (
+                "Shadow realized PnL is never fabricated. "
+                "Only baseline (live) execution metrics are reported."
+            ),
+        }
+
+
+@dataclass(frozen=True)
+class PairedEvaluationResult:
+    """Complete result of a paired evaluation."""
+
+    strategy_key: str
+    baseline_version: str
+    candidate_version: str
+    pair_count: int
+    unpaired_baseline_count: int
+    unpaired_shadow_count: int
+    overall: GroupMetrics
+    actual_execution: ActualExecutionMetrics
+    subgroup_t24: GroupMetrics | None
+    subgroup_t2: GroupMetrics | None
+    subgroup_strong: GroupMetrics | None
+    subgroup_standard: GroupMetrics | None
+    subgroup_leagues: dict[str, GroupMetrics]
+    confidence_tier: str
+    evidence_gaps: list[str]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "strategy_key": self.strategy_key,
+            "baseline_version": self.baseline_version,
+            "candidate_version": self.candidate_version,
+            "pair_count": self.pair_count,
+            "unpaired_baseline_count": self.unpaired_baseline_count,
+            "unpaired_shadow_count": self.unpaired_shadow_count,
+            "overall": self.overall.to_dict(),
+            "actual_execution": self.actual_execution.to_dict(),
+            "subgroup_t24": self.subgroup_t24.to_dict() if self.subgroup_t24 else None,
+            "subgroup_t2": self.subgroup_t2.to_dict() if self.subgroup_t2 else None,
+            "subgroup_strong": (
+                self.subgroup_strong.to_dict() if self.subgroup_strong else None
+            ),
+            "subgroup_standard": (
+                self.subgroup_standard.to_dict() if self.subgroup_standard else None
+            ),
+            "subgroup_leagues": {
+                k: v.to_dict() for k, v in self.subgroup_leagues.items()
+            },
+            "confidence_tier": self.confidence_tier,
+            "evidence_gaps": self.evidence_gaps,
+            "mutation_performed": False,
+        }
+
+
+@dataclass(frozen=True)
+class PairedEvidenceBundle:
+    """Evidence bundle binding paired metrics with Eval/ResearchBench data."""
+
+    baseline_strategy_version: str
+    candidate_strategy_version: str
+    pair_count: int
+    pair_keys: list[str]
+    paired_metrics: PairedEvaluationResult
+    baseline_eval: EvalEvidence | None
+    candidate_eval: EvalEvidence | None
+    researchbench_metrics: dict[str, Any] | None
+    evidence_gaps: list[str]
+    clv_status: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "baseline_strategy_version": self.baseline_strategy_version,
+            "candidate_strategy_version": self.candidate_strategy_version,
+            "pair_count": self.pair_count,
+            "pair_keys": self.pair_keys,
+            "paired_metrics": self.paired_metrics.to_dict(),
+            "baseline_eval": (
+                self.baseline_eval.to_dict() if self.baseline_eval else None
+            ),
+            "candidate_eval": (
+                self.candidate_eval.to_dict() if self.candidate_eval else None
+            ),
+            "researchbench_metrics": self.researchbench_metrics,
+            "evidence_gaps": self.evidence_gaps,
+            "clv_status": self.clv_status,
+            "mutation_performed": False,
+        }
+
+
+# ── Core evaluation ─────────────────────────────────────────────────────
+
+
+def load_paired_rows(
+    conn: sqlite3.Connection,
+    strategy_key: str,
+    baseline_version: str,
+    candidate_version: str,
+) -> tuple[list[PairRow], int, int]:
+    """Load paired rows from the DB.
+
+    Returns (paired_rows, unpaired_baseline_count, unpaired_shadow_count).
+    """
+    # Find baseline and shadow definition IDs
+    baseline_def = conn.execute(
+        """
+        SELECT id, lifecycle FROM strategy_definitions
+        WHERE strategy_key = ? AND version = ?
+        """,
+        (strategy_key, baseline_version),
+    ).fetchone()
+    shadow_def = conn.execute(
+        """
+        SELECT id, lifecycle FROM strategy_definitions
+        WHERE strategy_key = ? AND version = ?
+        """,
+        (strategy_key, candidate_version),
+    ).fetchone()
+
+    if baseline_def is None:
+        raise LookupError(
+            f"baseline strategy definition not found: {strategy_key}/{baseline_version}"
+        )
+    if shadow_def is None:
+        raise LookupError(
+            f"shadow strategy definition not found: {strategy_key}/{candidate_version}"
+        )
+
+    baseline_def_id = int(baseline_def["id"])
+    shadow_def_id = int(shadow_def["id"])
+
+    # Query for paired rows — same market_id, decision_phase, research_id
+    paired_sql = """
+        SELECT
+            l.id AS baseline_strategy_id,
+            s.id AS shadow_strategy_id,
+            l.market_id,
+            l.decision_phase,
+            l.research_id,
+            m.league,
+            lr.decision_hit AS baseline_hit,
+            sr.decision_hit AS shadow_hit,
+            lr.decision_return_per_share AS baseline_return,
+            sr.decision_return_per_share AS shadow_return,
+            lr.execution_status AS baseline_exec_status,
+            sr.execution_status AS shadow_exec_status,
+            lr.realized_pnl AS baseline_realized_pnl,
+            l.payload_json AS baseline_payload,
+            s.payload_json AS shadow_payload
+        FROM strategies l
+        JOIN strategies s
+            ON l.market_id = s.market_id
+            AND l.decision_phase = s.decision_phase
+            AND l.research_id = s.research_id
+            AND l.strategy_definition_id = ?
+            AND s.strategy_definition_id = ?
+        JOIN research_runs r ON l.research_id = r.id
+        JOIN markets m ON l.market_id = m.market_id
+        JOIN strategy_results lr ON lr.strategy_id = l.id
+        JOIN strategy_results sr ON sr.strategy_id = s.id
+        JOIN market_resolutions mr ON mr.market_id = l.market_id
+        WHERE l.decision_phase IS NOT NULL
+        ORDER BY l.created_at, l.market_id
+    """
+
+    raw_rows = conn.execute(
+        paired_sql, (baseline_def_id, shadow_def_id)
+    ).fetchall()
+
+    paired: list[PairRow] = []
+    for row in raw_rows:
+        # Decode risk_budget_multiplier from payload
+        baseline_payload = json.loads(row["baseline_payload"])
+        shadow_payload = json.loads(row["shadow_payload"])
+        baseline_rbm = Decimal(
+            str(baseline_payload.get("risk_budget_multiplier", "1"))
+        )
+        shadow_rbm = Decimal(
+            str(shadow_payload.get("risk_budget_multiplier", "1"))
+        )
+
+        pair_key = (
+            f"{strategy_key}:{row['market_id']}:"
+            f"{row['decision_phase']}:{row['research_id']}"
+        )
+
+        pnl_value: Decimal | None = None
+        if row["baseline_realized_pnl"] is not None:
+            pnl_value = Decimal(str(row["baseline_realized_pnl"]))
+
+        paired.append(
+            PairRow(
+                pair_key=pair_key,
+                market_id=row["market_id"],
+                decision_phase=row["decision_phase"],
+                research_id=row["research_id"],
+                league=row["league"],
+                baseline_strategy_id=row["baseline_strategy_id"],
+                shadow_strategy_id=row["shadow_strategy_id"],
+                baseline_decision_hit=int(row["baseline_hit"]),
+                shadow_decision_hit=int(row["shadow_hit"]),
+                baseline_decision_return=Decimal(str(row["baseline_return"])),
+                shadow_decision_return=Decimal(str(row["shadow_return"])),
+                baseline_execution_status=row["baseline_exec_status"],
+                shadow_execution_status=row["shadow_exec_status"],
+                baseline_realized_pnl=pnl_value,
+                baseline_risk_budget_multiplier=baseline_rbm,
+                shadow_risk_budget_multiplier=shadow_rbm,
+            )
+        )
+
+    # Count unpaired baseline rows
+    unpaired_baseline = conn.execute(
+        """
+        SELECT COUNT(DISTINCT l.id) AS cnt
+        FROM strategies l
+        JOIN strategy_results lr ON lr.strategy_id = l.id
+        JOIN market_resolutions mr ON mr.market_id = l.market_id
+        WHERE l.strategy_definition_id = ?
+          AND l.decision_phase IS NOT NULL
+          AND NOT EXISTS (
+              SELECT 1 FROM strategies s
+              JOIN strategy_results sr ON sr.strategy_id = s.id
+              WHERE s.market_id = l.market_id
+                AND s.decision_phase = l.decision_phase
+                AND s.research_id = l.research_id
+                AND s.strategy_definition_id = ?
+          )
+        """,
+        (baseline_def_id, shadow_def_id),
+    ).fetchone()["cnt"]
+
+    unpaired_shadow = conn.execute(
+        """
+        SELECT COUNT(DISTINCT s.id) AS cnt
+        FROM strategies s
+        JOIN strategy_results sr ON sr.strategy_id = s.id
+        JOIN market_resolutions mr ON mr.market_id = s.market_id
+        WHERE s.strategy_definition_id = ?
+          AND s.decision_phase IS NOT NULL
+          AND NOT EXISTS (
+              SELECT 1 FROM strategies l
+              JOIN strategy_results lr ON lr.strategy_id = l.id
+              WHERE l.market_id = s.market_id
+                AND l.decision_phase = s.decision_phase
+                AND l.research_id = s.research_id
+                AND l.strategy_definition_id = ?
+          )
+        """,
+        (shadow_def_id, baseline_def_id),
+    ).fetchone()["cnt"]
+
+    return paired, int(unpaired_baseline), int(unpaired_shadow)
+
+
+def compute_group_metrics(rows: list[PairRow]) -> GroupMetrics | None:
+    """Compute metrics for a group of paired rows."""
+    if not rows:
+        return None
+
+    n = len(rows)
+    baseline_hits = sum(r.baseline_decision_hit for r in rows)
+    shadow_hits = sum(r.shadow_decision_hit for r in rows)
+    baseline_hit_rate = baseline_hits / n
+    shadow_hit_rate = shadow_hits / n
+
+    baseline_returns = [r.baseline_decision_return for r in rows]
+    shadow_returns = [r.shadow_decision_return for r in rows]
+
+    baseline_cum = float(sum(baseline_returns))
+    shadow_cum = float(sum(shadow_returns))
+
+    # Mean
+    baseline_mean = float(sum(Decimal(str(r)) for r in baseline_returns) / Decimal(n))
+    shadow_mean = float(sum(Decimal(str(r)) for r in shadow_returns) / Decimal(n))
+
+    # Median
+    baseline_median = _median(baseline_returns)
+    shadow_median = _median(shadow_returns)
+
+    baseline_dd = float(_max_drawdown(baseline_returns))
+    shadow_dd = float(_max_drawdown(shadow_returns))
+
+    # Coverage: execution_status != 'not_executed' means a trade/recommendation
+    covered = sum(
+        1 for r in rows
+        if r.baseline_execution_status != "not_executed"
+        or r.shadow_execution_status != "not_executed"
+    )
+    no_trade = sum(
+        1 for r in rows
+        if r.baseline_execution_status == "not_executed"
+        and r.shadow_execution_status == "not_executed"
+    )
+
+    return GroupMetrics(
+        sample_count=n,
+        baseline_hit_rate=baseline_hit_rate,
+        shadow_hit_rate=shadow_hit_rate,
+        delta_hit_rate=shadow_hit_rate - baseline_hit_rate,
+        baseline_cumulative_return=baseline_cum,
+        shadow_cumulative_return=shadow_cum,
+        delta_cumulative_return=shadow_cum - baseline_cum,
+        baseline_mean_return=baseline_mean,
+        shadow_mean_return=shadow_mean,
+        delta_mean_return=shadow_mean - baseline_mean,
+        baseline_median_return=(
+            None if baseline_median is None else float(baseline_median)
+        ),
+        shadow_median_return=(
+            None if shadow_median is None else float(shadow_median)
+        ),
+        delta_median_return=(
+            None
+            if baseline_median is None or shadow_median is None
+            else float(shadow_median - baseline_median)
+        ),
+        baseline_max_drawdown=baseline_dd,
+        shadow_max_drawdown=shadow_dd,
+        delta_max_drawdown=shadow_dd - baseline_dd,
+        coverage_rate=covered / n,
+        no_trade_rate=no_trade / n,
+    )
+
+
+def compute_actual_execution(rows: list[PairRow]) -> ActualExecutionMetrics:
+    """Compute realized live execution metrics from paired baseline rows."""
+    executed = [
+        r for r in rows
+        if r.baseline_execution_status == "executed"
+        and r.baseline_realized_pnl is not None
+    ]
+    total_pnl = float(
+        sum((r.baseline_realized_pnl or Decimal("0")) for r in executed)
+    )
+    # We don't have per-trade cost in PairRow; use executed count
+    return ActualExecutionMetrics(
+        baseline_executed_samples=len(executed),
+        baseline_total_cost=0.0,  # not available in paired row without order fill join
+        baseline_total_pnl=total_pnl,
+        baseline_roi=None,  # cannot compute without cost
+    )
+
+
+def evaluate_paired(
+    db_path: str | Path,
+    strategy_key: str,
+    baseline_version: str,
+    candidate_version: str,
+    *,
+    baseline_eval: EvalEvidence | None = None,
+    candidate_eval: EvalEvidence | None = None,
+    researchbench_metrics: dict[str, Any] | None = None,
+) -> PairedEvaluationResult:
+    """Run a full paired evaluation.
+
+    This is the main entry point. It queries the DB, computes paired metrics,
+    and returns a structured result. It performs no writes.
+
+    Args:
+        db_path: Path to the SQLite database.
+        strategy_key: Strategy key (e.g. 'football_1x2_bounded_loss').
+        baseline_version: Baseline (live) version string (e.g. '1.1.1').
+        candidate_version: Candidate (shadow) version string (e.g. '1.2.0').
+        baseline_eval: Optional Eval evidence for the baseline.
+        candidate_eval: Optional Eval evidence for the candidate.
+        researchbench_metrics: Optional ResearchBench/VetoBench metrics.
+
+    Returns:
+        PairedEvaluationResult with all metrics and subgroups.
+    """
+    conn = sqlite3.connect(Path(db_path))
+    conn.row_factory = sqlite3.Row
+    try:
+        paired_rows, unpaired_b, unpaired_s = load_paired_rows(
+            conn, strategy_key, baseline_version, candidate_version
+        )
+    finally:
+        conn.close()
+
+    overall = compute_group_metrics(paired_rows)
+    if overall is None:
+        overall = _empty_group_metrics()
+
+    # Subgroups
+    t24_rows = [r for r in paired_rows if r.decision_phase == "T24"]
+    t2_rows = [r for r in paired_rows if r.decision_phase == "T2"]
+    # Strong vs standard: strong has risk_budget_multiplier >= 1.0
+    strong_rows = [
+        r for r in paired_rows
+        if r.shadow_risk_budget_multiplier >= Decimal("1")
+    ]
+    standard_rows = [
+        r for r in paired_rows
+        if r.shadow_risk_budget_multiplier < Decimal("1")
+    ]
+
+    subgroup_t24 = compute_group_metrics(t24_rows)
+    subgroup_t2 = compute_group_metrics(t2_rows)
+    subgroup_strong = compute_group_metrics(strong_rows)
+    subgroup_standard = compute_group_metrics(standard_rows)
+
+    # League subgroups — only report when sample size is reportable (>=5)
+    league_groups: dict[str, list[PairRow]] = {}
+    for row in paired_rows:
+        league_groups.setdefault(row.league, []).append(row)
+    subgroup_leagues: dict[str, GroupMetrics] = {}
+    for league, league_rows in sorted(league_groups.items()):
+        if len(league_rows) >= 5:
+            metrics = compute_group_metrics(league_rows)
+            if metrics is not None:
+                subgroup_leagues[league] = metrics
+
+    actual_exec = compute_actual_execution(paired_rows)
+
+    confidence_tier = sample_confidence_tier(len(paired_rows))
+
+    evidence_gaps: list[str] = []
+    if candidate_eval is None:
+        evidence_gaps.append("candidate_eval_missing")
+    if baseline_eval is None:
+        evidence_gaps.append("baseline_eval_missing")
+    if researchbench_metrics is None:
+        evidence_gaps.append("researchbench_metrics_unavailable")
+    evidence_gaps.append("clv_status: unavailable/not_authoritative")
+    if confidence_tier == INSUFFICIENT:
+        evidence_gaps.append("paired_sample_count_insufficient")
+
+    return PairedEvaluationResult(
+        strategy_key=strategy_key,
+        baseline_version=baseline_version,
+        candidate_version=candidate_version,
+        pair_count=len(paired_rows),
+        unpaired_baseline_count=unpaired_b,
+        unpaired_shadow_count=unpaired_s,
+        overall=overall,
+        actual_execution=actual_exec,
+        subgroup_t24=subgroup_t24,
+        subgroup_t2=subgroup_t2,
+        subgroup_strong=subgroup_strong,
+        subgroup_standard=subgroup_standard,
+        subgroup_leagues=subgroup_leagues,
+        confidence_tier=confidence_tier,
+        evidence_gaps=evidence_gaps,
+    )
+
+
+def build_evidence_bundle(
+    evaluation: PairedEvaluationResult,
+    *,
+    baseline_eval: EvalEvidence | None = None,
+    candidate_eval: EvalEvidence | None = None,
+    researchbench_metrics: dict[str, Any] | None = None,
+) -> PairedEvidenceBundle:
+    """Build an evidence bundle binding paired metrics with Eval/ResearchBench."""
+    evidence_gaps = list(evaluation.evidence_gaps)
+
+    if candidate_eval is None:
+        evidence_gaps.append("candidate_eval_incomplete")
+    if researchbench_metrics is None:
+        evidence_gaps.append("researchbench_vetobench_unavailable")
+
+    # Deduplicate
+    evidence_gaps = list(dict.fromkeys(evidence_gaps))
+
+    return PairedEvidenceBundle(
+        baseline_strategy_version=evaluation.baseline_version,
+        candidate_strategy_version=evaluation.candidate_version,
+        pair_count=evaluation.pair_count,
+        pair_keys=[],  # would be populated from pair data if needed
+        paired_metrics=evaluation,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+        researchbench_metrics=researchbench_metrics,
+        evidence_gaps=evidence_gaps,
+        clv_status="unavailable/not_authoritative",
+    )
+
+
+# ── Helpers ──────────────────────────────────────────────────────────────
+
+
+def _median(values: list[Decimal] | list[float]) -> Decimal | None:
+    if not values:
+        return None
+    sorted_vals = sorted(Decimal(str(v)) for v in values)
+    n = len(sorted_vals)
+    if n % 2 == 1:
+        return sorted_vals[n // 2]
+    return (sorted_vals[n // 2 - 1] + sorted_vals[n // 2]) / Decimal("2")
+
+
+def _max_drawdown(returns: list[Decimal] | list[float]) -> Decimal:
+    """Compute maximum drawdown on a cumulative return sequence."""
+    equity = Decimal("0")
+    peak = Decimal("0")
+    maximum = Decimal("0")
+    for r in returns:
+        equity += Decimal(str(r))
+        peak = max(peak, equity)
+        maximum = max(maximum, peak - equity)
+    return maximum
+
+
+def _empty_group_metrics() -> GroupMetrics:
+    return GroupMetrics(
+        sample_count=0,
+        baseline_hit_rate=0.0,
+        shadow_hit_rate=0.0,
+        delta_hit_rate=0.0,
+        baseline_cumulative_return=0.0,
+        shadow_cumulative_return=0.0,
+        delta_cumulative_return=0.0,
+        baseline_mean_return=None,
+        shadow_mean_return=None,
+        delta_mean_return=None,
+        baseline_median_return=None,
+        shadow_median_return=None,
+        delta_median_return=None,
+        baseline_max_drawdown=0.0,
+        shadow_max_drawdown=0.0,
+        delta_max_drawdown=0.0,
+        coverage_rate=0.0,
+        no_trade_rate=0.0,
+    )

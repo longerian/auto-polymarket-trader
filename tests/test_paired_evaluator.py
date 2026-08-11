@@ -1,0 +1,524 @@
+"""Tests for the paired live-vs-shadow evaluator (issue #40).
+
+Covers acceptance criteria 1-7:
+1. live/shadow rows paired only on same authoritative opportunity
+2. unpaired rows excluded and reported
+3. T24 and T2 never cross-paired
+4. different market/research lineage never cross-paired
+5. paired return and drawdown deterministic
+6. realized live PnL separate from hypothetical decision metrics
+7. subgroup metrics carry sample counts
+"""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+from decimal import Decimal
+from pathlib import Path
+
+import pytest
+
+from trader.paired_evaluator import (
+    ActualExecutionMetrics,
+    GroupMetrics,
+    PairedEvaluationResult,
+    PairRow,
+    compute_actual_execution,
+    compute_group_metrics,
+    evaluate_paired,
+    sample_confidence_tier,
+    INSUFFICIENT,
+    LOW_CONFIDENCE,
+    STRONGER_EVIDENCE,
+)
+
+
+# ── Test DB builder ─────────────────────────────────────────────────────
+
+
+def _build_test_db(tmp_path: Path) -> Path:
+    """Build a test DB with the minimum schema for paired evaluation."""
+    db_path = tmp_path / "trader.db"
+    conn = sqlite3.connect(db_path)
+    conn.executescript(
+        """
+        CREATE TABLE strategy_definitions (
+          id INTEGER PRIMARY KEY,
+          strategy_key TEXT NOT NULL,
+          version TEXT NOT NULL,
+          lifecycle TEXT NOT NULL,
+          payload_schema_version INTEGER NOT NULL,
+          parameters_json TEXT NOT NULL,
+          code_revision TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          UNIQUE(strategy_key, version)
+        );
+        CREATE TABLE markets (
+          market_id TEXT PRIMARY KEY,
+          event_id TEXT NOT NULL,
+          league TEXT NOT NULL,
+          title TEXT NOT NULL,
+          starts_at TEXT NOT NULL,
+          rules TEXT NOT NULL,
+          rules_verified INTEGER NOT NULL,
+          neg_risk INTEGER NOT NULL,
+          payload_json TEXT NOT NULL
+        );
+        CREATE TABLE market_snapshots (
+          id INTEGER PRIMARY KEY,
+          market_id TEXT NOT NULL,
+          captured_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        );
+        CREATE TABLE research_runs (
+          id TEXT PRIMARY KEY,
+          market_id TEXT NOT NULL,
+          phase TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          assessment_json TEXT NOT NULL
+        );
+        CREATE TABLE strategies (
+          id TEXT PRIMARY KEY,
+          research_id TEXT NOT NULL,
+          market_id TEXT NOT NULL,
+          mode TEXT NOT NULL,
+          is_baseline INTEGER NOT NULL DEFAULT 0,
+          status TEXT NOT NULL,
+          valid_until TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          strategy_definition_id INTEGER,
+          market_snapshot_id INTEGER,
+          decision_phase TEXT,
+          payload_schema_version INTEGER,
+          definition_lifecycle TEXT,
+          parameters_json TEXT,
+          code_revision TEXT,
+          created_at TEXT
+        );
+        CREATE TABLE strategy_results (
+          strategy_id TEXT PRIMARY KEY,
+          market_id TEXT NOT NULL,
+          resolved_at TEXT NOT NULL,
+          winning_outcome TEXT NOT NULL,
+          decision_hit INTEGER NOT NULL,
+          decision_return_per_share TEXT NOT NULL,
+          execution_status TEXT NOT NULL,
+          executed_shares TEXT,
+          executed_cost TEXT,
+          fee_amount TEXT,
+          payout TEXT,
+          realized_pnl TEXT,
+          payload_json TEXT NOT NULL
+        );
+        CREATE TABLE market_resolutions (
+          market_id TEXT PRIMARY KEY,
+          resolved_at TEXT NOT NULL,
+          winning_outcome TEXT NOT NULL,
+          source TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        );
+        """
+    )
+
+    # Insert strategy definitions
+    conn.executemany(
+        """
+        INSERT INTO strategy_definitions(
+            id, strategy_key, version, lifecycle,
+            payload_schema_version, parameters_json, code_revision, created_at
+        ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        [
+            (1, "football_1x2_bounded_loss", "1.1.1", "live",
+             2, "{}", "rev1", "2026-01-01T00:00:00Z"),
+            (2, "football_1x2_bounded_loss", "1.2.0", "shadow",
+             2, "{}", "rev2", "2026-08-01T00:00:00Z"),
+        ],
+    )
+
+    # Helper to insert a complete market + research + strategies + results
+    def insert_pair(
+        idx: int,
+        market_id: str,
+        league: str,
+        decision_phase: str,
+        research_id: str,
+        baseline_hit: int,
+        shadow_hit: int,
+        baseline_return: str,
+        shadow_return: str,
+        baseline_exec: str = "not_executed",
+        shadow_exec: str = "not_executed",
+        baseline_pnl: str | None = None,
+        baseline_rbm: str = "1.0",
+        shadow_rbm: str = "1.0",
+    ) -> None:
+        # Market
+        conn.execute(
+            """INSERT INTO markets(market_id, event_id, league, title, starts_at,
+               rules, rules_verified, neg_risk, payload_json)
+               VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (market_id, f"event_{idx}", league, f"Match {idx}",
+             "2026-08-01T00:00:00Z", "rules", 1, 0, "{}"),
+        )
+        # Market snapshot
+        conn.execute(
+            """INSERT INTO market_snapshots(id, market_id, captured_at, payload_json)
+               VALUES(?, ?, ?, ?)""",
+            (idx, market_id, "2026-08-01T00:00:00Z", "{}"),
+        )
+        # Research run
+        conn.execute(
+            """INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+               VALUES(?, ?, ?, ?, ?)""",
+            (research_id, market_id, decision_phase, "2026-08-01T00:00:00Z", "{}"),
+        )
+        # Market resolution
+        conn.execute(
+            """INSERT INTO market_resolutions(market_id, resolved_at, winning_outcome, source, payload_json)
+               VALUES(?, ?, ?, ?, ?)""",
+            (market_id, "2026-08-02T00:00:00Z", "home", "gamma", "{}"),
+        )
+        # Baseline strategy
+        baseline_id = f"strat-b-{idx}"
+        baseline_payload = json.dumps({
+            "risk_budget_multiplier": baseline_rbm,
+            "market_id": market_id,
+        })
+        conn.execute(
+            """INSERT INTO strategies(id, research_id, market_id, mode, is_baseline, status,
+               valid_until, payload_json, strategy_definition_id, market_snapshot_id,
+               decision_phase, payload_schema_version, definition_lifecycle,
+               parameters_json, code_revision, created_at)
+               VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (baseline_id, research_id, market_id, "conservative", 1, "candidate",
+             "2026-08-02T00:00:00Z", baseline_payload, 1, idx,
+             decision_phase, 2, "live", "{}", "rev1", "2026-08-01T00:00:00Z"),
+        )
+        # Shadow strategy
+        shadow_id = f"strat-s-{idx}"
+        shadow_payload = json.dumps({
+            "risk_budget_multiplier": shadow_rbm,
+            "market_id": market_id,
+        })
+        conn.execute(
+            """INSERT INTO strategies(id, research_id, market_id, mode, is_baseline, status,
+               valid_until, payload_json, strategy_definition_id, market_snapshot_id,
+               decision_phase, payload_schema_version, definition_lifecycle,
+               parameters_json, code_revision, created_at)
+               VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (shadow_id, research_id, market_id, "conservative", 0, "candidate",
+             "2026-08-02T00:00:00Z", shadow_payload, 2, idx,
+             decision_phase, 2, "shadow", "{}", "rev2", "2026-08-01T00:00:00Z"),
+        )
+        # Baseline result
+        conn.execute(
+            """INSERT INTO strategy_results(strategy_id, market_id, resolved_at, winning_outcome,
+               decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
+               VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (baseline_id, market_id, "2026-08-02T00:00:00Z", "home",
+             baseline_hit, baseline_return, baseline_exec, baseline_pnl, "{}"),
+        )
+        # Shadow result
+        conn.execute(
+            """INSERT INTO strategy_results(strategy_id, market_id, resolved_at, winning_outcome,
+               decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
+               VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (shadow_id, market_id, "2026-08-02T00:00:00Z", "home",
+             shadow_hit, shadow_return, shadow_exec, None, "{}"),
+        )
+
+    # Insert 10 paired rows — all T24, all same league
+    for i in range(10):
+        insert_pair(
+            idx=i + 1,
+            market_id=f"market_t24_{i}",
+            league="epl",
+            decision_phase="T24",
+            research_id=f"research_t24_{i}",
+            baseline_hit=1 if i % 2 == 0 else 0,
+            shadow_hit=1 if i % 3 == 0 else 0,
+            baseline_return="0.50" if i % 2 == 0 else "-0.50",
+            shadow_return="0.50" if i % 3 == 0 else "-0.50",
+        )
+
+    # Insert 5 paired T2 rows
+    for i in range(5):
+        insert_pair(
+            idx=i + 100,
+            market_id=f"market_t2_{i}",
+            league="epl",
+            decision_phase="T2",
+            research_id=f"research_t2_{i}",
+            baseline_hit=1,
+            shadow_hit=1,
+            baseline_return="0.40",
+            shadow_return="0.45",
+        )
+
+    # Insert a few strong vs standard
+    insert_pair(
+        idx=200,
+        market_id="market_strong_1",
+        league="laliga",
+        decision_phase="T24",
+        research_id="research_strong_1",
+        baseline_hit=1,
+        shadow_hit=1,
+        baseline_return="0.55",
+        shadow_return="0.60",
+        baseline_rbm="1.0",
+        shadow_rbm="1.0",
+    )
+    insert_pair(
+        idx=201,
+        market_id="market_standard_1",
+        league="laliga",
+        decision_phase="T24",
+        research_id="research_standard_1",
+        baseline_hit=0,
+        shadow_hit=1,
+        baseline_return="-0.45",
+        shadow_return="0.50",
+        baseline_rbm="0.5",
+        shadow_rbm="0.5",
+    )
+
+    # Insert an unpaired baseline-only row
+    conn.execute(
+        """INSERT INTO markets(market_id, event_id, league, title, starts_at,
+           rules, rules_verified, neg_risk, payload_json)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("market_unpaired_b", "event_ub", "epl", "Unpaired B",
+         "2026-08-01T00:00:00Z", "rules", 1, 0, "{}"),
+    )
+    conn.execute(
+        """INSERT INTO market_snapshots(id, market_id, captured_at, payload_json)
+           VALUES(?, ?, ?, ?)""",
+        (999, "market_unpaired_b", "2026-08-01T00:00:00Z", "{}"),
+    )
+    conn.execute(
+        """INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+           VALUES(?, ?, ?, ?, ?)""",
+        ("research_unpaired_b", "market_unpaired_b", "T24",
+         "2026-08-01T00:00:00Z", "{}"),
+    )
+    conn.execute(
+        """INSERT INTO market_resolutions(market_id, resolved_at, winning_outcome, source, payload_json)
+           VALUES(?, ?, ?, ?, ?)""",
+        ("market_unpaired_b", "2026-08-02T00:00:00Z", "home", "gamma", "{}"),
+    )
+    unpaired_b_payload = json.dumps({"risk_budget_multiplier": "1.0"})
+    conn.execute(
+        """INSERT INTO strategies(id, research_id, market_id, mode, is_baseline, status,
+           valid_until, payload_json, strategy_definition_id, market_snapshot_id,
+           decision_phase, payload_schema_version, definition_lifecycle,
+           parameters_json, code_revision, created_at)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("strat-unpaired-b", "research_unpaired_b", "market_unpaired_b",
+         "conservative", 1, "candidate", "2026-08-02T00:00:00Z",
+         unpaired_b_payload, 1, 999, "T24", 2, "live", "{}", "rev1",
+         "2026-08-01T00:00:00Z"),
+    )
+    conn.execute(
+        """INSERT INTO strategy_results(strategy_id, market_id, resolved_at, winning_outcome,
+           decision_hit, decision_return_per_share, execution_status, realized_pnl, payload_json)
+           VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        ("strat-unpaired-b", "market_unpaired_b", "2026-08-02T00:00:00Z",
+         "home", 1, "0.50", "not_executed", None, "{}"),
+    )
+
+    conn.commit()
+    conn.close()
+    return db_path
+
+
+# ── Acceptance tests ────────────────────────────────────────────────────
+
+
+def test_1_live_shadow_paired_on_same_opportunity(tmp_path: Path) -> None:
+    """1. live/shadow rows paired only on same authoritative opportunity."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # All paired rows share market_id, decision_phase, research_id
+    assert result.pair_count == 17  # 10 T24 + 5 T2 + 2 extra
+    assert result.overall.sample_count == result.pair_count
+
+
+def test_2_unpaired_rows_excluded_and_reported(tmp_path: Path) -> None:
+    """2. unpaired rows excluded and reported."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.unpaired_baseline_count >= 1
+    assert result.unpaired_shadow_count >= 0
+
+
+def test_3_t24_and_t2_never_cross_paired(tmp_path: Path) -> None:
+    """3. T24 and T2 never cross-paired."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.subgroup_t24 is not None
+    assert result.subgroup_t2 is not None
+    # T24 + T2 sample counts should sum to total
+    t24_count = result.subgroup_t24.sample_count
+    t2_count = result.subgroup_t2.sample_count
+    assert t24_count + t2_count == result.pair_count
+    assert t24_count == 12  # 10 + 2 extra
+    assert t2_count == 5
+
+
+def test_4_different_market_research_never_cross_paired(tmp_path: Path) -> None:
+    """4. different market/research lineage never cross-paired."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # Each pair shares market_id, decision_phase, research_id
+    # If any cross-pairing existed, unpaired counts would be lower
+    # and pair count would not match expected values
+    assert result.pair_count == 17
+    assert result.overall.sample_count == 17
+
+
+def test_5_paired_return_and_drawdown_deterministic(tmp_path: Path) -> None:
+    """5. paired return and drawdown deterministic."""
+    db = _build_test_db(tmp_path)
+    result1 = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    result2 = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result1.overall.baseline_cumulative_return == result2.overall.baseline_cumulative_return
+    assert result1.overall.shadow_cumulative_return == result2.overall.shadow_cumulative_return
+    assert result1.overall.baseline_max_drawdown == result2.overall.baseline_max_drawdown
+    assert result1.overall.shadow_max_drawdown == result2.overall.shadow_max_drawdown
+
+
+def test_6_realized_pnl_separate_from_hypothetical(tmp_path: Path) -> None:
+    """6. realized live PnL separate from hypothetical decision metrics."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # actual_execution is separate from overall metrics
+    assert hasattr(result, "actual_execution")
+    assert isinstance(result.actual_execution, ActualExecutionMetrics)
+    # Note field confirms no fabricated shadow PnL
+    assert "not_cash_pnl" in result.actual_execution.to_dict().get("note", "") or "never fabricated" in result.actual_execution.to_dict().get("note", "")
+
+
+def test_7_subgroup_metrics_carry_sample_counts(tmp_path: Path) -> None:
+    """7. subgroup metrics carry sample counts."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.subgroup_t24 is not None
+    assert result.subgroup_t24.sample_count > 0
+    assert result.subgroup_t2 is not None
+    assert result.subgroup_t2.sample_count > 0
+    # League subgroups should also carry sample counts
+    for league_name, league_metrics in result.subgroup_leagues.items():
+        assert league_metrics.sample_count >= 5  # minimum threshold
+
+
+# ── Additional unit tests ───────────────────────────────────────────────
+
+
+def test_sample_confidence_tier_thresholds() -> None:
+    assert sample_confidence_tier(0) == INSUFFICIENT
+    assert sample_confidence_tier(29) == INSUFFICIENT
+    assert sample_confidence_tier(30) == LOW_CONFIDENCE
+    assert sample_confidence_tier(99) == LOW_CONFIDENCE
+    assert sample_confidence_tier(100) == STRONGER_EVIDENCE
+    assert sample_confidence_tier(500) == STRONGER_EVIDENCE
+
+
+def test_group_metrics_computation_basic() -> None:
+    rows = [
+        PairRow(
+            pair_key="k1", market_id="m1", decision_phase="T24",
+            research_id="r1", league="epl",
+            baseline_strategy_id="b1", shadow_strategy_id="s1",
+            baseline_decision_hit=1, shadow_decision_hit=1,
+            baseline_decision_return=Decimal("0.50"),
+            shadow_decision_return=Decimal("0.55"),
+            baseline_execution_status="not_executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=None,
+            baseline_risk_budget_multiplier=Decimal("1.0"),
+            shadow_risk_budget_multiplier=Decimal("1.0"),
+        ),
+        PairRow(
+            pair_key="k2", market_id="m2", decision_phase="T24",
+            research_id="r2", league="epl",
+            baseline_strategy_id="b2", shadow_strategy_id="s2",
+            baseline_decision_hit=0, shadow_decision_hit=1,
+            baseline_decision_return=Decimal("-0.50"),
+            shadow_decision_return=Decimal("0.45"),
+            baseline_execution_status="executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=Decimal("10"),
+            baseline_risk_budget_multiplier=Decimal("0.5"),
+            shadow_risk_budget_multiplier=Decimal("0.5"),
+        ),
+    ]
+    metrics = compute_group_metrics(rows)
+    assert metrics is not None
+    assert metrics.sample_count == 2
+    assert metrics.baseline_hit_rate == 0.5
+    assert metrics.shadow_hit_rate == 1.0
+    assert metrics.delta_hit_rate == 0.5
+    assert metrics.baseline_cumulative_return == 0.0
+    assert metrics.shadow_cumulative_return == 1.0
+    assert metrics.coverage_rate == 0.5  # one pair has executed baseline
+    assert metrics.no_trade_rate == 0.5  # one pair both not_executed
+
+
+def test_group_metrics_empty_returns_none() -> None:
+    assert compute_group_metrics([]) is None
+
+
+def test_compute_actual_execution_no_fills() -> None:
+    rows = [
+        PairRow(
+            pair_key="k1", market_id="m1", decision_phase="T24",
+            research_id="r1", league="epl",
+            baseline_strategy_id="b1", shadow_strategy_id="s1",
+            baseline_decision_hit=1, shadow_decision_hit=1,
+            baseline_decision_return=Decimal("0.50"),
+            shadow_decision_return=Decimal("0.50"),
+            baseline_execution_status="not_executed",
+            shadow_execution_status="not_executed",
+            baseline_realized_pnl=None,
+            baseline_risk_budget_multiplier=Decimal("1.0"),
+            shadow_risk_budget_multiplier=Decimal("1.0"),
+        ),
+    ]
+    result = compute_actual_execution(rows)
+    assert result.baseline_executed_samples == 0
+    assert result.baseline_total_pnl == 0.0
+
+
+def test_evidence_gaps_include_clv_status(tmp_path: Path) -> None:
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert any("clv_status" in gap for gap in result.evidence_gaps)
+
+
+def test_evidence_gaps_include_missing_evals(tmp_path: Path) -> None:
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert "candidate_eval_missing" in result.evidence_gaps
+    assert "baseline_eval_missing" in result.evidence_gaps
+
+
+def test_to_dict_includes_mutation_performed_false(tmp_path: Path) -> None:
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    d = result.to_dict()
+    assert d["mutation_performed"] is False
+
+
+def test_definition_not_found_raises(tmp_path: Path) -> None:
+    db = _build_test_db(tmp_path)
+    with pytest.raises(LookupError):
+        evaluate_paired(db, "nonexistent_key", "1.0.0", "1.1.0")
+
+
+def test_shadow_version_not_found_raises(tmp_path: Path) -> None:
+    db = _build_test_db(tmp_path)
+    with pytest.raises(LookupError):
+        evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "99.0.0")

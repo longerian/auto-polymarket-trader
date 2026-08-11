@@ -593,10 +593,7 @@ def materialize_shadow(
     if lock_dir is None:
         lock_dir = SHADOW_DIR
 
-    lock_dir.mkdir(parents=True, exist_ok=True)
-    lock_path = lock_dir / "materializer.lock"
-
-    # Dry-run path: no lock needed (no writes)
+    # Dry-run path: no lock needed (no writes, no filesystem side effects)
     if dry_run:
         return _materialize_shadow_inner(
             proposal,
@@ -605,7 +602,9 @@ def materialize_shadow(
             receipts_dir=receipts_dir,
         )
 
-    # Acquire inter-process lock for the full transaction
+    # Non-dry-run: create lock directory and acquire inter-process lock
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = lock_dir / "materializer.lock"
     lock_fd = _acquire_lock(lock_path)
     try:
         return _materialize_shadow_inner(
