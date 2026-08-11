@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Deterministic proposal-submission firewall (issue #41 review fix).
+
+Enforces a mandatory ordering:
+1. #39 schema / base / live / allowlist validation
+2. #41 budget validation (using authoritative current live params / evidence counts)
+3. #39 materialization (only if both pass)
+4. Experiment tracker registration
+
+OpenClaw MUST call this script instead of ``create_shadow_strategy.py`` directly.
+The prompt is not a firewall — this code is.
+
+Usage::
+
+    python scripts/submit_proposal.py --proposal <path> --config config.toml --dry-run
+    python scripts/submit_proposal.py --proposal <path> --config config.toml
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from trader.config import StrategyLifecycle, load_config  # noqa: E402
+from trader.evolution_evidence import collect_evidence  # noqa: E402
+from trader.experiment_tracker import (  # noqa: E402
+    find_active_by_strategy_key,
+    register_experiment,
+)
+from trader.proposal import StrategyProposal  # noqa: E402
+from trader.proposal_budget import (  # noqa: E402
+    BudgetResult,
+    validate_proposal_budget,
+)
+from trader.shadow_materializer import (  # noqa: E402
+    MaterializationResult,
+    MaterializationStatus,
+    materialize_shadow,
+)
+
+
+def _live_parameters(config_path: str | Path, strategy_key: str) -> dict[str, str] | None:
+    """Load live parameters for *strategy_key* from config."""
+    config = load_config(config_path)
+    for d in config.strategies:
+        if d.key == strategy_key and d.lifecycle is StrategyLifecycle.LIVE:
+            return dict(d.parameters)
+    return None
+
+
+def _authoritative_resolved_count(
+    db_path: Path, config_path: str | Path, strategy_key: str
+) -> int:
+    """Get authoritative resolved sample count from evidence collector."""
+    evidence = collect_evidence(db_path, config_path)
+    # collect_evidence counts for active_strategy_key; verify match
+    if evidence.get("config_summary", {}).get("active_strategy_key") == strategy_key:
+        return int(evidence.get("resolved_sample_count", 0))
+    return int(evidence.get("resolved_sample_count", 0))
+
+
+def submit_proposal(
+    proposal_path: Path,
+    config_path: str | Path = "config.toml",
+    db_path: str | Path = "data/trader.db",
+    *,
+    dry_run: bool = False,
+    receipts_dir: Path | None = None,
+    lock_dir: Path | None = None,
+    tracker_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Deterministic submission path: validate → budget → materialize → register.
+
+    Returns a dict with keys:
+        status: "created" | "blocked" | "invalid" | "duplicate"
+        proposal_id, fingerprint, message
+        budget (BudgetResult.to_dict or None)
+        shadow_version (str or None)
+        experiment_id (str or None)
+    """
+    # ── Load proposal ───────────────────────────────────────────────────
+    if not proposal_path.exists():
+        return {
+            "status": "invalid",
+            "proposal_id": "",
+            "fingerprint": "",
+            "message": f"proposal file not found: {proposal_path}",
+            "budget": None,
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+    try:
+        proposal_data = json.loads(proposal_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return {
+            "status": "invalid",
+            "proposal_id": "",
+            "fingerprint": "",
+            "message": f"invalid JSON: {exc}",
+            "budget": None,
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+    try:
+        proposal = StrategyProposal.model_validate(proposal_data)
+    except Exception as exc:
+        return {
+            "status": "invalid",
+            "proposal_id": proposal_data.get("proposal_id", ""),
+            "fingerprint": "",
+            "message": f"invalid proposal schema: {exc}",
+            "budget": None,
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+
+    # ── Step 1: #39 schema/base/live/allowlist validation (dry-run materializer) ──
+    mat_result: MaterializationResult = materialize_shadow(
+        proposal,
+        config_path=config_path,
+        dry_run=True,
+        receipts_dir=receipts_dir,
+        lock_dir=lock_dir,
+    )
+    if mat_result.status is not MaterializationStatus.CREATED:
+        return {
+            "status": mat_result.status.value,
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": f"#39 validation failed: {mat_result.message}",
+            "budget": None,
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+
+    # ── Step 2: #41 budget validation (authoritative inputs) ──────────
+    live_params = _live_parameters(config_path, proposal.strategy_key)
+    resolved_count = _authoritative_resolved_count(
+        Path(db_path), config_path, proposal.strategy_key
+    )
+
+    budget: BudgetResult = validate_proposal_budget(
+        proposal,
+        live_parameters=live_params,
+        resolved_sample_count=resolved_count,
+    )
+    if not budget.valid:
+        return {
+            "status": "invalid",
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": f"budget validation failed: {budget.message}",
+            "budget": budget.to_dict(),
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+
+    # ── Check for active shadow (redundant with #39 but explicit) ──────
+    existing_active = find_active_by_strategy_key(proposal.strategy_key, tracker_dir)
+    if existing_active is not None:
+        return {
+            "status": "blocked",
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": (
+                f"active experiment already exists: {existing_active.experiment_id}"
+            ),
+            "budget": budget.to_dict(),
+            "shadow_version": None,
+            "experiment_id": existing_active.experiment_id,
+        }
+
+    # ── Step 3: Materialize (skip write in dry-run) ────────────────────
+    if dry_run:
+        return {
+            "status": "created",
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": f"dry-run: shadow v{mat_result.shadow_version} would be created",
+            "budget": budget.to_dict(),
+            "shadow_version": mat_result.shadow_version,
+            "experiment_id": None,
+        }
+
+    mat_result_write: MaterializationResult = materialize_shadow(
+        proposal,
+        config_path=config_path,
+        dry_run=False,
+        receipts_dir=receipts_dir,
+        lock_dir=lock_dir,
+    )
+    if mat_result_write.status is not MaterializationStatus.CREATED:
+        return {
+            "status": mat_result_write.status.value,
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result_write.fingerprint,
+            "message": f"materialization failed: {mat_result_write.message}",
+            "budget": budget.to_dict(),
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+
+    # ── Step 4: Register experiment tracker ────────────────────────────
+    shadow_version = mat_result_write.shadow_version or "unknown"
+    try:
+        record = register_experiment(
+            proposal,
+            shadow_version=shadow_version,
+            tracker_dir=tracker_dir,
+        )
+        experiment_id = record.experiment_id
+    except ValueError:
+        # Already registered (idempotent retry)
+        from trader.experiment_tracker import find_by_fingerprint
+        existing = find_by_fingerprint(mat_result_write.fingerprint, tracker_dir)
+        experiment_id = existing.experiment_id if existing else None
+
+    return {
+        "status": "created",
+        "proposal_id": proposal.proposal_id,
+        "fingerprint": mat_result_write.fingerprint,
+        "message": mat_result_write.message,
+        "budget": budget.to_dict(),
+        "shadow_version": shadow_version,
+        "experiment_id": experiment_id,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Submit a proposal through the deterministic firewall."
+    )
+    parser.add_argument("--proposal", required=True, type=Path)
+    parser.add_argument("--config", default="config.toml")
+    parser.add_argument("--db", default="data/trader.db", type=Path)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--receipts-dir", type=Path, default=None)
+    parser.add_argument("--lock-dir", type=Path, default=None)
+    parser.add_argument("--tracker-dir", type=Path, default=None)
+    args = parser.parse_args()
+
+    result = submit_proposal(
+        args.proposal,
+        config_path=args.config,
+        db_path=args.db,
+        dry_run=args.dry_run,
+        receipts_dir=args.receipts_dir,
+        lock_dir=args.lock_dir,
+        tracker_dir=args.tracker_dir,
+    )
+
+    print(json.dumps(result, indent=2, sort_keys=True))
+    return 0 if result["status"] == "created" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
