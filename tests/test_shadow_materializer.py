@@ -526,3 +526,82 @@ def test_atomic_write_no_temp_file_left(
     )
     # No .tmp file should remain
     assert not temp_config.with_suffix(".toml.tmp").exists()
+
+
+# ── Issue #40 follow-up: dry-run must not create lock directories ───────
+
+
+def test_dry_run_with_nonexistent_lock_dir_creates_no_directory(
+    temp_config: Path, temp_receipts_dir: Path, tmp_path: Path
+) -> None:
+    """Dry-run with a nonexistent lock_dir must not create the directory.
+
+    Issue #40 acceptance criterion 12: dry-run must be filesystem-side-effect-free
+    even when lock_dir does not yet exist.
+    """
+    nonexistent_lock_dir = tmp_path / "nonexistent_locks"
+    assert not nonexistent_lock_dir.exists()
+
+    proposal = StrategyProposal.model_validate(_proposal_data())
+    result = materialize_shadow(
+        proposal,
+        config_path=temp_config,
+        dry_run=True,
+        receipts_dir=temp_receipts_dir,
+        lock_dir=nonexistent_lock_dir,
+    )
+    assert result.status is MaterializationStatus.CREATED
+    # Critical assertion: lock_dir must NOT have been created
+    assert not nonexistent_lock_dir.exists()
+
+
+def test_dry_run_blocked_with_nonexistent_lock_dir_no_side_effects(
+    temp_config: Path, temp_receipts_dir: Path, tmp_path: Path
+) -> None:
+    """A blocked dry-run also must not create lock_dir."""
+    # First create a shadow for real
+    real_lock_dir = tmp_path / "real_locks"
+    proposal1 = StrategyProposal.model_validate(_proposal_data())
+    materialize_shadow(
+        proposal1,
+        config_path=temp_config,
+        receipts_dir=temp_receipts_dir,
+        lock_dir=real_lock_dir,
+    )
+
+    # Now dry-run a second (blocked) proposal with nonexistent lock_dir
+    nonexistent_lock_dir = tmp_path / "nonexistent_locks_2"
+    assert not nonexistent_lock_dir.exists()
+    proposal2 = StrategyProposal.model_validate(
+        _proposal_data(
+            proposal_id="evo-dry-blocked-lockdir",
+            changes={"minimum_top_probability": "0.44"},
+        )
+    )
+    result = materialize_shadow(
+        proposal2,
+        config_path=temp_config,
+        dry_run=True,
+        receipts_dir=temp_receipts_dir,
+        lock_dir=nonexistent_lock_dir,
+    )
+    assert result.status is MaterializationStatus.BLOCKED
+    assert not nonexistent_lock_dir.exists()
+
+
+def test_non_dry_run_creates_lock_dir(
+    temp_config: Path, temp_receipts_dir: Path, tmp_path: Path
+) -> None:
+    """Non-dry-run retains existing lock behavior: creates lock_dir."""
+    lock_dir = tmp_path / "new_locks"
+    assert not lock_dir.exists()
+
+    proposal = StrategyProposal.model_validate(_proposal_data())
+    result = materialize_shadow(
+        proposal,
+        config_path=temp_config,
+        receipts_dir=temp_receipts_dir,
+        lock_dir=lock_dir,
+    )
+    assert result.status is MaterializationStatus.CREATED
+    assert lock_dir.exists()
