@@ -56,6 +56,62 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
+def _build_tracker_evaluation(
+    gate_outcome: str,
+    pair_count: int,
+    tier: str,
+    paired_metrics: dict[str, Any],
+    gate: dict[str, Any],
+    bundle: dict[str, Any],
+) -> dict[str, Any]:
+    """Build a complete evaluation payload for the tracker and notifications.
+
+    Preserves ALL evidence from the #40 report so the human-review
+    notification includes the full payload: hypothesis-relevant fields,
+    paired metrics, Eval/VetoBench evidence, subgroup caveats, and gaps.
+    """
+    # Extract overall metrics from paired_metrics (could be nested or flat)
+    overall = paired_metrics.get("overall", {})
+    if not overall and "delta_hit_rate" in paired_metrics:
+        # paired_metrics IS the overall in some schemas
+        overall = paired_metrics
+
+    # Preserve subgroup data for caveats
+    subgroup_t24 = paired_metrics.get("subgroup_t24") or gate.get(
+        "paired_evaluation", {}
+    ).get("subgroup_t24")
+    subgroup_t2 = paired_metrics.get("subgroup_t2") or gate.get(
+        "paired_evaluation", {}
+    ).get("subgroup_t2")
+    subgroup_leagues = paired_metrics.get("subgroup_leagues") or gate.get(
+        "paired_evaluation", {}
+    ).get("subgroup_leagues")
+
+    # Preserve Eval evidence from bundle and gate
+    baseline_eval = bundle.get("baseline_eval") or gate.get("baseline_eval")
+    candidate_eval = bundle.get("candidate_eval") or gate.get("candidate_eval")
+
+    # Preserve ResearchBench/VetoBench evidence
+    researchbench_metrics = bundle.get("researchbench_metrics")
+
+    return {
+        "outcome": gate_outcome,
+        "pair_count": pair_count,
+        "confidence_tier": paired_metrics.get("confidence_tier", tier),
+        "checks": gate.get("checks", {}),
+        "reasons": gate.get("reasons", []),
+        "overall": overall,
+        "evidence_gaps": bundle.get("evidence_gaps", []),
+        "baseline_eval": baseline_eval,
+        "candidate_eval": candidate_eval,
+        "researchbench_metrics": researchbench_metrics,
+        "subgroup_t24": subgroup_t24,
+        "subgroup_t2": subgroup_t2,
+        "subgroup_leagues": subgroup_leagues,
+        "mutation_performed": False,
+    }
+
+
 def sync_report_to_tracker(
     report: dict[str, Any],
     experiment_id: str,
@@ -98,13 +154,16 @@ def sync_report_to_tracker(
     bundle = report.get("evidence_bundle", {})
     paired_metrics = bundle.get("paired_metrics", {})
 
-    # ── Validate version consistency ───────────────────────────────────
+    # ── Validate report identity (#40 report identity fields must match) ──
     report_base = bundle.get("baseline_strategy_version") or gate.get(
         "paired_evaluation", {}
     ).get("baseline_version")
     report_shadow = bundle.get("candidate_strategy_version") or gate.get(
         "paired_evaluation", {}
     ).get("candidate_version")
+    report_strategy = bundle.get("paired_metrics", {}).get("strategy_key") or gate.get(
+        "paired_evaluation", {}
+    ).get("strategy_key")
 
     if report_base and record.base_version != report_base:
         raise ValueError(
@@ -115,6 +174,11 @@ def sync_report_to_tracker(
         raise ValueError(
             f"shadow version mismatch: tracker={record.shadow_version} "
             f"report={report_shadow}"
+        )
+    if report_strategy and record.strategy_key != report_strategy:
+        raise ValueError(
+            f"strategy_key mismatch: tracker={record.strategy_key} "
+            f"report={report_strategy}"
         )
 
     # ── Derive fields from report (not manual input) ───────────────────
@@ -127,24 +191,24 @@ def sync_report_to_tracker(
     )
     tier = sample_tier(pair_count)
 
-    # Compute evidence hash from gate outcome + checks
-    eval_for_tracker = {
-        "outcome": gate_outcome,
-        "pair_count": pair_count,
-        "confidence_tier": paired_metrics.get("confidence_tier", tier),
-        "checks": gate.get("checks", {}),
-        "overall": paired_metrics.get("overall", {}),
-        "evidence_gaps": bundle.get("evidence_gaps", []),
-    }
+    # Build complete evaluation payload for tracker + notification
+    # Preserve all evidence from the report for human-review payload
+    eval_for_tracker = _build_tracker_evaluation(
+        gate_outcome, pair_count, tier, paired_metrics, gate, bundle
+    )
     evidence_hash = _compute_evidence_hash(eval_for_tracker)
 
     # ── Update tracker ─────────────────────────────────────────────────
+    # Only update last_evaluation_hash (every sync).
+    # Do NOT touch last_notified_hash — that is only updated after a
+    # notification is actually sent, preventing the bug where sync
+    # overwrites the hash before notification runs.
     updated = update_experiment_status(
         experiment_id,
         paired_samples=pair_count,
         last_evaluation=eval_for_tracker,
         status=status,
-        last_evidence_hash=evidence_hash,
+        last_evaluation_hash=evidence_hash,
         tracker_dir=tracker_dir,
     )
     if updated is None:

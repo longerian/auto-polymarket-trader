@@ -211,7 +211,7 @@ def test_check_ready_notification_spam_same_hash(
         record.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_evidence_hash="hash123",
+        last_notified_hash="hash123",
         tracker_dir=tracker_dir,
     )
     is_spam = check_ready_notification_spam(
@@ -231,7 +231,7 @@ def test_check_ready_notification_spam_different_hash(
         record.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_evidence_hash="hash123",
+        last_notified_hash="hash123",
         tracker_dir=tracker_dir,
     )
     is_spam = check_ready_notification_spam(
@@ -257,6 +257,61 @@ def test_compute_evidence_hash_changes():
 def test_load_nonexistent_returns_none(tracker_dir: Path):
     """Loading a non-existent experiment returns None."""
     assert load_experiment("nonexistent", tracker_dir) is None
+
+
+def test_check_notification_not_spam_after_sync_changed_hash(
+    tracker_dir: Path, sample_proposal: StrategyProposal
+):
+    """P0-3: Sync updates last_evaluation_hash but notification spam check uses last_notified_hash.
+
+    Bug scenario: sync runs and updates last_evaluation_hash. Then notification
+    checks if evidence changed. It should compare against last_notified_hash
+    (what was last notified), NOT last_evaluation_hash (what sync just wrote).
+    """
+    record = register_experiment(
+        sample_proposal, "1.2.0", tracker_dir=tracker_dir
+    )
+    # Simulate: notification was sent with hash_A
+    update_experiment_status(
+        record.experiment_id,
+        status=READY_FOR_HUMAN_REVIEW,
+        last_notification="2026-08-11T12:00:00Z",
+        last_notified_hash="hash_A",
+        last_evaluation_hash="hash_B",  # sync updated this to new evidence
+        tracker_dir=tracker_dir,
+    )
+    # Check spam with hash_B (the new evidence from sync)
+    # hash_B != hash_A (last notified) → NOT spam
+    is_spam = check_ready_notification_spam(
+        record.experiment_id, "hash_B", tracker_dir
+    )
+    assert is_spam is False
+
+    # Now check spam with hash_A (the old evidence)
+    # hash_A == hash_A (last notified) → IS spam
+    is_spam = check_ready_notification_spam(
+        record.experiment_id, "hash_A", tracker_dir
+    )
+    assert is_spam is True
+
+
+def test_last_notified_hash_independent_of_evaluation_hash(
+    tracker_dir: Path, sample_proposal: StrategyProposal
+):
+    """P0-3: last_notified_hash is only updated after notification, not by sync."""
+    record = register_experiment(
+        sample_proposal, "1.2.0", tracker_dir=tracker_dir
+    )
+    # Sync sets last_evaluation_hash but NOT last_notified_hash
+    update_experiment_status(
+        record.experiment_id,
+        last_evaluation_hash="sync_hash",
+        tracker_dir=tracker_dir,
+    )
+    loaded = load_experiment(record.experiment_id, tracker_dir)
+    assert loaded is not None
+    assert loaded.last_evaluation_hash == "sync_hash"
+    assert loaded.last_notified_hash is None  # sync must not touch this
 
 
 def test_save_and_load_roundtrip(tracker_dir: Path):

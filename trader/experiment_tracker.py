@@ -76,7 +76,8 @@ class ExperimentRecord:
     sample_tier: str = "insufficient"
     last_evaluation: dict[str, Any] | None = None
     last_notification: str | None = None  # ISO timestamp of last READY notification
-    last_evidence_hash: str | None = None  # Hash of last evaluation evidence for spam control
+    last_evaluation_hash: str | None = None  # Hash of last evaluation evidence (updated every sync)
+    last_notified_hash: str | None = None  # Hash of evidence at last notification (updated only after notification)
     updated_at: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
@@ -240,7 +241,8 @@ def update_experiment_status(
     last_evaluation: dict[str, Any] | None = None,
     status: str | None = None,
     last_notification: str | None = None,
-    last_evidence_hash: str | None = None,
+    last_evaluation_hash: str | None = None,
+    last_notified_hash: str | None = None,
     tracker_dir: Path | None = None,
 ) -> ExperimentRecord | None:
     """Update an experiment record with fresh evaluation data."""
@@ -261,8 +263,11 @@ def update_experiment_status(
     if last_notification is not None:
         record.last_notification = last_notification
 
-    if last_evidence_hash is not None:
-        record.last_evidence_hash = last_evidence_hash
+    if last_evaluation_hash is not None:
+        record.last_evaluation_hash = last_evaluation_hash
+
+    if last_notified_hash is not None:
+        record.last_notified_hash = last_notified_hash
 
     save_experiment(record, tracker_dir)
     return record
@@ -304,6 +309,10 @@ def check_ready_notification_spam(
 
     Returns True if the notification should be suppressed (same evidence
     hash as the last notification).
+
+    Uses ``last_notified_hash`` (only updated after a notification is sent)
+    rather than ``last_evaluation_hash`` (updated every sync) to avoid
+    the bug where a sync overwrites the hash before notification runs.
     """
     record = load_experiment(experiment_id, tracker_dir)
     if record is None:
@@ -314,7 +323,8 @@ def check_ready_notification_spam(
         return False
 
     # If evidence hasn't changed since last notification, it's spam
-    if record.last_evidence_hash is not None and record.last_evidence_hash == evidence_hash:
+    notified_hash = record.last_notified_hash
+    if notified_hash is not None and notified_hash == evidence_hash:
         return True
 
     return False

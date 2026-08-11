@@ -65,10 +65,17 @@ def main() -> int:
     upd_parser = sub.add_parser("update", help="Update experiment state")
     upd_parser.add_argument("experiment_id")
     upd_parser.add_argument("--paired-samples", type=int)
-    upd_parser.add_argument("--status")
+    upd_parser.add_argument(
+        "--status",
+        choices=["collecting", "retired", "promoted"],
+        help="Only non-gate statuses (collecting/retired/promoted). "
+        "Gate-derived statuses (hold/rejected/ready_for_human_review) "
+        "can only be set via sync_experiment_report.",
+    )
     upd_parser.add_argument("--last-evaluation-file", type=Path)
     upd_parser.add_argument("--last-notification")
     upd_parser.add_argument("--last-evidence-hash")
+    upd_parser.add_argument("--last-notified-hash")
 
     # retire
     ret_parser = sub.add_parser("retire", help="Retire an experiment")
@@ -121,7 +128,8 @@ def main() -> int:
             last_evaluation=last_eval,
             status=args.status,
             last_notification=args.last_notification,
-            last_evidence_hash=args.last_evidence_hash,
+            last_evaluation_hash=args.last_evidence_hash,
+            last_notified_hash=args.last_notified_hash,
             tracker_dir=args.tracker_dir,
         )
         if record is None:

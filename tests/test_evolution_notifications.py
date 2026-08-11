@@ -122,7 +122,7 @@ def test_unchanged_ready_does_not_spam(
         sample_experiment.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_evidence_hash=evidence_hash,
+        last_notified_hash=evidence_hash,
         tracker_dir=tracker_dir,
     )
 
@@ -151,7 +151,7 @@ def test_changed_ready_does_notify(
         sample_experiment.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_evidence_hash="old_hash",
+        last_notified_hash="old_hash",
         tracker_dir=tracker_dir,
     )
 
@@ -236,7 +236,7 @@ def test_safety_alert_on_regression(
         sample_experiment.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_evidence_hash="some_old_hash",
+        last_notified_hash="some_old_hash",
         tracker_dir=tracker_dir,
     )
     updated_exp = load_experiment(sample_experiment.experiment_id, tracker_dir)
@@ -254,3 +254,78 @@ def test_safety_alert_on_regression(
     # The evidence hash differs from old, and checks have regressions → safety alert
     assert decision.should_send
     assert decision.kind in ("safety_alert", "ready_for_human_review")
+
+
+def test_notification_preserves_full_sync_payload(
+    tracker_dir: Path, sample_experiment: ExperimentRecord
+):
+    """P0-5: Notification must include all evidence from #40 → sync → tracker → notify.
+
+    The notification payload must include:
+    - hypothesis + parameter diff + versions
+    - paired sample count/tier + performance delta
+    - subgroup caveats + Eval/Veto evidence
+    - evidence gaps + mutation_performed=false + choices
+    """
+    from trader.experiment_tracker import update_experiment_status, load_experiment
+
+    save_experiment(sample_experiment, tracker_dir)
+    update_experiment_status(
+        sample_experiment.experiment_id,
+        paired_samples=35,
+        tracker_dir=tracker_dir,
+    )
+
+    # Simulate the full eval payload that sync produces (P0-5 fix)
+    full_eval = {
+        "outcome": READY_FOR_HUMAN_REVIEW,
+        "pair_count": 35,
+        "confidence_tier": "low_confidence",
+        "checks": {"paired_sample_size": True, "candidate_eval_hard_pass": True},
+        "reasons": [],
+        "overall": {
+            "delta_hit_rate": 0.10,
+            "delta_cumulative_return": 1.2,
+            "delta_max_drawdown": -0.3,
+        },
+        "evidence_gaps": ["baseline_eval_missing", "researchbench_vetobench_unavailable"],
+        "baseline_eval": {"passed": True, "pass_rate": 0.92, "version": "1.1.1"},
+        "candidate_eval": {"passed": True, "pass_rate": 0.95, "version": "1.2.0"},
+        "researchbench_metrics": None,
+        "subgroup_t24": {"sample_count": 20},
+        "subgroup_t2": {"sample_count": 15},
+        "subgroup_leagues": {"brasileirao": {"sample_count": 10}},
+        "mutation_performed": False,
+    }
+
+    updated_exp = load_experiment(sample_experiment.experiment_id, tracker_dir)
+    notification = build_ready_notification(updated_exp, full_eval)
+
+    # All required fields
+    assert notification["hypothesis"] == sample_experiment.hypothesis
+    assert notification["falsification"] == sample_experiment.falsification
+    assert notification["parameter_changes"] == sample_experiment.parameter_changes
+    assert notification["base_version"] == "1.1.1"
+    assert notification["shadow_version"] == "1.2.0"
+    assert notification["paired_samples"] == 35
+    assert notification["sample_tier"] == "low_confidence"
+    assert notification["mutation_performed"] is False
+    assert "PROMOTE" in notification["choices"]
+    assert "KEEP_SHADOW" in notification["choices"]
+    assert "RETIRE" in notification["choices"]
+
+    # Performance delta
+    assert notification["performance_delta"]["delta_hit_rate"] == 0.10
+
+    # Eval evidence preserved
+    assert notification["eval_evidence"]["candidate_eval"] is not None
+    assert notification["eval_evidence"]["baseline_eval"] is not None
+
+    # ResearchBench/VetoBench
+    assert "researchbench_vetobench" in notification
+
+    # Subgroup caveats
+    assert len(notification["subgroup_caveats"]) > 0
+
+    # Evidence gaps
+    assert len(notification["evidence_gaps"]) >= 2

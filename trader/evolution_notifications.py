@@ -130,13 +130,21 @@ def build_ready_notification(
 ) -> dict[str, Any]:
     """Build a complete READY_FOR_HUMAN_REVIEW notification payload.
 
-    Includes all required fields per issue #41 specification.
+    Includes all required fields per issue #41 specification:
+    - hypothesis + parameter diff + versions
+    - paired sample count/tier + performance delta
+    - subgroup caveats + Eval/Veto evidence
+    - evidence gaps + mutation_performed=false
+    - choices (PROMOTE / KEEP SHADOW / RETIRE)
     """
+    # The evaluation dict now carries the full payload from sync (P0-5 fix),
+    # including baseline_eval, candidate_eval, researchbench_metrics, and subgroups.
     paired_metrics = evaluation.get("paired_metrics", evaluation)
-    overall = paired_metrics.get("overall", {})
-    evidence_gaps = paired_metrics.get("evidence_gaps", [])
-    candidate_eval = paired_metrics.get("candidate_eval")
-    baseline_eval = paired_metrics.get("baseline_eval")
+    overall = evaluation.get("overall", paired_metrics.get("overall", {}))
+    evidence_gaps = evaluation.get("evidence_gaps", paired_metrics.get("evidence_gaps", []))
+    candidate_eval = evaluation.get("candidate_eval", paired_metrics.get("candidate_eval"))
+    baseline_eval = evaluation.get("baseline_eval", paired_metrics.get("baseline_eval"))
+    researchbench_metrics = evaluation.get("researchbench_metrics")
 
     return {
         "experiment_id": experiment.experiment_id,
@@ -154,11 +162,12 @@ def build_ready_notification(
             "delta_cumulative_return": overall.get("delta_cumulative_return"),
             "delta_max_drawdown": overall.get("delta_max_drawdown"),
         },
-        "subgroup_caveats": _extract_subgroup_caveats(paired_metrics),
+        "subgroup_caveats": _extract_subgroup_caveats(evaluation),
         "eval_evidence": {
             "candidate_eval": candidate_eval,
             "baseline_eval": baseline_eval,
         },
+        "researchbench_vetobench": researchbench_metrics,
         "evidence_gaps": evidence_gaps,
         "mutation_performed": False,
         "outcome": evaluation.get("outcome", READY),
@@ -172,18 +181,19 @@ def _extract_subgroup_caveats(metrics: dict[str, Any]) -> list[str]:
     caveats: list[str] = []
     for phase in ("subgroup_t24", "subgroup_t2"):
         sg = metrics.get(phase)
-        if sg and sg.get("sample_count", 0) < 30:
+        if sg and isinstance(sg, dict) and sg.get("sample_count", 0) < 30:
             caveats.append(
                 f"{phase}: only {sg.get('sample_count')} paired samples "
                 f"(insufficient tier)"
             )
     leagues = metrics.get("subgroup_leagues", {})
-    for league, sg in leagues.items():
-        if sg.get("sample_count", 0) < 30:
-            caveats.append(
-                f"league '{league}': only {sg.get('sample_count')} "
-                f"paired samples"
-            )
+    if isinstance(leagues, dict):
+        for league, sg in leagues.items():
+            if isinstance(sg, dict) and sg.get("sample_count", 0) < 30:
+                caveats.append(
+                    f"league '{league}': only {sg.get('sample_count')} "
+                    f"paired samples"
+                )
     return caveats
 
 

@@ -163,4 +163,67 @@ class TestSyncExperimentReport:
         assert rec is not None
         assert rec.last_evaluation is not None
         assert rec.last_evaluation["outcome"] == "READY_FOR_HUMAN_REVIEW"
-        assert rec.last_evidence_hash is not None
+        assert rec.last_evaluation_hash is not None
+        assert rec.last_notified_hash is None  # not set until notification is sent
+
+    def test_sync_does_not_suppress_changed_ready(
+        self, tracker_dir: Path, experiment_record: str, real_report: dict
+    ) -> None:
+        """P0-3: Sync must not overwrite last_notified_hash.
+
+        Bug scenario: previous sync set READY and notification was sent.
+        New sync with changed evidence should NOT be suppressed because
+        sync only updates last_evaluation_hash, not last_notified_hash.
+        """
+        from trader.experiment_tracker import update_experiment_status, compute_evidence_hash
+
+        # First sync: READY
+        sync_report_to_tracker(real_report, experiment_record, tracker_dir=tracker_dir)
+        rec = load_experiment(experiment_record, tracker_dir)
+        assert rec is not None
+        first_hash = rec.last_evaluation_hash
+
+        # Simulate notification was sent
+        update_experiment_status(
+            experiment_record,
+            last_notification="2026-08-11T12:00:00Z",
+            last_notified_hash=first_hash,
+            tracker_dir=tracker_dir,
+        )
+
+        # Second sync with CHANGED evidence (different pair_count)
+        real_report["promotion_gate"]["checks"]["new_check"] = True
+        real_report["evidence_bundle"]["pair_count"] = 50
+        real_report["promotion_gate"]["paired_evaluation"]["pair_count"] = 50
+
+        sync_report_to_tracker(real_report, experiment_record, tracker_dir=tracker_dir)
+        rec = load_experiment(experiment_record, tracker_dir)
+        assert rec is not None
+        # last_evaluation_hash should be different now
+        assert rec.last_evaluation_hash != first_hash
+        # last_notified_hash should still be the old hash
+        assert rec.last_notified_hash == first_hash
+
+    def test_strategy_key_mismatch_raises(
+        self, tracker_dir: Path, experiment_record: str, real_report: dict
+    ) -> None:
+        """P0-4: strategy_key mismatch between report and tracker raises ValueError."""
+        real_report["evidence_bundle"]["paired_metrics"]["strategy_key"] = "wrong_strategy"
+        real_report["promotion_gate"]["paired_evaluation"]["strategy_key"] = "wrong_strategy"
+        with pytest.raises(ValueError, match="strategy_key mismatch"):
+            sync_report_to_tracker(real_report, experiment_record, tracker_dir=tracker_dir)
+
+    def test_sync_preserves_eval_evidence_in_tracker(
+        self, tracker_dir: Path, experiment_record: str, real_report: dict
+    ) -> None:
+        """P0-5: Sync must preserve baseline_eval and candidate_eval in last_evaluation."""
+        sync_report_to_tracker(real_report, experiment_record, tracker_dir=tracker_dir)
+        rec = load_experiment(experiment_record, tracker_dir)
+        assert rec is not None
+        assert rec.last_evaluation is not None
+        # baseline_eval and candidate_eval should be preserved
+        assert rec.last_evaluation.get("baseline_eval") is not None
+        assert rec.last_evaluation.get("candidate_eval") is not None
+        # evidence_gaps should be preserved
+        assert isinstance(rec.last_evaluation.get("evidence_gaps"), list)
+        assert len(rec.last_evaluation["evidence_gaps"]) > 0

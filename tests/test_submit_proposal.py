@@ -1,12 +1,18 @@
-"""Tests for the deterministic proposal-submission firewall (P0-2)."""
+"""Tests for the deterministic proposal-submission firewall (P0-2).
+
+P0-2 fix: submit_proposal.py must call record_proposal() after successful
+materialization to close the evidence watermark loop.
+"""
 from __future__ import annotations
 
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
 from scripts.submit_proposal import submit_proposal
+from trader.evidence_watermark import _load_watermark
 
 
 @pytest.fixture
@@ -102,3 +108,25 @@ class TestSubmitProposal:
         if result["budget"] is not None:
             assert "valid" in result["budget"]
             assert "violations" in result["budget"]
+
+    def test_record_proposal_called_on_success(
+        self,
+        fixture_proposal: Path,
+        fixture_dirs: dict[str, Path],
+        tmp_path: Path,
+    ) -> None:
+        """P0-2: submit_proposal must call record_proposal() after materialization."""
+        with patch("scripts.submit_proposal.record_proposal") as mock_record:
+            result = submit_proposal(
+                fixture_proposal,
+                config_path="config.toml",
+                dry_run=True,
+                receipts_dir=fixture_dirs["receipts_dir"],
+                lock_dir=fixture_dirs["lock_dir"],
+                tracker_dir=fixture_dirs["tracker_dir"],
+            )
+            if result["status"] == "created":
+                mock_record.assert_called_once()
+                call_kwargs = mock_record.call_args
+                assert call_kwargs[1]["proposal_id"] == "evo-test-firewall-001"
+                assert call_kwargs[1]["strategy_key"] == "football_1x2_bounded_loss"

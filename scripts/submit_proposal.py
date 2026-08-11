@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trader.config import StrategyLifecycle, load_config  # noqa: E402
+from trader.evidence_watermark import record_proposal  # noqa: E402
 from trader.evolution_evidence import collect_evidence  # noqa: E402
 from trader.experiment_tracker import (  # noqa: E402
     find_active_by_strategy_key,
@@ -220,6 +221,19 @@ def submit_proposal(
         from trader.experiment_tracker import find_by_fingerprint
         existing = find_by_fingerprint(mat_result_write.fingerprint, tracker_dir)
         experiment_id = existing.experiment_id if existing else None
+
+    # ── Step 5: Record evidence watermark (anti-spam闭环) ────────────
+    try:
+        record_proposal(
+            proposal.strategy_key,
+            proposal_id=proposal.proposal_id,
+            fingerprint=mat_result_write.fingerprint,
+            hypothesis=proposal.hypothesis,
+            resolved_sample_count=resolved_count,
+        )
+    except Exception:
+        # Watermark write failure should not block submission
+        pass
 
     return {
         "status": "created",
