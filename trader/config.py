@@ -91,6 +91,7 @@ class StrategyDefinitionConfig(BaseModel):
     lifecycle: StrategyLifecycle
     payload_schema_version: PositiveInt = 1
     parameters: dict[NonEmptyString, NonEmptyString]
+    implementation_generation: NonEmptyString | None = None
 
 
 def _default_strategy_definitions() -> tuple[StrategyDefinitionConfig, ...]:

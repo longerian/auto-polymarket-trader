@@ -691,8 +691,7 @@ def _finalize_candidate(
                     strategy_expiry(market.kickoff_at, phase),
                     definition=definition,
                     code_revision=strategy_code_revision(
-                        definition.key,
-                        definition.version,
+                        definition,
                     ),
                 )
                 saved_strategy_ids.append(strategy_id)

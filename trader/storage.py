@@ -281,7 +281,7 @@ class Storage:
                     registered["lifecycle"],
                     parameters_json,
                     code_revision
-                    or strategy_code_revision(definition.key, definition.version),
+                    or strategy_code_revision(definition),
                     research["created_at"],
                 ),
             )
