@@ -30,17 +30,26 @@ python scripts/track_experiments.py --show <experiment_id>
 ### 样本置信层级
 
 | 层级 | 样本数 | 含义 |
-|---|---|---|
+|---||---|
 | insufficient | <30 | 证据不足，继续收集 |
 | low_confidence | 30-99 | 初步证据，谨慎对待 |
 | stronger_evidence | ≥100 | 较强证据 |
 
 ## 更新实验状态
 
-在 evidence 收集或评估后，更新 tracker：
+在 evidence 收集或评估后，使用确定性 adapter 同步 #40 报告：
 
 ```bash
-python scripts/track_experiments.py --update <experiment_id> \
+# 从 #40 paired evaluation 报告同步（推荐路径）
+python scripts/sync_experiment_report.py \
+  --report data/evolution/experiments/<id>/paired-eval-latest.json \
+  --experiment-id <id>
+```
+
+手动更新（仅在无 #40 报告时）：
+
+```bash
+python scripts/track_experiments.py update <experiment_id> \
   --paired-samples 45 \
   --status collecting
 ```
@@ -56,12 +65,16 @@ python scripts/track_experiments.py --update <experiment_id> \
 
 ### 评估命令
 
+必须传入版本绑定的 baseline/candidate Eval artifacts：
+
 ```bash
 python scripts/evaluate_shadow_experiment.py \
   --db data/trader.db \
   --strategy-key football_1x2_bounded_loss \
   --baseline-version 1.1.1 \
-  --candidate-version 1.2.0
+  --candidate-version 1.2.0 \
+  --baseline-eval data/eval-reports/baseline-v1.1.1.json \
+  --candidate-eval data/eval-reports/candidate-v1.2.0.json
 ```
 
 ### 评估频率控制

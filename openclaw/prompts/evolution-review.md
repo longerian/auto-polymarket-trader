@@ -47,12 +47,19 @@ python scripts/run_evolution_review.py --db data/trader.db --config config.toml 
 
 ### 5. 提交 Proposal
 
-使用 #39 的 CLI 提交 proposal，不要直接编辑 config.toml：
+使用确定性 proposal-submission 防火墙提交 proposal（不绕过 budget 验证）：
 
 ```bash
-python scripts/create_shadow_strategy.py --proposal <path> --config config.toml --dry-run
-python scripts/create_shadow_strategy.py --proposal <path> --config config.toml
+# 必须经过 submit_proposal.py，不能直接调用 create_shadow_strategy.py
+python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --dry-run
+python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db
 ```
+
+`submit_proposal.py` 内部按顺序执行：
+1. #39 schema/base/live/allowlist 验证
+2. #41 budget 验证（使用权威当前 live params / evidence counts）
+3. #39 materialization（仅当两者都 pass）
+4. 注册 experiment tracker
 
 ### 6. 处理结果
 

@@ -15,7 +15,6 @@ Sources collected:
 This module is **read-only**: it queries, reads, and aggregates.
 It performs no writes and no lifecycle mutation.
 """
-
 from __future__ import annotations
 
 import json
@@ -30,6 +29,11 @@ EVALS_DIR = Path("data/evals")
 EXPERIMENTS_DIR = Path("data/evolution/experiments")
 RECEIPTS_DIR = Path("data/evolution/receipts")
 LESSONS_PATH = Path("memory/patterns/lessons-learned.md")
+
+# Actual production machine-readable paths (P1-1 fix)
+PRODUCTION_EVAL_PATH = Path("data/eval-reports/production-latest.json")
+TRAJECTORY_EVAL_PATH = Path("data/eval-reports/trajectory-latest.json")
+RESEARCH_BENCH_DIR = Path("data/research-bench")
 
 
 def collect_evidence(
@@ -64,6 +68,8 @@ def collect_evidence(
     paired_evaluations = _collect_paired_evaluations(exp_dir)
     active_experiments = _collect_active_experiments(exp_dir)
     eval_results = _collect_eval_results(eva_dir)
+    production_evals = _collect_production_evals()
+    research_bench = _collect_research_bench()
     receipts = _collect_receipts(rec_dir)
     lessons = _collect_lessons(les_path)
 
@@ -74,6 +80,8 @@ def collect_evidence(
         "paired_evaluations": paired_evaluations,
         "active_experiments": active_experiments,
         "eval_results": eval_results,
+        "production_evals": production_evals,
+        "research_bench": research_bench,
         "materializer_receipts": receipts,
         "lessons_learned": lessons,
         "resolved_sample_count": resolved_count,
@@ -248,6 +256,81 @@ def _collect_eval_results(evals_dir: Path) -> list[dict[str, Any]]:
         except (json.JSONDecodeError, OSError):
             continue
     return results
+
+
+def _collect_production_evals() -> dict[str, Any]:
+    """Collect production Eval reports from actual machine-readable paths."""
+    result: dict[str, Any] = {}
+
+    # Production Continuous Eval
+    prod = _load_json_safe(PRODUCTION_EVAL_PATH)
+    if prod is not None:
+        result["production_latest"] = {
+            **prod,
+            "_provenance": {
+                "source": str(PRODUCTION_EVAL_PATH),
+                "exists": True,
+            },
+        }
+
+    # Production Trajectory Eval
+    traj = _load_json_safe(TRAJECTORY_EVAL_PATH)
+    if traj is not None:
+        result["trajectory_latest"] = {
+            **traj,
+            "_provenance": {
+                "source": str(TRAJECTORY_EVAL_PATH),
+                "exists": True,
+            },
+        }
+
+    return result
+
+
+def _collect_research_bench() -> dict[str, Any]:
+    """Collect ResearchBench/VetoBench summaries from actual paths."""
+    result: dict[str, Any] = {}
+
+    if not RESEARCH_BENCH_DIR.exists():
+        return result
+
+    # Silver cases
+    silver_dir = RESEARCH_BENCH_DIR / "silver"
+    if silver_dir.exists():
+        silver_files = sorted(silver_dir.glob("*.json"))
+        result["silver_count"] = len(silver_files)
+        result["silver_provenance"] = str(silver_dir)
+
+    # Review cases
+    review_dir = RESEARCH_BENCH_DIR / "review"
+    if review_dir.exists():
+        review_files = sorted(review_dir.glob("*.json"))
+        result["review_count"] = len(review_files)
+        result["review_provenance"] = str(review_dir)
+
+    # Pending judge cases
+    pending_path = RESEARCH_BENCH_DIR / "pending-judge-cases.json"
+    if pending_path.exists():
+        pending = _load_json_safe(pending_path)
+        if pending is not None:
+            result["pending_judge_cases"] = len(pending) if isinstance(pending, list) else 0
+            result["pending_provenance"] = str(pending_path)
+
+    result["_provenance"] = {
+        "source": str(RESEARCH_BENCH_DIR),
+        "exists": True,
+    }
+    return result
+
+
+def _load_json_safe(path: Path) -> dict[str, Any] | None:
+    """Safe JSON load returning None on missing/corrupt."""
+    if not path.exists():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
 
 
 def _collect_receipts(receipts_dir: Path) -> list[dict[str, Any]]:

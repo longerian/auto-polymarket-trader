@@ -15,7 +15,11 @@ openclaw/
 │   └── cron-manifest.yaml     ← 所有 cron 任务清单 + 触发规则
 ├── prompts/
 │   ├── scan-6h.md             ← 6小时扫描任务 prompt
-│   ├── daily-review.md        ← 每日复盘任务 prompt
+│   ├── daily-review.md        ← 每日复盘任务 prompt（含 evolution review 集成）
+│   ├── evolution-review.md     ← 进化复盘 prompt（evidence 收集 + proposal 提交）
+│   ├── promotion-trigger.md   ← 晋升评估触发 prompt（版本绑定 Eval + 报告同步）
+│   ├── experiment-tracking.md ← 实验追踪 prompt（使用 sync adapter）
+│   ├── proposal-generation.md ← 提案生成 prompt（质量合约）
 │   └── t2-confirm.md          ← T-2 二次确认模板
 └── skills/                     ← 相关 skill 文件（如有）
 ```
@@ -75,7 +79,7 @@ cp openclaw/env.example .env  # 填入真实 secrets
 
 ## 版本
 
-- Exported: 2026-08-09
+- Exported: 2026-08-11
 - OpenClaw config version: current as of export date
 - Strategy: football_1x2_bounded_loss/1.1.1
 - Trading mode: paper_trading=true
