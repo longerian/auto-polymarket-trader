@@ -31,6 +31,7 @@ class PairedPromotionGateResult:
     checks: dict[str, bool]
     reasons: tuple[str, ...]
     paired_evaluation: PairedEvaluationResult
+    baseline_eval: EvalEvidence | None
     candidate_eval: EvalEvidence | None
     mutation_performed: bool = False
 
@@ -40,6 +41,9 @@ class PairedPromotionGateResult:
             "checks": self.checks,
             "reasons": list(self.reasons),
             "paired_evaluation": self.paired_evaluation.to_dict(),
+            "baseline_eval": (
+                self.baseline_eval.to_dict() if self.baseline_eval else None
+            ),
             "candidate_eval": (
                 self.candidate_eval.to_dict() if self.candidate_eval else None
             ),
@@ -50,11 +54,13 @@ class PairedPromotionGateResult:
 def evaluate_paired_promotion_gate(
     evaluation: PairedEvaluationResult,
     *,
+    baseline_eval: EvalEvidence | None = None,
     candidate_eval: EvalEvidence | None = None,
     min_paired_samples: int = 30,
     hit_rate_regression_tolerance: float = 0.0,
     cumulative_return_regression_tolerance: float = 0.0,
     drawdown_regression_tolerance: float = 0.0,
+    eval_pass_rate_regression_tolerance: float = 0.0,
 ) -> PairedPromotionGateResult:
     """Evaluate paired evidence through the promotion gate.
 
@@ -62,11 +68,13 @@ def evaluate_paired_promotion_gate(
 
     Args:
         evaluation: The paired evaluation result.
+        baseline_eval: Optional Eval evidence for the baseline.
         candidate_eval: Optional Eval evidence for the candidate.
         min_paired_samples: Minimum paired samples required (default 30).
         hit_rate_regression_tolerance: Allowed hit-rate regression.
         cumulative_return_regression_tolerance: Allowed cumulative return regression.
         drawdown_regression_tolerance: Allowed drawdown regression.
+        eval_pass_rate_regression_tolerance: Allowed Eval pass-rate regression.
 
     Returns:
         PairedPromotionGateResult with outcome and checks.
@@ -81,9 +89,49 @@ def evaluate_paired_promotion_gate(
     # Check: candidate eval present
     checks["candidate_eval_present"] = candidate_eval is not None
 
+    # Check: baseline eval present (for regression checks)
+    checks["baseline_eval_present"] = baseline_eval is not None
+
     # Check: candidate eval hard pass
     if candidate_eval is not None:
         checks["candidate_eval_hard_pass"] = candidate_eval.passed
+
+    # Check: Eval pass-rate non-regression (if both present)
+    if baseline_eval is not None and candidate_eval is not None:
+        checks["eval_pass_rate_non_regression"] = (
+            candidate_eval.pass_rate + eval_pass_rate_regression_tolerance
+            >= baseline_eval.pass_rate
+        )
+
+    # Check: veto precision non-regression (if both have veto metrics)
+    if (
+        baseline_eval is not None and candidate_eval is not None
+        and baseline_eval.veto_precision is not None
+        and candidate_eval.veto_precision is not None
+    ):
+        checks["veto_precision_non_regression"] = (
+            candidate_eval.veto_precision >= baseline_eval.veto_precision
+        )
+
+    # Check: veto recall non-regression (if both have veto metrics)
+    if (
+        baseline_eval is not None and candidate_eval is not None
+        and baseline_eval.veto_recall is not None
+        and candidate_eval.veto_recall is not None
+    ):
+        checks["veto_recall_non_regression"] = (
+            candidate_eval.veto_recall >= baseline_eval.veto_recall
+        )
+
+    # Check: false veto rate non-regression (if both have veto metrics)
+    if (
+        baseline_eval is not None and candidate_eval is not None
+        and baseline_eval.false_veto_rate is not None
+        and candidate_eval.false_veto_rate is not None
+    ):
+        checks["false_veto_rate_non_regression"] = (
+            candidate_eval.false_veto_rate <= baseline_eval.false_veto_rate
+        )
 
     # Check: paired hit-rate non-regression
     # Shadow should not regress significantly vs baseline
@@ -134,6 +182,7 @@ def evaluate_paired_promotion_gate(
         checks=checks,
         reasons=reasons,
         paired_evaluation=evaluation,
+        baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
         mutation_performed=False,
     )

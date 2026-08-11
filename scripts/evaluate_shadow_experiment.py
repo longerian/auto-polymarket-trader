@@ -20,7 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from trader.paired_evaluator import evaluate_paired, build_evidence_bundle  # noqa: E402
+from trader.paired_evaluator import (
+    evaluate_paired,
+    build_evidence_bundle,
+    load_paired_rows,
+)  # noqa: E402
 from trader.paired_promotion_gate import evaluate_paired_promotion_gate  # noqa: E402
 from trader.promotion_gate import load_eval_evidence  # noqa: E402
 
@@ -58,6 +62,22 @@ def main() -> int:
     )
 
     # Run paired evaluation
+    # We need to open the DB to get paired_rows for the evidence bundle
+    import sqlite3
+    from pathlib import Path
+    db_path_str = str(Path(args.db).resolve())
+    if not Path(db_path_str).exists():
+        raise FileNotFoundError(f"Database not found: {db_path_str}")
+    conn = sqlite3.connect(f"file:{db_path_str}?mode=ro", uri=True)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA query_only=ON")
+    try:
+        paired_rows, _, _ = load_paired_rows(
+            conn, args.strategy_key, args.baseline_version, args.candidate_version
+        )
+    finally:
+        conn.close()
+
     evaluation = evaluate_paired(
         args.db,
         args.strategy_key,
@@ -67,16 +87,18 @@ def main() -> int:
         candidate_eval=candidate_eval,
     )
 
-    # Build evidence bundle
+    # Build evidence bundle with paired_rows for pair_keys
     bundle = build_evidence_bundle(
         evaluation,
+        paired_rows,
         baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
     )
 
-    # Run paired promotion gate
+    # Run paired promotion gate with baseline_eval
     gate_result = evaluate_paired_promotion_gate(
         evaluation,
+        baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
         min_paired_samples=args.min_paired_samples,
         hit_rate_regression_tolerance=args.hit_rate_regression_tolerance,
