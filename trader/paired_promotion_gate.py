@@ -86,6 +86,10 @@ def evaluate_paired_promotion_gate(
     checks["paired_sample_size"] = evaluation.pair_count >= min_paired_samples
     checks["confidence_tier"] = confidence != INSUFFICIENT
 
+    # Check: lineage integrity (no research_run mismatch or missing)
+    # If any pair has corrupted or missing research lineage → hard HOLD
+    checks["lineage_integrity"] = evaluation.lineage_integrity_ok
+
     # Check: candidate eval present
     checks["candidate_eval_present"] = candidate_eval is not None
 

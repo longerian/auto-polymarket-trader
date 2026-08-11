@@ -191,6 +191,7 @@ class PairedEvaluationResult:
     sample_window_start: str | None  # Earliest strategy created_at
     sample_window_end: str | None    # Latest resolved_at
     pair_keys: list[str] = field(default_factory=list)  # Sorted deterministic pair identity keys
+    lineage_integrity_ok: bool = True  # False if any lineage mismatch or missing research_run
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -218,6 +219,7 @@ class PairedEvaluationResult:
             "sample_window_start": self.sample_window_start,
             "sample_window_end": self.sample_window_end,
             "pair_keys": self.pair_keys,
+            "lineage_integrity_ok": self.lineage_integrity_ok,
             "mutation_performed": False,
         }
 
@@ -315,6 +317,45 @@ def _validate_research_lineage(
     return mismatches
 
 
+def _detect_missing_research_runs(
+    conn: sqlite3.Connection,
+    strategy_key: str,
+    baseline_version: str,
+    candidate_version: str,
+) -> list[str]:
+    """Detect strategy pairs whose research_id has no research_runs row.
+
+    These pairs are silently dropped by the INNER JOIN in :func:`load_paired_rows`.
+    Returns a list of missing research_run descriptions.  An empty list means
+    all paired strategies have matching research_runs entries.
+    """
+    rows = conn.execute(
+        """
+        SELECT DISTINCT l.research_id, l.market_id, l.decision_phase
+        FROM strategies l
+        JOIN strategies s
+            ON l.market_id = s.market_id
+            AND l.decision_phase = s.decision_phase
+            AND l.research_id = s.research_id
+            AND l.market_snapshot_id = s.market_snapshot_id
+        JOIN strategy_definitions sdl ON l.strategy_definition_id = sdl.id
+        JOIN strategy_definitions sds ON s.strategy_definition_id = sds.id
+        WHERE sdl.strategy_key = ? AND sdl.version = ?
+          AND sds.strategy_key = ? AND sds.version = ?
+          AND l.decision_phase IS NOT NULL
+          AND NOT EXISTS (
+              SELECT 1 FROM research_runs r WHERE r.id = l.research_id
+          )
+        """,
+        (strategy_key, baseline_version, strategy_key, candidate_version),
+    ).fetchall()
+    return [
+        f"research_run {row['research_id']} missing "
+        f"(pair: market {row['market_id']}, phase {row['decision_phase']})"
+        for row in rows
+    ]
+
+
 def _validate_resolved_outcome_consistency(
     conn: sqlite3.Connection,
     paired_rows: list[PairRow],
@@ -370,43 +411,6 @@ def _validate_resolved_outcome_consistency(
                 f"shadow='{sr_wo}', "
                 f"resolution='{mr_wo}'"
             )
-
-
-def wrap_eval_with_version(
-    eval_result: dict[str, Any],
-    strategy_key: str,
-    version: str,
-) -> EvalEvidence:
-    """Wrap a raw Eval result dict with strategy provenance.
-
-    Current canonical Eval producers (``trader.evals.SuiteResult`` /
-    ``scripts/run_agent_evals.py``) do not emit ``strategy_key``/``version``
-    fields.  This helper bridges the gap by injecting provenance so the
-    paired promotion gate can perform version-bound checks.
-
-    Producers that already emit these fields do not need this wrapper.
-
-    Issue #41 will add ``strategy_key``/``version`` emission directly to
-    Eval producers, at which point this wrapper becomes a no-op.
-
-    Args:
-        eval_result: Raw Eval result dict with at least ``passed`` and
-            ``pass_rate`` keys.
-        strategy_key: Strategy key to bind.
-        version: Strategy version to bind.
-
-    Returns:
-        EvalEvidence with provenance fields populated.
-    """
-    return EvalEvidence(
-        passed=bool(eval_result.get("passed", False)),
-        pass_rate=float(eval_result.get("pass_rate", 0.0)),
-        veto_precision=eval_result.get("veto_precision"),
-        veto_recall=eval_result.get("veto_recall"),
-        false_veto_rate=eval_result.get("false_veto_rate"),
-        strategy_key=strategy_key,
-        version=version,
-    )
 
 
 def load_paired_rows(
@@ -746,6 +750,10 @@ def evaluate_paired(
         # or phase differs from the strategy record is corrupted evidence —
         # it must not participate in sample counts, returns, or drawdown.
         lineage_mismatches = _validate_research_lineage(conn, paired_rows)
+        missing_research = _detect_missing_research_runs(
+            conn, strategy_key, baseline_version, candidate_version,
+        )
+        lineage_integrity_ok = not lineage_mismatches and not missing_research
         mismatched_keys: set[str] = set()
         for mismatch in lineage_mismatches:
             # Each mismatch string contains the pair_key in parentheses
@@ -837,6 +845,9 @@ def evaluate_paired(
     # Report any lineage mismatches discovered
     for mismatch in lineage_mismatches:
         evidence_gaps.append(f"research_lineage_mismatch: {mismatch}")
+    # Report any missing research_runs (silently dropped by INNER JOIN)
+    for missing in missing_research:
+        evidence_gaps.append(f"research_lineage_missing: {missing}")
 
     return PairedEvaluationResult(
         strategy_key=strategy_key,
@@ -857,6 +868,7 @@ def evaluate_paired(
         sample_window_start=sample_window_start,
         sample_window_end=sample_window_end,
         pair_keys=sorted([r.pair_key for r in paired_rows]),
+        lineage_integrity_ok=lineage_integrity_ok,
     )
 
 

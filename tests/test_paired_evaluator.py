@@ -1121,7 +1121,9 @@ def test_research_lineage_not_found_excluded_from_metrics(tmp_path: Path) -> Non
 
     When a research_run is deleted, the paired SQL's INNER JOIN on
     research_runs filters the pair out before Python-level validation runs.
-    The pair_count drops accordingly.
+    The pair_count drops accordingly.  The missing research_run is now
+    detected by ``_detect_missing_research_runs`` and sets
+    ``lineage_integrity_ok = False``.
     """
     db = _build_test_db(tmp_path)
     conn = sqlite3.connect(db)
@@ -1204,44 +1206,39 @@ def test_resolved_outcome_market_id_mismatch_fails_closed(tmp_path: Path) -> Non
         evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
 
 
-# ── R3 review: wrap_eval_with_version helper test (P1) ───────────────────
+
+# ── R4 review: lineage integrity flag tests ──────────────────────────────
 
 
-def test_wrap_eval_with_version_injects_provenance() -> None:
-    """wrap_eval_with_version injects strategy_key and version into EvalEvidence."""
-    from trader.paired_evaluator import wrap_eval_with_version
-
-    raw_eval = {
-        "passed": True,
-        "pass_rate": 0.85,
-        "veto_precision": 0.9,
-        "veto_recall": 0.8,
-    }
-    evidence = wrap_eval_with_version(
-        raw_eval,
-        strategy_key="football_1x2_bounded_loss",
-        version="1.2.0",
+def test_lineage_mismatch_sets_integrity_false(tmp_path: Path) -> None:
+    """Research lineage mismatch sets ``lineage_integrity_ok = False``."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+    conn.execute(
+        "UPDATE research_runs SET phase = 'T2' WHERE id = 'research_t24_0'"
     )
-    assert evidence.passed is True
-    assert evidence.pass_rate == 0.85
-    assert evidence.veto_precision == 0.9
-    assert evidence.veto_recall == 0.8
-    assert evidence.strategy_key == "football_1x2_bounded_loss"
-    assert evidence.version == "1.2.0"
+    conn.commit()
+    conn.close()
+
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.lineage_integrity_ok is False
 
 
-def test_wrap_eval_with_version_defaults() -> None:
-    """wrap_eval_with_version handles missing fields gracefully."""
-    from trader.paired_evaluator import wrap_eval_with_version
+def test_missing_research_run_sets_integrity_false(tmp_path: Path) -> None:
+    """Missing research_run detected and sets ``lineage_integrity_ok = False``."""
+    db = _build_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+    conn.execute("DELETE FROM research_runs WHERE id = 'research_t24_0'")
+    conn.commit()
+    conn.close()
 
-    raw_eval = {"passed": True, "pass_rate": 0.7}
-    evidence = wrap_eval_with_version(
-        raw_eval,
-        strategy_key="test_strategy",
-        version="2.0.0",
-    )
-    assert evidence.passed is True
-    assert evidence.pass_rate == 0.7
-    assert evidence.veto_precision is None
-    assert evidence.veto_recall is None
-    assert evidence.false_veto_rate is None
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.lineage_integrity_ok is False
+    assert any("research_lineage_missing" in gap for gap in result.evidence_gaps)
+
+
+def test_clean_lineage_integrity_ok(tmp_path: Path) -> None:
+    """No mismatches or missing → ``lineage_integrity_ok = True``."""
+    db = _build_test_db(tmp_path)
+    result = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    assert result.lineage_integrity_ok is True

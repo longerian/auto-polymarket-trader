@@ -581,3 +581,95 @@ def test_correct_eval_version_passes_provenance(tmp_path: Path) -> None:
     # Coverage is informational, not blocking → READY_FOR_HUMAN_REVIEW
     assert result.outcome == "READY_FOR_HUMAN_REVIEW"
     assert result.mutation_performed is False
+
+
+# ── R4 review: Lineage integrity hard-blocks READY ───────────────────────
+
+
+def test_lineage_mismatch_blocks_ready(tmp_path: Path) -> None:
+    """Lineage mismatch with ≥30 clean pairs still HOLDs (hard block).
+
+    Even if remaining clean pairs ≥ 30 and all other checks pass,
+    a research_run lineage mismatch must prevent READY_FOR_HUMAN_REVIEW.
+    """
+    db = _build_large_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+    # Corrupt one research_run's phase
+    conn.execute(
+        "UPDATE research_runs SET phase = 'T2' WHERE id = 'research_large_0'"
+    )
+    conn.commit()
+    conn.close()
+
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # The mismatched pair is excluded → 34 pairs remain (still ≥30)
+    assert evaluation.pair_count >= 30
+    # But lineage integrity is now compromised
+    assert evaluation.lineage_integrity_ok is False
+
+    baseline_eval = EvalEvidence(
+        passed=True, pass_rate=0.67,
+        strategy_key="football_1x2_bounded_loss", version="1.1.1",
+    )
+    candidate_eval = EvalEvidence(
+        passed=True, pass_rate=0.75,
+        strategy_key="football_1x2_bounded_loss", version="1.2.0",
+    )
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+        min_paired_samples=30,
+        hit_rate_regression_tolerance=0.05,
+        cumulative_return_regression_tolerance=0.5,
+        drawdown_regression_tolerance=0.5,
+        eval_pass_rate_regression_tolerance=0.1,
+    )
+    # Must HOLD despite sufficient samples and passing evals
+    assert result.outcome == "HOLD"
+    assert "lineage_integrity" in result.reasons
+    assert result.mutation_performed is False
+
+
+def test_missing_research_run_blocks_ready(tmp_path: Path) -> None:
+    """Missing research_run detected and HOLDs promotion (hard block).
+
+    When a research_run row is missing entirely, the INNER JOIN silently
+    drops the pair.  The detection query catches this and forces HOLD.
+    """
+    db = _build_large_test_db(tmp_path)
+    conn = sqlite3.connect(db)
+    # Delete a research run entirely — INNER JOIN silently drops the pair
+    conn.execute("DELETE FROM research_runs WHERE id = 'research_large_0'")
+    conn.commit()
+    conn.close()
+
+    evaluation = evaluate_paired(db, "football_1x2_bounded_loss", "1.1.1", "1.2.0")
+    # The pair was dropped → 34 pairs remain (still ≥30)
+    assert evaluation.pair_count >= 30
+    # But missing research_run is detected
+    assert evaluation.lineage_integrity_ok is False
+    assert any("research_lineage_missing" in gap for gap in evaluation.evidence_gaps)
+
+    baseline_eval = EvalEvidence(
+        passed=True, pass_rate=0.67,
+        strategy_key="football_1x2_bounded_loss", version="1.1.1",
+    )
+    candidate_eval = EvalEvidence(
+        passed=True, pass_rate=0.75,
+        strategy_key="football_1x2_bounded_loss", version="1.2.0",
+    )
+    result = evaluate_paired_promotion_gate(
+        evaluation,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+        min_paired_samples=30,
+        hit_rate_regression_tolerance=0.05,
+        cumulative_return_regression_tolerance=0.5,
+        drawdown_regression_tolerance=0.5,
+        eval_pass_rate_regression_tolerance=0.1,
+    )
+    # Must HOLD despite sufficient samples and passing evals
+    assert result.outcome == "HOLD"
+    assert "lineage_integrity" in result.reasons
+    assert result.mutation_performed is False

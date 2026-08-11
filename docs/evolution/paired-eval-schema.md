@@ -89,8 +89,9 @@ to distinguish "no recommendation issued" from "recommendation blocked".
 fills/cash execution, not recommendation/block state.
 
 The evidence gap `coverage_metric_unavailable` is always reported.
-The promotion gate holds (`coverage_evidence_available` check) when
-coverage is unavailable.
+Per issue #40, missing coverage must **not** permanently block
+`READY_FOR_HUMAN_REVIEW` — the authoritative coverage/no-trade
+persistence is deferred to **#41**.
 
 ## Subgroups
 
@@ -134,6 +135,25 @@ The CLI does not issue separate DB queries for pair keys and metrics,
 eliminating the risk of inconsistent data if settlements change between
 reads.
 
+## Lineage Integrity
+
+The `lineage_integrity_ok` flag (on `PairedEvaluationResult`) is **True**
+only when every paired strategy has a matching `research_runs` row with
+consistent `market_id` and `phase`. Two conditions set it to **False**:
+
+1. **Mismatch** — a `research_runs` row exists but its `market_id` or
+   `phase` differs from the strategy record.  These pairs are excluded
+   from metrics and reported in `evidence_gaps` as
+   `research_lineage_mismatch: …`.
+
+2. **Missing** — no `research_runs` row exists for the strategy's
+   `research_id`.  The INNER JOIN in the paired query silently drops
+   these pairs.  A dedicated detection query catches them and reports
+   them in `evidence_gaps` as `research_lineage_missing: …`.
+
+When `lineage_integrity_ok` is False, the promotion gate **hard HOLDs**
+regardless of sample count or Eval results.
+
 ## Eval Evidence Provenance
 
 Eval evidence **must** include `strategy_key` and `version` fields that
@@ -152,6 +172,14 @@ run against the strategy version under consideration.
 The promotion gate checks both `candidate_eval_provenance` and
 `baseline_eval_provenance`.
 
+### Version-Bound Eval / ResearchBench Production
+
+The `wrap_eval_with_version` helper has been **removed**.  Generic Eval
+results must not be retroactively packaged as version-bound evidence.
+Version-bound Eval and ResearchBench artifact production is tracked in
+**#41**, which will add `strategy_key`/`version` emission directly to
+Eval producers.
+
 ### ResearchBench Provenance
 
 ResearchBench/VetoBench metrics similarly require `strategy_key` and
@@ -169,11 +197,12 @@ The paired promotion gate is read-only and extends the existing promotion gate:
 
 - Missing/incomplete candidate evidence → **HOLD**
 - Unbound or version-mismatched candidate eval → **HOLD**
-- Coverage metric unavailable → **HOLD**
+- **Research lineage mismatch or missing → hard HOLD** (regardless of sample count)
 - Hard Eval failure → **REJECT**
 - Enough paired samples + no configured regressions + required Eval pass
-  + all provenance checks pass + coverage available
+  + all provenance checks pass + lineage integrity OK
   → **READY_FOR_HUMAN_REVIEW**
+- Coverage metric unavailable is **informational only** (not a hard blocker)
 - `mutation_performed` is always `false`
 - No auto-promote
 
