@@ -36,6 +36,22 @@ from trader.evolution_evidence import collect_evidence  # noqa: E402
 from trader.proposal_budget import MIN_RESOLVED_SAMPLES  # noqa: E402
 
 
+# ── Activation-safety sentinel (P0-5) ──────────────────────────────
+# Evolution is default-OFF. Explicit sentinel file must exist for any
+# evolution action (review or submission) to proceed.
+ENABLED_SENTINEL = Path("data/evolution/.enabled")
+
+
+def is_evolution_enabled() -> bool:
+    """Check if evolution is explicitly enabled.
+
+    Project contract: merge #41 dormant. The sentinel file
+    ``data/evolution/.enabled`` must exist for evolution actions
+    to proceed. Absence = disabled (default-off).
+    """
+    return ENABLED_SENTINEL.exists()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Collect structured evidence for evolution review."
@@ -50,6 +66,23 @@ def main() -> int:
         help="Override evidence watermark file path",
     )
     args = parser.parse_args()
+
+    # ── Activation-safety default-off guard (P0-5) ───────────────────
+    if not is_evolution_enabled():
+        disabled_result = {
+            "evolution_review": {
+                "recommendation": "disabled",
+                "sufficient_evidence": False,
+                "message": "evolution is disabled (default-off guard); "
+                           "create data/evolution/.enabled to activate",
+            }
+        }
+        rendered = json.dumps(disabled_result, indent=2, sort_keys=True) + "\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered, encoding="utf-8")
+        print(rendered, end="")
+        return 0
 
     evidence = collect_evidence(args.db, args.config)
 
@@ -90,6 +123,22 @@ def main() -> int:
             "repeating_pattern", repeating_pattern_fingerprint, path=args.watermark
         )
 
+    # Check ResearchBench/VetoBench status changes through watermark
+    researchbench_new = False
+    researchbench_fingerprint = None
+    rb_data = evidence.get("research_bench", {})
+    if rb_data and rb_data.get("_provenance", {}).get("exists"):
+        # Compute fingerprint from RB status (silver_count, review_count, pending)
+        rb_status = {
+            "silver_count": rb_data.get("silver_count", 0),
+            "review_count": rb_data.get("review_count", 0),
+            "pending_judge_cases": rb_data.get("pending_judge_cases", 0),
+        }
+        researchbench_fingerprint = artifact_fingerprint("researchbench", rb_status)
+        researchbench_new = check_artifact_watermark(
+            "researchbench", researchbench_fingerprint, path=args.watermark
+        )
+
     # Determine recommendation: ALL triggers must pass watermark
     # No OR bypass — only trigger if watermark says evidence is genuinely new
     if active_shadow_count > 0:
@@ -106,6 +155,8 @@ def main() -> int:
             trigger_sources.append("new_eval_failure")
         if repeating_pattern_new:
             trigger_sources.append("new_repeating_pattern")
+        if researchbench_new:
+            trigger_sources.append("new_researchbench_status")
     elif eval_failure_new:
         # New eval failure (not seen before) can trigger on its own
         trigger = True
@@ -113,6 +164,9 @@ def main() -> int:
     elif repeating_pattern_new:
         trigger = True
         trigger_sources = ["new_repeating_pattern"]
+    elif researchbench_new:
+        trigger = True
+        trigger_sources = ["new_researchbench_status"]
     else:
         recommendation = "insufficient_new_evidence_no_proposal"
         trigger = False
@@ -138,6 +192,8 @@ def main() -> int:
         # Expose fingerprints so the caller can record them after proposal
         "eval_failure_fingerprint": eval_failure_fingerprint,
         "repeating_pattern_fingerprint": repeating_pattern_fingerprint,
+        "researchbench_fingerprint": researchbench_fingerprint,
+        "researchbench_is_new": researchbench_new,
     }
 
     rendered = json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n"

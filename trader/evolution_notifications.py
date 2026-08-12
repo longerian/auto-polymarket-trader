@@ -51,6 +51,7 @@ def should_notify(
     evaluation: dict[str, Any],
     *,
     tracker_dir: Any = None,
+    previous_status: str | None = None,
 ) -> NotificationDecision:
     """Determine if a notification should be sent.
 
@@ -60,18 +61,31 @@ def should_notify(
     - READY→HOLD/REJECT regression (urgent context change)
 
     HOLD/REJECT from non-READY states do not trigger separate notifications.
+
+    Args:
+        experiment: The experiment record (pre-sync state).
+        evaluation: The evaluation dict from the synced tracker.
+        tracker_dir: Optional tracker directory override.
+        previous_status: The experiment status BEFORE sync overwrote it.
+            If provided, this is used for regression detection instead
+            of experiment.status (which may already be overwritten).
     """
     outcome = evaluation.get("outcome", "")
     # Normalise: promotion gate returns uppercase, tracker uses lowercase
     outcome_lower = outcome.lower()
     evidence_hash = compute_evidence_hash(evaluation)
 
+    # Use previous_status if provided (pre-sync), else experiment.status
+    effective_status = previous_status if previous_status is not None else experiment.status
+
     # ── READY→HOLD/REJECT regression: urgent alert ────────────────────
     # If previous status was READY and new status is HOLD/REJECT, this is
     # a significant regression that needs immediate attention.
+    # Handle both gate outcome ("reject") and tracker status ("rejected")
+    reject_outcomes = (HOLD, REJECTED, "reject")
     if (
-        experiment.status == READY
-        and outcome_lower in (HOLD, REJECTED)
+        effective_status == READY
+        and outcome_lower in reject_outcomes
     ):
         return NotificationDecision(
             should_send=True,
@@ -107,7 +121,7 @@ def should_notify(
             name for name, passed in checks.items()
             if not passed and "regression" in name
         ]
-        if material_regressions and experiment.status == READY:
+        if material_regressions and effective_status == READY:
             return NotificationDecision(
                 should_send=True,
                 kind="safety_alert",
@@ -203,6 +217,75 @@ def build_ready_notification(
         "choices": ["PROMOTE", "KEEP_SHADOW", "RETIRE"],
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
+
+
+def process_experiment_report(
+    report: dict[str, Any],
+    experiment_id: str,
+    *,
+    tracker_dir: Any = None,
+) -> tuple[NotificationDecision, str | None]:
+    """Deterministic process-report lifecycle (P0-3 fix).
+
+    Executes the full notification-safe sequence in order:
+    1. Load experiment → save ``previous_status``
+    2. Sync report → updates tracker (status, last_evaluation, hashes)
+    3. Decide notification using ``should_notify()`` with ``previous_status``
+    4. Return notification decision + experiment_id for caller to act on
+
+    After the caller actually sends the notification, they MUST call
+    ``record_notification_sent()`` to close the lifecycle.
+
+    Returns:
+        (NotificationDecision, experiment_id or None)
+    """
+    import sys
+    from pathlib import Path
+
+    ROOT = Path(__file__).resolve().parents[1]
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+
+    from trader.experiment_tracker import load_experiment
+    from sync_experiment_report import sync_report_to_tracker
+
+    # 1. Load experiment → save previous_status
+    experiment = load_experiment(experiment_id, tracker_dir)
+    if experiment is None:
+        return NotificationDecision(
+            should_send=False,
+            kind="none",
+            message=f"experiment not found: {experiment_id}",
+        ), None
+
+    previous_status = experiment.status
+
+    # 2. Sync report → updates tracker
+    sync_result = sync_report_to_tracker(
+        report, experiment_id, tracker_dir=tracker_dir
+    )
+
+    # 3. Reload updated experiment
+    updated_experiment = load_experiment(experiment_id, tracker_dir)
+    if updated_experiment is None:
+        return NotificationDecision(
+            should_send=False,
+            kind="none",
+            message=f"experiment disappeared after sync: {experiment_id}",
+        ), None
+
+    # 4. Get evaluation from the synced tracker
+    eval_for_notif = updated_experiment.last_evaluation or {}
+
+    # 5. Decide notification with previous_status preserved
+    decision = should_notify(
+        updated_experiment,
+        eval_for_notif,
+        tracker_dir=tracker_dir,
+        previous_status=previous_status,
+    )
+
+    return decision, experiment_id
 
 
 def _extract_subgroup_caveats(metrics: dict[str, Any]) -> list[str]:

@@ -28,7 +28,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trader.config import StrategyLifecycle, load_config  # noqa: E402
-from trader.evidence_watermark import record_proposal  # noqa: E402
+from trader.evidence_watermark import (  # noqa: E402
+    record_artifact_seen,
+    record_proposal,
+)
 from trader.evolution_evidence import collect_evidence  # noqa: E402
 from trader.experiment_tracker import (  # noqa: E402
     find_active_by_strategy_key,
@@ -44,6 +47,14 @@ from trader.shadow_materializer import (  # noqa: E402
     MaterializationStatus,
     materialize_shadow,
 )
+
+# ── Activation-safety sentinel (P0-5) ──────────────────────────────
+ENABLED_SENTINEL = Path("data/evolution/.enabled")
+
+
+def _is_evolution_enabled() -> bool:
+    """Check if evolution is explicitly enabled (default-off guard)."""
+    return ENABLED_SENTINEL.exists()
 
 
 def _live_parameters(config_path: str | Path, strategy_key: str) -> dict[str, str] | None:
@@ -72,6 +83,9 @@ def _authoritative_league_samples(
     """Extract per-league sample counts from evidence data.
 
     Used by the budget validator to enforce MIN_LEAGUE_SAMPLE_SIZE.
+    Reads the ``league_breakdown`` field from ``strategy_performance``
+    entries, which is populated by ``_query_league_breakdown()`` in
+    evolution_evidence.py via a SQL JOIN on the markets table.
     """
     evidence = collect_evidence(db_path, config_path)
     perf = evidence.get("strategy_performance", [])
@@ -81,10 +95,14 @@ def _authoritative_league_samples(
     league_counts: dict[str, int] = {}
     for entry in perf:
         if isinstance(entry, dict):
-            league = entry.get("league", "")
-            samples = entry.get("samples", 0)
-            if league and samples > 0:
-                league_counts[league] = league_counts.get(league, 0) + int(samples)
+            # Use league_breakdown if available (from _query_league_breakdown)
+            breakdown = entry.get("league_breakdown")
+            if isinstance(breakdown, dict):
+                for league, count in breakdown.items():
+                    if league and count > 0:
+                        league_counts[league] = (
+                            league_counts.get(league, 0) + int(count)
+                        )
     return league_counts if league_counts else None
 
 
@@ -107,6 +125,19 @@ def submit_proposal(
         shadow_version (str or None)
         experiment_id (str or None)
     """
+    # ── Activation-safety default-off guard (P0-5) ───────────────────
+    if not _is_evolution_enabled():
+        return {
+            "status": "blocked",
+            "proposal_id": "",
+            "fingerprint": "",
+            "message": "evolution is disabled (default-off guard); "
+                       "create data/evolution/.enabled to activate",
+            "budget": None,
+            "shadow_version": None,
+            "experiment_id": None,
+        }
+
     # ── Load proposal ───────────────────────────────────────────────────
     if not proposal_path.exists():
         return {
@@ -264,6 +295,29 @@ def submit_proposal(
         import traceback
         watermark_warning = f"{type(exc).__name__}: {exc}"
         traceback.print_exc(file=sys.stderr)
+
+    # ── Step 5b: Mark triggering artifacts as seen (P0-2 anti-spam closure) ──
+    # If the proposal was triggered by eval failures or repeating patterns,
+    # mark those artifacts as seen so they can't re-trigger daily.
+    try:
+        evidence = collect_evidence(Path(db_path), config_path)
+        evolution_review = evidence.get("evolution_review", {})
+        # Also check if evidence has fingerprint info from run_evolution_review
+        eval_fp = evolution_review.get("eval_failure_fingerprint")
+        if eval_fp:
+            record_artifact_seen("eval_failure", eval_fp)
+        pattern_fp = evolution_review.get("repeating_pattern_fingerprint")
+        if pattern_fp:
+            record_artifact_seen("repeating_pattern", pattern_fp)
+        rb_fp = evolution_review.get("researchbench_fingerprint")
+        if rb_fp:
+            record_artifact_seen("researchbench", rb_fp)
+    except Exception as exc:
+        # Artifact marking failure should not block, but must be visible
+        if watermark_warning is None:
+            watermark_warning = f"artifact_seen: {type(exc).__name__}: {exc}"
+        else:
+            watermark_warning += f"; artifact_seen: {type(exc).__name__}: {exc}"
 
     result = {
         "status": "created",

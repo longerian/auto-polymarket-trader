@@ -49,10 +49,20 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
 
     Includes fields that should trigger a new notification when changed:
     pair_count, confidence_tier, outcome, checks, overall metrics,
-    and evidence_gaps count.
+    evidence_gaps (as sorted tuple), baseline/candidate eval metrics,
+    and researchbench status.
     """
     overall = evaluation.get("overall", {})
     evidence_gaps = evaluation.get("evidence_gaps", [])
+    if isinstance(evidence_gaps, list):
+        gaps_hashable = tuple(sorted(str(g) for g in evidence_gaps))
+    else:
+        gaps_hashable = ()
+
+    baseline_eval = evaluation.get("baseline_eval") or {}
+    candidate_eval = evaluation.get("candidate_eval") or {}
+    rb = evaluation.get("researchbench_metrics") or {}
+
     material_fields = {
         "pair_count": evaluation.get("pair_count"),
         "confidence_tier": evaluation.get("confidence_tier"),
@@ -61,9 +71,15 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
         "delta_hit_rate": overall.get("delta_hit_rate") if isinstance(overall, dict) else None,
         "delta_cumulative_return": overall.get("delta_cumulative_return") if isinstance(overall, dict) else None,
         "delta_max_drawdown": overall.get("delta_max_drawdown") if isinstance(overall, dict) else None,
-        "evidence_gaps_count": len(evidence_gaps) if isinstance(evidence_gaps, list) else 0,
+        "evidence_gaps": gaps_hashable,
+        "baseline_eval_passed": baseline_eval.get("passed") if isinstance(baseline_eval, dict) else None,
+        "baseline_eval_pass_rate": baseline_eval.get("pass_rate") if isinstance(baseline_eval, dict) else None,
+        "candidate_eval_passed": candidate_eval.get("passed") if isinstance(candidate_eval, dict) else None,
+        "candidate_eval_pass_rate": candidate_eval.get("pass_rate") if isinstance(candidate_eval, dict) else None,
+        "researchbench_silver": rb.get("silver_count") if isinstance(rb, dict) else None,
+        "researchbench_review": rb.get("review_count") if isinstance(rb, dict) else None,
     }
-    canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"))
+    canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 

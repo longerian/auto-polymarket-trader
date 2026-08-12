@@ -504,35 +504,42 @@ class TestEvalLineage:
     def test_verify_eval_lineage_match(self) -> None:
         """Matching lineage passes verification."""
         from scripts.generate_eval_artifacts import verify_eval_lineage
+        import hashlib
+        params_json = '{"minimum_top_probability": "0.38"}'
         artifact = {
             "strategy_key": "football_1x2_bounded_loss",
             "version": "1.2.0",
             "code_revision": "rev2",
             "strategy_definition_id": 2,
+            "parameters_hash": hashlib.sha256(params_json.encode()).hexdigest()[:16],
         }
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
             "version": "1.2.0",
             "code_revision": "rev2",
             "id": 2,
-            "parameters_json": "{}",
+            "parameters_json": params_json,
         }
         assert verify_eval_lineage(artifact, definition)
 
     def test_verify_eval_lineage_code_revision_mismatch(self) -> None:
         """Code revision mismatch fails verification."""
         from scripts.generate_eval_artifacts import verify_eval_lineage
+        import hashlib
+        params_json = '{}'
         artifact = {
             "strategy_key": "football_1x2_bounded_loss",
             "version": "1.2.0",
             "code_revision": "wrong_rev",
+            "strategy_definition_id": 2,
+            "parameters_hash": hashlib.sha256(params_json.encode()).hexdigest()[:16],
         }
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
             "version": "1.2.0",
             "code_revision": "rev2",
             "id": 2,
-            "parameters_json": "{}",
+            "parameters_json": params_json,
         }
         assert not verify_eval_lineage(artifact, definition)
 
@@ -546,6 +553,45 @@ class TestEvalLineage:
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
             "version": "1.2.0",
+            "id": 2,
+            "parameters_json": "{}",
+        }
+        assert not verify_eval_lineage(artifact, definition)
+
+    def test_verify_eval_lineage_missing_parameters_hash(self) -> None:
+        """Missing parameters_hash fails verification (mandatory field)."""
+        from scripts.generate_eval_artifacts import verify_eval_lineage
+        artifact = {
+            "strategy_key": "football_1x2_bounded_loss",
+            "version": "1.2.0",
+            "code_revision": "rev2",
+            "strategy_definition_id": 2,
+            # Missing parameters_hash
+        }
+        definition = {
+            "strategy_key": "football_1x2_bounded_loss",
+            "version": "1.2.0",
+            "code_revision": "rev2",
+            "id": 2,
+            "parameters_json": "{}",
+        }
+        assert not verify_eval_lineage(artifact, definition)
+
+    def test_verify_eval_lineage_parameters_hash_mismatch(self) -> None:
+        """parameters_hash mismatch fails verification."""
+        from scripts.generate_eval_artifacts import verify_eval_lineage
+        import hashlib
+        artifact = {
+            "strategy_key": "football_1x2_bounded_loss",
+            "version": "1.2.0",
+            "code_revision": "rev2",
+            "strategy_definition_id": 2,
+            "parameters_hash": "wrong_hash",
+        }
+        definition = {
+            "strategy_key": "football_1x2_bounded_loss",
+            "version": "1.2.0",
+            "code_revision": "rev2",
             "id": 2,
             "parameters_json": "{}",
         }

@@ -79,14 +79,44 @@ python scripts/sync_experiment_report.py \
 
 ## 通知规则
 
-参见 `experiment-tracking.md` 中的通知规则：
+确定性通知生命周期（P0-3 fix）：
+
+1. 使用 `process_experiment_report()` 分 3 步：
+   a. 保存 `previous_status`（sync 前的状态）
+   b. Sync 报告到 tracker
+   c. 使用 `previous_status` 决定是否通知（READY→HOLD/REJECT 会触发 regression_alert）
+
+```python
+from trader.evolution_notifications import process_experiment_report, record_notification_sent
+
+decision, exp_id = process_experiment_report(report, experiment_id)
+if decision.should_send:
+    # 实际发送通知...
+    record_notification_sent(experiment_id, evaluation, tracker_dir=tracker_dir)
+```
+
+或者手动分步：
+1. `sync_experiment_report.py --report <file> --experiment-id <id>`
+2. 检查 `should_notify()` 时传入 `previous_status`（sync 前保存）
+3. 发送后调用 `record_notification_sent()`
 
 - READY → 发送一次人工审查通知（含完整信息）
 - HOLD/REJECT → 不单独通知，在 daily review 中报告
+- READY→HOLD/REJECT → 发送 regression_alert（紧急回归告警）
 - 重复 READY（evidence 未变）→ 不重复通知
+
+## #40 覆盖 / No-Trade 处理
+
+- #40 paired evaluation 只包含双方都有 strategy_result 的市场
+- 如果 baseline 或 shadow 没有覆盖到某些市场（no-trade），这些不进入 paired samples
+- pair_count < 30 时，confidence_tier = insufficient，gate 会 HOLD
+- evidence_gaps 会列出缺失的证据类型
+- 覆盖率 < 100% 不会阻止评估，但会在 notification payload 的 evidence_gaps 中体现
 
 ## 安全边界
 
 - ✅ 仅使用 read-only 评估路径
 - ✅ Eval artifacts 必须版本绑定（baseline-eval 绑定 base_version，candidate-eval 绑定 shadow_version）
+- ✅ Eval lineage 必须完整：strategy_definition_id, code_revision, parameters_hash 全部匹配 DB
 - ✅ 使用 sync_experiment_report.py 同步报告（确定性 adapter，不手动输入参数）
+- ✅ Evolution 默认关闭，需要 `data/evolution/.enabled` sentinel 文件

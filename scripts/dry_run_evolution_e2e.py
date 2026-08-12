@@ -243,10 +243,14 @@ def _write_version_bound_eval(
 ) -> Path:
     """Write a real version-bound Eval artifact with DB lineage metadata.
 
-    Loads the actual strategy_definition from DB and includes
-    strategy_definition_id, code_revision, and parameters_hash in the
-    artifact for lineage verification.
+    Uses ``produce_candidate_eval`` from generate_eval_artifacts.py to
+    verify lineage against the DB after writing the artifact. This ensures
+    E2E uses the same provenance verification as the real submission path.
     """
+    import hashlib
+    import sqlite3
+
+    # Load DB lineage metadata
     artifact: dict = {
         "passed": passed,
         "pass_rate": pass_rate,
@@ -259,8 +263,6 @@ def _write_version_bound_eval(
         "version": version,
     }
 
-    # Enrich with DB lineage metadata
-    import sqlite3
     if db_path.exists():
         try:
             conn = sqlite3.connect(db_path)
@@ -273,7 +275,6 @@ def _write_version_bound_eval(
             ).fetchone()
             conn.close()
             if row:
-                import hashlib
                 artifact["strategy_definition_id"] = row["id"]
                 artifact["code_revision"] = row["code_revision"]
                 artifact["parameters_hash"] = hashlib.sha256(
@@ -285,6 +286,15 @@ def _write_version_bound_eval(
     path = output_dir / f"eval-{version}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(artifact, indent=2) + "\n")
+
+    # Verify provenance using the real verify_eval_lineage
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from generate_eval_artifacts import verify_eval_provenance  # noqa: E402
+    if not verify_eval_provenance(artifact, db_path, strategy_key, version):
+        raise RuntimeError(
+            f"E2E Eval artifact for {version} failed provenance verification"
+        )
+
     return path
 
 
@@ -326,6 +336,20 @@ def main() -> int:
         proposal_dir = tmp / "proposals"
         proposal_dir.mkdir()
         watermark_path = tmp / "evidence-watermark.json"
+
+        # Create evolution enabled sentinel (P0-5)
+        evolution_dir = tmp / "data" / "evolution"
+        evolution_dir.mkdir(parents=True, exist_ok=True)
+        enabled_sentinel = evolution_dir / ".enabled"
+        enabled_sentinel.touch()
+
+        # Override the ENABLED_SENTINEL path for E2E
+        import scripts.run_evolution_review as rer_mod
+        original_sentinel = rer_mod.ENABLED_SENTINEL
+        rer_mod.ENABLED_SENTINEL = enabled_sentinel
+        import scripts.submit_proposal as sp_mod
+        original_sp_sentinel = sp_mod.ENABLED_SENTINEL
+        sp_mod.ENABLED_SENTINEL = enabled_sentinel
 
         # ── 1. Build fixture DB ────────────────────────────────────────
         print("\n1. Building fixture DB with 35 paired samples...")
@@ -458,33 +482,23 @@ def main() -> int:
         report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
         print(f"   ✓ Report written: {report_path}")
 
-        # ── 7. Real sync adapter ───────────────────────────────────────
-        print("\n7. Syncing report to tracker (real adapter)...")
-        sync_result = sync_report_to_tracker(
+        # ── 7. Real sync adapter + notification via process_experiment_report ─
+        print("\n7. Processing report (sync + notification lifecycle)...")
+        from trader.evolution_notifications import process_experiment_report
+        decision_proc, exp_id_proc = process_experiment_report(
             report, experiment_id, tracker_dir=tracker_dir
         )
-        print(f"   Status: {sync_result['status']}")
-        print(f"   Paired samples: {sync_result['paired_samples']}")
-        print(f"   Tier: {sync_result['sample_tier']}")
-        print(f"   Evidence hash: {sync_result['evidence_hash'][:16]}…")
+        print(f"   Process decision: should_send={decision_proc.should_send}")
+        print(f"   Kind: {decision_proc.kind}")
+        assert exp_id_proc == experiment_id
 
-        # ── 8. Notification logic ──────────────────────────────────────
-        print("\n8. Checking notification logic...")
-        updated = load_experiment(experiment_id, tracker_dir)
-        assert updated is not None
+        sync_result_summary = f"synced via process_experiment_report"
+        print(f"   ✓ Report synced and notification decided")
 
-        # Build evaluation dict from the tracker's last_evaluation (set by sync)
-        eval_for_notif = updated.last_evaluation or {}
-        assert eval_for_notif.get("outcome") == gate_result.outcome, \
-            "sync should have preserved outcome in last_evaluation"
-
-        decision = should_notify(updated, eval_for_notif, tracker_dir=tracker_dir)
-        print(f"   Should send: {decision.should_send}")
-        print(f"   Kind: {decision.kind}")
-
-        # ── 9. Verify notification payload includes all required fields ─
-        if decision.payload:
-            p = decision.payload
+        # ── 8. Verify notification payload includes all required fields ──
+        print("\n8. Verifying notification payload...")
+        if decision_proc.payload:
+            p = decision_proc.payload
             required = [
                 "hypothesis", "parameter_changes", "base_version",
                 "shadow_version", "paired_samples", "sample_tier",
@@ -495,9 +509,12 @@ def main() -> int:
             assert not missing, f"Notification payload missing fields: {missing}"
             print("   ✓ All required notification fields present")
 
-        # ── 10. Close notification lifecycle (P0-4) ────────────────────
-        print("\n10. Closing notification lifecycle (record_notification_sent)...")
-        if decision.should_send:
+        # ── 9. Close notification lifecycle (P0-3) ─────────────────────
+        print("\n9. Closing notification lifecycle...")
+        if decision_proc.should_send:
+            updated_for_send = load_experiment(experiment_id, tracker_dir)
+            assert updated_for_send is not None
+            eval_for_notif = updated_for_send.last_evaluation or {}
             record_notification_sent(
                 experiment_id, eval_for_notif, tracker_dir=tracker_dir
             )
@@ -509,16 +526,24 @@ def main() -> int:
             assert notified_exp.last_notified_hash is not None, \
                 "last_notified_hash should be set by record_notification_sent"
             print(f"   ✓ last_notified_hash: {notified_exp.last_notified_hash[:16]}…")
-            print(f"   ✓ last_notification: {notified_exp.last_notification}")
 
-        # ── 11. READY suppression (same evidence → no spam) ────────────
-        print("\n11. Checking READY suppression (same evidence)...")
+        # ── 10. READY suppression (same evidence → no spam) ────────────
+        print("\n10. Checking READY suppression (same evidence)...")
         updated2 = load_experiment(experiment_id, tracker_dir)
         assert updated2 is not None
-        decision2 = should_notify(updated2, eval_for_notif, tracker_dir=tracker_dir)
+        eval_for_notif2 = updated2.last_evaluation or {}
+        decision2 = should_notify(
+            updated2, eval_for_notif2,
+            tracker_dir=tracker_dir,
+            previous_status=updated2.status,
+        )
         print(f"   Should send: {decision2.should_send}")
         print(f"   Message: {decision2.message}")
         assert not decision2.should_send, "READY suppression failed!"
+
+        # Restore sentinel overrides
+        rer_mod.ENABLED_SENTINEL = original_sentinel
+        sp_mod.ENABLED_SENTINEL = original_sp_sentinel
 
     print("\n" + "=" * 60)
     print("✓ All real-interface E2E checks passed (dry_run=False)!")

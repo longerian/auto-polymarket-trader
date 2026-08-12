@@ -204,9 +204,38 @@ def _query_strategy_performance(
             "executed_samples": executed,
             "total_pnl": round(total_pnl, 6),
             "total_cost": round(total_cost, 6),
+            "league_breakdown": _query_league_breakdown(conn, def_id),
         }
     except sqlite3.Error:
         return None
+
+
+def _query_league_breakdown(
+    conn: sqlite3.Connection,
+    strategy_definition_id: int,
+) -> dict[str, int]:
+    """Query per-league settled sample counts for a strategy definition.
+
+    Returns a dict mapping league name → settled sample count.
+    Used by the budget validator to enforce MIN_LEAGUE_SAMPLE_SIZE.
+    """
+    try:
+        rows = conn.execute(
+            """
+            SELECT m.league AS league, COUNT(*) AS cnt
+            FROM strategies s
+            JOIN strategy_results sr ON sr.strategy_id = s.id
+            JOIN markets m ON m.market_id = s.market_id
+            JOIN market_resolutions mr ON mr.market_id = s.market_id
+            WHERE s.strategy_definition_id = ?
+              AND s.decision_phase IS NOT NULL
+            GROUP BY m.league
+            """,
+            (strategy_definition_id,),
+        ).fetchall()
+        return {row["league"]: int(row["cnt"]) for row in rows}
+    except sqlite3.Error:
+        return {}
 
 
 def _collect_paired_evaluations(experiments_dir: Path) -> list[dict[str, Any]]:

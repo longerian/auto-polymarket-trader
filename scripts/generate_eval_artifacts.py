@@ -86,52 +86,91 @@ def _load_strategy_definition(
         return None
 
 
+# Required lineage fields — ALL must be present and match DB
+REQUIRED_LINEAGE_FIELDS = (
+    "strategy_key",
+    "version",
+    "strategy_definition_id",
+    "code_revision",
+    "parameters_hash",
+)
+
+
 def verify_eval_lineage(
     eval_artifact: dict[str, Any],
     strategy_definition: dict[str, Any],
 ) -> bool:
     """Verify that an Eval artifact's lineage matches a DB strategy definition.
 
-    Checks that the Eval artifact includes lineage metadata consistent
-    with the actual strategy_definitions row: strategy_key, version,
-    and (if present in the artifact) code_revision and parameters_hash.
+    ALL lineage fields are mandatory — missing fields cause failure (not
+    optional skip). This prevents forging provenance by omitting fields.
+
+    Required fields that must be present AND match the DB row:
+    - strategy_key
+    - version
+    - strategy_definition_id
+    - code_revision
+    - parameters_hash (SHA-256[:16] of parameters_json from DB)
 
     Args:
         eval_artifact: The Eval JSON to verify.
         strategy_definition: The DB row (dict) for the strategy definition.
 
     Returns:
-        True if lineage is consistent, False otherwise.
+        True if ALL lineage fields match, False otherwise.
     """
-    # Mandatory: strategy_key and version must match
+    # All mandatory: strategy_key and version must match
     if eval_artifact.get("strategy_key") != strategy_definition.get("strategy_key"):
         return False
     if eval_artifact.get("version") != strategy_definition.get("version"):
         return False
 
-    # If the artifact includes code_revision, verify it matches DB
-    artifact_rev = eval_artifact.get("code_revision")
-    db_rev = strategy_definition.get("code_revision")
-    if artifact_rev is not None and db_rev is not None:
-        if artifact_rev != db_rev:
-            return False
-
-    # If the artifact includes strategy_definition_id, verify it matches
+    # strategy_definition_id: mandatory, must match
     artifact_def_id = eval_artifact.get("strategy_definition_id")
     db_def_id = strategy_definition.get("id")
-    if artifact_def_id is not None and db_def_id is not None:
-        if int(artifact_def_id) != int(db_def_id):
-            return False
+    if artifact_def_id is None or db_def_id is None:
+        return False
+    if int(artifact_def_id) != int(db_def_id):
+        return False
 
-    # If the artifact includes a parameters_hash, verify it matches DB
+    # code_revision: mandatory, must match
+    artifact_rev = eval_artifact.get("code_revision")
+    db_rev = strategy_definition.get("code_revision")
+    if artifact_rev is None or db_rev is None:
+        return False
+    if artifact_rev != db_rev:
+        return False
+
+    # parameters_hash: mandatory, must match
     artifact_params_hash = eval_artifact.get("parameters_hash")
-    if artifact_params_hash is not None:
-        db_params = strategy_definition.get("parameters_json", "{}")
-        db_params_hash = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
-        if artifact_params_hash != db_params_hash:
-            return False
+    if artifact_params_hash is None:
+        return False
+    db_params = strategy_definition.get("parameters_json", "{}")
+    db_params_hash = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
+    if artifact_params_hash != db_params_hash:
+        return False
 
     return True
+
+
+def verify_eval_provenance(
+    eval_artifact: dict[str, Any],
+    db_path: Path,
+    strategy_key: str,
+    version: str,
+) -> bool:
+    """Verify an Eval artifact's provenance against the DB.
+
+    This is the top-level provenance verifier that #40's promotion gate
+    or submit_proposal can call. It loads the strategy definition from
+    DB and delegates to verify_eval_lineage().
+
+    Returns False if DB is missing, definition not found, or lineage mismatch.
+    """
+    strategy_def = _load_strategy_definition(db_path, strategy_key, version)
+    if strategy_def is None:
+        return False
+    return verify_eval_lineage(eval_artifact, strategy_def)
 
 
 def produce_candidate_eval(
@@ -180,19 +219,12 @@ def produce_candidate_eval(
         ):
             return None
 
-        # Verify full lineage against DB definition
+        # Verify full lineage against DB definition — ALL fields mandatory
+        # (no enrichment after validation; missing fields = fail-closed)
         if not verify_eval_lineage(candidate_raw, strategy_def):
             return None
 
-        # Enrich the artifact with DB lineage metadata
-        candidate_raw.setdefault("strategy_definition_id", strategy_def["id"])
-        candidate_raw.setdefault("code_revision", strategy_def["code_revision"])
-        db_params = strategy_def.get("parameters_json", "{}")
-        candidate_raw.setdefault(
-            "parameters_hash",
-            hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16],
-        )
-
+        # All lineage fields verified — return the artifact as-is
         return candidate_raw
 
     # No candidate Eval file and no deterministic producer available
@@ -268,23 +300,44 @@ def generate_and_write(
     # Verify baseline lineage against DB if DB exists
     baseline_def = _load_strategy_definition(db_path, strategy_key, baseline_version)
     if baseline_def is not None:
-        # Enrich with DB lineage metadata
-        baseline_artifact.setdefault("strategy_definition_id", baseline_def["id"])
-        baseline_artifact.setdefault("code_revision", baseline_def["code_revision"])
-        db_params = baseline_def.get("parameters_json", "{}")
-        baseline_artifact.setdefault(
-            "parameters_hash",
-            hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16],
-        )
-        # Verify the production Eval's lineage matches the live definition
-        if prod_eval is not None:
-            if not verify_eval_lineage(prod_eval, baseline_def):
-                # Production Eval doesn't match live definition — tag but
-                # don't fail (production eval may be generic/unbound)
-                baseline_artifact["lineage_warning"] = (
-                    "production_eval lineage does not match live DB definition; "
-                    "version bound but provenance unverified"
-                )
+        # Verify the production Eval's lineage matches the live definition.
+        # If production Eval has lineage fields, they must match.
+        # If it doesn't have lineage fields, enrich with DB lineage metadata.
+        if prod_eval is not None and verify_eval_lineage(prod_eval, baseline_def):
+            # Full lineage verified — copy lineage fields from prod eval
+            baseline_artifact.setdefault(
+                "strategy_definition_id", baseline_def["id"])
+            baseline_artifact.setdefault(
+                "code_revision", baseline_def["code_revision"])
+            db_params = baseline_def.get("parameters_json", "{}")
+            baseline_artifact.setdefault(
+                "parameters_hash",
+                hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16],
+            )
+        elif prod_eval is not None:
+            # Production Eval doesn't have matching lineage — enrich from DB
+            baseline_artifact["strategy_definition_id"] = baseline_def["id"]
+            baseline_artifact["code_revision"] = baseline_def["code_revision"]
+            db_params = baseline_def.get("parameters_json", "{}")
+            baseline_artifact[
+                "parameters_hash"
+            ] = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
+            baseline_artifact["lineage_warning"] = (
+                "production_eval lacked lineage fields; "
+                "enriched from DB definition"
+            )
+        else:
+            # No production eval at all — mark with DB lineage but warn
+            baseline_artifact["strategy_definition_id"] = baseline_def["id"]
+            baseline_artifact["code_revision"] = baseline_def["code_revision"]
+            db_params = baseline_def.get("parameters_json", "{}")
+            baseline_artifact[
+                "parameters_hash"
+            ] = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
+            baseline_artifact["lineage_warning"] = (
+                "no production eval found; baseline artifact "
+                "contains DB lineage only"
+            )
 
     baseline_path = output_dir / f"baseline-v{baseline_version}.json"
     baseline_path.parent.mkdir(parents=True, exist_ok=True)

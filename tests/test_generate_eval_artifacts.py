@@ -92,10 +92,11 @@ class TestGenerateEvalArtifacts:
         output_dir = tmp_path / "eval-reports"
         db_path = tmp_path / "trader.db"
         _make_fixture_db(db_path)
-        # Write a real candidate Eval
+        # Write a real candidate Eval with full lineage metadata
         candidate_eval_dir = tmp_path / "candidate-evals"
         candidate_eval_dir.mkdir()
         candidate_eval_path = candidate_eval_dir / "candidate-1.2.0.json"
+        import hashlib
         candidate_eval_path.write_text(json.dumps({
             "passed": True,
             "pass_rate": 0.94,
@@ -106,6 +107,11 @@ class TestGenerateEvalArtifacts:
             },
             "strategy_key": "football_1x2_bounded_loss",
             "version": "1.2.0",
+            "strategy_definition_id": 2,
+            "code_revision": "rev2",
+            "parameters_hash": hashlib.sha256(
+                b'{"minimum_top_probability": "0.38"}'
+            ).hexdigest()[:16],
         }))
 
         result = generate_and_write(

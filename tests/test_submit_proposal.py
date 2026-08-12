@@ -15,6 +15,23 @@ from scripts.submit_proposal import submit_proposal
 from trader.evidence_watermark import _load_watermark
 
 
+@pytest.fixture(autouse=True)
+def enable_evolution(tmp_path: Path):
+    """Create evolution enabled sentinel for all tests."""
+    import scripts.submit_proposal as sp_mod
+    import scripts.run_evolution_review as rer_mod
+    original_sp = sp_mod.ENABLED_SENTINEL
+    original_rer = rer_mod.ENABLED_SENTINEL
+    sentinel = tmp_path / "data" / "evolution" / ".enabled"
+    sentinel.parent.mkdir(parents=True, exist_ok=True)
+    sentinel.touch()
+    sp_mod.ENABLED_SENTINEL = sentinel
+    rer_mod.ENABLED_SENTINEL = sentinel
+    yield
+    sp_mod.ENABLED_SENTINEL = original_sp
+    rer_mod.ENABLED_SENTINEL = original_rer
+
+
 @pytest.fixture
 def fixture_proposal(tmp_path: Path) -> Path:
     """Create a valid proposal JSON file."""
