@@ -44,22 +44,23 @@ python scripts/track_experiments.py --show <experiment_id>
 
 ### 2. 运行评估（仅在有新 evidence 时）
 
-必须传入版本绑定的 baseline/candidate Eval artifacts。未绑定的 Eval
-会导致 promotion gate 永远 HOLD。
+使用确定性 conformance pipeline——OpenClaw 只传入 version 和 experiment_id，
+不传入 Eval scores 或 candidate-eval JSON。Pipeline 自动生成 baseline/candidate
+conformance Eval artifacts 并调用 #40 paired evaluator。
 
 ```bash
-# 准备 version-bound Eval artifacts（从 experiment/version lineage 获取）
-# baseline-eval 应绑定到 base_version，candidate-eval 应绑定到 shadow_version
-
-python scripts/evaluate_shadow_experiment.py \
+python scripts/run_conformance_pipeline.py \
   --db data/trader.db \
   --strategy-key football_1x2_bounded_loss \
   --baseline-version <base_version> \
   --candidate-version <shadow_version> \
-  --baseline-eval data/eval-reports/baseline-v<base>.json \
-  --candidate-eval data/eval-reports/candidate-v<shadow>.json \
-  --output data/evolution/experiments/<experiment_id>/paired-eval-latest.json
+  --experiment-id <experiment_id> \
+  --output-dir data/evolution/experiments/<experiment_id>/
 ```
+
+⚠️ 不要手动传入外部 candidate-eval JSON。Conformance pipeline 自己调用
+`run_candidate_eval.py` 生成确定性的 Eval artifacts（包含策略决策输出和
+ provenance hashes），然后调用 #40 paired evaluator。
 
 ### 3. 处理 gate 结果 + 同步 + 通知（单一路径）
 
