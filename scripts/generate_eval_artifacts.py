@@ -16,19 +16,21 @@ unavailable and the promotion gate will HOLD (fail-closed).
 
 Usage::
 
-    python scripts/generate_eval_artifacts.py \
-        --db data/trader.db \
-        --config config.toml \
-        --strategy-key football_1x2_bounded_loss \
-        --baseline-version 1.1.1 \
-        --candidate-version 1.2.0 \
-        --candidate-eval data/eval-reports/candidate-1.2.0.json \
+    python scripts/generate_eval_artifacts.py \\
+        --db data/trader.db \\
+        --config config.toml \\
+        --strategy-key football_1x2_bounded_loss \\
+        --baseline-version 1.1.1 \\
+        --candidate-version 1.2.0 \\
+        --candidate-eval data/eval-reports/candidate-1.2.0.json \\
         --output-dir data/eval-reports/
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
@@ -56,6 +58,146 @@ def _try_load_eval(path: Path) -> dict[str, Any] | None:
         return json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         return None
+
+
+def _load_strategy_definition(
+    db_path: Path, strategy_key: str, version: str
+) -> dict[str, Any] | None:
+    """Load a strategy definition from the DB for lineage verification."""
+    if not db_path.exists():
+        return None
+    try:
+        conn = sqlite3.connect(db_path)
+        conn.row_factory = sqlite3.Row
+        row = conn.execute(
+            """
+            SELECT id, strategy_key, version, lifecycle,
+                   payload_schema_version, parameters_json, code_revision, created_at
+            FROM strategy_definitions
+            WHERE strategy_key = ? AND version = ?
+            """,
+            (strategy_key, version),
+        ).fetchone()
+        conn.close()
+        if row is None:
+            return None
+        return dict(row)
+    except (sqlite3.Error, OSError):
+        return None
+
+
+def verify_eval_lineage(
+    eval_artifact: dict[str, Any],
+    strategy_definition: dict[str, Any],
+) -> bool:
+    """Verify that an Eval artifact's lineage matches a DB strategy definition.
+
+    Checks that the Eval artifact includes lineage metadata consistent
+    with the actual strategy_definitions row: strategy_key, version,
+    and (if present in the artifact) code_revision and parameters_hash.
+
+    Args:
+        eval_artifact: The Eval JSON to verify.
+        strategy_definition: The DB row (dict) for the strategy definition.
+
+    Returns:
+        True if lineage is consistent, False otherwise.
+    """
+    # Mandatory: strategy_key and version must match
+    if eval_artifact.get("strategy_key") != strategy_definition.get("strategy_key"):
+        return False
+    if eval_artifact.get("version") != strategy_definition.get("version"):
+        return False
+
+    # If the artifact includes code_revision, verify it matches DB
+    artifact_rev = eval_artifact.get("code_revision")
+    db_rev = strategy_definition.get("code_revision")
+    if artifact_rev is not None and db_rev is not None:
+        if artifact_rev != db_rev:
+            return False
+
+    # If the artifact includes strategy_definition_id, verify it matches
+    artifact_def_id = eval_artifact.get("strategy_definition_id")
+    db_def_id = strategy_definition.get("id")
+    if artifact_def_id is not None and db_def_id is not None:
+        if int(artifact_def_id) != int(db_def_id):
+            return False
+
+    # If the artifact includes a parameters_hash, verify it matches DB
+    artifact_params_hash = eval_artifact.get("parameters_hash")
+    if artifact_params_hash is not None:
+        db_params = strategy_definition.get("parameters_json", "{}")
+        db_params_hash = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
+        if artifact_params_hash != db_params_hash:
+            return False
+
+    return True
+
+
+def produce_candidate_eval(
+    db_path: Path,
+    strategy_key: str,
+    candidate_version: str,
+    *,
+    candidate_eval_path: Path | None = None,
+) -> dict[str, Any] | None:
+    """Produce a candidate-specific Eval artifact from real lineage.
+
+    If a pre-existing candidate Eval file exists and passes lineage
+    verification against the DB strategy definition, it is accepted.
+    Otherwise, returns None (fail-closed → CANDIDATE_UNAVAILABLE → HOLD).
+
+    The artifact includes ``strategy_definition_id``, ``code_revision``,
+    and ``parameters_hash`` from the shadow experiment's actual DB row,
+    not self-declared fields.
+
+    Args:
+        db_path: Path to the SQLite DB.
+        strategy_key: Strategy key for the candidate.
+        candidate_version: Candidate version string.
+        candidate_eval_path: Path to a pre-existing candidate Eval file.
+
+    Returns:
+        Verified candidate Eval dict, or None if lineage can't be verified.
+    """
+    # Load the strategy definition from DB for lineage verification
+    strategy_def = _load_strategy_definition(db_path, strategy_key, candidate_version)
+    if strategy_def is None:
+        # No DB definition found → can't verify lineage → fail-closed
+        return None
+
+    # If a pre-existing candidate Eval file exists, verify its lineage
+    if candidate_eval_path is not None and candidate_eval_path.exists():
+        candidate_raw = _try_load_eval(candidate_eval_path)
+        if candidate_raw is None:
+            return None
+
+        # Verify version/key consistency via load_eval_evidence
+        candidate_eval = load_eval_evidence(candidate_eval_path)
+        if (
+            candidate_eval.strategy_key != strategy_key
+            or candidate_eval.version != candidate_version
+        ):
+            return None
+
+        # Verify full lineage against DB definition
+        if not verify_eval_lineage(candidate_raw, strategy_def):
+            return None
+
+        # Enrich the artifact with DB lineage metadata
+        candidate_raw.setdefault("strategy_definition_id", strategy_def["id"])
+        candidate_raw.setdefault("code_revision", strategy_def["code_revision"])
+        db_params = strategy_def.get("parameters_json", "{}")
+        candidate_raw.setdefault(
+            "parameters_hash",
+            hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16],
+        )
+
+        return candidate_raw
+
+    # No candidate Eval file and no deterministic producer available
+    # → fail-closed (CANDIDATE_UNAVAILABLE → HOLD)
+    return None
 
 
 def generate_eval_artifact(
@@ -106,21 +248,44 @@ def generate_and_write(
     Returns dict with ``baseline_artifact`` and ``candidate_artifact`` paths.
 
     The baseline artifact is generated from the production Eval bound to
-    the baseline version. The candidate artifact is only written if a real
-    candidate-specific Eval file exists (``candidate_eval_path``). If no
-    real candidate Eval is available, returns ``CANDIDATE_UNAVAILABLE`` and
+    the baseline version, with lineage verification against the DB.
+    The candidate artifact is only written if ``produce_candidate_eval()``
+    succeeds (real candidate-specific Eval with verified lineage).
+    If lineage can't be verified, returns ``CANDIDATE_UNAVAILABLE`` and
     the promotion gate will HOLD (fail-closed).
     """
     prod_eval = _try_load_eval(PRODUCTION_EVAL_PATH)
     traj_eval = _try_load_eval(TRAJECTORY_EVAL_PATH)
 
-    # Generate baseline artifact (from production Eval, bound to baseline version)
+    # ── Baseline: verify lineage against DB live definition ──────────
     baseline_artifact = generate_eval_artifact(
         strategy_key,
         baseline_version,
         production_eval=prod_eval,
         trajectory_eval=traj_eval,
     )
+
+    # Verify baseline lineage against DB if DB exists
+    baseline_def = _load_strategy_definition(db_path, strategy_key, baseline_version)
+    if baseline_def is not None:
+        # Enrich with DB lineage metadata
+        baseline_artifact.setdefault("strategy_definition_id", baseline_def["id"])
+        baseline_artifact.setdefault("code_revision", baseline_def["code_revision"])
+        db_params = baseline_def.get("parameters_json", "{}")
+        baseline_artifact.setdefault(
+            "parameters_hash",
+            hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16],
+        )
+        # Verify the production Eval's lineage matches the live definition
+        if prod_eval is not None:
+            if not verify_eval_lineage(prod_eval, baseline_def):
+                # Production Eval doesn't match live definition — tag but
+                # don't fail (production eval may be generic/unbound)
+                baseline_artifact["lineage_warning"] = (
+                    "production_eval lineage does not match live DB definition; "
+                    "version bound but provenance unverified"
+                )
+
     baseline_path = output_dir / f"baseline-v{baseline_version}.json"
     baseline_path.parent.mkdir(parents=True, exist_ok=True)
     baseline_path.write_text(
@@ -128,28 +293,18 @@ def generate_and_write(
         encoding="utf-8",
     )
 
-    # Candidate artifact: only from a real candidate-specific Eval file.
-    # Do NOT copy+relabel the production Eval — that would forge provenance.
-    if candidate_eval_path is not None and candidate_eval_path.exists():
-        candidate_raw = _try_load_eval(candidate_eval_path)
-        if candidate_raw is None:
-            return {
-                "baseline_artifact": str(baseline_path),
-                "candidate_artifact": CANDIDATE_UNAVAILABLE,
-            }
-        # Verify the candidate Eval is bound to the correct version
-        candidate_eval = load_eval_evidence(candidate_eval_path)
-        if (
-            candidate_eval.strategy_key != strategy_key
-            or candidate_eval.version != candidate_version
-        ):
-            return {
-                "baseline_artifact": str(baseline_path),
-                "candidate_artifact": CANDIDATE_UNAVAILABLE,
-            }
+    # ── Candidate: use produce_candidate_eval for real lineage ───────
+    candidate_eval = produce_candidate_eval(
+        db_path,
+        strategy_key,
+        candidate_version,
+        candidate_eval_path=candidate_eval_path,
+    )
+
+    if candidate_eval is not None:
         candidate_path = output_dir / f"candidate-v{candidate_version}.json"
         candidate_path.write_text(
-            json.dumps(candidate_raw, indent=2, sort_keys=True) + "\n",
+            json.dumps(candidate_eval, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
         return {

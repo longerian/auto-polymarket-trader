@@ -4,17 +4,19 @@
 Uses real interfaces at every stage (no mock evaluation, no manual tracker input,
 no manually constructed Eval artifacts):
 1. Collect evidence (real evolution_evidence.collect_evidence)
-2. Submit proposal (real submit_proposal.submit_proposal — includes budget,
-   #39 materializer, experiment tracker registration, and evidence watermark)
+2. Submit proposal (real submit_proposal.submit_proposal with dry_run=False —
+   full materialization, tracker registration, and evidence watermark)
 3. #40 paired evaluation (real paired_evaluator.evaluate_paired with fixture DB)
 4. #40 promotion gate (real paired_promotion_gate.evaluate_paired_promotion_gate)
 5. Report sync (real sync_experiment_report.sync_report_to_tracker)
 6. Notification logic (real evolution_notifications.should_notify)
-7. READY suppression (same evidence → no spam)
+7. Notification lifecycle closure (record_notification_sent)
+8. READY suppression (same evidence → no spam)
 """
 from __future__ import annotations
 
 import json
+import shutil
 import sqlite3
 import sys
 import tempfile
@@ -25,9 +27,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trader.evolution_evidence import collect_evidence  # noqa: E402
-from trader.evolution_notifications import should_notify  # noqa: E402
+from trader.evolution_notifications import (  # noqa: E402
+    record_notification_sent,
+    should_notify,
+)
 from trader.experiment_tracker import (  # noqa: E402
+    compute_evidence_hash,
     load_experiment,
+    update_experiment_status,
 )
 from trader.paired_evaluator import evaluate_paired  # noqa: E402
 from trader.paired_promotion_gate import evaluate_paired_promotion_gate  # noqa: E402
@@ -41,10 +48,7 @@ from sync_experiment_report import sync_report_to_tracker  # noqa: E402
 
 
 def _build_fixture_db(db_path: Path) -> None:
-    """Build a minimal fixture DB with paired baseline/shadow results.
-
-    Uses the full production schema required by ``evaluate_paired``.
-    """
+    """Build a minimal fixture DB with paired baseline/shadow results."""
     conn = sqlite3.connect(db_path)
     conn.executescript(
         """
@@ -136,9 +140,9 @@ def _build_fixture_db(db_path: Path) -> None:
         """,
         [
             (1, "football_1x2_bounded_loss", "1.1.1", "live",
-             2, "{}", "rev1", "2026-01-01T00:00:00Z"),
+             2, '{"minimum_top_probability": "0.42"}', "rev1", "2026-01-01T00:00:00Z"),
             (2, "football_1x2_bounded_loss", "1.2.0", "shadow",
-             2, "{}", "rev2", "2026-08-01T00:00:00Z"),
+             2, '{"minimum_top_probability": "0.38"}', "rev2", "2026-08-01T00:00:00Z"),
         ],
     )
 
@@ -229,6 +233,7 @@ def _build_fixture_db(db_path: Path) -> None:
 
 
 def _write_version_bound_eval(
+    db_path: Path,
     output_dir: Path,
     strategy_key: str,
     version: str,
@@ -236,13 +241,13 @@ def _write_version_bound_eval(
     passed: bool = True,
     pass_rate: float = 0.92,
 ) -> Path:
-    """Write a real version-bound Eval artifact for a specific version.
+    """Write a real version-bound Eval artifact with DB lineage metadata.
 
-    Unlike the old code that copied+relabeled the production Eval, this
-    writes a genuinely version-specific artifact that a candidate
-    producer would generate.
+    Loads the actual strategy_definition from DB and includes
+    strategy_definition_id, code_revision, and parameters_hash in the
+    artifact for lineage verification.
     """
-    artifact = {
+    artifact: dict = {
         "passed": passed,
         "pass_rate": pass_rate,
         "veto_metrics": {
@@ -253,21 +258,66 @@ def _write_version_bound_eval(
         "strategy_key": strategy_key,
         "version": version,
     }
+
+    # Enrich with DB lineage metadata
+    import sqlite3
+    if db_path.exists():
+        try:
+            conn = sqlite3.connect(db_path)
+            conn.row_factory = sqlite3.Row
+            row = conn.execute(
+                """SELECT id, code_revision, parameters_json
+                   FROM strategy_definitions
+                   WHERE strategy_key = ? AND version = ?""",
+                (strategy_key, version),
+            ).fetchone()
+            conn.close()
+            if row:
+                import hashlib
+                artifact["strategy_definition_id"] = row["id"]
+                artifact["code_revision"] = row["code_revision"]
+                artifact["parameters_hash"] = hashlib.sha256(
+                    row["parameters_json"].encode("utf-8")
+                ).hexdigest()[:16]
+        except sqlite3.Error:
+            pass
+
     path = output_dir / f"eval-{version}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(artifact, indent=2) + "\n")
     return path
 
 
+def _make_isolated_config(tmp: Path, db_path: Path) -> Path:
+    """Create an isolated config.toml that points at temp paths.
+
+    Copies the real config.toml and redirects DB path to the temp fixture.
+    """
+    source_config = ROOT / "config.toml"
+    dest_config = tmp / "config.toml"
+    if source_config.exists():
+        content = source_config.read_text(encoding="utf-8")
+        # Replace db_path to point at our fixture DB
+        import re
+        content = re.sub(
+            r'db_path\s*=\s*"[^"]*"',
+            f'db_path = "{db_path}"',
+            content,
+        )
+    else:
+        content = f'db_path = "{db_path}"\n'
+    dest_config.write_text(content, encoding="utf-8")
+    return dest_config
+
+
 def main() -> int:
     print("=" * 60)
-    print("Issue #41 E2E — Real Interface Path (via submit_proposal.py)")
+    print("Issue #41 E2E — Real Interface Path (dry_run=False)")
     print("=" * 60)
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         db_path = tmp / "trader.db"
-        config_path = ROOT / "config.toml"
         receipts_dir = tmp / "receipts"
         tracker_dir = tmp / "tracker"
         tracker_dir.mkdir()
@@ -282,17 +332,40 @@ def main() -> int:
         _build_fixture_db(db_path)
         print("   ✓ Fixture DB ready")
 
-        # ── 2. Write proposal JSON and submit via submit_proposal.py ───
-        print("\n2. Submitting proposal via submit_proposal.py...")
+        # Create isolated config pointing at fixture DB
+        config_path = _make_isolated_config(tmp, db_path)
+        print(f"   ✓ Isolated config: {config_path}")
+
+        # ── 2. Write version-bound Eval artifacts with DB lineage ──────
+        print("\n2. Writing version-bound Eval artifacts with DB lineage...")
+        baseline_eval_path = _write_version_bound_eval(
+            db_path, eval_dir, "football_1x2_bounded_loss", "1.1.1",
+            pass_rate=0.92,
+        )
+        candidate_eval_path = _write_version_bound_eval(
+            db_path, eval_dir, "football_1x2_bounded_loss", "1.2.0",
+            pass_rate=0.94,
+        )
+        print(f"   Baseline: {baseline_eval_path}")
+        print(f"   Candidate: {candidate_eval_path}")
+
+        # Load via real load_eval_evidence
+        baseline_eval = load_eval_evidence(baseline_eval_path)
+        candidate_eval = load_eval_evidence(candidate_eval_path)
+        print(f"   Baseline eval: passed={baseline_eval.passed}, version={baseline_eval.version}")
+        print(f"   Candidate eval: passed={candidate_eval.passed}, version={candidate_eval.version}")
+
+        # ── 3. Write proposal JSON and submit via submit_proposal.py ───
+        print("\n3. Submitting proposal via submit_proposal.py (dry_run=False)...")
         proposal_data = {
             "proposal_schema_version": 1,
-            "proposal_id": "evo-e2e-submit-001",
+            "proposal_id": "evo-e2e-real-001",
             "strategy_key": "football_1x2_bounded_loss",
             "base_version": "1.1.1",
             "hypothesis": (
                 "Lowering minimum_top_probability from 0.42 to 0.38 "
                 "captures borderline strong-top markets that historically "
-                "show >55% hit rate, increasing coverage without sacrificing accuracy"
+                "show consistent improvement in coverage without sacrificing accuracy"
             ),
             "falsification": (
                 "30 paired samples showing hit_rate regression "
@@ -304,7 +377,7 @@ def main() -> int:
                 "references": ["data/evals/eval-v2.json"],
             },
             "created_at": "2026-08-11T20:00:00Z",
-            "source": "e2e-submit-path-test",
+            "source": "e2e-real-path-test",
         }
         proposal_path = proposal_dir / "proposal.json"
         proposal_path.write_text(json.dumps(proposal_data))
@@ -319,7 +392,7 @@ def main() -> int:
                 proposal_path,
                 config_path=config_path,
                 db_path=db_path,
-                dry_run=True,  # dry-run to avoid writing config.toml
+                dry_run=False,  # P1-1: use real path (writes config, registers tracker, writes watermark)
                 receipts_dir=receipts_dir,
                 tracker_dir=tracker_dir,
             )
@@ -329,44 +402,29 @@ def main() -> int:
         print(f"   Status: {result['status']}")
         print(f"   Shadow version: {result.get('shadow_version')}")
         print(f"   Experiment ID: {result.get('experiment_id')}")
+        if result.get("watermark_warning"):
+            print(f"   ⚠ Watermark warning: {result['watermark_warning']}")
         assert result["status"] == "created", f"submit_proposal failed: {result['message']}"
 
-        # For E2E we need to manually register since dry-run skips write
-        from trader.experiment_tracker import register_experiment
-        proposal = StrategyProposal.model_validate(proposal_data)
-        record = register_experiment(
-            proposal,
-            shadow_version=result.get("shadow_version") or "1.2.0",
-            tracker_dir=tracker_dir,
-        )
-        print(f"   ✓ Experiment registered: {record.experiment_id}")
+        # P1-1: Verify the experiment was actually registered by submit_proposal
+        experiment_id = result["experiment_id"]
+        assert experiment_id is not None, "experiment_id should be set by submit_proposal"
+        print(f"   ✓ Experiment registered by submit_proposal: {experiment_id}")
 
-        # ── 3. Write version-bound Eval artifacts (real producers) ─────
-        print("\n3. Writing version-bound Eval artifacts...")
-        baseline_eval_path = _write_version_bound_eval(
-            eval_dir, proposal.strategy_key, proposal.base_version,
-            pass_rate=0.92,
-        )
-        candidate_eval_path = _write_version_bound_eval(
-            eval_dir, proposal.strategy_key, record.shadow_version,
-            pass_rate=0.94,
-        )
-        print(f"   Baseline: {baseline_eval_path}")
-        print(f"   Candidate: {candidate_eval_path}")
-
-        # Load via real load_eval_evidence
-        baseline_eval = load_eval_evidence(baseline_eval_path)
-        candidate_eval = load_eval_evidence(candidate_eval_path)
-        print(f"   Baseline eval: passed={baseline_eval.passed}, version={baseline_eval.version}")
-        print(f"   Candidate eval: passed={candidate_eval.passed}, version={candidate_eval.version}")
+        # P1-1: Verify the watermark was actually written
+        assert watermark_path.exists(), "watermark file should exist after submit_proposal"
+        wm = wm_mod._load_watermark(watermark_path)
+        assert "football_1x2_bounded_loss" in wm.last_proposals
+        print(f"   ✓ Evidence watermark written and verified")
 
         # ── 4. Real #40 paired evaluation ──────────────────────────────
         print("\n4. Running #40 paired evaluation (real interface)...")
+        proposal = StrategyProposal.model_validate(proposal_data)
         evaluation = evaluate_paired(
             db_path,
             proposal.strategy_key,
             proposal.base_version,
-            record.shadow_version,
+            result["shadow_version"],
             baseline_eval=baseline_eval,
             candidate_eval=candidate_eval,
         )
@@ -403,7 +461,7 @@ def main() -> int:
         # ── 7. Real sync adapter ───────────────────────────────────────
         print("\n7. Syncing report to tracker (real adapter)...")
         sync_result = sync_report_to_tracker(
-            report, record.experiment_id, tracker_dir=tracker_dir
+            report, experiment_id, tracker_dir=tracker_dir
         )
         print(f"   Status: {sync_result['status']}")
         print(f"   Paired samples: {sync_result['paired_samples']}")
@@ -412,7 +470,7 @@ def main() -> int:
 
         # ── 8. Notification logic ──────────────────────────────────────
         print("\n8. Checking notification logic...")
-        updated = load_experiment(record.experiment_id, tracker_dir)
+        updated = load_experiment(experiment_id, tracker_dir)
         assert updated is not None
 
         # Build evaluation dict from the tracker's last_evaluation (set by sync)
@@ -437,17 +495,25 @@ def main() -> int:
             assert not missing, f"Notification payload missing fields: {missing}"
             print("   ✓ All required notification fields present")
 
-        # ── 10. READY suppression (same evidence → no spam) ────────────
-        print("\n10. Checking READY suppression (same evidence)...")
-        from trader.experiment_tracker import compute_evidence_hash, update_experiment_status
-        ev_hash = compute_evidence_hash(eval_for_notif)
-        update_experiment_status(
-            record.experiment_id,
-            last_notification="2026-08-11T20:30:00Z",
-            last_notified_hash=ev_hash,
-            tracker_dir=tracker_dir,
-        )
-        updated2 = load_experiment(record.experiment_id, tracker_dir)
+        # ── 10. Close notification lifecycle (P0-4) ────────────────────
+        print("\n10. Closing notification lifecycle (record_notification_sent)...")
+        if decision.should_send:
+            record_notification_sent(
+                experiment_id, eval_for_notif, tracker_dir=tracker_dir
+            )
+            # Verify last_notified_hash was actually written
+            notified_exp = load_experiment(experiment_id, tracker_dir)
+            assert notified_exp is not None
+            assert notified_exp.last_notification is not None, \
+                "last_notification should be set by record_notification_sent"
+            assert notified_exp.last_notified_hash is not None, \
+                "last_notified_hash should be set by record_notification_sent"
+            print(f"   ✓ last_notified_hash: {notified_exp.last_notified_hash[:16]}…")
+            print(f"   ✓ last_notification: {notified_exp.last_notification}")
+
+        # ── 11. READY suppression (same evidence → no spam) ────────────
+        print("\n11. Checking READY suppression (same evidence)...")
+        updated2 = load_experiment(experiment_id, tracker_dir)
         assert updated2 is not None
         decision2 = should_notify(updated2, eval_for_notif, tracker_dir=tracker_dir)
         print(f"   Should send: {decision2.should_send}")
@@ -455,7 +521,7 @@ def main() -> int:
         assert not decision2.should_send, "READY suppression failed!"
 
     print("\n" + "=" * 60)
-    print("✓ All real-interface E2E checks passed (via submit_proposal.py)!")
+    print("✓ All real-interface E2E checks passed (dry_run=False)!")
     print("=" * 60)
     return 0
 

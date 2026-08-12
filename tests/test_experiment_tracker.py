@@ -91,6 +91,7 @@ def test_update_experiment_status(tracker_dir: Path, sample_proposal: StrategyPr
         paired_samples=45,
         status=HOLD,
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     assert updated is not None
     assert updated.paired_samples == 45
@@ -167,7 +168,8 @@ def test_list_experiments_filtered(
         sample_proposal, "1.2.0", tracker_dir=tracker_dir
     )
     update_experiment_status(
-        record.experiment_id, status=READY_FOR_HUMAN_REVIEW, tracker_dir=tracker_dir
+        record.experiment_id, status=READY_FOR_HUMAN_REVIEW, tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
 
     ready = list_experiments(tracker_dir, status=READY_FOR_HUMAN_REVIEW)
@@ -213,6 +215,7 @@ def test_check_ready_notification_spam_same_hash(
         last_notification="2026-08-11T12:00:00Z",
         last_notified_hash="hash123",
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     is_spam = check_ready_notification_spam(
         record.experiment_id, "hash123", tracker_dir
@@ -233,6 +236,7 @@ def test_check_ready_notification_spam_different_hash(
         last_notification="2026-08-11T12:00:00Z",
         last_notified_hash="hash123",
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     is_spam = check_ready_notification_spam(
         record.experiment_id, "hash456", tracker_dir
@@ -279,6 +283,7 @@ def test_check_notification_not_spam_after_sync_changed_hash(
         last_notified_hash="hash_A",
         last_evaluation_hash="hash_B",  # sync updated this to new evidence
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     # Check spam with hash_B (the new evidence from sync)
     # hash_B != hash_A (last notified) → NOT spam
@@ -307,6 +312,7 @@ def test_last_notified_hash_independent_of_evaluation_hash(
         record.experiment_id,
         last_evaluation_hash="sync_hash",
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     loaded = load_experiment(record.experiment_id, tracker_dir)
     assert loaded is not None

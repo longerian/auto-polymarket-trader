@@ -189,6 +189,7 @@ class TestSyncExperimentReport:
             last_notification="2026-08-11T12:00:00Z",
             last_notified_hash=first_hash,
             tracker_dir=tracker_dir,
+            _machine_derived=True,
         )
 
         # Second sync with CHANGED evidence (different pair_count)

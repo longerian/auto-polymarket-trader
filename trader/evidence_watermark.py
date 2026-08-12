@@ -45,12 +45,20 @@ class EvidenceWatermark:
     last_total_resolved: dict[str, int] = field(default_factory=dict)
     """Keyed by ``strategy_key`` — total resolved count when last proposal was made."""
 
+    seen_artifacts: dict[str, str] = field(default_factory=dict)
+    """Keyed by ``"{artifact_type}:{fingerprint_hash}"`` → ISO timestamp first seen.
+
+    Ensures the same eval failure / repeating pattern / production eval artifact
+    cannot re-trigger proposals every day or after restart.
+    """
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "last_proposals": {
                 k: asdict(v) for k, v in self.last_proposals.items()
             },
             "last_total_resolved": dict(self.last_total_resolved),
+            "seen_artifacts": dict(self.seen_artifacts),
         }
 
     @classmethod
@@ -61,6 +69,7 @@ class EvidenceWatermark:
         return cls(
             last_proposals=proposals,
             last_total_resolved=dict(data.get("last_total_resolved", {})),
+            seen_artifacts=dict(data.get("seen_artifacts", {})),
         )
 
 
@@ -93,6 +102,58 @@ def hypothesis_hash(hypothesis: str) -> str:
     # Normalise: lowercase, strip, collapse whitespace
     normalised = " ".join(hypothesis.lower().split())
     return hashlib.sha256(normalised.encode("utf-8")).hexdigest()
+
+
+def artifact_fingerprint(artifact_type: str, content: Any) -> str:
+    """Compute a stable fingerprint for an evidence artifact.
+
+    Args:
+        artifact_type: e.g. "eval_failure", "repeating_pattern", "production_eval".
+        content: The artifact content (dict, string, etc.) to fingerprint.
+
+    Returns:
+        SHA-256 hex digest that uniquely identifies this artifact.
+    """
+    canonical = json.dumps(
+        {"type": artifact_type, "content": content},
+        sort_keys=True,
+        separators=(",", ":"),
+        default=str,
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def check_artifact_watermark(
+    artifact_type: str,
+    fingerprint_hash: str,
+    *,
+    path: Path | None = None,
+) -> bool:
+    """Check if an artifact has already been seen/triggered.
+
+    Returns True if the artifact is **new** (not seen before),
+    False if it has already triggered a proposal (spam).
+    """
+    wm = _load_watermark(path)
+    key = f"{artifact_type}:{fingerprint_hash}"
+    return key not in wm.seen_artifacts
+
+
+def record_artifact_seen(
+    artifact_type: str,
+    fingerprint_hash: str,
+    *,
+    path: Path | None = None,
+) -> None:
+    """Record that an artifact has been seen/triggered.
+
+    Persists the artifact fingerprint so the same evidence cannot
+    re-trigger proposals after restart or next day.
+    """
+    wm = _load_watermark(path)
+    key = f"{artifact_type}:{fingerprint_hash}"
+    wm.seen_artifacts[key] = datetime.now(timezone.utc).isoformat()
+    _save_watermark(wm, path)
 
 
 def check_new_evidence_trigger(

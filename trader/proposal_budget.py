@@ -13,6 +13,7 @@ This module is **read-only** validation — it never mutates state.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from enum import StrEnum
@@ -37,6 +38,17 @@ MAX_RELATIVE_DELTA = Decimal("0.50")  # No single param changes by >50%
 MIN_RESOLVED_SAMPLES = 30
 MIN_LEAGUE_SAMPLE_SIZE = 100  # League-specific needs strong evidence
 MIN_STREAK_LENGTH = 5  # Min consecutive results for a streak-based proposal
+
+# Patterns for detecting single-match / short-streak based proposals
+_SINGLE_MATCH_PATTERNS = re.compile(
+    r"\b(?:single|one|last|yesterday|today|recent)\s+"
+    r"(?:match|game|market|result|observation)\b",
+    re.IGNORECASE,
+)
+_SHORT_STREAK_PATTERNS = re.compile(
+    r"\b(\d+)\s*(?:match|game|market|result|consecutive|streak)\w*\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -118,6 +130,23 @@ def validate_proposal_budget(
     # Check: evidence sample size from proposal
     if proposal.evidence.resolved_sample_count < MIN_RESOLVED_SAMPLES:
         violations.append(BudgetViolation.INSUFFICIENT_SAMPLES)
+
+    # ── P0-5: Actually enforce SINGLE_MATCH and SHORT_STREAK ──────────
+
+    # Check: single match basis — hypothesis references a single match/result
+    if _SINGLE_MATCH_PATTERNS.search(proposal.hypothesis):
+        violations.append(BudgetViolation.SINGLE_MATCH_BASIS)
+
+    # Check: short streak basis — hypothesis references a streak shorter than threshold
+    streak_match = _SHORT_STREAK_PATTERNS.search(proposal.hypothesis)
+    if streak_match:
+        streak_len = int(streak_match.group(1))
+        if streak_len < MIN_STREAK_LENGTH:
+            violations.append(BudgetViolation.SHORT_STREAK_BASIS)
+
+    # Also check evidence sample count against single-match threshold
+    if proposal.evidence.resolved_sample_count < 2:
+        violations.append(BudgetViolation.SINGLE_MATCH_BASIS)
 
     # Deduplicate while preserving order
     seen: set[BudgetViolation] = set()

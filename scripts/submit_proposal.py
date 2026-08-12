@@ -66,6 +66,28 @@ def _authoritative_resolved_count(
     return int(evidence.get("resolved_sample_count", 0))
 
 
+def _authoritative_league_samples(
+    db_path: Path, config_path: str | Path, strategy_key: str
+) -> dict[str, int] | None:
+    """Extract per-league sample counts from evidence data.
+
+    Used by the budget validator to enforce MIN_LEAGUE_SAMPLE_SIZE.
+    """
+    evidence = collect_evidence(db_path, config_path)
+    perf = evidence.get("strategy_performance", [])
+    if not perf:
+        return None
+    # Extract league breakdown from strategy performance data
+    league_counts: dict[str, int] = {}
+    for entry in perf:
+        if isinstance(entry, dict):
+            league = entry.get("league", "")
+            samples = entry.get("samples", 0)
+            if league and samples > 0:
+                league_counts[league] = league_counts.get(league, 0) + int(samples)
+    return league_counts if league_counts else None
+
+
 def submit_proposal(
     proposal_path: Path,
     config_path: str | Path = "config.toml",
@@ -145,11 +167,15 @@ def submit_proposal(
     resolved_count = _authoritative_resolved_count(
         Path(db_path), config_path, proposal.strategy_key
     )
+    league_samples = _authoritative_league_samples(
+        Path(db_path), config_path, proposal.strategy_key
+    )
 
     budget: BudgetResult = validate_proposal_budget(
         proposal,
         live_parameters=live_params,
         resolved_sample_count=resolved_count,
+        league_sample_counts=league_samples,
     )
     if not budget.valid:
         return {
@@ -222,7 +248,8 @@ def submit_proposal(
         existing = find_by_fingerprint(mat_result_write.fingerprint, tracker_dir)
         experiment_id = existing.experiment_id if existing else None
 
-    # ── Step 5: Record evidence watermark (anti-spam闭环) ────────────
+    # ── Step 5: Record evidence watermark (anti-spam closure) ──────
+    watermark_warning = None
     try:
         record_proposal(
             proposal.strategy_key,
@@ -231,11 +258,14 @@ def submit_proposal(
             hypothesis=proposal.hypothesis,
             resolved_sample_count=resolved_count,
         )
-    except Exception:
-        # Watermark write failure should not block submission
-        pass
+    except Exception as exc:
+        # Watermark write failure should not block submission,
+        # but the error must be visible (P1-2 fix).
+        import traceback
+        watermark_warning = f"{type(exc).__name__}: {exc}"
+        traceback.print_exc(file=sys.stderr)
 
-    return {
+    result = {
         "status": "created",
         "proposal_id": proposal.proposal_id,
         "fingerprint": mat_result_write.fingerprint,
@@ -244,6 +274,9 @@ def submit_proposal(
         "shadow_version": shadow_version,
         "experiment_id": experiment_id,
     }
+    if watermark_warning:
+        result["watermark_warning"] = watermark_warning
+    return result
 
 
 def main() -> int:

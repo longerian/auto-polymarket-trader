@@ -6,6 +6,7 @@ Policy:
 - READY_FOR_HUMAN_REVIEW → send a dedicated notification (once per evidence change)
 - HOLD / REJECT → report in daily review, no separate ping
 - Safety conditions (material regression) → urgent notification
+- READY→HOLD/REJECT regression → safety alert (urgent context)
 
 All READY notifications must include:
 - hypothesis + parameter diff + versions
@@ -28,6 +29,7 @@ from trader.experiment_tracker import (
     REJECTED,
     check_ready_notification_spam,
     compute_evidence_hash,
+    update_experiment_status,
 )
 
 # Re-export for convenience
@@ -39,7 +41,7 @@ class NotificationDecision:
     """Decision on whether to send a notification."""
 
     should_send: bool
-    kind: str  # "ready_for_human_review" | "safety_alert" | "none"
+    kind: str  # "ready_for_human_review" | "safety_alert" | "regression_alert" | "none"
     message: str
     payload: dict[str, Any] | None = None
 
@@ -52,19 +54,37 @@ def should_notify(
 ) -> NotificationDecision:
     """Determine if a notification should be sent.
 
-    Only sends for:
-    - READY_FOR_HUMAN_REVIEW with new evidence
-    - Safety alerts (material regression detected)
+    Sends for:
+    - READY_FOR_HUMAN_REVIEW with new evidence (not previously notified)
+    - Safety alerts (material regression detected while READY)
+    - READY→HOLD/REJECT regression (urgent context change)
 
-    HOLD/REJECT do not trigger separate notifications.
+    HOLD/REJECT from non-READY states do not trigger separate notifications.
     """
     outcome = evaluation.get("outcome", "")
     # Normalise: promotion gate returns uppercase, tracker uses lowercase
     outcome_lower = outcome.lower()
     evidence_hash = compute_evidence_hash(evaluation)
 
-    # READY_FOR_HUMAN_REVIEW
-    if outcome_lower == READY and experiment.status != READY:
+    # ── READY→HOLD/REJECT regression: urgent alert ────────────────────
+    # If previous status was READY and new status is HOLD/REJECT, this is
+    # a significant regression that needs immediate attention.
+    if (
+        experiment.status == READY
+        and outcome_lower in (HOLD, REJECTED)
+    ):
+        return NotificationDecision(
+            should_send=True,
+            kind="regression_alert",
+            message=(
+                f"experiment {experiment.experiment_id} REGRESSED "
+                f"from READY to {outcome_lower.upper()}"
+            ),
+            payload=build_ready_notification(experiment, evaluation),
+        )
+
+    # ── READY_FOR_HUMAN_REVIEW ────────────────────────────────────────
+    if outcome_lower == READY:
         if check_ready_notification_spam(
             experiment.experiment_id, evidence_hash, tracker_dir
         ):
@@ -80,24 +100,7 @@ def should_notify(
             payload=build_ready_notification(experiment, evaluation),
         )
 
-    # Already READY but evidence changed
-    if outcome_lower == READY and experiment.status == READY:
-        if check_ready_notification_spam(
-            experiment.experiment_id, evidence_hash, tracker_dir
-        ):
-            return NotificationDecision(
-                should_send=False,
-                kind="none",
-                message="suppressed: unchanged READY evidence",
-            )
-        return NotificationDecision(
-            should_send=True,
-            kind="ready_for_human_review",
-            message=f"experiment {experiment.experiment_id} evidence updated, still ready",
-            payload=build_ready_notification(experiment, evaluation),
-        )
-
-    # Safety alert: material regression
+    # ── Safety alert: material regression while READY ─────────────────
     checks = evaluation.get("checks", {})
     if isinstance(checks, dict):
         material_regressions = [
@@ -124,6 +127,32 @@ def should_notify(
     )
 
 
+def record_notification_sent(
+    experiment_id: str,
+    evaluation: dict[str, Any],
+    *,
+    tracker_dir: Any = None,
+) -> None:
+    """Record that a notification was actually sent.
+
+    Updates ``last_notification`` timestamp AND ``last_notified_hash`` on
+    the experiment record. This closes the notification lifecycle so the
+    same evidence doesn't trigger repeat notifications.
+
+    Must be called AFTER actually sending a notification (not before).
+    Uses ``_machine_derived=True`` because ``last_notified_hash`` is a
+    machine-derived field that the CLI cannot set directly.
+    """
+    evidence_hash = compute_evidence_hash(evaluation)
+    update_experiment_status(
+        experiment_id,
+        last_notification=datetime.now(timezone.utc).isoformat(),
+        last_notified_hash=evidence_hash,
+        tracker_dir=tracker_dir,
+        _machine_derived=True,
+    )
+
+
 def build_ready_notification(
     experiment: ExperimentRecord,
     evaluation: dict[str, Any],
@@ -135,7 +164,7 @@ def build_ready_notification(
     - paired sample count/tier + performance delta
     - subgroup caveats + Eval/Veto evidence
     - evidence gaps + mutation_performed=false
-    - choices (PROMOTE / KEEP SHADOW / RETIRE)
+    - choices (PROMOTE / KEEP_SHADOW / RETIRE)
     """
     # The evaluation dict now carries the full payload from sync (P0-5 fix),
     # including baseline_eval, candidate_eval, researchbench_metrics, and subgroups.

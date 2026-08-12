@@ -2,11 +2,17 @@
 """CLI for querying experiment tracker state (issue #41).
 
 Usage:
-    python scripts/track_experiments.py --list
-    python scripts/track_experiments.py --list --status collecting
-    python scripts/track_experiments.py --show <experiment_id>
-    python scripts/track_experiments.py --update <id> --paired-samples 45 --status collecting
-    python scripts/track_experiments.py --register --proposal <path> --shadow-version 1.2.0
+    python scripts/track_experiments.py list
+    python scripts/track_experiments.py list --status collecting
+    python scripts/track_experiments.py show <experiment_id>
+    python scripts/track_experiments.py register --proposal <path> --shadow-version 1.2.0
+    python scripts/track_experiments.py update <id> --status collecting
+    python scripts/track_experiments.py retire <id>
+
+Machine-derived fields (paired_samples, last_evaluation, evaluation hashes,
+gate statuses) are NOT settable via this CLI — they can only be written by
+the sync adapter (``sync_experiment_report.py``) or notification lifecycle
+(``record_notification_sent``).
 """
 from __future__ import annotations
 
@@ -61,21 +67,18 @@ def main() -> int:
     reg_parser.add_argument("--proposal", required=True, type=Path)
     reg_parser.add_argument("--shadow-version", required=True)
 
-    # update
+    # update — only non-machine-derived, non-gate fields
     upd_parser = sub.add_parser("update", help="Update experiment state")
     upd_parser.add_argument("experiment_id")
-    upd_parser.add_argument("--paired-samples", type=int)
     upd_parser.add_argument(
         "--status",
-        choices=["collecting", "retired", "promoted"],
-        help="Only non-gate statuses (collecting/retired/promoted). "
+        choices=["collecting", "retired"],
+        help="Only non-gate statuses (collecting/retired). "
         "Gate-derived statuses (hold/rejected/ready_for_human_review) "
-        "can only be set via sync_experiment_report.",
+        "can only be set via sync_experiment_report. "
+        "Promotion belongs to issue #42.",
     )
-    upd_parser.add_argument("--last-evaluation-file", type=Path)
-    upd_parser.add_argument("--last-notification")
-    upd_parser.add_argument("--last-evidence-hash")
-    upd_parser.add_argument("--last-notified-hash")
+    upd_parser.add_argument("--last-notification", help="ISO timestamp of last notification")
 
     # retire
     ret_parser = sub.add_parser("retire", help="Retire an experiment")
@@ -117,19 +120,10 @@ def main() -> int:
         return 0
 
     if args.command == "update":
-        last_eval = None
-        if args.last_evaluation_file:
-            last_eval = json.loads(
-                args.last_evaluation_file.read_text(encoding="utf-8")
-            )
         record = update_experiment_status(
             args.experiment_id,
-            paired_samples=args.paired_samples,
-            last_evaluation=last_eval,
             status=args.status,
             last_notification=args.last_notification,
-            last_evaluation_hash=args.last_evidence_hash,
-            last_notified_hash=args.last_notified_hash,
             tracker_dir=args.tracker_dir,
         )
         if record is None:

@@ -6,6 +6,7 @@ producer — never copied+relabeled from the production Eval.
 from __future__ import annotations
 
 import json
+import sqlite3
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,34 @@ from scripts.generate_eval_artifacts import (
     generate_and_write,
 )
 
+
+
+
+def _make_fixture_db(db_path: Path, strategy_key: str = "football_1x2_bounded_loss") -> None:
+    """Create a minimal DB with strategy_definitions for lineage verification."""
+    conn = sqlite3.connect(db_path)
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS strategy_definitions (
+          id INTEGER PRIMARY KEY,
+          strategy_key TEXT NOT NULL,
+          version TEXT NOT NULL,
+          lifecycle TEXT NOT NULL,
+          payload_schema_version INTEGER NOT NULL,
+          parameters_json TEXT NOT NULL,
+          code_revision TEXT NOT NULL,
+          created_at TEXT NOT NULL,
+          UNIQUE(strategy_key, version)
+        );
+    """)
+    conn.executemany(
+        "INSERT INTO strategy_definitions(id, strategy_key, version, lifecycle, payload_schema_version, parameters_json, code_revision, created_at) VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+        [
+            (1, strategy_key, "1.1.1", "live", 2, '{"minimum_top_probability": "0.42"}', "rev1", "2026-01-01T00:00:00Z"),
+            (2, strategy_key, "1.2.0", "shadow", 2, '{"minimum_top_probability": "0.38"}', "rev2", "2026-08-01T00:00:00Z"),
+        ],
+    )
+    conn.commit()
+    conn.close()
 
 class TestGenerateEvalArtifacts:
     def test_artifact_includes_strategy_key_and_version(self) -> None:
@@ -59,8 +88,10 @@ class TestGenerateEvalArtifacts:
         assert baseline["version"] == "1.1.1"
 
     def test_generate_and_write_with_real_candidate(self, tmp_path: Path) -> None:
-        """With a real candidate Eval file, candidate artifact is written."""
+        """With a real candidate Eval file and DB lineage, candidate artifact is written."""
         output_dir = tmp_path / "eval-reports"
+        db_path = tmp_path / "trader.db"
+        _make_fixture_db(db_path)
         # Write a real candidate Eval
         candidate_eval_dir = tmp_path / "candidate-evals"
         candidate_eval_dir.mkdir()
@@ -78,7 +109,7 @@ class TestGenerateEvalArtifacts:
         }))
 
         result = generate_and_write(
-            db_path=tmp_path / "trader.db",
+            db_path=db_path,
             config_path="config.toml",
             strategy_key="football_1x2_bounded_loss",
             baseline_version="1.1.1",
@@ -154,9 +185,11 @@ class TestGenerateEvalArtifacts:
         from trader.promotion_gate import load_eval_evidence
         from trader.paired_evaluator import _eval_version_matches
 
+        db_path = tmp_path / "trader.db"
+        _make_fixture_db(db_path)
         output_dir = tmp_path / "eval-reports"
         result = generate_and_write(
-            db_path=tmp_path / "trader.db",
+            db_path=db_path,
             config_path="config.toml",
             strategy_key="football_1x2_bounded_loss",
             baseline_version="1.1.1",

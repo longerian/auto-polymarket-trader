@@ -234,6 +234,19 @@ def register_experiment(
     return record
 
 
+# Fields that are machine-derived (from #40 report sync) and must NOT
+# be settable via manual CLI update.
+_MACHINE_DERIVED_FIELDS = frozenset({
+    "paired_samples",
+    "last_evaluation_hash",
+    "last_notified_hash",
+    "last_evaluation",
+})
+
+# Gate-derived statuses that can only be set by the sync adapter.
+_GATE_STATUSES = frozenset({HOLD, REJECTED, READY_FOR_HUMAN_REVIEW})
+
+
 def update_experiment_status(
     experiment_id: str,
     *,
@@ -244,11 +257,44 @@ def update_experiment_status(
     last_evaluation_hash: str | None = None,
     last_notified_hash: str | None = None,
     tracker_dir: Path | None = None,
+    _machine_derived: bool = False,
 ) -> ExperimentRecord | None:
-    """Update an experiment record with fresh evaluation data."""
+    """Update an experiment record with fresh evaluation data.
+
+    Machine-derived fields (paired_samples, last_evaluation_hash,
+    last_notified_hash, last_evaluation) are only writable when called
+    from the sync adapter (``_machine_derived=True``).
+
+    Gate-derived statuses (hold, rejected, ready_for_human_review) are
+    only settable via sync. The CLI can only set collecting/retired.
+    """
     record = load_experiment(experiment_id, tracker_dir)
     if record is None:
         return None
+
+    # Guard machine-derived fields from non-sync callers
+    if not _machine_derived:
+        if paired_samples is not None:
+            raise ValueError(
+                "paired_samples is machine-derived: use sync_experiment_report"
+            )
+        if last_evaluation_hash is not None:
+            raise ValueError(
+                "last_evaluation_hash is machine-derived: use sync_experiment_report"
+            )
+        if last_notified_hash is not None:
+            raise ValueError(
+                "last_notified_hash is machine-derived: use record_notification_sent"
+            )
+        if last_evaluation is not None:
+            raise ValueError(
+                "last_evaluation is machine-derived: use sync_experiment_report"
+            )
+        # Gate statuses can only be set via sync
+        if status is not None and status in _GATE_STATUSES:
+            raise ValueError(
+                f"status '{status}' is gate-derived: use sync_experiment_report"
+            )
 
     if paired_samples is not None:
         record.paired_samples = paired_samples
@@ -333,16 +379,27 @@ def check_ready_notification_spam(
 def compute_evidence_hash(evaluation: dict[str, Any]) -> str:
     """Compute a stable hash over the material evidence fields of an evaluation.
 
-    Only fields that should trigger a new notification when changed
-    participate in the hash.
+    Includes fields that should trigger a new notification when changed:
+    - pair_count, confidence_tier, outcome, checks
+    - overall metrics (delta_hit_rate, delta_cumulative_return, delta_max_drawdown)
+    - evidence_gaps count
+
+    This ensures material metric changes (not just structural changes)
+    trigger re-notification.
     """
     import hashlib
 
+    overall = evaluation.get("overall", {})
+    evidence_gaps = evaluation.get("evidence_gaps", [])
     material_fields = {
         "pair_count": evaluation.get("pair_count"),
         "confidence_tier": evaluation.get("confidence_tier"),
         "outcome": evaluation.get("outcome"),
         "checks": evaluation.get("checks"),
+        "delta_hit_rate": overall.get("delta_hit_rate") if isinstance(overall, dict) else None,
+        "delta_cumulative_return": overall.get("delta_cumulative_return") if isinstance(overall, dict) else None,
+        "delta_max_drawdown": overall.get("delta_max_drawdown") if isinstance(overall, dict) else None,
+        "evidence_gaps_count": len(evidence_gaps) if isinstance(evidence_gaps, list) else 0,
     }
     canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

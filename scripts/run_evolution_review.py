@@ -10,6 +10,10 @@ Usage:
 The recommendation logic uses the evidence watermark to determine whether
 ≥30 **new** resolved observations have accumulated since the last similar
 proposal — not just the cumulative total.
+
+All trigger paths (base evidence, eval failures, repeating patterns) go
+through the watermark.  No OR bypass — an old eval failure or repeating
+pattern cannot re-trigger proposals after it has been seen.
 """
 from __future__ import annotations
 
@@ -23,6 +27,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trader.evidence_watermark import (  # noqa: E402
+    artifact_fingerprint,
+    check_artifact_watermark,
     check_new_evidence_trigger,
     DEFAULT_WATERMARK_PATH,
 )
@@ -54,38 +60,84 @@ def main() -> int:
     )
     active_shadow_count = len(evidence.get("active_experiments", []))
 
-    # Check watermark for new-evidence trigger
+    # Check watermark for new-evidence trigger (base trigger)
     trigger_check = check_new_evidence_trigger(
         strategy_key,
         resolved,
         path=args.watermark,
     )
 
-    # Determine recommendation
-    has_repeating_patterns = _check_repeating_patterns(evidence)
-    has_eval_failures = _check_eval_failures(evidence)
+    # Check eval failures through watermark (no OR bypass)
+    eval_failures = _check_eval_failures(evidence)
+    eval_failure_new = False
+    eval_failure_fingerprint = None
+    if eval_failures:
+        # Compute stable artifact fingerprint for the eval failure(s)
+        eval_failure_fingerprint = artifact_fingerprint("eval_failure", eval_failures)
+        eval_failure_new = check_artifact_watermark(
+            "eval_failure", eval_failure_fingerprint, path=args.watermark
+        )
 
+    # Check repeating patterns through watermark
+    repeating_patterns = _check_repeating_patterns(evidence)
+    repeating_pattern_new = False
+    repeating_pattern_fingerprint = None
+    if repeating_patterns:
+        repeating_pattern_fingerprint = artifact_fingerprint(
+            "repeating_pattern", repeating_patterns
+        )
+        repeating_pattern_new = check_artifact_watermark(
+            "repeating_pattern", repeating_pattern_fingerprint, path=args.watermark
+        )
+
+    # Determine recommendation: ALL triggers must pass watermark
+    # No OR bypass — only trigger if watermark says evidence is genuinely new
     if active_shadow_count > 0:
         recommendation = "active_shadow_exists_no_new_proposal"
         trigger = False
-    elif trigger_check["trigger"] or has_repeating_patterns or has_eval_failures:
-        recommendation = "evidence_sufficient"
+        trigger_sources = []
+    elif trigger_check["trigger"]:
+        # Base evidence trigger passed watermark
         trigger = True
+        trigger_sources = ["new_resolved_samples"]
+        # Eval failures and repeating patterns are additional context,
+        # but they also must pass their own watermark to be reported as "new"
+        if eval_failure_new:
+            trigger_sources.append("new_eval_failure")
+        if repeating_pattern_new:
+            trigger_sources.append("new_repeating_pattern")
+    elif eval_failure_new:
+        # New eval failure (not seen before) can trigger on its own
+        trigger = True
+        trigger_sources = ["new_eval_failure"]
+    elif repeating_pattern_new:
+        trigger = True
+        trigger_sources = ["new_repeating_pattern"]
     else:
         recommendation = "insufficient_new_evidence_no_proposal"
         trigger = False
+        trigger_sources = []
+
+    if trigger:
+        recommendation = "evidence_sufficient"
 
     evidence["evolution_review"] = {
         "sufficient_evidence": trigger,
         "recommendation": recommendation,
         "trigger_reason": trigger_check["reason"],
+        "trigger_sources": trigger_sources,
         "new_samples_since_last": trigger_check["new_samples"],
         "last_proposal_timestamp": trigger_check.get("last_proposal_timestamp"),
         "min_new_samples_required": MIN_RESOLVED_SAMPLES,
         "resolved_sample_count": resolved,
         "active_shadow_count": active_shadow_count,
-        "repeating_patterns_detected": has_repeating_patterns,
-        "eval_failures_detected": has_eval_failures,
+        "repeating_patterns_detected": repeating_patterns,
+        "repeating_patterns_is_new": repeating_pattern_new,
+        "eval_failures_detected": eval_failures,
+        "eval_failures_is_new": eval_failure_new,
+        # Expose fingerprints so the caller can record them after proposal
+        "eval_failure_fingerprint": eval_failure_fingerprint,
+        "repeating_pattern_fingerprint": repeating_pattern_fingerprint,
     }
 
     rendered = json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n"
@@ -97,22 +149,51 @@ def main() -> int:
     return 0
 
 
-def _check_repeating_patterns(evidence: dict) -> bool:
-    """Check eval results for repeating patterns."""
+def _check_repeating_patterns(evidence: dict) -> list:
+    """Check eval results for repeating patterns.
+
+    Returns a list of failing eval result signatures (stable descriptors).
+    Empty list if none found.
+    """
+    failing = []
     eval_results = evidence.get("eval_results", [])
     for er in eval_results:
         if isinstance(er, dict) and not er.get("passed", True):
-            return True
-    return False
+            # Build a stable signature for this failure
+            sig = {
+                "name": er.get("name", "unknown"),
+                "version": er.get("version", "unknown"),
+                "passed": False,
+            }
+            failing.append(sig)
+    return failing
 
 
-def _check_eval_failures(evidence: dict) -> bool:
-    """Check for eval failures that could justify a proposal."""
+def _check_eval_failures(evidence: dict) -> list:
+    """Check for eval failures that could justify a proposal.
+
+    Returns a list of failing eval descriptors. Empty list if none.
+    """
+    failing = []
     eval_results = evidence.get("eval_results", [])
     for er in eval_results:
         if isinstance(er, dict) and er.get("passed") is False:
-            return True
-    return False
+            failing.append({
+                "name": er.get("name", "unknown"),
+                "version": er.get("version", "unknown"),
+                "pass_rate": er.get("pass_rate", 0.0),
+            })
+    # Also check production evals
+    prod_evals = evidence.get("production_evals", {})
+    if isinstance(prod_evals, dict):
+        prod = prod_evals.get("production_latest", {})
+        if isinstance(prod, dict) and prod.get("passed") is False:
+            failing.append({
+                "name": "production_latest",
+                "version": prod.get("version", "unknown"),
+                "pass_rate": prod.get("pass_rate", 0.0),
+            })
+    return failing
 
 
 if __name__ == "__main__":

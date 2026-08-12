@@ -122,7 +122,7 @@ def test_unchanged_ready_does_not_spam(
         sample_experiment.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_notified_hash=evidence_hash,
+        last_notified_hash=evidence_hash, _machine_derived=True,
         tracker_dir=tracker_dir,
     )
 
@@ -151,7 +151,7 @@ def test_changed_ready_does_notify(
         sample_experiment.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_notified_hash="old_hash",
+        last_notified_hash="old_hash", _machine_derived=True,
         tracker_dir=tracker_dir,
     )
 
@@ -176,6 +176,7 @@ def test_ready_notification_includes_required_fields(
         sample_experiment.experiment_id,
         paired_samples=35,
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
 
     from trader.experiment_tracker import load_experiment
@@ -213,6 +214,7 @@ def test_format_notification_message(
         sample_experiment.experiment_id,
         paired_samples=35,
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     updated_exp = load_experiment(sample_experiment.experiment_id, tracker_dir)
 
@@ -236,7 +238,7 @@ def test_safety_alert_on_regression(
         sample_experiment.experiment_id,
         status=READY_FOR_HUMAN_REVIEW,
         last_notification="2026-08-11T12:00:00Z",
-        last_notified_hash="some_old_hash",
+        last_notified_hash="some_old_hash", _machine_derived=True,
         tracker_dir=tracker_dir,
     )
     updated_exp = load_experiment(sample_experiment.experiment_id, tracker_dir)
@@ -274,6 +276,7 @@ def test_notification_preserves_full_sync_payload(
         sample_experiment.experiment_id,
         paired_samples=35,
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
 
     # Simulate the full eval payload that sync produces (P0-5 fix)

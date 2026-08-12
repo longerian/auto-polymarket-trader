@@ -45,12 +45,23 @@ GATE_OUTCOME_TO_STATUS: dict[str, str] = {
 
 
 def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
-    """Compute a stable hash over material evidence fields."""
+    """Compute a stable hash over material evidence fields.
+
+    Includes fields that should trigger a new notification when changed:
+    pair_count, confidence_tier, outcome, checks, overall metrics,
+    and evidence_gaps count.
+    """
+    overall = evaluation.get("overall", {})
+    evidence_gaps = evaluation.get("evidence_gaps", [])
     material_fields = {
         "pair_count": evaluation.get("pair_count"),
         "confidence_tier": evaluation.get("confidence_tier"),
         "outcome": evaluation.get("outcome"),
         "checks": evaluation.get("checks"),
+        "delta_hit_rate": overall.get("delta_hit_rate") if isinstance(overall, dict) else None,
+        "delta_cumulative_return": overall.get("delta_cumulative_return") if isinstance(overall, dict) else None,
+        "delta_max_drawdown": overall.get("delta_max_drawdown") if isinstance(overall, dict) else None,
+        "evidence_gaps_count": len(evidence_gaps) if isinstance(evidence_gaps, list) else 0,
     }
     canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
@@ -154,7 +165,8 @@ def sync_report_to_tracker(
     bundle = report.get("evidence_bundle", {})
     paired_metrics = bundle.get("paired_metrics", {})
 
-    # ── Validate report identity (#40 report identity fields must match) ──
+    # ── Validate report identity (#40 report identity fields are mandatory) ──
+    # Strict checks: missing identity fields raise ValueError (not tolerated).
     report_base = bundle.get("baseline_strategy_version") or gate.get(
         "paired_evaluation", {}
     ).get("baseline_version")
@@ -165,17 +177,35 @@ def sync_report_to_tracker(
         "paired_evaluation", {}
     ).get("strategy_key")
 
-    if report_base and record.base_version != report_base:
+    # Mandatory: identity fields must be present (no fail-open on missing)
+    if not report_base:
+        raise ValueError(
+            "report missing baseline_strategy_version: "
+            "identity field is mandatory"
+        )
+    if not report_shadow:
+        raise ValueError(
+            "report missing candidate_strategy_version: "
+            "identity field is mandatory"
+        )
+    if not report_strategy:
+        raise ValueError(
+            "report missing strategy_key: "
+            "identity field is mandatory"
+        )
+
+    # Values must match tracker record
+    if record.base_version != report_base:
         raise ValueError(
             f"baseline version mismatch: tracker={record.base_version} "
             f"report={report_base}"
         )
-    if report_shadow and record.shadow_version != report_shadow:
+    if record.shadow_version != report_shadow:
         raise ValueError(
             f"shadow version mismatch: tracker={record.shadow_version} "
             f"report={report_shadow}"
         )
-    if report_strategy and record.strategy_key != report_strategy:
+    if record.strategy_key != report_strategy:
         raise ValueError(
             f"strategy_key mismatch: tracker={record.strategy_key} "
             f"report={report_strategy}"
@@ -199,10 +229,10 @@ def sync_report_to_tracker(
     evidence_hash = _compute_evidence_hash(eval_for_tracker)
 
     # ── Update tracker ─────────────────────────────────────────────────
-    # Only update last_evaluation_hash (every sync).
+    # Use _machine_derived=True: sync is the authoritative source for
+    # paired_samples, last_evaluation, status, and last_evaluation_hash.
     # Do NOT touch last_notified_hash — that is only updated after a
-    # notification is actually sent, preventing the bug where sync
-    # overwrites the hash before notification runs.
+    # notification is actually sent (via record_notification_sent).
     updated = update_experiment_status(
         experiment_id,
         paired_samples=pair_count,
@@ -210,6 +240,7 @@ def sync_report_to_tracker(
         status=status,
         last_evaluation_hash=evidence_hash,
         tracker_dir=tracker_dir,
+        _machine_derived=True,
     )
     if updated is None:
         raise RuntimeError(f"failed to update experiment: {experiment_id}")
