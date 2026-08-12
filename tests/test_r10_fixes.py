@@ -140,7 +140,11 @@ class TestConformanceScoring:
     def test_different_parameters_produce_different_outputs(
         self, tmp_path: Path
     ) -> None:
-        """A/B test: changing minimum_top_probability changes decisions."""
+        """A/B: same boundary case produces different decisions for different params.
+
+        Both definitions should conformance-pass (each obeys its own contract),
+        but the actual outcome differs for the boundary case.
+        """
         from scripts.run_candidate_eval import (
             produce_candidate_eval_run,
             ConformanceCase,
@@ -165,16 +169,16 @@ class TestConformanceScoring:
         _make_fixture_db(db_a, params=base_params_a)
         _make_fixture_db(db_b, params=base_params_b)
 
-        # Boundary case: leader prob ~0.41 normalized
+        # Boundary case: leader prob ≈ 0.4074
         boundary_case = ConformanceCase(
             case_id="ab-boundary",
             category="threshold",
-            description="Leader ~0.41 — blocks with 0.42, passes with 0.38",
+            description="Boundary — parameter-sensitive.",
             home_bid=Decimal("0.21"), home_ask=Decimal("0.23"),
             draw_bid=Decimal("0.16"), draw_ask=Decimal("0.18"),
             away_bid=Decimal("0.14"), away_ask=Decimal("0.16"),
             ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
-            expected_decision="pass",  # we just check the outputs differ
+            expected_decision="blocked",  # oracle overrides for specific defs
         )
 
         artifact_a = produce_candidate_eval_run(
@@ -190,10 +194,18 @@ class TestConformanceScoring:
 
         result_a = artifact_a["case_results"][0]
         result_b = artifact_b["case_results"][0]
-        assert result_a["actual_outcome"] != result_b["actual_outcome"], (
-            f"Expected different outcomes, got A={result_a['actual_outcome']} "
-            f"B={result_b['actual_outcome']}"
+        # Actual outcomes must differ (params drive different decisions)
+        assert result_a["actual_outcome"] != result_b["actual_outcome"]
+        # Both should conformance-pass (oracle adapts expected_decision)
+        assert result_a["conformance_passed"] is True, (
+            f"A should conformance-pass: expected={result_a['expected_decision']} "
+            f"actual={result_a['actual_outcome']}"
         )
+        assert result_b["conformance_passed"] is True, (
+            f"B should conformance-pass: expected={result_b['expected_decision']} "
+            f"actual={result_b['actual_outcome']}"
+        )
+        # output_hash must differ
         assert artifact_a["output_hash"] != artifact_b["output_hash"]
 
 

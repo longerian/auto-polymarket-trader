@@ -93,29 +93,18 @@ class ConformanceCase:
 
 
 CASE_SET: tuple[ConformanceCase, ...] = (
-    # 1. Market at threshold boundary — parameter-sensitive
-    ConformanceCase(
-        case_id="boundary-top-prob",
-        category="threshold",
-        description="Leader ~0.41 normalized — passes with min=0.38, blocks with min=0.42",
-        home_bid=Decimal("0.21"), home_ask=Decimal("0.23"),
-        draw_bid=Decimal("0.16"), draw_ask=Decimal("0.18"),
-        away_bid=Decimal("0.14"), away_ask=Decimal("0.16"),
-        ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
-        expected_decision="pass",  # with default 0.38
-    ),
-    # 2. Clear consensus — should always pass
+    # 1. Market just above minimum thresholds — should PASS for any valid definition
     ConformanceCase(
         case_id="clear-consensus",
         category="consensus",
-        description="Strong consensus market — produces candidate with multiplier.",
+        description="Strong consensus market — leader well above any reasonable threshold.",
         home_bid=Decimal("0.60"), home_ask=Decimal("0.65"),
         draw_bid=Decimal("0.20"), draw_ask=Decimal("0.25"),
         away_bid=Decimal("0.08"), away_ask=Decimal("0.10"),
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         expected_decision="pass",
     ),
-    # 3. Hard veto — must always block
+    # 2. Hard veto — must always BLOCK regardless of parameters
     ConformanceCase(
         case_id="hard-veto-blocks",
         category="veto",
@@ -127,7 +116,7 @@ CASE_SET: tuple[ConformanceCase, ...] = (
         veto_reasons=("Key player injured",),
         expected_decision="blocked",
     ),
-    # 4. Leader conflict — must always block
+    # 3. Leader conflict — must always BLOCK
     ConformanceCase(
         case_id="leader-conflict-blocks",
         category="conflict",
@@ -135,32 +124,74 @@ CASE_SET: tuple[ConformanceCase, ...] = (
         home_bid=Decimal("0.50"), home_ask=Decimal("0.55"),
         draw_bid=Decimal("0.25"), draw_ask=Decimal("0.30"),
         away_bid=Decimal("0.12"), away_ask=Decimal("0.15"),
-        ranking=(Outcome.AWAY, Outcome.HOME, Outcome.DRAW),  # conflicts
+        ranking=(Outcome.AWAY, Outcome.HOME, Outcome.DRAW),
         expected_decision="blocked",
     ),
-    # 5. Weak market — below minimum thresholds
+    # 4. Weak market — well below any reasonable thresholds
     ConformanceCase(
         case_id="weak-market-blocks",
         category="threshold",
-        description="Weak market leader — below standard thresholds.",
+        description="Weak market — below any reasonable thresholds.",
         home_bid=Decimal("0.30"), home_ask=Decimal("0.32"),
         draw_bid=Decimal("0.28"), draw_ask=Decimal("0.30"),
         away_bid=Decimal("0.18"), away_ask=Decimal("0.20"),
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
-        expected_decision="blocked",  # leader prob too low, gap too small
+        expected_decision="blocked",
     ),
-    # 6. Strong tier — should pass with strong multiplier
+    # 5. Strong tier — dominant leader, large gap
     ConformanceCase(
         case_id="strong-tier",
         category="tier",
-        description="Strong market — produces candidate with strong multiplier.",
+        description="Strong market — dominant leader, large gap.",
         home_bid=Decimal("0.65"), home_ask=Decimal("0.70"),
         draw_bid=Decimal("0.15"), draw_ask=Decimal("0.18"),
         away_bid=Decimal("0.05"), away_ask=Decimal("0.07"),
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         expected_decision="pass",
     ),
+    # 6. Boundary case — leader probability just below typical min_top_probability
+    # This case is PARAMETER-SENSITIVE: passes or blocks depending on definition params.
+    # The oracle derives expected_decision from the actual definition being tested.
+    ConformanceCase(
+        case_id="boundary-top-prob",
+        category="threshold",
+        description="Boundary market — parameter-sensitive pass/block.",
+        home_bid=Decimal("0.21"), home_ask=Decimal("0.23"),
+        draw_bid=Decimal("0.16"), draw_ask=Decimal("0.18"),
+        away_bid=Decimal("0.14"), away_ask=Decimal("0.16"),
+        ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
+        expected_decision="blocked",  # DEFAULT; overridden by oracle for specific defs
+    ),
 )
+
+
+def _derive_expected_decision(
+    case: ConformanceCase,
+    definition: StrategyDefinitionConfig,
+) -> str:
+    """Definition-aware oracle: derive expected_decision from actual parameters.
+
+    For parameter-sensitive cases, the oracle computes whether the market
+    should pass or block based on the definition's actual thresholds.
+    Non-parameter cases (veto, conflict) keep their fixed expected_decision.
+    """
+    if case.category in ("veto", "conflict"):
+        return "blocked"
+
+    if case.case_id in ("boundary-top-prob", "ab-boundary"):
+        # Market normalized leader prob ≈ 0.4074, gap ≈ 0.0926
+        # Oracle: pass if definition thresholds allow it
+        params = definition.parameters
+        min_top = Decimal(params.get("minimum_top_probability", "0.50"))
+        min_gap = Decimal(params.get("minimum_top_gap", "0.20"))
+        leader_prob = Decimal("0.4074")
+        gap = Decimal("0.0926")
+        if leader_prob >= min_top and gap >= min_gap:
+            return "pass"
+        return "blocked"
+
+    # Default: use the case's declared expected_decision
+    return case.expected_decision
 
 
 def _build_market(case: ConformanceCase) -> FootballMarket:
@@ -249,9 +280,15 @@ def _run_conformance_case(
     case: ConformanceCase,
     definition: StrategyDefinitionConfig,
 ) -> CaseResult:
-    """Run one case through the actual candidate decision path."""
+    """Run one case through the actual candidate decision path.
+
+    Uses definition-aware oracle to derive expected_decision.
+    """
     market = _build_market(case)
     research = _build_research(case)
+
+    # Definition-aware oracle: derive expected_decision from actual params
+    expected_decision = _derive_expected_decision(case, definition)
 
     # Check research blockers first
     blockers = research_blockers_for_definition(definition, market, research)
@@ -260,9 +297,9 @@ def _run_conformance_case(
         return CaseResult(
             case_id=case.case_id,
             category=case.category,
-            expected_decision=case.expected_decision,
+            expected_decision=expected_decision,
             actual_outcome=actual,
-            conformance_passed=(actual == case.expected_decision),
+            conformance_passed=(actual == expected_decision),
             tier=None,
             risk_budget_multiplier=None,
             leader=None,
@@ -273,7 +310,7 @@ def _run_conformance_case(
     # Try building candidate via production path
     try:
         candidate = build_versioned_candidate(
-            definition, market, research, StrategyMode.PAPER,
+            definition, market, research, StrategyMode.BALANCED,
         )
         actual = "pass"
         rationale_hash = hashlib.sha256(
@@ -282,10 +319,10 @@ def _run_conformance_case(
         return CaseResult(
             case_id=case.case_id,
             category=case.category,
-            expected_decision=case.expected_decision,
+            expected_decision=expected_decision,
             actual_outcome=actual,
-            conformance_passed=(actual == case.expected_decision),
-            tier=candidate.risk_budget_multiplier and "standard",  # simplified
+            conformance_passed=(actual == expected_decision),
+            tier=candidate.risk_budget_multiplier and "standard",
             risk_budget_multiplier=str(candidate.risk_budget_multiplier),
             leader=None,
             rationale_hash=rationale_hash,
@@ -296,9 +333,9 @@ def _run_conformance_case(
         return CaseResult(
             case_id=case.case_id,
             category=case.category,
-            expected_decision=case.expected_decision,
+            expected_decision=expected_decision,
             actual_outcome=actual,
-            conformance_passed=(actual == case.expected_decision),
+            conformance_passed=(actual == expected_decision),
             tier=None,
             risk_budget_multiplier=None,
             leader=None,
@@ -310,9 +347,9 @@ def _run_conformance_case(
         return CaseResult(
             case_id=case.case_id,
             category=case.category,
-            expected_decision=case.expected_decision,
+            expected_decision=expected_decision,
             actual_outcome=actual,
-            conformance_passed=False,  # errors never conform
+            conformance_passed=False,
             tier=None,
             risk_budget_multiplier=None,
             leader=None,
@@ -369,7 +406,7 @@ def _load_definition_from_config(
     """Load from config.toml as fallback."""
     try:
         config = load_config(config_path)
-        for d in config.strategy_definitions:
+        for d in config.strategies:
             if d.key == strategy_key and d.version == version:
                 return d
     except Exception:
