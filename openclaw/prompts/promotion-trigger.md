@@ -61,30 +61,10 @@ python scripts/evaluate_shadow_experiment.py \
   --output data/evolution/experiments/<experiment_id>/paired-eval-latest.json
 ```
 
-### 3. 同步报告到 tracker
+### 3. 处理 gate 结果 + 同步 + 通知（单一路径）
 
-使用确定性 adapter 同步 #40 报告（不手动输入 paired-samples 或 status）：
-
-```bash
-python scripts/sync_experiment_report.py \
-  --report data/evolution/experiments/<experiment_id>/paired-eval-latest.json \
-  --experiment-id <experiment_id>
-```
-
-### 4. 处理 gate 结果
-
-- **HOLD** → 更新 status=hold，在 daily review 中报告
-- **REJECT** → 更新 status=rejected，在 daily review 中报告，考虑 retire
-- **READY_FOR_HUMAN_REVIEW** → 更新 status=ready_for_human_review，触发通知
-
-## 通知规则
-
-确定性通知生命周期（P0-3 fix）：
-
-1. 使用 `process_experiment_report()` 分 3 步：
-   a. 保存 `previous_status`（sync 前的状态）
-   b. Sync 报告到 tracker
-   c. 使用 `previous_status` 决定是否通知（READY→HOLD/REJECT 会触发 regression_alert）
+⚠️ 使用 `process_experiment_report()` 作为唯一路径——它会先保存 previous_status，
+然后同步报告到 tracker，最后决定是否通知。不要在调用前手动 sync。
 
 ```python
 from trader.evolution_notifications import process_experiment_report, record_notification_sent
@@ -95,18 +75,16 @@ decision, exp_id = process_experiment_report(report, experiment_id)
 if decision.should_send:
     # 实际发送通知 (Discord/Telegram/etc)...
     # Then close the notification lifecycle:
-    record_notification_sent(experiment_id, decision.payload or {}, tracker_dir=None)
+    record_notification_sent(experiment_id)
 ```
-
-或者手动分步：
-1. `sync_experiment_report.py --report <file> --experiment-id <id>`
-2. 检查 `should_notify()` 时传入 `previous_status`（sync 前保存）
-3. 发送后调用 `record_notification_sent()`
 
 - READY → 发送一次人工审查通知（含完整信息）
 - HOLD/REJECT → 不单独通知，在 daily review 中报告
 - READY→HOLD/REJECT → 发送 regression_alert（紧急回归告警）
 - 重复 READY（evidence 未变）→ 不重复通知
+
+**不要**在 `process_experiment_report()` 之前手动调用 `sync_experiment_report.py`——
+那会导致 previous_status 被覆盖，READY→HOLD/REJECT 回归检测失效。
 
 ## #40 覆盖 / No-Trade 处理
 

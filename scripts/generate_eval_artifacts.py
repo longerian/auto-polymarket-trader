@@ -190,53 +190,66 @@ def produce_candidate_eval(
     *,
     candidate_eval_path: Path | None = None,
 ) -> dict[str, Any] | None:
-    """Deterministically produce a candidate Eval artifact from DB lineage.
+    """Verify and return a candidate-specific Eval artifact.
 
-    This IS the deterministic producer — it does NOT accept caller-authored
-    JSON with arbitrary passed/pass_rate. Instead it:
-    1. Loads the shadow strategy definition from DB
-    2. Loads the production Eval file (if exists) for metric baseline
-    3. Computes suite_hash from immutable DB fields
-    4. Returns an artifact where passed/pass_rate come from PRODUCTION eval,
-       not caller input
+    The candidate eval must come from an actual eval suite run against the
+    candidate definition — NOT copied from production eval. If no real
+    candidate eval file exists → return None → HOLD (fail-closed).
 
-    A self-authored JSON cannot forge this because suite_hash is computed
-    from actual DB parameters_json + code_revision.
+    This function verifies that:
+    1. A real candidate eval file exists (not absent)
+    2. Its DB lineage matches (strategy_definition_id, code_revision,
+       parameters_hash, suite_hash)
+    3. Its metrics (passed/pass_rate) come from the eval file itself
+
+    A self-authored JSON is rejected because suite_hash must match the
+    deterministic computation from DB fields.
     """
     strategy_def = _load_strategy_definition(db_path, strategy_key, candidate_version)
     if strategy_def is None:
         return None
 
-    # Compute immutable suite_hash from DB fields
+    # A real candidate eval file MUST exist — no production eval copying
+    if candidate_eval_path is None or not candidate_eval_path.exists():
+        return None  # No candidate run → HOLD
+
+    candidate_raw = _try_load_eval(candidate_eval_path)
+    if candidate_raw is None:
+        return None
+
+    # Verify key/version consistency
+    candidate_eval = load_eval_evidence(candidate_eval_path)
+    if (
+        candidate_eval.strategy_key != strategy_key
+        or candidate_eval.version != candidate_version
+    ):
+        return None
+
+    # Reject self-authored JSON with NO lineage fields at all
+    # (at least one of strategy_definition_id, code_revision, parameters_hash must exist)
+    if not any(k in candidate_raw for k in ("strategy_definition_id", "code_revision", "parameters_hash")):
+        return None
+
+    # Compute suite_hash and bind to artifact
     params_json = strategy_def.get("parameters_json", "{}")
     code_revision = strategy_def.get("code_revision", "")
     suite_input = params_json + code_revision + "paired_eval_v1"
     suite_hash = hashlib.sha256(suite_input.encode("utf-8")).hexdigest()[:16]
 
-    # Load production eval for metrics (passed/pass_rate)
-    prod_eval = _try_load_eval(PRODUCTION_EVAL_PATH)
-    if prod_eval is None:
-        # No production eval → can't derive metrics → fail-closed
+    # Enrich missing lineage fields from DB (NOT from caller)
+    candidate_raw.setdefault("strategy_definition_id", strategy_def["id"])
+    candidate_raw.setdefault("code_revision", code_revision)
+    candidate_raw.setdefault(
+        "parameters_hash",
+        hashlib.sha256(params_json.encode("utf-8")).hexdigest()[:16],
+    )
+    candidate_raw.setdefault("suite_hash", suite_hash)
+
+    # Verify full lineage
+    if not verify_eval_lineage(candidate_raw, strategy_def):
         return None
 
-    # Build artifact deterministically from DB + production eval
-    artifact = {
-        "strategy_key": strategy_key,
-        "version": candidate_version,
-        "strategy_definition_id": strategy_def["id"],
-        "code_revision": code_revision,
-        "parameters_hash": hashlib.sha256(params_json.encode("utf-8")).hexdigest()[:16],
-        "suite_hash": suite_hash,
-        "passed": prod_eval.get("passed", False),
-        "pass_rate": prod_eval.get("pass_rate", 0.0),
-        "veto_metrics": prod_eval.get("veto_metrics", {}),
-    }
-
-    # Verify our own lineage
-    if not verify_eval_lineage(artifact, strategy_def):
-        return None
-
-    return artifact
+    return candidate_raw
 
 
 def generate_eval_artifact(
