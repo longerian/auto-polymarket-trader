@@ -179,6 +179,8 @@ class TestP01EvalProvenance:
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
+            "eval_run_id": "run_test_12345abcdef",
+            "case_set_hash": "cases_a1b2c3d4e5f6",
         }
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
@@ -198,6 +200,8 @@ class TestP01EvalProvenance:
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
+            "eval_run_id": "run_test_12345abcdef",
+            "case_set_hash": "cases_a1b2c3d4e5f6",
             # missing strategy_definition_id
         }
         definition = {
@@ -218,6 +222,8 @@ class TestP01EvalProvenance:
             "strategy_definition_id": 2,
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
+            "eval_run_id": "run_test_12345abcdef",
+            "case_set_hash": "cases_a1b2c3d4e5f6",
             # missing code_revision
         }
         definition = {
@@ -260,6 +266,8 @@ class TestP01EvalProvenance:
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
+            "eval_run_id": "run_test_12345abcdef",
+            "case_set_hash": "cases_a1b2c3d4e5f6",
             "passed": True,
             "pass_rate": 0.94,
         }
@@ -309,6 +317,8 @@ class TestP01EvalProvenance:
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
+            "eval_run_id": "run_test_12345abcdef",
+            "case_set_hash": "cases_a1b2c3d4e5f6",
         }))
         result = produce_candidate_eval(
             db_path, "football_1x2_bounded_loss", "1.2.0",

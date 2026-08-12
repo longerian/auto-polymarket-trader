@@ -113,6 +113,8 @@ class TestGenerateEvalArtifacts:
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
+            "eval_run_id": "run_test_12345abcdef",
+            "case_set_hash": "cases_a1b2c3d4e5f6",
         }))
 
         result = generate_and_write(

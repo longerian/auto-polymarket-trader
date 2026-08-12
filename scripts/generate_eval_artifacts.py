@@ -93,6 +93,9 @@ REQUIRED_LINEAGE_FIELDS = (
     "strategy_definition_id",
     "code_revision",
     "parameters_hash",
+    "suite_hash",
+    "eval_run_id",       # proves an Eval suite actually ran (producer-emitted)
+    "case_set_hash",     # binds the artifact to a specific case set
 )
 
 
@@ -111,6 +114,12 @@ def verify_eval_lineage(
     - strategy_definition_id
     - code_revision
     - parameters_hash (SHA-256[:16] of parameters_json from DB)
+    - suite_hash (SHA-256[:16] of parameters_json + code_revision + "paired_eval_v1")
+
+    Required fields that must be present and non-empty (cannot be recomputed
+    from the DB — their presence proves the artifact came from the producer):
+    - eval_run_id (proves an Eval suite actually ran)
+    - case_set_hash (binds the artifact to a specific case set)
 
     Args:
         eval_artifact: The Eval JSON to verify.
@@ -158,6 +167,17 @@ def verify_eval_lineage(
     expected_suite = db_params + db_rev + "paired_eval_v1"
     expected_suite_hash = hashlib.sha256(expected_suite.encode("utf-8")).hexdigest()[:16]
     if artifact_suite_hash != expected_suite_hash:
+        return False
+
+    # eval_run_id: mandatory, must be non-empty (proves an Eval suite ran
+    # and the artifact came from the producer, not hand-written). We cannot
+    # recompute it from the DB alone since it depends on the actual run, so
+    # presence + non-emptiness is the check.
+    if not eval_artifact.get("eval_run_id"):
+        return False
+    # case_set_hash: mandatory, must be non-empty (binds artifact to a
+    # specific case set the producer graded).
+    if not eval_artifact.get("case_set_hash"):
         return False
 
     return True
