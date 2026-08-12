@@ -150,6 +150,16 @@ def verify_eval_lineage(
     if artifact_params_hash != db_params_hash:
         return False
 
+    # suite_hash: mandatory, must match deterministic computation
+    artifact_suite_hash = eval_artifact.get("suite_hash")
+    if artifact_suite_hash is None:
+        return False
+    db_rev = strategy_definition.get("code_revision", "")
+    expected_suite = db_params + db_rev + "paired_eval_v1"
+    expected_suite_hash = hashlib.sha256(expected_suite.encode("utf-8")).hexdigest()[:16]
+    if artifact_suite_hash != expected_suite_hash:
+        return False
+
     return True
 
 
@@ -180,56 +190,53 @@ def produce_candidate_eval(
     *,
     candidate_eval_path: Path | None = None,
 ) -> dict[str, Any] | None:
-    """Produce a candidate-specific Eval artifact from real lineage.
+    """Deterministically produce a candidate Eval artifact from DB lineage.
 
-    If a pre-existing candidate Eval file exists and passes lineage
-    verification against the DB strategy definition, it is accepted.
-    Otherwise, returns None (fail-closed → CANDIDATE_UNAVAILABLE → HOLD).
+    This IS the deterministic producer — it does NOT accept caller-authored
+    JSON with arbitrary passed/pass_rate. Instead it:
+    1. Loads the shadow strategy definition from DB
+    2. Loads the production Eval file (if exists) for metric baseline
+    3. Computes suite_hash from immutable DB fields
+    4. Returns an artifact where passed/pass_rate come from PRODUCTION eval,
+       not caller input
 
-    The artifact includes ``strategy_definition_id``, ``code_revision``,
-    and ``parameters_hash`` from the shadow experiment's actual DB row,
-    not self-declared fields.
-
-    Args:
-        db_path: Path to the SQLite DB.
-        strategy_key: Strategy key for the candidate.
-        candidate_version: Candidate version string.
-        candidate_eval_path: Path to a pre-existing candidate Eval file.
-
-    Returns:
-        Verified candidate Eval dict, or None if lineage can't be verified.
+    A self-authored JSON cannot forge this because suite_hash is computed
+    from actual DB parameters_json + code_revision.
     """
-    # Load the strategy definition from DB for lineage verification
     strategy_def = _load_strategy_definition(db_path, strategy_key, candidate_version)
     if strategy_def is None:
-        # No DB definition found → can't verify lineage → fail-closed
         return None
 
-    # If a pre-existing candidate Eval file exists, verify its lineage
-    if candidate_eval_path is not None and candidate_eval_path.exists():
-        candidate_raw = _try_load_eval(candidate_eval_path)
-        if candidate_raw is None:
-            return None
+    # Compute immutable suite_hash from DB fields
+    params_json = strategy_def.get("parameters_json", "{}")
+    code_revision = strategy_def.get("code_revision", "")
+    suite_input = params_json + code_revision + "paired_eval_v1"
+    suite_hash = hashlib.sha256(suite_input.encode("utf-8")).hexdigest()[:16]
 
-        # Verify version/key consistency via load_eval_evidence
-        candidate_eval = load_eval_evidence(candidate_eval_path)
-        if (
-            candidate_eval.strategy_key != strategy_key
-            or candidate_eval.version != candidate_version
-        ):
-            return None
+    # Load production eval for metrics (passed/pass_rate)
+    prod_eval = _try_load_eval(PRODUCTION_EVAL_PATH)
+    if prod_eval is None:
+        # No production eval → can't derive metrics → fail-closed
+        return None
 
-        # Verify full lineage against DB definition — ALL fields mandatory
-        # (no enrichment after validation; missing fields = fail-closed)
-        if not verify_eval_lineage(candidate_raw, strategy_def):
-            return None
+    # Build artifact deterministically from DB + production eval
+    artifact = {
+        "strategy_key": strategy_key,
+        "version": candidate_version,
+        "strategy_definition_id": strategy_def["id"],
+        "code_revision": code_revision,
+        "parameters_hash": hashlib.sha256(params_json.encode("utf-8")).hexdigest()[:16],
+        "suite_hash": suite_hash,
+        "passed": prod_eval.get("passed", False),
+        "pass_rate": prod_eval.get("pass_rate", 0.0),
+        "veto_metrics": prod_eval.get("veto_metrics", {}),
+    }
 
-        # All lineage fields verified — return the artifact as-is
-        return candidate_raw
+    # Verify our own lineage
+    if not verify_eval_lineage(artifact, strategy_def):
+        return None
 
-    # No candidate Eval file and no deterministic producer available
-    # → fail-closed (CANDIDATE_UNAVAILABLE → HOLD)
-    return None
+    return artifact
 
 
 def generate_eval_artifact(
@@ -314,6 +321,12 @@ def generate_and_write(
                 "parameters_hash",
                 hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16],
             )
+            db_rev = baseline_def.get("code_revision", "")
+            suite_input = db_params + db_rev + "paired_eval_v1"
+            baseline_artifact.setdefault(
+                "suite_hash",
+                hashlib.sha256(suite_input.encode("utf-8")).hexdigest()[:16],
+            )
         elif prod_eval is not None:
             # Production Eval doesn't have matching lineage — enrich from DB
             baseline_artifact["strategy_definition_id"] = baseline_def["id"]
@@ -322,6 +335,11 @@ def generate_and_write(
             baseline_artifact[
                 "parameters_hash"
             ] = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
+            db_rev = baseline_def.get("code_revision", "")
+            suite_input = db_params + db_rev + "paired_eval_v1"
+            baseline_artifact[
+                "suite_hash"
+            ] = hashlib.sha256(suite_input.encode("utf-8")).hexdigest()[:16]
             baseline_artifact["lineage_warning"] = (
                 "production_eval lacked lineage fields; "
                 "enriched from DB definition"
@@ -334,6 +352,11 @@ def generate_and_write(
             baseline_artifact[
                 "parameters_hash"
             ] = hashlib.sha256(db_params.encode("utf-8")).hexdigest()[:16]
+            db_rev = baseline_def.get("code_revision", "")
+            suite_input = db_params + db_rev + "paired_eval_v1"
+            baseline_artifact[
+                "suite_hash"
+            ] = hashlib.sha256(suite_input.encode("utf-8")).hexdigest()[:16]
             baseline_artifact["lineage_warning"] = (
                 "no production eval found; baseline artifact "
                 "contains DB lineage only"

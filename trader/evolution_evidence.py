@@ -17,6 +17,7 @@ It performs no writes and no lifecycle mutation.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sqlite3
 from pathlib import Path
@@ -331,6 +332,20 @@ def _collect_research_bench() -> dict[str, Any]:
         silver_files = sorted(silver_dir.glob("*.json"))
         result["silver_count"] = len(silver_files)
         result["silver_provenance"] = str(silver_dir)
+        # Collect item-level content signatures for RB fingerprinting
+        silver_items = []
+        for f in silver_files:
+            try:
+                content = f.read_text(encoding="utf-8")
+                silver_items.append({
+                    "id": f.stem,
+                    "content_hash": hashlib.sha256(
+                        content.encode("utf-8")
+                    ).hexdigest()[:16],
+                })
+            except OSError:
+                continue
+        result["silver_items"] = silver_items
 
     # Review cases
     review_dir = RESEARCH_BENCH_DIR / "review"

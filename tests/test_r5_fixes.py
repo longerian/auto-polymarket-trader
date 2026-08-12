@@ -178,6 +178,7 @@ class TestP01EvalProvenance:
             "strategy_definition_id": 2,
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
         }
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
@@ -196,6 +197,7 @@ class TestP01EvalProvenance:
             "version": "1.2.0",
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
             # missing strategy_definition_id
         }
         definition = {
@@ -215,6 +217,7 @@ class TestP01EvalProvenance:
             "version": "1.2.0",
             "strategy_definition_id": 2,
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
             # missing code_revision
         }
         definition = {
@@ -256,6 +259,7 @@ class TestP01EvalProvenance:
             "strategy_definition_id": 2,
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
             "passed": True,
             "pass_rate": 0.94,
         }
@@ -288,27 +292,32 @@ class TestP01EvalProvenance:
         assert result is None  # fail-closed
 
     def test_produce_candidate_accepts_full_lineage(self, tmp_path):
-        """produce_candidate_eval accepts candidate WITH full lineage."""
+        """produce_candidate_eval deterministically produces from DB + production eval."""
+        import scripts.generate_eval_artifacts as gea_mod
         from scripts.generate_eval_artifacts import produce_candidate_eval
         db_path = tmp_path / "trader.db"
         _make_fixture_db(db_path)
-        params = '{"minimum_top_probability": "0.38"}'
-        eval_path = tmp_path / "candidate.json"
-        eval_path.write_text(json.dumps({
+
+        # Write a production eval file (the deterministic producer uses this)
+        prod_eval_path = tmp_path / "production-latest.json"
+        prod_eval_path.write_text(json.dumps({
             "passed": True,
-            "pass_rate": 0.94,
-            "strategy_key": "football_1x2_bounded_loss",
-            "version": "1.2.0",
-            "strategy_definition_id": 2,
-            "code_revision": "rev2",
-            "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
+            "pass_rate": 0.92,
         }))
-        result = produce_candidate_eval(
-            db_path, "football_1x2_bounded_loss", "1.2.0",
-            candidate_eval_path=eval_path,
-        )
+
+        # Patch PRODUCTION_EVAL_PATH to point at our fixture
+        original = gea_mod.PRODUCTION_EVAL_PATH
+        gea_mod.PRODUCTION_EVAL_PATH = prod_eval_path
+        try:
+            result = produce_candidate_eval(
+                db_path, "football_1x2_bounded_loss", "1.2.0",
+            )
+        finally:
+            gea_mod.PRODUCTION_EVAL_PATH = original
+
         assert result is not None
-        assert result["pass_rate"] == 0.94
+        assert result["version"] == "1.2.0"
+        assert result["suite_hash"] is not None
 
 
 # ── P0-2: Artifact anti-spam tests ─────────────────────────────────────

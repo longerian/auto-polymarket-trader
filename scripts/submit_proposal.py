@@ -340,6 +340,10 @@ def submit_proposal(
     }
     if watermark_warning:
         result["watermark_warning"] = watermark_warning
+    if not dry_run and evidence_path is None:
+        result["evidence_warning"] = (
+            "evidence_path not provided; artifact fingerprints not marked as seen"
+        )
     return result
 
 

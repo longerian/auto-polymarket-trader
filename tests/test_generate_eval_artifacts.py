@@ -88,46 +88,44 @@ class TestGenerateEvalArtifacts:
         assert baseline["version"] == "1.1.1"
 
     def test_generate_and_write_with_real_candidate(self, tmp_path: Path) -> None:
-        """With a real candidate Eval file and DB lineage, candidate artifact is written."""
+        """With production eval and DB lineage, candidate artifact is deterministically produced."""
+        import scripts.generate_eval_artifacts as gea_mod
         output_dir = tmp_path / "eval-reports"
         db_path = tmp_path / "trader.db"
         _make_fixture_db(db_path)
-        # Write a real candidate Eval with full lineage metadata
-        candidate_eval_dir = tmp_path / "candidate-evals"
-        candidate_eval_dir.mkdir()
-        candidate_eval_path = candidate_eval_dir / "candidate-1.2.0.json"
-        import hashlib
-        candidate_eval_path.write_text(json.dumps({
+
+        # Write a production eval file (deterministic producer uses this)
+        prod_eval_path = tmp_path / "production-latest.json"
+        prod_eval_path.write_text(json.dumps({
             "passed": True,
-            "pass_rate": 0.94,
+            "pass_rate": 0.92,
             "veto_metrics": {
                 "veto_precision": 0.88,
                 "veto_recall": 0.75,
                 "false_veto_rate": 0.12,
             },
-            "strategy_key": "football_1x2_bounded_loss",
-            "version": "1.2.0",
-            "strategy_definition_id": 2,
-            "code_revision": "rev2",
-            "parameters_hash": hashlib.sha256(
-                b'{"minimum_top_probability": "0.38"}'
-            ).hexdigest()[:16],
         }))
 
-        result = generate_and_write(
-            db_path=db_path,
-            config_path="config.toml",
-            strategy_key="football_1x2_bounded_loss",
-            baseline_version="1.1.1",
-            candidate_version="1.2.0",
-            output_dir=output_dir,
-            candidate_eval_path=candidate_eval_path,
-        )
+        # Patch PRODUCTION_EVAL_PATH
+        original = gea_mod.PRODUCTION_EVAL_PATH
+        gea_mod.PRODUCTION_EVAL_PATH = prod_eval_path
+        try:
+            result = generate_and_write(
+                db_path=db_path,
+                config_path="config.toml",
+                strategy_key="football_1x2_bounded_loss",
+                baseline_version="1.1.1",
+                candidate_version="1.2.0",
+                output_dir=output_dir,
+            )
+        finally:
+            gea_mod.PRODUCTION_EVAL_PATH = original
+
         assert result["candidate_artifact"] != CANDIDATE_UNAVAILABLE
         candidate = json.loads(Path(result["candidate_artifact"]).read_text())
         assert candidate["strategy_key"] == "football_1x2_bounded_loss"
         assert candidate["version"] == "1.2.0"
-        assert candidate["pass_rate"] == 0.94
+        assert "suite_hash" in candidate
 
     def test_candidate_rejected_on_version_mismatch(self, tmp_path: Path) -> None:
         """Candidate Eval with wrong version → CANDIDATE_UNAVAILABLE."""

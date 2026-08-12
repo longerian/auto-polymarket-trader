@@ -29,6 +29,7 @@ from trader.experiment_tracker import (
     REJECTED,
     check_ready_notification_spam,
     compute_evidence_hash,
+    load_experiment,
     update_experiment_status,
 )
 
@@ -143,7 +144,7 @@ def should_notify(
 
 def record_notification_sent(
     experiment_id: str,
-    evaluation: dict[str, Any],
+    evaluation: dict[str, Any] | None = None,
     *,
     tracker_dir: Any = None,
 ) -> None:
@@ -154,10 +155,18 @@ def record_notification_sent(
     same evidence doesn't trigger repeat notifications.
 
     Must be called AFTER actually sending a notification (not before).
-    Uses ``_machine_derived=True`` because ``last_notified_hash`` is a
-    machine-derived field that the CLI cannot set directly.
+    The hash is computed from the tracker's ``last_evaluation`` (the same
+    source used by spam check), ensuring consistency.
     """
-    evidence_hash = compute_evidence_hash(evaluation)
+    # Load experiment to get the canonical last_evaluation from tracker
+    record = load_experiment(experiment_id, tracker_dir)
+    if record is None:
+        return
+
+    # Use tracker's last_evaluation (same source as spam check)
+    eval_to_hash = record.last_evaluation if record.last_evaluation else (evaluation or {})
+    evidence_hash = compute_evidence_hash(eval_to_hash)
+
     update_experiment_status(
         experiment_id,
         last_notification=datetime.now(timezone.utc).isoformat(),

@@ -146,6 +146,7 @@ class TestP01ProvenanceGate:
             "strategy_definition_id": 2,
             "code_revision": "rev2",
             "parameters_hash": hashlib.sha256(params.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
             "passed": True,
             "pass_rate": 0.94,
         }

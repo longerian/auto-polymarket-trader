@@ -512,6 +512,7 @@ class TestEvalLineage:
             "code_revision": "rev2",
             "strategy_definition_id": 2,
             "parameters_hash": hashlib.sha256(params_json.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params_json + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
         }
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
@@ -533,6 +534,7 @@ class TestEvalLineage:
             "code_revision": "wrong_rev",
             "strategy_definition_id": 2,
             "parameters_hash": hashlib.sha256(params_json.encode()).hexdigest()[:16],
+            "suite_hash": hashlib.sha256((params_json + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
         }
         definition = {
             "strategy_key": "football_1x2_bounded_loss",
