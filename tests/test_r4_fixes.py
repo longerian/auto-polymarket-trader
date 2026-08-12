@@ -514,6 +514,8 @@ class TestEvalLineage:
             "parameters_hash": hashlib.sha256(params_json.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params_json + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
             "eval_run_id": "run_test_12345abcdef",
+            "output_hash": "output_a1b2c3d4e5f6",
+            "artifact_hash": "artifact_0987654321",
             "case_set_hash": "cases_a1b2c3d4e5f6",
         }
         definition = {
@@ -538,6 +540,8 @@ class TestEvalLineage:
             "parameters_hash": hashlib.sha256(params_json.encode()).hexdigest()[:16],
             "suite_hash": hashlib.sha256((params_json + "rev2" + "paired_eval_v1").encode()).hexdigest()[:16],
             "eval_run_id": "run_test_12345abcdef",
+            "output_hash": "output_a1b2c3d4e5f6",
+            "artifact_hash": "artifact_0987654321",
             "case_set_hash": "cases_a1b2c3d4e5f6",
         }
         definition = {

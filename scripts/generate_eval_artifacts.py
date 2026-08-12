@@ -179,6 +179,13 @@ def verify_eval_lineage(
     # specific case set the producer graded).
     if not eval_artifact.get("case_set_hash"):
         return False
+    # output_hash: mandatory, must be non-empty (binds artifact to actual
+    # generated candidate outputs, not just case IDs).
+    if not eval_artifact.get("output_hash"):
+        return False
+    # artifact_hash: mandatory, must be non-empty (top-level integrity hash).
+    if not eval_artifact.get("artifact_hash"):
+        return False
 
     return True
 
