@@ -193,23 +193,21 @@ def produce_candidate_eval(
     """Verify and return a candidate-specific Eval artifact.
 
     The candidate eval must come from an actual eval suite run against the
-    candidate definition — NOT copied from production eval. If no real
-    candidate eval file exists → return None → HOLD (fail-closed).
+    candidate definition. This function does NOT enrich or auto-fill lineage
+    fields — ALL lineage fields must be present in the candidate eval file
+    and must match the DB strategy definition exactly.
 
-    This function verifies that:
-    1. A real candidate eval file exists (not absent)
-    2. Its DB lineage matches (strategy_definition_id, code_revision,
-       parameters_hash, suite_hash)
-    3. Its metrics (passed/pass_rate) come from the eval file itself
+    If no candidate eval file exists, or any lineage field is missing or
+    mismatched → return None → HOLD (fail-closed).
 
-    A self-authored JSON is rejected because suite_hash must match the
-    deterministic computation from DB fields.
+    This prevents upgrading an arbitrary external metrics JSON into
+    trusted evidence via DB enrichment.
     """
     strategy_def = _load_strategy_definition(db_path, strategy_key, candidate_version)
     if strategy_def is None:
         return None
 
-    # A real candidate eval file MUST exist — no production eval copying
+    # A real candidate eval file MUST exist
     if candidate_eval_path is None or not candidate_eval_path.exists():
         return None  # No candidate run → HOLD
 
@@ -225,27 +223,11 @@ def produce_candidate_eval(
     ):
         return None
 
-    # Reject self-authored JSON with NO lineage fields at all
-    # (at least one of strategy_definition_id, code_revision, parameters_hash must exist)
-    if not any(k in candidate_raw for k in ("strategy_definition_id", "code_revision", "parameters_hash")):
-        return None
-
-    # Compute suite_hash and bind to artifact
-    params_json = strategy_def.get("parameters_json", "{}")
-    code_revision = strategy_def.get("code_revision", "")
-    suite_input = params_json + code_revision + "paired_eval_v1"
-    suite_hash = hashlib.sha256(suite_input.encode("utf-8")).hexdigest()[:16]
-
-    # Enrich missing lineage fields from DB (NOT from caller)
-    candidate_raw.setdefault("strategy_definition_id", strategy_def["id"])
-    candidate_raw.setdefault("code_revision", code_revision)
-    candidate_raw.setdefault(
-        "parameters_hash",
-        hashlib.sha256(params_json.encode("utf-8")).hexdigest()[:16],
-    )
-    candidate_raw.setdefault("suite_hash", suite_hash)
-
-    # Verify full lineage
+    # ALL lineage fields must be present in the candidate eval file itself.
+    # We do NOT enrich from DB — the eval suite that produced this file is
+    # responsible for embedding lineage at generation time.
+    # verify_eval_lineage checks: strategy_key, version, strategy_definition_id,
+    # code_revision, parameters_hash, suite_hash — ALL must match DB.
     if not verify_eval_lineage(candidate_raw, strategy_def):
         return None
 

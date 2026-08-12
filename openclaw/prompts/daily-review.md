@@ -80,15 +80,14 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 如果有 active shadow experiment，检查是否需要评估（参考 promotion-trigger.md）：
      - 运行 #40 paired evaluation（必须绑定版本正确的 Eval artifacts）：
        python scripts/evaluate_shadow_experiment.py --db data/trader.db --strategy-key <key> --baseline-version <base> --candidate-version <shadow> --baseline-eval <path> --candidate-eval <path> --output data/evolution/experiments/<id>/paired-eval-latest.json
-     - 使用确定性 process-report 路径同步报告和通知：
+     - 使用 `process_experiment_report()` 作为唯一同步+通知路径：
        from trader.evolution_notifications import process_experiment_report, record_notification_sent
        decision, exp_id = process_experiment_report(report, experiment_id)
        if decision.should_send:
            # 实际发送通知...
-           record_notification_sent(experiment_id, decision.payload or {})
-     - 或者手动分步（效果相同）：
-       python scripts/sync_experiment_report.py --report <paired-eval.json> --experiment-id <id>
-       然后检查 should_notify 并在发送后调用 record_notification_sent
+           record_notification_sent(experiment_id)
+     - ⚠️ 不要在调用 process_experiment_report() 之前手动运行 sync_experiment_report.py
+     - 这会导致 previous_status 被覆盖，READY→HOLD/REJECT 回归检测失效
    - 将 evolution review 结果写入当日报告的「🧬 进化复盘」部分
    - **安全边界**：不修改 config.toml、不自动 promote、不弱化阈值、不绕过 .enabled sentinel
 7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
