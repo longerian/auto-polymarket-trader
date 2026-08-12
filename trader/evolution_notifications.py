@@ -239,15 +239,7 @@ def process_experiment_report(
     Returns:
         (NotificationDecision, experiment_id or None)
     """
-    import sys
-    from pathlib import Path
-
-    ROOT = Path(__file__).resolve().parents[1]
-    if str(ROOT) not in sys.path:
-        sys.path.insert(0, str(ROOT))
-
     from trader.experiment_tracker import load_experiment
-    from sync_experiment_report import sync_report_to_tracker
 
     # 1. Load experiment → save previous_status
     experiment = load_experiment(experiment_id, tracker_dir)
@@ -261,6 +253,15 @@ def process_experiment_report(
     previous_status = experiment.status
 
     # 2. Sync report → updates tracker
+    # Lazy import: sync_experiment_report lives in scripts/ which is not
+    # a proper package. We inject the path at call time, not import time.
+    import sys as _sys
+    from pathlib import Path as _Path
+    _scripts_dir = _Path(__file__).resolve().parents[1] / "scripts"
+    if str(_scripts_dir) not in _sys.path:
+        _sys.path.insert(0, str(_scripts_dir))
+    from sync_experiment_report import sync_report_to_tracker  # noqa: E402
+
     sync_result = sync_report_to_tracker(
         report, experiment_id, tracker_dir=tracker_dir
     )

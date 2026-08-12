@@ -153,7 +153,7 @@ def _query_strategy_performance(
     try:
         def_row = conn.execute(
             """
-            SELECT id FROM strategy_definitions
+            SELECT id, lifecycle FROM strategy_definitions
             WHERE strategy_key = ? AND version = ?
             """,
             (strategy_key, version),
@@ -161,6 +161,7 @@ def _query_strategy_performance(
         if def_row is None:
             return None
         def_id = int(def_row["id"])
+        lifecycle = str(def_row["lifecycle"]) if def_row["lifecycle"] else "unknown"
 
         result = conn.execute(
             """
@@ -198,6 +199,7 @@ def _query_strategy_performance(
         return {
             "strategy_key": strategy_key,
             "version": version,
+            "lifecycle": lifecycle,
             "samples": total,
             "hits": hits,
             "hit_rate": round(hits / total, 6) if total else 0.0,

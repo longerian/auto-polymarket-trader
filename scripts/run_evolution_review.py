@@ -128,11 +128,19 @@ def main() -> int:
     researchbench_fingerprint = None
     rb_data = evidence.get("research_bench", {})
     if rb_data and rb_data.get("_provenance", {}).get("exists"):
-        # Compute fingerprint from RB status (silver_count, review_count, pending)
+        # Compute fingerprint from RB status AND content signatures
+        # (counts alone miss content changes with unchanged counts)
+        rb_items = rb_data.get("silver_items", [])
+        rb_content_sigs = sorted(
+            item.get("content_hash", item.get("id", ""))
+            for item in rb_items
+            if isinstance(item, dict)
+        ) if isinstance(rb_items, list) else []
         rb_status = {
             "silver_count": rb_data.get("silver_count", 0),
             "review_count": rb_data.get("review_count", 0),
             "pending_judge_cases": rb_data.get("pending_judge_cases", 0),
+            "content_signatures": rb_content_sigs,
         }
         researchbench_fingerprint = artifact_fingerprint("researchbench", rb_status)
         researchbench_new = check_artifact_watermark(

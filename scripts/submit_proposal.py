@@ -86,16 +86,22 @@ def _authoritative_league_samples(
     Reads the ``league_breakdown`` field from ``strategy_performance``
     entries, which is populated by ``_query_league_breakdown()`` in
     evolution_evidence.py via a SQL JOIN on the markets table.
+
+    Only counts the LIVE definition to avoid double-counting when
+    shadow/retired versions share the same markets.
     """
     evidence = collect_evidence(db_path, config_path)
     perf = evidence.get("strategy_performance", [])
     if not perf:
         return None
-    # Extract league breakdown from strategy performance data
+    # Extract league breakdown — ONLY from the live definition to avoid
+    # double-counting markets shared with shadow/retired versions.
     league_counts: dict[str, int] = {}
     for entry in perf:
         if isinstance(entry, dict):
-            # Use league_breakdown if available (from _query_league_breakdown)
+            # Only count live definitions
+            if entry.get("lifecycle") != "live":
+                continue
             breakdown = entry.get("league_breakdown")
             if isinstance(breakdown, dict):
                 for league, count in breakdown.items():
@@ -115,6 +121,7 @@ def submit_proposal(
     receipts_dir: Path | None = None,
     lock_dir: Path | None = None,
     tracker_dir: Path | None = None,
+    evidence_path: Path | None = None,
 ) -> dict[str, Any]:
     """Deterministic submission path: validate → budget → materialize → register.
 
@@ -297,12 +304,15 @@ def submit_proposal(
         traceback.print_exc(file=sys.stderr)
 
     # ── Step 5b: Mark triggering artifacts as seen (P0-2 anti-spam closure) ──
-    # If the proposal was triggered by eval failures or repeating patterns,
-    # mark those artifacts as seen so they can't re-trigger daily.
+    # Read trigger fingerprints from the evidence JSON file output by
+    # run_evolution_review.py (passed via --evidence). Do NOT re-call
+    # collect_evidence() — that function does not produce evolution_review metadata.
     try:
-        evidence = collect_evidence(Path(db_path), config_path)
-        evolution_review = evidence.get("evolution_review", {})
-        # Also check if evidence has fingerprint info from run_evolution_review
+        evolution_review = {}
+        if evidence_path is not None and evidence_path.exists():
+            evidence_data = json.loads(evidence_path.read_text(encoding="utf-8"))
+            evolution_review = evidence_data.get("evolution_review", {})
+
         eval_fp = evolution_review.get("eval_failure_fingerprint")
         if eval_fp:
             record_artifact_seen("eval_failure", eval_fp)
@@ -344,6 +354,13 @@ def main() -> int:
     parser.add_argument("--receipts-dir", type=Path, default=None)
     parser.add_argument("--lock-dir", type=Path, default=None)
     parser.add_argument("--tracker-dir", type=Path, default=None)
+    parser.add_argument(
+        "--evidence",
+        type=Path,
+        default=None,
+        help="Path to evidence JSON from run_evolution_review.py "
+        "(used for artifact anti-spam closure)",
+    )
     args = parser.parse_args()
 
     result = submit_proposal(
@@ -354,6 +371,7 @@ def main() -> int:
         receipts_dir=args.receipts_dir,
         lock_dir=args.lock_dir,
         tracker_dir=args.tracker_dir,
+        evidence_path=args.evidence,
     )
 
     print(json.dumps(result, indent=2, sort_keys=True))

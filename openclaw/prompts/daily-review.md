@@ -76,7 +76,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      - 如果 `recommendation` 为 `evidence_sufficient`：按 `evolution-review.md` 和 `proposal-generation.md` 生成 proposal
    - **提交 proposal 必须经过 budget firewall**（不允许直接调用 create_shadow_strategy.py）：
      python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --dry-run
-     python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db
+     python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --evidence data/evolution/evidence-latest.json
    - 如果有 active shadow experiment，检查是否需要评估（参考 promotion-trigger.md）：
      - 运行 #40 paired evaluation（必须绑定版本正确的 Eval artifacts）：
        python scripts/evaluate_shadow_experiment.py --db data/trader.db --strategy-key <key> --baseline-version <base> --candidate-version <shadow> --baseline-eval <path> --candidate-eval <path> --output data/evolution/experiments/<id>/paired-eval-latest.json
@@ -85,7 +85,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
        decision, exp_id = process_experiment_report(report, experiment_id)
        if decision.should_send:
            # 实际发送通知...
-           record_notification_sent(experiment_id, evaluation, tracker_dir=tracker_dir)
+           record_notification_sent(experiment_id, decision.payload or {})
      - 或者手动分步（效果相同）：
        python scripts/sync_experiment_report.py --report <paired-eval.json> --experiment-id <id>
        然后检查 should_notify 并在发送后调用 record_notification_sent

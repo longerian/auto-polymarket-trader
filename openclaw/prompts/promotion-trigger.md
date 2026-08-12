@@ -89,10 +89,13 @@ python scripts/sync_experiment_report.py \
 ```python
 from trader.evolution_notifications import process_experiment_report, record_notification_sent
 
+# report = paired-eval JSON dict loaded from file
+# experiment_id = the experiment's ID
 decision, exp_id = process_experiment_report(report, experiment_id)
 if decision.should_send:
-    # 实际发送通知...
-    record_notification_sent(experiment_id, evaluation, tracker_dir=tracker_dir)
+    # 实际发送通知 (Discord/Telegram/etc)...
+    # Then close the notification lifecycle:
+    record_notification_sent(experiment_id, decision.payload or {}, tracker_dir=None)
 ```
 
 或者手动分步：
