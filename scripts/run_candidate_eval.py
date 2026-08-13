@@ -162,6 +162,20 @@ CASE_SET: tuple[ConformanceCase, ...] = (
         ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
         expected_decision="blocked",  # DEFAULT; overridden by oracle for specific defs
     ),
+    # 7. Evidence-threshold boundary — tests minimum_evidence_sources parameter.
+    # _build_research() generates exactly the definition's minimum_evidence_sources,
+    # so this case should PASS for any valid definition (evidence is sufficient).
+    # With N-1 evidence sources it would BLOCK — tested separately in regression.
+    ConformanceCase(
+        case_id="evidence-threshold-pass",
+        category="evidence",
+        description="Sufficient evidence sources — passes for any valid definition.",
+        home_bid=Decimal("0.55"), home_ask=Decimal("0.60"),
+        draw_bid=Decimal("0.18"), draw_ask=Decimal("0.22"),
+        away_bid=Decimal("0.08"), away_ask=Decimal("0.10"),
+        ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
+        expected_decision="pass",
+    ),
 )
 
 
@@ -234,25 +248,52 @@ def _build_market(case: ConformanceCase) -> FootballMarket:
     )
 
 
-def _build_research(case: ConformanceCase) -> ResearchAssessment:
+# Pre-built evidence pools for generating the required number of distinct sources.
+_EVIDENCE_POOL: tuple[Evidence, ...] = (
+    Evidence(
+        claim="Home is strong.",
+        source_url="https://example.com/home",
+        source_name="home-official",
+    ),
+    Evidence(
+        claim="Away is weak.",
+        source_url="https://example.org/away",
+        source_name="away-official",
+    ),
+    Evidence(
+        claim="Home has good recent form.",
+        source_url="https://example.net/form",
+        source_name="form-analyst",
+    ),
+    Evidence(
+        claim="Away has defensive issues.",
+        source_url="https://example.edu/stats",
+        source_name="stats-provider",
+    ),
+    Evidence(
+        claim="Head-to-head favors home.",
+        source_url="https://example.io/h2h",
+        source_name="h2h-database",
+    ),
+)
+
+
+def _build_research(
+    case: ConformanceCase,
+    definition: StrategyDefinitionConfig,
+) -> ResearchAssessment:
+    """Build research with enough evidence sources for the tested definition."""
+    min_sources = int(definition.parameters.get("minimum_evidence_sources", "2"))
+    # Always supply at least min_sources distinct evidence entries;
+    # cap at the pool size (5 is enough for any reasonable threshold).
+    evidence = _EVIDENCE_POOL[:max(min_sources, 2)]
     return ResearchAssessment(
         market_id=f"market-{case.case_id}",
         researched_at=datetime(2026, 7, 31, tzinfo=UTC),
         ranking=case.ranking,
         confidence=Confidence.HIGH,
         market_consistency=MarketConsistency.ALIGNED,
-        evidence=(
-            Evidence(
-                claim="Home is strong.",
-                source_url="https://example.com/home",
-                source_name="home-official",
-            ),
-            Evidence(
-                claim="Away is weak.",
-                source_url="https://example.org/away",
-                source_name="away-official",
-            ),
-        ),
+        evidence=evidence,
         veto_reasons=case.veto_reasons,
         limitations=() if not case.veto_reasons else case.veto_reasons,
         contrary_case="Away may threaten." if not case.veto_reasons else "Veto active.",
@@ -285,7 +326,7 @@ def _run_conformance_case(
     Uses definition-aware oracle to derive expected_decision.
     """
     market = _build_market(case)
-    research = _build_research(case)
+    research = _build_research(case, definition)
 
     # Definition-aware oracle: derive expected_decision from actual params
     expected_decision = _derive_expected_decision(case, definition)

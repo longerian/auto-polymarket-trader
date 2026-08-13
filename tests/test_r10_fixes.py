@@ -300,3 +300,162 @@ class TestRealProducerOutput:
         assert result is not None
         assert result["eval_run_id"] == artifact["eval_run_id"]
         assert result["output_hash"] == artifact["output_hash"]
+
+
+class TestEvidenceThresholdScaling:
+    """R14 regression: minimum_evidence_sources scaling.
+
+    When a candidate definition requires 3 (or more) evidence sources,
+    the fixture research must supply enough evidence so that PASS-capable
+    cases are not falsely blocked.
+    """
+
+    def test_three_evidence_sources_suite_passes(self, tmp_path: Path) -> None:
+        """Definition with minimum_evidence_sources=3 should still pass the
+        full default conformance suite (evidence fixtures scale up)."""
+        from scripts.run_candidate_eval import produce_candidate_eval_run
+
+        db_path = tmp_path / "trader.db"
+        params = {
+            "minimum_top_probability": "0.38",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+            "minimum_evidence_sources": "3",
+        }
+        _make_fixture_db(db_path, params=params)
+
+        artifact = produce_candidate_eval_run(
+            db_path, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        assert artifact is not None
+        # The evidence-threshold-pass case must pass (not falsely blocked)
+        evidence_case = [
+            cr for cr in artifact["case_results"]
+            if cr["case_id"] == "evidence-threshold-pass"
+        ][0]
+        assert evidence_case["actual_outcome"] == "pass", (
+            f"Expected pass but got {evidence_case['actual_outcome']} "
+            f"(error: {evidence_case['error']})"
+        )
+        assert evidence_case["conformance_passed"] is True
+        # Overall suite should pass (all cases conform)
+        assert artifact["passed"] is True, (
+            f"Suite failed with minimum_evidence_sources=3: "
+            f"{[cr for cr in artifact['case_results'] if not cr['conformance_passed']]}"
+        )
+
+    def test_evidence_threshold_block_with_insufficient_sources(
+        self, tmp_path: Path
+    ) -> None:
+        """When research supplies fewer sources than required, it must BLOCK."""
+        from scripts.run_candidate_eval import (
+            produce_candidate_eval_run,
+            ConformanceCase,
+        )
+        from trader.models import Evidence, Outcome
+
+        db_path = tmp_path / "trader.db"
+        params = {
+            "minimum_top_probability": "0.38",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+            "minimum_evidence_sources": "3",
+        }
+        _make_fixture_db(db_path, params=params)
+
+        # Override _build_research by creating a case with only 2 evidence
+        # sources in-line — we test the blocker path directly
+        from scripts.run_candidate_eval import _build_market
+        from trader.models import ResearchAssessment, Confidence, MarketConsistency
+        from trader.strategy_versions import research_blockers_for_definition
+        from scripts.run_candidate_eval import _load_definition_from_db
+        from datetime import datetime, UTC
+
+        definition = _load_definition_from_db(db_path, "football_1x2_bounded_loss", "1.2.0")
+        assert definition is not None
+
+        case = ConformanceCase(
+            case_id="insufficient-evidence",
+            category="evidence",
+            description="Only 2 sources but definition requires 3.",
+            home_bid=Decimal("0.55"), home_ask=Decimal("0.60"),
+            draw_bid=Decimal("0.18"), draw_ask=Decimal("0.22"),
+            away_bid=Decimal("0.08"), away_ask=Decimal("0.10"),
+            ranking=(Outcome.HOME, Outcome.DRAW, Outcome.AWAY),
+            expected_decision="blocked",
+        )
+        market = _build_market(case)
+        research = ResearchAssessment(
+            market_id=f"market-{case.case_id}",
+            researched_at=datetime(2026, 7, 31, tzinfo=UTC),
+            ranking=case.ranking,
+            confidence=Confidence.HIGH,
+            market_consistency=MarketConsistency.ALIGNED,
+            evidence=(
+                Evidence(
+                    claim="Home is strong.",
+                    source_url="https://example.com/home",
+                    source_name="home-official",
+                ),
+                Evidence(
+                    claim="Away is weak.",
+                    source_url="https://example.org/away",
+                    source_name="away-official",
+                ),
+            ),
+            veto_reasons=(),
+            limitations=(),
+            contrary_case="None.",
+            summary="Test.",
+        )
+        blockers = research_blockers_for_definition(definition, market, research)
+        assert any("independent publishers" in b for b in blockers), (
+            f"Expected evidence source blocker, got: {blockers}"
+        )
+
+    def test_two_vs_three_sources_different_behavior(self, tmp_path: Path) -> None:
+        """A/B: same PASS-capable market, but one definition needs 2 sources
+        and the other needs 3. Both should conformance-pass because _build_research
+        scales evidence to match the definition."""
+        from scripts.run_candidate_eval import produce_candidate_eval_run
+
+        db_2 = tmp_path / "db_2.db"
+        db_3 = tmp_path / "db_3.db"
+
+        params_2 = {
+            "minimum_top_probability": "0.38",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+            "minimum_evidence_sources": "2",
+        }
+        params_3 = dict(params_2)
+        params_3["minimum_evidence_sources"] = "3"
+        _make_fixture_db(db_2, params=params_2)
+        _make_fixture_db(db_3, params=params_3)
+
+        artifact_2 = produce_candidate_eval_run(
+            db_2, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        artifact_3 = produce_candidate_eval_run(
+            db_3, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        assert artifact_2 is not None
+        assert artifact_3 is not None
+        # Both suites should fully pass — evidence scales with definition
+        assert artifact_2["passed"] is True
+        assert artifact_3["passed"] is True
