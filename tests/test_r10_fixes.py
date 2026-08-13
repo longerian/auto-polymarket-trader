@@ -23,6 +23,8 @@ def _make_fixture_db(
     *,
     version: str = "1.2.0",
     params: dict[str, str] | None = None,
+    lifecycle: str = "shadow",
+    row_id: int = 2,
 ) -> None:
     """Create a strategy_definitions table for testing."""
     if params is None:
@@ -55,8 +57,8 @@ def _make_fixture_db(
     conn.execute(
         """INSERT OR REPLACE INTO strategy_definitions
            (id, strategy_key, version, lifecycle, code_revision, parameters_json)
-           VALUES (2, 'football_1x2_bounded_loss', ?, 'shadow', 'rev2', ?)""",
-        (version, params_json),
+           VALUES (?, 'football_1x2_bounded_loss', ?, ?, 'rev2', ?)""",
+        (row_id, version, lifecycle, params_json),
     )
     conn.commit()
     conn.close()
@@ -459,3 +461,303 @@ class TestEvidenceThresholdScaling:
         # Both suites should fully pass — evidence scales with definition
         assert artifact_2["passed"] is True
         assert artifact_3["passed"] is True
+
+    def test_six_evidence_sources_suite_passes(self, tmp_path: Path) -> None:
+        """Regression: N=6 must not be silently capped at 5.
+
+        The evidence generator must produce 6 distinct sources so the
+        suite remains self-consistent for definitions that require 6.
+        """
+        from scripts.run_candidate_eval import produce_candidate_eval_run
+
+        db_path = tmp_path / "trader.db"
+        params = {
+            "minimum_top_probability": "0.38",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+            "minimum_evidence_sources": "6",
+        }
+        _make_fixture_db(db_path, params=params)
+
+        artifact = produce_candidate_eval_run(
+            db_path, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        assert artifact is not None
+        # All PASS-capable cases must pass (evidence scaled to 6)
+        assert artifact["passed"] is True, (
+            f"Suite failed with minimum_evidence_sources=6: "
+            f"{[cr for cr in artifact['case_results'] if not cr['conformance_passed']]}"
+        )
+
+
+class TestConformancePipelineE2E:
+    """R15 E2E: exercise run_conformance_pipeline.py end-to-end.
+
+    Verifies the canonical wrapper wires baseline + candidate conformance
+    artifacts into the real #40 paired evaluator, producing version-bound
+    outputs without any lifecycle/config/live mutation.
+    """
+
+    @staticmethod
+    def _build_full_fixture_db(db_path: Path) -> None:
+        """Build a fixture DB with all tables needed by #40 paired evaluator."""
+        import random
+        conn = sqlite3.connect(db_path)
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS strategy_definitions (
+              id INTEGER PRIMARY KEY,
+              strategy_key TEXT NOT NULL,
+              version TEXT NOT NULL,
+              lifecycle TEXT NOT NULL,
+              payload_schema_version INTEGER NOT NULL,
+              parameters_json TEXT NOT NULL,
+              code_revision TEXT NOT NULL,
+              created_at TEXT NOT NULL,
+              UNIQUE(strategy_key, version)
+            );
+            CREATE TABLE IF NOT EXISTS markets (
+              market_id TEXT PRIMARY KEY,
+              event_id TEXT NOT NULL,
+              league TEXT NOT NULL,
+              title TEXT NOT NULL,
+              starts_at TEXT NOT NULL,
+              rules TEXT NOT NULL,
+              rules_verified INTEGER NOT NULL,
+              neg_risk INTEGER NOT NULL,
+              payload_json TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS market_snapshots (
+              id INTEGER PRIMARY KEY,
+              market_id TEXT NOT NULL,
+              captured_at TEXT NOT NULL,
+              payload_json TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS research_runs (
+              id TEXT PRIMARY KEY,
+              market_id TEXT NOT NULL,
+              phase TEXT NOT NULL,
+              created_at TEXT NOT NULL,
+              assessment_json TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS strategies (
+              id TEXT PRIMARY KEY,
+              research_id TEXT NOT NULL,
+              market_id TEXT NOT NULL,
+              mode TEXT NOT NULL,
+              is_baseline INTEGER NOT NULL DEFAULT 0,
+              status TEXT NOT NULL,
+              valid_until TEXT NOT NULL,
+              payload_json TEXT NOT NULL,
+              strategy_definition_id INTEGER,
+              market_snapshot_id INTEGER,
+              decision_phase TEXT,
+              payload_schema_version INTEGER,
+              definition_lifecycle TEXT,
+              parameters_json TEXT,
+              code_revision TEXT,
+              created_at TEXT
+            );
+            CREATE TABLE IF NOT EXISTS strategy_results (
+              strategy_id TEXT PRIMARY KEY,
+              market_id TEXT NOT NULL,
+              resolved_at TEXT NOT NULL,
+              winning_outcome TEXT NOT NULL,
+              decision_hit INTEGER NOT NULL,
+              decision_return_per_share TEXT NOT NULL,
+              execution_status TEXT NOT NULL,
+              executed_shares TEXT,
+              executed_cost TEXT,
+              fee_amount TEXT,
+              payout TEXT,
+              realized_pnl TEXT,
+              payload_json TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS market_resolutions (
+              market_id TEXT PRIMARY KEY,
+              resolved_at TEXT NOT NULL,
+              winning_outcome TEXT NOT NULL,
+              source TEXT NOT NULL,
+              payload_json TEXT NOT NULL
+            );
+            """
+        )
+        # Strategy definitions
+        baseline_params = json.dumps({
+            "minimum_top_probability": "0.38",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+            "minimum_evidence_sources": "2",
+        })
+        candidate_params = json.dumps({
+            "minimum_top_probability": "0.42",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+            "minimum_evidence_sources": "2",
+        })
+        conn.executemany(
+            """INSERT INTO strategy_definitions
+               (id, strategy_key, version, lifecycle, payload_schema_version,
+                parameters_json, code_revision, created_at)
+               VALUES(?, ?, ?, ?, ?, ?, ?, ?)""",
+            [
+                (1, "football_1x2_bounded_loss", "1.1.1", "live", 2,
+                 baseline_params, "rev1", "2026-01-01T00:00:00Z"),
+                (2, "football_1x2_bounded_loss", "1.2.0", "shadow", 2,
+                 candidate_params, "rev2", "2026-08-01T00:00:00Z"),
+            ],
+        )
+        # 35 paired samples
+        random.seed(42)
+        for i in range(35):
+            market_id = f"market_{i:04d}"
+            research_id = f"research_{i:04d}"
+            conn.execute(
+                """INSERT INTO markets(market_id, event_id, league, title, starts_at,
+                   rules, rules_verified, neg_risk, payload_json)
+                   VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (market_id, f"event_{i}", "epl", f"Match {i}",
+                 "2026-08-01T00:00:00Z", "rules", 1, 0, "{}"),
+            )
+            conn.execute(
+                """INSERT INTO market_snapshots(id, market_id, captured_at, payload_json)
+                   VALUES(?, ?, ?, ?)""",
+                (i + 1, market_id, "2026-08-01T00:00:00Z", "{}"),
+            )
+            conn.execute(
+                """INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+                   VALUES(?, ?, ?, ?, ?)""",
+                (research_id, market_id, "T24", "2026-08-01T00:00:00Z", "{}"),
+            )
+            conn.execute(
+                """INSERT INTO market_resolutions(market_id, resolved_at, winning_outcome, source, payload_json)
+                   VALUES(?, ?, ?, ?, ?)""",
+                (market_id, "2026-08-10T12:00:00Z", "home_win", "polymarket", "{}"),
+            )
+            base_hit = 1 if (i + int(random.random() * 2)) % 2 == 0 else 0
+            shadow_hit = 1 if i % 5 != 0 else 0
+            for strat_id, def_id, hit, is_baseline in [
+                (f"strat_base_{i:04d}", 1, base_hit, 1),
+                (f"strat_shadow_{i:04d}", 2, shadow_hit, 0),
+            ]:
+                payload = json.dumps({"risk_budget_multiplier": "0.5"})
+                conn.execute(
+                    """INSERT INTO strategies(
+                        id, research_id, market_id, mode, is_baseline, status, valid_until,
+                        payload_json, strategy_definition_id, market_snapshot_id, decision_phase,
+                        payload_schema_version, definition_lifecycle, parameters_json,
+                        code_revision, created_at
+                    ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        strat_id, research_id, market_id, "decision", is_baseline,
+                        "active", "2026-08-10T00:00:00Z", payload,
+                        def_id, i + 1, "t24",
+                        2, "live" if is_baseline else "shadow", "{}",
+                        "rev1" if is_baseline else "rev2",
+                        "2026-08-01T00:00:00Z",
+                    ),
+                )
+                ret_per_share = "8.5" if hit else "-10.0"
+                conn.execute(
+                    """INSERT INTO strategy_results(
+                        strategy_id, market_id, resolved_at, winning_outcome,
+                        decision_hit, decision_return_per_share, execution_status,
+                        executed_shares, executed_cost, fee_amount, payout, realized_pnl,
+                        payload_json
+                    ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (
+                        strat_id, market_id, "2026-08-10T12:00:00Z", "home_win",
+                        hit, ret_per_share, "executed",
+                        "10", "10.0", "0.5", "18.5" if hit else "0",
+                        "8.5" if hit else "-10.5",
+                        "{}",
+                    ),
+                )
+        conn.commit()
+        conn.close()
+
+    def test_pipeline_produces_version_bound_artifacts(self, tmp_path: Path) -> None:
+        """run_conformance_pipeline.py produces baseline + candidate artifacts
+        and a paired-eval-latest.json through the real #40 evaluator."""
+        import subprocess
+        import sys
+
+        db_path = tmp_path / "trader.db"
+        self._build_full_fixture_db(db_path)
+
+        output_dir = tmp_path / "evolution" / "test-experiment"
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(Path(__file__).resolve().parent.parent / "scripts" / "run_conformance_pipeline.py"),
+                "--db", str(db_path),
+                "--strategy-key", "football_1x2_bounded_loss",
+                "--baseline-version", "1.1.1",
+                "--candidate-version", "1.2.0",
+                "--experiment-id", "test-exp-001",
+                "--output-dir", str(output_dir),
+            ],
+            cwd=str(Path(__file__).resolve().parent.parent),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert result.returncode in (0, 1), (
+            f"Pipeline failed unexpectedly: stdout={result.stdout}, stderr={result.stderr}"
+        )
+
+        # 1. Baseline artifact is version-bound to baseline definition
+        baseline_path = output_dir / "baseline-1.1.1.json"
+        assert baseline_path.exists(), f"Missing {baseline_path}"
+        baseline_artifact = json.loads(baseline_path.read_text())
+        assert baseline_artifact["version"] == "1.1.1"
+        assert baseline_artifact["strategy_key"] == "football_1x2_bounded_loss"
+        assert "eval_run_id" in baseline_artifact
+        assert "output_hash" in baseline_artifact
+
+        # 2. Candidate artifact is version-bound to candidate definition
+        candidate_path = output_dir / "candidate-1.2.0.json"
+        assert candidate_path.exists(), f"Missing {candidate_path}"
+        candidate_artifact = json.loads(candidate_path.read_text())
+        assert candidate_artifact["version"] == "1.2.0"
+        assert candidate_artifact["strategy_key"] == "football_1x2_bounded_loss"
+        assert "eval_run_id" in candidate_artifact
+        assert "output_hash" in candidate_artifact
+
+        # 3. Both are conformance-self-consistent
+        assert "passed" in baseline_artifact
+        assert "passed" in candidate_artifact
+        assert "case_results" in baseline_artifact
+        assert "case_results" in candidate_artifact
+
+        # 4. paired-eval-latest.json is produced by the real #40 evaluator
+        paired_path = output_dir / "paired-eval-latest.json"
+        assert paired_path.exists(), f"Missing {paired_path}"
+        paired_report = json.loads(paired_path.read_text())
+        assert "evidence_bundle" in paired_report or "promotion_gate" in paired_report, (
+            f"Unexpected paired report structure: {list(paired_report.keys())}"
+        )
+
+        # 5. No lifecycle/config/live mutation — DB definitions unchanged
+        conn = sqlite3.connect(db_path)
+        rows = conn.execute(
+            "SELECT version, lifecycle FROM strategy_definitions ORDER BY version"
+        ).fetchall()
+        conn.close()
+        versions = {row[0]: row[1] for row in rows}
+        assert versions.get("1.1.1") == "live"
+        assert versions.get("1.2.0") == "shadow"

@@ -248,34 +248,45 @@ def _build_market(case: ConformanceCase) -> FootballMarket:
     )
 
 
-# Pre-built evidence pools for generating the required number of distinct sources.
-_EVIDENCE_POOL: tuple[Evidence, ...] = (
-    Evidence(
-        claim="Home is strong.",
-        source_url="https://example.com/home",
-        source_name="home-official",
-    ),
-    Evidence(
-        claim="Away is weak.",
-        source_url="https://example.org/away",
-        source_name="away-official",
-    ),
-    Evidence(
-        claim="Home has good recent form.",
-        source_url="https://example.net/form",
-        source_name="form-analyst",
-    ),
-    Evidence(
-        claim="Away has defensive issues.",
-        source_url="https://example.edu/stats",
-        source_name="stats-provider",
-    ),
-    Evidence(
-        claim="Head-to-head favors home.",
-        source_url="https://example.io/h2h",
-        source_name="h2h-database",
-    ),
-)
+def _generate_evidence(n: int) -> tuple[Evidence, ...]:
+    """Generate exactly *n* distinct evidence sources deterministically.
+
+    No finite pool — produces as many unique URL + publisher pairs as the
+    tested definition requires.
+    """
+    templates = (
+        ("Home is strong.", "home-official"),
+        ("Away is weak.", "away-official"),
+        ("Home has good recent form.", "form-analyst"),
+        ("Away has defensive issues.", "stats-provider"),
+        ("Head-to-head favors home.", "h2h-database"),
+        ("Injury report confirms home advantage.", "injury-report"),
+        ("Weather conditions favor home side.", "weather-data"),
+        ("Tactical analysis supports home win.", "tactical-analyst"),
+        ("Historical data confirms home dominance.", "historical-data"),
+        ("Expert consensus favors home.", "expert-consensus"),
+    )
+    domains = (
+        "example.com", "example.org", "example.net", "example.edu",
+        "example.io", "example.dev", "example.co", "example.ai",
+        "example.biz", "example.info",
+    )
+    evidence = []
+    for i in range(max(n, 2)):
+        claim, publisher = templates[i % len(templates)]
+        domain = domains[i % len(domains)]
+        # Ensure uniqueness even when n > len(templates)
+        if i >= len(templates):
+            publisher = f"{publisher}-{i}"
+            domain = f"{domain}-{i}"
+        evidence.append(
+            Evidence(
+                claim=f"{claim} (source {i + 1})",
+                source_url=f"https://{domain}/source-{i + 1}",
+                source_name=publisher,
+            )
+        )
+    return tuple(evidence)
 
 
 def _build_research(
@@ -284,9 +295,7 @@ def _build_research(
 ) -> ResearchAssessment:
     """Build research with enough evidence sources for the tested definition."""
     min_sources = int(definition.parameters.get("minimum_evidence_sources", "2"))
-    # Always supply at least min_sources distinct evidence entries;
-    # cap at the pool size (5 is enough for any reasonable threshold).
-    evidence = _EVIDENCE_POOL[:max(min_sources, 2)]
+    evidence = _generate_evidence(min_sources)
     return ResearchAssessment(
         market_id=f"market-{case.case_id}",
         researched_at=datetime(2026, 7, 31, tzinfo=UTC),
