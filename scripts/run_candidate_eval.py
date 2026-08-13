@@ -272,7 +272,7 @@ def _generate_evidence(n: int) -> tuple[Evidence, ...]:
         "example.biz", "example.info",
     )
     evidence = []
-    for i in range(max(n, 2)):
+    for i in range(n):
         claim, publisher = templates[i % len(templates)]
         domain = domains[i % len(domains)]
         # Ensure uniqueness even when n > len(templates)

@@ -494,6 +494,53 @@ class TestEvidenceThresholdScaling:
             f"{[cr for cr in artifact['case_results'] if not cr['conformance_passed']]}"
         )
 
+    def test_n1_vs_n2_evidence_boundary(self, tmp_path: Path) -> None:
+        """N=1 boundary: _generate_evidence(1) returns exactly 1 source.
+
+        A/B: same strong market, definition A requires 1 source, B requires 2.
+        Both should conformance-pass (evidence scales exactly to definition).
+        _generate_evidence(1) must NOT silently return 2.
+        """
+        from scripts.run_candidate_eval import _generate_evidence, produce_candidate_eval_run
+
+        # Unit: _generate_evidence(1) returns exactly 1
+        evidence_1 = _generate_evidence(1)
+        assert len(evidence_1) == 1, (
+            f"Expected exactly 1 evidence, got {len(evidence_1)}"
+        )
+
+        db_1 = tmp_path / "db_n1.db"
+        db_2 = tmp_path / "db_n2.db"
+        base_params = {
+            "minimum_top_probability": "0.38",
+            "minimum_top_gap": "0.08",
+            "strong_top_probability": "0.55",
+            "strong_top_gap": "0.20",
+            "standard_risk_multiplier": "0.50",
+            "strong_risk_multiplier": "0.80",
+            "max_loss_fraction": "0.05",
+        }
+        params_1 = dict(base_params)
+        params_1["minimum_evidence_sources"] = "1"
+        params_2 = dict(base_params)
+        params_2["minimum_evidence_sources"] = "2"
+        _make_fixture_db(db_1, params=params_1)
+        _make_fixture_db(db_2, params=params_2)
+
+        artifact_1 = produce_candidate_eval_run(
+            db_1, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        artifact_2 = produce_candidate_eval_run(
+            db_2, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        assert artifact_1 is not None
+        assert artifact_2 is not None
+        # Both suites should fully pass
+        assert artifact_1["passed"] is True
+        assert artifact_2["passed"] is True
+
 
 class TestConformancePipelineE2E:
     """R15 E2E: exercise run_conformance_pipeline.py end-to-end.
