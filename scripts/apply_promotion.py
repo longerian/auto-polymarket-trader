@@ -84,6 +84,11 @@ def main() -> int:
         default=None,
         help="Override experiment tracker directory",
     )
+    common.add_argument(
+        "--parameters-hash",
+        default=None,
+        help="Parameters hash the human reviewed (candidate definition identity)",
+    )
 
     subparsers.add_parser(
         "promote", parents=[common], help="Promote candidate → live (retire old live)"
@@ -115,6 +120,7 @@ def main() -> int:
             rationale=args.rationale,
             audit_dir=args.audit_dir,
             tracker_dir=args.tracker_dir,
+            expected_parameters_hash=args.parameters_hash,
         )
     except PromotionError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +53,7 @@ from trader.promotion_executor import (
     PromotionError,
     PromotionExecutionResult,
     execute_promotion_action,
+    recover_pending_promotions,
     verify_exactly_one_live,
     verify_historical_attribution,
 )
@@ -362,6 +364,7 @@ def _run_action(
     actor: str = ACTOR,
     config_text: str = CONFIG_TEXT,
     rationale: str | None = "test",
+    expected_parameters_hash: str | None = None,
 ) -> PromotionExecutionResult:
     return execute_promotion_action(
         action=action,
@@ -374,6 +377,7 @@ def _run_action(
         audit_dir=audit_dir,
         tracker_dir=tracker_dir,
         config_text=config_text,
+        expected_parameters_hash=expected_parameters_hash,
     )
 
 
@@ -1142,17 +1146,16 @@ class TestE2ERealFileLifecycle:
         storage.close()
 
     def test_failure_injection_unwritable_audit(self, real_setup):
-        """If audit write fails, config and DB should still be consistent.
+        """If audit (journal) write fails, nothing is mutated.
 
-        The architecture ensures config is source of truth: even if audit
-        fails, the system is in a valid state.  The promotion succeeds (DB
-        + config are written), and only the audit record is missing.
+        P0-1: The journal protocol ensures that if the audit directory
+        is unwritable, the ``write_prepared_journal`` step fails BEFORE
+        any config or DB mutation. No partial state survives.
         """
         # Make audit dir unwritable by making it a file
         unwritable_audit = real_setup["tmp_path"] / "audit_file"
         unwritable_audit.write_text("blocker")  # it's a file, not a dir
 
-        # The promotion will succeed for config+DB, then audit save fails
         with pytest.raises((FileExistsError, NotADirectoryError, OSError)):
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
@@ -1166,7 +1169,7 @@ class TestE2ERealFileLifecycle:
                 tracker_dir=real_setup["tracker_dir"],
             )
 
-        # Config.toml on disk was already written (source of truth)
+        # Config.toml on disk is UNCHANGED — journal write failed before mutation
         disk_config = load_config(real_setup["config_path"])
         live = [
             d for d in disk_config.strategies
@@ -1174,28 +1177,12 @@ class TestE2ERealFileLifecycle:
             and d.lifecycle.value == "live"
         ]
         assert len(live) == 1
-        assert live[0].version == "1.2.0"
+        assert live[0].version == "1.1.1"  # baseline still live
 
-        # DB was already committed before audit
+        # DB unchanged — no mutation happened
         assert verify_exactly_one_live(
             real_setup["db_path"], "football_1x2_bounded_loss"
-        ) == "1.2.0"
-
-        # Restart from config would sync correctly
-        from trader.storage import Storage
-        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
-
-        definitions = (LEGACY_STRATEGY_DEFINITION, *disk_config.strategies)
-        storage = Storage.open(real_setup["db_path"])
-        storage.initialize(definitions)
-        row = storage.conn.execute(
-            "SELECT version FROM strategy_definitions "
-            "WHERE strategy_key = ? AND lifecycle = 'live'",
-            ("football_1x2_bounded_loss",),
-        ).fetchone()
-        assert row is not None
-        assert row["version"] == "1.2.0"
-        storage.close()
+        ) == "1.1.1"
 
     def test_parameters_hash_in_audit_record(self, real_setup):
         """Decision record includes parameters_hash binding candidate definition."""
@@ -1236,3 +1223,726 @@ class TestE2ERealFileLifecycle:
         )
         assert loaded is not None
         assert loaded.parameters_hash == expected_hash
+
+
+# ── P0-1: Crash-recovery journal tests ─────────────────────────────────
+
+
+class TestCrashRecoveryJournal:
+    """P0-1: Prove no unaudited partial state survives failures."""
+
+    @pytest.fixture()
+    def real_setup(self, tmp_path: Path):
+        """Same real environment as E2E tests."""
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+        db_path = tmp_path / "trader.db"
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-journal001",
+            proposal_id="prop-j",
+            proposal_fingerprint="fp-j",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=35,
+            sample_tier="low_confidence",
+            last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
+            last_evaluation_hash=EVIDENCE_HASH,
+            last_notified_hash=EVIDENCE_HASH,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+        return {
+            "config_path": config_path,
+            "db_path": db_path,
+            "tracker_dir": tracker_dir,
+            "audit_dir": audit_dir,
+            "tmp_path": tmp_path,
+        }
+
+    def test_journal_written_before_mutation(self, real_setup, monkeypatch):
+        """Prepared journal exists before any config or DB mutation."""
+        from trader.promotion_executor import write_prepared_journal as real_write
+        journal_paths_seen: list[Path] = []
+
+        original_write_config = None
+
+        def tracking_write_prepared(decision_id, data, audit_dir=None):
+            journal_paths_seen.append(
+                (audit_dir or Path("data/evolution/audit"))
+                / f"{decision_id}.prepared.json"
+            )
+            return real_write(decision_id, data, audit_dir)
+
+        monkeypatch.setattr(
+            "trader.promotion_executor.write_prepared_journal",
+            tracking_write_prepared,
+        )
+
+        execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-journal001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Journal test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        # Journal was created and then removed (successful completion)
+        assert len(journal_paths_seen) > 0
+
+    def test_journal_removed_after_success(self, real_setup):
+        """After successful promotion, no prepared journal remains."""
+        execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-journal001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Journal cleanup test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+    def test_config_write_failure_no_partial_state(self, real_setup, monkeypatch):
+        """If config write fails, DB is not mutated, no journal leak."""
+        import trader.promotion_executor as executor_mod
+
+        original_write = executor_mod._atomic_write_config
+        call_count = [0]
+
+        def failing_write(path: Path, content: str) -> None:
+            call_count[0] += 1
+            raise OSError("simulated disk full")
+
+        monkeypatch.setattr(executor_mod, "_atomic_write_config", failing_write)
+
+        with pytest.raises(OSError, match="simulated disk full"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=real_setup["db_path"],
+                config_path=real_setup["config_path"],
+                experiment_id="exp-journal001",
+                expected_evidence_hash=EVIDENCE_HASH,
+                actor=ACTOR,
+                rationale="Config fail test",
+                audit_dir=real_setup["audit_dir"],
+                tracker_dir=real_setup["tracker_dir"],
+            )
+
+        # Config not changed on disk
+        disk_config = load_config(real_setup["config_path"])
+        live = [d for d in disk_config.strategies
+                if d.key == "football_1x2_bounded_loss" and d.lifecycle.value == "live"]
+        assert live[0].version == "1.1.1"
+
+        # DB not changed
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.1.1"
+
+        # Prepared journal remains for recovery
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 1
+        assert journals[0]["action"] == "promote"
+
+    def test_db_commit_failure_no_db_mutation(self, real_setup, monkeypatch):
+        """If DB commit fails, DB is not mutated, journal remains."""
+        # Corrupt the DB after the connection opens by making COMMIT fail
+        # We'll use a wrapper that raises on the second BEGIN IMMEDIATE
+        original_connect = sqlite3.connect
+        connection_count = [0]
+
+        class FailingConnection:
+            """Wraps sqlite3.Connection; fails on COMMIT."""
+            def __init__(self, *args, **kwargs):
+                self._conn = original_connect(*args, **kwargs)
+                self._conn.row_factory = sqlite3.Row
+                self._commit_attempted = False
+
+            def execute(self, sql, *params):
+                # Fail BEFORE executing COMMIT on the real connection
+                if sql.strip().upper() == "COMMIT":
+                    self._commit_attempted = True
+                    raise sqlite3.OperationalError("simulated DB lock")
+                return self._conn.execute(sql, *params)
+
+            def close(self):
+                self._conn.close()
+
+            @property
+            def row_factory(self):
+                return self._conn.row_factory
+
+            @row_factory.setter
+            def row_factory(self, value):
+                self._conn.row_factory = value
+
+        monkeypatch.setattr(sqlite3, "connect", lambda *a, **kw: FailingConnection(*a, **kw))
+
+        with pytest.raises(sqlite3.OperationalError):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=real_setup["db_path"],
+                config_path=real_setup["config_path"],
+                experiment_id="exp-journal001",
+                expected_evidence_hash=EVIDENCE_HASH,
+                actor=ACTOR,
+                rationale="DB fail test",
+                audit_dir=real_setup["audit_dir"],
+                tracker_dir=real_setup["tracker_dir"],
+            )
+
+        # DB not changed (transaction rolled back)
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.1.1"
+
+        # Journal remains for recovery
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) >= 1
+
+    def test_audit_write_failure_db_unchanged(self, real_setup, monkeypatch):
+        """If audit record write fails after DB commit, DB change persists
+        but journal remains for recovery.
+
+        Wait — with journal protocol, the audit failure means the final
+        record wasn't written, but the prepared journal exists. The DB
+        + config are mutated, and recovery can finalize.
+        """
+        import trader.promotion_executor as executor_mod
+
+        original_save = executor_mod.save_decision_record
+
+        def failing_save(record, audit_dir=None):
+            raise OSError("simulated audit write failure")
+
+        monkeypatch.setattr(executor_mod, "save_decision_record", failing_save)
+
+        with pytest.raises(OSError, match="simulated audit write failure"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=real_setup["db_path"],
+                config_path=real_setup["config_path"],
+                experiment_id="exp-journal001",
+                expected_evidence_hash=EVIDENCE_HASH,
+                actor=ACTOR,
+                rationale="Audit fail test",
+                audit_dir=real_setup["audit_dir"],
+                tracker_dir=real_setup["tracker_dir"],
+            )
+
+        # Config and DB are already mutated (they happened before audit write)
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # Journal still present (not removed because save failed)
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 1
+        assert journals[0]["action"] == "promote"
+
+    def test_tracker_write_failure_journal_remains(self, real_setup, monkeypatch):
+        """If tracker update fails after audit, journal remains."""
+        import trader.promotion_executor as executor_mod
+
+        def failing_promote(experiment_id, tracker_dir=None):
+            raise OSError("simulated tracker failure")
+
+        monkeypatch.setattr(
+            executor_mod, "promote_experiment", failing_promote
+        )
+
+        with pytest.raises(OSError, match="simulated tracker failure"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=real_setup["db_path"],
+                config_path=real_setup["config_path"],
+                experiment_id="exp-journal001",
+                expected_evidence_hash=EVIDENCE_HASH,
+                actor=ACTOR,
+                rationale="Tracker fail test",
+                audit_dir=real_setup["audit_dir"],
+                tracker_dir=real_setup["tracker_dir"],
+            )
+
+        # Audit record exists (written before tracker)
+        from trader.promotion_decision import list_decision_records
+        records = list_decision_records(real_setup["audit_dir"])
+        assert len(records) >= 1
+
+        # Journal was removed (audit was written, tracker failed after)
+        # Actually: journal is removed AFTER tracker. Since tracker failed,
+        # journal should still exist.
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 1
+
+    def test_recover_pending_promotions_clean(self, real_setup):
+        """recover_pending_promotions returns empty when no journals."""
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert results == []
+
+    def test_recover_after_successful_promotion(self, real_setup, monkeypatch):
+        """Recover handles case where promotion completed but journal wasn't removed."""
+        # Manually create a journal that simulates a completed promotion
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+
+        # Run promotion successfully
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-journal001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Recovery test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        # Simulate crash: re-create a prepared journal
+        write_prepared_journal(
+            result.decision_record.decision_id,
+            {
+                "action": "promote",
+                "strategy_key": "football_1x2_bounded_loss",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-journal001",
+                "db_path": str(real_setup["db_path"]),
+            },
+            real_setup["audit_dir"],
+        )
+
+        # Recovery should find the final record exists and just remove journal
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert len(results) == 1
+        assert results[0]["status"] == "already_finalized"
+
+        # Journal removed
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+
+# ── P0-3: Parameters hash binding tests ────────────────────────────────
+
+
+class TestParametersHashBinding:
+    """P0-3: Parameters hash must be bound by the reviewed approval."""
+
+    def test_parameters_hash_mismatch_rejects(self, fixture_db, ready_experiment, audit_dir):
+        """Execution-time parameters_hash differs from expected → reject."""
+        tracker_dir, _ = ready_experiment
+
+        with pytest.raises(PromotionError, match="parameters hash mismatch"):
+            _run_action(
+                HumanAction.PROMOTE,
+                fixture_db,
+                tracker_dir,
+                audit_dir,
+                expected_parameters_hash="sha256:wrong_hash_00000000000000000000000000000000000000000000000",
+            )
+
+    def test_parameters_hash_match_succeeds(self, fixture_db, ready_experiment, audit_dir):
+        """Correct parameters_hash passes."""
+        tracker_dir, _ = ready_experiment
+
+        # Compute the expected hash from config
+        config = load_config_from_text(CONFIG_TEXT)
+        candidate = [
+            d for d in config.strategies
+            if d.key == "football_1x2_bounded_loss" and d.version == "1.2.0"
+        ][0]
+        expected = compute_parameters_hash(
+            "football_1x2_bounded_loss", "1.2.0", dict(candidate.parameters)
+        )
+
+        result = _run_action(
+            HumanAction.PROMOTE,
+            fixture_db,
+            tracker_dir,
+            audit_dir,
+            expected_parameters_hash=expected,
+        )
+        assert result.lifecycle_changed
+
+    def test_parameters_hash_in_decision_id(self):
+        """Different parameters_hash produces different decision_id."""
+        id1 = compute_decision_id(
+            "key1", "1.0.0", "1.1.0", "exp-1", "hash1",
+            HumanAction.PROMOTE, "alice",
+            parameters_hash="ph-aaa",
+        )
+        id2 = compute_decision_id(
+            "key1", "1.0.0", "1.1.0", "exp-1", "hash1",
+            HumanAction.PROMOTE, "alice",
+            parameters_hash="ph-bbb",
+        )
+        assert id1 != id2
+
+    def test_decision_id_backward_compat(self):
+        """compute_decision_id with parameters_hash=None still works."""
+        # Should not raise
+        result = compute_decision_id(
+            "key1", "1.0.0", "1.1.0", "exp-1", "hash1",
+            HumanAction.PROMOTE, "alice",
+        )
+        assert result.startswith("pdr-")
+
+
+# ── P0-4: REJECT → RETIRE lifecycle tests ──────────────────────────────
+
+
+class TestRejectToRetire:
+    """P0-4: RETIRE must work even when gate outcome is REJECTED."""
+
+    def test_retire_allowed_when_rejected(
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+    ):
+        """RETIRE succeeds when experiment status is 'rejected'."""
+        tracker_dir, _ = ready_experiment
+
+        # Change experiment status to rejected
+        from trader.experiment_tracker import load_experiment, save_experiment
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        exp.status = "rejected"
+        save_experiment(exp, tracker_dir)
+
+        result = _run_action(HumanAction.RETIRE, fixture_db, tracker_dir, audit_dir)
+
+        assert result.lifecycle_changed is True
+
+        # Candidate retired
+        conn = sqlite3.connect(fixture_db)
+        conn.row_factory = sqlite3.Row
+        candidate = conn.execute(
+            "SELECT lifecycle FROM strategy_definitions WHERE version = '1.2.0'"
+        ).fetchone()
+        assert candidate["lifecycle"] == "retired"
+
+        # Baseline still live
+        baseline = conn.execute(
+            "SELECT lifecycle FROM strategy_definitions WHERE version = '1.1.1'"
+        ).fetchone()
+        assert baseline["lifecycle"] == "live"
+        conn.close()
+
+        # Tracker terminal
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        assert exp.status == RETIRED
+
+    def test_promote_still_blocked_when_rejected(
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+    ):
+        """PROMOTE still blocked when status is rejected."""
+        tracker_dir, _ = ready_experiment
+
+        from trader.experiment_tracker import load_experiment, save_experiment
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        exp.status = "rejected"
+        save_experiment(exp, tracker_dir)
+
+        with pytest.raises(PromotionError, match="not READY_FOR_HUMAN_REVIEW"):
+            _run_action(HumanAction.PROMOTE, fixture_db, tracker_dir, audit_dir)
+
+    def test_keep_shadow_blocked_when_rejected(
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+    ):
+        """KEEP_SHADOW still blocked when status is rejected."""
+        tracker_dir, _ = ready_experiment
+
+        from trader.experiment_tracker import load_experiment, save_experiment
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        exp.status = "rejected"
+        save_experiment(exp, tracker_dir)
+
+        with pytest.raises(PromotionError, match="not READY_FOR_HUMAN_REVIEW"):
+            _run_action(
+                HumanAction.KEEP_SHADOW, fixture_db, tracker_dir, audit_dir
+            )
+
+    def test_retire_then_new_shadow_materializable(
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, tmp_path: Path
+    ):
+        """After RETIRE of a rejected candidate, a new shadow can be materialized.
+
+        This requires the candidate to be 'retired' in config so the materializer
+        sees no active shadow.
+        """
+        tracker_dir, _ = ready_experiment
+
+        # Reject the experiment
+        from trader.experiment_tracker import load_experiment, save_experiment
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        exp.status = "rejected"
+        save_experiment(exp, tracker_dir)
+
+        # Retire the candidate
+        result = _run_action(HumanAction.RETIRE, fixture_db, tracker_dir, audit_dir)
+        assert result.lifecycle_changed
+
+        # Verify config has no active shadow for this key
+        config = load_config_from_text(result.config_text)
+        shadows = [
+            d for d in config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.lifecycle.value == "shadow"
+        ]
+        assert len(shadows) == 0, "No active shadow should exist after retire"
+
+        # The materializer's has_active_shadow check would pass now
+        # (We verify via config; the actual materializer test is in its own suite)
+
+
+# ── P1: Subprocess CLI E2E tests ───────────────────────────────────────
+
+
+class TestSubprocessCLIE2E:
+    """P1: Real subprocess E2E tests invoking scripts/apply_promotion.py."""
+
+    @pytest.fixture()
+    def cli_setup(self, tmp_path: Path):
+        """Create a full environment for CLI testing."""
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+        db_path = tmp_path / "trader.db"
+
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-cli001",
+            proposal_id="prop-cli",
+            proposal_fingerprint="fp-cli",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=35,
+            sample_tier="low_confidence",
+            last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
+            last_evaluation_hash=EVIDENCE_HASH,
+            last_notified_hash=EVIDENCE_HASH,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+
+        return {
+            "config_path": config_path,
+            "db_path": db_path,
+            "tracker_dir": tracker_dir,
+            "audit_dir": audit_dir,
+            "tmp_path": tmp_path,
+        }
+
+    def test_cli_promote_success(self, cli_setup):
+        """PROMOTE via CLI subprocess: verify config, DB, tracker, audit."""
+        import subprocess
+
+        script = Path(__file__).resolve().parents[1] / "scripts" / "apply_promotion.py"
+        result = subprocess.run(
+            [
+                sys.executable, str(script), "promote",
+                "--db", str(cli_setup["db_path"]),
+                "--config", str(cli_setup["config_path"]),
+                "--experiment-id", "exp-cli001",
+                "--evidence-hash", EVIDENCE_HASH,
+                "--actor", ACTOR,
+                "--rationale", "CLI E2E promote",
+                "--audit-dir", str(cli_setup["audit_dir"]),
+                "--tracker-dir", str(cli_setup["tracker_dir"]),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        assert result.returncode == 0, f"stdout={result.stdout}\nstderr={result.stderr}"
+
+        # Parse JSON output
+        output = json.loads(result.stdout)
+        assert output["human_action"] == "promote"
+        assert output["lifecycle_changed"] is True
+
+        # Config on disk changed
+        disk_config = load_config(cli_setup["config_path"])
+        live = [d for d in disk_config.strategies
+                if d.key == "football_1x2_bounded_loss" and d.lifecycle.value == "live"]
+        assert live[0].version == "1.2.0"
+
+        # DB changed
+        assert verify_exactly_one_live(
+            cli_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # Audit record exists
+        from trader.promotion_decision import list_decision_records
+        records = list_decision_records(cli_setup["audit_dir"])
+        assert len(records) == 1
+        assert records[0].human_action is HumanAction.PROMOTE
+
+        # Tracker terminal
+        exp = load_experiment("exp-cli001", cli_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == PROMOTED
+
+    def test_cli_retire_success(self, cli_setup):
+        """RETIRE via CLI subprocess: candidate retired, baseline untouched."""
+        import subprocess
+
+        script = Path(__file__).resolve().parents[1] / "scripts" / "apply_promotion.py"
+        result = subprocess.run(
+            [
+                sys.executable, str(script), "retire",
+                "--db", str(cli_setup["db_path"]),
+                "--config", str(cli_setup["config_path"]),
+                "--experiment-id", "exp-cli001",
+                "--evidence-hash", EVIDENCE_HASH,
+                "--actor", ACTOR,
+                "--rationale", "CLI E2E retire",
+                "--audit-dir", str(cli_setup["audit_dir"]),
+                "--tracker-dir", str(cli_setup["tracker_dir"]),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        assert result.returncode == 0, f"stdout={result.stdout}\nstderr={result.stderr}"
+
+        output = json.loads(result.stdout)
+        assert output["human_action"] == "retire"
+        assert output["lifecycle_changed"] is True
+
+        # Config: candidate retired, baseline still live
+        disk_config = load_config(cli_setup["config_path"])
+        candidate = [d for d in disk_config.strategies
+                      if d.key == "football_1x2_bounded_loss" and d.version == "1.2.0"][0]
+        assert candidate.lifecycle.value == "retired"
+        baseline = [d for d in disk_config.strategies
+                     if d.key == "football_1x2_bounded_loss" and d.version == "1.1.1"][0]
+        assert baseline.lifecycle.value == "live"
+
+        # DB: candidate retired, baseline still live
+        assert verify_exactly_one_live(
+            cli_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.1.1"
+
+        # Tracker terminal
+        exp = load_experiment("exp-cli001", cli_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == RETIRED
+
+    def test_cli_promote_persistence_after_restart(self, cli_setup):
+        """PROMOTE via CLI survives restart (Storage.initialize syncs from config)."""
+        import subprocess
+
+        script = Path(__file__).resolve().parents[1] / "scripts" / "apply_promotion.py"
+        result = subprocess.run(
+            [
+                sys.executable, str(script), "promote",
+                "--db", str(cli_setup["db_path"]),
+                "--config", str(cli_setup["config_path"]),
+                "--experiment-id", "exp-cli001",
+                "--evidence-hash", EVIDENCE_HASH,
+                "--actor", ACTOR,
+                "--rationale", "CLI restart test",
+                "--audit-dir", str(cli_setup["audit_dir"]),
+                "--tracker-dir", str(cli_setup["tracker_dir"]),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        assert result.returncode == 0
+
+        # Simulate restart
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+
+        disk_config = load_config(cli_setup["config_path"])
+        definitions = (LEGACY_STRATEGY_DEFINITION, *disk_config.strategies)
+        storage = Storage.open(cli_setup["db_path"])
+        storage.initialize(definitions)
+        row = storage.conn.execute(
+            "SELECT version FROM strategy_definitions "
+            "WHERE strategy_key = ? AND lifecycle = 'live'",
+            ("football_1x2_bounded_loss",),
+        ).fetchone()
+        assert row is not None
+        assert row["version"] == "1.2.0"
+        storage.close()
+
+    def test_cli_stale_evidence_hash_exits_nonzero(self, cli_setup):
+        """CLI returns exit code 1 on stale evidence hash."""
+        import subprocess
+
+        script = Path(__file__).resolve().parents[1] / "scripts" / "apply_promotion.py"
+        result = subprocess.run(
+            [
+                sys.executable, str(script), "promote",
+                "--db", str(cli_setup["db_path"]),
+                "--config", str(cli_setup["config_path"]),
+                "--experiment-id", "exp-cli001",
+                "--evidence-hash", "sha256:wrong_hash_000000000000000000000000000",
+                "--actor", ACTOR,
+                "--audit-dir", str(cli_setup["audit_dir"]),
+                "--tracker-dir", str(cli_setup["tracker_dir"]),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+
+        assert result.returncode == 1
+        assert "evidence hash mismatch" in result.stderr

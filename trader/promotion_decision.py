@@ -6,13 +6,22 @@ of a human-in-the-loop promotion decision.  These records are written to
 
 The record is the authoritative artifact of what a human approved — not
 chat prose, not a verbal acknowledgement.  It binds a specific evidence
-hash, gate outcome, and strategy identity at decision time.
+hash, gate outcome, parameters hash, and strategy identity at decision time.
+
+Crash-recovery journal protocol (P0-1):
+
+    Before any mutation, a ``prepared`` journal entry is written to the
+    audit directory.  After all mutations (config + DB + tracker) complete
+    successfully, the ``prepared`` journal is replaced by the final audit
+    decision record.  On startup, ``recover_pending_promotions()`` checks
+    for leftover ``prepared`` journals and reconciles them.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from enum import StrEnum
@@ -22,6 +31,10 @@ from typing import Any
 # ── Audit storage ────────────────────────────────────────────────────────
 
 AUDIT_DIR = Path("data/evolution/audit")
+
+# ── Journal constants ───────────────────────────────────────────────────
+
+JOURNAL_PREPARED = "prepared"
 
 
 # ── Human actions ────────────────────────────────────────────────────────
@@ -101,11 +114,13 @@ def compute_decision_id(
     promotion_evidence_bundle_hash: str,
     human_action: HumanAction,
     actor: str,
+    *,
+    parameters_hash: str | None = None,
 ) -> str:
     """Compute a deterministic decision ID.
 
-    Binds strategy identity, evidence state, action, and actor so that any
-    material change produces a different ID.
+    Binds strategy identity, evidence state, parameters hash, action, and
+    actor so that any material change produces a different ID.
     """
     canonical = json.dumps(
         {
@@ -114,6 +129,7 @@ def compute_decision_id(
             "candidate_version": candidate_version,
             "experiment_id": experiment_id,
             "evidence_hash": promotion_evidence_bundle_hash,
+            "parameters_hash": parameters_hash,
             "action": human_action.value,
             "actor": actor,
         },
@@ -225,3 +241,61 @@ def compute_parameters_hash(
 def now_iso() -> str:
     """Current UTC timestamp in ISO-8601."""
     return datetime.now(timezone.utc).isoformat()
+
+
+# ── Journal (crash-recovery) helpers ────────────────────────────────────
+
+
+def _journal_filename(decision_id: str) -> str:
+    """Return the journal filename for a decision_id."""
+    return f"{decision_id}.{JOURNAL_PREPARED}.json"
+
+
+def write_prepared_journal(
+    decision_id: str,
+    data: dict[str, Any],
+    audit_dir: Path | None = None,
+) -> Path:
+    """Write a ``prepared`` journal entry before any mutation.
+
+    This is the crash-recovery sentinel: if the process dies after
+    config/DB mutation but before the final audit record is written,
+    this journal entry allows deterministic reconciliation on restart.
+    """
+    base = audit_dir or AUDIT_DIR
+    base.mkdir(parents=True, exist_ok=True)
+    path = base / _journal_filename(decision_id)
+    payload = {
+        **data,
+        "journal_status": JOURNAL_PREPARED,
+        "decision_id": decision_id,
+    }
+    _atomic_write_json(path, payload)
+    return path
+
+
+def remove_prepared_journal(
+    decision_id: str,
+    audit_dir: Path | None = None,
+) -> None:
+    """Remove a ``prepared`` journal after successful finalization."""
+    base = audit_dir or AUDIT_DIR
+    path = base / _journal_filename(decision_id)
+    path.unlink(missing_ok=True)
+
+
+def find_prepared_journals(
+    audit_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Return all ``prepared`` journal entries in the audit directory."""
+    base = audit_dir or AUDIT_DIR
+    if not base.exists():
+        return []
+    results: list[dict[str, Any]] = []
+    for path in sorted(base.glob(f"*.{JOURNAL_PREPARED}.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            results.append(data)
+        except (json.JSONDecodeError, OSError):
+            continue
+    return results
