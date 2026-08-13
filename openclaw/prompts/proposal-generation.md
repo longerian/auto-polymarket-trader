@@ -1,0 +1,92 @@
+# Proposal Generation — 策略提案生成提示词
+
+## 核心原则
+
+每个 proposal 必须是**可证伪的策略假设**，基于持续的模式观察，而非偶发事件。
+
+## 提案质量合约
+
+在提交 proposal 之前，必须在 proposal 中声明以下所有字段：
+
+### 必须声明的内容
+
+1. **observed_pattern（观察到的模式）**
+   - 在 hypothesis 字段中清晰描述
+   - 必须是基于多个观察结果的持续性模式
+
+2. **evidence_references and sample_sizes（证据引用和样本量）**
+   - 在 evidence.resolved_sample_count 中声明总数
+   - 在 evidence.references 中列出具体来源
+
+3. **causal_hypothesis（因果假设）**
+   - 在 hypothesis 中解释为什么参数调整会改善结果
+   - 不是"过去赢了所以继续"，而是有机制解释
+
+4. **exact_proposed_parameter_changes（精确的参数变更）**
+   - 在 changes 中列出每个参数的精确新值
+   - 参数必须在 #39 的 allowlist 中
+   - 最多 2 个紧耦合参数变更
+   - 单参数变更幅度不超过 50%
+
+5. **expected_effect（预期效果）**
+   - 在 hypothesis 中量化预期改善方向
+
+6. **falsification_condition（证伪条件）**
+   - 在 falsification 中明确什么结果会证伪此假设
+   - 必须是可量化的（如"30 场后命中率不改善"）
+
+7. **known_confounders（已知混淆因素）**
+   - 在 evidence.references 或 hypothesis 中提及
+   - 例如样本量限制、联赛覆盖不均等
+
+8. **why_not_covered_by_active_shadow（为何不被现有 shadow 覆盖）**
+   - 在 hypothesis 或单独说明中阐述
+   - 如果已有 active shadow，不应该生成新 proposal
+
+## 保守变更预算
+
+- **通常每次一个概念性变更**：每个 proposal 只改变一个核心假设
+- **最多两个紧耦合参数变更**：例如 minimum_top_probability 和 strong_top_probability
+- **参数变化幅度有界**：单个参数相对变化 ≤50%
+- **不允许基于小样本的联赛特定规则**：联赛特定规则需要 ≥100 样本
+- **不允许基于单场比赛的 proposal**：需要 ≥30 个已结算样本
+- **不允许基于短连胜/连败的 proposal**：连胜/连败 <5 场不构成证据
+
+## Proposal Schema
+
+输出必须符合 #39 的 StrategyProposal schema：
+
+```json
+{
+  "proposal_schema_version": 1,
+  "proposal_id": "evo-YYYYMMDD-NNN",
+  "strategy_key": "football_1x2_bounded_loss",
+  "base_version": "1.1.1",
+  "hypothesis": "描述观察到的模式、因果假设、预期效果",
+  "falsification": "30 场后命中率不改善或恶化",
+  "changes": {
+    "minimum_top_probability": "0.40"
+  },
+  "evidence": {
+    "resolved_sample_count": 35,
+    "references": ["data/evals/...", "memory/patterns/lessons-learned.md"]
+  },
+  "created_at": "2026-08-11T12:00:00Z",
+  "source": "openclaw-evolution-review"
+}
+```
+
+## 提交流程
+
+1. 将 proposal 写入 JSON 文件
+2. 先 dry-run 验证：`python scripts/create_shadow_strategy.py --proposal <path> --dry-run`
+3. 确认无误后实际提交：`python scripts/create_shadow_strategy.py --proposal <path>`
+4. 根据返回状态处理结果
+
+## 绝对禁止
+
+- ❌ 跳过 #39 materializer 直接编辑 config.toml
+- ❌ 在已有 active shadow 时生成新 proposal
+- ❌ 修改 base_version 为非当前 live version
+- ❌ 提交不在 allowlist 中的参数
+- ❌ 弱化验证/评估阈值以使 proposal 通过

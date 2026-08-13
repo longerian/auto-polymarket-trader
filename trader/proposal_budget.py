@@ -1,0 +1,184 @@
+"""Conservative mutation budget validator (issue #41).
+
+Validates that a proposal respects the conservative mutation budget:
+- One active shadow per strategy key (enforced by #39 materializer)
+- Normally one conceptual change per proposal
+- At most two tightly coupled parameter changes
+- Bounded parameter delta
+- No league-specific rules from tiny samples
+- No proposals based on single matches or short streaks
+
+This module is **read-only** validation — it never mutates state.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
+from enum import StrEnum
+from typing import Any
+
+from trader.proposal import StrategyProposal
+
+
+class BudgetViolation(StrEnum):
+    TOO_MANY_CHANGES = "too_many_changes"
+    PARAMETER_DELTA_TOO_LARGE = "parameter_delta_too_large"
+    INSUFFICIENT_SAMPLES = "insufficient_samples"
+    LEAGUE_SPECIFIC_FROM_TINY_SAMPLE = "league_specific_from_tiny_sample"
+    SINGLE_MATCH_BASIS = "single_match_basis"
+    SHORT_STREAK_BASIS = "short_streak_basis"
+
+
+# ── Budget thresholds ───────────────────────────────────────────────────
+
+MAX_PARAMETER_CHANGES = 2
+MAX_RELATIVE_DELTA = Decimal("0.50")  # No single param changes by >50%
+MIN_RESOLVED_SAMPLES = 30
+MIN_LEAGUE_SAMPLE_SIZE = 100  # League-specific needs strong evidence
+MIN_STREAK_LENGTH = 5  # Min consecutive results for a streak-based proposal
+
+# Patterns for detecting single-match / short-streak based proposals
+_SINGLE_MATCH_PATTERNS = re.compile(
+    r"\b(?:single|one|last|yesterday|today|recent)\s+"
+    r"(?:match|game|market|result|observation)\b",
+    re.IGNORECASE,
+)
+_SHORT_STREAK_PATTERNS = re.compile(
+    r"\b(\d+)\s*(?:match|game|market|result|consecutive|streak)\w*\b",
+    re.IGNORECASE,
+)
+
+
+@dataclass(frozen=True)
+class BudgetResult:
+    """Result of conservative mutation budget validation."""
+
+    valid: bool
+    violations: tuple[BudgetViolation, ...]
+    message: str = ""
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "valid": self.valid,
+            "violations": [v.value for v in self.violations],
+            "message": self.message,
+        }
+
+
+def validate_proposal_budget(
+    proposal: StrategyProposal,
+    *,
+    live_parameters: dict[str, str] | None = None,
+    resolved_sample_count: int = 0,
+    league_sample_counts: dict[str, int] | None = None,
+) -> BudgetResult:
+    """Validate a proposal against the conservative mutation budget.
+
+    Args:
+        proposal: The strategy tuning proposal.
+        live_parameters: Current live parameter values (for delta checks).
+        resolved_sample_count: Total resolved samples for the strategy.
+        league_sample_counts: Per-league sample sizes (if known).
+
+    Returns:
+        BudgetResult indicating whether the proposal is within budget.
+    """
+    violations: list[BudgetViolation] = []
+
+    # Check: at most 2 parameter changes
+    if len(proposal.changes) > MAX_PARAMETER_CHANGES:
+        violations.append(BudgetViolation.TOO_MANY_CHANGES)
+
+    # Check: bounded parameter delta
+    if live_parameters is not None:
+        for param_name, proposed_value in proposal.changes.items():
+            current_value = live_parameters.get(param_name)
+            if current_value is None:
+                continue
+            try:
+                current = Decimal(current_value)
+                proposed = Decimal(proposed_value)
+            except InvalidOperation:
+                continue
+            if current == Decimal("0"):
+                # Use absolute delta for zero baseline
+                if abs(proposed) > MAX_RELATIVE_DELTA:
+                    violations.append(BudgetViolation.PARAMETER_DELTA_TOO_LARGE)
+                    break
+            else:
+                relative_delta = abs(proposed - current) / abs(current)
+                if relative_delta > MAX_RELATIVE_DELTA:
+                    violations.append(BudgetViolation.PARAMETER_DELTA_TOO_LARGE)
+                    break
+
+    # Check: sufficient resolved samples
+    if resolved_sample_count < MIN_RESOLVED_SAMPLES:
+        violations.append(BudgetViolation.INSUFFICIENT_SAMPLES)
+
+    # Check: no league-specific rules from tiny samples
+    # Detect if the hypothesis mentions a specific league
+    if league_sample_counts is not None:
+        hypothesis_lower = proposal.hypothesis.lower()
+        for league, count in league_sample_counts.items():
+            league_lower = league.lower()
+            if league_lower in hypothesis_lower and count < MIN_LEAGUE_SAMPLE_SIZE:
+                violations.append(BudgetViolation.LEAGUE_SPECIFIC_FROM_TINY_SAMPLE)
+                break
+
+    # Check: evidence sample size from proposal
+    if proposal.evidence.resolved_sample_count < MIN_RESOLVED_SAMPLES:
+        violations.append(BudgetViolation.INSUFFICIENT_SAMPLES)
+
+    # ── P0-5: Actually enforce SINGLE_MATCH and SHORT_STREAK ──────────
+
+    # Check: single match basis — hypothesis references a single match/result
+    if _SINGLE_MATCH_PATTERNS.search(proposal.hypothesis):
+        violations.append(BudgetViolation.SINGLE_MATCH_BASIS)
+
+    # Check: short streak basis — hypothesis references a streak shorter than threshold
+    streak_match = _SHORT_STREAK_PATTERNS.search(proposal.hypothesis)
+    if streak_match:
+        streak_len = int(streak_match.group(1))
+        if streak_len < MIN_STREAK_LENGTH:
+            violations.append(BudgetViolation.SHORT_STREAK_BASIS)
+
+    # Also check evidence sample count against single-match threshold
+    if proposal.evidence.resolved_sample_count < 2:
+        violations.append(BudgetViolation.SINGLE_MATCH_BASIS)
+
+    # Deduplicate while preserving order
+    seen: set[BudgetViolation] = set()
+    unique: list[BudgetViolation] = []
+    for v in violations:
+        if v not in seen:
+            unique.append(v)
+            seen.add(v)
+
+    if unique:
+        msg = "; ".join(v.value for v in unique)
+        return BudgetResult(valid=False, violations=tuple(unique), message=msg)
+    return BudgetResult(valid=True, violations=(), message="within budget")
+
+
+def has_sufficient_evidence(
+    resolved_sample_count: int,
+    *,
+    threshold: int = MIN_RESOLVED_SAMPLES,
+) -> bool:
+    """Check if there are enough resolved observations for a proposal.
+
+    The ≥30 threshold ensures proposals are grounded in meaningful data,
+    not single matches or short streaks.
+    """
+    return resolved_sample_count >= threshold
+
+
+def is_short_streak(
+    streak_length: int,
+    *,
+    threshold: int = MIN_STREAK_LENGTH,
+) -> bool:
+    """Detect if a streak is too short to support a proposal."""
+    return streak_length < threshold

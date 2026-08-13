@@ -27,6 +27,10 @@ from trader.paired_evaluator import (
 from trader.paired_promotion_gate import evaluate_paired_promotion_gate  # noqa: E402
 from trader.promotion_gate import load_eval_evidence  # noqa: E402
 
+# P0-1: Provenance verification — candidate eval must pass full DB lineage check
+sys.path.insert(0, str(ROOT / "scripts"))
+from generate_eval_artifacts import verify_eval_provenance  # noqa: E402
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(
@@ -56,6 +60,20 @@ def main() -> int:
     baseline_eval = (
         load_eval_evidence(args.baseline_eval) if args.baseline_eval else None
     )
+
+    # P0-1: Candidate eval MUST pass provenance verification against DB.
+    # A self-authored JSON with correct metrics but wrong lineage cannot proceed.
+    if args.candidate_eval:
+        candidate_raw = json.loads(args.candidate_eval.read_text(encoding="utf-8"))
+        if not verify_eval_provenance(
+            candidate_raw, args.db, args.strategy_key, args.candidate_version
+        ):
+            print(
+                f"error: candidate eval provenance verification failed for "
+                f"{args.strategy_key} v{args.candidate_version}. ",
+                file=sys.stderr,
+            )
+            return 2  # fail-closed: no eval reaches #40 gate
     candidate_eval = (
         load_eval_evidence(args.candidate_eval) if args.candidate_eval else None
     )

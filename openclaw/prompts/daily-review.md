@@ -65,6 +65,31 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
    - **Tool isolation**：judge subagent 使用 dedicated agent config（`polymarket-judge-a` / `polymarket-judge-b`），agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter 工具
 6. 策略调优：检查5条调优规则；任何提案仍遵循 shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
+6a. Evolution Review（策略调优后自动执行）:
+   - ⚠️ **安全边界**：evolution 默认关闭。需要 `data/evolution/.enabled` sentinel 文件存在才会执行任何 evolution 操作。
+   - 收集 evidence 并检查是否有新的充分证据：
+     python scripts/run_evolution_review.py --db data/trader.db --config config.toml --output data/evolution/evidence-latest.json
+   - 读取输出的 `evolution_review` 字段：
+     - 如果 `recommendation` 为 `disabled`：evolution 未启用，跳过
+     - 如果 `recommendation` 为 `active_shadow_exists_no_new_proposal`：检查现有 experiment 状态，在报告中总结
+     - 如果 `recommendation` 为 `insufficient_new_evidence_no_proposal`：在报告中简要说明 evidence 状态，不生成 proposal
+     - 如果 `recommendation` 为 `evidence_sufficient`：按 `evolution-review.md` 和 `proposal-generation.md` 生成 proposal
+   - **提交 proposal 必须经过 budget firewall**（不允许直接调用 create_shadow_strategy.py）：
+     python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --dry-run
+     python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --evidence data/evolution/evidence-latest.json
+   - 如果有 active shadow experiment，检查是否需要评估（参考 promotion-trigger.md）：
+     - 运行 #40 paired evaluation（必须绑定版本正确的 Eval artifacts）：
+       python scripts/run_conformance_pipeline.py --db data/trader.db --strategy-key <key> --baseline-version <base> --candidate-version <shadow> --experiment-id <id> --output-dir data/evolution/experiments/<id>/
+     - 使用 `process_experiment_report()` 作为唯一同步+通知路径：
+       from trader.evolution_notifications import process_experiment_report, record_notification_sent
+       decision, exp_id = process_experiment_report(report, experiment_id)
+       if decision.should_send:
+           # 实际发送通知...
+           record_notification_sent(experiment_id)
+     - ⚠️ 不要在调用 process_experiment_report() 之前手动运行 sync_experiment_report.py
+     - 这会导致 previous_status 被覆盖，READY→HOLD/REJECT 回归检测失效
+   - 将 evolution review 结果写入当日报告的「🧬 进化复盘」部分
+   - **安全边界**：不修改 config.toml、不自动 promote、不弱化阈值、不绕过 .enabled sentinel
 7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh
 
@@ -76,5 +101,6 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 ### 归因分析
 ### 🧪 Agent Production Eval
 ### 🎚️ 策略调优
+### 🧬 进化复盘
 ### 📈 胜率追踪（DB 聚合数据）
 ### 经验教训
