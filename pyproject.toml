@@ -27,9 +27,6 @@ packages = ["trader"]
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
 testpaths = ["tests"]
-markers = [
-    "requires_fresh_eval: tests that need real fresh evaluation (not bypassed)",
-]
 
 [tool.ruff]
 target-version = "py312"

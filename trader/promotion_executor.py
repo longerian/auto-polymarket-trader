@@ -833,7 +833,6 @@ def execute_promotion_action(
     expected_parameters_hash: str | None = None,
     lock_dir: Path | None = None,
     paired_eval_path: str | Path | None = None,
-    fresh_evaluation_fn: Any = None,
 ) -> PromotionExecutionResult:
     """Execute a human-approved promotion action.
 
@@ -927,7 +926,6 @@ def execute_promotion_action(
             config_text=config_text,
             expected_parameters_hash=expected_parameters_hash,
             paired_eval_path=paired_eval_path,
-            fresh_evaluation_fn=fresh_evaluation_fn,
         )
     finally:
         release_lifecycle_lock(lock_fd)
@@ -936,13 +934,110 @@ def execute_promotion_action(
 # ── P0-5: Authoritative evidence verification ─────────────────────
 
 
+def _run_fresh_canonical_evaluation(
+    db_path: str | Path,
+    config_path: str | Path,
+    strategy_key: str,
+    baseline_version: str,
+    candidate_version: str,
+) -> dict:
+    """Run the full canonical pipeline against current DB/config.
+
+    Produces conformance Eval artifacts for both baseline and candidate,
+    loads them into EvalEvidence objects, then runs the paired evaluator
+    and paired promotion gate — returning a #40-schema report dict with
+    ``evidence_bundle`` and ``promotion_gate``.
+
+    This is the authoritative freshness check: it uses the same pipeline
+    that produced the reviewed report, so any DB/config drift is detected.
+    """
+    import tempfile
+
+    from scripts.run_candidate_eval import produce_candidate_eval_run
+    from trader.paired_evaluator import (
+        evaluate_paired,
+        build_evidence_bundle,
+    )
+    from trader.paired_promotion_gate import evaluate_paired_promotion_gate
+    from trader.promotion_gate import load_eval_evidence
+
+    db_path = Path(db_path)
+    config_path_str = str(config_path)
+
+    # 1. Produce baseline conformance eval artifact
+    baseline_artifact = produce_candidate_eval_run(
+        db_path, strategy_key, baseline_version,
+        config_path=config_path_str,
+    )
+    if baseline_artifact is None:
+        raise PromotionError(
+            f"cannot produce baseline conformance eval for "
+            f"{strategy_key}/{baseline_version}"
+        )
+
+    # 2. Produce candidate conformance eval artifact
+    candidate_artifact = produce_candidate_eval_run(
+        db_path, strategy_key, candidate_version,
+        config_path=config_path_str,
+    )
+    if candidate_artifact is None:
+        raise PromotionError(
+            f"cannot produce candidate conformance eval for "
+            f"{strategy_key}/{candidate_version}"
+        )
+
+    # 3. Write artifacts to temp files and load into EvalEvidence objects
+    tmp_dir = Path(tempfile.mkdtemp(prefix="fresh-eval-"))
+    try:
+        baseline_eval_path = tmp_dir / "baseline-eval.json"
+        candidate_eval_path = tmp_dir / "candidate-eval.json"
+        baseline_eval_path.write_text(
+            json.dumps(baseline_artifact, indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
+        candidate_eval_path.write_text(
+            json.dumps(candidate_artifact, indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
+
+        baseline_eval = load_eval_evidence(baseline_eval_path)
+        candidate_eval = load_eval_evidence(candidate_eval_path)
+    finally:
+        import shutil
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    # 4. Run paired evaluation with eval evidence
+    fresh_eval = evaluate_paired(
+        db_path,
+        strategy_key,
+        baseline_version,
+        candidate_version,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+    )
+    fresh_bundle = build_evidence_bundle(
+        fresh_eval,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+    )
+    fresh_gate = evaluate_paired_promotion_gate(
+        fresh_eval,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+    )
+    return {
+        "evidence_bundle": fresh_bundle.to_dict(),
+        "promotion_gate": fresh_gate.to_dict(),
+    }
+
+
 def _verify_authoritative_evidence(
     *,
     paired_eval_path: str | Path,
     experiment: ExperimentRecord,
     expected_evidence_hash: str,
     db_path: str | Path,
-    fresh_evaluation_fn: Any = None,
+    config_path: str | Path,
 ) -> None:
     """Verify the current #40 paired-eval state is still authoritative.
 
@@ -951,14 +1046,6 @@ def _verify_authoritative_evidence(
     to produce a fresh paired-eval result, then compares its normalized
     hash to ``expected_evidence_hash`` and requires the current gate
     outcome to remain ``READY_FOR_HUMAN_REVIEW``.
-
-    The caller-supplied ``paired_eval_path`` is still accepted but ONLY
-    as the canonical path (derived from ``experiment_id``).  The file
-    on disk is verified against the reviewed hash, but the **fresh**
-    evaluation is the authoritative check.
-
-    ``fresh_evaluation_fn`` is injectable for testing; in production it
-    defaults to ``evaluate_paired`` + ``evaluate_paired_promotion_gate``.
 
     Verifies:
 
@@ -1038,33 +1125,14 @@ def _verify_authoritative_evidence(
         )
 
     # ── 2. Re-evaluate against current DB (R6 P0: freshness) ──
-    import os
-    _fresh_bypass = os.environ.get("_POLYMARKET_TEST_BYPASS_FRESH_EVAL")
-    if fresh_evaluation_fn is not None:
-        # Test-injected evaluation function
-        fresh_report = fresh_evaluation_fn()
-    elif _fresh_bypass:
-        # Test-only bypass: trust the on-disk artifact (already verified above).
-        # This is ONLY for subprocess CLI tests that cannot inject a Python fn.
-        # The disk hash check (step 1) still applies.
-        fresh_report = raw_report
-    else:
-        # Production: run canonical #40 evaluation
-        from trader.paired_evaluator import evaluate_paired, build_evidence_bundle
-        from trader.paired_promotion_gate import evaluate_paired_promotion_gate
+    fresh_report = _run_fresh_canonical_evaluation(
+        db_path,
+        config_path,
+        experiment.strategy_key,
+        experiment.base_version,
+        experiment.shadow_version,
+    )
 
-        fresh_eval = evaluate_paired(
-            db_path,
-            experiment.strategy_key,
-            experiment.base_version,
-            experiment.shadow_version,
-        )
-        fresh_bundle = build_evidence_bundle(fresh_eval)
-        fresh_gate = evaluate_paired_promotion_gate(fresh_eval)
-        fresh_report = {
-            "evidence_bundle": fresh_bundle.to_dict(),
-            "promotion_gate": fresh_gate.to_dict(),
-        }
     fresh_bundle_dict = fresh_report["evidence_bundle"]
     fresh_gate_dict = fresh_report["promotion_gate"]
     fresh_paired_metrics = fresh_bundle_dict.get("paired_metrics", {})
@@ -1114,7 +1182,6 @@ def _execute_inner(
     config_text: str | None,
     expected_parameters_hash: str | None,
     paired_eval_path: str | Path | None = None,
-    fresh_evaluation_fn: Any = None,
 ) -> PromotionExecutionResult:
     """Inner execution — assumes inter-process lock is already held."""
 
@@ -1152,7 +1219,7 @@ def _execute_inner(
             experiment=experiment,
             expected_evidence_hash=expected_evidence_hash,
             db_path=db_path,
-            fresh_evaluation_fn=fresh_evaluation_fn,
+            config_path=config_path,
         )
 
     # ── P0-1: Write prepared journal (crash sentinel) ────────────

@@ -461,7 +461,7 @@ def _run_action(
     expected_parameters_hash: str | None = None,
     paired_eval_path: str | Path | None = None,
     tmp_path: Path | None = None,
-    fresh_evaluation_fn=None,
+    mock_fresh_eval=None,
 ) -> PromotionExecutionResult:
     # P0-4: For PROMOTE, compute the parameters hash if not explicitly overridden
     if action is HumanAction.PROMOTE and expected_parameters_hash is None:
@@ -480,11 +480,9 @@ def _run_action(
         import tempfile
         d = Path(tempfile.mkdtemp())
         paired_eval_path = _write_paired_eval_fixture(d)
-    # R6: For PROMOTE, default fresh_evaluation_fn to return the same artifact
-    # (simulates "nothing changed since review")
-    if action is HumanAction.PROMOTE and fresh_evaluation_fn is None:
-        _fixture_report = dict(PAIRED_EVAL_REPORT)
-        fresh_evaluation_fn = lambda: _fixture_report
+    # R6: For PROMOTE, mock_fresh_eval fixture patches the fresh evaluation
+    # to return the same artifact (simulates "nothing changed since review")
+    # If mock_fresh_eval is None (real eval path), no patching is done.
     return execute_promotion_action(
         action=action,
         db_path=fixture_db,
@@ -498,7 +496,6 @@ def _run_action(
         config_text=config_text,
         expected_parameters_hash=expected_parameters_hash,
         paired_eval_path=paired_eval_path,
-        fresh_evaluation_fn=fresh_evaluation_fn,
     )
 
 
@@ -507,7 +504,7 @@ def _run_action(
 
 class TestAcceptance1GateNotReady:
     def test_promote_rejected_when_not_ready(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """PROMOTE must be rejected if gate is not READY_FOR_HUMAN_REVIEW."""
         tracker_dir, record = ready_experiment
@@ -526,7 +523,7 @@ class TestAcceptance1GateNotReady:
             _run_action(HumanAction.PROMOTE, fixture_db, tracker_dir, audit_dir)
 
     def test_promote_rejected_when_collecting(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """PROMOTE rejected when status is collecting."""
         tracker_dir, _ = ready_experiment
@@ -545,7 +542,7 @@ class TestAcceptance1GateNotReady:
 
 class TestAcceptance2StaleEvidence:
     def test_stale_evidence_hash_blocks(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Different evidence hash at execution → reject."""
         tracker_dir, _ = ready_experiment
@@ -560,7 +557,7 @@ class TestAcceptance2StaleEvidence:
             )
 
     def test_missing_evaluation_hash_blocks(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """No evaluation hash in experiment → reject."""
         tracker_dir, _ = ready_experiment
@@ -579,7 +576,7 @@ class TestAcceptance2StaleEvidence:
 
 class TestAcceptance3IdentityMismatch:
     def test_baseline_not_live_blocks(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Baseline no longer live → reject."""
         tracker_dir, _ = ready_experiment
@@ -598,7 +595,7 @@ class TestAcceptance3IdentityMismatch:
             _run_action(HumanAction.PROMOTE, fixture_db, tracker_dir, audit_dir)
 
     def test_candidate_not_shadow_blocks(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Candidate no longer shadow → reject."""
         tracker_dir, _ = ready_experiment
@@ -619,7 +616,7 @@ class TestAcceptance3IdentityMismatch:
 
 class TestAcceptance4SuccessfulPromote:
     def test_promote_atomically_transitions(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """PROMOTE: candidate→live, old live→retired, exactly one live."""
         tracker_dir, _ = ready_experiment
@@ -773,7 +770,7 @@ class TestAcceptance7ExplicitAction:
 
 class TestAcceptance8NoTradeSent:
     def test_promote_result_has_no_order_fields(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """PromotionExecutionResult has no order/trade/risk fields."""
         tracker_dir, _ = ready_experiment
@@ -796,7 +793,7 @@ class TestAcceptance8NoTradeSent:
 
 class TestAcceptance9HistoricalAttribution:
     def test_historical_rows_attributable_after_promote(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Historical strategy/result rows remain attributable after lifecycle change."""
         tracker_dir, _ = ready_experiment
@@ -820,7 +817,7 @@ class TestAcceptance9HistoricalAttribution:
         conn.close()
 
     def test_strategy_results_not_deleted(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """No strategy_results rows are deleted by promotion."""
         tracker_dir, _ = ready_experiment
@@ -847,7 +844,7 @@ class TestAcceptance9HistoricalAttribution:
 
 class TestAcceptance10TerminalAllowsNew:
     def test_promoted_experiment_allows_new_shadow(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, tmp_path: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, tmp_path: Path, mock_fresh_eval
     ):
         """After PROMOTE, a new experiment can be registered for the same key."""
         tracker_dir, _ = ready_experiment
@@ -902,7 +899,7 @@ class TestAcceptance10TerminalAllowsNew:
 
 class TestAcceptance11AuditRecord:
     def test_audit_record_captures_before_after(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Audit record captures before/after lifecycle snapshot."""
         tracker_dir, _ = ready_experiment
@@ -922,7 +919,7 @@ class TestAcceptance11AuditRecord:
         assert snapshot["after"]["1.2.0"] == "live"
 
     def test_audit_record_persisted_to_disk(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Audit record is written as JSON file."""
         tracker_dir, _ = ready_experiment
@@ -939,7 +936,7 @@ class TestAcceptance11AuditRecord:
         assert loaded.actor == ACTOR
 
     def test_audit_record_append_only(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Audit record cannot be overwritten (append-only)."""
         tracker_dir, _ = ready_experiment
@@ -1042,7 +1039,7 @@ class TestDecisionIdDeterminism:
 
 
 class TestConfigValidationAfterPromotion:
-    def test_promoted_config_validates(self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path):
+    def test_promoted_config_validates(self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval):
         """Config after promotion must pass full validation."""
         tracker_dir, _ = ready_experiment
 
@@ -1063,7 +1060,7 @@ class TestConfigValidationAfterPromotion:
 
 class TestStaleParameters:
     def test_candidate_parameters_changed_blocks(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """Changed candidate parameters since review → reject."""
         tracker_dir, _ = ready_experiment
@@ -1166,7 +1163,7 @@ class TestE2ERealFileLifecycle:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
-    def test_promote_writes_config_and_db(self, real_setup):
+    def test_promote_writes_config_and_db(self, real_setup, mock_fresh_eval):
         """PROMOTE: config.toml on disk changes, DB lifecycle updated."""
         result = execute_promotion_action(
             action=HumanAction.PROMOTE,
@@ -1244,7 +1241,7 @@ class TestE2ERealFileLifecycle:
         assert exp is not None
         assert exp.status == RETIRED
 
-    def test_restart_persistence_after_promote(self, real_setup):
+    def test_restart_persistence_after_promote(self, real_setup, mock_fresh_eval):
         """After promotion, Storage.initialize confirms DB matches config."""
         execute_promotion_action(
             action=HumanAction.PROMOTE,
@@ -1279,7 +1276,7 @@ class TestE2ERealFileLifecycle:
         assert row["version"] == "1.2.0"
         storage.close()
 
-    def test_failure_injection_unwritable_audit(self, real_setup):
+    def test_failure_injection_unwritable_audit(self, real_setup, mock_fresh_eval):
         """If audit (journal) write fails, nothing is mutated.
 
         P0-1: The journal protocol ensures that if the audit directory
@@ -1320,7 +1317,7 @@ class TestE2ERealFileLifecycle:
             real_setup["db_path"], "football_1x2_bounded_loss"
         ) == "1.1.1"
 
-    def test_parameters_hash_in_audit_record(self, real_setup):
+    def test_parameters_hash_in_audit_record(self, real_setup, mock_fresh_eval):
         """Decision record includes parameters_hash binding candidate definition."""
         result = execute_promotion_action(
             action=HumanAction.PROMOTE,
@@ -1419,7 +1416,7 @@ class TestCrashRecoveryJournal:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
-    def test_journal_written_before_mutation(self, real_setup, monkeypatch):
+    def test_journal_written_before_mutation(self, real_setup, monkeypatch, mock_fresh_eval):
         """Prepared journal exists before any config or DB mutation."""
         from trader.promotion_executor import write_prepared_journal as real_write
         journal_paths_seen: list[Path] = []
@@ -1455,7 +1452,7 @@ class TestCrashRecoveryJournal:
         # Journal was created and then removed (successful completion)
         assert len(journal_paths_seen) > 0
 
-    def test_journal_removed_after_success(self, real_setup):
+    def test_journal_removed_after_success(self, real_setup, mock_fresh_eval):
         """After successful promotion, no prepared journal remains."""
         execute_promotion_action(
             action=HumanAction.PROMOTE,
@@ -1475,7 +1472,7 @@ class TestCrashRecoveryJournal:
         journals = find_prepared_journals(real_setup["audit_dir"])
         assert len(journals) == 0
 
-    def test_config_write_failure_no_partial_state(self, real_setup, monkeypatch):
+    def test_config_write_failure_no_partial_state(self, real_setup, monkeypatch, mock_fresh_eval):
         """If config write fails, DB is not mutated, no journal leak."""
         import trader.promotion_executor as executor_mod
 
@@ -1520,7 +1517,7 @@ class TestCrashRecoveryJournal:
         assert len(journals) == 1
         assert journals[0]["action"] == "promote"
 
-    def test_db_commit_failure_no_db_mutation(self, real_setup, monkeypatch):
+    def test_db_commit_failure_no_db_mutation(self, real_setup, monkeypatch, mock_fresh_eval):
         """If DB commit fails, DB is not mutated, journal remains."""
         # Corrupt the DB after the connection opens by making COMMIT fail
         # We'll use a wrapper that raises on the second BEGIN IMMEDIATE
@@ -1579,7 +1576,7 @@ class TestCrashRecoveryJournal:
         journals = find_prepared_journals(real_setup["audit_dir"])
         assert len(journals) >= 1
 
-    def test_audit_write_failure_db_unchanged(self, real_setup, monkeypatch):
+    def test_audit_write_failure_db_unchanged(self, real_setup, monkeypatch, mock_fresh_eval):
         """If audit record write fails after DB commit, DB change persists
         but journal remains for recovery.
 
@@ -1622,7 +1619,7 @@ class TestCrashRecoveryJournal:
         assert len(journals) == 1
         assert journals[0]["action"] == "promote"
 
-    def test_tracker_write_failure_journal_remains(self, real_setup, monkeypatch):
+    def test_tracker_write_failure_journal_remains(self, real_setup, monkeypatch, mock_fresh_eval):
         """If tracker update fails after audit, journal remains."""
         import trader.promotion_executor as executor_mod
 
@@ -1667,7 +1664,7 @@ class TestCrashRecoveryJournal:
         )
         assert results == []
 
-    def test_recover_after_successful_promotion(self, real_setup, monkeypatch):
+    def test_recover_after_successful_promotion(self, real_setup, monkeypatch, mock_fresh_eval):
         """Recover handles case where promotion completed but journal wasn't removed."""
         # Manually create a journal that simulates a completed promotion
         from trader.promotion_decision import write_prepared_journal, find_prepared_journals
@@ -1718,7 +1715,7 @@ class TestCrashRecoveryJournal:
 class TestParametersHashBinding:
     """P0-3: Parameters hash must be bound by the reviewed approval."""
 
-    def test_parameters_hash_mismatch_rejects(self, fixture_db, ready_experiment, audit_dir):
+    def test_parameters_hash_mismatch_rejects(self, fixture_db, ready_experiment, audit_dir, mock_fresh_eval):
         """Execution-time parameters_hash differs from expected → reject."""
         tracker_dir, _ = ready_experiment
 
@@ -1731,7 +1728,7 @@ class TestParametersHashBinding:
                 expected_parameters_hash="sha256:wrong_hash_00000000000000000000000000000000000000000000000",
             )
 
-    def test_parameters_hash_match_succeeds(self, fixture_db, ready_experiment, audit_dir):
+    def test_parameters_hash_match_succeeds(self, fixture_db, ready_experiment, audit_dir, mock_fresh_eval):
         """Correct parameters_hash passes."""
         tracker_dir, _ = ready_experiment
 
@@ -1819,7 +1816,7 @@ class TestRejectToRetire:
         assert exp.status == RETIRED
 
     def test_promote_still_blocked_when_rejected(
-        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, mock_fresh_eval
     ):
         """PROMOTE still blocked when status is rejected."""
         tracker_dir, _ = ready_experiment
@@ -1892,7 +1889,12 @@ class TestSubprocessCLIE2E:
 
     @pytest.fixture()
     def cli_setup(self, tmp_path: Path):
-        """Create a full environment for CLI testing."""
+        """Create a full environment for CLI testing.
+
+        Includes a sitecustomize.py on PYTHONPATH that monkeypatches
+        _run_fresh_canonical_evaluation for subprocess CLI tests (which
+        cannot use pytest's monkeypatch fixture across process boundaries).
+        """
         config_path = tmp_path / "config.toml"
         config_path.write_text(CONFIG_TEXT, encoding="utf-8")
         db_path = tmp_path / "trader.db"
@@ -1931,13 +1933,37 @@ class TestSubprocessCLIE2E:
         audit_dir = tmp_path / "audit"
         audit_dir.mkdir()
 
+        # Write a sitecustomize.py that mocks _run_fresh_canonical_evaluation
+        # for subprocess CLI tests. This is the standard Python pattern for
+        # mocking in subprocess invocations where monkeypatch is unavailable.
+        sitecustomize_dir = tmp_path / "pypath"
+        sitecustomize_dir.mkdir()
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+        mock_report = paired_eval_path.read_text(encoding="utf-8")
+        sitecustomize_code = f'''
+import json
+
+def _mock_fresh_eval(*args, **kwargs):
+    return json.loads({json.dumps(json.dumps(PAIRED_EVAL_REPORT))})
+
+try:
+    import trader.promotion_executor as _pe
+    _pe._run_fresh_canonical_evaluation = _mock_fresh_eval
+except Exception:
+    pass
+'''
+        (sitecustomize_dir / "sitecustomize.py").write_text(
+            sitecustomize_code, encoding="utf-8"
+        )
+
         return {
             "config_path": config_path,
             "db_path": db_path,
             "tracker_dir": tracker_dir,
             "audit_dir": audit_dir,
             "tmp_path": tmp_path,
-            "paired_eval_path": _write_paired_eval_fixture(tmp_path),
+            "paired_eval_path": paired_eval_path,
+            "env": {**os.environ, "PYTHONPATH": str(sitecustomize_dir) + os.pathsep + os.environ.get("PYTHONPATH", "")},
         }
 
     def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
@@ -1970,6 +1996,7 @@ class TestSubprocessCLIE2E:
             capture_output=True,
             text=True,
             timeout=30,
+            env=cli_setup["env"],
         )
 
         assert result.returncode == 0, f"stdout={result.stdout}\nstderr={result.stderr}"
@@ -2070,6 +2097,7 @@ class TestSubprocessCLIE2E:
             capture_output=True,
             text=True,
             timeout=30,
+            env=cli_setup["env"],
         )
         assert result.returncode == 0
 
@@ -2111,6 +2139,7 @@ class TestSubprocessCLIE2E:
             capture_output=True,
             text=True,
             timeout=30,
+            env=cli_setup["env"],
         )
 
         assert result.returncode == 1
@@ -2177,7 +2206,7 @@ class TestRecoveryFinalizesPartialFailure:
         )
 
     def test_config_promoted_db_not_promoted_recovery_writes_audit(
-        self, real_setup
+        self, real_setup, mock_fresh_eval
     ):
         """P0-1: Config=live but DB=shadow → recovery must write audit.
 
@@ -2315,7 +2344,7 @@ class TestRecoveryFinalizesPartialFailure:
         journals = find_prepared_journals(real_setup["audit_dir"])
         assert len(journals) == 0
 
-    def test_tracker_write_failure_then_recovery_finalizes(self, real_setup):
+    def test_tracker_write_failure_then_recovery_finalizes(self, real_setup, mock_fresh_eval):
         """P0-2: tracker write fails → journal remains → recovery finalizes tracker."""
         from trader.promotion_decision import write_prepared_journal, find_prepared_journals
         from trader.promotion_decision import compute_decision_id
@@ -2402,7 +2431,7 @@ class TestSharedLifecycleLock:
         finally:
             release_lifecycle_lock(fd1)
 
-    def test_promotion_blocks_while_materializer_holds_lock(self, tmp_path):
+    def test_promotion_blocks_while_materializer_holds_lock(self, tmp_path, mock_fresh_eval):
         """P0-3: Promotion cannot proceed while materializer holds lifecycle lock."""
         from trader.lifecycle_lock import acquire_lifecycle_lock, release_lifecycle_lock
 
@@ -2503,7 +2532,7 @@ class TestSharedLifecycleLock:
 class TestParametersHashMandatory:
     """P0-4: --parameters-hash is mandatory for PROMOTE."""
 
-    def test_promote_without_parameters_hash_raises(self, fixture_db, ready_experiment, audit_dir):
+    def test_promote_without_parameters_hash_raises(self, fixture_db, ready_experiment, audit_dir, mock_fresh_eval):
         """PROMOTE without expected_parameters_hash → PromotionError."""
         tracker_dir, _ = ready_experiment
 
@@ -2592,7 +2621,7 @@ class TestParametersHashMandatory:
         assert result.returncode == 2
         assert "--paired-eval-path is required" in result.stderr
 
-    def test_promote_without_paired_eval_path_raises(self, fixture_db, ready_experiment, audit_dir):
+    def test_promote_without_paired_eval_path_raises(self, fixture_db, ready_experiment, audit_dir, mock_fresh_eval):
         """PROMOTE without paired_eval_path → PromotionError."""
         tracker_dir, _ = ready_experiment
 
@@ -2716,11 +2745,10 @@ class TestRejectRetireNewShadowMaterialize:
 # ── P0-1/P0-2: Authoritative evidence verification tests ───────────────
 
 
-@pytest.mark.requires_fresh_eval
 class TestAuthoritativeEvidenceVerification:
     """P0-1/P0-2: Tests for mandatory paired-eval verification."""
 
-    def test_real_40_schema_succeeds(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+    def test_real_40_schema_succeeds(self, fixture_db, ready_experiment, audit_dir, tmp_path, mock_fresh_eval):
         """PROMOTE succeeds with a real-format #40 paired-eval report."""
         tracker_dir, _ = ready_experiment
 
@@ -2732,11 +2760,8 @@ class TestAuthoritativeEvidenceVerification:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
-        # Provide a fresh_evaluation_fn that returns the same report
-        # (simulates "nothing changed since review")
-        _fixture_report = dict(PAIRED_EVAL_REPORT)
-        fresh_fn = lambda: _fixture_report
-
+        # mock_fresh_eval fixture patches _run_fresh_canonical_evaluation
+        # to return the same report (simulates "nothing changed since review")
         result = execute_promotion_action(
             action=HumanAction.PROMOTE,
             db_path=fixture_db,
@@ -2750,11 +2775,10 @@ class TestAuthoritativeEvidenceVerification:
             config_text=CONFIG_TEXT,
             expected_parameters_hash=expected_hash,
             paired_eval_path=paired_eval_path,
-            fresh_evaluation_fn=fresh_fn,
         )
         assert result.lifecycle_changed
 
-    def test_gate_regression_rejected(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+    def test_gate_regression_rejected(self, fixture_db, ready_experiment, audit_dir, tmp_path, monkeypatch):
         """PROMOTE rejected when #40 report gate outcome is HOLD."""
         tracker_dir, _ = ready_experiment
 
@@ -2795,9 +2819,12 @@ class TestAuthoritativeEvidenceVerification:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
-        # Provide a fresh_evaluation_fn that returns the regressed report
-        # (simulates "nothing changed since review")
-        regressed_fresh_fn = lambda: regressed_report
+        # Monkeypatch fresh eval to return the regressed report
+        # (simulates "nothing changed since review, but gate regressed")
+        monkeypatch.setattr(
+            "trader.promotion_executor._run_fresh_canonical_evaluation",
+            lambda *a, **kw: regressed_report,
+        )
 
         with pytest.raises(PromotionError, match="not READY_FOR_HUMAN_REVIEW"):
             execute_promotion_action(
@@ -2813,10 +2840,9 @@ class TestAuthoritativeEvidenceVerification:
                 config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=p,
-                fresh_evaluation_fn=regressed_fresh_fn,
             )
 
-    def test_identity_mismatch_in_report(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+    def test_identity_mismatch_in_report(self, fixture_db, ready_experiment, audit_dir, tmp_path, mock_fresh_eval):
         """PROMOTE rejected when #40 report has wrong strategy_key."""
         tracker_dir, _ = ready_experiment
 
@@ -2847,17 +2873,15 @@ class TestAuthoritativeEvidenceVerification:
                 paired_eval_path=p,
         )
 
-    @pytest.mark.requires_fresh_eval
     def test_fresh_evaluation_runs_when_not_injected(
         self, fixture_db, ready_experiment, audit_dir, tmp_path
     ):
-        """Fresh evaluation runs and detects DB changes when not bypassed.
+        """Fresh evaluation runs and detects DB changes when not mocked.
 
-        This test has the _bypass_fresh_eval_for_non_authoritative_tests
-        fixture disabled via @pytest.mark.requires_fresh_eval, so the
-        production fresh-eval path runs.  The fixture DB produces a
-        different evidence hash than PAIRED_EVAL_HASH, so the fresh
-        evaluation rejects the promotion.
+        No mock_fresh_eval fixture is requested, so the production
+        fresh-eval path runs _run_fresh_canonical_evaluation() against
+        the fixture DB. The fixture DB produces a different evidence hash
+        than PAIRED_EVAL_HASH, so the fresh evaluation rejects the promotion.
         """
         tracker_dir, _ = ready_experiment
         paired_eval_path = _write_paired_eval_fixture(tmp_path)
@@ -2868,7 +2892,7 @@ class TestAuthoritativeEvidenceVerification:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
-        # No fresh_evaluation_fn — the production path runs evaluate_paired()
+        # No mock_fresh_eval — the production path runs _run_fresh_canonical_evaluation()
         # which will produce a different hash than the reviewed artifact.
         with pytest.raises(PromotionError, match="current DB evidence hash mismatch"):
             execute_promotion_action(
@@ -2884,7 +2908,7 @@ class TestAuthoritativeEvidenceVerification:
                 config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
-                # No fresh_evaluation_fn — production path runs
+                # No mock_fresh_eval — production path runs
             )
 
     def test_evidence_hash_mismatch_with_artifact(
@@ -3003,7 +3027,7 @@ class TestRecoveryConvergence:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
-    def test_config_promoted_db_not_promoted_syncs_db(self, real_setup):
+    def test_config_promoted_db_not_promoted_syncs_db(self, real_setup, mock_fresh_eval):
         """P0-3: Config=live but DB=shadow → recovery syncs DB from config."""
         from trader.promotion_decision import write_prepared_journal, find_prepared_journals
 
@@ -3075,7 +3099,7 @@ class TestRecoveryConvergence:
         assert exp is not None
         assert exp.status == PROMOTED
 
-    def test_db_promoted_config_not_promoted_retries_config_write(self, real_setup):
+    def test_db_promoted_config_not_promoted_retries_config_write(self, real_setup, mock_fresh_eval):
         """P0-3: DB=live but config=shadow → recovery retries config write."""
         from trader.promotion_decision import write_prepared_journal, find_prepared_journals
 
@@ -3139,3 +3163,194 @@ class TestRecoveryConvergence:
         # Journal removed
         journals = find_prepared_journals(real_setup["audit_dir"])
         assert len(journals) == 0
+
+
+# ── R6 P0: Acceptance regression tests ──────────────────────────────────
+
+import inspect
+
+
+class TestR6FreshEvaluationRegression:
+    """R6 P0: Regression tests for mandatory fresh canonical evaluation.
+
+    These tests verify that:
+    1. Positive production-path: matching DB/Eval evidence → PROMOTE succeeds
+    2. Fresh DB regression: old reviewed READY snapshot, current DB changes → fail
+    3. Fresh candidate Eval hard failure → PROMOTE fails closed
+    4. No production parameter/env variable can bypass fresh verification
+    """
+
+    def test_no_bypass_parameter_in_api(self):
+        """execute_promotion_action must NOT accept fresh_evaluation_fn parameter."""
+        sig = inspect.signature(execute_promotion_action)
+        assert "fresh_evaluation_fn" not in sig.parameters, (
+            "execute_promotion_action must not accept fresh_evaluation_fn "
+            "— test bypasses must use monkeypatch only"
+        )
+
+    def test_no_bypass_env_var_in_production(self):
+        """_POLYMARKET_TEST_BYPASS_FRESH_EVAL must not exist in production code."""
+        import trader.promotion_executor as mod
+        source = inspect.getsource(mod)
+        assert "_POLYMARKET_TEST_BYPASS" not in source, (
+            "Production code must not contain _POLYMARKET_TEST_BYPASS env var"
+        )
+
+    def test_fresh_db_regression_blocks_promote(
+        self, fixture_db, ready_experiment, audit_dir, tmp_path
+    ):
+        """Old reviewed file remains READY, current DB evidence changes → PROMOTE fails.
+
+        No mock_fresh_eval fixture is requested, so the real
+        _run_fresh_canonical_evaluation runs against the fixture DB.
+        The fixture DB's paired data produces a different evidence hash
+        than PAIRED_EVAL_HASH, so the promotion is denied.
+        Zero lifecycle/audit/tracker mutation occurs.
+        """
+        tracker_dir, exp = ready_experiment
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        # Capture before state
+        conn = sqlite3.connect(fixture_db)
+        conn.row_factory = sqlite3.Row
+        before_lifecycles = {
+            row["version"]: row["lifecycle"]
+            for row in conn.execute(
+                "SELECT version, lifecycle FROM strategy_definitions "
+                "WHERE strategy_key = 'football_1x2_bounded_loss'"
+            )
+        }
+        conn.close()
+
+        with pytest.raises(PromotionError, match="current DB evidence hash mismatch"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                rationale="Fresh DB regression",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=paired_eval_path,
+            )
+
+        # Zero lifecycle mutation
+        conn = sqlite3.connect(fixture_db)
+        conn.row_factory = sqlite3.Row
+        after_lifecycles = {
+            row["version"]: row["lifecycle"]
+            for row in conn.execute(
+                "SELECT version, lifecycle FROM strategy_definitions "
+                "WHERE strategy_key = 'football_1x2_bounded_loss'"
+            )
+        }
+        conn.close()
+        assert before_lifecycles == after_lifecycles
+
+        # Zero audit mutation
+        records = list_decision_records(audit_dir)
+        assert len(records) == 0
+
+        # Zero tracker mutation
+        exp_after = load_experiment("exp-test001", tracker_dir)
+        assert exp_after is not None
+        assert exp_after.status == READY_FOR_HUMAN_REVIEW
+
+    def test_fresh_candidate_eval_failure_blocks_promote(
+        self, fixture_db, ready_experiment, audit_dir, tmp_path, monkeypatch
+    ):
+        """Fresh candidate Eval hard failure → PROMOTE fails closed.
+
+        Monkeypatch _run_fresh_canonical_evaluation to raise an exception,
+        simulating a hard failure in the candidate Eval producer.
+        """
+        tracker_dir, _ = ready_experiment
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        def _failing_fresh_eval(*args, **kwargs):
+            raise PromotionError(
+                "cannot produce candidate conformance eval: "
+                "candidate definition not found"
+            )
+
+        monkeypatch.setattr(
+            "trader.promotion_executor._run_fresh_canonical_evaluation",
+            _failing_fresh_eval,
+        )
+
+        with pytest.raises(PromotionError, match="cannot produce candidate"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                rationale="Fresh eval failure test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=paired_eval_path,
+            )
+
+        # Zero lifecycle mutation
+        assert verify_exactly_one_live(
+            fixture_db, "football_1x2_bounded_loss"
+        ) == "1.1.1"
+
+        # Zero audit mutation
+        records = list_decision_records(audit_dir)
+        assert len(records) == 0
+
+    def test_production_call_runs_real_fresh_eval(
+        self, fixture_db, ready_experiment, audit_dir, tmp_path
+    ):
+        """Calling execute_promotion_action without monkeypatch runs real fresh eval.
+
+        No mock_fresh_eval, no monkeypatch — the production path runs
+        _run_fresh_canonical_evaluation against the fixture DB.
+        Since the fixture DB produces different evidence than PAIRED_EVAL_REPORT,
+        the promotion must fail. This asserts no hidden bypass exists.
+        """
+        tracker_dir, _ = ready_experiment
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        # Must fail — no bypass, no mock, real fresh eval runs
+        with pytest.raises(PromotionError, match="current DB evidence hash mismatch"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                rationale="No bypass test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=paired_eval_path,
+            )
