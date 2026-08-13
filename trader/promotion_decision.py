@@ -73,6 +73,7 @@ class PromotionDecisionRecord:
     before_after_lifecycle_snapshot: dict[str, Any] = field(default_factory=dict)
     resulting_config_hash: str | None = None
     code_revision: str | None = None
+    parameters_hash: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -197,6 +198,28 @@ def list_decision_records(
         except (json.JSONDecodeError, OSError, TypeError, ValueError):
             continue
     return records
+
+
+def compute_parameters_hash(
+    strategy_key: str,
+    version: str,
+    parameters: dict[str, str],
+) -> str:
+    """Compute a stable hash binding a strategy version's parameters.
+
+    This is recorded in the decision audit trail so that the exact candidate
+    definition reviewed at promotion time is reproducible.
+    """
+    canonical = json.dumps(
+        {
+            "strategy_key": strategy_key,
+            "version": version,
+            "parameters": parameters,
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def now_iso() -> str:

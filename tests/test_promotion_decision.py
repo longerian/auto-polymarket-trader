@@ -13,6 +13,11 @@ Tests all 12 acceptance criteria:
 10. terminal experiment state allows a later new shadow experiment
 11. append-only audit record captures before/after state
 12. full existing test suite remains green
+
+P1 E2E tests (real file lifecycle):
+- Real config.toml I/O, DB file, audit files
+- Restart-persistence: Storage.initialize confirms DB sync from config
+- Failure-injection: unwritable audit dir does not corrupt state
 """
 
 from __future__ import annotations
@@ -24,19 +29,21 @@ from typing import Any
 
 import pytest
 
-from trader.config import load_config_from_text
+from trader.config import load_config, load_config_from_text
 from trader.experiment_tracker import (
     COLLECTING,
     READY_FOR_HUMAN_REVIEW,
     ExperimentRecord,
     PROMOTED,
     RETIRED,
+    load_experiment,
     save_experiment,
 )
 from trader.promotion_decision import (
     HumanAction,
     PromotionDecisionRecord,
     compute_decision_id,
+    compute_parameters_hash,
     list_decision_records,
     load_decision_record,
     save_decision_record,
@@ -957,3 +964,275 @@ class TestStaleParameters:
 
         with pytest.raises(PromotionError, match="parameters changed"):
             _run_action(HumanAction.PROMOTE, fixture_db, tracker_dir, audit_dir)
+
+
+# ── P1: E2E real file lifecycle tests ──────────────────────────────────
+
+
+class TestE2ERealFileLifecycle:
+    """E2E tests that exercise real file I/O — no config_text override.
+
+    These tests create a real config.toml on disk, a real DB via
+    Storage.initialize(), and call execute_promotion_action with real
+    file paths.  This validates that config.toml is written, DB is
+    synced, audit records are persisted, and the experiment tracker
+    reaches a terminal state.
+    """
+
+    @pytest.fixture()
+    def real_setup(self, tmp_path: Path):
+        """Create a full real environment: config.toml, DB, tracker, audit."""
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+
+        db_path = tmp_path / "trader.db"
+
+        # Create DB via Storage.initialize with the config's definitions
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+
+        # Create tracker with ready experiment
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-e2e001",
+            proposal_id="prop-e2e",
+            proposal_fingerprint="fp-e2e",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=35,
+            sample_tier="low_confidence",
+            last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
+            last_evaluation_hash=EVIDENCE_HASH,
+            last_notified_hash=EVIDENCE_HASH,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+
+        return {
+            "config_path": config_path,
+            "db_path": db_path,
+            "tracker_dir": tracker_dir,
+            "audit_dir": audit_dir,
+            "tmp_path": tmp_path,
+        }
+
+    def test_promote_writes_config_and_db(self, real_setup):
+        """PROMOTE: config.toml on disk changes, DB lifecycle updated."""
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-e2e001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="E2E test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        # Config.toml on disk changed
+        disk_config = load_config(real_setup["config_path"])
+        live = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.lifecycle.value == "live"
+        ]
+        assert len(live) == 1
+        assert live[0].version == "1.2.0"
+
+        # DB lifecycle updated
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # Audit record exists on disk
+        assert Path(result.audit_path).exists()
+
+        # Tracker is terminal
+        exp = load_experiment("exp-e2e001", real_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == PROMOTED
+
+    def test_retire_writes_config_and_db(self, real_setup):
+        """RETIRE: config.toml on disk changes, candidate retired in DB."""
+        result = execute_promotion_action(
+            action=HumanAction.RETIRE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-e2e001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="E2E retire",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        # Config.toml on disk: candidate retired, baseline still live
+        disk_config = load_config(real_setup["config_path"])
+        candidate = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.version == "1.2.0"
+        ][0]
+        assert candidate.lifecycle.value == "retired"
+        baseline = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.version == "1.1.1"
+        ][0]
+        assert baseline.lifecycle.value == "live"
+
+        # DB: candidate retired, baseline still live
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.1.1"
+
+        # Tracker terminal
+        exp = load_experiment("exp-e2e001", real_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == RETIRED
+
+    def test_restart_persistence_after_promote(self, real_setup):
+        """After promotion, Storage.initialize confirms DB matches config."""
+        execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-e2e001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Restart test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        # Simulate restart: re-open DB and re-initialize from config on disk
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+
+        disk_config = load_config(real_setup["config_path"])
+        definitions = (LEGACY_STRATEGY_DEFINITION, *disk_config.strategies)
+        storage = Storage.open(real_setup["db_path"])
+        storage.initialize(definitions)
+
+        # DB should still show 1.2.0 as live
+        row = storage.conn.execute(
+            "SELECT version FROM strategy_definitions "
+            "WHERE strategy_key = ? AND lifecycle = 'live'",
+            ("football_1x2_bounded_loss",),
+        ).fetchone()
+        assert row is not None
+        assert row["version"] == "1.2.0"
+        storage.close()
+
+    def test_failure_injection_unwritable_audit(self, real_setup):
+        """If audit write fails, config and DB should still be consistent.
+
+        The architecture ensures config is source of truth: even if audit
+        fails, the system is in a valid state.  The promotion succeeds (DB
+        + config are written), and only the audit record is missing.
+        """
+        # Make audit dir unwritable by making it a file
+        unwritable_audit = real_setup["tmp_path"] / "audit_file"
+        unwritable_audit.write_text("blocker")  # it's a file, not a dir
+
+        # The promotion will succeed for config+DB, then audit save fails
+        with pytest.raises((FileExistsError, NotADirectoryError, OSError)):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=real_setup["db_path"],
+                config_path=real_setup["config_path"],
+                experiment_id="exp-e2e001",
+                expected_evidence_hash=EVIDENCE_HASH,
+                actor=ACTOR,
+                rationale="Failure injection",
+                audit_dir=unwritable_audit,
+                tracker_dir=real_setup["tracker_dir"],
+            )
+
+        # Config.toml on disk was already written (source of truth)
+        disk_config = load_config(real_setup["config_path"])
+        live = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.lifecycle.value == "live"
+        ]
+        assert len(live) == 1
+        assert live[0].version == "1.2.0"
+
+        # DB was already committed before audit
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # Restart from config would sync correctly
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+
+        definitions = (LEGACY_STRATEGY_DEFINITION, *disk_config.strategies)
+        storage = Storage.open(real_setup["db_path"])
+        storage.initialize(definitions)
+        row = storage.conn.execute(
+            "SELECT version FROM strategy_definitions "
+            "WHERE strategy_key = ? AND lifecycle = 'live'",
+            ("football_1x2_bounded_loss",),
+        ).fetchone()
+        assert row is not None
+        assert row["version"] == "1.2.0"
+        storage.close()
+
+    def test_parameters_hash_in_audit_record(self, real_setup):
+        """Decision record includes parameters_hash binding candidate definition."""
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-e2e001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Hash test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+        )
+
+        # parameters_hash is present in the decision record
+        assert result.decision_record.parameters_hash is not None
+        assert len(result.decision_record.parameters_hash) == 64  # SHA-256 hex
+
+        # Verify the hash is deterministic and matches the candidate params
+        config = load_config_from_text(CONFIG_TEXT)
+        candidate = [
+            d for d in config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.version == "1.2.0"
+        ][0]
+        expected_hash = compute_parameters_hash(
+            "football_1x2_bounded_loss",
+            "1.2.0",
+            dict(candidate.parameters),
+        )
+        assert result.decision_record.parameters_hash == expected_hash
+
+        # Verify hash is persisted in the audit file on disk
+        loaded = load_decision_record(
+            result.decision_record.decision_id,
+            real_setup["audit_dir"],
+        )
+        assert loaded is not None
+        assert loaded.parameters_hash == expected_hash

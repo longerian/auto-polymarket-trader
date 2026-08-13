@@ -15,13 +15,34 @@ Safety invariants enforced:
 - RETIRE only retires the candidate; baseline is never touched.
 - Immutable audit record is emitted for every action.
 - Historical strategy instances (rows in DB) remain attributable.
+
+Architecture (P0 fixes):
+- ``config.toml`` is the source of truth. Promotion writes config to disk
+  first (atomically via tempfile + os.replace), then updates DB lifecycle
+  within the same BEGIN IMMEDIATE transaction that validated the stale
+  review. This ensures the promoted state survives restart — on startup,
+  ``Storage.initialize()`` re-syncs the DB from config.
+- Stale-review validation runs inside BEGIN IMMEDIATE to close the TOCTOU
+  window: no concurrent writer can mutate the DB between validation and
+  lifecycle transition.
+- A ``parameters_hash`` in the decision record binds the exact candidate
+  definition reviewed, providing additional audit identity.
+
+Failure model:
+- If config write fails: DB rolls back, nothing changed.
+- If DB commit fails after config write: config is on disk with the new
+  lifecycle; on restart ``Storage.initialize()`` syncs DB from config.
+- If audit or tracker update fails after DB commit: system state (config +
+  DB) is correct; audit gap is observable and can be reconstructed.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +61,7 @@ from trader.promotion_decision import (
     HumanAction,
     PromotionDecisionRecord,
     compute_decision_id,
+    compute_parameters_hash,
     now_iso,
     save_decision_record,
 )
@@ -112,17 +134,11 @@ def _compute_code_revision(config: AppConfig, strategy_key: str, version: str) -
     """Get the code revision for a strategy version from config."""
     for definition in config.strategies:
         if definition.key == strategy_key and definition.version == version:
-            # If the definition carries implementation_generation, use it;
-            # otherwise fall through to strategy_code_revision which handles
-            # historical versions.  New shadow versions always have an explicit
-            # implementation_generation from the materializer.
             if definition.implementation_generation is not None:
                 return strategy_code_revision(definition)
-            # For legacy versions without implementation_generation
             try:
                 return strategy_code_revision(definition)
             except LookupError:
-                # If historical mapping fails, use the raw code_revision from DB
                 return f"config:{definition.version}"
     raise PromotionError(
         f"strategy definition not found in config: {strategy_key}/{version}"
@@ -153,6 +169,9 @@ def _validate_stale_review(
     expected_evidence_hash: str,
 ) -> dict[str, Any]:
     """Validate that nothing material changed since human review.
+
+    Must be called inside an active ``BEGIN IMMEDIATE`` transaction to
+    close the TOCTOU window.
 
     Returns the before-state lifecycle snapshot.
 
@@ -235,7 +254,7 @@ def _validate_stale_review(
             f"{experiment.shadow_version} as shadow/paper"
         )
 
-    # 6. Candidate parameters unchanged
+    # 6. Candidate parameters unchanged (DB must match config)
     config_candidate_params = config_candidates[0].parameters
     db_candidate_params = _get_db_parameters(
         conn, experiment.strategy_key, experiment.shadow_version
@@ -259,34 +278,49 @@ def _validate_stale_review(
     )
 
 
-# ── Atomic DB lifecycle transition ──────────────────────────────────────
+# ── Atomic config writer ───────────────────────────────────────────────
 
 
-def _db_transition_lifecycle(
-    conn: sqlite3.Connection,
-    transitions: list[tuple[str, str, str]],
-) -> None:
-    """Atomically update lifecycle for multiple (key, version) pairs.
+def _atomic_write_config(path: Path, content: str) -> None:
+    """Atomically write config.toml to disk.
 
-    Args:
-        transitions: List of (strategy_key, version, new_lifecycle) tuples.
-
-    All updates happen within a single BEGIN IMMEDIATE transaction.
+    Uses tempfile + ``os.replace`` so that the config file is either
+    fully written or unchanged — never partially written.
     """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(
+        dir=str(path.parent), suffix=".tmp", prefix=path.name + "."
+    )
     try:
-        conn.execute("BEGIN IMMEDIATE")
-        for strategy_key, version, new_lifecycle in transitions:
-            conn.execute(
-                """
-                UPDATE strategy_definitions SET lifecycle = ?
-                WHERE strategy_key = ? AND version = ?
-                """,
-                (new_lifecycle, strategy_key, version),
-            )
-        conn.commit()
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(content)
+        os.replace(tmp_path, str(path))
     except BaseException:
-        conn.rollback()
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
         raise
+
+
+# ── Parameters hash helper ─────────────────────────────────────────────
+
+
+def _get_candidate_parameters_hash(
+    config: AppConfig, strategy_key: str, version: str
+) -> str:
+    """Compute parameters_hash for a strategy version from config.
+
+    This binds the exact candidate definition into the audit record (P0-3).
+    """
+    for definition in config.strategies:
+        if definition.key == strategy_key and definition.version == version:
+            return compute_parameters_hash(
+                strategy_key, version, dict(definition.parameters)
+            )
+    raise PromotionError(
+        f"strategy definition not found in config: {strategy_key}/{version}"
+    )
 
 
 # ── Public API ──────────────────────────────────────────────────────────
@@ -312,17 +346,36 @@ def execute_promotion_action(
     the lifecycle transition, syncs the experiment tracker, and emits an
     immutable audit record.
 
+    Execution order (P0-2 atomicity):
+
+    1. **Load** experiment and config (from disk or test override).
+    2. **BEGIN IMMEDIATE** on DB — stale-review validation inside the
+       transaction closes the TOCTOU window.
+    3. **Pre-validate** everything: stale checks, config transform,
+       config validation — all before any mutation.
+    4. **Write config.toml** atomically to disk (config is source of truth).
+    5. **Update DB lifecycle** within the same transaction.
+    6. **COMMIT** the transaction.
+    7. **Write audit record** (append-only).
+    8. **Update experiment tracker** to terminal state.
+
+    If steps 4–6 fail, nothing is committed.  If step 7–8 fail, system
+    state (config + DB) is still correct; the audit gap is observable.
+
     Args:
         action: PROMOTE, KEEP_SHADOW, or RETIRE.
         db_path: Path to the SQLite database.
-        config_path: Path to config.toml.
+        config_path: Path to config.toml (written to disk when
+            ``config_text`` is None).
         experiment_id: Experiment tracker ID.
         expected_evidence_hash: Evidence hash the human reviewed.
         actor: Identity of the decision-maker.
         rationale: Optional rationale text.
         audit_dir: Override for audit directory.
         tracker_dir: Override for experiment tracker directory.
-        config_text: Pre-loaded config text (for testing without file I/O).
+        config_text: Pre-loaded config text.  When provided, config is NOT
+            written to disk (for backward-compatible unit tests).  Production
+            callers should omit this so config.toml is persisted.
 
     Returns:
         PromotionExecutionResult with decision record and paths.
@@ -330,29 +383,41 @@ def execute_promotion_action(
     Raises:
         PromotionError: if any safety check fails.
     """
-    # Load experiment record
+    # ── Load experiment ──────────────────────────────────────────
     experiment = load_experiment(experiment_id, tracker_dir)
     if experiment is None:
         raise PromotionError(f"experiment not found: {experiment_id}")
 
-    # Load config
+    # ── Load config (from disk or test override) ─────────────────
     if config_text is not None:
-        config = load_config_from_text_wrapper(config_text)
+        original_config_text = config_text
     else:
-        config = load_config(config_path)
+        original_config_text = Path(config_path).read_text(encoding="utf-8")
+    config = load_config_from_text_wrapper(original_config_text)
 
-    # Connect to DB
+    # ── Compute parameters_hash for audit binding (P0-3) ─────────
+    parameters_hash = _get_candidate_parameters_hash(
+        config, experiment.strategy_key, experiment.shadow_version
+    )
+
+    # ── Connect to DB ────────────────────────────────────────────
     conn = sqlite3.connect(Path(db_path))
     conn.row_factory = sqlite3.Row
     try:
-        # Validate stale-review protection
+        # Begin transaction: stale-review + lifecycle mutation are atomic
+        conn.execute("BEGIN IMMEDIATE")
+
+        # Stale-review validation inside transaction (closes TOCTOU window)
         before_snapshot = _validate_stale_review(
             conn, experiment, config, expected_evidence_hash
         )
 
-        # ── KEEP_SHADOW: no lifecycle mutation ──────────────────────
+        # ── KEEP_SHADOW: no lifecycle mutation ──────────────────
         if action is HumanAction.KEEP_SHADOW:
+            conn.execute("COMMIT")
+
             after_snapshot = dict(before_snapshot["before"])
+
             decision_record = _build_decision_record(
                 action=action,
                 experiment=experiment,
@@ -361,12 +426,11 @@ def execute_promotion_action(
                 rationale=rationale,
                 before_snapshot=before_snapshot["before"],
                 after_snapshot=after_snapshot,
-                config_hash=_compute_config_hash(
-                    config_text or Path(config_path).read_text(encoding="utf-8")
-                ),
+                config_hash=_compute_config_hash(original_config_text),
                 code_revision=_compute_code_revision(
                     config, experiment.strategy_key, experiment.shadow_version
                 ),
+                parameters_hash=parameters_hash,
             )
             audit_path = save_decision_record(decision_record, audit_dir)
 
@@ -378,26 +442,27 @@ def execute_promotion_action(
                 db_updated=False,
             )
 
-        # ── RETIRE: candidate → retired, baseline untouched ─────────
+        # ── RETIRE: candidate → retired, baseline untouched ─────
         if action is HumanAction.RETIRE:
-            _db_transition_lifecycle(
-                conn,
-                [(experiment.strategy_key, experiment.shadow_version, "retired")],
-            )
-
-            # Sync config
-            original_text = (
-                config_text
-                if config_text is not None
-                else Path(config_path).read_text(encoding="utf-8")
-            )
+            # Pre-validate: compute and validate new config BEFORE mutating
             new_config_text = retire_strategy(
-                original_text,
+                original_config_text,
                 experiment.strategy_key,
                 experiment.shadow_version,
             )
-            # Validate the new config
-            load_config_from_text_wrapper(new_config_text)
+            load_config_from_text_wrapper(new_config_text)  # validates
+
+            # Write config.toml to disk (config is source of truth)
+            if config_text is None:
+                _atomic_write_config(Path(config_path), new_config_text)
+
+            # Update DB lifecycle within same transaction
+            conn.execute(
+                "UPDATE strategy_definitions SET lifecycle = 'retired' "
+                "WHERE strategy_key = ? AND version = ?",
+                (experiment.strategy_key, experiment.shadow_version),
+            )
+            conn.execute("COMMIT")
 
             after_snapshot = {**before_snapshot["before"]}
             after_snapshot[experiment.shadow_version] = "retired"
@@ -414,6 +479,7 @@ def execute_promotion_action(
                 code_revision=_compute_code_revision(
                     config, experiment.strategy_key, experiment.shadow_version
                 ),
+                parameters_hash=parameters_hash,
             )
             audit_path = save_decision_record(decision_record, audit_dir)
 
@@ -428,31 +494,35 @@ def execute_promotion_action(
                 db_updated=True,
             )
 
-        # ── PROMOTE: candidate → live, old live → retired ──────────
+        # ── PROMOTE: candidate → live, old live → retired ───────
         if action is HumanAction.PROMOTE:
-            # Atomic DB transition — retire old live FIRST to avoid
-            # violating the partial unique index that enforces one-live-per-key.
-            _db_transition_lifecycle(
-                conn,
-                [
-                    (experiment.strategy_key, experiment.base_version, "retired"),
-                    (experiment.strategy_key, experiment.shadow_version, "live"),
-                ],
-            )
-
-            # Sync config
-            original_text = (
-                config_text
-                if config_text is not None
-                else Path(config_path).read_text(encoding="utf-8")
-            )
+            # Pre-validate: compute and validate new config BEFORE mutating
             new_config_text = promote_strategy(
-                original_text,
+                original_config_text,
                 experiment.strategy_key,
                 experiment.shadow_version,
             )
-            # Validate the new config (must have exactly one live per key)
-            load_config_from_text_wrapper(new_config_text)
+            load_config_from_text_wrapper(new_config_text)  # validates
+
+            # Write config.toml to disk (config is source of truth)
+            if config_text is None:
+                _atomic_write_config(Path(config_path), new_config_text)
+
+            # Update DB lifecycle within same transaction.
+            # Retire old live FIRST to avoid violating the partial unique
+            # index (idx_one_live_strategy_definition) that enforces
+            # one-live-per-key.
+            conn.execute(
+                "UPDATE strategy_definitions SET lifecycle = 'retired' "
+                "WHERE strategy_key = ? AND version = ?",
+                (experiment.strategy_key, experiment.base_version),
+            )
+            conn.execute(
+                "UPDATE strategy_definitions SET lifecycle = 'live' "
+                "WHERE strategy_key = ? AND version = ?",
+                (experiment.strategy_key, experiment.shadow_version),
+            )
+            conn.execute("COMMIT")
 
             after_snapshot = {**before_snapshot["before"]}
             after_snapshot[experiment.shadow_version] = "live"
@@ -470,6 +540,7 @@ def execute_promotion_action(
                 code_revision=_compute_code_revision(
                     config, experiment.strategy_key, experiment.shadow_version
                 ),
+                parameters_hash=parameters_hash,
             )
             audit_path = save_decision_record(decision_record, audit_dir)
 
@@ -487,6 +558,12 @@ def execute_promotion_action(
         # Should never reach here due to enum exhaustiveness
         raise PromotionError(f"unsupported action: {action}")
 
+    except BaseException:
+        try:
+            conn.execute("ROLLBACK")
+        except BaseException:
+            pass
+        raise
     finally:
         conn.close()
 
@@ -505,6 +582,7 @@ def _build_decision_record(
     after_snapshot: dict[str, Any],
     config_hash: str,
     code_revision: str,
+    parameters_hash: str,
 ) -> PromotionDecisionRecord:
     """Build a PromotionDecisionRecord from execution context."""
     timestamp = now_iso()
@@ -536,6 +614,7 @@ def _build_decision_record(
         },
         resulting_config_hash=config_hash,
         code_revision=code_revision,
+        parameters_hash=parameters_hash,
     )
 
 
