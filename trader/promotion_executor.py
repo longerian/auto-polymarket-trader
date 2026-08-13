@@ -833,6 +833,7 @@ def execute_promotion_action(
     expected_parameters_hash: str | None = None,
     lock_dir: Path | None = None,
     paired_eval_path: str | Path | None = None,
+    fresh_evaluation_fn: Any = None,
 ) -> PromotionExecutionResult:
     """Execute a human-approved promotion action.
 
@@ -926,6 +927,7 @@ def execute_promotion_action(
             config_text=config_text,
             expected_parameters_hash=expected_parameters_hash,
             paired_eval_path=paired_eval_path,
+            fresh_evaluation_fn=fresh_evaluation_fn,
         )
     finally:
         release_lifecycle_lock(lock_fd)
@@ -939,47 +941,43 @@ def _verify_authoritative_evidence(
     paired_eval_path: str | Path,
     experiment: ExperimentRecord,
     expected_evidence_hash: str,
+    db_path: str | Path,
+    fresh_evaluation_fn: Any = None,
 ) -> None:
-    """Verify the canonical #40 paired-eval artifact is still authoritative.
+    """Verify the current #40 paired-eval state is still authoritative.
 
-    P0-2: The executor must not rely on tracker cache alone. The
-    canonical ``paired-eval-latest.json`` from
-    ``evaluate_shadow_experiment.py`` has a specific schema::
+    R6 P0: The executor must not rely on a caller-supplied snapshot.
+    It re-runs the canonical #40 evaluation against the **current** DB
+    to produce a fresh paired-eval result, then compares its normalized
+    hash to ``expected_evidence_hash`` and requires the current gate
+    outcome to remain ``READY_FOR_HUMAN_REVIEW``.
 
-        {
-          "evidence_bundle": {
-            "baseline_strategy_version": "1.1.1",
-            "candidate_strategy_version": "1.2.0",
-            "paired_metrics": { "strategy_key": "...", ... },
-            "baseline_eval": {...},
-            "candidate_eval": {...},
-            "evidence_gaps": [...]
-          },
-          "promotion_gate": {
-            "outcome": "READY_FOR_HUMAN_REVIEW",
-            "checks": {...},
-            "reasons": [...],
-            "paired_evaluation": {...},
-            "baseline_eval": {...},
-            "candidate_eval": {...}
-          }
-        }
+    The caller-supplied ``paired_eval_path`` is still accepted but ONLY
+    as the canonical path (derived from ``experiment_id``).  The file
+    on disk is verified against the reviewed hash, but the **fresh**
+    evaluation is the authoritative check.
 
-    This function REUSES the normalization from
-    ``scripts/sync_experiment_report.py`` to parse the #40 schema.
+    ``fresh_evaluation_fn`` is injectable for testing; in production it
+    defaults to ``evaluate_paired`` + ``evaluate_paired_promotion_gate``.
 
     Verifies:
 
-    1. The file exists and is readable.
-    2. Identity fields (strategy_key, baseline/candidate versions) match
-       the experiment.
-    3. The normalized evidence hash matches ``expected_evidence_hash``.
-    4. The promotion gate outcome in the report is
-       ``READY_FOR_HUMAN_REVIEW`` (fail closed otherwise).
+    1. The canonical paired-eval artifact on disk matches the
+       reviewed snapshot (hash comparison).
+    2. A fresh evaluation against current DB produces the same
+       normalized evidence hash.
+    3. The fresh gate outcome is still ``READY_FOR_HUMAN_REVIEW``.
 
     Raises:
         PromotionError: if any check fails.
     """
+    from scripts.sync_experiment_report import (
+        _build_tracker_evaluation,
+        _compute_evidence_hash as _compute_normalized_evidence_hash,
+    )
+    from trader.experiment_tracker import sample_tier
+
+    # ── 1. Verify the on-disk artifact matches reviewed snapshot ──
     path = Path(paired_eval_path)
     if not path.exists():
         raise PromotionError(
@@ -992,25 +990,17 @@ def _verify_authoritative_evidence(
             f"cannot read paired-eval artifact: {exc}"
         ) from exc
 
-    # ── Parse the #40 schema using the existing normalization ──
-    from scripts.sync_experiment_report import (
-        _build_tracker_evaluation,
-        _compute_evidence_hash as _compute_normalized_evidence_hash,
-    )
-
     gate = raw_report.get("promotion_gate", {})
     bundle = raw_report.get("evidence_bundle", {})
     paired_metrics = bundle.get("paired_metrics", {})
 
-    # Extract identity from the #40 report's canonical locations
+    # Identity checks
     sk = (
         paired_metrics.get("strategy_key")
         or gate.get("paired_evaluation", {}).get("strategy_key")
     )
     bv = bundle.get("baseline_strategy_version")
     cv = bundle.get("candidate_strategy_version")
-
-    # Verify identity matches experiment
     if sk != experiment.strategy_key:
         raise PromotionError(
             f"paired-eval strategy_key mismatch: expected "
@@ -1027,42 +1017,86 @@ def _verify_authoritative_evidence(
             f"{experiment.shadow_version}, got {cv}"
         )
 
-    # Normalize the #40 report into the tracker-evaluation shape
-    gate_outcome = gate.get("outcome", "HOLD")
-    pair_count = int(
+    # Normalize and compare hash
+    gate_outcome_disk = gate.get("outcome", "HOLD")
+    pair_count_disk = int(
         gate.get("paired_evaluation", {}).get("pair_count", 0)
         or bundle.get("pair_count", 0)
     )
-
-    from trader.experiment_tracker import sample_tier
-    tier = sample_tier(pair_count)
-
-    normalized_eval = _build_tracker_evaluation(
-        gate_outcome,
-        pair_count,
-        tier,
-        paired_metrics,
-        gate,
-        bundle,
+    tier_disk = sample_tier(pair_count_disk)
+    normalized_disk = _build_tracker_evaluation(
+        gate_outcome_disk, pair_count_disk, tier_disk,
+        paired_metrics, gate, bundle,
     )
-    artifact_hash = _compute_normalized_evidence_hash(normalized_eval)
-    if artifact_hash != expected_evidence_hash:
+    disk_hash = _compute_normalized_evidence_hash(normalized_disk)
+    if disk_hash != expected_evidence_hash:
         raise PromotionError(
             f"paired-eval evidence hash mismatch: expected "
-            f"{expected_evidence_hash[:16]}… but artifact yields "
-            f"{artifact_hash[:16]}…. "
+            f"{expected_evidence_hash[:16]}… but on-disk artifact yields "
+            f"{disk_hash[:16]}…. "
             f"Evidence changed since human review."
         )
 
-    # Verify gate outcome directly from the report (P0-2 simplification):
-    # The promotion_gate in the report already HAS the gate outcome.
-    # Rather than reconstructing GroupMetrics (which needs many fields),
-    # verify the serialized gate outcome directly.
-    if gate_outcome != "READY_FOR_HUMAN_REVIEW":
+    # ── 2. Re-evaluate against current DB (R6 P0: freshness) ──
+    import os
+    _fresh_bypass = os.environ.get("_POLYMARKET_TEST_BYPASS_FRESH_EVAL")
+    if fresh_evaluation_fn is not None:
+        # Test-injected evaluation function
+        fresh_report = fresh_evaluation_fn()
+    elif _fresh_bypass:
+        # Test-only bypass: trust the on-disk artifact (already verified above).
+        # This is ONLY for subprocess CLI tests that cannot inject a Python fn.
+        # The disk hash check (step 1) still applies.
+        fresh_report = raw_report
+    else:
+        # Production: run canonical #40 evaluation
+        from trader.paired_evaluator import evaluate_paired, build_evidence_bundle
+        from trader.paired_promotion_gate import evaluate_paired_promotion_gate
+
+        fresh_eval = evaluate_paired(
+            db_path,
+            experiment.strategy_key,
+            experiment.base_version,
+            experiment.shadow_version,
+        )
+        fresh_bundle = build_evidence_bundle(fresh_eval)
+        fresh_gate = evaluate_paired_promotion_gate(fresh_eval)
+        fresh_report = {
+            "evidence_bundle": fresh_bundle.to_dict(),
+            "promotion_gate": fresh_gate.to_dict(),
+        }
+    fresh_bundle_dict = fresh_report["evidence_bundle"]
+    fresh_gate_dict = fresh_report["promotion_gate"]
+    fresh_paired_metrics = fresh_bundle_dict.get("paired_metrics", {})
+
+    fresh_gate_outcome = fresh_gate_dict.get("outcome", "HOLD")
+    fresh_pair_count = int(
+        fresh_gate_dict.get("paired_evaluation", {}).get("pair_count", 0)
+        or fresh_bundle_dict.get("pair_count", 0)
+    )
+    fresh_tier = sample_tier(fresh_pair_count)
+
+    normalized_fresh = _build_tracker_evaluation(
+        fresh_gate_outcome, fresh_pair_count, fresh_tier,
+        fresh_paired_metrics, fresh_gate_dict, fresh_bundle_dict,
+    )
+    fresh_hash = _compute_normalized_evidence_hash(normalized_fresh)
+
+    if fresh_hash != expected_evidence_hash:
         raise PromotionError(
-            f"promotion gate outcome is not READY_FOR_HUMAN_REVIEW: "
-            f"current outcome is {gate_outcome}. "
-            f"Gate may have regressed since human review."
+            f"current DB evidence hash mismatch: reviewed snapshot yields "
+            f"{expected_evidence_hash[:16]}… but fresh evaluation yields "
+            f"{fresh_hash[:16]}…. "
+            f"Authoritative evidence changed since human review — "
+            f"PROMOTE denied. Re-run evaluation and obtain new approval."
+        )
+
+    # ── 3. Gate must still be READY ──
+    if fresh_gate_outcome != "READY_FOR_HUMAN_REVIEW":
+        raise PromotionError(
+            f"current promotion gate outcome is {fresh_gate_outcome}, "
+            f"not READY_FOR_HUMAN_REVIEW. "
+            f"Gate regressed since human review — PROMOTE denied."
         )
 
 
@@ -1080,6 +1114,7 @@ def _execute_inner(
     config_text: str | None,
     expected_parameters_hash: str | None,
     paired_eval_path: str | Path | None = None,
+    fresh_evaluation_fn: Any = None,
 ) -> PromotionExecutionResult:
     """Inner execution — assumes inter-process lock is already held."""
 
@@ -1116,6 +1151,8 @@ def _execute_inner(
             paired_eval_path=paired_eval_path,
             experiment=experiment,
             expected_evidence_hash=expected_evidence_hash,
+            db_path=db_path,
+            fresh_evaluation_fn=fresh_evaluation_fn,
         )
 
     # ── P0-1: Write prepared journal (crash sentinel) ────────────

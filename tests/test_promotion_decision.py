@@ -322,7 +322,8 @@ def fixture_db(tmp_path: Path) -> Path:
     )
 
     # Insert historical strategy rows + results for attribution tests
-    for i in range(5):
+    # Include paired baseline + shadow rows so evaluate_paired() can work.
+    for i in range(35):
         market_id = f"market_{i:04d}"
         research_id = f"research_{i:04d}"
         conn.execute(
@@ -347,8 +348,12 @@ def fixture_db(tmp_path: Path) -> Path:
                VALUES(?, ?, ?, ?, ?)""",
             (market_id, "2026-07-05T00:00:00Z", "home", "gamma", "{}"),
         )
+        base_hit = 1 if i % 2 == 0 else 0
+        shadow_hit = 1 if i % 3 != 0 else 0
+        base_payload = json.dumps({"risk_budget_multiplier": "0.5"})
+        shadow_payload = json.dumps({"risk_budget_multiplier": "0.5"})
         # Baseline strategy row
-        strat_id = f"strat_base_{i:04d}"
+        strat_base_id = f"strat_base_{i:04d}"
         conn.execute(
             """INSERT INTO strategies(
                 id, research_id, market_id, mode, is_baseline, status, valid_until,
@@ -356,8 +361,8 @@ def fixture_db(tmp_path: Path) -> Path:
                 payload_schema_version, definition_lifecycle, parameters_json,
                 code_revision, created_at
             ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (strat_id, research_id, market_id, "conservative", 1, "active",
-             "2026-07-05T00:00:00Z", "{}", 1, i + 1, "T24",
+            (strat_base_id, research_id, market_id, "conservative", 1, "active",
+             "2026-07-05T00:00:00Z", base_payload, 1, i + 1, "T24",
              2, "live", "{}", "rev-base", "2026-07-01T00:00:00Z"),
         )
         conn.execute(
@@ -367,10 +372,35 @@ def fixture_db(tmp_path: Path) -> Path:
                 executed_shares, executed_cost, fee_amount, payout, realized_pnl,
                 payload_json
             ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (strat_id, market_id, "2026-07-05T00:00:00Z", "home",
-             1 if i % 2 == 0 else 0, "8.5", "executed",
-             "10", "10.0", "0.5", "18.5" if i % 2 == 0 else "0",
-             "8.0" if i % 2 == 0 else "-10.5", "{}"),
+            (strat_base_id, market_id, "2026-07-05T00:00:00Z", "home",
+             base_hit, "8.5", "executed",
+             "10", "10.0", "0.5", "18.5" if base_hit else "0",
+             "8.0" if base_hit else "-10.5", "{}"),
+        )
+        # Shadow strategy row (paired with baseline)
+        strat_shadow_id = f"strat_shadow_{i:04d}"
+        conn.execute(
+            """INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status, valid_until,
+                payload_json, strategy_definition_id, market_snapshot_id, decision_phase,
+                payload_schema_version, definition_lifecycle, parameters_json,
+                code_revision, created_at
+            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (strat_shadow_id, research_id, market_id, "conservative", 0, "active",
+             "2026-07-05T00:00:00Z", shadow_payload, 2, i + 1, "T24",
+             2, "shadow", "{}", "rev-cand", "2026-07-01T00:00:00Z"),
+        )
+        conn.execute(
+            """INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                executed_shares, executed_cost, fee_amount, payout, realized_pnl,
+                payload_json
+            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (strat_shadow_id, market_id, "2026-07-05T00:00:00Z", "home",
+             shadow_hit, "8.5", "executed",
+             "10", "10.0", "0.5", "18.5" if shadow_hit else "0",
+             "8.0" if shadow_hit else "-10.5", "{}"),
         )
 
     conn.commit()
@@ -431,6 +461,7 @@ def _run_action(
     expected_parameters_hash: str | None = None,
     paired_eval_path: str | Path | None = None,
     tmp_path: Path | None = None,
+    fresh_evaluation_fn=None,
 ) -> PromotionExecutionResult:
     # P0-4: For PROMOTE, compute the parameters hash if not explicitly overridden
     if action is HumanAction.PROMOTE and expected_parameters_hash is None:
@@ -449,6 +480,11 @@ def _run_action(
         import tempfile
         d = Path(tempfile.mkdtemp())
         paired_eval_path = _write_paired_eval_fixture(d)
+    # R6: For PROMOTE, default fresh_evaluation_fn to return the same artifact
+    # (simulates "nothing changed since review")
+    if action is HumanAction.PROMOTE and fresh_evaluation_fn is None:
+        _fixture_report = dict(PAIRED_EVAL_REPORT)
+        fresh_evaluation_fn = lambda: _fixture_report
     return execute_promotion_action(
         action=action,
         db_path=fixture_db,
@@ -462,6 +498,7 @@ def _run_action(
         config_text=config_text,
         expected_parameters_hash=expected_parameters_hash,
         paired_eval_path=paired_eval_path,
+        fresh_evaluation_fn=fresh_evaluation_fn,
     )
 
 
@@ -2679,6 +2716,7 @@ class TestRejectRetireNewShadowMaterialize:
 # ── P0-1/P0-2: Authoritative evidence verification tests ───────────────
 
 
+@pytest.mark.requires_fresh_eval
 class TestAuthoritativeEvidenceVerification:
     """P0-1/P0-2: Tests for mandatory paired-eval verification."""
 
@@ -2694,6 +2732,11 @@ class TestAuthoritativeEvidenceVerification:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
+        # Provide a fresh_evaluation_fn that returns the same report
+        # (simulates "nothing changed since review")
+        _fixture_report = dict(PAIRED_EVAL_REPORT)
+        fresh_fn = lambda: _fixture_report
+
         result = execute_promotion_action(
             action=HumanAction.PROMOTE,
             db_path=fixture_db,
@@ -2707,6 +2750,7 @@ class TestAuthoritativeEvidenceVerification:
             config_text=CONFIG_TEXT,
             expected_parameters_hash=expected_hash,
             paired_eval_path=paired_eval_path,
+            fresh_evaluation_fn=fresh_fn,
         )
         assert result.lifecycle_changed
 
@@ -2751,6 +2795,10 @@ class TestAuthoritativeEvidenceVerification:
             config, "football_1x2_bounded_loss", "1.2.0"
         )
 
+        # Provide a fresh_evaluation_fn that returns the regressed report
+        # (simulates "nothing changed since review")
+        regressed_fresh_fn = lambda: regressed_report
+
         with pytest.raises(PromotionError, match="not READY_FOR_HUMAN_REVIEW"):
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
@@ -2765,6 +2813,7 @@ class TestAuthoritativeEvidenceVerification:
                 config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=p,
+                fresh_evaluation_fn=regressed_fresh_fn,
             )
 
     def test_identity_mismatch_in_report(self, fixture_db, ready_experiment, audit_dir, tmp_path):
@@ -2796,6 +2845,46 @@ class TestAuthoritativeEvidenceVerification:
                 config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=p,
+        )
+
+    @pytest.mark.requires_fresh_eval
+    def test_fresh_evaluation_runs_when_not_injected(
+        self, fixture_db, ready_experiment, audit_dir, tmp_path
+    ):
+        """Fresh evaluation runs and detects DB changes when not bypassed.
+
+        This test has the _bypass_fresh_eval_for_non_authoritative_tests
+        fixture disabled via @pytest.mark.requires_fresh_eval, so the
+        production fresh-eval path runs.  The fixture DB produces a
+        different evidence hash than PAIRED_EVAL_HASH, so the fresh
+        evaluation rejects the promotion.
+        """
+        tracker_dir, _ = ready_experiment
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        # No fresh_evaluation_fn — the production path runs evaluate_paired()
+        # which will produce a different hash than the reviewed artifact.
+        with pytest.raises(PromotionError, match="current DB evidence hash mismatch"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                rationale="Fresh eval test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=paired_eval_path,
+                # No fresh_evaluation_fn — production path runs
             )
 
     def test_evidence_hash_mismatch_with_artifact(
