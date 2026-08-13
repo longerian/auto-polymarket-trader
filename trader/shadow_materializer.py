@@ -18,7 +18,6 @@ Safety rules enforced:
 
 from __future__ import annotations
 
-import fcntl
 import json
 import re
 from collections.abc import Mapping, Sequence
@@ -29,6 +28,7 @@ from enum import StrEnum
 from pathlib import Path
 
 from trader.config import AppConfig, StrategyDefinitionConfig, load_config
+from trader.lifecycle_lock import acquire_lifecycle_lock, release_lifecycle_lock
 from trader.models import StrategyLifecycle
 from trader.proposal import (
     ProposalValidationResult,
@@ -45,7 +45,6 @@ from trader.strategy_versions import (
 SHADOW_DIR = Path("data/evolution")
 PROPOSALS_DIR = SHADOW_DIR / "proposals"
 RECEIPTS_DIR = SHADOW_DIR / "receipts"
-LOCK_FILE = SHADOW_DIR / "materializer.lock"
 
 _PROPOSAL_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_-]+$")
 
@@ -602,10 +601,8 @@ def materialize_shadow(
             receipts_dir=receipts_dir,
         )
 
-    # Non-dry-run: create lock directory and acquire inter-process lock
-    lock_dir.mkdir(parents=True, exist_ok=True)
-    lock_path = lock_dir / "materializer.lock"
-    lock_fd = _acquire_lock(lock_path)
+    # Non-dry-run: acquire shared lifecycle lock (mutual exclusion with promotion)
+    lock_fd = acquire_lifecycle_lock(lock_dir)
     try:
         return _materialize_shadow_inner(
             proposal,
@@ -614,32 +611,7 @@ def materialize_shadow(
             receipts_dir=receipts_dir,
         )
     finally:
-        _release_lock(lock_fd)
-
-
-def _acquire_lock(lock_path: Path) -> int:
-    """Acquire an exclusive inter-process file lock."""
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    fd = _open_lock_file(lock_path)
-    fcntl.flock(fd, fcntl.LOCK_EX)
-    return fd
-
-
-def _release_lock(fd: int) -> None:
-    """Release the inter-process file lock."""
-    import os
-
-    fcntl.flock(fd, fcntl.LOCK_UN)
-    os.close(fd)
-
-
-def _open_lock_file(lock_path: Path) -> int:
-    """Open lock file, returning raw fd."""
-    import os
-
-    flags = os.O_RDWR | os.O_CREAT
-    return os.open(str(lock_path), flags, 0o644)
-
+        release_lifecycle_lock(lock_fd)
 
 def _materialize_shadow_inner(
     proposal: StrategyProposal,

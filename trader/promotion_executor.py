@@ -46,7 +46,6 @@ Architecture (P0 fixes):
 
 from __future__ import annotations
 
-import fcntl
 import hashlib
 import json
 import os
@@ -54,6 +53,7 @@ import sqlite3
 import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -77,6 +77,7 @@ from trader.promotion_decision import (
     save_decision_record,
     write_prepared_journal,
 )
+from trader.lifecycle_lock import acquire_lifecycle_lock, release_lifecycle_lock
 from trader.strategy_management import promote_strategy, retire_strategy
 from trader.strategy_versions import strategy_code_revision
 
@@ -103,24 +104,6 @@ class PromotionExecutionResult:
 
 
 # ── Inter-process file lock (P0-2) ──────────────────────────────────────
-
-LOCK_FILE = Path("data/evolution/promotion.lock")
-
-
-def _acquire_lock(lock_path: Path) -> int:
-    """Acquire an exclusive inter-process file lock."""
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
-    fcntl.flock(fd, fcntl.LOCK_EX)
-    return fd
-
-
-def _release_lock(fd: int) -> None:
-    """Release the inter-process file lock."""
-    fcntl.flock(fd, fcntl.LOCK_UN)
-    os.close(fd)
-
-
 # ── Stale-review validation ─────────────────────────────────────────────
 
 
@@ -372,12 +355,25 @@ def _get_candidate_parameters_hash(
 ) -> str:
     """Compute parameters_hash for a strategy version from config.
 
-    This binds the exact candidate definition into the audit record (P0-3).
+    This binds the exact candidate definition (key + version + parameters
+    + implementation_generation + code_revision) into the audit record
+    (P0-3/P0-4).
     """
+    from trader.strategy_versions import resolve_implementation_generation
+
     for definition in config.strategies:
         if definition.key == strategy_key and definition.version == version:
+            gen = resolve_implementation_generation(definition)
+            try:
+                code_rev = strategy_code_revision(definition)
+            except LookupError:
+                code_rev = f"config:{definition.version}"
             return compute_parameters_hash(
-                strategy_key, version, dict(definition.parameters)
+                strategy_key,
+                version,
+                dict(definition.parameters),
+                implementation_generation=gen.value,
+                code_revision=code_rev,
             )
     raise PromotionError(
         f"strategy definition not found in config: {strategy_key}/{version}"
@@ -396,17 +392,37 @@ def _build_journal_data(
     strategy_key: str,
     base_version: str,
     shadow_version: str,
+    *,
+    config_path: str | Path | None = None,
+    db_path: str | Path | None = None,
+    audit_dir: Path | None = None,
+    tracker_dir: Path | None = None,
+    rationale: str | None = None,
+    code_revision: str | None = None,
+    before_snapshot: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Build the data dict for a prepared journal entry."""
+    """Build the data dict for a prepared journal entry.
+
+    The journal must carry enough info to deterministically finish or
+    compensate the operation during recovery (P0-1).
+    """
     return {
         "action": action.value,
         "strategy_key": strategy_key,
         "baseline_version": base_version,
         "candidate_version": shadow_version,
         "experiment_id": experiment.experiment_id,
+        "proposal_id": experiment.proposal_id,
         "evidence_hash": evidence_hash,
         "actor": actor,
+        "rationale": rationale,
         "parameters_hash": parameters_hash,
+        "code_revision": code_revision,
+        "config_path": str(config_path) if config_path else None,
+        "db_path": str(db_path) if db_path else None,
+        "audit_dir": str(audit_dir) if audit_dir else None,
+        "tracker_dir": str(tracker_dir) if tracker_dir else None,
+        "before_snapshot": before_snapshot or {},
         "timestamp": now_iso(),
     }
 
@@ -418,17 +434,36 @@ def recover_pending_promotions(
     """Reconcile any ``prepared`` journal entries found on startup.
 
     This function should be called once before accepting new promotion
-    actions. For each ``prepared`` journal:
+    actions (P0-2: wired into ``execute_promotion_action()`` and
+    ``scripts/apply_promotion.py``).
+
+    For each ``prepared`` journal, recovery reconciles BOTH config AND
+    DB state (P0-1), then writes any missing durable state:
 
     1. Check if the final audit decision record already exists
        (the process completed but crashed before removing the journal).
        → Remove the journal.
 
-    2. If no final record exists, attempt to finalize:
-       a. If the candidate is already live/retired in DB → the mutation
-          completed; write the final audit record and update tracker.
-       b. If the candidate is still shadow → the mutation did not
-          complete; remove the journal (safe to retry promotion).
+    2. Read config.toml — check if the lifecycle transition already
+       happened in config.
+
+    3. Read DB — check if the lifecycle transition happened in DB.
+
+    4. If config=already-promoted BUT DB=not-promoted: DB sync will
+       fix this on restart (Storage.initialize). Must write the final
+       audit record NOW.
+
+    5. If config=not-promoted AND DB=not-promoted: mutation never
+       started or fully failed. Safe to remove journal.
+
+    6. If config=promoted AND DB=promoted: check if final audit exists.
+       If yes, remove journal. If no, write it.
+
+    7. For KEEP_SHADOW: write the final audit record if missing (human
+       decisions must be recorded per #42).
+
+    Recovery actually writes ``PromotionDecisionRecord`` and updates
+    the experiment tracker (P0-2).
 
     Returns a list of recovery summaries for logging.
     """
@@ -440,7 +475,17 @@ def recover_pending_promotions(
         action_str = journal.get("action", "")
         strategy_key = journal.get("strategy_key", "")
         candidate_version = journal.get("candidate_version", "")
+        baseline_version = journal.get("baseline_version", "")
         experiment_id = journal.get("experiment_id", "")
+        evidence_hash = journal.get("evidence_hash", "")
+        actor = journal.get("actor", "")
+        rationale = journal.get("rationale")
+        parameters_hash = journal.get("parameters_hash", "")
+        code_revision = journal.get("code_revision")
+        config_path_str = journal.get("config_path")
+        db_path_str = journal.get("db_path")
+        tracker_dir_str = journal.get("tracker_dir")
+        before_snapshot = journal.get("before_snapshot", {})
 
         recovery: dict[str, Any] = {
             "decision_id": decision_id,
@@ -448,21 +493,79 @@ def recover_pending_promotions(
             "status": "unknown",
         }
 
+        effective_tracker_dir = (
+            Path(tracker_dir_str) if tracker_dir_str else tracker_dir
+        )
+
         # Check if final audit record already exists
         from trader.promotion_decision import load_decision_record
         final_record = load_decision_record(decision_id, audit_dir)
         if final_record is not None:
-            # Finalization completed before crash; just remove journal
+            # Audit was written before crash. But tracker may not have been
+            # updated (P0-2). Check and finalize tracker if needed.
+            if effective_tracker_dir is not None:
+                exp = load_experiment(experiment_id, effective_tracker_dir)
+                if exp is not None and exp.status in (
+                    "collecting",
+                    "hold",
+                    "ready_for_human_review",
+                    "rejected",
+                ):
+                    # Tracker not yet terminal — finalize it
+                    if action_str == "promote":
+                        promote_experiment(experiment_id, effective_tracker_dir)
+                    elif action_str == "retire":
+                        retire_experiment(experiment_id, effective_tracker_dir)
             remove_prepared_journal(decision_id, audit_dir)
             recovery["status"] = "already_finalized"
             results.append(recovery)
             continue
 
-        # Try to determine if the mutation completed
-        # We need a DB path — check if the journal includes it
-        db_path = journal.get("db_path")
-        if db_path and Path(db_path).exists():
-            conn = sqlite3.connect(db_path)
+        # ── KEEP_SHADOW: no lifecycle mutation, just write audit ──
+        if action_str == "keep_shadow":
+            # KEEP_SHADOW must still be recorded per #42
+            _finalize_journal_audit(
+                journal_data=journal,
+                decision_id=decision_id,
+                action=HumanAction.KEEP_SHADOW,
+                audit_dir=audit_dir,
+                tracker_dir=effective_tracker_dir,
+                lifecycle_changed=False,
+                after_snapshot=before_snapshot,
+                config_hash=None,
+            )
+            remove_prepared_journal(decision_id, audit_dir)
+            recovery["status"] = "recovered_keep_shadow"
+            results.append(recovery)
+            continue
+
+        # ── Determine mutation state from config AND DB ────────
+        config_promoted = False
+        db_promoted = False
+        db_retired = False
+
+        # Check config
+        if config_path_str and Path(config_path_str).exists():
+            try:
+                config = load_config_from_text_wrapper(
+                    Path(config_path_str).read_text(encoding="utf-8")
+                )
+                for definition in config.strategies:
+                    if (
+                        definition.key == strategy_key
+                        and definition.version == candidate_version
+                    ):
+                        lc = definition.lifecycle.value
+                        if action_str == "promote" and lc == "live":
+                            config_promoted = True
+                        elif action_str == "retire" and lc == "retired":
+                            config_promoted = True
+            except Exception:
+                pass  # Can't read config; rely on DB
+
+        # Check DB
+        if db_path_str and Path(db_path_str).exists():
+            conn = sqlite3.connect(db_path_str)
             conn.row_factory = sqlite3.Row
             try:
                 row = conn.execute(
@@ -473,27 +576,130 @@ def recover_pending_promotions(
                 if row:
                     lc = row["lifecycle"]
                     if action_str == "promote" and lc == "live":
-                        # Mutation completed; finalize audit + tracker
-                        recovery["status"] = "recovered_promoted"
+                        db_promoted = True
                     elif action_str == "retire" and lc == "retired":
-                        recovery["status"] = "recovered_retired"
-                    else:
-                        # Mutation did not complete; safe to remove journal
-                        recovery["status"] = "mutation_incomplete"
-                        remove_prepared_journal(decision_id, audit_dir)
-                else:
-                    recovery["status"] = "definition_not_found"
-                    remove_prepared_journal(decision_id, audit_dir)
+                        db_retired = True
             finally:
                 conn.close()
-        else:
-            # No DB accessible; can't reconcile
-            recovery["status"] = "db_unavailable"
+
+        mutation_completed = (
+            (action_str == "promote" and (config_promoted or db_promoted))
+            or (action_str == "retire" and (config_promoted or db_retired))
+        )
+
+        if mutation_completed:
+            # The mutation happened (in config and/or DB).
+            # Write the final audit record + update tracker.
+            after_snapshot = dict(before_snapshot)
+            if action_str == "promote":
+                after_snapshot[candidate_version] = "live"
+                after_snapshot[baseline_version] = "retired"
+            elif action_str == "retire":
+                after_snapshot[candidate_version] = "retired"
+
+            # Compute config hash if possible
+            config_hash = None
+            if config_path_str and Path(config_path_str).exists():
+                try:
+                    config_hash = _compute_config_hash(
+                        Path(config_path_str).read_text(encoding="utf-8")
+                    )
+                except Exception:
+                    pass
+
+            _finalize_journal_audit(
+                journal_data=journal,
+                decision_id=decision_id,
+                action=HumanAction(action_str),
+                audit_dir=audit_dir,
+                tracker_dir=effective_tracker_dir,
+                lifecycle_changed=True,
+                after_snapshot=after_snapshot,
+                config_hash=config_hash,
+            )
             remove_prepared_journal(decision_id, audit_dir)
+            if action_str == "promote":
+                recovery["status"] = "recovered_promoted"
+            else:
+                recovery["status"] = "recovered_retired"
+        else:
+            # Mutation never started or fully failed — safe to remove journal
+            remove_prepared_journal(decision_id, audit_dir)
+            recovery["status"] = "mutation_incomplete"
 
         results.append(recovery)
 
     return results
+
+
+def _finalize_journal_audit(
+    *,
+    journal_data: dict[str, Any],
+    decision_id: str,
+    action: HumanAction,
+    audit_dir: Path | None,
+    tracker_dir: Path | None,
+    lifecycle_changed: bool,
+    after_snapshot: dict[str, Any],
+    config_hash: str | None,
+) -> None:
+    """Write the final PromotionDecisionRecord and update tracker (P0-2).
+
+    This is used by recovery to finalize missing durable state.
+    """
+    strategy_key = journal_data.get("strategy_key", "")
+    baseline_version = journal_data.get("baseline_version", "")
+    candidate_version = journal_data.get("candidate_version", "")
+    experiment_id = journal_data.get("experiment_id", "")
+    evidence_hash = journal_data.get("evidence_hash", "")
+    actor = journal_data.get("actor", "")
+    rationale = journal_data.get("rationale")
+    parameters_hash = journal_data.get("parameters_hash")
+    code_revision = journal_data.get("code_revision")
+    proposal_id = journal_data.get("proposal_id", "")
+    before_snapshot = journal_data.get("before_snapshot", {})
+
+    # Load experiment to get gate_outcome
+    experiment = load_experiment(experiment_id, tracker_dir)
+    gate_outcome = "READY_FOR_HUMAN_REVIEW"
+    if experiment is not None:
+        gate_outcome = (
+            "READY_FOR_HUMAN_REVIEW"
+            if experiment.status == "ready_for_human_review"
+            else experiment.status.upper()
+        )
+
+    record = PromotionDecisionRecord(
+        decision_id=decision_id,
+        strategy_key=strategy_key,
+        baseline_version=baseline_version,
+        candidate_version=candidate_version,
+        experiment_id=experiment_id,
+        proposal_id=proposal_id,
+        promotion_evidence_bundle_hash=evidence_hash,
+        gate_outcome=gate_outcome,
+        human_action=action,
+        actor=actor,
+        timestamp=now_iso(),
+        rationale=rationale,
+        before_after_lifecycle_snapshot={
+            "before": before_snapshot,
+            "after": after_snapshot,
+        },
+        resulting_config_hash=config_hash,
+        code_revision=code_revision,
+        parameters_hash=parameters_hash,
+    )
+
+    # Write audit record (idempotent: save_decision_record fails if exists)
+    save_decision_record(record, audit_dir)
+
+    # Update tracker to terminal state
+    if action is HumanAction.PROMOTE:
+        promote_experiment(experiment_id, tracker_dir)
+    elif action is HumanAction.RETIRE:
+        retire_experiment(experiment_id, tracker_dir)
+    # KEEP_SHADOW: no tracker update needed
 
 
 # ── Public API ──────────────────────────────────────────────────────────
@@ -513,6 +719,7 @@ def execute_promotion_action(
     config_text: str | None = None,
     expected_parameters_hash: str | None = None,
     lock_dir: Path | None = None,
+    paired_eval_path: str | Path | None = None,
 ) -> PromotionExecutionResult:
     """Execute a human-approved promotion action.
 
@@ -523,22 +730,24 @@ def execute_promotion_action(
 
     Crash-recovery journal protocol (P0-1):
 
-    1. **Acquire inter-process lock** (P0-2).
-    2. **Load** experiment and config (from disk or test override).
-    3. **Write prepared journal** to audit dir (crash sentinel).
-    4. **BEGIN IMMEDIATE** on DB — stale-review validation inside the
+    1. **Recover pending journals** (P0-2): reconcile any leftover
+       prepared journals from prior crashes before proceeding.
+    2. **Acquire shared lifecycle lock** (P0-3).
+    3. **Load** experiment and config (from disk or test override).
+    4. **Verify authoritative evidence** (P0-5): if paired_eval_path is
+       provided, load the canonical paired-eval artifact, verify its
+       hash, and re-run the deterministic gate.
+    5. **Write prepared journal** to audit dir (crash sentinel).
+    6. **BEGIN IMMEDIATE** on DB — stale-review validation inside the
        transaction closes the TOCTOU window.
-    5. **Pre-validate** everything: stale checks, config transform,
+    7. **Pre-validate** everything: stale checks, config transform,
        config validation — all before any mutation.
-    6. **Write config.toml** atomically to disk (config is source of truth).
-    7. **Update DB lifecycle** within the same transaction.
-    8. **COMMIT** the transaction.
-    9. **Write final audit record** (append-only).
-    10. **Update experiment tracker** to terminal state.
-    11. **Remove prepared journal** — all steps succeeded.
-
-    If any step fails after config write, the prepared journal remains
-    for ``recover_pending_promotions()`` to reconcile on restart.
+    8. **Write config.toml** atomically to disk (config is source of truth).
+    9. **Update DB lifecycle** within the same transaction.
+    10. **COMMIT** the transaction.
+    11. **Write final audit record** (append-only).
+    12. **Update experiment tracker** to terminal state.
+    13. **Remove prepared journal** — all steps succeeded.
 
     Args:
         action: PROMOTE, KEEP_SHADOW, or RETIRE.
@@ -555,9 +764,13 @@ def execute_promotion_action(
             written to disk (for backward-compatible unit tests).  Production
             callers should omit this so config.toml is persisted.
         expected_parameters_hash: Parameters hash the human reviewed (P0-3).
-            When provided, the current candidate parameters are verified
-            against this hash.
+            **Mandatory for PROMOTE** (P0-4).  For KEEP_SHADOW/RETIRE,
+            verified when provided.
         lock_dir: Override directory for the lock file.
+        paired_eval_path: Path to canonical paired-eval-latest.json (P0-5).
+            When provided, the executor verifies the evidence artifact
+            is still authoritative and the deterministic gate still
+            returns READY_FOR_HUMAN_REVIEW.
 
     Returns:
         PromotionExecutionResult with decision record and paths.
@@ -567,9 +780,18 @@ def execute_promotion_action(
     """
     effective_audit_dir = audit_dir or AUDIT_DIR
 
-    # ── P0-2: Acquire inter-process lock ─────────────────────────
-    lock_path = (lock_dir or Path("data/evolution")) / "promotion.lock"
-    lock_fd = _acquire_lock(lock_path)
+    # P0-4: PROMOTE requires expected_parameters_hash
+    if action is HumanAction.PROMOTE and expected_parameters_hash is None:
+        raise PromotionError(
+            "reviewed parameters hash is required for PROMOTE; "
+            "use --parameters-hash with the value from the review bundle"
+        )
+
+    # P0-2: Recover any pending journals before proceeding
+    recover_pending_promotions(effective_audit_dir, tracker_dir)
+
+    # ── P0-3: Acquire shared lifecycle lock ─────────────────────────
+    lock_fd = acquire_lifecycle_lock(lock_dir)
     try:
         return _execute_inner(
             action=action,
@@ -583,9 +805,177 @@ def execute_promotion_action(
             tracker_dir=tracker_dir,
             config_text=config_text,
             expected_parameters_hash=expected_parameters_hash,
+            paired_eval_path=paired_eval_path,
         )
     finally:
-        _release_lock(lock_fd)
+        release_lifecycle_lock(lock_fd)
+
+
+# ── P0-5: Authoritative evidence verification ─────────────────────
+
+
+def _verify_authoritative_evidence(
+    *,
+    paired_eval_path: str | Path,
+    experiment: ExperimentRecord,
+    expected_evidence_hash: str,
+) -> None:
+    """Verify the canonical paired-eval artifact is still authoritative.
+
+    P0-5: The executor must not rely on tracker cache alone. When a
+    paired-eval path is provided, verify that:
+
+    1. The file exists and is readable.
+    2. Its strategy_key / baseline_version / candidate_version match
+       the experiment.
+    3. Its computed evidence hash matches ``expected_evidence_hash``.
+    4. Re-evaluating the deterministic gate still yields
+       READY_FOR_HUMAN_REVIEW.
+
+    Raises:
+        PromotionError: if any check fails.
+    """
+    path = Path(paired_eval_path)
+    if not path.exists():
+        raise PromotionError(
+            f"paired-eval artifact not found: {path}"
+        )
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        raise PromotionError(
+            f"cannot read paired-eval artifact: {exc}"
+        ) from exc
+
+    # Verify identity matches experiment
+    pe = data.get("paired_evaluation", data)
+    sk = pe.get("strategy_key")
+    bv = pe.get("baseline_version")
+    cv = pe.get("candidate_version")
+    if sk != experiment.strategy_key:
+        raise PromotionError(
+            f"paired-eval strategy_key mismatch: expected "
+            f"{experiment.strategy_key}, got {sk}"
+        )
+    if bv != experiment.base_version:
+        raise PromotionError(
+            f"paired-eval baseline_version mismatch: expected "
+            f"{experiment.base_version}, got {bv}"
+        )
+    if cv != experiment.shadow_version:
+        raise PromotionError(
+            f"paired-eval candidate_version mismatch: expected "
+            f"{experiment.shadow_version}, got {cv}"
+        )
+
+    # Compute evidence hash from the artifact and compare
+    from trader.experiment_tracker import compute_evidence_hash
+    artifact_hash = compute_evidence_hash(data)
+    if artifact_hash != expected_evidence_hash:
+        raise PromotionError(
+            f"paired-eval evidence hash mismatch: expected "
+            f"{expected_evidence_hash[:16]}… but artifact yields "
+            f"{artifact_hash[:16]}…. "
+            f"Evidence changed since human review."
+        )
+
+    # Re-run deterministic gate on current evidence
+    try:
+        from trader.paired_evaluator import (
+            GroupMetrics,
+            ActualExecutionMetrics,
+            PairedEvaluationResult,
+            INSUFFICIENT as _INSUF,
+        )
+        from trader.paired_promotion_gate import evaluate_paired_promotion_gate
+        from trader.promotion_gate import EvalEvidence
+
+        pe_overall = pe.get("overall", {})
+
+        def _safe_decimal(val: Any) -> Decimal:
+            if val is None:
+                return Decimal(0)
+            return Decimal(str(val))
+
+        overall = GroupMetrics(
+            sample_count=pe_overall.get("sample_count", pe.get("pair_count", 0)),
+            baseline_hit_rate=_safe_decimal(pe_overall.get("baseline_hit_rate")),
+            shadow_hit_rate=_safe_decimal(pe_overall.get("shadow_hit_rate")),
+            baseline_cumulative_return=_safe_decimal(
+                pe_overall.get("baseline_cumulative_return")
+            ),
+            shadow_cumulative_return=_safe_decimal(
+                pe_overall.get("shadow_cumulative_return")
+            ),
+            baseline_max_drawdown=_safe_decimal(
+                pe_overall.get("baseline_max_drawdown")
+            ),
+            shadow_max_drawdown=_safe_decimal(
+                pe_overall.get("shadow_max_drawdown")
+            ),
+            coverage_rate=pe_overall.get("coverage_rate"),
+            no_trade_rate=pe_overall.get("no_trade_rate"),
+        )
+
+        # ActualExecutionMetrics has specific fields; build with defaults
+        # since we only need pair_count/overall for the gate outcome.
+        actual_execution = ActualExecutionMetrics(
+            baseline_executed_samples=0,
+            baseline_total_cost=0.0,
+            baseline_total_pnl=0.0,
+            baseline_roi=None,
+            cost_available=False,
+        )
+
+        paired_result = PairedEvaluationResult(
+            strategy_key=sk or "",
+            baseline_version=bv or "",
+            candidate_version=cv or "",
+            pair_count=pe.get("pair_count", 0),
+            unpaired_baseline_count=pe.get("unpaired_baseline_count", 0),
+            unpaired_shadow_count=pe.get("unpaired_shadow_count", 0),
+            overall=overall,
+            actual_execution=actual_execution,
+            subgroup_t24=None,
+            subgroup_t2=None,
+            subgroup_strong=None,
+            subgroup_standard=None,
+            subgroup_leagues={},
+            confidence_tier=pe.get("confidence_tier", _INSUF),
+            evidence_gaps=pe.get("evidence_gaps", []),
+            sample_window_start=pe.get("sample_window_start"),
+            sample_window_end=pe.get("sample_window_end"),
+            pair_keys=pe.get("pair_keys", []),
+            lineage_integrity_ok=pe.get("lineage_integrity_ok", True),
+        )
+
+        baseline_eval = None
+        candidate_eval = None
+        be_data = data.get("baseline_eval")
+        ce_data = data.get("candidate_eval")
+        if be_data and isinstance(be_data, dict):
+            baseline_eval = EvalEvidence(**be_data)
+        if ce_data and isinstance(ce_data, dict):
+            candidate_eval = EvalEvidence(**ce_data)
+
+        gate_result = evaluate_paired_promotion_gate(
+            paired_result,
+            baseline_eval=baseline_eval,
+            candidate_eval=candidate_eval,
+        )
+    except PromotionError:
+        raise
+    except Exception as exc:
+        raise PromotionError(
+            f"cannot re-evaluate gate on paired-eval artifact: {exc}"
+        ) from exc
+
+    if gate_result.outcome != "READY_FOR_HUMAN_REVIEW":
+        raise PromotionError(
+            f"deterministic gate no longer READY_FOR_HUMAN_REVIEW: "
+            f"current outcome is {gate_result.outcome}. "
+            f"Gate may have regressed since human review."
+        )
 
 
 def _execute_inner(
@@ -601,6 +991,7 @@ def _execute_inner(
     tracker_dir: Path | None,
     config_text: str | None,
     expected_parameters_hash: str | None,
+    paired_eval_path: str | Path | None = None,
 ) -> PromotionExecutionResult:
     """Inner execution — assumes inter-process lock is already held."""
 
@@ -616,12 +1007,12 @@ def _execute_inner(
         original_config_text = Path(config_path).read_text(encoding="utf-8")
     config = load_config_from_text_wrapper(original_config_text)
 
-    # ── Compute parameters_hash for audit binding (P0-3) ─────────
+    # ── Compute parameters_hash for audit binding (P0-3/P0-4) ─────
     parameters_hash = _get_candidate_parameters_hash(
         config, experiment.strategy_key, experiment.shadow_version
     )
 
-    # ── P0-3: Verify parameters_hash against expected ────────────
+    # ── P0-3/P0-4: Verify parameters_hash against expected ────────
     if expected_parameters_hash is not None:
         if parameters_hash != expected_parameters_hash:
             raise PromotionError(
@@ -630,6 +1021,14 @@ def _execute_inner(
                 f"{parameters_hash[:16]}…. "
                 f"Candidate definition changed since human review."
             )
+
+    # ── P0-5: Verify authoritative evidence ──────────────────────
+    if paired_eval_path is not None:
+        _verify_authoritative_evidence(
+            paired_eval_path=paired_eval_path,
+            experiment=experiment,
+            expected_evidence_hash=expected_evidence_hash,
+        )
 
     # ── P0-1: Write prepared journal (crash sentinel) ────────────
     decision_id = compute_decision_id(
@@ -651,8 +1050,15 @@ def _execute_inner(
         strategy_key=experiment.strategy_key,
         base_version=experiment.base_version,
         shadow_version=experiment.shadow_version,
+        config_path=config_path,
+        db_path=db_path,
+        audit_dir=audit_dir,
+        tracker_dir=tracker_dir,
+        rationale=rationale,
+        code_revision=_compute_code_revision(
+            config, experiment.strategy_key, experiment.shadow_version
+        ),
     )
-    journal_data["db_path"] = str(db_path)
     write_prepared_journal(decision_id, journal_data, audit_dir)
 
     # ── Connect to DB ────────────────────────────────────────────
@@ -671,6 +1077,10 @@ def _execute_inner(
             action,
             expected_parameters_hash=expected_parameters_hash,
         )
+
+        # Update journal with before_snapshot for recovery (P0-1)
+        journal_data["before_snapshot"] = before_snapshot["before"]
+        write_prepared_journal(decision_id, journal_data, audit_dir)
 
         # ── KEEP_SHADOW: no lifecycle mutation ──────────────────
         if action is HumanAction.KEEP_SHADOW:

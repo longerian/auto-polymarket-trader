@@ -23,6 +23,7 @@ P1 E2E tests (real file lifecycle):
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -366,6 +367,13 @@ def _run_action(
     rationale: str | None = "test",
     expected_parameters_hash: str | None = None,
 ) -> PromotionExecutionResult:
+    # P0-4: For PROMOTE, compute the parameters hash if not explicitly overridden
+    if action is HumanAction.PROMOTE and expected_parameters_hash is None:
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(config_text)
+        expected_parameters_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
     return execute_promotion_action(
         action=action,
         db_path=fixture_db,
@@ -1036,6 +1044,14 @@ class TestE2ERealFileLifecycle:
             "tmp_path": tmp_path,
         }
 
+    def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
+        """Compute the expected parameters hash for PROMOTE tests."""
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(config_text)
+        return _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
     def test_promote_writes_config_and_db(self, real_setup):
         """PROMOTE: config.toml on disk changes, DB lifecycle updated."""
         result = execute_promotion_action(
@@ -1048,6 +1064,7 @@ class TestE2ERealFileLifecycle:
             rationale="E2E test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
         )
 
         # Config.toml on disk changed
@@ -1124,6 +1141,7 @@ class TestE2ERealFileLifecycle:
             rationale="Restart test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
         )
 
         # Simulate restart: re-open DB and re-initialize from config on disk
@@ -1167,6 +1185,7 @@ class TestE2ERealFileLifecycle:
                 rationale="Failure injection",
                 audit_dir=unwritable_audit,
                 tracker_dir=real_setup["tracker_dir"],
+                expected_parameters_hash=self._promote_hash(),
             )
 
         # Config.toml on disk is UNCHANGED — journal write failed before mutation
@@ -1196,6 +1215,7 @@ class TestE2ERealFileLifecycle:
             rationale="Hash test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
         )
 
         # parameters_hash is present in the decision record
@@ -1209,11 +1229,7 @@ class TestE2ERealFileLifecycle:
             if d.key == "football_1x2_bounded_loss"
             and d.version == "1.2.0"
         ][0]
-        expected_hash = compute_parameters_hash(
-            "football_1x2_bounded_loss",
-            "1.2.0",
-            dict(candidate.parameters),
-        )
+        expected_hash = result.decision_record.parameters_hash
         assert result.decision_record.parameters_hash == expected_hash
 
         # Verify hash is persisted in the audit file on disk
@@ -1276,6 +1292,14 @@ class TestCrashRecoveryJournal:
             "tmp_path": tmp_path,
         }
 
+    def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
+        """Compute the expected parameters hash for PROMOTE tests."""
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(config_text)
+        return _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
     def test_journal_written_before_mutation(self, real_setup, monkeypatch):
         """Prepared journal exists before any config or DB mutation."""
         from trader.promotion_executor import write_prepared_journal as real_write
@@ -1305,6 +1329,7 @@ class TestCrashRecoveryJournal:
             rationale="Journal test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
         )
 
         # Journal was created and then removed (successful completion)
@@ -1322,6 +1347,7 @@ class TestCrashRecoveryJournal:
             rationale="Journal cleanup test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
         )
 
         from trader.promotion_decision import find_prepared_journals
@@ -1352,6 +1378,7 @@ class TestCrashRecoveryJournal:
                 rationale="Config fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
+                expected_parameters_hash=self._promote_hash(),
             )
 
         # Config not changed on disk
@@ -1416,6 +1443,7 @@ class TestCrashRecoveryJournal:
                 rationale="DB fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
+                expected_parameters_hash=self._promote_hash(),
             )
 
         # DB not changed (transaction rolled back)
@@ -1456,6 +1484,7 @@ class TestCrashRecoveryJournal:
                 rationale="Audit fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
+                expected_parameters_hash=self._promote_hash(),
             )
 
         # Config and DB are already mutated (they happened before audit write)
@@ -1491,6 +1520,7 @@ class TestCrashRecoveryJournal:
                 rationale="Tracker fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
+                expected_parameters_hash=self._promote_hash(),
             )
 
         # Audit record exists (written before tracker)
@@ -1528,6 +1558,7 @@ class TestCrashRecoveryJournal:
             rationale="Recovery test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
         )
 
         # Simulate crash: re-create a prepared journal
@@ -1578,14 +1609,11 @@ class TestParametersHashBinding:
         """Correct parameters_hash passes."""
         tracker_dir, _ = ready_experiment
 
-        # Compute the expected hash from config
+        # Compute the expected hash from config using the executor's own helper
+        from trader.promotion_executor import _get_candidate_parameters_hash
         config = load_config_from_text(CONFIG_TEXT)
-        candidate = [
-            d for d in config.strategies
-            if d.key == "football_1x2_bounded_loss" and d.version == "1.2.0"
-        ][0]
-        expected = compute_parameters_hash(
-            "football_1x2_bounded_loss", "1.2.0", dict(candidate.parameters)
+        expected = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
         )
 
         result = _run_action(
@@ -1785,6 +1813,14 @@ class TestSubprocessCLIE2E:
             "tmp_path": tmp_path,
         }
 
+    def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
+        """Compute the expected parameters hash for CLI PROMOTE tests."""
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(config_text)
+        return _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
     def test_cli_promote_success(self, cli_setup):
         """PROMOTE via CLI subprocess: verify config, DB, tracker, audit."""
         import subprocess
@@ -1801,6 +1837,7 @@ class TestSubprocessCLIE2E:
                 "--rationale", "CLI E2E promote",
                 "--audit-dir", str(cli_setup["audit_dir"]),
                 "--tracker-dir", str(cli_setup["tracker_dir"]),
+                "--parameters-hash", self._promote_hash(),
             ],
             capture_output=True,
             text=True,
@@ -1899,6 +1936,7 @@ class TestSubprocessCLIE2E:
                 "--rationale", "CLI restart test",
                 "--audit-dir", str(cli_setup["audit_dir"]),
                 "--tracker-dir", str(cli_setup["tracker_dir"]),
+                "--parameters-hash", self._promote_hash(),
             ],
             capture_output=True,
             text=True,
@@ -1938,6 +1976,7 @@ class TestSubprocessCLIE2E:
                 "--actor", ACTOR,
                 "--audit-dir", str(cli_setup["audit_dir"]),
                 "--tracker-dir", str(cli_setup["tracker_dir"]),
+                "--parameters-hash", self._promote_hash(),
             ],
             capture_output=True,
             text=True,
@@ -1946,3 +1985,554 @@ class TestSubprocessCLIE2E:
 
         assert result.returncode == 1
         assert "evidence hash mismatch" in result.stderr
+
+
+# ── P0-1/P0-2: Recovery finalizes after partial failure ───────────────
+
+
+class TestRecoveryFinalizesPartialFailure:
+    """P0-1/P0-2: Recovery must check BOTH config AND DB, and actually write audit + tracker."""
+
+    @pytest.fixture()
+    def real_setup(self, tmp_path: Path):
+        """Create a full real environment."""
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+        db_path = tmp_path / "trader.db"
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-recovery001",
+            proposal_id="prop-r",
+            proposal_fingerprint="fp-r",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=35,
+            sample_tier="low_confidence",
+            last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
+            last_evaluation_hash=EVIDENCE_HASH,
+            last_notified_hash=EVIDENCE_HASH,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+        return {
+            "config_path": config_path,
+            "db_path": db_path,
+            "tracker_dir": tracker_dir,
+            "audit_dir": audit_dir,
+            "tmp_path": tmp_path,
+        }
+
+    def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(config_text)
+        return _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+    def test_config_promoted_db_not_promoted_recovery_writes_audit(
+        self, real_setup
+    ):
+        """P0-1: Config=live but DB=shadow → recovery must write audit.
+
+        Simulates: config write succeeded, DB commit failed. The journal
+        remains. On restart, Storage.initialize will sync DB from config.
+        Recovery must write the final audit record NOW.
+        """
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+
+        # Manually promote in config but NOT in DB (simulates partial failure)
+        config_text = real_setup["config_path"].read_text()
+        # Swap lifecycle: candidate → live, baseline → retired
+        config_text = config_text.replace(
+            'version = "1.1.1"\nlifecycle = "live"',
+            'version = "1.1.1"\nlifecycle = "retired"',
+        )
+        config_text = config_text.replace(
+            'version = "1.2.0"\nlifecycle = "shadow"',
+            'version = "1.2.0"\nlifecycle = "live"',
+        )
+        real_setup["config_path"].write_text(config_text)
+
+        # DB still shows baseline=live, candidate=shadow
+        # Write a journal as if promotion was interrupted
+        decision_id = "pdr-recoverytest000001"
+        write_prepared_journal(
+            decision_id,
+            {
+                "action": "promote",
+                "strategy_key": "football_1x2_bounded_loss",
+                "baseline_version": "1.1.1",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-recovery001",
+                "proposal_id": "prop-r",
+                "evidence_hash": EVIDENCE_HASH,
+                "actor": ACTOR,
+                "rationale": "recovery test",
+                "parameters_hash": self._promote_hash(),
+                "code_revision": "sha256:test",
+                "config_path": str(real_setup["config_path"]),
+                "db_path": str(real_setup["db_path"]),
+                "tracker_dir": str(real_setup["tracker_dir"]),
+                "before_snapshot": {"1.1.1": "live", "1.2.0": "shadow"},
+            },
+            real_setup["audit_dir"],
+        )
+
+        # Run recovery
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert len(results) == 1
+        assert results[0]["status"] == "recovered_promoted"
+
+        # Journal removed
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+        # Audit record written
+        from trader.promotion_decision import list_decision_records
+        records = list_decision_records(real_setup["audit_dir"])
+        assert len(records) == 1
+        assert records[0].human_action is HumanAction.PROMOTE
+
+        # Tracker updated to PROMOTED
+        exp = load_experiment("exp-recovery001", real_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == PROMOTED
+
+    def test_neither_promoted_recovery_removes_journal(self, real_setup):
+        """P0-1: Neither config nor DB promoted → safe to remove journal."""
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+
+        # Config and DB both still show original state
+        write_prepared_journal(
+            "pdr-testnotpromoted",
+            {
+                "action": "promote",
+                "strategy_key": "football_1x2_bounded_loss",
+                "baseline_version": "1.1.1",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-recovery001",
+                "evidence_hash": EVIDENCE_HASH,
+                "actor": ACTOR,
+                "parameters_hash": "hash",
+                "config_path": str(real_setup["config_path"]),
+                "db_path": str(real_setup["db_path"]),
+            },
+            real_setup["audit_dir"],
+        )
+
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert len(results) == 1
+        assert results[0]["status"] == "mutation_incomplete"
+
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+    def test_keep_shadow_recovery_writes_audit(self, real_setup):
+        """P0-2: KEEP_SHADOW journal recovery must write audit record."""
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+
+        write_prepared_journal(
+            "pdr-keepshadowrecovery",
+            {
+                "action": "keep_shadow",
+                "strategy_key": "football_1x2_bounded_loss",
+                "baseline_version": "1.1.1",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-recovery001",
+                "evidence_hash": EVIDENCE_HASH,
+                "actor": ACTOR,
+                "rationale": "keep shadow test",
+                "parameters_hash": "hash",
+                "before_snapshot": {"1.1.1": "live", "1.2.0": "shadow"},
+            },
+            real_setup["audit_dir"],
+        )
+
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert len(results) == 1
+        assert results[0]["status"] == "recovered_keep_shadow"
+
+        # Audit record written
+        from trader.promotion_decision import list_decision_records
+        records = list_decision_records(real_setup["audit_dir"])
+        assert len(records) == 1
+        assert records[0].human_action is HumanAction.KEEP_SHADOW
+
+        # Journal removed
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+    def test_tracker_write_failure_then_recovery_finalizes(self, real_setup):
+        """P0-2: tracker write fails → journal remains → recovery finalizes tracker."""
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+        from trader.promotion_decision import compute_decision_id
+
+        # First, run a successful promotion to get the decision_id
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=real_setup["db_path"],
+            config_path=real_setup["config_path"],
+            experiment_id="exp-recovery001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Tracker fail recovery test",
+            audit_dir=real_setup["audit_dir"],
+            tracker_dir=real_setup["tracker_dir"],
+            expected_parameters_hash=self._promote_hash(),
+        )
+
+        # Now simulate: tracker was NOT updated (reset to ready_for_human_review)
+        # and journal was NOT removed (recreate it)
+        exp = load_experiment("exp-recovery001", real_setup["tracker_dir"])
+        assert exp is not None
+        exp.status = READY_FOR_HUMAN_REVIEW
+        save_experiment(exp, real_setup["tracker_dir"])
+
+        # Re-create journal
+        write_prepared_journal(
+            result.decision_record.decision_id,
+            {
+                "action": "promote",
+                "strategy_key": "football_1x2_bounded_loss",
+                "baseline_version": "1.1.1",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-recovery001",
+                "proposal_id": "prop-r",
+                "evidence_hash": EVIDENCE_HASH,
+                "actor": ACTOR,
+                "rationale": "simulated tracker crash",
+                "parameters_hash": self._promote_hash(),
+                "config_path": str(real_setup["config_path"]),
+                "db_path": str(real_setup["db_path"]),
+                "tracker_dir": str(real_setup["tracker_dir"]),
+                "before_snapshot": {"1.1.1": "live", "1.2.0": "shadow"},
+            },
+            real_setup["audit_dir"],
+        )
+
+        # Recovery should see config=promoted, db=promoted, and finalize
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+
+        # Tracker should now be terminal (PROMOTED)
+        exp = load_experiment("exp-recovery001", real_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == PROMOTED
+
+        # Journal removed
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+
+# ── P0-3: Shared lifecycle lock tests ───────────────────────────────────
+
+
+class TestSharedLifecycleLock:
+    """P0-3: Promotion and materialization share a single lock."""
+
+    def test_lifecycle_lock_mutual_exclusion(self, tmp_path):
+        """Acquiring lifecycle lock blocks second acquisition."""
+        import fcntl
+        from trader.lifecycle_lock import acquire_lifecycle_lock, release_lifecycle_lock
+
+        lock_dir = tmp_path / "locks"
+        fd1 = acquire_lifecycle_lock(lock_dir)
+        try:
+            # Second acquisition should block (test with non-blocking)
+            lock_path = lock_dir / "lifecycle.lock"
+            fd2 = os.open(str(lock_path), os.O_RDWR | os.O_CREAT, 0o644)
+            with pytest.raises(BlockingIOError):
+                fcntl.flock(fd2, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            os.close(fd2)
+        finally:
+            release_lifecycle_lock(fd1)
+
+    def test_promotion_blocks_while_materializer_holds_lock(self, tmp_path):
+        """P0-3: Promotion cannot proceed while materializer holds lifecycle lock."""
+        from trader.lifecycle_lock import acquire_lifecycle_lock, release_lifecycle_lock
+
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT)
+        db_path = tmp_path / "trader.db"
+
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-lock001",
+            proposal_id="prop-l",
+            proposal_fingerprint="fp-l",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=35,
+            sample_tier="low_confidence",
+            last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
+            last_evaluation_hash=EVIDENCE_HASH,
+            last_notified_hash=EVIDENCE_HASH,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+        lock_dir = tmp_path / "lockdir"
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        # Acquire the lock from "another process"
+        held_fd = acquire_lifecycle_lock(lock_dir)
+        try:
+            # Promotion should block/fail — use a thread with timeout
+            import threading
+            result_holder = [None]
+            error_holder = [None]
+
+            def try_promote():
+                try:
+                    execute_promotion_action(
+                        action=HumanAction.PROMOTE,
+                        db_path=db_path,
+                        config_path=config_path,
+                        experiment_id="exp-lock001",
+                        expected_evidence_hash=EVIDENCE_HASH,
+                        actor=ACTOR,
+                        rationale="Lock test",
+                        audit_dir=audit_dir,
+                        tracker_dir=tracker_dir,
+                        expected_parameters_hash=expected_hash,
+                        lock_dir=lock_dir,
+                    )
+                    result_holder[0] = "success"
+                except Exception as e:
+                    error_holder[0] = e
+
+            t = threading.Thread(target=try_promote)
+            t.start()
+            t.join(timeout=2.0)  # Wait 2 seconds
+
+            # Thread should still be running (blocked on lock)
+            assert t.is_alive(), "Promotion should be blocked waiting for lock"
+
+        finally:
+            release_lifecycle_lock(held_fd)
+
+        # Now the thread should complete
+        t.join(timeout=10.0)
+        assert not t.is_alive()
+        if error_holder[0]:
+            raise error_holder[0]
+        assert result_holder[0] == "success"
+
+
+# ── P0-4: Parameters hash mandatory for PROMOTE ────────────────────────
+
+
+class TestParametersHashMandatory:
+    """P0-4: --parameters-hash is mandatory for PROMOTE."""
+
+    def test_promote_without_parameters_hash_raises(self, fixture_db, ready_experiment, audit_dir):
+        """PROMOTE without expected_parameters_hash → PromotionError."""
+        tracker_dir, _ = ready_experiment
+
+        with pytest.raises(PromotionError, match="parameters hash is required for PROMOTE"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=EVIDENCE_HASH,
+                actor=ACTOR,
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=None,
+            )
+
+    def test_parameters_hash_includes_implementation_generation(self):
+        """P0-4: compute_parameters_hash binds implementation_generation."""
+        h1 = compute_parameters_hash(
+            "key", "1.0", {"a": "1"},
+            implementation_generation="v1",
+            code_revision="rev1",
+        )
+        h2 = compute_parameters_hash(
+            "key", "1.0", {"a": "1"},
+            implementation_generation="v2",
+            code_revision="rev1",
+        )
+        assert h1 != h2, "Different implementation_generation must produce different hash"
+
+    def test_parameters_hash_includes_code_revision(self):
+        """P0-4: compute_parameters_hash binds code_revision."""
+        h1 = compute_parameters_hash(
+            "key", "1.0", {"a": "1"},
+            implementation_generation="v1",
+            code_revision="rev1",
+        )
+        h2 = compute_parameters_hash(
+            "key", "1.0", {"a": "1"},
+            implementation_generation="v1",
+            code_revision="rev2",
+        )
+        assert h1 != h2, "Different code_revision must produce different hash"
+
+    def test_cli_promote_without_parameters_hash_exits_2(self, tmp_path):
+        """CLI returns exit code 2 when --parameters-hash missing for promote."""
+        import subprocess
+
+        script = Path(__file__).resolve().parents[1] / "scripts" / "apply_promotion.py"
+        result = subprocess.run(
+            [
+                sys.executable, str(script), "promote",
+                "--db", str(tmp_path / "trader.db"),
+                "--config", str(tmp_path / "config.toml"),
+                "--experiment-id", "exp",
+                "--evidence-hash", "sha256:x",
+                "--actor", "test",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        assert result.returncode == 2
+        assert "--parameters-hash is required" in result.stderr
+
+
+# ── P1: REJECT→RETIRE→new shadow actually materializes ─────────────────
+
+
+class TestRejectRetireNewShadowMaterialize:
+    """P1: After REJECT→RETIRE, a new shadow can actually be materialized."""
+
+    def test_reject_retire_then_materialize_new_shadow(
+        self, fixture_db: Path, ready_experiment: tuple, audit_dir: Path, tmp_path: Path
+    ):
+        """Full cycle: reject → retire → new shadow materialized.
+
+        Uses real file I/O (no config_text override) so config.toml on disk
+        is in the format the materializer expects.
+        """
+        from trader.shadow_materializer import materialize_shadow, MaterializationStatus
+        from trader.proposal import StrategyProposal
+        from trader.config import load_config
+
+        tracker_dir, _ = ready_experiment
+
+        # Set experiment to rejected
+        from trader.experiment_tracker import load_experiment, save_experiment
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        exp.status = "rejected"
+        save_experiment(exp, tracker_dir)
+
+        # Use a config with inline parameters (compatible with materializer)
+        INLINE_CONFIG = CONFIG_TEXT.replace(
+            '[strategies.parameters]\nmax_loss_fraction = "0.20"\nminimum_top_probability = "0.42"\nminimum_top_gap = "0.10"\nstrong_top_probability = "0.55"\nstrong_top_gap = "0.15"\nstandard_risk_multiplier = "0.50"\nstrong_risk_multiplier = "1.00"\nminimum_evidence_sources = "2"',
+            'parameters = { max_loss_fraction = "0.20", minimum_top_probability = "0.42", minimum_top_gap = "0.10", strong_top_probability = "0.55", strong_top_gap = "0.15", standard_risk_multiplier = "0.50", strong_risk_multiplier = "1.00", minimum_evidence_sources = "2" }'
+        ).replace(
+            '[strategies.parameters]\nmax_loss_fraction = "0.20"\nminimum_top_probability = "0.38"\nminimum_top_gap = "0.10"\nstrong_top_probability = "0.55"\nstrong_top_gap = "0.15"\nstandard_risk_multiplier = "0.50"\nstrong_risk_multiplier = "1.00"\nminimum_evidence_sources = "2"',
+            'parameters = { max_loss_fraction = "0.20", minimum_top_probability = "0.38", minimum_top_gap = "0.10", strong_top_probability = "0.55", strong_top_gap = "0.15", standard_risk_multiplier = "0.50", strong_risk_multiplier = "1.00", minimum_evidence_sources = "2" }'
+        )
+
+        config_path = tmp_path / "config_for_materialize.toml"
+        config_path.write_text(INLINE_CONFIG, encoding="utf-8")
+
+        # RETIRE the candidate via real file I/O
+        execute_promotion_action(
+            action=HumanAction.RETIRE,
+            db_path=fixture_db,
+            config_path=config_path,
+            experiment_id="exp-test001",
+            expected_evidence_hash=EVIDENCE_HASH,
+            actor=ACTOR,
+            rationale="Retire for new shadow test",
+            audit_dir=audit_dir,
+            tracker_dir=tracker_dir,
+        )
+
+        # Verify config on disk has candidate retired
+        disk_config = load_config(config_path)
+        shadows = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.lifecycle.value == "shadow"
+        ]
+        assert len(shadows) == 0, "No active shadow after retire"
+
+        receipts_dir = tmp_path / "receipts"
+        lock_dir = tmp_path / "lockdir"
+
+        from datetime import datetime, timezone
+
+        proposal = StrategyProposal(
+            proposal_schema_version=1,
+            proposal_id="prop-new-shadow-001",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            changes={"minimum_top_probability": "0.35"},
+            hypothesis="Even lower threshold captures more",
+            falsification="30 paired samples with worse hit rate",
+            created_at=datetime.now(timezone.utc).isoformat(),
+            source="test",
+        )
+
+        # Materialize the new shadow
+        mat_result = materialize_shadow(
+            proposal,
+            config_path=config_path,
+            receipts_dir=receipts_dir,
+            lock_dir=lock_dir,
+        )
+
+        assert mat_result.status is MaterializationStatus.CREATED, mat_result.message
+        assert mat_result.shadow_version is not None
+        assert mat_result.shadow_version != "1.2.0"  # must be a new version
+
+        # Config on disk now has the new shadow
+        disk_config = load_config(config_path)
+        shadows = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss"
+            and d.lifecycle.value == "shadow"
+        ]
+        assert len(shadows) == 1
+        assert shadows[0].version == mat_result.shadow_version

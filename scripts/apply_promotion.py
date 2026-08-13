@@ -38,6 +38,7 @@ from trader.promotion_executor import (  # noqa: E402
     PromotionError,
     PromotionExecutionResult,
     execute_promotion_action,
+    recover_pending_promotions,
 )
 
 
@@ -89,10 +90,19 @@ def main() -> int:
         default=None,
         help="Parameters hash the human reviewed (candidate definition identity)",
     )
+    common.add_argument(
+        "--paired-eval-path",
+        type=Path,
+        default=None,
+        help="Path to canonical paired-eval-latest.json for authoritative evidence verification",
+    )
 
-    subparsers.add_parser(
+    promote_parser = subparsers.add_parser(
         "promote", parents=[common], help="Promote candidate → live (retire old live)"
     )
+    # P0-4: --parameters-hash is mandatory for promote
+    promote_parser.set_defaults(require_parameters_hash=True)
+
     subparsers.add_parser(
         "keep_shadow", parents=[common], help="Keep shadow; zero lifecycle mutation"
     )
@@ -102,12 +112,22 @@ def main() -> int:
 
     args = parser.parse_args()
 
+    # P0-4: --parameters-hash is mandatory for promote subcommand
+    if args.action == "promote" and not getattr(args, "parameters_hash", None):
+        parser.error("--parameters-hash is required for the promote subcommand")
+
     action_map = {
         "promote": HumanAction.PROMOTE,
         "keep_shadow": HumanAction.KEEP_SHADOW,
         "retire": HumanAction.RETIRE,
     }
     action = action_map[args.action]
+
+    # P0-2: Run recovery before accepting any promotion action
+    recover_pending_promotions(
+        getattr(args, "audit_dir", None),
+        getattr(args, "tracker_dir", None),
+    )
 
     try:
         result = execute_promotion_action(
@@ -121,6 +141,7 @@ def main() -> int:
             audit_dir=args.audit_dir,
             tracker_dir=args.tracker_dir,
             expected_parameters_hash=args.parameters_hash,
+            paired_eval_path=args.paired_eval_path,
         )
     except PromotionError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

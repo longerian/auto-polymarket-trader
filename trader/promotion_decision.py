@@ -220,17 +220,26 @@ def compute_parameters_hash(
     strategy_key: str,
     version: str,
     parameters: dict[str, str],
+    *,
+    implementation_generation: str | None = None,
+    code_revision: str | None = None,
 ) -> str:
-    """Compute a stable hash binding a strategy version's parameters.
+    """Compute a stable hash binding a strategy version's full identity.
 
     This is recorded in the decision audit trail so that the exact candidate
     definition reviewed at promotion time is reproducible.
+
+    Binds strategy_key, version, resolved parameters, implementation
+    generation, and code revision so that same-version code changes are
+    detected.
     """
     canonical = json.dumps(
         {
             "strategy_key": strategy_key,
             "version": version,
             "parameters": parameters,
+            "implementation_generation": implementation_generation,
+            "code_revision": code_revision,
         },
         sort_keys=True,
         separators=(",", ":"),
