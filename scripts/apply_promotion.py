@@ -38,7 +38,6 @@ from trader.promotion_executor import (  # noqa: E402
     PromotionError,
     PromotionExecutionResult,
     execute_promotion_action,
-    recover_pending_promotions,
 )
 
 
@@ -116,6 +115,10 @@ def main() -> int:
     if args.action == "promote" and not getattr(args, "parameters_hash", None):
         parser.error("--parameters-hash is required for the promote subcommand")
 
+    # P0-1: --paired-eval-path is mandatory for promote subcommand
+    if args.action == "promote" and not getattr(args, "paired_eval_path", None):
+        parser.error("--paired-eval-path is required for the promote subcommand")
+
     action_map = {
         "promote": HumanAction.PROMOTE,
         "keep_shadow": HumanAction.KEEP_SHADOW,
@@ -123,11 +126,8 @@ def main() -> int:
     }
     action = action_map[args.action]
 
-    # P0-2: Run recovery before accepting any promotion action
-    recover_pending_promotions(
-        getattr(args, "audit_dir", None),
-        getattr(args, "tracker_dir", None),
-    )
+    # P0-4: Recovery is handled inside execute_promotion_action() under
+    # the lifecycle lock — no separate recovery call here.
 
     try:
         result = execute_promotion_action(

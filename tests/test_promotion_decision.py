@@ -132,6 +132,69 @@ CONFIG_AFTER_RETIRE = CONFIG_TEXT.replace(
 EVIDENCE_HASH = "sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789"
 ACTOR = "test-operator@example.com"
 
+# ── Real #40 paired-eval report fixture ──────────────────────────────────
+# Built to match the schema from evaluate_shadow_experiment.py.
+# Its normalized evidence hash is computed at runtime via
+# sync_experiment_report._compute_evidence_hash().
+PAIRED_EVAL_REPORT = {
+    "evidence_bundle": {
+        "baseline_strategy_version": "1.1.1",
+        "candidate_strategy_version": "1.2.0",
+        "pair_count": 35,
+        "paired_metrics": {
+            "strategy_key": "football_1x2_bounded_loss",
+            "overall": {
+                "delta_hit_rate": 0.05,
+                "delta_cumulative_return": 0.12,
+                "delta_max_drawdown": -0.02,
+            },
+        },
+        "baseline_eval": {"passed": True, "pass_rate": 0.85},
+        "candidate_eval": {"passed": True, "pass_rate": 0.90},
+        "evidence_gaps": [],
+    },
+    "promotion_gate": {
+        "outcome": "READY_FOR_HUMAN_REVIEW",
+        "checks": {"min_samples": True, "no_regression": True},
+        "reasons": ["sufficient evidence"],
+        "paired_evaluation": {
+            "strategy_key": "football_1x2_bounded_loss",
+            "pair_count": 35,
+        },
+        "baseline_eval": {"passed": True, "pass_rate": 0.85},
+        "candidate_eval": {"passed": True, "pass_rate": 0.90},
+    },
+}
+
+
+def _compute_paired_eval_hash() -> str:
+    """Compute the evidence hash from the PAIRED_EVAL_REPORT fixture."""
+    from scripts.sync_experiment_report import (
+        _build_tracker_evaluation,
+        _compute_evidence_hash,
+    )
+    from trader.experiment_tracker import sample_tier
+
+    gate = PAIRED_EVAL_REPORT["promotion_gate"]
+    bundle = PAIRED_EVAL_REPORT["evidence_bundle"]
+    paired_metrics = bundle["paired_metrics"]
+    pair_count = 35
+    tier = sample_tier(pair_count)
+    normalized = _build_tracker_evaluation(
+        "READY_FOR_HUMAN_REVIEW", pair_count, tier, paired_metrics, gate, bundle
+    )
+    return _compute_evidence_hash(normalized)
+
+
+PAIRED_EVAL_HASH = _compute_paired_eval_hash()
+
+
+def _write_paired_eval_fixture(tmp_path: Path) -> Path:
+    """Write the PAIRED_EVAL_REPORT to a temp file and return its path."""
+    p = tmp_path / "paired-eval-latest.json"
+    p.write_text(json.dumps(PAIRED_EVAL_REPORT, indent=2), encoding="utf-8")
+    return p
+
 
 @pytest.fixture()
 def fixture_db(tmp_path: Path) -> Path:
@@ -336,8 +399,8 @@ def ready_experiment(tmp_path: Path) -> tuple[Path, ExperimentRecord]:
         paired_samples=35,
         sample_tier="low_confidence",
         last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
-        last_evaluation_hash=EVIDENCE_HASH,
-        last_notified_hash=EVIDENCE_HASH,
+        last_evaluation_hash=PAIRED_EVAL_HASH,
+        last_notified_hash=PAIRED_EVAL_HASH,
         last_notification="2026-08-10T14:00:00Z",
     )
     save_experiment(record, tracker_dir)
@@ -361,11 +424,13 @@ def _run_action(
     audit_dir: Path,
     *,
     experiment_id: str = "exp-test001",
-    evidence_hash: str = EVIDENCE_HASH,
+    evidence_hash: str | None = None,
     actor: str = ACTOR,
     config_text: str = CONFIG_TEXT,
     rationale: str | None = "test",
     expected_parameters_hash: str | None = None,
+    paired_eval_path: str | Path | None = None,
+    tmp_path: Path | None = None,
 ) -> PromotionExecutionResult:
     # P0-4: For PROMOTE, compute the parameters hash if not explicitly overridden
     if action is HumanAction.PROMOTE and expected_parameters_hash is None:
@@ -374,6 +439,16 @@ def _run_action(
         expected_parameters_hash = _get_candidate_parameters_hash(
             config, "football_1x2_bounded_loss", "1.2.0"
         )
+    # For PROMOTE, default evidence_hash to PAIRED_EVAL_HASH (matches artifact)
+    # For other actions, also default to PAIRED_EVAL_HASH since ready_experiment
+    # fixture uses PAIRED_EVAL_HASH as last_evaluation_hash.
+    if evidence_hash is None:
+        evidence_hash = PAIRED_EVAL_HASH
+    # P0-1: For PROMOTE, provide paired_eval_path (write fixture if not given)
+    if action is HumanAction.PROMOTE and paired_eval_path is None:
+        import tempfile
+        d = Path(tempfile.mkdtemp())
+        paired_eval_path = _write_paired_eval_fixture(d)
     return execute_promotion_action(
         action=action,
         db_path=fixture_db,
@@ -386,6 +461,7 @@ def _run_action(
         tracker_dir=tracker_dir,
         config_text=config_text,
         expected_parameters_hash=expected_parameters_hash,
+        paired_eval_path=paired_eval_path,
     )
 
 
@@ -1027,8 +1103,8 @@ class TestE2ERealFileLifecycle:
             paired_samples=35,
             sample_tier="low_confidence",
             last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
-            last_evaluation_hash=EVIDENCE_HASH,
-            last_notified_hash=EVIDENCE_HASH,
+            last_evaluation_hash=PAIRED_EVAL_HASH,
+            last_notified_hash=PAIRED_EVAL_HASH,
             last_notification="2026-08-10T14:00:00Z",
         )
         save_experiment(record, tracker_dir)
@@ -1042,6 +1118,7 @@ class TestE2ERealFileLifecycle:
             "tracker_dir": tracker_dir,
             "audit_dir": audit_dir,
             "tmp_path": tmp_path,
+            "paired_eval_path": _write_paired_eval_fixture(tmp_path),
         }
 
     def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
@@ -1059,12 +1136,13 @@ class TestE2ERealFileLifecycle:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-e2e001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="E2E test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         # Config.toml on disk changed
@@ -1097,7 +1175,7 @@ class TestE2ERealFileLifecycle:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-e2e001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="E2E retire",
             audit_dir=real_setup["audit_dir"],
@@ -1136,12 +1214,13 @@ class TestE2ERealFileLifecycle:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-e2e001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Restart test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         # Simulate restart: re-open DB and re-initialize from config on disk
@@ -1180,12 +1259,13 @@ class TestE2ERealFileLifecycle:
                 db_path=real_setup["db_path"],
                 config_path=real_setup["config_path"],
                 experiment_id="exp-e2e001",
-                expected_evidence_hash=EVIDENCE_HASH,
+                expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Failure injection",
                 audit_dir=unwritable_audit,
                 tracker_dir=real_setup["tracker_dir"],
                 expected_parameters_hash=self._promote_hash(),
+                paired_eval_path=real_setup["paired_eval_path"],
             )
 
         # Config.toml on disk is UNCHANGED — journal write failed before mutation
@@ -1210,12 +1290,13 @@ class TestE2ERealFileLifecycle:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-e2e001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Hash test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         # parameters_hash is present in the decision record
@@ -1277,8 +1358,8 @@ class TestCrashRecoveryJournal:
             paired_samples=35,
             sample_tier="low_confidence",
             last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
-            last_evaluation_hash=EVIDENCE_HASH,
-            last_notified_hash=EVIDENCE_HASH,
+            last_evaluation_hash=PAIRED_EVAL_HASH,
+            last_notified_hash=PAIRED_EVAL_HASH,
             last_notification="2026-08-10T14:00:00Z",
         )
         save_experiment(record, tracker_dir)
@@ -1290,6 +1371,7 @@ class TestCrashRecoveryJournal:
             "tracker_dir": tracker_dir,
             "audit_dir": audit_dir,
             "tmp_path": tmp_path,
+            "paired_eval_path": _write_paired_eval_fixture(tmp_path),
         }
 
     def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
@@ -1324,12 +1406,13 @@ class TestCrashRecoveryJournal:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-journal001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Journal test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         # Journal was created and then removed (successful completion)
@@ -1342,12 +1425,13 @@ class TestCrashRecoveryJournal:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-journal001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Journal cleanup test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         from trader.promotion_decision import find_prepared_journals
@@ -1373,12 +1457,13 @@ class TestCrashRecoveryJournal:
                 db_path=real_setup["db_path"],
                 config_path=real_setup["config_path"],
                 experiment_id="exp-journal001",
-                expected_evidence_hash=EVIDENCE_HASH,
+                expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Config fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
                 expected_parameters_hash=self._promote_hash(),
+                paired_eval_path=real_setup["paired_eval_path"],
             )
 
         # Config not changed on disk
@@ -1438,12 +1523,13 @@ class TestCrashRecoveryJournal:
                 db_path=real_setup["db_path"],
                 config_path=real_setup["config_path"],
                 experiment_id="exp-journal001",
-                expected_evidence_hash=EVIDENCE_HASH,
+                expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="DB fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
                 expected_parameters_hash=self._promote_hash(),
+                paired_eval_path=real_setup["paired_eval_path"],
             )
 
         # DB not changed (transaction rolled back)
@@ -1479,12 +1565,13 @@ class TestCrashRecoveryJournal:
                 db_path=real_setup["db_path"],
                 config_path=real_setup["config_path"],
                 experiment_id="exp-journal001",
-                expected_evidence_hash=EVIDENCE_HASH,
+                expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Audit fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
                 expected_parameters_hash=self._promote_hash(),
+                paired_eval_path=real_setup["paired_eval_path"],
             )
 
         # Config and DB are already mutated (they happened before audit write)
@@ -1515,12 +1602,13 @@ class TestCrashRecoveryJournal:
                 db_path=real_setup["db_path"],
                 config_path=real_setup["config_path"],
                 experiment_id="exp-journal001",
-                expected_evidence_hash=EVIDENCE_HASH,
+                expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Tracker fail test",
                 audit_dir=real_setup["audit_dir"],
                 tracker_dir=real_setup["tracker_dir"],
                 expected_parameters_hash=self._promote_hash(),
+                paired_eval_path=real_setup["paired_eval_path"],
             )
 
         # Audit record exists (written before tracker)
@@ -1553,12 +1641,13 @@ class TestCrashRecoveryJournal:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-journal001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Recovery test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         # Simulate crash: re-create a prepared journal
@@ -1796,8 +1885,8 @@ class TestSubprocessCLIE2E:
             paired_samples=35,
             sample_tier="low_confidence",
             last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
-            last_evaluation_hash=EVIDENCE_HASH,
-            last_notified_hash=EVIDENCE_HASH,
+            last_evaluation_hash=PAIRED_EVAL_HASH,
+            last_notified_hash=PAIRED_EVAL_HASH,
             last_notification="2026-08-10T14:00:00Z",
         )
         save_experiment(record, tracker_dir)
@@ -1811,6 +1900,7 @@ class TestSubprocessCLIE2E:
             "tracker_dir": tracker_dir,
             "audit_dir": audit_dir,
             "tmp_path": tmp_path,
+            "paired_eval_path": _write_paired_eval_fixture(tmp_path),
         }
 
     def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
@@ -1832,12 +1922,13 @@ class TestSubprocessCLIE2E:
                 "--db", str(cli_setup["db_path"]),
                 "--config", str(cli_setup["config_path"]),
                 "--experiment-id", "exp-cli001",
-                "--evidence-hash", EVIDENCE_HASH,
+                "--evidence-hash", PAIRED_EVAL_HASH,
                 "--actor", ACTOR,
                 "--rationale", "CLI E2E promote",
                 "--audit-dir", str(cli_setup["audit_dir"]),
                 "--tracker-dir", str(cli_setup["tracker_dir"]),
                 "--parameters-hash", self._promote_hash(),
+                "--paired-eval-path", str(cli_setup["paired_eval_path"]),
             ],
             capture_output=True,
             text=True,
@@ -1884,7 +1975,7 @@ class TestSubprocessCLIE2E:
                 "--db", str(cli_setup["db_path"]),
                 "--config", str(cli_setup["config_path"]),
                 "--experiment-id", "exp-cli001",
-                "--evidence-hash", EVIDENCE_HASH,
+                "--evidence-hash", PAIRED_EVAL_HASH,
                 "--actor", ACTOR,
                 "--rationale", "CLI E2E retire",
                 "--audit-dir", str(cli_setup["audit_dir"]),
@@ -1931,12 +2022,13 @@ class TestSubprocessCLIE2E:
                 "--db", str(cli_setup["db_path"]),
                 "--config", str(cli_setup["config_path"]),
                 "--experiment-id", "exp-cli001",
-                "--evidence-hash", EVIDENCE_HASH,
+                "--evidence-hash", PAIRED_EVAL_HASH,
                 "--actor", ACTOR,
                 "--rationale", "CLI restart test",
                 "--audit-dir", str(cli_setup["audit_dir"]),
                 "--tracker-dir", str(cli_setup["tracker_dir"]),
                 "--parameters-hash", self._promote_hash(),
+                "--paired-eval-path", str(cli_setup["paired_eval_path"]),
             ],
             capture_output=True,
             text=True,
@@ -1977,6 +2069,7 @@ class TestSubprocessCLIE2E:
                 "--audit-dir", str(cli_setup["audit_dir"]),
                 "--tracker-dir", str(cli_setup["tracker_dir"]),
                 "--parameters-hash", self._promote_hash(),
+                "--paired-eval-path", str(cli_setup["paired_eval_path"]),
             ],
             capture_output=True,
             text=True,
@@ -2023,8 +2116,8 @@ class TestRecoveryFinalizesPartialFailure:
             paired_samples=35,
             sample_tier="low_confidence",
             last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
-            last_evaluation_hash=EVIDENCE_HASH,
-            last_notified_hash=EVIDENCE_HASH,
+            last_evaluation_hash=PAIRED_EVAL_HASH,
+            last_notified_hash=PAIRED_EVAL_HASH,
             last_notification="2026-08-10T14:00:00Z",
         )
         save_experiment(record, tracker_dir)
@@ -2036,6 +2129,7 @@ class TestRecoveryFinalizesPartialFailure:
             "tracker_dir": tracker_dir,
             "audit_dir": audit_dir,
             "tmp_path": tmp_path,
+            "paired_eval_path": _write_paired_eval_fixture(tmp_path),
         }
 
     def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
@@ -2195,12 +2289,13 @@ class TestRecoveryFinalizesPartialFailure:
             db_path=real_setup["db_path"],
             config_path=real_setup["config_path"],
             experiment_id="exp-recovery001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Tracker fail recovery test",
             audit_dir=real_setup["audit_dir"],
             tracker_dir=real_setup["tracker_dir"],
             expected_parameters_hash=self._promote_hash(),
+            paired_eval_path=real_setup["paired_eval_path"],
         )
 
         # Now simulate: tracker was NOT updated (reset to ready_for_human_review)
@@ -2303,8 +2398,8 @@ class TestSharedLifecycleLock:
             paired_samples=35,
             sample_tier="low_confidence",
             last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
-            last_evaluation_hash=EVIDENCE_HASH,
-            last_notified_hash=EVIDENCE_HASH,
+            last_evaluation_hash=PAIRED_EVAL_HASH,
+            last_notified_hash=PAIRED_EVAL_HASH,
             last_notification="2026-08-10T14:00:00Z",
         )
         save_experiment(record, tracker_dir)
@@ -2312,6 +2407,7 @@ class TestSharedLifecycleLock:
         audit_dir = tmp_path / "audit"
         audit_dir.mkdir()
         lock_dir = tmp_path / "lockdir"
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
 
         from trader.promotion_executor import _get_candidate_parameters_hash
         expected_hash = _get_candidate_parameters_hash(
@@ -2333,13 +2429,14 @@ class TestSharedLifecycleLock:
                         db_path=db_path,
                         config_path=config_path,
                         experiment_id="exp-lock001",
-                        expected_evidence_hash=EVIDENCE_HASH,
+                        expected_evidence_hash=PAIRED_EVAL_HASH,
                         actor=ACTOR,
                         rationale="Lock test",
                         audit_dir=audit_dir,
                         tracker_dir=tracker_dir,
                         expected_parameters_hash=expected_hash,
                         lock_dir=lock_dir,
+                        paired_eval_path=paired_eval_path,
                     )
                     result_holder[0] = "success"
                 except Exception as e:
@@ -2379,7 +2476,7 @@ class TestParametersHashMandatory:
                 db_path=fixture_db,
                 config_path="config.toml",
                 experiment_id="exp-test001",
-                expected_evidence_hash=EVIDENCE_HASH,
+                expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
@@ -2436,6 +2533,47 @@ class TestParametersHashMandatory:
         assert result.returncode == 2
         assert "--parameters-hash is required" in result.stderr
 
+    def test_cli_promote_without_paired_eval_path_exits_2(self, tmp_path):
+        """CLI returns exit code 2 when --paired-eval-path missing for promote."""
+        import subprocess
+
+        script = Path(__file__).resolve().parents[1] / "scripts" / "apply_promotion.py"
+        result = subprocess.run(
+            [
+                sys.executable, str(script), "promote",
+                "--db", str(tmp_path / "trader.db"),
+                "--config", str(tmp_path / "config.toml"),
+                "--experiment-id", "exp",
+                "--evidence-hash", "sha256:x",
+                "--actor", "test",
+                "--parameters-hash", "sha256:dummy",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        assert result.returncode == 2
+        assert "--paired-eval-path is required" in result.stderr
+
+    def test_promote_without_paired_eval_path_raises(self, fixture_db, ready_experiment, audit_dir):
+        """PROMOTE without paired_eval_path → PromotionError."""
+        tracker_dir, _ = ready_experiment
+
+        with pytest.raises(PromotionError, match="paired-eval-path is required for PROMOTE"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash="dummy_hash",
+                paired_eval_path=None,
+            )
+
 
 # ── P1: REJECT→RETIRE→new shadow actually materializes ─────────────────
 
@@ -2482,7 +2620,7 @@ class TestRejectRetireNewShadowMaterialize:
             db_path=fixture_db,
             config_path=config_path,
             experiment_id="exp-test001",
-            expected_evidence_hash=EVIDENCE_HASH,
+            expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Retire for new shadow test",
             audit_dir=audit_dir,
@@ -2536,3 +2674,379 @@ class TestRejectRetireNewShadowMaterialize:
         ]
         assert len(shadows) == 1
         assert shadows[0].version == mat_result.shadow_version
+
+
+# ── P0-1/P0-2: Authoritative evidence verification tests ───────────────
+
+
+class TestAuthoritativeEvidenceVerification:
+    """P0-1/P0-2: Tests for mandatory paired-eval verification."""
+
+    def test_real_40_schema_succeeds(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+        """PROMOTE succeeds with a real-format #40 paired-eval report."""
+        tracker_dir, _ = ready_experiment
+
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=fixture_db,
+            config_path="config.toml",
+            experiment_id="exp-test001",
+            expected_evidence_hash=PAIRED_EVAL_HASH,
+            actor=ACTOR,
+            rationale="Real #40 schema test",
+            audit_dir=audit_dir,
+            tracker_dir=tracker_dir,
+            config_text=CONFIG_TEXT,
+            expected_parameters_hash=expected_hash,
+            paired_eval_path=paired_eval_path,
+        )
+        assert result.lifecycle_changed
+
+    def test_gate_regression_rejected(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+        """PROMOTE rejected when #40 report gate outcome is HOLD."""
+        tracker_dir, _ = ready_experiment
+
+        # Write a report with HOLD outcome
+        regressed_report = json.loads(json.dumps(PAIRED_EVAL_REPORT))
+        regressed_report["promotion_gate"]["outcome"] = "HOLD"
+        p = tmp_path / "paired-eval-regressed.json"
+        p.write_text(json.dumps(regressed_report, indent=2), encoding="utf-8")
+
+        # Compute the hash from the regressed report so the hash check passes,
+        # but the gate outcome check fails
+        from scripts.sync_experiment_report import (
+            _build_tracker_evaluation,
+            _compute_evidence_hash,
+        )
+        from trader.experiment_tracker import sample_tier
+
+        gate = regressed_report["promotion_gate"]
+        bundle = regressed_report["evidence_bundle"]
+        paired_metrics = bundle["paired_metrics"]
+        pair_count = 35
+        tier = sample_tier(pair_count)
+        regressed_normalized = _build_tracker_evaluation(
+            "HOLD", pair_count, tier, paired_metrics, gate, bundle
+        )
+        regressed_hash = _compute_evidence_hash(regressed_normalized)
+
+        # Update the experiment's last_evaluation_hash to match the regressed artifact
+        from trader.experiment_tracker import load_experiment, save_experiment
+        exp = load_experiment("exp-test001", tracker_dir)
+        assert exp is not None
+        exp.last_evaluation_hash = regressed_hash
+        save_experiment(exp, tracker_dir)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        with pytest.raises(PromotionError, match="not READY_FOR_HUMAN_REVIEW"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=regressed_hash,
+                actor=ACTOR,
+                rationale="Gate regression test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=p,
+            )
+
+    def test_identity_mismatch_in_report(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+        """PROMOTE rejected when #40 report has wrong strategy_key."""
+        tracker_dir, _ = ready_experiment
+
+        bad_report = json.loads(json.dumps(PAIRED_EVAL_REPORT))
+        bad_report["evidence_bundle"]["paired_metrics"]["strategy_key"] = "wrong_key"
+        p = tmp_path / "paired-eval-bad-identity.json"
+        p.write_text(json.dumps(bad_report, indent=2), encoding="utf-8")
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        with pytest.raises(PromotionError, match="strategy_key mismatch"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                rationale="Identity mismatch test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=p,
+            )
+
+    def test_evidence_hash_mismatch_with_artifact(
+        self, fixture_db, ready_experiment, audit_dir, tmp_path
+    ):
+        """PROMOTE rejected when expected_evidence_hash differs from artifact hash."""
+        tracker_dir, _ = ready_experiment
+
+        paired_eval_path = _write_paired_eval_fixture(tmp_path)
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        with pytest.raises(PromotionError, match="evidence hash mismatch"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash="sha256:wrong_hash_000000000000000000000000000",
+                actor=ACTOR,
+                rationale="Hash mismatch test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=paired_eval_path,
+            )
+
+    def test_missing_paired_eval_file(self, fixture_db, ready_experiment, audit_dir, tmp_path):
+        """PROMOTE rejected when paired-eval file doesn't exist."""
+        tracker_dir, _ = ready_experiment
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(CONFIG_TEXT)
+        expected_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+        with pytest.raises(PromotionError, match="paired-eval artifact not found"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=fixture_db,
+                config_path="config.toml",
+                experiment_id="exp-test001",
+                expected_evidence_hash=PAIRED_EVAL_HASH,
+                actor=ACTOR,
+                rationale="Missing file test",
+                audit_dir=audit_dir,
+                tracker_dir=tracker_dir,
+                config_text=CONFIG_TEXT,
+                expected_parameters_hash=expected_hash,
+                paired_eval_path=tmp_path / "nonexistent.json",
+            )
+
+
+# ── P0-3: Recovery convergence tests ──────────────────────────────────
+
+
+class TestRecoveryConvergence:
+    """P0-3: Recovery must converge config AND DB before finalizing."""
+
+    @pytest.fixture()
+    def real_setup(self, tmp_path: Path):
+        """Create a full real environment."""
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+        db_path = tmp_path / "trader.db"
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-converge001",
+            proposal_id="prop-c",
+            proposal_fingerprint="fp-c",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=35,
+            sample_tier="low_confidence",
+            last_evaluation={"outcome": "READY_FOR_HUMAN_REVIEW"},
+            last_evaluation_hash=PAIRED_EVAL_HASH,
+            last_notified_hash=PAIRED_EVAL_HASH,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+        return {
+            "config_path": config_path,
+            "db_path": db_path,
+            "tracker_dir": tracker_dir,
+            "audit_dir": audit_dir,
+            "tmp_path": tmp_path,
+            "paired_eval_path": _write_paired_eval_fixture(tmp_path),
+        }
+
+    def _promote_hash(self, config_text: str = CONFIG_TEXT) -> str:
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(config_text)
+        return _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0"
+        )
+
+    def test_config_promoted_db_not_promoted_syncs_db(self, real_setup):
+        """P0-3: Config=live but DB=shadow → recovery syncs DB from config."""
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+
+        # Manually promote in config but NOT in DB
+        config_text = real_setup["config_path"].read_text()
+        config_text = config_text.replace(
+            'version = "1.1.1"\nlifecycle = "live"',
+            'version = "1.1.1"\nlifecycle = "retired"',
+        )
+        config_text = config_text.replace(
+            'version = "1.2.0"\nlifecycle = "shadow"',
+            'version = "1.2.0"\nlifecycle = "live"',
+        )
+        real_setup["config_path"].write_text(config_text)
+
+        write_prepared_journal(
+            "pdr-converge-test-001",
+            {
+                "action": "promote",
+                "strategy_key": "football_1x2_bounded_loss",
+                "baseline_version": "1.1.1",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-converge001",
+                "proposal_id": "prop-c",
+                "evidence_hash": PAIRED_EVAL_HASH,
+                "actor": ACTOR,
+                "rationale": "convergence test",
+                "parameters_hash": self._promote_hash(),
+                "code_revision": "sha256:test",
+                "config_path": str(real_setup["config_path"]),
+                "db_path": str(real_setup["db_path"]),
+                "tracker_dir": str(real_setup["tracker_dir"]),
+                "before_snapshot": {"1.1.1": "live", "1.2.0": "shadow"},
+            },
+            real_setup["audit_dir"],
+        )
+
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert len(results) == 1
+        assert results[0]["status"] == "recovered_promoted"
+
+        # P0-3: DB must be synced from config
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # Config must show candidate live
+        disk_config = load_config(real_setup["config_path"])
+        live_defs = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss" and d.lifecycle.value == "live"
+        ]
+        assert len(live_defs) == 1
+        assert live_defs[0].version == "1.2.0"
+
+        # Journal removed
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0
+
+        # Audit record exists
+        from trader.promotion_decision import list_decision_records
+        records = list_decision_records(real_setup["audit_dir"])
+        assert len(records) == 1
+
+        # Tracker terminal
+        exp = load_experiment("exp-converge001", real_setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == PROMOTED
+
+    def test_db_promoted_config_not_promoted_retries_config_write(self, real_setup):
+        """P0-3: DB=live but config=shadow → recovery retries config write."""
+        from trader.promotion_decision import write_prepared_journal, find_prepared_journals
+
+        # Promote in DB but NOT in config
+        conn = sqlite3.connect(real_setup["db_path"])
+        conn.execute(
+            "UPDATE strategy_definitions SET lifecycle = 'retired' "
+            "WHERE strategy_key = ? AND version = ?",
+            ("football_1x2_bounded_loss", "1.1.1"),
+        )
+        conn.execute(
+            "UPDATE strategy_definitions SET lifecycle = 'live' "
+            "WHERE strategy_key = ? AND version = ?",
+            ("football_1x2_bounded_loss", "1.2.0"),
+        )
+        conn.commit()
+        conn.close()
+
+        write_prepared_journal(
+            "pdr-converge-test-002",
+            {
+                "action": "promote",
+                "strategy_key": "football_1x2_bounded_loss",
+                "baseline_version": "1.1.1",
+                "candidate_version": "1.2.0",
+                "experiment_id": "exp-converge001",
+                "proposal_id": "prop-c",
+                "evidence_hash": PAIRED_EVAL_HASH,
+                "actor": ACTOR,
+                "rationale": "convergence test 2",
+                "parameters_hash": self._promote_hash(),
+                "code_revision": "sha256:test",
+                "config_path": str(real_setup["config_path"]),
+                "db_path": str(real_setup["db_path"]),
+                "tracker_dir": str(real_setup["tracker_dir"]),
+                "before_snapshot": {"1.1.1": "live", "1.2.0": "shadow"},
+            },
+            real_setup["audit_dir"],
+        )
+
+        results = recover_pending_promotions(
+            real_setup["audit_dir"], real_setup["tracker_dir"]
+        )
+        assert len(results) == 1
+        assert results[0]["status"] == "recovered_promoted"
+
+        # Config must now show candidate live
+        disk_config = load_config(real_setup["config_path"])
+        live_defs = [
+            d for d in disk_config.strategies
+            if d.key == "football_1x2_bounded_loss" and d.lifecycle.value == "live"
+        ]
+        assert len(live_defs) == 1
+        assert live_defs[0].version == "1.2.0"
+
+        # DB still correct
+        assert verify_exactly_one_live(
+            real_setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # Journal removed
+        journals = find_prepared_journals(real_setup["audit_dir"])
+        assert len(journals) == 0

@@ -56,9 +56,10 @@ but remains in the database for attribution.
 
 1. Gate outcome is still `READY_FOR_HUMAN_REVIEW`.
 2. Evidence hash matches what you reviewed.
-3. Baseline is still `live`.
-4. Candidate is still `shadow` or `paper`.
-5. Candidate parameters unchanged since review.
+3. Authoritative paired-eval artifact (`--paired-eval-path`) verified.
+4. Baseline is still `live`.
+5. Candidate is still `shadow` or `paper`.
+6. Candidate parameters unchanged since review (`--parameters-hash`).
 
 If any check fails, the action is rejected and no mutation occurs.
 
@@ -68,9 +69,16 @@ python scripts/apply_promotion.py promote \
     --config config.toml \
     --experiment-id exp-abc123def456 \
     --evidence-hash <hash-from-review> \
+    --parameters-hash <hash-from-review> \
+    --paired-eval-path data/evolution/experiments/exp-abc123def456/paired-eval-latest.json \
     --actor your-identity \
     --rationale "Better paired hit rate with acceptable drawdown"
 ```
+
+Both `--parameters-hash` and `--paired-eval-path` are **mandatory** for
+PROMOTE. The paired-eval artifact must match the canonical
+`evaluate_shadow_experiment.py` output schema and its computed evidence
+hash must equal `--evidence-hash`.
 
 ### KEEP_SHADOW
 

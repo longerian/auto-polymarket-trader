@@ -43,3 +43,4 @@ dist/
 Thumbs.db
 trader.db
 data/evolution/promotion.lock
+data/evolution/lifecycle.lock

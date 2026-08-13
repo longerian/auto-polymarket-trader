@@ -588,8 +588,121 @@ def recover_pending_promotions(
         )
 
         if mutation_completed:
-            # The mutation happened (in config and/or DB).
-            # Write the final audit record + update tracker.
+            # P0-3: Recovery must actually converge config AND DB before
+            # finalizing. If only one source is promoted, sync the other.
+
+            # Determine target lifecycle for candidate and baseline
+            if action_str == "promote":
+                candidate_target = "live"
+                baseline_target = "retired"
+            elif action_str == "retire":
+                candidate_target = "retired"
+                baseline_target = "live"  # baseline untouched
+            else:
+                candidate_target = None
+                baseline_target = None
+
+            # Case: config=promoted, DB=not-promoted
+            # Storage.initialize will sync DB from config on restart.
+            # Perform the actual sync now.
+            if config_promoted and not db_promoted and not db_retired:
+                # Sync DB from config using the canonical path
+                if config_path_str and Path(config_path_str).exists():
+                    try:
+                        from trader.storage import Storage
+                        from trader.strategy_versions import (
+                            LEGACY_STRATEGY_DEFINITION,
+                        )
+                        synced_config = load_config_from_text_wrapper(
+                            Path(config_path_str).read_text(encoding="utf-8")
+                        )
+                        definitions = (
+                            LEGACY_STRATEGY_DEFINITION,
+                            *synced_config.strategies,
+                        )
+                        storage = Storage.open(Path(db_path_str))
+                        storage.initialize(definitions)
+                        storage.close()
+                    except Exception:
+                        pass  # If sync fails, keep journal for manual recovery
+
+            # Case: DB=promoted, config=not-promoted
+            # Config write failed. Retry the config write.
+            if not config_promoted and (db_promoted or db_retired):
+                if config_path_str and Path(config_path_str).exists():
+                    try:
+                        current_text = Path(config_path_str).read_text(
+                            encoding="utf-8"
+                        )
+                        current_config = load_config_from_text_wrapper(current_text)
+                        # Find and fix the candidate lifecycle in config
+                        new_text = current_text
+                        for definition in current_config.strategies:
+                            if (
+                                definition.key == strategy_key
+                                and definition.version == candidate_version
+                                and definition.lifecycle.value != candidate_target
+                            ):
+                                # Apply the lifecycle transformation
+                                if action_str == "promote":
+                                    new_text = promote_strategy(
+                                        new_text,
+                                        strategy_key,
+                                        candidate_version,
+                                    )
+                                elif action_str == "retire":
+                                    new_text = retire_strategy(
+                                        new_text,
+                                        strategy_key,
+                                        candidate_version,
+                                    )
+                                break
+                        # Validate the new config
+                        load_config_from_text_wrapper(new_text)
+                        _atomic_write_config(Path(config_path_str), new_text)
+                    except Exception:
+                        pass  # If config write fails, keep journal
+
+            # ── Verify convergence: both config AND DB must agree ──
+            config_converged = False
+            db_converged = False
+
+            if config_path_str and Path(config_path_str).exists():
+                try:
+                    config = load_config_from_text_wrapper(
+                        Path(config_path_str).read_text(encoding="utf-8")
+                    )
+                    for definition in config.strategies:
+                        if (
+                            definition.key == strategy_key
+                            and definition.version == candidate_version
+                            and definition.lifecycle.value == candidate_target
+                        ):
+                            config_converged = True
+                except Exception:
+                    pass
+
+            if db_path_str and Path(db_path_str).exists():
+                conn = sqlite3.connect(db_path_str)
+                conn.row_factory = sqlite3.Row
+                try:
+                    row = conn.execute(
+                        "SELECT lifecycle FROM strategy_definitions "
+                        "WHERE strategy_key = ? AND version = ?",
+                        (strategy_key, candidate_version),
+                    ).fetchone()
+                    if row and row["lifecycle"] == candidate_target:
+                        db_converged = True
+                finally:
+                    conn.close()
+
+            if not (config_converged and db_converged):
+                # Did not converge — keep journal for manual recovery
+                recovery["status"] = "convergence_failed"
+                results.append(recovery)
+                continue
+
+            # ── Both sources agree: write audit + update tracker + remove journal ──
             after_snapshot = dict(before_snapshot)
             if action_str == "promote":
                 after_snapshot[candidate_version] = "live"
@@ -787,12 +900,19 @@ def execute_promotion_action(
             "use --parameters-hash with the value from the review bundle"
         )
 
-    # P0-2: Recover any pending journals before proceeding
-    recover_pending_promotions(effective_audit_dir, tracker_dir)
+    # P0-1: PROMOTE requires paired_eval_path (authoritative evidence)
+    if action is HumanAction.PROMOTE and paired_eval_path is None:
+        raise PromotionError(
+            "paired-eval-path is required for PROMOTE; "
+            "provide the canonical paired-eval-latest.json path"
+        )
 
     # ── P0-3: Acquire shared lifecycle lock ─────────────────────────
     lock_fd = acquire_lifecycle_lock(lock_dir)
     try:
+        # P0-4: Recover pending journals INSIDE the lifecycle lock
+        recover_pending_promotions(effective_audit_dir, tracker_dir)
+
         return _execute_inner(
             action=action,
             db_path=db_path,
@@ -820,17 +940,42 @@ def _verify_authoritative_evidence(
     experiment: ExperimentRecord,
     expected_evidence_hash: str,
 ) -> None:
-    """Verify the canonical paired-eval artifact is still authoritative.
+    """Verify the canonical #40 paired-eval artifact is still authoritative.
 
-    P0-5: The executor must not rely on tracker cache alone. When a
-    paired-eval path is provided, verify that:
+    P0-2: The executor must not rely on tracker cache alone. The
+    canonical ``paired-eval-latest.json`` from
+    ``evaluate_shadow_experiment.py`` has a specific schema::
+
+        {
+          "evidence_bundle": {
+            "baseline_strategy_version": "1.1.1",
+            "candidate_strategy_version": "1.2.0",
+            "paired_metrics": { "strategy_key": "...", ... },
+            "baseline_eval": {...},
+            "candidate_eval": {...},
+            "evidence_gaps": [...]
+          },
+          "promotion_gate": {
+            "outcome": "READY_FOR_HUMAN_REVIEW",
+            "checks": {...},
+            "reasons": [...],
+            "paired_evaluation": {...},
+            "baseline_eval": {...},
+            "candidate_eval": {...}
+          }
+        }
+
+    This function REUSES the normalization from
+    ``scripts/sync_experiment_report.py`` to parse the #40 schema.
+
+    Verifies:
 
     1. The file exists and is readable.
-    2. Its strategy_key / baseline_version / candidate_version match
+    2. Identity fields (strategy_key, baseline/candidate versions) match
        the experiment.
-    3. Its computed evidence hash matches ``expected_evidence_hash``.
-    4. Re-evaluating the deterministic gate still yields
-       READY_FOR_HUMAN_REVIEW.
+    3. The normalized evidence hash matches ``expected_evidence_hash``.
+    4. The promotion gate outcome in the report is
+       ``READY_FOR_HUMAN_REVIEW`` (fail closed otherwise).
 
     Raises:
         PromotionError: if any check fails.
@@ -841,17 +986,31 @@ def _verify_authoritative_evidence(
             f"paired-eval artifact not found: {path}"
         )
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        raw_report = json.loads(path.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError) as exc:
         raise PromotionError(
             f"cannot read paired-eval artifact: {exc}"
         ) from exc
 
+    # ── Parse the #40 schema using the existing normalization ──
+    from scripts.sync_experiment_report import (
+        _build_tracker_evaluation,
+        _compute_evidence_hash as _compute_normalized_evidence_hash,
+    )
+
+    gate = raw_report.get("promotion_gate", {})
+    bundle = raw_report.get("evidence_bundle", {})
+    paired_metrics = bundle.get("paired_metrics", {})
+
+    # Extract identity from the #40 report's canonical locations
+    sk = (
+        paired_metrics.get("strategy_key")
+        or gate.get("paired_evaluation", {}).get("strategy_key")
+    )
+    bv = bundle.get("baseline_strategy_version")
+    cv = bundle.get("candidate_strategy_version")
+
     # Verify identity matches experiment
-    pe = data.get("paired_evaluation", data)
-    sk = pe.get("strategy_key")
-    bv = pe.get("baseline_version")
-    cv = pe.get("candidate_version")
     if sk != experiment.strategy_key:
         raise PromotionError(
             f"paired-eval strategy_key mismatch: expected "
@@ -868,9 +1027,25 @@ def _verify_authoritative_evidence(
             f"{experiment.shadow_version}, got {cv}"
         )
 
-    # Compute evidence hash from the artifact and compare
-    from trader.experiment_tracker import compute_evidence_hash
-    artifact_hash = compute_evidence_hash(data)
+    # Normalize the #40 report into the tracker-evaluation shape
+    gate_outcome = gate.get("outcome", "HOLD")
+    pair_count = int(
+        gate.get("paired_evaluation", {}).get("pair_count", 0)
+        or bundle.get("pair_count", 0)
+    )
+
+    from trader.experiment_tracker import sample_tier
+    tier = sample_tier(pair_count)
+
+    normalized_eval = _build_tracker_evaluation(
+        gate_outcome,
+        pair_count,
+        tier,
+        paired_metrics,
+        gate,
+        bundle,
+    )
+    artifact_hash = _compute_normalized_evidence_hash(normalized_eval)
     if artifact_hash != expected_evidence_hash:
         raise PromotionError(
             f"paired-eval evidence hash mismatch: expected "
@@ -879,101 +1054,14 @@ def _verify_authoritative_evidence(
             f"Evidence changed since human review."
         )
 
-    # Re-run deterministic gate on current evidence
-    try:
-        from trader.paired_evaluator import (
-            GroupMetrics,
-            ActualExecutionMetrics,
-            PairedEvaluationResult,
-            INSUFFICIENT as _INSUF,
-        )
-        from trader.paired_promotion_gate import evaluate_paired_promotion_gate
-        from trader.promotion_gate import EvalEvidence
-
-        pe_overall = pe.get("overall", {})
-
-        def _safe_decimal(val: Any) -> Decimal:
-            if val is None:
-                return Decimal(0)
-            return Decimal(str(val))
-
-        overall = GroupMetrics(
-            sample_count=pe_overall.get("sample_count", pe.get("pair_count", 0)),
-            baseline_hit_rate=_safe_decimal(pe_overall.get("baseline_hit_rate")),
-            shadow_hit_rate=_safe_decimal(pe_overall.get("shadow_hit_rate")),
-            baseline_cumulative_return=_safe_decimal(
-                pe_overall.get("baseline_cumulative_return")
-            ),
-            shadow_cumulative_return=_safe_decimal(
-                pe_overall.get("shadow_cumulative_return")
-            ),
-            baseline_max_drawdown=_safe_decimal(
-                pe_overall.get("baseline_max_drawdown")
-            ),
-            shadow_max_drawdown=_safe_decimal(
-                pe_overall.get("shadow_max_drawdown")
-            ),
-            coverage_rate=pe_overall.get("coverage_rate"),
-            no_trade_rate=pe_overall.get("no_trade_rate"),
-        )
-
-        # ActualExecutionMetrics has specific fields; build with defaults
-        # since we only need pair_count/overall for the gate outcome.
-        actual_execution = ActualExecutionMetrics(
-            baseline_executed_samples=0,
-            baseline_total_cost=0.0,
-            baseline_total_pnl=0.0,
-            baseline_roi=None,
-            cost_available=False,
-        )
-
-        paired_result = PairedEvaluationResult(
-            strategy_key=sk or "",
-            baseline_version=bv or "",
-            candidate_version=cv or "",
-            pair_count=pe.get("pair_count", 0),
-            unpaired_baseline_count=pe.get("unpaired_baseline_count", 0),
-            unpaired_shadow_count=pe.get("unpaired_shadow_count", 0),
-            overall=overall,
-            actual_execution=actual_execution,
-            subgroup_t24=None,
-            subgroup_t2=None,
-            subgroup_strong=None,
-            subgroup_standard=None,
-            subgroup_leagues={},
-            confidence_tier=pe.get("confidence_tier", _INSUF),
-            evidence_gaps=pe.get("evidence_gaps", []),
-            sample_window_start=pe.get("sample_window_start"),
-            sample_window_end=pe.get("sample_window_end"),
-            pair_keys=pe.get("pair_keys", []),
-            lineage_integrity_ok=pe.get("lineage_integrity_ok", True),
-        )
-
-        baseline_eval = None
-        candidate_eval = None
-        be_data = data.get("baseline_eval")
-        ce_data = data.get("candidate_eval")
-        if be_data and isinstance(be_data, dict):
-            baseline_eval = EvalEvidence(**be_data)
-        if ce_data and isinstance(ce_data, dict):
-            candidate_eval = EvalEvidence(**ce_data)
-
-        gate_result = evaluate_paired_promotion_gate(
-            paired_result,
-            baseline_eval=baseline_eval,
-            candidate_eval=candidate_eval,
-        )
-    except PromotionError:
-        raise
-    except Exception as exc:
+    # Verify gate outcome directly from the report (P0-2 simplification):
+    # The promotion_gate in the report already HAS the gate outcome.
+    # Rather than reconstructing GroupMetrics (which needs many fields),
+    # verify the serialized gate outcome directly.
+    if gate_outcome != "READY_FOR_HUMAN_REVIEW":
         raise PromotionError(
-            f"cannot re-evaluate gate on paired-eval artifact: {exc}"
-        ) from exc
-
-    if gate_result.outcome != "READY_FOR_HUMAN_REVIEW":
-        raise PromotionError(
-            f"deterministic gate no longer READY_FOR_HUMAN_REVIEW: "
-            f"current outcome is {gate_result.outcome}. "
+            f"promotion gate outcome is not READY_FOR_HUMAN_REVIEW: "
+            f"current outcome is {gate_outcome}. "
             f"Gate may have regressed since human review."
         )
 
