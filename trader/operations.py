@@ -342,11 +342,29 @@ class DailyOperationsService:
             run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.FAILED:
             if run.consecutive_failures >= 3:
-                if not self._recover_for_distinct_future_candidate(
+                if self._recover_for_distinct_future_candidate(
                     run, now, candidate_key
                 ):
+                    run = self.operations.load_workflow(workflow_id)
+                elif self._is_retry_later_failure(run):
+                    # Issue #49 R2: an exhausted retry-later failure was
+                    # persisted as FAILED (retryable-later). This later
+                    # occurrence may retry the same stage once, bounded
+                    # by the per-invocation budget reset above. The
+                    # consecutive-failure counter and last_error persist,
+                    # so a still-failing stage returns control after at
+                    # most one budgeted recovery retry and stays FAILED —
+                    # it never loops inside one invocation.
+                    self._update_run(
+                        run.id,
+                        status=WorkflowStatus.ACTIVE,
+                        stage=run.stage,
+                        pending_action=None,
+                        now=now,
+                    )
+                    run = self.operations.load_workflow(workflow_id)
+                else:
                     return self._block_repeated_failure(run, now, candidate_key)
-                run = self.operations.load_workflow(workflow_id)
             else:
                 self._update_run(
                     run.id,
@@ -1115,15 +1133,24 @@ class DailyOperationsService:
                 ):
                     # Issue #49: retryable-later ≠ retry-immediately.
                     # Consume the bounded per-invocation recovery budget
-                    # once; after it is exhausted, fall through to a
-                    # persisted BLOCKED state and return to the caller
-                    # instead of looping forever in this process.
+                    # once; after it is exhausted, persist the state and
+                    # return to the caller instead of looping forever in
+                    # this process.
                     self._recovery_budget -= 1
                     self._auto_recover_workflow(failed, now, candidate_key)
                     return None, self._result(
                         self.operations.load_workflow(run.id),
                         candidate_key=candidate_key,
                         required_action="none",
+                    )
+                if self._is_retry_later_failure(failed):
+                    # Issue #49 R2: an exhausted retry-later failure is
+                    # terminal for THIS occurrence but must stay retryable
+                    # by a later scheduler occurrence: persist FAILED (not
+                    # BLOCKED) so the next resume() entry flips it back to
+                    # ACTIVE for one more bounded retry.
+                    return None, self._persist_retry_later_failure(
+                        failed, now, candidate_key
                     )
                 return None, self._block_repeated_failure(
                     failed, now, candidate_key
@@ -1207,6 +1234,55 @@ class DailyOperationsService:
                 "pending_action = NULL, updated_at = ? WHERE id = ?",
                 (WorkflowStatus.ACTIVE.value, run.stage.value, timestamp, run.id),
             )
+
+    def _persist_retry_later_failure(
+        self, run: WorkflowRun, now: datetime, candidate_key: str | None
+    ) -> AdvanceResult:
+        """Persist an exhausted retry-later failure as FAILED (Issue #49 R2).
+
+        FAILED here means *terminal for the current occurrence, retryable
+        by a later scheduler occurrence*: the next ``resume()`` entry
+        flips the run back to ACTIVE for one more bounded retry without
+        resetting ``consecutive_failures``. BLOCKED stays reserved for
+        deterministic failures that need human investigation; a transient
+        outage must not permanently lock the workflow. The background
+        layer already maps persisted FAILED to a visible blocked state for
+        operators."""
+        self.operations.upsert_diagnostic(
+            code="workflow_stage_repeated_failure",
+            severity=DiagnosticSeverity.WARNING,
+            scope_type="workflow",
+            scope_id=run.id,
+            approval_required=False,
+            evidence={
+                "stage": run.stage.value,
+                "consecutive_failures": run.consecutive_failures,
+                "last_error": run.last_error,
+                "candidate_key": candidate_key,
+                "retry_later": True,
+                "exhausted": True,
+                "recoveries_used": 1 - self._recovery_budget,
+            },
+            recommendation=(
+                "Transient failure exhausted the per-run recovery "
+                "budget; a later scheduled occurrence may retry."
+            ),
+            now=now,
+        )
+        self._update_run(
+            run.id,
+            status=WorkflowStatus.FAILED,
+            stage=run.stage,
+            pending_action="investigate",
+            now=now,
+        )
+        # required_action="none" lets the caller's advance loop observe
+        # the persisted FAILED state and return control to the scheduler.
+        return self._result(
+            self.operations.load_workflow(run.id),
+            candidate_key=candidate_key,
+            required_action="none",
+        )
 
     def _block_repeated_failure(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None

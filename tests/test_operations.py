@@ -1779,17 +1779,21 @@ def test_issue49_retry_later_failure_is_bounded_within_one_resume(tmp_path):
     assert result.required_action == "investigate"
     assert actions.sync_calls == 3  # create(1) + fail#3 + fail#4
     run = operations.load_workflow(created.workflow_id)
-    assert run.status is WorkflowStatus.BLOCKED
+    # Issue #49 R2: exhausted retry-later persists FAILED (retryable by a
+    # later occurrence), not a permanently-locked BLOCKED state.
+    assert run.status is WorkflowStatus.FAILED
     assert run.consecutive_failures >= 3
     diagnostic = operations.conn.execute(
-        "SELECT evidence_json FROM diagnostics "
+        "SELECT evidence_json, severity FROM diagnostics "
         "WHERE code = 'workflow_stage_repeated_failure' AND status = 'open'"
     ).fetchone()
     evidence = json.loads(str(diagnostic["evidence_json"]))
     assert evidence["stage"] == "syncing"
     assert evidence["retry_later"] is True
+    assert evidence["exhausted"] is True
     assert evidence["recoveries_used"] == 1
     assert "PublicDataUnavailable" in str(evidence["last_error"])
+    assert str(diagnostic["severity"]) == "warning"
     storage.close()
 
 
@@ -1807,16 +1811,19 @@ def test_issue49_no_reset_loop_across_scheduler_occurrences(tmp_path):
 
     # Simulate repeated cron occurrences against a permanently failing
     # retry-later stage: every call must return, and the workflow must
-    # reach a terminal BLOCKED state after which action calls stop.
+    # stay in the retryable-later FAILED state (never permanently
+    # BLOCKED), with a bounded number of action calls per occurrence.
     for _ in range(6):
         result = service.resume(created.workflow_id, now=NOW)
         assert result.required_action == "investigate"
 
     run = operations.load_workflow(created.workflow_id)
-    assert run.status is WorkflowStatus.BLOCKED
-    # create(1) + failure#2 + failure#3 + one budgeted-recovery retry
-    # (failure#4); every later occurrence is a no-op.
-    assert actions.sync_calls == 4
+    # Failed-occurrence trace: create=fail#1; occ1=fail#2 (<3, returns);
+    # occ2=fail#3 + budgeted recovery retry fail#4 (exhausted → FAILED);
+    # occ3..occ6 each retry once + one budgeted recovery retry (2 calls).
+    # Every occurrence returns after finite calls; no in-process spin.
+    assert run.status is WorkflowStatus.FAILED
+    assert actions.sync_calls == 12
     storage.close()
 
 
@@ -1925,3 +1932,116 @@ def test_issue49_classifier_is_conservative():
     # Clearly transient infrastructure classes remain retry-later.
     for kept in ("PublicDataUnavailable", "TimeoutException", "ConnectionError"):
         assert kept in prefixes
+
+
+def _issue49_drive_to_exhausted(service, storage, created):
+    """Drive a retry-later stage past the threshold and the exhausted
+    per-invocation budget: create=fail#1, seeded #2, resume → fail#3 →
+    budgeted recovery → fail#4 → exhausted → persisted FAILED."""
+    _issue49_set_failures(
+        storage, created.workflow_id, failures=2, last_error="stub"
+    )
+    service.resume(created.workflow_id, now=NOW)
+
+
+def test_issue49_exhausted_retry_later_recovers_on_next_occurrence(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = PublicDataUnavailable
+    actions.sync_error = "public api down"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue49_drive_to_exhausted(service, storage, created)
+    exhausted = operations.load_workflow(created.workflow_id)
+    assert exhausted.status is WorkflowStatus.FAILED
+    assert exhausted.consecutive_failures == 4
+    assert actions.sync_calls == 3
+
+    # The transient fault is repaired before the next scheduled
+    # occurrence: the persisted FAILED (retryable-later) state must allow
+    # one bounded retry that now succeeds and advances the workflow.
+    actions.fail_sync = False
+    result = service.resume(created.workflow_id, now=NOW)
+    assert result.required_action == "research_t24"
+    assert actions.sync_calls == 4  # exactly one bounded retry
+    recovered = operations.load_workflow(created.workflow_id)
+    assert recovered.status is WorkflowStatus.ACTIVE
+    assert recovered.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    # A successful stage completion clears the failure counter.
+    assert recovered.consecutive_failures == 0
+    assert recovered.last_error is None
+    storage.close()
+
+
+def test_issue49_exhausted_retry_later_recovers_with_candidate_key(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+        ),
+    )
+    actions.fail_sync = True
+    actions.sync_exception_type = PublicDataUnavailable
+    actions.sync_error = "public api down"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue49_drive_to_exhausted(service, storage, created)
+    assert (
+        operations.load_workflow(created.workflow_id).status
+        is WorkflowStatus.FAILED
+    )
+
+    # Repaired fault + candidate-scoped occurrence: the same-stage retry
+    # must also work when the scheduler passes candidate_key (the base
+    # sync stage is candidate-agnostic; no distinct-candidate release is
+    # involved, so the retry-later path itself unblocks it).
+    actions.fail_sync = False
+    result = service.resume(
+        created.workflow_id, now=NOW, candidate_key="m001"
+    )
+    assert result.required_action == "research_t24"
+    assert actions.sync_calls == 4
+    recovered = operations.load_workflow(created.workflow_id)
+    assert recovered.status is WorkflowStatus.ACTIVE
+    storage.close()
+
+
+def test_issue49_deterministic_blocked_never_retries_on_later_occurrence(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = _FakeIntegrityError
+    actions.sync_error = "checksum mismatch"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue49_set_failures(
+        storage, created.workflow_id, failures=2, last_error="stub"
+    )
+    service.resume(created.workflow_id, now=NOW)
+    blocked = operations.load_workflow(created.workflow_id)
+    assert blocked.status is WorkflowStatus.BLOCKED
+    assert actions.sync_calls == 2
+
+    # Even after the fault would be "repaired", a deterministic BLOCKED
+    # workflow must not auto-retry on later occurrences: no stage action
+    # runs and the state stays BLOCKED (human investigation required).
+    actions.fail_sync = False
+    for _ in range(3):
+        result = service.resume(created.workflow_id, now=NOW)
+        assert result.required_action == "investigate"
+
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.BLOCKED
+    assert actions.sync_calls == 2  # no retries ever happened
+    storage.close()
