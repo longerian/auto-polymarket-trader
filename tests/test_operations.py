@@ -1732,3 +1732,196 @@ def test_issue47_r3_unchanged_plan_still_approves(tmp_path):
     assert scoped.approval_context is not None
     assert scoped.approval_context["strategy_id"] == "strategy-m001"
     storage.close()
+
+
+# ── Issue #49: bounded auto-recovery, no infinite retry loops ──
+
+
+class PublicDataUnavailable(Exception):
+    """Transient public-data failure matching the retry-later class."""
+
+
+class _FakeIntegrityError(Exception):
+    """Deterministic integrity failure that must escalate, not loop."""
+
+
+def _issue49_set_failures(storage, workflow_id, *, failures, last_error):
+    timestamp = NOW.isoformat().replace("+00:00", "Z")
+    with storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET status = 'failed', "
+            "consecutive_failures = ?, last_error = ?, updated_at = ? "
+            "WHERE id = ?",
+            (failures, last_error, timestamp, workflow_id),
+        )
+
+
+def test_issue49_retry_later_failure_is_bounded_within_one_resume(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = PublicDataUnavailable
+    actions.sync_error = "public api down"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert actions.sync_calls == 1
+
+    # Pre-seed one more historical failure, then one resume must be
+    # bounded: fail #3 -> single budgeted recovery -> fail #4 -> BLOCKED.
+    _issue49_set_failures(
+        storage, created.workflow_id, failures=2, last_error="stub"
+    )
+    result = service.resume(created.workflow_id, now=NOW)
+
+    assert result.required_action == "investigate"
+    assert actions.sync_calls == 3  # create(1) + fail#3 + fail#4
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.BLOCKED
+    assert run.consecutive_failures >= 3
+    diagnostic = operations.conn.execute(
+        "SELECT evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' AND status = 'open'"
+    ).fetchone()
+    evidence = json.loads(str(diagnostic["evidence_json"]))
+    assert evidence["stage"] == "syncing"
+    assert evidence["retry_later"] is True
+    assert evidence["recoveries_used"] == 1
+    assert "PublicDataUnavailable" in str(evidence["last_error"])
+    storage.close()
+
+
+def test_issue49_no_reset_loop_across_scheduler_occurrences(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = PublicDataUnavailable
+    actions.sync_error = "public api down"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+
+    # Simulate repeated cron occurrences against a permanently failing
+    # retry-later stage: every call must return, and the workflow must
+    # reach a terminal BLOCKED state after which action calls stop.
+    for _ in range(6):
+        result = service.resume(created.workflow_id, now=NOW)
+        assert result.required_action == "investigate"
+
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.BLOCKED
+    # create(1) + failure#2 + failure#3 + one budgeted-recovery retry
+    # (failure#4); every later occurrence is a no-op.
+    assert actions.sync_calls == 4
+    storage.close()
+
+
+def test_issue49_later_occurrence_retries_when_repaired(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = PublicDataUnavailable
+    actions.sync_error = "public api down"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    first = operations.load_workflow(created.workflow_id)
+    assert first.status is WorkflowStatus.FAILED
+    assert first.consecutive_failures == 1
+
+    # The transient fault is repaired before the next scheduled
+    # occurrence: policy allows a retry, and it succeeds.
+    actions.fail_sync = False
+    result = service.resume(created.workflow_id, now=NOW)
+    assert result.required_action == "research_t24"
+    recovered = operations.load_workflow(created.workflow_id)
+    assert recovered.status is WorkflowStatus.ACTIVE
+    assert recovered.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    storage.close()
+
+
+def test_issue49_integrity_failure_escalates_without_recovery(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = _FakeIntegrityError
+    actions.sync_error = "checksum mismatch"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert actions.sync_calls == 1
+    _issue49_set_failures(
+        storage, created.workflow_id, failures=2, last_error="stub"
+    )
+    result = service.resume(created.workflow_id, now=NOW)
+
+    assert result.required_action == "investigate"
+    # No budgeted recovery happened: the deterministic failure escalated
+    # straight to BLOCKED after its third occurrence.
+    assert actions.sync_calls == 2
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.BLOCKED
+    diagnostic = operations.conn.execute(
+        "SELECT evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' AND status = 'open'"
+    ).fetchone()
+    evidence = json.loads(str(diagnostic["evidence_json"]))
+    assert evidence["retry_later"] is False
+    assert evidence["recoveries_used"] == 0
+    storage.close()
+
+
+@pytest.mark.parametrize(
+    "error_type",
+    [
+        type("FileExistsError", (Exception,), {}),
+        ValueError,
+    ],
+)
+def test_issue49_removed_retryable_prefixes_escalate(tmp_path, error_type):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = error_type
+    actions.sync_error = "deterministic"
+    service = DailyOperationsService(operations, actions)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue49_set_failures(
+        storage, created.workflow_id, failures=2, last_error="stub"
+    )
+    result = service.resume(created.workflow_id, now=NOW)
+
+    assert result.required_action == "investigate"
+    assert actions.sync_calls == 2  # no recovery retry for removed classes
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.BLOCKED
+    storage.close()
+
+
+def test_issue49_classifier_is_conservative():
+    from trader.operations import DailyOperationsService as Service
+
+    prefixes = Service._RETRY_LATER_ERROR_PREFIXES
+    text = " ".join(prefixes)
+    # Broad string matches and deterministic file/integrity failures must
+    # not appear in the retry-later classification.
+    for removed in (
+        "FileExistsError",
+        "IntegrityError",
+        "ValueError: operation failed",
+    ):
+        assert removed not in text
+    # Clearly transient infrastructure classes remain retry-later.
+    for kept in ("PublicDataUnavailable", "TimeoutException", "ConnectionError"):
+        assert kept in prefixes

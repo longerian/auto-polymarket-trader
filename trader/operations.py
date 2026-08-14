@@ -154,6 +154,12 @@ class DailyOperationsService:
         self.actions = actions
         self.horizon_hours = horizon_hours
         self.auto_execute = auto_execute
+        # Issue #49: per-invocation auto-recovery budget. One resume()
+        # occurrence may trigger at most one in-process auto recovery;
+        # further 3-failure retry-later errors fall through to a
+        # persisted BLOCKED state so control always returns to the
+        # scheduler after a bounded number of action invocations.
+        self._recovery_budget = 1
         self._handlers = {
             WorkflowStage.CREATED: self._sync,
             WorkflowStage.SYNCING: self._sync,
@@ -274,6 +280,11 @@ class DailyOperationsService:
         candidate_key: str | None = None,
     ) -> AdvanceResult:
         now = _utc_datetime(now)
+        # Issue #49: reset the per-invocation recovery budget at every
+        # resume() entry point (interactive, background, and create()
+        # all funnel through here) so one occurrence allows at most one
+        # in-process auto recovery.
+        self._recovery_budget = 1
         run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.BLOCKED:
             if not self._recover_for_distinct_future_candidate(
@@ -1098,7 +1109,16 @@ class DailyOperationsService:
             self.operations.fail_stage(attempt.id, error, now)
             failed = self.operations.load_workflow(run.id)
             if failed.consecutive_failures >= 3:
-                if self._is_retryable_failure(failed):
+                if (
+                    self._recovery_budget > 0
+                    and self._is_retry_later_failure(failed)
+                ):
+                    # Issue #49: retryable-later ≠ retry-immediately.
+                    # Consume the bounded per-invocation recovery budget
+                    # once; after it is exhausted, fall through to a
+                    # persisted BLOCKED state and return to the caller
+                    # instead of looping forever in this process.
+                    self._recovery_budget -= 1
                     self._auto_recover_workflow(failed, now, candidate_key)
                     return None, self._result(
                         self.operations.load_workflow(run.id),
@@ -1116,29 +1136,51 @@ class DailyOperationsService:
                 blockers=(error,),
             )
 
-    _RETRYABLE_ERROR_PREFIXES = (
-        "FileExistsError",
-        "IntegrityError",
+    # Issue #49: conservative retry-later classification. Only clearly
+    # transient infrastructure/network/public-data errors qualify for a
+    # later retry. Deterministic file-state/integrity failures and broad
+    # string matches (e.g. "ValueError: operation failed") escalate to a
+    # persisted BLOCKED state instead of creating a recovery loop.
+    _RETRY_LATER_ERROR_PREFIXES = (
         "PublicDataUnavailable",
         "TimeoutException",
         "httpx.TimeoutException",
+        "httpx.ConnectTimeout",
+        "httpx.ReadTimeout",
+        "httpx.WriteTimeout",
+        "httpx.PoolTimeout",
+        "httpx.RemoteProtocolError",
         "ConnectionError",
-        "ValueError: operation failed",
+        "ConnectionResetError",
+        "ConnectionRefusedError",
     )
 
-    def _is_retryable_failure(self, run: WorkflowRun) -> bool:
-        """Check if the repeated failure is from a transient/infrastructure issue
-        that can be cleared by resetting state."""
+    def _is_retry_later_failure(self, run: WorkflowRun) -> bool:
+        """Classify the repeated failure as transient infrastructure
+        trouble that a *later* scheduler occurrence may retry. This never
+        authorizes an unlimited in-process retry loop; see
+        ``_recovery_budget``."""
         if not run.last_error:
             return False
-        return any(run.last_error.startswith(p) or p in run.last_error
-                   for p in self._RETRYABLE_ERROR_PREFIXES)
+        return any(
+            run.last_error.startswith(p) or p in run.last_error
+            for p in self._RETRY_LATER_ERROR_PREFIXES
+        )
 
     def _auto_recover_workflow(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None
     ) -> None:
-        """Reset a workflow stuck on transient failures: clear error state,
-        resolve the diagnostic, and let the next advance retry from scratch."""
+        """Reset a workflow stuck on transient failures back to ACTIVE for
+        one bounded in-process retry (Issue #49).
+
+        Deliberately **preserves** ``consecutive_failures`` and
+        ``last_error``: clearing the counter is what enabled the
+        ``3 failures → reset → 3 failures → reset`` loop across scheduler
+        occurrences. Keeping the count means the next 3-failure arrival
+        (in this or a later invocation, once the per-invocation budget is
+        spent) escalates to BLOCKED instead of looping forever. Only a
+        distinct future candidate's recovery (or explicit repair) resets
+        the counter."""
         timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
         with self.operations.storage.transaction() as conn:
             # Resolve open diagnostics for this workflow
@@ -1157,11 +1199,12 @@ class DailyOperationsService:
                     },
                     now=now,
                 )
-            # Reset workflow to active so the next advance retries
+            # Return the workflow to ACTIVE so the next advance retries the
+            # same stage once under the per-invocation recovery budget; the
+            # failure counter and last_error intentionally persist.
             conn.execute(
                 "UPDATE workflow_runs SET status = ?, stage = ?, "
-                "pending_action = NULL, consecutive_failures = 0, "
-                "last_error = NULL, updated_at = ? WHERE id = ?",
+                "pending_action = NULL, updated_at = ? WHERE id = ?",
                 (WorkflowStatus.ACTIVE.value, run.stage.value, timestamp, run.id),
             )
 
@@ -1179,8 +1222,17 @@ class DailyOperationsService:
                 "consecutive_failures": run.consecutive_failures,
                 "last_error": run.last_error,
                 "candidate_key": candidate_key,
+                "retry_later": self._is_retry_later_failure(run),
+                "recoveries_used": 1 - self._recovery_budget,
             },
-            recommendation="Investigate the failed stage before resuming.",
+            recommendation=(
+                "Investigate the failed stage before resuming."
+                if not self._is_retry_later_failure(run)
+                else (
+                    "Transient failure exhausted the per-run recovery "
+                    "budget; a later scheduled occurrence may retry."
+                )
+            ),
             now=now,
         )
         self._update_run(
