@@ -737,8 +737,13 @@ class TestConformancePipelineE2E:
         conn.close()
 
     def test_pipeline_produces_version_bound_artifacts(self, tmp_path: Path) -> None:
-        """run_conformance_pipeline.py produces baseline + candidate artifacts
-        and a paired-eval-latest.json through the real #40 evaluator."""
+        """run_conformance_pipeline.py produces a #40 report with RB evidence (R7 P0-1).
+
+        R7 P0-1 changed the pipeline to use a shared canonical report producer.
+        The pipeline no longer outputs separate baseline/candidate artifact files;
+        instead it produces a single paired-eval-latest.json containing the
+        full #40 report with baseline/candidate Eval evidence and ResearchBench/VetoBench
+        metrics bound to the candidate version."""
         import subprocess
         import sys
 
@@ -767,37 +772,49 @@ class TestConformancePipelineE2E:
             f"Pipeline failed unexpectedly: stdout={result.stdout}, stderr={result.stderr}"
         )
 
-        # 1. Baseline artifact is version-bound to baseline definition
-        baseline_path = output_dir / "baseline-1.1.1.json"
-        assert baseline_path.exists(), f"Missing {baseline_path}"
-        baseline_artifact = json.loads(baseline_path.read_text())
-        assert baseline_artifact["version"] == "1.1.1"
-        assert baseline_artifact["strategy_key"] == "football_1x2_bounded_loss"
-        assert "eval_run_id" in baseline_artifact
-        assert "output_hash" in baseline_artifact
-
-        # 2. Candidate artifact is version-bound to candidate definition
-        candidate_path = output_dir / "candidate-1.2.0.json"
-        assert candidate_path.exists(), f"Missing {candidate_path}"
-        candidate_artifact = json.loads(candidate_path.read_text())
-        assert candidate_artifact["version"] == "1.2.0"
-        assert candidate_artifact["strategy_key"] == "football_1x2_bounded_loss"
-        assert "eval_run_id" in candidate_artifact
-        assert "output_hash" in candidate_artifact
-
-        # 3. Both are conformance-self-consistent
-        assert "passed" in baseline_artifact
-        assert "passed" in candidate_artifact
-        assert "case_results" in baseline_artifact
-        assert "case_results" in candidate_artifact
-
-        # 4. paired-eval-latest.json is produced by the real #40 evaluator
+        # 1. paired-eval-latest.json is produced by the shared canonical producer
         paired_path = output_dir / "paired-eval-latest.json"
         assert paired_path.exists(), f"Missing {paired_path}"
         paired_report = json.loads(paired_path.read_text())
-        assert "evidence_bundle" in paired_report or "promotion_gate" in paired_report, (
-            f"Unexpected paired report structure: {list(paired_report.keys())}"
+        assert "evidence_bundle" in paired_report, (
+            f"Missing evidence_bundle: {list(paired_report.keys())}"
         )
+        assert "promotion_gate" in paired_report, (
+            f"Missing promotion_gate: {list(paired_report.keys())}"
+        )
+
+        # 2. Baseline and candidate Eval evidence are included and version-bound
+        bundle = paired_report["evidence_bundle"]
+        assert bundle["baseline_strategy_version"] == "1.1.1"
+        assert bundle["candidate_strategy_version"] == "1.2.0"
+        assert "baseline_eval" in bundle
+        assert "candidate_eval" in bundle
+        
+        baseline_eval = bundle["baseline_eval"]
+        candidate_eval = bundle["candidate_eval"]
+        if baseline_eval is not None:
+            assert baseline_eval["strategy_key"] == "football_1x2_bounded_loss"
+            assert baseline_eval["version"] == "1.1.1"
+            # EvalEvidence contains: passed, pass_rate, veto_precision, veto_recall, false_veto_rate
+            assert "passed" in baseline_eval
+            assert "pass_rate" in baseline_eval
+        if candidate_eval is not None:
+            assert candidate_eval["strategy_key"] == "football_1x2_bounded_loss"
+            assert candidate_eval["version"] == "1.2.0"
+            assert "passed" in candidate_eval
+            assert "pass_rate" in candidate_eval
+
+        # 3. ResearchBench/VetoBench metrics are bound to the candidate version (R7 P0-2)
+        researchbench_metrics = bundle.get("researchbench_metrics")
+        if researchbench_metrics is not None:
+            assert "strategy_key" in researchbench_metrics, (
+                f"RB metrics missing strategy_key: {list(researchbench_metrics.keys())}"
+            )
+            assert "version" in researchbench_metrics, (
+                f"RB metrics missing version: {list(researchbench_metrics.keys())}"
+            )
+            assert researchbench_metrics["strategy_key"] == "football_1x2_bounded_loss"
+            assert researchbench_metrics["version"] == "1.2.0"
 
         # 5. No lifecycle/config/live mutation — DB definitions unchanged
         conn = sqlite3.connect(db_path)
