@@ -936,7 +936,11 @@ class DailyOperationsService:
             now=now,
             operation="preflight",
             candidate_key=candidate_key,
-            extra_output={"t24_fingerprint": current_t24_fingerprint},
+            extra_output={
+                "t24_fingerprint": current_t24_fingerprint,
+                "t2_finalize_fingerprint": finalize_fingerprint,
+                "plan_digest": _file_digest(plan_path),
+            },
         )
         if outcome.required_action != "none":
             return outcome
@@ -1566,37 +1570,83 @@ class DailyOperationsService:
     def _candidate_scoped_status(
         self, run: WorkflowRun, candidate_key: str
     ) -> AdvanceResult | None:
+        # Issue #47 R2: bind the read-side derivation to the exact
+        # current candidate evidence chain that _advance_t2() would
+        # accept — current T24 lineage, the candidate's scoped T2
+        # manifest/research, the finalize input fingerprint recomputed
+        # from that state, and a preflight bound to that finalize.
         lineage = self._current_t24_fingerprint(run.id)
         if lineage is None:
             return None
+
+        def _stale_lineage_result() -> AdvanceResult:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(
+                    "T24/T2 lineage changed after this candidate's T2 "
+                    "finalization; candidate approval is invalidated "
+                    "until the scoped workflow is resumed",
+                ),
+            )
+
+        # A historical completed finalize (any lineage/fingerprint): if
+        # the current evidence chain below does not match it exactly,
+        # the candidate must fail closed instead of looking wait_t2.
+        any_finalized = self._latest_attempt(
+            run.id,
+            WorkflowStage.T2_FINALIZED,
+            "finalize_t2",
+            candidate_key,
+        )
+
+        t2_prepared = self._latest_attempt(
+            run.id,
+            WorkflowStage.AWAITING_T2_RESEARCH,
+            "prepare_t2",
+            candidate_key,
+            lineage=lineage,
+        )
+        if t2_prepared is None or t2_prepared.output is None:
+            if any_finalized is not None and any_finalized.output is not None:
+                return _stale_lineage_result()
+            return None
+        t2_research = _research_inputs(
+            Path(str(t2_prepared.output["candidates_json"])),
+            Path(str(t2_prepared.output["research_dir"])),
+        )
+        if t2_research is None:
+            if any_finalized is not None and any_finalized.output is not None:
+                return _stale_lineage_result()
+            # Scoped T2 research files are missing before any finalize:
+            # fail closed to the research stage instead of trusting
+            # historical attempts.
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="research_t2",
+            )
+        expected_finalize = _fingerprint(
+            {
+                "stage": "finalize_t2",
+                "workflow_id": run.id,
+                "candidate_key": candidate_key,
+                "t24_fingerprint": lineage,
+                "research": t2_research,
+            }
+        )
         finalized = self._latest_attempt(
             run.id,
             WorkflowStage.T2_FINALIZED,
             "finalize_t2",
             candidate_key,
-            lineage=lineage,
+            fingerprint=expected_finalize,
         )
         if finalized is None or finalized.output is None:
-            # Distinguish "never finalized" from "finalized under a
-            # stale lineage": the latter must not silently look wait_t2.
-            stale = self._latest_attempt(
-                run.id,
-                WorkflowStage.T2_FINALIZED,
-                "finalize_t2",
-                candidate_key,
-            )
-            if stale is not None and stale.output is not None:
-                return self._result(
-                    run,
-                    candidate_key=candidate_key,
-                    required_action="investigate",
-                    blockers=(
-                        "T24 lineage changed after this candidate's T2 "
-                        "finalization; candidate approval is invalidated "
-                        "until the scoped workflow is resumed",
-                    ),
-                )
-            # Candidate has not finalized under the current lineage; the
+            if any_finalized is not None and any_finalized.output is not None:
+                return _stale_lineage_result()
+            # Candidate has not finalized under the current evidence; the
             # workflow-wide answer (wait_t2/research_t2) already applies.
             return None
         recommendations = finalized.output.get("recommended_strategy_ids")
@@ -1615,6 +1665,22 @@ class DailyOperationsService:
         )
         if preflight is None or preflight.output is None:
             return None
+        if (
+            preflight.output.get("t2_finalize_fingerprint")
+            != finalized.input_fingerprint
+        ):
+            # The completed preflight predates the current T2 finalize
+            # (e.g. newer research finalized after it); it must not be
+            # reused to approve the candidate.
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(
+                    "preflight predates the current T2 finalization; "
+                    "resume the candidate workflow to re-run preflight",
+                ),
+            )
         ready = preflight.output.get("ready")
         blockers = preflight.output.get("blockers")
         if ready is True and not blockers:
