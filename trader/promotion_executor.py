@@ -1006,7 +1006,13 @@ def _run_fresh_canonical_evaluation(
         import shutil
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
-    # 4. Run paired evaluation with eval evidence
+    # 4. Collect ResearchBench/VetoBench metrics (R7 P0)
+    # Reuse the existing collector so the fresh evidence surface includes
+    # the same authoritative RB/Veto state as the reviewed report.
+    from trader.evolution_evidence import _collect_research_bench
+    rb_metrics = _collect_research_bench()
+
+    # 5. Run paired evaluation with eval evidence + RB metrics
     fresh_eval = evaluate_paired(
         db_path,
         strategy_key,
@@ -1014,11 +1020,13 @@ def _run_fresh_canonical_evaluation(
         candidate_version,
         baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
+        researchbench_metrics=rb_metrics if rb_metrics else None,
     )
     fresh_bundle = build_evidence_bundle(
         fresh_eval,
         baseline_eval=baseline_eval,
         candidate_eval=candidate_eval,
+        researchbench_metrics=rb_metrics if rb_metrics else None,
     )
     fresh_gate = evaluate_paired_promotion_gate(
         fresh_eval,

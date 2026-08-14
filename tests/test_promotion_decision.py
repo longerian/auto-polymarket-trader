@@ -32,6 +32,7 @@ from typing import Any
 import pytest
 
 from trader.config import load_config, load_config_from_text
+from trader.models import StrategyLifecycle
 from trader.experiment_tracker import (
     COLLECTING,
     READY_FOR_HUMAN_REVIEW,
@@ -3354,3 +3355,344 @@ class TestR6FreshEvaluationRegression:
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
             )
+
+
+# ── R7 P0/P1: RB/Veto evidence in fresh path + true positive E2E ──────
+
+
+class TestR7FreshEvalRBAndTruePositive:
+    """R7 review fixes.
+
+    P0: Fresh evidence must include ResearchBench/Veto evidence, and
+        changing RB state between review and execution must block PROMOTE.
+    P1: A true positive end-to-end test where the reviewed canonical report
+        is produced by the same real pipeline, proving equivalence.
+    """
+
+    @pytest.fixture()
+    def real_setup_with_rb(self, tmp_path: Path, monkeypatch):
+        """Full real environment with RB data on disk.
+
+        Creates:
+        - config.toml on disk
+        - DB via Storage.initialize
+        - data/research-bench/silver/ + review/ with initial RB state
+        - tracker with READY experiment (hash filled later)
+        - paired-eval artifact written from REAL fresh evaluation
+        """
+        import os
+
+        # Set CWD to tmp_path so data/research-bench resolves there
+        monkeypatch.chdir(tmp_path)
+
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+
+        db_path = tmp_path / "trader.db"
+
+        # Create DB via Storage.initialize
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+
+        # Look up the strategy_definition IDs created by Storage.initialize
+        conn = sqlite3.connect(db_path)
+        conn.row_factory = sqlite3.Row
+        base_def_id = conn.execute(
+            "SELECT id FROM strategy_definitions WHERE strategy_key=? AND version=?",
+            ("football_1x2_bounded_loss", "1.1.1"),
+        ).fetchone()["id"]
+        shadow_def_id = conn.execute(
+            "SELECT id FROM strategy_definitions WHERE strategy_key=? AND version=?",
+            ("football_1x2_bounded_loss", "1.2.0"),
+        ).fetchone()["id"]
+
+        # Populate paired strategy rows (35 pairs)
+        for i in range(35):
+            market_id = f"market_{i:04d}"
+            research_id = f"research_{i:04d}"
+            conn.execute(
+                "INSERT INTO markets VALUES(?,?,?,?,?,?,?,?,?)",
+                (market_id, f"event_{i}", "epl", f"Match {i}",
+                 "2026-07-01T00:00:00Z", "rules", 1, 0, "{}"))
+            conn.execute(
+                "INSERT INTO market_snapshots VALUES(?,?,?,?)",
+                (i + 1, market_id, "2026-07-01T00:00:00Z", "{}"))
+            conn.execute(
+                "INSERT INTO research_runs VALUES(?,?,?,?,?)",
+                (research_id, market_id, "T24", "2026-07-01T00:00:00Z", "{}"))
+            conn.execute(
+                "INSERT INTO market_resolutions VALUES(?,?,?,?,?)",
+                (market_id, "2026-07-05T00:00:00Z", "home", "gamma", "{}"))
+            base_hit = 1 if i % 2 == 0 else 0
+            shadow_hit = 1 if i % 3 != 0 else 0
+            conn.execute(
+                "INSERT INTO strategies VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_base_{i:04d}", research_id, market_id,
+                 "conservative", 1, "active", "2026-07-05T00:00:00Z",
+                 json.dumps({"risk_budget_multiplier": "0.5"}),
+                 base_def_id, i + 1, "T24", 2, "live", "{}", "rev-base",
+                 "2026-07-01T00:00:00Z"))
+            conn.execute(
+                "INSERT INTO strategy_results VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_base_{i:04d}", market_id, "2026-07-05T00:00:00Z",
+                 "home", base_hit, "8.5", "executed", "10", "10.0", "0.5",
+                 "18.5" if base_hit else "0",
+                 "8.0" if base_hit else "-10.5", "{}"))
+            conn.execute(
+                "INSERT INTO strategies VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_shadow_{i:04d}", research_id, market_id,
+                 "conservative", 0, "active", "2026-07-05T00:00:00Z",
+                 json.dumps({"risk_budget_multiplier": "0.5"}),
+                 shadow_def_id, i + 1, "T24", 2, "shadow", "{}", "rev-cand",
+                 "2026-07-01T00:00:00Z"))
+            conn.execute(
+                "INSERT INTO strategy_results VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_shadow_{i:04d}", market_id, "2026-07-05T00:00:00Z",
+                 "home", shadow_hit, "8.5", "executed", "10", "10.0", "0.5",
+                 "18.5" if shadow_hit else "0",
+                 "8.0" if shadow_hit else "-10.5", "{}"))
+        conn.commit()
+        conn.close()
+
+        # Create RB data on disk — initial state with 2 silver, 1 review
+        rb_dir = tmp_path / "data" / "research-bench"
+        silver_dir = rb_dir / "silver"
+        silver_dir.mkdir(parents=True)
+        (silver_dir / "case-001.json").write_text(
+            json.dumps({"id": "case-001", "outcome": "silver"}), encoding="utf-8")
+        (silver_dir / "case-002.json").write_text(
+            json.dumps({"id": "case-002", "outcome": "silver"}), encoding="utf-8")
+        review_dir = rb_dir / "review"
+        review_dir.mkdir()
+        (review_dir / "case-003.json").write_text(
+            json.dumps({"id": "case-003", "outcome": "review"}), encoding="utf-8")
+
+        # Run the REAL fresh canonical evaluation to produce the canonical report
+        from trader.promotion_executor import _run_fresh_canonical_evaluation
+        fresh_report = _run_fresh_canonical_evaluation(
+            db_path, config_path,
+            "football_1x2_bounded_loss", "1.1.1", "1.2.0",
+        )
+
+        # Verify RB metrics are present in the fresh report
+        rb_in_bundle = fresh_report["evidence_bundle"].get("researchbench_metrics")
+        assert rb_in_bundle is not None, "RB metrics must be in fresh evidence bundle"
+        assert rb_in_bundle.get("silver_count") == 2
+        assert rb_in_bundle.get("review_count") == 1
+
+        # Compute the normalized hash from the fresh report
+        from scripts.sync_experiment_report import (
+            _build_tracker_evaluation,
+            _compute_evidence_hash,
+        )
+        from trader.experiment_tracker import sample_tier
+
+        gate = fresh_report["promotion_gate"]
+        bundle = fresh_report["evidence_bundle"]
+        paired_metrics = bundle.get("paired_metrics", {})
+        pair_count = int(
+            gate.get("paired_evaluation", {}).get("pair_count", 0)
+            or bundle.get("pair_count", 0)
+        )
+        tier = sample_tier(pair_count)
+        gate_outcome = gate.get("outcome", "HOLD")
+        normalized = _build_tracker_evaluation(
+            gate_outcome, pair_count, tier, paired_metrics, gate, bundle,
+        )
+        fresh_hash = _compute_evidence_hash(normalized)
+
+        # Write the fresh report as the paired-eval artifact
+        paired_eval_path = tmp_path / "paired-eval-latest.json"
+        paired_eval_path.write_text(
+            json.dumps(fresh_report, indent=2, sort_keys=True), encoding="utf-8")
+
+        # Create tracker with the REAL hash
+        tracker_dir = tmp_path / "tracker"
+        tracker_dir.mkdir()
+        record = ExperimentRecord(
+            experiment_id="exp-r7001",
+            proposal_id="prop-r7",
+            proposal_fingerprint="fp-r7",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            hypothesis="Lower threshold",
+            falsification="30 paired samples",
+            parameter_changes={"minimum_top_probability": "0.38"},
+            created_at="2026-08-10T12:00:00Z",
+            status=READY_FOR_HUMAN_REVIEW,
+            paired_samples=pair_count,
+            sample_tier=tier,
+            last_evaluation=normalized,
+            last_evaluation_hash=fresh_hash,
+            last_notified_hash=fresh_hash,
+            last_notification="2026-08-10T14:00:00Z",
+        )
+        save_experiment(record, tracker_dir)
+
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+
+        return {
+            "config_path": config_path,
+            "db_path": db_path,
+            "tracker_dir": tracker_dir,
+            "audit_dir": audit_dir,
+            "tmp_path": tmp_path,
+            "paired_eval_path": paired_eval_path,
+            "fresh_hash": fresh_hash,
+            "rb_dir": rb_dir,
+        }
+
+    # ── P1: True positive production-path E2E test ───────────────
+
+    def test_true_positive_e2e_promote_succeeds(self, real_setup_with_rb):
+        """End-to-end PROMOTE with NO mock, NO monkeypatch, NO bypass.
+
+        The reviewed canonical report is produced by the same real
+        _run_fresh_canonical_evaluation() pipeline. Uses its actual
+        evidence hash. PROMOTE must succeed and leave exactly one live
+        version plus finalized audit/tracker state.
+        """
+        setup = real_setup_with_rb
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(
+            setup["config_path"].read_text(encoding="utf-8"))
+        params_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0")
+
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=setup["db_path"],
+            config_path=setup["config_path"],
+            experiment_id="exp-r7001",
+            expected_evidence_hash=setup["fresh_hash"],
+            actor=ACTOR,
+            rationale="R7 true positive E2E",
+            audit_dir=setup["audit_dir"],
+            tracker_dir=setup["tracker_dir"],
+            expected_parameters_hash=params_hash,
+            paired_eval_path=setup["paired_eval_path"],
+            # NO config_text — forces real disk I/O
+            # NO mock_fresh_eval — real _run_fresh_canonical_evaluation runs
+        )
+
+        # ── PROMOTE succeeded ────────────────────────────────────
+        assert result.lifecycle_changed is True
+        assert result.db_updated is True
+
+        # ── Exactly one live version in DB ───────────────────────
+        assert verify_exactly_one_live(
+            setup["db_path"], "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # ── Config on disk reflects the promotion ────────────────
+        new_config_text = setup["config_path"].read_text(encoding="utf-8")
+        new_config = load_config_from_text(new_config_text)
+        for d in new_config.strategies:
+            if d.key == "football_1x2_bounded_loss":
+                if d.version == "1.2.0":
+                    assert d.lifecycle == StrategyLifecycle.LIVE
+                elif d.version == "1.1.1":
+                    assert d.lifecycle == StrategyLifecycle.RETIRED
+
+        # ── Audit record exists ──────────────────────────────────
+        records = list_decision_records(setup["audit_dir"])
+        assert len(records) == 1
+        assert records[0].human_action == HumanAction.PROMOTE
+
+        # ── Tracker is terminal (promoted) ───────────────────────
+        exp = load_experiment("exp-r7001", setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == PROMOTED
+
+        # ── Journal removed ──────────────────────────────────────
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(setup["audit_dir"])
+        assert len(journals) == 0
+
+    # ── P0: RB state change blocks PROMOTE ───────────────────────
+
+    def test_rb_state_change_blocks_promote(self, real_setup_with_rb):
+        """Reviewed READY snapshot unchanged; RB state changes → PROMOTE fails.
+
+        The reviewed paired-eval artifact and experiment hash remain
+        unchanged. After the human review, the authoritative RB/Veto
+        state changes (e.g., new silver cases or a hard failure).
+        The fresh evaluation inside execute_promotion_action() must
+        detect the hash mismatch and deny PROMOTE with zero mutation.
+        """
+        setup = real_setup_with_rb
+
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        config = load_config_from_text(
+            setup["config_path"].read_text(encoding="utf-8"))
+        params_hash = _get_candidate_parameters_hash(
+            config, "football_1x2_bounded_loss", "1.2.0")
+
+        # ── Change RB state: add a new silver case ───────────────
+        silver_dir = setup["rb_dir"] / "silver"
+        (silver_dir / "case-new.json").write_text(
+            json.dumps({"id": "case-new", "outcome": "silver"}),
+            encoding="utf-8")
+
+        # ── Capture before state ─────────────────────────────────
+        conn = sqlite3.connect(setup["db_path"])
+        conn.row_factory = sqlite3.Row
+        before_lifecycles = {
+            row["version"]: row["lifecycle"]
+            for row in conn.execute(
+                "SELECT version, lifecycle FROM strategy_definitions "
+                "WHERE strategy_key = 'football_1x2_bounded_loss'"
+            )
+        }
+        conn.close()
+
+        # ── PROMOTE must fail: fresh hash differs (RB changed) ───
+        with pytest.raises(PromotionError, match="current DB evidence hash mismatch"):
+            execute_promotion_action(
+                action=HumanAction.PROMOTE,
+                db_path=setup["db_path"],
+                config_path=setup["config_path"],
+                experiment_id="exp-r7001",
+                expected_evidence_hash=setup["fresh_hash"],
+                actor=ACTOR,
+                rationale="RB state change test",
+                audit_dir=setup["audit_dir"],
+                tracker_dir=setup["tracker_dir"],
+                expected_parameters_hash=params_hash,
+                paired_eval_path=setup["paired_eval_path"],
+            )
+
+        # ── Zero lifecycle mutation ──────────────────────────────
+        conn = sqlite3.connect(setup["db_path"])
+        conn.row_factory = sqlite3.Row
+        after_lifecycles = {
+            row["version"]: row["lifecycle"]
+            for row in conn.execute(
+                "SELECT version, lifecycle FROM strategy_definitions "
+                "WHERE strategy_key = 'football_1x2_bounded_loss'"
+            )
+        }
+        conn.close()
+        assert before_lifecycles == after_lifecycles
+
+        # ── Zero audit mutation ──────────────────────────────────
+        records = list_decision_records(setup["audit_dir"])
+        assert len(records) == 0
+
+        # ── Zero tracker mutation ────────────────────────────────
+        exp = load_experiment("exp-r7001", setup["tracker_dir"])
+        assert exp is not None
+        assert exp.status == READY_FOR_HUMAN_REVIEW
+
+        # ── Zero journal left ────────────────────────────────
+        from trader.promotion_decision import find_prepared_journals
+        journals = find_prepared_journals(setup["audit_dir"])
+        assert len(journals) == 0
