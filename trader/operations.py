@@ -539,6 +539,20 @@ class DailyOperationsService:
                     ),
                     automation_directives=(),
                 )
+        if candidate_key is not None and run.status not in {
+            WorkflowStatus.BLOCKED,
+            WorkflowStatus.FAILED,
+            WorkflowStatus.COMPLETED,
+        }:
+            # Issue #47: candidate-scoped approval/execution eligibility.
+            # A candidate that finalized T-2 with a recommendation and a
+            # ready preflight under the current lineage may approve/auto-
+            # execute without waiting for later-kickoff candidates. Batch
+            # workflow terminality/completion stays workflow-wide and is
+            # still enforced by _all_candidates_terminal elsewhere.
+            derived = self._candidate_scoped_status(run, candidate_key)
+            if derived is not None:
+                return derived
         return self._result(run, candidate_key=candidate_key)
 
     def _sync(
@@ -922,7 +936,11 @@ class DailyOperationsService:
             now=now,
             operation="preflight",
             candidate_key=candidate_key,
-            extra_output={"t24_fingerprint": current_t24_fingerprint},
+            extra_output={
+                "t24_fingerprint": current_t24_fingerprint,
+                "t2_finalize_fingerprint": finalize_fingerprint,
+                "plan_digest": _file_digest(plan_path),
+            },
         )
         if outcome.required_action != "none":
             return outcome
@@ -1546,6 +1564,165 @@ class DailyOperationsService:
                 "preflight_attempt_id": preflight.id,
                 "preflight_at": preflight.completed_at,
             }
+        return None
+
+
+    def _candidate_scoped_status(
+        self, run: WorkflowRun, candidate_key: str
+    ) -> AdvanceResult | None:
+        # Issue #47 R2: bind the read-side derivation to the exact
+        # current candidate evidence chain that _advance_t2() would
+        # accept — current T24 lineage, the candidate's scoped T2
+        # manifest/research, the finalize input fingerprint recomputed
+        # from that state, and a preflight bound to that finalize.
+        lineage = self._current_t24_fingerprint(run.id)
+        if lineage is None:
+            return None
+
+        def _stale_lineage_result() -> AdvanceResult:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(
+                    "T24/T2 lineage changed after this candidate's T2 "
+                    "finalization; candidate approval is invalidated "
+                    "until the scoped workflow is resumed",
+                ),
+            )
+
+        # A historical completed finalize (any lineage/fingerprint): if
+        # the current evidence chain below does not match it exactly,
+        # the candidate must fail closed instead of looking wait_t2.
+        any_finalized = self._latest_attempt(
+            run.id,
+            WorkflowStage.T2_FINALIZED,
+            "finalize_t2",
+            candidate_key,
+        )
+
+        t2_prepared = self._latest_attempt(
+            run.id,
+            WorkflowStage.AWAITING_T2_RESEARCH,
+            "prepare_t2",
+            candidate_key,
+            lineage=lineage,
+        )
+        if t2_prepared is None or t2_prepared.output is None:
+            if any_finalized is not None and any_finalized.output is not None:
+                return _stale_lineage_result()
+            return None
+        t2_research = _research_inputs(
+            Path(str(t2_prepared.output["candidates_json"])),
+            Path(str(t2_prepared.output["research_dir"])),
+        )
+        if t2_research is None:
+            if any_finalized is not None and any_finalized.output is not None:
+                return _stale_lineage_result()
+            # Scoped T2 research files are missing before any finalize:
+            # fail closed to the research stage instead of trusting
+            # historical attempts.
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="research_t2",
+            )
+        expected_finalize = _fingerprint(
+            {
+                "stage": "finalize_t2",
+                "workflow_id": run.id,
+                "candidate_key": candidate_key,
+                "t24_fingerprint": lineage,
+                "research": t2_research,
+            }
+        )
+        finalized = self._latest_attempt(
+            run.id,
+            WorkflowStage.T2_FINALIZED,
+            "finalize_t2",
+            candidate_key,
+            fingerprint=expected_finalize,
+        )
+        if finalized is None or finalized.output is None:
+            if any_finalized is not None and any_finalized.output is not None:
+                return _stale_lineage_result()
+            # Candidate has not finalized under the current evidence; the
+            # workflow-wide answer (wait_t2/research_t2) already applies.
+            return None
+        recommendations = finalized.output.get("recommended_strategy_ids")
+        if not isinstance(recommendations, list) or not recommendations:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="none",
+            )
+        preflight = self._latest_attempt(
+            run.id,
+            WorkflowStage.PREFLIGHT_READY,
+            "preflight",
+            candidate_key,
+            lineage=lineage,
+        )
+        if preflight is None or preflight.output is None:
+            return None
+        if (
+            preflight.output.get("t2_finalize_fingerprint")
+            != finalized.input_fingerprint
+        ):
+            # The completed preflight predates the current T2 finalize
+            # (e.g. newer research finalized after it); it must not be
+            # reused to approve the candidate.
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(
+                    "preflight predates the current T2 finalization; "
+                    "resume the candidate workflow to re-run preflight",
+                ),
+            )
+        bound_plan_digest = preflight.output.get("plan_digest")
+        plan_json = finalized.output.get("plan_json")
+        current_plan_digest: str | None
+        try:
+            current_plan_digest = _file_digest(Path(str(plan_json)))
+        except (OSError, ValueError, TypeError):
+            # Missing/unreadable plan file must fail closed, never
+            # silently reuse the READY preflight against unknown state.
+            current_plan_digest = None
+        if (
+            not isinstance(bound_plan_digest, str)
+            or not bound_plan_digest
+            or current_plan_digest != bound_plan_digest
+        ):
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(
+                    "plan file changed or is unreadable since the "
+                    "preflight ran; resume the candidate workflow to "
+                    "re-run preflight",
+                ),
+            )
+        ready = preflight.output.get("ready")
+        blockers = preflight.output.get("blockers")
+        if ready is True and not blockers:
+            strategy_id = preflight.output.get("strategy_id")
+            if isinstance(strategy_id, str) and strategy_id in recommendations:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="approve_trade",
+                    preflight=preflight.output,
+                )
+        if ready is False or blockers:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=tuple(blockers) if blockers else ("preflight blocked",),
+            )
         return None
 
     def _artifacts(

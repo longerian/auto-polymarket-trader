@@ -1476,3 +1476,110 @@ def _write_daily_research(path):
         ),
         encoding="utf-8",
     )
+
+
+def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
+    tmp_path, monkeypatch
+):
+    """Issue #47: a ready early-kickoff candidate must reach the auto
+    execution path even while a later-kickoff candidate is still pending."""
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from test_operations import NOW as OPS_NOW
+    from test_operations import FakeActions as OpsFakeActions
+    from test_operations import _write_research as ops_write_research
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.models import ExecutionMode
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = OpsFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", OPS_NOW + timedelta(hours=4)),
+            ("m002", "market-2", OPS_NOW + timedelta(hours=8)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=OPS_NOW)
+    ops_write_research(actions, "m001")
+    ops_write_research(actions, "m002")
+    service.resume(created.workflow_id, now=OPS_NOW)
+    early = OPS_NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    ops_write_research(actions, "m001", phase="T2")
+    finalized = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert finalized.required_action == "approve_trade"
+    # m002 (kickoff NOW+8h) has not reached T-2; the batch stage must not
+    # block the early candidate.
+    run = operations.load_workflow(created.workflow_id)
+    assert run.stage is not WorkflowStage.AWAITING_TRADE_APPROVAL
+
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    executed = {}
+
+    class FakeAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            executed["workflow_id"] = workflow_id
+            executed["strategy_id"] = strategy_id
+            assert now.tzinfo is not None
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(fingerprint="f" * 64),
+                remote_order_id="remote-1",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FakeAutoExecutionService)
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: FakeLive(),
+        operations_builder=lambda _app, _hours: service,
+        approval_builder=lambda _app: FakeApprovalService(),
+    )
+    app.config.trading.mode = ExecutionMode.AUTO
+    app.config.auto_trading.enabled = True
+
+    payload = app.daily_auto_execute(
+        workflow_id=created.workflow_id, market_id="market-1"
+    )
+
+    # The early candidate reached the AutoExecutionService path instead of
+    # returning no_action while m002 is still pending.
+    assert payload["status"] == "eligible"
+    assert payload["required_action"] == "none"
+    assert executed["workflow_id"] == created.workflow_id
+    assert executed["strategy_id"] == "strategy-m001"
+    assert payload["remote_writes_allowed"] is True
+    storage.close()
