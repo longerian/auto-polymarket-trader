@@ -1681,6 +1681,30 @@ class DailyOperationsService:
                     "resume the candidate workflow to re-run preflight",
                 ),
             )
+        bound_plan_digest = preflight.output.get("plan_digest")
+        plan_json = finalized.output.get("plan_json")
+        current_plan_digest: str | None
+        try:
+            current_plan_digest = _file_digest(Path(str(plan_json)))
+        except (OSError, ValueError, TypeError):
+            # Missing/unreadable plan file must fail closed, never
+            # silently reuse the READY preflight against unknown state.
+            current_plan_digest = None
+        if (
+            not isinstance(bound_plan_digest, str)
+            or not bound_plan_digest
+            or current_plan_digest != bound_plan_digest
+        ):
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=(
+                    "plan file changed or is unreadable since the "
+                    "preflight ran; resume the candidate workflow to "
+                    "re-run preflight",
+                ),
+            )
         ready = preflight.output.get("ready")
         blockers = preflight.output.get("blockers")
         if ready is True and not blockers:

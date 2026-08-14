@@ -1665,3 +1665,70 @@ def test_issue47_r2_unchanged_evidence_still_approves(tmp_path):
     assert scoped.approval_context is not None
     assert scoped.approval_context["strategy_id"] == "strategy-m001"
     storage.close()
+
+
+# ── Issue #47 R3: plan file freshness binding ──
+
+
+def _issue47_plan_path(storage, operations, workflow_id):
+    """Return the finalized plan_json path for the exact current attempt."""
+    from trader.operations import WorkflowStage
+
+    row = storage.conn.execute(
+        "SELECT id FROM workflow_stage_attempts "
+        "WHERE workflow_id = ? AND stage = ? AND status = 'completed' "
+        "ORDER BY id DESC LIMIT 1",
+        (workflow_id, WorkflowStage.T2_FINALIZED.value),
+    ).fetchone()
+    attempt = operations._load_stage_attempt(int(row["id"]))
+    return Path(str(attempt.output["plan_json"]))
+
+
+def test_issue47_r3_plan_change_invalidates_approval(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = _issue47_ready_early_candidate(storage, operations, actions, service)
+
+    plan_path = _issue47_plan_path(storage, operations, created.workflow_id)
+    payload = json.loads(plan_path.read_text(encoding="utf-8"))
+    payload["phase"] = "tampered"
+    plan_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "investigate"
+    assert any(
+        "plan file changed" in blocker for blocker in scoped.blockers
+    )
+    storage.close()
+
+
+def test_issue47_r3_plan_missing_invalidates_approval(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = _issue47_ready_early_candidate(storage, operations, actions, service)
+
+    plan_path = _issue47_plan_path(storage, operations, created.workflow_id)
+    plan_path.unlink()
+
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "investigate"
+    assert any(
+        "plan file changed" in blocker for blocker in scoped.blockers
+    )
+    storage.close()
+
+
+def test_issue47_r3_unchanged_plan_still_approves(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = _issue47_ready_early_candidate(storage, operations, actions, service)
+
+    # Plan file untouched: the positive path must still approve.
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "approve_trade"
+    assert scoped.approval_context is not None
+    assert scoped.approval_context["strategy_id"] == "strategy-m001"
+    storage.close()
