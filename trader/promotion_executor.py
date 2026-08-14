@@ -159,6 +159,33 @@ def _compute_code_revision(config: AppConfig, strategy_key: str, version: str) -
     )
 
 
+# ── P1: DB evidence watermark (freshness-to-commit race guard) ──────────
+
+
+def _get_db_evidence_watermark(conn: sqlite3.Connection) -> str:
+    """Compute a deterministic evidence watermark from the DB.
+
+    Returns a hash of row counts and max rowids for evidence tables.
+    This watermark changes when any new settlement/evidence row is
+    inserted, detecting the race window between fresh evaluation and
+    BEGIN IMMEDIATE.
+    """
+    parts: list[str] = []
+    for table in ("strategies", "strategy_results", "market_resolutions"):
+        try:
+            count_row = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
+            max_rowid_row = conn.execute(
+                f"SELECT COALESCE(MAX(rowid), 0) FROM {table}"
+            ).fetchone()
+            count = count_row[0] if count_row else 0
+            max_rowid = max_rowid_row[0] if max_rowid_row else 0
+            parts.append(f"{table}:{count}:{max_rowid}")
+        except sqlite3.OperationalError:
+            parts.append(f"{table}:-")
+    raw = "|".join(parts)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
+
+
 def _capture_lifecycle_snapshot(
     config: AppConfig,
     strategy_key: str,
@@ -994,67 +1021,6 @@ def _execute_promotion_with_in_memory_config(
         release_lifecycle_lock(lock_fd)
 
 
-def _execute_promotion_action_legacy(
-    action: HumanAction,
-    *,
-    db_path: str | Path,
-    config_path: str | Path,
-    experiment_id: str,
-    expected_evidence_hash: str,
-    actor: str,
-    rationale: str | None = None,
-    audit_dir: Path | None = None,
-    tracker_dir: Path | None = None,
-    config_text: str | None = None,
-    expected_parameters_hash: str | None = None,
-    lock_dir: Path | None = None,
-    paired_eval_path: str | Path | None = None,
-) -> PromotionExecutionResult:
-    """Legacy wrapper for backward compatibility.
-
-    R7 P0-3: This function exists only for test compatibility.
-    It redirects to the appropriate public/private API based on whether
-    config_text is provided. Tests should migrate to:
-    - execute_promotion_action() for real file I/O tests
-    - _execute_promotion_with_in_memory_config() for in-memory tests
-
-    Deprecated: Will be removed after test migration completes.
-    """
-    if config_text is not None:
-        # Test-only path: use private wrapper
-        return _execute_promotion_with_in_memory_config(
-            action=action,
-            db_path=db_path,
-            config_path=config_path,
-            experiment_id=experiment_id,
-            expected_evidence_hash=expected_evidence_hash,
-            actor=actor,
-            rationale=rationale,
-            audit_dir=audit_dir,
-            tracker_dir=tracker_dir,
-            config_text=config_text,
-            expected_parameters_hash=expected_parameters_hash,
-            lock_dir=lock_dir,
-            paired_eval_path=paired_eval_path,
-        )
-    else:
-        # Production path: use public API
-        return execute_promotion_action(
-            action=action,
-            db_path=db_path,
-            config_path=config_path,
-            experiment_id=experiment_id,
-            expected_evidence_hash=expected_evidence_hash,
-            actor=actor,
-            rationale=rationale,
-            audit_dir=audit_dir,
-            tracker_dir=tracker_dir,
-            expected_parameters_hash=expected_parameters_hash,
-            lock_dir=lock_dir,
-            paired_eval_path=paired_eval_path,
-        )
-
-
 # ── P0-5: Authoritative evidence verification ─────────────────────
 
 
@@ -1275,6 +1241,17 @@ def _execute_inner(
             config_path=config_path,
         )
 
+    # ── P1: Capture DB evidence watermark after fresh eval ──────
+    # The fresh evaluation reads from DB. We capture a watermark NOW
+    # so we can detect if a concurrent writer inserts evidence
+    # between the fresh check and the BEGIN IMMEDIATE transaction.
+    pre_commit_watermark_conn = sqlite3.connect(Path(db_path))
+    pre_commit_watermark_conn.row_factory = sqlite3.Row
+    try:
+        fresh_watermark = _get_db_evidence_watermark(pre_commit_watermark_conn)
+    finally:
+        pre_commit_watermark_conn.close()
+
     # ── P0-1: Write prepared journal (crash sentinel) ────────────
     decision_id = compute_decision_id(
         strategy_key=experiment.strategy_key,
@@ -1312,6 +1289,17 @@ def _execute_inner(
     try:
         # Begin transaction: stale-review + lifecycle mutation are atomic
         conn.execute("BEGIN IMMEDIATE")
+
+        # P1: Verify DB hasn't changed since fresh evaluation
+        current_watermark = _get_db_evidence_watermark(conn)
+        if current_watermark != fresh_watermark:
+            conn.execute("ROLLBACK")
+            raise PromotionError(
+                f"DB evidence changed between fresh evaluation and "
+                f"lifecycle commit (watermark mismatch). "
+                f"This indicates a concurrent write occurred. "
+                f"PROMOTE denied to ensure evidence freshness."
+            )
 
         # Stale-review validation inside transaction (closes TOCTOU window)
         before_snapshot = _validate_stale_review(

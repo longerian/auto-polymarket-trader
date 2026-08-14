@@ -925,6 +925,8 @@ def build_evidence_bundle(
         evidence_gaps.append("researchbench_vetobench_unavailable")
     elif not _researchbench_provenance_ok(researchbench_metrics, evaluation.strategy_key, evaluation.candidate_version):
         evidence_gaps.append("researchbench_provenance_mismatch")
+    elif researchbench_metrics.get("_global"):
+        evidence_gaps.append("researchbench_global")
     else:
         evidence_gaps.append("researchbench_bound")
 
@@ -1098,21 +1100,25 @@ def _collect_research_bench_for_version(
     strategy_key: str,
     version: str,
 ) -> dict[str, Any] | None:
-    """Collect ResearchBench/VetoBench metrics bound to a specific version.
+    """Collect ResearchBench/VetoBench metrics as global safety evidence.
 
-    This augments the base _collect_research_bench() output with strategy_key
-    and version fields so the provenance check in build_evidence_bundle()
-    succeeds with evidence_gaps containing 'researchbench_bound'.
+    R8 P0: ResearchBench artifacts are global research outputs (per-market,
+    not per-strategy-version).  They are correctly treated as global safety
+    evidence, not candidate-version provenance.
 
-    The material RB state (silver_count, review_count, pending_judge_cases)
-    is preserved for stale-review detection.
+    The metrics are stamped with ``_global: True`` so that
+    ``_researchbench_provenance_ok()`` recognises them as global evidence.
+
+    The material RB state — silver_count, review_count, pending_judge_cases,
+    and silver_items content fingerprints — is preserved for stale-review
+    detection via the normalized evidence hash.
 
     Args:
-        strategy_key: Strategy key to bind to.
-        version: Version string to bind to.
+        strategy_key: Strategy key (unused for global RB, kept for API compat).
+        version: Version string (unused for global RB, kept for API compat).
 
     Returns:
-        Dict with RB metrics including strategy_key and version, or None
+        Dict with RB metrics including ``_global: True``, or None
         if RESEARCH_BENCH_DIR does not exist.
     """
     from trader.evolution_evidence import _collect_research_bench
@@ -1121,9 +1127,8 @@ def _collect_research_bench_for_version(
     if not base_metrics:
         return None
 
-    # Bind to the candidate version for provenance
-    base_metrics["strategy_key"] = strategy_key
-    base_metrics["version"] = version
+    # R8 P0: Mark as global safety evidence (not fake version binding)
+    base_metrics["_global"] = True
     return base_metrics
 
 
@@ -1177,14 +1182,22 @@ def _researchbench_provenance_ok(
     expected_strategy_key: str,
     expected_version: str,
 ) -> bool:
-    """Check if ResearchBench/VetoBench metrics are attributable to the correct version.
+    """Check if ResearchBench/VetoBench metrics are properly attributed.
 
-    Expected keys in *metrics*:
-    - ``strategy_key`` – must match.
-    - ``version`` – must match.
+    RB artifacts are global research evidence (not per-strategy-version).
+    If the metrics carry ``_global: True``, they are treated as global
+    safety evidence and pass provenance validation.
 
-    If provenance keys are absent the metrics are considered unbound → False.
+    If version-specific fields are present (``strategy_key``/``version``),
+    they must match the expected values.
+
+    If provenance keys are absent and the metrics are not marked global,
+    the metrics are considered unbound → False.
     """
+    # Global safety evidence (R8 P0): RB is explicitly global
+    if metrics.get("_global"):
+        return True
+    # Version-bound evidence: must match
     rb_strategy_key = metrics.get("strategy_key")
     rb_version = metrics.get("version")
     if rb_strategy_key is None or rb_version is None:
