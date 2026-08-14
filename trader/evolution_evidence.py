@@ -347,20 +347,41 @@ def _collect_research_bench() -> dict[str, Any]:
                 continue
         result["silver_items"] = silver_items
 
-    # Review cases
+    # Review cases — R8 P0: fingerprint review item contents, not just count
     review_dir = RESEARCH_BENCH_DIR / "review"
     if review_dir.exists():
         review_files = sorted(review_dir.glob("*.json"))
         result["review_count"] = len(review_files)
         result["review_provenance"] = str(review_dir)
+        review_items = []
+        for f in review_files:
+            try:
+                content = f.read_text(encoding="utf-8")
+                review_items.append({
+                    "id": f.stem,
+                    "content_hash": hashlib.sha256(
+                        content.encode("utf-8")
+                    ).hexdigest()[:16],
+                })
+            except OSError:
+                continue
+        result["review_items"] = review_items
 
-    # Pending judge cases
+    # Pending judge cases — R8 P0: fingerprint pending case contents, not just count
     pending_path = RESEARCH_BENCH_DIR / "pending-judge-cases.json"
     if pending_path.exists():
         pending = _load_json_safe(pending_path)
         if pending is not None:
             result["pending_judge_cases"] = len(pending) if isinstance(pending, list) else 0
             result["pending_provenance"] = str(pending_path)
+            # Deterministic content hash of the entire pending payload
+            try:
+                pending_content = pending_path.read_text(encoding="utf-8")
+                result["pending_content_hash"] = hashlib.sha256(
+                    pending_content.encode("utf-8")
+                ).hexdigest()[:16]
+            except OSError:
+                pass
 
     result["_provenance"] = {
         "source": str(RESEARCH_BENCH_DIR),

@@ -69,7 +69,7 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
     candidate_eval = evaluation.get("candidate_eval") or {}
     rb = evaluation.get("researchbench_metrics") or {}
 
-    # R8 P0: Build deterministic silver_items fingerprint
+    # R8 P0: Build deterministic fingerprints for ALL RB item types
     silver_items = rb.get("silver_items") if isinstance(rb, dict) else None
     if isinstance(silver_items, list) and silver_items:
         silver_content_hashes = sorted(
@@ -82,6 +82,21 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
         ).hexdigest()[:16]
     else:
         silver_fingerprint = None
+
+    review_items = rb.get("review_items") if isinstance(rb, dict) else None
+    if isinstance(review_items, list) and review_items:
+        review_content_hashes = sorted(
+            str(item.get("content_hash", ""))
+            for item in review_items
+            if isinstance(item, dict)
+        )
+        review_fingerprint = hashlib.sha256(
+            "|".join(review_content_hashes).encode("utf-8")
+        ).hexdigest()[:16]
+    else:
+        review_fingerprint = None
+
+    pending_content_hash = rb.get("pending_content_hash") if isinstance(rb, dict) else None
 
     material_fields = {
         "pair_count": evaluation.get("pair_count"),
@@ -100,6 +115,8 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
         "researchbench_review": rb.get("review_count") if isinstance(rb, dict) else None,
         "researchbench_pending": rb.get("pending_judge_cases") if isinstance(rb, dict) else None,
         "researchbench_silver_fingerprint": silver_fingerprint,
+        "researchbench_review_fingerprint": review_fingerprint,
+        "researchbench_pending_content_hash": pending_content_hash,
     }
     canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

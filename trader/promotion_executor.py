@@ -165,23 +165,70 @@ def _compute_code_revision(config: AppConfig, strategy_key: str, version: str) -
 def _get_db_evidence_watermark(conn: sqlite3.Connection) -> str:
     """Compute a deterministic evidence watermark from the DB.
 
-    Returns a hash of row counts and max rowids for evidence tables.
-    This watermark changes when any new settlement/evidence row is
-    inserted, detecting the race window between fresh evaluation and
-    BEGIN IMMEDIATE.
+    Uses content digests of evidence rows, not just COUNT/MAX(rowid),
+    so that in-place UPDATEs (e.g., settlement corrections via
+    INSERT ... ON CONFLICT DO UPDATE) are also detected.
+
+    R8 P1: Changed from COUNT+MAX(rowid) to content hash that covers
+    the actual column values of evidence consumed by the paired evaluator.
+    R8 final: Introspects available columns to handle varying schemas.
     """
     parts: list[str] = []
     for table in ("strategies", "strategy_results", "market_resolutions"):
         try:
-            count_row = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()
-            max_rowid_row = conn.execute(
-                f"SELECT COALESCE(MAX(rowid), 0) FROM {table}"
-            ).fetchone()
-            count = count_row[0] if count_row else 0
-            max_rowid = max_rowid_row[0] if max_rowid_row else 0
-            parts.append(f"{table}:{count}:{max_rowid}")
+            # Get all columns for this table (robust to schema variations)
+            pragma = conn.execute(f"PRAGMA table_info({table})").fetchall()
+            if not pragma:
+                parts.append(f"{table}:-")
+                continue
+            col_names = [row[1] for row in pragma]
+            cols_csv = ", ".join(col_names)
+            rows = conn.execute(
+                f"SELECT {cols_csv} FROM {table} ORDER BY rowid"
+            ).fetchall()
+            content = json.dumps(
+                [tuple(str(v) for v in row) for row in rows],
+                separators=(",", ":"),
+            )
+            digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
+            parts.append(f"{table}:{len(rows)}:{digest}")
         except sqlite3.OperationalError:
             parts.append(f"{table}:-")
+    raw = "|".join(parts)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
+
+
+def _compute_rb_manifest(rb_metrics: dict[str, Any]) -> str:
+    """Compute a deterministic manifest hash from RB metrics.
+
+    R8 P1: Covers ALL material RB state — silver items, review items,
+    and pending-judge content — so filesystem changes are detected.
+    """
+    if not rb_metrics:
+        return hashlib.sha256(b"empty").hexdigest()[:32]
+    parts: list[str] = []
+    # Silver items
+    silver_items = rb_metrics.get("silver_items", [])
+    if isinstance(silver_items, list):
+        silver_hashes = sorted(
+            str(item.get("content_hash", ""))
+            for item in silver_items
+            if isinstance(item, dict)
+        )
+        parts.append("silver:" + "|".join(silver_hashes))
+    # Review items (R8 P0: now fingerprinted)
+    review_items = rb_metrics.get("review_items", [])
+    if isinstance(review_items, list):
+        review_hashes = sorted(
+            str(item.get("content_hash", ""))
+            for item in review_items
+            if isinstance(item, dict)
+        )
+        parts.append("review:" + "|".join(review_hashes))
+    # Pending content hash (R8 P0: now fingerprinted)
+    pending_hash = rb_metrics.get("pending_content_hash", "")
+    if pending_hash:
+        parts.append(f"pending:{pending_hash}")
     raw = "|".join(parts)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
 
@@ -1252,6 +1299,11 @@ def _execute_inner(
     finally:
         pre_commit_watermark_conn.close()
 
+    # ── P1: Capture RB filesystem manifest after fresh eval ─────
+    # R8 P1: RB files can also change between fresh evaluation and commit.
+    from trader.evolution_evidence import _collect_research_bench
+    fresh_rb_manifest = _compute_rb_manifest(_collect_research_bench())
+
     # ── P0-1: Write prepared journal (crash sentinel) ────────────
     decision_id = compute_decision_id(
         strategy_key=experiment.strategy_key,
@@ -1299,6 +1351,18 @@ def _execute_inner(
                 f"lifecycle commit (watermark mismatch). "
                 f"This indicates a concurrent write occurred. "
                 f"PROMOTE denied to ensure evidence freshness."
+            )
+
+        # P1: Verify ResearchBench filesystem hasn't changed either
+        from trader.evolution_evidence import _collect_research_bench
+        rb_now = _collect_research_bench()
+        rb_fingerprint_now = _compute_rb_manifest(rb_now)
+        if rb_fingerprint_now != fresh_rb_manifest:
+            conn.execute("ROLLBACK")
+            raise PromotionError(
+                f"ResearchBench filesystem changed between fresh "
+                f"evaluation and lifecycle commit. "
+                f"PROMOTE denied to ensure RB evidence freshness."
             )
 
         # Stale-review validation inside transaction (closes TOCTOU window)

@@ -4246,3 +4246,129 @@ class TestR8DBWatermarkRaceGuard:
         assert wm1 == wm2, "Watermark must be stable without writes"
 
         conn.close()
+
+
+class TestR8FinalRBMaterialBinding:
+    """R8 final: Complete RB material fingerprint covering review + pending."""
+
+    def test_review_content_change_detected(self, tmp_path: Path, monkeypatch):
+        """R8 P0 final: Changing a review item's content (same count) must change the manifest."""
+        from trader.promotion_executor import _compute_rb_manifest
+        from trader.evolution_evidence import _collect_research_bench
+
+        rb_dir = tmp_path / "data" / "research-bench"
+        rb_dir.mkdir(parents=True)
+        review_dir = rb_dir / "review"
+        review_dir.mkdir()
+
+        review_file = review_dir / "case-001.json"
+        review_file.write_text(json.dumps({"status": "benign", "outcome": "agree"}), encoding="utf-8")
+
+        monkeypatch.setattr("trader.evolution_evidence.RESEARCH_BENCH_DIR", rb_dir)
+
+        rb1 = _collect_research_bench()
+        manifest1 = _compute_rb_manifest(rb1)
+
+        # Change content but keep same count
+        review_file.write_text(json.dumps({"status": "VETO", "outcome": "promotion_critical_failure"}), encoding="utf-8")
+
+        rb2 = _collect_research_bench()
+        manifest2 = _compute_rb_manifest(rb2)
+
+        assert manifest1 != manifest2, (
+            "Manifest must change when review item content changes (same count)"
+        )
+
+    def test_pending_content_change_detected(self, tmp_path: Path, monkeypatch):
+        """R8 P0 final: Changing pending-judge-cases content (same count) must change the manifest."""
+        from trader.promotion_executor import _compute_rb_manifest
+        from trader.evolution_evidence import _collect_research_bench
+
+        rb_dir = tmp_path / "data" / "research-bench"
+        rb_dir.mkdir(parents=True)
+
+        pending_file = rb_dir / "pending-judge-cases.json"
+        pending_file.write_text(json.dumps([{"case": "a", "verdict": "pending"}]), encoding="utf-8")
+
+        monkeypatch.setattr("trader.evolution_evidence.RESEARCH_BENCH_DIR", rb_dir)
+
+        rb1 = _collect_research_bench()
+        manifest1 = _compute_rb_manifest(rb1)
+
+        # Change content, keep same count
+        pending_file.write_text(json.dumps([{"case": "a", "verdict": "hard_failure"}]), encoding="utf-8")
+
+        rb2 = _collect_research_bench()
+        manifest2 = _compute_rb_manifest(rb2)
+
+        assert manifest1 != manifest2, (
+            "Manifest must change when pending content changes (same count)"
+        )
+
+    def test_evidence_hash_includes_review_and_pending(self):
+        """R8 P0 final: _compute_evidence_hash must cover review_items and pending_content_hash."""
+        from scripts.sync_experiment_report import _compute_evidence_hash
+
+        base_eval = {
+            "pair_count": 35,
+            "confidence_tier": "reportable",
+            "outcome": "READY_FOR_HUMAN_REVIEW",
+            "checks": {},
+            "overall": {"delta_hit_rate": 0.1, "delta_cumulative_return": 0.2, "delta_max_drawdown": -0.05},
+            "evidence_gaps": [],
+            "baseline_eval": {"passed": True, "pass_rate": 1.0},
+            "candidate_eval": {"passed": True, "pass_rate": 0.95},
+            "researchbench_metrics": {
+                "silver_count": 2,
+                "review_count": 1,
+                "pending_judge_cases": 1,
+                "silver_items": [{"id": "s1", "content_hash": "aaa"}],
+                "review_items": [{"id": "r1", "content_hash": "bbb"}],
+                "pending_content_hash": "ccc",
+            },
+        }
+
+        hash1 = _compute_evidence_hash(base_eval)
+
+        # Change review item content hash
+        modified = json.loads(json.dumps(base_eval))
+        modified["researchbench_metrics"]["review_items"][0]["content_hash"] = "xxx"
+        hash2 = _compute_evidence_hash(modified)
+        assert hash1 != hash2, "Hash must change when review item content changes"
+
+        # Change pending content hash
+        modified2 = json.loads(json.dumps(base_eval))
+        modified2["researchbench_metrics"]["pending_content_hash"] = "yyy"
+        hash3 = _compute_evidence_hash(modified2)
+        assert hash1 != hash3, "Hash must change when pending content changes"
+
+
+class TestR8FinalDBWatermarkUpdate:
+    """R8 final: Watermark must detect in-place UPDATEs, not just INSERTs."""
+
+    def test_watermark_detects_inplace_update(self, tmp_path: Path):
+        """R8 P1 final: UPDATE to existing row must change watermark."""
+        import sqlite3
+
+        db_path = tmp_path / "trader.db"
+        conn = sqlite3.connect(db_path)
+        conn.execute("CREATE TABLE strategies (id TEXT, status TEXT)")
+        conn.execute("CREATE TABLE strategy_results (id TEXT, outcome TEXT)")
+        conn.execute("CREATE TABLE market_resolutions (id TEXT, result TEXT)")
+        conn.execute("INSERT INTO strategies VALUES ('s1', 'active')")
+        conn.execute("INSERT INTO strategy_results VALUES ('r1', 'pending')")
+        conn.commit()
+
+        from trader.promotion_executor import _get_db_evidence_watermark
+        wm1 = _get_db_evidence_watermark(conn)
+
+        # In-place UPDATE (e.g., settlement correction via UPSERT)
+        conn.execute("UPDATE strategy_results SET outcome='settled' WHERE id='r1'")
+        conn.commit()
+
+        wm2 = _get_db_evidence_watermark(conn)
+        assert wm1 != wm2, (
+            "Watermark must change when existing row is UPDATEd in-place"
+        )
+
+        conn.close()
