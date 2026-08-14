@@ -539,6 +539,20 @@ class DailyOperationsService:
                     ),
                     automation_directives=(),
                 )
+        if candidate_key is not None and run.status not in {
+            WorkflowStatus.BLOCKED,
+            WorkflowStatus.FAILED,
+            WorkflowStatus.COMPLETED,
+        }:
+            # Issue #47: candidate-scoped approval/execution eligibility.
+            # A candidate that finalized T-2 with a recommendation and a
+            # ready preflight under the current lineage may approve/auto-
+            # execute without waiting for later-kickoff candidates. Batch
+            # workflow terminality/completion stays workflow-wide and is
+            # still enforced by _all_candidates_terminal elsewhere.
+            derived = self._candidate_scoped_status(run, candidate_key)
+            if derived is not None:
+                return derived
         return self._result(run, candidate_key=candidate_key)
 
     def _sync(
@@ -1546,6 +1560,79 @@ class DailyOperationsService:
                 "preflight_attempt_id": preflight.id,
                 "preflight_at": preflight.completed_at,
             }
+        return None
+
+
+    def _candidate_scoped_status(
+        self, run: WorkflowRun, candidate_key: str
+    ) -> AdvanceResult | None:
+        lineage = self._current_t24_fingerprint(run.id)
+        if lineage is None:
+            return None
+        finalized = self._latest_attempt(
+            run.id,
+            WorkflowStage.T2_FINALIZED,
+            "finalize_t2",
+            candidate_key,
+            lineage=lineage,
+        )
+        if finalized is None or finalized.output is None:
+            # Distinguish "never finalized" from "finalized under a
+            # stale lineage": the latter must not silently look wait_t2.
+            stale = self._latest_attempt(
+                run.id,
+                WorkflowStage.T2_FINALIZED,
+                "finalize_t2",
+                candidate_key,
+            )
+            if stale is not None and stale.output is not None:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="investigate",
+                    blockers=(
+                        "T24 lineage changed after this candidate's T2 "
+                        "finalization; candidate approval is invalidated "
+                        "until the scoped workflow is resumed",
+                    ),
+                )
+            # Candidate has not finalized under the current lineage; the
+            # workflow-wide answer (wait_t2/research_t2) already applies.
+            return None
+        recommendations = finalized.output.get("recommended_strategy_ids")
+        if not isinstance(recommendations, list) or not recommendations:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="none",
+            )
+        preflight = self._latest_attempt(
+            run.id,
+            WorkflowStage.PREFLIGHT_READY,
+            "preflight",
+            candidate_key,
+            lineage=lineage,
+        )
+        if preflight is None or preflight.output is None:
+            return None
+        ready = preflight.output.get("ready")
+        blockers = preflight.output.get("blockers")
+        if ready is True and not blockers:
+            strategy_id = preflight.output.get("strategy_id")
+            if isinstance(strategy_id, str) and strategy_id in recommendations:
+                return self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="approve_trade",
+                    preflight=preflight.output,
+                )
+        if ready is False or blockers:
+            return self._result(
+                run,
+                candidate_key=candidate_key,
+                required_action="investigate",
+                blockers=tuple(blockers) if blockers else ("preflight blocked",),
+            )
         return None
 
     def _artifacts(

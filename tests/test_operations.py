@@ -1328,3 +1328,221 @@ def test_background_failure_exposes_blocked_and_preserves_retry_state(tmp_path):
         "workflow_status": "blocked",
     }
     storage.close()
+
+
+# ── Issue #47: candidate-scoped approval must not wait for later matches ──
+
+
+def _staggered_service(tmp_path, *, recommend_first=True):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=8)),
+        ),
+    )
+    actions.recommend_t2 = recommend_first
+    service = DailyOperationsService(operations, actions)
+    return storage, operations, actions, service
+
+
+def test_issue47_status_returns_approve_trade_for_early_ready_candidate(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    first = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert first.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    first_done = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert first_done.required_action == "approve_trade"
+
+    # m002 has not reached T-2, so the batch stage stays AWAITING_T2_WINDOW,
+    # but the candidate-scoped status() must still report approve_trade.
+    run = operations.load_workflow(created.workflow_id)
+    assert run.stage is WorkflowStage.AWAITING_T2_WINDOW
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "approve_trade"
+    assert scoped.candidate_key == "m001"
+    assert scoped.approval_context is not None
+    assert scoped.approval_context["candidate_key"] == "m001"
+    assert scoped.approval_context["strategy_id"] == "strategy-m001"
+    assert scoped.preflight is not None
+    assert scoped.preflight["ready"] is True
+    # Batch workflow is not completed or waiting approval: one candidate
+    # being actionable must not complete the daily batch.
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert persisted.status is WorkflowStatus.ACTIVE
+    storage.close()
+
+
+def test_issue47_later_candidate_status_still_waits_while_pending(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+
+    # m002 kickoff is NOW+8h; at NOW+2h its own status must stay wait_t2.
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m002"
+    )
+    assert scoped.required_action == "wait_t2"
+    storage.close()
+
+
+def test_issue47_later_candidate_proceeds_independently_and_batch_completes(
+    tmp_path,
+):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+
+    late = NOW + timedelta(hours=6)
+    second = service.resume(created.workflow_id, now=late, candidate_key="m002")
+    assert second.required_action == "research_t2"
+    _write_research(actions, "m002", phase="T2")
+    second_done = service.resume(
+        created.workflow_id, now=late, candidate_key="m002"
+    )
+
+    # With every candidate terminal the batch reaches the workflow-wide
+    # approval stage exactly as before.
+    assert second_done.required_action == "approve_trade"
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert persisted.status is WorkflowStatus.ACTIVE
+    assert persisted.pending_action == "approve_trade"
+    storage.close()
+
+
+def test_issue47_no_trade_candidate_does_not_block_ready_candidate(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+
+    # m001 finalizes as NO_TRADE; m002 finalizes with a recommendation.
+    early = NOW + timedelta(hours=2)
+    first = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert first.required_action == "research_t2"
+    actions.recommend_t2 = False
+    _write_research(actions, "m001", phase="T2")
+    first_done = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert first_done.required_action == "wait_t2"
+
+    late = NOW + timedelta(hours=6)
+    actions.recommend_t2 = True
+    service.resume(created.workflow_id, now=late, candidate_key="m002")
+    _write_research(actions, "m002", phase="T2")
+    service.resume(created.workflow_id, now=late, candidate_key="m002")
+
+    # The NO_TRADE candidate reports none under candidate scoping…
+    scoped_first = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped_first.required_action == "none"
+    # …and the ready candidate is immediately approvable.
+    scoped_second = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m002"
+    )
+    assert scoped_second.required_action == "approve_trade"
+    assert scoped_second.approval_context["strategy_id"] == "strategy-m002"
+    storage.close()
+
+
+def test_issue47_stale_t24_lineage_invalidates_candidate_approval(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    t24_research_m001 = _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+
+    # Changing T24 research after finalization invalidates the lineage.
+    t24_research_m001.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}),
+        encoding="utf-8",
+    )
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "investigate"
+    assert any(
+        "T24 lineage changed" in blocker for blocker in scoped.blockers
+    )
+    storage.close()
+
+
+def test_issue47_preflight_blockers_prevent_candidate_scoped_approval(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    actions.preflight_ready = False
+    actions.preflight_blockers = ("order book too thin",)
+    first_done = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert first_done.required_action == "investigate"
+
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "investigate"
+    assert "order book too thin" in scoped.blockers
+    storage.close()
+
+
+def test_issue47_unfinalized_candidate_keeps_global_wait_t2(tmp_path):
+    storage, operations, actions, service = _staggered_service(tmp_path)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    # m001 enters its window but has not produced T2 research yet.
+    pending = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert pending.required_action == "research_t2"
+
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    # The read-only status is stage-derived (wait_t2 for the pending
+    # window); the resume result above carries the research_t2 pending
+    # action. Either way, an unfinalized candidate must never be
+    # approvable.
+    assert scoped.required_action == "wait_t2"
+    storage.close()
