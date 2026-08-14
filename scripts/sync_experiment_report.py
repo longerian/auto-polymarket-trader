@@ -50,7 +50,13 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
     Includes fields that should trigger a new notification when changed:
     pair_count, confidence_tier, outcome, checks, overall metrics,
     evidence_gaps (as sorted tuple), baseline/candidate eval metrics,
-    and researchbench status.
+    and full ResearchBench state (counts, pending cases, item fingerprints).
+
+    R8 P0: The RB material fingerprint now includes:
+    - silver_count / review_count (aggregate counts)
+    - pending_judge_cases (hard-failure/pending state)
+    - silver_items content fingerprint (sorted content_hash list)
+    This ensures any material RB content change triggers a hash mismatch.
     """
     overall = evaluation.get("overall", {})
     evidence_gaps = evaluation.get("evidence_gaps", [])
@@ -62,6 +68,35 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
     baseline_eval = evaluation.get("baseline_eval") or {}
     candidate_eval = evaluation.get("candidate_eval") or {}
     rb = evaluation.get("researchbench_metrics") or {}
+
+    # R8 P0: Build deterministic fingerprints for ALL RB item types
+    silver_items = rb.get("silver_items") if isinstance(rb, dict) else None
+    if isinstance(silver_items, list) and silver_items:
+        silver_content_hashes = sorted(
+            str(item.get("content_hash", ""))
+            for item in silver_items
+            if isinstance(item, dict)
+        )
+        silver_fingerprint = hashlib.sha256(
+            "|".join(silver_content_hashes).encode("utf-8")
+        ).hexdigest()[:16]
+    else:
+        silver_fingerprint = None
+
+    review_items = rb.get("review_items") if isinstance(rb, dict) else None
+    if isinstance(review_items, list) and review_items:
+        review_content_hashes = sorted(
+            str(item.get("content_hash", ""))
+            for item in review_items
+            if isinstance(item, dict)
+        )
+        review_fingerprint = hashlib.sha256(
+            "|".join(review_content_hashes).encode("utf-8")
+        ).hexdigest()[:16]
+    else:
+        review_fingerprint = None
+
+    pending_content_hash = rb.get("pending_content_hash") if isinstance(rb, dict) else None
 
     material_fields = {
         "pair_count": evaluation.get("pair_count"),
@@ -78,6 +113,10 @@ def _compute_evidence_hash(evaluation: dict[str, Any]) -> str:
         "candidate_eval_pass_rate": candidate_eval.get("pass_rate") if isinstance(candidate_eval, dict) else None,
         "researchbench_silver": rb.get("silver_count") if isinstance(rb, dict) else None,
         "researchbench_review": rb.get("review_count") if isinstance(rb, dict) else None,
+        "researchbench_pending": rb.get("pending_judge_cases") if isinstance(rb, dict) else None,
+        "researchbench_silver_fingerprint": silver_fingerprint,
+        "researchbench_review_fingerprint": review_fingerprint,
+        "researchbench_pending_content_hash": pending_content_hash,
     }
     canonical = json.dumps(material_fields, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()

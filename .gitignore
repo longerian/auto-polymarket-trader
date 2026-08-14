@@ -42,3 +42,5 @@ dist/
 .DS_Store
 Thumbs.db
 trader.db
+data/evolution/promotion.lock
+data/evolution/lifecycle.lock

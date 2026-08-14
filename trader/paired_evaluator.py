@@ -28,6 +28,15 @@ from typing import Any, Sequence
 
 from trader.promotion_gate import EvalEvidence
 
+# Import for shared canonical producer (R7 P0-1)
+from scripts.run_candidate_eval import produce_candidate_eval_run  # noqa: E402
+
+# Import PromotionError for canonical producer - local import to avoid circular
+def _get_promotion_error() -> type[Exception]:
+    """Import PromotionError lazily to avoid circular dependency."""
+    from trader.promotion_executor import PromotionError
+    return PromotionError
+
 # ── Sample-size confidence tiers ─────────────────────────────────────────
 
 INSUFFICIENT = "insufficient"
@@ -916,6 +925,8 @@ def build_evidence_bundle(
         evidence_gaps.append("researchbench_vetobench_unavailable")
     elif not _researchbench_provenance_ok(researchbench_metrics, evaluation.strategy_key, evaluation.candidate_version):
         evidence_gaps.append("researchbench_provenance_mismatch")
+    elif researchbench_metrics.get("_global"):
+        evidence_gaps.append("researchbench_global")
     else:
         evidence_gaps.append("researchbench_bound")
 
@@ -968,6 +979,162 @@ def _max_drawdown(returns: list[Decimal] | list[float]) -> Decimal:
     return maximum
 
 
+# ── Shared canonical report producer (R7 P0-1) ────────────────────────────
+
+
+def produce_canonical_paired_report(
+    db_path: str | Path,
+    config_path: str | Path,
+    strategy_key: str,
+    baseline_version: str,
+    candidate_version: str,
+) -> dict[str, Any]:
+    """Produce the canonical #40 paired-eval report.
+
+    This is the authoritative report producer used by both:
+    - The human review pipeline (run_conformance_pipeline.py)
+    - The freshness check at promotion time (_run_fresh_canonical_evaluation)
+
+    Produces baseline/candidate conformance Eval artifacts, collects
+    ResearchBench/VetoBench metrics, and returns a full report dict with
+    evidence_bundle and promotion_gate.
+
+    Args:
+        db_path: Path to the SQLite database.
+        config_path: Path to config.toml.
+        strategy_key: Strategy key.
+        baseline_version: Baseline version string.
+        candidate_version: Candidate version string.
+
+    Returns:
+        Dict with "evidence_bundle" and "promotion_gate" keys.
+    """
+    import tempfile
+    PromotionError = _get_promotion_error()
+
+    db_path = Path(db_path)
+    config_path_str = str(config_path)
+
+    # 1. Produce baseline conformance eval artifact
+    baseline_artifact = produce_candidate_eval_run(
+        db_path, strategy_key, baseline_version,
+        config_path=config_path_str,
+    )
+    if baseline_artifact is None:
+        raise PromotionError(
+            f"cannot produce baseline conformance eval for "
+            f"{strategy_key}/{baseline_version}"
+        )
+
+    # 2. Produce candidate conformance eval artifact
+    candidate_artifact = produce_candidate_eval_run(
+        db_path, strategy_key, candidate_version,
+        config_path=config_path_str,
+    )
+    if candidate_artifact is None:
+        raise PromotionError(
+            f"cannot produce candidate conformance eval for "
+            f"{strategy_key}/{candidate_version}"
+        )
+
+    # 3. Write artifacts to temp files and load into EvalEvidence objects
+    # Import load_eval_evidence here to avoid circular dependency
+    from trader.promotion_gate import load_eval_evidence
+    tmp_dir = Path(tempfile.mkdtemp(prefix="canonical-report-"))
+    try:
+        baseline_eval_path = tmp_dir / "baseline-eval.json"
+        candidate_eval_path = tmp_dir / "candidate-eval.json"
+        baseline_eval_path.write_text(
+            json.dumps(baseline_artifact, indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
+        candidate_eval_path.write_text(
+            json.dumps(candidate_artifact, indent=2, sort_keys=True),
+            encoding="utf-8",
+        )
+
+        baseline_eval = load_eval_evidence(baseline_eval_path)
+        candidate_eval = load_eval_evidence(candidate_eval_path)
+    finally:
+        import shutil
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+    # 4. Collect ResearchBench/VetoBench metrics bound to candidate (R7 P0-2)
+    rb_metrics = _collect_research_bench_for_version(
+        strategy_key, candidate_version
+    )
+
+    # 5. Run paired evaluation with eval evidence + RB metrics
+    fresh_eval = evaluate_paired(
+        db_path,
+        strategy_key,
+        baseline_version,
+        candidate_version,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+        researchbench_metrics=rb_metrics,
+    )
+    fresh_bundle = build_evidence_bundle(
+        fresh_eval,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+        researchbench_metrics=rb_metrics,
+    )
+    # Import here to avoid circular dependency
+    from trader.paired_promotion_gate import evaluate_paired_promotion_gate
+    fresh_gate = evaluate_paired_promotion_gate(
+        fresh_eval,
+        baseline_eval=baseline_eval,
+        candidate_eval=candidate_eval,
+    )
+    return {
+        "evidence_bundle": fresh_bundle.to_dict(),
+        "promotion_gate": fresh_gate.to_dict(),
+    }
+
+
+# ── ResearchBench version-bound collector (R7 P0-2) ─────────────────────
+
+
+def _collect_research_bench_for_version(
+    strategy_key: str,
+    version: str,
+) -> dict[str, Any] | None:
+    """Collect ResearchBench/VetoBench metrics as global safety evidence.
+
+    R8 P0: ResearchBench artifacts are global research outputs (per-market,
+    not per-strategy-version).  They are correctly treated as global safety
+    evidence, not candidate-version provenance.
+
+    The metrics are stamped with ``_global: True`` so that
+    ``_researchbench_provenance_ok()`` recognises them as global evidence.
+
+    The material RB state — silver_count, review_count, pending_judge_cases,
+    and silver_items content fingerprints — is preserved for stale-review
+    detection via the normalized evidence hash.
+
+    Args:
+        strategy_key: Strategy key (unused for global RB, kept for API compat).
+        version: Version string (unused for global RB, kept for API compat).
+
+    Returns:
+        Dict with RB metrics including ``_global: True``, or None
+        if RESEARCH_BENCH_DIR does not exist.
+    """
+    from trader.evolution_evidence import _collect_research_bench
+
+    base_metrics = _collect_research_bench()
+    if not base_metrics:
+        return None
+
+    # R8 P0: Mark as global safety evidence (not fake version binding)
+    base_metrics["_global"] = True
+    return base_metrics
+
+
+# ── Helper functions ─────────────────────────────────────────────────────
+
+
 def _empty_group_metrics() -> GroupMetrics:
     return GroupMetrics(
         sample_count=0,
@@ -1015,14 +1182,22 @@ def _researchbench_provenance_ok(
     expected_strategy_key: str,
     expected_version: str,
 ) -> bool:
-    """Check if ResearchBench/VetoBench metrics are attributable to the correct version.
+    """Check if ResearchBench/VetoBench metrics are properly attributed.
 
-    Expected keys in *metrics*:
-    - ``strategy_key`` – must match.
-    - ``version`` – must match.
+    RB artifacts are global research evidence (not per-strategy-version).
+    If the metrics carry ``_global: True``, they are treated as global
+    safety evidence and pass provenance validation.
 
-    If provenance keys are absent the metrics are considered unbound → False.
+    If version-specific fields are present (``strategy_key``/``version``),
+    they must match the expected values.
+
+    If provenance keys are absent and the metrics are not marked global,
+    the metrics are considered unbound → False.
     """
+    # Global safety evidence (R8 P0): RB is explicitly global
+    if metrics.get("_global"):
+        return True
+    # Version-bound evidence: must match
     rb_strategy_key = metrics.get("strategy_key")
     rb_version = metrics.get("version")
     if rb_strategy_key is None or rb_version is None:
