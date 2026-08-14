@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Canonical conformance Eval wrapper (R12 fix).
+"""Canonical conformance Eval wrapper (R7 P0-1 fix).
 
-Runs the deterministic conformance producer for both baseline and candidate,
-persists artifacts, then invokes the existing #40 paired evaluator.
+Uses the shared canonical report producer to generate the full #40 report
+with ResearchBench/VetoBench evidence bound to the candidate version.
 
 OpenClaw supplies only strategy_key + versions + experiment_id.
 It never supplies Eval scores or candidate-eval JSON.
@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -28,12 +27,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.run_candidate_eval import produce_candidate_eval_run  # noqa: E402
+from trader.paired_evaluator import produce_canonical_paired_report  # noqa: E402
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Run conformance pipeline: baseline + candidate eval → #40 paired eval."
+        description="Run conformance pipeline → #40 paired eval with RB evidence (R7 P0-1)."
     )
     parser.add_argument("--db", default="data/trader.db", type=Path)
     parser.add_argument("--config", default="config.toml")
@@ -47,68 +46,26 @@ def main() -> int:
     output_dir = args.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    # Step 1: Generate baseline conformance Eval
-    print(f"Generating baseline conformance Eval for {args.baseline_version}...")
-    baseline_artifact = produce_candidate_eval_run(
-        args.db, args.strategy_key, args.baseline_version,
-        config_path=args.config,
+    # Use the shared canonical report producer (R7 P0-1)
+    print(f"Running canonical report producer...")
+    report = produce_canonical_paired_report(
+        args.db,
+        args.config,
+        args.strategy_key,
+        args.baseline_version,
+        args.candidate_version,
     )
-    if baseline_artifact is None:
-        print("ERROR: baseline definition not found", file=sys.stderr)
-        return 1
-    baseline_path = output_dir / f"baseline-{args.baseline_version}.json"
-    baseline_path.write_text(
-        json.dumps(baseline_artifact, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    print(f"  → {baseline_path}")
 
-    # Step 2: Generate candidate conformance Eval
-    print(f"Generating candidate conformance Eval for {args.candidate_version}...")
-    candidate_artifact = produce_candidate_eval_run(
-        args.db, args.strategy_key, args.candidate_version,
-        config_path=args.config,
-    )
-    if candidate_artifact is None:
-        print("ERROR: candidate definition not found or missing required params",
-              file=sys.stderr)
-        return 1
-    candidate_path = output_dir / f"candidate-{args.candidate_version}.json"
-    candidate_path.write_text(
-        json.dumps(candidate_artifact, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    print(f"  → {candidate_path}")
-
-    # Step 3: Invoke #40 paired evaluator
+    # Write the full #40 report
     paired_output = output_dir / "paired-eval-latest.json"
-    print(f"Running #40 paired evaluation → {paired_output}...")
-    result = subprocess.run(
-        [
-            sys.executable,
-            str(ROOT / "scripts" / "evaluate_shadow_experiment.py"),
-            "--db", str(args.db),
-            "--strategy-key", args.strategy_key,
-            "--baseline-version", args.baseline_version,
-            "--candidate-version", args.candidate_version,
-            "--baseline-eval", str(baseline_path),
-            "--candidate-eval", str(candidate_path),
-            "--output", str(paired_output),
-        ],
-        cwd=str(ROOT),
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode not in (0, 1):
-        print(f"ERROR: paired evaluator failed (exit {result.returncode})",
-              file=sys.stderr)
-        print(result.stderr, file=sys.stderr)
-        return result.returncode
-
+    rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    paired_output.write_text(rendered, encoding="utf-8")
     print(f"  → {paired_output}")
+
+    gate_outcome = report.get("promotion_gate", {}).get("outcome", "UNKNOWN")
     print(f"\nPipeline complete. Experiment: {args.experiment_id}")
-    print(f"Paired eval exit code: {result.returncode}")
-    return 0
+    print(f"Gate outcome: {gate_outcome}")
+    return 0 if gate_outcome == "READY_FOR_HUMAN_REVIEW" else 1
 
 
 if __name__ == "__main__":

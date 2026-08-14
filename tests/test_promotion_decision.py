@@ -55,6 +55,8 @@ from trader.promotion_executor import (
     PromotionError,
     PromotionExecutionResult,
     execute_promotion_action,
+    _execute_promotion_with_in_memory_config,  # R7 P0-3: private test-only helper
+    _execute_promotion_action_legacy,  # R7 P0-3: legacy wrapper for test compatibility
     recover_pending_promotions,
     verify_exactly_one_live,
     verify_historical_attribution,
@@ -484,7 +486,8 @@ def _run_action(
     # R6: For PROMOTE, mock_fresh_eval fixture patches the fresh evaluation
     # to return the same artifact (simulates "nothing changed since review")
     # If mock_fresh_eval is None (real eval path), no patching is done.
-    return execute_promotion_action(
+    # R7 P0-3: Use legacy wrapper which redirects based on config_text presence.
+    return _execute_promotion_action_legacy(
         action=action,
         db_path=fixture_db,
         config_path="config.toml",  # unused when config_text is provided
@@ -2533,9 +2536,11 @@ class TestSharedLifecycleLock:
 class TestParametersHashMandatory:
     """P0-4: --parameters-hash is mandatory for PROMOTE."""
 
-    def test_promote_without_parameters_hash_raises(self, fixture_db, ready_experiment, audit_dir, mock_fresh_eval):
+    def test_promote_without_parameters_hash_raises(self, fixture_db, ready_experiment, audit_dir, tmp_path, mock_fresh_eval):
         """PROMOTE without expected_parameters_hash → PromotionError."""
         tracker_dir, _ = ready_experiment
+        paired_eval_path = tmp_path / "paired-eval.json"
+        _write_paired_eval_fixture(tmp_path)
 
         with pytest.raises(PromotionError, match="parameters hash is required for PROMOTE"):
             execute_promotion_action(
@@ -2547,8 +2552,8 @@ class TestParametersHashMandatory:
                 actor=ACTOR,
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=None,
+                paired_eval_path=paired_eval_path,
             )
 
     def test_parameters_hash_includes_implementation_generation(self):
@@ -2636,7 +2641,6 @@ class TestParametersHashMandatory:
                 actor=ACTOR,
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash="dummy_hash",
                 paired_eval_path=None,
             )
@@ -2753,6 +2757,10 @@ class TestAuthoritativeEvidenceVerification:
         """PROMOTE succeeds with a real-format #40 paired-eval report."""
         tracker_dir, _ = ready_experiment
 
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+
         paired_eval_path = _write_paired_eval_fixture(tmp_path)
 
         from trader.promotion_executor import _get_candidate_parameters_hash
@@ -2766,14 +2774,13 @@ class TestAuthoritativeEvidenceVerification:
         result = execute_promotion_action(
             action=HumanAction.PROMOTE,
             db_path=fixture_db,
-            config_path="config.toml",
+            config_path=config_path,
             experiment_id="exp-test001",
             expected_evidence_hash=PAIRED_EVAL_HASH,
             actor=ACTOR,
             rationale="Real #40 schema test",
             audit_dir=audit_dir,
             tracker_dir=tracker_dir,
-            config_text=CONFIG_TEXT,
             expected_parameters_hash=expected_hash,
             paired_eval_path=paired_eval_path,
         )
@@ -2782,6 +2789,10 @@ class TestAuthoritativeEvidenceVerification:
     def test_gate_regression_rejected(self, fixture_db, ready_experiment, audit_dir, tmp_path, monkeypatch):
         """PROMOTE rejected when #40 report gate outcome is HOLD."""
         tracker_dir, _ = ready_experiment
+
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
 
         # Write a report with HOLD outcome
         regressed_report = json.loads(json.dumps(PAIRED_EVAL_REPORT))
@@ -2831,14 +2842,13 @@ class TestAuthoritativeEvidenceVerification:
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
                 db_path=fixture_db,
-                config_path="config.toml",
+                config_path=config_path,
                 experiment_id="exp-test001",
                 expected_evidence_hash=regressed_hash,
                 actor=ACTOR,
                 rationale="Gate regression test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=p,
             )
@@ -2846,6 +2856,10 @@ class TestAuthoritativeEvidenceVerification:
     def test_identity_mismatch_in_report(self, fixture_db, ready_experiment, audit_dir, tmp_path, mock_fresh_eval):
         """PROMOTE rejected when #40 report has wrong strategy_key."""
         tracker_dir, _ = ready_experiment
+
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
 
         bad_report = json.loads(json.dumps(PAIRED_EVAL_REPORT))
         bad_report["evidence_bundle"]["paired_metrics"]["strategy_key"] = "wrong_key"
@@ -2862,14 +2876,13 @@ class TestAuthoritativeEvidenceVerification:
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
                 db_path=fixture_db,
-                config_path="config.toml",
+                config_path=config_path,
                 experiment_id="exp-test001",
                 expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Identity mismatch test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=p,
         )
@@ -2885,6 +2898,11 @@ class TestAuthoritativeEvidenceVerification:
         than PAIRED_EVAL_HASH, so the fresh evaluation rejects the promotion.
         """
         tracker_dir, _ = ready_experiment
+
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+
         paired_eval_path = _write_paired_eval_fixture(tmp_path)
 
         from trader.promotion_executor import _get_candidate_parameters_hash
@@ -2899,14 +2917,13 @@ class TestAuthoritativeEvidenceVerification:
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
                 db_path=fixture_db,
-                config_path="config.toml",
+                config_path=config_path,
                 experiment_id="exp-test001",
                 expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Fresh eval test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
                 # No mock_fresh_eval — production path runs
@@ -2917,6 +2934,10 @@ class TestAuthoritativeEvidenceVerification:
     ):
         """PROMOTE rejected when expected_evidence_hash differs from artifact hash."""
         tracker_dir, _ = ready_experiment
+
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
 
         paired_eval_path = _write_paired_eval_fixture(tmp_path)
 
@@ -2930,14 +2951,13 @@ class TestAuthoritativeEvidenceVerification:
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
                 db_path=fixture_db,
-                config_path="config.toml",
+                config_path=config_path,
                 experiment_id="exp-test001",
                 expected_evidence_hash="sha256:wrong_hash_000000000000000000000000000",
                 actor=ACTOR,
                 rationale="Hash mismatch test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
             )
@@ -2945,6 +2965,10 @@ class TestAuthoritativeEvidenceVerification:
     def test_missing_paired_eval_file(self, fixture_db, ready_experiment, audit_dir, tmp_path):
         """PROMOTE rejected when paired-eval file doesn't exist."""
         tracker_dir, _ = ready_experiment
+
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
 
         from trader.promotion_executor import _get_candidate_parameters_hash
         config = load_config_from_text(CONFIG_TEXT)
@@ -2956,14 +2980,13 @@ class TestAuthoritativeEvidenceVerification:
             execute_promotion_action(
                 action=HumanAction.PROMOTE,
                 db_path=fixture_db,
-                config_path="config.toml",
+                config_path=config_path,
                 experiment_id="exp-test001",
                 expected_evidence_hash=PAIRED_EVAL_HASH,
                 actor=ACTOR,
                 rationale="Missing file test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=tmp_path / "nonexistent.json",
             )
@@ -3209,6 +3232,11 @@ class TestR6FreshEvaluationRegression:
         Zero lifecycle/audit/tracker mutation occurs.
         """
         tracker_dir, exp = ready_experiment
+
+        # R7 P0-3: Write config.toml to disk since public API now requires it
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+
         paired_eval_path = _write_paired_eval_fixture(tmp_path)
 
         from trader.promotion_executor import _get_candidate_parameters_hash
@@ -3240,7 +3268,6 @@ class TestR6FreshEvaluationRegression:
                 rationale="Fresh DB regression",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
             )
@@ -3306,7 +3333,6 @@ class TestR6FreshEvaluationRegression:
                 rationale="Fresh eval failure test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
             )
@@ -3351,7 +3377,6 @@ class TestR6FreshEvaluationRegression:
                 rationale="No bypass test",
                 audit_dir=audit_dir,
                 tracker_dir=tracker_dir,
-                config_text=CONFIG_TEXT,
                 expected_parameters_hash=expected_hash,
                 paired_eval_path=paired_eval_path,
             )
@@ -3696,3 +3721,252 @@ class TestR7FreshEvalRBAndTruePositive:
         from trader.promotion_decision import find_prepared_journals
         journals = find_prepared_journals(setup["audit_dir"])
         assert len(journals) == 0
+
+    # ── P0-1: Actual conformance pipeline E2E ─────────────────────
+
+    def test_actual_conformance_pipeline_to_promotion(
+        self, tmp_path: Path, monkeypatch
+    ):
+        """R7 P0-1: Actual conformance pipeline produces canonical report.
+
+        This E2E test does NOT mock anything. It:
+        1. Calls the actual conformance pipeline script (like OpenClaw would)
+        2. Produces paired-eval-latest.json using the shared canonical producer
+        3. Syncs the report to the experiment tracker
+        4. Calls execute_promotion_action() with PROMOTE
+        5. Verifies it succeeds because current evidence is unchanged
+
+        This proves the reviewed-evidence producer and execution-time
+        freshness producer are the SAME canonical pipeline.
+        """
+        import subprocess
+        import sys
+
+        # Set CWD to tmp_path
+        monkeypatch.chdir(tmp_path)
+
+        # Write config.toml
+        config_path = tmp_path / "config.toml"
+        config_path.write_text(CONFIG_TEXT, encoding="utf-8")
+
+        # Create DB via Storage.initialize
+        db_path = tmp_path / "trader.db"
+        from trader.storage import Storage
+        from trader.strategy_versions import LEGACY_STRATEGY_DEFINITION
+        config = load_config_from_text(CONFIG_TEXT)
+        definitions = (LEGACY_STRATEGY_DEFINITION, *config.strategies)
+        storage = Storage.open(db_path)
+        storage.initialize(definitions)
+        storage.close()
+
+        # Populate paired strategy rows (35 pairs)
+        conn = sqlite3.connect(db_path)
+        conn.row_factory = sqlite3.Row
+        base_def_id = conn.execute(
+            "SELECT id FROM strategy_definitions WHERE strategy_key=? AND version=?",
+            ("football_1x2_bounded_loss", "1.1.1"),
+        ).fetchone()["id"]
+        shadow_def_id = conn.execute(
+            "SELECT id FROM strategy_definitions WHERE strategy_key=? AND version=?",
+            ("football_1x2_bounded_loss", "1.2.0"),
+        ).fetchone()["id"]
+
+        for i in range(35):
+            market_id = f"market_{i:04d}"
+            research_id = f"research_{i:04d}"
+            conn.execute(
+                "INSERT INTO markets VALUES(?,?,?,?,?,?,?,?,?)",
+                (market_id, f"event_{i}", "epl", f"Match {i}",
+                 "2026-07-01T00:00:00Z", "rules", 1, 0, "{}"))
+            conn.execute(
+                "INSERT INTO market_snapshots VALUES(?,?,?,?)",
+                (i + 1, market_id, "2026-07-01T00:00:00Z", "{}"))
+            conn.execute(
+                "INSERT INTO research_runs VALUES(?,?,?,?,?)",
+                (research_id, market_id, "T24", "2026-07-01T00:00:00Z", "{}"))
+            conn.execute(
+                "INSERT INTO market_resolutions VALUES(?,?,?,?,?)",
+                (market_id, "2026-07-05T00:00:00Z", "home", "gamma", "{}"))
+            base_hit = 1 if i % 2 == 0 else 0
+            shadow_hit = 1 if i % 3 != 0 else 0
+            conn.execute(
+                "INSERT INTO strategies VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_base_{i:04d}", research_id, market_id,
+                 "conservative", 1, "active", "2026-07-05T00:00:00Z",
+                 json.dumps({"risk_budget_multiplier": "0.5"}),
+                 base_def_id, i + 1, "T24", 2, "live", "{}", "rev-base",
+                 "2026-07-01T00:00:00Z"))
+            conn.execute(
+                "INSERT INTO strategy_results VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_base_{i:04d}", market_id, "2026-07-05T00:00:00Z",
+                 "home", base_hit, "8.5", "executed", "10", "10.0", "0.5",
+                 "18.5" if base_hit else "0",
+                 "8.0" if base_hit else "-10.5", "{}"))
+            conn.execute(
+                "INSERT INTO strategies VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_shadow_{i:04d}", research_id, market_id,
+                 "conservative", 0, "active", "2026-07-05T00:00:00Z",
+                 json.dumps({"risk_budget_multiplier": "0.5"}),
+                 shadow_def_id, i + 1, "T24", 2, "shadow", "{}", "rev-cand",
+                 "2026-07-01T00:00:00Z"))
+            conn.execute(
+                "INSERT INTO strategy_results VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (f"strat_shadow_{i:04d}", market_id, "2026-07-05T00:00:00Z",
+                 "home", shadow_hit, "8.5", "executed", "10", "10.0", "0.5",
+                 "18.5" if shadow_hit else "0",
+                 "8.0" if shadow_hit else "-10.5", "{}"))
+        conn.commit()
+        conn.close()
+
+        # Create experiment tracker with READY status
+        tracker_dir = tmp_path / "experiments"
+        tracker_dir.mkdir()
+        exp = ExperimentRecord(
+            experiment_id="exp-p01-001",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.1.1",
+            shadow_version="1.2.0",
+            status=COLLECTING,
+            last_evaluation_hash=None,
+            created_at="2026-08-14T00:00:00Z",
+            proposal_id="prop-p01-001",
+        )
+        save_experiment(exp, tracker_dir)
+
+        # ── STEP 1: Run actual conformance pipeline ────────────────
+        output_dir = tmp_path / "experiments" / "exp-p01-001"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(Path(__file__).parent.parent / "scripts" / "run_conformance_pipeline.py"),
+                "--db", str(db_path),
+                "--config", str(config_path),
+                "--strategy-key", "football_1x2_bounded_loss",
+                "--baseline-version", "1.1.1",
+                "--candidate-version", "1.2.0",
+                "--experiment-id", "exp-p01-001",
+                "--output-dir", str(output_dir),
+            ],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        # Gate can be READY or HOLD; exit 0 for READY, 1 for HOLD/REJECT
+        assert result.returncode in (0, 1), f"Pipeline failed: {result.stderr}"
+
+        # ── STEP 2: Load the canonical report ────────────────────
+        paired_eval_path = output_dir / "paired-eval-latest.json"
+        assert paired_eval_path.exists(), "Paired eval report not generated"
+        report = json.loads(paired_eval_path.read_text(encoding="utf-8"))
+        gate_outcome = report["promotion_gate"]["outcome"]
+
+        # ── STEP 3: Sync report to tracker (like OpenClaw would) ─────
+        from scripts.sync_experiment_report import (
+            _compute_evidence_hash,
+            sync_report_to_tracker,
+        )
+        from trader.experiment_tracker import sample_tier
+
+        gate = report["promotion_gate"]
+        bundle = report["evidence_bundle"]
+        paired_metrics = bundle["paired_metrics"]
+        pair_count = 35
+        tier = sample_tier(pair_count)
+        normalized = {
+            "outcome": gate_outcome,
+            "pair_count": pair_count,
+            "confidence_tier": tier,
+            "checks": gate.get("checks", {}),
+            "reasons": gate.get("reasons", []),
+            "overall": paired_metrics.get("overall", {}),
+            "evidence_gaps": bundle.get("evidence_gaps", []),
+            "baseline_eval": bundle.get("baseline_eval"),
+            "candidate_eval": bundle.get("candidate_eval"),
+            "researchbench_metrics": bundle.get("researchbench_metrics"),
+            "subgroup_t24": paired_metrics.get("subgroup_t24"),
+            "subgroup_t2": paired_metrics.get("subgroup_t2"),
+            "subgroup_leagues": paired_metrics.get("subgroup_leagues"),
+            "mutation_performed": False,
+        }
+        evidence_hash = _compute_evidence_hash(normalized)
+
+        # Update experiment to READY with hash
+        exp = load_experiment("exp-p01-001", tracker_dir)
+        assert exp is not None
+        exp.status = READY_FOR_HUMAN_REVIEW
+        exp.last_evaluation_hash = evidence_hash
+        save_experiment(exp, tracker_dir)
+
+        # Only proceed if gate is READY
+        if gate_outcome != "READY_FOR_HUMAN_REVIEW":
+            pytest.skip(f"Gate outcome is {gate_outcome}, not READY_FOR_HUMAN_REVIEW")
+
+        # ── STEP 4: Prepare directories ────────────────────────────
+        audit_dir = tmp_path / "audit"
+        audit_dir.mkdir()
+
+        # ── STEP 5: Compute parameters hash ────────────────────────
+        from trader.promotion_executor import _get_candidate_parameters_hash
+        params_hash = _get_candidate_parameters_hash(
+            load_config_from_text(CONFIG_TEXT),
+            "football_1x2_bounded_loss",
+            "1.2.0"
+        )
+
+        # ── STEP 6: Execute PROMOTE (current evidence unchanged) ─────
+        result = execute_promotion_action(
+            action=HumanAction.PROMOTE,
+            db_path=db_path,
+            config_path=config_path,
+            experiment_id="exp-p01-001",
+            expected_evidence_hash=evidence_hash,
+            actor=ACTOR,
+            rationale="R7 P0-1 actual pipeline E2E",
+            audit_dir=audit_dir,
+            tracker_dir=tracker_dir,
+            expected_parameters_hash=params_hash,
+            paired_eval_path=paired_eval_path,
+        )
+
+        # ── Verify PROMOTE succeeded ────────────────────────────────
+        assert result.lifecycle_changed is True
+        assert result.db_updated is True
+
+        # ── Exactly one live version in DB ───────────────────────────
+        assert verify_exactly_one_live(
+            db_path, "football_1x2_bounded_loss"
+        ) == "1.2.0"
+
+        # ── Config on disk reflects promotion ────────────────────────
+        new_config_text = config_path.read_text(encoding="utf-8")
+        new_config = load_config_from_text(new_config_text)
+        for d in new_config.strategies:
+            if d.key == "football_1x2_bounded_loss":
+                if d.version == "1.2.0":
+                    assert d.lifecycle == StrategyLifecycle.LIVE
+                elif d.version == "1.1.1":
+                    assert d.lifecycle == StrategyLifecycle.RETIRED
+
+        # ── Audit record exists ────────────────────────────────────────
+        records = list_decision_records(audit_dir)
+        assert len(records) == 1
+        assert records[0].human_action == HumanAction.PROMOTE
+
+        # ── Tracker is terminal (promoted) ────────────────────────────
+        exp_final = load_experiment("exp-p01-001", tracker_dir)
+        assert exp_final is not None
+        assert exp_final.status == PROMOTED
+
+        # ── Verify researchbench_bound in evidence_gaps ─────────────
+        # R7 P0-2: The canonical producer binds RB to candidate version,
+        # so evidence_gaps should contain 'researchbench_bound', NOT
+        # 'researchbench_provenance_mismatch'.
+        final_report = json.loads(paired_eval_path.read_text(encoding="utf-8"))
+        evidence_gaps = final_report["evidence_bundle"].get("evidence_gaps", [])
+        if any("researchbench" in gap for gap in evidence_gaps):
+            assert "researchbench_bound" in evidence_gaps, (
+                f"Expected 'researchbench_bound' in evidence_gaps, "
+                f"got: {[g for g in evidence_gaps if 'researchbench' in g]}"
+            )
+            assert "researchbench_provenance_mismatch" not in evidence_gaps

@@ -829,7 +829,6 @@ def execute_promotion_action(
     rationale: str | None = None,
     audit_dir: Path | None = None,
     tracker_dir: Path | None = None,
-    config_text: str | None = None,
     expected_parameters_hash: str | None = None,
     lock_dir: Path | None = None,
     paired_eval_path: str | Path | None = None,
@@ -846,7 +845,7 @@ def execute_promotion_action(
     1. **Recover pending journals** (P0-2): reconcile any leftover
        prepared journals from prior crashes before proceeding.
     2. **Acquire shared lifecycle lock** (P0-3).
-    3. **Load** experiment and config (from disk or test override).
+    3. **Load** experiment and config from disk (R7 P0-3: always read).
     4. **Verify authoritative evidence** (P0-5): if paired_eval_path is
        provided, load the canonical paired-eval artifact, verify its
        hash, and re-run the deterministic gate.
@@ -865,17 +864,13 @@ def execute_promotion_action(
     Args:
         action: PROMOTE, KEEP_SHADOW, or RETIRE.
         db_path: Path to the SQLite database.
-        config_path: Path to config.toml (written to disk when
-            ``config_text`` is None).
+        config_path: Path to config.toml (always written for PROMOTE/RETIRE).
         experiment_id: Experiment tracker ID.
         expected_evidence_hash: Evidence hash the human reviewed.
         actor: Identity of the decision-maker.
         rationale: Optional rationale text.
         audit_dir: Override for audit directory.
         tracker_dir: Override for experiment tracker directory.
-        config_text: Pre-loaded config text.  When provided, config is NOT
-            written to disk (for backward-compatible unit tests).  Production
-            callers should omit this so config.toml is persisted.
         expected_parameters_hash: Parameters hash the human reviewed (P0-3).
             **Mandatory for PROMOTE** (P0-4).  For KEEP_SHADOW/RETIRE,
             verified when provided.
@@ -923,12 +918,141 @@ def execute_promotion_action(
             rationale=rationale,
             audit_dir=effective_audit_dir,
             tracker_dir=tracker_dir,
-            config_text=config_text,
+            config_text=None,  # R7 P0-3: always read from disk
             expected_parameters_hash=expected_parameters_hash,
             paired_eval_path=paired_eval_path,
         )
     finally:
         release_lifecycle_lock(lock_fd)
+
+
+def _execute_promotion_with_in_memory_config(
+    action: HumanAction,
+    *,
+    db_path: str | Path,
+    config_path: str | Path,
+    experiment_id: str,
+    expected_evidence_hash: str,
+    actor: str,
+    config_text: str,
+    rationale: str | None = None,
+    audit_dir: Path | None = None,
+    tracker_dir: Path | None = None,
+    expected_parameters_hash: str | None = None,
+    lock_dir: Path | None = None,
+    paired_eval_path: str | Path | None = None,
+) -> PromotionExecutionResult:
+    """Test-only helper: execute promotion with in-memory config.
+
+    This private helper accepts config_text to avoid file I/O during
+    unit tests. Production callers MUST use execute_promotion_action()
+    which always reads and writes canonical config.toml.
+
+    R7 P0-3: This function is private (underscore prefix) and test-only.
+    All existing tests using config_text= should use this wrapper.
+
+    Raises:
+        PromotionError: if any safety check fails.
+    """
+    effective_audit_dir = audit_dir or AUDIT_DIR
+
+    # P0-4: PROMOTE requires expected_parameters_hash
+    if action is HumanAction.PROMOTE and expected_parameters_hash is None:
+        raise PromotionError(
+            "reviewed parameters hash is required for PROMOTE; "
+            "use --parameters-hash with the value from the review bundle"
+        )
+
+    # P0-1: PROMOTE requires paired_eval_path (authoritative evidence)
+    if action is HumanAction.PROMOTE and paired_eval_path is None:
+        raise PromotionError(
+            "paired-eval-path is required for PROMOTE; "
+            "provide the canonical paired-eval-latest.json path"
+        )
+
+    # ── P0-3: Acquire shared lifecycle lock ─────────────────────────
+    lock_fd = acquire_lifecycle_lock(lock_dir)
+    try:
+        # P0-4: Recover pending journals INSIDE the lifecycle lock
+        recover_pending_promotions(effective_audit_dir, tracker_dir)
+
+        return _execute_inner(
+            action=action,
+            db_path=db_path,
+            config_path=config_path,
+            experiment_id=experiment_id,
+            expected_evidence_hash=expected_evidence_hash,
+            actor=actor,
+            rationale=rationale,
+            audit_dir=effective_audit_dir,
+            tracker_dir=tracker_dir,
+            config_text=config_text,  # Test-only: use in-memory config
+            expected_parameters_hash=expected_parameters_hash,
+            paired_eval_path=paired_eval_path,
+        )
+    finally:
+        release_lifecycle_lock(lock_fd)
+
+
+def _execute_promotion_action_legacy(
+    action: HumanAction,
+    *,
+    db_path: str | Path,
+    config_path: str | Path,
+    experiment_id: str,
+    expected_evidence_hash: str,
+    actor: str,
+    rationale: str | None = None,
+    audit_dir: Path | None = None,
+    tracker_dir: Path | None = None,
+    config_text: str | None = None,
+    expected_parameters_hash: str | None = None,
+    lock_dir: Path | None = None,
+    paired_eval_path: str | Path | None = None,
+) -> PromotionExecutionResult:
+    """Legacy wrapper for backward compatibility.
+
+    R7 P0-3: This function exists only for test compatibility.
+    It redirects to the appropriate public/private API based on whether
+    config_text is provided. Tests should migrate to:
+    - execute_promotion_action() for real file I/O tests
+    - _execute_promotion_with_in_memory_config() for in-memory tests
+
+    Deprecated: Will be removed after test migration completes.
+    """
+    if config_text is not None:
+        # Test-only path: use private wrapper
+        return _execute_promotion_with_in_memory_config(
+            action=action,
+            db_path=db_path,
+            config_path=config_path,
+            experiment_id=experiment_id,
+            expected_evidence_hash=expected_evidence_hash,
+            actor=actor,
+            rationale=rationale,
+            audit_dir=audit_dir,
+            tracker_dir=tracker_dir,
+            config_text=config_text,
+            expected_parameters_hash=expected_parameters_hash,
+            lock_dir=lock_dir,
+            paired_eval_path=paired_eval_path,
+        )
+    else:
+        # Production path: use public API
+        return execute_promotion_action(
+            action=action,
+            db_path=db_path,
+            config_path=config_path,
+            experiment_id=experiment_id,
+            expected_evidence_hash=expected_evidence_hash,
+            actor=actor,
+            rationale=rationale,
+            audit_dir=audit_dir,
+            tracker_dir=tracker_dir,
+            expected_parameters_hash=expected_parameters_hash,
+            lock_dir=lock_dir,
+            paired_eval_path=paired_eval_path,
+        )
 
 
 # ── P0-5: Authoritative evidence verification ─────────────────────
@@ -943,100 +1067,21 @@ def _run_fresh_canonical_evaluation(
 ) -> dict:
     """Run the full canonical pipeline against current DB/config.
 
-    Produces conformance Eval artifacts for both baseline and candidate,
-    loads them into EvalEvidence objects, then runs the paired evaluator
-    and paired promotion gate — returning a #40-schema report dict with
-    ``evidence_bundle`` and ``promotion_gate``.
+    Uses the shared canonical report producer (R7 P0-1) so the freshness
+    check and the human-review pipeline produce identical reports.
 
     This is the authoritative freshness check: it uses the same pipeline
     that produced the reviewed report, so any DB/config drift is detected.
     """
-    import tempfile
+    from trader.paired_evaluator import produce_canonical_paired_report  # noqa: E402
 
-    from scripts.run_candidate_eval import produce_candidate_eval_run
-    from trader.paired_evaluator import (
-        evaluate_paired,
-        build_evidence_bundle,
-    )
-    from trader.paired_promotion_gate import evaluate_paired_promotion_gate
-    from trader.promotion_gate import load_eval_evidence
-
-    db_path = Path(db_path)
-    config_path_str = str(config_path)
-
-    # 1. Produce baseline conformance eval artifact
-    baseline_artifact = produce_candidate_eval_run(
-        db_path, strategy_key, baseline_version,
-        config_path=config_path_str,
-    )
-    if baseline_artifact is None:
-        raise PromotionError(
-            f"cannot produce baseline conformance eval for "
-            f"{strategy_key}/{baseline_version}"
-        )
-
-    # 2. Produce candidate conformance eval artifact
-    candidate_artifact = produce_candidate_eval_run(
-        db_path, strategy_key, candidate_version,
-        config_path=config_path_str,
-    )
-    if candidate_artifact is None:
-        raise PromotionError(
-            f"cannot produce candidate conformance eval for "
-            f"{strategy_key}/{candidate_version}"
-        )
-
-    # 3. Write artifacts to temp files and load into EvalEvidence objects
-    tmp_dir = Path(tempfile.mkdtemp(prefix="fresh-eval-"))
-    try:
-        baseline_eval_path = tmp_dir / "baseline-eval.json"
-        candidate_eval_path = tmp_dir / "candidate-eval.json"
-        baseline_eval_path.write_text(
-            json.dumps(baseline_artifact, indent=2, sort_keys=True),
-            encoding="utf-8",
-        )
-        candidate_eval_path.write_text(
-            json.dumps(candidate_artifact, indent=2, sort_keys=True),
-            encoding="utf-8",
-        )
-
-        baseline_eval = load_eval_evidence(baseline_eval_path)
-        candidate_eval = load_eval_evidence(candidate_eval_path)
-    finally:
-        import shutil
-        shutil.rmtree(tmp_dir, ignore_errors=True)
-
-    # 4. Collect ResearchBench/VetoBench metrics (R7 P0)
-    # Reuse the existing collector so the fresh evidence surface includes
-    # the same authoritative RB/Veto state as the reviewed report.
-    from trader.evolution_evidence import _collect_research_bench
-    rb_metrics = _collect_research_bench()
-
-    # 5. Run paired evaluation with eval evidence + RB metrics
-    fresh_eval = evaluate_paired(
+    return produce_canonical_paired_report(
         db_path,
+        config_path,
         strategy_key,
         baseline_version,
         candidate_version,
-        baseline_eval=baseline_eval,
-        candidate_eval=candidate_eval,
-        researchbench_metrics=rb_metrics if rb_metrics else None,
     )
-    fresh_bundle = build_evidence_bundle(
-        fresh_eval,
-        baseline_eval=baseline_eval,
-        candidate_eval=candidate_eval,
-        researchbench_metrics=rb_metrics if rb_metrics else None,
-    )
-    fresh_gate = evaluate_paired_promotion_gate(
-        fresh_eval,
-        baseline_eval=baseline_eval,
-        candidate_eval=candidate_eval,
-    )
-    return {
-        "evidence_bundle": fresh_bundle.to_dict(),
-        "promotion_gate": fresh_gate.to_dict(),
-    }
 
 
 def _verify_authoritative_evidence(
