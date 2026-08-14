@@ -4372,3 +4372,88 @@ class TestR8FinalDBWatermarkUpdate:
         )
 
         conn.close()
+
+
+class TestR9SnapshotBindingRace:
+    """R9 P0: Pre-eval/post-eval snapshot binding — detect changes during evaluation."""
+
+    def test_db_change_between_pre_and_post_eval_detected(self, tmp_path: Path):
+        """If DB changes between pre-eval watermark and post-eval watermark, it must be detected."""
+        import sqlite3
+
+        db_path = tmp_path / "trader.db"
+        conn = sqlite3.connect(db_path)
+        conn.execute("CREATE TABLE strategies (id TEXT, status TEXT)")
+        conn.execute("CREATE TABLE strategy_results (id TEXT, outcome TEXT)")
+        conn.execute("CREATE TABLE market_resolutions (id TEXT, result TEXT)")
+        conn.execute("INSERT INTO strategies VALUES ('s1', 'active')")
+        conn.execute("INSERT INTO strategy_results VALUES ('r1', 'pending')")
+        conn.commit()
+
+        from trader.promotion_executor import _get_db_evidence_watermark
+
+        # Simulate: pre-eval sample
+        wm_before = _get_db_evidence_watermark(conn)
+
+        # Simulate: concurrent DB write happens during fresh evaluation
+        conn.execute("UPDATE strategy_results SET outcome='settled' WHERE id='r1'")
+        conn.commit()
+
+        # Simulate: post-eval sample
+        wm_after = _get_db_evidence_watermark(conn)
+
+        assert wm_before != wm_after, (
+            "Pre-eval and post-eval watermarks must differ when DB changed during evaluation"
+        )
+        conn.close()
+
+    def test_rb_change_between_pre_and_post_eval_detected(self, tmp_path: Path, monkeypatch):
+        """If RB files change between pre-eval manifest and post-eval manifest, it must be detected."""
+        from trader.promotion_executor import _compute_rb_manifest
+        from trader.evolution_evidence import _collect_research_bench
+
+        rb_dir = tmp_path / "data" / "research-bench"
+        rb_dir.mkdir(parents=True)
+        review_dir = rb_dir / "review"
+        review_dir.mkdir()
+
+        review_file = review_dir / "case-001.json"
+        review_file.write_text(json.dumps({"status": "benign"}), encoding="utf-8")
+
+        monkeypatch.setattr("trader.evolution_evidence.RESEARCH_BENCH_DIR", rb_dir)
+
+        # Pre-eval manifest
+        rb_before = _collect_research_bench()
+        manifest_before = _compute_rb_manifest(rb_before)
+
+        # Simulate: RB file changes during fresh evaluation
+        review_file.write_text(json.dumps({"status": "VETO"}), encoding="utf-8")
+
+        # Post-eval manifest
+        rb_after = _collect_research_bench()
+        manifest_after = _compute_rb_manifest(rb_after)
+
+        assert manifest_before != manifest_after, (
+            "Pre-eval and post-eval RB manifests must differ when RB changed during evaluation"
+        )
+
+    def test_unchanged_evidence_passes_snapshot_check(self, tmp_path: Path):
+        """When no writes occur between pre/post eval samples, snapshot check passes."""
+        import sqlite3
+
+        db_path = tmp_path / "trader.db"
+        conn = sqlite3.connect(db_path)
+        conn.execute("CREATE TABLE strategies (id TEXT, status TEXT)")
+        conn.execute("CREATE TABLE strategy_results (id TEXT, outcome TEXT)")
+        conn.execute("CREATE TABLE market_resolutions (id TEXT, result TEXT)")
+        conn.execute("INSERT INTO strategies VALUES ('s1', 'active')")
+        conn.commit()
+
+        from trader.promotion_executor import _get_db_evidence_watermark
+
+        wm1 = _get_db_evidence_watermark(conn)
+        wm2 = _get_db_evidence_watermark(conn)
+
+        assert wm1 == wm2, "Unchanged DB must produce identical watermarks"
+
+        conn.close()

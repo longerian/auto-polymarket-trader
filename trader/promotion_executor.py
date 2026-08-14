@@ -1278,6 +1278,20 @@ def _execute_inner(
                 f"Candidate definition changed since human review."
             )
 
+    # ── P1: Capture DB watermark + RB manifest BEFORE fresh eval ──
+    # R9 P0: The first fingerprint sample must occur before the fresh
+    # canonical evaluation reads DB/RB state, so that any change between
+    # the evaluator's read and the first sample is detected.
+    pre_eval_watermark_conn = sqlite3.connect(Path(db_path))
+    pre_eval_watermark_conn.row_factory = sqlite3.Row
+    try:
+        fresh_watermark = _get_db_evidence_watermark(pre_eval_watermark_conn)
+    finally:
+        pre_eval_watermark_conn.close()
+
+    from trader.evolution_evidence import _collect_research_bench
+    fresh_rb_manifest = _compute_rb_manifest(_collect_research_bench())
+
     # ── P0-5: Verify authoritative evidence ──────────────────────
     if paired_eval_path is not None:
         _verify_authoritative_evidence(
@@ -1288,21 +1302,26 @@ def _execute_inner(
             config_path=config_path,
         )
 
-    # ── P1: Capture DB evidence watermark after fresh eval ──────
-    # The fresh evaluation reads from DB. We capture a watermark NOW
-    # so we can detect if a concurrent writer inserts evidence
-    # between the fresh check and the BEGIN IMMEDIATE transaction.
-    pre_commit_watermark_conn = sqlite3.connect(Path(db_path))
-    pre_commit_watermark_conn.row_factory = sqlite3.Row
+    # R9 P0: Post-eval re-sample — detect changes during fresh evaluation
+    post_eval_watermark_conn = sqlite3.connect(Path(db_path))
+    post_eval_watermark_conn.row_factory = sqlite3.Row
     try:
-        fresh_watermark = _get_db_evidence_watermark(pre_commit_watermark_conn)
+        post_eval_watermark = _get_db_evidence_watermark(post_eval_watermark_conn)
     finally:
-        pre_commit_watermark_conn.close()
+        post_eval_watermark_conn.close()
+    post_eval_rb_manifest = _compute_rb_manifest(_collect_research_bench())
 
-    # ── P1: Capture RB filesystem manifest after fresh eval ─────
-    # R8 P1: RB files can also change between fresh evaluation and commit.
-    from trader.evolution_evidence import _collect_research_bench
-    fresh_rb_manifest = _compute_rb_manifest(_collect_research_bench())
+    if post_eval_watermark != fresh_watermark:
+        raise PromotionError(
+            f"DB evidence changed during fresh canonical evaluation "
+            f"(pre-eval watermark != post-eval watermark). "
+            f"PROMOTE denied — evidence snapshot is inconsistent."
+        )
+    if post_eval_rb_manifest != fresh_rb_manifest:
+        raise PromotionError(
+            f"ResearchBench filesystem changed during fresh canonical "
+            f"evaluation. PROMOTE denied — RB snapshot is inconsistent."
+        )
 
     # ── P0-1: Write prepared journal (crash sentinel) ────────────
     decision_id = compute_decision_id(
