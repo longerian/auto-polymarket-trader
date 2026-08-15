@@ -528,7 +528,11 @@ class CodexTraderApp:
         Pure SQLite scheduling authority: reconcile missed/expired work,
         claim due candidates with idempotent leases, and return the exact
         read-only research commands for the Agent worker. Never touches a
-        remote service and never submits anything.
+        remote service and never submits anything. Production semantics:
+        one candidate claimed per tick (default ``batch_size`` = 1); the
+        worker completes it fully, then re-invokes this tick for the next
+        due candidate. An explicit larger ``--batch-size`` is a
+        diagnostics/manual opt-in only.
         """
 
         operations = OperationsStorage(self.storage)
@@ -1329,6 +1333,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--batch-size",
         type=int,
         default=T2_DISPATCH_DEFAULT_BATCH,
+        help=(
+            "claim N due jobs this tick; default 1 (production claims one "
+            "at a time — the lease protects started work only; larger "
+            "values are a diagnostics/manual opt-in)"
+        ),
     )
     t2_dispatch.add_argument("--json", action="store_true")
 

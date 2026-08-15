@@ -15,8 +15,10 @@ Project SQLite is the single source of truth for T-2 scheduling:
   research runs, so an Agent timeout can never lose the occurrence.
 - One **fixed recurring dispatcher job** (created once at the OpenClaw gateway
   level by the operator, never by an isolated session at runtime) claims due
-  work via `python trader.py t2-dispatch --now --json` and runs the claimed
-  candidates' read-only research loop.
+  work via `python trader.py t2-dispatch --now --json` — one candidate per
+  claim (default batch 1; the lease protects started work only) — and runs
+  each claimed candidate's read-only research loop, re-invoking the tick for
+  the next due sibling after the current candidate completes.
 - Agents must **not create, modify, or delete any platform cron or one-shot
   task** for T-2 directives. Isolated sessions never need cron-write
   permission; scheduling lives entirely in the database.

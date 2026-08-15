@@ -65,7 +65,7 @@ python trader.py t2-dispatch --inspect --json
 | Transition | Rule |
 |---|---|
 | persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); persisted when the usable window is open — future T-2 moments **and** already-due candidates first discovered after their T-2 moment (immediately claimable); only past kickoff − 60s is omitted (#53 `expired_no_trade` owns those) |
-| `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; batch ≤ 3 per tick, earliest kickoff first |
+| `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; **production claims one candidate per tick** (`T2_DISPATCH_DEFAULT_BATCH = 1`, earliest kickoff first — the worker completes it fully, then re-invokes the tick for the next due sibling; explicit larger `--batch-size` is a diagnostics/manual opt-in only) |
 | lease expiry, claims left | reconcile re-arms the row to `scheduled` (bounded recovery by a later tick) |
 | lease expiry, claims exhausted (3) | row fails closed as `missed` + `t2_recheck_missing` blocker diagnostic |
 | never claimed in time | `scheduled` stays claimable for its **whole usable T-2 window** (until kickoff − 60s, aligned with #53 `expired_no_trade` terminality) → only past that real cutoff `missed` + blocker. The old flat 30-minute grace is retired: dispatcher lateness alone never terminally consumes still-usable work |
@@ -76,9 +76,16 @@ python trader.py t2-dispatch --inspect --json
 Constants: `T2_USABLE_WINDOW_SECONDS = 60` (kickoff − 60s usable cutoff,
 issue #53 alignment), `T2_RUNNING_TIMEOUT_MINUTES = 60` (the claim lease
 equals the running timeout), `T2_DISPATCH_MAX_CLAIMS = 3`,
-`T2_DISPATCH_DEFAULT_BATCH = 3`. Recovery is bounded by the claim budget —
-there is no infinite reclaim loop. (`T2_SCHEDULE_GRACE_MINUTES = 30` remains
-exported only as the retired historical constant.)
+`T2_DISPATCH_DEFAULT_BATCH = 1` (production: the dispatcher claims **one
+candidate at a time** — the Agent worker consumes claimed jobs sequentially
+with no per-job start/ack mechanism, so a lease must protect only work
+actually started; pre-claiming siblings would strand them leased-but-
+never-worked until the kickoff−60s cutoff if the worker dies mid-job. An
+explicit larger `--batch-size` stays available as a diagnostics/manual
+opt-in and is never the production default). Recovery is bounded by the
+claim budget — there is no infinite reclaim loop.
+(`T2_SCHEDULE_GRACE_MINUTES = 30` remains exported only as the retired
+historical constant.)
 
 ## Operator setup (post-merge, once)
 
@@ -103,17 +110,25 @@ Prompt (consume due work only; never create scheduling state):
 ```text
 Run one Polymarket T-2 dispatcher tick: cd to the primary
 auto-polymarket-trader checkout, activate .venv, then run
-`python trader.py t2-dispatch --now --json`.
-For each claimed job, in claimed order: follow the job's prompt and run its
-exact `command` (the read-only candidate-scoped daily-run loop), complete the
-T-2 research source ladder, rerun until approve_trade / terminal no_trade /
-blocker, and — only for auto-enabled directives that reached an exact
-approve_trade snapshot — run only
+`python trader.py t2-dispatch --now --json` (default batch size 1 — one
+candidate per claim).
+If exactly one job is claimed, process it fully first: follow the job's
+prompt and run its exact `command` (the read-only candidate-scoped
+daily-run loop), complete the T-2 research source ladder, rerun until
+approve_trade / terminal no_trade / blocker, and — only for auto-enabled
+directives that reached an exact approve_trade snapshot — run only
 `python trader.py daily-auto-execute --workflow <id> --market <id> --json`.
+Only after that job reaches a terminal outcome, run
+`python trader.py t2-dispatch --now --json` again to claim the next due
+candidate, and repeat while it still claims a job and the session's time
+budget allows. Never claim multiple sequential jobs up front: the lease
+protects started work only, so if this session dies, untouched due
+siblings must stay scheduled for the next 15-minute tick.
 Never submit, cancel, replace, close, or reprice an order by any other path.
-Never create, modify, or delete cron or one-shot tasks. If the tick claims
-nothing, report nothing. If jobs were missed, report the missed run ids and
-their diagnostics.
+Never create, modify, or delete cron or one-shot tasks, and never pass
+--batch-size > 1 in production (that flag is a diagnostics/manual opt-in).
+If the tick claims nothing, report nothing. If jobs were missed, report
+the missed run ids and their diagnostics.
 ```
 
 With ticks every 15 minutes, a due candidate is normally claimed within 15

@@ -25,7 +25,9 @@
   prompt_file: prompts/t2-dispatch.md
   description: >
     固定 T-2 调度器：每 15 分钟认领到期 T-2 工作（python trader.py
-    t2-dispatch --now --json）并执行只读 research 循环。无 claimed 则静默。
+    t2-dispatch --now --json，默认 batch 1）并执行只读 research 循环：
+    一次只认领一个候选，完成后再重新调用认领下一个（loop-until-empty）。
+    租约只保护已开始的工作。无 claimed 则静默。
     绝不创建/修改/删除 cron 或 one-shot 任务。
 
 - name: "Polymarket 每日扫描（08:00主力+20:00补充）"

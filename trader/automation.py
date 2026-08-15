@@ -77,7 +77,14 @@ _T2_KICKOFF_OFFSET = timedelta(hours=2)
 _T2_USABLE_WINDOW_MARGIN = timedelta(seconds=60)
 T2_DISPATCH_LEASE_MINUTES = T2_RUNNING_TIMEOUT_MINUTES  # 60
 T2_DISPATCH_MAX_CLAIMS = 3
-T2_DISPATCH_DEFAULT_BATCH = 3
+# Production contract (issue #55, R3): the fixed recurring dispatcher claims
+# exactly ONE candidate per tick. The Agent worker consumes claimed jobs
+# sequentially and has no per-job start/ack mechanism, so a lease must protect
+# only work actually handed to the worker — pre-claiming due siblings would
+# strand them leased-but-never-worked (running until the kickoff-60s cutoff)
+# if the worker dies mid-job. A larger explicit --batch-size remains a
+# diagnostics/manual opt-in; it is never the production default.
+T2_DISPATCH_DEFAULT_BATCH = 1
 T2_DISPATCH_MAX_BATCH = 10
 # Issue #53 alignment: the T2 strategy itself expires at kickoff − 60s, so
 # that moment is also the durable scheduler's fail-closed boundary.
@@ -392,6 +399,14 @@ def claim_due_t2_work(
 ) -> T2DispatchClaim:
     """Claim due T-2 work ordered by scheduled_for (earliest kickoff first).
 
+    Production semantics: the default ``batch_size`` is 1 — one dispatcher
+    tick leases only the earliest due candidate, the worker processes it to
+    a terminal outcome, and the next invocation claims the next sibling
+    (loop-until-empty). The lease therefore protects only work actually
+    handed to/started by the worker; if the worker dies, untouched due
+    siblings remain ``scheduled`` and the next tick claims them immediately.
+    A larger explicit ``batch_size`` is a diagnostics/manual opt-in only.
+
     Bounded and idempotent: at most ``batch_size`` rows move from
     ``scheduled`` to ``running`` per pass, each guarded by an atomic
     ``UPDATE ... WHERE status = 'scheduled'`` so overlapping dispatcher
@@ -505,6 +520,11 @@ def dispatch_due_t2_work(
     batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
 ) -> T2DispatchResult:
     """One fixed dispatcher tick: reconcile, then claim due work.
+
+    Production contract (issue #55, R3): claims ONE candidate per tick
+    (default ``batch_size`` = 1). The Agent worker completes that candidate
+    fully, then re-invokes the tick for the next due candidate while the
+    job still has time; untouched due siblings never hold leases.
 
     Reconciliation first applies the existing usable-window/missed and
     expired-lease semantics (including bounded reclaim up to

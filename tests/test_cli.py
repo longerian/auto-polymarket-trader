@@ -956,6 +956,7 @@ class FakeT2DispatchCliApp:
 
 
 def test_issue55_t2_dispatch_tick_outputs_canonical_json(capsys):
+    from trader.automation import T2_DISPATCH_DEFAULT_BATCH
     from trader.cli import main
 
     app = FakeT2DispatchCliApp(
@@ -978,6 +979,10 @@ def test_issue55_t2_dispatch_tick_outputs_canonical_json(capsys):
     assert app.calls[0]["now_tick"] is True
     assert app.calls[0]["inspect_only"] is False
     assert app.calls[0]["batch_size"] == 5
+
+    # R3 production contract: the default invocation claims ONE candidate.
+    assert main(["t2-dispatch", "--now"], app=app) == 0
+    assert app.calls[1]["batch_size"] == T2_DISPATCH_DEFAULT_BATCH == 1
 
 
 def test_issue55_t2_dispatch_inspect_and_mode_validation(capsys):

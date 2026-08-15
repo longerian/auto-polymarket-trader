@@ -1020,8 +1020,101 @@ def test_issue55_batch_size_is_validated_and_bounded(operations):
         claim_due_t2_work(operations, now=NOW, batch_size=0)
     with pytest.raises(ValueError, match="batch_size"):
         claim_due_t2_work(operations, now=NOW, batch_size=99)
-    assert T2_DISPATCH_DEFAULT_BATCH == 3
+    # R3 production contract: the production default claims ONE candidate;
+    # a larger batch is only an explicit diagnostics/manual opt-in.
+    assert T2_DISPATCH_DEFAULT_BATCH == 1
     assert T2_DISPATCH_LEASE_MINUTES == 60
+
+
+def test_issue55_production_default_leases_only_one_candidate(operations):
+    """R3 regression: one dispatcher tick leases only the earliest candidate.
+
+    Three candidates are simultaneously due and still usable near their
+    cutoff. With production semantics (default batch) the tick claims only
+    the first; the untouched siblings stay ``scheduled`` with no lease, so
+    when the worker dies mid-job the next 15-minute tick claims each
+    remaining sibling immediately instead of finding them leased-but-
+    never-worked until the kickoff-60s cutoff.
+    """
+    kickoff_a = NOW + timedelta(hours=12)
+    _persist_scheduled_market(operations, "market-a", kickoff_a)
+    _persist_scheduled_market(
+        operations, "market-b", kickoff_a + timedelta(minutes=2)
+    )
+    _persist_scheduled_market(
+        operations, "market-c", kickoff_a + timedelta(minutes=4)
+    )
+
+    def scheduler_row(market_id: str):
+        return operations.conn.execute(
+            "SELECT status, claimed_at, lease_expires_at, claim_count "
+            "FROM automation_runs WHERE scope_key = ?",
+            (market_id,),
+        ).fetchone()
+
+    # Tick 1: all three due and tradable, minutes from the usable cutoff.
+    tick_1 = kickoff_a - timedelta(minutes=15)
+    result_1 = dispatch_due_t2_work(operations, now=tick_1)
+
+    assert [job.market_id for job in result_1.claimed] == ["market-a"]
+    assert result_1.claimed[0].claim_count == 1
+    for market_id in ("market-b", "market-c"):
+        sibling = scheduler_row(market_id)
+        assert sibling["status"] == "scheduled"
+        assert sibling["claimed_at"] is None
+        assert sibling["lease_expires_at"] is None
+        assert int(sibling["claim_count"]) == 0
+
+    # The worker dies before processing market-a: nothing completes, its
+    # 60-minute lease never expires inside this scenario — and that must
+    # not block the siblings it never touched.
+
+    tick_2 = tick_1 + timedelta(minutes=5)
+    result_2 = dispatch_due_t2_work(operations, now=tick_2)
+
+    assert [job.market_id for job in result_2.claimed] == ["market-b"]
+    assert result_2.claimed[0].claim_count == 1
+    assert scheduler_row("market-a")["status"] == "running"
+    third = scheduler_row("market-c")
+    assert third["status"] == "scheduled"
+    assert third["claimed_at"] is None
+
+    tick_3 = tick_2 + timedelta(minutes=5)
+    result_3 = dispatch_due_t2_work(operations, now=tick_3)
+
+    assert [job.market_id for job in result_3.claimed] == ["market-c"]
+    assert result_3.claimed[0].claim_count == 1
+    assert scheduler_row("market-a")["status"] == "running"
+    assert scheduler_row("market-b")["status"] == "running"
+
+    # Loop-until-empty: once every due candidate holds its own lease, a
+    # further production tick claims nothing new.
+    assert (
+        dispatch_due_t2_work(operations, now=tick_3 + timedelta(minutes=1)).claimed
+        == ()
+    )
+
+
+def test_issue55_explicit_larger_batch_remains_diagnostics_opt_in(operations):
+    """R3: an explicit --batch-size > 1 still works for diagnostics only."""
+    kickoff = NOW + timedelta(hours=6)
+    for index, market_id in enumerate(("market-a", "market-b", "market-c")):
+        _persist_scheduled_market(
+            operations, market_id, kickoff + timedelta(minutes=2 * index)
+        )
+
+    claim = claim_due_t2_work(
+        operations,
+        now=kickoff - timedelta(minutes=90),
+        batch_size=3,
+    )
+
+    assert [job.market_id for job in claim.claimed] == [
+        "market-a",
+        "market-b",
+        "market-c",
+    ]
+    assert all(job.claim_count == 1 for job in claim.claimed)
 
 
 def test_issue55_no_cron_write_or_one_shot_materialization_remains():
