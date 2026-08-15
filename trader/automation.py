@@ -7,6 +7,7 @@ from hashlib import sha256
 from typing import Literal
 from zoneinfo import ZoneInfo
 
+from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
 from trader.operations_models import (
     AutomationDirective,
     AutomationKind,
@@ -27,12 +28,18 @@ BASE_AUTOMATION_PROMPT = (
     "as durable scheduled work in project SQLite; the fixed recurring T-2 "
     "dispatcher job claims and runs due work via `python trader.py "
     "t2-dispatch --now --json`. Do not create, modify, or delete any platform "
-    "cron or one-shot task for T-2 directives. Complete at most the first "
-    "three unfinished candidates "
-    "from the research brief's automation priority batch per occurrence before "
-    "considering lower-priority candidates. If a legacy brief lacks that batch, "
-    "rank unfinished candidates by clearer market leadership and then earlier "
-    "kickoff, and complete at most three. If approval is required, display the "
+    "cron or one-shot task for T-2 directives. For T-24 research, consume the "
+    "machine-readable scan_batch block of the daily-run JSON output: complete "
+    "exactly the candidates listed in scan_batch.batch_keys (the bounded "
+    f"unfinished occurrence batch, at most {SCAN_RESEARCH_BATCH_LIMIT}, "
+    "deterministic priority order), "
+    "writing each research/<candidate>.json file before moving on — every "
+    "written file is a durable checkpoint, so never redo a candidate listed "
+    "in scan_batch.completed_keys. After the batch, rerun the same daily-run "
+    "command so finalize covers the finished candidates, then report the "
+    "returned scan_batch progress (completed / remaining / blocker) and stop "
+    "researching for this occurrence — the next scheduled occurrence resumes "
+    "from the durable remaining set. If approval is required, display the "
     "exact snapshot and tell the user to reply in that match-specific task."
 )
 

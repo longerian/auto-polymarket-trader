@@ -343,6 +343,16 @@ class CodexTraderApp:
             now=now,
             remote_writes_allowed=remote_writes_allowed,
         )
+        if workflow_source is WorkflowSource.AUTOMATION and market_id is None:
+            # Issue #54: the base occurrence payload carries the
+            # machine-readable scan_batch progress block (completed /
+            # remaining / bounded next batch / blockers), derived purely
+            # from durable checkpoint state, so the scan Agent — and any
+            # post-mortem after a timeout — sees exactly where the long
+            # research phase stands and never restarts it from scratch.
+            view = service.scan_batch_view(result.workflow_id, now=now)
+            if view is not None:
+                payload["scan_batch"] = view.payload()
         if (
             workflow_source is WorkflowSource.AUTOMATION
             and market_id is not None
@@ -379,6 +389,38 @@ class CodexTraderApp:
         return self._operations_payload(
             result, now=now, remote_writes_allowed=False
         )
+
+    def scan_progress(self, *, workflow_id: str | None) -> dict[str, Any]:
+        """Issue #54: read-only base-scan research progress projection.
+
+        Never advances the workflow and never touches a remote service:
+        reports the durable T-24 checkpoint state of one workflow — how
+        many candidates have completed research, how many remain inside
+        their usable window, the bounded next occurrence batch, and the
+        workflow-level blocker — so a timed-out or failed scan leaves a
+        machine-readable trail instead of a silent multi-slot gap.
+        Mirrors the ``scan_batch`` block of ``daily-run --source
+        automation --json`` without running the stage machine.
+        """
+
+        service = self._operations_builder(self, 48)
+        if workflow_id is None:
+            current = service.operations.latest_active_workflow()
+            if current is None:
+                raise LookupError("no active operations workflow")
+            workflow_id = current.id
+        run = service.operations.load_workflow(workflow_id)
+        view = service.scan_batch_view(workflow_id, now=self._wall_clock())
+        if view is None:
+            raise LookupError("workflow has no prepared T24 manifest")
+        return {
+            "command": "scan-progress",
+            "remote_writes_allowed": False,
+            "workflow_status": run.status.value,
+            "pending_action": run.pending_action,
+            "last_error": run.last_error,
+            **view.payload(),
+        }
 
     def daily_approve(
         self,
@@ -1354,6 +1396,12 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         # canonical JSON regardless of --json, like t2-dispatch.
         print(_canonical_json(result))
         return 0
+    if isinstance(result, dict) and args.command == "scan-progress":
+        # Issue #54: observability output is machine-readable progress
+        # state; always canonical JSON regardless of --json, like
+        # t2-dispatch / lifecycle-reconcile.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and (
         (args.command == "daily-run" and args.source == "automation")
         or args.command in {"daily-status", "diagnostics"}
@@ -1509,6 +1557,20 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     lifecycle_reconcile.add_argument("--json", action="store_true")
 
+    scan_progress = subcommands.add_parser(
+        "scan-progress",
+        help=(
+            "read-only base-scan research batch progress: completed / "
+            "remaining / bounded next batch / blocker (issue #54; never "
+            "a remote write)"
+        ),
+    )
+    scan_progress.add_argument(
+        "--workflow",
+        help="inspect one workflow (default: latest active)",
+    )
+    scan_progress.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -1641,6 +1703,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             dry_run=args.dry_run,
             apply=args.apply,
         )
+    if args.command == "scan-progress":
+        return app.scan_progress(workflow_id=args.workflow)
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)
     if args.command == "quote":

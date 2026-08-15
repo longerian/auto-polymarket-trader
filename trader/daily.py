@@ -32,6 +32,20 @@ BEIJING = timezone(timedelta(hours=8), "Asia/Shanghai")
 RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
 RUN_ID_PATTERN = re.compile(r"^\d{8}T\d{6}Z$")
 
+#: Issue #54: maximum unfinished T-24 candidates one base scan occurrence
+#: is handed for research (the bounded occurrence batch). The 8/15
+#: incident showed a full 23-candidate manifest physically cannot fit in
+#: one 600–900s gateway occurrence (the lone success ran 898s/900s), so
+#: an occurrence must be bounded and the remainder must survive as
+#: durable work for later occurrences. Eight candidates keeps the
+#: research phase around ~350–450s at the observed ~39s/candidate pace,
+#: leaving headroom in the shortest (600s) occurrence for sync, health,
+#: finalize, and reporting; 23 candidates then converge in three base
+#: occurrences (08:00 → 20:00 → next 08:00), well inside the 48-hour
+#: scan horizon. Consumed by ``scan_batch_view`` and mirrored in the
+#: research brief / scan prompt contract.
+SCAN_RESEARCH_BATCH_LIMIT = 8
+
 
 class DailyQuote(BaseModel):
     outcome: Outcome
@@ -1340,7 +1354,10 @@ def _research_brief(
     research_folder: str = "research",
 ) -> str:
     keys = ", ".join(candidate.candidate_key for candidate in manifest.candidates)
-    priority_candidates = _automation_research_priority(manifest, limit=3)
+    batch_limit = SCAN_RESEARCH_BATCH_LIMIT
+    priority_candidates = _automation_research_priority(
+        manifest, limit=batch_limit
+    )
     priority_lines = "\n".join(
         f"- {candidate.candidate_key}: {candidate.home_team} vs "
         f"{candidate.away_team} ({candidate.competition}; kickoff "
@@ -1371,11 +1388,16 @@ complete.
 
 ## Automation priority batch
 
-An unattended occurrence must complete at most the first three unfinished
-candidates from this batch before considering any lower-priority candidate. The
-order favors clearer current market leadership and then an earlier kickoff so
-bounded-loss strategy has a realistic chance to pass its deterministic market
-strength gate.
+An unattended occurrence must complete only the unfinished candidates
+listed in the machine-readable `scan_batch.batch_keys` field of the
+`daily-run --source automation --json` output — the bounded occurrence
+batch (at most {batch_limit} candidates, derived from the priority order
+below). Each written `research/<candidate-key>.json` file is a durable
+checkpoint: never redo a candidate whose file already exists; the next
+occurrence resumes from the remaining set. The order below favors
+clearer current market leadership and then an earlier kickoff so
+bounded-loss strategy has a realistic chance to pass its deterministic
+market strength gate.
 
 {priority_lines or '- none'}
 
@@ -1430,13 +1452,19 @@ as `{research_folder}/<candidate-key>.json` with this contract:
 """
 
 
-def _automation_research_priority(
+def rank_research_candidates(
     manifest: DailyManifest,
-    *,
-    limit: int,
 ) -> tuple[DailyCandidate, ...]:
-    if limit <= 0:
-        return ()
+    """Deterministic research priority order over manifest candidates.
+
+    Issue #54: the single ranking consumed by both the static
+    research-brief priority hint and the machine-readable ``scan_batch``
+    handed to each base scan occurrence — clearer current market
+    leadership first (larger top-quote gap, then higher top quote),
+    then earlier kickoff, then candidate key as the total-order
+    tiebreaker. Repeated invocations over the same manifest produce
+    the identical order, so batch selection is idempotent.
+    """
 
     def market_signal(candidate: DailyCandidate) -> tuple[Decimal, Decimal]:
         prices: list[Decimal] = []
@@ -1467,7 +1495,17 @@ def _automation_research_priority(
             candidate.candidate_key,
         ),
     )
-    return tuple(ranked[:limit])
+    return tuple(ranked)
+
+
+def _automation_research_priority(
+    manifest: DailyManifest,
+    *,
+    limit: int,
+) -> tuple[DailyCandidate, ...]:
+    if limit <= 0:
+        return ()
+    return rank_research_candidates(manifest)[:limit]
 
 
 def _t2_research_brief(manifest: DailyManifest) -> str:

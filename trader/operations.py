@@ -29,8 +29,10 @@ from trader.daily import (
     DailyFinalizeResult,
     DailyManifest,
     DailyPrepareResult,
+    SCAN_RESEARCH_BATCH_LIMIT,
     T2FinalizeResult,
     T2PrepareResult,
+    rank_research_candidates,
 )
 from trader.execution import SafeOperatorError, StrategyPreflightReport
 from trader.operations_models import (
@@ -242,6 +244,59 @@ class LifecycleReconcileReport:
     proposals: tuple[LifecycleProposal, ...] = ()
     applied: tuple[LifecycleProposal, ...] = ()
     skipped: tuple[LifecycleSkip, ...] = ()
+
+
+@dataclass(frozen=True)
+class ScanBatchView:
+    """Issue #54: machine-readable base-scan research progress.
+
+    A pure read-side projection of the durable T-24 checkpoint state
+    (manifest + on-disk research files + usable windows) for one base
+    workflow. ``batch_keys`` is the bounded unfinished occurrence batch
+    in the deterministic :func:`rank_research_candidates` priority
+    order; ``researched_keys`` lists the candidates whose research file
+    is already durably persisted (never redo them); ``malformed_keys``
+    and ``window_closed_keys`` fail closed to investigation / #53
+    expiry semantics instead of being blindly re-researched. Selection
+    is derived entirely from durable state, so repeated invocations
+    and retries are idempotent and the next occurrence always resumes
+    from the remaining unfinished set.
+    """
+
+    workflow_id: str
+    manifest_run_id: str
+    research_dir: str
+    workflow_stage: str
+    batch_limit: int = SCAN_RESEARCH_BATCH_LIMIT
+    total_candidates: int = 0
+    researched_keys: tuple[str, ...] = ()
+    remaining_keys: tuple[str, ...] = ()
+    batch_keys: tuple[str, ...] = ()
+    window_closed_keys: tuple[str, ...] = ()
+    malformed_keys: tuple[str, ...] = ()
+    research_complete: bool = False
+
+    def payload(self) -> dict[str, Any]:
+        """Canonical JSON-ready progress block (completed / remaining /
+        batch / blockers) consumed by the scan Agent prompt and the
+        ``scan-progress`` observability command (issue #54)."""
+
+        return {
+            "workflow_id": self.workflow_id,
+            "manifest_run_id": self.manifest_run_id,
+            "research_dir": self.research_dir,
+            "workflow_stage": self.workflow_stage,
+            "batch_limit": self.batch_limit,
+            "total_candidates": self.total_candidates,
+            "completed": len(self.researched_keys),
+            "completed_keys": list(self.researched_keys),
+            "remaining": len(self.remaining_keys),
+            "remaining_keys": list(self.remaining_keys),
+            "batch_keys": list(self.batch_keys),
+            "window_closed_keys": list(self.window_closed_keys),
+            "malformed_keys": list(self.malformed_keys),
+            "research_complete": self.research_complete,
+        }
 
 
 class DailyOperationsService:
@@ -803,6 +858,91 @@ class DailyOperationsService:
             )
         return self.operations.latest_active_workflow()
 
+    def scan_batch_view(
+        self, workflow_id: str, *, now: datetime
+    ) -> ScanBatchView | None:
+        """Issue #54: project the durable base-scan research state.
+
+        Pure read over the workflow's prepared T-24 manifest and the
+        research files on disk — the exact artifacts the #53
+        candidate-scoped lineage machinery already treats as the
+        per-candidate checkpoint. Returns ``None`` when the workflow
+        has no completed ``prepare_t24`` attempt (nothing scanned yet).
+
+        Determinism and idempotency: the remaining set and the bounded
+        batch are recomputed from durable state on every call, ordered
+        by :func:`rank_research_candidates`; nothing is selected from
+        in-memory or session-local state, so a retry, a timeout, or a
+        later occurrence all hand out the identical next batch until
+        research files land, and never re-hand out a candidate whose
+        research file already exists.
+        """
+
+        now = _utc_datetime(now)
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return None
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+        except (KeyError, OSError, ValueError):
+            return None
+        research_dir = Path(str(prepared.output.get("research_dir", "")))
+        run = self.operations.load_workflow(workflow_id)
+
+        researched: list[str] = []
+        malformed: list[str] = []
+        for candidate in manifest.candidates:
+            path = research_dir / f"{candidate.candidate_key}.json"
+            if not path.is_file():
+                continue
+            try:
+                payload = json.loads(path.read_text(encoding="utf-8"))
+                if not isinstance(payload, Mapping):
+                    raise ValueError("research document must be a JSON object")
+            except (OSError, UnicodeError, ValueError):
+                # Issue #53 R2 semantics: a malformed file fails its own
+                # candidate closed for investigation; it is neither
+                # counted completed nor blindly re-researched.
+                malformed.append(candidate.candidate_key)
+                continue
+            researched.append(candidate.candidate_key)
+
+        researched_set = set(researched)
+        malformed_set = set(malformed)
+        ranked = rank_research_candidates(manifest)
+        remaining = tuple(
+            candidate.candidate_key
+            for candidate in ranked
+            if candidate.candidate_key not in researched_set
+            and candidate.candidate_key not in malformed_set
+            and not _candidate_window_closed(candidate, now)
+        )
+        window_closed = tuple(
+            candidate.candidate_key
+            for candidate in manifest.candidates
+            if candidate.candidate_key not in researched_set
+            and candidate.candidate_key not in malformed_set
+            and _candidate_window_closed(candidate, now)
+        )
+        return ScanBatchView(
+            workflow_id=workflow_id,
+            manifest_run_id=str(prepared.output.get("run_id", "")),
+            research_dir=str(research_dir),
+            workflow_stage=run.stage.value,
+            batch_limit=SCAN_RESEARCH_BATCH_LIMIT,
+            total_candidates=len(manifest.candidates),
+            researched_keys=tuple(researched),
+            remaining_keys=remaining,
+            batch_keys=remaining[:SCAN_RESEARCH_BATCH_LIMIT],
+            window_closed_keys=window_closed,
+            malformed_keys=tuple(malformed),
+            research_complete=not remaining and not malformed,
+        )
+
     def _lifecycle_fail_closed_skip(
         self, run: WorkflowRun
     ) -> LifecycleSkip | None:
@@ -1211,6 +1351,26 @@ class DailyOperationsService:
                 finding=finding,
                 now=now,
             )
+        if directive.kind is AutomationKind.BASE:
+            # Issue #54: every base occurrence — success, bounded-batch
+            # progress, or failure — leaves a durable machine-readable
+            # progress snapshot in the audit trail, so a timed-out or
+            # crashing scan can never silently strand multi-slot gaps:
+            # the next occurrence (or an operator running scan-progress)
+            # sees exactly how many candidates completed, how many
+            # remain, and what blocked the run.
+            view = self.scan_batch_view(result.workflow_id, now=now)
+            if view is not None:
+                self.operations.storage.record_audit(
+                    "base_scan_batch_progress",
+                    {
+                        **view.payload(),
+                        "required_action": visible.required_action,
+                        "blockers": list(visible.blockers),
+                        "workflow_status": visible.status.value,
+                    },
+                    now,
+                )
         return visible
 
     def _t2_directive(
