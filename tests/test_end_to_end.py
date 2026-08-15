@@ -157,6 +157,10 @@ class FakeOperationsService:
         self.calls.append(("candidate", workflow_id, market_id))
         return "m001"
 
+    def candidate_key_for_strategy(self, workflow_id, strategy_id):
+        self.calls.append(("candidate-strategy", workflow_id, strategy_id))
+        return "m001"
+
     def resume(self, workflow_id, *, now, candidate_key=None, background=False):
         self.calls.append(
             ("resume", workflow_id, now, candidate_key, background)
@@ -1582,4 +1586,248 @@ def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
     assert executed["workflow_id"] == created.workflow_id
     assert executed["strategy_id"] == "strategy-m001"
     assert payload["remote_writes_allowed"] is True
+    storage.close()
+
+
+def test_daily_auto_execute_reaches_execution_despite_mutated_sibling_research(
+    tmp_path, monkeypatch
+):
+    """Issue #53 R2 (review blocker 2): at the batch approval state, a
+    sibling's mutated T24 research must not block the ready candidate's
+    auto execution — daily_auto_execute(A) still reaches the
+    AutoExecutionService path."""
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from test_operations import NOW as OPS_NOW
+    from test_operations import FakeActions as OpsFakeActions
+    from test_operations import _write_research as ops_write_research
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.models import ExecutionMode
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = OpsFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", OPS_NOW + timedelta(hours=4)),
+            ("m002", "market-2", OPS_NOW + timedelta(hours=5)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=OPS_NOW)
+    ops_write_research(actions, "m001")
+    ops_write_research(actions, "m002")
+    service.resume(created.workflow_id, now=OPS_NOW)
+    early = OPS_NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    ops_write_research(actions, "m001", phase="T2")
+    finalized = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert finalized.required_action == "approve_trade"
+    b_fire = OPS_NOW + timedelta(hours=3)
+    service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
+    ops_write_research(actions, "m002", phase="T2")
+    actions.recommend_t2 = False  # m002 finalizes with no recommendation
+    service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.WAITING
+    assert run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+
+    # Mutate only the sibling's T24 research at the approval state.
+    (actions.run_dir / "research" / "m002.json").write_text(
+        json.dumps({"candidate_key": "m002", "revision": 2}),
+        encoding="utf-8",
+    )
+    # The workflow-wide view reports the allowed batch inconsistency.
+    assert (
+        service.status(created.workflow_id).required_action == "investigate"
+    )
+
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    executed = {}
+
+    class FakeAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            executed["workflow_id"] = workflow_id
+            executed["strategy_id"] = strategy_id
+            assert now.tzinfo is not None
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(fingerprint="f" * 64),
+                remote_order_id="remote-1",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FakeAutoExecutionService)
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: FakeLive(),
+        operations_builder=lambda _app, _hours: service,
+        approval_builder=lambda _app: FakeApprovalService(),
+    )
+    app.config.trading.mode = ExecutionMode.AUTO
+    app.config.auto_trading.enabled = True
+
+    payload = app.daily_auto_execute(
+        workflow_id=created.workflow_id, market_id="market-1"
+    )
+
+    # m001 still reached the AutoExecutionService path despite m002's
+    # mutated research flipping the workflow-wide view to investigate.
+    assert payload["status"] == "eligible"
+    assert payload["required_action"] == "none"
+    assert payload["candidate_key"] == "m001"
+    assert executed["workflow_id"] == created.workflow_id
+    assert executed["strategy_id"] == "strategy-m001"
+    assert payload["remote_writes_allowed"] is True
+    storage.close()
+
+
+def _issue53_manual_approval_state(tmp_path):
+    """Issue #53 R3 setup: A (m001) finalized T2 with a READY preflight,
+    B (m002) finalized T2 with no trade (batch WAITING/
+    AWAITING_TRADE_APPROVAL), then only B's T24 research is mutated so
+    the workflow-wide view reports investigate while status(A) stays
+    approve_trade. Mirrors the R2 auto-execution setup."""
+    from test_operations import NOW as OPS_NOW
+    from test_operations import FakeActions as OpsFakeActions
+    from test_operations import _write_research as ops_write_research
+
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = OpsFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", OPS_NOW + timedelta(hours=4)),
+            ("m002", "market-2", OPS_NOW + timedelta(hours=5)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=OPS_NOW)
+    ops_write_research(actions, "m001")
+    ops_write_research(actions, "m002")
+    service.resume(created.workflow_id, now=OPS_NOW)
+    early = OPS_NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    ops_write_research(actions, "m001", phase="T2")
+    finalized = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert finalized.required_action == "approve_trade"
+    b_fire = OPS_NOW + timedelta(hours=3)
+    service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
+    ops_write_research(actions, "m002", phase="T2")
+    actions.recommend_t2 = False  # m002 finalizes with no recommendation
+    service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
+    # Mutate only the sibling's T24 research at the approval state.
+    (actions.run_dir / "research" / "m002.json").write_text(
+        json.dumps({"candidate_key": "m002", "revision": 2}),
+        encoding="utf-8",
+    )
+    approval = FakeApprovalService()
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+        operations_builder=lambda _app, _hours: service,
+        approval_builder=lambda _app: approval,
+    )
+    return storage, service, created.workflow_id, approval, live, app
+
+
+def test_daily_approve_reaches_execution_despite_mutated_sibling_research(
+    tmp_path,
+):
+    """Issue #53 R3 (review blocker): manual daily_approve(A) must use the
+    candidate-scoped approval status exactly like daily_auto_execute, so a
+    sibling's mutated T24 research (workflow-wide investigate) does not
+    block approving the ready candidate through the approval service."""
+    storage, service, workflow_id, approval, live, app = (
+        _issue53_manual_approval_state(tmp_path)
+    )
+
+    # Review R2/R3 precondition: workflow-wide status reports the allowed
+    # batch inconsistency while the candidate-scoped view stays approvable.
+    assert service.status(workflow_id).required_action == "investigate"
+    scoped = service.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action == "approve_trade"
+    assert scoped.approval_context["strategy_id"] == "strategy-m001"
+
+    result = app.daily_approve(
+        workflow_id=workflow_id,
+        strategy_id="strategy-m001",
+        fingerprint="b" * 64,
+        phrase="approve the current strategy",
+    )
+
+    # The ready candidate reached the approval-service execution path.
+    assert result["remote_order_id"] == "remote-1"
+    assert result["status"] == "live"
+    assert result["remote_writes_allowed"] is True
+    assert [call[0] for call in approval.calls] == ["prepare", "approve"]
+    assert approval.calls[-1][2] == "strategy-m001"
+    storage.close()
+
+
+def test_daily_approve_fails_closed_when_strategy_is_not_bound_to_candidate(
+    tmp_path,
+):
+    """Issue #53 R3: a strategy that cannot be uniquely bound to a
+    candidate of this workflow fails closed before any snapshot or
+    execution attempt."""
+    from trader.execution import SafeOperatorError
+
+    storage, service, workflow_id, approval, live, app = (
+        _issue53_manual_approval_state(tmp_path)
+    )
+
+    with pytest.raises(SafeOperatorError) as caught:
+        app.daily_approve(
+            workflow_id=workflow_id,
+            strategy_id="strategy-unknown",
+            fingerprint="b" * 64,
+            phrase="approve the current strategy",
+        )
+    assert caught.value.code == "strategy_not_bound_to_candidate"
+    # Nothing was prepared or executed: safe non-executing failure.
+    assert approval.calls == []
+    assert live.post_count == 0
     storage.close()

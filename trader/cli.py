@@ -341,7 +341,21 @@ class CodexTraderApp:
         phrase: str,
     ) -> dict[str, Any]:
         service = self._operations_builder(self, 48)
-        workflow = service.status(workflow_id)
+        # Issue #53 R3: manual approval uses the same candidate-scoped
+        # approval status as automatic execution. The strategy is resolved
+        # to its candidate from this workflow's own completed stage
+        # evidence (never parsed from the strategy-id string) and fails
+        # closed when it cannot be uniquely bound.
+        try:
+            candidate_key = service.candidate_key_for_strategy(
+                workflow_id, strategy_id
+            )
+        except (LookupError, ValueError) as exc:
+            raise SafeOperatorError(
+                "strategy_not_bound_to_candidate",
+                "strategy is not uniquely bound to a workflow candidate",
+            ) from exc
+        workflow = service.status(workflow_id, candidate_key=candidate_key)
         if workflow.required_action != "approve_trade":
             raise SafeOperatorError(
                 "workflow_not_awaiting_approval",

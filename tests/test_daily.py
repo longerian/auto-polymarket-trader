@@ -1135,7 +1135,12 @@ def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
 def test_finalize_t2_blocks_new_strategy_when_t24_order_is_still_open(
     tmp_path, storage
 ) -> None:
-    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    # Issue #53: kickoff shifted from +2h to +2h30m so the T24 strategy
+    # finalized at NOW is not born-expired at the valid_until boundary
+    # (kickoff − 2h == NOW) — strategies with valid_until <= now are no
+    # longer persisted. The stale-open-order T2 path under test needs a
+    # still-open window at the T2 finalize moment (NOW + 30m).
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2, minutes=30))
     public = FakePublic([market])
     prepared = prepare_daily_run(
         storage, public, ("epl",), tmp_path / "runs", 24, NOW
@@ -1356,3 +1361,115 @@ def _preflight_report(
         blockers=blockers,
         draft=draft,
     )
+
+
+# ── Issue #53: never persist born-expired strategies ──
+
+
+def test_issue53_born_expired_t24_strategy_is_not_persisted(tmp_path, storage):
+    """Requirement 7: a T24 finalize whose valid_until (kickoff − 2h) is
+    already in the past must record no_trade and persist nothing — no
+    research row, no strategy rows, no preflight calls."""
+    prepared = _prepare_one(tmp_path, storage)
+    # _prepare_one's market kicks off NOW + 5h; rewrite the manifest to a
+    # market kicking off in 1h so T24 valid_until (NOW − 1h) is past.
+    kickoff = NOW + timedelta(hours=1)
+    manifest = DailyManifest.model_validate_json(
+        prepared.candidates_json.read_text(encoding="utf-8")
+    )
+    refreshed = manifest.model_copy(
+        update={
+            "candidates": (
+                manifest.candidates[0].model_copy(
+                    update={
+                        "kickoff_utc": kickoff,
+                    }
+                ),
+            )
+        }
+    )
+    prepared.candidates_json.write_text(
+        refreshed.model_dump_json(), encoding="utf-8"
+    )
+    _write_research(prepared.research_dir / "m001.json", "m1")
+
+    def preflight(strategy_id, now):
+        raise AssertionError("preflight must not run for a born-expired window")
+
+    result = finalize_daily_run(
+        storage=storage,
+        config=_config(),
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=preflight,
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert decision.recommended_strategy_id is None
+    assert decision.strategies == ()
+    assert any(
+        "trading window closed" in blocker for blocker in decision.blockers
+    )
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 0
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 0
+
+
+def test_issue53_born_expired_t2_strategy_is_not_persisted(tmp_path, storage):
+    """Requirement 7 (T2 variant): a T2 finalize past kickoff − 60s must
+    record no_trade and persist nothing on top of the T24 selection."""
+    kickoff = NOW + timedelta(hours=2, minutes=30)
+    market = _market("m1", "Home", "Away", kickoff)
+    public = FakePublic([market])
+    t24_at = NOW - timedelta(hours=1)
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, t24_at
+    )
+    _write_research(prepared.research_dir / "m001.json", "m1")
+    daily = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        t24_at,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+    )
+    assert daily.plan.candidates[0].decision == "recommend"
+
+    recheck = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        NOW + timedelta(minutes=30),
+    )
+    _write_research(recheck.research_dir / "m001.json", "m1")
+
+    # Finalize past kickoff − 60s: nothing new may be persisted.
+    late = kickoff + timedelta(seconds=1)
+    result = finalize_t2_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        late,
+        lambda strategy_id, now: pytest.fail(
+            "preflight must not run for a born-expired window"
+        ),
+    )
+
+    decision = result.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert decision.recommended_strategy_id is None
+    assert decision.strategies == ()
+    assert any(
+        "trading window closed" in blocker for blocker in decision.blockers
+    )
+    # Only the T24 strategy row remains; no T2 row was ever written.
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 1
+    storage_strategy = storage.conn.execute(
+        "SELECT decision_phase FROM strategies"
+    ).fetchone()
+    assert str(storage_strategy["decision_phase"]) == "T24"
