@@ -645,6 +645,31 @@ def _finalize_candidate(
             recommended_strategy_id=None,
         )
 
+    # Issue #53: reject born-expired persistence. If the strategy's
+    # valid_until for this phase is already in the past, persisting it
+    # would only write a row that preflight must immediately block
+    # ("strategy expired") and feed the duplicate-data problem
+    # (#28/#45). Record the terminal no_trade outcome with an explicit
+    # blocker and persist nothing: no research row, no strategy rows,
+    # no preflight calls. This also stops post-kickoff finalize churn.
+    expiry = strategy_expiry(market.kickoff_at, phase)
+    if expiry <= now.astimezone(UTC):
+        return DailyCandidateDecision(
+            candidate_key=candidate.candidate_key,
+            market_id=candidate.market_id,
+            match=match,
+            research_status="accepted",
+            research=research,
+            decision="no_trade",
+            blockers=(
+                "trading window closed at "
+                f"{expiry.isoformat().replace('+00:00', 'Z')}; "
+                "strategy would be born-expired",
+            ),
+            strategies=(),
+            recommended_strategy_id=None,
+        )
+
     research_id = f"daily-{run_id}-{candidate.candidate_key}{strategy_infix}"
     storage.save_research(research_id, phase, research, now)
     candidate_blocker = global_blocker

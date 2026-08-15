@@ -1135,7 +1135,12 @@ def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
 def test_finalize_t2_blocks_new_strategy_when_t24_order_is_still_open(
     tmp_path, storage
 ) -> None:
-    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2))
+    # Issue #53: kickoff shifted from +2h to +2h30m so the T24 strategy
+    # finalized at NOW is not born-expired at the valid_until boundary
+    # (kickoff − 2h == NOW) — strategies with valid_until <= now are no
+    # longer persisted. The stale-open-order T2 path under test needs a
+    # still-open window at the T2 finalize moment (NOW + 30m).
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=2, minutes=30))
     public = FakePublic([market])
     prepared = prepare_daily_run(
         storage, public, ("epl",), tmp_path / "runs", 24, NOW
