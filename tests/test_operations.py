@@ -1,6 +1,7 @@
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
@@ -12,12 +13,13 @@ from trader.daily import (
     DailyFinalizeResult,
     DailyManifest,
     DailyPrepareResult,
+    DailyQuote,
     DailyStrategyPlan,
     T2FinalizeResult,
     T2PrepareResult,
 )
 from trader.execution import ExecutionRejected
-from trader.models import StrategyMode
+from trader.models import Outcome, StrategyMode
 from trader.operations import DailyOperationsService
 from trader.operations_models import (
     DiagnosticSeverity,
@@ -4666,7 +4668,10 @@ def test_issue54_multiple_occurrences_converge_all_eligible_candidates(
 ):
     """Criterion 5: repeated bounded occurrences eventually converge to
     complete every eligible (window-open) candidate — 23 candidates in
-    three batches, no re-runs."""
+    three batches, no re-runs. The slot grid below (t₀ → t₀+6h →
+    t₀+12h) is the ACTUAL deployed production cadence (issue #54 R2:
+    00/06/12/18 Beijing, cron `0 */6 * * *`), not a favorable
+    simulation."""
     service, actions, operations, storage = _issue54_service(tmp_path)
     created = service.create(
         source=WorkflowSource.AUTOMATION, now=NOW, background=True
@@ -4701,6 +4706,7 @@ def test_issue54_multiple_occurrences_converge_all_eligible_candidates(
     assert view.research_complete is True
     assert len(view.completed_keys) == 23
     assert view.remaining_keys == ()
+    assert view.window_closed_keys == ()
     # The scan itself never re-ran. Finalize is idempotent and ran once
     # for the first batch (stage still awaiting_t24_research) and once
     # more at convergence when the last pending research landed — the
@@ -4868,4 +4874,192 @@ def test_issue54_expired_checkpoint_owner_is_not_resurrected_by_selection(
     assert persisted.status is WorkflowStatus.COMPLETED
     assert persisted.pending_action is None
     assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 1
+    storage.close()
+
+
+# ── Issue #54 R2 (review 4943983201 blocker 2): real cadence + deadline ──
+
+
+def _issue54_leadership_quotes(gap: Decimal):
+    """Two-sided quotes whose top-quote gap is exactly `gap` (HOME mid
+    0.50 + gap/2, AWAY mid 0.50 − gap/2), so the manifest's market
+    leadership ranking can diverge from kickoff order on purpose."""
+
+    def quote(outcome, bid, ask):
+        return DailyQuote(
+            outcome=outcome,
+            yes_token_id=f"yes-{outcome.value}",
+            no_token_id=f"no-{outcome.value}",
+            best_bid=bid,
+            best_ask=ask,
+            no_bid=Decimal("1") - ask,
+            no_ask=Decimal("1") - bid,
+            yes_spread=ask - bid,
+            no_spread=ask - bid,
+            min_order_size=Decimal("1"),
+            tick_size=Decimal("0.01"),
+        )
+
+    top_mid = Decimal("0.50") + gap / Decimal("2")
+    second_mid = Decimal("0.50") - gap / Decimal("2")
+    half_spread = Decimal("0.01")
+    return (
+        quote(
+            Outcome.HOME,
+            top_mid - half_spread,
+            top_mid + half_spread,
+        ),
+        quote(
+            Outcome.AWAY,
+            second_mid - half_spread,
+            second_mid + half_spread,
+        ),
+    )
+
+
+class _Issue54QuotedActions(HardenedFakeActions):
+    """Manifest candidates carry explicit quotes: leadership (top-quote
+    gap) is `index/100` for candidate number `index`, decoupled from
+    kickoff order."""
+
+    def prepare_t24(self, hours, now, *, excluded_market_ids=()):
+        result = super().prepare_t24(
+            hours, now, excluded_market_ids=excluded_market_ids
+        )
+        manifest = DailyManifest.model_validate_json(
+            result.candidates_json.read_text(encoding="utf-8")
+        )
+        quoted = tuple(
+            candidate.model_copy(
+                update={
+                    "quotes": _issue54_leadership_quotes(
+                        Decimal(index) / Decimal("100")
+                    )
+                }
+            )
+            for index, candidate in enumerate(
+                manifest.candidates, start=1
+            )
+        )
+        manifest = manifest.model_copy(update={"candidates": quoted})
+        result.candidates_json.write_text(
+            manifest.model_dump_json(), encoding="utf-8"
+        )
+        return result
+
+
+def _issue54_quoted_service(tmp_path, count: int = 23):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = _Issue54QuotedActions(
+        tmp_path / "runs", candidates=_issue54_candidates(count)
+    )
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    return service, actions, operations, storage
+
+
+def test_issue54_real_cadence_no_initially_serviceable_candidate_starves(
+    tmp_path,
+):
+    """Issue #54 R2 (review 4943983201 blocker 2, regression 1): at the
+    ACTUAL deployed cadence (one base occurrence every 6h — the
+    00/06/12/18 contract) with market leadership INVERSE to deadlines
+    (m001 kicks off first and weakest, m023 last and strongest), every
+    initially serviceable candidate must be handed out strictly before
+    its kickoff−60s cutoff. Leadership-only ordering starves m001..m006
+    behind stronger later-kickoff siblings; the deadline tier must not.
+    """
+    service, actions, operations, storage = _issue54_quoted_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    kickoffs = {
+        f"m{index:03d}": NOW + timedelta(hours=6 + index)
+        for index in range(1, 24)
+    }
+
+    handed_out_at: dict[str, datetime] = {}
+    occurrences = 0
+    while True:
+        # The deployed slot grid: t0, t0+6h, t0+12h, ...
+        slot = NOW + timedelta(hours=occurrences * 6)
+        view = service.scan_batch_view(created.workflow_id, now=slot)
+        if view.research_complete:
+            break
+        assert occurrences < 5, "bounded batches must converge"
+        assert len(view.batch_keys) <= view.batch_limit
+        for key in view.batch_keys:
+            assert key not in handed_out_at, "candidate re-handed out"
+            handed_out_at[key] = slot
+            _write_research(actions, key)
+        service.resume(
+            created.workflow_id, now=slot, background=True
+        )
+        occurrences += 1
+
+    # All 23 candidates converged in three 6-hour slots — none was
+    # silently dropped as window-closed backlog starvation.
+    assert occurrences == 3
+    assert len(handed_out_at) == 23
+    final_view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert final_view.research_complete is True
+    assert final_view.window_closed_keys == ()
+    assert len(final_view.completed_keys) == 23
+    # The deadline contract itself: every candidate was handed out
+    # strictly before its kickoff−60s usable cutoff.
+    for key, handed_at in handed_out_at.items():
+        assert handed_at < kickoffs[key] - timedelta(seconds=60)
+    storage.close()
+
+
+def test_issue54_deadline_tier_outranks_leadership_within_batch(tmp_path):
+    """Issue #54 R2 (review 4943983201 blocker 2, regression 2): a
+    weaker-market but earlier-deadline candidate (cutoff before the
+    NEXT 6-hour occurrence) competes with 8 later stronger-market
+    candidates: the deterministic ranking must serve it in the CURRENT
+    batch — first, ahead of every stronger sibling — instead of
+    silently starving the deadline behind the leadership queue."""
+    service, actions, operations, storage = _issue54_quoted_service(
+        tmp_path, count=9
+    )
+    # Fixture: 23-style keys m001..m009 with kickoffs NOW+7h..NOW+15h
+    # and leadership m001 weakest .. m009 strongest. Re-anchor m001 to
+    # NOW+5h30m: its cutoff (NOW+5h29m) falls before the next slot
+    # (NOW+6h), so the current occurrence is its last serviceable one.
+    actions.candidates = tuple(
+        (
+            f"m{index:03d}",
+            f"market-{index}",
+            NOW + timedelta(minutes=330) if index == 1 else NOW
+            + timedelta(hours=6 + index),
+        )
+        for index in range(1, 10)
+    )
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert len(view.batch_keys) == view.batch_limit == 8
+    # The weak-leadership urgent candidate is served FIRST in batch 1.
+    assert view.batch_keys[0] == "m001"
+    assert "m001" in view.batch_keys
+    # The remaining strong-leadership candidates fill the rest of the
+    # batch in leadership order (m009 strongest first).
+    assert view.batch_keys[1:] == tuple(
+        f"m{index:03d}" for index in range(9, 2, -1)
+    )
+    assert view.remaining_keys[-1] == "m002"
+
+    # Research batch 1 exactly as the occurrence Agent does; the next
+    # slot then never sees m001 as window-closed backlog starvation.
+    for key in view.batch_keys:
+        _write_research(actions, key)
+    next_slot = NOW + timedelta(hours=6)
+    service.resume(created.workflow_id, now=next_slot, background=True)
+    second = service.scan_batch_view(created.workflow_id, now=next_slot)
+    assert "m001" in second.completed_keys
+    assert "m001" not in second.window_closed_keys
+    assert second.batch_keys == ("m002",)
     storage.close()

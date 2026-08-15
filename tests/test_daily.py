@@ -1490,3 +1490,75 @@ def test_issue53_born_expired_t2_strategy_is_not_persisted(tmp_path, storage):
         "SELECT decision_phase FROM strategies"
     ).fetchone()
     assert str(storage_strategy["decision_phase"]) == "T24"
+
+
+def test_research_brief_deadline_tier_places_last_serviceable_slot_first(
+    tmp_path, storage
+):
+    """Issue #54 R2 (review 4943983201 blocker 2): the static priority
+    hint uses the same deadline-aware ranking as the authoritative
+    scan_batch — a weak-leadership candidate whose kickoff−60s cutoff
+    falls before the next 6-hour base occurrence is listed FIRST, ahead
+    of stronger-leadership later-kickoff markets, so a bounded
+    occurrence cannot starve an initially serviceable candidate."""
+    from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+
+    def market(market_id: str, team: str, kickoff, gap: str):
+        value = _market(market_id, team, f"{team} Away", kickoff)
+        top_mid = Decimal("0.50") + Decimal(gap) / Decimal("2")
+        second_mid = Decimal("0.50") - Decimal(gap) / Decimal("2")
+        half = Decimal("0.01")
+        return value.model_copy(
+            update={
+                "quotes": (
+                    _quote(
+                        Outcome.HOME,
+                        str(top_mid - half),
+                        str(top_mid + half),
+                    ),
+                    _quote(
+                        Outcome.DRAW,
+                        "0.09",
+                        "0.11",
+                    ),
+                    _quote(
+                        Outcome.AWAY,
+                        str(second_mid - half),
+                        str(second_mid + half),
+                    ),
+                )
+            }
+        )
+
+    # The urgent candidate: kickoff NOW+5h30m (cutoff NOW+5h29m, before
+    # the next slot NOW+6h) but the WEAKEST leadership; eight stronger
+    # leaders kick off NOW+20h..NOW+27h.
+    markets = [market("m-urgent", "Urgent", NOW + timedelta(minutes=330), "0.02")]
+    markets += [
+        market(
+            f"m-strong-{index}",
+            f"Strong{index}",
+            NOW + timedelta(hours=20 + index),
+            f"0.1{index}",
+        )
+        for index in range(1, 9)
+    ]
+
+    result = prepare_daily_run(
+        storage,
+        FakePublic(markets),
+        ("epl",),
+        tmp_path / "runs",
+        48,
+        NOW,
+    )
+
+    brief = result.research_brief.read_text(encoding="utf-8")
+    priority = brief.split("## Automation priority batch", 1)[1].split(
+        "## Required source process", 1
+    )[0]
+    assert "last serviceable slot" in priority
+    listed = [line for line in priority.splitlines() if line.startswith("- ")]
+    assert len(listed) == SCAN_RESEARCH_BATCH_LIMIT
+    # The weak-leadership urgent candidate leads the bounded hint.
+    assert listed[0].startswith("- m001: Urgent")

@@ -174,6 +174,22 @@ the durable remaining set — never from scratch. Timeouts leave a durable
 `python trader.py scan-progress --json` command projects the same state for
 post-mortems. Full policy and payload contract:
 [automation.md "Base scan bounded batches"](automation.md#base-scan-bounded-batches--durable-checkpointresume-issue-54).
+
+Cadence + deadline policy (issue #54 R2, review 4943983201): exactly ONE
+production cadence exists — a fixed base occurrence **every 6 hours at
+Beijing 00/06/12/18** (`BASE_SCAN_SLOT_INTERVAL` in `trader/daily.py`, the
+automation RRULE, and the production cron job `0 */6 * * *` are the same
+contract; the gateway job update is an operator-side deployment step, same
+as the #55 dispatcher registration). Batch ordering is deadline-aware: a
+candidate whose usable cutoff (`kickoff − 60s`) falls before the NEXT
+scheduled occurrence is served ahead of stronger-leadership later-kickoff
+siblings, so an initially serviceable candidate never expires solely
+because it sat behind the bounded research backlog. The queue drains at
+8 candidates per 6-hour slot; the only residual limit is more than 8
+candidates whose cutoffs all fall inside one final slot — a throughput
+bound, not a ranking starvation (documented in
+[automation.md](automation.md)). Deadline pressure is never solved by
+raising the 600/900s occurrence timeout or by dynamic T-2 cron/one-shots.
 Gateway-level failure alerting uses the cron jobs' native `failureAlert`
 block referenced in the repo manifest — no separate alerting system.
 
@@ -229,7 +245,8 @@ evidence:
 
 There is no separate lifecycle cron. The **base/background occurrence**
 (`DailyOperationsService.resume(background=True)` — the entry point for
-all base 8/20 point scans and T-2 dispatcher candidate-scoped
+all base scan occurrences on the 00/06/12/18 cadence and for T-2
+dispatcher candidate-scoped
 occurrences) runs **one bounded lifecycle reconcile pass before it
 selects or reuses any live workflow**. Eligible historical zombies
 therefore leave the active/latest selectors by themselves; the pass is
@@ -247,8 +264,8 @@ R3 refinements (review 4943797761) close two gaps in that contract:
   selected (`DailyOperationsService.select_base_occurrence_workflow`).
   One scheduled occurrence therefore both terminalizes an eligible
   stale zombie AND continues on the correct fresh/live workflow (or
-  creates a new one); a zombie can never consume the whole 08:00/20:00
-  scan by being selected and then merely returned as just-completed
+  creates a new one); a zombie can never consume the whole base scan
+  occurrence by being selected and then merely returned as just-completed
   history. Occurrences WITH an explicit workflow id (the candidate-
   scoped T-2 dispatcher) keep the in-`resume` pass unchanged.
 * **Atomic closure audit** — the guarded terminal `UPDATE` and its

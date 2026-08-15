@@ -1,6 +1,6 @@
 # Polymarket 每日扫描 Prompt
 # ID: 21732329-dde6-4434-b956-0fe9f5d5d905
-# Schedule: 0 8,20 * * * Asia/Shanghai（每天2次：08:00主力+20:00补充）
+# Schedule: 0 */6 * * * Asia/Shanghai（每6小时：00/06/12/18；Issue #54 R2 唯一权威 cadence）
 # sessionTarget: current (绑定主 session，因为 isolated 无 cron 创建权限)
 # ⚠️ sessionTarget 必须单独 patch，不能和 schedule 一起改（会被覆盖）
 # Delivery: #polymarket (discord:1535132427918385212)
@@ -30,7 +30,9 @@
    - batch 全部写完后，重跑第 3 步的 daily-run：finalize 会幂等覆盖新完成
      的候选，并返回更新后的 `scan_batch`。
    - **一次 occurrence 只处理一个 batch**：不得继续研究剩余候选，把它们
-     留给下一个 08:00/20:00 槽位（收敛由多次 occurrence 完成）。
+     留给下一个 6 小时槽位（00/06/12/18；收敛由多次 occurrence 完成）。
+     batch 顺序本身 deadline-aware：cutoff（kickoff−60s）落在下一槽位前的
+     候选排在更强 leadership 的晚开赛候选之前——按 batch_keys 顺序研究即可。
    - 失败/超时/异常时，报告末尾必须给出机器可读进度行（随时可用
      `python trader.py scan-progress --json` 复核 durable 状态）：
      `scan: completed=N remaining=M batch_done=K/N blocker=<候选key+阶段或none>`

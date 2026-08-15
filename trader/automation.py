@@ -15,6 +15,14 @@ from trader.operations_models import (
 )
 from trader.operations_storage import OperationsStorage
 
+# Issue #54 R2 (review 4943983201 blocker 2): the ONE authoritative
+# production base cadence — one fixed base occurrence every six hours
+# at Beijing 00/06/12/18. This RRULE must stay in lockstep with
+# trader.daily.BASE_SCAN_SLOT_INTERVAL (which drives the deadline tier
+# of rank_research_candidates) and the production cron job
+# (openclaw/cron/cron-manifest.yaml, `0 */6 * * *` Asia/Shanghai,
+# applied operator-side at deployment). Never widen this gap to fix
+# deadline pressure — make the batching deadline-aware instead.
 BASE_AUTOMATION_RRULE = (
     "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
 )

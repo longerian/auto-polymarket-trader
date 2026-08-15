@@ -254,8 +254,11 @@ class ScanBatchView:
     (manifest + on-disk research files + usable windows) for one base
     workflow. ``batch_keys`` is the bounded unfinished occurrence batch
     in the deterministic :func:`rank_research_candidates` priority
-    order; ``completed_keys`` lists the candidates whose research file
-    is already durably persisted (never redo them); ``malformed_keys``
+    order (deadline tier first — a candidate whose kickoff−60s cutoff
+    falls before the next scheduled base occurrence outranks
+    stronger-leadership later-kickoff siblings — then market
+    leadership); ``completed_keys`` lists the candidates whose research
+    file is already durably persisted (never redo them); ``malformed_keys``
     and ``window_closed_keys`` fail closed to investigation / #53
     expiry semantics instead of being blindly re-researched. Selection
     is derived entirely from durable state, so repeated invocations
@@ -837,8 +840,8 @@ class DailyOperationsService:
         workflow — or creates a new one — within the SAME single
         invocation. Previously the CLI selected first and reconciled
         only inside ``resume(background=True)``, so one scheduled
-        08:00/20:00 scan could be consumed entirely by returning the
-        just-terminalized zombie with no new scan work.
+        base scan occurrence could be consumed entirely by returning
+        the just-terminalized zombie with no new scan work.
 
         The reconcile pass is deterministic, bounded and idempotent,
         and fails closed on any workflow with remote-execution
@@ -871,7 +874,8 @@ class DailyOperationsService:
 
         Determinism and idempotency: the remaining set and the bounded
         batch are recomputed from durable state on every call, ordered
-        by :func:`rank_research_candidates`; nothing is selected from
+        by :func:`rank_research_candidates` (deadline tier first, then
+        market leadership); nothing is selected from
         in-memory or session-local state, so a retry, a timeout, or a
         later occurrence all hand out the identical next batch until
         research files land, and never re-hand out a candidate whose
@@ -913,7 +917,7 @@ class DailyOperationsService:
 
         researched_set = set(researched)
         malformed_set = set(malformed)
-        ranked = rank_research_candidates(manifest)
+        ranked = rank_research_candidates(manifest, now=now)
         remaining = tuple(
             candidate.candidate_key
             for candidate in ranked

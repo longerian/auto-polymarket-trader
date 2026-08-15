@@ -307,7 +307,7 @@ class CodexTraderApp:
                 # automation occurrence with NO explicit workflow id,
                 # lifecycle reconciliation runs BEFORE the reusable base
                 # workflow is selected, so an eligible stale zombie can
-                # never consume the whole 08:00/20:00 occurrence — this
+                # never consume the whole scheduled base occurrence — this
                 # one invocation both terminalizes obsolete rows and
                 # continues with the correct fresh/live workflow (or
                 # creates a new one below). Explicit-id occurrences keep
