@@ -692,6 +692,77 @@ def record_automation_result_in_transaction(
     return stored_id
 
 
+def requeue_retryable_t2_occurrence(
+    operations: OperationsStorage,
+    *,
+    run_id: str,
+    directive: AutomationDirective,
+    finding: dict[str, object],
+    now: datetime,
+) -> str:
+    """Re-queue one durable T-2 row whose occurrence ended retryable.
+
+    Issue #55 R2 (review blocker 1): a T-2 occurrence whose workflow hit
+    a #49 retry-later failure (transient public-data/network trouble)
+    is retryable by design — a later dispatcher tick must be able to
+    reclaim the same logical work. The durable row returns to
+    ``scheduled`` with the claim lease released (``claimed_at`` and
+    ``lease_expires_at`` cleared) while ``claim_count`` is preserved, so
+    bounded reclaim accounting keeps working: every later claim still
+    increments the budget and ``T2_DISPATCH_MAX_CLAIMS`` still fails the
+    row closed as missed once recovery is exhausted. Deterministic /
+    integrity failures never take this path (they stay terminal
+    ``failed`` via :func:`record_automation_result`), and a row
+    reconciliation already failed closed as ``missed`` is never
+    resurrected by a stale occurrence result.
+    """
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    if directive.kind is not AutomationKind.T2 or directive.market_id is None:
+        raise ValueError("retryable requeue requires a T-2 directive")
+    now = now.astimezone(UTC)
+    with operations.storage.transaction() as conn:
+        row = conn.execute(
+            "SELECT id, status, finding_json FROM automation_runs WHERE id = ?",
+            (run_id,),
+        ).fetchone()
+        if row is None:
+            # The occurrence ran without a prior durable row (e.g. a manual
+            # candidate-scoped run): create fresh retryable scheduled work.
+            return record_automation_result_in_transaction(
+                operations,
+                conn,
+                run_id=run_id,
+                directive=directive,
+                status="scheduled",
+                finding=finding,
+                now=now,
+            )
+        if str(row["status"]) == "missed":
+            # Reconciliation already failed this occurrence closed (e.g.
+            # the claim lease expired past the usable window); the
+            # fail-closed decision of the durable authority stands.
+            return str(row["id"])
+        existing = _finding(str(row["finding_json"]))
+        preserved = {
+            key: existing[key]
+            for key in ("kickoff", "prompt", "rrule", "source")
+            if key in existing and key not in finding
+        }
+        conn.execute(
+            """
+            UPDATE automation_runs
+            SET status = 'scheduled', started_at = NULL,
+                completed_at = NULL, claimed_at = NULL,
+                lease_expires_at = NULL, finding_json = ?
+            WHERE id = ?
+            """,
+            (_canonical_finding({**preserved, **finding}), run_id),
+        )
+        return str(row["id"])
+
+
 def reconcile_t2_occurrences(
     operations: OperationsStorage,
     *,

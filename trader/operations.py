@@ -19,6 +19,7 @@ from trader.automation import (
     build_t2_directive,
     persist_future_t2_directives,
     record_automation_result,
+    requeue_retryable_t2_occurrence,
     t2_scheduled_for,
 )
 from trader.daily import (
@@ -564,12 +565,38 @@ class DailyOperationsService:
                 now=now,
             )
         scheduled_for = directive.scheduled_for
+        finding = {
+            "blockers": list(visible.blockers),
+            "persisted_workflow_status": result.status.value,
+            "required_action": visible.required_action,
+            "workflow_stage": visible.stage.value,
+            "workflow_status": visible.status.value,
+        }
+        retry_later_failure = False
+        workflow_run: WorkflowRun | None = None
         if (
             result.status is WorkflowStatus.FAILED
             or result.required_action == "investigate"
             or bool(result.blockers)
         ):
-            automation_status = "failed"
+            # Issue #55 R2 (review blocker 1): classify the failure with
+            # the real #49 classifier before mapping it to durable state.
+            # A retry-later workflow failure (transient public-data /
+            # network trouble on a workflow that is still FAILED or
+            # ACTIVE, i.e. retryable by a later occurrence) must keep the
+            # durable row as retryable scheduled work instead of going
+            # terminal ``failed`` and vanishing from dispatcher
+            # eligibility. Deterministic / integrity failures (BLOCKED,
+            # or a ``last_error`` outside the retry-later class) stay
+            # terminal exactly as before.
+            workflow_run = self.operations.load_workflow(result.workflow_id)
+            retry_later_failure = (
+                directive.kind is AutomationKind.T2
+                and workflow_run.status
+                in (WorkflowStatus.ACTIVE, WorkflowStatus.FAILED)
+                and self._is_retry_later_failure(workflow_run)
+            )
+            automation_status = "scheduled" if retry_later_failure else "failed"
         elif (
             directive.kind is AutomationKind.T2
             and result.required_action == "wait_t2"
@@ -584,20 +611,35 @@ class DailyOperationsService:
         else:
             automation_status = "completed"
         occurrence_key = automation_run_id(directive)
-        record_automation_result(
-            self.operations,
-            run_id=occurrence_key,
-            directive=directive,
-            status=automation_status,
-            finding={
-                "blockers": list(visible.blockers),
-                "persisted_workflow_status": result.status.value,
-                "required_action": visible.required_action,
-                "workflow_stage": visible.stage.value,
-                "workflow_status": visible.status.value,
-            },
-            now=now,
-        )
+        if retry_later_failure:
+            # Issue #55 R2: re-queue the same durable row as retryable
+            # scheduled work — lease released, bounded claim accounting
+            # preserved — so the next dispatcher tick reclaims it.
+            requeue_retryable_t2_occurrence(
+                self.operations,
+                run_id=occurrence_key,
+                directive=directive,
+                finding={
+                    **finding,
+                    "claim_released": True,
+                    "last_error": (
+                        None
+                        if workflow_run is None
+                        else workflow_run.last_error
+                    ),
+                    "retry_later": True,
+                },
+                now=now,
+            )
+        else:
+            record_automation_result(
+                self.operations,
+                run_id=occurrence_key,
+                directive=directive,
+                status=automation_status,
+                finding=finding,
+                now=now,
+            )
         return visible
 
     def _t2_directive(
