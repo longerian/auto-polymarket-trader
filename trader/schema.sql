@@ -150,6 +150,9 @@ CREATE TABLE IF NOT EXISTS automation_runs (
   completed_at TEXT,
   status TEXT NOT NULL CHECK(status IN ('scheduled','running','completed','failed','missed')),
   finding_json TEXT NOT NULL,
+  claimed_at TEXT,
+  lease_expires_at TEXT,
+  claim_count INTEGER NOT NULL DEFAULT 0,
   UNIQUE(kind, workflow_id, scope_key, scheduled_for)
 );
 CREATE TABLE IF NOT EXISTS diagnostics (

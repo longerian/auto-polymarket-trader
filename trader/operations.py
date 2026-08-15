@@ -13,9 +13,11 @@ from uuid import uuid4
 from pydantic import BaseModel
 
 from trader.automation import (
+    automation_run_id,
     base_scheduled_for,
     build_base_directive,
     build_t2_directive,
+    persist_future_t2_directives,
     record_automation_result,
     t2_scheduled_for,
 )
@@ -551,6 +553,16 @@ class DailyOperationsService:
             if result.candidate_key is not None
             else build_base_directive(result.workflow_id, base_scheduled_for(now))
         )
+        if directive.kind is AutomationKind.BASE:
+            # Issue #55: every base occurrence re-persists this workflow's
+            # future T-2 directives (idempotent) so durable scheduled work
+            # exists even for workflows prepared before this change and
+            # regardless of whether the research phase later times out.
+            persist_future_t2_directives(
+                self.operations,
+                self._directives(result.workflow_id),
+                now=now,
+            )
         scheduled_for = directive.scheduled_for
         if (
             result.status is WorkflowStatus.FAILED
@@ -571,15 +583,10 @@ class DailyOperationsService:
             automation_status = "running"
         else:
             automation_status = "completed"
-        occurrence_key = sha256(
-            (
-                f"{directive.kind.value}:{visible.workflow_id}:"
-                f"{directive.market_id or 'base'}:{scheduled_for.isoformat()}"
-            ).encode()
-        ).hexdigest()[:24]
+        occurrence_key = automation_run_id(directive)
         record_automation_result(
             self.operations,
-            run_id=f"{directive.kind.value}-{occurrence_key}",
+            run_id=occurrence_key,
             directive=directive,
             status=automation_status,
             finding={
@@ -765,6 +772,14 @@ class DailyOperationsService:
             now=now,
         )
         manifest = _load_manifest(Path(str(completed.output["candidates_json"])))
+        # Issue #55: the manifest is the moment durable T-2 scheduling
+        # state is born. Persist every future directive now — before any
+        # research runs — so a later Agent timeout cannot lose the work.
+        persist_future_t2_directives(
+            self.operations,
+            _t2_directives(run.id, manifest, auto_execute=self.auto_execute),
+            now=now,
+        )
         if not manifest.candidates:
             return self._await_t24_research(
                 self.operations.load_workflow(run.id), now, candidate_key

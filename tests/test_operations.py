@@ -1222,16 +1222,30 @@ def test_background_occurrence_is_stable_within_slot_and_distinct_next_slot(
     )
     service.resume(first.workflow_id, now=retry_at, background=True)
 
-    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 1
+    # Issue #55: the base occurrence also persists the workflow's future
+    # T-2 directive as a durable scheduled row, so base-occurrence
+    # stability is asserted over kind = 'base' rows only.
+    assert (
+        storage.scalar(
+            "SELECT COUNT(*) FROM automation_runs WHERE kind = 'base'"
+        )
+        == 1
+    )
     service.resume(first.workflow_id, now=next_slot_at, background=True)
     rows = storage.conn.execute(
-        "SELECT scheduled_for FROM automation_runs ORDER BY scheduled_for"
+        "SELECT scheduled_for FROM automation_runs "
+        "WHERE kind = 'base' ORDER BY scheduled_for"
     ).fetchall()
     assert [row["scheduled_for"] for row in rows] == [
         "2026-07-20T10:00:00Z",
         "2026-07-20T16:00:00Z",
     ]
-    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 2
+    assert (
+        storage.scalar(
+            "SELECT COUNT(*) FROM automation_runs WHERE kind = 'base'"
+        )
+        == 2
+    )
     storage.close()
 
 

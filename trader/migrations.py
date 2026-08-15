@@ -48,6 +48,7 @@ def apply_migrations(
         _record_migration(conn, STRATEGY_VERSIONING_MIGRATION)
         _create_operations_tables(conn)
         _record_migration(conn, OPERATIONS_LAYER_MIGRATION)
+        _add_missing_automation_columns(conn)
         _create_external_fills_table(conn)
         _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
         _create_token_reconciliation_tables(conn)
@@ -220,6 +221,9 @@ def _create_operations_tables(conn: sqlite3.Connection) -> None:
             status IN ('scheduled','running','completed','failed','missed')
           ),
           finding_json TEXT NOT NULL,
+          claimed_at TEXT,
+          lease_expires_at TEXT,
+          claim_count INTEGER NOT NULL DEFAULT 0,
           UNIQUE(kind, workflow_id, scope_key, scheduled_for)
         );
         CREATE TABLE IF NOT EXISTS diagnostics (
@@ -268,6 +272,32 @@ def _create_operations_tables(conn: sqlite3.Connection) -> None:
     for statement in statements.split(";"):
         if statement.strip():
             conn.execute(statement)
+
+
+def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:
+    """Issue #55: durable dispatcher claim/lease columns on automation_runs.
+
+    Existing databases gain the columns idempotently; the scheduling
+    authority moves into SQLite without a second table.
+    """
+
+    existing = {
+        row[1] for row in conn.execute("PRAGMA table_info(automation_runs)")
+    }
+    if not existing:
+        return
+    for name, declaration in (
+        ("claimed_at", "TEXT"),
+        ("lease_expires_at", "TEXT"),
+        (
+            "claim_count",
+            "INTEGER NOT NULL DEFAULT 0",
+        ),
+    ):
+        if name not in existing:
+            conn.execute(
+                f"ALTER TABLE automation_runs ADD COLUMN {name} {declaration}"
+            )
 
 
 def _register_definitions(
