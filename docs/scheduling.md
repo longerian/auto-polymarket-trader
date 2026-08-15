@@ -223,6 +223,27 @@ touched), so it cannot interfere with a candidate that is currently
 being processed. The `lifecycle-reconcile` CLI command remains for
 historical inspection and manual dry-run/apply of the same proposals.
 
+R3 refinements (review 4943797761) close two gaps in that contract:
+
+* **Reconcile before base selection** — a base occurrence invoked
+  WITHOUT an explicit workflow id (`daily-run --source automation` with
+  no `--workflow`) reconciles BEFORE the reusable base workflow is
+  selected (`DailyOperationsService.select_base_occurrence_workflow`).
+  One scheduled occurrence therefore both terminalizes an eligible
+  stale zombie AND continues on the correct fresh/live workflow (or
+  creates a new one); a zombie can never consume the whole 08:00/20:00
+  scan by being selected and then merely returned as just-completed
+  history. Occurrences WITH an explicit workflow id (the candidate-
+  scoped T-2 dispatcher) keep the in-`resume` pass unchanged.
+* **Atomic closure audit** — the guarded terminal `UPDATE` and its
+  `workflow_lifecycle_closed` audit event (the only machine-readable
+  terminal reason; there is deliberately no `ARCHIVED`/reason column)
+  commit in the SAME `BEGIN IMMEDIATE` transaction. An audit write
+  failure rolls the terminal state back with it, so a workflow is
+  never left `COMPLETED` without its closure reason. Per-candidate
+  `expired_no_trade` enrichment and workflow-scoped diagnostic
+  resolution remain idempotent post-commit follow-up work.
+
 Two related R2 behaviors keep the reconcile honest at the edges:
 
 * **Candidate-scoped expiry** — `status`/`resume` accept the wall clock

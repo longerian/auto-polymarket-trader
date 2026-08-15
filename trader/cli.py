@@ -284,7 +284,10 @@ class CodexTraderApp:
         if workflow_source is WorkflowSource.AUTOMATION:
             remote_writes_allowed = False
         service = self._operations_builder(self, hours)
-        now = datetime.now(UTC)
+        # Issue #57 R2/R3: the injectable operator wall clock keeps the
+        # selection/reconcile decisions deterministic in tests while
+        # defaulting to the real UTC now in production.
+        now = self._wall_clock()
         background = workflow_source is WorkflowSource.AUTOMATION
         candidate_key = None
         if market_id is not None:
@@ -300,11 +303,20 @@ class CodexTraderApp:
             )
         else:
             if workflow_source is WorkflowSource.AUTOMATION:
+                # Issue #57 R3 (review 4943797761 blocker 1): for a base
+                # automation occurrence with NO explicit workflow id,
+                # lifecycle reconciliation runs BEFORE the reusable base
+                # workflow is selected, so an eligible stale zombie can
+                # never consume the whole 08:00/20:00 occurrence — this
+                # one invocation both terminalizes obsolete rows and
+                # continues with the correct fresh/live workflow (or
+                # creates a new one below). Explicit-id occurrences keep
+                # resume(background=True)'s own reconcile instead.
                 select_base = getattr(
-                    service.operations, "latest_automation_pre_t2_workflow", None
+                    service, "select_base_occurrence_workflow", None
                 )
                 current = (
-                    select_base(updated_after=now - timedelta(hours=12))
+                    select_base(now)
                     if callable(select_base)
                     else service.operations.latest_active_workflow()
                 )

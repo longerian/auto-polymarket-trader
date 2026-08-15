@@ -4319,3 +4319,151 @@ def test_issue57_r2_atomic_apply_fails_closed_on_execution_evidence(tmp_path):
     assert persisted.status is WorkflowStatus.WAITING
     assert persisted.stage is WorkflowStage.T24_FINALIZED
     storage.close()
+
+# ── Issue #57 R3: pre-selection reconcile + atomic closure audit ──
+
+
+def test_issue57_r3_select_base_occurrence_workflow_reconciles_before_selection(
+    tmp_path,
+):
+    """Issue #57 R3 (review 4943797761 blocker 1, service level): the
+    no-explicit-id base selection helper reconciles lifecycle FIRST, so
+    an eligible stale zombie never satisfies the selection — the caller
+    creates/continues with a fresh live workflow in the same call."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    zombie = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # A fresh live pre-T2 workflow the selection should prefer instead.
+    fresh_actions = FakeActions(
+        tmp_path / "runs-fresh",
+        candidates=(("m002", "market-2", NOW + timedelta(hours=30)),),
+    )
+    fresh_service = DailyOperationsService(operations, fresh_actions)
+    fresh = fresh_service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # Forge the zombie AFTER the fresh workflow exists so it is the
+    # most recently updated eligible row: without reconciliation the
+    # base selector would pick the zombie, not the fresh workflow.
+    _issue57_forge_state(
+        operations,
+        zombie.workflow_id,
+        status="waiting",
+        stage="t24_finalized",
+        updated_at=NOW + timedelta(minutes=1),
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    assert (
+        operations.latest_automation_pre_t2_workflow().id == zombie.workflow_id
+    )
+    selected = service.select_base_occurrence_workflow(late)
+    assert selected is not None
+    assert selected.id == fresh.workflow_id
+    persisted = operations.load_workflow(zombie.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 1
+    # The fresh live workflow is untouched by the reconcile pass.
+    fresh_row = operations.load_workflow(fresh.workflow_id)
+    assert fresh_row.status is not WorkflowStatus.COMPLETED
+    storage.close()
+
+
+def test_issue57_r3_closure_audit_rolls_back_with_terminal_state(
+    tmp_path, monkeypatch
+):
+    """Issue #57 R3 (review 4943797761 blocker 2): an injected audit
+    write failure inside the guarded transaction rolls the terminal
+    workflow UPDATE back with it — the row is never left COMPLETED
+    without its closure reason, and a later pass repairs it."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+
+    def exploding_audit(operations_storage, conn, kind, payload, created_at):
+        raise RuntimeError("audit write failed")
+
+    monkeypatch.setattr(
+        OperationsStorage, "record_audit_in_transaction", exploding_audit
+    )
+    with pytest.raises(RuntimeError, match="audit write failed"):
+        service.reconcile_workflow_lifecycle(late)
+
+    # Nothing committed: no partial terminal state, no audit, and the
+    # post-commit enrichment never ran either.
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.T24_FINALIZED
+    assert persisted.pending_action == "research_t24"
+    assert _issue57_audit_events(storage, "workflow_lifecycle_closed") == []
+    assert _issue57_audit_events(storage, "candidate_expired_no_trade") == []
+
+    # Repair: once the audit path works again, the same deterministic
+    # proposal applies and row + audit commit together.
+    monkeypatch.undo()
+    report = service.reconcile_workflow_lifecycle(late)
+    assert [p.workflow_id for p in report.applied] == [created.workflow_id]
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    storage.close()
+
+
+def test_issue57_r3_closure_audit_commits_in_same_transaction_as_update(
+    tmp_path, monkeypatch
+):
+    """Issue #57 R3 (review 4943797761 blocker 2): on the happy path the
+    closure audit executes inside the SAME open write transaction as the
+    guarded terminal UPDATE (the uncommitted COMPLETED row is already
+    visible on that connection), and both commit together."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+
+    observed = []
+    original = OperationsStorage.record_audit_in_transaction
+
+    def probing_audit(operations_storage, conn, kind, payload, created_at):
+        if kind == "workflow_lifecycle_closed":
+            assert conn.in_transaction
+            row = conn.execute(
+                "SELECT status, stage FROM workflow_runs WHERE id = ?",
+                (payload["workflow_id"],),
+            ).fetchone()
+            observed.append((row["status"], row["stage"]))
+        return original(operations_storage, conn, kind, payload, created_at)
+
+    monkeypatch.setattr(
+        OperationsStorage, "record_audit_in_transaction", probing_audit
+    )
+    report = service.reconcile_workflow_lifecycle(late)
+    assert [p.workflow_id for p in report.applied] == [created.workflow_id]
+
+    # The audit insert saw the terminal row mid-transaction: one
+    # BEGIN IMMEDIATE transaction owns both writes.
+    assert observed == [("completed", "completed")]
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert payload["workflow_id"] == created.workflow_id
+    assert (
+        payload["terminal_reason"]
+        == "workflow_expired_all_candidates_terminal"
+    )
+    storage.close()

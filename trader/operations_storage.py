@@ -486,6 +486,36 @@ class OperationsStorage:
         if conn is not self.conn or not conn.in_transaction:
             raise RuntimeError("an active operations transaction is required")
 
+    def record_audit_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        kind: str,
+        payload: dict[str, Any],
+        created_at: datetime,
+    ) -> None:
+        """Issue #57 R3 (review 4943797761 blocker 2): append one audit
+        event on an ALREADY-OPEN write transaction.
+
+        The ``workflow_lifecycle_closed`` audit is the only
+        machine-readable terminal reason for a reconciled workflow (the
+        design deliberately has no ARCHIVED/reason column), so it must
+        commit atomically with the guarded terminal workflow UPDATE —
+        never in a follow-up transaction where a crash could strand a
+        COMPLETED workflow without its closure reason.
+        """
+        self._require_transaction(conn)
+        conn.execute(
+            """
+            INSERT INTO audit_events(created_at, kind, payload_json)
+            VALUES (?, ?, ?)
+            """,
+            (
+                _normalize_timestamp(created_at),
+                kind,
+                json.dumps(_json_ready(payload)),
+            ),
+        )
+
     def record_automation_run(
         self,
         run_id: str,

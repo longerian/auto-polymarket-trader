@@ -161,6 +161,11 @@ class _WaitingLineageAssessment:
 #: row this old is deterministically abandoned.
 WORKFLOW_RETIREMENT_TTL = timedelta(days=7)
 
+#: Freshness window for reusing an unfinished base automation workflow
+#: in a no-explicit-id base occurrence (issue #57 R3): older rows are
+#: left to lifecycle reconciliation instead of being resumed.
+BASE_SELECTION_FRESHNESS = timedelta(hours=12)
+
 #: Machine-readable terminal reasons recorded in the
 #: ``workflow_lifecycle_closed`` audit event payload.
 TERMINAL_REASON_ALL_CANDIDATES_EXPIRED = (
@@ -306,10 +311,16 @@ class DailyOperationsService:
         # reused/advanced. This single deterministic owner (the entry point
         # for all base 8/20 point scans and T2 dispatcher candidate-scoped
         # occurrences) ensures eligible historical zombies leave the active
-        # selectors without manual maintenance. The reconciler itself is
-        # fail-closed (never closes workflows with open usable windows,
-        # executing/monitoring stages, or execution_approvals evidence), so
-        # it can never interfere with a candidate currently being processed.
+        # selectors without manual maintenance. Issue #57 R3 (review
+        # 4943797761 blocker 1): base occurrences with NO explicit workflow
+        # id additionally reconcile BEFORE the reusable workflow is even
+        # selected (see select_base_occurrence_workflow); this in-resume
+        # pass remains the owner for explicit-id occurrences and is an
+        # idempotent bounded no-op for rows reconciled earlier in the same
+        # invocation. The reconciler itself is fail-closed (never closes
+        # workflows with open usable windows, executing/monitoring stages,
+        # or execution_approvals evidence), so it can never interfere with
+        # a candidate currently being processed.
         # See docs/scheduling.md for the documented integration contract.
         self.reconcile_workflow_lifecycle(_utc_datetime(now))
         background_actions = self._require_background_actions()
@@ -755,6 +766,43 @@ class DailyOperationsService:
             skipped=tuple(skipped),
         )
 
+    def select_base_occurrence_workflow(
+        self, now: datetime
+    ) -> WorkflowRun | None:
+        """Issue #57 R3 (review 4943797761 blocker 1): select the
+        reusable base workflow for a base automation occurrence with NO
+        explicit workflow id — AFTER one bounded lifecycle reconcile
+        pass.
+
+        Reconciliation owns the FIRST word of the occurrence: an
+        eligible stale pre-T2 zombie (e.g. a historical
+        ``waiting/t24_finalized`` row whose candidates all kicked off)
+        is terminalized here, so the selection below can never return
+        it and the caller continues on the correct fresh/live base
+        workflow — or creates a new one — within the SAME single
+        invocation. Previously the CLI selected first and reconciled
+        only inside ``resume(background=True)``, so one scheduled
+        08:00/20:00 scan could be consumed entirely by returning the
+        just-terminalized zombie with no new scan work.
+
+        The reconcile pass is deterministic, bounded and idempotent,
+        and fails closed on any workflow with remote-execution
+        evidence, so it can never disturb a live candidate being
+        processed. Occurrences WITH an explicit workflow id (the
+        candidate-scoped T-2 dispatcher) never arrive here and keep
+        ``resume(background=True)``'s own reconcile.
+        """
+        now = _utc_datetime(now)
+        self.reconcile_workflow_lifecycle(now)
+        select_base = getattr(
+            self.operations, "latest_automation_pre_t2_workflow", None
+        )
+        if callable(select_base):
+            return select_base(
+                updated_after=now - BASE_SELECTION_FRESHNESS
+            )
+        return self.operations.latest_active_workflow()
+
     def _lifecycle_fail_closed_skip(
         self, run: WorkflowRun
     ) -> LifecycleSkip | None:
@@ -903,6 +951,12 @@ class DailyOperationsService:
         remote-execution evidence may have appeared since the scan. Any
         mismatch fails closed as a reported skip and mutates nothing.
 
+        Issue #57 R3 (review 4943797761 blocker 2): the guarded terminal
+        UPDATE and its ``workflow_lifecycle_closed`` audit commit in ONE
+        transaction (see ``record_audit_in_transaction``), so the row and
+        its only machine-readable terminal reason are always durable
+        together or not at all.
+
         The guarded update touches only status/stage/pending_action;
         stage attempts, diagnostics history, artifacts, ``last_error``
         and the failure counter are preserved as history."""
@@ -955,9 +1009,31 @@ class DailyOperationsService:
                     workflow_id,
                 ),
             )
-        # Audit and diagnostics are idempotent and run after the guarded
-        # commit; a process crash here loses only the audit metadata,
-        # not the terminal state transition.
+            # Issue #57 R3 (review 4943797761 blocker 2): the closure
+            # audit is the ONLY machine-readable terminal reason (there
+            # is deliberately no ARCHIVED/reason column), so it commits
+            # in the SAME transaction as the guarded terminal UPDATE. If
+            # this insert fails, the whole transaction rolls back and the
+            # workflow is never left COMPLETED without its closure
+            # reason — the crash window between two separate commits is
+            # gone.
+            self.operations.record_audit_in_transaction(
+                conn,
+                "workflow_lifecycle_closed",
+                {
+                    "workflow_id": workflow_id,
+                    "terminal_reason": proposal.terminal_reason,
+                    "from_status": proposal.from_status.value,
+                    "from_stage": proposal.from_stage.value,
+                    "evidence": dict(proposal.evidence),
+                },
+                now,
+            )
+        # Idempotent follow-up enrichment: per-candidate expired_no_trade
+        # evidence and workflow-scoped diagnostic resolution run after the
+        # atomic closure commit. A crash here can be repaired by a later
+        # pass because the authoritative terminal state + reason are
+        # already durable together; these never lose information.
         if proposal.terminal_reason in {
             TERMINAL_REASON_ALL_CANDIDATES_EXPIRED,
             TERMINAL_REASON_APPROVAL_EXPIRED,
@@ -966,17 +1042,6 @@ class DailyOperationsService:
             # evidence (#53 semantics) for candidates that never
             # finalized under their current lineage.
             self._record_lifecycle_candidate_expiries(workflow_id, now)
-        self.operations.storage.record_audit(
-            "workflow_lifecycle_closed",
-            {
-                "workflow_id": workflow_id,
-                "terminal_reason": proposal.terminal_reason,
-                "from_status": proposal.from_status.value,
-                "from_stage": proposal.from_stage.value,
-                "evidence": dict(proposal.evidence),
-            },
-            now,
-        )
         self._resolve_lifecycle_diagnostics(
             workflow_id, terminal_reason=proposal.terminal_reason, now=now
         )
