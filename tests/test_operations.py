@@ -2467,3 +2467,287 @@ def test_issue53_incident_t2_fires_after_t24_expiry_with_missing_siblings(
         created.workflow_id
     ).stage is WorkflowStage.AWAITING_T2_WINDOW
     storage.close()
+
+
+def test_issue53_base_resume_completes_batch_after_candidate_expires_unresearched(
+    tmp_path,
+):
+    """Review R2 blocker 1, no-ready variant. B's T-2 one-shot fires while
+    its T24 research is missing (→ research_t24); after the window closes,
+    ONLY the base occurrence reconciles B to idempotent expired_no_trade
+    and reports/completes the batch — no second candidate-scoped resume.
+    """
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=5)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    actions.recommend_t2 = False
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    first_done = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert first_done.required_action == "wait_t2"
+
+    # 1. B's one-shot fires at kickoff − 2h while its T24 research is
+    #    still missing: it asks for research and runs nothing for B.
+    t2_fire = NOW + timedelta(hours=3)
+    fired = service.resume(
+        created.workflow_id, now=t2_fire, candidate_key="m002"
+    )
+    assert fired.required_action == "research_t24"
+    assert "m002" not in actions.prepare_t2_calls
+    assert "m002" not in actions.finalize_t2_calls
+
+    # 2./3./4. Advance past kickoff − 60s; do NOT resume m002 again; only
+    #    the base/background occurrence runs.
+    late = NOW + timedelta(hours=5, minutes=15)
+    result = service.resume(created.workflow_id, now=late)
+
+    # 5. B is terminally expired_no_trade and the batch completes via
+    #    report because no recommendation is ready.
+    assert result.status is WorkflowStatus.COMPLETED
+    assert result.required_action == "none"
+    assert actions.report_calls == 1
+    assert "m002" not in actions.prepare_t2_calls
+    assert "m002" not in actions.finalize_t2_calls
+    assert actions.finalize_t24_calls == 1  # no re-finalize churn
+
+    def _expired_events():
+        rows = storage.conn.execute(
+            "SELECT payload_json FROM audit_events "
+            "WHERE kind = 'candidate_expired_no_trade'"
+        ).fetchall()
+        return [json.loads(str(row["payload_json"])) for row in rows]
+
+    events = _expired_events()
+    assert [event["candidate_key"] for event in events] == ["m002"]
+    assert events[0]["workflow_id"] == created.workflow_id
+
+    # Idempotency: re-running the base occurrence churns nothing.
+    repeated = service.resume(created.workflow_id, now=late)
+    assert repeated.status is WorkflowStatus.COMPLETED
+    assert repeated.required_action == "none"
+    assert actions.report_calls == 1
+    assert actions.finalize_t24_calls == 1
+    assert _expired_events() == events
+    storage.close()
+
+
+def test_issue53_base_resume_moves_batch_to_approval_after_candidate_expires(
+    tmp_path,
+):
+    """Review R2 blocker 1, ready-sibling variant. With A finalized READY
+    and B expiring unresearched, ONLY the base occurrence drives the batch
+    into WAITING/AWAITING_TRADE_APPROVAL (approve_trade)."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=5)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    done = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert done.required_action == "approve_trade"
+
+    # 1. B's one-shot fires with research still missing → research_t24.
+    fired = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(hours=3),
+        candidate_key="m002",
+    )
+    assert fired.required_action == "research_t24"
+
+    # 2./3./4. Past kickoff − 60s, only the base occurrence runs.
+    late = NOW + timedelta(hours=5, minutes=15)
+    result = service.resume(created.workflow_id, now=late)
+
+    # 5. The batch moves to trade approval because A is READY.
+    assert result.required_action == "approve_trade"
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert actions.report_calls == 0
+    scoped = service.status(created.workflow_id, candidate_key="m001")
+    assert scoped.required_action == "approve_trade"
+    assert scoped.preflight is not None and scoped.preflight["ready"] is True
+
+    # Idempotency: the repeated base occurrence reports the allowed
+    # workflow-wide investigate without churning any state or evidence.
+    counters = (
+        actions.finalize_t24_calls,
+        dict(actions.prepare_t2_calls),
+        dict(actions.finalize_t2_calls),
+        dict(actions.preflight_calls),
+        actions.report_calls,
+    )
+    again = service.resume(created.workflow_id, now=late)
+    assert again.required_action == "investigate"  # allowed batch view
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert (
+        actions.finalize_t24_calls,
+        dict(actions.prepare_t2_calls),
+        dict(actions.finalize_t2_calls),
+        dict(actions.preflight_calls),
+        actions.report_calls,
+    ) == counters
+    storage.close()
+
+
+def _issue53_approval_state(tmp_path):
+    """Review R2 blocker 2 setup: A (m001) finalized T2 with a READY
+    preflight, B (m002) finalized T2 with no trade, and the batch is
+    WAITING/AWAITING_TRADE_APPROVAL."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=5)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    ready = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert ready.required_action == "approve_trade"
+    b_fire = NOW + timedelta(hours=3)
+    service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
+    _write_research(actions, "m002", phase="T2")
+    actions.recommend_t2 = False  # B finalizes with no recommendation
+    terminal = service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
+    assert terminal.required_action == "approve_trade"
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    return storage, operations, actions, service, created.workflow_id
+
+
+def test_issue53_mutated_sibling_research_keeps_ready_candidate_approvable(
+    tmp_path,
+):
+    """Review R2 blocker 2: at the approval state, mutating only B's T24
+    research fails B closed while A's unchanged evidence chain stays
+    approve_trade (same lineage/preflight); the workflow-wide view may
+    still report investigate."""
+    storage, operations, actions, service, workflow_id = (
+        _issue53_approval_state(tmp_path)
+    )
+    before = service.status(workflow_id, candidate_key="m001")
+    assert before.required_action == "approve_trade"
+    fingerprint = before.approval_context["t24_fingerprint"]
+    strategy_id = before.approval_context["strategy_id"]
+
+    # Mutate only B's T24 research (valid JSON, new content).
+    (actions.run_dir / "research" / "m002.json").write_text(
+        json.dumps({"candidate_key": "m002", "revision": 2}),
+        encoding="utf-8",
+    )
+
+    # A's own evidence chain is unchanged: still approvable, same
+    # lineage/preflight, no re-run of any A evidence.
+    scoped = DailyOperationsService(operations, actions).status(
+        workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "approve_trade"
+    assert scoped.preflight is not None and scoped.preflight["ready"] is True
+    assert scoped.approval_context["t24_fingerprint"] == fingerprint
+    assert scoped.approval_context["strategy_id"] == strategy_id
+
+    # B itself fails closed: stale lineage investigate, no preflight.
+    sibling = DailyOperationsService(operations, actions).status(
+        workflow_id, candidate_key="m002"
+    )
+    assert sibling.required_action == "investigate"
+    assert any(
+        "T24/T2 lineage changed" in blocker for blocker in sibling.blockers
+    )
+    assert sibling.preflight is None
+
+    # Workflow-wide status may still report the batch inconsistency.
+    batch = DailyOperationsService(operations, actions).status(workflow_id)
+    assert batch.required_action == "investigate"
+    assert any(
+        "T24 lineage changed" in blocker for blocker in batch.blockers
+    )
+
+    # A candidate-scoped resume keeps A approvable without re-running
+    # any of A's evidence.
+    counters = (
+        dict(actions.prepare_t2_calls),
+        dict(actions.finalize_t2_calls),
+        dict(actions.preflight_calls),
+    )
+    resumed = DailyOperationsService(operations, actions).resume(
+        workflow_id,
+        now=NOW + timedelta(hours=3, minutes=30),
+        candidate_key="m001",
+    )
+    assert resumed.required_action == "approve_trade"
+    assert (
+        dict(actions.prepare_t2_calls),
+        dict(actions.finalize_t2_calls),
+        dict(actions.preflight_calls),
+    ) == counters
+    storage.close()
+
+
+def test_issue53_missing_or_malformed_sibling_research_fails_sibling_not_ready_candidate(
+    tmp_path,
+):
+    """Review R2 blocker 2: deleted or malformed B research likewise
+    fails B closed and never invalidates A's ready approval."""
+    storage, operations, actions, service, workflow_id = (
+        _issue53_approval_state(tmp_path)
+    )
+    before = service.status(workflow_id, candidate_key="m001")
+    assert before.required_action == "approve_trade"
+    fingerprint = before.approval_context["t24_fingerprint"]
+    m002_research = actions.run_dir / "research" / "m002.json"
+
+    # Deleted B research: A stays approvable; B falls back to research.
+    m002_research.unlink()
+    deleted = DailyOperationsService(operations, actions)
+    scoped = deleted.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action == "approve_trade"
+    assert scoped.approval_context["t24_fingerprint"] == fingerprint
+    sibling = deleted.status(workflow_id, candidate_key="m002")
+    assert sibling.required_action == "research_t24"
+    assert sibling.preflight is None
+    assert deleted.status(workflow_id).required_action == "research_t24"
+
+    # Malformed B research: A stays approvable (the malformed sibling no
+    # longer aggregates into a workflow-wide INVALID on A's own path);
+    # B itself fails closed with the malformed error.
+    m002_research.write_text("{malformed", encoding="utf-8")
+    malformed = DailyOperationsService(operations, actions)
+    scoped = malformed.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action == "approve_trade"
+    assert scoped.approval_context["t24_fingerprint"] == fingerprint
+    assert scoped.preflight is not None and scoped.preflight["ready"] is True
+    sibling = malformed.status(workflow_id, candidate_key="m002")
+    assert sibling.required_action == "investigate"
+    assert any("malformed" in blocker for blocker in sibling.blockers)
+    assert sibling.preflight is None
+    # The workflow-wide view keeps its strict fail-closed gate.
+    batch = malformed.status(workflow_id)
+    assert batch.required_action == "investigate"
+    storage.close()
