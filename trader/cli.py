@@ -20,6 +20,7 @@ from trader.automation import (
     inspect_t2_dispatch_state,
     reconcile_t2_occurrences,
     t2_directive_usable_until,
+    t2_occurrence_session_action,
 )
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
@@ -319,11 +320,34 @@ class CodexTraderApp:
                     result,
                     automation_directives=pending_directives(now),
                 )
-        return self._operations_payload(
+        payload = self._operations_payload(
             result,
             now=now,
             remote_writes_allowed=remote_writes_allowed,
         )
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and market_id is not None
+            and workflow_id is not None
+        ):
+            # Issue #55 R4 (review 4943390797): the candidate-scoped
+            # dispatcher job output carries a machine-readable,
+            # state-driven loop signal derived from the durable row the
+            # dispatcher claimed. Only a clearly successful durable
+            # outcome (completed / still-running research ladder) says
+            # "continue"; a retry-later requeue, terminal failed, or
+            # fail-closed missed says "stop", so the production Agent
+            # ends this dispatcher session instead of re-invoking
+            # t2-dispatch and burning the bounded claim budget on the
+            # same transient failure within minutes.
+            action = t2_occurrence_session_action(
+                service.operations,
+                workflow_id=workflow_id,
+                market_id=market_id,
+            )
+            payload["session_action"] = action
+            payload["continue_dispatch"] = action == "continue"
+        return payload
 
     def daily_status(self, *, workflow_id: str | None) -> dict[str, Any]:
         service = self._operations_builder(self, 48)
@@ -418,6 +442,10 @@ class CodexTraderApp:
                 "required_action": "none",
                 "blockers": ["automatic trading is disabled"],
                 "remote_writes_allowed": False,
+                # Issue #55 R4: dispatcher loop signal - a disabled auto
+                # path is not a clearly successful terminal outcome.
+                "session_action": "stop",
+                "continue_dispatch": False,
             }
         service = self._operations_builder(self, 48)
         candidate_key = service.candidate_key_for_market(workflow_id, market_id)
@@ -431,6 +459,11 @@ class CodexTraderApp:
                 "required_action": workflow.required_action,
                 "blockers": list(workflow.blockers),
                 "remote_writes_allowed": False,
+                # Issue #55 R4: dispatcher loop signal - not at the
+                # approval gate is not a successful approval-auto
+                # decision; conservatively stop the session.
+                "session_action": "stop",
+                "continue_dispatch": False,
             }
         context = _validated_approval_context(workflow)
         if context is None:
@@ -513,6 +546,18 @@ class CodexTraderApp:
                 payload["blockers"] = [
                     "automatic post-submit synchronization failed"
                 ]
+        # Issue #55 R4 (review 4943390797): the approval-auto output
+        # carries the same state-driven dispatcher loop signal. Only a
+        # clean submitted-and-synchronized execution (remote order id
+        # present, verified post-submit sync) is a clearly successful
+        # approval-auto decision; everything else - manual review,
+        # halt, or an unverified submit - conservatively stops the
+        # session so the next fixed 15-minute tick owns any follow-up.
+        auto_success = result.remote_order_id is not None and payload.get(
+            "status"
+        ) != "submitted_unverified"
+        payload["session_action"] = "continue" if auto_success else "stop"
+        payload["continue_dispatch"] = auto_success
         return payload
 
     def t2_dispatch(
@@ -531,7 +576,12 @@ class CodexTraderApp:
         remote service and never submits anything. Production semantics:
         one candidate claimed per tick (default ``batch_size`` = 1); the
         worker completes it fully, then re-invokes this tick for the next
-        due candidate. An explicit larger ``--batch-size`` is a
+        due candidate ONLY when the processed candidate's output reached
+        a clearly successful terminal durable outcome
+        (``session_action == "continue"``) - any retry-later requeue,
+        deterministic failure, or fail-closed miss stops the dispatcher
+        session so the next fixed 15-minute tick owns any reclaim
+        (issue #55 R4). An explicit larger ``--batch-size`` is a
         diagnostics/manual opt-in only.
         """
 
@@ -576,6 +626,11 @@ class CodexTraderApp:
             "missed": list(result.missed),
             "reconciled": list(result.reconciled),
             "batch_size": batch_size,
+            # Issue #55 R4: state-driven loop signal for the dispatcher
+            # Agent - "continue" iff this tick handed out claimable
+            # work; "stop" ends the session (nothing further to do).
+            "session_action": result.session_action,
+            "continue_dispatch": result.session_action == "continue",
         }
 
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
@@ -1322,7 +1377,12 @@ def _build_parser() -> argparse.ArgumentParser:
     t2_dispatch.add_argument(
         "--now",
         action="store_true",
-        help="run one dispatcher tick: reconcile then claim due T-2 work",
+        help=(
+            "run one dispatcher tick: reconcile then claim due T-2 work "
+            "(output session_action says whether this session may keep "
+            "looping; a processed candidate's stop signal ends the "
+            "session so the next 15-minute tick owns any retry)"
+        ),
     )
     t2_dispatch.add_argument(
         "--inspect",

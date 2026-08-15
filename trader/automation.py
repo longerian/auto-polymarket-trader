@@ -86,6 +86,14 @@ T2_DISPATCH_MAX_CLAIMS = 3
 # diagnostics/manual opt-in; it is never the production default.
 T2_DISPATCH_DEFAULT_BATCH = 1
 T2_DISPATCH_MAX_BATCH = 10
+# Issue #55 R4 (review 4943390797): durable-row outcomes after which the
+# dispatcher session may immediately claim the next due sibling. Anything
+# else — a retry-later requeue back to ``scheduled``, terminal ``failed``,
+# or fail-closed ``missed`` — stops the session so the next fixed
+# 15-minute scheduler tick owns any reclaim; an in-session re-dispatch
+# would otherwise burn the bounded claim budget on the same transient
+# failure within minutes instead of spreading attempts across ticks.
+T2_SESSION_CONTINUE_STATUSES = frozenset({"completed", "running"})
 # Issue #53 alignment: the T2 strategy itself expires at kickoff − 60s, so
 # that moment is also the durable scheduler's fail-closed boundary.
 T2_USABLE_WINDOW_SECONDS = int(
@@ -118,12 +126,23 @@ class T2DispatchClaim:
 
 @dataclass(frozen=True)
 class T2DispatchResult:
-    """Result of one full dispatcher tick (reconcile then claim)."""
+    """Result of one full dispatcher tick (reconcile then claim).
+
+    ``session_action`` is the machine-readable, state-driven loop signal
+    for the production Agent (issue #55 R4): ``"continue"`` when this tick
+    handed out work the session should process, ``"stop"`` when there is
+    nothing further to do in this session. The per-candidate processing
+    outputs (candidate-scoped ``daily-run`` / ``daily-auto-execute``)
+    carry the same field derived from the durable row outcome — see
+    :func:`t2_occurrence_session_action` — and only a ``"continue"``
+    there permits re-invoking ``t2-dispatch`` in the same session.
+    """
 
     now: datetime
     claimed: tuple[T2DispatchJob, ...]
     missed: tuple[str, ...]
     reconciled: tuple[str, ...]
+    session_action: str = "stop"
 
 
 class BackgroundPolicy:
@@ -542,7 +561,59 @@ def dispatch_due_t2_work(
         claimed=claim.claimed,
         missed=claim.missed,
         reconciled=reconciled,
+        session_action="continue" if claim.claimed else "stop",
     )
+
+
+def t2_dispatcher_session_action(status: str) -> Literal["continue", "stop"]:
+    """Map one durable T-2 row outcome to the dispatcher loop decision.
+
+    Issue #55 R4 (review 4943390797): only clearly successful durable
+    outcomes keep the session looping — ``completed`` (terminal
+    no-trade / approve_trade / reported occurrence) and ``running``
+    (the candidate is mid research-ladder, still healthy). Every other
+    durable state stops the dispatcher session: a retry-later requeue
+    back to ``scheduled`` must be retried by a LATER 15-minute tick,
+    and terminal ``failed`` / fail-closed ``missed`` conservatively stop
+    too (a later tick moves on to the next sibling because those rows
+    are no longer claimable). The decision is derived purely from the
+    durable row status enum — never from parsing error strings.
+    """
+
+    return "continue" if status in T2_SESSION_CONTINUE_STATUSES else "stop"
+
+
+def t2_occurrence_session_action(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+) -> Literal["continue", "stop"]:
+    """Derive the dispatcher session decision from the durable row state.
+
+    Reads the authoritative ``automation_runs`` row for one claimed
+    candidate-scoped job (the exact row ``t2-dispatch`` handed out) and
+    maps its current status through
+    :func:`t2_dispatcher_session_action`. Called after the candidate's
+    ``daily-run`` processing wrote its durable outcome, this yields the
+    state-driven signal the production Agent uses to decide whether the
+    dispatcher session may re-invoke ``t2-dispatch`` (claim the next due
+    sibling) or must stop and leave the retry cadence to the next fixed
+    15-minute tick. A missing row fails conservative (``"stop"``).
+    """
+
+    row = operations.conn.execute(
+        """
+        SELECT status FROM automation_runs
+        WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+        ORDER BY scheduled_for DESC, id DESC
+        LIMIT 1
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    if row is None:
+        return "stop"
+    return t2_dispatcher_session_action(str(row["status"]))
 
 
 def inspect_t2_dispatch_state(

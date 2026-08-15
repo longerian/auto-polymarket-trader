@@ -56,9 +56,17 @@ python trader.py t2-dispatch --inspect --json
   ],
   "missed": [],
   "reconciled": [],
-  "remote_writes_allowed": false
+  "remote_writes_allowed": false,
+  "session_action": "continue",
+  "continue_dispatch": true
 }
 ```
+
+The tick's `session_action` / `continue_dispatch` fields are the R4 loop
+signal: `"continue"` iff this tick handed out claimable work. The
+candidate-scoped `daily-run` (and `daily-auto-execute`) outputs carry the
+same fields derived from the durable `automation_runs` row state — see
+[the dispatcher consumption contract](#the-dispatcher-consumption-contract).
 
 ## State machine (durable `automation_runs` rows, kind = `t2`)
 
@@ -72,6 +80,7 @@ python trader.py t2-dispatch --inspect --json
 | retry-later workflow failure | a claimed occurrence whose workflow hits a #49 transient/retry-later failure (real `_is_retry_later_failure` classification) is re-queued to `scheduled` with the lease released and `claim_count` preserved — a later tick reclaims it (bounded by the claim budget). Deterministic/integrity failures stay terminal `failed` |
 | kickoff passed unexecuted | `missed` (window passed) → diagnostic resolves as `expired_without_execution` after `scheduled_for + 2 h` (existing semantics) |
 | occurrence result | the running T-2 occurrence updates the same durable row (`completed`/`failed`/`missed`) exactly as before |
+| session loop decision | R4: the processing outputs expose `session_action`/`continue_dispatch` derived from the durable row status (`completed`/`running` → continue; retry-later `scheduled`, `failed`, `missed` → stop the dispatcher session) — see the consumption contract below |
 
 Constants: `T2_USABLE_WINDOW_SECONDS = 60` (kickoff − 60s usable cutoff,
 issue #53 alignment), `T2_RUNNING_TIMEOUT_MINUTES = 60` (the claim lease
@@ -84,8 +93,10 @@ never-worked until the kickoff−60s cutoff if the worker dies mid-job. An
 explicit larger `--batch-size` stays available as a diagnostics/manual
 opt-in and is never the production default). Recovery is bounded by the
 claim budget — there is no infinite reclaim loop.
-(`T2_SCHEDULE_GRACE_MINUTES = 30` remains exported only as the retired
-historical constant.)
+`T2_SCHEDULE_GRACE_MINUTES = 30` remains exported only as the retired
+historical constant. `T2_SESSION_CONTINUE_STATUSES = {completed, running}`
+lists the durable outcomes that keep a dispatcher session looping (R4 —
+see the consumption contract below).
 
 ## Operator setup (post-merge, once)
 
@@ -118,17 +129,32 @@ daily-run loop), complete the T-2 research source ladder, rerun until
 approve_trade / terminal no_trade / blocker, and — only for auto-enabled
 directives that reached an exact approve_trade snapshot — run only
 `python trader.py daily-auto-execute --workflow <id> --market <id> --json`.
-Only after that job reaches a terminal outcome, run
-`python trader.py t2-dispatch --now --json` again to claim the next due
-candidate, and repeat while it still claims a job and the session's time
-budget allows. Never claim multiple sequential jobs up front: the lease
-protects started work only, so if this session dies, untouched due
-siblings must stay scheduled for the next 15-minute tick.
+Only after that job's final output says `session_action: "continue"`
+(a clearly successful terminal durable outcome — completed, terminal
+no-trade, or a clean submitted-and-synchronized approval-auto decision),
+run `python trader.py t2-dispatch --now --json` again to claim the next
+due candidate, and repeat while it still claims a job
+(`continue_dispatch: true`) and the session's time budget allows.
+If the output says `session_action: "stop"` — a retry-later requeue back
+to scheduled, an investigate/blocker, a deterministic failed, a missed,
+or any outcome that does not clearly reach a successful terminal durable
+state — STOP this dispatcher session immediately and do NOT call
+t2-dispatch again: leave SQLite authoritative so the next fixed
+15-minute tick decides whether to reclaim (retry-later rows are requeued
+with the lease released, so an immediate re-dispatch would otherwise
+re-claim the same still-earliest row and burn the bounded claim budget
+inside one session instead of spreading retries across ticks).
+Never claim multiple sequential jobs up front: the lease protects started
+work only, so if this session dies, untouched due siblings must stay
+scheduled for the next 15-minute tick.
 Never submit, cancel, replace, close, or reprice an order by any other path.
 Never create, modify, or delete cron or one-shot tasks, and never pass
 --batch-size > 1 in production (that flag is a diagnostics/manual opt-in).
+Never decide the loop from error strings — only from the state-driven
+session_action field.
 If the tick claims nothing, report nothing. If jobs were missed, report
-the missed run ids and their diagnostics.
+the missed run ids and their diagnostics, then stop the session (missed
+is a stop signal).
 ```
 
 With ticks every 15 minutes, a due candidate is normally claimed within 15
@@ -140,6 +166,47 @@ point of a catch-up-capable durable scheduler. Only once the real usable
 cutoff has passed does the row fail closed as `missed` with a
 `t2_recheck_missing` blocker; the diagnostic tells the operator to run the
 T-2 recheck manually before kickoff.
+
+## The dispatcher consumption contract (issue #55 R4)
+
+The R3 one-at-a-time contract keeps a claimed job's lease protecting only
+started work, and the dispatcher session loops
+`claim 1 → process → re-invoke` until the tick claims nothing. The R4 rule
+governs **when that loop may re-invoke `t2-dispatch` at all**:
+
+- After a candidate reaches a clearly **successful terminal durable
+  outcome** — the durable row is `completed` (terminal no-trade,
+  `approve_trade` snapshot reached, or reported), or the approval-auto
+  path submitted and synchronized cleanly — the session may immediately
+  claim the next due sibling (`session_action: "continue"`).
+- Any other outcome — a #49 retry-later failure that requeues the row to
+  `scheduled` (lease released, `claim_count` preserved), an
+  `investigate`/blocker, a deterministic `failed`, a fail-closed
+  `missed`, a manual-review/declined auto decision, or anything that does
+  not clearly reach a successful terminal durable state — **stops this
+  dispatcher session**: the Agent must not call `t2-dispatch` again and
+  leaves SQLite authoritative, so the next fixed 15-minute tick decides
+  whether to reclaim. Deterministic `failed`/`missed` stop conservatively
+  too: a later tick simply moves on to the next sibling because those
+  rows are no longer claimable.
+- The decision is **machine-readable and state-driven**, never parsed from
+  error strings. Every consuming JSON payload carries the pair
+  `session_action: "continue" | "stop"` / `continue_dispatch: boolean`:
+
+| Output | Derivation | `continue` iff |
+|---|---|---|
+| `t2-dispatch --now` | this tick's claim result | the tick claimed at least one job |
+| candidate-scoped `daily-run` (`--source automation --market …`) | durable `automation_runs` row status after the occurrence was recorded | row is `completed`, or `running` (research ladder still in progress — keep processing this candidate) |
+| `daily-auto-execute` | approval-auto decision + post-submit sync | order submitted and post-submit sync verified |
+
+Why the stop rule exists: R2's retry-later requeue puts the same durable
+row back to `scheduled` immediately, so inside one session an
+unconditional "re-invoke after terminal" loop would re-claim the
+still-earliest row over and over (`claim_count` 1 → 2 → 3) and exhaust the
+bounded recovery budget in minutes, instead of spreading attempts across
+15-minute scheduler occurrences as #49/#55 require. With the R4 signal the
+retryable row waits for the next tick; R2's requeue/reclaim semantics and
+R3's one-at-a-time lease semantics are unchanged.
 
 ## What was retired
 

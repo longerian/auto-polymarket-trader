@@ -3206,3 +3206,174 @@ def test_issue55_deterministic_failure_stays_terminal_failed(tmp_path):
     assert later.claimed == ()
     assert later.reconciled == ()
     storage.close()
+
+
+def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
+    tmp_path,
+):
+    """Issue #55 R4 (review 4943390797) integration regression.
+
+    Cross-feature root cause: R2 requeues a #49 retry-later T-2 failure
+    back to ``scheduled`` immediately (lease released, claim_count
+    preserved), while the R3 loop-until-empty prompt re-invoked
+    t2-dispatch after ANY terminal-looking outcome — so one dispatcher
+    session could reclaim the same still-earliest retryable row over and
+    over and burn the bounded claim budget in minutes instead of
+    spreading retries across 15-minute scheduler occurrences.
+
+    This drives the REAL retry-later path (actual PublicDataUnavailable
+    through the candidate-scoped workflow) while a sibling is also due,
+    models the production consumption contract exactly (claim one;
+    process; re-invoke t2-dispatch ONLY while the state-driven
+    session_action output says continue), and asserts the retryable
+    candidate is not reclaimed — and its claim_count not incremented —
+    within the same dispatcher occurrence, while a later tick can still
+    reclaim it and a subsequent successful terminal lets the session
+    move on to the sibling.
+    """
+    from trader.automation import (
+        dispatch_due_t2_work,
+        inspect_t2_dispatch_state,
+        t2_occurrence_session_action,
+    )
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", kickoff),
+            ("m002", "market-2", kickoff + timedelta(minutes=2)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)  # persists both rows
+
+    def scheduler_row(market_id):
+        return storage.conn.execute(
+            "SELECT status, claimed_at, lease_expires_at, claim_count, "
+            "finding_json FROM automation_runs WHERE scope_key = ?",
+            (market_id,),
+        ).fetchone()
+
+    def run_production_dispatcher_session(now, *, write_t2_research):
+        """Model the R4 production consumption contract verbatim.
+
+        Claim one candidate, run its candidate-scoped daily-run loop to
+        terminal (writing research between rungs), then re-invoke
+        t2-dispatch ONLY while the processed output's state-driven
+        session_action says "continue". A "stop" signal ends the session
+        with no further t2-dispatch call, exactly like the operator
+        prompt.
+        """
+        decisions = []
+        tick = dispatch_due_t2_work(operations, now=now)
+        while tick.session_action == "continue" and tick.claimed:
+            job = tick.claimed[0]
+            candidate_key = service.candidate_key_for_market(
+                job.workflow_id, job.market_id
+            )
+            for _ in range(5):  # bounded research ladder
+                result = service.resume(
+                    job.workflow_id,
+                    now=now,
+                    candidate_key=candidate_key,
+                    background=True,
+                )
+                if result.required_action != "research_t2":
+                    break
+                write_t2_research(job)
+            action = t2_occurrence_session_action(
+                operations,
+                workflow_id=job.workflow_id,
+                market_id=job.market_id,
+            )
+            decisions.append((job.market_id, action))
+            if action == "stop":
+                return decisions
+            tick = dispatch_due_t2_work(operations, now=now)
+        return decisions
+
+    # Dispatcher occurrence 1: claim market-1 (earliest due); market-2 is
+    # the simultaneously-due sibling.
+    t1 = scheduled_for + timedelta(minutes=5)
+    original_prepare_t2 = actions.prepare_t2
+
+    def failing_prepare_t2(run_id_, now_, candidate_key=None, lineage=None):
+        raise PublicDataUnavailable("public data unavailable")
+
+    actions.prepare_t2 = failing_prepare_t2
+
+    decisions = run_production_dispatcher_session(
+        t1,
+        write_t2_research=lambda job: None,  # never reached before failure
+    )
+
+    # The claimed candidate hit the real #49 retry-later path and the
+    # state-driven loop signal says STOP: the session ended without any
+    # further t2-dispatch invocation in this occurrence.
+    assert decisions == [("market-1", "stop")]
+
+    # market-1 stays retryable scheduled work: lease released, claim
+    # accounting NOT incremented again inside the stopped session.
+    row = scheduler_row("market-1")
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+    assert row["lease_expires_at"] is None
+    assert int(row["claim_count"]) == 1
+    assert json.loads(row["finding_json"])["retry_later"] is True
+
+    # The conservative stop also leaves the untouched sibling waiting for
+    # the next fixed tick (throughput yields to retry-cadence protection).
+    sibling = scheduler_row("market-2")
+    assert sibling["status"] == "scheduled"
+    assert int(sibling["claim_count"]) == 0
+    assert sibling["lease_expires_at"] is None
+
+    # SQLite remains authoritative and WOULD still hand the retryable row
+    # out — the burn is prevented purely by the stop signal, which is
+    # exactly why the signal must be part of the consumption contract.
+    state = inspect_t2_dispatch_state(operations, now=t1 + timedelta(minutes=1))
+    due = {job["market_id"]: job["due_now"] for job in state["jobs"]}
+    assert due["market-1"] is True
+    assert due["market-2"] is True
+
+    # Dispatcher occurrence 2 (the next fixed 15-minute tick): the fault
+    # is repaired and the later tick CAN reclaim the retryable candidate.
+    # The reclaimed occurrence completes the research ladder, reaches
+    # approve_trade (successful terminal durable outcome → continue), and
+    # ONLY THEN does the same session claim the waiting sibling.
+    assert int(scheduler_row("market-1")["claim_count"]) == 1
+    actions.prepare_t2 = original_prepare_t2
+    t2_tick = t1 + timedelta(minutes=15)
+    decisions_2 = run_production_dispatcher_session(
+        t2_tick,
+        write_t2_research=lambda job: _write_research(
+            actions, service.candidate_key_for_market(
+                job.workflow_id, job.market_id
+            ),
+            phase="T2",
+        ),
+    )
+    assert decisions_2 == [("market-1", "continue"), ("market-2", "continue")]
+    # The retryable row was reclaimed exactly once more by the later tick.
+    assert int(scheduler_row("market-1")["claim_count"]) == 2
+
+    for market_id in ("market-1", "market-2"):
+        final_row = scheduler_row(market_id)
+        assert final_row["status"] == "completed"
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        ).fetchone()[0]
+        == 0
+    )
+    storage.close()

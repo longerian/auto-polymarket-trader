@@ -542,11 +542,15 @@ from trader.automation import (  # noqa: E402
     T2_DISPATCH_DEFAULT_BATCH,
     T2_DISPATCH_LEASE_MINUTES,
     T2_DISPATCH_MAX_CLAIMS,
+    T2_SESSION_CONTINUE_STATUSES,
     automation_run_id,
     claim_due_t2_work,
     dispatch_due_t2_work,
     inspect_t2_dispatch_state,
     persist_future_t2_directives,
+    requeue_retryable_t2_occurrence,
+    t2_dispatcher_session_action,
+    t2_occurrence_session_action,
 )
 
 
@@ -1168,3 +1172,124 @@ def test_issue55_dispatch_preserves_execution_safety_boundaries(operations):
     for action in ("submit", "cancel", "replace", "close", "reprice"):
         with pytest.raises(PermissionError):
             policy.assert_allowed(action)
+
+
+def test_issue55_session_action_maps_durable_row_outcomes():
+    """R4: the loop decision is derived from the durable status enum only.
+
+    Only clearly successful durable outcomes (completed, or running while
+    the research ladder is still in progress) keep a dispatcher session
+    looping. A retry-later requeue back to scheduled, terminal failed,
+    and fail-closed missed all stop the session so the next fixed
+    15-minute tick owns any reclaim.
+    """
+    assert T2_SESSION_CONTINUE_STATUSES == frozenset({"completed", "running"})
+    assert t2_dispatcher_session_action("completed") == "continue"
+    assert t2_dispatcher_session_action("running") == "continue"
+    assert t2_dispatcher_session_action("scheduled") == "stop"
+    assert t2_dispatcher_session_action("failed") == "stop"
+    assert t2_dispatcher_session_action("missed") == "stop"
+
+
+def test_issue55_dispatch_tick_reports_state_driven_session_action(operations):
+    """R4: the t2-dispatch tick output carries the loop signal."""
+    kickoff = NOW + timedelta(hours=6)
+    _persist_scheduled_market(operations, "market-1", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    # A tick with claimable work says continue (the session processes it).
+    busy = dispatch_due_t2_work(operations, now=scheduled_for + timedelta(minutes=5))
+    assert busy.session_action == "continue"
+    assert len(busy.claimed) == 1
+
+    # Nothing further is claimable: the tick itself says stop, so the
+    # production loop ends instead of spinning on re-invocations.
+    idle = dispatch_due_t2_work(operations, now=scheduled_for + timedelta(minutes=6))
+    assert idle.claimed == ()
+    assert idle.session_action == "stop"
+
+
+def test_issue55_occurrence_session_action_follows_durable_row(operations):
+    """R4: the candidate processing signal reads the durable row state."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    directive = build_t2_directive("wf-1", "market-1", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    # A missing row fails conservative.
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id="wf-1", market_id="no-such-market"
+        )
+        == "stop"
+    )
+
+    claim_due_t2_work(operations, now=scheduled_for)
+    row = operations.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    assert row["status"] == "running"
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id="wf-1", market_id="market-1"
+        )
+        == "continue"
+    )  # research ladder in progress: keep processing this candidate
+
+    # Successful terminal outcome: the session may claim the next sibling.
+    record_automation_result(
+        operations,
+        run_id=run_id,
+        directive=directive,
+        status="completed",
+        finding={"required_action": "none"},
+        now=scheduled_for + timedelta(minutes=10),
+    )
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id="wf-1", market_id="market-1"
+        )
+        == "continue"
+    )
+
+    # Retry-later requeue (the #49 path, from a fresh claim): the session
+    # must stop — a later 15-minute tick, not this session, owns the
+    # reclaim. The requeue preserves the bounded claim accounting.
+    second = _persist_scheduled_market(operations, "market-2", kickoff)
+    claim = claim_due_t2_work(operations, now=scheduled_for + timedelta(minutes=20))
+    assert [job.run_id for job in claim.claimed] == [second]
+    requeue_retryable_t2_occurrence(
+        operations,
+        run_id=second,
+        directive=build_t2_directive("wf-1", "market-2", kickoff),
+        finding={"retry_later": True, "required_action": "investigate"},
+        now=scheduled_for + timedelta(minutes=25),
+    )
+    row = operations.conn.execute(
+        "SELECT status, claim_count FROM automation_runs WHERE id = ?",
+        (second,),
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert int(row["claim_count"]) == 1  # requeue preserves claim accounting
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id="wf-1", market_id="market-2"
+        )
+        == "stop"
+    )
+
+    # Deterministic terminal failure also stops (conservative).
+    record_automation_result(
+        operations,
+        run_id=second,
+        directive=build_t2_directive("wf-1", "market-2", kickoff),
+        status="failed",
+        finding={"required_action": "investigate"},
+        now=scheduled_for + timedelta(minutes=30),
+    )
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id="wf-1", market_id="market-2"
+        )
+        == "stop"
+    )

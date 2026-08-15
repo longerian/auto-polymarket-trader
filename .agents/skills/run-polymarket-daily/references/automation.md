@@ -18,7 +18,11 @@ Project SQLite is the single source of truth for T-2 scheduling:
   work via `python trader.py t2-dispatch --now --json` — one candidate per
   claim (default batch 1; the lease protects started work only) — and runs
   each claimed candidate's read-only research loop, re-invoking the tick for
-  the next due sibling after the current candidate completes.
+  the next due sibling only when the processed output's state-driven
+  `session_action` is `"continue"` (a clearly successful terminal durable
+  outcome). Any retry-later requeue, investigate/blocker, deterministic
+  `failed`, or `missed` stops the dispatcher session — no further
+  `t2-dispatch` call — so the next fixed 15-minute tick owns any reclaim.
 - Agents must **not create, modify, or delete any platform cron or one-shot
   task** for T-2 directives. Isolated sessions never need cron-write
   permission; scheduling lives entirely in the database.

@@ -985,6 +985,78 @@ def test_issue55_t2_dispatch_tick_outputs_canonical_json(capsys):
     assert app.calls[1]["batch_size"] == T2_DISPATCH_DEFAULT_BATCH == 1
 
 
+def _minimal_trader_config(tmp_path):
+    path = tmp_path / "cli-config.toml"
+    path.write_text(
+        """
+        [risk]
+        per_match_fraction = "0.02"
+        per_match_cap_usd = "5"
+        daily_fraction = "0.05"
+        daily_cap_usd = "25"
+        unresolved_fraction = "0.10"
+        unresolved_cap_usd = "50"
+
+        [trading]
+        mode = "manual"
+        strategy_mode = "conservative"
+        balanced_single_threshold = "0.60"
+        t24_hours = 24
+        t2_hours = 2
+
+        [competitions]
+        codes = ["epl"]
+        """,
+        encoding="utf-8",
+    )
+    return path
+
+
+def test_issue55_t2_dispatch_tick_json_carries_session_action(tmp_path):
+    """R4: the real app serializes the state-driven loop signal into the
+    canonical tick JSON the dispatcher Agent consumes."""
+    from datetime import UTC, datetime, timedelta
+
+    from trader.automation import build_t2_directive, persist_future_t2_directives
+    from trader.cli import CodexTraderApp
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    app = CodexTraderApp(
+        config_path=_minimal_trader_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+    )
+    operations = OperationsStorage(app.storage)
+    operations.create_workflow(
+        "wf-1", WorkflowSource.AUTOMATION, datetime(2026, 7, 20, 12, tzinfo=UTC)
+    )
+    kickoff = datetime(2026, 7, 20, 18, tzinfo=UTC)
+    persist_future_t2_directives(
+        operations,
+        (build_t2_directive("wf-1", "market-1", kickoff),),
+        now=datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
+    )
+
+    busy = app.t2_dispatch(
+        now_tick=True,
+        inspect_only=False,
+        now=kickoff - timedelta(hours=2) + timedelta(minutes=5),
+    )
+    assert busy["mode"] == "tick"
+    assert len(busy["claimed"]) == 1
+    assert busy["session_action"] == "continue"
+    assert busy["continue_dispatch"] is True
+
+    idle = app.t2_dispatch(
+        now_tick=True,
+        inspect_only=False,
+        now=kickoff - timedelta(hours=2) + timedelta(minutes=6),
+    )
+    assert idle["claimed"] == []
+    assert idle["session_action"] == "stop"
+    assert idle["continue_dispatch"] is False
+
+
 def test_issue55_t2_dispatch_inspect_and_mode_validation(capsys):
     from trader.cli import main
 
