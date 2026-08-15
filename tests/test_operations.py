@@ -2751,3 +2751,56 @@ def test_issue53_missing_or_malformed_sibling_research_fails_sibling_not_ready_c
     batch = malformed.status(workflow_id)
     assert batch.required_action == "investigate"
     storage.close()
+
+
+def test_issue53_candidate_key_for_strategy_binds_evidence_and_fails_closed(
+    tmp_path,
+):
+    """Issue #53 R3: candidate_key_for_strategy resolves the approval
+    strategy to its candidate from the workflow's own completed stage
+    evidence and fails closed on unknown/empty/wrong-workflow/ambiguous
+    bindings (the strategy-id string is never parsed)."""
+    storage, operations, actions, service, workflow_id = (
+        _issue53_approval_state(tmp_path)
+    )
+
+    # A's own preflight evidence binds strategy-m001 to candidate m001.
+    assert (
+        service.candidate_key_for_strategy(workflow_id, "strategy-m001")
+        == "m001"
+    )
+
+    # Unknown strategy: nothing in this workflow binds it.
+    with pytest.raises(LookupError):
+        service.candidate_key_for_strategy(workflow_id, "strategy-none")
+    # Empty id fails closed before any lookup.
+    with pytest.raises(ValueError):
+        service.candidate_key_for_strategy(workflow_id, "   ")
+    # Wrong workflow: the strategy is not bound inside that workflow.
+    operations.create_workflow("wf-other", WorkflowSource.AUTOMATION, NOW)
+    with pytest.raises(LookupError):
+        service.candidate_key_for_strategy("wf-other", "strategy-m001")
+
+    # Ambiguous binding: a second completed preflight attempt binds the
+    # same strategy id to another candidate -> fail closed.
+    seeded = operations.begin_stage(
+        workflow_id,
+        WorkflowStage.PREFLIGHT_READY,
+        "sha256:ambiguous-binding",
+        NOW,
+    )
+    operations.complete_stage(
+        seeded.id,
+        {
+            "operation": "preflight",
+            "candidate_key": "m002",
+            "strategy_id": "strategy-m001",
+            "ready": True,
+            "blockers": [],
+        },
+        WorkflowStage.AWAITING_TRADE_APPROVAL,
+        NOW,
+    )
+    with pytest.raises(ValueError):
+        service.candidate_key_for_strategy(workflow_id, "strategy-m001")
+    storage.close()

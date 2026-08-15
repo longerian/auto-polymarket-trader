@@ -241,6 +241,56 @@ class DailyOperationsService:
             raise ValueError(f"market {market_id} is ambiguous in workflow")
         return matches[0]
 
+    def candidate_key_for_strategy(
+        self, workflow_id: str, strategy_id: str
+    ) -> str:
+        """Resolve one immutable T-24 candidate from an approval strategy id.
+
+        Issue #53 R3: the binding comes from this workflow's own completed
+        stage evidence (candidate-scoped preflight/finalize_t2 outputs that
+        record strategy_id/recommended_strategy_ids together with the
+        candidate they belong to). The strategy-id string itself is never
+        parsed for candidate identity, and a strategy that is unknown or
+        ambiguously bound fails closed like ``candidate_key_for_market``.
+        """
+        if not strategy_id.strip():
+            raise ValueError("strategy id must not be empty")
+        rows = self.operations.conn.execute(
+            "SELECT id FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND status = 'completed' "
+            "ORDER BY id DESC",
+            (workflow_id,),
+        ).fetchall()
+        matches: set[str] = set()
+        for row in rows:
+            output = (
+                self.operations._load_stage_attempt(int(row["id"])).output
+                or {}
+            )
+            operation = output.get("operation")
+            bound = (
+                operation == "preflight"
+                and output.get("strategy_id") == strategy_id
+            ) or (
+                operation == "finalize_t2"
+                and strategy_id
+                in (output.get("recommended_strategy_ids") or ())
+            )
+            candidate = output.get("candidate_key")
+            if bound and isinstance(candidate, str) and candidate:
+                matches.add(candidate)
+        if not matches:
+            raise LookupError(
+                f"strategy {strategy_id} is not bound to a candidate "
+                "in workflow"
+            )
+        if len(matches) != 1:
+            raise ValueError(
+                f"strategy {strategy_id} is ambiguously bound to "
+                "candidates in workflow"
+            )
+        return matches.pop()
+
     def pending_t2_directives(
         self, now: datetime, *, horizon_hours: int = 24
     ) -> tuple[AutomationDirective, ...]:
