@@ -1,6 +1,7 @@
 import json
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from hashlib import sha256
 
 import pytest
 
@@ -562,6 +563,87 @@ def test_scoped_t2_finalize_rejects_manifest_for_another_candidate(
             ),
             candidate_key="m001",
         )
+
+
+def test_scoped_t2_finalize_accepts_reordered_rule_blocks(
+    tmp_path, storage
+):
+    # Regression: three-way markets concatenate the win/draw/loss
+    # sub-market rule blocks, and the public API may return those blocks
+    # in a different order between the T-24 and T-2 observations. A scoped
+    # T-2 manifest whose rules only reorder identical blocks must still
+    # finalize against the authoritative T-24 candidate.
+    canonical_rules = (
+        'If Home wins, this market will resolve to "Yes".\n'
+        'Otherwise, this market will resolve to "No".\n\n'
+        'If the game ends in a draw, this market will resolve to "Yes".\n'
+        'Otherwise, this market will resolve to "No".\n\n'
+        'If Away wins, this market will resolve to "Yes".\n'
+        'Otherwise, this market will resolve to "No".'
+    )
+    reordered_rules = "\n\n".join(reversed(canonical_rules.split("\n\n")))
+    assert reordered_rules != canonical_rules
+    market = _market("m1", "Home", "Away", NOW + timedelta(hours=5))
+    try:
+        market = market.model_copy(update={"rules": canonical_rules})
+    except AttributeError:  # pragma: no cover - pydantic v1 fallback
+        market.rules = canonical_rules
+    public = FakePublic([market])
+    prepared = prepare_daily_run(
+        storage, public, ("epl",), tmp_path / "runs", 24, NOW
+    )
+    _write_research(prepared.research_dir / "m001.json", "m1")
+    finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+    )
+    recheck_now = NOW + timedelta(hours=3, minutes=30)
+    scoped = prepare_t2_run(
+        storage,
+        public,
+        tmp_path / "runs",
+        prepared.run_id,
+        2,
+        recheck_now,
+        candidate_key="m001",
+    )
+    _write_research(scoped.research_dir / "m001.json", "m1")
+    manifest = DailyManifest.model_validate_json(
+        scoped.candidates_json.read_text(encoding="utf-8")
+    )
+    reordered = manifest.model_copy(
+        update={
+            "candidates": (
+                manifest.candidates[0].model_copy(
+                    update={"rules": reordered_rules}
+                ),
+            )
+        }
+    )
+    scoped.candidates_json.write_text(
+        reordered.model_dump_json(), encoding="utf-8"
+    )
+    (scoped.run_dir / "prepared-manifest.sha256").write_text(
+        sha256(scoped.candidates_json.read_bytes()).hexdigest(),
+        encoding="utf-8",
+    )
+
+    result = finalize_t2_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        recheck_now,
+        lambda strategy_id, now: _preflight_report(strategy_id, ready=True),
+        candidate_key="m001",
+    )
+
+    assert result.plan.phase == "T2"
+    assert result.plan.candidates[0].decision == "recommend"
 
 
 @pytest.mark.parametrize(

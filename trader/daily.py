@@ -1044,6 +1044,18 @@ def _candidate_identity(candidate: DailyCandidate) -> tuple[object, ...]:
             for quote in candidate.quotes
         )
     )
+    # Three-way markets concatenate the win/draw/loss sub-market rule
+    # blocks, and the public API may return those blocks in a different
+    # order between the T-24 and T-2 observations. Compare the sorted
+    # multiset of non-empty lines so genuine rule edits still fail the
+    # identity check while sub-market block reordering does not.
+    rule_lines = tuple(
+        sorted(
+            line.strip()
+            for line in candidate.rules.splitlines()
+            if line.strip()
+        )
+    )
     return (
         candidate.candidate_key,
         candidate.market_id,
@@ -1051,7 +1063,7 @@ def _candidate_identity(candidate: DailyCandidate) -> tuple[object, ...]:
         candidate.competition,
         candidate.home_team,
         candidate.away_team,
-        candidate.rules,
+        rule_lines,
         candidate.rules_verified,
         quote_tokens,
     )
