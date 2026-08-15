@@ -6,6 +6,29 @@ writes. A future auto-enabled T-2 directive may additionally invoke only the
 dedicated deterministic `daily-auto-execute` command described below. No other
 scheduled remote mutation is permitted.
 
+## Scheduling authority (Issue #55)
+
+Project SQLite is the single source of truth for T-2 scheduling:
+
+- The moment a scan prepares candidates, every future T-2 directive is
+  persisted durably as a `scheduled` row in `automation_runs` — before any
+  research runs, so an Agent timeout can never lose the occurrence.
+- One **fixed recurring dispatcher job** (created once at the OpenClaw gateway
+  level by the operator, never by an isolated session at runtime) claims due
+  work via `python trader.py t2-dispatch --now --json` and runs the claimed
+  candidates' read-only research loop.
+- Agents must **not create, modify, or delete any platform cron or one-shot
+  task** for T-2 directives. Isolated sessions never need cron-write
+  permission; scheduling lives entirely in the database.
+- Claiming is idempotent: a row moves `scheduled → running` under an atomic
+  claim guarded by a 60-minute lease. Overlapping dispatcher ticks can never
+  double-claim one candidate. An expired lease re-arms the row for a later
+  tick, bounded by at most three claims; after that the row fails closed as
+  missed with the normal `t2_recheck_missing` blocker. A candidate that
+  passes its kickoff unexecuted resolves as `expired_without_execution`.
+- `python trader.py t2-dispatch --inspect --json` shows the durable scheduler
+  state read-only for observability.
+
 ## Six-hour base task
 
 Schedule the recurring base task at `00:00, 06:00, 12:00, 18:00` in
@@ -18,7 +41,7 @@ RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
 Use this exact base prompt:
 
 ```text
-Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Materialize every returned future T-2 automation directive as exactly one idempotent local one-shot Scheduled task using the directive's rrule verbatim; never rebuild the schedule or turn it into a recurring task. Complete at most the first three unfinished candidates from the research brief's automation priority batch per occurrence before considering lower-priority candidates. If a legacy brief lacks that batch, rank unfinished candidates by clearer market leadership and then earlier kickoff, and complete at most three. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
+Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Every future T-2 directive is already persisted as durable scheduled work in project SQLite; the fixed recurring T-2 dispatcher job claims and runs due work via `python trader.py t2-dispatch --now --json`. Do not create, modify, or delete any platform cron or one-shot task for T-2 directives. Complete at most the first three unfinished candidates from the research brief's automation priority batch per occurrence before considering lower-priority candidates. If a legacy brief lacks that batch, rank unfinished candidates by clearer market leadership and then earlier kickoff, and complete at most three. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
 ```
 
 Run the deterministic entry as:
@@ -30,30 +53,27 @@ python trader.py daily-run --source automation --read-only --hours 48 --json
 Treat `remote_writes_allowed: false` as mandatory. An unchanged healthy run may
 update its local heartbeat without generating a noisy finding.
 
-The returned T-2 directives are limited to the next 24 hours and include all
-active workflow lineages, not only the workflow created by the current scan.
-Use a stable task identity derived from workflow id plus market id. Before
-creating a task, inspect existing Scheduled tasks and update the matching task
-instead of creating a duplicate. A T-2 task must have one-shot semantics and
-must be removed or archived after its only run.
+The T-2 directives surfaced by `daily-run` are limited to the next 24 hours and
+include all active workflow lineages, not only the workflow created by the
+current scan; the durable scheduler rows cover every future candidate
+regardless of horizon. Each durable row's identity is derived from
+workflow id plus market id plus the exact scheduled time, so repeated scans
+and base occurrences never duplicate work. Directive `rrule` fields are
+descriptive metadata only — they are never materialized into platform
+tasks.
 
-Each T-2 directive includes a date-anchored `rrule` using `FREQ=YEARLY`,
-`COUNT=1`, and the exact Beijing month, day, hour, minute, and second. Pass this
-field verbatim to Scheduled tasks. Never reconstruct a T-2 rule as
-`FREQ=DAILY;COUNT=1`; that form can consume the only occurrence one day early.
+The production recurring base job and the fixed T-2 dispatcher job are bound to
+the primary checkout at the OpenClaw gateway (see `docs/automation.md` for the
+exact job specs). Both share the same SQLite and run artifacts as interactive
+operation. Pausing the dispatcher never authorizes any pending trade, and
+resuming it never converts ordinary conversation into trade approval.
 
-Keep the production recurring task **PAUSED** while this feature branch is not
-integrated into the primary checkout. A development dry run may be triggered
-manually against the feature worktree, but it must remain read-only. After
-integration, bind the recurring task to the primary checkout and resume it from
-Codex Scheduled tasks so its SQLite and run artifacts are the same ones used by
-interactive operation.
+## Match-specific T-2 dispatched work
 
-## Match-specific T-2 one-shot
-
-Schedule exactly one current-lineage one-shot at kickoff minus two hours. Convert
-the timezone-aware kickoff to UTC before subtracting two hours. Use this exact
-prompt template, replacing only the two braced identifiers:
+Durable T-2 work is claimed at kickoff minus two hours (the stored
+`scheduled_for`). Convert the timezone-aware kickoff to UTC before subtracting
+two hours. The claimed job carries this exact prompt template, replacing only
+the two braced identifiers:
 
 ```text
 Invoke $run-polymarket-daily for workflow {workflow_id} and market {market_id} in background-read-only mode. Remote reads and local project writes are permitted. Never perform any remote write: do not submit, cancel, replace, close, or reprice an order.
@@ -61,38 +81,38 @@ Invoke $run-polymarket-daily for workflow {workflow_id} and market {market_id} i
 
 Run or resume the named workflow, refresh only the named candidate, perform its
 T-2 research and read-only preflight, and record the result. Do not approve a
-trade. If scheduling or execution fails or is missed, record
+trade. If claiming or execution fails or is missed, the durable row records
 `t2_recheck_missing`; execution stays blocked until a successful current T-2
 recheck is recorded.
 
-The scheduled task must drive the returned state machine to a terminal read-only
-decision. After the first command, if `required_action` is `research_t2`, read
-the returned scoped candidate, research brief, and template; complete the
-candidate's local-language source ladder; write the exact research JSON; and
-rerun the same command. Do not stop merely because preparation created a
-template. Continue until the result is `approve_trade`, terminal `no_trade` or
-`none`, or a blocker. If the source ladder genuinely cannot be completed, leave
-the artifact missing and report that blocker rather than fabricating research.
-
+The dispatcher occurrence must drive the returned state machine to a terminal
+read-only decision. After the first command, if `required_action` is
+`research_t2`, read the returned scoped candidate, research brief, and
+template; complete the candidate's local-language source ladder; write the
+exact research JSON; and rerun the same command. Do not stop merely because preparation created a
+template. Continue until the result is `approve_trade`, a terminal
+`no_trade`/`none` result, or a blocker. If the source ladder genuinely
+cannot be completed, leave the artifact missing and report that blocker rather
+than fabricating research.
 When a valid approval snapshot is produced, display it in that match-specific
-Scheduled run. Tell the user to reply `批准当前策略` in the same task. The scheduled
-turn itself remains read-only; only the later explicit user reply is interactive
-approval.
+dispatched run. Tell the user to reply `批准当前策略` in the same task. The
+dispatched turn itself remains read-only; only the later explicit user reply is
+interactive approval.
 
-Use this exact deterministic command for the T-2 occurrence:
+Use this exact deterministic command for each claimed T-2 occurrence:
 
 ```text
 python trader.py daily-run --workflow <workflow-id> --market <market-id> --source automation --read-only --hours 48 --json
 ```
 
-Replace both identifiers with the directive's named workflow and market. Never
-use an unnamed workflow or omit the market scope for a T-2 directive; either
-could refresh the wrong lineage or leave the workflow waiting without running
-the match-specific recheck.
+Replace both identifiers with the claimed job's named workflow and market. Never
+use an unnamed workflow or omit the market scope for a T-2 job; either could
+refresh the wrong lineage or leave the workflow waiting without running the
+match-specific recheck.
 
 ### Future auto-enabled T-2 variant
 
-Changing configuration never rewrites an existing Scheduled task. A T-2
+Changing configuration never rewrites a durable scheduled row's authority. A T-2
 directive emitted after both `[trading].mode = "auto"` and
 `[auto_trading].enabled = true` includes an explicit automatic tail. Its
 research and preflight phase still uses the exact read-only command above. Only
@@ -102,7 +122,7 @@ after it reaches an exact `approve_trade` snapshot may it run:
 python trader.py daily-auto-execute --workflow <workflow-id> --market <market-id> --json
 ```
 
-Use the directive's exact workflow id and market id; never substitute a latest
+Use the claimed job's exact workflow id and market id; never substitute a latest
 workflow or another candidate. Never call generic `execute` or `daily-approve`.
 The dedicated command must independently re-prepare the immutable snapshot and
 return `eligible` plus a remote order id before reporting a submission.
@@ -125,20 +145,14 @@ state is diagnosed and the halt is explicitly resolved.
 ## Runtime boundary
 
 Bind production automation to the primary project checkout so interactive and
-scheduled runs share SQLite, run artifacts, and environment configuration. Keep
-the computer powered on, Codex desktop running, and the project available. Do
-not create the Scheduled task merely by reading this reference; task creation is
-a separate explicit setup step.
+dispatched runs share SQLite, run artifacts, and environment configuration.
+Keep the computer powered on and the OpenClaw gateway running. Do not create
+any platform scheduling state by reading this reference; the base job and the
+fixed dispatcher job are created once by the operator (see `docs/automation.md`).
 
-Each occurrence appears in the Codex Scheduled inbox. Report automatic
-submissions, actionable changes, manual approval requests, blockers, missing
-T-2 checks, or repeated failures there;
-healthy unchanged cycles should be quiet apart from their local heartbeat. Pause
-or resume the recurring task through Codex Scheduled tasks. Pausing the base task
-does not authorize any pending one-shot or trade, and resuming it never converts
-ordinary conversation into trade approval.
-
-Generated dry-run scheduling artifacts belong under `automation-runs/` (or
-`.codex/automation-runs/`) and are local-only. Archive and remove fake one-shot
-artifacts after testing; the checked-in `.agents/skills/run-polymarket-daily/`
-skill remains version controlled.
+Report automatic submissions, actionable changes, manual approval requests,
+blockers, missing T-2 checks, or repeated failures in the delivery channel;
+healthy unchanged cycles should be quiet apart from their local heartbeat.
+Pause or resume the fixed jobs through OpenClaw gateway configuration. Pausing
+the base task does not authorize any pending T-2 work or trade, and resuming it
+never converts ordinary conversation into trade approval.

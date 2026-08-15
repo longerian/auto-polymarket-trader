@@ -156,16 +156,20 @@ close, reprice, chase, top up, or retry an order.
 
 The lightweight recurring task runs at 00:00, 06:00, 12:00, and 18:00
 Asia/Shanghai. An accepted T-24 candidate produces exactly one event-specific
-recheck for kickoff minus two hours. Existing tasks preserve the mode embedded
-in their prompt; enabling auto mode affects only future T-2 directives. The
-six-hour cycle and T-2 one-shot findings appear in the Codex Scheduled inbox;
-unchanged healthy cycles do not need a noisy alert. The computer must stay
-powered on, Codex desktop must be running, and the project directory must remain
-available.
+recheck for kickoff minus two hours. Every future T-2 directive is persisted
+as durable scheduled work in project SQLite the moment the scan prepares its
+manifest, and one fixed recurring dispatcher job (every 15 minutes, see
+`docs/automation.md`) claims and runs due T-2 work via `python trader.py
+t2-dispatch --now --json`; no session ever creates per-match one-shot cron
+tasks. Existing tasks preserve the mode embedded in their prompt; enabling
+auto mode affects only future T-2 directives. Missed or expired T-2 work
+surfaces as `t2_recheck_missing` diagnostics; unchanged healthy cycles do not
+need a noisy alert. The computer must stay powered on, the OpenClaw gateway
+must be running, and the project directory must remain available.
 
 The production recurring task is bound to the primary checkout so interactive
 and scheduled runs share `data/trader.db` and `runs/`. Pause or resume it from
-Codex Scheduled tasks, or ask Codex to do so. Pausing automation does not alter
+the OpenClaw gateway configuration. Pausing automation does not alter
 existing orders or authorize any remote action.
 
 In manual mode, if a strategy reaches the live gate, Codex displays its exact
@@ -620,6 +624,24 @@ exact approval-ready workflow and market emitted by a future auto-enabled T-2
 directive. A manual-review result still requires the normal exact approval
 flow; rejected, disabled, halted, or errored results must not be retried by
 automation.
+
+## Durable T-2 dispatch (Issue #55)
+
+T-2 scheduling is internal to the repository: scans persist every future T-2
+directive as durable `scheduled` work in SQLite, and the fixed recurring
+dispatcher job (registered once by the operator, see `docs/automation.md`)
+claims due work with idempotent leases:
+
+```powershell
+python trader.py t2-dispatch --now --json
+python trader.py t2-dispatch --inspect --json
+```
+
+Overlapping ticks can never double-claim a candidate; crashed dispatcher
+work is recovered by a later tick until the bounded claim budget is
+exhausted, after which the candidate fails closed as missed with a
+`t2_recheck_missing` blocker. No OpenClaw cron-write permission is needed
+anywhere.
 
 ## Emergency
 
