@@ -175,3 +175,52 @@ proven to reach you:
 
 Short-term winning streaks must never raise limits automatically; risk caps
 stay fixed until a real sample (30+ settlements) justifies a change.
+
+## Workflow lifecycle closure (`lifecycle-reconcile`, issue #57)
+
+Non-terminal `workflow_runs` previously only ever grew: historical
+`waiting/t24_finalized` rows, approvals whose matches already kicked off,
+and credential-era `blocked` rows stayed in every live view forever.
+Lifecycle reconciliation is the single deterministic closure path over
+that population, driven entirely by stored workflow/manifest/stage
+evidence:
+
+* **Pre-trade expiry** — an `active`/`waiting` workflow at any pre-trade
+  stage whose manifest candidates are **all** past their real usable
+  windows (kickoff − 60 s, the same boundary as issue #53
+  kickoff-relative terminality and the issue #55 durable scheduler
+  cutoff) transitions to `completed` with the machine-readable terminal
+  reason `workflow_expired_all_candidates_terminal`, or
+  `approval_expired_no_trade` at the trade-approval gate, after which
+  `resume`/`status` no longer advertise `approve_trade`.
+* **Retirement TTL** — a `blocked`/`failed` workflow untouched for
+  **7 days** (`WORKFLOW_RETIREMENT_TTL`) is retired to `completed` with
+  reason `workflow_retired_abandoned_ttl`. Every scheduler-driven retry
+  refreshes `updated_at`, so a row this old is deterministically
+  abandoned (the credential-era `MissingCredentials` rows are the
+  canonical case). Retirement never deletes anything: rows, stage
+  attempts, diagnostics events, `last_error`, and the failure counter
+  are preserved as history, and retired workflows disappear from
+  active/latest selectors and health-facing live views.
+* **Fail closed** — a workflow with evidence of remote order state
+  (stage `executing`/`monitoring`, or any `execution_approvals` row: an
+  unconconsumed approval may be mid-submission, a consumed one owns a
+  live remote order) is **never** auto-terminalized. It is reported as
+  skipped for explicit reconciliation; lifecycle GC is not a shortcut
+  around remote-order reconciliation.
+
+Run it as a maintenance command (dry-run lists every proposal —
+workflow id, proposed terminal reason, and the evidence that justifies
+it — without mutating anything; `--apply` performs exactly those
+transitions and is idempotent):
+
+```bash
+.venv/bin/python trader.py lifecycle-reconcile --dry-run
+.venv/bin/python trader.py lifecycle-reconcile --apply
+```
+
+When a workflow is terminalized, its workflow-scoped open diagnostics
+are resolved with the terminal reason — the workflow can no longer act,
+so their recommendations are provably obsolete. Market- or global-scoped
+diagnostics are never touched by this path (general stale-health policy
+is issue #56).

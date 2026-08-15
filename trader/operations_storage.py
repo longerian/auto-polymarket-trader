@@ -118,6 +118,19 @@ class OperationsStorage:
         ).fetchall()
         return tuple(_workflow_run(row) for row in rows)
 
+    def non_terminal_workflows(self) -> tuple[WorkflowRun, ...]:
+        """Issue #57: every workflow that has not reached a terminal state.
+
+        Lifecycle reconciliation is the single generic closure path over
+        these rows; completed workflows are immutable history and are
+        never reprocessed (retirement never deletes anything).
+        """
+        rows = self.conn.execute(
+            "SELECT * FROM workflow_runs WHERE status != 'completed' "
+            "ORDER BY created_at, id"
+        ).fetchall()
+        return tuple(_workflow_run(row) for row in rows)
+
     def begin_stage(
         self,
         workflow_id: str,
