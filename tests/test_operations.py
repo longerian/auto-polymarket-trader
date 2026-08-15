@@ -4039,3 +4039,46 @@ def test_issue57_only_workflow_scoped_diagnostics_resolve_on_terminalization(
     assert str(sibling["status"]) == "open"
     assert sibling["resolved_at"] is None
     storage.close()
+
+
+def test_issue57_active_approval_gate_zombie_boundary_is_exact_usable_window(
+    tmp_path,
+):
+    """Live-incident shape: an ACTIVE workflow stuck at the approval
+    gate whose matches already kicked off closes with
+    approval_expired_no_trade. The boundary is exactly the last
+    candidate's kickoff − 60s — the #53 kickoff-relative terminality /
+    #55 durable-scheduler cutoff, neither earlier nor later."""
+    storage, operations, actions, service, workflow_id = _issue53_approval_state(
+        tmp_path
+    )
+    # The odd historical combination seen live: ACTIVE at the gate.
+    _issue57_forge_state(
+        operations,
+        workflow_id,
+        status="active",
+        stage="awaiting_trade_approval",
+    )
+
+    # m001 kickoff = NOW+4h, m002 kickoff = NOW+5h: the workflow-wide
+    # executable window ends at m002's kickoff − 60s.
+    cutoff = NOW + timedelta(hours=5) - timedelta(seconds=60)
+    one_second_early = cutoff - timedelta(seconds=1)
+
+    still_live = service.reconcile_workflow_lifecycle(
+        one_second_early, dry_run=True
+    )
+    assert still_live.proposals == ()
+
+    at_cutoff = service.reconcile_workflow_lifecycle(cutoff)
+    assert [proposal.terminal_reason for proposal in at_cutoff.applied] == [
+        "approval_expired_no_trade"
+    ]
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert persisted.pending_action is None
+    scoped = service.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action != "approve_trade"
+    assert scoped.approval_context is None
+    storage.close()
