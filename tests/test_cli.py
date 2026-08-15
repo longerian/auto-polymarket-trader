@@ -1224,3 +1224,243 @@ def test_issue57_lifecycle_reconcile_never_requires_live_gateway(capsys):
     assert app.live_gateway_build_count == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["remote_writes_allowed"] is False
+
+
+# ── Issue #54: bounded scan batches — CLI payload + observability ──
+
+
+class _Issue54ScanActions:
+    """Compact background-safe workflow actions for the scan-batch CLI
+    regressions (mirrors the HardenedFakeActions idiom from
+    tests/test_operations.py)."""
+
+    background_hardened = True
+
+    def __init__(self, root, candidates):
+        from trader.daily import DailyCandidate, DailyManifest
+
+        self.DailyCandidate = DailyCandidate
+        self.DailyManifest = DailyManifest
+        self.root = root
+        self.candidates = candidates
+        self.run_id = "20260720T120000Z"
+        self.run_dir = root / self.run_id
+        self.finalize_calls = 0
+
+    def for_background(self):
+        return self
+
+    def sync_and_settle(self, now):
+        return {"orders": 0}
+
+    def health(self, now):
+        return {"ready": True}
+
+    def prepare_t24(self, hours, now, *, excluded_market_ids=()):
+        from datetime import timedelta
+
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        research_dir = self.run_dir / "research"
+        research_dir.mkdir(exist_ok=True)
+        manifest = self.DailyManifest(
+            run_id=self.run_id,
+            created_at=now,
+            horizon_hours=hours,
+            candidates=tuple(
+                self.DailyCandidate(
+                    candidate_key=key,
+                    market_id=market_id,
+                    event_id=f"event-{market_id}",
+                    question=f"{key} winner?",
+                    competition="epl",
+                    home_team=f"Home {key}",
+                    away_team=f"Away {key}",
+                    kickoff_utc=kickoff,
+                    kickoff_beijing=kickoff + timedelta(hours=8),
+                    rules="90 minutes",
+                    rules_verified=True,
+                    quotes=(),
+                )
+                for key, market_id, kickoff in self.candidates
+                if market_id not in excluded_market_ids
+            ),
+        )
+        candidates_json = self.run_dir / "candidates.json"
+        candidates_json.write_text(manifest.model_dump_json(), encoding="utf-8")
+        (self.run_dir / "candidates.md").write_text("candidates", encoding="utf-8")
+        (self.run_dir / "research-brief.md").write_text("brief", encoding="utf-8")
+        from trader.daily import DailyPrepareResult
+
+        return DailyPrepareResult(
+            run_id=self.run_id,
+            run_dir=self.run_dir,
+            candidates_json=candidates_json,
+            candidates_markdown=self.run_dir / "candidates.md",
+            research_brief=self.run_dir / "research-brief.md",
+            research_dir=research_dir,
+        )
+
+    def finalize_t24(self, run_id, now):
+        from trader.daily import DailyFinalizeResult
+
+        self.finalize_calls += 1
+        plan_json = self.run_dir / f"strategy-plan-{self.finalize_calls}.json"
+        plan_json.write_text("{}", encoding="utf-8")
+        plan_json.with_suffix(".md").write_text("plan", encoding="utf-8")
+        return DailyFinalizeResult(
+            run_id=run_id,
+            run_dir=self.run_dir,
+            plan_json=plan_json,
+            plan_markdown=plan_json.with_suffix(".md"),
+            plan=None,
+        )
+
+    def report(self, now):
+        return {"status": "complete"}
+
+
+def _issue54_cli_app(tmp_path, *, count=23):
+    from datetime import UTC, datetime, timedelta
+
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+
+    now = datetime(2026, 7, 20, 12, tzinfo=UTC)
+    app = CodexTraderApp(
+        config_path=_minimal_trader_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        wall_clock=lambda: now,
+    )
+    actions = _Issue54ScanActions(
+        tmp_path / "runs",
+        tuple(
+            (f"m{index:03d}", f"market-{index}", now + timedelta(hours=6 + index))
+            for index in range(1, count + 1)
+        ),
+    )
+    service = DailyOperationsService(
+        OperationsStorage(app.storage), actions, horizon_hours=48
+    )
+    app._operations_builder = lambda app, hours: service
+    return app, actions, service, now
+
+
+def test_issue54_daily_run_automation_base_payload_carries_scan_batch(
+    tmp_path, capsys
+):
+    """Criteria 1/6/8: the gateway cron idiom — `daily-run --source
+    automation --json` — returns the machine-readable bounded scan_batch
+    block (completed / remaining / batch), stays read-only, and never
+    appears on candidate-scoped (T-2 dispatcher) occurrences."""
+    from trader.cli import main
+
+    app, actions, service, now = _issue54_cli_app(tmp_path)
+
+    # The exact production cron invocation: no --workflow, automation,
+    # read-only, JSON.
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["source"] == "automation"
+    assert payload["required_action"] == "research_t24"
+    assert payload["remote_writes_allowed"] is False
+    scan_batch = payload["scan_batch"]
+    assert scan_batch["total_candidates"] == 23
+    assert scan_batch["completed"] == 0
+    assert scan_batch["remaining"] == 23
+    assert scan_batch["batch_limit"] == 8
+    assert scan_batch["batch_keys"] == [f"m{i:03d}" for i in range(1, 9)]
+    assert scan_batch["research_complete"] is False
+    workflow_id = payload["workflow_id"]
+
+    # Candidate-scoped occurrences (the T-2 dispatcher path) never carry
+    # the base batch block.
+    assert (
+        main(
+            [
+                "daily-run",
+                "--workflow",
+                workflow_id,
+                "--market",
+                "market-1",
+                "--source",
+                "automation",
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    scoped = json.loads(capsys.readouterr().out)
+    assert "scan_batch" not in scoped
+    assert scoped["remote_writes_allowed"] is False
+
+
+def test_issue54_scan_progress_command_is_read_only_canonical_json(
+    tmp_path, capsys
+):
+    """Criterion 6: `scan-progress` projects the durable checkpoint state
+    machine-readably (completed / remaining / bounded batch / blocker),
+    always canonical JSON, never advancing the workflow."""
+    from trader.cli import main
+
+    app, actions, service, now = _issue54_cli_app(tmp_path, count=5)
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    workflow_id = payload["workflow_id"]
+
+    # Two candidates get durable research checkpoints mid-batch.
+    research_dir = actions.run_dir / "research"
+    for key in ("m001", "m002"):
+        (research_dir / f"{key}.json").write_text(
+            json.dumps({"candidate_key": key}), encoding="utf-8"
+        )
+    before = app.storage.conn.execute(
+        "SELECT updated_at FROM workflow_runs WHERE id = ?", (workflow_id,)
+    ).fetchone()["updated_at"]
+
+    assert main(["scan-progress"], app=app) == 0  # canonical without --json
+    output = capsys.readouterr().out.strip()
+    progress = json.loads(output)
+    assert output == json.dumps(
+        progress, sort_keys=True, separators=(",", ":")
+    )
+    assert progress["command"] == "scan-progress"
+    assert progress["remote_writes_allowed"] is False
+    assert progress["workflow_id"] == workflow_id
+    assert progress["completed"] == 2
+    assert progress["completed_keys"] == ["m001", "m002"]
+    assert progress["remaining"] == 3
+    assert progress["batch_keys"] == ["m003", "m004", "m005"]
+    assert progress["batch_limit"] == 8
+    assert progress["research_complete"] is False
+
+    # Read-only: the workflow row is untouched.
+    after = app.storage.conn.execute(
+        "SELECT updated_at FROM workflow_runs WHERE id = ?", (workflow_id,)
+    ).fetchone()["updated_at"]
+    assert after == before
+
+    # Unknown workflow fails closed without leaking internals.
+    assert main(["scan-progress", "--workflow", "wf-nope"], app=app) == 2
+
+
+def test_issue54_scan_batch_path_touches_no_order_execution_state(tmp_path):
+    """Criterion 8: the bounded-batch path leaves every order-execution
+    permission surface untouched — no approvals, no orders, read-only
+    payloads throughout."""
+    from trader.cli import main
+
+    app, actions, service, now = _issue54_cli_app(tmp_path, count=3)
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    assert main(["scan-progress"], app=app) == 0
+
+    approvals = app.storage.conn.execute(
+        "SELECT COUNT(*) FROM execution_approvals"
+    ).fetchone()[0]
+    orders = app.storage.conn.execute(
+        "SELECT COUNT(*) FROM orders"
+    ).fetchone()[0]
+    assert approvals == 0
+    assert orders == 0

@@ -4467,3 +4467,354 @@ def test_issue57_r3_closure_audit_commits_in_same_transaction_as_update(
         == "workflow_expired_all_candidates_terminal"
     )
     storage.close()
+
+
+# ── Issue #54: bounded scan batches + durable checkpoint/resume ──
+
+
+def _issue54_candidates(count: int = 23):
+    return tuple(
+        (f"m{index:03d}", f"market-{index}", NOW + timedelta(hours=6 + index))
+        for index in range(1, count + 1)
+    )
+
+
+def _issue54_service(tmp_path, count: int = 23):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=_issue54_candidates(count)
+    )
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    return service, actions, operations, storage
+
+
+def test_issue54_occurrence_hands_out_bounded_batch_and_preserves_rest(
+    tmp_path,
+):
+    """Criterion 1: 23 candidates, one occurrence completes only a bounded
+    batch (SCAN_RESEARCH_BATCH_LIMIT), the remaining work is reliably
+    preserved as durable unfinished state."""
+    from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+
+    service, actions, operations, storage = _issue54_service(tmp_path)
+
+    first = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    assert first.required_action == "research_t24"
+    view = service.scan_batch_view(first.workflow_id, now=NOW)
+    assert view is not None
+    assert view.batch_limit == SCAN_RESEARCH_BATCH_LIMIT == 8
+    assert view.total_candidates == 23
+    assert view.completed_keys == ()
+    assert len(view.remaining_keys) == 23
+    # Deterministic priority order (no quotes -> earlier kickoff first).
+    assert view.batch_keys == tuple(f"m{index:03d}" for index in range(1, 9))
+    assert view.remaining_keys[:8] == view.batch_keys
+    assert view.research_complete is False
+    storage.close()
+
+
+def test_issue54_next_occurrence_resumes_from_durable_checkpoint(tmp_path):
+    """Criterion 2: the next occurrence resumes from the checkpoint — the
+    manifest is never re-prepared, completed research is never re-demanded,
+    and the next bounded batch continues down the same order."""
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # Occurrence 1 "agent": research exactly the handed-out batch.
+    first_view = service.scan_batch_view(created.workflow_id, now=NOW)
+    for key in first_view.batch_keys:
+        _write_research(actions, key)
+
+    resumed = service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=30), background=True
+    )
+
+    # finalize covered the finished candidates exactly once; the scan
+    # itself was never redone.
+    assert actions.prepare_t24_calls == 1
+    assert actions.finalize_t24_calls == 1
+    assert resumed.workflow_id == created.workflow_id
+    second_view = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=30)
+    )
+    assert second_view.completed_keys == first_view.batch_keys
+    assert len(second_view.remaining_keys) == 15
+    # The next bounded batch is the next slice of the same order —
+    # no candidate is ever handed out twice.
+    assert second_view.batch_keys == tuple(
+        f"m{index:03d}" for index in range(9, 17)
+    )
+    assert not set(second_view.batch_keys) & set(first_view.batch_keys)
+    # A further occurrence asks for research again only because siblings
+    # remain unfinished — never for the completed ones.
+    third = service.resume(
+        created.workflow_id, now=NOW + timedelta(hours=1), background=True
+    )
+    assert third.required_action == "research_t24"
+    assert actions.prepare_t24_calls == 1
+    assert actions.finalize_t24_calls == 1
+    storage.close()
+
+
+def test_issue54_mid_batch_failure_keeps_completed_candidates(tmp_path):
+    """Criterion 3: a failure/exception mid-batch never repeats the
+    already-completed candidates — their research files stay byte-stable
+    and later work continues from the durable remaining set."""
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # The occurrence dies after 5 of the 8 handed-out candidates.
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    for key in view.batch_keys[:5]:
+        _write_research(actions, key)
+    before = {
+        key: (actions.run_dir / "research" / f"{key}.json").read_bytes()
+        for key in view.batch_keys[:5]
+    }
+
+    def die_mid_finalize(run_id: str, now: datetime):
+        raise RuntimeError("scan occurrence timed out mid-batch")
+
+    actions.finalize_t24 = die_mid_finalize
+    failed = service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=5), background=True
+    )
+    assert failed.status is WorkflowStatus.BLOCKED
+    assert failed.required_action == "investigate"
+
+    # The durable checkpoint still counts the 5 finished candidates and
+    # hands out the next bounded batch from the remaining 18 — including
+    # the 3 interrupted batch siblings, never the completed 5.
+    after_failure = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=5)
+    )
+    assert after_failure.completed_keys == view.batch_keys[:5]
+    assert len(after_failure.remaining_keys) == 18
+    assert after_failure.batch_keys == tuple(
+        f"m{index:03d}" for index in range(6, 14)
+    )
+    for key, content in before.items():
+        assert (
+            actions.run_dir / "research" / f"{key}.json"
+        ).read_bytes() == content
+
+    # Recovery: a later occurrence finishes the interrupted work; the
+    # completed candidates are finalized from their untouched files.
+    del actions.finalize_t24
+    for key in view.batch_keys[5:8]:
+        _write_research(actions, key)
+    recovered = service.resume(
+        created.workflow_id, now=NOW + timedelta(hours=1), background=True
+    )
+    assert recovered.status is not WorkflowStatus.FAILED
+    final_view = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(hours=1)
+    )
+    assert final_view.completed_keys == view.batch_keys[:8]
+    for key, content in before.items():
+        assert (
+            actions.run_dir / "research" / f"{key}.json"
+        ).read_bytes() == content
+    storage.close()
+
+
+def test_issue54_repeated_invocations_do_not_duplicate_t2_rows(tmp_path):
+    """Criterion 4: multiple retries / repeated invocations never create
+    duplicate durable T-2 rows (idempotent #55 persistence through the
+    bounded-batch handouts)."""
+    service, actions, operations, storage = _issue54_service(tmp_path, count=3)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # Retry the same occurrence repeatedly while research trickles in.
+    for round_index in range(4):
+        view = service.scan_batch_view(
+            created.workflow_id, now=NOW + timedelta(minutes=round_index)
+        )
+        if view.batch_keys:
+            _write_research(actions, view.batch_keys[0])
+        service.resume(
+            created.workflow_id,
+            now=NOW + timedelta(minutes=round_index),
+            background=True,
+        )
+
+    rows = storage.conn.execute(
+        "SELECT scope_key, status, claim_count FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scope_key"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("market-1", "scheduled", 0),
+        ("market-2", "scheduled", 0),
+        ("market-3", "scheduled", 0),
+    ]
+    storage.close()
+
+
+def test_issue54_multiple_occurrences_converge_all_eligible_candidates(
+    tmp_path,
+):
+    """Criterion 5: repeated bounded occurrences eventually converge to
+    complete every eligible (window-open) candidate — 23 candidates in
+    three batches, no re-runs."""
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    researched: list[str] = []
+    occurrences = 0
+    while True:
+        view = service.scan_batch_view(created.workflow_id, now=NOW)
+        if view.research_complete:
+            break
+        assert occurrences < 5, "bounded batches must converge"
+        assert len(view.batch_keys) <= view.batch_limit
+        assert not set(view.batch_keys) & set(researched)
+        for key in view.batch_keys:
+            _write_research(actions, key)
+        researched.extend(view.batch_keys)
+        service.resume(
+            created.workflow_id,
+            now=NOW + timedelta(hours=occurrences * 6),
+            background=True,
+        )
+        occurrences += 1
+
+    assert occurrences == 3  # 23 candidates / 8 per bounded batch
+    assert len(researched) == 23
+    final = service.resume(
+        created.workflow_id, now=NOW + timedelta(hours=24), background=True
+    )
+    assert final.required_action == "wait_t2"
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert view.research_complete is True
+    assert len(view.completed_keys) == 23
+    assert view.remaining_keys == ()
+    # The scan itself never re-ran. Finalize is idempotent and ran once
+    # for the first batch (stage still awaiting_t24_research) and once
+    # more at convergence when the last pending research landed — the
+    # per-candidate checkpoint in between is the durable research file
+    # itself, finalized lazily per candidate by the T-2 dispatcher path.
+    assert actions.prepare_t24_calls == 1
+    assert actions.finalize_t24_calls == 2
+    storage.close()
+
+
+def test_issue54_scan_progress_is_machine_readable_and_audited(tmp_path):
+    """Criterion 6: progress/failure carries a machine-readable state —
+    the scan_batch payload block plus a durable base_scan_batch_progress
+    audit event on every base occurrence, success or failure alike."""
+    service, actions, operations, storage = _issue54_service(tmp_path, count=5)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    for key in view.batch_keys[:2]:
+        _write_research(actions, key)
+
+    # A failing occurrence still leaves the durable progress trail with
+    # the blocker visible — never a silent gap again.
+    def die(run_id: str, now: datetime):
+        raise RuntimeError("boom")
+
+    actions.finalize_t24 = die
+    service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=10), background=True
+    )
+    events = storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'base_scan_batch_progress' ORDER BY id"
+    ).fetchall()
+    assert len(events) >= 2  # the create occurrence and the failing resume
+    failing = json.loads(str(events[-1]["payload_json"]))
+    assert failing["completed"] == 2
+    assert failing["required_action"] == "investigate"
+    assert failing["blockers"]
+
+    # Recovery: the next occurrence resumes from the same checkpoint.
+    del actions.finalize_t24
+    service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=20), background=True
+    )
+
+    payload = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=20)
+    ).payload()
+    assert set(payload) >= {
+        "workflow_id",
+        "manifest_run_id",
+        "research_dir",
+        "workflow_stage",
+        "batch_limit",
+        "total_candidates",
+        "completed",
+        "completed_keys",
+        "remaining",
+        "remaining_keys",
+        "batch_keys",
+        "window_closed_keys",
+        "malformed_keys",
+        "research_complete",
+    }
+    assert payload["completed"] == 2
+    assert payload["remaining"] == 3
+    assert payload["batch_limit"] == 8
+
+    events = storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'base_scan_batch_progress' ORDER BY id"
+    ).fetchall()
+    audited = json.loads(str(events[-1]["payload_json"]))
+    assert audited["completed"] == 2
+    assert audited["required_action"] in {"research_t24", "wait_t2"}
+    assert isinstance(audited["blockers"], list)
+    storage.close()
+
+
+def test_issue54_base_scan_failure_preserves_durable_t2_scheduler_state(
+    tmp_path,
+):
+    """Criterion 7: a base scan failure never corrupts the already
+    persisted #55 scheduler state — rows stay scheduled and untouched."""
+    service, actions, operations, storage = _issue54_service(tmp_path, count=2)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    _write_research(actions, "m001")
+
+    def die(run_id: str, now: datetime):
+        raise RuntimeError("base scan crashed mid-research")
+
+    actions.finalize_t24 = die
+    failed = service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=5), background=True
+    )
+    assert failed.status is WorkflowStatus.BLOCKED
+
+    rows = storage.conn.execute(
+        "SELECT scope_key, status, claim_count, finding_json "
+        "FROM automation_runs WHERE kind = 't2' ORDER BY scope_key"
+    ).fetchall()
+    assert [tuple(row)[:3] for row in rows] == [
+        ("market-1", "scheduled", 0),
+        ("market-2", "scheduled", 0),
+    ]
+    assert json.loads(str(rows[0]["finding_json"]))["required_action"] == "wait_t2"
+    # The scan state itself is still readable for the next occurrence.
+    view = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=5)
+    )
+    assert view.completed_keys == ("m001",)
+    assert view.remaining_keys == ("m002",)
+    storage.close()

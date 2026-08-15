@@ -350,7 +350,12 @@ class CodexTraderApp:
             # from durable checkpoint state, so the scan Agent — and any
             # post-mortem after a timeout — sees exactly where the long
             # research phase stands and never restarts it from scratch.
-            view = service.scan_batch_view(result.workflow_id, now=now)
+            scan_view = getattr(service, "scan_batch_view", None)
+            view = (
+                scan_view(result.workflow_id, now=now)
+                if callable(scan_view)
+                else None
+            )
             if view is not None:
                 payload["scan_batch"] = view.payload()
         if (

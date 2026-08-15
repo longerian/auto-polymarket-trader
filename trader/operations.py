@@ -254,7 +254,7 @@ class ScanBatchView:
     (manifest + on-disk research files + usable windows) for one base
     workflow. ``batch_keys`` is the bounded unfinished occurrence batch
     in the deterministic :func:`rank_research_candidates` priority
-    order; ``researched_keys`` lists the candidates whose research file
+    order; ``completed_keys`` lists the candidates whose research file
     is already durably persisted (never redo them); ``malformed_keys``
     and ``window_closed_keys`` fail closed to investigation / #53
     expiry semantics instead of being blindly re-researched. Selection
@@ -269,7 +269,7 @@ class ScanBatchView:
     workflow_stage: str
     batch_limit: int = SCAN_RESEARCH_BATCH_LIMIT
     total_candidates: int = 0
-    researched_keys: tuple[str, ...] = ()
+    completed_keys: tuple[str, ...] = ()
     remaining_keys: tuple[str, ...] = ()
     batch_keys: tuple[str, ...] = ()
     window_closed_keys: tuple[str, ...] = ()
@@ -288,8 +288,8 @@ class ScanBatchView:
             "workflow_stage": self.workflow_stage,
             "batch_limit": self.batch_limit,
             "total_candidates": self.total_candidates,
-            "completed": len(self.researched_keys),
-            "completed_keys": list(self.researched_keys),
+            "completed": len(self.completed_keys),
+            "completed_keys": list(self.completed_keys),
             "remaining": len(self.remaining_keys),
             "remaining_keys": list(self.remaining_keys),
             "batch_keys": list(self.batch_keys),
@@ -935,7 +935,7 @@ class DailyOperationsService:
             workflow_stage=run.stage.value,
             batch_limit=SCAN_RESEARCH_BATCH_LIMIT,
             total_candidates=len(manifest.candidates),
-            researched_keys=tuple(researched),
+            completed_keys=tuple(researched),
             remaining_keys=remaining,
             batch_keys=remaining[:SCAN_RESEARCH_BATCH_LIMIT],
             window_closed_keys=window_closed,

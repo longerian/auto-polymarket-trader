@@ -47,7 +47,7 @@ RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
 Use this exact base prompt:
 
 ```text
-Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Every future T-2 directive is already persisted as durable scheduled work in project SQLite; the fixed recurring T-2 dispatcher job claims and runs due work via `python trader.py t2-dispatch --now --json`. Do not create, modify, or delete any platform cron or one-shot task for T-2 directives. Complete at most the first three unfinished candidates from the research brief's automation priority batch per occurrence before considering lower-priority candidates. If a legacy brief lacks that batch, rank unfinished candidates by clearer market leadership and then earlier kickoff, and complete at most three. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
+Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Every future T-2 directive is already persisted as durable scheduled work in project SQLite; the fixed recurring T-2 dispatcher job claims and runs due work via `python trader.py t2-dispatch --now --json`. Do not create, modify, or delete any platform cron or one-shot task for T-2 directives. For T-24 research, consume the machine-readable scan_batch block of the daily-run JSON output: complete exactly the candidates listed in scan_batch.batch_keys (the bounded unfinished occurrence batch, at most 8, deterministic priority order), writing each research/<candidate>.json file before moving on — every written file is a durable checkpoint, so never redo a candidate listed in scan_batch.completed_keys. After the batch, rerun the same daily-run command so finalize covers the finished candidates, then report the returned scan_batch progress (completed / remaining / blocker) and stop researching for this occurrence — the next scheduled occurrence resumes from the durable remaining set. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
 ```
 
 Run the deterministic entry as:
@@ -58,6 +58,22 @@ python trader.py daily-run --source automation --read-only --hours 48 --json
 
 Treat `remote_writes_allowed: false` as mandatory. An unchanged healthy run may
 update its local heartbeat without generating a noisy finding.
+
+### Bounded T-24 research batches (Issue #54)
+
+One base occurrence never researches the whole manifest. The daily-run JSON
+carries a machine-readable `scan_batch` block: `batch_keys` is the bounded
+unfinished occurrence batch (at most 8 candidates — `SCAN_RESEARCH_BATCH_LIMIT`
+— in the deterministic leadership ranking), `completed_keys` the durably
+checkpointed candidates. Each written `research/<candidate>.json` file is a
+per-candidate durable checkpoint: a timeout or failure keeps every finished
+file, the next occurrence resumes from `remaining_keys`, and completed
+candidates are never redone. After the batch, rerun the daily-run command so
+the idempotent `finalize_t24` covers the finished candidates, report the
+returned progress (`completed / remaining / blocker`), and stop researching
+for this occurrence. `python trader.py scan-progress --json` projects the same
+durable state read-only for post-mortems, and every base occurrence records a
+`base_scan_batch_progress` audit event.
 
 The T-2 directives surfaced by `daily-run` are limited to the next 24 hours and
 include all active workflow lineages, not only the workflow created by the
