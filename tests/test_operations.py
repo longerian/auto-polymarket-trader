@@ -3738,6 +3738,26 @@ def test_issue57_old_blocked_credential_era_workflow_retires_after_ttl(tmp_path)
     payload = json.loads(str(closures[0]["payload_json"]))
     assert payload["terminal_reason"] == "workflow_retired_abandoned_ttl"
     assert payload["from_status"] == "blocked"
+    # The permanent investigate noise is gone: the workflow-scoped
+    # repeated-failure diagnostic resolves with the terminal reason,
+    # while its full history (events) is preserved (issue #57 F/D).
+    resolved = storage.conn.execute(
+        "SELECT status, resolved_at FROM diagnostics "
+        "WHERE scope_type = 'workflow' AND scope_id = ?",
+        (workflow_id,),
+    ).fetchone()
+    assert str(resolved["status"]) == "resolved"
+    assert resolved["resolved_at"] is not None
+    resolution = storage.conn.execute(
+        "SELECT de.evidence_json AS evidence_json FROM diagnostic_events de "
+        "JOIN diagnostics d ON d.id = de.diagnostic_id "
+        "WHERE d.scope_id = ? AND de.event_type = 'resolved' "
+        "ORDER BY de.id DESC LIMIT 1",
+        (workflow_id,),
+    ).fetchone()
+    assert json.loads(str(resolution["evidence_json"]))["reason"] == (
+        "workflow_retired_abandoned_ttl"
+    )
     storage.close()
 
 
@@ -3926,4 +3946,96 @@ def test_issue57_selectors_and_health_exclude_retired_workflows(tmp_path):
         check for check in health.checks if check.name == "failed_workflows"
     )
     assert failed_check.status == "ok"
+    storage.close()
+
+
+def test_issue57_only_workflow_scoped_diagnostics_resolve_on_terminalization(
+    tmp_path,
+):
+    """Criterion 10/F: terminalizing a workflow resolves only its own
+    workflow-scoped open diagnostics (the workflow can provably no
+    longer act); market-scoped and other-workflow diagnostics remain
+    open — no blanket age-based resolution."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    expired = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    other = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, other.workflow_id, status="blocked", stage="syncing"
+    )
+    upsert = operations.upsert_diagnostic
+    upsert(
+        code="workflow_stage_repeated_failure",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="workflow",
+        scope_id=expired.workflow_id,
+        approval_required=False,
+        evidence={"stage": "awaiting_t24_research"},
+        recommendation="Investigate the failed stage before resuming.",
+        now=NOW,
+    )
+    upsert(
+        code="t2_recheck_missing",
+        severity=DiagnosticSeverity.WARNING,
+        scope_type="market",
+        scope_id="market-1",
+        approval_required=False,
+        evidence={"candidate_key": "m001"},
+        recommendation="Recheck the T-2 window for this market.",
+        now=NOW,
+    )
+    upsert(
+        code="workflow_stage_repeated_failure",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="workflow",
+        scope_id=other.workflow_id,
+        approval_required=False,
+        evidence={"stage": "syncing"},
+        recommendation="Investigate the failed stage before resuming.",
+        now=NOW,
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    report = service.reconcile_workflow_lifecycle(late)
+    # Only the expired pre-trade workflow terminalizes; the recent
+    # blocked sibling stays non-terminal with its diagnostic open.
+    assert [proposal.workflow_id for proposal in report.applied] == [
+        expired.workflow_id
+    ]
+
+    def _diagnostic_status(scope_type, scope_id, code):
+        return storage.conn.execute(
+            "SELECT status, resolved_at, evidence_json FROM diagnostics "
+            "WHERE scope_type = ? AND scope_id = ? AND code = ?",
+            (scope_type, scope_id, code),
+        ).fetchone()
+
+    resolved = _diagnostic_status(
+        "workflow", expired.workflow_id, "workflow_stage_repeated_failure"
+    )
+    assert str(resolved["status"]) == "resolved"
+    assert resolved["resolved_at"] is not None
+    event = storage.conn.execute(
+        "SELECT de.event_type AS event_type, de.evidence_json AS evidence_json "
+        "FROM diagnostic_events de "
+        "JOIN diagnostics d ON d.id = de.diagnostic_id "
+        "WHERE d.scope_type = 'workflow' AND d.scope_id = ? "
+        "ORDER BY de.id DESC LIMIT 1",
+        (expired.workflow_id,),
+    ).fetchone()
+    assert str(event["event_type"]) == "resolved"
+    evidence = json.loads(str(event["evidence_json"]))
+    assert evidence["reason"] == "workflow_expired_all_candidates_terminal"
+    assert evidence["resolved_by"] == "workflow_lifecycle_reconcile"
+    # Unrelated diagnostics remain open.
+    market_scoped = _diagnostic_status("market", "market-1", "t2_recheck_missing")
+    assert str(market_scoped["status"]) == "open"
+    assert market_scoped["resolved_at"] is None
+    sibling = _diagnostic_status(
+        "workflow", other.workflow_id, "workflow_stage_repeated_failure"
+    )
+    assert str(sibling["status"]) == "open"
+    assert sibling["resolved_at"] is None
     storage.close()

@@ -880,7 +880,49 @@ class DailyOperationsService:
             },
             now,
         )
+        self._resolve_lifecycle_diagnostics(
+            workflow_id, terminal_reason=proposal.terminal_reason, now=now
+        )
         return proposal
+
+    def _resolve_lifecycle_diagnostics(
+        self,
+        workflow_id: str,
+        *,
+        terminal_reason: str,
+        now: datetime,
+    ) -> tuple[int, ...]:
+        """Issue #57 F: resolve ONLY diagnostics scoped to this exact
+        workflow once it can provably no longer act.
+
+        A terminalized workflow cannot act again, so any open diagnostic
+        whose scope is exactly this workflow (scope_type='workflow',
+        scope_id=<id>) is provably obsolete — e.g. the BLOCKED repeated-
+        failure or T-2 lineage blocker whose recommendation says
+        "investigate before resuming this workflow". Market/global-scoped
+        or other-workflow diagnostics are never touched here: general
+        stale-health policy is issue #56 and stays out of scope."""
+        resolved: list[int] = []
+        with self.operations.storage.transaction() as conn:
+            rows = conn.execute(
+                "SELECT id FROM diagnostics "
+                "WHERE scope_type = 'workflow' AND scope_id = ? "
+                "AND status = 'open' ORDER BY id",
+                (workflow_id,),
+            ).fetchall()
+            for row in rows:
+                self.operations.resolve_diagnostic_in_transaction(
+                    conn,
+                    int(row["id"]),
+                    evidence={
+                        "reason": terminal_reason,
+                        "resolved_by": "workflow_lifecycle_reconcile",
+                        "workflow_terminal": True,
+                    },
+                    now=now,
+                )
+                resolved.append(int(row["id"]))
+        return tuple(resolved)
 
     def _record_lifecycle_candidate_expiries(
         self, workflow_id: str, now: datetime
