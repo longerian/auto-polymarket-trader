@@ -1222,16 +1222,30 @@ def test_background_occurrence_is_stable_within_slot_and_distinct_next_slot(
     )
     service.resume(first.workflow_id, now=retry_at, background=True)
 
-    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 1
+    # Issue #55: the base occurrence also persists the workflow's future
+    # T-2 directive as a durable scheduled row, so base-occurrence
+    # stability is asserted over kind = 'base' rows only.
+    assert (
+        storage.scalar(
+            "SELECT COUNT(*) FROM automation_runs WHERE kind = 'base'"
+        )
+        == 1
+    )
     service.resume(first.workflow_id, now=next_slot_at, background=True)
     rows = storage.conn.execute(
-        "SELECT scheduled_for FROM automation_runs ORDER BY scheduled_for"
+        "SELECT scheduled_for FROM automation_runs "
+        "WHERE kind = 'base' ORDER BY scheduled_for"
     ).fetchall()
     assert [row["scheduled_for"] for row in rows] == [
         "2026-07-20T10:00:00Z",
         "2026-07-20T16:00:00Z",
     ]
-    assert storage.scalar("SELECT COUNT(*) FROM automation_runs") == 2
+    assert (
+        storage.scalar(
+            "SELECT COUNT(*) FROM automation_runs WHERE kind = 'base'"
+        )
+        == 2
+    )
     storage.close()
 
 
@@ -2803,4 +2817,563 @@ def test_issue53_candidate_key_for_strategy_binds_evidence_and_fails_closed(
     )
     with pytest.raises(ValueError):
         service.candidate_key_for_strategy(workflow_id, "strategy-m001")
+    storage.close()
+
+
+# ── Issue #55: durable T-2 scheduler state survives research Agent death ──
+
+
+def test_issue55_base_scan_persists_future_t2_jobs_despite_agent_timeout(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+            ("m003", "market-3", NOW + timedelta(hours=40)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    # The base occurrence completes only the scan; the long research phase
+    # has not run at all yet (the Agent would do it next and may time out).
+    first = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    assert first.required_action == "research_t24"
+    rows = storage.conn.execute(
+        """
+        SELECT scope_key, scheduled_for, status, claim_count, finding_json
+        FROM automation_runs WHERE kind = 't2' ORDER BY scheduled_for
+        """
+    ).fetchall()
+    assert [row["scope_key"] for row in rows] == [
+        "market-1",
+        "market-2",
+        "market-3",
+    ]
+    for row, candidate in zip(
+        rows, ("market-1", "market-2", "market-3"), strict=False
+    ):
+        assert row["status"] == "scheduled"
+        assert int(row["claim_count"]) == 0
+        assert json.loads(row["finding_json"])["required_action"] == "wait_t2"
+
+    # A later occurrence fails hard after research was written (the
+    # simulated Agent death): the durable scheduled work must still be
+    # there, untouched.
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    _write_research(actions, "m003")
+
+    def die_mid_research(run_id: str, now: datetime):
+        raise RuntimeError("research agent timed out")
+
+    actions.finalize_t24 = die_mid_research
+    failed = service.resume(
+        first.workflow_id, now=NOW + timedelta(minutes=5), background=True
+    )
+    assert failed.status is WorkflowStatus.BLOCKED
+    assert failed.required_action == "investigate"
+    rows = storage.conn.execute(
+        "SELECT scope_key, status FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scheduled_for"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("market-1", "scheduled"),
+        ("market-2", "scheduled"),
+        ("market-3", "scheduled"),
+    ]
+    storage.close()
+
+
+def test_issue55_base_occurrence_repersists_directives_idempotently(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    first = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    service.resume(first.workflow_id, now=NOW + timedelta(minutes=10), background=True)
+    service.resume(first.workflow_id, now=NOW + timedelta(minutes=20), background=True)
+
+    # Repeated base occurrences never duplicate durable scheduled rows, and a
+    # claimed row keeps its claim through later base scans.
+    rows = storage.conn.execute(
+        "SELECT scope_key, status FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scheduled_for"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("market-1", "scheduled"),
+        ("market-2", "scheduled"),
+    ]
+    storage.close()
+
+
+def test_issue55_scan_persists_due_now_candidates_inside_usable_window(tmp_path):
+    """Issue #55 R2 (review blocker 3): after a long scan outage (#54
+    failure mode) a manifest prepared at kickoff − 90 minutes must create
+    a durable due-now row that the next dispatcher tick claims, and the
+    candidate-scoped daily-run flow can proceed on it."""
+    from trader.automation import claim_due_t2_work
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-due", NOW + timedelta(minutes=90)),),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    # The manifest is prepared 90 minutes before kickoff: the T-2 moment
+    # (kickoff − 2h) already passed, but the candidate is still tradable.
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    rows = storage.conn.execute(
+        "SELECT scope_key, status, claim_count FROM automation_runs "
+        "WHERE kind = 't2'"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [("market-due", "scheduled", 0)]
+
+    # The base occurrence completes the T-24 track; the durable due row
+    # survives untouched (idempotent persist never downgrades it).
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+
+    # The next dispatcher tick claims the due-now row immediately.
+    claim = claim_due_t2_work(operations, now=NOW)
+    assert [job.market_id for job in claim.claimed] == ["market-due"]
+    run_id = claim.claimed[0].run_id
+
+    # The candidate-scoped daily-run flow proceeds on the claimed row.
+    result = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(minutes=1),
+        candidate_key="m001",
+        background=True,
+    )
+    assert result.required_action == "research_t2"
+    row = storage.conn.execute(
+        "SELECT id, status FROM automation_runs WHERE kind = 't2'"
+    ).fetchone()
+    assert row["id"] == run_id
+    assert row["status"] == "running"
+    storage.close()
+
+
+def test_issue55_scan_skips_candidates_past_the_usable_cutoff(tmp_path):
+    """Issue #55 R2: a candidate first discovered only after its usable
+    trading window closed creates no runnable durable row — the existing
+    #53 expired_no_trade semantics own it instead of double-failing."""
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-expired", NOW + timedelta(seconds=30)),),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    service.create(source=WorkflowSource.AUTOMATION, now=NOW, background=True)
+
+    rows = storage.conn.execute(
+        "SELECT scope_key FROM automation_runs WHERE kind = 't2'"
+    ).fetchall()
+    assert rows == []
+    storage.close()
+
+
+def test_issue55_retry_later_failure_requeues_durable_row_for_later_tick(tmp_path):
+    """Issue #55 R2 (review blocker 1) integration regression.
+
+    Drives the real #49 lifecycle through the actual candidate-scoped
+    workflow path — not a synthetic row mutation: a claimed T-2 occurrence
+    exhausts a transient PublicDataUnavailable failure; the same durable
+    row must stay retryable (re-queued ``scheduled`` with the lease
+    released and claim accounting preserved), a later dispatcher tick
+    reclaims the same logical occurrence, and after the fault is repaired
+    the row completes with a consistent retry diagnostic lifecycle.
+    """
+    from trader.automation import claim_due_t2_work, dispatch_due_t2_work
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", kickoff),),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    # 1. Persist + claim the candidate (the base scan durably schedules it).
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    claim = claim_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=5)
+    )
+    assert len(claim.claimed) == 1
+    run_id = claim.claimed[0].run_id
+    assert claim.claimed[0].claim_count == 1
+
+    # 2. The claimed occurrence hits a transient public-data failure
+    #    through the real workflow path. First failing occurrence: the
+    #    workflow is persisted FAILED (retryable-by-design, consecutive
+    #    failures below the threshold) and the result is investigate —
+    #    the exact retry-later shape the review blocked on.
+    original_prepare_t2 = actions.prepare_t2
+
+    def failing_prepare_t2(run_id_, now_, candidate_key=None, lineage=None):
+        raise PublicDataUnavailable("public data unavailable")
+
+    actions.prepare_t2 = failing_prepare_t2
+    first = service.resume(
+        created.workflow_id,
+        now=scheduled_for + timedelta(minutes=10),
+        candidate_key="m001",
+        background=True,
+    )
+    assert first.required_action == "investigate"
+    first_run = operations.load_workflow(created.workflow_id)
+    assert first_run.status is WorkflowStatus.FAILED
+    assert first_run.last_error is not None
+    assert first_run.last_error.startswith("PublicDataUnavailable")
+
+    def durable_row():
+        return storage.conn.execute(
+            "SELECT status, claimed_at, lease_expires_at, claim_count, "
+            "finding_json FROM automation_runs WHERE id = ?",
+            (run_id,),
+        ).fetchone()
+
+    row = durable_row()
+    assert row["status"] == "scheduled"  # retryable, not terminal failed
+    assert row["claimed_at"] is None  # claim lease released
+    assert row["lease_expires_at"] is None
+    assert int(row["claim_count"]) == 1  # bounded claim accounting preserved
+    assert json.loads(row["finding_json"])["retry_later"] is True
+
+    # 3. Keep failing across occurrences until the retry-later failure is
+    #    exhausted (the 3-failure threshold is crossed and the per-
+    #    invocation recovery budget is consumed, returning control to the
+    #    scheduler). Every record keeps the row retryable scheduled work.
+    for _ in range(2):
+        service.resume(
+            created.workflow_id,
+            now=scheduled_for + timedelta(minutes=15),
+            candidate_key="m001",
+            background=True,
+        )
+    exhausted = operations.load_workflow(created.workflow_id)
+    assert exhausted.consecutive_failures >= 3  # exhaustion threshold
+    assert exhausted.last_error is not None
+    assert exhausted.last_error.startswith("PublicDataUnavailable")
+    assert exhausted.status in (
+        WorkflowStatus.ACTIVE,
+        WorkflowStatus.FAILED,
+    )  # retryable, never deterministically BLOCKED
+    row = durable_row()
+    assert row["status"] == "scheduled"
+    assert int(row["claim_count"]) == 1
+    # No terminal T-2 blocker: the durable scheduler still owns the retry.
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        ).fetchone()[0]
+        == 0
+    )
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 'workflow_stage_repeated_failure' "
+            "AND status = 'open'"
+        ).fetchone()[0]
+        == 0
+    )
+
+    # 4. Next dispatcher tick reclaims the same logical occurrence.
+    actions.prepare_t2 = original_prepare_t2  # repair the transient fault
+    recovered = dispatch_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=40)
+    )
+    assert len(recovered.claimed) == 1
+    assert recovered.claimed[0].run_id == run_id
+    assert recovered.claimed[0].claim_count == 2
+
+    # 5. Repair holds: the reclaimed occurrence completes the T-2 loop on
+    #    the same durable row; the stage success clears the failure
+    #    counter and last_error (#49 recovery semantics).
+    resumed = service.resume(
+        created.workflow_id,
+        now=scheduled_for + timedelta(minutes=45),
+        candidate_key="m001",
+        background=True,
+    )
+    assert resumed.required_action == "research_t2"
+    recovered_run = operations.load_workflow(created.workflow_id)
+    assert recovered_run.consecutive_failures == 0
+    assert recovered_run.last_error is None
+    _write_research(actions, "m001", phase="T2")
+    final = service.resume(
+        created.workflow_id,
+        now=scheduled_for + timedelta(minutes=50),
+        candidate_key="m001",
+        background=True,
+    )
+    assert final.required_action == "approve_trade"
+    row = durable_row()
+    assert row["status"] == "completed"
+    assert int(row["claim_count"]) == 2
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing'"
+        ).fetchone()[0]
+        == 0
+    )
+    storage.close()
+
+
+def test_issue55_deterministic_failure_stays_terminal_failed(tmp_path):
+    """Issue #55 R2 contrast: a deterministic (non-retry-later) failure of
+    a claimed T-2 occurrence stays terminal ``failed`` with the normal
+    blocker — the requeue path is reserved for real #49 retry-later
+    failures classified from the workflow's own evidence."""
+    from trader.automation import claim_due_t2_work, dispatch_due_t2_work
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", kickoff),),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    claim = claim_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=5)
+    )
+    assert len(claim.claimed) == 1
+
+    def corrupt_prepare_t2(run_id_, now_, candidate_key=None, lineage=None):
+        raise _FakeIntegrityError("checksum mismatch")
+
+    actions.prepare_t2 = corrupt_prepare_t2
+    failed = service.resume(
+        created.workflow_id,
+        now=scheduled_for + timedelta(minutes=10),
+        candidate_key="m001",
+        background=True,
+    )
+    assert failed.required_action == "investigate"
+    row = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?",
+        (claim.claimed[0].run_id,),
+    ).fetchone()
+    assert row["status"] == "failed"  # terminal, never requeued
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        ).fetchone()[0]
+        == 1
+    )
+    later = dispatch_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=40)
+    )
+    assert later.claimed == ()
+    assert later.reconciled == ()
+    storage.close()
+
+
+def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
+    tmp_path,
+):
+    """Issue #55 R4 (review 4943390797) integration regression.
+
+    Cross-feature root cause: R2 requeues a #49 retry-later T-2 failure
+    back to ``scheduled`` immediately (lease released, claim_count
+    preserved), while the R3 loop-until-empty prompt re-invoked
+    t2-dispatch after ANY terminal-looking outcome — so one dispatcher
+    session could reclaim the same still-earliest retryable row over and
+    over and burn the bounded claim budget in minutes instead of
+    spreading retries across 15-minute scheduler occurrences.
+
+    This drives the REAL retry-later path (actual PublicDataUnavailable
+    through the candidate-scoped workflow) while a sibling is also due,
+    models the production consumption contract exactly (claim one;
+    process; re-invoke t2-dispatch ONLY while the state-driven
+    session_action output says continue), and asserts the retryable
+    candidate is not reclaimed — and its claim_count not incremented —
+    within the same dispatcher occurrence, while a later tick can still
+    reclaim it and a subsequent successful terminal lets the session
+    move on to the sibling.
+    """
+    from trader.automation import (
+        dispatch_due_t2_work,
+        inspect_t2_dispatch_state,
+        t2_occurrence_session_action,
+    )
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", kickoff),
+            ("m002", "market-2", kickoff + timedelta(minutes=2)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)  # persists both rows
+
+    def scheduler_row(market_id):
+        return storage.conn.execute(
+            "SELECT status, claimed_at, lease_expires_at, claim_count, "
+            "finding_json FROM automation_runs WHERE scope_key = ?",
+            (market_id,),
+        ).fetchone()
+
+    def run_production_dispatcher_session(now, *, write_t2_research):
+        """Model the R4 production consumption contract verbatim.
+
+        Claim one candidate, run its candidate-scoped daily-run loop to
+        terminal (writing research between rungs), then re-invoke
+        t2-dispatch ONLY while the processed output's state-driven
+        session_action says "continue". A "stop" signal ends the session
+        with no further t2-dispatch call, exactly like the operator
+        prompt.
+        """
+        decisions = []
+        tick = dispatch_due_t2_work(operations, now=now)
+        while tick.session_action == "continue" and tick.claimed:
+            job = tick.claimed[0]
+            candidate_key = service.candidate_key_for_market(
+                job.workflow_id, job.market_id
+            )
+            for _ in range(5):  # bounded research ladder
+                result = service.resume(
+                    job.workflow_id,
+                    now=now,
+                    candidate_key=candidate_key,
+                    background=True,
+                )
+                if result.required_action != "research_t2":
+                    break
+                write_t2_research(job)
+            action = t2_occurrence_session_action(
+                operations,
+                workflow_id=job.workflow_id,
+                market_id=job.market_id,
+            )
+            decisions.append((job.market_id, action))
+            if action == "stop":
+                return decisions
+            tick = dispatch_due_t2_work(operations, now=now)
+        return decisions
+
+    # Dispatcher occurrence 1: claim market-1 (earliest due); market-2 is
+    # the simultaneously-due sibling.
+    t1 = scheduled_for + timedelta(minutes=5)
+    original_prepare_t2 = actions.prepare_t2
+
+    def failing_prepare_t2(run_id_, now_, candidate_key=None, lineage=None):
+        raise PublicDataUnavailable("public data unavailable")
+
+    actions.prepare_t2 = failing_prepare_t2
+
+    decisions = run_production_dispatcher_session(
+        t1,
+        write_t2_research=lambda job: None,  # never reached before failure
+    )
+
+    # The claimed candidate hit the real #49 retry-later path and the
+    # state-driven loop signal says STOP: the session ended without any
+    # further t2-dispatch invocation in this occurrence.
+    assert decisions == [("market-1", "stop")]
+
+    # market-1 stays retryable scheduled work: lease released, claim
+    # accounting NOT incremented again inside the stopped session.
+    row = scheduler_row("market-1")
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+    assert row["lease_expires_at"] is None
+    assert int(row["claim_count"]) == 1
+    assert json.loads(row["finding_json"])["retry_later"] is True
+
+    # The conservative stop also leaves the untouched sibling waiting for
+    # the next fixed tick (throughput yields to retry-cadence protection).
+    sibling = scheduler_row("market-2")
+    assert sibling["status"] == "scheduled"
+    assert int(sibling["claim_count"]) == 0
+    assert sibling["lease_expires_at"] is None
+
+    # SQLite remains authoritative and WOULD still hand the retryable row
+    # out — the burn is prevented purely by the stop signal, which is
+    # exactly why the signal must be part of the consumption contract.
+    state = inspect_t2_dispatch_state(operations, now=t1 + timedelta(minutes=1))
+    due = {job["market_id"]: job["due_now"] for job in state["jobs"]}
+    assert due["market-1"] is True
+    assert due["market-2"] is True
+
+    # Dispatcher occurrence 2 (the next fixed 15-minute tick): the fault
+    # is repaired and the later tick CAN reclaim the retryable candidate.
+    # The reclaimed occurrence completes the research ladder, reaches
+    # approve_trade (successful terminal durable outcome → continue), and
+    # ONLY THEN does the same session claim the waiting sibling.
+    assert int(scheduler_row("market-1")["claim_count"]) == 1
+    actions.prepare_t2 = original_prepare_t2
+    t2_tick = t1 + timedelta(minutes=15)
+    decisions_2 = run_production_dispatcher_session(
+        t2_tick,
+        write_t2_research=lambda job: _write_research(
+            actions, service.candidate_key_for_market(
+                job.workflow_id, job.market_id
+            ),
+            phase="T2",
+        ),
+    )
+    assert decisions_2 == [("market-1", "continue"), ("market-2", "continue")]
+    # The retryable row was reclaimed exactly once more by the later tick.
+    assert int(scheduler_row("market-1")["claim_count"]) == 2
+
+    for market_id in ("market-1", "market-2"):
+        final_row = scheduler_row(market_id)
+        assert final_row["status"] == "completed"
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        ).fetchone()[0]
+        == 0
+    )
     storage.close()

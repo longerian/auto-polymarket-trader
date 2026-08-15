@@ -13,11 +13,16 @@ from uuid import uuid4
 from pydantic import BaseModel
 
 from trader.automation import (
+    automation_run_id,
     base_scheduled_for,
     build_base_directive,
     build_t2_directive,
+    persist_future_t2_directives,
     record_automation_result,
+    requeue_retryable_t2_occurrence,
+    t2_directive_usable_until,
     t2_scheduled_for,
+    t2_usable_until,
 )
 from trader.daily import (
     DailyCandidate,
@@ -294,7 +299,14 @@ class DailyOperationsService:
     def pending_t2_directives(
         self, now: datetime, *, horizon_hours: int = 24
     ) -> tuple[AutomationDirective, ...]:
-        """Return one current future T-2 directive per market for scheduling."""
+        """Return one current runnable-or-upcoming T-2 directive per market.
+
+        Issue #55 R2 (review blocker 3): directives whose T-2 moment
+        already passed stay listed while their usable trading window is
+        still open (kickoff − 60s) — the same candidates the durable
+        scheduler now persists as immediately claimable due-now rows —
+        instead of being hidden from every surfaced view until expiry.
+        """
         now = _utc_datetime(now)
         if horizon_hours <= 0:
             raise ValueError("horizon_hours must be positive")
@@ -304,7 +316,11 @@ class DailyOperationsService:
             for directive in self._directives(workflow.id):
                 if directive.market_id is None:
                     continue
-                if not now < directive.scheduled_for <= deadline:
+                due_now = directive.scheduled_for <= now
+                if not (
+                    (not due_now and directive.scheduled_for <= deadline)
+                    or (due_now and now < t2_directive_usable_until(directive))
+                ):
                     continue
                 by_market[directive.market_id] = directive
         return tuple(
@@ -551,13 +567,49 @@ class DailyOperationsService:
             if result.candidate_key is not None
             else build_base_directive(result.workflow_id, base_scheduled_for(now))
         )
+        if directive.kind is AutomationKind.BASE:
+            # Issue #55: every base occurrence re-persists this workflow's
+            # future T-2 directives (idempotent) so durable scheduled work
+            # exists even for workflows prepared before this change and
+            # regardless of whether the research phase later times out.
+            persist_future_t2_directives(
+                self.operations,
+                self._directives(result.workflow_id),
+                now=now,
+            )
         scheduled_for = directive.scheduled_for
+        finding = {
+            "blockers": list(visible.blockers),
+            "persisted_workflow_status": result.status.value,
+            "required_action": visible.required_action,
+            "workflow_stage": visible.stage.value,
+            "workflow_status": visible.status.value,
+        }
+        retry_later_failure = False
+        workflow_run: WorkflowRun | None = None
         if (
             result.status is WorkflowStatus.FAILED
             or result.required_action == "investigate"
             or bool(result.blockers)
         ):
-            automation_status = "failed"
+            # Issue #55 R2 (review blocker 1): classify the failure with
+            # the real #49 classifier before mapping it to durable state.
+            # A retry-later workflow failure (transient public-data /
+            # network trouble on a workflow that is still FAILED or
+            # ACTIVE, i.e. retryable by a later occurrence) must keep the
+            # durable row as retryable scheduled work instead of going
+            # terminal ``failed`` and vanishing from dispatcher
+            # eligibility. Deterministic / integrity failures (BLOCKED,
+            # or a ``last_error`` outside the retry-later class) stay
+            # terminal exactly as before.
+            workflow_run = self.operations.load_workflow(result.workflow_id)
+            retry_later_failure = (
+                directive.kind is AutomationKind.T2
+                and workflow_run.status
+                in (WorkflowStatus.ACTIVE, WorkflowStatus.FAILED)
+                and self._is_retry_later_failure(workflow_run)
+            )
+            automation_status = "scheduled" if retry_later_failure else "failed"
         elif (
             directive.kind is AutomationKind.T2
             and result.required_action == "wait_t2"
@@ -571,26 +623,36 @@ class DailyOperationsService:
             automation_status = "running"
         else:
             automation_status = "completed"
-        occurrence_key = sha256(
-            (
-                f"{directive.kind.value}:{visible.workflow_id}:"
-                f"{directive.market_id or 'base'}:{scheduled_for.isoformat()}"
-            ).encode()
-        ).hexdigest()[:24]
-        record_automation_result(
-            self.operations,
-            run_id=f"{directive.kind.value}-{occurrence_key}",
-            directive=directive,
-            status=automation_status,
-            finding={
-                "blockers": list(visible.blockers),
-                "persisted_workflow_status": result.status.value,
-                "required_action": visible.required_action,
-                "workflow_stage": visible.stage.value,
-                "workflow_status": visible.status.value,
-            },
-            now=now,
-        )
+        occurrence_key = automation_run_id(directive)
+        if retry_later_failure:
+            # Issue #55 R2: re-queue the same durable row as retryable
+            # scheduled work — lease released, bounded claim accounting
+            # preserved — so the next dispatcher tick reclaims it.
+            requeue_retryable_t2_occurrence(
+                self.operations,
+                run_id=occurrence_key,
+                directive=directive,
+                finding={
+                    **finding,
+                    "claim_released": True,
+                    "last_error": (
+                        None
+                        if workflow_run is None
+                        else workflow_run.last_error
+                    ),
+                    "retry_later": True,
+                },
+                now=now,
+            )
+        else:
+            record_automation_result(
+                self.operations,
+                run_id=occurrence_key,
+                directive=directive,
+                status=automation_status,
+                finding=finding,
+                now=now,
+            )
         return visible
 
     def _t2_directive(
@@ -765,6 +827,14 @@ class DailyOperationsService:
             now=now,
         )
         manifest = _load_manifest(Path(str(completed.output["candidates_json"])))
+        # Issue #55: the manifest is the moment durable T-2 scheduling
+        # state is born. Persist every future directive now — before any
+        # research runs — so a later Agent timeout cannot lose the work.
+        persist_future_t2_directives(
+            self.operations,
+            _t2_directives(run.id, manifest, auto_execute=self.auto_execute),
+            now=now,
+        )
         if not manifest.candidates:
             return self._await_t24_research(
                 self.operations.load_workflow(run.id), now, candidate_key
@@ -2678,8 +2748,11 @@ def _candidate_window_closed(candidate: DailyCandidate, now: datetime) -> bool:
     strategy can be persisted for the candidate (it would be born-expired)
     or executed, so the candidate is terminally untradeable
     (expired_no_trade) and must stop consuming research/finalize work.
+    Issue #55 R2: the durable T-2 scheduler fails closed at the exact
+    same boundary (``trader.automation.t2_usable_until``), so lateness
+    alone never consumes a still-tradable candidate.
     """
-    return now >= candidate.kickoff_utc - timedelta(seconds=60)
+    return now >= t2_usable_until(candidate.kickoff_utc)
 
 
 def _candidate_t24_lineage(

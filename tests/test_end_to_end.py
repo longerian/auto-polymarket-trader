@@ -1831,3 +1831,114 @@ def test_daily_approve_fails_closed_when_strategy_is_not_bound_to_candidate(
     assert approval.calls == []
     assert live.post_count == 0
     storage.close()
+
+
+def test_issue55_dispatcher_claims_and_runs_candidate_scoped_t2_flow(tmp_path):
+    """Issue #55 end to end: scan persists durable T-2 work, the fixed
+    dispatcher claims it exactly once, and the claimed command drives the
+    existing candidate-scoped research loop on the same durable row."""
+    from test_operations import NOW as OPS_NOW
+    from test_operations import HardenedFakeActions as OpsFakeActions
+    from test_operations import _write_research as ops_write_research
+
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = OpsFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", OPS_NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    live = FakeLive()
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: live,
+        operations_builder=lambda _app, _hours: service,
+        approval_builder=lambda _app: FakeApprovalService(),
+    )
+
+    # Base occurrence: scan persists the future T-2 directive durably.
+    created = service.create(source=WorkflowSource.AUTOMATION, now=OPS_NOW)
+    ops_write_research(actions, "m001")
+    service.resume(created.workflow_id, now=OPS_NOW)
+
+    scheduled_for = OPS_NOW + timedelta(hours=2)
+
+    # Inspect: one durable scheduled row, not yet due.
+    state = app.t2_dispatch(
+        now_tick=False, inspect_only=True, now=OPS_NOW + timedelta(hours=1)
+    )
+    assert state["status_counts"] == {"scheduled": 1}
+    assert state["due_now"] == 0
+
+    # Dispatcher ticks before due time perform no T-2 work.
+    early = app.t2_dispatch(
+        now_tick=True, inspect_only=False, now=scheduled_for - timedelta(minutes=5)
+    )
+    assert early["claimed"] == []
+    assert early["remote_writes_allowed"] is False
+
+    # At due time the tick claims the candidate exactly once.
+    tick = app.t2_dispatch(
+        now_tick=True, inspect_only=False, now=scheduled_for + timedelta(minutes=5)
+    )
+    assert len(tick["claimed"]) == 1
+    job = tick["claimed"][0]
+    assert job["workflow_id"] == created.workflow_id
+    assert job["market_id"] == "market-1"
+    assert job["kickoff"] == (OPS_NOW + timedelta(hours=4)).isoformat().replace(
+        "+00:00", "Z"
+    )
+    assert job["command"] == (
+        f"python trader.py daily-run --workflow {created.workflow_id} "
+        "--market market-1 --source automation --read-only --hours 48 --json"
+    )
+
+    # A replayed tick cannot double-claim the running candidate.
+    replay = app.t2_dispatch(
+        now_tick=True, inspect_only=False, now=scheduled_for + timedelta(minutes=6)
+    )
+    assert replay["claimed"] == []
+
+    # The claimed command's flow: candidate-scoped background resume drives
+    # the same durable row into the research loop.
+    result = service.resume(
+        created.workflow_id,
+        now=scheduled_for + timedelta(minutes=10),
+        candidate_key="m001",
+        background=True,
+    )
+    assert result.required_action == "research_t2"
+    row = storage.conn.execute(
+        "SELECT id, status, claim_count, finding_json FROM automation_runs "
+        "WHERE kind = 't2'"
+    ).fetchone()
+    assert row["id"] == job["run_id"]
+    assert row["status"] == "running"
+    assert int(row["claim_count"]) == 1
+    assert json.loads(row["finding_json"])["required_action"] == "research_t2"
+
+    # Complete the T-2 research loop and finish the occurrence read-only.
+    ops_write_research(actions, "m001", phase="T2")
+    final = service.resume(
+        created.workflow_id,
+        now=scheduled_for + timedelta(minutes=25),
+        candidate_key="m001",
+        background=True,
+    )
+    assert final.required_action == "approve_trade"
+    row = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (job["run_id"],)
+    ).fetchone()
+    assert row["status"] == "completed"
+
+    # No remote order was touched anywhere in the dispatched flow.
+    assert live.post_count == 0
+    storage.close()

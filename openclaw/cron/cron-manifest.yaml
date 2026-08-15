@@ -1,10 +1,36 @@
 # OpenClaw Cron Manifest — Polymarket Trading Bot
-# Exported: 2026-08-09 (latest sync)
+# Exported: 2026-08-09 (latest sync); T-2 dispatcher section added 2026-08-15
 # Secret-free: contains NO API keys, tokens, or private keys
 
 # ============================================================
 # Recurring Jobs
 # ============================================================
+
+# ⚠️ Issue #55：固定 T-2 dispatcher（合并后由 operator 在 gateway 注册一次）
+# 这是唯一的 T-2 消费者；扫描 cron 不再创建任何 one-shot（见 docs/automation.md）。
+
+- name: "Polymarket T-2 dispatcher"
+  id: "t2-dispatcher-fixed"  # operator-assigned UUID on registration
+  schedule:
+    kind: cron
+    expr: "*/15 * * * *"  # every 15 minutes
+    tz: Asia/Shanghai
+  sessionTarget: isolated  # 正确且必须：tick 无状态，权威在 SQLite
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+  deleteAfterRun: false
+  timeoutSeconds: 900
+  prompt_file: prompts/t2-dispatch.md
+  description: >
+    固定 T-2 调度器：每 15 分钟认领到期 T-2 工作（python trader.py
+    t2-dispatch --now --json，默认 batch 1）并执行只读 research 循环：
+    一次只认领一个候选，仅在输出 session_action == "continue"（明确的
+    成功终态）时重新调用认领下一个；retry-later / failed / missed /
+    investigate 等非成功结果立即停止本次 session，不再调用 t2-dispatch，
+    重试节奏归下一个 15 分钟 tick。租约只保护已开始的工作。
+    无 claimed 则静默。绝不创建/修改/删除 cron 或 one-shot 任务。
 
 - name: "Polymarket 每日扫描（08:00主力+20:00补充）"
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
@@ -22,8 +48,9 @@
   timeoutSeconds: 600
   prompt_file: prompts/scan-6h.md
   description: >
-    每天2次扫描（08:00+20:00 北京时间）。T-24研究+策略生成+T-2调度。
-    纸盘模式全自动。大标题：# 🔍 每日扫描报告
+    每天2次扫描（08:00+20:00 北京时间）。T-24研究+策略生成。
+    T-2 调度已内化 SQLite（daily-run 持久化 + 固定 dispatcher 消费），
+    本 job 不再创建 one-shot。纸盘模式全自动。大标题：# 🔍 每日扫描报告
 
 - name: "Polymarket 每日赛后复盘"
   id: "dec9d961-20b6-496c-881d-d39ebe05606e"
@@ -44,8 +71,13 @@
     大标题：# 📊 每日复盘
 
 # ============================================================
-# One-Shot T-2 Jobs (template — recreated per match cycle)
+# One-Shot T-2 Jobs — RETIRED (Issue #55)
 # ============================================================
+# ❌ 已废弃：动态 per-match one-shot 创建链路（isolated 无 cron 写权限、
+#    sessionTarget 漂移、wake 受限）已被固定 dispatcher + SQLite 持久化取代。
+#    权威状态在 automation_runs 表；消费入口：python trader.py t2-dispatch --now --json
+#    以下模板仅作历史灾备参考，禁止再按此创建。
+
 # T-2 任务由扫描 cron（sessionTarget=current）自动创建。
 # T-2 本身跑在 isolated session。
 # 执行命令：daily-auto-execute --workflow <wf> --market <market> --json

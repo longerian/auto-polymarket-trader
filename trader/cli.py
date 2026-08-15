@@ -14,7 +14,14 @@ from pydantic import BaseModel
 
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
-from trader.automation import reconcile_t2_occurrences
+from trader.automation import (
+    T2_DISPATCH_DEFAULT_BATCH,
+    dispatch_due_t2_work,
+    inspect_t2_dispatch_state,
+    reconcile_t2_occurrences,
+    t2_directive_usable_until,
+    t2_occurrence_session_action,
+)
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
 from trader.config import load_config
@@ -313,11 +320,34 @@ class CodexTraderApp:
                     result,
                     automation_directives=pending_directives(now),
                 )
-        return self._operations_payload(
+        payload = self._operations_payload(
             result,
             now=now,
             remote_writes_allowed=remote_writes_allowed,
         )
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and market_id is not None
+            and workflow_id is not None
+        ):
+            # Issue #55 R4 (review 4943390797): the candidate-scoped
+            # dispatcher job output carries a machine-readable,
+            # state-driven loop signal derived from the durable row the
+            # dispatcher claimed. Only a clearly successful durable
+            # outcome (completed / still-running research ladder) says
+            # "continue"; a retry-later requeue, terminal failed, or
+            # fail-closed missed says "stop", so the production Agent
+            # ends this dispatcher session instead of re-invoking
+            # t2-dispatch and burning the bounded claim budget on the
+            # same transient failure within minutes.
+            action = t2_occurrence_session_action(
+                service.operations,
+                workflow_id=workflow_id,
+                market_id=market_id,
+            )
+            payload["session_action"] = action
+            payload["continue_dispatch"] = action == "continue"
+        return payload
 
     def daily_status(self, *, workflow_id: str | None) -> dict[str, Any]:
         service = self._operations_builder(self, 48)
@@ -412,6 +442,10 @@ class CodexTraderApp:
                 "required_action": "none",
                 "blockers": ["automatic trading is disabled"],
                 "remote_writes_allowed": False,
+                # Issue #55 R4: dispatcher loop signal - a disabled auto
+                # path is not a clearly successful terminal outcome.
+                "session_action": "stop",
+                "continue_dispatch": False,
             }
         service = self._operations_builder(self, 48)
         candidate_key = service.candidate_key_for_market(workflow_id, market_id)
@@ -425,6 +459,11 @@ class CodexTraderApp:
                 "required_action": workflow.required_action,
                 "blockers": list(workflow.blockers),
                 "remote_writes_allowed": False,
+                # Issue #55 R4: dispatcher loop signal - not at the
+                # approval gate is not a successful approval-auto
+                # decision; conservatively stop the session.
+                "session_action": "stop",
+                "continue_dispatch": False,
             }
         context = _validated_approval_context(workflow)
         if context is None:
@@ -507,7 +546,92 @@ class CodexTraderApp:
                 payload["blockers"] = [
                     "automatic post-submit synchronization failed"
                 ]
+        # Issue #55 R4 (review 4943390797): the approval-auto output
+        # carries the same state-driven dispatcher loop signal. Only a
+        # clean submitted-and-synchronized execution (remote order id
+        # present, verified post-submit sync) is a clearly successful
+        # approval-auto decision; everything else - manual review,
+        # halt, or an unverified submit - conservatively stops the
+        # session so the next fixed 15-minute tick owns any follow-up.
+        auto_success = result.remote_order_id is not None and payload.get(
+            "status"
+        ) != "submitted_unverified"
+        payload["session_action"] = "continue" if auto_success else "stop"
+        payload["continue_dispatch"] = auto_success
         return payload
+
+    def t2_dispatch(
+        self,
+        *,
+        now_tick: bool,
+        inspect_only: bool,
+        batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Issue #55: fixed dispatcher tick over durable T-2 scheduler state.
+
+        Pure SQLite scheduling authority: reconcile missed/expired work,
+        claim due candidates with idempotent leases, and return the exact
+        read-only research commands for the Agent worker. Never touches a
+        remote service and never submits anything. Production semantics:
+        one candidate claimed per tick (default ``batch_size`` = 1); the
+        worker completes it fully, then re-invokes this tick for the next
+        due candidate ONLY when the processed candidate's output reached
+        a clearly successful terminal durable outcome
+        (``session_action == "continue"``) - any retry-later requeue,
+        deterministic failure, or fail-closed miss stops the dispatcher
+        session so the next fixed 15-minute tick owns any reclaim
+        (issue #55 R4). An explicit larger ``--batch-size`` is a
+        diagnostics/manual opt-in only.
+        """
+
+        operations = OperationsStorage(self.storage)
+        moment = now or datetime.now(UTC)
+        if inspect_only:
+            state = inspect_t2_dispatch_state(operations, now=moment)
+            return {
+                "command": "t2-dispatch",
+                "mode": "inspect",
+                "remote_writes_allowed": False,
+                **state,
+            }
+        if not now_tick:
+            raise ValueError("t2-dispatch requires --now or --inspect")
+        result = dispatch_due_t2_work(
+            operations, now=moment, batch_size=batch_size
+        )
+        return {
+            "command": "t2-dispatch",
+            "mode": "tick",
+            "now": result.now.isoformat().replace("+00:00", "Z"),
+            "remote_writes_allowed": False,
+            "claimed": [
+                {
+                    "run_id": job.run_id,
+                    "workflow_id": job.workflow_id,
+                    "market_id": job.market_id,
+                    "scheduled_for": job.scheduled_for.isoformat().replace(
+                        "+00:00", "Z"
+                    ),
+                    "kickoff": job.kickoff.isoformat().replace("+00:00", "Z"),
+                    "lease_expires_at": job.lease_expires_at.isoformat().replace(
+                        "+00:00", "Z"
+                    ),
+                    "claim_count": job.claim_count,
+                    "prompt": job.prompt,
+                    "command": job.command,
+                }
+                for job in result.claimed
+            ],
+            "missed": list(result.missed),
+            "reconciled": list(result.reconciled),
+            "batch_size": batch_size,
+            # Issue #55 R4: state-driven loop signal for the dispatcher
+            # Agent - "continue" iff this tick handed out claimable
+            # work; "stop" ends the session (nothing further to do).
+            "session_action": result.session_action,
+            "continue_dispatch": result.session_action == "continue",
+        }
 
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
         repaired_occurrences = reconcile_t2_occurrences(
@@ -556,11 +680,16 @@ class CodexTraderApp:
         remote_writes_allowed: bool,
     ) -> dict[str, Any]:
         payload = _json_value(result)
+        # Issue #55 R2 (review blocker 3): surfaced directives include
+        # already-due candidates whose usable T-2 window is still open —
+        # they are immediately claimable durable scheduler work now —
+        # and omit only directives past the real usable cutoff.
         payload["automation_directives"] = _json_value(
             tuple(
                 directive
                 for directive in result.automation_directives
                 if directive.scheduled_for > now
+                or now < t2_directive_usable_until(directive)
             )
         )
         payload["approval_snapshot"] = None
@@ -1135,6 +1264,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         "diagnostics",
     }:
         result = _operations_envelope(args.command, result)
+    if isinstance(result, dict) and args.command == "t2-dispatch":
+        # The dispatcher Agent consumes this output; it is always canonical
+        # JSON regardless of --json for deterministic parsing.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and (
         (args.command == "daily-run" and args.source == "automation")
         or args.command in {"daily-status", "diagnostics"}
@@ -1232,6 +1366,40 @@ def _build_parser() -> argparse.ArgumentParser:
     daily_auto_execute.add_argument("--workflow", required=True)
     daily_auto_execute.add_argument("--market", required=True)
     daily_auto_execute.add_argument("--json", action="store_true")
+
+    t2_dispatch = subcommands.add_parser(
+        "t2-dispatch",
+        help=(
+            "fixed recurring dispatcher tick over durable T-2 work "
+            "(SQLite authority; never a remote write)"
+        ),
+    )
+    t2_dispatch.add_argument(
+        "--now",
+        action="store_true",
+        help=(
+            "run one dispatcher tick: reconcile then claim due T-2 work "
+            "(output session_action says whether this session may keep "
+            "looping; a processed candidate's stop signal ends the "
+            "session so the next 15-minute tick owns any retry)"
+        ),
+    )
+    t2_dispatch.add_argument(
+        "--inspect",
+        action="store_true",
+        help="read-only listing of durable T-2 scheduler state",
+    )
+    t2_dispatch.add_argument(
+        "--batch-size",
+        type=int,
+        default=T2_DISPATCH_DEFAULT_BATCH,
+        help=(
+            "claim N due jobs this tick; default 1 (production claims one "
+            "at a time — the lease protects started work only; larger "
+            "values are a diagnostics/manual opt-in)"
+        ),
+    )
+    t2_dispatch.add_argument("--json", action="store_true")
 
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
@@ -1347,6 +1515,14 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.daily_auto_execute(
             workflow_id=args.workflow,
             market_id=args.market,
+        )
+    if args.command == "t2-dispatch":
+        if args.inspect == args.now:
+            raise ValueError("t2-dispatch requires exactly one of --now/--inspect")
+        return app.t2_dispatch(
+            now_tick=args.now,
+            inspect_only=args.inspect,
+            batch_size=args.batch_size,
         )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)

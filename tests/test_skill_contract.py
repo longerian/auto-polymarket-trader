@@ -17,10 +17,11 @@ CANONICAL_BASE_PROMPT = (
     "read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and "
     "read-only preflight, update local SQLite/reports/diagnostics, and report only "
     "actionable changes. Never submit, cancel, replace, close, or reprice a real "
-    "order. Materialize every returned future T-2 automation directive as "
-    "exactly one idempotent local one-shot Scheduled task using the directive's "
-    "rrule verbatim; never rebuild the schedule or turn it into a recurring "
-    "task. Complete at most the first three unfinished candidates from the "
+    "order. Every future T-2 directive is already persisted as durable scheduled "
+    "work in project SQLite; the fixed recurring T-2 dispatcher job claims and "
+    "runs due work via `python trader.py t2-dispatch --now --json`. Do not "
+    "create, modify, or delete any platform cron or one-shot task for T-2 "
+    "directives. Complete at most the first three unfinished candidates from the "
     "research brief's automation priority batch per occurrence before considering "
     "lower-priority candidates. If a legacy brief lacks that batch, rank "
     "unfinished candidates by clearer market leadership and then earlier kickoff, "
@@ -99,9 +100,12 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert "next 24 hours" in text
     assert "workflow id plus market id" in text
     assert "same task" in text
-    assert "FREQ=YEARLY" in text
-    assert "FREQ=DAILY;COUNT=1" in text
-    assert "Pass this\nfield verbatim" in text
+    # Issue #55: durable SQLite scheduling authority, never platform tasks.
+    assert "t2-dispatch --now --json" in text
+    assert "t2-dispatch --inspect --json" in text
+    assert (
+        "not create, modify, or delete any platform cron or one-shot task" in text
+    )
     assert "Do not stop merely because preparation created a\ntemplate" in text
     assert (
         "python trader.py daily-run --workflow <workflow-id> --market <market-id> "
@@ -112,6 +116,18 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert "of 1% of equity or 8 USDC" in text
     assert "lower of 3% or 24 USDC" in text
     assert "auto_execution_halted" in text
+
+
+def test_automation_reference_retires_one_shot_materialization() -> None:
+    """Issue #55: nothing may instruct Agents to create platform one-shots."""
+
+    text = _read("references/automation.md")
+
+    assert "Materialize" not in text
+    assert "Scheduled task" not in text
+    assert "Pass this\nfield verbatim" not in text
+    for retired in ("FREQ=YEARLY", "FREQ=DAILY;COUNT=1"):
+        assert retired not in text
 
 
 def test_research_contract_requires_local_language_source_ladder() -> None:

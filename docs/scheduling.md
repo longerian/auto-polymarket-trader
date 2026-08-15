@@ -125,6 +125,15 @@ Asia/Shanghai or adjust the times):
 For OpenClaw-managed scheduling, use an OpenClaw cron job instead of system
 crontab — see the OpenClaw section below.
 
+### Fixed T-2 dispatcher (required companion)
+
+Every scan persists future T-2 directives as durable SQLite work; a **fixed
+recurring dispatcher job** (every 15 minutes) claims and runs due T-2 work
+via `python trader.py t2-dispatch --now --json`. The dispatcher job spec is
+defined in [automation.md](automation.md) and must be registered once by the
+operator at the OpenClaw gateway. No session ever creates per-match one-shot
+cron tasks; scheduling authority lives in the database.
+
 Notes:
 
 - Ensure the venv is activated or the `python` on PATH is Python 3.12+.
@@ -148,7 +157,9 @@ Prompt: "Run the Polymarket daily cycle: cd to ~/Documents/auto-polymarket-trade
 ```
 
 This integrates the scheduler, researcher, and engine into one OpenClaw
-workflow without needing Codex desktop or Windows Task Scheduler.
+workflow without needing Codex desktop or Windows Task Scheduler. Match-specific
+T-2 work is **not** scheduled from this prompt: durable T-2 rows in SQLite are
+consumed by the fixed dispatcher job (see [automation.md](automation.md)).
 
 ## Enabling auto execution (do this last)
 

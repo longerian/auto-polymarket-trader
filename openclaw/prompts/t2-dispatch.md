@@ -1,0 +1,76 @@
+# Polymarket T-2 Dispatcher Prompt (fixed recurring job)
+# Schedule: */15 * * * * Asia/Shanghai
+# sessionTarget: isolated (correct: the tick is stateless; authority is SQLite)
+# timeoutSeconds: 900
+# Delivery: #polymarket (discord:1535132427918385212) — announce only on action
+# Registered ONCE at the OpenClaw gateway by the operator (docs/automation.md).
+# ❌ This job must never create, modify, or delete cron/one-shot tasks.
+
+## 大标题（仅当有实际动作时）
+有 claimed 工作时报告开头：# ⏱️ T-2 Dispatcher | YYYY-MM-DD HH:MM（北京时间）
+
+## 时间要求
+- 所有时间用北京时间（Asia/Shanghai）标注
+
+## 流程（严格执行，不增不减）
+1. cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate
+2. python trader.py t2-dispatch --now --json
+   （默认 batch-size 1：一次 tick 只认领最早到期的一个候选）
+3. 若 claimed 非空，处理这一个任务直到终态：
+   - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环）
+   - 完成 T-2 research source ladder，写 research JSON，rerun 同一命令直到
+     approve_trade / 终态 no_trade / blocker
+   - 仅当（a）该任务 prompt 明确为 auto-enabled 变体，且（b）已到达精确的
+     approve_trade snapshot 时，才允许运行它给出的唯一命令：
+     python trader.py daily-auto-execute --workflow <wf> --market <market> --json
+   - ❌ 绝不使用 execute / daily-approve / 任何其他提交路径
+   - ❌ 绝不 submit/cancel/replace/close/reprice 真实订单
+4. 循环续停规则（R4 契约，机器可读、由 SQLite 持久状态驱动）：
+   - 每一步处理输出都带 session_action / continue_dispatch 字段：
+     daily-run（候选级）与 daily-auto-execute 的输出由持久
+     automation_runs 行状态推导；t2-dispatch 的输出表示本 tick 是否
+     认领到了工作
+   - 候选处理仍在阶梯中（required_action == research_t2，durable 行
+     running，session_action == "continue"）→ 继续 rerun 该候选自己的
+     command，此时不得调用 t2-dispatch
+   - 该候选处理结束（approve_trade 已按规则处理 / 终态 no_trade /
+     blocker / failed / missed）后，看最后一次输出的 session_action：
+     为 "continue"（durable 行 completed 的成功终态）才允许再次运行
+     python trader.py t2-dispatch --now --json 认领下一个到期候选；
+     claimed 非空且 session 时间预算还够就继续
+     「claim 1 → 完成 → 仅在 continue 时重新调用」
+   - 只要输出 session_action == "stop"（retry-later 重回 scheduled、
+     确定性 failed、missed、investigate/blocker、manual_review 等
+     非明确成功终态）→ 立即结束本次 dispatcher session，绝不再调用
+     t2-dispatch；SQLite 权威状态留给下一个 15 分钟 tick 决定是否重领
+   - t2-dispatch 输出 continue_dispatch == false（无 claimed）→
+     本次 tick 静默结束，不发报告
+5. 有 missed → 报告 missed run_id 与诊断（t2_recheck_missing），提醒人工补查，
+   然后 session 结束（missed 属于 stop 信号）
+
+## 一次只认领一个的原因（生产契约，不得回退）
+- Agent 是串行 worker，没有 per-job start/ack 机制；租约只能保护
+  真正已开始的工作，不能预占后面顺序处理的多个任务
+- 若 Agent 在处理第 1 个任务时死掉，未被碰过的到期兄弟行仍是
+  scheduled，下一个 15 分钟 tick 可立即认领，不会被空置的租约拖到
+  kickoff−60s 截止而 missed
+- ❌ 不得用 --batch-size > 1 预认领多个顺序任务（那是诊断/人工专用）
+
+## 非成功结果必须停止本次 session 的原因（R4 契约，不得回退）
+- retry-later（瞬时 PublicDataUnavailable 等 #49 路径）会把同一 durable 行
+  放回 scheduled 并释放租约；若同一 session 立即再次 t2-dispatch，
+  该行仍是「最早到期」而被反复重领，几分钟内烧光 3 次 claim 预算，
+  违背「重试分散到后续 15 分钟 tick」的重试节奏
+- 因此续停决策只看机器可读的 session_action（由持久行状态推导，
+  绝不解析错误字符串）：明确成功终态才 continue，其余一律 stop
+- stop 不丢工作：SQLite 是权威，下一个固定 tick 会重领 retryable 行、
+  或跳过已 failed/missed 的行去认领下一个到期兄弟
+
+## 安全边界（违反即停止并报告）
+- 远程写仅允许 daily-auto-execute 且必须全部 gates 通过
+- 不创建/修改/删除任何 cron 或 one-shot 任务
+- 任务 claim 有 60 分钟租约：超时未完成的任务会被后续 tick 有界接管
+  （最多 3 次 claim），随后 fail-closed 为 missed + blocker
+- 生产语义一次只认领一个任务；租约只保护已开始的工作
+- 非成功结果（retry-later / failed / missed / investigate）必须停止本次
+  session，不得再调用 t2-dispatch；重试节奏归下一个 15 分钟 tick 所有

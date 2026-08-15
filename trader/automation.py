@@ -1,6 +1,9 @@
 import json
 import sqlite3
+from collections.abc import Iterable
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from hashlib import sha256
 from typing import Literal
 from zoneinfo import ZoneInfo
 
@@ -20,10 +23,12 @@ BASE_AUTOMATION_PROMPT = (
     "automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 "
     "research and read-only preflight, update local SQLite/reports/diagnostics, "
     "and report only actionable changes. Never submit, cancel, replace, close, "
-    "or reprice a real order. Materialize every returned future T-2 automation "
-    "directive as exactly one idempotent local one-shot Scheduled task using "
-    "the directive's rrule verbatim; never rebuild the schedule or turn it into "
-    "a recurring task. Complete at most the first three unfinished candidates "
+    "or reprice a real order. Every future T-2 directive is already persisted "
+    "as durable scheduled work in project SQLite; the fixed recurring T-2 "
+    "dispatcher job claims and runs due work via `python trader.py "
+    "t2-dispatch --now --json`. Do not create, modify, or delete any platform "
+    "cron or one-shot task for T-2 directives. Complete at most the first "
+    "three unfinished candidates "
     "from the research brief's automation priority batch per occurrence before "
     "considering lower-priority candidates. If a legacy brief lacks that batch, "
     "rank unfinished candidates by clearer market leadership and then earlier "
@@ -52,6 +57,10 @@ _BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
 _NON_TERMINAL_T2_ACTIONS = frozenset(
     {"wait_t2", "research_t2", "investigate"}
 )
+# Retired by issue #55 R2 (review blocker 2): scheduled rows are no
+# longer terminally missed at scheduled_for + 30m; they stay claimable
+# for their whole usable T-2 window (kickoff − 60s). Kept exported for
+# evals/back-compat consumers of the historical constant.
 _T2_SCHEDULE_GRACE = timedelta(minutes=30)
 _T2_RUNNING_TIMEOUT = timedelta(hours=1)
 _T2_EXPIRY_AFTER_SCHEDULE = timedelta(hours=2)
@@ -60,6 +69,80 @@ _T2_EXPIRY_AFTER_SCHEDULE = timedelta(hours=2)
 T2_SCHEDULE_GRACE_MINUTES = int(_T2_SCHEDULE_GRACE.total_seconds() / 60)  # 30
 T2_RUNNING_TIMEOUT_MINUTES = int(_T2_RUNNING_TIMEOUT.total_seconds() / 60)  # 60
 T2_EXPIRY_HOURS = int(_T2_EXPIRY_AFTER_SCHEDULE.total_seconds() / 3600)  # 2
+
+# Issue #55: fixed recurring dispatcher semantics. The repo/SQLite layer is
+# the scheduling authority; the fixed OpenClaw dispatcher job is a stateless
+# worker that consumes due work and never creates platform scheduling state.
+_T2_KICKOFF_OFFSET = timedelta(hours=2)
+_T2_USABLE_WINDOW_MARGIN = timedelta(seconds=60)
+T2_DISPATCH_LEASE_MINUTES = T2_RUNNING_TIMEOUT_MINUTES  # 60
+T2_DISPATCH_MAX_CLAIMS = 3
+# Production contract (issue #55, R3): the fixed recurring dispatcher claims
+# exactly ONE candidate per tick. The Agent worker consumes claimed jobs
+# sequentially and has no per-job start/ack mechanism, so a lease must protect
+# only work actually handed to the worker — pre-claiming due siblings would
+# strand them leased-but-never-worked (running until the kickoff-60s cutoff)
+# if the worker dies mid-job. A larger explicit --batch-size remains a
+# diagnostics/manual opt-in; it is never the production default.
+T2_DISPATCH_DEFAULT_BATCH = 1
+T2_DISPATCH_MAX_BATCH = 10
+# Issue #55 R4 (review 4943390797): durable-row outcomes after which the
+# dispatcher session may immediately claim the next due sibling. Anything
+# else — a retry-later requeue back to ``scheduled``, terminal ``failed``,
+# or fail-closed ``missed`` — stops the session so the next fixed
+# 15-minute scheduler tick owns any reclaim; an in-session re-dispatch
+# would otherwise burn the bounded claim budget on the same transient
+# failure within minutes instead of spreading attempts across ticks.
+T2_SESSION_CONTINUE_STATUSES = frozenset({"completed", "running"})
+# Issue #53 alignment: the T2 strategy itself expires at kickoff − 60s, so
+# that moment is also the durable scheduler's fail-closed boundary.
+T2_USABLE_WINDOW_SECONDS = int(
+    _T2_USABLE_WINDOW_MARGIN.total_seconds()
+)  # 60
+
+
+@dataclass(frozen=True)
+class T2DispatchJob:
+    """One claimed due T-2 occurrence, ready for the Agent research loop."""
+
+    run_id: str
+    workflow_id: str
+    market_id: str
+    scheduled_for: datetime
+    kickoff: datetime
+    prompt: str
+    command: str
+    claim_count: int
+    lease_expires_at: datetime
+
+
+@dataclass(frozen=True)
+class T2DispatchClaim:
+    """Result of one claim pass (dispatcher tick phase 2)."""
+
+    claimed: tuple[T2DispatchJob, ...]
+    missed: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class T2DispatchResult:
+    """Result of one full dispatcher tick (reconcile then claim).
+
+    ``session_action`` is the machine-readable, state-driven loop signal
+    for the production Agent (issue #55 R4): ``"continue"`` when this tick
+    handed out work the session should process, ``"stop"`` when there is
+    nothing further to do in this session. The per-candidate processing
+    outputs (candidate-scoped ``daily-run`` / ``daily-auto-execute``)
+    carry the same field derived from the durable row outcome — see
+    :func:`t2_occurrence_session_action` — and only a ``"continue"``
+    there permits re-invoking ``t2-dispatch`` in the same session.
+    """
+
+    now: datetime
+    claimed: tuple[T2DispatchJob, ...]
+    missed: tuple[str, ...]
+    reconciled: tuple[str, ...]
+    session_action: str = "stop"
 
 
 class BackgroundPolicy:
@@ -81,6 +164,35 @@ def t2_scheduled_for(kickoff: datetime) -> datetime:
     if kickoff.tzinfo is None or kickoff.utcoffset() is None:
         raise ValueError("kickoff must be timezone-aware")
     return kickoff.astimezone(UTC) - timedelta(hours=2)
+
+
+def t2_usable_until(kickoff: datetime) -> datetime:
+    """Last moment a durable T-2 occurrence stays claimable/runnable.
+
+    Issue #55 R2 (review blocker 2): the T-2 strategy itself is only
+    usable until kickoff − 60s (issue #53 kickoff-relative terminality:
+    past that moment every strategy would be born-expired and must stop
+    consuming work as terminally ``expired_no_trade``). The durable
+    scheduler fails closed at the exact same boundary: a scheduled row
+    stays claimable for its whole usable window — dispatcher lateness
+    alone never terminally consumes still-usable work — and only past
+    this moment is it marked ``missed`` (``t2_window_passed``).
+    """
+
+    if kickoff.tzinfo is None or kickoff.utcoffset() is None:
+        raise ValueError("kickoff must be timezone-aware")
+    return kickoff.astimezone(UTC) - _T2_USABLE_WINDOW_MARGIN
+
+
+def t2_directive_usable_until(directive: AutomationDirective) -> datetime:
+    """Usable-window cutoff of one T-2 directive (kickoff − 60s).
+
+    Convenience for callers holding a directive rather than a kickoff:
+    the T-2 moment is ``scheduled_for`` and kickoff follows two hours
+    later, so the directive stays runnable until
+    ``t2_usable_until(scheduled_for + 2h)``.
+    """
+    return t2_usable_until(directive.scheduled_for + _T2_KICKOFF_OFFSET)
 
 
 def one_shot_rrule(scheduled_for: datetime) -> str:
@@ -195,6 +307,437 @@ def build_t2_directive(
     )
 
 
+def automation_run_id(directive: AutomationDirective) -> str:
+    """Deterministic run id for one logical automation occurrence.
+
+    Issue #55: the same formula the background occurrence recorder uses, so
+    a durably persisted scheduled row and the row the running occurrence
+    updates are always the same physical ``automation_runs`` row.
+    """
+
+    scope = directive.market_id or "base"
+    digest = sha256(
+        (
+            f"{directive.kind.value}:{directive.workflow_id}:"
+            f"{scope}:{directive.scheduled_for.isoformat()}"
+        ).encode()
+    ).hexdigest()[:24]
+    return f"{directive.kind.value}-{digest}"
+
+
+def persist_future_t2_directives(
+    operations: OperationsStorage,
+    directives: Iterable[AutomationDirective],
+    *,
+    now: datetime,
+) -> tuple[str, ...]:
+    """Persist T-2 directives as durable ``scheduled`` work.
+
+    Issue #55: the moment a prepared manifest exists, every candidate
+    whose T-2 moment (kickoff minus two hours) is still in the future
+    becomes a durable SQLite row — before any research runs and before
+    any platform scheduling side effect, so a later Agent timeout cannot
+    lose the work.
+
+    Issue #55 R2 (review blocker 3): a candidate first discovered *after*
+    its T-2 moment (the #54 long-scan-outage failure mode) is persisted
+    too, as long as its usable trading window is still open
+    (``now < kickoff − 60s``, issue #53 alignment — see
+    :func:`t2_usable_until`). Those due-now rows are immediately
+    claimable durable work (``scheduled_for`` in the past, claimable by
+    the next dispatcher tick), because the fallback assumption that the
+    base scan occurrence would run them is false: the batch view only
+    returns ``wait_t2`` while candidates are non-terminal and the real
+    prepare_t2 → research_t2 → finalize_t2 → preflight path needs a
+    concrete candidate_key. Only candidates already past the true usable
+    cutoff are omitted — they are handled terminally by the existing
+    #53 ``expired_no_trade`` semantics instead of double-failing.
+
+    Idempotent: an existing logical occurrence (kind, workflow_id,
+    scope_key, scheduled_for) is never modified here. The durable row's
+    lifecycle is owned exclusively by claim/lease transitions, occurrence
+    results, and reconciliation, so re-running a scan or a base occurrence
+    is a no-op.
+    """
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    persisted: list[str] = []
+    with operations.storage.transaction() as conn:
+        for directive in directives:
+            if directive.kind is not AutomationKind.T2:
+                continue
+            if directive.market_id is None:
+                continue
+            kickoff = directive.scheduled_for + _T2_KICKOFF_OFFSET
+            if now >= t2_usable_until(kickoff):
+                # Past the real usable cutoff: terminally untradeable, the
+                # existing #53 expired_no_trade path owns the candidate —
+                # do not create runnable durable work or double-fail it.
+                continue
+            scheduled_for = _utc_stamp(directive.scheduled_for)
+            kickoff = directive.scheduled_for + _T2_KICKOFF_OFFSET
+            cursor = conn.execute(
+                """
+                INSERT OR IGNORE INTO automation_runs(
+                    id, kind, workflow_id, scope_key, scheduled_for,
+                    started_at, completed_at, status, finding_json,
+                    claimed_at, lease_expires_at, claim_count
+                ) VALUES (?, 't2', ?, ?, ?, NULL, NULL, 'scheduled', ?,
+                          NULL, NULL, 0)
+                """,
+                (
+                    automation_run_id(directive),
+                    directive.workflow_id,
+                    directive.market_id,
+                    scheduled_for,
+                    _canonical_finding(
+                        {
+                            "kickoff": _utc_stamp(kickoff),
+                            "market_id": directive.market_id,
+                            "prompt": directive.prompt,
+                            "required_action": "wait_t2",
+                            "rrule": directive.rrule,
+                            "source": "durable_t2_scheduler",
+                        }
+                    ),
+                ),
+            )
+            if cursor.rowcount == 1:
+                persisted.append(automation_run_id(directive))
+    return tuple(persisted)
+
+
+def claim_due_t2_work(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+    batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
+    lease: timedelta | None = None,
+) -> T2DispatchClaim:
+    """Claim due T-2 work ordered by scheduled_for (earliest kickoff first).
+
+    Production semantics: the default ``batch_size`` is 1 — one dispatcher
+    tick leases only the earliest due candidate, the worker processes it to
+    a terminal outcome, and the next invocation claims the next sibling
+    (loop-until-empty). The lease therefore protects only work actually
+    handed to/started by the worker; if the worker dies, untouched due
+    siblings remain ``scheduled`` and the next tick claims them immediately.
+    A larger explicit ``batch_size`` is a diagnostics/manual opt-in only.
+
+    Bounded and idempotent: at most ``batch_size`` rows move from
+    ``scheduled`` to ``running`` per pass, each guarded by an atomic
+    ``UPDATE ... WHERE status = 'scheduled'`` so overlapping dispatcher
+    ticks can never double-claim one candidate. A claimed row carries a
+    lease; a row past its usable T-2 window (kickoff − 60s, issue #53
+    alignment — see :func:`t2_usable_until`) is marked missed instead of
+    claimed (fail closed), and a row past ``T2_DISPATCH_MAX_CLAIMS`` is
+    terminal-missed (bounded recovery, no infinite reclaim loop).
+    """
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    if not 1 <= batch_size <= T2_DISPATCH_MAX_BATCH:
+        raise ValueError(
+            f"batch_size must be between 1 and {T2_DISPATCH_MAX_BATCH}"
+        )
+    now = now.astimezone(UTC)
+    lease = lease or timedelta(minutes=T2_DISPATCH_LEASE_MINUTES)
+    lease_expires_at = now + lease
+    claimed: list[T2DispatchJob] = []
+    missed: list[str] = []
+    with operations.storage.transaction() as conn:
+        rows = conn.execute(
+            """
+            SELECT id, workflow_id, scope_key, scheduled_for, claim_count,
+                   finding_json
+            FROM automation_runs
+            WHERE kind = 't2' AND status = 'scheduled'
+              AND scheduled_for <= ?
+            ORDER BY scheduled_for ASC, id ASC
+            LIMIT ?
+            """,
+            (_utc_stamp(now), batch_size),
+        ).fetchall()
+        for row in rows:
+            run_id = str(row["id"])
+            scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
+            kickoff = scheduled_for + _T2_KICKOFF_OFFSET
+            claim_count = int(row["claim_count"] or 0)
+            if now >= t2_usable_until(kickoff):
+                _mark_t2_missed(
+                    operations,
+                    conn,
+                    run_id=run_id,
+                    workflow_id=str(row["workflow_id"]),
+                    scheduled_for=scheduled_for,
+                    finding=_finding(str(row["finding_json"])),
+                    now=now,
+                    reason="t2_window_passed",
+                )
+                missed.append(run_id)
+                continue
+            if claim_count >= T2_DISPATCH_MAX_CLAIMS:
+                _mark_t2_missed(
+                    operations,
+                    conn,
+                    run_id=run_id,
+                    workflow_id=str(row["workflow_id"]),
+                    scheduled_for=scheduled_for,
+                    finding=_finding(str(row["finding_json"])),
+                    now=now,
+                    reason="t2_claims_exhausted",
+                )
+                missed.append(run_id)
+                continue
+            updated = conn.execute(
+                """
+                UPDATE automation_runs
+                SET status = 'running', started_at = ?, claimed_at = ?,
+                    lease_expires_at = ?, claim_count = claim_count + 1
+                WHERE id = ? AND status = 'scheduled'
+                """,
+                (
+                    _utc_stamp(now),
+                    _utc_stamp(now),
+                    _utc_stamp(lease_expires_at),
+                    run_id,
+                ),
+            ).rowcount
+            if updated != 1:
+                # Another tick won this row between SELECT and UPDATE.
+                continue
+            finding = _finding(str(row["finding_json"]))
+            prompt = str(finding.get("prompt") or "")
+            market_id = str(row["scope_key"])
+            workflow_id = str(row["workflow_id"])
+            claimed.append(
+                T2DispatchJob(
+                    run_id=run_id,
+                    workflow_id=workflow_id,
+                    market_id=market_id,
+                    scheduled_for=scheduled_for,
+                    kickoff=kickoff,
+                    prompt=prompt,
+                    command=(
+                        "python trader.py daily-run "
+                        f"--workflow {workflow_id} --market {market_id} "
+                        "--source automation --read-only --hours 48 --json"
+                    ),
+                    claim_count=claim_count + 1,
+                    lease_expires_at=lease_expires_at,
+                )
+            )
+    return T2DispatchClaim(claimed=tuple(claimed), missed=tuple(missed))
+
+
+def dispatch_due_t2_work(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+    batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
+) -> T2DispatchResult:
+    """One fixed dispatcher tick: reconcile, then claim due work.
+
+    Production contract (issue #55, R3): claims ONE candidate per tick
+    (default ``batch_size`` = 1). The Agent worker completes that candidate
+    fully, then re-invokes the tick for the next due candidate while the
+    job still has time; untouched due siblings never hold leases.
+
+    Reconciliation first applies the existing usable-window/missed and
+    expired-lease semantics (including bounded reclaim up to
+    ``T2_DISPATCH_MAX_CLAIMS``), so a tick before due time performs no
+    work, a tick after the real usable cutoff fails closes overdue
+    candidates with the normal ``t2_recheck_missing`` diagnostics, and
+    only genuinely due, recoverable candidates are claimed for the Agent
+    research loop.
+    """
+
+    reconciled = reconcile_t2_occurrences(operations, now=now)
+    claim = claim_due_t2_work(operations, now=now, batch_size=batch_size)
+    return T2DispatchResult(
+        now=now.astimezone(UTC),
+        claimed=claim.claimed,
+        missed=claim.missed,
+        reconciled=reconciled,
+        session_action="continue" if claim.claimed else "stop",
+    )
+
+
+def t2_dispatcher_session_action(status: str) -> Literal["continue", "stop"]:
+    """Map one durable T-2 row outcome to the dispatcher loop decision.
+
+    Issue #55 R4 (review 4943390797): only clearly successful durable
+    outcomes keep the session looping — ``completed`` (terminal
+    no-trade / approve_trade / reported occurrence) and ``running``
+    (the candidate is mid research-ladder, still healthy). Every other
+    durable state stops the dispatcher session: a retry-later requeue
+    back to ``scheduled`` must be retried by a LATER 15-minute tick,
+    and terminal ``failed`` / fail-closed ``missed`` conservatively stop
+    too (a later tick moves on to the next sibling because those rows
+    are no longer claimable). The decision is derived purely from the
+    durable row status enum — never from parsing error strings.
+    """
+
+    return "continue" if status in T2_SESSION_CONTINUE_STATUSES else "stop"
+
+
+def t2_occurrence_session_action(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+) -> Literal["continue", "stop"]:
+    """Derive the dispatcher session decision from the durable row state.
+
+    Reads the authoritative ``automation_runs`` row for one claimed
+    candidate-scoped job (the exact row ``t2-dispatch`` handed out) and
+    maps its current status through
+    :func:`t2_dispatcher_session_action`. Called after the candidate's
+    ``daily-run`` processing wrote its durable outcome, this yields the
+    state-driven signal the production Agent uses to decide whether the
+    dispatcher session may re-invoke ``t2-dispatch`` (claim the next due
+    sibling) or must stop and leave the retry cadence to the next fixed
+    15-minute tick. A missing row fails conservative (``"stop"``).
+    """
+
+    row = operations.conn.execute(
+        """
+        SELECT status FROM automation_runs
+        WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+        ORDER BY scheduled_for DESC, id DESC
+        LIMIT 1
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    if row is None:
+        return "stop"
+    return t2_dispatcher_session_action(str(row["status"]))
+
+
+def inspect_t2_dispatch_state(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+) -> dict[str, object]:
+    """Read-only view of durable T-2 scheduler state for observability."""
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    rows = operations.conn.execute(
+        """
+        SELECT id, workflow_id, scope_key, scheduled_for, started_at,
+               completed_at, status, claimed_at, lease_expires_at,
+               claim_count, finding_json
+        FROM automation_runs
+        WHERE kind = 't2'
+        ORDER BY scheduled_for ASC, id ASC
+        """
+    ).fetchall()
+    jobs: list[dict[str, object]] = []
+    counts: dict[str, int] = {}
+    for row in rows:
+        status = str(row["status"])
+        counts[status] = counts.get(status, 0) + 1
+        scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
+        kickoff = scheduled_for + _T2_KICKOFF_OFFSET
+        lease_expires_at = (
+            None
+            if row["lease_expires_at"] is None
+            else _parse_timestamp(str(row["lease_expires_at"]))
+        )
+        due = (
+            status == "scheduled"
+            and now >= scheduled_for
+            and now < t2_usable_until(kickoff)
+            and int(row["claim_count"] or 0) < T2_DISPATCH_MAX_CLAIMS
+        )
+        jobs.append(
+            {
+                "run_id": str(row["id"]),
+                "workflow_id": str(row["workflow_id"]),
+                "market_id": str(row["scope_key"]),
+                "scheduled_for": _utc_stamp(scheduled_for),
+                "kickoff": _utc_stamp(kickoff),
+                "status": status,
+                "claim_count": int(row["claim_count"] or 0),
+                "claimed_at": row["claimed_at"],
+                "lease_expires_at": (
+                    None
+                    if lease_expires_at is None
+                    else _utc_stamp(lease_expires_at)
+                ),
+                "lease_expired": bool(
+                    lease_expires_at is not None and now >= lease_expires_at
+                ),
+                "due_now": due,
+                "max_claims": T2_DISPATCH_MAX_CLAIMS,
+            }
+        )
+    return {
+        "now": _utc_stamp(now),
+        "total": len(jobs),
+        "status_counts": counts,
+        "due_now": sum(1 for job in jobs if job["due_now"]),
+        "jobs": jobs,
+    }
+
+
+def _utc_stamp(value: datetime) -> str:
+    return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
+
+
+def _canonical_finding(finding: dict[str, object]) -> str:
+    return json.dumps(finding, sort_keys=True, separators=(",", ":"))
+
+
+def _mark_t2_missed(
+    operations: OperationsStorage,
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    workflow_id: str,
+    scheduled_for: datetime,
+    finding: dict[str, object],
+    now: datetime,
+    reason: str,
+) -> None:
+    """Fail one durable T-2 row closed as missed with the normal blocker."""
+
+    evidence = {
+        "automation_run_id": run_id,
+        "finding": finding,
+        "reason": reason,
+        "scheduled_for": _utc_stamp(scheduled_for),
+        "status": "missed",
+        "workflow_id": workflow_id,
+    }
+    conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'missed', completed_at = ?, finding_json = ?
+        WHERE id = ? AND status != 'missed'
+        """,
+        (_utc_stamp(now), _canonical_finding(evidence), run_id),
+    )
+    operations.upsert_diagnostic_in_transaction(
+        conn,
+        code="t2_recheck_missing",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="automation_run",
+        scope_id=run_id,
+        approval_required=False,
+        evidence=evidence,
+        recommendation=(
+            "Run the T-2 recheck manually before kickoff; execution remains "
+            "blocked until a successful current recheck is recorded."
+        ),
+        now=now,
+    )
+
+
 def record_automation_result(
     operations: OperationsStorage,
     *,
@@ -299,6 +842,77 @@ def record_automation_result_in_transaction(
     return stored_id
 
 
+def requeue_retryable_t2_occurrence(
+    operations: OperationsStorage,
+    *,
+    run_id: str,
+    directive: AutomationDirective,
+    finding: dict[str, object],
+    now: datetime,
+) -> str:
+    """Re-queue one durable T-2 row whose occurrence ended retryable.
+
+    Issue #55 R2 (review blocker 1): a T-2 occurrence whose workflow hit
+    a #49 retry-later failure (transient public-data/network trouble)
+    is retryable by design — a later dispatcher tick must be able to
+    reclaim the same logical work. The durable row returns to
+    ``scheduled`` with the claim lease released (``claimed_at`` and
+    ``lease_expires_at`` cleared) while ``claim_count`` is preserved, so
+    bounded reclaim accounting keeps working: every later claim still
+    increments the budget and ``T2_DISPATCH_MAX_CLAIMS`` still fails the
+    row closed as missed once recovery is exhausted. Deterministic /
+    integrity failures never take this path (they stay terminal
+    ``failed`` via :func:`record_automation_result`), and a row
+    reconciliation already failed closed as ``missed`` is never
+    resurrected by a stale occurrence result.
+    """
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    if directive.kind is not AutomationKind.T2 or directive.market_id is None:
+        raise ValueError("retryable requeue requires a T-2 directive")
+    now = now.astimezone(UTC)
+    with operations.storage.transaction() as conn:
+        row = conn.execute(
+            "SELECT id, status, finding_json FROM automation_runs WHERE id = ?",
+            (run_id,),
+        ).fetchone()
+        if row is None:
+            # The occurrence ran without a prior durable row (e.g. a manual
+            # candidate-scoped run): create fresh retryable scheduled work.
+            return record_automation_result_in_transaction(
+                operations,
+                conn,
+                run_id=run_id,
+                directive=directive,
+                status="scheduled",
+                finding=finding,
+                now=now,
+            )
+        if str(row["status"]) == "missed":
+            # Reconciliation already failed this occurrence closed (e.g.
+            # the claim lease expired past the usable window); the
+            # fail-closed decision of the durable authority stands.
+            return str(row["id"])
+        existing = _finding(str(row["finding_json"]))
+        preserved = {
+            key: existing[key]
+            for key in ("kickoff", "prompt", "rrule", "source")
+            if key in existing and key not in finding
+        }
+        conn.execute(
+            """
+            UPDATE automation_runs
+            SET status = 'scheduled', started_at = NULL,
+                completed_at = NULL, claimed_at = NULL,
+                lease_expires_at = NULL, finding_json = ?
+            WHERE id = ?
+            """,
+            (_canonical_finding({**preserved, **finding}), run_id),
+        )
+        return str(row["id"])
+
+
 def reconcile_t2_occurrences(
     operations: OperationsStorage,
     *,
@@ -311,6 +925,18 @@ def reconcile_t2_occurrences(
     which hid the later missed occurrence from diagnostics.  Future premature
     rows are re-armed as scheduled; overdue non-terminal rows fail closed as
     missed and open the normal T-2 blocker.
+
+    Issue #55 dispatcher semantics: a row carrying an unexpired dispatcher
+    claim (``lease_expires_at`` in the future) is an active occurrence and is
+    left alone. An expired claim is bounded recovery: while fewer than
+    ``T2_DISPATCH_MAX_CLAIMS`` claims were used the row is re-armed as
+    ``scheduled`` for a later dispatcher tick; once the claim budget is
+    exhausted it fails closed as missed, so recovery is bounded and can
+    never loop. A never-claimed scheduled row stays claimable for its
+    whole usable T-2 window (kickoff − 60s, issue #53 alignment — see
+    :func:`t2_usable_until`) instead of a flat 30-minute grace: dispatcher
+    lateness alone must never terminally consume still-usable work. Only
+    past the real usable cutoff does the row fail closed as missed.
     """
 
     if now.tzinfo is None or now.utcoffset() is None:
@@ -346,51 +972,61 @@ def reconcile_t2_occurrences(
                 repaired.append(str(row["id"]))
                 continue
 
+            claim_count = int(row["claim_count"] or 0)
             overdue = False
+            reason = "t2_window_passed"
             if premature_completion or row["status"] == "scheduled":
-                overdue = now >= scheduled_for + _T2_SCHEDULE_GRACE
-            elif row["status"] == "running":
-                started_at = (
-                    scheduled_for
-                    if row["started_at"] is None
-                    else _parse_timestamp(str(row["started_at"]))
+                # Issue #55 R2 (review blocker 2): every scheduled row —
+                # never-claimed or re-armed after an expired claim — stays
+                # claimable for its whole usable T-2 window. The old flat
+                # 30-minute grace terminally consumed candidates that were
+                # still ~89 minutes inside their usable window after a
+                # dispatcher outage; only the real usable cutoff
+                # (kickoff − 60s) fails a row closed now.
+                overdue = now >= t2_usable_until(
+                    scheduled_for + _T2_KICKOFF_OFFSET
                 )
-                overdue = now >= started_at + _T2_RUNNING_TIMEOUT
+            elif row["status"] == "running":
+                lease_expires_at = row["lease_expires_at"]
+                if lease_expires_at is not None:
+                    if now < _parse_timestamp(str(lease_expires_at)):
+                        # Active dispatcher claim: never overdue mid-lease.
+                        continue
+                    if claim_count < T2_DISPATCH_MAX_CLAIMS:
+                        conn.execute(
+                            """
+                            UPDATE automation_runs
+                            SET status = 'scheduled', started_at = NULL,
+                                completed_at = NULL, claimed_at = NULL,
+                                lease_expires_at = NULL
+                            WHERE id = ? AND status = 'running'
+                            """,
+                            (row["id"],),
+                        )
+                        repaired.append(str(row["id"]))
+                        continue
+                    overdue = True
+                    reason = "t2_claims_exhausted"
+                else:
+                    started_at = (
+                        scheduled_for
+                        if row["started_at"] is None
+                        else _parse_timestamp(str(row["started_at"]))
+                    )
+                    overdue = now >= started_at + _T2_RUNNING_TIMEOUT
+                    reason = "t2_running_timeout"
             if not overdue:
                 continue
 
-            evidence = {
-                "automation_run_id": str(row["id"]),
-                "finding": finding,
-                "scheduled_for": scheduled_for.isoformat().replace("+00:00", "Z"),
-                "status": "missed",
-                "workflow_id": str(row["workflow_id"]),
-            }
-            conn.execute(
-                """
-                UPDATE automation_runs
-                SET status = 'missed', completed_at = ?, finding_json = ?
-                WHERE id = ?
-                """,
-                (
-                    now.isoformat().replace("+00:00", "Z"),
-                    json.dumps(evidence, sort_keys=True, separators=(",", ":")),
-                    row["id"],
-                ),
-            )
-            operations.upsert_diagnostic_in_transaction(
+            _mark_t2_missed(
+                operations,
                 conn,
-                code="t2_recheck_missing",
-                severity=DiagnosticSeverity.BLOCKER,
-                scope_type="automation_run",
-                scope_id=str(row["id"]),
-                approval_required=False,
-                evidence=evidence,
-                recommendation=(
-                    "Run the T-2 recheck manually before kickoff; execution "
-                    "remains blocked until a successful current recheck is recorded."
-                ),
+                run_id=str(row["id"]),
+                workflow_id=str(row["workflow_id"]),
+                scheduled_for=scheduled_for,
+                finding=finding,
                 now=now,
+                reason=reason,
             )
             repaired.append(str(row["id"]))
         expired = conn.execute(

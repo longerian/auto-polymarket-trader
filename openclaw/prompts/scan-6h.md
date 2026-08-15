@@ -19,10 +19,11 @@
 4. 研究（Tavily → Twitter → web_search 兜底）
 5. daily-finalize --run <RUN_ID>
 6. sync + settle + reconcile
-7. T-2 调度：cron list 检查 → 缺失则 cron add 创建 one-shot（isolated, deleteAfterRun）
-   T-2 prompt 内含 daily-auto-execute（不是 execute --paper）
-   T-2 大标题：# ⚽ T-2 确认：队名A（English A）vs 队名B（English B）
-   T-2 timeout: 600s
+7. T-2 调度：已内化到 SQLite（Issue #55）。daily-run 会在扫描产出 manifest 时
+   自动把每个未来 T-2 指令持久化为 scheduled 行；固定 dispatcher job
+   （每 15 分钟，见 docs/automation.md 与 prompts/t2-dispatch.md）负责认领并执行。
+   ❌ 禁止 cron add / cron list 检查 / 创建任何 one-shot（isolated 无权限且已废弃）
+   如需核验：python trader.py t2-dispatch --inspect --json
 8. 决策日志 + 记忆备份 + 汇总报告
 
 ## T-2 执行命令（重要！）

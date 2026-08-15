@@ -549,6 +549,18 @@ class OperationsStorage:
                 and status != "completed"
             ):
                 return stored_id, "completed"
+            if finding is not None:
+                # Issue #55: an occurrence updating a durably persisted
+                # scheduler row keeps the durable scheduler payload keys
+                # (kickoff/prompt/rrule/source) so a later dispatcher claim
+                # or reconciliation still sees them.
+                preserved = {
+                    key: existing_finding[key]
+                    for key in ("kickoff", "prompt", "rrule", "source")
+                    if key in existing_finding and key not in finding
+                }
+                if preserved:
+                    finding_json = _canonical_json({**preserved, **finding})
             conn.execute(
                 """
                 UPDATE automation_runs
