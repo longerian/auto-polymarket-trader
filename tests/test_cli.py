@@ -1097,3 +1097,130 @@ def test_issue55_t2_dispatch_never_requires_live_gateway(capsys):
     assert app.live_gateway_build_count == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["remote_writes_allowed"] is False
+
+
+# ── Issue #57: workflow lifecycle reconcile maintenance command ──
+
+
+def _issue57_forge_cli_workflow(storage, workflow_id, *, status, stage, updated_at):
+    with storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET status = ?, stage = ?, updated_at = ? "
+            "WHERE id = ?",
+            (status, stage, updated_at, workflow_id),
+        )
+
+
+def test_issue57_lifecycle_reconcile_cli_dry_run_then_apply_idempotent(
+    tmp_path, capsys
+):
+    """Criterion 8/E: the maintenance command's dry-run changes nothing
+    and reports deterministic proposals; apply performs exactly those
+    transitions; repeated apply is a no-op."""
+    from trader.cli import CodexTraderApp, main
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    now = datetime(2026, 8, 15, 12, tzinfo=UTC)
+    stale_stamp = (now - timedelta(days=8)).isoformat().replace("+00:00", "Z")
+    app = CodexTraderApp(
+        config_path=_minimal_trader_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+    )
+    operations = OperationsStorage(app.storage)
+    zombie = operations.create_workflow("wf-issue57", WorkflowSource.AUTOMATION, now)
+    _issue57_forge_cli_workflow(
+        app.storage,
+        zombie.id,
+        status="blocked",
+        stage="syncing",
+        updated_at=stale_stamp,
+    )
+    fresh = operations.create_workflow(
+        "wf-issue57-fresh", WorkflowSource.AUTOMATION, now
+    )
+    assert app.storage.conn.execute(
+        "SELECT status FROM workflow_runs WHERE id = ?", (zombie.id,)
+    ).fetchone()["status"] == "blocked"
+
+    # Dry run: proposals listed, nothing mutated.
+    assert main(["lifecycle-reconcile", "--dry-run"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["command"] == "lifecycle-reconcile"
+    assert payload["mode"] == "dry-run"
+    assert payload["remote_writes_allowed"] is False
+    assert [row["workflow_id"] for row in payload["proposals"]] == [zombie.id]
+    assert payload["proposals"][0]["terminal_reason"] == (
+        "workflow_retired_abandoned_ttl"
+    )
+    assert payload["proposals"][0]["evidence"]["ttl_seconds"] == 7 * 24 * 3600
+    assert payload["applied"] == []
+    assert app.storage.conn.execute(
+        "SELECT status FROM workflow_runs WHERE id = ?", (zombie.id,)
+    ).fetchone()["status"] == "blocked"
+    assert app.storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events WHERE kind = 'workflow_lifecycle_closed'"
+    ).fetchone()[0] == 0
+
+    # Apply: exactly the proposed transition happens.
+    assert main(["lifecycle-reconcile", "--apply"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["mode"] == "apply"
+    assert [row["workflow_id"] for row in payload["applied"]] == [zombie.id]
+    closed = app.storage.conn.execute(
+        "SELECT status, stage, pending_action FROM workflow_runs WHERE id = ?",
+        (zombie.id,),
+    ).fetchone()
+    assert (closed["status"], closed["stage"], closed["pending_action"]) == (
+        "completed",
+        "completed",
+        None,
+    )
+    assert app.storage.conn.execute(
+        "SELECT status FROM workflow_runs WHERE id = ?", (fresh.id,)
+    ).fetchone()["status"] == "active"
+    assert app.storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events WHERE kind = 'workflow_lifecycle_closed'"
+    ).fetchone()[0] == 1
+
+    # Repeated apply is a no-op.
+    assert main(["lifecycle-reconcile", "--apply"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["proposals"] == []
+    assert payload["applied"] == []
+    assert app.storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events WHERE kind = 'workflow_lifecycle_closed'"
+    ).fetchone()[0] == 1
+
+
+def test_issue57_lifecycle_reconcile_requires_exactly_one_mode(capsys):
+    from trader.cli import main
+
+    class FakeLifecycleCliApp:
+        def lifecycle_reconcile(self, **kwargs):
+            raise AssertionError("mode validation must reject before dispatch")
+
+    app = FakeLifecycleCliApp()
+
+    assert main(["lifecycle-reconcile"], app=app) == 2
+    assert main(["lifecycle-reconcile", "--dry-run", "--apply"], app=app) == 2
+    assert "request rejected" in capsys.readouterr().err
+
+
+def test_issue57_lifecycle_reconcile_never_requires_live_gateway(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    app.live_gateway_build_count = 0
+    app.lifecycle_reconcile = lambda **kwargs: {
+        "command": "lifecycle-reconcile",
+        "mode": "dry-run",
+        "proposals": [],
+        "applied": [],
+        "skipped": [],
+        "remote_writes_allowed": False,
+    }
+    assert main(["lifecycle-reconcile", "--dry-run"], app=app) == 0
+    assert app.live_gateway_build_count == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["remote_writes_allowed"] is False

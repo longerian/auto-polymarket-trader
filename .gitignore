@@ -28,6 +28,7 @@ __pycache__/
 .coverage
 htmlcov/
 .venv/
+.venv
 build/
 dist/
 *.egg-info/

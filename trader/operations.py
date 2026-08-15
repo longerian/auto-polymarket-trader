@@ -149,6 +149,101 @@ class _WaitingLineageAssessment:
     evidence: Mapping[str, Any] | None = None
 
 
+# ── Issue #57: deterministic workflow lifecycle closure ──
+
+#: Documented retirement TTL for abandoned non-execution workflows
+#: (issue #57 requirement D). A BLOCKED/FAILED workflow untouched for
+#: this long is retired to COMPLETED with full audit evidence. History
+#: (rows, stage attempts, diagnostics events) is never deleted; only
+#: the live/active surface stops surfacing the row. Seven days is far
+#: beyond every retry cadence in the system (#49 retry-later is driven
+#: by the scheduler and refreshes ``updated_at`` on each attempt), so a
+#: row this old is deterministically abandoned.
+WORKFLOW_RETIREMENT_TTL = timedelta(days=7)
+
+#: Freshness window for reusing an unfinished base automation workflow
+#: in a no-explicit-id base occurrence (issue #57 R3): older rows are
+#: left to lifecycle reconciliation instead of being resumed.
+BASE_SELECTION_FRESHNESS = timedelta(hours=12)
+
+#: Machine-readable terminal reasons recorded in the
+#: ``workflow_lifecycle_closed`` audit event payload.
+TERMINAL_REASON_ALL_CANDIDATES_EXPIRED = (
+    "workflow_expired_all_candidates_terminal"
+)
+TERMINAL_REASON_APPROVAL_EXPIRED = "approval_expired_no_trade"
+TERMINAL_REASON_RETIRED_TTL = "workflow_retired_abandoned_ttl"
+
+#: Stages that precede any remote order submission: a workflow here has
+#: no execution/monitoring obligation, so expiry is governed purely by
+#: its candidates' usable trading windows.
+_LIFECYCLE_PRE_TRADE_STAGES = frozenset(
+    {
+        WorkflowStage.CREATED,
+        WorkflowStage.SYNCING,
+        WorkflowStage.HEALTH_CHECKED,
+        WorkflowStage.SCANNED,
+        WorkflowStage.AWAITING_T24_RESEARCH,
+        WorkflowStage.T24_FINALIZED,
+        WorkflowStage.AWAITING_T2_WINDOW,
+        WorkflowStage.AWAITING_T2_RESEARCH,
+        WorkflowStage.T2_FINALIZED,
+        WorkflowStage.PREFLIGHT_READY,
+        WorkflowStage.AWAITING_TRADE_APPROVAL,
+    }
+)
+
+#: Stages whose remote order state cannot be proven terminal from local
+#: evidence — lifecycle GC must fail closed on them (issue #57 C).
+_LIFECYCLE_REMOTE_OBLIGATION_STAGES = frozenset(
+    {WorkflowStage.EXECUTING, WorkflowStage.MONITORING}
+)
+
+
+@dataclass(frozen=True)
+class LifecycleProposal:
+    """One deterministic lifecycle transition proposal (issue #57).
+
+    ``terminal_reason`` is machine-readable and is persisted verbatim in
+    the ``workflow_lifecycle_closed`` audit event together with the
+    evidence that justified the transition."""
+
+    workflow_id: str
+    from_status: WorkflowStatus
+    from_stage: WorkflowStage
+    from_updated_at: datetime
+    terminal_reason: str
+    evidence: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class LifecycleSkip:
+    """A workflow lifecycle reconciliation deliberately left alone.
+
+    Skips are reported (never silently dropped) so operators can see
+    exactly which rows fail closed and drive their explicit
+    reconciliation path."""
+
+    workflow_id: str
+    reason: str
+    evidence: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class LifecycleReconcileReport:
+    """Result of one deterministic lifecycle reconcile pass (issue #57).
+    In dry-run mode ``applied`` is empty and nothing was mutated; in
+    apply mode ``applied`` contains exactly the proposals that were
+    performed. Repeated apply over unchanged state proposes nothing
+    (completed workflows are history)."""
+
+    now: datetime
+    mode: str
+    proposals: tuple[LifecycleProposal, ...] = ()
+    applied: tuple[LifecycleProposal, ...] = ()
+    skipped: tuple[LifecycleSkip, ...] = ()
+
+
 class DailyOperationsService:
     def __init__(
         self,
@@ -211,6 +306,23 @@ class DailyOperationsService:
                 now=now,
                 candidate_key=candidate_key,
             )
+        # Issue #57 R2 (review blocker 1): the background occurrence owns
+        # one bounded lifecycle reconcile pass BEFORE any live workflow is
+        # reused/advanced. This single deterministic owner (the entry point
+        # for all base 8/20 point scans and T2 dispatcher candidate-scoped
+        # occurrences) ensures eligible historical zombies leave the active
+        # selectors without manual maintenance. Issue #57 R3 (review
+        # 4943797761 blocker 1): base occurrences with NO explicit workflow
+        # id additionally reconcile BEFORE the reusable workflow is even
+        # selected (see select_base_occurrence_workflow); this in-resume
+        # pass remains the owner for explicit-id occurrences and is an
+        # idempotent bounded no-op for rows reconciled earlier in the same
+        # invocation. The reconciler itself is fail-closed (never closes
+        # workflows with open usable windows, executing/monitoring stages,
+        # or execution_approvals evidence), so it can never interfere with
+        # a candidate currently being processed.
+        # See docs/scheduling.md for the documented integration contract.
+        self.reconcile_workflow_lifecycle(_utc_datetime(now))
         background_actions = self._require_background_actions()
         background_service = DailyOperationsService(
             self.operations,
@@ -386,11 +498,26 @@ class DailyOperationsService:
                         error=own.error or "T24 lineage is invalid",
                         evidence=own.evidence or {},
                     )
-                derived = self._candidate_scoped_status(run, candidate_key)
+                derived, candidate_window_expired = (
+                    self._candidate_scoped_approval_with_expiry(
+                        run, candidate_key, now
+                    )
+                )
                 if (
                     derived is not None
-                    and derived.required_action == "approve_trade"
+                    and (
+                        derived.required_action == "approve_trade"
+                        or candidate_window_expired
+                    )
                 ):
+                    # Issue #57 R2 (review blocker 2): a window-closed
+                    # candidate returns a terminal "none" result (never
+                    # approve_trade) instead of falling through to the
+                    # workflow-wide gate. Every other derivation keeps the
+                    # pre-R2 semantics: non-approval results fall through
+                    # to the WAITING-lineage transitions (stale-lineage
+                    # investigate, missing-research reopen, ...) exactly
+                    # as before.
                     return derived
             lineage = self._waiting_lineage(run.id)
             if lineage.state is _WaitingLineageState.CURRENT:
@@ -552,6 +679,437 @@ class DailyOperationsService:
             )
         return True
 
+    def reconcile_workflow_lifecycle(
+        self, now: datetime, *, dry_run: bool = False
+    ) -> LifecycleReconcileReport:
+        """Issue #57: one deterministic lifecycle closure pass.
+
+        Regardless of *why* a workflow is stuck, stale ones get a unified,
+        evidence-driven closure path instead of growing forever:
+
+        * **Pre-trade expiry (A/B)** — an ACTIVE/WAITING workflow at a
+          pre-trade stage whose manifest candidates are ALL past their
+          real usable windows (kickoff − 60s, the exact #53/#55 boundary)
+          can no longer produce or execute any strategy and no longer has
+          a live execution/monitoring obligation: transition to
+          COMPLETED (``workflow_expired_all_candidates_terminal``, or
+          ``approval_expired_no_trade`` at the approval gate), clear the
+          pending action, and append audit evidence. Every stage
+          attempt, diagnostic, and artifact row is preserved.
+        * **Retirement (D)** — a BLOCKED/FAILED workflow untouched for
+          ``WORKFLOW_RETIREMENT_TTL`` (7 days, documented policy) is
+          retired to COMPLETED with ``workflow_retired_abandoned_ttl``
+          evidence. Deterministic failures (e.g. the credential-era
+          ``MissingCredentials`` rows) stop being permanent investigate
+          noise without deleting any history.
+        * **Fail closed (C)** — any workflow with evidence of
+          submitted/executing/open-order/monitoring state (stage in
+          executing/monitoring, or any execution_approvals row: an
+          unconsumed approval may be mid-submission, a consumed one has
+          a live remote order) is NEVER auto-terminalized; it is reported
+          as skipped for explicit reconciliation. Lifecycle GC is for
+          obsolete pre-trade/abandoned workflows, not a shortcut around
+          remote-order reconciliation.
+
+        ``dry_run=True`` computes the exact deterministic proposals and
+        mutates nothing; apply performs exactly the reported transitions
+        and is idempotent (completed workflows are never reprocessed).
+        """
+        now = _utc_datetime(now)
+        proposals: list[LifecycleProposal] = []
+        skipped: list[LifecycleSkip] = []
+        for workflow in self.operations.non_terminal_workflows():
+            skip = self._lifecycle_fail_closed_skip(workflow)
+            if skip is not None:
+                skipped.append(skip)
+                continue
+            if workflow.status in {WorkflowStatus.ACTIVE, WorkflowStatus.WAITING}:
+                proposal, expiry_skip = self._lifecycle_expiry_proposal(
+                    workflow, now
+                )
+            else:
+                proposal = self._lifecycle_retirement_proposal(workflow, now)
+                expiry_skip = None
+            if proposal is not None:
+                proposals.append(proposal)
+            elif expiry_skip is not None:
+                # A pre-trade active/waiting workflow whose terminality
+                # could not be proven from stored evidence: visible
+                # fail-closed skip, never a silent completion. A workflow
+                # merely still inside its usable window is live work and
+                # is deliberately not reported as a skip.
+                skipped.append(expiry_skip)
+        applied: tuple[LifecycleProposal, ...] = ()
+        if not dry_run:
+            apply_results = [
+                self._apply_lifecycle_proposal(proposal, now)
+                for proposal in proposals
+            ]
+            applied = tuple(
+                result
+                for result in apply_results
+                if isinstance(result, LifecycleProposal)
+            )
+            # Issue #57 R2 (review blocker 3): proposals superseded
+            # between scan and apply are reported as skipped, never
+            # silently lost.
+            skipped.extend(
+                result
+                for result in apply_results
+                if isinstance(result, LifecycleSkip)
+            )
+        return LifecycleReconcileReport(
+            now=now,
+            mode="dry-run" if dry_run else "apply",
+            proposals=tuple(proposals),
+            applied=applied,
+            skipped=tuple(skipped),
+        )
+
+    def select_base_occurrence_workflow(
+        self, now: datetime
+    ) -> WorkflowRun | None:
+        """Issue #57 R3 (review 4943797761 blocker 1): select the
+        reusable base workflow for a base automation occurrence with NO
+        explicit workflow id — AFTER one bounded lifecycle reconcile
+        pass.
+
+        Reconciliation owns the FIRST word of the occurrence: an
+        eligible stale pre-T2 zombie (e.g. a historical
+        ``waiting/t24_finalized`` row whose candidates all kicked off)
+        is terminalized here, so the selection below can never return
+        it and the caller continues on the correct fresh/live base
+        workflow — or creates a new one — within the SAME single
+        invocation. Previously the CLI selected first and reconciled
+        only inside ``resume(background=True)``, so one scheduled
+        08:00/20:00 scan could be consumed entirely by returning the
+        just-terminalized zombie with no new scan work.
+
+        The reconcile pass is deterministic, bounded and idempotent,
+        and fails closed on any workflow with remote-execution
+        evidence, so it can never disturb a live candidate being
+        processed. Occurrences WITH an explicit workflow id (the
+        candidate-scoped T-2 dispatcher) never arrive here and keep
+        ``resume(background=True)``'s own reconcile.
+        """
+        now = _utc_datetime(now)
+        self.reconcile_workflow_lifecycle(now)
+        select_base = getattr(
+            self.operations, "latest_automation_pre_t2_workflow", None
+        )
+        if callable(select_base):
+            return select_base(
+                updated_after=now - BASE_SELECTION_FRESHNESS
+            )
+        return self.operations.latest_active_workflow()
+
+    def _lifecycle_fail_closed_skip(
+        self, run: WorkflowRun
+    ) -> LifecycleSkip | None:
+        """Issue #57 C: ambiguous remote state is never auto-completed."""
+        if run.stage in _LIFECYCLE_REMOTE_OBLIGATION_STAGES:
+            return LifecycleSkip(
+                run.id,
+                "workflow_stage_has_remote_obligation",
+                {
+                    "status": run.status.value,
+                    "stage": run.stage.value,
+                },
+            )
+        approval_statuses = self._workflow_execution_evidence(run.id)
+        if approval_statuses:
+            # Any execution_approvals row is local evidence of a possible
+            # remote submission: 'approved' may be mid-flight, 'consumed'
+            # has a live remote order, even 'invalidated' may have
+            # reached the venue before the local failure. Fail closed.
+            return LifecycleSkip(
+                run.id,
+                "workflow_has_execution_evidence",
+                {
+                    "status": run.status.value,
+                    "stage": run.stage.value,
+                    "approval_statuses": list(approval_statuses),
+                },
+            )
+        return None
+
+    def _workflow_execution_evidence(
+        self, workflow_id: str
+    ) -> tuple[str, ...]:
+        rows = self.operations.conn.execute(
+            "SELECT status FROM execution_approvals "
+            "WHERE workflow_id = ? ORDER BY id",
+            (workflow_id,),
+        ).fetchall()
+        return tuple(str(row["status"]) for row in rows)
+
+    def _lifecycle_expiry_proposal(
+        self, run: WorkflowRun, now: datetime
+    ) -> tuple[LifecycleProposal | None, LifecycleSkip | None]:
+        """Issue #57 A/B: pre-trade expiry over stored manifest evidence.
+
+        The workflow's own prepared T24 manifest is the authority: when
+        every candidate is past its usable trading window (kickoff −
+        60s, identical to #53 kickoff-relative terminality and the #55
+        durable scheduler cutoff) the workflow can no longer produce or
+        execute any strategy, so it is terminally expired. Returns
+        ``(None, None)`` for a live workflow still inside a usable
+        window, ``(None, skip)`` when terminality cannot be proven from
+        local evidence (fail closed), and a proposal otherwise."""
+        if run.stage not in _LIFECYCLE_PRE_TRADE_STAGES:
+            return None, None
+        prepared = self._latest_attempt(
+            run.id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return None, self._lifecycle_evidence_unavailable_skip(run)
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+        except (OSError, ValueError):
+            return None, self._lifecycle_evidence_unavailable_skip(run)
+        cutoffs = {
+            candidate.candidate_key: t2_usable_until(candidate.kickoff_utc)
+            for candidate in manifest.candidates
+        }
+        if any(cutoff > now for cutoff in cutoffs.values()):
+            # At least one candidate is still inside its usable window:
+            # live workflow, lifecycle reconciliation must not touch it.
+            return None, None
+        terminal_reason = (
+            TERMINAL_REASON_APPROVAL_EXPIRED
+            if run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+            else TERMINAL_REASON_ALL_CANDIDATES_EXPIRED
+        )
+        from_updated_at = run.updated_at
+        evidence = {
+            "candidate_count": len(manifest.candidates),
+            "expired_candidate_keys": sorted(cutoffs),
+            "window_cutoffs": {
+                key: cutoff.isoformat().replace("+00:00", "Z")
+                for key, cutoff in cutoffs.items()
+            },
+            "now": now.isoformat().replace("+00:00", "Z"),
+        }
+        return (
+            LifecycleProposal(
+                run.id,
+                run.status,
+                run.stage,
+                from_updated_at,
+                terminal_reason,
+                evidence,
+            ),
+            None,
+        )
+
+    @staticmethod
+    def _lifecycle_evidence_unavailable_skip(run: WorkflowRun) -> LifecycleSkip:
+        return LifecycleSkip(
+            run.id,
+            "lifecycle_evidence_unavailable",
+            {"status": run.status.value, "stage": run.stage.value},
+        )
+
+    def _lifecycle_retirement_proposal(
+        self, run: WorkflowRun, now: datetime
+    ) -> LifecycleProposal | None:
+        """Issue #57 D: retire abandoned BLOCKED/FAILED workflows after
+        the documented TTL. Every scheduler-driven retry refreshes
+        ``updated_at``, so a row this old is deterministically abandoned."""
+        if run.updated_at + WORKFLOW_RETIREMENT_TTL > now:
+            return None
+        evidence = {
+            "updated_at": run.updated_at.isoformat().replace("+00:00", "Z"),
+            "abandoned_for_seconds": int(
+                (now - run.updated_at).total_seconds()
+            ),
+            "ttl_seconds": int(WORKFLOW_RETIREMENT_TTL.total_seconds()),
+            "last_error": run.last_error,
+            "consecutive_failures": run.consecutive_failures,
+        }
+        return LifecycleProposal(
+            run.id,
+            run.status,
+            run.stage,
+            run.updated_at,
+            TERMINAL_REASON_RETIRED_TTL,
+            evidence,
+        )
+
+    def _apply_lifecycle_proposal(
+        self, proposal: LifecycleProposal, now: datetime
+    ) -> LifecycleProposal | LifecycleSkip:
+        """Perform one proposed terminal transition with atomic recheck.
+
+        Issue #57 R2 (review blocker 3): apply is guarded by a
+        compare-and-set. Under one BEGIN IMMEDIATE write transaction the
+        workflow row and its execution_approvals evidence are re-read
+        immediately before the terminal UPDATE; the proposal must still
+        match the observed status/stage/updated_at version and no
+        remote-execution evidence may have appeared since the scan. Any
+        mismatch fails closed as a reported skip and mutates nothing.
+
+        Issue #57 R3 (review 4943797761 blocker 2): the guarded terminal
+        UPDATE and its ``workflow_lifecycle_closed`` audit commit in ONE
+        transaction (see ``record_audit_in_transaction``), so the row and
+        its only machine-readable terminal reason are always durable
+        together or not at all.
+
+        The guarded update touches only status/stage/pending_action;
+        stage attempts, diagnostics history, artifacts, ``last_error``
+        and the failure counter are preserved as history."""
+        workflow_id = proposal.workflow_id
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            try:
+                # Deserialized through the production loader on the SAME
+                # connection, i.e. inside this write transaction: the
+                # re-read observes exactly the state the guarded UPDATE
+                # below would act on.
+                current = self.operations.load_workflow(workflow_id)
+            except LookupError:
+                return LifecycleSkip(
+                    workflow_id,
+                    "lifecycle_workflow_disappeared",
+                    {"terminal_reason": proposal.terminal_reason},
+                )
+            approval_rows = conn.execute(
+                "SELECT status FROM execution_approvals "
+                "WHERE workflow_id = ? ORDER BY id",
+                (workflow_id,),
+            ).fetchall()
+            stale = (
+                current.status is not proposal.from_status
+                or current.stage is not proposal.from_stage
+                or current.updated_at != proposal.from_updated_at
+                or bool(approval_rows)
+            )
+            if stale:
+                return LifecycleSkip(
+                    workflow_id,
+                    "lifecycle_proposal_superseded",
+                    {
+                        "terminal_reason": proposal.terminal_reason,
+                        "from_status": proposal.from_status.value,
+                        "from_stage": proposal.from_stage.value,
+                        "current_status": current.status.value,
+                        "current_stage": current.stage.value,
+                        "has_execution_approvals": bool(approval_rows),
+                    },
+                )
+            conn.execute(
+                "UPDATE workflow_runs SET status = ?, stage = ?, "
+                "pending_action = NULL, updated_at = ? WHERE id = ?",
+                (
+                    WorkflowStatus.COMPLETED.value,
+                    WorkflowStage.COMPLETED.value,
+                    timestamp,
+                    workflow_id,
+                ),
+            )
+            # Issue #57 R3 (review 4943797761 blocker 2): the closure
+            # audit is the ONLY machine-readable terminal reason (there
+            # is deliberately no ARCHIVED/reason column), so it commits
+            # in the SAME transaction as the guarded terminal UPDATE. If
+            # this insert fails, the whole transaction rolls back and the
+            # workflow is never left COMPLETED without its closure
+            # reason — the crash window between two separate commits is
+            # gone.
+            self.operations.record_audit_in_transaction(
+                conn,
+                "workflow_lifecycle_closed",
+                {
+                    "workflow_id": workflow_id,
+                    "terminal_reason": proposal.terminal_reason,
+                    "from_status": proposal.from_status.value,
+                    "from_stage": proposal.from_stage.value,
+                    "evidence": dict(proposal.evidence),
+                },
+                now,
+            )
+        # Idempotent follow-up enrichment: per-candidate expired_no_trade
+        # evidence and workflow-scoped diagnostic resolution run after the
+        # atomic closure commit. A crash here can be repaired by a later
+        # pass because the authoritative terminal state + reason are
+        # already durable together; these never lose information.
+        if proposal.terminal_reason in {
+            TERMINAL_REASON_ALL_CANDIDATES_EXPIRED,
+            TERMINAL_REASON_APPROVAL_EXPIRED,
+        }:
+            # Enrich with the idempotent per-candidate expired_no_trade
+            # evidence (#53 semantics) for candidates that never
+            # finalized under their current lineage.
+            self._record_lifecycle_candidate_expiries(workflow_id, now)
+        self._resolve_lifecycle_diagnostics(
+            workflow_id, terminal_reason=proposal.terminal_reason, now=now
+        )
+        return proposal
+
+    def _resolve_lifecycle_diagnostics(
+        self,
+        workflow_id: str,
+        *,
+        terminal_reason: str,
+        now: datetime,
+    ) -> tuple[int, ...]:
+        """Issue #57 F: resolve ONLY diagnostics scoped to this exact
+        workflow once it can provably no longer act.
+
+        A terminalized workflow cannot act again, so any open diagnostic
+        whose scope is exactly this workflow (scope_type='workflow',
+        scope_id=<id>) is provably obsolete — e.g. the BLOCKED repeated-
+        failure or T-2 lineage blocker whose recommendation says
+        "investigate before resuming this workflow". Market/global-scoped
+        or other-workflow diagnostics are never touched here: general
+        stale-health policy is issue #56 and stays out of scope."""
+        resolved: list[int] = []
+        with self.operations.storage.transaction() as conn:
+            rows = conn.execute(
+                "SELECT id FROM diagnostics "
+                "WHERE scope_type = 'workflow' AND scope_id = ? "
+                "AND status = 'open' ORDER BY id",
+                (workflow_id,),
+            ).fetchall()
+            for row in rows:
+                self.operations.resolve_diagnostic_in_transaction(
+                    conn,
+                    int(row["id"]),
+                    evidence={
+                        "reason": terminal_reason,
+                        "resolved_by": "workflow_lifecycle_reconcile",
+                        "workflow_terminal": True,
+                    },
+                    now=now,
+                )
+                resolved.append(int(row["id"]))
+        return tuple(resolved)
+
+    def _record_lifecycle_candidate_expiries(
+        self, workflow_id: str, now: datetime
+    ) -> None:
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+        except (OSError, ValueError):
+            return
+        assessment = self._assess_t24_lineage(workflow_id)
+        if (
+            assessment.state is _LineageState.INVALID
+            or assessment.manifest is None
+        ):
+            return
+        self._record_closed_candidate_expiries(
+            workflow_id, manifest, assessment, now
+        )
+
     def _record_background_occurrence(
         self,
         result: AdvanceResult,
@@ -673,7 +1231,11 @@ class DailyOperationsService:
         )
 
     def status(
-        self, workflow_id: str, *, candidate_key: str | None = None
+        self,
+        workflow_id: str,
+        *,
+        candidate_key: str | None = None,
+        now: datetime | None = None,
     ) -> AdvanceResult:
         run = self.operations.load_workflow(workflow_id)
         if (
@@ -700,7 +1262,11 @@ class DailyOperationsService:
                         blockers=(own.error or "T24 lineage is invalid",),
                         automation_directives=(),
                     )
-                derived = self._candidate_scoped_status(run, candidate_key)
+                derived, _window_expired = (
+                    self._candidate_scoped_approval_with_expiry(
+                        run, candidate_key, now
+                    )
+                )
                 if derived is not None:
                     return derived
             lineage = self._waiting_lineage(run.id)
@@ -743,7 +1309,11 @@ class DailyOperationsService:
             # execute without waiting for later-kickoff candidates. Batch
             # workflow terminality/completion stays workflow-wide and is
             # still enforced by _all_candidates_terminal elsewhere.
-            derived = self._candidate_scoped_status(run, candidate_key)
+            derived, _window_expired = (
+                self._candidate_scoped_approval_with_expiry(
+                    run, candidate_key, now
+                )
+            )
             if derived is not None:
                 return derived
         return self._result(run, candidate_key=candidate_key)
@@ -2361,6 +2931,74 @@ class DailyOperationsService:
                 blockers=tuple(blockers) if blockers else ("preflight blocked",),
             )
         return None
+
+    def _candidate_scoped_approval_with_expiry(
+        self, run: WorkflowRun, candidate_key: str, now: datetime | None
+    ) -> tuple[AdvanceResult | None, bool]:
+        """Issue #57 R2 (review blocker 2): wall-clock expiry gates the
+        approve_trade ADVERTISEMENT only.
+
+        The #47/#53 evidence-chain derivation keeps its exact pre-R2
+        semantics for every non-approval outcome (stale-lineage
+        investigate, missing-research reopen, workflow-wide fallthrough),
+        so WAITING-lineage transitions for live work are untouched. Only
+        when the candidate's current evidence chain WOULD advertise
+        approve_trade does its own usable window (kickoff − 60s) get
+        checked: past that boundary the candidate-scoped view becomes a
+        terminal expired_no_trade result (approval advertising stops at
+        the candidate's own cutoff) and the returned flag tells callers
+        that this terminal view must short-circuit resume like the
+        approval it replaces.
+        """
+        derived = self._candidate_scoped_status(run, candidate_key)
+        if derived is None or derived.required_action != "approve_trade":
+            return derived, False
+        window_expired = self._candidate_scoped_window_expired(
+            run.id, candidate_key, now
+        )
+        if window_expired is not None:
+            return window_expired, True
+        return derived, False
+
+    def _candidate_scoped_window_expired(
+        self, workflow_id: str, candidate_key: str, now: datetime | None
+    ) -> AdvanceResult | None:
+        """Return a terminal result if the candidate's window closed.
+
+        Issue #57 R2 (review blocker 2): a candidate past its usable
+        window (kickoff-60s) is terminally expired_no_trade for
+        candidate-scoped approval purposes. Returns None if the window is
+        still open, the candidate cannot be resolved, or now is None
+        (legacy read-only path).
+        """
+        if now is None:
+            return None
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return None
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+            candidate = _candidate(manifest, candidate_key)
+        except (OSError, ValueError, LookupError):
+            return None
+        if not _candidate_window_closed(candidate, now):
+            return None
+        run = self.operations.load_workflow(workflow_id)
+        return self._result(
+            run,
+            candidate_key=candidate_key,
+            required_action="none",
+            blockers=(
+                f"candidate {candidate_key} passed its usable trading "
+                f"window (kickoff {candidate.kickoff_utc.isoformat()}); "
+                f"approval is expired (expired_no_trade)",
+            ),
+            automation_directives=(),
+        )
 
     def _artifacts(
         self, workflow_id: str, candidate_key: str | None

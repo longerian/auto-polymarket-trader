@@ -105,6 +105,7 @@ class CodexTraderApp:
         live_builder: Callable[[], Any] = build_live_gateway_from_env,
         operations_builder: Callable[[Any, int], Any] | None = None,
         approval_builder: Callable[[Any], Any] | None = None,
+        wall_clock: Callable[[], datetime] | None = None,
     ):
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
@@ -119,6 +120,11 @@ class CodexTraderApp:
         self._operations_builder = operations_builder or _build_operations_service
         self._approval_builder = approval_builder or _build_approval_service
         self._approval: Any | None = None
+        # Issue #57 R2: the candidate-scoped approval clock is injectable
+        # so operator-facing status/approve/auto-execute enforce the
+        # candidate's usable window against a deterministic wall clock in
+        # tests while production reads the real one.
+        self._wall_clock = wall_clock or (lambda: datetime.now(UTC))
 
     @property
     def public(self) -> PublicPolymarket:
@@ -278,7 +284,10 @@ class CodexTraderApp:
         if workflow_source is WorkflowSource.AUTOMATION:
             remote_writes_allowed = False
         service = self._operations_builder(self, hours)
-        now = datetime.now(UTC)
+        # Issue #57 R2/R3: the injectable operator wall clock keeps the
+        # selection/reconcile decisions deterministic in tests while
+        # defaulting to the real UTC now in production.
+        now = self._wall_clock()
         background = workflow_source is WorkflowSource.AUTOMATION
         candidate_key = None
         if market_id is not None:
@@ -294,11 +303,20 @@ class CodexTraderApp:
             )
         else:
             if workflow_source is WorkflowSource.AUTOMATION:
+                # Issue #57 R3 (review 4943797761 blocker 1): for a base
+                # automation occurrence with NO explicit workflow id,
+                # lifecycle reconciliation runs BEFORE the reusable base
+                # workflow is selected, so an eligible stale zombie can
+                # never consume the whole 08:00/20:00 occurrence — this
+                # one invocation both terminalizes obsolete rows and
+                # continues with the correct fresh/live workflow (or
+                # creates a new one below). Explicit-id occurrences keep
+                # resume(background=True)'s own reconcile instead.
                 select_base = getattr(
-                    service.operations, "latest_automation_pre_t2_workflow", None
+                    service, "select_base_occurrence_workflow", None
                 )
                 current = (
-                    select_base(updated_after=now - timedelta(hours=12))
+                    select_base(now)
                     if callable(select_base)
                     else service.operations.latest_active_workflow()
                 )
@@ -356,8 +374,8 @@ class CodexTraderApp:
             if current is None:
                 raise LookupError("no active operations workflow")
             workflow_id = current.id
-        now = datetime.now(UTC)
-        result = service.status(workflow_id)
+        now = self._wall_clock()
+        result = service.status(workflow_id, now=now)
         return self._operations_payload(
             result, now=now, remote_writes_allowed=False
         )
@@ -385,7 +403,9 @@ class CodexTraderApp:
                 "strategy_not_bound_to_candidate",
                 "strategy is not uniquely bound to a workflow candidate",
             ) from exc
-        workflow = service.status(workflow_id, candidate_key=candidate_key)
+        workflow = service.status(
+            workflow_id, candidate_key=candidate_key, now=self._wall_clock()
+        )
         if workflow.required_action != "approve_trade":
             raise SafeOperatorError(
                 "workflow_not_awaiting_approval",
@@ -449,7 +469,9 @@ class CodexTraderApp:
             }
         service = self._operations_builder(self, 48)
         candidate_key = service.candidate_key_for_market(workflow_id, market_id)
-        workflow = service.status(workflow_id, candidate_key=candidate_key)
+        workflow = service.status(
+            workflow_id, candidate_key=candidate_key, now=self._wall_clock()
+        )
         if workflow.required_action != "approve_trade":
             return {
                 "workflow_id": workflow_id,
@@ -631,6 +653,64 @@ class CodexTraderApp:
             # work; "stop" ends the session (nothing further to do).
             "session_action": result.session_action,
             "continue_dispatch": result.session_action == "continue",
+        }
+
+    def lifecycle_reconcile(
+        self,
+        *,
+        dry_run: bool,
+        apply: bool,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Issue #57: deterministic workflow lifecycle closure maintenance.
+
+        Pure SQLite + stored-artifact evidence pass (never a remote
+        write): expire pre-trade workflows whose candidates are all past
+        their usable windows, retire abandoned BLOCKED/FAILED workflows
+        past the 7-day TTL, and fail closed on any workflow with
+        ambiguous remote order state. ``--dry-run`` lists the exact
+        deterministic proposals (workflow id + terminal reason +
+        evidence) without mutating anything; ``--apply`` performs
+        exactly those transitions and is idempotent. See
+        docs/scheduling.md "Workflow lifecycle closure".
+        """
+        if dry_run == apply:
+            raise ValueError(
+                "lifecycle-reconcile requires exactly one of --dry-run/--apply"
+            )
+        service = self._operations_builder(self, 48)
+        report = service.reconcile_workflow_lifecycle(
+            now or datetime.now(UTC), dry_run=dry_run
+        )
+
+        def _proposal_payload(proposal) -> dict[str, Any]:
+            return {
+                "workflow_id": proposal.workflow_id,
+                "from_status": proposal.from_status.value,
+                "from_stage": proposal.from_stage.value,
+                "terminal_reason": proposal.terminal_reason,
+                "evidence": dict(proposal.evidence),
+            }
+
+        return {
+            "command": "lifecycle-reconcile",
+            "mode": report.mode,
+            "now": report.now.isoformat().replace("+00:00", "Z"),
+            "proposals": [
+                _proposal_payload(proposal) for proposal in report.proposals
+            ],
+            "applied": [
+                _proposal_payload(proposal) for proposal in report.applied
+            ],
+            "skipped": [
+                {
+                    "workflow_id": skip.workflow_id,
+                    "reason": skip.reason,
+                    "evidence": dict(skip.evidence),
+                }
+                for skip in report.skipped
+            ],
+            "remote_writes_allowed": False,
         }
 
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
@@ -1269,6 +1349,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         # JSON regardless of --json for deterministic parsing.
         print(_canonical_json(result))
         return 0
+    if isinstance(result, dict) and args.command == "lifecycle-reconcile":
+        # Maintenance output is machine-readable audit material; always
+        # canonical JSON regardless of --json, like t2-dispatch.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and (
         (args.command == "daily-run" and args.source == "automation")
         or args.command in {"daily-status", "diagnostics"}
@@ -1401,6 +1486,29 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     t2_dispatch.add_argument("--json", action="store_true")
 
+    lifecycle_reconcile = subcommands.add_parser(
+        "lifecycle-reconcile",
+        help=(
+            "deterministic workflow lifecycle closure: expire pre-trade "
+            "zombies, retire abandoned blocked/failed runs after the TTL "
+            "(exactly one of --dry-run/--apply; never a remote write)"
+        ),
+    )
+    lifecycle_reconcile.add_argument(
+        "--dry-run",
+        action="store_true",
+        help=(
+            "list every deterministic proposal (workflow id, terminal "
+            "reason, evidence) without mutating anything"
+        ),
+    )
+    lifecycle_reconcile.add_argument(
+        "--apply",
+        action="store_true",
+        help="perform exactly the proposed transitions (idempotent)",
+    )
+    lifecycle_reconcile.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -1523,6 +1631,15 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             now_tick=args.now,
             inspect_only=args.inspect,
             batch_size=args.batch_size,
+        )
+    if args.command == "lifecycle-reconcile":
+        if args.dry_run == args.apply:
+            raise ValueError(
+                "lifecycle-reconcile requires exactly one of --dry-run/--apply"
+            )
+        return app.lifecycle_reconcile(
+            dry_run=args.dry_run,
+            apply=args.apply,
         )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)

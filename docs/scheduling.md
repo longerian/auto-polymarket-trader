@@ -175,3 +175,104 @@ proven to reach you:
 
 Short-term winning streaks must never raise limits automatically; risk caps
 stay fixed until a real sample (30+ settlements) justifies a change.
+
+## Workflow lifecycle closure (`lifecycle-reconcile`, issue #57)
+
+Non-terminal `workflow_runs` previously only ever grew: historical
+`waiting/t24_finalized` rows, approvals whose matches already kicked off,
+and credential-era `blocked` rows stayed in every live view forever.
+Lifecycle reconciliation is the single deterministic closure path over
+that population, driven entirely by stored workflow/manifest/stage
+evidence:
+
+* **Pre-trade expiry** — an `active`/`waiting` workflow at any pre-trade
+  stage whose manifest candidates are **all** past their real usable
+  windows (kickoff − 60 s, the same boundary as issue #53
+  kickoff-relative terminality and the issue #55 durable scheduler
+  cutoff) transitions to `completed` with the machine-readable terminal
+  reason `workflow_expired_all_candidates_terminal`, or
+  `approval_expired_no_trade` at the trade-approval gate, after which
+  `resume`/`status` no longer advertise `approve_trade`.
+* **Retirement TTL** — a `blocked`/`failed` workflow untouched for
+  **7 days** (`WORKFLOW_RETIREMENT_TTL`) is retired to `completed` with
+  reason `workflow_retired_abandoned_ttl`. Every scheduler-driven retry
+  refreshes `updated_at`, so a row this old is deterministically
+  abandoned (the credential-era `MissingCredentials` rows are the
+  canonical case). Retirement never deletes anything: rows, stage
+  attempts, diagnostics events, `last_error`, and the failure counter
+  are preserved as history, and retired workflows disappear from
+  active/latest selectors and health-facing live views.
+* **Fail closed** — a workflow with evidence of remote order state
+  (stage `executing`/`monitoring`, or any `execution_approvals` row: an
+  unconsumed approval may be mid-submission, a consumed one owns a
+  live remote order) is **never** auto-terminalized. It is reported as
+  skipped for explicit reconciliation; lifecycle GC is not a shortcut
+  around remote-order reconciliation.
+
+### Automatic integration: the background occurrence owns reconcile
+
+There is no separate lifecycle cron. The **base/background occurrence**
+(`DailyOperationsService.resume(background=True)` — the entry point for
+all base 8/20 point scans and T-2 dispatcher candidate-scoped
+occurrences) runs **one bounded lifecycle reconcile pass before it
+selects or reuses any live workflow**. Eligible historical zombies
+therefore leave the active/latest selectors by themselves; the pass is
+fail-closed by construction (open usable windows, `executing`/
+`monitoring` stages, and `execution_approvals` evidence are never
+touched), so it cannot interfere with a candidate that is currently
+being processed. The `lifecycle-reconcile` CLI command remains for
+historical inspection and manual dry-run/apply of the same proposals.
+
+R3 refinements (review 4943797761) close two gaps in that contract:
+
+* **Reconcile before base selection** — a base occurrence invoked
+  WITHOUT an explicit workflow id (`daily-run --source automation` with
+  no `--workflow`) reconciles BEFORE the reusable base workflow is
+  selected (`DailyOperationsService.select_base_occurrence_workflow`).
+  One scheduled occurrence therefore both terminalizes an eligible
+  stale zombie AND continues on the correct fresh/live workflow (or
+  creates a new one); a zombie can never consume the whole 08:00/20:00
+  scan by being selected and then merely returned as just-completed
+  history. Occurrences WITH an explicit workflow id (the candidate-
+  scoped T-2 dispatcher) keep the in-`resume` pass unchanged.
+* **Atomic closure audit** — the guarded terminal `UPDATE` and its
+  `workflow_lifecycle_closed` audit event (the only machine-readable
+  terminal reason; there is deliberately no `ARCHIVED`/reason column)
+  commit in the SAME `BEGIN IMMEDIATE` transaction. An audit write
+  failure rolls the terminal state back with it, so a workflow is
+  never left `COMPLETED` without its closure reason. Per-candidate
+  `expired_no_trade` enrichment and workflow-scoped diagnostic
+  resolution remain idempotent post-commit follow-up work.
+
+Two related R2 behaviors keep the reconcile honest at the edges:
+
+* **Candidate-scoped expiry** — `status`/`resume` accept the wall clock
+  (`now`). A candidate whose own usable window (kickoff − 60 s) has
+  closed gets a terminal `expired_no_trade` view instead of
+  `approve_trade` (candidate-scoped advertising stops at the candidate's
+  own cutoff), while later-kickoff siblings keep advertising. The check
+  gates only the approval advertisement; WAITING-lineage transitions
+  (new T-24 revision reopen, missing-research fallback) are unchanged.
+* **Atomic apply** — proposals are applied through a compare-and-set:
+  under one `BEGIN IMMEDIATE` write transaction the workflow row and its
+  `execution_approvals` evidence are re-read immediately before the
+  terminal `UPDATE`; the observed status/stage/`updated_at` must still
+  match the proposal and no execution evidence may have appeared. Any
+  mismatch fails closed as a reported skip (`lifecycle_proposal_superseded`)
+  and mutates nothing.
+
+Run it as a maintenance command (dry-run lists every proposal —
+workflow id, proposed terminal reason, and the evidence that justifies
+it — without mutating anything; `--apply` performs exactly those
+transitions and is idempotent):
+
+```bash
+.venv/bin/python trader.py lifecycle-reconcile --dry-run
+.venv/bin/python trader.py lifecycle-reconcile --apply
+```
+
+When a workflow is terminalized, its workflow-scoped open diagnostics
+are resolved with the terminal reason — the workflow can no longer act,
+so their recommendations are provably obsolete. Market- or global-scoped
+diagnostics are never touched by this path (general stale-health policy
+is issue #56).

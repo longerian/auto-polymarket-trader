@@ -3377,3 +3377,1093 @@ def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
         == 0
     )
     storage.close()
+
+
+# ── Issue #57: deterministic workflow lifecycle reconcile + retirement ──
+
+
+def _issue57_audit_events(storage, kind):
+    return storage.conn.execute(
+        "SELECT payload_json FROM audit_events WHERE kind = ? ORDER BY id",
+        (kind,),
+    ).fetchall()
+
+
+def _issue57_forge_state(operations, workflow_id, *, status, stage, updated_at=None):
+    timestamp = (
+        NOW.isoformat().replace("+00:00", "Z")
+        if updated_at is None
+        else updated_at.isoformat().replace("+00:00", "Z")
+    )
+    with operations.storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET status = ?, stage = ?, updated_at = ? "
+            "WHERE id = ?",
+            (status, stage, timestamp, workflow_id),
+        )
+
+
+def test_issue57_historical_waiting_t24_finalized_completes_on_lifecycle_reconcile(
+    tmp_path,
+):
+    """Criterion 1: a historical WAITING/t24_finalized row with all
+    candidates expired completes on lifecycle reconcile alone — no
+    candidate-specific resume is involved."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert created.required_action == "research_t24"
+    # Forge the pre-#53 odd state the incident showed on 8/8.
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    report = service.reconcile_workflow_lifecycle(late)
+
+    assert [proposal.workflow_id for proposal in report.applied] == [
+        created.workflow_id
+    ]
+    assert (
+        report.applied[0].terminal_reason == "workflow_expired_all_candidates_terminal"
+    )
+    assert report.applied[0].evidence["expired_candidate_keys"] == ["m001"]
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert persisted.pending_action is None
+    # Stage attempts, diagnostics and artifacts are preserved as history.
+    completed_attempts = storage.conn.execute(
+        "SELECT COUNT(*) FROM workflow_stage_attempts "
+        "WHERE workflow_id = ? AND status = 'completed'",
+        (created.workflow_id,),
+    ).fetchone()[0]
+    assert completed_attempts >= 3
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert payload["workflow_id"] == created.workflow_id
+    assert payload["terminal_reason"] == "workflow_expired_all_candidates_terminal"
+    assert payload["from_status"] == "waiting"
+    assert payload["from_stage"] == "t24_finalized"
+    # The unresearched expired candidate also gets its idempotent
+    # per-candidate expired_no_trade evidence (#53 semantics).
+    expired = _issue57_audit_events(storage, "candidate_expired_no_trade")
+    assert len(expired) == 1
+    # A later resume observes the terminal state without any work.
+    resumed = service.resume(created.workflow_id, now=late)
+    assert resumed.status is WorkflowStatus.COMPLETED
+    assert resumed.required_action == "none"
+    assert resumed.automation_directives == ()
+    storage.close()
+
+
+def test_issue57_approval_gate_expires_after_usable_window_stops_advertising(
+    tmp_path,
+):
+    """Criterion 2: WAITING/AWAITING_TRADE_APPROVAL expires after its
+    exact executable window (last candidate kickoff − 60s) and no longer
+    returns approve_trade from resume or candidate-scoped status."""
+    storage, operations, actions, service, workflow_id = _issue53_approval_state(
+        tmp_path
+    )
+    run = operations.load_workflow(workflow_id)
+    assert run.status is WorkflowStatus.WAITING
+    assert run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    # No execution evidence exists: closure is unambiguous.
+    approvals = storage.conn.execute(
+        "SELECT COUNT(*) FROM execution_approvals WHERE workflow_id = ?",
+        (workflow_id,),
+    ).fetchone()[0]
+    assert approvals == 0
+
+    # Both windows (kickoff − 60s) are closed at NOW + 5h.
+    late = NOW + timedelta(hours=5)
+    report = service.reconcile_workflow_lifecycle(late)
+    assert [proposal.terminal_reason for proposal in report.applied] == [
+        "approval_expired_no_trade"
+    ]
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert persisted.pending_action is None
+
+    scoped = service.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action == "none"
+    assert scoped.approval_context is None
+    resumed = service.resume(workflow_id, now=late)
+    assert resumed.required_action == "none"
+    assert resumed.status is WorkflowStatus.COMPLETED
+    assert resumed.automation_directives == ()
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert payload["terminal_reason"] == "approval_expired_no_trade"
+    storage.close()
+
+
+def test_issue57_valid_approval_before_cutoff_remains_approvable(tmp_path):
+    """Criterion 3: an otherwise-valid approval BEFORE the cutoff stays
+    approvable — #47/#53 evidence freshness and approval safety are not
+    weakened by lifecycle reconciliation."""
+    storage, operations, actions, service, workflow_id = _issue53_approval_state(
+        tmp_path
+    )
+
+    # Inside every candidate's usable window: reconcile proposes nothing.
+    in_window = NOW + timedelta(hours=3, minutes=30)
+    report = service.reconcile_workflow_lifecycle(in_window)
+    assert report.proposals == ()
+    assert report.applied == ()
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    assert persisted.pending_action == "approve_trade"
+    assert _issue57_audit_events(storage, "workflow_lifecycle_closed") == []
+
+    # The exact-window boundary: 60s before kickoff the strategy is
+    # still executable, so nothing is proposed yet.
+    boundary = NOW + timedelta(hours=5) - timedelta(seconds=61)
+    assert service.reconcile_workflow_lifecycle(boundary).proposals == ()
+
+    scoped = service.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action == "approve_trade"
+    assert scoped.approval_context is not None
+    assert scoped.preflight is not None and scoped.preflight["ready"] is True
+    resumed = service.resume(workflow_id, now=in_window)
+    assert resumed.required_action == "approve_trade"
+    storage.close()
+
+
+def test_issue57_active_pretrade_zombie_all_candidates_terminal_completes(tmp_path):
+    """Criterion 4: an ACTIVE pre-trade zombie whose candidates are all
+    terminal (past their usable windows) completes on lifecycle
+    reconcile, preserving every stage attempt and artifact row."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=6)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert created.status is WorkflowStatus.ACTIVE
+    assert created.stage is WorkflowStage.AWAITING_T24_RESEARCH
+    attempts_before = storage.conn.execute(
+        "SELECT COUNT(*) FROM workflow_stage_attempts WHERE workflow_id = ?",
+        (created.workflow_id,),
+    ).fetchone()[0]
+
+    late = NOW + timedelta(hours=6, minutes=2)
+    report = service.reconcile_workflow_lifecycle(late)
+    assert [proposal.workflow_id for proposal in report.applied] == [
+        created.workflow_id
+    ]
+    assert (
+        report.applied[0].terminal_reason
+        == "workflow_expired_all_candidates_terminal"
+    )
+    assert report.applied[0].evidence["expired_candidate_keys"] == ["m001", "m002"]
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.pending_action is None
+    attempts_after = storage.conn.execute(
+        "SELECT COUNT(*) FROM workflow_stage_attempts WHERE workflow_id = ?",
+        (created.workflow_id,),
+    ).fetchone()[0]
+    assert attempts_after == attempts_before
+    expired = _issue57_audit_events(storage, "candidate_expired_no_trade")
+    assert {json.loads(str(row["payload_json"]))["candidate_key"] for row in expired} == {
+        "m001",
+        "m002",
+    }
+    storage.close()
+
+
+def _issue57_insert_execution_approval(storage, workflow_id):
+    with storage.transaction() as conn:
+        conn.execute(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES ('market-1','event-1','epl','match','2026-07-20T00:00:00Z',
+                      '90 minutes',1,0,'{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+            VALUES ('r-issue57','market-1','T2','2026-07-20T00:00:00Z','{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json
+            ) VALUES ('strategy-m001','r-issue57','market-1','conservative',0,
+                      'executed','2026-07-21T00:00:00Z','{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO execution_approvals(
+                workflow_id, strategy_id, fingerprint, phrase, status,
+                approved_at
+            ) VALUES (?, 'strategy-m001', ?, 'approve the current strategy',
+                      'approved', ?)
+            """,
+            (
+                workflow_id,
+                "f" * 64,
+                NOW.isoformat().replace("+00:00", "Z"),
+            ),
+        )
+
+
+def test_issue57_workflow_with_remote_obligation_is_never_auto_completed(tmp_path):
+    """Criterion 5: workflows with ambiguous submitted/open remote
+    obligation fail closed — reported as skipped, state untouched."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    executing = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, executing.workflow_id, status="active", stage="executing"
+    )
+    approved_gate = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_insert_execution_approval(storage, approved_gate.workflow_id)
+    _issue57_forge_state(
+        operations,
+        approved_gate.workflow_id,
+        status="waiting",
+        stage="awaiting_trade_approval",
+    )
+
+    late = NOW + timedelta(hours=5)
+    report = service.reconcile_workflow_lifecycle(late)
+
+    assert report.proposals == ()
+    assert report.applied == ()
+    skip_reasons = {skip.reason for skip in report.skipped}
+    assert skip_reasons == {
+        "workflow_stage_has_remote_obligation",
+        "workflow_has_execution_evidence",
+    }
+    skipped_ids = {skip.workflow_id for skip in report.skipped}
+    assert skipped_ids == {executing.workflow_id, approved_gate.workflow_id}
+    evidence_by_id = {skip.workflow_id: skip.evidence for skip in report.skipped}
+    assert evidence_by_id[approved_gate.workflow_id]["approval_statuses"] == [
+        "approved"
+    ]
+    for workflow_id in (executing.workflow_id, approved_gate.workflow_id):
+        persisted = operations.load_workflow(workflow_id)
+        assert persisted.status is not WorkflowStatus.COMPLETED
+    assert _issue57_audit_events(storage, "workflow_lifecycle_closed") == []
+    storage.close()
+
+
+def _issue57_credential_era_blocked(tmp_path):
+    from trader.polymarket_live import MissingCredentials
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs")
+    actions.fail_sync = True
+    actions.sync_exception_type = MissingCredentials
+    actions.sync_error = "missing required credential: POLYMARKET_PRIVATE_KEY"
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    service.resume(created.workflow_id, now=NOW)  # failure 2
+    blocked = service.resume(created.workflow_id, now=NOW)  # failure 3
+    assert blocked.required_action == "investigate"
+    run = operations.load_workflow(created.workflow_id)
+    assert run.status is WorkflowStatus.BLOCKED
+    assert run.last_error is not None and "MissingCredentials" in run.last_error
+    return storage, operations, actions, service, created.workflow_id
+
+
+def test_issue57_old_blocked_credential_era_workflow_retires_after_ttl(tmp_path):
+    """Criterion 6: a credential-era BLOCKED workflow (the canonical
+    zombie) retires only after the documented 7-day TTL, with audit
+    evidence and all history preserved."""
+    storage, operations, actions, service, workflow_id = (
+        _issue57_credential_era_blocked(tmp_path)
+    )
+    diagnostic = storage.conn.execute(
+        "SELECT id FROM diagnostics WHERE scope_type = 'workflow' "
+        "AND scope_id = ? AND status = 'open'",
+        (workflow_id,),
+    ).fetchone()
+    assert diagnostic is not None
+    attempts_before = storage.conn.execute(
+        "SELECT COUNT(*) FROM workflow_stage_attempts WHERE workflow_id = ?",
+        (workflow_id,),
+    ).fetchone()[0]
+
+    # Six days of silence: still inside the TTL, nothing happens.
+    within_ttl = NOW + timedelta(days=6)
+    report = service.reconcile_workflow_lifecycle(within_ttl)
+    assert report.proposals == ()
+    assert operations.load_workflow(workflow_id).status is WorkflowStatus.BLOCKED
+
+    # Past the TTL: retired to COMPLETED with evidence.
+    past_ttl = NOW + timedelta(days=7, minutes=1)
+    report = service.reconcile_workflow_lifecycle(past_ttl)
+    assert [proposal.terminal_reason for proposal in report.applied] == [
+        "workflow_retired_abandoned_ttl"
+    ]
+    evidence = report.applied[0].evidence
+    assert evidence["ttl_seconds"] == 7 * 24 * 3600
+    assert evidence["last_error"].startswith("MissingCredentials")
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert persisted.pending_action is None
+    # History preserved: failure counter, last_error, stage attempts.
+    assert persisted.consecutive_failures >= 3
+    assert persisted.last_error is not None
+    attempts_after = storage.conn.execute(
+        "SELECT COUNT(*) FROM workflow_stage_attempts WHERE workflow_id = ?",
+        (workflow_id,),
+    ).fetchone()[0]
+    assert attempts_after == attempts_before
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert payload["terminal_reason"] == "workflow_retired_abandoned_ttl"
+    assert payload["from_status"] == "blocked"
+    # The permanent investigate noise is gone: the workflow-scoped
+    # repeated-failure diagnostic resolves with the terminal reason,
+    # while its full history (events) is preserved (issue #57 F/D).
+    resolved = storage.conn.execute(
+        "SELECT status, resolved_at FROM diagnostics "
+        "WHERE scope_type = 'workflow' AND scope_id = ?",
+        (workflow_id,),
+    ).fetchone()
+    assert str(resolved["status"]) == "resolved"
+    assert resolved["resolved_at"] is not None
+    resolution = storage.conn.execute(
+        "SELECT de.evidence_json AS evidence_json FROM diagnostic_events de "
+        "JOIN diagnostics d ON d.id = de.diagnostic_id "
+        "WHERE d.scope_id = ? AND de.event_type = 'resolved' "
+        "ORDER BY de.id DESC LIMIT 1",
+        (workflow_id,),
+    ).fetchone()
+    assert json.loads(str(resolution["evidence_json"]))["reason"] == (
+        "workflow_retired_abandoned_ttl"
+    )
+    storage.close()
+
+
+def test_issue57_recent_blocked_and_failed_workflows_untouched(tmp_path):
+    """Criterion 7: recent BLOCKED/FAILED workflows are never retired —
+    only abandoned ones age out."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    blocked = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, blocked.workflow_id, status="blocked", stage="syncing"
+    )
+    failed = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, failed.workflow_id, status="failed", stage="health_checked"
+    )
+
+    report = service.reconcile_workflow_lifecycle(NOW + timedelta(days=2))
+
+    assert report.proposals == ()
+    assert report.applied == ()
+    assert operations.load_workflow(blocked.workflow_id).status is (
+        WorkflowStatus.BLOCKED
+    )
+    assert operations.load_workflow(failed.workflow_id).status is (
+        WorkflowStatus.FAILED
+    )
+    assert _issue57_audit_events(storage, "workflow_lifecycle_closed") == []
+    storage.close()
+
+
+def test_issue57_dry_run_changes_nothing_apply_is_exact_and_idempotent(tmp_path):
+    """Criterion 8: dry-run mutates nothing and reports deterministic
+    proposals; apply performs exactly those transitions; repeated apply
+    is a no-op."""
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    # W1: historical WAITING/t24_finalized with all candidates expired.
+    actions_w1 = FakeActions(
+        tmp_path / "runs-w1",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service_w1 = DailyOperationsService(operations, actions_w1)
+    w1 = service_w1.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(operations, w1.workflow_id, status="waiting", stage="t24_finalized")
+    # W2: credential-era BLOCKED abandoned a week ago.
+    actions_w2 = FakeActions(tmp_path / "runs-w2")
+    actions_w2.fail_sync = True
+    actions_w2.sync_exception_type = RuntimeError
+    actions_w2.sync_error = "deterministic failure"
+    service_w2 = DailyOperationsService(operations, actions_w2)
+    w2 = service_w2.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    service_w2.resume(w2.workflow_id, now=NOW)
+    service_w2.resume(w2.workflow_id, now=NOW)
+    assert operations.load_workflow(w2.workflow_id).status is WorkflowStatus.BLOCKED
+    _issue57_forge_state(
+        operations,
+        w2.workflow_id,
+        status="blocked",
+        stage="syncing",
+        updated_at=NOW - timedelta(days=8),
+    )
+    # W3: live workflow with a future candidate — must stay untouched.
+    actions_w3 = FakeActions(
+        tmp_path / "runs-w3",
+        candidates=(("m003", "market-3", NOW + timedelta(hours=30)),),
+    )
+    service_w3 = DailyOperationsService(operations, actions_w3)
+    w3 = service_w3.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert operations.load_workflow(w3.workflow_id).status is WorkflowStatus.ACTIVE
+
+    def _snapshot():
+        return {
+            row["id"]: (row["status"], row["stage"], row["pending_action"], row["updated_at"])
+            for row in storage.conn.execute("SELECT * FROM workflow_runs").fetchall()
+        }
+
+    late = NOW + timedelta(hours=5)
+    dry = service_w1.reconcile_workflow_lifecycle(late, dry_run=True)
+    assert sorted(proposal.workflow_id for proposal in dry.proposals) == sorted(
+        [w1.workflow_id, w2.workflow_id]
+    )
+    reasons = {
+        proposal.workflow_id: proposal.terminal_reason
+        for proposal in dry.proposals
+    }
+    assert reasons[w1.workflow_id] == "workflow_expired_all_candidates_terminal"
+    assert reasons[w2.workflow_id] == "workflow_retired_abandoned_ttl"
+    assert dry.applied == ()
+    # The live future-candidate workflow is neither proposed nor skipped.
+    assert all(
+        skip.workflow_id != w3.workflow_id for skip in dry.skipped
+    )
+    # Deterministic: the same inputs produce the same proposals.
+    again = service_w1.reconcile_workflow_lifecycle(late, dry_run=True)
+    assert again.proposals == dry.proposals
+
+    before = _snapshot()
+    applied = service_w1.reconcile_workflow_lifecycle(late)
+    assert sorted(proposal.workflow_id for proposal in applied.applied) == sorted(
+        [w1.workflow_id, w2.workflow_id]
+    )
+    after = _snapshot()
+    assert after[w1.workflow_id] == ("completed", "completed", None, after[w1.workflow_id][3])
+    assert after[w2.workflow_id][:3] == ("completed", "completed", None)
+    assert after[w3.workflow_id] == before[w3.workflow_id]
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 2
+
+    # Repeated apply over unchanged state is a no-op.
+    repeat = service_w1.reconcile_workflow_lifecycle(late)
+    assert repeat.proposals == ()
+    assert repeat.applied == ()
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 2
+    storage.close()
+
+
+def test_issue57_selectors_and_health_exclude_retired_workflows(tmp_path):
+    """Criterion 9: active/latest selectors and health-facing live views
+    stop surfacing retired (and completed) rows after reconciliation."""
+    from trader.health import HealthService
+
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    blocked_zombie = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations,
+        blocked_zombie.workflow_id,
+        status="blocked",
+        stage="syncing",
+        updated_at=NOW - timedelta(days=8),
+    )
+    failed_zombie = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations,
+        failed_zombie.workflow_id,
+        status="failed",
+        stage="awaiting_t24_research",
+        updated_at=NOW - timedelta(days=8),
+    )
+    # Before reconciliation the zombies own every live surface.
+    assert (
+        operations.latest_active_workflow().id == blocked_zombie.workflow_id
+    )
+    assert (
+        operations.latest_automation_pre_t2_workflow().id
+        == failed_zombie.workflow_id
+    )
+    health = HealthService(storage).check(NOW)
+    failed_check = next(
+        check for check in health.checks if check.name == "failed_workflows"
+    )
+    assert failed_check.status == "warn"
+
+    # A fresh live workflow joins the population.
+    fresh_actions = FakeActions(
+        tmp_path / "runs-fresh",
+        candidates=(("m002", "market-2", NOW + timedelta(hours=26)),),
+    )
+    fresh_service = DailyOperationsService(operations, fresh_actions)
+    fresh = fresh_service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+
+    late = NOW + timedelta(hours=5)
+    report = service.reconcile_workflow_lifecycle(late)
+    assert sorted(
+        proposal.workflow_id for proposal in report.applied
+    ) == sorted([blocked_zombie.workflow_id, failed_zombie.workflow_id])
+
+    # Retired rows are invisible to every selector surface.
+    assert operations.latest_active_workflow().id == fresh.workflow_id
+    assert operations.latest_automation_pre_t2_workflow().id == fresh.workflow_id
+    assert all(
+        workflow.id not in {blocked_zombie.workflow_id, failed_zombie.workflow_id}
+        for workflow in operations.active_workflows()
+    )
+    assert all(
+        workflow.id not in {blocked_zombie.workflow_id, failed_zombie.workflow_id}
+        for workflow in operations.non_terminal_workflows()
+    )
+    health = HealthService(storage).check(late)
+    failed_check = next(
+        check for check in health.checks if check.name == "failed_workflows"
+    )
+    assert failed_check.status == "ok"
+    storage.close()
+
+
+def test_issue57_only_workflow_scoped_diagnostics_resolve_on_terminalization(
+    tmp_path,
+):
+    """Criterion 10/F: terminalizing a workflow resolves only its own
+    workflow-scoped open diagnostics (the workflow can provably no
+    longer act); market-scoped and other-workflow diagnostics remain
+    open — no blanket age-based resolution."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    expired = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    other = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, other.workflow_id, status="blocked", stage="syncing"
+    )
+    upsert = operations.upsert_diagnostic
+    upsert(
+        code="workflow_stage_repeated_failure",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="workflow",
+        scope_id=expired.workflow_id,
+        approval_required=False,
+        evidence={"stage": "awaiting_t24_research"},
+        recommendation="Investigate the failed stage before resuming.",
+        now=NOW,
+    )
+    upsert(
+        code="t2_recheck_missing",
+        severity=DiagnosticSeverity.WARNING,
+        scope_type="market",
+        scope_id="market-1",
+        approval_required=False,
+        evidence={"candidate_key": "m001"},
+        recommendation="Recheck the T-2 window for this market.",
+        now=NOW,
+    )
+    upsert(
+        code="workflow_stage_repeated_failure",
+        severity=DiagnosticSeverity.BLOCKER,
+        scope_type="workflow",
+        scope_id=other.workflow_id,
+        approval_required=False,
+        evidence={"stage": "syncing"},
+        recommendation="Investigate the failed stage before resuming.",
+        now=NOW,
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    report = service.reconcile_workflow_lifecycle(late)
+    # Only the expired pre-trade workflow terminalizes; the recent
+    # blocked sibling stays non-terminal with its diagnostic open.
+    assert [proposal.workflow_id for proposal in report.applied] == [
+        expired.workflow_id
+    ]
+
+    def _diagnostic_status(scope_type, scope_id, code):
+        return storage.conn.execute(
+            "SELECT status, resolved_at, evidence_json FROM diagnostics "
+            "WHERE scope_type = ? AND scope_id = ? AND code = ?",
+            (scope_type, scope_id, code),
+        ).fetchone()
+
+    resolved = _diagnostic_status(
+        "workflow", expired.workflow_id, "workflow_stage_repeated_failure"
+    )
+    assert str(resolved["status"]) == "resolved"
+    assert resolved["resolved_at"] is not None
+    event = storage.conn.execute(
+        "SELECT de.event_type AS event_type, de.evidence_json AS evidence_json "
+        "FROM diagnostic_events de "
+        "JOIN diagnostics d ON d.id = de.diagnostic_id "
+        "WHERE d.scope_type = 'workflow' AND d.scope_id = ? "
+        "ORDER BY de.id DESC LIMIT 1",
+        (expired.workflow_id,),
+    ).fetchone()
+    assert str(event["event_type"]) == "resolved"
+    evidence = json.loads(str(event["evidence_json"]))
+    assert evidence["reason"] == "workflow_expired_all_candidates_terminal"
+    assert evidence["resolved_by"] == "workflow_lifecycle_reconcile"
+    # Unrelated diagnostics remain open.
+    market_scoped = _diagnostic_status("market", "market-1", "t2_recheck_missing")
+    assert str(market_scoped["status"]) == "open"
+    assert market_scoped["resolved_at"] is None
+    sibling = _diagnostic_status(
+        "workflow", other.workflow_id, "workflow_stage_repeated_failure"
+    )
+    assert str(sibling["status"]) == "open"
+    assert sibling["resolved_at"] is None
+    storage.close()
+
+
+def test_issue57_active_approval_gate_zombie_boundary_is_exact_usable_window(
+    tmp_path,
+):
+    """Live-incident shape: an ACTIVE workflow stuck at the approval
+    gate whose matches already kicked off closes with
+    approval_expired_no_trade. The boundary is exactly the last
+    candidate's kickoff − 60s — the #53 kickoff-relative terminality /
+    #55 durable-scheduler cutoff, neither earlier nor later."""
+    storage, operations, actions, service, workflow_id = _issue53_approval_state(
+        tmp_path
+    )
+    # The odd historical combination seen live: ACTIVE at the gate.
+    _issue57_forge_state(
+        operations,
+        workflow_id,
+        status="active",
+        stage="awaiting_trade_approval",
+    )
+
+    # m001 kickoff = NOW+4h, m002 kickoff = NOW+5h: the workflow-wide
+    # executable window ends at m002's kickoff − 60s.
+    cutoff = NOW + timedelta(hours=5) - timedelta(seconds=60)
+    one_second_early = cutoff - timedelta(seconds=1)
+
+    still_live = service.reconcile_workflow_lifecycle(
+        one_second_early, dry_run=True
+    )
+    assert still_live.proposals == ()
+
+    at_cutoff = service.reconcile_workflow_lifecycle(cutoff)
+    assert [proposal.terminal_reason for proposal in at_cutoff.applied] == [
+        "approval_expired_no_trade"
+    ]
+    persisted = operations.load_workflow(workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert persisted.pending_action is None
+    scoped = service.status(workflow_id, candidate_key="m001")
+    assert scoped.required_action != "approve_trade"
+    assert scoped.approval_context is None
+    storage.close()
+# Regression tests for R2 fix to be appended to tests/test_operations.py
+
+
+def test_issue57_r2_background_base_occurrence_auto_closes_zombie(tmp_path):
+    """Issue #57 R2 blocker 1: normal background occurrence auto-closes zombies.
+
+    A historical WAITING/t24_finalized row with all candidates expired
+    gets closed by a normal background base occurrence (resume with
+    background=True) WITHOUT manually invoking lifecycle-reconcile.
+    The zombie leaves the active selectors, and a subsequent occurrence
+    creates a new workflow instead of reusing the completed one.
+    """
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+    # Normal background occurrence (resume with background=True) — not
+    # the explicit lifecycle-reconcile maintenance command.
+    result = service.resume(created.workflow_id, now=late, background=True)
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert result.status is WorkflowStatus.COMPLETED
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert (
+        payload["terminal_reason"]
+        == "workflow_expired_all_candidates_terminal"
+    )
+    # The zombie left the active selectors.
+    assert created.workflow_id not in [
+        w.id for w in operations.active_workflows()
+    ]
+    # A fresh base occurrence creates a NEW workflow (does not reuse
+    # the completed zombie).
+    new_created = service.create(source=WorkflowSource.AUTOMATION, now=late)
+    assert new_created.workflow_id != created.workflow_id
+    storage.close()
+
+
+def test_issue57_r2_candidate_scoped_expiry_stops_advertising_after_cutoff(
+    tmp_path,
+):
+    """Issue #57 R2 blocker 2: candidate-scoped status/resume stops
+    advertising approval at the candidate's own usable window boundary,
+    while later siblings remain live.
+
+    Regression with staggered kickoffs (A earlier than B): before A cutoff
+    status(A)=approve_trade; after A cutoff and before B cutoff status(A)
+    is terminal/non-approvable, status(B) remains unchanged, and the
+    workflow itself is NOT prematurely completed.
+    """
+    storage, operations, actions, service, workflow_id = _issue53_approval_state(
+        tmp_path
+    )
+    # Verify A is approvable before its cutoff (NOW+4h kickoff).
+    before_a_cutoff = NOW + timedelta(hours=3, minutes=30)
+    scoped_a = service.status(
+        workflow_id, candidate_key="m001", now=before_a_cutoff
+    )
+    assert scoped_a.required_action == "approve_trade"
+    assert scoped_a.approval_context is not None
+    # B has no recommendation (none).
+    scoped_b = service.status(
+        workflow_id, candidate_key="m002", now=before_a_cutoff
+    )
+    assert scoped_b.required_action == "none"
+    # Workflow-wide answer still approves (A is still live).
+    workflow_wide = service.status(workflow_id, now=before_a_cutoff)
+    assert workflow_wide.required_action == "approve_trade"
+
+    # At A's exact cutoff boundary (kickoff-60s = NOW+4h-60s): still
+    # inside the usable window, so A remains approvable.
+    a_boundary = NOW + timedelta(hours=4) - timedelta(seconds=61)
+    scoped_a_boundary = service.status(
+        workflow_id, candidate_key="m001", now=a_boundary
+    )
+    assert scoped_a_boundary.required_action == "approve_trade"
+
+    # After A's cutoff (NOW+4h+5s) but before B's cutoff (B kickoff NOW+5h).
+    after_a_cutoff = NOW + timedelta(hours=4, seconds=5)
+    scoped_a_expired = service.status(
+        workflow_id, candidate_key="m001", now=after_a_cutoff
+    )
+    # A is now terminal/non-approvable.
+    assert scoped_a_expired.required_action == "none"
+    assert scoped_a_expired.approval_context is None
+    # B is unchanged.
+    scoped_b_live = service.status(
+        workflow_id, candidate_key="m002", now=after_a_cutoff
+    )
+    assert scoped_b_live.required_action == "none"
+    # Workflow itself is NOT completed (B is still future).
+    run = operations.load_workflow(workflow_id)
+    assert run.status is WorkflowStatus.WAITING
+    assert run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+    # Workflow-wide status reflects the waiting state (still at the
+    # approval gate); candidate-scoped expiry is enforced when a
+    # specific candidate is queried (status(A) above).
+    workflow_wide_after = service.status(
+        workflow_id, now=after_a_cutoff
+    )
+    assert workflow_wide_after.required_action == "approve_trade"
+    # Resume with candidate A also stops advertising approval after expiry.
+    resumed_a = service.resume(workflow_id, now=after_a_cutoff, candidate_key="m001")
+    assert resumed_a.required_action == "none"
+    storage.close()
+
+
+def test_issue57_r2_atomic_apply_fails_closed_on_state_change(tmp_path):
+    """Issue #57 R2 blocker 3: proposal apply fails closed when the
+    workflow state changes between proposal creation and apply.
+
+    Regression: simulate a workflow's status changing (e.g., T2 worker
+    enters executing) between lifecycle scan and apply. The proposal must
+    become a reported skip and the workflow is NOT completed.
+    """
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+    # Dry-run proves the deterministic proposal exists.
+    report_dry = service.reconcile_workflow_lifecycle(late, dry_run=True)
+    assert len(report_dry.proposals) == 1
+    assert (
+        report_dry.proposals[0].terminal_reason
+        == "workflow_expired_all_candidates_terminal"
+    )
+    proposal = report_dry.proposals[0]
+
+    # Inject the race at the exact scan->apply seam: reconcile collects
+    # ALL proposals first, then applies them, so a writer that commits
+    # between those two phases is a genuine version conflict. Wrapping
+    # the apply call simulates that concurrent scheduler retry (its
+    # committed updated_at refresh lands AFTER the apply pass built its
+    # proposal, BEFORE the guarded terminal UPDATE re-reads the row).
+    original_apply = service._apply_lifecycle_proposal
+
+    def race_then_apply(raced_proposal, apply_now):
+        with storage.transaction() as conn:
+            conn.execute(
+                "UPDATE workflow_runs SET updated_at = ? WHERE id = ?",
+                (
+                    (apply_now + timedelta(seconds=1))
+                    .isoformat()
+                    .replace("+00:00", "Z"),
+                    raced_proposal.workflow_id,
+                ),
+            )
+        return original_apply(raced_proposal, apply_now)
+
+    service._apply_lifecycle_proposal = race_then_apply
+    try:
+        report_apply = service.reconcile_workflow_lifecycle(late, dry_run=False)
+    finally:
+        service._apply_lifecycle_proposal = original_apply
+
+    # No proposals applied; one skip recorded.
+    assert report_apply.applied == ()
+    assert len(report_apply.skipped) == 1
+    skip = report_apply.skipped[0]
+    assert skip.workflow_id == created.workflow_id
+    assert skip.reason == "lifecycle_proposal_superseded"
+    assert skip.evidence["terminal_reason"] == proposal.terminal_reason
+    # Workflow remains non-terminal.
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.T24_FINALIZED
+    storage.close()
+
+
+def test_issue57_r2_atomic_apply_fails_closed_on_execution_evidence(tmp_path):
+    """Issue #57 R2 blocker 3: proposal apply fails closed when execution
+    evidence appears between proposal creation and apply.
+
+    Regression: simulate T2 worker creating an execution_approvals row
+    during the apply window. The proposal must become a reported skip and
+    the workflow is NOT completed.
+    """
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+    report_dry = service.reconcile_workflow_lifecycle(late, dry_run=True)
+    assert len(report_dry.proposals) == 1
+
+    # Inject the race at the exact scan->apply seam: a T2 worker commits
+    # an execution_approvals row AFTER the apply pass built its proposal
+    # (scan saw no evidence) and BEFORE the guarded terminal UPDATE
+    # re-reads the evidence. Same committed-transaction interleaving a
+    # concurrent worker produces in production.
+    original_apply = service._apply_lifecycle_proposal
+
+    def race_then_apply(raced_proposal, apply_now):
+        _issue57_insert_execution_approval(
+            storage, raced_proposal.workflow_id
+        )
+        return original_apply(raced_proposal, apply_now)
+
+    service._apply_lifecycle_proposal = race_then_apply
+    try:
+        report_apply = service.reconcile_workflow_lifecycle(late, dry_run=False)
+    finally:
+        service._apply_lifecycle_proposal = original_apply
+
+    # Apply fails closed due to execution evidence.
+    assert report_apply.applied == ()
+    assert len(report_apply.skipped) == 1
+    skip = report_apply.skipped[0]
+    assert skip.workflow_id == created.workflow_id
+    assert skip.reason == "lifecycle_proposal_superseded"
+    assert skip.evidence["has_execution_approvals"] is True
+    # Workflow remains non-terminal.
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.T24_FINALIZED
+    storage.close()
+
+# ── Issue #57 R3: pre-selection reconcile + atomic closure audit ──
+
+
+def test_issue57_r3_select_base_occurrence_workflow_reconciles_before_selection(
+    tmp_path,
+):
+    """Issue #57 R3 (review 4943797761 blocker 1, service level): the
+    no-explicit-id base selection helper reconciles lifecycle FIRST, so
+    an eligible stale zombie never satisfies the selection — the caller
+    creates/continues with a fresh live workflow in the same call."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    zombie = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # A fresh live pre-T2 workflow the selection should prefer instead.
+    fresh_actions = FakeActions(
+        tmp_path / "runs-fresh",
+        candidates=(("m002", "market-2", NOW + timedelta(hours=30)),),
+    )
+    fresh_service = DailyOperationsService(operations, fresh_actions)
+    fresh = fresh_service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # Forge the zombie AFTER the fresh workflow exists so it is the
+    # most recently updated eligible row: without reconciliation the
+    # base selector would pick the zombie, not the fresh workflow.
+    _issue57_forge_state(
+        operations,
+        zombie.workflow_id,
+        status="waiting",
+        stage="t24_finalized",
+        updated_at=NOW + timedelta(minutes=1),
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    assert (
+        operations.latest_automation_pre_t2_workflow().id == zombie.workflow_id
+    )
+    selected = service.select_base_occurrence_workflow(late)
+    assert selected is not None
+    assert selected.id == fresh.workflow_id
+    persisted = operations.load_workflow(zombie.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 1
+    # The fresh live workflow is untouched by the reconcile pass.
+    fresh_row = operations.load_workflow(fresh.workflow_id)
+    assert fresh_row.status is not WorkflowStatus.COMPLETED
+    storage.close()
+
+
+def test_issue57_r3_closure_audit_rolls_back_with_terminal_state(
+    tmp_path, monkeypatch
+):
+    """Issue #57 R3 (review 4943797761 blocker 2): an injected audit
+    write failure inside the guarded transaction rolls the terminal
+    workflow UPDATE back with it — the row is never left COMPLETED
+    without its closure reason, and a later pass repairs it."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+
+    def exploding_audit(operations_storage, conn, kind, payload, created_at):
+        raise RuntimeError("audit write failed")
+
+    monkeypatch.setattr(
+        OperationsStorage, "record_audit_in_transaction", exploding_audit
+    )
+    with pytest.raises(RuntimeError, match="audit write failed"):
+        service.reconcile_workflow_lifecycle(late)
+
+    # Nothing committed: no partial terminal state, no audit, and the
+    # post-commit enrichment never ran either.
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.WAITING
+    assert persisted.stage is WorkflowStage.T24_FINALIZED
+    assert persisted.pending_action == "research_t24"
+    assert _issue57_audit_events(storage, "workflow_lifecycle_closed") == []
+    assert _issue57_audit_events(storage, "candidate_expired_no_trade") == []
+
+    # Repair: once the audit path works again, the same deterministic
+    # proposal applies and row + audit commit together.
+    monkeypatch.undo()
+    report = service.reconcile_workflow_lifecycle(late)
+    assert [p.workflow_id for p in report.applied] == [created.workflow_id]
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    storage.close()
+
+
+def test_issue57_r3_closure_audit_commits_in_same_transaction_as_update(
+    tmp_path, monkeypatch
+):
+    """Issue #57 R3 (review 4943797761 blocker 2): on the happy path the
+    closure audit executes inside the SAME open write transaction as the
+    guarded terminal UPDATE (the uncommitted COMPLETED row is already
+    visible on that connection), and both commit together."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations, created.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    late = NOW + timedelta(hours=4, minutes=5)
+
+    observed = []
+    original = OperationsStorage.record_audit_in_transaction
+
+    def probing_audit(operations_storage, conn, kind, payload, created_at):
+        if kind == "workflow_lifecycle_closed":
+            assert conn.in_transaction
+            row = conn.execute(
+                "SELECT status, stage FROM workflow_runs WHERE id = ?",
+                (payload["workflow_id"],),
+            ).fetchone()
+            observed.append((row["status"], row["stage"]))
+        return original(operations_storage, conn, kind, payload, created_at)
+
+    monkeypatch.setattr(
+        OperationsStorage, "record_audit_in_transaction", probing_audit
+    )
+    report = service.reconcile_workflow_lifecycle(late)
+    assert [p.workflow_id for p in report.applied] == [created.workflow_id]
+
+    # The audit insert saw the terminal row mid-transaction: one
+    # BEGIN IMMEDIATE transaction owns both writes.
+    assert observed == [("completed", "completed")]
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert payload["workflow_id"] == created.workflow_id
+    assert (
+        payload["terminal_reason"]
+        == "workflow_expired_all_candidates_terminal"
+    )
+    storage.close()

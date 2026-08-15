@@ -171,7 +171,11 @@ class FakeOperationsService:
             preflight={"strategy_id": "strategy-1", "ready": True},
         )
 
-    def status(self, workflow_id, *, candidate_key=None):
+    def status(self, workflow_id, *, candidate_key=None, now=None):
+        # Issue #57 R2: the CLI passes its wall clock so candidate-scoped
+        # expiry is enforced for operator actions; the fake records the
+        # same call shape it always did.
+        _ = now
         self.calls.append(("status", workflow_id, candidate_key))
         return _operations_result(
             source=WorkflowSource.INTERACTIVE,
@@ -1571,6 +1575,9 @@ def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
         live_builder=lambda: FakeLive(),
         operations_builder=lambda _app, _hours: service,
         approval_builder=lambda _app: FakeApprovalService(),
+        # Issue #57 R2: deterministic operator wall clock at the test's
+        # era (m001 kickoff OPS_NOW+4h stays inside its usable window).
+        wall_clock=lambda: early,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -1694,6 +1701,9 @@ def test_daily_auto_execute_reaches_execution_despite_mutated_sibling_research(
         live_builder=lambda: FakeLive(),
         operations_builder=lambda _app, _hours: service,
         approval_builder=lambda _app: FakeApprovalService(),
+        # Issue #57 R2: deterministic operator wall clock at the test's
+        # era (m001 kickoff OPS_NOW+4h stays inside its usable window).
+        wall_clock=lambda: b_fire,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -1769,6 +1779,10 @@ def _issue53_manual_approval_state(tmp_path):
         live_builder=lambda: live,
         operations_builder=lambda _app, _hours: service,
         approval_builder=lambda _app: approval,
+        # Issue #57 R2: deterministic operator wall clock at this
+        # fixture's era (b_fire; m001 kickoff OPS_NOW+4h is still inside
+        # its usable window), never the real wall clock.
+        wall_clock=lambda: b_fire,
     )
     return storage, service, created.workflow_id, approval, live, app
 
@@ -1941,4 +1955,92 @@ def test_issue55_dispatcher_claims_and_runs_candidate_scoped_t2_flow(tmp_path):
 
     # No remote order was touched anywhere in the dispatched flow.
     assert live.post_count == 0
+    storage.close()
+
+
+def test_issue57_r3_daily_run_base_occurrence_continues_past_zombie(tmp_path):
+    """Issue #57 R3 (review 4943797761 blocker 1): the REAL
+    daily_run(workflow_id=None, source='automation') path invoked ONCE
+    over an eligible stale base zombie must both terminalize the zombie
+    AND return/advance a fresh live workflow — not the just-completed
+    historical row — doing new scan work in the same occurrence."""
+    from test_operations import NOW as OPS_NOW
+    from test_operations import HardenedFakeActions, _issue57_forge_state
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+
+    late = OPS_NOW + timedelta(hours=4, minutes=5)
+
+    class RotatingKickoffActions(HardenedFakeActions):
+        """First prepare_t24 (zombie setup) scans a candidate already
+        kicked off by `late`; every later scan returns live candidates
+        so the workflow this invocation must create stays fresh."""
+
+        def prepare_t24(self, hours, now, *, excluded_market_ids=()):
+            if self.prepare_t24_calls >= 1:
+                self.candidates = (
+                    ("m001", "market-1", late + timedelta(hours=26)),
+                )
+            return super().prepare_t24(
+                hours, now, excluded_market_ids=excluded_market_ids
+            )
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = RotatingKickoffActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", OPS_NOW + timedelta(hours=4)),),
+    )
+    service = DailyOperationsService(operations, actions)
+    zombie = service.create(source=WorkflowSource.AUTOMATION, now=OPS_NOW)
+    _issue57_forge_state(
+        operations, zombie.workflow_id, status="waiting", stage="t24_finalized"
+    )
+    # Precondition: the zombie owns the base selection as it stands.
+    assert (
+        operations.latest_automation_pre_t2_workflow().id == zombie.workflow_id
+    )
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        public=FakePublic(_market()),
+        live_builder=lambda: FakeLive(),
+        operations_builder=lambda _app, _hours: service,
+        approval_builder=lambda _app: FakeApprovalService(),
+        wall_clock=lambda: late,
+    )
+
+    payload = app.daily_run(
+        workflow_id=None,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+    )
+
+    # The zombie was terminalized with its atomic closure audit ...
+    persisted = operations.load_workflow(zombie.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    closures = app.storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'workflow_lifecycle_closed'"
+    ).fetchall()
+    assert len(closures) == 1
+    assert (
+        json.loads(str(closures[0]["payload_json"]))["terminal_reason"]
+        == "workflow_expired_all_candidates_terminal"
+    )
+    # ... and the SAME invocation returned a fresh live workflow that
+    # did real new scan work (a second prepare_t24), not the zombie.
+    assert payload["workflow_id"] != zombie.workflow_id
+    assert payload["status"] in {"waiting", "active"}
+    assert payload["required_action"] == "research_t24"
+    assert actions.prepare_t24_calls == 2
+    fresh = operations.load_workflow(payload["workflow_id"])
+    assert fresh.status is not WorkflowStatus.COMPLETED
+    # The base occurrence surfaced fresh research work for the live
+    # candidate instead of ending on the cleaned-up history row.
     storage.close()

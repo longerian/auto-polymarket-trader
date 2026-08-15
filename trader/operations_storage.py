@@ -118,6 +118,19 @@ class OperationsStorage:
         ).fetchall()
         return tuple(_workflow_run(row) for row in rows)
 
+    def non_terminal_workflows(self) -> tuple[WorkflowRun, ...]:
+        """Issue #57: every workflow that has not reached a terminal state.
+
+        Lifecycle reconciliation is the single generic closure path over
+        these rows; completed workflows are immutable history and are
+        never reprocessed (retirement never deletes anything).
+        """
+        rows = self.conn.execute(
+            "SELECT * FROM workflow_runs WHERE status != 'completed' "
+            "ORDER BY created_at, id"
+        ).fetchall()
+        return tuple(_workflow_run(row) for row in rows)
+
     def begin_stage(
         self,
         workflow_id: str,
@@ -472,6 +485,36 @@ class OperationsStorage:
     def _require_transaction(self, conn: sqlite3.Connection) -> None:
         if conn is not self.conn or not conn.in_transaction:
             raise RuntimeError("an active operations transaction is required")
+
+    def record_audit_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        kind: str,
+        payload: dict[str, Any],
+        created_at: datetime,
+    ) -> None:
+        """Issue #57 R3 (review 4943797761 blocker 2): append one audit
+        event on an ALREADY-OPEN write transaction.
+
+        The ``workflow_lifecycle_closed`` audit is the only
+        machine-readable terminal reason for a reconciled workflow (the
+        design deliberately has no ARCHIVED/reason column), so it must
+        commit atomically with the guarded terminal workflow UPDATE —
+        never in a follow-up transaction where a crash could strand a
+        COMPLETED workflow without its closure reason.
+        """
+        self._require_transaction(conn)
+        conn.execute(
+            """
+            INSERT INTO audit_events(created_at, kind, payload_json)
+            VALUES (?, ?, ?)
+            """,
+            (
+                _normalize_timestamp(created_at),
+                kind,
+                json.dumps(_json_ready(payload)),
+            ),
+        )
 
     def record_automation_run(
         self,
