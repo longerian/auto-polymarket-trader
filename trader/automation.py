@@ -158,6 +158,17 @@ def t2_usable_until(kickoff: datetime) -> datetime:
     return kickoff.astimezone(UTC) - _T2_USABLE_WINDOW_MARGIN
 
 
+def t2_directive_usable_until(directive: AutomationDirective) -> datetime:
+    """Usable-window cutoff of one T-2 directive (kickoff − 60s).
+
+    Convenience for callers holding a directive rather than a kickoff:
+    the T-2 moment is ``scheduled_for`` and kickoff follows two hours
+    later, so the directive stays runnable until
+    ``t2_usable_until(scheduled_for + 2h)``.
+    """
+    return t2_usable_until(directive.scheduled_for + _T2_KICKOFF_OFFSET)
+
+
 def one_shot_rrule(scheduled_for: datetime) -> str:
     """Return a date-anchored one-shot rule in the production timezone."""
 
@@ -294,17 +305,33 @@ def persist_future_t2_directives(
     *,
     now: datetime,
 ) -> tuple[str, ...]:
-    """Persist future T-2 directives as durable ``scheduled`` work.
+    """Persist T-2 directives as durable ``scheduled`` work.
 
-    Issue #55: the moment a prepared manifest exists, every candidate whose
-    T-2 moment (kickoff minus two hours) is still in the future becomes a
-    durable SQLite row — before any research runs and before any platform
-    scheduling side effect, so a later Agent timeout cannot lose the work.
+    Issue #55: the moment a prepared manifest exists, every candidate
+    whose T-2 moment (kickoff minus two hours) is still in the future
+    becomes a durable SQLite row — before any research runs and before
+    any platform scheduling side effect, so a later Agent timeout cannot
+    lose the work.
 
-    Idempotent: an existing logical occurrence (kind, workflow_id, scope_key,
-    scheduled_for) is never modified here. The durable row's lifecycle is
-    owned exclusively by claim/lease transitions, occurrence results, and
-    reconciliation, so re-running a scan or a base occurrence is a no-op.
+    Issue #55 R2 (review blocker 3): a candidate first discovered *after*
+    its T-2 moment (the #54 long-scan-outage failure mode) is persisted
+    too, as long as its usable trading window is still open
+    (``now < kickoff − 60s``, issue #53 alignment — see
+    :func:`t2_usable_until`). Those due-now rows are immediately
+    claimable durable work (``scheduled_for`` in the past, claimable by
+    the next dispatcher tick), because the fallback assumption that the
+    base scan occurrence would run them is false: the batch view only
+    returns ``wait_t2`` while candidates are non-terminal and the real
+    prepare_t2 → research_t2 → finalize_t2 → preflight path needs a
+    concrete candidate_key. Only candidates already past the true usable
+    cutoff are omitted — they are handled terminally by the existing
+    #53 ``expired_no_trade`` semantics instead of double-failing.
+
+    Idempotent: an existing logical occurrence (kind, workflow_id,
+    scope_key, scheduled_for) is never modified here. The durable row's
+    lifecycle is owned exclusively by claim/lease transitions, occurrence
+    results, and reconciliation, so re-running a scan or a base occurrence
+    is a no-op.
     """
 
     if now.tzinfo is None or now.utcoffset() is None:
@@ -317,9 +344,11 @@ def persist_future_t2_directives(
                 continue
             if directive.market_id is None:
                 continue
-            if directive.scheduled_for <= now:
-                # A T-2 moment already in the past belongs to the base scan
-                # occurrence that discovered it, not to the durable scheduler.
+            kickoff = directive.scheduled_for + _T2_KICKOFF_OFFSET
+            if now >= t2_usable_until(kickoff):
+                # Past the real usable cutoff: terminally untradeable, the
+                # existing #53 expired_no_trade path owns the candidate —
+                # do not create runnable durable work or double-fail it.
                 continue
             scheduled_for = _utc_stamp(directive.scheduled_for)
             kickoff = directive.scheduled_for + _T2_KICKOFF_OFFSET

@@ -21,7 +21,13 @@ def test_operations_payload_omits_expired_automation_directives(tmp_path) -> Non
     )
 
     now = datetime(2026, 8, 2, 12, tzinfo=UTC)
-    expired = build_t2_directive("wf-1", "expired", now + timedelta(hours=1))
+    # Issue #55 R2 (review blocker 3): a due-now directive inside its
+    # usable window is surfaced (claimable durable work), while one past
+    # the real usable cutoff (kickoff − 60s) stays omitted.
+    due_now = build_t2_directive("wf-1", "due-now", now + timedelta(hours=1))
+    past_cutoff = build_t2_directive(
+        "wf-1", "past-cutoff", now + timedelta(seconds=30)
+    )
     future = build_t2_directive("wf-1", "future", now + timedelta(hours=3))
     result = AdvanceResult(
         workflow_id="wf-1",
@@ -29,7 +35,7 @@ def test_operations_payload_omits_expired_automation_directives(tmp_path) -> Non
         status=WorkflowStatus.WAITING,
         stage=WorkflowStage.AWAITING_T2_WINDOW,
         required_action="wait_t2",
-        automation_directives=(expired, future),
+        automation_directives=(due_now, past_cutoff, future),
     )
     app = object.__new__(cli.CodexTraderApp)
 
@@ -40,7 +46,8 @@ def test_operations_payload_omits_expired_automation_directives(tmp_path) -> Non
     )
 
     assert [row["market_id"] for row in payload["automation_directives"]] == [
-        "future"
+        "due-now",
+        "future",
     ]
 
 

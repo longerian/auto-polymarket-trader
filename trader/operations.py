@@ -20,6 +20,7 @@ from trader.automation import (
     persist_future_t2_directives,
     record_automation_result,
     requeue_retryable_t2_occurrence,
+    t2_directive_usable_until,
     t2_scheduled_for,
     t2_usable_until,
 )
@@ -298,7 +299,14 @@ class DailyOperationsService:
     def pending_t2_directives(
         self, now: datetime, *, horizon_hours: int = 24
     ) -> tuple[AutomationDirective, ...]:
-        """Return one current future T-2 directive per market for scheduling."""
+        """Return one current runnable-or-upcoming T-2 directive per market.
+
+        Issue #55 R2 (review blocker 3): directives whose T-2 moment
+        already passed stay listed while their usable trading window is
+        still open (kickoff − 60s) — the same candidates the durable
+        scheduler now persists as immediately claimable due-now rows —
+        instead of being hidden from every surfaced view until expiry.
+        """
         now = _utc_datetime(now)
         if horizon_hours <= 0:
             raise ValueError("horizon_hours must be positive")
@@ -308,7 +316,11 @@ class DailyOperationsService:
             for directive in self._directives(workflow.id):
                 if directive.market_id is None:
                     continue
-                if not now < directive.scheduled_for <= deadline:
+                due_now = directive.scheduled_for <= now
+                if not (
+                    (not due_now and directive.scheduled_for <= deadline)
+                    or (due_now and now < t2_directive_usable_until(directive))
+                ):
                     continue
                 by_market[directive.market_id] = directive
         return tuple(

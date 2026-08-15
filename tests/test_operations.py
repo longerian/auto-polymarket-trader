@@ -2924,28 +2924,76 @@ def test_issue55_base_occurrence_repersists_directives_idempotently(tmp_path):
     storage.close()
 
 
-def test_issue55_scan_does_not_persist_past_t2_moments(tmp_path):
+def test_issue55_scan_persists_due_now_candidates_inside_usable_window(tmp_path):
+    """Issue #55 R2 (review blocker 3): after a long scan outage (#54
+    failure mode) a manifest prepared at kickoff − 90 minutes must create
+    a durable due-now row that the next dispatcher tick claims, and the
+    candidate-scoped daily-run flow can proceed on it."""
+    from trader.automation import claim_due_t2_work
+
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
     operations = OperationsStorage(storage)
     actions = HardenedFakeActions(
         tmp_path / "runs",
-        candidates=(
-            ("m001", "market-future", NOW + timedelta(hours=24)),
-            ("m002", "market-imminent", NOW + timedelta(hours=1)),
-        ),
+        candidates=(("m001", "market-due", NOW + timedelta(minutes=90)),),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    # The manifest is prepared 90 minutes before kickoff: the T-2 moment
+    # (kickoff − 2h) already passed, but the candidate is still tradable.
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    rows = storage.conn.execute(
+        "SELECT scope_key, status, claim_count FROM automation_runs "
+        "WHERE kind = 't2'"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [("market-due", "scheduled", 0)]
+
+    # The base occurrence completes the T-24 track; the durable due row
+    # survives untouched (idempotent persist never downgrades it).
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+
+    # The next dispatcher tick claims the due-now row immediately.
+    claim = claim_due_t2_work(operations, now=NOW)
+    assert [job.market_id for job in claim.claimed] == ["market-due"]
+    run_id = claim.claimed[0].run_id
+
+    # The candidate-scoped daily-run flow proceeds on the claimed row.
+    result = service.resume(
+        created.workflow_id,
+        now=NOW + timedelta(minutes=1),
+        candidate_key="m001",
+        background=True,
+    )
+    assert result.required_action == "research_t2"
+    row = storage.conn.execute(
+        "SELECT id, status FROM automation_runs WHERE kind = 't2'"
+    ).fetchone()
+    assert row["id"] == run_id
+    assert row["status"] == "running"
+    storage.close()
+
+
+def test_issue55_scan_skips_candidates_past_the_usable_cutoff(tmp_path):
+    """Issue #55 R2: a candidate first discovered only after its usable
+    trading window closed creates no runnable durable row — the existing
+    #53 expired_no_trade semantics own it instead of double-failing."""
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-expired", NOW + timedelta(seconds=30)),),
     )
     service = DailyOperationsService(operations, actions)
 
     service.create(source=WorkflowSource.AUTOMATION, now=NOW, background=True)
 
     rows = storage.conn.execute(
-        "SELECT scope_key FROM automation_runs "
-        "WHERE kind = 't2' ORDER BY scope_key"
+        "SELECT scope_key FROM automation_runs WHERE kind = 't2'"
     ).fetchall()
-    # market-imminent's T-2 moment (kickoff-2h) already passed; the base
-    # occurrence itself owns that candidate instead of the durable scheduler.
-    assert [row["scope_key"] for row in rows] == ["market-future"]
+    assert rows == []
     storage.close()
 
 

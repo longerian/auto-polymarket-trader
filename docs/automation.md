@@ -64,7 +64,7 @@ python trader.py t2-dispatch --inspect --json
 
 | Transition | Rule |
 |---|---|
-| persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); only future T-2 moments are persisted |
+| persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); persisted when the usable window is open — future T-2 moments **and** already-due candidates first discovered after their T-2 moment (immediately claimable); only past kickoff − 60s is omitted (#53 `expired_no_trade` owns those) |
 | `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; batch ≤ 3 per tick, earliest kickoff first |
 | lease expiry, claims left | reconcile re-arms the row to `scheduled` (bounded recovery by a later tick) |
 | lease expiry, claims exhausted (3) | row fails closed as `missed` + `t2_recheck_missing` blocker diagnostic |

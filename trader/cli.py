@@ -19,6 +19,7 @@ from trader.automation import (
     dispatch_due_t2_work,
     inspect_t2_dispatch_state,
     reconcile_t2_occurrences,
+    t2_directive_usable_until,
 )
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
@@ -620,11 +621,16 @@ class CodexTraderApp:
         remote_writes_allowed: bool,
     ) -> dict[str, Any]:
         payload = _json_value(result)
+        # Issue #55 R2 (review blocker 3): surfaced directives include
+        # already-due candidates whose usable T-2 window is still open —
+        # they are immediately claimable durable scheduler work now —
+        # and omit only directives past the real usable cutoff.
         payload["automation_directives"] = _json_value(
             tuple(
                 directive
                 for directive in result.automation_directives
                 if directive.scheduled_for > now
+                or now < t2_directive_usable_until(directive)
             )
         )
         payload["approval_snapshot"] = None

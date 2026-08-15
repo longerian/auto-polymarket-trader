@@ -591,17 +591,43 @@ def test_issue55_persist_is_idempotent_and_never_downgrades_state(operations):
     assert status == "running"
 
 
-def test_issue55_persist_skips_directives_already_past_their_t2_moment(
-    operations,
-):
-    directive = build_t2_directive(
-        "wf-1", "market-late", NOW + timedelta(hours=1)
+def test_issue55_persist_skips_directives_past_the_usable_window(operations):
+    """Issue #55 R2 (review blocker 3): a directive first discovered after
+    its T-2 moment is persisted as immediately claimable due-now durable
+    work while its usable window is open; only directives past the real
+    usable cutoff (kickoff − 60s, #53 alignment) are omitted."""
+    # Due now (scheduled_for = NOW − 61 min) but still ~58 minutes inside
+    # its usable trading window: must become durable, claimable work.
+    due_now = build_t2_directive(
+        "wf-1", "market-due", NOW + timedelta(minutes=59)
     )
+    # Already past the true usable cutoff (kickoff − 60s has passed):
+    # omitted — the #53 expired_no_trade path owns this candidate.
+    past_cutoff = build_t2_directive(
+        "wf-1", "market-expired", NOW + timedelta(seconds=30)
+    )
+
     persisted = persist_future_t2_directives(
-        operations, (directive,), now=NOW
+        operations, (due_now, past_cutoff), now=NOW
     )
-    assert persisted == ()
-    assert operations.storage.scalar("SELECT COUNT(*) FROM automation_runs") == 0
+
+    assert persisted == (automation_run_id(due_now),)
+    rows = operations.conn.execute(
+        "SELECT scope_key, status, claim_count, scheduled_for "
+        "FROM automation_runs ORDER BY scope_key"
+    ).fetchall()
+    assert [row["scope_key"] for row in rows] == ["market-due"]
+    assert rows[0]["status"] == "scheduled"
+    assert int(rows[0]["claim_count"]) == 0
+
+    # The due-now row is immediately claimable by the next dispatcher tick.
+    claim = claim_due_t2_work(operations, now=NOW)
+    assert [job.market_id for job in claim.claimed] == ["market-due"]
+    assert claim.claimed[0].claim_count == 1
+    assert claim.claimed[0].command == (
+        "python trader.py daily-run --workflow wf-1 --market market-due "
+        "--source automation --read-only --hours 48 --json"
+    )
 
 
 def test_issue55_dispatch_before_due_time_performs_no_t2_work(operations):
