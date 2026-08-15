@@ -4818,3 +4818,54 @@ def test_issue54_base_scan_failure_preserves_durable_t2_scheduler_state(
     assert view.completed_keys == ("m001",)
     assert view.remaining_keys == ("m002",)
     storage.close()
+
+
+def test_issue54_expired_checkpoint_owner_is_not_resurrected_by_selection(
+    tmp_path,
+):
+    """Issue #54 R2 (review 4943983201 blocker 1, safety): an
+    `awaiting_t2_window + pending_action='research_t24'` workflow whose
+    manifest candidates are ALL past kickoff-60s must NOT be
+    resurrected by the canonical base selector — the #57 lifecycle
+    reconcile that `select_base_occurrence_workflow` runs FIRST
+    terminalizes it, so selection continues on the fresh live workflow.
+    The checkpoint-ownership rule never weakens the fail-closed
+    lifecycle semantics."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    checkpoint = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # A fresh live workflow the selection should continue on instead.
+    fresh_actions = FakeActions(
+        tmp_path / "runs-fresh",
+        candidates=(("m002", "market-2", NOW + timedelta(hours=30)),),
+    )
+    fresh_service = DailyOperationsService(operations, fresh_actions)
+    fresh = fresh_service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # Forge the exact post-partial-finalize checkpoint state, newest.
+    with operations.storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET status = 'active', "
+            "stage = 'awaiting_t2_window', "
+            "pending_action = 'research_t24', "
+            "updated_at = ? WHERE id = ?",
+            (
+                (NOW + timedelta(minutes=1)).isoformat().replace("+00:00", "Z"),
+                checkpoint.workflow_id,
+            ),
+        )
+    assert (
+        operations.latest_automation_pre_t2_workflow().id
+        == checkpoint.workflow_id
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    selected = service.select_base_occurrence_workflow(late)
+    assert selected is not None
+    assert selected.id == fresh.workflow_id
+    persisted = operations.load_workflow(checkpoint.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.pending_action is None
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 1
+    storage.close()

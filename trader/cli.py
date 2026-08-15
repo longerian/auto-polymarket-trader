@@ -410,7 +410,24 @@ class CodexTraderApp:
 
         service = self._operations_builder(self, 48)
         if workflow_id is None:
-            current = service.operations.latest_active_workflow()
+            # Issue #54 R2 (review 4943983201 blocker 1): the default
+            # owner is the same canonical unfinished-base selector the
+            # no-workflow base occurrence uses, so a post-mortem can
+            # never land on an unrelated newer workflow (e.g. a fresh
+            # interactive run) while the checkpointed automation base
+            # still owns durable unfinished T-24 research.
+            select_base = getattr(
+                service.operations,
+                "latest_automation_pre_t2_workflow",
+                None,
+            )
+            current = (
+                select_base()
+                if callable(select_base)
+                else service.operations.latest_active_workflow()
+            )
+            if current is None:
+                current = service.operations.latest_active_workflow()
             if current is None:
                 raise LookupError("no active operations workflow")
             workflow_id = current.id

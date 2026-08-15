@@ -79,7 +79,27 @@ class OperationsStorage:
     def latest_automation_pre_t2_workflow(
         self, *, updated_after: datetime | None = None
     ) -> WorkflowRun | None:
-        """Return an unfinished base run that still needs T-24 completion."""
+        """Return an unfinished base run that still needs T-24 completion.
+
+        Issue #54 R2 (review 4943983201, blocker 1): after the first
+        bounded batch is finalized, the base workflow sits at
+        ``awaiting_t2_window`` while it still owns durable unfinished
+        T-24 research (``pending_action = 'research_t24'`` — the exact
+        state ``_advance_t2`` persists for unfinished siblings). The
+        canonical base selector must keep owning that checkpoint owner,
+        so the next real no-workflow ``daily-run --source automation``
+        occurrence resumes the next batch instead of creating a second
+        base workflow whose scan would exclude — and strand — the
+        remaining still-future candidates.
+
+        Safety: an ``awaiting_t2_window`` workflow WITHOUT pending T-24
+        research (e.g. a pure T-2 window wait) is still not base
+        selection work, and one whose candidates all expired is
+        terminalized by the #57 lifecycle reconcile that every
+        no-workflow base selection runs first
+        (``select_base_occurrence_workflow``), so this selector never
+        resurrects a dead workflow.
+        """
         freshness = ""
         parameters: tuple[object, ...] = ()
         if updated_after is not None:
@@ -90,9 +110,15 @@ class OperationsStorage:
             SELECT * FROM workflow_runs
             WHERE source = 'automation'
               AND status IN ('active', 'waiting', 'failed')
-              AND stage IN (
-                  'created', 'syncing', 'health_checked', 'scanned',
-                  'awaiting_t24_research', 't24_finalized'
+              AND (
+                  stage IN (
+                      'created', 'syncing', 'health_checked', 'scanned',
+                      'awaiting_t24_research', 't24_finalized'
+                  )
+                  OR (
+                      stage = 'awaiting_t2_window'
+                      AND pending_action = 'research_t24'
+                  )
               )
               {freshness}
             ORDER BY updated_at DESC, id DESC
