@@ -105,6 +105,7 @@ class CodexTraderApp:
         live_builder: Callable[[], Any] = build_live_gateway_from_env,
         operations_builder: Callable[[Any, int], Any] | None = None,
         approval_builder: Callable[[Any], Any] | None = None,
+        wall_clock: Callable[[], datetime] | None = None,
     ):
         self.config = load_config(config_path)
         self.storage = Storage.open(Path(db_path))
@@ -119,6 +120,11 @@ class CodexTraderApp:
         self._operations_builder = operations_builder or _build_operations_service
         self._approval_builder = approval_builder or _build_approval_service
         self._approval: Any | None = None
+        # Issue #57 R2: the candidate-scoped approval clock is injectable
+        # so operator-facing status/approve/auto-execute enforce the
+        # candidate's usable window against a deterministic wall clock in
+        # tests while production reads the real one.
+        self._wall_clock = wall_clock or (lambda: datetime.now(UTC))
 
     @property
     def public(self) -> PublicPolymarket:
@@ -356,8 +362,8 @@ class CodexTraderApp:
             if current is None:
                 raise LookupError("no active operations workflow")
             workflow_id = current.id
-        now = datetime.now(UTC)
-        result = service.status(workflow_id)
+        now = self._wall_clock()
+        result = service.status(workflow_id, now=now)
         return self._operations_payload(
             result, now=now, remote_writes_allowed=False
         )
@@ -385,7 +391,9 @@ class CodexTraderApp:
                 "strategy_not_bound_to_candidate",
                 "strategy is not uniquely bound to a workflow candidate",
             ) from exc
-        workflow = service.status(workflow_id, candidate_key=candidate_key)
+        workflow = service.status(
+            workflow_id, candidate_key=candidate_key, now=self._wall_clock()
+        )
         if workflow.required_action != "approve_trade":
             raise SafeOperatorError(
                 "workflow_not_awaiting_approval",
@@ -449,7 +457,9 @@ class CodexTraderApp:
             }
         service = self._operations_builder(self, 48)
         candidate_key = service.candidate_key_for_market(workflow_id, market_id)
-        workflow = service.status(workflow_id, candidate_key=candidate_key)
+        workflow = service.status(
+            workflow_id, candidate_key=candidate_key, now=self._wall_clock()
+        )
         if workflow.required_action != "approve_trade":
             return {
                 "workflow_id": workflow_id,

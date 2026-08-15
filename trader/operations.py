@@ -206,6 +206,7 @@ class LifecycleProposal:
     workflow_id: str
     from_status: WorkflowStatus
     from_stage: WorkflowStage
+    from_updated_at: datetime
     terminal_reason: str
     evidence: Mapping[str, Any] = field(default_factory=dict)
 
@@ -300,6 +301,17 @@ class DailyOperationsService:
                 now=now,
                 candidate_key=candidate_key,
             )
+        # Issue #57 R2 (review blocker 1): the background occurrence owns
+        # one bounded lifecycle reconcile pass BEFORE any live workflow is
+        # reused/advanced. This single deterministic owner (the entry point
+        # for all base 8/20 point scans and T2 dispatcher candidate-scoped
+        # occurrences) ensures eligible historical zombies leave the active
+        # selectors without manual maintenance. The reconciler itself is
+        # fail-closed (never closes workflows with open usable windows,
+        # executing/monitoring stages, or execution_approvals evidence), so
+        # it can never interfere with a candidate currently being processed.
+        # See docs/scheduling.md for the documented integration contract.
+        self.reconcile_workflow_lifecycle(_utc_datetime(now))
         background_actions = self._require_background_actions()
         background_service = DailyOperationsService(
             self.operations,
@@ -475,11 +487,26 @@ class DailyOperationsService:
                         error=own.error or "T24 lineage is invalid",
                         evidence=own.evidence or {},
                     )
-                derived = self._candidate_scoped_status(run, candidate_key)
+                derived, candidate_window_expired = (
+                    self._candidate_scoped_approval_with_expiry(
+                        run, candidate_key, now
+                    )
+                )
                 if (
                     derived is not None
-                    and derived.required_action == "approve_trade"
+                    and (
+                        derived.required_action == "approve_trade"
+                        or candidate_window_expired
+                    )
                 ):
+                    # Issue #57 R2 (review blocker 2): a window-closed
+                    # candidate returns a terminal "none" result (never
+                    # approve_trade) instead of falling through to the
+                    # workflow-wide gate. Every other derivation keeps the
+                    # pre-R2 semantics: non-approval results fall through
+                    # to the WAITING-lineage transitions (stale-lineage
+                    # investigate, missing-research reopen, ...) exactly
+                    # as before.
                     return derived
             lineage = self._waiting_lineage(run.id)
             if lineage.state is _WaitingLineageState.CURRENT:
@@ -703,9 +730,22 @@ class DailyOperationsService:
                 skipped.append(expiry_skip)
         applied: tuple[LifecycleProposal, ...] = ()
         if not dry_run:
-            applied = tuple(
+            apply_results = [
                 self._apply_lifecycle_proposal(proposal, now)
                 for proposal in proposals
+            ]
+            applied = tuple(
+                result
+                for result in apply_results
+                if isinstance(result, LifecycleProposal)
+            )
+            # Issue #57 R2 (review blocker 3): proposals superseded
+            # between scan and apply are reported as skipped, never
+            # silently lost.
+            skipped.extend(
+                result
+                for result in apply_results
+                if isinstance(result, LifecycleSkip)
             )
         return LifecycleReconcileReport(
             now=now,
@@ -794,6 +834,7 @@ class DailyOperationsService:
             if run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
             else TERMINAL_REASON_ALL_CANDIDATES_EXPIRED
         )
+        from_updated_at = run.updated_at
         evidence = {
             "candidate_count": len(manifest.candidates),
             "expired_candidate_keys": sorted(cutoffs),
@@ -805,7 +846,12 @@ class DailyOperationsService:
         }
         return (
             LifecycleProposal(
-                run.id, run.status, run.stage, terminal_reason, evidence
+                run.id,
+                run.status,
+                run.stage,
+                from_updated_at,
+                terminal_reason,
+                evidence,
             ),
             None,
         )
@@ -839,28 +885,79 @@ class DailyOperationsService:
             run.id,
             run.status,
             run.stage,
+            run.updated_at,
             TERMINAL_REASON_RETIRED_TTL,
             evidence,
         )
 
     def _apply_lifecycle_proposal(
         self, proposal: LifecycleProposal, now: datetime
-    ) -> LifecycleProposal:
-        """Perform exactly one proposed terminal transition (issue #57).
+    ) -> LifecycleProposal | LifecycleSkip:
+        """Perform one proposed terminal transition with atomic recheck.
 
-        The transition itself only touches status/stage/pending_action —
+        Issue #57 R2 (review blocker 3): apply is guarded by a
+        compare-and-set. Under one BEGIN IMMEDIATE write transaction the
+        workflow row and its execution_approvals evidence are re-read
+        immediately before the terminal UPDATE; the proposal must still
+        match the observed status/stage/updated_at version and no
+        remote-execution evidence may have appeared since the scan. Any
+        mismatch fails closed as a reported skip and mutates nothing.
+
+        The guarded update touches only status/stage/pending_action;
         stage attempts, diagnostics history, artifacts, ``last_error``
-        and the failure counter are preserved as history. The audit
-        event carries the machine-readable terminal reason and the full
-        evidence that justified the closure."""
+        and the failure counter are preserved as history."""
         workflow_id = proposal.workflow_id
-        self._update_run(
-            workflow_id,
-            status=WorkflowStatus.COMPLETED,
-            stage=WorkflowStage.COMPLETED,
-            pending_action=None,
-            now=now,
-        )
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            try:
+                # Deserialized through the production loader on the SAME
+                # connection, i.e. inside this write transaction: the
+                # re-read observes exactly the state the guarded UPDATE
+                # below would act on.
+                current = self.operations.load_workflow(workflow_id)
+            except LookupError:
+                return LifecycleSkip(
+                    workflow_id,
+                    "lifecycle_workflow_disappeared",
+                    {"terminal_reason": proposal.terminal_reason},
+                )
+            approval_rows = conn.execute(
+                "SELECT status FROM execution_approvals "
+                "WHERE workflow_id = ? ORDER BY id",
+                (workflow_id,),
+            ).fetchall()
+            stale = (
+                current.status is not proposal.from_status
+                or current.stage is not proposal.from_stage
+                or current.updated_at != proposal.from_updated_at
+                or bool(approval_rows)
+            )
+            if stale:
+                return LifecycleSkip(
+                    workflow_id,
+                    "lifecycle_proposal_superseded",
+                    {
+                        "terminal_reason": proposal.terminal_reason,
+                        "from_status": proposal.from_status.value,
+                        "from_stage": proposal.from_stage.value,
+                        "current_status": current.status.value,
+                        "current_stage": current.stage.value,
+                        "has_execution_approvals": bool(approval_rows),
+                    },
+                )
+            conn.execute(
+                "UPDATE workflow_runs SET status = ?, stage = ?, "
+                "pending_action = NULL, updated_at = ? WHERE id = ?",
+                (
+                    WorkflowStatus.COMPLETED.value,
+                    WorkflowStage.COMPLETED.value,
+                    timestamp,
+                    workflow_id,
+                ),
+            )
+        # Audit and diagnostics are idempotent and run after the guarded
+        # commit; a process crash here loses only the audit metadata,
+        # not the terminal state transition.
         if proposal.terminal_reason in {
             TERMINAL_REASON_ALL_CANDIDATES_EXPIRED,
             TERMINAL_REASON_APPROVAL_EXPIRED,
@@ -1069,7 +1166,11 @@ class DailyOperationsService:
         )
 
     def status(
-        self, workflow_id: str, *, candidate_key: str | None = None
+        self,
+        workflow_id: str,
+        *,
+        candidate_key: str | None = None,
+        now: datetime | None = None,
     ) -> AdvanceResult:
         run = self.operations.load_workflow(workflow_id)
         if (
@@ -1096,7 +1197,11 @@ class DailyOperationsService:
                         blockers=(own.error or "T24 lineage is invalid",),
                         automation_directives=(),
                     )
-                derived = self._candidate_scoped_status(run, candidate_key)
+                derived, _window_expired = (
+                    self._candidate_scoped_approval_with_expiry(
+                        run, candidate_key, now
+                    )
+                )
                 if derived is not None:
                     return derived
             lineage = self._waiting_lineage(run.id)
@@ -1139,7 +1244,11 @@ class DailyOperationsService:
             # execute without waiting for later-kickoff candidates. Batch
             # workflow terminality/completion stays workflow-wide and is
             # still enforced by _all_candidates_terminal elsewhere.
-            derived = self._candidate_scoped_status(run, candidate_key)
+            derived, _window_expired = (
+                self._candidate_scoped_approval_with_expiry(
+                    run, candidate_key, now
+                )
+            )
             if derived is not None:
                 return derived
         return self._result(run, candidate_key=candidate_key)
@@ -2757,6 +2866,74 @@ class DailyOperationsService:
                 blockers=tuple(blockers) if blockers else ("preflight blocked",),
             )
         return None
+
+    def _candidate_scoped_approval_with_expiry(
+        self, run: WorkflowRun, candidate_key: str, now: datetime | None
+    ) -> tuple[AdvanceResult | None, bool]:
+        """Issue #57 R2 (review blocker 2): wall-clock expiry gates the
+        approve_trade ADVERTISEMENT only.
+
+        The #47/#53 evidence-chain derivation keeps its exact pre-R2
+        semantics for every non-approval outcome (stale-lineage
+        investigate, missing-research reopen, workflow-wide fallthrough),
+        so WAITING-lineage transitions for live work are untouched. Only
+        when the candidate's current evidence chain WOULD advertise
+        approve_trade does its own usable window (kickoff − 60s) get
+        checked: past that boundary the candidate-scoped view becomes a
+        terminal expired_no_trade result (approval advertising stops at
+        the candidate's own cutoff) and the returned flag tells callers
+        that this terminal view must short-circuit resume like the
+        approval it replaces.
+        """
+        derived = self._candidate_scoped_status(run, candidate_key)
+        if derived is None or derived.required_action != "approve_trade":
+            return derived, False
+        window_expired = self._candidate_scoped_window_expired(
+            run.id, candidate_key, now
+        )
+        if window_expired is not None:
+            return window_expired, True
+        return derived, False
+
+    def _candidate_scoped_window_expired(
+        self, workflow_id: str, candidate_key: str, now: datetime | None
+    ) -> AdvanceResult | None:
+        """Return a terminal result if the candidate's window closed.
+
+        Issue #57 R2 (review blocker 2): a candidate past its usable
+        window (kickoff-60s) is terminally expired_no_trade for
+        candidate-scoped approval purposes. Returns None if the window is
+        still open, the candidate cannot be resolved, or now is None
+        (legacy read-only path).
+        """
+        if now is None:
+            return None
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return None
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+            candidate = _candidate(manifest, candidate_key)
+        except (OSError, ValueError, LookupError):
+            return None
+        if not _candidate_window_closed(candidate, now):
+            return None
+        run = self.operations.load_workflow(workflow_id)
+        return self._result(
+            run,
+            candidate_key=candidate_key,
+            required_action="none",
+            blockers=(
+                f"candidate {candidate_key} passed its usable trading "
+                f"window (kickoff {candidate.kickoff_utc.isoformat()}); "
+                f"approval is expired (expired_no_trade)",
+            ),
+            automation_directives=(),
+        )
 
     def _artifacts(
         self, workflow_id: str, candidate_key: str | None

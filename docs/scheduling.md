@@ -204,10 +204,41 @@ evidence:
   active/latest selectors and health-facing live views.
 * **Fail closed** — a workflow with evidence of remote order state
   (stage `executing`/`monitoring`, or any `execution_approvals` row: an
-  unconconsumed approval may be mid-submission, a consumed one owns a
+  unconsumed approval may be mid-submission, a consumed one owns a
   live remote order) is **never** auto-terminalized. It is reported as
   skipped for explicit reconciliation; lifecycle GC is not a shortcut
   around remote-order reconciliation.
+
+### Automatic integration: the background occurrence owns reconcile
+
+There is no separate lifecycle cron. The **base/background occurrence**
+(`DailyOperationsService.resume(background=True)` — the entry point for
+all base 8/20 point scans and T-2 dispatcher candidate-scoped
+occurrences) runs **one bounded lifecycle reconcile pass before it
+selects or reuses any live workflow**. Eligible historical zombies
+therefore leave the active/latest selectors by themselves; the pass is
+fail-closed by construction (open usable windows, `executing`/
+`monitoring` stages, and `execution_approvals` evidence are never
+touched), so it cannot interfere with a candidate that is currently
+being processed. The `lifecycle-reconcile` CLI command remains for
+historical inspection and manual dry-run/apply of the same proposals.
+
+Two related R2 behaviors keep the reconcile honest at the edges:
+
+* **Candidate-scoped expiry** — `status`/`resume` accept the wall clock
+  (`now`). A candidate whose own usable window (kickoff − 60 s) has
+  closed gets a terminal `expired_no_trade` view instead of
+  `approve_trade` (candidate-scoped advertising stops at the candidate's
+  own cutoff), while later-kickoff siblings keep advertising. The check
+  gates only the approval advertisement; WAITING-lineage transitions
+  (new T-24 revision reopen, missing-research fallback) are unchanged.
+* **Atomic apply** — proposals are applied through a compare-and-set:
+  under one `BEGIN IMMEDIATE` write transaction the workflow row and its
+  `execution_approvals` evidence are re-read immediately before the
+  terminal `UPDATE`; the observed status/stage/`updated_at` must still
+  match the proposal and no execution evidence may have appeared. Any
+  mismatch fails closed as a reported skip (`lifecycle_proposal_superseded`)
+  and mutates nothing.
 
 Run it as a maintenance command (dry-run lists every proposal —
 workflow id, proposed terminal reason, and the evidence that justifies

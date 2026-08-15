@@ -171,7 +171,11 @@ class FakeOperationsService:
             preflight={"strategy_id": "strategy-1", "ready": True},
         )
 
-    def status(self, workflow_id, *, candidate_key=None):
+    def status(self, workflow_id, *, candidate_key=None, now=None):
+        # Issue #57 R2: the CLI passes its wall clock so candidate-scoped
+        # expiry is enforced for operator actions; the fake records the
+        # same call shape it always did.
+        _ = now
         self.calls.append(("status", workflow_id, candidate_key))
         return _operations_result(
             source=WorkflowSource.INTERACTIVE,
@@ -1571,6 +1575,9 @@ def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
         live_builder=lambda: FakeLive(),
         operations_builder=lambda _app, _hours: service,
         approval_builder=lambda _app: FakeApprovalService(),
+        # Issue #57 R2: deterministic operator wall clock at the test's
+        # era (m001 kickoff OPS_NOW+4h stays inside its usable window).
+        wall_clock=lambda: early,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -1694,6 +1701,9 @@ def test_daily_auto_execute_reaches_execution_despite_mutated_sibling_research(
         live_builder=lambda: FakeLive(),
         operations_builder=lambda _app, _hours: service,
         approval_builder=lambda _app: FakeApprovalService(),
+        # Issue #57 R2: deterministic operator wall clock at the test's
+        # era (m001 kickoff OPS_NOW+4h stays inside its usable window).
+        wall_clock=lambda: b_fire,
     )
     app.config.trading.mode = ExecutionMode.AUTO
     app.config.auto_trading.enabled = True
@@ -1769,6 +1779,10 @@ def _issue53_manual_approval_state(tmp_path):
         live_builder=lambda: live,
         operations_builder=lambda _app, _hours: service,
         approval_builder=lambda _app: approval,
+        # Issue #57 R2: deterministic operator wall clock at this
+        # fixture's era (b_fire; m001 kickoff OPS_NOW+4h is still inside
+        # its usable window), never the real wall clock.
+        wall_clock=lambda: b_fire,
     )
     return storage, service, created.workflow_id, approval, live, app
 
