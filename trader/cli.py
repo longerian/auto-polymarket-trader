@@ -14,7 +14,12 @@ from pydantic import BaseModel
 
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
-from trader.automation import reconcile_t2_occurrences
+from trader.automation import (
+    T2_DISPATCH_DEFAULT_BATCH,
+    dispatch_due_t2_work,
+    inspect_t2_dispatch_state,
+    reconcile_t2_occurrences,
+)
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
 from trader.config import load_config
@@ -508,6 +513,65 @@ class CodexTraderApp:
                     "automatic post-submit synchronization failed"
                 ]
         return payload
+
+    def t2_dispatch(
+        self,
+        *,
+        now_tick: bool,
+        inspect_only: bool,
+        batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Issue #55: fixed dispatcher tick over durable T-2 scheduler state.
+
+        Pure SQLite scheduling authority: reconcile missed/expired work,
+        claim due candidates with idempotent leases, and return the exact
+        read-only research commands for the Agent worker. Never touches a
+        remote service and never submits anything.
+        """
+
+        operations = OperationsStorage(self.storage)
+        moment = now or datetime.now(UTC)
+        if inspect_only:
+            state = inspect_t2_dispatch_state(operations, now=moment)
+            return {
+                "command": "t2-dispatch",
+                "mode": "inspect",
+                "remote_writes_allowed": False,
+                **state,
+            }
+        if not now_tick:
+            raise ValueError("t2-dispatch requires --now or --inspect")
+        result = dispatch_due_t2_work(
+            operations, now=moment, batch_size=batch_size
+        )
+        return {
+            "command": "t2-dispatch",
+            "mode": "tick",
+            "now": result.now.isoformat().replace("+00:00", "Z"),
+            "remote_writes_allowed": False,
+            "claimed": [
+                {
+                    "run_id": job.run_id,
+                    "workflow_id": job.workflow_id,
+                    "market_id": job.market_id,
+                    "scheduled_for": job.scheduled_for.isoformat().replace(
+                        "+00:00", "Z"
+                    ),
+                    "kickoff": job.kickoff.isoformat().replace("+00:00", "Z"),
+                    "lease_expires_at": job.lease_expires_at.isoformat().replace(
+                        "+00:00", "Z"
+                    ),
+                    "claim_count": job.claim_count,
+                    "prompt": job.prompt,
+                    "command": job.command,
+                }
+                for job in result.claimed
+            ],
+            "missed": list(result.missed),
+            "reconciled": list(result.reconciled),
+            "batch_size": batch_size,
+        }
 
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
         repaired_occurrences = reconcile_t2_occurrences(
@@ -1135,6 +1199,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         "diagnostics",
     }:
         result = _operations_envelope(args.command, result)
+    if isinstance(result, dict) and args.command == "t2-dispatch":
+        # The dispatcher Agent consumes this output; it is always canonical
+        # JSON regardless of --json for deterministic parsing.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and (
         (args.command == "daily-run" and args.source == "automation")
         or args.command in {"daily-status", "diagnostics"}
@@ -1232,6 +1301,30 @@ def _build_parser() -> argparse.ArgumentParser:
     daily_auto_execute.add_argument("--workflow", required=True)
     daily_auto_execute.add_argument("--market", required=True)
     daily_auto_execute.add_argument("--json", action="store_true")
+
+    t2_dispatch = subcommands.add_parser(
+        "t2-dispatch",
+        help=(
+            "fixed recurring dispatcher tick over durable T-2 work "
+            "(SQLite authority; never a remote write)"
+        ),
+    )
+    t2_dispatch.add_argument(
+        "--now",
+        action="store_true",
+        help="run one dispatcher tick: reconcile then claim due T-2 work",
+    )
+    t2_dispatch.add_argument(
+        "--inspect",
+        action="store_true",
+        help="read-only listing of durable T-2 scheduler state",
+    )
+    t2_dispatch.add_argument(
+        "--batch-size",
+        type=int,
+        default=T2_DISPATCH_DEFAULT_BATCH,
+    )
+    t2_dispatch.add_argument("--json", action="store_true")
 
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
@@ -1347,6 +1440,14 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.daily_auto_execute(
             workflow_id=args.workflow,
             market_id=args.market,
+        )
+    if args.command == "t2-dispatch":
+        if args.inspect == args.now:
+            raise ValueError("t2-dispatch requires exactly one of --now/--inspect")
+        return app.t2_dispatch(
+            now_tick=args.now,
+            inspect_only=args.inspect,
+            batch_size=args.batch_size,
         )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)
