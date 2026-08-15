@@ -742,6 +742,14 @@ class DailyOperationsService:
                 error=lineage.error or "T24 lineage is invalid",
                 evidence=lineage.evidence or {},
             )
+        if lineage.state is not _LineageState.MISSING:
+            # Issue #53: paper trail for kickoff-relative terminality —
+            # record the terminal expired_no_trade outcome of every
+            # window-closed candidate that never finalized T2 under its
+            # current lineage (idempotent per workflow/candidate).
+            self._record_closed_candidate_expiries(
+                run.id, manifest, lineage, now
+            )
         if lineage.state is _LineageState.MISSING:
             self._set_pending(run.id, "research_t24", now)
             return self._result(
@@ -754,7 +762,34 @@ class DailyOperationsService:
         # own research is present may be finalized now; siblings still
         # missing research keep research_t24 pending via _advance_t2's
         # batch view without blocking these candidates' own T-2 tracks.
-        digests = dict(lineage.digests)
+        # Window-closed candidates are excluded entirely (churn stop:
+        # late-arriving research for an expired candidate must not
+        # trigger batch re-finalization).
+        digests = self._active_research_digests(manifest, lineage, now)
+        if not digests:
+            self._set_pending(run.id, "research_t24", now)
+            return self._result(
+                self.operations.load_workflow(run.id),
+                required_action="research_t24",
+                artifacts=_artifact_paths(prepared.output),
+                automation_directives=(),
+            )
+        if self._finalize_covers_all(run.id, digests):
+            # Issue #53 churn stop: every active candidate's current
+            # research is already covered by a completed batch finalize
+            # (e.g. a sibling merely aged out of its window, or a restart
+            # after finalize) — advance without re-running finalize_t24.
+            self._update_run(
+                run.id,
+                status=WorkflowStatus.ACTIVE,
+                stage=WorkflowStage.AWAITING_T2_WINDOW,
+                pending_action=None,
+                now=now,
+            )
+            return self._result(
+                self.operations.load_workflow(run.id),
+                required_action="none",
+            )
         fingerprint = _t24_finalize_fingerprint(
             run.id,
             str(prepared.output["run_id"]),
@@ -809,13 +844,15 @@ class DailyOperationsService:
 
         if candidate_key is None:
             # Issue #53: batch-wide view. Siblings still missing their own
-            # T24 research keep research_t24 pending, but that no longer
-            # gates candidates whose research is already complete: their
-            # per-market T-2 tracks advance independently below.
+            # T24 research (and still inside their usable window) keep
+            # research_t24 pending, but that no longer gates candidates
+            # whose research is already complete: their per-market T-2
+            # tracks advance independently below.
             pending_research = tuple(
                 candidate.candidate_key
                 for candidate in manifest.candidates
                 if candidate.candidate_key not in digests
+                and not _candidate_window_closed(candidate, now)
             )
             if pending_research:
                 self._set_pending(run.id, "research_t24", now)
@@ -824,7 +861,10 @@ class DailyOperationsService:
                     required_action="research_t24",
                     automation_directives=directives,
                 )
-            if not self._finalize_is_current(run.id, prepared, digests):
+            finalize_digests = self._active_research_digests(
+                manifest, assessment, now
+            )
+            if not self._finalize_covers_all(run.id, finalize_digests):
                 return self._await_t24_research(run, now, candidate_key)
             self._set_pending(run.id, "wait_t2", now)
             return self._result(
@@ -841,6 +881,31 @@ class DailyOperationsService:
                 candidate_key=candidate_key,
                 required_action="wait_t2",
                 automation_directives=directives,
+            )
+
+        if _candidate_window_closed(candidate, now):
+            # Issue #53: kickoff-relative terminality. Past the usable
+            # trading window (kickoff − 60s, matching the T2 strategy
+            # expiry) the candidate can no longer produce or execute any
+            # strategy: it becomes terminally expired_no_trade and all
+            # research/finalize churn for it stops (requirements 5/6).
+            lineages = self._candidate_lineages(run.id, manifest, assessment)
+            lineage = lineages.get(candidate_key)
+            finalized = (
+                None
+                if lineage is None
+                else self._latest_attempt(
+                    run.id,
+                    WorkflowStage.T2_FINALIZED,
+                    "finalize_t2",
+                    candidate_key,
+                    lineage=lineage,
+                )
+            )
+            if finalized is None or finalized.output is None:
+                self._record_expired_no_trade(run.id, candidate, now)
+            return self._finish_without_recommendation(
+                run.id, now, candidate_key, directives
             )
 
         research_digest = digests.get(candidate_key)
@@ -1490,7 +1555,10 @@ class DailyOperationsService:
 
         Each candidate is checked against its own current T24 lineage
         fingerprint, so sibling research changes neither complete nor
-        un-complete another candidate's evidence chain.
+        un-complete another candidate's evidence chain. A candidate past
+        its usable trading window without a current-lineage T2 finalize
+        is terminally expired_no_trade (kickoff-relative terminality,
+        requirement 5), so the batch can never wait on it forever.
         """
         if assessment is None:
             assessment = self._assess_t24_lineage(workflow_id)
@@ -1514,6 +1582,11 @@ class DailyOperationsService:
                 )
             )
             if finalized is None or finalized.output is None:
+                if now is not None and _candidate_window_closed(
+                    candidate, now
+                ):
+                    # Issue #53: expired_no_trade terminal.
+                    continue
                 return False
             recommendations = finalized.output.get(
                 "recommended_strategy_ids", []
@@ -1530,8 +1603,69 @@ class DailyOperationsService:
                 lineage=lineage,
             )
             if preflight is None:
+                if now is not None and _candidate_window_closed(
+                    candidate, now
+                ):
+                    # Recommended but past the usable window: terminal;
+                    # _preflight_blockers reports the failure.
+                    continue
                 return False
         return True
+
+    def _active_research_digests(
+        self,
+        manifest: DailyManifest,
+        assessment: _T24LineageAssessment,
+        now: datetime,
+    ) -> dict[str, str]:
+        """Issue #53: research digests of candidates still inside their
+        usable trading window. Window-closed candidates are excluded so
+        late-arriving research for them cannot trigger batch
+        re-finalization (churn stop, requirement 6)."""
+        closed = {
+            candidate.candidate_key
+            for candidate in manifest.candidates
+            if _candidate_window_closed(candidate, now)
+        }
+        return {
+            key: digest
+            for key, digest in assessment.digests.items()
+            if key not in closed
+        }
+
+    def _record_expired_no_trade(
+        self,
+        workflow_id: str,
+        candidate: DailyCandidate,
+        now: datetime,
+    ) -> None:
+        """Record the terminal expired_no_trade outcome for a candidate
+        that passed its usable trading window without a current T2
+        finalization (Issue #53). Idempotent per workflow/candidate."""
+        payload = {
+            "workflow_id": workflow_id,
+            "candidate_key": candidate.candidate_key,
+            "market_id": candidate.market_id,
+            "kickoff_utc": candidate.kickoff_utc.isoformat().replace(
+                "+00:00", "Z"
+            ),
+            "reason": (
+                "usable trading window closed before T2 finalization"
+            ),
+        }
+        existing = self.operations.conn.execute(
+            "SELECT 1 FROM audit_events "
+            "WHERE kind = 'candidate_expired_no_trade' "
+            "AND json_extract(payload_json, '$.workflow_id') = ? "
+            "AND json_extract(payload_json, '$.candidate_key') = ? "
+            "LIMIT 1",
+            (workflow_id, candidate.candidate_key),
+        ).fetchone()
+        if existing is not None:
+            return
+        self.operations.storage.record_audit(
+            "candidate_expired_no_trade", payload, now
+        )
 
     def _candidate_lineages(
         self,
@@ -2123,29 +2257,44 @@ class DailyOperationsService:
             _file_digest(path),
         )
 
-    def _finalize_is_current(
+    def _finalize_covers_all(
+        self, workflow_id: str, digests: Mapping[str, str]
+    ) -> bool:
+        """Whether every given candidate's current research digest is
+        already covered by some completed finalize_t24 attempt (Issue #53
+        churn stop). Coverage is per candidate, so an unrelated sibling
+        aging out of its window — or a restart after finalize — never
+        triggers a redundant batch re-finalization."""
+        return all(
+            self._finalize_covers_digest(workflow_id, key, digest)
+            for key, digest in digests.items()
+        )
+
+    def _record_closed_candidate_expiries(
         self,
         workflow_id: str,
-        prepared: StageAttempt,
-        digests: Mapping[str, str],
-    ) -> bool:
-        """Whether a completed finalize_t24 exists for exactly the current
-        research digests (Issue #53)."""
-        fingerprint = _t24_finalize_fingerprint(
-            workflow_id,
-            str(prepared.output["run_id"]),
-            Path(str(prepared.output["candidates_json"])),
-            digests,
-        )
-        return (
-            self._latest_attempt(
-                workflow_id,
-                WorkflowStage.T24_FINALIZED,
-                "finalize_t24",
-                fingerprint=fingerprint,
+        manifest: DailyManifest,
+        assessment: _T24LineageAssessment,
+        now: datetime,
+    ) -> None:
+        lineages = self._candidate_lineages(workflow_id, manifest, assessment)
+        for candidate in manifest.candidates:
+            if not _candidate_window_closed(candidate, now):
+                continue
+            lineage = lineages.get(candidate.candidate_key)
+            finalized = (
+                None
+                if lineage is None
+                else self._latest_attempt(
+                    workflow_id,
+                    WorkflowStage.T2_FINALIZED,
+                    "finalize_t2",
+                    candidate.candidate_key,
+                    lineage=lineage,
+                )
             )
-            is not None
-        )
+            if finalized is None or finalized.output is None:
+                self._record_expired_no_trade(workflow_id, candidate, now)
 
     def _finalize_covers_digest(
         self, workflow_id: str, candidate_key: str, research_digest: str
@@ -2292,9 +2441,14 @@ class DailyOperationsService:
                     state=_WaitingLineageState.MISSING,
                     evidence={"missing_candidate": key},
                 )
+        # Note: the approval-freshness gate deliberately does NOT apply
+        # kickoff-relative terminality — it asks only "has the recorded
+        # evidence changed". Expiry-based terminality runs in the advance
+        # paths, which own the caller's clock (Issue #53).
         if not self._all_candidates_terminal(
             workflow_id,
             manifest,
+            now=None,
             assessment=current,
         ):
             return _WaitingLineageAssessment(
@@ -2367,6 +2521,17 @@ def _safe_operation_error(exc: Exception) -> str:
     if isinstance(exc, SafeOperatorError):
         return f"{exc.code}: {exc.public_message}"
     return f"{type(exc).__name__}: operation failed"
+
+
+def _candidate_window_closed(candidate: DailyCandidate, now: datetime) -> bool:
+    """Issue #53: kickoff-relative usable-window boundary.
+
+    Matches the T2 strategy expiry (kickoff − 60s): past this moment no
+    strategy can be persisted for the candidate (it would be born-expired)
+    or executed, so the candidate is terminally untradeable
+    (expired_no_trade) and must stop consuming research/finalize work.
+    """
+    return now >= candidate.kickoff_utc - timedelta(seconds=60)
 
 
 def _candidate_t24_lineage(
