@@ -302,6 +302,30 @@ class DailyOperationsService:
         if run.status is WorkflowStatus.WAITING:
             if run.stage is not WorkflowStage.AWAITING_TRADE_APPROVAL:
                 return self._result(run, candidate_key=candidate_key)
+            if candidate_key is not None:
+                # Issue #53 R2 (review blocker 2): a candidate-scoped
+                # resume at the approval gate evaluates that candidate's
+                # own evidence chain first. A still-approvable candidate
+                # stays approvable regardless of sibling state; only the
+                # candidate's own malformed research fails the whole
+                # chain closed here, exactly like the workflow-wide gate.
+                own = self._assess_t24_lineage(
+                    run.id, candidate_key=candidate_key
+                )
+                if own.state is _LineageState.INVALID:
+                    return self._fail_t24_lineage(
+                        run,
+                        now,
+                        candidate_key,
+                        error=own.error or "T24 lineage is invalid",
+                        evidence=own.evidence or {},
+                    )
+                derived = self._candidate_scoped_status(run, candidate_key)
+                if (
+                    derived is not None
+                    and derived.required_action == "approve_trade"
+                ):
+                    return derived
             lineage = self._waiting_lineage(run.id)
             if lineage.state is _WaitingLineageState.CURRENT:
                 return self._result(run, candidate_key=candidate_key)
@@ -544,6 +568,29 @@ class DailyOperationsService:
             run.status is WorkflowStatus.WAITING
             and run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
         ):
+            if candidate_key is not None:
+                # Issue #53 R2 (review blocker 2): a candidate-scoped
+                # status at the approval gate evaluates that candidate's
+                # own evidence chain first, so a changed/missing/
+                # malformed sibling fails the sibling closed without
+                # invalidating this candidate's unchanged approval. The
+                # candidate's own malformed research still fails closed
+                # exactly like the workflow-wide gate.
+                own = self._assess_t24_lineage(
+                    run.id, candidate_key=candidate_key
+                )
+                if own.state is _LineageState.INVALID:
+                    return self._result(
+                        run,
+                        candidate_key=candidate_key,
+                        stage=WorkflowStage.AWAITING_T24_RESEARCH,
+                        required_action="investigate",
+                        blockers=(own.error or "T24 lineage is invalid",),
+                        automation_directives=(),
+                    )
+                derived = self._candidate_scoped_status(run, candidate_key)
+                if derived is not None:
+                    return derived
             lineage = self._waiting_lineage(run.id)
             if lineage.state is _WaitingLineageState.MISSING:
                 return self._result(
@@ -733,7 +780,9 @@ class DailyOperationsService:
                 artifacts=_artifact_paths(prepared.output),
                 automation_directives=(),
             )
-        lineage = self._assess_t24_lineage(run.id)
+        lineage = self._assess_t24_lineage(
+            run.id, candidate_key=candidate_key
+        )
         if lineage.state is _LineageState.INVALID:
             return self._fail_t24_lineage(
                 run,
@@ -831,7 +880,12 @@ class DailyOperationsService:
         directives = _t2_directives(
             run.id, manifest, auto_execute=self.auto_execute
         )
-        assessment = self._assess_t24_lineage(run.id)
+        # Issue #53 R2 (review blocker 2): a candidate-scoped T-2 track
+        # assesses only its own research chain: a malformed sibling file
+        # must fail that sibling closed, never this candidate's path.
+        assessment = self._assess_t24_lineage(
+            run.id, candidate_key=candidate_key
+        )
         if assessment.state is _LineageState.INVALID:
             return self._fail_t24_lineage(
                 run,
@@ -1969,7 +2023,12 @@ class DailyOperationsService:
         if prepared is None or prepared.output is None:
             return None
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
-        assessment = self._assess_t24_lineage(workflow_id)
+        # Issue #53 R2: candidate-scoped approval context ignores a
+        # malformed sibling's research (that sibling fails closed on its
+        # own); the workflow-wide context keeps the strict gate.
+        assessment = self._assess_t24_lineage(
+            workflow_id, candidate_key=candidate_key
+        )
         if assessment.state is _LineageState.INVALID:
             return None
         lineages = self._candidate_lineages(
@@ -2192,7 +2251,9 @@ class DailyOperationsService:
         )
         if attempt is not None and attempt.output is not None:
             artifacts.update(_artifact_paths(attempt.output))
-        assessment = self._assess_t24_lineage(workflow_id)
+        assessment = self._assess_t24_lineage(
+            workflow_id, candidate_key=candidate_key
+        )
         candidate_lineage = (
             None
             if candidate_key is None
@@ -2338,7 +2399,7 @@ class DailyOperationsService:
         return False
 
     def _assess_t24_lineage(
-        self, workflow_id: str
+        self, workflow_id: str, *, candidate_key: str | None = None
     ) -> _T24LineageAssessment:
         """Issue #53: per-candidate T24 research assessment.
 
@@ -2349,8 +2410,14 @@ class DailyOperationsService:
         mapping. The assessment is VALID as soon as one candidate has
         research (that candidate can finalize and enter its own T-2
         track) and MISSING only when no candidate has research yet.
-        Malformed present research still fails the whole assessment
-        closed (INVALID), exactly as before.
+
+        Issue #53 R2 (review blocker 2): pass ``candidate_key`` to scope
+        the malformed-research classification to that candidate's own
+        path. A malformed file of a *different* candidate is treated
+        like missing research for it (absent from ``digests``, recorded
+        in evidence) and must never invalidate this candidate's chain;
+        the named candidate's own malformed research still fails the
+        assessment closed (INVALID), exactly as before.
         """
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
@@ -2379,6 +2446,8 @@ class DailyOperationsService:
             )
         research_files: dict[str, str] = {}
         missing: list[str] = []
+        malformed: list[str] = []
+        evidence: dict[str, Any] = {}
         for candidate in manifest.candidates:
             path = research_dir / f"{candidate.candidate_key}.json"
             if not path.is_file():
@@ -2392,31 +2461,44 @@ class DailyOperationsService:
             except FileNotFoundError:
                 missing.append(str(path))
             except (OSError, UnicodeError, ValueError) as exc:
-                return _T24LineageAssessment(
-                    state=_LineageState.INVALID,
-                    error=(
-                        "T24 research is malformed or unreadable: "
-                        f"{path}: {type(exc).__name__}"
-                    ),
-                    evidence={
-                        "path": str(path),
-                        "error_type": type(exc).__name__,
-                    },
-                )
+                if (
+                    candidate_key is None
+                    or candidate.candidate_key == candidate_key
+                ):
+                    return _T24LineageAssessment(
+                        state=_LineageState.INVALID,
+                        error=(
+                            "T24 research is malformed or unreadable: "
+                            f"{path}: {type(exc).__name__}"
+                        ),
+                        evidence={
+                            "path": str(path),
+                            "error_type": type(exc).__name__,
+                        },
+                    )
+                # Issue #53 R2: a malformed sibling's research fails that
+                # sibling closed (absent from digests, like missing
+                # research) without invalidating the requested
+                # candidate's own path.
+                malformed.append(str(path))
         run_id = str(prepared.output["run_id"])
+        if missing:
+            evidence["missing_research"] = missing
+        if malformed:
+            evidence["malformed_research"] = malformed
         if not research_files:
             return _T24LineageAssessment(
                 state=_LineageState.MISSING,
                 manifest=manifest,
                 run_id=run_id,
-                evidence={"missing_research": missing},
+                evidence=dict(evidence),
                 digests={},
             )
         return _T24LineageAssessment(
             state=_LineageState.VALID,
             manifest=manifest,
             run_id=run_id,
-            evidence={"missing_research": missing},
+            evidence=dict(evidence),
             digests=research_files,
         )
 
