@@ -625,6 +625,7 @@ def test_help_lists_all_commands(capsys):
         "daily-status",
         "daily-approve",
         "daily-auto-execute",
+        "t2-dispatch",
         "diagnostics",
         "settle",
         "health",
@@ -932,3 +933,83 @@ def test_untrusted_operations_error_does_not_leak_exception_text(
     assert sentinel not in captured.out
     assert sentinel not in captured.err
     assert type(error).__name__ in captured.err
+
+
+# ── Issue #55: fixed recurring dispatcher CLI ──
+
+
+class FakeT2DispatchCliApp:
+    def __init__(self, payload):
+        self.payload = payload
+        self.calls = []
+
+    def t2_dispatch(self, **kwargs):
+        self.calls.append(kwargs)
+        return self.payload
+
+
+def test_issue55_t2_dispatch_tick_outputs_canonical_json(capsys):
+    from trader.cli import main
+
+    app = FakeT2DispatchCliApp(
+        {
+            "command": "t2-dispatch",
+            "mode": "tick",
+            "claimed": [],
+            "missed": [],
+            "reconciled": [],
+            "remote_writes_allowed": False,
+        }
+    )
+
+    # JSON is emitted even without --json (dispatcher Agent parsing contract).
+    assert main(["t2-dispatch", "--now", "--batch-size", "5"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["command"] == "t2-dispatch"
+    assert payload["mode"] == "tick"
+    assert payload["remote_writes_allowed"] is False
+    assert app.calls[0]["now_tick"] is True
+    assert app.calls[0]["inspect_only"] is False
+    assert app.calls[0]["batch_size"] == 5
+
+
+def test_issue55_t2_dispatch_inspect_and_mode_validation(capsys):
+    from trader.cli import main
+
+    app = FakeT2DispatchCliApp(
+        {
+            "command": "t2-dispatch",
+            "mode": "inspect",
+            "remote_writes_allowed": False,
+        }
+    )
+
+    assert main(["t2-dispatch", "--inspect", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["mode"] == "inspect"
+    assert app.calls[0]["inspect_only"] is True
+
+    # Exactly one of --now/--inspect is required.
+    assert main(["t2-dispatch"], app=app) == 2
+    assert app.calls == [app.calls[0]]
+    assert main(["t2-dispatch", "--now", "--inspect"], app=app) == 2
+    assert len(app.calls) == 1
+    err = capsys.readouterr().err
+    assert "request rejected" in err
+
+
+def test_issue55_t2_dispatch_never_requires_live_gateway(capsys):
+    from trader.cli import main
+
+    app = FakeCliApp()
+    app.live_gateway_build_count = 0
+    app.t2_dispatch = lambda **kwargs: {
+        "command": "t2-dispatch",
+        "mode": "tick",
+        "claimed": [],
+        "remote_writes_allowed": False,
+    }
+    assert main(["t2-dispatch", "--now"], app=app) == 0
+    assert app.live_gateway_build_count == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["remote_writes_allowed"] is False

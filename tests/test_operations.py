@@ -2818,3 +2818,132 @@ def test_issue53_candidate_key_for_strategy_binds_evidence_and_fails_closed(
     with pytest.raises(ValueError):
         service.candidate_key_for_strategy(workflow_id, "strategy-m001")
     storage.close()
+
+
+# ── Issue #55: durable T-2 scheduler state survives research Agent death ──
+
+
+def test_issue55_base_scan_persists_future_t2_jobs_despite_agent_timeout(
+    tmp_path,
+):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+            ("m003", "market-3", NOW + timedelta(hours=40)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    # The base occurrence completes only the scan; the long research phase
+    # has not run at all yet (the Agent would do it next and may time out).
+    first = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    assert first.required_action == "research_t24"
+    rows = storage.conn.execute(
+        """
+        SELECT scope_key, scheduled_for, status, claim_count, finding_json
+        FROM automation_runs WHERE kind = 't2' ORDER BY scheduled_for
+        """
+    ).fetchall()
+    assert [row["scope_key"] for row in rows] == [
+        "market-1",
+        "market-2",
+        "market-3",
+    ]
+    for row, candidate in zip(
+        rows, ("market-1", "market-2", "market-3"), strict=False
+    ):
+        assert row["status"] == "scheduled"
+        assert int(row["claim_count"]) == 0
+        assert json.loads(row["finding_json"])["required_action"] == "wait_t2"
+
+    # A later occurrence fails hard after research was written (the
+    # simulated Agent death): the durable scheduled work must still be
+    # there, untouched.
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    _write_research(actions, "m003")
+
+    def die_mid_research(run_id: str, now: datetime):
+        raise RuntimeError("research agent timed out")
+
+    actions.finalize_t24 = die_mid_research
+    failed = service.resume(
+        first.workflow_id, now=NOW + timedelta(minutes=5), background=True
+    )
+    assert failed.status is WorkflowStatus.BLOCKED
+    assert failed.required_action == "investigate"
+    rows = storage.conn.execute(
+        "SELECT scope_key, status FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scheduled_for"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("market-1", "scheduled"),
+        ("market-2", "scheduled"),
+        ("market-3", "scheduled"),
+    ]
+    storage.close()
+
+
+def test_issue55_base_occurrence_repersists_directives_idempotently(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=24)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    first = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    service.resume(first.workflow_id, now=NOW + timedelta(minutes=10), background=True)
+    service.resume(first.workflow_id, now=NOW + timedelta(minutes=20), background=True)
+
+    # Repeated base occurrences never duplicate durable scheduled rows, and a
+    # claimed row keeps its claim through later base scans.
+    rows = storage.conn.execute(
+        "SELECT scope_key, status FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scheduled_for"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("market-1", "scheduled"),
+        ("market-2", "scheduled"),
+    ]
+    storage.close()
+
+
+def test_issue55_scan_does_not_persist_past_t2_moments(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-future", NOW + timedelta(hours=24)),
+            ("m002", "market-imminent", NOW + timedelta(hours=1)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+
+    service.create(source=WorkflowSource.AUTOMATION, now=NOW, background=True)
+
+    rows = storage.conn.execute(
+        "SELECT scope_key FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scope_key"
+    ).fetchall()
+    # market-imminent's T-2 moment (kickoff-2h) already passed; the base
+    # occurrence itself owns that candidate instead of the durable scheduler.
+    assert [row["scope_key"] for row in rows] == ["market-future"]
+    storage.close()

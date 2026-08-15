@@ -532,3 +532,487 @@ def test_concurrent_t2_terminal_transitions_are_atomic(
         assert diagnostic["status"] == "resolved"
         assert diagnostic["occurrence_count"] == 1
     primary_storage.close()
+
+
+# ── Issue #55: durable T-2 scheduler state + fixed recurring dispatcher ──
+
+from trader.automation import (  # noqa: E402
+    T2_DISPATCH_DEFAULT_BATCH,
+    T2_DISPATCH_LEASE_MINUTES,
+    T2_DISPATCH_MAX_CLAIMS,
+    automation_run_id,
+    claim_due_t2_work,
+    dispatch_due_t2_work,
+    inspect_t2_dispatch_state,
+    persist_future_t2_directives,
+)
+
+
+def _persist_scheduled_market(
+    operations, market_id: str, kickoff: datetime, *, now: datetime = NOW
+) -> str:
+    directive = build_t2_directive("wf-1", market_id, kickoff)
+    persisted = persist_future_t2_directives(operations, (directive,), now=now)
+    assert len(persisted) == 1
+    return persisted[0]
+
+
+def test_issue55_persist_is_idempotent_and_never_downgrades_state(operations):
+    kickoff = NOW + timedelta(hours=6)
+    directive = build_t2_directive("wf-1", "market-1", kickoff)
+
+    first = persist_future_t2_directives(operations, (directive,), now=NOW)
+    second = persist_future_t2_directives(operations, (directive,), now=NOW)
+
+    assert first == (automation_run_id(directive),)
+    assert second == ()
+    row = operations.conn.execute(
+        "SELECT status, started_at, completed_at, claim_count, finding_json "
+        "FROM automation_runs"
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert row["started_at"] is None
+    assert row["completed_at"] is None
+    assert row["claim_count"] == 0
+    finding = json.loads(row["finding_json"])
+    assert finding["required_action"] == "wait_t2"
+    assert finding["market_id"] == "market-1"
+    assert finding["kickoff"] == kickoff.isoformat().replace("+00:00", "Z")
+
+    # A claimed (running) row must never be downgraded by re-persisting.
+    claim_due_t2_work(operations, now=kickoff - timedelta(hours=2))
+    third = persist_future_t2_directives(operations, (directive,), now=NOW)
+    assert third == ()
+    status = operations.conn.execute(
+        "SELECT status FROM automation_runs"
+    ).fetchone()["status"]
+    assert status == "running"
+
+
+def test_issue55_persist_skips_directives_already_past_their_t2_moment(
+    operations,
+):
+    directive = build_t2_directive(
+        "wf-1", "market-late", NOW + timedelta(hours=1)
+    )
+    persisted = persist_future_t2_directives(
+        operations, (directive,), now=NOW
+    )
+    assert persisted == ()
+    assert operations.storage.scalar("SELECT COUNT(*) FROM automation_runs") == 0
+
+
+def test_issue55_dispatch_before_due_time_performs_no_t2_work(operations):
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+
+    result = dispatch_due_t2_work(
+        operations, now=kickoff - timedelta(hours=2, minutes=5)
+    )
+
+    assert result.claimed == ()
+    assert result.missed == ()
+    assert result.reconciled == ()
+    row = operations.conn.execute(
+        "SELECT status, claimed_at, lease_expires_at, claim_count "
+        "FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+    assert row["lease_expires_at"] is None
+    assert row["claim_count"] == 0
+
+
+def test_issue55_dispatch_claims_each_due_candidate_at_most_once(operations):
+    kickoff = NOW + timedelta(hours=6)
+    scheduled_for = kickoff - timedelta(hours=2)
+    _persist_scheduled_market(operations, "market-1", kickoff)
+
+    claim = claim_due_t2_work(operations, now=scheduled_for + timedelta(minutes=5))
+
+    assert len(claim.claimed) == 1
+    job = claim.claimed[0]
+    assert job.market_id == "market-1"
+    assert job.workflow_id == "wf-1"
+    assert job.scheduled_for == scheduled_for
+    assert job.kickoff == kickoff
+    assert job.claim_count == 1
+    assert (
+        job.lease_expires_at - (scheduled_for + timedelta(minutes=5))
+    ).total_seconds() == T2_DISPATCH_LEASE_MINUTES * 60
+    assert job.command == (
+        "python trader.py daily-run --workflow wf-1 --market market-1 "
+        "--source automation --read-only --hours 48 --json"
+    )
+    assert job.prompt.startswith(
+        "Invoke $run-polymarket-daily for workflow wf-1 and market market-1"
+    )
+    row = operations.conn.execute(
+        "SELECT status, claimed_at, lease_expires_at, claim_count "
+        "FROM automation_runs WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert row["status"] == "running"
+    assert row["claimed_at"] is not None
+    assert int(row["claim_count"]) == 1
+
+    replay = claim_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=6)
+    )
+    assert replay.claimed == ()
+
+
+def test_issue55_claim_is_ordered_by_kickoff_and_bounded(operations):
+    _persist_scheduled_market(
+        operations, "market-late", NOW + timedelta(hours=10)
+    )
+    _persist_scheduled_market(
+        operations, "market-early", NOW + timedelta(hours=4)
+    )
+    _persist_scheduled_market(
+        operations, "market-mid", NOW + timedelta(hours=5)
+    )
+
+    claim = claim_due_t2_work(
+        operations,
+        now=NOW + timedelta(hours=3, minutes=5),
+        batch_size=2,
+    )
+
+    assert [job.market_id for job in claim.claimed] == [
+        "market-early",
+        "market-mid",
+    ]
+    # market-late is not due yet (scheduled_for = NOW+8h).
+    assert (
+        claim_due_t2_work(
+            operations, now=NOW + timedelta(hours=4), batch_size=2
+        ).claimed
+        == ()
+    )
+    late = claim_due_t2_work(
+        operations, now=NOW + timedelta(hours=8, minutes=2), batch_size=2
+    )
+    assert [job.market_id for job in late.claimed] == ["market-late"]
+
+
+def test_issue55_overlapping_dispatcher_ticks_cannot_double_claim(tmp_path):
+    db_path = tmp_path / "overlap.db"
+    primary_storage = Storage.open(db_path)
+    primary_storage.initialize()
+    primary = OperationsStorage(primary_storage)
+    primary.create_workflow("wf-1", WorkflowSource.AUTOMATION, NOW)
+    kickoff = NOW + timedelta(hours=6)
+    directive = build_t2_directive("wf-1", "market-1", kickoff)
+    persist_future_t2_directives(primary, (directive,), now=NOW)
+    due = kickoff - timedelta(hours=2)
+    worker_started = threading.Event()
+    worker_errors: list[BaseException] = []
+
+    def second_tick() -> None:
+        secondary_storage = Storage.open(db_path)
+        secondary = OperationsStorage(secondary_storage)
+        worker_started.set()
+        try:
+            claim_due_t2_work(secondary, now=due + timedelta(seconds=1))
+        except BaseException as exc:  # surfaced in the parent assertion
+            worker_errors.append(exc)
+        finally:
+            secondary_storage.close()
+
+    thread = threading.Thread(target=second_tick)
+    thread.start()
+    assert worker_started.wait(timeout=2)
+    claim_due_t2_work(primary, now=due)
+    thread.join(timeout=5)
+    assert not thread.is_alive()
+    assert worker_errors == []
+
+    row = primary.conn.execute(
+        "SELECT status, claim_count FROM automation_runs"
+    ).fetchone()
+    assert row["status"] == "running"
+    assert int(row["claim_count"]) == 1
+    primary_storage.close()
+
+
+def test_issue55_agent_failure_recovery_is_bounded_by_claim_budget(operations):
+    kickoff = NOW + timedelta(hours=12)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    # First claim happens within the 30-minute grace window.
+    moment = scheduled_for + timedelta(minutes=5)
+    first = claim_due_t2_work(operations, now=moment)
+    assert len(first.claimed) == 1
+    assert first.claimed[0].run_id == run_id
+    assert first.claimed[0].claim_count == 1
+
+    # The Agent process dies without recording any result; the lease
+    # expires and a later dispatcher tick recovers the same work once.
+    moment += timedelta(minutes=T2_DISPATCH_LEASE_MINUTES + 5)
+    recovered = dispatch_due_t2_work(operations, now=moment)
+    assert len(recovered.claimed) == 1
+    assert recovered.claimed[0].run_id == run_id
+    assert recovered.claimed[0].claim_count == 2
+
+    # The second lease expires after kickoff: the window is gone, the row
+    # fails closed as missed with the normal blocker, and no later tick
+    # ever reclaims it (bounded recovery, no infinite loop).
+    moment += timedelta(minutes=T2_DISPATCH_LEASE_MINUTES + 5)
+    exhausted = dispatch_due_t2_work(operations, now=moment)
+    assert exhausted.claimed == ()
+    row = operations.conn.execute(
+        "SELECT status, claim_count, completed_at, finding_json "
+        "FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "missed"
+    assert int(row["claim_count"]) == 2
+    assert row["completed_at"] is not None
+    assert json.loads(row["finding_json"])["reason"] == "t2_window_passed"
+    assert (
+        operations.storage.scalar(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        )
+        == 1
+    )
+    later = dispatch_due_t2_work(
+        operations, now=moment + timedelta(hours=1)
+    )
+    assert later.claimed == ()  # no infinite loop
+
+
+def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
+    # Safety net: a due row that somehow reaches the hard claim budget is
+    # marked missed instead of being claimed a fourth time.
+    kickoff = NOW + timedelta(hours=12)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    with operations.storage.transaction() as conn:
+        conn.execute(
+            "UPDATE automation_runs SET claim_count = ? WHERE id = ?",
+            (T2_DISPATCH_MAX_CLAIMS, run_id),
+        )
+
+    claim = claim_due_t2_work(
+        operations, now=kickoff - timedelta(hours=1)
+    )
+
+    assert claim.claimed == ()
+    assert claim.missed == (run_id,)
+    row = operations.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "missed"
+    assert (
+        json.loads(row["finding_json"])["reason"] == "t2_claims_exhausted"
+    )
+
+
+def test_issue55_never_claimed_candidate_is_missed_with_existing_semantics(
+    operations,
+):
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    # Dispatcher down past the 30-minute grace window.
+    result = dispatch_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=31)
+    )
+
+    assert result.claimed == ()
+    assert result.missed == ()
+    assert result.reconciled == (run_id,)
+    row = operations.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    diagnostic = operations.conn.execute(
+        "SELECT status, evidence_json FROM diagnostics "
+        "WHERE code = 't2_recheck_missing'"
+    ).fetchone()
+    assert row["status"] == "missed"
+    assert diagnostic["status"] == "open"
+    assert json.loads(diagnostic["evidence_json"])["reason"] == "t2_overdue_grace"
+
+    # After scheduled_for + 2h the blocker resolves as expired-without-
+    # execution: never silently pending forever.
+    dispatch_due_t2_work(
+        operations, now=scheduled_for + timedelta(hours=2, minutes=1)
+    )
+    resolved = operations.conn.execute(
+        "SELECT status, resolved_at FROM diagnostics "
+        "WHERE code = 't2_recheck_missing'"
+    ).fetchone()
+    assert resolved["status"] == "resolved"
+    assert resolved["resolved_at"] is not None
+    resolution = operations.conn.execute(
+        """
+        SELECT de.evidence_json
+        FROM diagnostic_events de
+        JOIN diagnostics d ON d.id = de.diagnostic_id
+        WHERE d.code = 't2_recheck_missing' AND de.event_type = 'resolved'
+        """
+    ).fetchone()
+    assert (
+        json.loads(resolution["evidence_json"])["expired_without_execution"]
+        is True
+    )
+
+
+def test_issue55_claim_marks_window_passed_candidate_missed(operations):
+    # Safety net for rows that reach a claim with kickoff already past
+    # (e.g. hand-repaired state): fail closed instead of running late work.
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+
+    claim = claim_due_t2_work(operations, now=kickoff + timedelta(minutes=1))
+
+    assert claim.claimed == ()
+    assert claim.missed == (run_id,)
+    row = operations.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "missed"
+    assert json.loads(row["finding_json"])["reason"] == "t2_window_passed"
+    assert (
+        operations.storage.scalar(
+            "SELECT COUNT(*) FROM diagnostics "
+            "WHERE code = 't2_recheck_missing' AND status = 'open'"
+        )
+        == 1
+    )
+
+
+def test_issue55_running_occurrence_keeps_updating_the_durable_row(operations):
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    directive = build_t2_directive("wf-1", "market-1", kickoff)
+
+    claim = claim_due_t2_work(operations, now=scheduled_for + timedelta(minutes=5))
+    assert claim.claimed[0].run_id == run_id
+
+    # The Agent research loop records its occurrence on the same durable row
+    # (same deterministic run id), and the scheduler payload survives.
+    recorded = record_automation_result(
+        operations,
+        run_id=run_id,
+        directive=directive,
+        status="running",
+        finding={"required_action": "research_t2"},
+        now=scheduled_for + timedelta(minutes=10),
+    )
+    assert recorded == run_id
+    row = operations.conn.execute(
+        "SELECT status, claim_count, finding_json FROM automation_runs "
+        "WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    finding = json.loads(row["finding_json"])
+    assert row["status"] == "running"
+    assert int(row["claim_count"]) == 1
+    assert finding["required_action"] == "research_t2"
+    assert finding["prompt"].startswith("Invoke $run-polymarket-daily")
+    assert finding["kickoff"] == kickoff.isoformat().replace("+00:00", "Z")
+
+    record_automation_result(
+        operations,
+        run_id=run_id,
+        directive=directive,
+        status="completed",
+        finding={"required_action": "none"},
+        now=scheduled_for + timedelta(minutes=25),
+    )
+    row = operations.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    assert row["status"] == "completed"
+
+
+def test_issue55_inspect_reports_read_only_scheduler_state(operations):
+    kickoff = NOW + timedelta(hours=6)
+    _persist_scheduled_market(operations, "market-1", kickoff)
+    _persist_scheduled_market(
+        operations, "market-2", NOW + timedelta(hours=30)
+    )
+
+    state = inspect_t2_dispatch_state(
+        operations, now=kickoff - timedelta(hours=1, minutes=55)
+    )
+
+    assert state["status_counts"] == {"scheduled": 2}
+    assert state["due_now"] == 1
+    assert [job["market_id"] for job in state["jobs"]] == [
+        "market-1",
+        "market-2",
+    ]
+    assert state["jobs"][0]["due_now"] is True
+    assert state["jobs"][1]["due_now"] is False
+    assert state["jobs"][0]["max_claims"] == T2_DISPATCH_MAX_CLAIMS
+    assert operations.storage.scalar("SELECT COUNT(*) FROM automation_runs") == 2
+
+
+def test_issue55_batch_size_is_validated_and_bounded(operations):
+    with pytest.raises(ValueError, match="batch_size"):
+        claim_due_t2_work(operations, now=NOW, batch_size=0)
+    with pytest.raises(ValueError, match="batch_size"):
+        claim_due_t2_work(operations, now=NOW, batch_size=99)
+    assert T2_DISPATCH_DEFAULT_BATCH == 3
+    assert T2_DISPATCH_LEASE_MINUTES == 60
+
+
+def test_issue55_no_cron_write_or_one_shot_materialization_remains():
+    """Criterion 2: no code path needs OpenClaw cron-write permission."""
+    from conftest import PROJECT_ROOT
+
+    base_prompt = automation.BASE_AUTOMATION_PROMPT
+    assert "Scheduled task" not in base_prompt
+    assert "one-shot Scheduled" not in base_prompt
+    assert "cron or one-shot task" in base_prompt  # the prohibition itself
+    for forbidden in (
+        "sessiontarget",
+        "cron add",
+        "add_cron",
+        "create_cron",
+        "createcron",
+        "croncreate",
+        "openclaw cron",
+    ):
+        for path in (PROJECT_ROOT / "trader").glob("*.py"):
+            source = path.read_text(encoding="utf-8").lower()
+            assert forbidden not in source, (
+                f"{path.name} must not attempt platform cron creation "
+                f"({forbidden!r})"
+            )
+    skill = (
+        PROJECT_ROOT
+        / ".agents"
+        / "skills"
+        / "run-polymarket-daily"
+        / "references"
+        / "automation.md"
+    ).read_text(encoding="utf-8")
+    assert "cron add" not in skill
+    assert "Materialize" not in skill
+    assert "Scheduled task" not in skill
+
+
+def test_issue55_dispatch_preserves_execution_safety_boundaries(operations):
+    kickoff = NOW + timedelta(hours=6)
+    _persist_scheduled_market(operations, "market-1", kickoff)
+
+    claim = claim_due_t2_work(operations, now=kickoff - timedelta(hours=2))
+
+    for job in claim.claimed:
+        assert "--read-only" in job.command
+        assert "daily-auto-execute" not in job.command
+        assert "execute --strategy" not in job.command
+        assert "Never perform any remote write" in job.prompt
+    policy = BackgroundPolicy()
+    for action in ("submit", "cancel", "replace", "close", "reprice"):
+        with pytest.raises(PermissionError):
+            policy.assert_allowed(action)
