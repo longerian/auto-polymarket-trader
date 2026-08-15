@@ -1,7 +1,7 @@
 import json
 import re
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass, is_dataclass, replace
+from dataclasses import asdict, dataclass, field, is_dataclass, replace
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from enum import Enum
@@ -20,6 +20,7 @@ from trader.automation import (
     t2_scheduled_for,
 )
 from trader.daily import (
+    DailyCandidate,
     DailyFinalizeResult,
     DailyManifest,
     DailyPrepareResult,
@@ -119,10 +120,14 @@ class _LineageState(Enum):
 @dataclass(frozen=True)
 class _T24LineageAssessment:
     state: _LineageState
-    fingerprint: str | None = None
     manifest: DailyManifest | None = None
     error: str | None = None
     evidence: Mapping[str, Any] | None = None
+    run_id: str | None = None
+    # Issue #53: per-candidate T24 research digests for every candidate
+    # whose research file is present and readable. Missing siblings are
+    # simply absent from this mapping instead of invalidating the batch.
+    digests: Mapping[str, str] = field(default_factory=dict)
 
 
 class _WaitingLineageState(Enum):
@@ -729,14 +734,6 @@ class DailyOperationsService:
                 automation_directives=(),
             )
         lineage = self._assess_t24_lineage(run.id)
-        if lineage.state is _LineageState.MISSING:
-            self._set_pending(run.id, "research_t24", now)
-            return self._result(
-                self.operations.load_workflow(run.id),
-                required_action="research_t24",
-                artifacts=_artifact_paths(prepared.output),
-                automation_directives=(),
-            )
         if lineage.state is _LineageState.INVALID:
             return self._fail_t24_lineage(
                 run,
@@ -745,9 +742,25 @@ class DailyOperationsService:
                 error=lineage.error or "T24 lineage is invalid",
                 evidence=lineage.evidence or {},
             )
-        if lineage.fingerprint is None:
-            raise AssertionError("valid T24 lineage requires a fingerprint")
-        fingerprint = lineage.fingerprint
+        if lineage.state is _LineageState.MISSING:
+            self._set_pending(run.id, "research_t24", now)
+            return self._result(
+                self.operations.load_workflow(run.id),
+                required_action="research_t24",
+                artifacts=_artifact_paths(prepared.output),
+                automation_directives=(),
+            )
+        # Issue #53: candidate-progressive T24 gate. Any candidate whose
+        # own research is present may be finalized now; siblings still
+        # missing research keep research_t24 pending via _advance_t2's
+        # batch view without blocking these candidates' own T-2 tracks.
+        digests = dict(lineage.digests)
+        fingerprint = _t24_finalize_fingerprint(
+            run.id,
+            str(prepared.output["run_id"]),
+            Path(str(prepared.output["candidates_json"])),
+            digests,
+        )
         _, outcome = self._perform(
             run,
             stage=WorkflowStage.T24_FINALIZED,
@@ -758,7 +771,10 @@ class DailyOperationsService:
             next_stage=WorkflowStage.AWAITING_T2_WINDOW,
             now=now,
             operation="finalize_t24",
-            extra_output={"research_fingerprint": fingerprint},
+            extra_output={
+                "research_fingerprint": fingerprint,
+                "research_digests": digests,
+            },
         )
         return outcome
 
@@ -774,48 +790,49 @@ class DailyOperationsService:
                 required_action="investigate",
                 blockers=("T24 preparation output is missing",),
             )
-        manifest_path = Path(str(prepared.output["candidates_json"]))
-        manifest = _load_manifest(manifest_path)
-        research_state = _research_inputs(
-            manifest_path, Path(str(prepared.output["research_dir"]))
-        )
-        current_t24_fingerprint = (
-            None
-            if research_state is None
-            else _fingerprint(
-                {
-                    "stage": "finalize_t24",
-                    "workflow_id": run.id,
-                    "run_id": prepared.output["run_id"],
-                    "research": research_state,
-                }
-            )
-        )
-        current_t24 = (
-            None
-            if current_t24_fingerprint is None
-            else self._latest_attempt(
-                run.id,
-                WorkflowStage.T24_FINALIZED,
-                "finalize_t24",
-                fingerprint=current_t24_fingerprint,
-            )
-        )
-        if current_t24 is None:
-            return self._await_t24_research(run, now, candidate_key)
-
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        if not manifest.candidates:
+            return self._report_and_complete(run, now, None)
         directives = _t2_directives(
             run.id, manifest, auto_execute=self.auto_execute
         )
-        if not manifest.candidates:
-            return self._report_and_complete(run, now, None)
+        assessment = self._assess_t24_lineage(run.id)
+        if assessment.state is _LineageState.INVALID:
+            return self._fail_t24_lineage(
+                run,
+                now,
+                candidate_key,
+                error=assessment.error or "T24 lineage is invalid",
+                evidence=assessment.evidence or {},
+            )
+        digests = dict(assessment.digests)
+
         if candidate_key is None:
+            # Issue #53: batch-wide view. Siblings still missing their own
+            # T24 research keep research_t24 pending, but that no longer
+            # gates candidates whose research is already complete: their
+            # per-market T-2 tracks advance independently below.
+            pending_research = tuple(
+                candidate.candidate_key
+                for candidate in manifest.candidates
+                if candidate.candidate_key not in digests
+            )
+            if pending_research:
+                self._set_pending(run.id, "research_t24", now)
+                return self._result(
+                    self.operations.load_workflow(run.id),
+                    required_action="research_t24",
+                    automation_directives=directives,
+                )
+            if not self._finalize_is_current(run.id, prepared, digests):
+                return self._await_t24_research(run, now, candidate_key)
             self._set_pending(run.id, "wait_t2", now)
             return self._result(
                 self.operations.load_workflow(run.id),
                 required_action="wait_t2",
                 automation_directives=directives,
             )
+
         candidate = _candidate(manifest, candidate_key)
         scheduled_for = t2_scheduled_for(candidate.kickoff_utc)
         if now < scheduled_for:
@@ -825,6 +842,35 @@ class DailyOperationsService:
                 required_action="wait_t2",
                 automation_directives=directives,
             )
+
+        research_digest = digests.get(candidate_key)
+        if research_digest is None:
+            # Issue #53: only this candidate's own missing T24 research
+            # blocks its own T-2 track (fail closed); its siblings'
+            # tracks are unaffected.
+            self._set_pending(run.id, "research_t24", now)
+            return self._result(
+                self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
+                required_action="research_t24",
+                automation_directives=directives,
+            )
+        # Issue #53: candidate-scoped T24 lineage. The fingerprint chains
+        # this candidate's T2 track to its own T24 research digest only:
+        # sibling research arriving or changing later never invalidates
+        # this candidate's completed T2/preflight evidence, while any
+        # change to this candidate's own research changes the lineage and
+        # fails its downstream chain closed.
+        current_t24_fingerprint = _candidate_t24_lineage(
+            run.id, str(prepared.output["run_id"]), candidate, research_digest
+        )
+        if not self._finalize_covers_digest(
+            run.id, candidate_key, research_digest
+        ):
+            # A completed batch finalize_t24 must cover this candidate's
+            # current research before its T-2 track may chain onto it;
+            # otherwise finalize now (idempotent per input fingerprint).
+            return self._await_t24_research(run, now, candidate_key)
 
         prepare_fingerprint = _fingerprint(
             {
@@ -931,7 +977,6 @@ class DailyOperationsService:
                 now,
                 candidate_key,
                 directives,
-                current_t24_fingerprint,
             )
         strategy_id = strategy_ids[0]
         plan_path = Path(str(finalized.output["plan_json"]))
@@ -951,7 +996,7 @@ class DailyOperationsService:
             if self._all_candidates_terminal(
                 run.id,
                 manifest,
-                lineage=current_t24_fingerprint,
+                assessment=assessment,
                 completing_candidate=candidate_key,
             )
             else WorkflowStage.AWAITING_T2_WINDOW
@@ -1001,18 +1046,15 @@ class DailyOperationsService:
         now: datetime,
         candidate_key: str,
         directives: tuple[AutomationDirective, ...],
-        lineage: str,
     ) -> AdvanceResult:
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
         if self._all_candidates_terminal(
-            workflow_id, manifest, lineage=lineage
+            workflow_id, manifest, now=now
         ):
-            if self._has_recommended_candidate(
-                workflow_id, manifest, lineage=lineage
-            ):
+            if self._has_recommended_candidate(workflow_id, manifest):
                 self._update_run(
                     workflow_id,
                     status=WorkflowStatus.WAITING,
@@ -1027,7 +1069,7 @@ class DailyOperationsService:
                     automation_directives=directives,
                 )
             preflight_blockers = self._preflight_blockers(
-                workflow_id, manifest, lineage=lineage
+                workflow_id, manifest
             )
             if preflight_blockers:
                 error = "; ".join(preflight_blockers)
@@ -1440,21 +1482,42 @@ class DailyOperationsService:
         workflow_id: str,
         manifest: DailyManifest,
         *,
-        lineage: str,
+        now: datetime | None = None,
+        assessment: _T24LineageAssessment | None = None,
         completing_candidate: str | None = None,
     ) -> bool:
+        """Issue #53: batch terminality under candidate-scoped lineages.
+
+        Each candidate is checked against its own current T24 lineage
+        fingerprint, so sibling research changes neither complete nor
+        un-complete another candidate's evidence chain.
+        """
+        if assessment is None:
+            assessment = self._assess_t24_lineage(workflow_id)
+        if assessment.state is _LineageState.INVALID:
+            return False
+        lineages = self._candidate_lineages(
+            workflow_id, manifest, assessment
+        )
         for candidate in manifest.candidates:
             key = candidate.candidate_key
-            finalized = self._latest_attempt(
-                workflow_id,
-                WorkflowStage.T2_FINALIZED,
-                "finalize_t2",
-                key,
-                lineage=lineage,
+            lineage = lineages.get(key)
+            finalized = (
+                None
+                if lineage is None
+                else self._latest_attempt(
+                    workflow_id,
+                    WorkflowStage.T2_FINALIZED,
+                    "finalize_t2",
+                    key,
+                    lineage=lineage,
+                )
             )
             if finalized is None or finalized.output is None:
                 return False
-            recommendations = finalized.output.get("recommended_strategy_ids", [])
+            recommendations = finalized.output.get(
+                "recommended_strategy_ids", []
+            )
             if not recommendations:
                 continue
             if key == completing_candidate:
@@ -1470,19 +1533,53 @@ class DailyOperationsService:
                 return False
         return True
 
+    def _candidate_lineages(
+        self,
+        workflow_id: str,
+        manifest: DailyManifest,
+        assessment: _T24LineageAssessment,
+    ) -> dict[str, str]:
+        """Map each candidate to its current candidate-scoped T24 lineage
+        (Issue #53); candidates whose own research is missing map to no
+        lineage and therefore have no valid downstream evidence."""
+        if assessment.run_id is None:
+            return {}
+        return {
+            candidate.candidate_key: _candidate_t24_lineage(
+                workflow_id,
+                assessment.run_id,
+                candidate,
+                assessment.digests[candidate.candidate_key],
+            )
+            for candidate in manifest.candidates
+            if candidate.candidate_key in assessment.digests
+        }
+
     def _has_recommended_candidate(
         self,
         workflow_id: str,
         manifest: DailyManifest,
         *,
-        lineage: str,
+        now: datetime | None = None,
+        assessment: _T24LineageAssessment | None = None,
     ) -> bool:
+        if assessment is None:
+            assessment = self._assess_t24_lineage(workflow_id)
+        if assessment.state is _LineageState.INVALID:
+            return False
+        lineages = self._candidate_lineages(
+            workflow_id, manifest, assessment
+        )
         for candidate in manifest.candidates:
+            key = candidate.candidate_key
+            lineage = lineages.get(key)
+            if lineage is None:
+                continue
             finalized = self._latest_attempt(
                 workflow_id,
                 WorkflowStage.T2_FINALIZED,
                 "finalize_t2",
-                candidate.candidate_key,
+                key,
                 lineage=lineage,
             )
             if finalized is None or finalized.output is None:
@@ -1493,7 +1590,7 @@ class DailyOperationsService:
                 workflow_id,
                 WorkflowStage.PREFLIGHT_READY,
                 "preflight",
-                candidate.candidate_key,
+                key,
                 lineage=lineage,
             )
             if (
@@ -1509,15 +1606,27 @@ class DailyOperationsService:
         workflow_id: str,
         manifest: DailyManifest,
         *,
-        lineage: str,
+        now: datetime | None = None,
+        assessment: _T24LineageAssessment | None = None,
     ) -> tuple[str, ...]:
+        if assessment is None:
+            assessment = self._assess_t24_lineage(workflow_id)
+        if assessment.state is _LineageState.INVALID:
+            return ()
+        lineages = self._candidate_lineages(
+            workflow_id, manifest, assessment
+        )
         blockers: list[str] = []
         for candidate in manifest.candidates:
+            key = candidate.candidate_key
+            lineage = lineages.get(key)
+            if lineage is None:
+                continue
             finalized = self._latest_attempt(
                 workflow_id,
                 WorkflowStage.T2_FINALIZED,
                 "finalize_t2",
-                candidate.candidate_key,
+                key,
                 lineage=lineage,
             )
             if finalized is None or finalized.output is None:
@@ -1528,7 +1637,7 @@ class DailyOperationsService:
                 workflow_id,
                 WorkflowStage.PREFLIGHT_READY,
                 "preflight",
-                candidate.candidate_key,
+                key,
                 lineage=lineage,
             )
             if preflight is None or preflight.output is None:
@@ -1650,14 +1759,20 @@ class DailyOperationsService:
         if artifacts is None:
             artifacts = self._artifacts(run.id, candidate_key)
         if automation_directives is None:
-            automation_directives = self._directives(run.id)
+            # Issue #53: directives come from the prepared manifest alone,
+            # but a terminal workflow must not advertise new T-2 work.
+            automation_directives = (
+                ()
+                if run.status is WorkflowStatus.COMPLETED
+                else self._directives(run.id)
+            )
         approval_context = (
             self._approval_context(run.id, candidate_key)
             if required_action == "approve_trade"
             else None
         )
         if preflight is None and candidate_key is not None:
-            lineage = self._current_t24_fingerprint(run.id)
+            lineage = self._current_candidate_lineage(run.id, candidate_key)
             attempt = (
                 None
                 if lineage is None
@@ -1698,21 +1813,27 @@ class DailyOperationsService:
     def _approval_context(
         self, workflow_id: str, candidate_key: str | None
     ) -> Mapping[str, Any] | None:
-        lineage = self._current_t24_fingerprint(workflow_id)
-        if lineage is None:
-            return None
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
         if prepared is None or prepared.output is None:
             return None
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        assessment = self._assess_t24_lineage(workflow_id)
+        if assessment.state is _LineageState.INVALID:
+            return None
+        lineages = self._candidate_lineages(
+            workflow_id, manifest, assessment
+        )
         candidate_keys = (
             (candidate_key,)
             if candidate_key is not None
             else tuple(candidate.candidate_key for candidate in manifest.candidates)
         )
         for key in candidate_keys:
+            lineage = lineages.get(key)
+            if lineage is None:
+                continue
             finalized = self._latest_attempt(
                 workflow_id,
                 WorkflowStage.T2_FINALIZED,
@@ -1757,10 +1878,12 @@ class DailyOperationsService:
     ) -> AdvanceResult | None:
         # Issue #47 R2: bind the read-side derivation to the exact
         # current candidate evidence chain that _advance_t2() would
-        # accept — current T24 lineage, the candidate's scoped T2
-        # manifest/research, the finalize input fingerprint recomputed
-        # from that state, and a preflight bound to that finalize.
-        lineage = self._current_t24_fingerprint(run.id)
+        # accept — current candidate-scoped T24 lineage (Issue #53: the
+        # candidate's own research digest, decoupled from the batch),
+        # the candidate's scoped T2 manifest/research, the finalize
+        # input fingerprint recomputed from that state, and a preflight
+        # bound to that finalize.
+        lineage = self._current_candidate_lineage(run.id, candidate_key)
         if lineage is None:
             return None
 
@@ -1913,67 +2036,157 @@ class DailyOperationsService:
     def _artifacts(
         self, workflow_id: str, candidate_key: str | None
     ) -> Mapping[str, str]:
-        lineage = self._current_t24_fingerprint(workflow_id)
-        stages = (
-            (WorkflowStage.SCANNED, "prepare_t24", None),
-            (WorkflowStage.T24_FINALIZED, "finalize_t24", None),
-            (WorkflowStage.AWAITING_T2_RESEARCH, "prepare_t2", candidate_key),
-            (WorkflowStage.T2_FINALIZED, "finalize_t2", candidate_key),
-        )
         artifacts: dict[str, str] = {}
-        for stage, operation, key in stages:
-            if operation == "finalize_t24":
-                if lineage is None:
-                    continue
-                attempt = self._latest_attempt(
-                    workflow_id,
-                    stage,
-                    operation,
-                    key,
-                    fingerprint=lineage,
-                )
-            elif operation in {"prepare_t2", "finalize_t2"}:
-                if key is None or lineage is None:
-                    continue
-                attempt = self._latest_attempt(
-                    workflow_id,
-                    stage,
-                    operation,
-                    key,
-                    lineage=lineage,
-                )
-            else:
-                attempt = self._latest_attempt(
-                    workflow_id, stage, operation, key
-                )
-            if attempt is None or attempt.output is None:
-                continue
+        attempt = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24", None
+        )
+        if attempt is not None and attempt.output is not None:
             artifacts.update(_artifact_paths(attempt.output))
+        assessment = self._assess_t24_lineage(workflow_id)
+        candidate_lineage = (
+            None
+            if candidate_key is None
+            else self._current_candidate_lineage(workflow_id, candidate_key)
+        )
+        # Issue #53: artifacts follow the candidate-scoped lineage and
+        # fail closed when it cannot be computed (own research missing or
+        # malformed) — mirroring the former batch-fingerprint gating.
+        if assessment.state is _LineageState.VALID and (
+            candidate_key is None or candidate_lineage is not None
+        ):
+            finalized = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.T24_FINALIZED,
+                "finalize_t24",
+                None,
+            )
+            if finalized is not None and finalized.output is not None:
+                artifacts.update(_artifact_paths(finalized.output))
+        if candidate_key is not None and candidate_lineage is not None:
+            for stage, operation in (
+                (WorkflowStage.AWAITING_T2_RESEARCH, "prepare_t2"),
+                (WorkflowStage.T2_FINALIZED, "finalize_t2"),
+            ):
+                attempt = self._latest_attempt(
+                    workflow_id,
+                    stage,
+                    operation,
+                    candidate_key,
+                    lineage=candidate_lineage,
+                )
+                if attempt is None or attempt.output is None:
+                    continue
+                artifacts.update(_artifact_paths(attempt.output))
         return artifacts
 
     def _directives(self, workflow_id: str) -> tuple[AutomationDirective, ...]:
+        # Issue #53: T2 directives are derived from the prepared T24
+        # manifest alone; they no longer require a completed batch
+        # finalize_t24 first (ChatGPT review, acceptance requirement 4).
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
-        finalized = self._latest_attempt(
-            workflow_id, WorkflowStage.T24_FINALIZED, "finalize_t24"
-        )
-        if prepared is None or prepared.output is None or finalized is None:
+        if prepared is None or prepared.output is None:
             return ()
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
         return _t2_directives(
             workflow_id, manifest, auto_execute=self.auto_execute
         )
 
-    def _current_t24_fingerprint(self, workflow_id: str) -> str | None:
-        assessment = self._assess_t24_lineage(workflow_id)
-        if assessment.state is not _LineageState.VALID:
+    def _current_candidate_lineage(
+        self, workflow_id: str, candidate_key: str
+    ) -> str | None:
+        """Current candidate-scoped T24 lineage for one candidate
+        (Issue #53), or None when the candidate's own T24 research is
+        missing or the workflow preparation is unavailable."""
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
             return None
-        return assessment.fingerprint
+        path = Path(str(prepared.output["research_dir"])) / (
+            f"{candidate_key}.json"
+        )
+        if not path.is_file():
+            return None
+        try:
+            manifest = _load_manifest(
+                Path(str(prepared.output["candidates_json"]))
+            )
+            candidate = _candidate(manifest, candidate_key)
+        except (OSError, ValueError, LookupError):
+            return None
+        return _candidate_t24_lineage(
+            workflow_id,
+            str(prepared.output["run_id"]),
+            candidate,
+            _file_digest(path),
+        )
+
+    def _finalize_is_current(
+        self,
+        workflow_id: str,
+        prepared: StageAttempt,
+        digests: Mapping[str, str],
+    ) -> bool:
+        """Whether a completed finalize_t24 exists for exactly the current
+        research digests (Issue #53)."""
+        fingerprint = _t24_finalize_fingerprint(
+            workflow_id,
+            str(prepared.output["run_id"]),
+            Path(str(prepared.output["candidates_json"])),
+            digests,
+        )
+        return (
+            self._latest_attempt(
+                workflow_id,
+                WorkflowStage.T24_FINALIZED,
+                "finalize_t24",
+                fingerprint=fingerprint,
+            )
+            is not None
+        )
+
+    def _finalize_covers_digest(
+        self, workflow_id: str, candidate_key: str, research_digest: str
+    ) -> bool:
+        """Whether any completed finalize_t24 attempt already covered this
+        candidate's current research digest (Issue #53). Sibling digest
+        changes after that attempt are irrelevant to this candidate."""
+        rows = self.operations.conn.execute(
+            "SELECT id FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND stage = ? AND status = 'completed' "
+            "ORDER BY attempt DESC",
+            (workflow_id, WorkflowStage.T24_FINALIZED.value),
+        ).fetchall()
+        for row in rows:
+            attempt = self.operations._load_stage_attempt(int(row["id"]))
+            output = attempt.output or {}
+            if output.get("operation") != "finalize_t24":
+                continue
+            digests = output.get("research_digests")
+            if (
+                isinstance(digests, Mapping)
+                and digests.get(candidate_key) == research_digest
+            ):
+                return True
+        return False
 
     def _assess_t24_lineage(
         self, workflow_id: str
     ) -> _T24LineageAssessment:
+        """Issue #53: per-candidate T24 research assessment.
+
+        Classifies each candidate's own T24 research file independently
+        instead of requiring the whole batch: ``digests`` maps every
+        candidate whose research file is present and readable to its
+        content digest; missing siblings are simply absent from the
+        mapping. The assessment is VALID as soon as one candidate has
+        research (that candidate can finalize and enter its own T-2
+        track) and MISSING only when no candidate has research yet.
+        Malformed present research still fails the whole assessment
+        closed (INVALID), exactly as before.
+        """
         prepared = self._latest_attempt(
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
@@ -2025,69 +2238,74 @@ class DailyOperationsService:
                         "error_type": type(exc).__name__,
                     },
                 )
-        if missing:
+        run_id = str(prepared.output["run_id"])
+        if not research_files:
             return _T24LineageAssessment(
                 state=_LineageState.MISSING,
                 manifest=manifest,
+                run_id=run_id,
                 evidence={"missing_research": missing},
+                digests={},
             )
-        research = {
-            "manifest": _file_digest(manifest_path),
-            "research": research_files,
-        }
-        fingerprint = _fingerprint(
-            {
-                "stage": "finalize_t24",
-                "workflow_id": workflow_id,
-                "run_id": prepared.output["run_id"],
-                "research": research,
-            }
-        )
         return _T24LineageAssessment(
             state=_LineageState.VALID,
-            fingerprint=fingerprint,
             manifest=manifest,
+            run_id=run_id,
+            evidence={"missing_research": missing},
+            digests=research_files,
         )
 
     def _waiting_lineage(
         self, workflow_id: str
     ) -> _WaitingLineageAssessment:
         current = self._assess_t24_lineage(workflow_id)
-        if current.state is _LineageState.MISSING:
-            return _WaitingLineageAssessment(
-                state=_WaitingLineageState.MISSING,
-                evidence=current.evidence,
-            )
         if current.state is _LineageState.INVALID:
             return _WaitingLineageAssessment(
                 state=_WaitingLineageState.INVALID,
                 error=current.error,
                 evidence=current.evidence,
             )
-        if current.fingerprint is None or current.manifest is None:
+        if current.manifest is None:
             return _WaitingLineageAssessment(
                 state=_WaitingLineageState.INVALID,
                 error="valid T24 lineage assessment is incomplete",
                 evidence={"workflow_id": workflow_id},
             )
+        manifest = current.manifest
+        # Issue #53: a candidate whose own research file vanished while
+        # the workflow waits at trade approval must fall back to
+        # research_t24 (fail closed for that candidate's chain), exactly
+        # like the former batch-level MISSING detection did — but a
+        # sibling that never had research does not invalidate anyone.
+        for candidate in manifest.candidates:
+            key = candidate.candidate_key
+            if key in current.digests:
+                continue
+            finalized_any = self._latest_attempt(
+                workflow_id,
+                WorkflowStage.T2_FINALIZED,
+                "finalize_t2",
+                key,
+            )
+            if finalized_any is not None:
+                return _WaitingLineageAssessment(
+                    state=_WaitingLineageState.MISSING,
+                    evidence={"missing_candidate": key},
+                )
         if not self._all_candidates_terminal(
             workflow_id,
-            current.manifest,
-            lineage=current.fingerprint,
+            manifest,
+            assessment=current,
         ):
             return _WaitingLineageAssessment(
                 state=_WaitingLineageState.CHANGED,
-                evidence={"current_lineage": current.fingerprint},
+                evidence={"reason": "candidate evidence changed"},
             )
         if not self._has_recommended_candidate(
-            workflow_id,
-            current.manifest,
-            lineage=current.fingerprint,
+            workflow_id, manifest, assessment=current
         ):
             blockers = self._preflight_blockers(
-                workflow_id,
-                current.manifest,
-                lineage=current.fingerprint,
+                workflow_id, manifest, assessment=current
             )
             return _WaitingLineageAssessment(
                 state=_WaitingLineageState.INVALID,
@@ -2096,11 +2314,11 @@ class DailyOperationsService:
                     if blockers
                     else "trade approval has no ready current-lineage preflight"
                 ),
-                evidence={"current_lineage": current.fingerprint},
+                evidence={"reason": "no ready preflight under current lineages"},
             )
         return _WaitingLineageAssessment(
             state=_WaitingLineageState.CURRENT,
-            evidence={"approval_lineage": current.fingerprint},
+            evidence={"reason": "all candidate lineages current"},
         )
 
 
@@ -2149,6 +2367,57 @@ def _safe_operation_error(exc: Exception) -> str:
     if isinstance(exc, SafeOperatorError):
         return f"{exc.code}: {exc.public_message}"
     return f"{type(exc).__name__}: operation failed"
+
+
+def _candidate_t24_lineage(
+    workflow_id: str,
+    run_id: str,
+    candidate: DailyCandidate,
+    research_digest: str,
+) -> str:
+    """Issue #53: candidate-scoped T24 lineage fingerprint.
+
+    Anchors only this candidate's immutable identity and its own T24
+    research digest. Sibling candidates' research — arriving or changing
+    later — never alters this value, so their evidence cannot invalidate
+    this candidate's downstream T2/preflight chain, while any change to
+    this candidate's own research produces a new lineage and fails its
+    downstream chain closed (same direction as PR #50's candidate-scoped
+    approval status).
+    """
+    return _fingerprint(
+        {
+            "stage": "finalize_t24",
+            "workflow_id": workflow_id,
+            "run_id": run_id,
+            "candidate_key": candidate.candidate_key,
+            "candidate": candidate,
+            "research": research_digest,
+        }
+    )
+
+
+def _t24_finalize_fingerprint(
+    workflow_id: str,
+    run_id: str,
+    manifest_path: Path,
+    digests: Mapping[str, str],
+) -> str:
+    """Issue #53: idempotency fingerprint for the batch finalize_t24
+    container action over the candidates whose research is currently
+    present. New sibling research changes this fingerprint (a new batch
+    finalize covers it) without touching any candidate-scoped lineage."""
+    return _fingerprint(
+        {
+            "stage": "finalize_t24",
+            "workflow_id": workflow_id,
+            "run_id": run_id,
+            "research": {
+                "manifest": _file_digest(manifest_path),
+                "digests": dict(digests),
+            },
+        }
+    )
 
 
 def _research_inputs(
