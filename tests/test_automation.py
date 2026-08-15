@@ -243,9 +243,11 @@ def test_reconcile_marks_overdue_nonterminal_t2_as_missed(operations):
         now=NOW,
     )
 
+    # Issue #55 R2: a premature completion is only terminally missed once
+    # the real usable T-2 window (kickoff − 60s) has passed.
     repaired = reconcile_t2_occurrences(
         operations,
-        now=directive.scheduled_for + timedelta(minutes=31),
+        now=directive.scheduled_for + timedelta(hours=1, minutes=59, seconds=30),
     )
 
     row = operations.conn.execute(
@@ -811,20 +813,49 @@ def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
     )
 
 
-def test_issue55_never_claimed_candidate_is_missed_with_existing_semantics(
-    operations,
-):
+def test_issue55_late_first_tick_still_claims_inside_usable_window(operations):
+    """Issue #55 R2 (review blocker 2): a dispatcher outage must not
+    terminally consume still-usable work. The first tick at
+    scheduled_for + 31 minutes — 89 minutes before kickoff − 60s — still
+    claims the row; lateness alone never marks a tradable candidate
+    missed."""
     kickoff = NOW + timedelta(hours=6)
     run_id = _persist_scheduled_market(operations, "market-1", kickoff)
     scheduled_for = kickoff - timedelta(hours=2)
 
-    # Dispatcher down past the 30-minute grace window.
+    # Dispatcher down past the retired 30-minute grace; first tick now.
     result = dispatch_due_t2_work(
         operations, now=scheduled_for + timedelta(minutes=31)
     )
 
-    assert result.claimed == ()
     assert result.missed == ()
+    assert result.reconciled == ()
+    assert len(result.claimed) == 1
+    assert result.claimed[0].run_id == run_id
+    assert result.claimed[0].claim_count == 1
+    row = operations.conn.execute(
+        "SELECT status, claim_count FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "running"
+    assert int(row["claim_count"]) == 1
+
+
+def test_issue55_first_tick_after_usable_cutoff_fails_closed_missed(operations):
+    """Issue #55 R2: only past the real usable cutoff (kickoff − 60s,
+    issue #53 alignment) does a never-claimed row fail closed as missed
+    with the normal blocker, and the blocker later resolves as
+    expired-without-execution instead of silently pending forever."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    # First tick arrives after kickoff − 60s: the window is gone.
+    result = dispatch_due_t2_work(
+        operations, now=kickoff - timedelta(seconds=30)
+    )
+
+    assert result.claimed == ()
     assert result.reconciled == (run_id,)
     row = operations.conn.execute(
         "SELECT status FROM automation_runs WHERE id = ?", (run_id,)
@@ -835,10 +866,12 @@ def test_issue55_never_claimed_candidate_is_missed_with_existing_semantics(
     ).fetchone()
     assert row["status"] == "missed"
     assert diagnostic["status"] == "open"
-    assert json.loads(diagnostic["evidence_json"])["reason"] == "t2_overdue_grace"
+    assert json.loads(diagnostic["evidence_json"])["reason"] == (
+        "t2_window_passed"
+    )
 
-    # After scheduled_for + 2h the blocker resolves as expired-without-
-    # execution: never silently pending forever.
+    # After scheduled_for + 2h (= kickoff) the blocker resolves as
+    # expired-without-execution: never silently pending forever.
     dispatch_due_t2_work(
         operations, now=scheduled_for + timedelta(hours=2, minutes=1)
     )

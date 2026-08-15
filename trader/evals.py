@@ -822,30 +822,34 @@ try:
         T2_SCHEDULE_GRACE_MINUTES,
         T2_RUNNING_TIMEOUT_MINUTES,
         T2_EXPIRY_HOURS,
+        T2_USABLE_WINDOW_SECONDS,
     )
 except ImportError:
     # Fallback if automation module is unavailable during testing
     T2_SCHEDULE_GRACE_MINUTES = 30
     T2_RUNNING_TIMEOUT_MINUTES = 60
     T2_EXPIRY_HOURS = 2
+    T2_USABLE_WINDOW_SECONDS = 60
 
 
 def _check_overdue_pending_t2(t2_rows: list[sqlite3.Row]) -> bool:
-    """Check if any scheduled/running T2 row is past the grace/timeout period.
+    """Check if any scheduled/running T2 row is past its usable window.
 
     Uses the **same constants** as the real automation state machine
     (``trader.automation``):
-    - ``scheduled`` rows: overdue if ``now >= scheduled_for + T2_SCHEDULE_GRACE_MINUTES``
+    - ``scheduled`` rows: overdue once the candidate's usable T-2 window
+      is gone — ``now >= scheduled_for + T2_EXPIRY_HOURS −
+      T2_USABLE_WINDOW_SECONDS`` (kickoff − 60s, issue #55 R2 / #53
+      alignment; the flat 30-minute grace was retired with the durable
+      catch-up-capable dispatcher)
     - ``running`` rows: overdue if ``now >= started_at + T2_RUNNING_TIMEOUT_MINUTES``
       (falls back to ``scheduled_for`` if ``started_at`` is NULL)
-
-    This replaces the former ``T2_OVERDUE_GRACE_HOURS = 4`` which applied
-    a single flat grace to both scheduled and running rows and was
-    inconsistent with production state-machine semantics.
     """
     from datetime import datetime, timezone, timedelta
     now = datetime.now(timezone.utc)
-    schedule_grace = timedelta(minutes=T2_SCHEDULE_GRACE_MINUTES)
+    usable_cutoff = timedelta(
+        hours=T2_EXPIRY_HOURS, seconds=-T2_USABLE_WINDOW_SECONDS
+    )
     running_timeout = timedelta(minutes=T2_RUNNING_TIMEOUT_MINUTES)
     for row in t2_rows:
         status = str(row["status"])
@@ -862,7 +866,7 @@ def _check_overdue_pending_t2(t2_rows: list[sqlite3.Row]) -> bool:
             continue
 
         if status == "scheduled":
-            if now - dt > schedule_grace:
+            if now - dt > usable_cutoff:
                 return True
         elif status == "running":
             # Use started_at if available, otherwise fall back to scheduled_for

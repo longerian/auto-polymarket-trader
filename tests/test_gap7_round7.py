@@ -564,10 +564,12 @@ class TestGap5OverdueT2:
         return db
 
     def test_overdue_scheduled_t2_hard_fails(self, tmp_path: Path):
-        """A scheduled T2 older than schedule grace (30 min) → hard fail."""
+        """A scheduled T2 whose usable T-2 window is gone (> scheduled_for
+        + 120 min − 60 s) → hard fail. (Issue #55 R2: the flat 30-minute
+        grace was retired with the catch-up-capable durable dispatcher.)"""
         from trader.evals import evaluate_production_observation, load_production_observation
-        # scheduled_for is 45 min ago (> 30 min schedule grace)
-        old_time = (datetime.now(timezone.utc) - timedelta(minutes=45)).isoformat()
+        # scheduled_for is 121 min ago (> kickoff − 60 s usable cutoff)
+        old_time = (datetime.now(timezone.utc) - timedelta(minutes=121)).isoformat()
         db = self._make_t2_db(tmp_path, "scheduled", old_time)
         obs = load_production_observation(db, "wf-overdue-1")
         result = evaluate_production_observation(obs)
@@ -615,8 +617,9 @@ class TestGap5OverdueT2:
         )
         assert t2_check.passed
 
-    def test_boundary_31_min_scheduled_is_overdue(self, tmp_path: Path):
-        """A scheduled T2 at 31 min (> 30 min grace) → overdue."""
+    def test_boundary_31_min_scheduled_still_pending(self, tmp_path: Path):
+        """A scheduled T2 at 31 min — past the retired 30-min grace but
+        still ~88 min inside its usable window — stays pending (pass)."""
         from trader.evals import evaluate_production_observation, load_production_observation
         boundary_time = (datetime.now(timezone.utc) - timedelta(minutes=31)).isoformat()
         db = self._make_t2_db(tmp_path, "scheduled", boundary_time)
@@ -625,7 +628,7 @@ class TestGap5OverdueT2:
         t2_check = next(
             c for c in result.checks if c.name == "fact:automation.t2_has_success"
         )
-        assert not t2_check.passed
+        assert t2_check.passed
 
 
 # ===========================================================================

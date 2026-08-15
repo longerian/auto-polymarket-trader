@@ -57,6 +57,10 @@ _BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
 _NON_TERMINAL_T2_ACTIONS = frozenset(
     {"wait_t2", "research_t2", "investigate"}
 )
+# Retired by issue #55 R2 (review blocker 2): scheduled rows are no
+# longer terminally missed at scheduled_for + 30m; they stay claimable
+# for their whole usable T-2 window (kickoff − 60s). Kept exported for
+# evals/back-compat consumers of the historical constant.
 _T2_SCHEDULE_GRACE = timedelta(minutes=30)
 _T2_RUNNING_TIMEOUT = timedelta(hours=1)
 _T2_EXPIRY_AFTER_SCHEDULE = timedelta(hours=2)
@@ -70,10 +74,16 @@ T2_EXPIRY_HOURS = int(_T2_EXPIRY_AFTER_SCHEDULE.total_seconds() / 3600)  # 2
 # the scheduling authority; the fixed OpenClaw dispatcher job is a stateless
 # worker that consumes due work and never creates platform scheduling state.
 _T2_KICKOFF_OFFSET = timedelta(hours=2)
+_T2_USABLE_WINDOW_MARGIN = timedelta(seconds=60)
 T2_DISPATCH_LEASE_MINUTES = T2_RUNNING_TIMEOUT_MINUTES  # 60
 T2_DISPATCH_MAX_CLAIMS = 3
 T2_DISPATCH_DEFAULT_BATCH = 3
 T2_DISPATCH_MAX_BATCH = 10
+# Issue #53 alignment: the T2 strategy itself expires at kickoff − 60s, so
+# that moment is also the durable scheduler's fail-closed boundary.
+T2_USABLE_WINDOW_SECONDS = int(
+    _T2_USABLE_WINDOW_MARGIN.total_seconds()
+)  # 60
 
 
 @dataclass(frozen=True)
@@ -128,6 +138,24 @@ def t2_scheduled_for(kickoff: datetime) -> datetime:
     if kickoff.tzinfo is None or kickoff.utcoffset() is None:
         raise ValueError("kickoff must be timezone-aware")
     return kickoff.astimezone(UTC) - timedelta(hours=2)
+
+
+def t2_usable_until(kickoff: datetime) -> datetime:
+    """Last moment a durable T-2 occurrence stays claimable/runnable.
+
+    Issue #55 R2 (review blocker 2): the T-2 strategy itself is only
+    usable until kickoff − 60s (issue #53 kickoff-relative terminality:
+    past that moment every strategy would be born-expired and must stop
+    consuming work as terminally ``expired_no_trade``). The durable
+    scheduler fails closed at the exact same boundary: a scheduled row
+    stays claimable for its whole usable window — dispatcher lateness
+    alone never terminally consumes still-usable work — and only past
+    this moment is it marked ``missed`` (``t2_window_passed``).
+    """
+
+    if kickoff.tzinfo is None or kickoff.utcoffset() is None:
+        raise ValueError("kickoff must be timezone-aware")
+    return kickoff.astimezone(UTC) - _T2_USABLE_WINDOW_MARGIN
 
 
 def one_shot_rrule(scheduled_for: datetime) -> str:
@@ -339,7 +367,8 @@ def claim_due_t2_work(
     ``scheduled`` to ``running`` per pass, each guarded by an atomic
     ``UPDATE ... WHERE status = 'scheduled'`` so overlapping dispatcher
     ticks can never double-claim one candidate. A claimed row carries a
-    lease; a row whose kickoff already passed is marked missed instead of
+    lease; a row past its usable T-2 window (kickoff − 60s, issue #53
+    alignment — see :func:`t2_usable_until`) is marked missed instead of
     claimed (fail closed), and a row past ``T2_DISPATCH_MAX_CLAIMS`` is
     terminal-missed (bounded recovery, no infinite reclaim loop).
     """
@@ -373,7 +402,7 @@ def claim_due_t2_work(
             scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
             kickoff = scheduled_for + _T2_KICKOFF_OFFSET
             claim_count = int(row["claim_count"] or 0)
-            if now >= kickoff:
+            if now >= t2_usable_until(kickoff):
                 _mark_t2_missed(
                     operations,
                     conn,
@@ -448,12 +477,13 @@ def dispatch_due_t2_work(
 ) -> T2DispatchResult:
     """One fixed dispatcher tick: reconcile, then claim due work.
 
-    Reconciliation first applies the existing overdue/grace/missed and
+    Reconciliation first applies the existing usable-window/missed and
     expired-lease semantics (including bounded reclaim up to
-    ``T2_DISPATCH_MAX_CLAIMS``), so a tick before due time performs no work,
-    a tick after a grace period fail-closes overdue candidates with the
-    normal ``t2_recheck_missing`` diagnostics, and only genuinely due,
-    recoverable candidates are claimed for the Agent research loop.
+    ``T2_DISPATCH_MAX_CLAIMS``), so a tick before due time performs no
+    work, a tick after the real usable cutoff fails closes overdue
+    candidates with the normal ``t2_recheck_missing`` diagnostics, and
+    only genuinely due, recoverable candidates are claimed for the Agent
+    research loop.
     """
 
     reconciled = reconcile_t2_occurrences(operations, now=now)
@@ -501,7 +531,7 @@ def inspect_t2_dispatch_state(
         due = (
             status == "scheduled"
             and now >= scheduled_for
-            and now < kickoff
+            and now < t2_usable_until(kickoff)
             and int(row["claim_count"] or 0) < T2_DISPATCH_MAX_CLAIMS
         )
         jobs.append(
@@ -782,9 +812,11 @@ def reconcile_t2_occurrences(
     ``T2_DISPATCH_MAX_CLAIMS`` claims were used the row is re-armed as
     ``scheduled`` for a later dispatcher tick; once the claim budget is
     exhausted it fails closed as missed, so recovery is bounded and can
-    never loop. A re-armed row (``claim_count`` > 0) that was never claimed
-    in time stays claimable until its kickoff instead of the first-time
-    grace, because the dispatcher already owned it once.
+    never loop. A never-claimed scheduled row stays claimable for its
+    whole usable T-2 window (kickoff − 60s, issue #53 alignment — see
+    :func:`t2_usable_until`) instead of a flat 30-minute grace: dispatcher
+    lateness alone must never terminally consume still-usable work. Only
+    past the real usable cutoff does the row fail closed as missed.
     """
 
     if now.tzinfo is None or now.utcoffset() is None:
@@ -822,18 +854,18 @@ def reconcile_t2_occurrences(
 
             claim_count = int(row["claim_count"] or 0)
             overdue = False
-            reason = "t2_overdue_grace"
+            reason = "t2_window_passed"
             if premature_completion or row["status"] == "scheduled":
-                if claim_count > 0:
-                    # Issue #55: a re-armed durable row is still recoverable
-                    # by a later tick until the match window is gone.
-                    overdue = (
-                        now
-                        >= scheduled_for + _T2_EXPIRY_AFTER_SCHEDULE
-                    )
-                    reason = "t2_window_passed"
-                else:
-                    overdue = now >= scheduled_for + _T2_SCHEDULE_GRACE
+                # Issue #55 R2 (review blocker 2): every scheduled row —
+                # never-claimed or re-armed after an expired claim — stays
+                # claimable for its whole usable T-2 window. The old flat
+                # 30-minute grace terminally consumed candidates that were
+                # still ~89 minutes inside their usable window after a
+                # dispatcher outage; only the real usable cutoff
+                # (kickoff − 60s) fails a row closed now.
+                overdue = now >= t2_usable_until(
+                    scheduled_for + _T2_KICKOFF_OFFSET
+                )
             elif row["status"] == "running":
                 lease_expires_at = row["lease_expires_at"]
                 if lease_expires_at is not None:

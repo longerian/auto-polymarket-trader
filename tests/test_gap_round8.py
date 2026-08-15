@@ -459,7 +459,8 @@ class TestGap5SharedOverdueSemantics:
         return db
 
     def test_boundary_29_min_scheduled_not_overdue(self, tmp_path: Path):
-        """29 min (< 30 min grace) → NOT overdue → pending."""
+        """29 min old scheduled row → still inside its usable T-2 window
+        (issue #55 R2 retired the flat 30-minute grace) → NOT overdue."""
         from trader.evals import evaluate_production_observation, load_production_observation
         db = self._make_t2_boundary_db(tmp_path, "scheduled", 29)
         obs = load_production_observation(db, "wf-boundary")
@@ -469,10 +470,24 @@ class TestGap5SharedOverdueSemantics:
         )
         assert t2_check.passed
 
-    def test_boundary_31_min_scheduled_is_overdue(self, tmp_path: Path):
-        """31 min (> 30 min grace) → overdue."""
+    def test_boundary_31_min_scheduled_still_not_overdue(self, tmp_path: Path):
+        """31 min (> the retired 30-min grace) → still pending: a durable
+        scheduled row stays claimable for its whole usable window
+        (kickoff − 60s = scheduled_for + 119 min)."""
         from trader.evals import evaluate_production_observation, load_production_observation
         db = self._make_t2_boundary_db(tmp_path, "scheduled", 31)
+        obs = load_production_observation(db, "wf-boundary")
+        result = evaluate_production_observation(obs)
+        t2_check = next(
+            c for c in result.checks if c.name == "fact:automation.t2_has_success"
+        )
+        assert t2_check.passed
+
+    def test_boundary_121_min_scheduled_is_overdue(self, tmp_path: Path):
+        """121 min (> scheduled_for + 120 min − 60 s usable cutoff) → the
+        usable T-2 window is gone → overdue."""
+        from trader.evals import evaluate_production_observation, load_production_observation
+        db = self._make_t2_boundary_db(tmp_path, "scheduled", 121)
         obs = load_production_observation(db, "wf-boundary")
         result = evaluate_production_observation(obs)
         t2_check = next(

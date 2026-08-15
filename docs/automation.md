@@ -65,17 +65,20 @@ python trader.py t2-dispatch --inspect --json
 | Transition | Rule |
 |---|---|
 | persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); only future T-2 moments are persisted |
-| `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; batch ≤ 3 per tick, earliest kickoff first |
+| `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; batch ≤ 3 per tick, earliest kickoff first |
 | lease expiry, claims left | reconcile re-arms the row to `scheduled` (bounded recovery by a later tick) |
 | lease expiry, claims exhausted (3) | row fails closed as `missed` + `t2_recheck_missing` blocker diagnostic |
-| never claimed in time | `scheduled` past `scheduled_for + 30 min` grace → `missed` + blocker (existing semantics) |
+| never claimed in time | `scheduled` stays claimable for its **whole usable T-2 window** (until kickoff − 60s, aligned with #53 `expired_no_trade` terminality) → only past that real cutoff `missed` + blocker. The old flat 30-minute grace is retired: dispatcher lateness alone never terminally consumes still-usable work |
+| retry-later workflow failure | a claimed occurrence whose workflow hits a #49 transient/retry-later failure (real `_is_retry_later_failure` classification) is re-queued to `scheduled` with the lease released and `claim_count` preserved — a later tick reclaims it (bounded by the claim budget). Deterministic/integrity failures stay terminal `failed` |
 | kickoff passed unexecuted | `missed` (window passed) → diagnostic resolves as `expired_without_execution` after `scheduled_for + 2 h` (existing semantics) |
 | occurrence result | the running T-2 occurrence updates the same durable row (`completed`/`failed`/`missed`) exactly as before |
 
-Constants: `T2_SCHEDULE_GRACE_MINUTES = 30`, `T2_RUNNING_TIMEOUT_MINUTES = 60`
-(the claim lease equals the running timeout), `T2_DISPATCH_MAX_CLAIMS = 3`,
+Constants: `T2_USABLE_WINDOW_SECONDS = 60` (kickoff − 60s usable cutoff,
+issue #53 alignment), `T2_RUNNING_TIMEOUT_MINUTES = 60` (the claim lease
+equals the running timeout), `T2_DISPATCH_MAX_CLAIMS = 3`,
 `T2_DISPATCH_DEFAULT_BATCH = 3`. Recovery is bounded by the claim budget —
-there is no infinite reclaim loop.
+there is no infinite reclaim loop. (`T2_SCHEDULE_GRACE_MINUTES = 30` remains
+exported only as the retired historical constant.)
 
 ## Operator setup (post-merge, once)
 
@@ -113,12 +116,15 @@ nothing, report nothing. If jobs were missed, report the missed run ids and
 their diagnostics.
 ```
 
-With ticks every 15 minutes, a due candidate is claimed within 15 minutes of
-its scheduled time — inside the 30-minute grace. Dispatcher downtime ≥ 30
-minutes past `scheduled_for` intentionally fails that candidate closed as
-`missed` with a `t2_recheck_missing` blocker instead of silently running a
-late recheck; the diagnostic tells the operator to run the T-2 recheck
-manually before kickoff.
+With ticks every 15 minutes, a due candidate is normally claimed within 15
+minutes of its scheduled time. Dispatcher downtime of any length past the
+30-minute mark no longer fails the candidate: the row stays claimable while
+its usable T-2 window is open (until kickoff − 60s), so a restored
+dispatcher still claims and runs the late-but-tradable recheck — the whole
+point of a catch-up-capable durable scheduler. Only once the real usable
+cutoff has passed does the row fail closed as `missed` with a
+`t2_recheck_missing` blocker; the diagnostic tells the operator to run the
+T-2 recheck manually before kickoff.
 
 ## What was retired
 

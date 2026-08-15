@@ -21,6 +21,7 @@ from trader.automation import (
     record_automation_result,
     requeue_retryable_t2_occurrence,
     t2_scheduled_for,
+    t2_usable_until,
 )
 from trader.daily import (
     DailyCandidate,
@@ -2735,8 +2736,11 @@ def _candidate_window_closed(candidate: DailyCandidate, now: datetime) -> bool:
     strategy can be persisted for the candidate (it would be born-expired)
     or executed, so the candidate is terminally untradeable
     (expired_no_trade) and must stop consuming research/finalize work.
+    Issue #55 R2: the durable T-2 scheduler fails closed at the exact
+    same boundary (``trader.automation.t2_usable_until``), so lateness
+    alone never consumes a still-tradable candidate.
     """
-    return now >= candidate.kickoff_utc - timedelta(seconds=60)
+    return now >= t2_usable_until(candidate.kickoff_utc)
 
 
 def _candidate_t24_lineage(
