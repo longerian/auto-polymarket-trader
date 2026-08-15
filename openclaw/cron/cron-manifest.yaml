@@ -23,6 +23,14 @@
   deleteAfterRun: false
   timeoutSeconds: 900
   prompt_file: prompts/t2-dispatch.md
+  # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
+  # 连续 2 次失败即告警到 #polymarket，1 小时冷却；注册/更新 job 时由
+  # operator 在 gateway 侧生效，字段契约见 docs/automation.md "Failure alerts"。
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
   description: >
     固定 T-2 调度器：每 15 分钟认领到期 T-2 工作（python trader.py
     t2-dispatch --now --json，默认 batch 1）并执行只读 research 循环：
@@ -47,10 +55,22 @@
   deleteAfterRun: false
   timeoutSeconds: 600
   prompt_file: prompts/scan-6h.md
+  # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
+  # 8/14 事故：4 次超时后静默放弃 → 11.5h 覆盖空档；改为连续 2 次失败即告警，
+  # 1 小时冷却。注册/更新 job 时由 operator 在 gateway 侧生效，字段契约见
+  # docs/automation.md "Failure alerts"。
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
   description: >
-    每天2次扫描（08:00+20:00 北京时间）。T-24研究+策略生成。
-    T-2 调度已内化 SQLite（daily-run 持久化 + 固定 dispatcher 消费），
-    本 job 不再创建 one-shot。纸盘模式全自动。大标题：# 🔍 每日扫描报告
+    每天2次扫描（08:00+20:00 北京时间）。T-24 研究采用 Issue #54 的 bounded
+    batch + durable checkpoint 契约：一次 occurrence 只研究 daily-run JSON
+    scan_batch.batch_keys（≤8 个，确定性顺序），每个 research 文件落盘即
+    checkpoint，下一 occurrence 从剩余集合续跑。T-2 调度内化 SQLite（daily-run
+    持久化 + 固定 dispatcher 消费），本 job 不再创建 one-shot。纸盘模式全自动。
+    大标题：# 🔍 每日扫描报告
 
 - name: "Polymarket 每日赛后复盘"
   id: "dec9d961-20b6-496c-881d-d39ebe05606e"

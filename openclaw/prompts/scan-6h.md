@@ -12,19 +12,36 @@
 ## 时间要求
 - 所有时间必须用北京时间（Asia/Shanghai）
 
-## 完整流程
+## 完整流程（Issue #54：bounded batch + durable checkpoint/resume）
 1. health + db-backup
 2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md + 检查熔断
-3. daily-run --source automation --hours 48 --read-only --json
-4. 研究（Tavily → Twitter → web_search 兜底）
-5. daily-finalize --run <RUN_ID>
+3. `python trader.py daily-run --source automation --hours 48 --read-only --json`
+   - manifest 产出时，全部未来 T-2 指令已先于任何 research 落入 SQLite
+     durable scheduler（#55 权威，见 docs/automation.md）。
+4. **T-24 研究（bounded batch 契约，Issue #54）**：
+   - 读取 JSON 的 `scan_batch` 块：`batch_keys`（≤8 个未完成候选，确定性
+     优先顺序）、`completed` / `remaining`、`research_dir`、`blockers`。
+   - **只研究 `batch_keys` 列出的候选**（Tavily → Twitter → web_search 兜底，
+     按 research-brief.md 的 source ladder）；**绝不重做** `completed_keys`
+     里已有的候选（它们的 research 文件已是 durable checkpoint）。
+   - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约）；
+     **每个文件落盘即 checkpoint**——中途超时/失败时已写文件保留，
+     下一个 occurrence 从剩余集合续跑，不从头再来。
+   - batch 全部写完后，重跑第 3 步的 daily-run：finalize 会幂等覆盖新完成
+     的候选，并返回更新后的 `scan_batch`。
+   - **一次 occurrence 只处理一个 batch**：不得继续研究剩余候选，把它们
+     留给下一个 08:00/20:00 槽位（收敛由多次 occurrence 完成）。
+   - 失败/超时/异常时，报告末尾必须给出机器可读进度行（随时可用
+     `python trader.py scan-progress --json` 复核 durable 状态）：
+     `scan: completed=N remaining=M batch_done=K/N blocker=<候选key+阶段或none>`
+5. daily-finalize --run <RUN_ID>（仅兜底：daily-run 重跑已自动 finalize）
 6. sync + settle + reconcile
 7. T-2 调度：已内化到 SQLite（Issue #55）。daily-run 会在扫描产出 manifest 时
    自动把每个未来 T-2 指令持久化为 scheduled 行；固定 dispatcher job
    （每 15 分钟，见 docs/automation.md 与 prompts/t2-dispatch.md）负责认领并执行。
    ❌ 禁止 cron add / cron list 检查 / 创建任何 one-shot（isolated 无权限且已废弃）
    如需核验：python trader.py t2-dispatch --inspect --json
-8. 决策日志 + 记忆备份 + 汇总报告
+8. 决策日志 + 记忆备份 + 汇总报告（汇总中包含 scan_batch 进度）
 
 ## T-2 执行命令（重要！）
 ⚠️ 只能用: python trader.py daily-auto-execute --workflow <wf> --market <market> --json

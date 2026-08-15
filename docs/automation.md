@@ -1,11 +1,78 @@
 # Unattended Automation & the Fixed T-2 Dispatcher (Issue #55)
 
 This document defines the durable scheduling model that replaced per-match
-OpenClaw one-shot creation. The history behind it: T-2 one-shot creation had
+OpenClaw one-shot creation, and — since issue #54 — the bounded-batch +
+durable-checkpoint contract that governs how much T-24 research one base
+scan occurrence may carry. The history behind it: T-2 one-shot creation had
 degraded into a human relay — isolated sessions have no cron-write permission,
 `sessionTarget=current` fixes were reset by the runtime, and cron-wake from
 isolated sessions is restricted. Every failure streak (8/10, 8/11, 8/14, 8/15)
 ended with matches missed or a human manually rebuilding tasks.
+
+## Base scan bounded batches + durable checkpoint/resume (Issue #54)
+
+The 8/14 incident: the 20:00 scan timed out 4× (600s each), burned the
+retry budget on the same heavy load, then silently gave up — an 11.5-hour
+coverage gap until the 08:00 slot. The lone 8/15 success ran 898s/900s.
+Root cause: **one occurrence carrying the whole manifest's research**
+(23 candidates × multi-round web research cannot fit in one 600–900s
+gateway occurrence), not a too-small timeout.
+
+Symptoms already eliminated by #55 (not re-fixed here): a scan timeout can
+no longer lose T-2 scheduling — every future directive is persisted to
+SQLite *before* research runs — and a dispatcher outage no longer fails
+still-tradable candidates (rows stay claimable until kickoff − 60s).
+
+What this contract fixes: one occurrence now hands out and processes a
+**bounded unfinished batch**, every completed candidate is durably
+checkpointed, later occurrences resume from the remaining set, and
+progress/failure is machine-readable at all times.
+
+```text
+base scan occurrence
+  → daily-run --source automation --read-only --json   (manifest + durable T-2 rows, #55)
+  → read scan_batch: completed / remaining / batch_keys (bounded, deterministic)
+  → research exactly batch_keys, one research/<key>.json per candidate
+    (each written file = durable checkpoint; never redo completed_keys)
+  → rerun daily-run: finalize_t24 covers the finished candidates (idempotent)
+  → report scan_batch progress (completed / remaining / blocker)
+
+next base occurrence
+  → scan_batch recomputed from durable checkpoint state
+  → hands out the next bounded unfinished batch — never research from scratch
+```
+
+Policy:
+
+| Dimension | Contract |
+|---|---|
+| Batch bound | `SCAN_RESEARCH_BATCH_LIMIT = 8` unfinished candidates per occurrence (`trader/daily.py`). At the observed ~39s/candidate pace the research phase stays ≈350–450s, leaving headroom in the shortest (600s) occurrence; 23 candidates converge in three base occurrences (08:00 → 20:00 → next 08:00), inside the 48h horizon. |
+| Selection order | `rank_research_candidates`: clearer current market leadership (top-quote gap, then top quote), then earlier kickoff, then candidate key — a total order, so batch selection is deterministic and idempotent across retries. |
+| Checkpoint granularity | The per-candidate research file on disk (`research/<candidate>.json`) — exactly the #53 candidate-scoped lineage digest source. `finalize_t24` stays idempotent (`_finalize_covers_all`); window-closed candidates terminalize via #53 `expired_no_trade`; malformed files fail their own candidate closed (investigate), never silently re-researched. |
+| Resume | Every occurrence recomputes the remaining set from durable state (manifest + files + usable windows). No in-memory or session-local selection exists, so timeouts, retries, and later occurrences all hand out the identical next batch until files land. |
+
+Observability (machine-readable, no new alerting system):
+
+- `daily-run --source automation --json` (base) carries a `scan_batch` block:
+  `batch_limit`, `total_candidates`, `completed`/`completed_keys`,
+  `remaining`/`remaining_keys`, `batch_keys`, `window_closed_keys`,
+  `malformed_keys`, `research_complete`.
+- `python trader.py scan-progress [--workflow <id>] --json`: read-only
+  projection of the same state (plus workflow status / pending action /
+  last error) for post-mortems — never advances the workflow.
+- Every base occurrence records a durable `base_scan_batch_progress` audit
+event (progress snapshot + blockers), success or failure alike.
+
+## Failure alerts (gateway cron `failureAlert` — existing capability)
+
+OpenClaw gateway cron jobs natively support a `failureAlert` block
+(`after`, `channel`, `to`, `cooldownMs`, optional `mode`/`accountId`/
+`includeSkipped`). This repository's manifest
+(`openclaw/cron/cron-manifest.yaml`) references it for the base scan and
+the T-2 dispatcher (alert after 2 consecutive failed runs, 1h cooldown,
+#polymarket). The gateway-side job update is a post-merge operator step —
+no new alerting system is built here, and no runtime code reads or writes
+platform cron state.
 
 ## Design: SQLite authority + one fixed Agent dispatcher
 
@@ -220,6 +287,10 @@ R3's one-at-a-time lease semantics are unchanged.
   `.agents/skills/run-polymarket-daily/references/automation.md`).
 - `openclaw/prompts/scan-6h.md` no longer asks scan sessions to `cron add`
   one-shots; the scan only verifies durable rows via `t2-dispatch --inspect`.
+  Since issue #54 it additionally consumes the bounded-batch contract: one
+  occurrence researches only `scan_batch.batch_keys` (≤8), checkpoints per
+  research file, and reports machine-readable progress instead of attempting
+  the whole manifest in one session.
 
 See `docs/scheduling.md` for the six-hour base cycle and general unattended
 operation.

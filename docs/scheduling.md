@@ -161,6 +161,22 @@ workflow without needing Codex desktop or Windows Task Scheduler. Match-specific
 T-2 work is **not** scheduled from this prompt: durable T-2 rows in SQLite are
 consumed by the fixed dispatcher job (see [automation.md](automation.md)).
 
+### Base scan bounded batches + durable checkpoint/resume (issue #54)
+
+One scan occurrence never carries the whole manifest's research: it completes
+only the bounded unfinished batch surfaced machine-readably as `scan_batch` in
+the `daily-run --source automation --json` output (at most
+`SCAN_RESEARCH_BATCH_LIMIT = 8` candidates, deterministic priority order),
+checkpoints each candidate via its written research file, and reports the
+progress (completed / remaining / blocker). The next occurrence resumes from
+the durable remaining set — never from scratch. Timeouts leave a durable
+`base_scan_batch_progress` audit trail, and the read-only
+`python trader.py scan-progress --json` command projects the same state for
+post-mortems. Full policy and payload contract:
+[automation.md "Base scan bounded batches"](automation.md#base-scan-bounded-batches--durable-checkpointresume-issue-54).
+Gateway-level failure alerting uses the cron jobs' native `failureAlert`
+block referenced in the repo manifest — no separate alerting system.
+
 ## Enabling auto execution (do this last)
 
 Only after the schedule has run cleanly for several cycles and `notify` is
