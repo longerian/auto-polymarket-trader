@@ -1116,6 +1116,13 @@ class DailyOperationsService:
             completed = self.operations.complete_stage(
                 attempt.id, output, next_stage, now
             )
+            # Issue #49 R3: when this successful completion is the later
+            # occurrence that recovers a previously persisted retry-later
+            # failure, also resolve the open repeated-failure diagnostic
+            # it left behind (complete_stage only clears the counter).
+            self._resolve_recovered_retry_later_diagnostic(
+                run.id, stage, now
+            )
             self._set_pending(run.id, None, now)
             return completed, self._result(
                 self.operations.load_workflow(run.id),
@@ -1283,6 +1290,56 @@ class DailyOperationsService:
             candidate_key=candidate_key,
             required_action="none",
         )
+
+    def _resolve_recovered_retry_later_diagnostic(
+        self,
+        workflow_id: str,
+        completed_stage: WorkflowStage,
+        now: datetime,
+    ) -> None:
+        """Resolve the open retry-later repeated-failure diagnostic after
+        the stage actually succeeds (Issue #49 R3).
+
+        ``_persist_retry_later_failure`` leaves a WARNING diagnostic open
+        while the FAILED run waits for a later scheduled occurrence. When
+        that occurrence retries the stage and it succeeds, the diagnostic
+        must be resolved with recovery evidence — otherwise the control
+        plane keeps reporting an active repeated failure after recovery.
+        Invariants: only the transient/retry-later variant for the very
+        stage that just completed is resolved; deterministic BLOCKED
+        diagnostics (``retry_later`` absent/False) stay open until their
+        explicit repair path resolves them; unrelated workflow
+        diagnostics are never touched."""
+        with self.operations.storage.transaction() as conn:
+            row = conn.execute(
+                """
+                SELECT id, evidence_json FROM diagnostics
+                WHERE code = 'workflow_stage_repeated_failure'
+                  AND scope_type = 'workflow' AND scope_id = ?
+                  AND status = 'open'
+                """,
+                (workflow_id,),
+            ).fetchone()
+            if row is None:
+                return
+            evidence = json.loads(str(row["evidence_json"]))
+            if evidence.get("retry_later") is not True:
+                return
+            if evidence.get("stage") != completed_stage.value:
+                return
+            self.operations.resolve_diagnostic_in_transaction(
+                conn,
+                int(row["id"]),
+                evidence={
+                    "auto_recovered": True,
+                    "reason": (
+                        "later scheduled occurrence recovered the stage"
+                    ),
+                    "stage": completed_stage.value,
+                    "last_error": evidence.get("last_error"),
+                },
+                now=now,
+            )
 
     def _block_repeated_failure(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None

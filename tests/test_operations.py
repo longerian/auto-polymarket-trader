@@ -1961,6 +1961,18 @@ def test_issue49_exhausted_retry_later_recovers_on_next_occurrence(tmp_path):
     assert exhausted.consecutive_failures == 4
     assert actions.sync_calls == 3
 
+    # Issue #49 R3: BEFORE repair, the exhausted retry-later failure must
+    # have left an open WARNING diagnostic on the control plane.
+    diagnostic = operations.conn.execute(
+        "SELECT status, evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_type = 'workflow' AND scope_id = ?",
+        (created.workflow_id,),
+    ).fetchone()
+    assert str(diagnostic["status"]) == "open"
+    evidence = json.loads(str(diagnostic["evidence_json"]))
+    assert evidence["retry_later"] is True
+
     # The transient fault is repaired before the next scheduled
     # occurrence: the persisted FAILED (retryable-later) state must allow
     # one bounded retry that now succeeds and advances the workflow.
@@ -1974,6 +1986,28 @@ def test_issue49_exhausted_retry_later_recovers_on_next_occurrence(tmp_path):
     # A successful stage completion clears the failure counter.
     assert recovered.consecutive_failures == 0
     assert recovered.last_error is None
+    # Issue #49 R3: the later successful occurrence must also resolve the
+    # previously-open retry-later repeated-failure diagnostic, with
+    # evidence attributing the resolution to the recovery.
+    diagnostic = operations.conn.execute(
+        "SELECT status FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_type = 'workflow' AND scope_id = ?",
+        (created.workflow_id,),
+    ).fetchone()
+    assert str(diagnostic["status"]) == "resolved"
+    resolution = operations.conn.execute(
+        "SELECT evidence_json FROM diagnostic_events "
+        "WHERE diagnostic_id IN (SELECT id FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure') "
+        "AND event_type = 'resolved' ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    assert json.loads(str(resolution["evidence_json"])) == {
+        "auto_recovered": True,
+        "reason": "later scheduled occurrence recovered the stage",
+        "stage": "syncing",
+        "last_error": evidence["last_error"],
+    }
     storage.close()
 
 
@@ -1998,6 +2032,13 @@ def test_issue49_exhausted_retry_later_recovers_with_candidate_key(tmp_path):
         operations.load_workflow(created.workflow_id).status
         is WorkflowStatus.FAILED
     )
+    diagnostic = operations.conn.execute(
+        "SELECT status FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_type = 'workflow' AND scope_id = ?",
+        (created.workflow_id,),
+    ).fetchone()
+    assert str(diagnostic["status"]) == "open"
 
     # Repaired fault + candidate-scoped occurrence: the same-stage retry
     # must also work when the scheduler passes candidate_key (the base
@@ -2011,6 +2052,14 @@ def test_issue49_exhausted_retry_later_recovers_with_candidate_key(tmp_path):
     assert actions.sync_calls == 4
     recovered = operations.load_workflow(created.workflow_id)
     assert recovered.status is WorkflowStatus.ACTIVE
+    # Issue #49 R3: candidate-scoped recovery resolves the diagnostic too.
+    diagnostic = operations.conn.execute(
+        "SELECT status FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_type = 'workflow' AND scope_id = ?",
+        (created.workflow_id,),
+    ).fetchone()
+    assert str(diagnostic["status"]) == "resolved"
     storage.close()
 
 
@@ -2044,4 +2093,15 @@ def test_issue49_deterministic_blocked_never_retries_on_later_occurrence(tmp_pat
     run = operations.load_workflow(created.workflow_id)
     assert run.status is WorkflowStatus.BLOCKED
     assert actions.sync_calls == 2  # no retries ever happened
+    # Issue #49 R3: the deterministic BLOCKED repeated-failure diagnostic
+    # must remain open (no auto-resolution from a later occurrence).
+    diagnostic = operations.conn.execute(
+        "SELECT status, evidence_json FROM diagnostics "
+        "WHERE code = 'workflow_stage_repeated_failure' "
+        "AND scope_type = 'workflow' AND scope_id = ?",
+        (created.workflow_id,),
+    ).fetchone()
+    assert str(diagnostic["status"]) == "open"
+    evidence = json.loads(str(diagnostic["evidence_json"]))
+    assert evidence["retry_later"] is False
     storage.close()
