@@ -866,6 +866,22 @@ class DailyOperationsService:
             )
             if not self._finalize_covers_all(run.id, finalize_digests):
                 return self._await_t24_research(run, now, candidate_key)
+            # Issue #53 R2 (review blocker 1): the base occurrence — not a
+            # second per-candidate occurrence the scheduler may never run —
+            # reconciles candidates whose usable window has closed: it
+            # records the idempotent expired_no_trade outcome and then
+            # evaluates workflow-wide terminality, driving the batch to
+            # approval (ready sibling exists) or report/completion (none)
+            # instead of returning wait_t2 forever.
+            self._record_closed_candidate_expiries(
+                run.id, manifest, assessment, now
+            )
+            if self._all_candidates_terminal(
+                run.id, manifest, now=now, assessment=assessment
+            ):
+                return self._finish_without_recommendation(
+                    run.id, now, None, directives
+                )
             self._set_pending(run.id, "wait_t2", now)
             return self._result(
                 self.operations.load_workflow(run.id),

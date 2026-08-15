@@ -2363,7 +2363,10 @@ def test_issue53_expired_candidate_stops_research_and_finalize_churn(tmp_path):
     assert attempts == 1
 
     # A scoped resume of the expired candidate records its terminal
-    # outcome and runs nothing for it.
+    # outcome and runs nothing for it. Issue #53 R2: the base occurrence
+    # already reconciled both window-closed candidates (m001 and m002
+    # expired_no_trade, idempotently), so the scoped resume adds no new
+    # audit event and runs nothing for m002.
     service.resume(created.workflow_id, now=late, candidate_key="m002")
     assert "m002" not in actions.prepare_t2_calls
     assert "m002" not in actions.finalize_t2_calls
@@ -2371,7 +2374,7 @@ def test_issue53_expired_candidate_stops_research_and_finalize_churn(tmp_path):
         "SELECT COUNT(*) FROM audit_events "
         "WHERE kind = 'candidate_expired_no_trade'"
     ).fetchone()
-    assert audit[0] == 1
+    assert audit[0] == 2
     storage.close()
 
 
