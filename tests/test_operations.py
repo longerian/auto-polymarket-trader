@@ -2105,3 +2105,362 @@ def test_issue49_deterministic_blocked_never_retries_on_later_occurrence(tmp_pat
     evidence = json.loads(str(diagnostic["evidence_json"]))
     assert evidence["retry_later"] is False
     storage.close()
+
+
+# ── Issue #53: candidate-scoped T24 lineage, expired-candidate
+#    terminality, no born-expired strategies ──
+
+
+def _issue53_service(tmp_path, candidates):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs", candidates=candidates)
+    service = DailyOperationsService(operations, actions)
+    return storage, operations, actions, service
+
+
+def test_issue53_partial_t24_research_lets_ready_candidate_enter_t2(tmp_path):
+    """Requirement 1: A has T24 research, B missing research → A can still
+    enter T2 at its scheduled time (the batch gate no longer blocks A)."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert created.required_action == "research_t24"
+
+    # Only m001's T24 research exists; m002 is still missing.
+    _write_research(actions, "m001")
+    batch = service.resume(created.workflow_id, now=NOW)
+
+    # The batch finalizes the researched subset and advances past the
+    # T24 research gate instead of staying stuck in awaiting_t24_research.
+    assert batch.required_action == "research_t24"  # m002 still pending
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.stage is WorkflowStage.AWAITING_T2_WINDOW
+    assert actions.finalize_t24_calls == 1
+
+    # m001 enters its own T-2 track at kickoff − 2h despite m002 missing.
+    early = NOW + timedelta(hours=2)
+    first = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert first.required_action == "research_t2"
+
+    # m002 (kickoff NOW+30h) still waits for its own window.
+    second = service.resume(created.workflow_id, now=early, candidate_key="m002")
+    assert second.required_action == "wait_t2"
+    storage.close()
+
+
+def test_issue53_sibling_research_arrival_keeps_completed_t2_valid(tmp_path):
+    """Requirement 2: B research arriving later does not invalidate A's
+    completed T2/preflight (candidate-scoped lineage)."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    done = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert done.required_action == "approve_trade"
+    fingerprint_before = done.approval_context["t24_fingerprint"]
+
+    # m002's research arrives AFTER m001 completed T2 + preflight.
+    _write_research(actions, "m002")
+
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "approve_trade"
+    assert scoped.preflight is not None and scoped.preflight["ready"] is True
+    assert scoped.approval_context["t24_fingerprint"] == fingerprint_before
+    repeated = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert repeated.required_action == "approve_trade"
+    # No evidence was invalidated: nothing re-ran for m001.
+    assert actions.prepare_t2_calls == {"m001": 1}
+    assert actions.finalize_t2_calls == {"m001": 1}
+    assert actions.preflight_calls == {"m001": 1}
+    storage.close()
+
+
+def test_issue53_own_t24_research_change_fails_closed_candidate(tmp_path):
+    """Requirement 3: A's own T24 research change invalidates A's
+    downstream lineage (fail closed) without touching sibling B."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=8)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    m001_research = _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    done = service.resume(created.workflow_id, now=early, candidate_key="m001")
+    assert done.required_action == "approve_trade"
+
+    # A's own T24 research changes → A's lineage is stale and must fail
+    # closed; the stale preflight must not be reused for approval.
+    m001_research.write_text(
+        json.dumps({"candidate_key": "m001", "revision": 2}), encoding="utf-8"
+    )
+    scoped = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m001"
+    )
+    assert scoped.required_action == "investigate"
+    assert any(
+        "T24/T2 lineage changed" in blocker for blocker in scoped.blockers
+    )
+    assert scoped.preflight is None
+
+    # The sibling is unaffected by m001's change.
+    sibling = DailyOperationsService(operations, actions).status(
+        created.workflow_id, candidate_key="m002"
+    )
+    assert sibling.required_action == "wait_t2"
+
+    # Resuming m001 must rebuild its chain from scratch under the new
+    # lineage: new scoped T2 preparation, new research required.
+    reopened = DailyOperationsService(operations, actions).resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert reopened.required_action == "research_t2"
+    assert actions.prepare_t2_calls["m001"] == 2
+    assert actions.finalize_t2_calls["m001"] == 1  # old finalize not reused
+    storage.close()
+
+
+def test_issue53_t2_directives_available_before_full_batch_finalize(tmp_path):
+    """Requirement 4: T2 directives are produced from the prepared
+    manifest and do not require a full-batch T24 finalize first."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    assert actions.finalize_t24_calls == 0
+
+    status = service.status(created.workflow_id)
+    assert [(row.market_id, row.scheduled_for) for row in
+            status.automation_directives] == [
+        ("market-1", NOW + timedelta(hours=2)),
+        ("market-2", NOW + timedelta(hours=28)),
+    ]
+    pending = service.pending_t2_directives(NOW)
+    assert [row.market_id for row in pending] == ["market-1"]
+    assert actions.finalize_t24_calls == 0
+
+    # Even with only partial research the directives stay available and
+    # the ready candidate's T-2 one-shot is scheduled.
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    pending = DailyOperationsService(operations, actions).pending_t2_directives(
+        NOW
+    )
+    assert [row.market_id for row in pending] == ["market-1"]
+    storage.close()
+
+
+def test_issue53_expired_candidate_is_terminal_and_batch_completes(tmp_path):
+    """Requirement 5: a candidate past its usable trading window becomes
+    terminal (expired_no_trade) so the batch cannot wait forever."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=5)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    actions.recommend_t2 = False
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    first_done = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+    assert first_done.required_action == "wait_t2"  # m002 not terminal yet
+
+    # m002 never got research; past its window (kickoff − 60s) it must be
+    # terminally expired_no_trade and complete the batch via report.
+    late = NOW + timedelta(hours=5)
+    expired = service.resume(
+        created.workflow_id, now=late, candidate_key="m002"
+    )
+    assert expired.status is WorkflowStatus.COMPLETED
+    assert expired.required_action == "none"
+    assert actions.report_calls == 1
+    assert "m002" not in actions.prepare_t2_calls
+    assert "m002" not in actions.finalize_t2_calls
+    audit = storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'candidate_expired_no_trade'"
+    ).fetchone()
+    assert audit is not None
+    payload = json.loads(str(audit["payload_json"]))
+    assert payload["candidate_key"] == "m002"
+    assert payload["workflow_id"] == created.workflow_id
+    storage.close()
+
+
+def test_issue53_expired_candidate_stops_research_and_finalize_churn(tmp_path):
+    """Requirement 6: expired candidates stop research/finalize churn —
+    late-arriving research must not trigger re-finalization or re-research
+    loops, and window aging must not re-finalize covered candidates."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=5)),
+            ("m003", "market-3", NOW + timedelta(hours=30)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m003")
+    service.resume(created.workflow_id, now=NOW)
+    assert actions.finalize_t24_calls == 1
+
+    # m002's research lands AFTER its window closed (the incident's
+    # 08:03 case); m001 also aged out of its window by now.
+    late = NOW + timedelta(hours=5, minutes=30)
+    _write_research(actions, "m002")
+    for _ in range(3):
+        result = service.resume(created.workflow_id, now=late)
+        assert result.required_action == "wait_t2"
+
+    # No churn: the late research triggered no re-finalize (m001/m002 are
+    # window-closed and excluded; m003's digest was already covered).
+    assert actions.finalize_t24_calls == 1
+    assert actions.prepare_t2_calls == {}
+    assert actions.finalize_t2_calls == {}
+    attempts = operations.storage.scalar(
+        "SELECT COUNT(*) FROM workflow_stage_attempts "
+        "WHERE workflow_id = ? AND stage = 't24_finalized'",
+        (created.workflow_id,),
+    )
+    assert attempts == 1
+
+    # A scoped resume of the expired candidate records its terminal
+    # outcome and runs nothing for it.
+    service.resume(created.workflow_id, now=late, candidate_key="m002")
+    assert "m002" not in actions.prepare_t2_calls
+    assert "m002" not in actions.finalize_t2_calls
+    audit = storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events "
+        "WHERE kind = 'candidate_expired_no_trade'"
+    ).fetchone()
+    assert audit[0] == 1
+    storage.close()
+
+
+def test_issue53_batch_report_waits_for_all_candidates_terminal(tmp_path):
+    """Requirement 8: batch report/completion remains workflow-wide —
+    only after ALL candidates are terminal."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=30)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    actions.recommend_t2 = False
+    service.resume(created.workflow_id, now=NOW)
+    early = NOW + timedelta(hours=2)
+    service.resume(created.workflow_id, now=early, candidate_key="m001")
+    _write_research(actions, "m001", phase="T2")
+    first_done = service.resume(
+        created.workflow_id, now=early, candidate_key="m001"
+    )
+
+    # m001 is terminal (no recommendation) but m002's window has not
+    # opened yet: the batch must keep waiting, no report, not completed.
+    assert first_done.required_action == "wait_t2"
+    assert actions.report_calls == 0
+    persisted = operations.load_workflow(created.workflow_id)
+    assert persisted.status is WorkflowStatus.ACTIVE
+
+    # Only after m002 also becomes terminal does the batch report and
+    # complete.
+    _write_research(actions, "m002")
+    later = NOW + timedelta(hours=28)
+    service.resume(created.workflow_id, now=later, candidate_key="m002")
+    _write_research(actions, "m002", phase="T2")
+    final = service.resume(created.workflow_id, now=later, candidate_key="m002")
+    assert final.status is WorkflowStatus.COMPLETED
+    assert actions.report_calls == 1
+    storage.close()
+
+
+def test_issue53_incident_t2_fires_after_t24_expiry_with_missing_siblings(
+    tmp_path,
+):
+    """End-to-end reproduction of the #53 incident: the T-2 one-shot fires
+    10 minutes past the T24 valid_until while most siblings' research is
+    still missing. The early candidate must still trade through its own
+    candidate-scoped track instead of NO_TRADE(strategy expired)."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (
+            ("m001", "market-1", NOW + timedelta(hours=4)),
+            ("m002", "market-2", NOW + timedelta(hours=26)),
+            ("m003", "market-3", NOW + timedelta(hours=30)),
+        ),
+    )
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+
+    # Evening: only the early candidate's research completed (12/23 in
+    # the incident); the workflow must not stick in awaiting_t24_research.
+    _write_research(actions, "m001")
+    evening = service.resume(created.workflow_id, now=NOW)
+    assert evening.required_action == "research_t24"
+    assert operations.load_workflow(
+        created.workflow_id
+    ).stage is WorkflowStage.AWAITING_T2_WINDOW
+
+    # 00:10 Beijing: T-2 fires 10 min past the T24 valid_until
+    # (kickoff − 2h). The candidate enters its own T-2 track.
+    t2_fire = NOW + timedelta(hours=2, minutes=10)
+    fired = service.resume(
+        created.workflow_id, now=t2_fire, candidate_key="m001"
+    )
+    assert fired.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    done = service.resume(
+        created.workflow_id, now=t2_fire, candidate_key="m001"
+    )
+
+    # T2 strategy valid_until is kickoff − 60s (still future), so the
+    # recommendation survives preflight and stays approvable.
+    assert done.required_action == "approve_trade"
+    assert done.preflight is not None and done.preflight["ready"] is True
+    assert done.approval_context["strategy_id"] == "strategy-m001"
+    # The batch itself is still waiting on the siblings (workflow-wide
+    # completion only after all candidates terminal — requirement 8).
+    assert operations.load_workflow(
+        created.workflow_id
+    ).stage is WorkflowStage.AWAITING_T2_WINDOW
+    storage.close()
