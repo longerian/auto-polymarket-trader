@@ -633,6 +633,64 @@ class CodexTraderApp:
             "continue_dispatch": result.session_action == "continue",
         }
 
+    def lifecycle_reconcile(
+        self,
+        *,
+        dry_run: bool,
+        apply: bool,
+        now: datetime | None = None,
+    ) -> dict[str, Any]:
+        """Issue #57: deterministic workflow lifecycle closure maintenance.
+
+        Pure SQLite + stored-artifact evidence pass (never a remote
+        write): expire pre-trade workflows whose candidates are all past
+        their usable windows, retire abandoned BLOCKED/FAILED workflows
+        past the 7-day TTL, and fail closed on any workflow with
+        ambiguous remote order state. ``--dry-run`` lists the exact
+        deterministic proposals (workflow id + terminal reason +
+        evidence) without mutating anything; ``--apply`` performs
+        exactly those transitions and is idempotent. See
+        docs/scheduling.md "Workflow lifecycle closure".
+        """
+        if dry_run == apply:
+            raise ValueError(
+                "lifecycle-reconcile requires exactly one of --dry-run/--apply"
+            )
+        service = self._operations_builder(self, 48)
+        report = service.reconcile_workflow_lifecycle(
+            now or datetime.now(UTC), dry_run=dry_run
+        )
+
+        def _proposal_payload(proposal) -> dict[str, Any]:
+            return {
+                "workflow_id": proposal.workflow_id,
+                "from_status": proposal.from_status.value,
+                "from_stage": proposal.from_stage.value,
+                "terminal_reason": proposal.terminal_reason,
+                "evidence": dict(proposal.evidence),
+            }
+
+        return {
+            "command": "lifecycle-reconcile",
+            "mode": report.mode,
+            "now": report.now.isoformat().replace("+00:00", "Z"),
+            "proposals": [
+                _proposal_payload(proposal) for proposal in report.proposals
+            ],
+            "applied": [
+                _proposal_payload(proposal) for proposal in report.applied
+            ],
+            "skipped": [
+                {
+                    "workflow_id": skip.workflow_id,
+                    "reason": skip.reason,
+                    "evidence": dict(skip.evidence),
+                }
+                for skip in report.skipped
+            ],
+            "remote_writes_allowed": False,
+        }
+
     def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
         repaired_occurrences = reconcile_t2_occurrences(
             OperationsStorage(self.storage), now=datetime.now(UTC)
@@ -1269,6 +1327,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         # JSON regardless of --json for deterministic parsing.
         print(_canonical_json(result))
         return 0
+    if isinstance(result, dict) and args.command == "lifecycle-reconcile":
+        # Maintenance output is machine-readable audit material; always
+        # canonical JSON regardless of --json, like t2-dispatch.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and (
         (args.command == "daily-run" and args.source == "automation")
         or args.command in {"daily-status", "diagnostics"}
@@ -1401,6 +1464,29 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     t2_dispatch.add_argument("--json", action="store_true")
 
+    lifecycle_reconcile = subcommands.add_parser(
+        "lifecycle-reconcile",
+        help=(
+            "deterministic workflow lifecycle closure: expire pre-trade "
+            "zombies, retire abandoned blocked/failed runs after the TTL "
+            "(exactly one of --dry-run/--apply; never a remote write)"
+        ),
+    )
+    lifecycle_reconcile.add_argument(
+        "--dry-run",
+        action="store_true",
+        help=(
+            "list every deterministic proposal (workflow id, terminal "
+            "reason, evidence) without mutating anything"
+        ),
+    )
+    lifecycle_reconcile.add_argument(
+        "--apply",
+        action="store_true",
+        help="perform exactly the proposed transitions (idempotent)",
+    )
+    lifecycle_reconcile.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -1523,6 +1609,15 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             now_tick=args.now,
             inspect_only=args.inspect,
             batch_size=args.batch_size,
+        )
+    if args.command == "lifecycle-reconcile":
+        if args.dry_run == args.apply:
+            raise ValueError(
+                "lifecycle-reconcile requires exactly one of --dry-run/--apply"
+            )
+        return app.lifecycle_reconcile(
+            dry_run=args.dry_run,
+            apply=args.apply,
         )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)

@@ -3855,3 +3855,75 @@ def test_issue57_dry_run_changes_nothing_apply_is_exact_and_idempotent(tmp_path)
     assert repeat.applied == ()
     assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 2
     storage.close()
+
+
+def test_issue57_selectors_and_health_exclude_retired_workflows(tmp_path):
+    """Criterion 9: active/latest selectors and health-facing live views
+    stop surfacing retired (and completed) rows after reconciliation."""
+    from trader.health import HealthService
+
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    blocked_zombie = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations,
+        blocked_zombie.workflow_id,
+        status="blocked",
+        stage="syncing",
+        updated_at=NOW - timedelta(days=8),
+    )
+    failed_zombie = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _issue57_forge_state(
+        operations,
+        failed_zombie.workflow_id,
+        status="failed",
+        stage="awaiting_t24_research",
+        updated_at=NOW - timedelta(days=8),
+    )
+    # Before reconciliation the zombies own every live surface.
+    assert (
+        operations.latest_active_workflow().id == blocked_zombie.workflow_id
+    )
+    assert (
+        operations.latest_automation_pre_t2_workflow().id
+        == failed_zombie.workflow_id
+    )
+    health = HealthService(storage).check(NOW)
+    failed_check = next(
+        check for check in health.checks if check.name == "failed_workflows"
+    )
+    assert failed_check.status == "warn"
+
+    # A fresh live workflow joins the population.
+    fresh_actions = FakeActions(
+        tmp_path / "runs-fresh",
+        candidates=(("m002", "market-2", NOW + timedelta(hours=26)),),
+    )
+    fresh_service = DailyOperationsService(operations, fresh_actions)
+    fresh = fresh_service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+
+    late = NOW + timedelta(hours=5)
+    report = service.reconcile_workflow_lifecycle(late)
+    assert sorted(
+        proposal.workflow_id for proposal in report.applied
+    ) == sorted([blocked_zombie.workflow_id, failed_zombie.workflow_id])
+
+    # Retired rows are invisible to every selector surface.
+    assert operations.latest_active_workflow().id == fresh.workflow_id
+    assert operations.latest_automation_pre_t2_workflow().id == fresh.workflow_id
+    assert all(
+        workflow.id not in {blocked_zombie.workflow_id, failed_zombie.workflow_id}
+        for workflow in operations.active_workflows()
+    )
+    assert all(
+        workflow.id not in {blocked_zombie.workflow_id, failed_zombie.workflow_id}
+        for workflow in operations.non_terminal_workflows()
+    )
+    health = HealthService(storage).check(late)
+    failed_check = next(
+        check for check in health.checks if check.name == "failed_workflows"
+    )
+    assert failed_check.status == "ok"
+    storage.close()
