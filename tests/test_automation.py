@@ -103,6 +103,82 @@ def test_base_scheduled_for_handles_beijing_midnight_and_rejects_naive():
         automation.base_scheduled_for(datetime(2026, 7, 21, 0, 0, 0))
 
 
+def _read_repo_text(relative: str) -> str:
+    return (
+        Path(__file__).resolve().parents[1].joinpath(relative).read_text(
+            encoding="utf-8"
+        )
+    )
+
+
+def test_issue61_empty_tick_requires_exact_no_reply_contract():
+    """Issue #61 (ChatGPT comment 5306677269): the proven 2026-08-15
+    runtime hotfix — a genuinely empty dispatcher tick ends with the
+    literal final response NO_REPLY (gateway structural suppression,
+    delivered=false) — is the repo source of truth. Every durable
+    contract mirror must state the literal protocol, and none may keep
+    the old natural-language "silent tick" wording that caused the
+    Agent to announce its own silence."""
+    prompt = _read_repo_text("openclaw/prompts/t2-dispatch.md")
+    manifest = _read_repo_text("openclaw/cron/cron-manifest.yaml")
+    docs = _read_repo_text("docs/automation.md")
+    skill_ref = _read_repo_text(
+        ".agents/skills/run-polymarket-daily/references/automation.md"
+    )
+
+    mirrors = {"prompt": prompt, "manifest": manifest, "docs": docs,
+               "skill": skill_ref}
+
+    # 1. Every durable mirror carries the literal NO_REPLY protocol.
+    for name, text in mirrors.items():
+        assert "NO_REPLY" in text, f"{name} mirror missing NO_REPLY rule"
+
+    # 2. The authoritative prompt states the full conjunctive predicate:
+    #    claimed == [] AND missed == [] AND no candidate processed
+    #    earlier in this session (missed does NOT participate in
+    #    session_action — a missed-only tick also returns
+    #    continue_dispatch == false, so the predicate must be explicit,
+    #    not merely the later exception prose).
+    assert "claimed == [] AND missed == []" in prompt
+    assert "missed 不参与判定" in prompt
+    assert "delivered=false" in prompt
+    assert "不是 t2-dispatch CLI 的 stdout" in prompt
+    # two non-empty exceptions (exception list header + ① post-work
+    # empty queue + ② missed/diagnostics always report)
+    assert "两个非空例外" in prompt
+    assert "照常报告已做的工作" in prompt
+    assert "永远正常 actionable 报告" in prompt
+    assert "绝不 NO_REPLY" in prompt
+
+    # NO_REPLY is 8 ASCII characters; no mirror may enshrine the wrong
+    # character-count prose (remove the count entirely).
+    for name, text in mirrors.items():
+        assert "七个字符" not in text, f"{name} mirror has wrong char-count prose"
+        assert "seven characters" not in text, (
+            f"{name} mirror has wrong char-count prose"
+        )
+
+    # 3. No mirror still tells the Agent to be "silent" without the
+    #    literal protocol (the exact regression root cause from 8/15).
+    forbidden = (
+        "静默结束，不发报告",
+        "无 claimed 则静默",
+        "report nothing",
+    )
+    for name, text in mirrors.items():
+        for phrase in forbidden:
+            assert phrase not in text, (
+                f"{name} mirror still has retired wording {phrase!r}"
+            )
+
+    # 4. The manifest dispatcher description pins the same conditional
+    #    rule (empty FIRST tick only) instead of blanket silence.
+    dispatcher_block = manifest.split("T-2 dispatcher", 1)[1]
+    dispatcher_block = dispatcher_block.split("每6小时", 1)[0]
+    assert "字面 NO_REPLY" in dispatcher_block
+    assert "未处理过任何候选" in dispatcher_block
+
+
 def test_t2_directive_is_exactly_two_hours_before_kickoff():
     kickoff = datetime(2026, 7, 20, 19, 0, tzinfo=UTC)
 

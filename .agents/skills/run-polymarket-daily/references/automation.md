@@ -187,8 +187,12 @@ any platform scheduling state by reading this reference; the base job and the
 fixed dispatcher job are created once by the operator (see `docs/automation.md`).
 
 Report automatic submissions, actionable changes, manual approval requests,
-blockers, missing T-2 checks, or repeated failures in the delivery channel;
-healthy unchanged cycles should be quiet apart from their local heartbeat.
+blockers, missing T-2 checks, or repeated failures in the delivery channel.
+A genuinely empty dispatcher tick (first `t2-dispatch` claims nothing, no
+`missed`, nothing processed earlier in that session) must end with the
+literal final response `NO_REPLY` — gateway structural suppression — while
+a session that already performed work reports it normally; healthy
+unchanged cycles stay quiet apart from their local heartbeat.
 Pause or resume the fixed jobs through OpenClaw gateway configuration. Pausing
 the base task does not authorize any pending T-2 work or trade, and resuming it
 never converts ordinary conversation into trade approval.

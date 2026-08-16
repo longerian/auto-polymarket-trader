@@ -38,7 +38,11 @@
     成功终态）时重新调用认领下一个；retry-later / failed / missed /
     investigate 等非成功结果立即停止本次 session，不再调用 t2-dispatch，
     重试节奏归下一个 15 分钟 tick。租约只保护已开始的工作。
-    无 claimed 则静默。绝不创建/修改/删除 cron 或 one-shot 任务。
+    真正的空 tick（首次 t2-dispatch 无 claimed、无 missed、本次 session
+    未处理过任何候选）最终响应必须精确为字面 NO_REPLY（gateway 结构性
+    抑制，delivered=false）；已处理过候选后再遇队列空仍照常报告，
+    missed/诊断照常报告，绝不转成 NO_REPLY。
+    绝不创建/修改/删除 cron 或 one-shot 任务。
 
 - name: "Polymarket 每日扫描（每6小时：00/06/12/18）"
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
