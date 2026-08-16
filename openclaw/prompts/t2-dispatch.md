@@ -51,10 +51,19 @@
      确定性 failed、missed、investigate/blocker、manual_review 等
      非明确成功终态）→ 立即结束本次 dispatcher session，绝不再调用
      t2-dispatch；SQLite 权威状态留给下一个 15 分钟 tick 决定是否重领
-   - t2-dispatch 输出 continue_dispatch == false（无 claimed）→
-     本次 tick 静默结束，不发报告
+   - t2-dispatch 输出 continue_dispatch == false（无 claimed）且本次
+     session 从未认领/处理过任何候选 → 本次 tick 的最终回复必须精确为：
+     NO_REPLY
+     就是这七个字符本身：不加 Markdown/反引号/标点/标题/解释/前后缀，
+     也绝不输出“本次 tick 静默结束”之类的说明文字（announce 会把任何
+     其他文字都投递成频道消息——这正是 8/15 噪音回归的根因）。
+     NO_REPLY 是 Agent 最终响应协议（gateway 结构性抑制，delivered=false），
+     不是 t2-dispatch CLI 的 stdout，不改变 CLI JSON 契约。
+     ⚠️ 区分：若本次 session 已认领/处理过候选，之后再次 t2-dispatch 发现
+     队列为空——这不是空 tick，照常报告已做的工作；missed / 需人工关注
+     的诊断照常报告，绝不转成 NO_REPLY
 5. 有 missed → 报告 missed run_id 与诊断（t2_recheck_missing），提醒人工补查，
-   然后 session 结束（missed 属于 stop 信号）
+   然后 session 结束（missed 属于 stop 信号，照常报告，绝不 NO_REPLY）
 
 ## 一次只认领一个的原因（生产契约，不得回退）
 - Agent 是串行 worker，没有 per-job start/ack 机制；租约只能保护

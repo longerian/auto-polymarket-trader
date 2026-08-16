@@ -220,9 +220,17 @@ Never create, modify, or delete cron or one-shot tasks, and never pass
 --batch-size > 1 in production (that flag is a diagnostics/manual opt-in).
 Never decide the loop from error strings — only from the state-driven
 session_action field.
-If the tick claims nothing, report nothing. If jobs were missed, report
-the missed run ids and their diagnostics, then stop the session (missed
-is a stop signal).
+If the very first `t2-dispatch` claims nothing (no `claimed`, no `missed`,
+and no candidate processed earlier in this session), the session's final
+response must be exactly `NO_REPLY` — the literal seven characters, no
+Markdown, backticks, punctuation, heading, explanation, or sentence like
+"silent tick" — so the gateway structurally suppresses delivery
+(`delivered=false`). This is the Agent final-response protocol, not CLI
+stdout. If the session already processed a candidate and a later
+`t2-dispatch` finds the queue empty, that is not an empty tick: report the
+performed work normally. If jobs were missed, report the missed run ids and
+their diagnostics, then stop the session (missed is a stop signal and always
+gets a normal actionable report, never `NO_REPLY`).
 ```
 
 With ticks every 15 minutes, a due candidate is normally claimed within 15
