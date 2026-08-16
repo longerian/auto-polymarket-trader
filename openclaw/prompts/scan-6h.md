@@ -1,8 +1,8 @@
 # Polymarket 每日扫描 Prompt
 # ID: 21732329-dde6-4434-b956-0fe9f5d5d905
 # Schedule: 0 */6 * * * Asia/Shanghai（每6小时：00/06/12/18；Issue #54 R2 唯一权威 cadence）
-# sessionTarget: current (绑定主 session，因为 isolated 无 cron 创建权限)
-# ⚠️ sessionTarget 必须单独 patch，不能和 schedule 一起改（会被覆盖）
+# sessionTarget: isolated (#54 起扫描禁止创建任何平台任务，tick 无状态，isolated 即可；2026-08-16 部署对齐)
+# ⚠️ 若未来需改 sessionTarget 须单独 patch（会被 schedule 覆盖）
 # Delivery: #polymarket (discord:1535132427918385212)
 # Source of truth: 实际 cron message（此文件仅为灾备参考）
 

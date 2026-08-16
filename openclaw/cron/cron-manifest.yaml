@@ -46,14 +46,15 @@
     kind: cron
     expr: "0 */6 * * *"  # Issue #54 R2: 唯一权威 cadence —— 每6小时一次
     tz: Asia/Shanghai
-  sessionTarget: current  # 绑定主 session（isolated 无 cron add 权限）
-  # ⚠️ sessionTarget 必须单独 patch，不能和 schedule 一起改
+  sessionTarget: isolated  # 2026-08-16 部署对齐：#54/#55 契约下扫描不再创建任何平台任务，
+  # tick 无状态（权威在 SQLite + research 文件），isolated 即可
+  # ⚠️ 若未来需改 sessionTarget 须单独 patch（会被 schedule 覆盖）
   delivery:
     mode: announce
     channel: discord
     to: "1535132427918385212"  # #polymarket
   deleteAfterRun: false
-  timeoutSeconds: 600
+  timeoutSeconds: 900  # 与 gateway 实际部署一致（历史遗留 600，未回退）
   prompt_file: prompts/scan-6h.md
   # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
   # 8/14 事故：4 次超时后静默放弃 → 11.5h 覆盖空档；改为连续 2 次失败即告警，
