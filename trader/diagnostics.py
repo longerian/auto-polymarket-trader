@@ -1,7 +1,7 @@
 import json
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -515,3 +515,288 @@ def _utc_datetime(value: datetime) -> datetime:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError("timestamp must be timezone-aware")
     return value.astimezone(UTC)
+
+
+# ---------- Issue #56: t2_recheck_missing diagnostic lifecycle ----------
+
+T2_RECHECK_MISSING_CODE = "t2_recheck_missing"
+_USABLE_WINDOW_MARGIN = timedelta(seconds=60)  # kickoff - 60s = usable cutoff
+_STALE_TTL = timedelta(hours=48)  # stale historical TTL for health display
+
+
+@dataclass(frozen=True)
+class T2RecheckResolution:
+    """A resolved t2_recheck_missing diagnostic with terminal evidence."""
+    diagnostic_id: int
+    automation_run_id: str
+    workflow_id: str
+    market_id: str
+    kickoff: str | None
+    terminal_reason: str
+
+
+@dataclass(frozen=True)
+class T2RecheckSkip:
+    """A diagnostic that remains open due to fail-closed safety."""
+    diagnostic_id: int
+    automation_run_id: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class T2RecheckReconcileReport:
+    """Idempotent reconciliation outcome."""
+    now: datetime
+    dry_run: bool
+    resolved: tuple[T2RecheckResolution, ...]
+    skipped: tuple[T2RecheckSkip, ...]
+
+
+def reconcile_t2_recheck_diagnostics(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+    dry_run: bool = False,
+) -> T2RecheckReconcileReport:
+    """Issue #56: idempotent, evidence-driven lifecycle reconciliation.
+
+    For each open ``t2_recheck_missing`` diagnostic (scope_type=automation_run):
+      - Resolves deterministically when terminal evidence is provable:
+        * Market durably settled (local settlement record)
+        * Past usable cutoff (kickoff - 60s, the #53/#55 boundary)
+        * Owning workflow COMPLETED with no execution/monitoring obligation
+      - Fail-closed keeps open when:
+        * Automation_run not found (orphan scope)
+        * Kickoff not determinable (no market, no finding.kickoff)
+        * Execution ambiguity: non-terminal orders or valid approvals
+        * Run not in terminal state (scheduled/running)
+
+    Dry-run computes proposals without mutating; apply performs exactly
+    the reported transitions and is idempotent (resolved diagnostics
+    are never reprocessed).
+    """
+    now_utc = _utc_datetime(now)
+    conn = operations.conn
+
+    # Query open t2_recheck_missing diagnostics scoped to automation_runs
+    rows = conn.execute(
+        """
+        SELECT id, scope_id
+        FROM diagnostics
+        WHERE code = ? AND scope_type = 'automation_run' AND status = 'open'
+        ORDER BY id
+        """,
+        (T2_RECHECK_MISSING_CODE,),
+    ).fetchall()
+
+    resolved: list[T2RecheckResolution] = []
+    skipped: list[T2RecheckSkip] = []
+
+    for row in rows:
+        diagnostic_id = int(row["id"])
+        automation_run_id = str(row["scope_id"])
+
+        # Fetch the owning automation_run and its workflow/market
+        run = conn.execute(
+            "SELECT * FROM automation_runs WHERE id = ?",
+            (automation_run_id,),
+        ).fetchone()
+        if run is None:
+            # Orphan scope: fail-closed, keep open
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason="orphan_scope",
+                )
+            )
+            continue
+
+        workflow_id = run["workflow_id"]
+        market_id = run["scope_key"]
+
+        # Run must be terminal (failed, missed, or completed)
+        if run["status"] not in ("failed", "missed", "completed"):
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason="run_not_terminal",
+                )
+            )
+            continue
+
+        # Determine kickoff from markets.starts_at (durable) or finding_json.kickoff
+        market = conn.execute(
+            "SELECT starts_at FROM markets WHERE market_id = ?",
+            (market_id,),
+        ).fetchone()
+        kickoff_str = market["starts_at"] if market else None
+        if kickoff_str is None:
+            # Fallback to finding_json.kickoff
+            finding = json.loads(run["finding_json"])
+            kickoff_str = finding.get("kickoff")
+
+        kickoff = _parse_timestamp(kickoff_str) if kickoff_str else None
+
+        # Fail-closed: kickoff unknown (cannot prove terminality)
+        if kickoff is None:
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason="kickoff_unknown",
+                )
+            )
+            continue
+
+        # Fail-closed: execution ambiguity check
+        # 1) Non-terminal orders for this market
+        ambiguous = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt
+            FROM orders o
+            JOIN strategies s ON o.strategy_id = s.id
+            JOIN research_runs rr ON s.research_id = rr.id
+            WHERE rr.market_id = ? AND o.status NOT IN
+                  ('matched','filled','cancelled','expired','settled','rejected')
+            """,
+            (market_id,),
+        ).fetchone()["cnt"]
+        if ambiguous > 0:
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason="ambiguous_execution",
+                )
+            )
+            continue
+
+        # 2) Valid execution_approvals for this workflow
+        ambiguous = conn.execute(
+            """
+            SELECT COUNT(*) AS cnt
+            FROM execution_approvals
+            WHERE workflow_id = ? AND invalidated_at IS NULL
+            """,
+            (workflow_id,),
+        ).fetchone()["cnt"]
+        if ambiguous > 0:
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason="ambiguous_execution",
+                )
+            )
+            continue
+
+        # Now check terminal evidence (resolve if any satisfied)
+        resolved_reason = None
+
+        # E2: Market durably settled
+        settled = conn.execute(
+            "SELECT COUNT(*) AS cnt FROM settlements WHERE market_id = ?",
+            (market_id,),
+        ).fetchone()["cnt"]
+        if settled > 0:
+            resolved_reason = "market_settled"
+        # E1: Past usable cutoff (kickoff - 60s)
+        elif now_utc >= kickoff - _USABLE_WINDOW_MARGIN:
+            resolved_reason = "candidate_past_usable_cutoff"
+        else:
+            # E3: Workflow COMPLETED + no remaining obligation
+            workflow = conn.execute(
+                "SELECT status FROM workflow_runs WHERE id = ?",
+                (workflow_id,),
+            ).fetchone()
+            if workflow and workflow["status"] == "completed":
+                # Workflow terminal: obligation ended (T-2 recheck dead after kickoff)
+                resolved_reason = "workflow_terminal"
+
+        if resolved_reason is None:
+            # No terminal evidence proven: live window or unproven
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason="live_window_open",
+                )
+            )
+            continue
+
+        # Terminal evidence proven: resolve
+        if dry_run:
+            resolved.append(
+                T2RecheckResolution(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    workflow_id=workflow_id,
+                    market_id=market_id,
+                    kickoff=kickoff_str,
+                    terminal_reason=resolved_reason,
+                )
+            )
+        else:
+            with conn:
+                timestamp = _normalize_timestamp(now_utc)
+                evidence_json = _canonical_json(
+                    {
+                        "diagnostic_id": diagnostic_id,
+                        "code": T2_RECHECK_MISSING_CODE,
+                        "workflow_id": workflow_id,
+                        "market_id": market_id,
+                        "automation_run_id": automation_run_id,
+                        "kickoff": kickoff_str,
+                        "terminal_reason": resolved_reason,
+                        "resolved_by": "t2_recheck_diagnostic_reconcile",
+                    }
+                )
+                # Get existing for audit trail
+                existing = conn.execute(
+                    "SELECT * FROM diagnostics WHERE id = ?",
+                    (diagnostic_id,),
+                ).fetchone()
+                prior_state_json = _diagnostic_state_json(existing)
+                # Update
+                conn.execute(
+                    """
+                    UPDATE diagnostics
+                    SET status = 'resolved', last_seen_at = ?, resolved_at = ?
+                    WHERE id = ?
+                    """,
+                    (timestamp, timestamp, diagnostic_id),
+                )
+                current = conn.execute(
+                    "SELECT * FROM diagnostics WHERE id = ?",
+                    (diagnostic_id,),
+                ).fetchone()
+                new_state_json = _diagnostic_state_json(current)
+                # Record event
+                conn.execute(
+                    """
+                    INSERT INTO diagnostic_events(
+                        diagnostic_id, occurred_at, event_type, prior_state_json,
+                        evidence_json, new_state_json
+                    ) VALUES (?, ?, 'resolved', ?, ?, ?)
+                    """,
+                    (diagnostic_id, timestamp, prior_state_json, evidence_json, new_state_json),
+                )
+                resolved.append(
+                    T2RecheckResolution(
+                        diagnostic_id=diagnostic_id,
+                        automation_run_id=automation_run_id,
+                        workflow_id=workflow_id,
+                        market_id=market_id,
+                        kickoff=kickoff_str,
+                        terminal_reason=resolved_reason,
+                    )
+                )
+
+    return T2RecheckReconcileReport(
+        now=now_utc,
+        dry_run=dry_run,
+        resolved=tuple(resolved),
+        skipped=tuple(skipped),
+    )

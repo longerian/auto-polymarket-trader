@@ -814,10 +814,67 @@ class CodexTraderApp:
             "remote_writes_allowed": False,
         }
 
-    def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
-        repaired_occurrences = reconcile_t2_occurrences(
-            OperationsStorage(self.storage), now=datetime.now(UTC)
+    def diag_reconcile(
+        self, *, dry_run: bool, apply: bool
+    ) -> dict[str, Any]:
+        """Issue #56: idempotent t2_recheck_missing diagnostic lifecycle.
+
+        For each open ``t2_recheck_missing`` diagnostic (scope_type=automation_run):
+          - Resolves deterministically when terminal evidence is provable:
+            * Market durably settled (local settlement record)
+            * Past usable cutoff (kickoff - 60s, the #53/#55 boundary)
+            * Owning workflow COMPLETED with no execution/monitoring obligation
+          - Fail-closed keeps open when:
+            * Automation_run not found (orphan scope)
+            * Kickoff not determinable (no market, no finding.kickoff)
+            * Execution ambiguity: non-terminal orders or valid approvals
+            * Run not in terminal state (scheduled/running)
+
+        ``--dry-run`` lists proposals without mutating; ``--apply``
+        performs exactly the reported transitions and is idempotent.
+        """
+        from trader.diagnostics import reconcile_t2_recheck_diagnostics
+
+        operations = OperationsStorage(self.storage)
+        report = reconcile_t2_recheck_diagnostics(
+            operations, now=datetime.now(UTC), dry_run=dry_run
         )
+
+        return {
+            "command": "diag-reconcile",
+            "now": report.now.isoformat().replace("+00:00", "Z"),
+            "dry_run": report.dry_run,
+            "resolved": [
+                {
+                    "diagnostic_id": r.diagnostic_id,
+                    "automation_run_id": r.automation_run_id,
+                    "workflow_id": r.workflow_id,
+                    "market_id": r.market_id,
+                    "kickoff": r.kickoff,
+                    "terminal_reason": r.terminal_reason,
+                }
+                for r in report.resolved
+            ],
+            "skipped": [
+                {
+                    "diagnostic_id": s.diagnostic_id,
+                    "automation_run_id": s.automation_run_id,
+                    "reason": s.reason,
+                }
+                for s in report.skipped
+            ],
+            "remote_writes_allowed": False,
+        }
+
+    def diagnostics(self, *, open_only: bool) -> dict[str, Any]:
+        from trader.diagnostics import reconcile_t2_recheck_diagnostics
+
+        now = datetime.now(UTC)
+        operations = OperationsStorage(self.storage)
+        # Issue #56: bounded/idempotent reconcile before listing diagnostics
+        reconcile_t2_recheck_diagnostics(operations, now=now, dry_run=False)
+
+        repaired_occurrences = reconcile_t2_occurrences(operations, now=now)
         where = "WHERE status = 'open'" if open_only else ""
         rows = self.storage.conn.execute(
             f"SELECT * FROM diagnostics {where} ORDER BY last_seen_at DESC, id DESC"
@@ -1081,9 +1138,15 @@ class CodexTraderApp:
         )
 
     def health(self) -> str:
+        from trader.diagnostics import reconcile_t2_recheck_diagnostics
         from trader.health import HealthService
 
-        report = HealthService(self.storage).check(datetime.now(UTC))
+        # Issue #56: bounded/idempotent reconcile before health gate
+        now = datetime.now(UTC)
+        operations = OperationsStorage(self.storage)
+        reconcile_t2_recheck_diagnostics(operations, now=now, dry_run=False)
+
+        report = HealthService(self.storage).check(now)
         lines = [f"health: {report.status}"]
         for item in report.checks:
             lines.append(f"  {item.status:<9} {item.name}: {item.detail}")
@@ -1671,6 +1734,26 @@ def _build_parser() -> argparse.ArgumentParser:
     diagnostics.add_argument("--open-only", action="store_true")
     diagnostics.add_argument("--json", action="store_true")
 
+    diag_reconcile = subcommands.add_parser(
+        "diag-reconcile",
+        help=(
+            "idempotent t2_recheck_missing diagnostic lifecycle: "
+            "resolve terminal evidence, fail-closed ambiguous (exactly "
+            "one of --dry-run/--apply; never a remote write)"
+        ),
+    )
+    diag_reconcile.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="list proposals without mutating anything",
+    )
+    diag_reconcile.add_argument(
+        "--apply",
+        action="store_true",
+        help="perform exactly the proposed transitions (idempotent)",
+    )
+    diag_reconcile.add_argument("--json", action="store_true")
+
     quote = subcommands.add_parser("quote", help="refresh one market")
     quote.add_argument("--market", required=True)
 
@@ -1807,6 +1890,12 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)
+    if args.command == "diag-reconcile":
+        if args.dry_run == args.apply:
+            raise ValueError(
+                "diag-reconcile requires exactly one of --dry-run/--apply"
+            )
+        return app.diag_reconcile(dry_run=args.dry_run, apply=args.apply)
     if args.command == "quote":
         return app.quote(market_id=args.market)
     if args.command == "calculate":
