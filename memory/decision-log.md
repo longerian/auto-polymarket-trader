@@ -77,3 +77,12 @@
 - 熔断：K联赛至 8/20（明晚 3 场 K联赛会被自动 veto）
 - 健康状态 degraded：3 个 open blocker 为 8/11 旧 workflow 遗留（比赛已结束，陈旧）
 - 今日 API 网络不稳（SSL/超时 ×3 次），均重试成功
+
+## 2026-08-17 00:00 槽位扫描（无新决策）
+- manifest 20260816T164253Z：0 新候选（48h 窗口无新增；8/17-8/18 4 场已由 10:20Z run 覆盖并排程 T-2）
+- 结算复盘（8/16 UTC 起 13 场去重 5✅8❌）：
+  - ✅ 主胜 ×5：Monterrey、Charlotte、Nashville、Houston、Colorado（MLS 主队强势日）
+  - ❌ 平局 ×6：Toluca、Incheon、Orlando、RSL、Paranaense、São Paulo；❌ 客胜 ×2：San Jose、LAFC
+  - K联赛 3295080 再错（熔断至 8/20 维持）
+- 观察：中游 MLS 对阵平局频率高，"平局率>30% 提高门槛"假设继续累积证据
+- 存量问题不变：15 blocker（unknown_remote×9 + t2_recheck_missing×6）
