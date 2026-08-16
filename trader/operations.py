@@ -1855,6 +1855,17 @@ class DailyOperationsService:
             next_stage=WorkflowStage.AWAITING_T2_WINDOW,
             now=now,
             operation="finalize_t24",
+            # Issue #54 R5 (review 4945518927, P0): preserve the candidate
+            # scope through the catch-up finalization too. Without it a
+            # finalize_t24 failure returned a BASE-scoped result, so the
+            # claimed T-2 row kept its live lease instead of being
+            # requeued scheduled (#49 retry-later) or terminally failed,
+            # and the base occurrence row absorbed the candidate failure.
+            # The batch finalize readers (_finalize_covers_digest,
+            # _latest_attempt with no candidate filter, fingerprints)
+            # never filter on this output field, so recording the
+            # triggering candidate on the attempt is safe.
+            candidate_key=candidate_key,
             extra_output={
                 "research_fingerprint": fingerprint,
                 "research_digests": digests,

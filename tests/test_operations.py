@@ -5312,3 +5312,128 @@ def test_issue54_legacy_completed_research_t24_row_rearmed_and_reclaimed(
         == 1
     )
     storage.close()
+
+
+def test_issue54_t24_catchup_finalize_failure_keeps_scope_and_requeues(
+    tmp_path,
+):
+    """Issue #54 R5 (review 4945518927, P0): candidate-scoped T-24
+    catch-up must preserve the candidate scope through the finalize_t24
+    _perform call too. Real dispatcher path: claim → research_t24 →
+    write the T-24 checkpoint → finalize_t24 fails with a known
+    retry-later error → the candidate result RETAINS candidate_key, the
+    SAME claimed T-2 row is requeued scheduled (lease released,
+    claim_count preserved) with session_action=stop, the base
+    occurrence row absorbs nothing, and a later dispatcher tick reclaims
+    the row per #49/#55."""
+    from trader.automation import (
+        dispatch_due_t2_work,
+        t2_occurrence_session_action,
+    )
+
+    class PublicDataUnavailable(Exception):
+        pass
+
+    class FailingFinalizeActions(HardenedFakeActions):
+        def __init__(self, root, candidates):
+            super().__init__(root, candidates)
+            self.fail_finalize_t24 = False
+
+        def finalize_t24(self, run_id, now):
+            if self.fail_finalize_t24:
+                raise PublicDataUnavailable("public data unavailable")
+            return super().finalize_t24(run_id, now)
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FailingFinalizeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=13, minutes=30)),
+            ("m002", "market-2", NOW + timedelta(hours=24)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    workflow_id = created.workflow_id
+
+    def t2_row():
+        return storage.conn.execute(
+            "SELECT id, status, lease_expires_at, claim_count, finding_json "
+            "FROM automation_runs WHERE kind = 't2' AND scope_key = 'market-1'"
+        ).fetchone()
+
+    def base_row():
+        return storage.conn.execute(
+            "SELECT finding_json FROM automation_runs "
+            "WHERE kind = 'base' ORDER BY id DESC"
+        ).fetchone()
+
+    t2_due = NOW + timedelta(hours=11, minutes=30)
+    tick = dispatch_due_t2_work(operations, now=t2_due)
+    claimed_id = tick.claimed[0].run_id
+    assert tick.claimed[0].claim_count == 1
+
+    # First candidate-scoped occurrence: missing T-24 research is
+    # in-candidate catch-up (row stays running).
+    first = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=1),
+        candidate_key="m001",
+        background=True,
+    )
+    assert first.required_action == "research_t24"
+    assert first.candidate_key == "m001"
+
+    # The dispatcher session writes the T-24 checkpoint, then reruns —
+    # and finalize_t24 now fails with a retry-later error.
+    _write_research(actions, "m001")
+    actions.fail_finalize_t24 = True
+    base_finding_before = str(base_row()["finding_json"])
+
+    failure = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=4),
+        candidate_key="m001",
+        background=True,
+    )
+
+    # The failure result RETAINS the candidate scope — without the fix
+    # this returned base-scoped (candidate_key=None) and the base row
+    # absorbed the candidate failure.
+    assert failure.required_action == "investigate"
+    assert failure.candidate_key == "m001"
+
+    # The SAME claimed T-2 row is requeued as retryable scheduled work:
+    # lease released, claim_count preserved, retry-later finding.
+    row = t2_row()
+    assert str(row["id"]) == claimed_id
+    assert row["status"] == "scheduled"
+    assert row["lease_expires_at"] is None
+    assert row["claim_count"] == 1
+    finding = json.loads(str(row["finding_json"]))
+    assert finding["retry_later"] is True
+    assert "PublicDataUnavailable" in str(finding.get("last_error"))
+
+    # The dispatcher session stops on this non-success outcome.
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id=workflow_id, market_id="market-1"
+        )
+        == "stop"
+    )
+
+    # The base occurrence row absorbed nothing.
+    assert str(base_row()["finding_json"]) == base_finding_before
+
+    # A later dispatcher tick reclaims the same row (#49/#55 cadence).
+    actions.fail_finalize_t24 = False
+    later = dispatch_due_t2_work(
+        operations, now=t2_due + timedelta(minutes=19)
+    )
+    assert [job.run_id for job in later.claimed] == [claimed_id]
+    assert later.claimed[0].claim_count == 2
+    storage.close()
