@@ -133,15 +133,30 @@ def test_issue61_empty_tick_requires_exact_no_reply_contract():
     for name, text in mirrors.items():
         assert "NO_REPLY" in text, f"{name} mirror missing NO_REPLY rule"
 
-    # 2. The authoritative prompt states the full contract: exact seven
-    #    characters, structural suppression, and the two non-empty
-    #    exceptions (post-work empty queue reports normally; missed /
-    #    diagnostics always report normally).
-    assert "这七个字符" in prompt
+    # 2. The authoritative prompt states the full conjunctive predicate:
+    #    claimed == [] AND missed == [] AND no candidate processed
+    #    earlier in this session (missed does NOT participate in
+    #    session_action — a missed-only tick also returns
+    #    continue_dispatch == false, so the predicate must be explicit,
+    #    not merely the later exception prose).
+    assert "claimed == [] AND missed == []" in prompt
+    assert "missed 不参与判定" in prompt
     assert "delivered=false" in prompt
     assert "不是 t2-dispatch CLI 的 stdout" in prompt
+    # two non-empty exceptions (exception list header + ① post-work
+    # empty queue + ② missed/diagnostics always report)
+    assert "两个非空例外" in prompt
     assert "照常报告已做的工作" in prompt
-    assert "绝不转成 NO_REPLY" in prompt
+    assert "永远正常 actionable 报告" in prompt
+    assert "绝不 NO_REPLY" in prompt
+
+    # NO_REPLY is 8 ASCII characters; no mirror may enshrine the wrong
+    # character-count prose (remove the count entirely).
+    for name, text in mirrors.items():
+        assert "七个字符" not in text, f"{name} mirror has wrong char-count prose"
+        assert "seven characters" not in text, (
+            f"{name} mirror has wrong char-count prose"
+        )
 
     # 3. No mirror still tells the Agent to be "silent" without the
     #    literal protocol (the exact regression root cause from 8/15).

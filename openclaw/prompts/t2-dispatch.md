@@ -51,17 +51,23 @@
      确定性 failed、missed、investigate/blocker、manual_review 等
      非明确成功终态）→ 立即结束本次 dispatcher session，绝不再调用
      t2-dispatch；SQLite 权威状态留给下一个 15 分钟 tick 决定是否重领
-   - t2-dispatch 输出 continue_dispatch == false（无 claimed）且本次
-     session 从未认领/处理过任何候选 → 本次 tick 的最终回复必须精确为：
+   - 空 tick 判定（三个条件必须同时成立，缺一不可）：
+     claimed == [] AND missed == [] AND 本次 session 从未认领/处理过任何候选
+     → 本次 tick 的最终回复必须精确为：
      NO_REPLY
-     就是这七个字符本身：不加 Markdown/反引号/标点/标题/解释/前后缀，
-     也绝不输出“本次 tick 静默结束”之类的说明文字（announce 会把任何
-     其他文字都投递成频道消息——这正是 8/15 噪音回归的根因）。
-     NO_REPLY 是 Agent 最终响应协议（gateway 结构性抑制，delivered=false），
-     不是 t2-dispatch CLI 的 stdout，不改变 CLI JSON 契约。
-     ⚠️ 区分：若本次 session 已认领/处理过候选，之后再次 t2-dispatch 发现
-     队列为空——这不是空 tick，照常报告已做的工作；missed / 需人工关注
-     的诊断照常报告，绝不转成 NO_REPLY
+     （就是字面 NO_REPLY 本身：不加 Markdown/反引号/标点/标题/解释/前后缀，
+     也绝不输出“本次 tick 静默结束”之类的说明文字——announce 会把任何
+     其他文字都投递成频道消息，这正是 8/15 噪音回归的根因。NO_REPLY 是
+     Agent 最终响应协议（gateway 结构性抑制，delivered=false），
+     不是 t2-dispatch CLI 的 stdout，不改变 CLI JSON 契约）
+     ⚠️ 谓词必须显式排除 missed：dispatch_due_t2_work() 的 session_action
+     只由 claimed 推导，missed 不参与判定——missed-only tick 同样返回
+     continue_dispatch == false，所以不能只看 continue_dispatch，
+     必须逐项核对 claimed == [] AND missed == []
+   - 两个非空例外（照常报告，绝不 NO_REPLY）：
+     ① 本次 session 已认领/处理过候选，之后再次 t2-dispatch 发现队列为空
+       ——这不是空 tick，照常报告已做的工作
+     ② missed != [] / 需人工关注的诊断——永远正常 actionable 报告
 5. 有 missed → 报告 missed run_id 与诊断（t2_recheck_missing），提醒人工补查，
    然后 session 结束（missed 属于 stop 信号，照常报告，绝不 NO_REPLY）
 
