@@ -435,13 +435,50 @@ class CodexTraderApp:
         view = service.scan_batch_view(workflow_id, now=self._wall_clock())
         if view is None:
             raise LookupError("workflow has no prepared T24 manifest")
+        # Issue #54 R3 (review 4945041512, blocker 2): combine the durable
+        # Agent-boundary markers with the file-backed checkpoints so a
+        # post-mortem after a hard gateway kill reports not only
+        # completed / remaining but also WHICH candidate/stage was in
+        # flight at the kill point (the marker's most recent un-superseded
+        # 'started' candidate).
+        in_flight = service.scan_in_flight(
+            workflow_id, now=self._wall_clock()
+        )
         return {
             "command": "scan-progress",
             "remote_writes_allowed": False,
             "workflow_status": run.status.value,
             "pending_action": run.pending_action,
             "last_error": run.last_error,
+            "in_flight": in_flight[-1] if in_flight else None,
+            "in_flight_keys": [entry["candidate_key"] for entry in in_flight],
             **view.payload(),
+        }
+
+    def scan_note(
+        self,
+        *,
+        workflow_id: str,
+        candidate_key: str,
+        stage: str,
+    ) -> dict[str, Any]:
+        """Issue #54 R3: record one durable local-only research-progress
+        marker (candidate_started / candidate_completed) at the Agent /
+        repo boundary. Append-only audit row keyed by workflow / manifest
+        run / candidate; never advances the workflow, never creates
+        scheduling state, never touches a remote service."""
+
+        service = self._operations_builder(self, 48)
+        payload = service.record_scan_research_marker(
+            workflow_id,
+            candidate_key=candidate_key,
+            stage=stage,
+            now=self._wall_clock(),
+        )
+        return {
+            "command": "scan-note",
+            "remote_writes_allowed": False,
+            **payload,
         }
 
     def daily_approve(
@@ -1424,6 +1461,12 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         # t2-dispatch / lifecycle-reconcile.
         print(_canonical_json(result))
         return 0
+    if isinstance(result, dict) and args.command == "scan-note":
+        # Issue #54 R3: the durable progress marker echo is machine-
+        # readable audit material; always canonical JSON like
+        # scan-progress.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and (
         (args.command == "daily-run" and args.source == "automation")
         or args.command in {"daily-status", "diagnostics"}
@@ -1593,6 +1636,35 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     scan_progress.add_argument("--json", action="store_true")
 
+    scan_note = subcommands.add_parser(
+        "scan-note",
+        help=(
+            "record one durable research-progress marker "
+            "(--candidate --stage started|completed) at the Agent/repo "
+            "boundary so a hard-killed scan surfaces its in-flight "
+            "candidate/stage in scan-progress (issue #54 R3; local write "
+            "only, never a remote write, never a scheduler)"
+        ),
+    )
+    scan_note.add_argument(
+        "--workflow",
+        required=True,
+        help="the workflow whose T-24 research is in progress",
+    )
+    scan_note.add_argument(
+        "--candidate",
+        required=True,
+        help="the candidate key being researched",
+    )
+    scan_note.add_argument(
+        "--stage",
+        required=True,
+        choices=("started", "completed"),
+        help="marker stage: started before web research, completed after "
+        "the research JSON lands",
+    )
+    scan_note.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -1727,6 +1799,12 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
     if args.command == "scan-progress":
         return app.scan_progress(workflow_id=args.workflow)
+    if args.command == "scan-note":
+        return app.scan_note(
+            workflow_id=args.workflow,
+            candidate_key=args.candidate,
+            stage=args.stage,
+        )
     if args.command == "diagnostics":
         return app.diagnostics(open_only=args.open_only)
     if args.command == "quote":

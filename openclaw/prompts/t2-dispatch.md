@@ -18,6 +18,14 @@
    （默认 batch-size 1：一次 tick 只认领最早到期的一个候选）
 3. 若 claimed 非空，处理这一个任务直到终态：
    - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环）
+   - **T-24 追补分支（Issue #54 R3）**：若某次输出 required_action ==
+     research_t24，说明该候选的 T-24 研究缺失（被有界 base batch 延迟，
+     T-2 窗口先于下一个 base 槽位开启）：把该候选的 T-24 研究写入该
+     workflow 已有的 research/<candidate>.json checkpoint（research_dir 见
+     输出 artifacts，可用 python trader.py scan-progress --json 复核），
+     重跑同一命令让 finalize_t24 覆盖其 digest，然后继续正常 T-2 阶梯。
+     此时 durable 行为 running（非终态），同一 session 内不得再次调用
+     t2-dispatch
    - 完成 T-2 research source ladder，写 research JSON，rerun 同一命令直到
      approve_trade / 终态 no_trade / blocker
    - 仅当（a）该任务 prompt 明确为 auto-enabled 变体，且（b）已到达精确的
@@ -30,9 +38,9 @@
      daily-run（候选级）与 daily-auto-execute 的输出由持久
      automation_runs 行状态推导；t2-dispatch 的输出表示本 tick 是否
      认领到了工作
-   - 候选处理仍在阶梯中（required_action == research_t2，durable 行
-     running，session_action == "continue"）→ 继续 rerun 该候选自己的
-     command，此时不得调用 t2-dispatch
+   - 候选处理仍在阶梯中（required_action == research_t2 或 research_t24，
+     durable 行 running，session_action == "continue"）→ 继续 rerun 该候选
+     自己的 command，此时不得调用 t2-dispatch
    - 该候选处理结束（approve_trade 已按规则处理 / 终态 no_trade /
      blocker / failed / missed）后，看最后一次输出的 session_action：
      为 "continue"（durable 行 completed 的成功终态）才允许再次运行

@@ -1633,3 +1633,135 @@ def test_issue54_scan_progress_defaults_to_unfinished_base_owner(
     assert progress["workflow_status"] == "active"
     assert progress["workflow_stage"] == "awaiting_t2_window"
     assert progress["pending_action"] == "research_t24"
+
+
+def test_issue54_hard_kill_marker_survives_in_scan_progress(tmp_path, capsys):
+    """Issue #54 R3 (review 4945041512, blocker 2): the expensive web
+    research happens after the first daily-run returns, inside the
+    OpenClaw session. If the gateway hard-kills that session mid-batch
+    there is no second daily-run — the durable scan-note markers plus
+    file checkpoints must still let a fresh `scan-progress` report
+    completed / remaining AND the candidate/stage that was in flight
+    at the kill point."""
+    import json
+
+    from trader.cli import main
+
+    app, actions, service, now = _issue54_cli_app(tmp_path, count=5)
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    workflow_id = payload["workflow_id"]
+
+    research_dir = actions.run_dir / "research"
+    def note(key, stage):
+        assert (
+            main(
+                [
+                    "scan-note",
+                    "--workflow",
+                    workflow_id,
+                    "--candidate",
+                    key,
+                    "--stage",
+                    stage,
+                ],
+                app=app,
+            )
+            == 0
+        )
+        echo = json.loads(capsys.readouterr().out)
+        assert echo["command"] == "scan-note"
+        assert echo["candidate_key"] == key
+        assert echo["stage"] == stage
+        assert echo["remote_writes_allowed"] is False
+
+    # Two candidates fully land (marker completed + file checkpoint).
+    for key in ("m001", "m002"):
+        note(key, "started")
+        (research_dir / f"{key}.json").write_text(
+            json.dumps({"candidate_key": key}), encoding="utf-8"
+        )
+        note(key, "completed")
+    # Third candidate: research started (durable marker) and then the
+    # session is hard-killed — NO research file, NO marker completion,
+    # NO final daily-run rerun.
+    note("m003", "started")
+
+    # Fresh process post-mortem: the projection still reports the batch
+    # state and — from the durable marker alone — the candidate/stage
+    # that was in flight at the hard kill.
+    assert main(["scan-progress"], app=app) == 0
+    progress = json.loads(capsys.readouterr().out)
+    assert progress["command"] == "scan-progress"
+    assert progress["remote_writes_allowed"] is False
+    assert progress["completed"] == 2
+    assert progress["completed_keys"] == ["m001", "m002"]
+    assert progress["remaining"] == 3
+    assert progress["batch_keys"] == ["m003", "m004", "m005"]
+    in_flight = progress["in_flight"]
+    assert in_flight["candidate_key"] == "m003"
+    assert in_flight["phase"] == "research_t24"
+    assert in_flight["stage"] == "started"
+    assert progress["in_flight_keys"] == ["m003"]
+
+    # A landed research file supersedes its stale started marker: after
+    # m003's file lands (next occurrence resumed it), it is completed
+    # and no longer reported in flight even without a completed marker.
+    (research_dir / "m003.json").write_text(
+        json.dumps({"candidate_key": "m003"}), encoding="utf-8"
+    )
+    assert main(["scan-progress"], app=app) == 0
+    resumed = json.loads(capsys.readouterr().out)
+    assert "m003" in resumed["completed_keys"]
+    assert resumed["in_flight"] is None
+    assert resumed["in_flight_keys"] == []
+
+
+def test_issue54_scan_note_fails_closed_on_unknown_scope(tmp_path, capsys):
+    """The marker itself is fail-closed: an unknown workflow or a
+    candidate outside the workflow's manifest is rejected (exit 2)
+    without writing any audit row."""
+    import json
+
+    from trader.cli import main
+
+    app, actions, service, now = _issue54_cli_app(tmp_path, count=2)
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    workflow_id = payload["workflow_id"]
+
+    assert (
+        main(
+            [
+                "scan-note",
+                "--workflow",
+                "wf-nope",
+                "--candidate",
+                "m001",
+                "--stage",
+                "started",
+            ],
+            app=app,
+        )
+        == 2
+    )
+    assert (
+        main(
+            [
+                "scan-note",
+                "--workflow",
+                workflow_id,
+                "--candidate",
+                "m999",
+                "--stage",
+                "started",
+            ],
+            app=app,
+        )
+        == 2
+    )
+    rows = app.storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events "
+        "WHERE kind = 'scan_research_progress'"
+    ).fetchone()[0]
+    assert rows == 0

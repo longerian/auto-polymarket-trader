@@ -947,6 +947,119 @@ class DailyOperationsService:
             research_complete=not remaining and not malformed,
         )
 
+    def record_scan_research_marker(
+        self,
+        workflow_id: str,
+        *,
+        candidate_key: str,
+        stage: str,
+        now: datetime,
+    ) -> dict[str, Any]:
+        """Issue #54 R3 (review 4945041512, blocker 2): durable,
+        local-only Agent-boundary research-progress marker.
+
+        The expensive T-24 web research happens AFTER the base
+        occurrence's first ``daily-run`` returns, inside the OpenClaw
+        session — a gateway hard kill there never reaches a second
+        ``_record_background_occurrence`` call, so the file-backed
+        checkpoints alone cannot say WHICH candidate/stage was in
+        flight at the kill point. The scan Agent records
+        ``candidate_started`` immediately before researching one
+        candidate and ``candidate_completed`` right after its research
+        JSON lands; both are append-only ``scan_research_progress``
+        audit rows keyed by workflow/run/candidate, carrying no
+        scheduling authority (this is observability, not a scheduler)
+        and never touching remote services.
+        """
+
+        now = _utc_datetime(now)
+        if stage not in ("started", "completed"):
+            raise ValueError("stage must be 'started' or 'completed'")
+        if not candidate_key.strip():
+            raise ValueError("candidate_key must not be empty")
+        view = self.scan_batch_view(workflow_id, now=now)
+        if view is None:
+            raise LookupError("workflow has no prepared T24 manifest")
+        known = set().union(
+            view.completed_keys,
+            view.remaining_keys,
+            view.batch_keys,
+            view.window_closed_keys,
+            view.malformed_keys,
+        )
+        if candidate_key not in known:
+            raise LookupError(
+                "candidate is not part of this workflow's T24 manifest"
+            )
+        payload = {
+            "workflow_id": workflow_id,
+            "manifest_run_id": view.manifest_run_id,
+            "research_dir": view.research_dir,
+            "candidate_key": candidate_key,
+            "phase": "research_t24",
+            "stage": stage,
+        }
+        self.operations.storage.record_audit(
+            "scan_research_progress",
+            payload,
+            now,
+        )
+        return payload
+
+    def scan_in_flight(
+        self, workflow_id: str, *, now: datetime
+    ) -> tuple[dict[str, Any], ...]:
+        """Issue #54 R3: candidates whose research was in flight at a
+        hard kill, derived from durable marker + checkpoint state.
+
+        A candidate is in flight when its LATEST marker is
+        ``started`` and no research file checkpoint has landed for it
+        since (a landed file — complete or malformed — supersedes the
+        marker: the file is the durable authority). Ordered oldest
+        first; ``scan-progress`` surfaces the last entry as the single
+        most-recent in-flight candidate/stage for post-mortems.
+        """
+
+        view = self.scan_batch_view(workflow_id, now=now)
+        if view is None:
+            return ()
+        superseded = set(view.completed_keys) | set(view.malformed_keys)
+        rows = self.operations.storage.conn.execute(
+            "SELECT created_at, payload_json FROM audit_events "
+            "WHERE kind = 'scan_research_progress' "
+            "ORDER BY created_at, rowid"
+        ).fetchall()
+        latest: dict[str, dict[str, Any]] = {}
+        order: dict[str, tuple[str, int]] = {}
+        for index, row in enumerate(rows):
+            try:
+                payload = json.loads(str(row["payload_json"]))
+            except ValueError:
+                continue
+            if not isinstance(payload, Mapping):
+                continue
+            if str(payload.get("workflow_id")) != workflow_id:
+                continue
+            key = str(payload.get("candidate_key") or "")
+            if not key:
+                continue
+            latest[key] = {
+                "candidate_key": key,
+                "phase": str(payload.get("phase") or "research_t24"),
+                "stage": str(payload.get("stage") or ""),
+                "marked_at": str(row["created_at"]),
+            }
+            order[key] = (str(row["created_at"]), index)
+        in_flight = tuple(
+            latest[key]
+            for key in sorted(
+                (k for k, v in latest.items() if v["stage"] == "started"),
+                key=lambda k: order[k],
+            )
+            if key not in superseded
+        )
+        return in_flight
+
     def _lifecycle_fail_closed_skip(
         self, run: WorkflowRun
     ) -> LifecycleSkip | None:
@@ -1320,8 +1433,20 @@ class DailyOperationsService:
             automation_status = "scheduled"
         elif (
             directive.kind is AutomationKind.T2
-            and result.required_action == "research_t2"
+            and result.required_action in ("research_t2", "research_t24")
         ):
+            # Issue #54 R3 (review 4945041512, blocker 1): a candidate
+            # claimed by the durable T-2 dispatcher whose T-24 research
+            # is still missing (deferred from a bounded base batch whose
+            # T-2 window opened before the next base slot) is mid
+            # in-candidate catch-up, NOT terminal: the claimed occurrence
+            # row must stay non-terminal ``running`` exactly like the
+            # research_t2 ladder steps, so the same dispatcher session
+            # continues the same claimed row (rerun the candidate command
+            # after writing the T-24 checkpoint) instead of the row being
+            # falsely terminalized as ``completed`` with the scheduler
+            # work silently consumed while neither T-24 nor T-2 research
+            # actually finished.
             automation_status = "running"
         else:
             automation_status = "completed"
@@ -1655,8 +1780,14 @@ class DailyOperationsService:
             )
         if lineage.state is _LineageState.MISSING:
             self._set_pending(run.id, "research_t24", now)
+            # Issue #54 R3 (review 4945041512, blocker 1): keep the
+            # candidate scope on this result — a claimed candidate whose
+            # workflow still sits at awaiting_t24_research/t24_finalized
+            # must update ITS OWN durable T-2 row (non-terminal running
+            # catch-up), never fall through to the base directive.
             return self._result(
                 self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
                 required_action="research_t24",
                 artifacts=_artifact_paths(prepared.output),
                 automation_directives=(),
@@ -1671,8 +1802,11 @@ class DailyOperationsService:
         digests = self._active_research_digests(manifest, lineage, now)
         if not digests:
             self._set_pending(run.id, "research_t24", now)
+            # Issue #54 R3: same candidate-scope preservation as the
+            # MISSING path above (see review 4945041512 blocker 1).
             return self._result(
                 self.operations.load_workflow(run.id),
+                candidate_key=candidate_key,
                 required_action="research_t24",
                 artifacts=_artifact_paths(prepared.output),
                 automation_directives=(),

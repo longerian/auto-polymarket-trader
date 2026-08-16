@@ -43,7 +43,12 @@ BASE_AUTOMATION_PROMPT = (
     "deterministic priority order), "
     "writing each research/<candidate>.json file before moving on — every "
     "written file is a durable checkpoint, so never redo a candidate listed "
-    "in scan_batch.completed_keys. After the batch, rerun the same daily-run "
+    "in scan_batch.completed_keys. Immediately before researching one "
+    "candidate and right after its research JSON lands, record a durable "
+    "local progress marker: `python trader.py scan-note --workflow "
+    "<workflow-id> --candidate <key> --stage started|completed` (append-only "
+    "audit row, never a scheduler; scan-progress uses it to report the "
+    "candidate/stage in flight at a hard kill). After the batch, rerun the same daily-run "
     "command so finalize covers the finished candidates, then report the "
     "returned scan_batch progress (completed / remaining / blocker) and stop "
     "researching for this occurrence — the next scheduled occurrence resumes "
@@ -69,8 +74,16 @@ AUTOMATION_STATUSES = frozenset(
     {"scheduled", "running", "completed", "failed", "missed"}
 )
 _BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
+# Issue #54 R3 (review 4945041512, blocker 1): ``research_t24`` joins
+# the non-terminal actions — a durable T-2 row must never carry a
+# terminal ``completed`` status while its recorded required_action is
+# still unfinished T-24 catch-up research. The recorder now maps it to
+# non-terminal ``running``; this set additionally lets the #55
+# reconciler repair any legacy falsely-completed row of that shape
+# (re-arm before due time, fail closed as missed past the usable
+# cutoff) instead of treating it as a successful terminal outcome.
 _NON_TERMINAL_T2_ACTIONS = frozenset(
-    {"wait_t2", "research_t2", "investigate"}
+    {"wait_t2", "research_t2", "research_t24", "investigate"}
 )
 # Retired by issue #55 R2 (review blocker 2): scheduled rows are no
 # longer terminally missed at scheduled_for + 30m; they stay claimable
@@ -311,7 +324,13 @@ def build_t2_directive(
             "Run `python trader.py daily-run "
             f"--workflow {workflow_id} --market {market_id} "
             "--source automation --read-only --hours 48 --json`. Do not stop "
-            "after preparing T-2 templates. If required_action is research_t2, "
+            "after preparing T-2 templates. If required_action is research_t24, "
+            "this candidate's T-24 research is missing: write its "
+            "research/<candidate>.json into the workflow's existing T-24 "
+            "research directory (artifacts.research_dir; confirm via "
+            "scan-progress), rerun the same command so finalize_t24 covers "
+            "its digest, and only then continue the ladder below. If "
+            "required_action is research_t2, "
             "read the returned candidate, brief, and template; complete the "
             "local-language source ladder; write the exact research JSON; and "
             "rerun the same command. Continue until the result is approve_trade, "

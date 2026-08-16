@@ -27,6 +27,12 @@
    - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约）；
      **每个文件落盘即 checkpoint**——中途超时/失败时已写文件保留，
      下一个 occurrence 从剩余集合续跑，不从头再来。
+   - **进度 marker（Issue #54 R3，硬杀可观测）**：研究每个候选前、
+     写完它的 research JSON 后，各记一条 durable 本地 marker：
+     `python trader.py scan-note --workflow <wf> --candidate <key> --stage started`
+     `python trader.py scan-note --workflow <wf> --candidate <key> --stage completed`
+     （纯本地 audit 写入，不是调度器）。gateway 硬杀时 scan-progress 能据此
+     报出被杀时正在研究哪个候选/阶段。
    - batch 全部写完后，重跑第 3 步的 daily-run：finalize 会幂等覆盖新完成
      的候选，并返回更新后的 `scan_batch`。
    - **一次 occurrence 只处理一个 batch**：不得继续研究剩余候选，把它们
@@ -34,7 +40,8 @@
      batch 顺序本身 deadline-aware：cutoff（kickoff−60s）落在下一槽位前的
      候选排在更强 leadership 的晚开赛候选之前——按 batch_keys 顺序研究即可。
    - 失败/超时/异常时，报告末尾必须给出机器可读进度行（随时可用
-     `python trader.py scan-progress --json` 复核 durable 状态）：
+     `python trader.py scan-progress --json` 复核 durable 状态，含 in_flight
+     被杀时所在候选/阶段）：
      `scan: completed=N remaining=M batch_done=K/N blocker=<候选key+阶段或none>`
 5. daily-finalize --run <RUN_ID>（仅兜底：daily-run 重跑已自动 finalize）
 6. sync + settle + reconcile

@@ -5063,3 +5063,99 @@ def test_issue54_deadline_tier_outranks_leadership_within_batch(tmp_path):
     assert "m001" not in second.window_closed_keys
     assert second.batch_keys == ("m002",)
     storage.close()
+
+
+# ── Issue #54 R3 (review 4945041512 blocker 1): T24-at-T2 catch-up ──
+
+
+def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
+    tmp_path,
+):
+    """A candidate deliberately deferred from batch 1 whose T-2 fires
+    before the next base slot: the dispatcher claims it, the first
+    candidate-scoped daily-run returns research_t24, and the durable
+    T-2 row must remain non-terminal ``running`` (never falsely
+    ``completed``). After the T-24 checkpoint lands and the same
+    candidate command reruns, the row advances through the T-2 ladder
+    to a legitimate terminal outcome — with no duplicate T-2 row and
+    no sibling preclaim."""
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=13, minutes=30)),
+            ("m002", "market-2", NOW + timedelta(hours=24)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    workflow_id = created.workflow_id
+
+    def t2_row():
+        return storage.conn.execute(
+            "SELECT id, status, finding_json FROM automation_runs "
+            "WHERE kind = 't2' AND scope_key = 'market-1'"
+        ).fetchone()
+
+    def all_t2_rows():
+        return storage.conn.execute(
+            "SELECT id FROM automation_runs WHERE kind = 't2' "
+            "AND scope_key = 'market-1'"
+        ).fetchall()
+
+    # No T-24 research file exists for m001 (deliberately deferred);
+    # its T-2 due time (NOW+11h30m) is before the next 6h base slot
+    # boundary that would have researched it. The dispatcher claims the
+    # durable row and the candidate-scoped occurrence runs.
+    t2_due = NOW + timedelta(hours=11, minutes=30)
+    result = service.resume(
+        workflow_id,
+        now=t2_due,
+        candidate_key="m001",
+        background=True,
+    )
+    assert result.required_action == "research_t24"
+    row = t2_row()
+    assert row is not None
+    assert len(all_t2_rows()) == 1
+    assert row["status"] == "running", (
+        "missing T-24 inside the claimed candidate is in-candidate "
+        "catch-up, not a terminal outcome (review 4945041512 blocker 1)"
+    )
+    assert (
+        json.loads(str(row["finding_json"]))["required_action"]
+        == "research_t24"
+    )
+
+    # The dispatcher session catches the T-24 checkpoint up in the SAME
+    # claimed row (no second claim, no new durable row), then reruns the
+    # same candidate command: the ladder advances to T-2 research.
+    _write_research(actions, "m001")
+    caught_up = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=5),
+        candidate_key="m001",
+        background=True,
+    )
+    assert caught_up.required_action == "research_t2"
+    assert len(all_t2_rows()) == 1
+    assert t2_row()["status"] == "running"
+
+    # Complete the T-2 research and rerun: the candidate reaches a
+    # legitimate terminal outcome and only THEN the durable row is
+    # completed.
+    _write_research(actions, "m001", phase="T2")
+    terminal = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=10),
+        candidate_key="m001",
+        background=True,
+    )
+    assert terminal.required_action == "approve_trade"
+    assert len(all_t2_rows()) == 1
+    assert t2_row()["status"] == "completed"
+    storage.close()

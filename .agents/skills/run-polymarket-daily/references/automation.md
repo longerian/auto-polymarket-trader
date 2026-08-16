@@ -47,7 +47,7 @@ RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
 Use this exact base prompt:
 
 ```text
-Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Every future T-2 directive is already persisted as durable scheduled work in project SQLite; the fixed recurring T-2 dispatcher job claims and runs due work via `python trader.py t2-dispatch --now --json`. Do not create, modify, or delete any platform cron or one-shot task for T-2 directives. For T-24 research, consume the machine-readable scan_batch block of the daily-run JSON output: complete exactly the candidates listed in scan_batch.batch_keys (the bounded unfinished occurrence batch, at most 8, deterministic priority order), writing each research/<candidate>.json file before moving on — every written file is a durable checkpoint, so never redo a candidate listed in scan_batch.completed_keys. After the batch, rerun the same daily-run command so finalize covers the finished candidates, then report the returned scan_batch progress (completed / remaining / blocker) and stop researching for this occurrence — the next scheduled occurrence resumes from the durable remaining set. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
+Use $run-polymarket-daily to resume or create today's workflow in automation read-only mode. Scan the next 48 hours, complete due T-24/T-2 research and read-only preflight, update local SQLite/reports/diagnostics, and report only actionable changes. Never submit, cancel, replace, close, or reprice a real order. Every future T-2 directive is already persisted as durable scheduled work in project SQLite; the fixed recurring T-2 dispatcher job claims and runs due work via `python trader.py t2-dispatch --now --json`. Do not create, modify, or delete any platform cron or one-shot task for T-2 directives. For T-24 research, consume the machine-readable scan_batch block of the daily-run JSON output: complete exactly the candidates listed in scan_batch.batch_keys (the bounded unfinished occurrence batch, at most 8, deterministic priority order), writing each research/<candidate>.json file before moving on — every written file is a durable checkpoint, so never redo a candidate listed in scan_batch.completed_keys. Immediately before researching one candidate and right after its research JSON lands, record a durable local progress marker: `python trader.py scan-note --workflow <workflow-id> --candidate <key> --stage started|completed` (append-only audit row, never a scheduler; scan-progress uses it to report the candidate/stage in flight at a hard kill). After the batch, rerun the same daily-run command so finalize covers the finished candidates, then report the returned scan_batch progress (completed / remaining / blocker) and stop researching for this occurrence — the next scheduled occurrence resumes from the durable remaining set. If approval is required, display the exact snapshot and tell the user to reply in that match-specific task.
 ```
 
 Run the deterministic entry as:
@@ -68,7 +68,14 @@ unfinished occurrence batch (at most 8 candidates — `SCAN_RESEARCH_BATCH_LIMIT
 checkpointed candidates. Each written `research/<candidate>.json` file is a
 per-candidate durable checkpoint: a timeout or failure keeps every finished
 file, the next occurrence resumes from `remaining_keys`, and completed
-candidates are never redone. After the batch, rerun the daily-run command so
+candidates are never redone. Around each candidate's web research the Agent
+records a durable local progress marker — `python trader.py scan-note
+--workflow <workflow-id> --candidate <key> --stage started|completed` — an
+append-only audit row (never a scheduler); `scan-progress` combines those
+markers with the file checkpoints to surface the candidate/stage in flight
+at a hard gateway kill (`in_flight`), so a timed-out session leaves a
+machine-readable post-mortem trail at every boundary, not only when the
+final daily-run rerun returns. After the batch, rerun the daily-run command so
 the idempotent `finalize_t24` covers the finished candidates, report the
 returned progress (`completed / remaining / blocker`), and stop researching
 for this occurrence. `python trader.py scan-progress --json` projects the same
@@ -109,9 +116,16 @@ recheck is recorded.
 
 The dispatcher occurrence must drive the returned state machine to a terminal
 read-only decision. After the first command, if `required_action` is
-`research_t2`, read the returned scoped candidate, research brief, and
-template; complete the candidate's local-language source ladder; write the
-exact research JSON; and rerun the same command. Do not stop merely because preparation created a
+`research_t24`, this candidate's T-24 research is missing (it was deferred by a
+bounded base batch whose T-2 window opened before the next base slot): write
+its `research/<candidate>.json` into the workflow's existing T-24 research
+directory (`artifacts.research_dir`; verify via `scan-progress`), rerun the same
+command so `finalize_t24` covers its digest, and only then continue the ladder
+below — the durable row stays non-terminal `running`, so the same dispatcher
+session keeps working the same claimed row and must not re-invoke
+`t2-dispatch`. If `required_action` is `research_t2`, read the returned scoped
+candidate, research brief, and template; complete the candidate's local-language
+source ladder; write the exact research JSON; and rerun the same command. Do not stop merely because preparation created a
 template. Continue until the result is `approve_trade`, a terminal
 `no_trade`/`none` result, or a blocker. If the source ladder genuinely
 cannot be completed, leave the artifact missing and report that blocker rather
