@@ -1013,17 +1013,29 @@ class DailyOperationsService:
         hard kill, derived from durable marker + checkpoint state.
 
         A candidate is in flight when its LATEST marker is
-        ``started`` and no research file checkpoint has landed for it
-        since (a landed file — complete or malformed — supersedes the
-        marker: the file is the durable authority). Ordered oldest
-        first; ``scan-progress`` surfaces the last entry as the single
-        most-recent in-flight candidate/stage for post-mortems.
+        ``started`` and nothing durable has superseded it since: a
+        landed research file (complete or malformed — the file is the
+        durable authority) or terminal window closure (kickoff − 60s,
+        #53 expiry). Ordered oldest first; ``scan-progress`` surfaces
+        the last entry as the single most-recent in-flight
+        candidate/stage for post-mortems.
         """
 
         view = self.scan_batch_view(workflow_id, now=now)
         if view is None:
             return ()
-        superseded = set(view.completed_keys) | set(view.malformed_keys)
+        # Issue #54 R4 (review 4945411142, blocker 2): a landed research
+        # file (complete or malformed) OR terminal window closure
+        # (kickoff − 60s passed, #53 expiry semantics stop all research
+        # churn) supersedes a stale started marker — a window-closed
+        # candidate can never still be "in flight", and old hard-kill
+        # markers must not accumulate in in_flight_keys across later
+        # occurrences.
+        superseded = (
+            set(view.completed_keys)
+            | set(view.malformed_keys)
+            | set(view.window_closed_keys)
+        )
         rows = self.operations.storage.conn.execute(
             "SELECT created_at, payload_json FROM audit_events "
             "WHERE kind = 'scan_research_progress' "

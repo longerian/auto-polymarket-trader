@@ -1765,3 +1765,79 @@ def test_issue54_scan_note_fails_closed_on_unknown_scope(tmp_path, capsys):
         "WHERE kind = 'scan_research_progress'"
     ).fetchone()[0]
     assert rows == 0
+
+
+def test_issue54_window_closed_supersedes_stale_in_flight_marker(
+    tmp_path, capsys
+):
+    """Issue #54 R4 (review 4945411142, blocker 2): a started marker
+    whose candidate terminally passes its usable window (kickoff − 60s)
+    without a research file can never still be 'in flight' — #53 expiry
+    semantics stop all research churn — so scan-progress must report it
+    in window_closed_keys, never in in_flight / in_flight_keys."""
+    import json
+    from datetime import UTC, datetime, timedelta
+
+    from trader.cli import CodexTraderApp, main
+    from trader.operations import DailyOperationsService
+    from trader.operations_storage import OperationsStorage
+
+    base = datetime(2026, 7, 20, 12, tzinfo=UTC)
+    clock = {"now": base}
+    app = CodexTraderApp(
+        config_path=_minimal_trader_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        wall_clock=lambda: clock["now"],
+    )
+    actions = _Issue54ScanActions(
+        tmp_path / "runs",
+        (
+            ("m001", "market-1", base + timedelta(hours=2)),
+            ("m002", "market-2", base + timedelta(hours=26)),
+        ),
+    )
+    service = DailyOperationsService(
+        OperationsStorage(app.storage), actions, horizon_hours=48
+    )
+    app._operations_builder = lambda app, hours: service
+
+    assert main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+    payload = json.loads(capsys.readouterr().out)
+    workflow_id = payload["workflow_id"]
+
+    # Hard kill mid research: durable started marker for m001, no
+    # research file, no marker completion, no final daily-run rerun.
+    assert (
+        main(
+            [
+                "scan-note",
+                "--workflow",
+                workflow_id,
+                "--candidate",
+                "m001",
+                "--stage",
+                "started",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    capsys.readouterr()
+
+    # Before the cutoff the marker is live in-flight observability.
+    assert main(["scan-progress"], app=app) == 0
+    live = json.loads(capsys.readouterr().out)
+    assert live["in_flight"]["candidate_key"] == "m001"
+    assert live["in_flight"]["stage"] == "started"
+    assert live["in_flight_keys"] == ["m001"]
+
+    # Advance past kickoff − 60s with no file: the candidate is
+    # terminally window-closed; the stale marker must not survive as
+    # in-flight state.
+    clock["now"] = base + timedelta(hours=2, minutes=2)
+    assert main(["scan-progress"], app=app) == 0
+    closed = json.loads(capsys.readouterr().out)
+    assert "m001" in closed["window_closed_keys"]
+    assert closed["in_flight"] is None
+    assert closed["in_flight_keys"] == []
+    assert closed["remaining_keys"] == ["m002"]

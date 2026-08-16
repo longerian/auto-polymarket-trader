@@ -5072,13 +5072,20 @@ def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
     tmp_path,
 ):
     """A candidate deliberately deferred from batch 1 whose T-2 fires
-    before the next base slot: the dispatcher claims it, the first
-    candidate-scoped daily-run returns research_t24, and the durable
-    T-2 row must remain non-terminal ``running`` (never falsely
-    ``completed``). After the T-24 checkpoint lands and the same
-    candidate command reruns, the row advances through the T-2 ladder
-    to a legitimate terminal outcome — with no duplicate T-2 row and
-    no sibling preclaim."""
+    before the next base slot: the REAL dispatcher tick
+    (dispatch_due_t2_work — reconcile then claim, one claim with a live
+    lease) claims it, the first candidate-scoped daily-run returns
+    research_t24, and the durable T-2 row must remain non-terminal
+    ``running`` (never falsely ``completed``). After the T-24 checkpoint
+    lands and the same candidate command reruns, the row advances
+    through the T-2 ladder to a legitimate terminal outcome — with no
+    duplicate T-2 row and no sibling preclaim (issue #54 R3 blocker 1 +
+    R4 test-realism note, review 4945411142)."""
+    from trader.automation import (
+        dispatch_due_t2_work,
+        t2_occurrence_session_action,
+    )
+
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
     operations = OperationsStorage(storage)
@@ -5095,10 +5102,11 @@ def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
     )
     workflow_id = created.workflow_id
 
-    def t2_row():
+    def t2_row(scope):
         return storage.conn.execute(
             "SELECT id, status, finding_json FROM automation_runs "
-            "WHERE kind = 't2' AND scope_key = 'market-1'"
+            "WHERE kind = 't2' AND scope_key = ?",
+            (scope,),
         ).fetchone()
 
     def all_t2_rows():
@@ -5109,17 +5117,30 @@ def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
 
     # No T-24 research file exists for m001 (deliberately deferred);
     # its T-2 due time (NOW+11h30m) is before the next 6h base slot
-    # boundary that would have researched it. The dispatcher claims the
-    # durable row and the candidate-scoped occurrence runs.
+    # boundary that would have researched it. The fixed dispatcher tick
+    # claims exactly this one candidate with a real lease.
     t2_due = NOW + timedelta(hours=11, minutes=30)
+    tick = dispatch_due_t2_work(operations, now=t2_due)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    job = tick.claimed[0]
+    assert job.claim_count == 1
+    assert job.lease_expires_at > t2_due
+    assert job.run_id == t2_row("market-1")["id"]
+    assert tick.session_action == "continue"
+    # No sibling preclaim: the later candidate stays untouched scheduled.
+    sibling = t2_row("market-2")
+    assert sibling["status"] == "scheduled"
+
+    # The claimed job's command runs the candidate-scoped occurrence:
+    # missing T-24 research is in-candidate catch-up, never terminal.
     result = service.resume(
         workflow_id,
-        now=t2_due,
+        now=t2_due + timedelta(minutes=1),
         candidate_key="m001",
         background=True,
     )
     assert result.required_action == "research_t24"
-    row = t2_row()
+    row = t2_row("market-1")
     assert row is not None
     assert len(all_t2_rows()) == 1
     assert row["status"] == "running", (
@@ -5129,6 +5150,12 @@ def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
     assert (
         json.loads(str(row["finding_json"]))["required_action"]
         == "research_t24"
+    )
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id=workflow_id, market_id="market-1"
+        )
+        == "continue"
     )
 
     # The dispatcher session catches the T-24 checkpoint up in the SAME
@@ -5143,7 +5170,7 @@ def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
     )
     assert caught_up.required_action == "research_t2"
     assert len(all_t2_rows()) == 1
-    assert t2_row()["status"] == "running"
+    assert t2_row("market-1")["status"] == "running"
 
     # Complete the T-2 research and rerun: the candidate reaches a
     # legitimate terminal outcome and only THEN the durable row is
@@ -5157,5 +5184,131 @@ def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
     )
     assert terminal.required_action == "approve_trade"
     assert len(all_t2_rows()) == 1
-    assert t2_row()["status"] == "completed"
+    assert t2_row("market-1")["status"] == "completed"
+    assert sibling["status"] == "scheduled"
+    storage.close()
+
+
+def test_issue54_legacy_completed_research_t24_row_rearmed_and_reclaimed(
+    tmp_path,
+):
+    """Issue #54 R4 (review 4945411142, blocker 1): the real production
+    legacy shape — a T-2 row falsely terminalized ``completed`` with
+    required_action=research_t24 by the pre-R3 recorder after one
+    dispatcher claim, now PAST DUE but still inside its usable window
+    (scheduled_for <= now < kickoff − 60s) — must be repaired by the
+    same real dispatcher tick: reconcile re-arms it as claimable
+    scheduled work (terminal/lease timestamps cleared, claim_count
+    preserved), claim hands it back with a real lease, and the storage
+    repair predicate allows the row to move off the false completion.
+    The reclaimed candidate then completes the whole T24 catch-up →
+    T-2 ladder to a legitimate terminal outcome."""
+    from trader.automation import dispatch_due_t2_work
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=13, minutes=30)),
+            ("m002", "market-2", NOW + timedelta(hours=24)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    workflow_id = created.workflow_id
+
+    t2_due = NOW + timedelta(hours=11, minutes=30)
+    row = storage.conn.execute(
+        "SELECT id FROM automation_runs "
+        "WHERE kind = 't2' AND scope_key = 'market-1'"
+    ).fetchone()
+    legacy_id = str(row["id"])
+    # Seed the legacy false completion exactly as the pre-R3 recorder
+    # left it: completed while required_action was research_t24, one
+    # claim already used, stale lease from the dead session.
+    with storage.transaction() as conn:
+        conn.execute(
+            "UPDATE automation_runs SET status = 'completed', "
+            "started_at = ?, completed_at = ?, claimed_at = ?, "
+            "lease_expires_at = ?, claim_count = 1, finding_json = ? "
+            "WHERE id = ?",
+            (
+                "2026-07-20T23:30:00Z",
+                "2026-07-20T23:31:00Z",
+                "2026-07-20T23:30:00Z",
+                "2026-07-21T00:30:00Z",
+                json.dumps({"required_action": "research_t24"}),
+                legacy_id,
+            ),
+        )
+
+    # The fixed dispatcher tick at the due time (still 2h29m inside the
+    # usable window) repairs and reclaims the row in one pass.
+    tick = dispatch_due_t2_work(operations, now=t2_due + timedelta(minutes=2))
+    assert legacy_id in tick.reconciled
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    job = tick.claimed[0]
+    assert job.run_id == legacy_id
+    assert job.claim_count == 2  # legacy claim preserved + real reclaim
+    assert job.lease_expires_at > tick.now
+    repaired = storage.conn.execute(
+        "SELECT status, completed_at, lease_expires_at FROM automation_runs "
+        "WHERE id = ?",
+        (legacy_id,),
+    ).fetchone()
+    assert repaired["status"] == "running"  # re-armed then claimed
+
+    # The reclaimed job runs the full catch-up ladder on the SAME row:
+    # research_t24 (running) → T-24 checkpoint → research_t2 (running)
+    # → T-2 research → approve_trade terminal (completed).
+    first = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=3),
+        candidate_key="m001",
+        background=True,
+    )
+    assert first.required_action == "research_t24"
+    assert (
+        storage.conn.execute(
+            "SELECT status FROM automation_runs WHERE id = ?", (legacy_id,)
+        ).fetchone()["status"]
+        == "running"
+    )
+    _write_research(actions, "m001")
+    second = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=6),
+        candidate_key="m001",
+        background=True,
+    )
+    assert second.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    terminal = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=9),
+        candidate_key="m001",
+        background=True,
+    )
+    assert terminal.required_action == "approve_trade"
+    final = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (legacy_id,),
+    ).fetchone()
+    assert final["status"] == "completed"
+    assert (
+        json.loads(str(final["finding_json"]))["required_action"]
+        == "approve_trade"
+    )
+    # Exactly one row for this candidate the entire time.
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM automation_runs "
+            "WHERE kind = 't2' AND scope_key = 'market-1'"
+        ).fetchone()[0]
+        == 1
+    )
     storage.close()

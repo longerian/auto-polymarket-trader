@@ -9,6 +9,7 @@ from trader.operations_models import (
     DiagnosticRecord,
     DiagnosticSeverity,
     DiagnosticStatus,
+    NON_TERMINAL_T2_REQUIRED_ACTIONS,
     StageAttempt,
     WorkflowRun,
     WorkflowSource,
@@ -607,11 +608,15 @@ class OperationsStorage:
         if existing is not None:
             stored_id = str(existing["id"])
             existing_finding = _automation_finding(existing["finding_json"])
-            existing_is_terminal = existing_finding.get("required_action") not in {
-                "wait_t2",
-                "research_t2",
-                "investigate",
-            }
+            # Issue #54 R4 (review 4945411142, blocker 1): use the ONE
+            # shared non-terminal predicate (operations_models) — a
+            # completed row whose finding still carries research_t24 /
+            # research_t2 / wait_t2 / investigate was falsely
+            # terminalized and is repairable, so a later non-completed
+            # transition is allowed instead of being refused here.
+            existing_is_terminal = existing_finding.get("required_action") not in (
+                NON_TERMINAL_T2_REQUIRED_ACTIONS
+            )
             if (
                 existing["status"] == "completed"
                 and existing_is_terminal

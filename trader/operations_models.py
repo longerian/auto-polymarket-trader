@@ -51,6 +51,20 @@ class AutomationKind(StrEnum):
     T2 = "t2"
 
 
+# Issue #54 R4 (review 4945411142, blocker 1): the ONE shared
+# non-terminal required-action set for durable T-2 occurrence rows.
+# A completed row whose recorded finding carries one of these actions
+# was falsely terminalized (the pre-R3 recorder bug or the legacy
+# premature-completion shape) and must be repairable: the storage layer
+# uses this to allow a later transition back to non-terminal states,
+# and the reconciler uses it to re-arm such rows as claimable scheduled
+# work while still inside their usable T-2 window. Keep every consumer
+# on this single definition — never duplicate the list.
+NON_TERMINAL_T2_REQUIRED_ACTIONS = frozenset(
+    {"wait_t2", "research_t2", "research_t24", "investigate"}
+)
+
+
 class ApprovalStatus(StrEnum):
     APPROVED = "approved"
     INVALIDATED = "invalidated"

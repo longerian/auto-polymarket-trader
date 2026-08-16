@@ -12,6 +12,7 @@ from trader.operations_models import (
     AutomationDirective,
     AutomationKind,
     DiagnosticSeverity,
+    NON_TERMINAL_T2_REQUIRED_ACTIONS,
 )
 from trader.operations_storage import OperationsStorage
 
@@ -74,17 +75,11 @@ AUTOMATION_STATUSES = frozenset(
     {"scheduled", "running", "completed", "failed", "missed"}
 )
 _BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
-# Issue #54 R3 (review 4945041512, blocker 1): ``research_t24`` joins
-# the non-terminal actions — a durable T-2 row must never carry a
-# terminal ``completed`` status while its recorded required_action is
-# still unfinished T-24 catch-up research. The recorder now maps it to
-# non-terminal ``running``; this set additionally lets the #55
-# reconciler repair any legacy falsely-completed row of that shape
-# (re-arm before due time, fail closed as missed past the usable
-# cutoff) instead of treating it as a successful terminal outcome.
-_NON_TERMINAL_T2_ACTIONS = frozenset(
-    {"wait_t2", "research_t2", "research_t24", "investigate"}
-)
+# Issue #54 R4 (review 4945411142, blocker 1): this module, the storage
+# layer's repair predicate, and any future consumer all share ONE
+# definition of which recorded required_actions keep a durable T-2 row
+# non-terminal (falsely-completed rows carrying them are repairable).
+_NON_TERMINAL_T2_ACTIONS = NON_TERMINAL_T2_REQUIRED_ACTIONS
 # Retired by issue #55 R2 (review blocker 2): scheduled rows are no
 # longer terminally missed at scheduled_for + 30m; they stay claimable
 # for their whole usable T-2 window (kickoff − 60s). Kept exported for
@@ -993,12 +988,28 @@ def reconcile_t2_occurrences(
                 row["status"] == "completed"
                 and required_action in _NON_TERMINAL_T2_ACTIONS
             )
-            if premature_completion and now < scheduled_for:
+            if premature_completion and now < t2_usable_until(
+                scheduled_for + _T2_KICKOFF_OFFSET
+            ):
+                # Issue #54 R4 (review 4945411142, blocker 1): re-arm a
+                # falsely-completed row while it is still USABLE —
+                # including when it is already due (scheduled_for <=
+                # now < kickoff − 60s). The old pre-due-only branch
+                # stranded the real production legacy shape (completed
+                # + research_t24, claimed once, T-24 never finished):
+                # not re-armed before due, not overdue past it, never
+                # claimed again — the candidate silently lost its whole
+                # remaining usable window. Clearing the terminal/lease
+                # timestamps makes it ordinary claimable scheduled work;
+                # claim_count is preserved so bounded-recovery limits
+                # still apply. Past the usable cutoff the overdue path
+                # below still fails the row closed as missed.
                 conn.execute(
                     """
                     UPDATE automation_runs
                     SET status = 'scheduled', started_at = NULL,
-                        completed_at = NULL
+                        completed_at = NULL, claimed_at = NULL,
+                        lease_expires_at = NULL
                     WHERE id = ?
                     """,
                     (row["id"],),
