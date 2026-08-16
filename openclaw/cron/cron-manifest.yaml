@@ -23,6 +23,14 @@
   deleteAfterRun: false
   timeoutSeconds: 900
   prompt_file: prompts/t2-dispatch.md
+  # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
+  # 连续 2 次失败即告警到 #polymarket，1 小时冷却；注册/更新 job 时由
+  # operator 在 gateway 侧生效，字段契约见 docs/automation.md "Failure alerts"。
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
   description: >
     固定 T-2 调度器：每 15 分钟认领到期 T-2 工作（python trader.py
     t2-dispatch --now --json，默认 batch 1）并执行只读 research 循环：
@@ -32,11 +40,11 @@
     重试节奏归下一个 15 分钟 tick。租约只保护已开始的工作。
     无 claimed 则静默。绝不创建/修改/删除 cron 或 one-shot 任务。
 
-- name: "Polymarket 每日扫描（08:00主力+20:00补充）"
+- name: "Polymarket 每日扫描（每6小时：00/06/12/18）"
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
   schedule:
     kind: cron
-    expr: "0 8,20 * * *"
+    expr: "0 */6 * * *"  # Issue #54 R2: 唯一权威 cadence —— 每6小时一次
     tz: Asia/Shanghai
   sessionTarget: current  # 绑定主 session（isolated 无 cron add 权限）
   # ⚠️ sessionTarget 必须单独 patch，不能和 schedule 一起改
@@ -47,10 +55,25 @@
   deleteAfterRun: false
   timeoutSeconds: 600
   prompt_file: prompts/scan-6h.md
+  # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
+  # 8/14 事故：4 次超时后静默放弃 → 11.5h 覆盖空档；改为连续 2 次失败即告警，
+  # 1 小时冷却。注册/更新 job 时由 operator 在 gateway 侧生效，字段契约见
+  # docs/automation.md "Failure alerts"。
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
   description: >
-    每天2次扫描（08:00+20:00 北京时间）。T-24研究+策略生成。
-    T-2 调度已内化 SQLite（daily-run 持久化 + 固定 dispatcher 消费），
-    本 job 不再创建 one-shot。纸盘模式全自动。大标题：# 🔍 每日扫描报告
+    每6小时一次扫描（北京时间 00/06/12/18，与 trader.daily.BASE_SCAN_SLOT_INTERVAL /
+    BASE_AUTOMATION_RRULE 同一契约；gateway job 由 operator 在部署时更新，同 #55
+    dispatcher 注册）。T-24 研究采用 Issue #54 的 bounded batch + durable checkpoint
+    契约：一次 occurrence 只研究 daily-run JSON scan_batch.batch_keys（≤8 个，
+    确定性顺序，deadline tier 优先——cutoff 落在下一个槽位前的候选排最前），
+    每个 research 文件落盘即 checkpoint，下一 occurrence 从剩余集合续跑。
+    T-2 调度内化 SQLite（daily-run 持久化 + 固定 dispatcher 消费），
+    本 job 不再创建 one-shot。纸盘模式全自动。
+    大标题：# 🔍 每日扫描报告
 
 - name: "Polymarket 每日赛后复盘"
   id: "dec9d961-20b6-496c-881d-d39ebe05606e"

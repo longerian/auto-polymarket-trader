@@ -7,13 +7,23 @@ from hashlib import sha256
 from typing import Literal
 from zoneinfo import ZoneInfo
 
+from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
 from trader.operations_models import (
     AutomationDirective,
     AutomationKind,
     DiagnosticSeverity,
+    NON_TERMINAL_T2_REQUIRED_ACTIONS,
 )
 from trader.operations_storage import OperationsStorage
 
+# Issue #54 R2 (review 4943983201 blocker 2): the ONE authoritative
+# production base cadence — one fixed base occurrence every six hours
+# at Beijing 00/06/12/18. This RRULE must stay in lockstep with
+# trader.daily.BASE_SCAN_SLOT_INTERVAL (which drives the deadline tier
+# of rank_research_candidates) and the production cron job
+# (openclaw/cron/cron-manifest.yaml, `0 */6 * * *` Asia/Shanghai,
+# applied operator-side at deployment). Never widen this gap to fix
+# deadline pressure — make the batching deadline-aware instead.
 BASE_AUTOMATION_RRULE = (
     "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
 )
@@ -27,12 +37,23 @@ BASE_AUTOMATION_PROMPT = (
     "as durable scheduled work in project SQLite; the fixed recurring T-2 "
     "dispatcher job claims and runs due work via `python trader.py "
     "t2-dispatch --now --json`. Do not create, modify, or delete any platform "
-    "cron or one-shot task for T-2 directives. Complete at most the first "
-    "three unfinished candidates "
-    "from the research brief's automation priority batch per occurrence before "
-    "considering lower-priority candidates. If a legacy brief lacks that batch, "
-    "rank unfinished candidates by clearer market leadership and then earlier "
-    "kickoff, and complete at most three. If approval is required, display the "
+    "cron or one-shot task for T-2 directives. For T-24 research, consume the "
+    "machine-readable scan_batch block of the daily-run JSON output: complete "
+    "exactly the candidates listed in scan_batch.batch_keys (the bounded "
+    f"unfinished occurrence batch, at most {SCAN_RESEARCH_BATCH_LIMIT}, "
+    "deterministic priority order), "
+    "writing each research/<candidate>.json file before moving on — every "
+    "written file is a durable checkpoint, so never redo a candidate listed "
+    "in scan_batch.completed_keys. Immediately before researching one "
+    "candidate and right after its research JSON lands, record a durable "
+    "local progress marker: `python trader.py scan-note --workflow "
+    "<workflow-id> --candidate <key> --stage started|completed` (append-only "
+    "audit row, never a scheduler; scan-progress uses it to report the "
+    "candidate/stage in flight at a hard kill). After the batch, rerun the same daily-run "
+    "command so finalize covers the finished candidates, then report the "
+    "returned scan_batch progress (completed / remaining / blocker) and stop "
+    "researching for this occurrence — the next scheduled occurrence resumes "
+    "from the durable remaining set. If approval is required, display the "
     "exact snapshot and tell the user to reply in that match-specific task."
 )
 
@@ -54,9 +75,11 @@ AUTOMATION_STATUSES = frozenset(
     {"scheduled", "running", "completed", "failed", "missed"}
 )
 _BEIJING = ZoneInfo(BASE_AUTOMATION_TIMEZONE)
-_NON_TERMINAL_T2_ACTIONS = frozenset(
-    {"wait_t2", "research_t2", "investigate"}
-)
+# Issue #54 R4 (review 4945411142, blocker 1): this module, the storage
+# layer's repair predicate, and any future consumer all share ONE
+# definition of which recorded required_actions keep a durable T-2 row
+# non-terminal (falsely-completed rows carrying them are repairable).
+_NON_TERMINAL_T2_ACTIONS = NON_TERMINAL_T2_REQUIRED_ACTIONS
 # Retired by issue #55 R2 (review blocker 2): scheduled rows are no
 # longer terminally missed at scheduled_for + 30m; they stay claimable
 # for their whole usable T-2 window (kickoff − 60s). Kept exported for
@@ -296,7 +319,13 @@ def build_t2_directive(
             "Run `python trader.py daily-run "
             f"--workflow {workflow_id} --market {market_id} "
             "--source automation --read-only --hours 48 --json`. Do not stop "
-            "after preparing T-2 templates. If required_action is research_t2, "
+            "after preparing T-2 templates. If required_action is research_t24, "
+            "this candidate's T-24 research is missing: write its "
+            "research/<candidate>.json into the workflow's existing T-24 "
+            "research directory (artifacts.research_dir; confirm via "
+            "scan-progress), rerun the same command so finalize_t24 covers "
+            "its digest, and only then continue the ladder below. If "
+            "required_action is research_t2, "
             "read the returned candidate, brief, and template; complete the "
             "local-language source ladder; write the exact research JSON; and "
             "rerun the same command. Continue until the result is approve_trade, "
@@ -959,12 +988,28 @@ def reconcile_t2_occurrences(
                 row["status"] == "completed"
                 and required_action in _NON_TERMINAL_T2_ACTIONS
             )
-            if premature_completion and now < scheduled_for:
+            if premature_completion and now < t2_usable_until(
+                scheduled_for + _T2_KICKOFF_OFFSET
+            ):
+                # Issue #54 R4 (review 4945411142, blocker 1): re-arm a
+                # falsely-completed row while it is still USABLE —
+                # including when it is already due (scheduled_for <=
+                # now < kickoff − 60s). The old pre-due-only branch
+                # stranded the real production legacy shape (completed
+                # + research_t24, claimed once, T-24 never finished):
+                # not re-armed before due, not overdue past it, never
+                # claimed again — the candidate silently lost its whole
+                # remaining usable window. Clearing the terminal/lease
+                # timestamps makes it ordinary claimable scheduled work;
+                # claim_count is preserved so bounded-recovery limits
+                # still apply. Past the usable cutoff the overdue path
+                # below still fails the row closed as missed.
                 conn.execute(
                     """
                     UPDATE automation_runs
                     SET status = 'scheduled', started_at = NULL,
-                        completed_at = NULL
+                        completed_at = NULL, claimed_at = NULL,
+                        lease_expires_at = NULL
                     WHERE id = ?
                     """,
                     (row["id"],),

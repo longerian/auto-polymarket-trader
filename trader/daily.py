@@ -32,6 +32,34 @@ BEIJING = timezone(timedelta(hours=8), "Asia/Shanghai")
 RUN_ID_FORMAT = "%Y%m%dT%H%M%SZ"
 RUN_ID_PATTERN = re.compile(r"^\d{8}T\d{6}Z$")
 
+#: Issue #54: maximum unfinished T-24 candidates one base scan occurrence
+#: is handed for research (the bounded occurrence batch). The 8/15
+#: incident showed a full 23-candidate manifest physically cannot fit in
+#: one 600–900s gateway occurrence (the lone success ran 898s/900s), so
+#: an occurrence must be bounded and the remainder must survive as
+#: durable work for later occurrences. Eight candidates keeps the
+#: research phase around ~350–450s at the observed ~39s/candidate pace,
+#: leaving headroom in the shortest (600s) occurrence for sync, health,
+#: finalize, and reporting; 23 candidates then converge in three base
+#: occurrences (t₀ → t₀+6h → t₀+12h on the cadence below), well inside
+#: the 48-hour scan horizon. Consumed by ``scan_batch_view`` and mirrored
+#: in the research brief / scan prompt contract.
+SCAN_RESEARCH_BATCH_LIMIT = 8
+
+#: Issue #54 R2 (review 4943983201 blocker 2): the single authoritative
+#: production base-scan cadence — one fixed base occurrence every six
+#: hours at Beijing 00/06/12/18. Exactly ONE cadence contract exists:
+#: this constant drives the deadline tier of ``rank_research_candidates``
+#: (a candidate whose usable cutoff falls before the NEXT occurrence is
+#: served ahead of stronger-leadership later-kickoff siblings), and it
+#: must match ``BASE_AUTOMATION_RRULE`` (trader/automation.py), the
+#: production cron job (openclaw/cron/cron-manifest.yaml, ``0 */6 * * *``
+#: Asia/Shanghai), and docs/scheduling.md. The gateway job update is an
+#: operator-side deployment step, same as the #55 dispatcher
+#: registration. Do not solve deadline pressure by raising the 600/900s
+#: timeout or reintroducing dynamic T-2 cron/one-shots.
+BASE_SCAN_SLOT_INTERVAL = timedelta(hours=6)
+
 
 class DailyQuote(BaseModel):
     outcome: Outcome
@@ -210,7 +238,7 @@ def prepare_daily_run(
     research_brief = run_dir / "research-brief.md"
     _atomic_write(candidates_json, manifest.model_dump_json(indent=2) + "\n")
     _atomic_write(candidates_markdown, _candidate_markdown(manifest))
-    _atomic_write(research_brief, _research_brief(manifest))
+    _atomic_write(research_brief, _research_brief(manifest, now=now))
     return DailyPrepareResult(
         run_id=run_id,
         run_dir=run_dir,
@@ -1338,9 +1366,14 @@ def _research_brief(
     *,
     phase: str = "T-24",
     research_folder: str = "research",
+    now: datetime | None = None,
 ) -> str:
     keys = ", ".join(candidate.candidate_key for candidate in manifest.candidates)
-    priority_candidates = _automation_research_priority(manifest, limit=3)
+    batch_limit = SCAN_RESEARCH_BATCH_LIMIT
+    slot_hours = int(BASE_SCAN_SLOT_INTERVAL.total_seconds() // 3600)
+    priority_candidates = _automation_research_priority(
+        manifest, limit=batch_limit, now=now
+    )
     priority_lines = "\n".join(
         f"- {candidate.candidate_key}: {candidate.home_team} vs "
         f"{candidate.away_team} ({candidate.competition}; kickoff "
@@ -1371,10 +1404,18 @@ complete.
 
 ## Automation priority batch
 
-An unattended occurrence must complete at most the first three unfinished
-candidates from this batch before considering any lower-priority candidate. The
-order favors clearer current market leadership and then an earlier kickoff so
-bounded-loss strategy has a realistic chance to pass its deterministic market
+An unattended occurrence must complete only the unfinished candidates
+listed in the machine-readable `scan_batch.batch_keys` field of the
+`daily-run --source automation --json` output — the bounded occurrence
+batch (at most {batch_limit} candidates, derived from the priority order
+below). Each written `research/<candidate-key>.json` file is a durable
+checkpoint: never redo a candidate whose file already exists; the next
+occurrence resumes from the remaining set. The order below places any
+candidate whose usable cutoff (kickoff − 60s) falls before the NEXT
+scheduled base occurrence (every {slot_hours}h at 00/06/12/18) FIRST —
+this occurrence is its last serviceable slot — then orders by clearer
+current market leadership and an earlier kickoff so bounded-loss
+strategy has a realistic chance to pass its deterministic market
 strength gate.
 
 {priority_lines or '- none'}
@@ -1430,13 +1471,37 @@ as `{research_folder}/<candidate-key>.json` with this contract:
 """
 
 
-def _automation_research_priority(
+def rank_research_candidates(
     manifest: DailyManifest,
     *,
-    limit: int,
+    now: datetime | None = None,
 ) -> tuple[DailyCandidate, ...]:
-    if limit <= 0:
-        return ()
+    """Deterministic research priority order over manifest candidates.
+
+    Issue #54: the single ranking consumed by both the static
+    research-brief priority hint and the machine-readable ``scan_batch``
+    handed to each base scan occurrence — clearer current market
+    leadership first (larger top-quote gap, then higher top quote),
+    then earlier kickoff, then candidate key as the total-order
+    tiebreaker. Repeated invocations over the same manifest produce
+    the identical order, so batch selection is idempotent.
+
+    Issue #54 R2 (review 4943983201, blocker 2): when ``now`` is given
+    (every live batch projection passes it), a **deadline tier** is
+    the FIRST sort key: a candidate whose usable cutoff (kickoff − 60s,
+    the #53 kickoff-relative terminality / #55 scheduler boundary)
+    falls before the NEXT scheduled base occurrence — the current
+    occurrence is its last serviceable slot — outranks every
+    stronger-leadership later-kickoff sibling. A candidate that was
+    initially serviceable can therefore no longer expire solely
+    because it sat behind the bounded research backlog; the
+    ``BASE_SCAN_SLOT_INTERVAL`` cadence guarantees the queue drains
+    (8 candidates per 6h slot) faster than candidates accumulate.
+    The residual boundary — more than ``SCAN_RESEARCH_BATCH_LIMIT``
+    candidates whose cutoffs all fall inside one final slot — is a
+    hard throughput limit, not a ranking starvation, and is
+    documented in docs/automation.md.
+    """
 
     def market_signal(candidate: DailyCandidate) -> tuple[Decimal, Decimal]:
         prices: list[Decimal] = []
@@ -1454,6 +1519,16 @@ def _automation_research_priority(
         gap = top - ordered[1] if len(ordered) > 1 else Decimal("0")
         return top, gap
 
+    def deadline_tier(candidate: DailyCandidate) -> int:
+        if now is None:
+            return 0
+        return (
+            0
+            if strategy_expiry(candidate.kickoff_utc, "T2")
+            < now + BASE_SCAN_SLOT_INTERVAL
+            else 1
+        )
+
     signals = {
         candidate.candidate_key: market_signal(candidate)
         for candidate in manifest.candidates
@@ -1461,13 +1536,25 @@ def _automation_research_priority(
     ranked = sorted(
         manifest.candidates,
         key=lambda candidate: (
+            deadline_tier(candidate),
             -signals[candidate.candidate_key][1],
             -signals[candidate.candidate_key][0],
             candidate.kickoff_utc,
             candidate.candidate_key,
         ),
     )
-    return tuple(ranked[:limit])
+    return tuple(ranked)
+
+
+def _automation_research_priority(
+    manifest: DailyManifest,
+    *,
+    limit: int,
+    now: datetime | None = None,
+) -> tuple[DailyCandidate, ...]:
+    if limit <= 0:
+        return ()
+    return rank_research_candidates(manifest, now=now)[:limit]
 
 
 def _t2_research_brief(manifest: DailyManifest) -> str:

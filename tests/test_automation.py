@@ -38,10 +38,29 @@ def operations(tmp_path):
 
 
 def test_base_schedule_is_six_hour_beijing_cadence():
+    """Issue #54 R2 (review 4943983201 blocker 2): exactly ONE cadence
+    contract — the automation RRULE, the deadline-tier slot interval,
+    and the production cron expression (`0 */6 * * *` Asia/Shanghai in
+    openclaw/cron/cron-manifest.yaml) must all describe the same
+    6-hour base grid."""
+    from trader.daily import BASE_SCAN_SLOT_INTERVAL
+
     assert BASE_AUTOMATION_RRULE == (
         "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
     )
     assert BASE_AUTOMATION_TIMEZONE == "Asia/Shanghai"
+    assert BASE_SCAN_SLOT_INTERVAL == timedelta(hours=6)
+    manifest_text = (
+        Path(__file__)
+        .resolve()
+        .parents[1]
+        .joinpath("openclaw/cron/cron-manifest.yaml")
+        .read_text(encoding="utf-8")
+    )
+    scan_job = manifest_text.split('- name: "Polymarket 每日扫描', 1)[1]
+    scan_job = scan_job.split("- name:", 1)[0]
+    assert 'expr: "0 */6 * * *"' in scan_job
+    assert 'expr: "0 8,20 * * *"' not in scan_job
 
 
 @pytest.mark.parametrize(

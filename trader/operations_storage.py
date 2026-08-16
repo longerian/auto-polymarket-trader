@@ -9,6 +9,7 @@ from trader.operations_models import (
     DiagnosticRecord,
     DiagnosticSeverity,
     DiagnosticStatus,
+    NON_TERMINAL_T2_REQUIRED_ACTIONS,
     StageAttempt,
     WorkflowRun,
     WorkflowSource,
@@ -79,7 +80,27 @@ class OperationsStorage:
     def latest_automation_pre_t2_workflow(
         self, *, updated_after: datetime | None = None
     ) -> WorkflowRun | None:
-        """Return an unfinished base run that still needs T-24 completion."""
+        """Return an unfinished base run that still needs T-24 completion.
+
+        Issue #54 R2 (review 4943983201, blocker 1): after the first
+        bounded batch is finalized, the base workflow sits at
+        ``awaiting_t2_window`` while it still owns durable unfinished
+        T-24 research (``pending_action = 'research_t24'`` — the exact
+        state ``_advance_t2`` persists for unfinished siblings). The
+        canonical base selector must keep owning that checkpoint owner,
+        so the next real no-workflow ``daily-run --source automation``
+        occurrence resumes the next batch instead of creating a second
+        base workflow whose scan would exclude — and strand — the
+        remaining still-future candidates.
+
+        Safety: an ``awaiting_t2_window`` workflow WITHOUT pending T-24
+        research (e.g. a pure T-2 window wait) is still not base
+        selection work, and one whose candidates all expired is
+        terminalized by the #57 lifecycle reconcile that every
+        no-workflow base selection runs first
+        (``select_base_occurrence_workflow``), so this selector never
+        resurrects a dead workflow.
+        """
         freshness = ""
         parameters: tuple[object, ...] = ()
         if updated_after is not None:
@@ -90,9 +111,15 @@ class OperationsStorage:
             SELECT * FROM workflow_runs
             WHERE source = 'automation'
               AND status IN ('active', 'waiting', 'failed')
-              AND stage IN (
-                  'created', 'syncing', 'health_checked', 'scanned',
-                  'awaiting_t24_research', 't24_finalized'
+              AND (
+                  stage IN (
+                      'created', 'syncing', 'health_checked', 'scanned',
+                      'awaiting_t24_research', 't24_finalized'
+                  )
+                  OR (
+                      stage = 'awaiting_t2_window'
+                      AND pending_action = 'research_t24'
+                  )
               )
               {freshness}
             ORDER BY updated_at DESC, id DESC
@@ -581,11 +608,15 @@ class OperationsStorage:
         if existing is not None:
             stored_id = str(existing["id"])
             existing_finding = _automation_finding(existing["finding_json"])
-            existing_is_terminal = existing_finding.get("required_action") not in {
-                "wait_t2",
-                "research_t2",
-                "investigate",
-            }
+            # Issue #54 R4 (review 4945411142, blocker 1): use the ONE
+            # shared non-terminal predicate (operations_models) — a
+            # completed row whose finding still carries research_t24 /
+            # research_t2 / wait_t2 / investigate was falsely
+            # terminalized and is repairable, so a later non-completed
+            # transition is allowed instead of being refused here.
+            existing_is_terminal = existing_finding.get("required_action") not in (
+                NON_TERMINAL_T2_REQUIRED_ACTIONS
+            )
             if (
                 existing["status"] == "completed"
                 and existing_is_terminal

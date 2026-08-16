@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -301,3 +301,33 @@ def _insert_strategy(storage):
         (NOW.isoformat(),),
     )
     storage.conn.commit()
+
+
+def test_latest_automation_pre_t2_workflow_keeps_owning_t24_checkpoint(storage):
+    """Issue #54 R2 (review 4943983201 blocker 1): after a partial batch
+    finalize the base workflow sits at `awaiting_t2_window` with
+    `pending_action='research_t24'` — the canonical base selector keeps
+    owning that durable checkpoint, while a pure T-2-window wait (no
+    pending T-24 research) stays invisible to base selection."""
+    ops = OperationsStorage(storage)
+    ops.create_workflow("wf-checkpoint", WorkflowSource.AUTOMATION, NOW)
+    ops.create_workflow(
+        "wf-t2-wait", WorkflowSource.AUTOMATION, NOW + timedelta(minutes=5)
+    )
+    with storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET stage = 'awaiting_t2_window', "
+            "pending_action = 'research_t24' "
+            "WHERE id = 'wf-checkpoint'"
+        )
+        conn.execute(
+            "UPDATE workflow_runs SET stage = 'awaiting_t2_window', "
+            "pending_action = 'wait_t2' WHERE id = 'wf-t2-wait'"
+        )
+
+    # The newer awaiting_t2_window row (pure T-2 wait) is skipped; the
+    # checkpoint owner is selected even though it is older.
+    assert ops.latest_automation_pre_t2_workflow() == ops.load_workflow(
+        "wf-checkpoint"
+    )
+    assert ops.latest_active_workflow().id == "wf-t2-wait"

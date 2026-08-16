@@ -114,9 +114,15 @@ def test_research_brief_embeds_candidate_local_language_source_plans(
     assert "leave the rest missing" in brief
 
 
-def test_research_brief_prioritizes_only_three_clear_market_leaders(
+def test_research_brief_prioritizes_bounded_clear_market_leaders(
     tmp_path, storage
 ):
+    """Issue #54: the static priority hint is bounded by
+    SCAN_RESEARCH_BATCH_LIMIT and keeps the deterministic leadership
+    ranking; the authoritative machine-readable batch is the daily-run
+    scan_batch block."""
+    from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+
     def market(market_id: str, team: str, home_bid: str, home_ask: str):
         value = _market(
             market_id,
@@ -134,16 +140,19 @@ def test_research_brief_prioritizes_only_three_clear_market_leaders(
             }
         )
 
+    markets = [market("m-a", "Alpha", "0.44", "0.46")] + [
+        market(
+            f"m-{chr(ord('b') + index)}",
+            f"Team{index}",
+            f"0.{69 - index}",
+            f"0.{71 - index}",
+        )
+        for index in range(SCAN_RESEARCH_BATCH_LIMIT + 2)
+    ]
+
     result = prepare_daily_run(
         storage,
-        FakePublic(
-            [
-                market("m-a", "Alpha", "0.44", "0.46"),
-                market("m-b", "Bravo", "0.69", "0.71"),
-                market("m-c", "Charlie", "0.54", "0.56"),
-                market("m-d", "Delta", "0.59", "0.61"),
-            ]
-        ),
+        FakePublic(markets),
         ("epl",),
         tmp_path / "runs",
         48,
@@ -154,8 +163,15 @@ def test_research_brief_prioritizes_only_three_clear_market_leaders(
     priority = brief.split("## Automation priority batch", 1)[1].split(
         "## Required source process", 1
     )[0]
-    assert priority.index("m002: Bravo") < priority.index("m004: Delta")
-    assert priority.index("m004: Delta") < priority.index("m003: Charlie")
+    assert f"batch_keys" in priority
+    assert f"at most {SCAN_RESEARCH_BATCH_LIMIT}" in priority
+    # The bounded hint lists at most SCAN_RESEARCH_BATCH_LIMIT candidates
+    # in the deterministic leadership ranking — the weakest-leadership
+    # market (Alpha) is dropped first, stronger leaders come first.
+    listed = [line for line in priority.splitlines() if line.startswith("- ")]
+    assert len(listed) == SCAN_RESEARCH_BATCH_LIMIT
+    assert listed[0].startswith("- m002: Team0")
+    assert listed[-1].startswith("- m009: Team7")
     assert "m001: Alpha" not in priority
 
 
@@ -230,7 +246,8 @@ def test_t2_research_brief_uses_only_t2_folder_and_stage_checks(tmp_path, storag
     assert "as `research/<candidate-key>.json`" not in brief
     assert "Do not reuse stale T-24 claims" in brief
     assert "Automation priority batch" in brief
-    assert "at most the first three unfinished" in brief
+    assert "scan_batch.batch_keys" in brief
+    assert "durable" in brief
 
 
 def test_prepare_refuses_existing_run_before_scanning_or_saving(tmp_path, storage):
@@ -1473,3 +1490,75 @@ def test_issue53_born_expired_t2_strategy_is_not_persisted(tmp_path, storage):
         "SELECT decision_phase FROM strategies"
     ).fetchone()
     assert str(storage_strategy["decision_phase"]) == "T24"
+
+
+def test_research_brief_deadline_tier_places_last_serviceable_slot_first(
+    tmp_path, storage
+):
+    """Issue #54 R2 (review 4943983201 blocker 2): the static priority
+    hint uses the same deadline-aware ranking as the authoritative
+    scan_batch — a weak-leadership candidate whose kickoff−60s cutoff
+    falls before the next 6-hour base occurrence is listed FIRST, ahead
+    of stronger-leadership later-kickoff markets, so a bounded
+    occurrence cannot starve an initially serviceable candidate."""
+    from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+
+    def market(market_id: str, team: str, kickoff, gap: str):
+        value = _market(market_id, team, f"{team} Away", kickoff)
+        top_mid = Decimal("0.50") + Decimal(gap) / Decimal("2")
+        second_mid = Decimal("0.50") - Decimal(gap) / Decimal("2")
+        half = Decimal("0.01")
+        return value.model_copy(
+            update={
+                "quotes": (
+                    _quote(
+                        Outcome.HOME,
+                        str(top_mid - half),
+                        str(top_mid + half),
+                    ),
+                    _quote(
+                        Outcome.DRAW,
+                        "0.09",
+                        "0.11",
+                    ),
+                    _quote(
+                        Outcome.AWAY,
+                        str(second_mid - half),
+                        str(second_mid + half),
+                    ),
+                )
+            }
+        )
+
+    # The urgent candidate: kickoff NOW+5h30m (cutoff NOW+5h29m, before
+    # the next slot NOW+6h) but the WEAKEST leadership; eight stronger
+    # leaders kick off NOW+20h..NOW+27h.
+    markets = [market("m-urgent", "Urgent", NOW + timedelta(minutes=330), "0.02")]
+    markets += [
+        market(
+            f"m-strong-{index}",
+            f"Strong{index}",
+            NOW + timedelta(hours=20 + index),
+            f"0.1{index}",
+        )
+        for index in range(1, 9)
+    ]
+
+    result = prepare_daily_run(
+        storage,
+        FakePublic(markets),
+        ("epl",),
+        tmp_path / "runs",
+        48,
+        NOW,
+    )
+
+    brief = result.research_brief.read_text(encoding="utf-8")
+    priority = brief.split("## Automation priority batch", 1)[1].split(
+        "## Required source process", 1
+    )[0]
+    assert "last serviceable slot" in priority
+    listed = [line for line in priority.splitlines() if line.startswith("- ")]
+    assert len(listed) == SCAN_RESEARCH_BATCH_LIMIT
+    # The weak-leadership urgent candidate leads the bounded hint.
+    assert listed[0].startswith("- m001: Urgent")

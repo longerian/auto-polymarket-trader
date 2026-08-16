@@ -1,6 +1,7 @@
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
@@ -12,12 +13,13 @@ from trader.daily import (
     DailyFinalizeResult,
     DailyManifest,
     DailyPrepareResult,
+    DailyQuote,
     DailyStrategyPlan,
     T2FinalizeResult,
     T2PrepareResult,
 )
 from trader.execution import ExecutionRejected
-from trader.models import StrategyMode
+from trader.models import Outcome, StrategyMode
 from trader.operations import DailyOperationsService
 from trader.operations_models import (
     DiagnosticSeverity,
@@ -4466,4 +4468,972 @@ def test_issue57_r3_closure_audit_commits_in_same_transaction_as_update(
         payload["terminal_reason"]
         == "workflow_expired_all_candidates_terminal"
     )
+    storage.close()
+
+
+# ── Issue #54: bounded scan batches + durable checkpoint/resume ──
+
+
+def _issue54_candidates(count: int = 23):
+    return tuple(
+        (f"m{index:03d}", f"market-{index}", NOW + timedelta(hours=6 + index))
+        for index in range(1, count + 1)
+    )
+
+
+def _issue54_service(tmp_path, count: int = 23):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=_issue54_candidates(count)
+    )
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    return service, actions, operations, storage
+
+
+def test_issue54_occurrence_hands_out_bounded_batch_and_preserves_rest(
+    tmp_path,
+):
+    """Criterion 1: 23 candidates, one occurrence completes only a bounded
+    batch (SCAN_RESEARCH_BATCH_LIMIT), the remaining work is reliably
+    preserved as durable unfinished state."""
+    from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+
+    service, actions, operations, storage = _issue54_service(tmp_path)
+
+    first = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    assert first.required_action == "research_t24"
+    view = service.scan_batch_view(first.workflow_id, now=NOW)
+    assert view is not None
+    assert view.batch_limit == SCAN_RESEARCH_BATCH_LIMIT == 8
+    assert view.total_candidates == 23
+    assert view.completed_keys == ()
+    assert len(view.remaining_keys) == 23
+    # Deterministic priority order (no quotes -> earlier kickoff first).
+    assert view.batch_keys == tuple(f"m{index:03d}" for index in range(1, 9))
+    assert view.remaining_keys[:8] == view.batch_keys
+    assert view.research_complete is False
+    storage.close()
+
+
+def test_issue54_next_occurrence_resumes_from_durable_checkpoint(tmp_path):
+    """Criterion 2: the next occurrence resumes from the checkpoint — the
+    manifest is never re-prepared, completed research is never re-demanded,
+    and the next bounded batch continues down the same order."""
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # Occurrence 1 "agent": research exactly the handed-out batch.
+    first_view = service.scan_batch_view(created.workflow_id, now=NOW)
+    for key in first_view.batch_keys:
+        _write_research(actions, key)
+
+    resumed = service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=30), background=True
+    )
+
+    # finalize covered the finished candidates exactly once; the scan
+    # itself was never redone.
+    assert actions.prepare_t24_calls == 1
+    assert actions.finalize_t24_calls == 1
+    assert resumed.workflow_id == created.workflow_id
+    second_view = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=30)
+    )
+    assert second_view.completed_keys == first_view.batch_keys
+    assert len(second_view.remaining_keys) == 15
+    # The next bounded batch is the next slice of the same order —
+    # no candidate is ever handed out twice.
+    assert second_view.batch_keys == tuple(
+        f"m{index:03d}" for index in range(9, 17)
+    )
+    assert not set(second_view.batch_keys) & set(first_view.batch_keys)
+    # A further occurrence asks for research again only because siblings
+    # remain unfinished — never for the completed ones.
+    third = service.resume(
+        created.workflow_id, now=NOW + timedelta(hours=1), background=True
+    )
+    assert third.required_action == "research_t24"
+    assert actions.prepare_t24_calls == 1
+    assert actions.finalize_t24_calls == 1
+    storage.close()
+
+
+def test_issue54_mid_batch_failure_keeps_completed_candidates(tmp_path):
+    """Criterion 3: a failure/exception mid-batch never repeats the
+    already-completed candidates — their research files stay byte-stable
+    and later work continues from the durable remaining set."""
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # The occurrence dies after 5 of the 8 handed-out candidates.
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    for key in view.batch_keys[:5]:
+        _write_research(actions, key)
+    before = {
+        key: (actions.run_dir / "research" / f"{key}.json").read_bytes()
+        for key in view.batch_keys[:5]
+    }
+
+    def die_mid_finalize(run_id: str, now: datetime):
+        raise RuntimeError("scan occurrence timed out mid-batch")
+
+    actions.finalize_t24 = die_mid_finalize
+    failed = service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=5), background=True
+    )
+    assert failed.status is WorkflowStatus.BLOCKED
+    assert failed.required_action == "investigate"
+
+    # The durable checkpoint still counts the 5 finished candidates and
+    # hands out the next bounded batch from the remaining 18 — including
+    # the 3 interrupted batch siblings, never the completed 5.
+    after_failure = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=5)
+    )
+    assert after_failure.completed_keys == view.batch_keys[:5]
+    assert len(after_failure.remaining_keys) == 18
+    assert after_failure.batch_keys == tuple(
+        f"m{index:03d}" for index in range(6, 14)
+    )
+    for key, content in before.items():
+        assert (
+            actions.run_dir / "research" / f"{key}.json"
+        ).read_bytes() == content
+
+    # Recovery: a later occurrence finishes the interrupted work; the
+    # completed candidates are finalized from their untouched files.
+    del actions.finalize_t24
+    for key in view.batch_keys[5:8]:
+        _write_research(actions, key)
+    recovered = service.resume(
+        created.workflow_id, now=NOW + timedelta(hours=1), background=True
+    )
+    assert recovered.status is not WorkflowStatus.FAILED
+    final_view = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(hours=1)
+    )
+    assert final_view.completed_keys == view.batch_keys[:8]
+    for key, content in before.items():
+        assert (
+            actions.run_dir / "research" / f"{key}.json"
+        ).read_bytes() == content
+    storage.close()
+
+
+def test_issue54_repeated_invocations_do_not_duplicate_t2_rows(tmp_path):
+    """Criterion 4: multiple retries / repeated invocations never create
+    duplicate durable T-2 rows (idempotent #55 persistence through the
+    bounded-batch handouts)."""
+    service, actions, operations, storage = _issue54_service(tmp_path, count=3)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # Retry the same occurrence repeatedly while research trickles in.
+    for round_index in range(4):
+        view = service.scan_batch_view(
+            created.workflow_id, now=NOW + timedelta(minutes=round_index)
+        )
+        if view.batch_keys:
+            _write_research(actions, view.batch_keys[0])
+        service.resume(
+            created.workflow_id,
+            now=NOW + timedelta(minutes=round_index),
+            background=True,
+        )
+
+    rows = storage.conn.execute(
+        "SELECT scope_key, status, claim_count FROM automation_runs "
+        "WHERE kind = 't2' ORDER BY scope_key"
+    ).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("market-1", "scheduled", 0),
+        ("market-2", "scheduled", 0),
+        ("market-3", "scheduled", 0),
+    ]
+    storage.close()
+
+
+def test_issue54_multiple_occurrences_converge_all_eligible_candidates(
+    tmp_path,
+):
+    """Criterion 5: repeated bounded occurrences eventually converge to
+    complete every eligible (window-open) candidate — 23 candidates in
+    three batches, no re-runs. The slot grid below (t₀ → t₀+6h →
+    t₀+12h) is the ACTUAL deployed production cadence (issue #54 R2:
+    00/06/12/18 Beijing, cron `0 */6 * * *`), not a favorable
+    simulation."""
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    researched: list[str] = []
+    occurrences = 0
+    while True:
+        view = service.scan_batch_view(created.workflow_id, now=NOW)
+        if view.research_complete:
+            break
+        assert occurrences < 5, "bounded batches must converge"
+        assert len(view.batch_keys) <= view.batch_limit
+        assert not set(view.batch_keys) & set(researched)
+        for key in view.batch_keys:
+            _write_research(actions, key)
+        researched.extend(view.batch_keys)
+        service.resume(
+            created.workflow_id,
+            now=NOW + timedelta(hours=occurrences * 6),
+            background=True,
+        )
+        occurrences += 1
+
+    assert occurrences == 3  # 23 candidates / 8 per bounded batch
+    assert len(researched) == 23
+    final = service.resume(
+        created.workflow_id, now=NOW + timedelta(hours=24), background=True
+    )
+    assert final.required_action == "wait_t2"
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert view.research_complete is True
+    assert len(view.completed_keys) == 23
+    assert view.remaining_keys == ()
+    assert view.window_closed_keys == ()
+    # The scan itself never re-ran. Finalize is idempotent and ran once
+    # for the first batch (stage still awaiting_t24_research) and once
+    # more at convergence when the last pending research landed — the
+    # per-candidate checkpoint in between is the durable research file
+    # itself, finalized lazily per candidate by the T-2 dispatcher path.
+    assert actions.prepare_t24_calls == 1
+    assert actions.finalize_t24_calls == 2
+    storage.close()
+
+
+def test_issue54_scan_progress_is_machine_readable_and_audited(tmp_path):
+    """Criterion 6: progress/failure carries a machine-readable state —
+    the scan_batch payload block plus a durable base_scan_batch_progress
+    audit event on every base occurrence, success or failure alike."""
+    service, actions, operations, storage = _issue54_service(tmp_path, count=5)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    for key in view.batch_keys[:2]:
+        _write_research(actions, key)
+
+    # A failing occurrence still leaves the durable progress trail with
+    # the blocker visible — never a silent gap again.
+    def die(run_id: str, now: datetime):
+        raise RuntimeError("boom")
+
+    actions.finalize_t24 = die
+    service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=10), background=True
+    )
+    events = storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'base_scan_batch_progress' ORDER BY id"
+    ).fetchall()
+    assert len(events) >= 2  # the create occurrence and the failing resume
+    failing = json.loads(str(events[-1]["payload_json"]))
+    assert failing["completed"] == 2
+    assert failing["required_action"] == "investigate"
+    assert failing["blockers"]
+
+    # Recovery: the next occurrence resumes from the same checkpoint.
+    del actions.finalize_t24
+    service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=20), background=True
+    )
+
+    payload = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=20)
+    ).payload()
+    assert set(payload) >= {
+        "workflow_id",
+        "manifest_run_id",
+        "research_dir",
+        "workflow_stage",
+        "batch_limit",
+        "total_candidates",
+        "completed",
+        "completed_keys",
+        "remaining",
+        "remaining_keys",
+        "batch_keys",
+        "window_closed_keys",
+        "malformed_keys",
+        "research_complete",
+    }
+    assert payload["completed"] == 2
+    assert payload["remaining"] == 3
+    assert payload["batch_limit"] == 8
+
+    events = storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'base_scan_batch_progress' ORDER BY id"
+    ).fetchall()
+    audited = json.loads(str(events[-1]["payload_json"]))
+    assert audited["completed"] == 2
+    assert audited["required_action"] in {"research_t24", "wait_t2"}
+    assert isinstance(audited["blockers"], list)
+    storage.close()
+
+
+def test_issue54_base_scan_failure_preserves_durable_t2_scheduler_state(
+    tmp_path,
+):
+    """Criterion 7: a base scan failure never corrupts the already
+    persisted #55 scheduler state — rows stay scheduled and untouched."""
+    service, actions, operations, storage = _issue54_service(tmp_path, count=2)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    _write_research(actions, "m001")
+
+    def die(run_id: str, now: datetime):
+        raise RuntimeError("base scan crashed mid-research")
+
+    actions.finalize_t24 = die
+    failed = service.resume(
+        created.workflow_id, now=NOW + timedelta(minutes=5), background=True
+    )
+    assert failed.status is WorkflowStatus.BLOCKED
+
+    rows = storage.conn.execute(
+        "SELECT scope_key, status, claim_count, finding_json "
+        "FROM automation_runs WHERE kind = 't2' ORDER BY scope_key"
+    ).fetchall()
+    assert [tuple(row)[:3] for row in rows] == [
+        ("market-1", "scheduled", 0),
+        ("market-2", "scheduled", 0),
+    ]
+    assert json.loads(str(rows[0]["finding_json"]))["required_action"] == "wait_t2"
+    # The scan state itself is still readable for the next occurrence.
+    view = service.scan_batch_view(
+        created.workflow_id, now=NOW + timedelta(minutes=5)
+    )
+    assert view.completed_keys == ("m001",)
+    assert view.remaining_keys == ("m002",)
+    storage.close()
+
+
+def test_issue54_expired_checkpoint_owner_is_not_resurrected_by_selection(
+    tmp_path,
+):
+    """Issue #54 R2 (review 4943983201 blocker 1, safety): an
+    `awaiting_t2_window + pending_action='research_t24'` workflow whose
+    manifest candidates are ALL past kickoff-60s must NOT be
+    resurrected by the canonical base selector — the #57 lifecycle
+    reconcile that `select_base_occurrence_workflow` runs FIRST
+    terminalizes it, so selection continues on the fresh live workflow.
+    The checkpoint-ownership rule never weakens the fail-closed
+    lifecycle semantics."""
+    storage, operations, actions, service = _issue53_service(
+        tmp_path,
+        (("m001", "market-1", NOW + timedelta(hours=4)),),
+    )
+    checkpoint = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # A fresh live workflow the selection should continue on instead.
+    fresh_actions = FakeActions(
+        tmp_path / "runs-fresh",
+        candidates=(("m002", "market-2", NOW + timedelta(hours=30)),),
+    )
+    fresh_service = DailyOperationsService(operations, fresh_actions)
+    fresh = fresh_service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    # Forge the exact post-partial-finalize checkpoint state, newest.
+    with operations.storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET status = 'active', "
+            "stage = 'awaiting_t2_window', "
+            "pending_action = 'research_t24', "
+            "updated_at = ? WHERE id = ?",
+            (
+                (NOW + timedelta(minutes=1)).isoformat().replace("+00:00", "Z"),
+                checkpoint.workflow_id,
+            ),
+        )
+    assert (
+        operations.latest_automation_pre_t2_workflow().id
+        == checkpoint.workflow_id
+    )
+
+    late = NOW + timedelta(hours=4, minutes=5)
+    selected = service.select_base_occurrence_workflow(late)
+    assert selected is not None
+    assert selected.id == fresh.workflow_id
+    persisted = operations.load_workflow(checkpoint.workflow_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.pending_action is None
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 1
+    storage.close()
+
+
+# ── Issue #54 R2 (review 4943983201 blocker 2): real cadence + deadline ──
+
+
+def _issue54_leadership_quotes(gap: Decimal):
+    """Two-sided quotes whose top-quote gap is exactly `gap` (HOME mid
+    0.50 + gap/2, AWAY mid 0.50 − gap/2), so the manifest's market
+    leadership ranking can diverge from kickoff order on purpose."""
+
+    def quote(outcome, bid, ask):
+        return DailyQuote(
+            outcome=outcome,
+            yes_token_id=f"yes-{outcome.value}",
+            no_token_id=f"no-{outcome.value}",
+            best_bid=bid,
+            best_ask=ask,
+            no_bid=Decimal("1") - ask,
+            no_ask=Decimal("1") - bid,
+            yes_spread=ask - bid,
+            no_spread=ask - bid,
+            min_order_size=Decimal("1"),
+            tick_size=Decimal("0.01"),
+        )
+
+    top_mid = Decimal("0.50") + gap / Decimal("2")
+    second_mid = Decimal("0.50") - gap / Decimal("2")
+    half_spread = Decimal("0.01")
+    return (
+        quote(
+            Outcome.HOME,
+            top_mid - half_spread,
+            top_mid + half_spread,
+        ),
+        quote(
+            Outcome.AWAY,
+            second_mid - half_spread,
+            second_mid + half_spread,
+        ),
+    )
+
+
+class _Issue54QuotedActions(HardenedFakeActions):
+    """Manifest candidates carry explicit quotes: leadership (top-quote
+    gap) is `index/100` for candidate number `index`, decoupled from
+    kickoff order."""
+
+    def prepare_t24(self, hours, now, *, excluded_market_ids=()):
+        result = super().prepare_t24(
+            hours, now, excluded_market_ids=excluded_market_ids
+        )
+        manifest = DailyManifest.model_validate_json(
+            result.candidates_json.read_text(encoding="utf-8")
+        )
+        quoted = tuple(
+            candidate.model_copy(
+                update={
+                    "quotes": _issue54_leadership_quotes(
+                        Decimal(index) / Decimal("100")
+                    )
+                }
+            )
+            for index, candidate in enumerate(
+                manifest.candidates, start=1
+            )
+        )
+        manifest = manifest.model_copy(update={"candidates": quoted})
+        result.candidates_json.write_text(
+            manifest.model_dump_json(), encoding="utf-8"
+        )
+        return result
+
+
+def _issue54_quoted_service(tmp_path, count: int = 23):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = _Issue54QuotedActions(
+        tmp_path / "runs", candidates=_issue54_candidates(count)
+    )
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    return service, actions, operations, storage
+
+
+def test_issue54_real_cadence_no_initially_serviceable_candidate_starves(
+    tmp_path,
+):
+    """Issue #54 R2 (review 4943983201 blocker 2, regression 1): at the
+    ACTUAL deployed cadence (one base occurrence every 6h — the
+    00/06/12/18 contract) with market leadership INVERSE to deadlines
+    (m001 kicks off first and weakest, m023 last and strongest), every
+    initially serviceable candidate must be handed out strictly before
+    its kickoff−60s cutoff. Leadership-only ordering starves m001..m006
+    behind stronger later-kickoff siblings; the deadline tier must not.
+    """
+    service, actions, operations, storage = _issue54_quoted_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    kickoffs = {
+        f"m{index:03d}": NOW + timedelta(hours=6 + index)
+        for index in range(1, 24)
+    }
+
+    handed_out_at: dict[str, datetime] = {}
+    occurrences = 0
+    while True:
+        # The deployed slot grid: t0, t0+6h, t0+12h, ...
+        slot = NOW + timedelta(hours=occurrences * 6)
+        view = service.scan_batch_view(created.workflow_id, now=slot)
+        if view.research_complete:
+            break
+        assert occurrences < 5, "bounded batches must converge"
+        assert len(view.batch_keys) <= view.batch_limit
+        for key in view.batch_keys:
+            assert key not in handed_out_at, "candidate re-handed out"
+            handed_out_at[key] = slot
+            _write_research(actions, key)
+        service.resume(
+            created.workflow_id, now=slot, background=True
+        )
+        occurrences += 1
+
+    # All 23 candidates converged in three 6-hour slots — none was
+    # silently dropped as window-closed backlog starvation.
+    assert occurrences == 3
+    assert len(handed_out_at) == 23
+    final_view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert final_view.research_complete is True
+    assert final_view.window_closed_keys == ()
+    assert len(final_view.completed_keys) == 23
+    # The deadline contract itself: every candidate was handed out
+    # strictly before its kickoff−60s usable cutoff.
+    for key, handed_at in handed_out_at.items():
+        assert handed_at < kickoffs[key] - timedelta(seconds=60)
+    storage.close()
+
+
+def test_issue54_deadline_tier_outranks_leadership_within_batch(tmp_path):
+    """Issue #54 R2 (review 4943983201 blocker 2, regression 2): a
+    weaker-market but earlier-deadline candidate (cutoff before the
+    NEXT 6-hour occurrence) competes with 8 later stronger-market
+    candidates: the deterministic ranking must serve it in the CURRENT
+    batch — first, ahead of every stronger sibling — instead of
+    silently starving the deadline behind the leadership queue."""
+    service, actions, operations, storage = _issue54_quoted_service(
+        tmp_path, count=9
+    )
+    # Fixture: 23-style keys m001..m009 with kickoffs NOW+7h..NOW+15h
+    # and leadership m001 weakest .. m009 strongest. Re-anchor m001 to
+    # NOW+5h30m: its cutoff (NOW+5h29m) falls before the next slot
+    # (NOW+6h), so the current occurrence is its last serviceable one.
+    actions.candidates = tuple(
+        (
+            f"m{index:03d}",
+            f"market-{index}",
+            NOW + timedelta(minutes=330) if index == 1 else NOW
+            + timedelta(hours=6 + index),
+        )
+        for index in range(1, 10)
+    )
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert len(view.batch_keys) == view.batch_limit == 8
+    # The weak-leadership urgent candidate is served FIRST in batch 1.
+    assert view.batch_keys[0] == "m001"
+    assert "m001" in view.batch_keys
+    # The remaining strong-leadership candidates fill the rest of the
+    # batch in leadership order (m009 strongest first).
+    assert view.batch_keys[1:] == tuple(
+        f"m{index:03d}" for index in range(9, 2, -1)
+    )
+    assert view.remaining_keys[-1] == "m002"
+
+    # Research batch 1 exactly as the occurrence Agent does; the next
+    # slot then never sees m001 as window-closed backlog starvation.
+    for key in view.batch_keys:
+        _write_research(actions, key)
+    next_slot = NOW + timedelta(hours=6)
+    service.resume(created.workflow_id, now=next_slot, background=True)
+    second = service.scan_batch_view(created.workflow_id, now=next_slot)
+    assert "m001" in second.completed_keys
+    assert "m001" not in second.window_closed_keys
+    assert second.batch_keys == ("m002",)
+    storage.close()
+
+
+# ── Issue #54 R3 (review 4945041512 blocker 1): T24-at-T2 catch-up ──
+
+
+def test_issue54_deferred_candidate_t2_claim_stays_running_through_t24_catch_up(
+    tmp_path,
+):
+    """A candidate deliberately deferred from batch 1 whose T-2 fires
+    before the next base slot: the REAL dispatcher tick
+    (dispatch_due_t2_work — reconcile then claim, one claim with a live
+    lease) claims it, the first candidate-scoped daily-run returns
+    research_t24, and the durable T-2 row must remain non-terminal
+    ``running`` (never falsely ``completed``). After the T-24 checkpoint
+    lands and the same candidate command reruns, the row advances
+    through the T-2 ladder to a legitimate terminal outcome — with no
+    duplicate T-2 row and no sibling preclaim (issue #54 R3 blocker 1 +
+    R4 test-realism note, review 4945411142)."""
+    from trader.automation import (
+        dispatch_due_t2_work,
+        t2_occurrence_session_action,
+    )
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=13, minutes=30)),
+            ("m002", "market-2", NOW + timedelta(hours=24)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    workflow_id = created.workflow_id
+
+    def t2_row(scope):
+        return storage.conn.execute(
+            "SELECT id, status, finding_json FROM automation_runs "
+            "WHERE kind = 't2' AND scope_key = ?",
+            (scope,),
+        ).fetchone()
+
+    def all_t2_rows():
+        return storage.conn.execute(
+            "SELECT id FROM automation_runs WHERE kind = 't2' "
+            "AND scope_key = 'market-1'"
+        ).fetchall()
+
+    # No T-24 research file exists for m001 (deliberately deferred);
+    # its T-2 due time (NOW+11h30m) is before the next 6h base slot
+    # boundary that would have researched it. The fixed dispatcher tick
+    # claims exactly this one candidate with a real lease.
+    t2_due = NOW + timedelta(hours=11, minutes=30)
+    tick = dispatch_due_t2_work(operations, now=t2_due)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    job = tick.claimed[0]
+    assert job.claim_count == 1
+    assert job.lease_expires_at > t2_due
+    assert job.run_id == t2_row("market-1")["id"]
+    assert tick.session_action == "continue"
+    # No sibling preclaim: the later candidate stays untouched scheduled.
+    sibling = t2_row("market-2")
+    assert sibling["status"] == "scheduled"
+
+    # The claimed job's command runs the candidate-scoped occurrence:
+    # missing T-24 research is in-candidate catch-up, never terminal.
+    result = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=1),
+        candidate_key="m001",
+        background=True,
+    )
+    assert result.required_action == "research_t24"
+    row = t2_row("market-1")
+    assert row is not None
+    assert len(all_t2_rows()) == 1
+    assert row["status"] == "running", (
+        "missing T-24 inside the claimed candidate is in-candidate "
+        "catch-up, not a terminal outcome (review 4945041512 blocker 1)"
+    )
+    assert (
+        json.loads(str(row["finding_json"]))["required_action"]
+        == "research_t24"
+    )
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id=workflow_id, market_id="market-1"
+        )
+        == "continue"
+    )
+
+    # The dispatcher session catches the T-24 checkpoint up in the SAME
+    # claimed row (no second claim, no new durable row), then reruns the
+    # same candidate command: the ladder advances to T-2 research.
+    _write_research(actions, "m001")
+    caught_up = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=5),
+        candidate_key="m001",
+        background=True,
+    )
+    assert caught_up.required_action == "research_t2"
+    assert len(all_t2_rows()) == 1
+    assert t2_row("market-1")["status"] == "running"
+
+    # Complete the T-2 research and rerun: the candidate reaches a
+    # legitimate terminal outcome and only THEN the durable row is
+    # completed.
+    _write_research(actions, "m001", phase="T2")
+    terminal = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=10),
+        candidate_key="m001",
+        background=True,
+    )
+    assert terminal.required_action == "approve_trade"
+    assert len(all_t2_rows()) == 1
+    assert t2_row("market-1")["status"] == "completed"
+    assert sibling["status"] == "scheduled"
+    storage.close()
+
+
+def test_issue54_legacy_completed_research_t24_row_rearmed_and_reclaimed(
+    tmp_path,
+):
+    """Issue #54 R4 (review 4945411142, blocker 1): the real production
+    legacy shape — a T-2 row falsely terminalized ``completed`` with
+    required_action=research_t24 by the pre-R3 recorder after one
+    dispatcher claim, now PAST DUE but still inside its usable window
+    (scheduled_for <= now < kickoff − 60s) — must be repaired by the
+    same real dispatcher tick: reconcile re-arms it as claimable
+    scheduled work (terminal/lease timestamps cleared, claim_count
+    preserved), claim hands it back with a real lease, and the storage
+    repair predicate allows the row to move off the false completion.
+    The reclaimed candidate then completes the whole T24 catch-up →
+    T-2 ladder to a legitimate terminal outcome."""
+    from trader.automation import dispatch_due_t2_work
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=13, minutes=30)),
+            ("m002", "market-2", NOW + timedelta(hours=24)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    workflow_id = created.workflow_id
+
+    t2_due = NOW + timedelta(hours=11, minutes=30)
+    row = storage.conn.execute(
+        "SELECT id FROM automation_runs "
+        "WHERE kind = 't2' AND scope_key = 'market-1'"
+    ).fetchone()
+    legacy_id = str(row["id"])
+    # Seed the legacy false completion exactly as the pre-R3 recorder
+    # left it: completed while required_action was research_t24, one
+    # claim already used, stale lease from the dead session.
+    with storage.transaction() as conn:
+        conn.execute(
+            "UPDATE automation_runs SET status = 'completed', "
+            "started_at = ?, completed_at = ?, claimed_at = ?, "
+            "lease_expires_at = ?, claim_count = 1, finding_json = ? "
+            "WHERE id = ?",
+            (
+                "2026-07-20T23:30:00Z",
+                "2026-07-20T23:31:00Z",
+                "2026-07-20T23:30:00Z",
+                "2026-07-21T00:30:00Z",
+                json.dumps({"required_action": "research_t24"}),
+                legacy_id,
+            ),
+        )
+
+    # The fixed dispatcher tick at the due time (still 2h29m inside the
+    # usable window) repairs and reclaims the row in one pass.
+    tick = dispatch_due_t2_work(operations, now=t2_due + timedelta(minutes=2))
+    assert legacy_id in tick.reconciled
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    job = tick.claimed[0]
+    assert job.run_id == legacy_id
+    assert job.claim_count == 2  # legacy claim preserved + real reclaim
+    assert job.lease_expires_at > tick.now
+    repaired = storage.conn.execute(
+        "SELECT status, completed_at, lease_expires_at FROM automation_runs "
+        "WHERE id = ?",
+        (legacy_id,),
+    ).fetchone()
+    assert repaired["status"] == "running"  # re-armed then claimed
+
+    # The reclaimed job runs the full catch-up ladder on the SAME row:
+    # research_t24 (running) → T-24 checkpoint → research_t2 (running)
+    # → T-2 research → approve_trade terminal (completed).
+    first = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=3),
+        candidate_key="m001",
+        background=True,
+    )
+    assert first.required_action == "research_t24"
+    assert (
+        storage.conn.execute(
+            "SELECT status FROM automation_runs WHERE id = ?", (legacy_id,)
+        ).fetchone()["status"]
+        == "running"
+    )
+    _write_research(actions, "m001")
+    second = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=6),
+        candidate_key="m001",
+        background=True,
+    )
+    assert second.required_action == "research_t2"
+    _write_research(actions, "m001", phase="T2")
+    terminal = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=9),
+        candidate_key="m001",
+        background=True,
+    )
+    assert terminal.required_action == "approve_trade"
+    final = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (legacy_id,),
+    ).fetchone()
+    assert final["status"] == "completed"
+    assert (
+        json.loads(str(final["finding_json"]))["required_action"]
+        == "approve_trade"
+    )
+    # Exactly one row for this candidate the entire time.
+    assert (
+        storage.conn.execute(
+            "SELECT COUNT(*) FROM automation_runs "
+            "WHERE kind = 't2' AND scope_key = 'market-1'"
+        ).fetchone()[0]
+        == 1
+    )
+    storage.close()
+
+
+def test_issue54_t24_catchup_finalize_failure_keeps_scope_and_requeues(
+    tmp_path,
+):
+    """Issue #54 R5 (review 4945518927, P0): candidate-scoped T-24
+    catch-up must preserve the candidate scope through the finalize_t24
+    _perform call too. Real dispatcher path: claim → research_t24 →
+    write the T-24 checkpoint → finalize_t24 fails with a known
+    retry-later error → the candidate result RETAINS candidate_key, the
+    SAME claimed T-2 row is requeued scheduled (lease released,
+    claim_count preserved) with session_action=stop, the base
+    occurrence row absorbs nothing, and a later dispatcher tick reclaims
+    the row per #49/#55."""
+    from trader.automation import (
+        dispatch_due_t2_work,
+        t2_occurrence_session_action,
+    )
+
+    class PublicDataUnavailable(Exception):
+        pass
+
+    class FailingFinalizeActions(HardenedFakeActions):
+        def __init__(self, root, candidates):
+            super().__init__(root, candidates)
+            self.fail_finalize_t24 = False
+
+        def finalize_t24(self, run_id, now):
+            if self.fail_finalize_t24:
+                raise PublicDataUnavailable("public data unavailable")
+            return super().finalize_t24(run_id, now)
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FailingFinalizeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", NOW + timedelta(hours=13, minutes=30)),
+            ("m002", "market-2", NOW + timedelta(hours=24)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+    workflow_id = created.workflow_id
+
+    def t2_row():
+        return storage.conn.execute(
+            "SELECT id, status, lease_expires_at, claim_count, finding_json "
+            "FROM automation_runs WHERE kind = 't2' AND scope_key = 'market-1'"
+        ).fetchone()
+
+    def base_row():
+        return storage.conn.execute(
+            "SELECT finding_json FROM automation_runs "
+            "WHERE kind = 'base' ORDER BY id DESC"
+        ).fetchone()
+
+    t2_due = NOW + timedelta(hours=11, minutes=30)
+    tick = dispatch_due_t2_work(operations, now=t2_due)
+    claimed_id = tick.claimed[0].run_id
+    assert tick.claimed[0].claim_count == 1
+
+    # First candidate-scoped occurrence: missing T-24 research is
+    # in-candidate catch-up (row stays running).
+    first = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=1),
+        candidate_key="m001",
+        background=True,
+    )
+    assert first.required_action == "research_t24"
+    assert first.candidate_key == "m001"
+
+    # The dispatcher session writes the T-24 checkpoint, then reruns —
+    # and finalize_t24 now fails with a retry-later error.
+    _write_research(actions, "m001")
+    actions.fail_finalize_t24 = True
+    base_finding_before = str(base_row()["finding_json"])
+
+    failure = service.resume(
+        workflow_id,
+        now=t2_due + timedelta(minutes=4),
+        candidate_key="m001",
+        background=True,
+    )
+
+    # The failure result RETAINS the candidate scope — without the fix
+    # this returned base-scoped (candidate_key=None) and the base row
+    # absorbed the candidate failure.
+    assert failure.required_action == "investigate"
+    assert failure.candidate_key == "m001"
+
+    # The SAME claimed T-2 row is requeued as retryable scheduled work:
+    # lease released, claim_count preserved, retry-later finding.
+    row = t2_row()
+    assert str(row["id"]) == claimed_id
+    assert row["status"] == "scheduled"
+    assert row["lease_expires_at"] is None
+    assert row["claim_count"] == 1
+    finding = json.loads(str(row["finding_json"]))
+    assert finding["retry_later"] is True
+    assert "PublicDataUnavailable" in str(finding.get("last_error"))
+
+    # The dispatcher session stops on this non-success outcome.
+    assert (
+        t2_occurrence_session_action(
+            operations, workflow_id=workflow_id, market_id="market-1"
+        )
+        == "stop"
+    )
+
+    # The base occurrence row absorbed nothing.
+    assert str(base_row()["finding_json"]) == base_finding_before
+
+    # A later dispatcher tick reclaims the same row (#49/#55 cadence).
+    actions.fail_finalize_t24 = False
+    later = dispatch_due_t2_work(
+        operations, now=t2_due + timedelta(minutes=19)
+    )
+    assert [job.run_id for job in later.claimed] == [claimed_id]
+    assert later.claimed[0].claim_count == 2
     storage.close()
