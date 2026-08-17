@@ -725,3 +725,131 @@ def test_issue56_r2_scan_apply_race_fails_closed(operations, monkeypatch):
     assert any(
         stmt.startswith("BEGIN IMMEDIATE") for stmt in captured
     ), "apply path must use BEGIN IMMEDIATE"
+
+
+def _seed_order_fill(
+    operations,
+    *,
+    order_id: int,
+    status: str = "matched",
+) -> None:
+    """Seed an order_fills row for a given order."""
+    matched_at = (NOW - timedelta(hours=3)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO order_fills(
+            remote_trade_id, order_id, status, matched_at, token_id, side,
+            price, size, liquidity_role, updated_at, payload_json
+        ) VALUES (?, ?, ?, ?, 'token-1', 'yes', '0.5', '10', 'maker', ?, '{}')
+        """,
+        (f"trade-{order_id}", order_id, status, matched_at, matched_at),
+    )
+    operations.conn.commit()
+
+
+def test_issue56_r3_workflow_executing_monitoring_stages_fail_closed(
+    operations,
+):
+    """R3 correctness: workflow in EXECUTING/MONITORING stage fails closed.
+
+    Even with kickoff past cutoff and no approval/order rows, the remote
+    obligation stages defined by #57 cannot be terminalized from cutoff/age alone.
+    """
+    kickoff = NOW - timedelta(hours=3)
+    _seed_t2_run(
+        operations,
+        run_id="t2-executing",
+        workflow_id="wf-executing",
+        market_id="market-executing",
+        kickoff=kickoff,
+        status="failed",
+    )
+
+    for stage in ("executing", "monitoring"):
+        operations.conn.execute(
+            "UPDATE workflow_runs SET stage = ? WHERE id = ?",
+            (stage, "wf-executing"),
+        )
+        operations.conn.commit()
+
+        report = reconcile_t2_recheck_diagnostics(
+            operations, now=NOW, dry_run=False
+        )
+        assert len(report.resolved) == 0
+        assert report.skipped[0].reason == "ambiguous_execution"
+        row = operations.conn.execute(
+            "SELECT status FROM diagnostics WHERE code='t2_recheck_missing'"
+        ).fetchone()
+        assert row["status"] == "open"
+
+        # Health agrees: shared predicate
+        from trader.health import HealthService
+
+        health = HealthService(operations.storage).check(NOW)
+        diag_check = next(
+            (c for c in health.checks if c.name == "open_diagnostics"), None
+        )
+        assert diag_check is not None
+        assert diag_check.status == "degraded"
+
+
+def test_issue56_r3_confirmed_fills_block_until_market_resolution(
+    operations,
+):
+    """R3 correctness: confirmed order_fills block until durable market resolution.
+
+    Even on a terminal (cancelled/expired) order, a confirmed fill carries
+    unresolved position risk while the market has no durable resolution record.
+    """
+    kickoff = NOW - timedelta(hours=3)
+    _seed_t2_run(
+        operations,
+        run_id="t2-fills",
+        workflow_id="wf-fills",
+        market_id="market-fills",
+        kickoff=kickoff,
+        status="failed",
+    )
+    _seed_market_order(
+        operations,
+        market_id="market-fills",
+        order_id=1,
+        status="cancelled",
+        strategy_id="strategy-fills",
+    )
+    _seed_order_fill(operations, order_id=1, status="matched")
+
+    # No market resolution: fail closed.
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
+    assert len(report.resolved) == 0
+    assert report.skipped[0].reason == "ambiguous_execution"
+    row = operations.conn.execute(
+        "SELECT status FROM diagnostics WHERE code='t2_recheck_missing'"
+    ).fetchone()
+    assert row["status"] == "open"
+
+    # Health agrees: degraded.
+    from trader.health import HealthService
+
+    health = HealthService(operations.storage).check(NOW)
+    diag_check = next(
+        (c for c in health.checks if c.name == "open_diagnostics"), None
+    )
+    assert diag_check is not None
+    assert diag_check.status == "degraded"
+
+    # Durable resolution arrives: fill no longer blocks.
+    resolved_at = (NOW - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO market_resolutions(
+            market_id, resolved_at, winning_outcome, source, payload_json
+        ) VALUES (?, ?, 'home', 'paper_settle', '{}')
+        """,
+        ("market-fills", resolved_at),
+    )
+    operations.conn.commit()
+
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
+    assert len(report.resolved) == 1
+    assert report.resolved[0].terminal_reason == "market_resolved"

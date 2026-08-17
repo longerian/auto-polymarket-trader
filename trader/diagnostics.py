@@ -575,11 +575,19 @@ def has_execution_ambiguity(
       has a live remote order, and even an invalidated one may have reached
       the venue before the local failure (identical authority to the #57
       lifecycle reconcile fail-closed rule).
+    * Workflow in ``EXECUTING`` or ``MONITORING`` stage fails closed: these
+      are remote-obligation stages defined by the #57 lifecycle reconcile
+      and represent live trading/position state that cannot be terminalized
+      from cutoff/age alone.
     * Orders on the same market are unresolved exposure while active.
       Matched/filled orders additionally stay unresolved until the market
       has a durable resolution record (``market_resolutions`` authority,
       legacy ``settlements`` kept compatible), because their settlement
       outcome is not yet final.
+    * Confirmed ``order_fills`` for the market are unresolved exposure while
+      the market has no durable resolution, regardless of the terminal order
+      status. A partially-filled-then-cancelled/expired order still carries
+      position risk.
     """
     if workflow_id:
         row = conn.execute(
@@ -589,9 +597,23 @@ def has_execution_ambiguity(
         if row is not None:
             return True
 
+        row = conn.execute(
+            """
+            SELECT 1 FROM workflow_runs
+            WHERE id = ? AND stage IN ('executing', 'monitoring')
+            LIMIT 1
+            """,
+            (workflow_id,),
+        ).fetchone()
+        if row is not None:
+            return True
+
+    market_resolved = _market_durable_resolution(conn, market_id)
+
+    # Order statuses
     statuses = (
         _PRE_SETTLEMENT_UNRESOLVED_ORDER_STATUSES
-        if not _market_durable_resolution(conn, market_id)
+        if not market_resolved
         else _ALWAYS_UNRESOLVED_ORDER_STATUSES
     )
     placeholders = ",".join("?" for _ in statuses)
@@ -606,7 +628,27 @@ def has_execution_ambiguity(
         """,
         (market_id or "", *statuses),
     ).fetchone()
-    return row is not None
+    if row is not None:
+        return True
+
+    # Confirmed fills for the market before durable resolution
+    if not market_resolved:
+        row = conn.execute(
+            """
+            SELECT 1
+            FROM order_fills f
+            JOIN orders o ON f.order_id = o.id
+            JOIN strategies s ON o.strategy_id = s.id
+            JOIN research_runs rr ON s.research_id = rr.id
+            WHERE rr.market_id = ?
+            LIMIT 1
+            """,
+            (market_id or "",),
+        ).fetchone()
+        if row is not None:
+            return True
+
+    return False
 
 
 @dataclass(frozen=True)
