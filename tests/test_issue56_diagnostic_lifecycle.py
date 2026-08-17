@@ -117,6 +117,7 @@ def _seed_t2_run(
             (kickoff - timedelta(hours=2)).isoformat().replace("+00:00", "Z"),
         ),
     )
+    operations.conn.commit()
 
 
 def test_issue56_past_usable_cutoff_resolves(
@@ -174,13 +175,14 @@ def test_issue56_market_settled_resolves(
         """,
         ("market-2", (kickoff + timedelta(hours=2)).isoformat().replace("+00:00", "Z")),
     )
+    operations.conn.commit()
 
     report = reconcile_t2_recheck_diagnostics(
         operations, now=NOW, dry_run=False
     )
 
     assert len(report.resolved) == 1
-    assert report.resolved[0].terminal_reason == "market_settled"
+    assert report.resolved[0].terminal_reason == "market_resolved"
 
 
 def test_issue56_live_window_keeps_active(
@@ -257,6 +259,7 @@ def test_issue56_ambiguous_execution_keeps_active(
         """,
         (order_ts, order_ts),
     )
+    operations.conn.commit()
 
     report = reconcile_t2_recheck_diagnostics(
         operations, now=NOW, dry_run=False
@@ -352,6 +355,7 @@ def test_issue56_production_shaped_rows_generic_path(
         "UPDATE workflow_runs SET status='completed' WHERE id=?",
         ("wf-20260810T00-001",),
     )
+    operations.conn.commit()
 
     report = reconcile_t2_recheck_diagnostics(
         operations, now=NOW, dry_run=False
@@ -457,3 +461,267 @@ def test_issue56_no_order_write_path(
         "SELECT COUNT(*) FROM orders"
     ).fetchone()[0]
     assert orders_after == 0
+
+# ---------- R2 review blockers: shared predicate / atomic recheck / authority ----------
+
+
+def _seed_market_order(
+    operations,
+    *,
+    market_id: str,
+    order_id: int,
+    status: str,
+    strategy_id: str = "strategy-ord",
+) -> None:
+    """Seed research/strategy/order chain for a market-scoped order."""
+    created_at = (NOW - timedelta(hours=3)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
+        VALUES (?, ?, 'T24', ?, '{}')
+        """,
+        (f"research-{strategy_id}", market_id, created_at),
+    )
+    valid_until = (NOW + timedelta(hours=1)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO strategies(id, research_id, market_id, mode, status,
+                               valid_until, payload_json)
+        VALUES (?, ?, ?, 'conservative', 'candidate', ?, '{}')
+        """,
+        (strategy_id, f"research-{strategy_id}", market_id, valid_until),
+    )
+    operations.conn.execute(
+        """
+        INSERT INTO orders(id, idempotency_key, strategy_id, remote_order_id,
+                           status, created_at, updated_at, payload_json)
+        VALUES (?, ?, ?, NULL, ?, ?, ?, '{}')
+        """,
+        (order_id, f"key-{order_id}", strategy_id, status, created_at, created_at),
+    )
+    operations.conn.commit()
+
+
+def _seed_approval(
+    operations,
+    *,
+    workflow_id: str,
+    strategy_id: str,
+    status: str,
+    commit: bool = True,
+) -> None:
+    approved_at = (NOW - timedelta(hours=3)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO execution_approvals(
+            workflow_id, strategy_id, fingerprint, phrase, status, approved_at
+        ) VALUES (?, ?, 'fp', 'approve the current strategy', ?, ?)
+        """,
+        (workflow_id, strategy_id, status, approved_at),
+    )
+    if commit:
+        operations.conn.commit()
+
+
+@pytest.mark.parametrize("approval_status", ["approved", "consumed", "invalidated"])
+def test_issue56_r2_any_approval_row_fails_closed(
+    operations, approval_status
+):
+    """R2 blocker #1: ANY execution_approvals row fails closed (#57 alignment).
+
+    Approved may be mid-flight, consumed has a live remote order, and even an
+    invalidated one may have reached the venue before the local failure —
+    identical authority to the #57 lifecycle fail-closed rule.
+    """
+    kickoff = NOW - timedelta(hours=3)
+    _seed_t2_run(
+        operations,
+        run_id="t2-appr",
+        workflow_id="wf-appr",
+        market_id="market-appr",
+        kickoff=kickoff,
+        status="failed",
+    )
+    _seed_market_order(
+        operations,
+        market_id="market-appr",
+        order_id=1,
+        status="settled",
+        strategy_id="strategy-appr",
+    )
+    _seed_approval(
+        operations,
+        workflow_id="wf-appr",
+        strategy_id="strategy-appr",
+        status=approval_status,
+    )
+
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
+
+    assert len(report.resolved) == 0
+    assert report.skipped[0].reason == "ambiguous_execution"
+    row = operations.conn.execute(
+        "SELECT status FROM diagnostics WHERE code='t2_recheck_missing'"
+    ).fetchone()
+    assert row["status"] == "open"
+
+
+def test_issue56_r2_matched_order_blocks_until_durable_resolution(
+    operations,
+):
+    """R2 blocker #1: matched/confirmed exposure cannot resolve before settlement.
+
+    Pre-resolution, a matched order keeps the diagnostic open even past the
+    usable cutoff. After a durable market_resolutions record exists, the
+    exposure is final and the diagnostic resolves via market_resolved.
+    """
+    kickoff = NOW - timedelta(hours=3)
+    _seed_t2_run(
+        operations,
+        run_id="t2-matched",
+        workflow_id="wf-matched",
+        market_id="market-matched",
+        kickoff=kickoff,
+        status="failed",
+    )
+    _seed_market_order(
+        operations,
+        market_id="market-matched",
+        order_id=1,
+        status="matched",
+    )
+
+    # Before settlement: fail closed.
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=True)
+    assert len(report.resolved) == 0
+    assert report.skipped[0].reason == "ambiguous_execution"
+
+    # Health agrees (same shared predicate): active blocker degrades.
+    from trader.health import HealthService
+
+    health = HealthService(operations.storage).check(NOW)
+    diag_check = next(
+        (c for c in health.checks if c.name == "open_diagnostics"), None
+    )
+    assert diag_check is not None
+    assert diag_check.status == "degraded"
+
+    # Durable resolution lands (authority table): exposure is final.
+    resolved_at = (NOW - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO market_resolutions(
+            market_id, resolved_at, winning_outcome, source, payload_json
+        ) VALUES (?, ?, 'home', 'paper_settle', '{}')
+        """,
+        ("market-matched", resolved_at),
+    )
+    operations.conn.commit()
+
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
+    assert len(report.resolved) == 1
+    assert report.resolved[0].terminal_reason == "market_resolved"
+
+
+def test_issue56_r2_market_resolutions_is_the_authority(operations):
+    """R2 blocker #3: market_resolutions is the current terminal authority.
+
+    A durable market_resolutions row resolves even while the kickoff window
+    is still live (E2 outranks the window), and no legacy settlement row
+    is required.
+    """
+    kickoff = NOW + timedelta(hours=2)
+    _seed_t2_run(
+        operations,
+        run_id="t2-authority",
+        workflow_id="wf-authority",
+        market_id="market-authority",
+        kickoff=kickoff,
+        status="failed",
+    )
+    resolved_at = (NOW - timedelta(hours=1)).isoformat().replace("+00:00", "Z")
+    operations.conn.execute(
+        """
+        INSERT INTO market_resolutions(
+            market_id, resolved_at, winning_outcome, source, payload_json
+        ) VALUES (?, ?, 'home', 'paper_settle', '{}')
+        """,
+        ("market-authority", resolved_at),
+    )
+    operations.conn.commit()
+
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
+
+    assert len(report.resolved) == 1
+    assert report.resolved[0].terminal_reason == "market_resolved"
+
+
+def test_issue56_r2_scan_apply_race_fails_closed(operations, monkeypatch):
+    """R2 blocker #2: scan→apply race regression.
+
+    Evidence committed by another writer between the scan and the apply
+    transaction must fail closed: the apply re-proves all evidence inside
+    its BEGIN IMMEDIATE transaction and skips instead of resolving on
+    stale scan results.
+    """
+    import trader.diagnostics as diag
+
+    kickoff = NOW - timedelta(hours=3)
+    _seed_t2_run(
+        operations,
+        run_id="t2-race",
+        workflow_id="wf-race",
+        market_id="market-race",
+        kickoff=kickoff,
+        status="failed",
+    )
+    _seed_market_order(
+        operations,
+        market_id="market-race",
+        order_id=1,
+        status="settled",
+        strategy_id="strategy-race",
+    )
+
+    original = diag._evaluate_t2_recheck_candidate
+
+    def racing_writer(conn, *, diagnostic_id, automation_run_id, now_utc):
+        if conn.in_transaction:
+            # Apply-phase recheck: a concurrent writer committed an approval
+            # after the scan phase validated this candidate.
+            _seed_approval(
+                operations,
+                workflow_id="wf-race",
+                strategy_id="strategy-race",
+                status="consumed",
+                commit=False,
+            )
+        return original(
+            conn,
+            diagnostic_id=diagnostic_id,
+            automation_run_id=automation_run_id,
+            now_utc=now_utc,
+        )
+
+    monkeypatch.setattr(diag, "_evaluate_t2_recheck_candidate", racing_writer)
+
+    captured: list[str] = []
+    operations.conn.set_trace_callback(captured.append)
+    try:
+        report = diag.reconcile_t2_recheck_diagnostics(
+            operations, now=NOW, dry_run=False
+        )
+    finally:
+        operations.conn.set_trace_callback(None)
+
+    # The racing approval must fail the apply: nothing resolves.
+    assert len(report.resolved) == 0
+    assert report.skipped[0].reason == "ambiguous_execution"
+    row = operations.conn.execute(
+        "SELECT status FROM diagnostics WHERE code='t2_recheck_missing'"
+    ).fetchone()
+    assert row["status"] == "open"
+    # Apply really opened a BEGIN IMMEDIATE write transaction (#57 style).
+    assert any(
+        stmt.startswith("BEGIN IMMEDIATE") for stmt in captured
+    ), "apply path must use BEGIN IMMEDIATE"

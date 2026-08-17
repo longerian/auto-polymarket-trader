@@ -15,6 +15,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from trader.diagnostics import (
+    T2_RECHECK_MISSING_CODE,
+    has_execution_ambiguity,
+)
+
 _STUCK_DEGRADE_HOURS = 24
 _FAILURE_KINDS = ("error", "blocked", "failed", "exception", "unknown_remote")
 _NAME_RE = re.compile(r"^trader-\d{8}T\d{6}Z\.db$")
@@ -104,7 +109,7 @@ class HealthService:
             ).astimezone(UTC)
 
             # For non-t2_recheck_missing codes, always active
-            if code != "t2_recheck_missing":
+            if code != T2_RECHECK_MISSING_CODE:
                 if severity in ("blocker", "critical"):
                     active_blockers += 1
                 else:
@@ -144,31 +149,13 @@ class HealthService:
                 active_blockers += 1
                 continue
 
-            # Execution ambiguity check (non-terminal orders or valid approvals)
-            ambiguous = conn.execute(
-                """
-                SELECT COUNT(*) AS cnt
-                FROM orders o
-                JOIN strategies s ON o.strategy_id = s.id
-                JOIN research_runs rr ON s.research_id = rr.id
-                WHERE rr.market_id = ? AND o.status NOT IN
-                      ('matched','filled','cancelled','expired','settled','rejected')
-                """,
-                (market_id or "",),
-            ).fetchone()["cnt"]
-            if ambiguous > 0:
-                active_blockers += 1
-                continue
-
-            ambiguous = conn.execute(
-                """
-                SELECT COUNT(*) AS cnt
-                FROM execution_approvals
-                WHERE workflow_id = ? AND invalidated_at IS NULL
-                """,
-                (workflow_id or "",),
-            ).fetchone()["cnt"]
-            if ambiguous > 0:
+            # Execution ambiguity: shared predicate with the reconciler
+            # (#57 alignment). Any execution_approval row, plus matched/
+            # confirmed unresolved exposure before durable resolution, keeps
+            # this diagnostic active.
+            if has_execution_ambiguity(
+                conn, market_id=market_id, workflow_id=workflow_id
+            ):
                 active_blockers += 1
                 continue
 
