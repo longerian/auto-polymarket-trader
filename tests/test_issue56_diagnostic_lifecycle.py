@@ -817,7 +817,7 @@ def test_issue56_r3_confirmed_fills_block_until_market_resolution(
         status="cancelled",
         strategy_id="strategy-fills",
     )
-    _seed_order_fill(operations, order_id=1, status="matched")
+    _seed_order_fill(operations, order_id=1, status="confirmed")
 
     # No market resolution: fail closed.
     report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
@@ -853,3 +853,35 @@ def test_issue56_r3_confirmed_fills_block_until_market_resolution(
     report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
     assert len(report.resolved) == 1
     assert report.resolved[0].terminal_reason == "market_resolved"
+
+
+def test_issue56_r4_non_confirmed_fill_does_not_block(
+    operations,
+):
+    """R4: only confirmed fills block; a non-confirmed fill row does not.
+
+    A pending/unmatched fill row is bookkeeping, not durable project-owned
+    exposure, so the diagnostic still resolves past the usable cutoff.
+    """
+    kickoff = NOW - timedelta(hours=3)
+    _seed_t2_run(
+        operations,
+        run_id="t2-nonconfirmed",
+        workflow_id="wf-nonconfirmed",
+        market_id="market-nonconfirmed",
+        kickoff=kickoff,
+        status="failed",
+    )
+    _seed_market_order(
+        operations,
+        market_id="market-nonconfirmed",
+        order_id=1,
+        status="cancelled",
+        strategy_id="strategy-nonconfirmed",
+    )
+    _seed_order_fill(operations, order_id=1, status="pending")
+
+    report = reconcile_t2_recheck_diagnostics(operations, now=NOW, dry_run=False)
+
+    assert len(report.resolved) == 1
+    assert report.resolved[0].terminal_reason == "candidate_past_usable_cutoff"

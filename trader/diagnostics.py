@@ -631,7 +631,9 @@ def has_execution_ambiguity(
     if row is not None:
         return True
 
-    # Confirmed fills for the market before durable resolution
+    # Confirmed fills for the market before durable resolution. Only a
+    # confirmed fill is durable project-owned exposure; a non-confirmed
+    # fill row is pending/unmatched bookkeeping and does not block.
     if not market_resolved:
         row = conn.execute(
             """
@@ -640,7 +642,7 @@ def has_execution_ambiguity(
             JOIN orders o ON f.order_id = o.id
             JOIN strategies s ON o.strategy_id = s.id
             JOIN research_runs rr ON s.research_id = rr.id
-            WHERE rr.market_id = ?
+            WHERE rr.market_id = ? AND f.status = 'confirmed'
             LIMIT 1
             """,
             (market_id or "",),
