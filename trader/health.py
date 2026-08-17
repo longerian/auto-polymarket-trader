@@ -15,6 +15,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from trader.diagnostics import (
+    T2_RECHECK_MISSING_CODE,
+    has_execution_ambiguity,
+)
+
 _STUCK_DEGRADE_HOURS = 24
 _FAILURE_KINDS = ("error", "blocked", "failed", "exception", "unknown_remote")
 _NAME_RE = re.compile(r"^trader-\d{8}T\d{6}Z\.db$")
@@ -51,7 +56,7 @@ class HealthService:
         conn = self.storage.conn
         checks = [
             self._migrations(conn),
-            self._open_diagnostics(conn),
+            self._open_diagnostics(conn, now),
             self._stuck_orders(conn, now),
             self._failed_workflows(conn),
             self._recent_failures(conn, now),
@@ -76,27 +81,110 @@ class HealthService:
             return HealthCheck("migrations", "degraded", "no migrations recorded")
         return HealthCheck("migrations", "ok", f"latest version {version}")
 
-    @staticmethod
-    def _open_diagnostics(conn: sqlite3.Connection) -> HealthCheck:
-        open_count = _scalar(
-            conn, "SELECT COUNT(*) FROM diagnostics WHERE status = 'open'"
-        )
-        if open_count == 0:
-            return HealthCheck("open_diagnostics", "ok", "0 open diagnostics")
-        blockers = _scalar(
-            conn,
-            "SELECT COUNT(*) FROM diagnostics WHERE status = 'open' "
-            "AND severity IN ('blocker', 'critical')",
-        )
-        if blockers > 0:
+    def _open_diagnostics(self, conn: sqlite3.Connection, now: datetime) -> HealthCheck:
+        now_utc = now.astimezone(UTC)
+        # Query open diagnostics with automation_run join for t2_recheck_missing classification
+        rows = conn.execute(
+            """
+            SELECT d.id, d.code, d.severity, d.last_seen_at,
+                   a.status AS run_status, a.scope_key AS market_id, a.workflow_id,
+                   a.finding_json, m.starts_at AS market_kickoff
+            FROM diagnostics d
+            LEFT JOIN automation_runs a ON a.id = d.scope_id AND d.scope_type='automation_run'
+            LEFT JOIN markets m ON m.market_id = a.scope_key
+            WHERE d.status = 'open'
+            ORDER BY d.id
+            """
+        ).fetchall()
+
+        active_blockers = 0
+        active_warnings = 0
+        stale_count = 0
+
+        for row in rows:
+            code = row["code"]
+            severity = row["severity"]
+            last_seen = datetime.fromisoformat(
+                row["last_seen_at"].replace("Z", "+00:00")
+            ).astimezone(UTC)
+
+            # For non-t2_recheck_missing codes, always active
+            if code != T2_RECHECK_MISSING_CODE:
+                if severity in ("blocker", "critical"):
+                    active_blockers += 1
+                else:
+                    active_warnings += 1
+                continue
+
+            # t2_recheck_missing: classify active vs stale
+            run_status = row["run_status"]
+            market_kickoff = row["market_kickoff"]
+            workflow_id = row["workflow_id"]
+            market_id = row["market_id"]
+            finding_json = row["finding_json"]
+
+            # Orphan run (scope not found) or non-terminal run: active
+            if run_status not in ("failed", "missed", "completed"):
+                active_blockers += 1
+                continue
+
+            # Determine kickoff
+            kickoff_str = market_kickoff
+            if kickoff_str is None and finding_json:
+                import json
+                finding = json.loads(finding_json)
+                kickoff_str = finding.get("kickoff")
+
+            # Kickoff unknown: active (fail-closed)
+            if kickoff_str is None:
+                active_blockers += 1
+                continue
+
+            kickoff = datetime.fromisoformat(
+                kickoff_str.replace("Z", "+00:00")
+            ).astimezone(UTC)
+
+            # Live window open (not past usable cutoff): active
+            if now_utc < kickoff - timedelta(seconds=60):
+                active_blockers += 1
+                continue
+
+            # Execution ambiguity: shared predicate with the reconciler
+            # (#57 alignment). Any execution_approval row, plus matched/
+            # confirmed unresolved exposure before durable resolution, keeps
+            # this diagnostic active.
+            if has_execution_ambiguity(
+                conn, market_id=market_id, workflow_id=workflow_id
+            ):
+                active_blockers += 1
+                continue
+
+            # Check staleness: old + no recurrence (TTL)
+            # Kickoff past usable cutoff + no ambiguity = obligation window closed
+            # Last_seen < 48h ago = stale (no recent recurrence)
+            if last_seen < now_utc - timedelta(hours=48):
+                stale_count += 1
+            else:
+                # Recent recurrence or still within TTL: active
+                active_blockers += 1
+
+        if active_blockers > 0:
+            detail = f"{active_blockers} active blocker/critical diagnostic(s)"
+            if stale_count > 0:
+                detail += f" (+{stale_count} stale historical, non-degrading)"
+            return HealthCheck("open_diagnostics", "degraded", detail)
+        if active_warnings > 0:
+            detail = f"{active_warnings} open warning diagnostic(s)"
+            if stale_count > 0:
+                detail += f" (+{stale_count} stale historical, non-degrading)"
+            return HealthCheck("open_diagnostics", "warn", detail)
+        if stale_count > 0:
             return HealthCheck(
                 "open_diagnostics",
-                "degraded",
-                f"{blockers} open blocker/critical diagnostic(s)",
+                "ok",
+                f"0 active diagnostics ({stale_count} stale historical t2_recheck_missing, listed separately)",
             )
-        return HealthCheck(
-            "open_diagnostics", "warn", f"{open_count} open warning diagnostic(s)"
-        )
+        return HealthCheck("open_diagnostics", "ok", "0 open diagnostics")
 
     @staticmethod
     def _stuck_orders(conn: sqlite3.Connection, now: datetime) -> HealthCheck:

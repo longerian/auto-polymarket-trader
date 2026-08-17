@@ -1,7 +1,8 @@
 import json
+import sqlite3
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from typing import Any
 
@@ -515,3 +516,437 @@ def _utc_datetime(value: datetime) -> datetime:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError("timestamp must be timezone-aware")
     return value.astimezone(UTC)
+
+
+# ---------- Issue #56: t2_recheck_missing diagnostic lifecycle ----------
+
+T2_RECHECK_MISSING_CODE = "t2_recheck_missing"
+_USABLE_WINDOW_MARGIN = timedelta(seconds=60)  # kickoff - 60s = usable cutoff
+_STALE_TTL = timedelta(hours=48)  # stale historical TTL for health display
+
+# Order statuses that are always unresolved exposure for the owning market.
+_ALWAYS_UNRESOLVED_ORDER_STATUSES = (
+    "live",
+    "delayed",
+    "pending_submit",
+    "unknown_remote",
+)
+# Matched/filled orders stay unresolved exposure until durable resolution.
+_PRE_SETTLEMENT_UNRESOLVED_ORDER_STATUSES = (
+    *_ALWAYS_UNRESOLVED_ORDER_STATUSES,
+    "matched",
+    "filled",
+)
+
+
+def _market_durable_resolution(
+    conn: sqlite3.Connection, market_id: str | None
+) -> bool:
+    """Durable market terminal evidence.
+
+    ``market_resolutions`` is the current authority; legacy ``settlements``
+    rows remain compatible for historical data.
+    """
+    if not market_id:
+        return False
+    row = conn.execute(
+        "SELECT 1 FROM market_resolutions WHERE market_id = ? LIMIT 1",
+        (market_id,),
+    ).fetchone()
+    if row is not None:
+        return True
+    row = conn.execute(
+        "SELECT 1 FROM settlements WHERE market_id = ? LIMIT 1",
+        (market_id,),
+    ).fetchone()
+    return row is not None
+
+
+def has_execution_ambiguity(
+    conn: sqlite3.Connection, *, market_id: str | None, workflow_id: str | None
+) -> bool:
+    """Shared fail-closed execution/monitoring ambiguity predicate (#57 alignment).
+
+    Used by both the t2_recheck_missing reconciler and the health check so
+    the two can never disagree:
+
+    * Any ``execution_approvals`` row for the workflow fails closed with no
+      exceptions: an unconsumed approval may be mid-flight, a consumed one
+      has a live remote order, and even an invalidated one may have reached
+      the venue before the local failure (identical authority to the #57
+      lifecycle reconcile fail-closed rule).
+    * Workflow in ``EXECUTING`` or ``MONITORING`` stage fails closed: these
+      are remote-obligation stages defined by the #57 lifecycle reconcile
+      and represent live trading/position state that cannot be terminalized
+      from cutoff/age alone.
+    * Orders on the same market are unresolved exposure while active.
+      Matched/filled orders additionally stay unresolved until the market
+      has a durable resolution record (``market_resolutions`` authority,
+      legacy ``settlements`` kept compatible), because their settlement
+      outcome is not yet final.
+    * Confirmed ``order_fills`` for the market are unresolved exposure while
+      the market has no durable resolution, regardless of the terminal order
+      status. A partially-filled-then-cancelled/expired order still carries
+      position risk.
+    """
+    if workflow_id:
+        row = conn.execute(
+            "SELECT 1 FROM execution_approvals WHERE workflow_id = ? LIMIT 1",
+            (workflow_id,),
+        ).fetchone()
+        if row is not None:
+            return True
+
+        row = conn.execute(
+            """
+            SELECT 1 FROM workflow_runs
+            WHERE id = ? AND stage IN ('executing', 'monitoring')
+            LIMIT 1
+            """,
+            (workflow_id,),
+        ).fetchone()
+        if row is not None:
+            return True
+
+    market_resolved = _market_durable_resolution(conn, market_id)
+
+    # Order statuses
+    statuses = (
+        _PRE_SETTLEMENT_UNRESOLVED_ORDER_STATUSES
+        if not market_resolved
+        else _ALWAYS_UNRESOLVED_ORDER_STATUSES
+    )
+    placeholders = ",".join("?" for _ in statuses)
+    row = conn.execute(
+        f"""
+        SELECT 1
+        FROM orders o
+        JOIN strategies s ON o.strategy_id = s.id
+        JOIN research_runs rr ON s.research_id = rr.id
+        WHERE rr.market_id = ? AND o.status IN ({placeholders})
+        LIMIT 1
+        """,
+        (market_id or "", *statuses),
+    ).fetchone()
+    if row is not None:
+        return True
+
+    # Confirmed fills for the market before durable resolution. Only a
+    # confirmed fill is durable project-owned exposure; a non-confirmed
+    # fill row is pending/unmatched bookkeeping and does not block.
+    if not market_resolved:
+        row = conn.execute(
+            """
+            SELECT 1
+            FROM order_fills f
+            JOIN orders o ON f.order_id = o.id
+            JOIN strategies s ON o.strategy_id = s.id
+            JOIN research_runs rr ON s.research_id = rr.id
+            WHERE rr.market_id = ? AND f.status = 'confirmed'
+            LIMIT 1
+            """,
+            (market_id or "",),
+        ).fetchone()
+        if row is not None:
+            return True
+
+    return False
+
+
+@dataclass(frozen=True)
+class T2RecheckResolution:
+    """A resolved t2_recheck_missing diagnostic with terminal evidence."""
+    diagnostic_id: int
+    automation_run_id: str
+    workflow_id: str
+    market_id: str
+    kickoff: str | None
+    terminal_reason: str
+
+
+@dataclass(frozen=True)
+class T2RecheckSkip:
+    """A diagnostic that remains open due to fail-closed safety."""
+    diagnostic_id: int
+    automation_run_id: str
+    reason: str
+
+
+@dataclass(frozen=True)
+class T2RecheckReconcileReport:
+    """Idempotent reconciliation outcome."""
+    now: datetime
+    dry_run: bool
+    resolved: tuple[T2RecheckResolution, ...]
+    skipped: tuple[T2RecheckSkip, ...]
+
+
+@dataclass(frozen=True)
+class _T2RecheckCandidateEvidence:
+    """Terminal evidence proven for one candidate inside a single evaluation."""
+
+    workflow_id: str
+    market_id: str
+    kickoff: str
+    terminal_reason: str
+
+
+def _evaluate_t2_recheck_candidate(
+    conn: sqlite3.Connection,
+    *,
+    diagnostic_id: int,
+    automation_run_id: str,
+    now_utc: datetime,
+) -> tuple[str | None, _T2RecheckCandidateEvidence | None]:
+    """Evaluate one candidate from scratch on the given connection.
+
+    Returns ``(skip_reason, None)`` when the diagnostic must stay open
+    (fail-closed), or ``(None, evidence)`` when terminal evidence is proven.
+    Shared verbatim by the scan phase and the apply-phase atomic recheck so
+    a scan→apply race can never resolve on stale evidence.
+    """
+    row = conn.execute(
+        "SELECT status FROM diagnostics WHERE id = ?", (diagnostic_id,)
+    ).fetchone()
+    if row is None or row["status"] != "open":
+        return "diagnostic_not_open", None
+
+    run = conn.execute(
+        "SELECT * FROM automation_runs WHERE id = ?", (automation_run_id,)
+    ).fetchone()
+    if run is None:
+        return "orphan_scope", None
+
+    workflow_id = run["workflow_id"]
+    market_id = run["scope_key"]
+
+    # Run must be terminal (failed, missed, or completed)
+    if run["status"] not in ("failed", "missed", "completed"):
+        return "run_not_terminal", None
+
+    # Kickoff from markets.starts_at (durable) or finding_json.kickoff
+    market = conn.execute(
+        "SELECT starts_at FROM markets WHERE market_id = ?", (market_id,)
+    ).fetchone()
+    kickoff_str = market["starts_at"] if market else None
+    if kickoff_str is None:
+        finding = json.loads(run["finding_json"])
+        kickoff_str = finding.get("kickoff")
+
+    kickoff = _parse_timestamp(kickoff_str) if kickoff_str else None
+    if kickoff is None:
+        return "kickoff_unknown", None
+
+    # Fail-closed: shared execution ambiguity predicate (#57 alignment).
+    # Any execution_approval row, plus matched/confirmed unresolved exposure
+    # before durable settlement, keeps the diagnostic open.
+    if has_execution_ambiguity(conn, market_id=market_id, workflow_id=workflow_id):
+        return "ambiguous_execution", None
+
+    # Terminal evidence (resolve when any is proven)
+    resolved_reason: str | None = None
+
+    # E2: durable market resolution. market_resolutions is the current
+    # authority; legacy settlements rows remain compatible.
+    if _market_durable_resolution(conn, market_id):
+        resolved_reason = "market_resolved"
+    # E1: past usable cutoff (kickoff - 60s, the #53/#55 boundary)
+    elif now_utc >= kickoff - _USABLE_WINDOW_MARGIN:
+        resolved_reason = "candidate_past_usable_cutoff"
+    else:
+        # E3: owning workflow COMPLETED with no remaining obligation
+        workflow = conn.execute(
+            "SELECT status FROM workflow_runs WHERE id = ?", (workflow_id,)
+        ).fetchone()
+        if workflow and workflow["status"] == "completed":
+            resolved_reason = "workflow_terminal"
+
+    if resolved_reason is None:
+        return "live_window_open", None
+    return None, _T2RecheckCandidateEvidence(
+        workflow_id=workflow_id,
+        market_id=market_id,
+        kickoff=kickoff_str,
+        terminal_reason=resolved_reason,
+    )
+
+
+def _resolution_from_evidence(
+    diagnostic_id: int,
+    automation_run_id: str,
+    evidence: _T2RecheckCandidateEvidence,
+) -> T2RecheckResolution:
+    return T2RecheckResolution(
+        diagnostic_id=diagnostic_id,
+        automation_run_id=automation_run_id,
+        workflow_id=evidence.workflow_id,
+        market_id=evidence.market_id,
+        kickoff=evidence.kickoff,
+        terminal_reason=evidence.terminal_reason,
+    )
+
+
+def _apply_t2_recheck_resolution(
+    conn: sqlite3.Connection,
+    *,
+    diagnostic_id: int,
+    automation_run_id: str,
+    evidence: _T2RecheckCandidateEvidence,
+    now_utc: datetime,
+) -> None:
+    """Resolve one diagnostic and append its audit event on ``conn``.
+
+    Must be called inside the caller's write transaction so the resolution
+    UPDATE and the audit event commit atomically.
+    """
+    timestamp = _normalize_timestamp(now_utc)
+    evidence_json = _canonical_json(
+        {
+            "diagnostic_id": diagnostic_id,
+            "code": T2_RECHECK_MISSING_CODE,
+            "workflow_id": evidence.workflow_id,
+            "market_id": evidence.market_id,
+            "automation_run_id": automation_run_id,
+            "kickoff": evidence.kickoff,
+            "terminal_reason": evidence.terminal_reason,
+            "resolved_by": "t2_recheck_diagnostic_reconcile",
+        }
+    )
+    existing = conn.execute(
+        "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+    ).fetchone()
+    prior_state_json = _diagnostic_state_json(existing)
+    conn.execute(
+        """
+        UPDATE diagnostics
+        SET status = 'resolved', last_seen_at = ?, resolved_at = ?
+        WHERE id = ?
+        """,
+        (timestamp, timestamp, diagnostic_id),
+    )
+    current = conn.execute(
+        "SELECT * FROM diagnostics WHERE id = ?", (diagnostic_id,)
+    ).fetchone()
+    new_state_json = _diagnostic_state_json(current)
+    conn.execute(
+        """
+        INSERT INTO diagnostic_events(
+            diagnostic_id, occurred_at, event_type, prior_state_json,
+            evidence_json, new_state_json
+        ) VALUES (?, ?, 'resolved', ?, ?, ?)
+        """,
+        (diagnostic_id, timestamp, prior_state_json, evidence_json, new_state_json),
+    )
+
+
+def reconcile_t2_recheck_diagnostics(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+    dry_run: bool = False,
+) -> T2RecheckReconcileReport:
+    """Issue #56: idempotent, evidence-driven lifecycle reconciliation.
+
+    For each open ``t2_recheck_missing`` diagnostic (scope_type=automation_run):
+      - Resolves deterministically when terminal evidence is provable:
+        * Durable market resolution (market_resolutions authority, legacy
+          settlements compatible)
+        * Past usable cutoff (kickoff - 60s, the #53/#55 boundary)
+        * Owning workflow COMPLETED with no execution/monitoring obligation
+      - Fail-closed keeps open when:
+        * Automation_run not found (orphan scope) or not terminal
+        * Kickoff not determinable (no market, no finding.kickoff)
+        * Execution ambiguity (shared predicate with health, #57 aligned):
+          any execution_approval row, non-terminal orders, or matched/filled
+          unresolved exposure before durable resolution
+
+    Dry-run computes proposals without mutating. Apply opens a
+    ``BEGIN IMMEDIATE`` transaction per candidate and re-proves all evidence
+    inside it (#57-style): a scan→apply race — another writer committing
+    orders/approvals/resolutions between the scan and the apply — fails
+    closed instead of resolving on stale evidence. Apply is idempotent
+    (resolved diagnostics are never reprocessed).
+    """
+    now_utc = _utc_datetime(now)
+    conn = operations.conn
+
+    # Query open t2_recheck_missing diagnostics scoped to automation_runs
+    rows = conn.execute(
+        """
+        SELECT id, scope_id
+        FROM diagnostics
+        WHERE code = ? AND scope_type = 'automation_run' AND status = 'open'
+        ORDER BY id
+        """,
+        (T2_RECHECK_MISSING_CODE,),
+    ).fetchall()
+
+    resolved: list[T2RecheckResolution] = []
+    skipped: list[T2RecheckSkip] = []
+
+    for row in rows:
+        diagnostic_id = int(row["id"])
+        automation_run_id = str(row["scope_id"])
+
+        skip, evidence = _evaluate_t2_recheck_candidate(
+            conn,
+            diagnostic_id=diagnostic_id,
+            automation_run_id=automation_run_id,
+            now_utc=now_utc,
+        )
+        if skip is not None or evidence is None:
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason=skip or "unevaluated",
+                )
+            )
+            continue
+
+        if dry_run:
+            resolved.append(
+                _resolution_from_evidence(diagnostic_id, automation_run_id, evidence)
+            )
+            continue
+
+        # Apply: BEGIN IMMEDIATE + atomic evidence recheck (#57 style).
+        apply_skip: str | None = None
+        apply_evidence: _T2RecheckCandidateEvidence | None = None
+        with operations.storage.transaction() as tx:
+            apply_skip, apply_evidence = _evaluate_t2_recheck_candidate(
+                tx,
+                diagnostic_id=diagnostic_id,
+                automation_run_id=automation_run_id,
+                now_utc=now_utc,
+            )
+            if apply_skip is None and apply_evidence is not None:
+                _apply_t2_recheck_resolution(
+                    tx,
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    evidence=apply_evidence,
+                    now_utc=now_utc,
+                )
+
+        if apply_skip is not None or apply_evidence is None:
+            skipped.append(
+                T2RecheckSkip(
+                    diagnostic_id=diagnostic_id,
+                    automation_run_id=automation_run_id,
+                    reason=apply_skip or "unevaluated",
+                )
+            )
+            continue
+        resolved.append(
+            _resolution_from_evidence(
+                diagnostic_id, automation_run_id, apply_evidence
+            )
+        )
+
+    return T2RecheckReconcileReport(
+        now=now_utc,
+        dry_run=dry_run,
+        resolved=tuple(resolved),
+        skipped=tuple(skipped),
+    )
