@@ -267,9 +267,19 @@ def due_network_retries(
 
 
 def claim_due_network_retries_atomic(
-    conn: sqlite3.Connection, *, now: datetime, limit: int = 8
+    conn: sqlite3.Connection,
+    *,
+    now: datetime,
+    limit: int = 8,
+    retry_kinds: tuple[str, ...] | None = None,
 ) -> list[NetworkRetryRow]:
     """Atomically claim due retry rows under a #55-style lease.
+
+    ``retry_kinds`` restricts the claim to specific kinds. Issue #35 R4
+    (review P0-3): the recovery dispatcher claims ``base_scan`` rows
+    ONLY — ``t2_candidate`` sidecars are passive gates that must never
+    be claimed here (t2-dispatch/``claim_due_t2_work()`` owns all T-2
+    claims); ``None`` claims every kind (diagnostic use only).
 
     Executes in an explicit ``BEGIN IMMEDIATE`` transaction to prevent
     overlapping recovery ticks from double-executing. Claims rows whose
@@ -288,16 +298,30 @@ def claim_due_network_retries_atomic(
     claimed: list[NetworkRetryRow] = []
     try:
         # Select candidate IDs first (SELECT+UPDATE in same transaction).
-        candidates = conn.execute(
-            """
-            SELECT id FROM network_retries
-            WHERE next_retry_at <= ?
-              AND (lease_expires_at IS NULL OR lease_expires_at <= ?)
-            ORDER BY next_retry_at
-            LIMIT ?
-            """,
-            (_stamp(now), _stamp(now), limit),
-        ).fetchall()
+        if retry_kinds is None:
+            candidates = conn.execute(
+                """
+                SELECT id FROM network_retries
+                WHERE next_retry_at <= ?
+                  AND (lease_expires_at IS NULL OR lease_expires_at <= ?)
+                ORDER BY next_retry_at
+                LIMIT ?
+                """,
+                (_stamp(now), _stamp(now), limit),
+            ).fetchall()
+        else:
+            candidates = conn.execute(
+                """
+                SELECT id FROM network_retries
+                WHERE next_retry_at <= ?
+                  AND (lease_expires_at IS NULL OR lease_expires_at <= ?)
+                  AND retry_kind IN (%s)
+                ORDER BY next_retry_at
+                LIMIT ?
+                """
+                % ",".join("?" for _ in retry_kinds),
+                (_stamp(now), _stamp(now), *retry_kinds, limit),
+            ).fetchall()
         for row in candidates:
             rid = int(row["id"])
             updated = conn.execute(

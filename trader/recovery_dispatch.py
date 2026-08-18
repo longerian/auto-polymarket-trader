@@ -35,11 +35,13 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 from trader.net_recovery import (
+    RETRY_KIND_BASE_SCAN,
     RETRY_KIND_T2_CANDIDATE,
     NetworkRetryRow,
     claim_due_network_retries_atomic,
     due_network_retries,
     finalize_network_retry,
+    release_network_retry_lease,
 )
 from trader.operations import extract_retry_after_seconds
 
@@ -119,11 +121,18 @@ def recovery_dispatch_tick(
     """
     now = now.astimezone(UTC)
     due = tuple(due_network_retries(conn, now=now))
-    claimed = claim_due_network_retries_atomic(conn, now=now)
+    # Issue #35 R4 (review P0-3): claim Base retry rows ONLY. T-2
+    # candidate sidecars are never claimed here — not even transiently —
+    # so the recovery poll can never perturb T-2 pacing, claims, or
+    # terminalization owned by t2-dispatch/reconcile_t2_occurrences().
+    claimed = claim_due_network_retries_atomic(
+        conn, now=now, retry_kinds=(RETRY_KIND_BASE_SCAN,)
+    )
 
     resumed_ok: list[NetworkRetryRow] = []
     advanced: list[NetworkRetryRow] = []
     failed_terminal: list[NetworkRetryRow] = []
+    gated_t2: list[NetworkRetryRow] = []
 
     for row in claimed:
         # Issue #35 R3 (review P0-3): recovery dispatcher only processes
@@ -132,6 +141,8 @@ def recovery_dispatch_tick(
         if row.retry_kind == RETRY_KIND_T2_CANDIDATE:
             # Release the lease without mutating the row — t2-dispatch owns
             # all T-2 pacing and terminalization.
+            release_network_retry_lease(conn, row=row)
+            gated_t2.append(row)
             continue
 
         # Base scan retry: perform the real resume OUTSIDE any
@@ -169,5 +180,5 @@ def recovery_dispatch_tick(
         advanced=tuple(advanced),
         failed_terminal=tuple(failed_terminal),
         terminalized=(),  # No T-2 terminalization from recovery dispatcher
-        gated_t2=(),  # No T-2 gate manipulation from recovery dispatcher
+        gated_t2=tuple(gated_t2),  # T-2 rows left for t2-dispatch (leases released)
     )

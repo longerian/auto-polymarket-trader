@@ -566,6 +566,71 @@ def test_issue35_base_outage_persists_durable_base_scan_row(tmp_path):
         storage.close()
 
 
+def test_issue35_base_first_transient_occurrence_persists_retry_row(tmp_path):
+    """P0-1 (review 4957297528): the FIRST transient occurrence — no
+    pre-seeded failure count, ``consecutive_failures = 0`` — must already
+    persist the durable ``base_scan`` retry row when it returns scheduler
+    control, so the fixed recovery dispatcher has due work at +5m instead
+    of waiting for the third workflow failure (and the next 6h slot).
+
+    #49 workflow semantics are preserved: the failure counter still
+    increments normally and the <3 path keeps ``pending_action=
+    'investigate'`` (no premature BLOCKED/terminal escalation).
+    """
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    try:
+        operations = OperationsStorage(storage)
+        actions = _Issue35BaseOutageActions(
+            _tmp_root_of(storage), retry_after=300.0, now=NOW
+        )
+        service = DailyOperationsService(operations, actions)
+        created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+        # NO pre-seeded failure count: the workflow starts at zero and
+        # create()'s own first advance performs the FIRST production
+        # safe-read exhaustion (the fake background raises the real
+        # PublicDataUnavailable carrying the bounded Retry-After).
+        wf0 = storage.conn.execute(
+            "SELECT consecutive_failures FROM workflow_runs WHERE id = ?",
+            (created.workflow_id,),
+        ).fetchone()
+        assert int(wf0["consecutive_failures"]) <= 2  # still far below the #49 threshold
+
+        # First transient occurrence: the durable row must already exist
+        # — the recovery dispatcher has due work at +5m, not after the
+        # third failure / next 6h slot.
+        rows = storage.conn.execute(
+            "SELECT workflow_id, scope_key, retry_count, next_retry_at, "
+            "retry_after_source FROM network_retries "
+            "WHERE retry_kind = 'base_scan'"
+        ).fetchall()
+        assert len(rows) == 1  # exactly one durable row
+        row = rows[0]
+        assert row["workflow_id"] == created.workflow_id
+        assert row["scope_key"] == created.workflow_id  # stable across retries
+        assert str(row["retry_after_source"]) == "retry_after_header"
+        parsed = datetime.fromisoformat(
+            str(row["next_retry_at"]).replace("Z", "+00:00")
+        )
+        assert parsed - NOW == timedelta(seconds=300)  # venue Retry-After won
+        # #49 semantics preserved: NOT terminally blocked on the first
+        # occurrence — the counter advanced, the operator still just
+        # investigates, and recovery-dispatch owns the +5m retry.
+        wf = storage.conn.execute(
+            "SELECT status, pending_action, consecutive_failures "
+            "FROM workflow_runs WHERE id = ?",
+            (created.workflow_id,),
+        ).fetchone()
+        assert str(wf["pending_action"]) == "investigate"
+        assert int(wf["consecutive_failures"]) >= 1  # counter still counting
+    finally:
+        storage.close()
+
+
 def test_issue35_base_scan_recovers_before_next_6h_slot(tmp_path):
     """Acceptance 9: outage at scan time; recovery at +5m, not the next
     6h slot — driven through the REAL recovery dispatcher + real resume.
@@ -772,13 +837,14 @@ def test_issue35_continuing_outage_advances_backoff_via_owned_finalize(tmp_path)
     cross-occurrence backoff and stops this occurrence — never a
     same-session loop.
 
-    The still-down resume re-exhausts through the REAL production path
+    R4 semantics: the outage episode (helper) already persisted the row
+    once (first-occurrence persist + exhaustion persist → retry_count=1);
+    the still-down resume re-exhausts through the REAL production path
     (``_persist_retry_later_failure`` re-persists the row, releasing the
-    claim lease), so the dispatcher's ownership-checked finalize must
-    detect the lost lease and skip silently instead of double-advancing
-    the row: exactly one advance happened, keyed by the owning workflow,
-    and the venue's fresh bounded Retry-After (300s, still in the failure
-    message) again wins over the fixed schedule.
+    claim lease → retry_count=2), so the dispatcher's ownership-checked
+    finalize must detect the lost lease and skip silently instead of
+    adding a third advance: the venue's fresh bounded Retry-After (300s,
+    still in the failure message) again wins over the fixed schedule.
     """
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()
@@ -803,7 +869,10 @@ def test_issue35_continuing_outage_advances_backoff_via_owned_finalize(tmp_path)
             "WHERE retry_kind = 'base_scan'"
         ).fetchone()
         assert row["scope_key"] == workflow_id  # one row, never duplicated
-        assert int(row["retry_count"]) == 1  # advanced exactly once
+        # Helper episode persisted (retry_count 1); the still-down
+        # resume's production path advanced to 2; the dispatcher's
+        # finalize skipped (ownership lost) — no third advance.
+        assert int(row["retry_count"]) == 2
         parsed = datetime.fromisoformat(str(row["next_retry_at"]).replace("Z", "+00:00"))
         assert parsed - moment == timedelta(seconds=300)  # venue Retry-After
         assert str(row["retry_after_source"]) == "retry_after_header"
@@ -1163,7 +1232,37 @@ def test_issue35_cli_recovery_dispatch_inspect_and_tick(tmp_path, capsys):
             inspect_only=True, now_tick=False, now=after_cutoff
         )
         assert inspect["due"] == [  # T-2 row still due for T-2 authority
-            {"scope_key": "t2-cli-run", "retry_kind": "t2_candidate"}
+            {
+                "failure_domain": "polymarket_proxy",
+                "retry_kind": "t2_candidate",
+                "scope_key": "t2-cli-run",
+                "retry_count": 0,
+                "next_retry_at": "2026-08-17T11:55:00Z",
+            }
         ]
+
+        # P0-3 (review 4957297528): cutoff/missed terminalization is
+        # owned by the AUTHORITATIVE t2-dispatch reconcile path under the
+        # #55 lease semantics — never by the recovery dispatcher. Drive
+        # the real reconcile past the usable cutoff: the occurrence is
+        # terminally missed and the sidecar gate is cleared via the
+        # diagnostic-aware helper (P1-5), leaving nothing due.
+        from trader.automation import reconcile_t2_occurrences
+
+        reconcile_t2_occurrences(operations, now=after_cutoff)
+        t2_status = app.storage.conn.execute(
+            "SELECT status FROM automation_runs WHERE id = 't2-cli-run'"
+        ).fetchone()
+        assert str(t2_status["status"]) == "missed"
+        assert (
+            app.storage.conn.execute(
+                "SELECT COUNT(*) FROM network_retries WHERE retry_kind = 't2_candidate'"
+            ).fetchone()[0]
+            == 0
+        )
+        final = app.recovery_dispatch(
+            inspect_only=True, now_tick=False, now=after_cutoff
+        )
+        assert final["due"] == []
     finally:
         app.storage.close()

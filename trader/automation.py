@@ -787,6 +787,27 @@ def _mark_t2_missed(
         """,
         (_utc_stamp(now), _canonical_finding(evidence), run_id),
     )
+    # Issue #35 R4 (review P1-5): a terminal T-2 outcome clears its
+    # retry-not-before gate through the diagnostic-aware helper —
+    # atomically in this same transaction — so the gate can never
+    # outlive the occurrence it protects, and the workflow-scoped
+    # network diagnostic resolves only when no obligations remain.
+    # This is the same cleanup record_automation_result_in_transaction
+    # performs; _mark_t2_missed is the other authoritative terminal
+    # path (reconcile/dispatcher cutoff) and must not bypass it.
+    from trader.net_recovery import (
+        FAILURE_DOMAIN_PROXY,
+        RETRY_KIND_T2_CANDIDATE,
+        clear_network_retry,
+    )
+
+    clear_network_retry(
+        conn,
+        failure_domain=FAILURE_DOMAIN_PROXY,
+        retry_kind=RETRY_KIND_T2_CANDIDATE,
+        scope_key=run_id,
+        now=now,
+    )
     operations.upsert_diagnostic_in_transaction(
         conn,
         code="t2_recheck_missing",
