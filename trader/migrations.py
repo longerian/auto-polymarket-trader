@@ -53,6 +53,7 @@ def apply_migrations(
         _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
         _create_token_reconciliation_tables(conn)
         _record_migration(conn, TOKEN_RECONCILIATION_MIGRATION)
+        _add_missing_network_retry_columns(conn)
         conn.commit()
     except BaseException:
         conn.rollback()
@@ -272,6 +273,36 @@ def _create_operations_tables(conn: sqlite3.Connection) -> None:
     for statement in statements.split(";"):
         if statement.strip():
             conn.execute(statement)
+
+
+def _add_missing_network_retry_columns(conn: sqlite3.Connection) -> None:
+    """Issue #35: durable network retry-later state as schema authority.
+
+    ``network_retries`` is created by the normal migration path (not
+    lazily by the recovery CLI) so producer-side persistence can rely on
+    the table existing before the first failure. The durable circuit
+    breaker is intentionally deferred from this PR (issue #35 R2 review
+    option 1: land the end-to-end path first).
+    """
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS network_retries (
+          id INTEGER PRIMARY KEY,
+          failure_domain TEXT NOT NULL,
+          retry_kind TEXT NOT NULL,
+          scope_key TEXT NOT NULL,
+          workflow_id TEXT,
+          retry_reason TEXT NOT NULL,
+          retry_count INTEGER NOT NULL DEFAULT 0,
+          last_failure_at TEXT NOT NULL,
+          next_retry_at TEXT NOT NULL,
+          retry_after_source TEXT,
+          payload_json TEXT NOT NULL DEFAULT '{}',
+          lease_expires_at TEXT,
+          UNIQUE(failure_domain, retry_kind, scope_key)
+        )
+        """
+    )
 
 
 def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:

@@ -13,6 +13,7 @@ from trader.polymarket_public import (
     MarketRejected,
     PublicDataUnavailable,
     PublicPolymarket,
+    DeterministicPublicDataError,
     verify_regulation_rules,
 )
 
@@ -541,7 +542,9 @@ def test_http_404_is_not_retried():
     http = FakeHttp(gamma, clob, failures=[404])
     client = PublicPolymarket(http, sleep=lambda _: None)
 
-    with pytest.raises(PublicDataUnavailable, match="public data unavailable"):
+    # Issue #35 R3 (review P0/P1-4): 404 raises DeterministicPublicDataError,
+    # which is NOT classified as retry-later by #49
+    with pytest.raises(DeterministicPublicDataError, match="HTTP 404"):
         client.scan(("epl",), START, END)
 
     assert len(http.calls) == 1

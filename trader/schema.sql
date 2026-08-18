@@ -155,6 +155,21 @@ CREATE TABLE IF NOT EXISTS automation_runs (
   claim_count INTEGER NOT NULL DEFAULT 0,
   UNIQUE(kind, workflow_id, scope_key, scheduled_for)
 );
+CREATE TABLE IF NOT EXISTS network_retries (
+  id INTEGER PRIMARY KEY,
+  failure_domain TEXT NOT NULL,
+  retry_kind TEXT NOT NULL,
+  scope_key TEXT NOT NULL,
+  workflow_id TEXT,
+  retry_reason TEXT NOT NULL,
+  retry_count INTEGER NOT NULL DEFAULT 0,
+  last_failure_at TEXT NOT NULL,
+  next_retry_at TEXT NOT NULL,
+  retry_after_source TEXT,
+  payload_json TEXT NOT NULL DEFAULT '{}',
+  lease_expires_at TEXT,
+  UNIQUE(failure_domain, retry_kind, scope_key)
+);
 CREATE TABLE IF NOT EXISTS diagnostics (
   id INTEGER PRIMARY KEY,
   code TEXT NOT NULL,

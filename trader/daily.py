@@ -60,6 +60,17 @@ SCAN_RESEARCH_BATCH_LIMIT = 8
 #: timeout or reintroducing dynamic T-2 cron/one-shots.
 BASE_SCAN_SLOT_INTERVAL = timedelta(hours=6)
 
+#: Issue #35 R5 (review 4959356522 P0-1): the canonical production Base
+#: scan horizon. The fixed 6h base scan occurrence runs
+#: ``daily-run --source automation --hours 48 --read-only --json``
+#: (openclaw/prompts/scan-6h.md step 3), so this constant owns the CLI
+#: ``--hours`` default AND the Base recovery-dispatch resume fallback.
+#: Base recovery must NEVER derive its horizon from ``trading.t2_hours``
+#: (the T-2 horizon, normally 2): resuming a Base workflow with 2h would
+#: shrink prepare_t24's candidate universe from 48h to 2h and silently
+#: defeat #54's Base checkpoint semantics.
+BASE_SCAN_HORIZON_HOURS = 48
+
 
 class DailyQuote(BaseModel):
     outcome: Outcome

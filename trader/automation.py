@@ -218,6 +218,21 @@ def t2_directive_usable_until(directive: AutomationDirective) -> datetime:
     return t2_usable_until(directive.scheduled_for + _T2_KICKOFF_OFFSET)
 
 
+def t2_directive_kickoff(directive: AutomationDirective) -> datetime:
+    """Real kickoff of one T-2 directive (``scheduled_for + 2h``).
+
+    Issue #35 R3 (review P0-3): durable state keyed by a T-2 directive
+    must store the *kickoff*, never ``scheduled_for`` (the T-2 moment
+    itself) — otherwise deadline-aware consumers terminalize ~2h early.
+    Single shared definition; no duplicated arithmetic.
+    """
+    if directive.scheduled_for.tzinfo is None or (
+        directive.scheduled_for.utcoffset() is None
+    ):
+        raise ValueError("scheduled_for must be timezone-aware")
+    return directive.scheduled_for.astimezone(UTC) + _T2_KICKOFF_OFFSET
+
+
 def one_shot_rrule(scheduled_for: datetime) -> str:
     """Return a date-anchored one-shot rule in the production timezone."""
 
@@ -477,6 +492,22 @@ def claim_due_t2_work(
     claimed: list[T2DispatchJob] = []
     missed: list[str] = []
     with operations.storage.transaction() as conn:
+        # Issue #35: the network_retries sidecar (keyed by the exact
+        # automation run id) is a retry-not-before gate inside the same
+        # BEGIN IMMEDIATE transaction as the claim — automation_runs +
+        # t2-dispatch remain the sole T-2 authority; this gate only
+        # prevents reclaiming a candidate whose network backoff window
+        # (5/15/30/60m) has not elapsed yet.
+        gated = {
+            str(r[0])
+            for r in conn.execute(
+                """
+                SELECT scope_key FROM network_retries
+                WHERE retry_kind = 't2_candidate' AND next_retry_at > ?
+                """,
+                (_utc_stamp(now),),
+            ).fetchall()
+        }
         rows = conn.execute(
             """
             SELECT id, workflow_id, scope_key, scheduled_for, claim_count,
@@ -491,6 +522,11 @@ def claim_due_t2_work(
         ).fetchall()
         for row in rows:
             run_id = str(row["id"])
+            if run_id in gated:
+                # Network backoff window not elapsed: not claimable in
+                # this occurrence. The authoritative row stays scheduled;
+                # a later fixed tick re-evaluates the gate.
+                continue
             scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
             kickoff = scheduled_for + _T2_KICKOFF_OFFSET
             claim_count = int(row["claim_count"] or 0)
@@ -751,6 +787,27 @@ def _mark_t2_missed(
         """,
         (_utc_stamp(now), _canonical_finding(evidence), run_id),
     )
+    # Issue #35 R4 (review P1-5): a terminal T-2 outcome clears its
+    # retry-not-before gate through the diagnostic-aware helper —
+    # atomically in this same transaction — so the gate can never
+    # outlive the occurrence it protects, and the workflow-scoped
+    # network diagnostic resolves only when no obligations remain.
+    # This is the same cleanup record_automation_result_in_transaction
+    # performs; _mark_t2_missed is the other authoritative terminal
+    # path (reconcile/dispatcher cutoff) and must not bypass it.
+    from trader.net_recovery import (
+        FAILURE_DOMAIN_PROXY,
+        RETRY_KIND_T2_CANDIDATE,
+        clear_network_retry,
+    )
+
+    clear_network_retry(
+        conn,
+        failure_domain=FAILURE_DOMAIN_PROXY,
+        retry_kind=RETRY_KIND_T2_CANDIDATE,
+        scope_key=run_id,
+        now=now,
+    )
     operations.upsert_diagnostic_in_transaction(
         conn,
         code="t2_recheck_missing",
@@ -821,6 +878,24 @@ def record_automation_result_in_transaction(
         started_at=now if status in {"running", "completed", "failed"} else None,
         completed_at=now if terminal else None,
     )
+    # Issue #35: a terminal T-2 outcome clears the network retry-not-before
+    # gate keyed by this run id — the gate can never outlive the occurrence
+    # it protects (success or real missed/failed terminality).
+    # Issue #35 R3 (review P1-5): use diagnostic-aware helper to properly
+    # manage the workflow-scoped network diagnostic lifecycle.
+    if directive.kind is AutomationKind.T2 and terminal:
+        from trader.net_recovery import (
+            FAILURE_DOMAIN_PROXY,
+            RETRY_KIND_T2_CANDIDATE,
+            clear_network_retry,
+        )
+        clear_network_retry(
+            conn,
+            failure_domain=FAILURE_DOMAIN_PROXY,
+            retry_kind=RETRY_KIND_T2_CANDIDATE,
+            scope_key=stored_id,
+            now=now,
+        )
     if directive.kind is not AutomationKind.T2:
         return stored_id
 
@@ -902,6 +977,36 @@ def requeue_retryable_t2_occurrence(
         raise ValueError("retryable requeue requires a T-2 directive")
     now = now.astimezone(UTC)
     with operations.storage.transaction() as conn:
+        # Issue #35: persist the durable retry-not-before gate keyed by the
+        # exact automation run id. The fixed t2-dispatcher consults this
+        # gate atomically inside its claim transaction; the next claim is
+        # only possible once the cross-occurrence backoff window elapses.
+        from trader.net_recovery import persist_retry_later
+
+        persist_retry_later(
+            conn,
+            failure_domain="polymarket_proxy",
+            retry_kind="t2_candidate",
+            scope_key=run_id,
+            retry_reason=str(finding.get("last_error", "transient_network_failure")),
+            now=now,
+            workflow_id=directive.workflow_id,
+            # T-2 pacing authority is #55's fixed 15-min dispatcher cadence
+            # plus its own bounded recovery threshold; the gate only enforces
+            # a minimal same-tick hot-loop spacing (5m), never the growing
+            # 15/30/60m cross-occurrence backoff which would starve the
+            # pre-existing reclaim contract (test_issue55_... regression).
+            always_min_backoff=True,
+            payload={
+                # Issue #35 R3 (P0-3): the REAL kickoff (scheduled_for + 2h
+                # via the shared helper), never the T-2 moment itself —
+                # deadline-aware consumers apply kickoff − 60s.
+                "kickoff": t2_directive_kickoff(directive).isoformat().replace(
+                    "+00:00", "Z"
+                ),
+                "run_id": run_id,
+            },
+        )
         row = conn.execute(
             "SELECT id, status, finding_json FROM automation_runs WHERE id = ?",
             (run_id,),

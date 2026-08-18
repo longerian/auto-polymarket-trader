@@ -1933,9 +1933,8 @@ def test_issue49_removed_retryable_prefixes_escalate(tmp_path, error_type):
 
 
 def test_issue49_classifier_is_conservative():
-    from trader.operations import DailyOperationsService as Service
+    from trader.operations import _RETRY_LATER_ERROR_PREFIXES as prefixes
 
-    prefixes = Service._RETRY_LATER_ERROR_PREFIXES
     text = " ".join(prefixes)
     # Broad string matches and deterministic file/integrity failures must
     # not appear in the retry-later classification.
