@@ -757,8 +757,8 @@ def test_issue35_recovery_resume_preserves_base_48h_horizon(tmp_path):
             # The production resume ran prepare_t24 with the canonical
             # Base horizon (payload-persisted or the constant) — the
             # tightened fake would have raised on anything < 48.
-            assert actions.seen_prepare_hours, "resume must reach prepare_t24"
-            assert all(h == 48 for h in actions.seen_prepare_hours)
+            assert actions.prepare_hours, "resume must reach prepare_t24"
+            assert all(h == 48 for h in actions.prepare_hours)
         finally:
             app.storage.close()
     finally:
