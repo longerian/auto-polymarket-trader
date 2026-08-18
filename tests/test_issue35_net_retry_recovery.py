@@ -1255,16 +1255,26 @@ def test_issue35_resume_classifies_still_transient_failed_as_advance(tmp_path):
             now=NOW + timedelta(minutes=6),
             resume_runner=lambda row: (False, True),
         )
-        assert result["advanced"] == [
-            {"scope_key": "wf-p0-4", "next_retry_at": result["advanced"][0]["next_retry_at"]}
-        ]
+        # Issue #35 R7 (review 4961939903 P1): this injected runner takes
+        # the OWNED-finalize path — the reported next_retry_at must be
+        # the post-finalize AUTHORITATIVE durable value, strictly
+        # future-due relative to the tick, with retry_count advanced
+        # exactly once. (The old assertion was tautological.)
         assert result["resumed_ok"] == 0
         assert result["failed_terminal"] == 0
-        # The durable row stays armed with the next backoff.
-        row = app.storage.conn.execute(
-            "SELECT retry_count FROM network_retries WHERE scope_key = 'wf-p0-4'"
+        db_row = app.storage.conn.execute(
+            "SELECT retry_count, next_retry_at FROM network_retries "
+            "WHERE scope_key = 'wf-p0-4'"
         ).fetchone()
-        assert int(row["retry_count"]) == 1
+        assert int(db_row["retry_count"]) == 1
+        assert len(result["advanced"]) == 1
+        assert result["advanced"][0]["scope_key"] == "wf-p0-4"
+        assert result["advanced"][0]["next_retry_at"] == str(db_row["next_retry_at"])
+        tick_moment = NOW + timedelta(minutes=6)
+        reported = datetime.fromisoformat(
+            str(db_row["next_retry_at"]).replace("Z", "+00:00")
+        )
+        assert reported > tick_moment
     finally:
         app.storage.close()
 
@@ -1451,3 +1461,95 @@ def test_issue35_cli_recovery_dispatch_inspect_and_tick(tmp_path, capsys):
         assert final["due"] == []
     finally:
         app.storage.close()
+
+
+def test_issue35_lost_cas_foreign_live_lease_not_claimed(tmp_path):
+    """Issue #35 R7 (review 4961939903 P1): on the lost-CAS path, if the
+    current durable row carries a DIFFERENT live lease another worker
+    owns the outcome — this worker must NOT report it as its own
+    ``advanced`` result. (The production self-rearm case — lease
+    released by the #49 path — remains reported as R6 established.)"""
+    from trader.net_recovery import RECOVERY_LEASE
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    try:
+        actions = _Issue35BaseOutageActions(
+            _tmp_root_of(storage), retry_after=300.0, now=NOW
+        )
+        service = DailyOperationsService(OperationsStorage(storage), actions)
+        created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+        assert (
+            storage.conn.execute(
+                "SELECT COUNT(*) FROM network_retries WHERE retry_kind = 'base_scan'"
+            ).fetchone()[0]
+            == 1
+        )
+
+        # Simulate another worker having claimed the row with a live
+        # (unexpired) lease while this worker's snapshot went stale: our
+        # finalize CAS must lose, and the row belongs to the other worker.
+        foreign_lease = (
+            (NOW + timedelta(minutes=5, seconds=30) + RECOVERY_LEASE)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+        storage.conn.execute(
+            "UPDATE network_retries SET lease_expires_at = ? "
+            "WHERE retry_kind = 'base_scan'",
+            (foreign_lease,),
+        )
+        storage.conn.commit()
+
+        # Stale snapshot: claim a row shape as of the original persist
+        # (lease NULL). The tick claims nothing due (lease is live), so
+        # drive the finalize branch directly through the tick's own
+        # contract instead: the tick sees nothing claimable.
+        from trader.net_recovery import load_network_retry
+
+        stale_row = load_network_retry(
+            storage.conn,
+            failure_domain=FAILURE_DOMAIN_PROXY,
+            retry_kind=RETRY_KIND_BASE_SCAN,
+            scope_key=created.workflow_id,
+        )
+        # Manufacture the pre-claim snapshot semantics: this worker
+        # believed it owned the row (lease == its own old stamp), while
+        # SQLite now holds a different live lease.
+        from trader.net_recovery import NetworkRetryRow
+
+        stale_snapshot = NetworkRetryRow(
+            failure_domain=stale_row.failure_domain,
+            retry_kind=stale_row.retry_kind,
+            scope_key=stale_row.scope_key,
+            workflow_id=stale_row.workflow_id,
+            retry_reason=stale_row.retry_reason,
+            retry_count=stale_row.retry_count,
+            last_failure_at=stale_row.last_failure_at,
+            next_retry_at=stale_row.next_retry_at,
+            retry_after_source=stale_row.retry_after_source,
+            payload_json=stale_row.payload_json,
+            lease_expires_at="2020-01-01T00:00:00Z",  # our expired stamp
+        )
+        from trader.recovery_dispatch import finalize_network_retry
+
+        owned = finalize_network_retry(
+            storage.conn, row=stale_snapshot, action="advance",
+            now=NOW + timedelta(minutes=5, seconds=30),
+        )
+        assert owned is False  # CAS lost: foreign live lease stands
+        current = load_network_retry(
+            storage.conn,
+            failure_domain=FAILURE_DOMAIN_PROXY,
+            retry_kind=RETRY_KIND_BASE_SCAN,
+            scope_key=created.workflow_id,
+        )
+        # The foreign worker's lease is untouched; the row keeps the
+        # foreign lease and its own next_retry_at — this worker must not
+        # have advanced anything.
+        assert current.lease_expires_at == foreign_lease
+    finally:
+        storage.close()
