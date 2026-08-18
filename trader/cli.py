@@ -40,7 +40,12 @@ from trader.models import (
     ResearchAssessment,
     StrategyMode,
 )
-from trader.operations import AdvanceResult, DailyOperationsService
+from trader.operations import (
+    AdvanceResult,
+    DailyOperationsService,
+    WorkflowStatus,
+    is_retry_later_error,
+)
 from trader.operations_models import DiagnosticSeverity, WorkflowSource
 from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import (
@@ -754,6 +759,129 @@ class CodexTraderApp:
             # work; "stop" ends the session (nothing further to do).
             "session_action": result.session_action,
             "continue_dispatch": result.session_action == "continue",
+        }
+
+    def recovery_dispatch(
+        self,
+        *,
+        now_tick: bool,
+        inspect_only: bool,
+        now: datetime | None = None,
+        resume_runner=None,
+    ) -> dict[str, Any]:
+        """Issue #35: fixed recurring recovery dispatcher tick (real worker).
+
+        Stateless over durable ``network_retries`` state: atomically claims
+        due rows under a lease, resumes the exact original Base workflow
+        through the existing ``daily_run(workflow_id=...)`` continuation,
+        advances backoff on continuing outages, and routes past-cutoff T-2
+        rows through the authoritative ``_mark_t2_missed`` path. Never
+        sleeps, never creates dynamic crons, never touches a remote write
+        path. T-2 claims stay exclusively with ``t2-dispatch``.
+        """
+        from trader.net_recovery import (
+            due_network_retries,
+        )
+        from trader.recovery_dispatch import recovery_dispatch_tick
+
+        conn = self.storage.conn
+        moment = now or datetime.now(UTC)
+        if inspect_only:
+            due = due_network_retries(conn, now=moment)
+            return {
+                "command": "recovery-dispatch",
+                "mode": "inspect",
+                "remote_writes_allowed": False,
+                "due": [
+                    {
+                        "failure_domain": r.failure_domain,
+                        "retry_kind": r.retry_kind,
+                        "scope_key": r.scope_key,
+                        "retry_count": r.retry_count,
+                        "next_retry_at": r.next_retry_at,
+                    }
+                    for r in due
+                ],
+            }
+        if not now_tick:
+            raise ValueError("recovery-dispatch requires --now or --inspect")
+
+        def _resume_base(row):
+            """Resume the exact original Base workflow/checkpoint.
+
+            Runs the existing ``daily_run`` continuation for the owning
+            workflow (#54 checkpoint resume). Returns (succeeded,
+            transient): a run that reaches any clear terminal state is a
+            successful recovery; a retry-later requeue (transient network
+            trouble) advances the backoff; deterministic failures clear
+            the gate and defer to normal workflow semantics.
+
+            Issue #35 R3 P0-4: classification derives from the
+            AUTHORITATIVE post-resume ``workflow_runs`` status +
+            ``last_error`` and the #49 retry-later classifier — never
+            from ad-hoc ``required_action`` strings. A #49 exhausted
+            retry-later workflow is durably FAILED with
+            ``required_action='investigate'``; a genuinely completed one
+            derives ``required_action='none'`` — the old string parsing
+            had exactly those two backwards.
+            """
+            if resume_runner is not None:
+                return resume_runner(row)
+            if row.workflow_id is None:
+                return (False, False)  # nothing resumable: deterministic
+            self.daily_run(
+                workflow_id=row.workflow_id,
+                source="automation",
+                hours=int(self.config.trading.t2_hours),
+                remote_writes_allowed=False,
+            )
+            # Load authoritative workflow state after the resume attempt.
+            wf_row = conn.execute(
+                "SELECT status, last_error FROM workflow_runs WHERE id = ?",
+                (row.workflow_id,),
+            ).fetchone()
+            if wf_row is None:
+                # Workflow vanished; treat as gone deterministically.
+                return (False, False)
+            status = WorkflowStatus(wf_row["status"])
+            last_error = str(wf_row["last_error"]) if wf_row["last_error"] else None
+            # Still-transient FAILED (retry-later classified) → advance backoff.
+            if status is WorkflowStatus.FAILED and is_retry_later_error(last_error):
+                return (False, True)
+            # Deterministic FAILED/BLOCKED → stop retrying, clear gate.
+            if status in (WorkflowStatus.FAILED, WorkflowStatus.BLOCKED):
+                return (False, False)
+            # Otherwise (ACTIVE/WAITING/COMPLETED ...) → progressed or
+            # terminal-success: recovered, clear the gate.
+            return (True, False)
+
+        report = recovery_dispatch_tick(
+            conn,
+            now=moment,
+            resume_runner=_resume_base,
+        )
+        conn.commit()
+        return {
+            "command": "recovery-dispatch",
+            "mode": "tick",
+            "now": report.now.isoformat().replace("+00:00", "Z"),
+            "remote_writes_allowed": False,
+            "due": len(report.due),
+            "claimed": len(report.claimed),
+            "resumed_ok": len(report.resumed_ok),
+            "advanced": [
+                {"scope_key": r.scope_key, "next_retry_at": r.next_retry_at}
+                for r in report.advanced
+            ],
+            "failed_terminal": len(report.failed_terminal),
+            "terminalized": [
+                {"scope_key": r.scope_key, "retry_kind": r.retry_kind}
+                for r in report.terminalized
+            ],
+            "gated_t2": len(report.gated_t2),
+            "session_action": (
+                "continue" if (report.resumed_ok or report.terminalized) else "stop"
+            ),
         }
 
     def lifecycle_reconcile(
@@ -1513,6 +1641,11 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         # JSON regardless of --json for deterministic parsing.
         print(_canonical_json(result))
         return 0
+    if isinstance(result, dict) and args.command == "recovery-dispatch":
+        # Issue #35: recovery dispatcher output is machine-readable state
+        # for the operator layer; always canonical JSON like t2-dispatch.
+        print(_canonical_json(result))
+        return 0
     if isinstance(result, dict) and args.command == "lifecycle-reconcile":
         # Maintenance output is machine-readable audit material; always
         # canonical JSON regardless of --json, like t2-dispatch.
@@ -1661,6 +1794,30 @@ def _build_parser() -> argparse.ArgumentParser:
         ),
     )
     t2_dispatch.add_argument("--json", action="store_true")
+
+    recovery_dispatch = subcommands.add_parser(
+        "recovery-dispatch",
+        help=(
+            "fixed recurring recovery dispatcher tick over durable "
+            "network retry-later state (issue #35; SQLite authority; "
+            "deadline-aware terminalization; never a remote write)"
+        ),
+    )
+    recovery_dispatch.add_argument(
+        "--now",
+        action="store_true",
+        help=(
+            "run one recovery tick: consume due retry-later rows "
+            "(terminalize T-2 rows past their usable cutoff; report "
+            "remaining due rows for the operator retry wiring)"
+        ),
+    )
+    recovery_dispatch.add_argument(
+        "--inspect",
+        action="store_true",
+        help="read-only listing of due durable retry-later state",
+    )
+    recovery_dispatch.add_argument("--json", action="store_true")
 
     lifecycle_reconcile = subcommands.add_parser(
         "lifecycle-reconcile",
@@ -1870,6 +2027,15 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             now_tick=args.now,
             inspect_only=args.inspect,
             batch_size=args.batch_size,
+        )
+    if args.command == "recovery-dispatch":
+        if args.inspect == args.now:
+            raise ValueError(
+                "recovery-dispatch requires exactly one of --now/--inspect"
+            )
+        return app.recovery_dispatch(
+            now_tick=args.now,
+            inspect_only=args.inspect,
         )
     if args.command == "lifecycle-reconcile":
         if args.dry_run == args.apply:

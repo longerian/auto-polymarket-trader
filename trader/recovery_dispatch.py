@@ -1,0 +1,173 @@
+"""Issue #35: fixed recurring recovery dispatcher over durable retry state.
+
+A stateless worker tick over durable ``network_retries`` rows. It never
+creates dynamic one-shot cron jobs; scheduling authority is SQLite plus
+the existing #54/#55 durable scheduler.
+
+Authority split (review R3 P0-3):
+
+* **Base scan retries** — this dispatcher claims due ``base_scan`` rows
+  atomically (a real ``BEGIN IMMEDIATE`` claim transaction that commits
+  the lease before any worker work, the #55 pattern) and resumes the
+  exact original workflow/checkpoint via the injected resume runner
+  (production wiring: the existing ``daily_run(workflow_id=...)``
+  continuation, which runs OUTSIDE the claim transaction — production
+  resumes open their own ``Storage.transaction()`` blocks and those
+  reject nesting). Each claimed row is then finalized in a SHORT
+  transaction whose ownership CAS on the lease stamp is verified before
+  anything is cleared/advanced. Success clears the row and resolves the
+  network diagnostic; transient failure advances the backoff;
+  deterministic failure clears the gate and leaves the workflow to
+  normal semantics.
+* **T-2 retries** — this dispatcher does NOT claim, advance, or
+  terminalize ``t2_candidate`` sidecars. ``t2_candidate`` rows are
+  passive retry-not-before gates consulted exclusively by
+  ``claim_due_t2_work()``. All T-2 pacing (retry timing), claims, and
+  cutoff/missed terminalization are owned by ``t2-dispatch`` and
+  ``reconcile_t2_occurrences()`` under the existing #55 lease semantics.
+  The recovery dispatcher ONLY claims and processes Base retry rows.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
+
+from trader.net_recovery import (
+    RETRY_KIND_T2_CANDIDATE,
+    NetworkRetryRow,
+    claim_due_network_retries_atomic,
+    due_network_retries,
+    finalize_network_retry,
+)
+from trader.operations import extract_retry_after_seconds
+
+#: Usable cutoff margin identical to #53/#55 (kickoff - 60s).
+USABLE_WINDOW_MARGIN = timedelta(seconds=60)
+
+#: Outcome contract of a resume runner for one claimed base retry row.
+#: Returns (succeeded, transient) — deterministic failures surface as
+#: ``(False, False)`` and never loop through network retry again.
+ResumeRunner = Callable[[NetworkRetryRow], tuple[bool, bool]]
+
+
+@dataclass(frozen=True)
+class RecoveryDispatchReport:
+    """One recovery tick outcome."""
+
+    now: datetime
+    due: tuple[NetworkRetryRow, ...]
+    claimed: tuple[NetworkRetryRow, ...]
+    resumed_ok: tuple[NetworkRetryRow, ...]  # transient: recovered + cleared
+    advanced: tuple[NetworkRetryRow, ...]  # transient: backoff advanced
+    failed_terminal: tuple[NetworkRetryRow, ...]  # deterministic: cleared
+    terminalized: tuple[NetworkRetryRow, ...]  # T-2 past cutoff: missed
+    gated_t2: tuple[NetworkRetryRow, ...]  # T-2 live: left to t2-dispatch
+
+
+def _parse_kickoff(payload_json: str) -> datetime | None:
+    import json
+
+    try:
+        payload = json.loads(payload_json)
+    except (ValueError, TypeError):
+        return None
+    kickoff = payload.get("kickoff")
+    if not kickoff:
+        return None
+    try:
+        return datetime.fromisoformat(str(kickoff).replace("Z", "+00:00")).astimezone(
+            UTC
+        )
+    except ValueError:
+        return None
+
+
+def recovery_dispatch_tick(
+    conn,
+    *,
+    now: datetime,
+    resume_runner: ResumeRunner,
+) -> RecoveryDispatchReport:
+    """One recovery tick: claim due Base rows, resume base work.
+
+    Issue #35 R3 (review P0-2 + P0-3) two-phase flow, the #55 pattern:
+
+    1. **Claim** — ``claim_due_network_retries_atomic`` opens a real
+       ``BEGIN IMMEDIATE`` transaction, CAS-claims due rows with a lease,
+       and COMMITS before returning. Overlapping ticks can never
+       double-claim one row.
+
+       Review P0-3: this dispatcher only claims ``base_scan`` retry rows.
+       ``t2_candidate`` sidecars are passive gates consumed exclusively by
+       ``claim_due_t2_work()``; all T-2 pacing, claims, and terminalization
+       are owned by ``t2-dispatch`` and ``reconcile_t2_occurrences()``.
+
+    2. **Resume** — ``resume_runner(row) -> (succeeded, transient)``
+       performs the actual safe Base resume through the existing
+       workflow entry point OUTSIDE any transaction. Production resumes
+       call ``daily_run(...)`` whose operations path opens normal
+       ``Storage.transaction()`` blocks; those raise on nesting, so the
+       resume must never run inside the claim transaction.
+
+    3. **Finalize** — each claimed row is cleared/advanced in a SHORT
+       transaction guarded by an ownership CAS on the lease stamp the
+       claim recorded. If ownership was lost (lease expired and another
+       worker re-claimed), the row is skipped silently — the other
+       owner's outcome stands.
+    """
+    now = now.astimezone(UTC)
+    due = tuple(due_network_retries(conn, now=now))
+    claimed = claim_due_network_retries_atomic(conn, now=now)
+
+    resumed_ok: list[NetworkRetryRow] = []
+    advanced: list[NetworkRetryRow] = []
+    failed_terminal: list[NetworkRetryRow] = []
+
+    for row in claimed:
+        # Issue #35 R3 (review P0-3): recovery dispatcher only processes
+        # Base scan retry rows. T-2 candidate sidecars are passive gates
+        # owned exclusively by t2-dispatch/reconcile_t2_occurrences.
+        if row.retry_kind == RETRY_KIND_T2_CANDIDATE:
+            # Release the lease without mutating the row — t2-dispatch owns
+            # all T-2 pacing and terminalization.
+            continue
+
+        # Base scan retry: perform the real resume OUTSIDE any
+        # transaction (see the docstring), then finalize under ownership.
+        succeeded, transient = resume_runner(row)
+        if succeeded:
+            finalize_network_retry(conn, row=row, action="clear", now=now)
+            resumed_ok.append(row)
+        elif transient:
+            # Continuing outage: advance the cross-occurrence backoff and
+            # stop this occurrence (scheduler delay, never a sleep). A
+            # fresh bounded Retry-After embedded in the row's reason (the
+            # resume re-exhausted against the venue's header) wins over
+            # the schedule, exactly like the first exhaustion.
+            finalize_network_retry(
+                conn,
+                row=row,
+                action="advance",
+                now=now,
+                retry_after_seconds=extract_retry_after_seconds(row.retry_reason),
+            )
+            advanced.append(row)
+        else:
+            # Deterministic failure: never loop through network retry; the
+            # workflow's own semantics own the terminal state. Clear the
+            # gate so recovery stops resurrecting it.
+            finalize_network_retry(conn, row=row, action="clear", now=now)
+            failed_terminal.append(row)
+
+    return RecoveryDispatchReport(
+        now=now,
+        due=due,
+        claimed=tuple(claimed),
+        resumed_ok=tuple(resumed_ok),
+        advanced=tuple(advanced),
+        failed_terminal=tuple(failed_terminal),
+        terminalized=(),  # No T-2 terminalization from recovery dispatcher
+        gated_t2=(),  # No T-2 gate manipulation from recovery dispatcher
+    )

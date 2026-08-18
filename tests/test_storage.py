@@ -627,6 +627,7 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "external_fills",
         "account_activities",
         "token_reconciliations",
+        "network_retries",
     }
     assert {
         "idx_snapshots_market_time",

@@ -1,5 +1,6 @@
 import json
 import re
+import sqlite3
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, is_dataclass, replace
 from datetime import UTC, datetime, timedelta
@@ -2350,6 +2351,22 @@ class DailyOperationsService:
                 return None, self._block_repeated_failure(
                     failed, now, candidate_key
                 )
+            # Issue #35 R3 (review P0-1): For Base/background work (candidate_key is None),
+            # persist the durable base_scan retry row on FIRST transient failure,
+            # not waiting for the third failure. Candidate-scoped T-2 work remains
+            # on its own #55 requeue path.
+            if candidate_key is None and self._is_retry_later_failure(failed):
+                # Persist retry row but keep the workflow state as-is (ACTIVE with
+                # pending_action='investigate') to preserve #49's consecutive_failures
+                # semantics. The retry row enables recovery_dispatcher to retry
+                # before the next normal Base scan.
+                with self.operations.storage.transaction() as conn:
+                    persist_base_scan_retry_later(
+                        conn,
+                        workflow_id=run.id,
+                        retry_reason=str(failed.last_error or "transient_network_failure"),
+                        now=now,
+                    )
             self._set_pending(run.id, "investigate", now)
             return None, self._result(
                 self.operations.load_workflow(run.id),
@@ -2358,36 +2375,23 @@ class DailyOperationsService:
                 blockers=(error,),
             )
 
-    # Issue #49: conservative retry-later classification. Only clearly
-    # transient infrastructure/network/public-data errors qualify for a
-    # later retry. Deterministic file-state/integrity failures and broad
-    # string matches (e.g. "ValueError: operation failed") escalate to a
+    # Issue #49: conservative retry-later classification (see the
+    # module-level classifier below). Only clearly transient
+    # infrastructure/network/public-data errors qualify for a later
+    # retry; deterministic file-state/integrity failures and broad string
+    # matches (e.g. "ValueError: operation failed") escalate to a
     # persisted BLOCKED state instead of creating a recovery loop.
-    _RETRY_LATER_ERROR_PREFIXES = (
-        "PublicDataUnavailable",
-        "TimeoutException",
-        "httpx.TimeoutException",
-        "httpx.ConnectTimeout",
-        "httpx.ReadTimeout",
-        "httpx.WriteTimeout",
-        "httpx.PoolTimeout",
-        "httpx.RemoteProtocolError",
-        "ConnectionError",
-        "ConnectionResetError",
-        "ConnectionRefusedError",
-    )
-
     def _is_retry_later_failure(self, run: WorkflowRun) -> bool:
         """Classify the repeated failure as transient infrastructure
         trouble that a *later* scheduler occurrence may retry. This never
         authorizes an unlimited in-process retry loop; see
-        ``_recovery_budget``."""
-        if not run.last_error:
-            return False
-        return any(
-            run.last_error.startswith(p) or p in run.last_error
-            for p in self._RETRY_LATER_ERROR_PREFIXES
-        )
+        ``_recovery_budget``.
+
+        Delegates to the module-level classifier so the Base recovery
+        outcome classification (issue #35 R3 P0-4) and this #49 service
+        method can never drift apart.
+        """
+        return is_retry_later_error(run.last_error)
 
     def _auto_recover_workflow(
         self, run: WorkflowRun, now: datetime, candidate_key: str | None
@@ -2442,7 +2446,12 @@ class DailyOperationsService:
         deterministic failures that need human investigation; a transient
         outage must not permanently lock the workflow. The background
         layer already maps persisted FAILED to a visible blocked state for
-        operators."""
+        operators.
+
+        Issue #35 R3 (review P0-2): For Base/background work, the FAILED
+        transition and retry row persistence must be atomic in a single
+        BEGIN IMMEDIATE transaction to avoid leaving a durably FAILED
+        workflow with no recovery row after a crash."""
         self.operations.upsert_diagnostic(
             code="workflow_stage_repeated_failure",
             severity=DiagnosticSeverity.WARNING,
@@ -2464,13 +2473,43 @@ class DailyOperationsService:
             ),
             now=now,
         )
-        self._update_run(
-            run.id,
-            status=WorkflowStatus.FAILED,
-            stage=run.stage,
-            pending_action="investigate",
-            now=now,
-        )
+        if candidate_key is None:
+            # Issue #35 R3 (review P0-1 + P0-2): the Base/background exhaustion
+            # point persists both the FAILED state and the durable ``base_scan``
+            # network retry row in a single BEGIN IMMEDIATE transaction, so the
+            # recovery dispatcher has a due row to resume and the bounded
+            # Retry-After (embedded in last_error) sets ``next_retry_at``.
+            # Candidate-scoped T-2 work never lands here: its durable retry path
+            # is the #55 requeue (``requeue_retryable_t2_occurrence``), which owns
+            # the ``t2_candidate`` sidecar gate.
+            with self.operations.storage.transaction() as conn:
+                timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+                conn.execute(
+                    "UPDATE workflow_runs SET status = ?, stage = ?, "
+                    "pending_action = ?, updated_at = ? WHERE id = ?",
+                    (
+                        WorkflowStatus.FAILED.value,
+                        run.stage.value,
+                        "investigate",
+                        timestamp,
+                        run.id,
+                    ),
+                )
+                persist_base_scan_retry_later(
+                    conn,
+                    workflow_id=run.id,
+                    retry_reason=str(run.last_error or "transient_network_failure"),
+                    now=now,
+                )
+        else:
+            # Candidate-scoped work: just update the run state (no retry row).
+            self._update_run(
+                run.id,
+                status=WorkflowStatus.FAILED,
+                stage=run.stage,
+                pending_action="investigate",
+                now=now,
+            )
         # required_action="none" lets the caller's advance loop observe
         # the persisted FAILED state and return control to the scheduler.
         return self._result(
@@ -3697,6 +3736,17 @@ def _recommended_strategy_ids(value: Any) -> list[str]:
 def _safe_operation_error(exc: Exception) -> str:
     if isinstance(exc, SafeOperatorError):
         return f"{exc.code}: {exc.public_message}"
+    retry_after = getattr(exc, "retry_after_seconds", None)
+    if retry_after is not None:
+        # Issue #35 R3 (P0-1): a bounded venue Retry-After captured by the
+        # safe-read exhaustion is carried through the sanitized message so
+        # the durable base retry row can derive next_retry_at from it
+        # (extract_retry_after_seconds). The exception's other details
+        # stay masked exactly as before.
+        return (
+            f"{type(exc).__name__}: operation failed "
+            f"(retry_after={float(retry_after):g})"
+        )
     return f"{type(exc).__name__}: operation failed"
 
 
@@ -3864,3 +3914,117 @@ def _utc_datetime(value: datetime) -> datetime:
     if value.tzinfo is None or value.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     return value.astimezone(UTC)
+
+
+# ---------- Issue #35/#49 shared retry-later classifier & helpers ----------
+
+# Issue #35 R3 (review P0/P1-4): DeterministicPublicDataError is explicitly
+# NOT classified as retry-later. Non-retryable 4xx (401, 403, 404, 422, etc.)
+# fail immediately and do NOT cross the workflow boundary as retry-later.
+# This prevents deterministic failures from entering durable network recovery.
+_RETRY_LATER_ERROR_PREFIXES = (
+    "PublicDataUnavailable",
+    "TimeoutException",
+    "httpx.TimeoutException",
+    "httpx.ConnectTimeout",
+    "httpx.ReadTimeout",
+    "httpx.WriteTimeout",
+    "httpx.PoolTimeout",
+    "httpx.RemoteProtocolError",
+    "ConnectionError",
+    "ConnectionResetError",
+    "ConnectionRefusedError",
+)
+
+_DETERMINISTIC_ERROR_PREFIXES = (
+    "DeterministicPublicDataError",  # Non-retryable 4xx, not retry-later
+)
+
+
+def is_retry_later_error(last_error: str | None) -> bool:
+    """Module-level #49 retry-later classifier.
+
+    Determines whether a workflow failure from last_error is transient
+    infrastructure/network/public-data trouble that a later
+    scheduler occurrence may retry. Used by the Base recovery outcome
+    classifier (issue #35 R3 P0-4) and the service method.
+
+    Issue #35 R3 (review P0/P1-4): Explicitly excludes
+    DeterministicPublicDataError (non-retryable 4xx) from retry-later
+    classification, so deterministic failures do NOT enter durable
+    network recovery.
+    """
+    if not last_error:
+        return False
+    # Exclude deterministic errors first
+    for p in _DETERMINISTIC_ERROR_PREFIXES:
+        if last_error.startswith(p) or p in last_error:
+            return False
+    # Then check if it matches retry-later patterns
+    return any(
+        last_error.startswith(p) or p in last_error for p in _RETRY_LATER_ERROR_PREFIXES
+    )
+
+
+def extract_retry_after_seconds(last_error: str | None) -> float | None:
+    """Extract the server-provided Retry-After value from last_error.
+
+    Issue #35 R3 P0-1: PublicDataUnavailable retries capture the
+    bounded Retry-After header and embed it into the exception message as
+    "(retry_after=NNN)". The base retry persistence path must consume
+    this to set the next_retry_at. Returns None if not found.
+    """
+    if not last_error:
+        return None
+    m = re.search(r"\(retry_after=(\d+(?:\.\d+)?)\)", last_error)
+    if not m:
+        return None
+    try:
+        val = float(m.group(1))
+        if val < 0:
+            return None
+        return val
+    except ValueError:
+        return None
+
+
+def persist_base_scan_retry_later(
+    conn: sqlite3.Connection,
+    *,
+    workflow_id: str,
+    retry_reason: str,
+    now: datetime,
+) -> None:
+    """Persist/advance the durable ``base_scan`` network retry row.
+
+    Issue #35 R3 (review P0-1): this is the production exhaustion path —
+    a Base/background workflow whose safe-read retries exhausted with a
+    retry-later-classified failure. Must be called inside the caller's
+    write transaction (the same one persisting the FAILED workflow
+    state) so the workflow row and the durable retry row commit
+    atomically.
+
+    The scope key is the owning workflow id: stable across retries, so
+    a continuing outage advances one row's cross-occurrence backoff
+    (5m → 15m → 30m → 60m cap) instead of duplicating rows per
+    occurrence. A bounded server ``Retry-After`` embedded in the failure
+    message (``(retry_after=NNN)``, capped) wins over the schedule.
+    Recovery of the same workflow later clears the row
+    (:func:`trader.net_recovery.clear_network_retry`).
+    """
+    from trader.net_recovery import (
+        FAILURE_DOMAIN_PROXY,
+        RETRY_KIND_BASE_SCAN,
+        persist_retry_later,
+    )
+
+    persist_retry_later(
+        conn,
+        failure_domain=FAILURE_DOMAIN_PROXY,
+        retry_kind=RETRY_KIND_BASE_SCAN,
+        scope_key=workflow_id,
+        retry_reason=retry_reason,
+        now=now,
+        workflow_id=workflow_id,
+        retry_after_seconds=extract_retry_after_seconds(retry_reason),
+    )

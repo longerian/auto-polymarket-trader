@@ -44,6 +44,43 @@
     missed/诊断照常报告，绝不转成 NO_REPLY。
     绝不创建/修改/删除 cron 或 one-shot 任务。
 
+- name: "Polymarket Base recovery dispatcher"
+  id: "recovery-dispatcher-fixed"  # operator-assigned UUID on registration
+  schedule:
+    kind: cron
+    expr: "*/15 * * * *"  # every 15 minutes
+    tz: Asia/Shanghai
+  sessionTarget: isolated  # tick 无状态，权威在 SQLite
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+  deleteAfterRun: false
+  timeoutSeconds: 900
+  prompt_file: prompts/recovery-dispatch.md
+  # ⚠️ Issue #35 R3 (review P1-6): fixed recurring recovery job contract.
+  # 连续 2 次失败即告警到 #polymarket，1 小时冷却；注册/更新 job 时由
+  # operator 在 gateway 侧生效，字段契约见 docs/automation.md "Failure alerts"。
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
+  description: >
+    固定 Base recovery 调度器（Issue #35）：每 15 分钟认领并执行 Base scan retry
+    重试工作（python trader.py recovery-dispatch --now --json）。该调度器是
+    无状态 worker，权威状态在 SQLite 的 network_retries 表。只处理
+    base_scan retry 行（绝不处理 t2_candidate 侧车——那些是被动 gate，
+    归 t2-dispatch 独占）。两阶段 #55 模式：(1) BEGIN IMMEDIATE 认领事务
+    提交租约；(2) worker 在事务外执行 daily_run(workflow_id=...)，
+    (3) 短事务 CAS 校验租约所有权后 finalize。成功时清除 retry 行并
+    诊断；transient 失败时推进 backoff (5m/15m/30m/60m cap)；
+    deterministic 失败清除 gate 且不再重试。
+    真正的空 tick（无 due 重试行、本次 session 未处理任何行）最终响应
+    必须精确为字面 NO_REPLY（gateway 结构性抑制，delivered=false）；
+    已处理行后再遇队列空仍照常报告，绝不转成 NO_REPLY。
+    绝不创建/修改/删除 cron 或 one-shot 任务。
+
 - name: "Polymarket 每日扫描（每6小时：00/06/12/18）"
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
   schedule:

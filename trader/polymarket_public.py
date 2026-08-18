@@ -59,6 +59,39 @@ class PublicDataUnavailable(RuntimeError):
     pass
 
 
+class DeterministicPublicDataError(RuntimeError):
+    """Deterministic public-data error that is NOT retry-later.
+
+    Issue #35 R3 (review P0/P1-4): non-retryable 4xx responses
+    (401, 403, 404, etc.) fail immediately and do NOT cross the
+    workflow boundary as retry-later. This distinct error type is
+    NOT classified as retry-later by #49, so deterministic failures
+    surface immediately without entering durable network recovery.
+    """
+    pass
+
+
+def public_data_unavailable_error(
+    retry_after_seconds: float | None = None,
+) -> PublicDataUnavailable:
+    """Exhausted safe-read error carrying the bounded Retry-After.
+
+    Issue #35 R3 (review P0-1): when the venue provided a bounded
+    ``Retry-After``, the value is embedded in the message as
+    ``(retry_after=NNN)`` so the workflow persistence layer — which only
+    ever sees the stringified ``last_error`` — can derive the durable
+    ``next_retry_at`` (via ``extract_retry_after_seconds``). The value is
+    also attached as the ``retry_after_seconds`` attribute. Without a
+    server value the message stays exactly ``"public data unavailable"``.
+    """
+    message = "public data unavailable"
+    if retry_after_seconds is not None:
+        message += f" (retry_after={float(retry_after_seconds):g})"
+    error = PublicDataUnavailable(message)
+    error.retry_after_seconds = retry_after_seconds  # type: ignore[attr-defined]
+    return error
+
+
 @dataclass(frozen=True)
 class _ParsedOutcome:
     outcome: Outcome
@@ -111,24 +144,75 @@ class PublicPolymarket:
         )
 
     def request_json(self, url: str, *, params: dict[str, Any] | None = None) -> Any:
+        """Safe public GET with issue #35 short bounded local retry.
+
+        Classification is structural (real ``httpx`` exception classes plus
+        transient status codes 429/502/503/504). A bounded ``Retry-After``
+        from the venue is captured and attached to the exhaustion error so
+        the owning workflow layer can persist a durable retry-later row
+        with a server-informed ``next_retry_at``. Non-retryable 4xx fails
+        immediately via DeterministicPublicDataError which does NOT cross
+        the workflow boundary as retry-later (issue #35 R3 P0/P1-4). Total
+        in-process delay budget stays in the single-digit-second range, never
+        minutes.
+        """
+        from trader.net_retry import (
+            is_retryable_exception,
+            is_retryable_http_status,
+        )
+
         delays = (0.25, 0.50)
         last_error: BaseException | None = None
+        retry_after_seconds: float | None = None
         for attempt in range(3):
             try:
                 response = self.http.get(url, params=params)
-                if response.status_code == 429 or response.status_code >= 500:
+                if is_retryable_http_status(response.status_code):
+                    header = getattr(response, "headers", None)
+                    if header is not None:
+                        raw_after = header.get("Retry-After")
+                        if raw_after is not None:
+                            try:
+                                retry_after_seconds = max(
+                                    retry_after_seconds or 0.0, float(raw_after)
+                                )
+                            except ValueError:
+                                pass
                     raise _RetryableStatus(response.status_code)
                 if response.status_code >= 400:
+                    # Issue #35 R3 (review P0/P1-4): non-retryable 4xx
+                    # (401, 403, 404, 422, etc.) fail immediately via a
+                    # distinct error that is NOT classified as retry-later.
+                    # This prevents deterministic failures from entering
+                    # durable network recovery.
+                    status_code = response.status_code
+                    if status_code not in {429, 502, 503, 504, 500}:
+                        reason = getattr(response, "reason_phrase", "") or ""
+                        raise DeterministicPublicDataError(
+                            f"HTTP {status_code}{': ' + reason if reason else ''}"
+                        )
                     response.raise_for_status()
                 return response.json()
-            except (httpx.TimeoutException, _RetryableStatus) as exc:
+            except _RetryableStatus as exc:
                 last_error = exc
                 if attempt == 2:
                     break
                 self._delay(delays[attempt])
+            except httpx.HTTPStatusError as exc:
+                # Already raised above for non-retryable 4xx; this
+                # catches any remaining HTTPStatusError from raise_for_status.
+                reason = getattr(exc.response, "reason_phrase", "") or ""
+                raise DeterministicPublicDataError(
+                    f"HTTP {exc.response.status_code}{': ' + reason if reason else ''}"
+                ) from exc
             except httpx.HTTPError as exc:
-                raise PublicDataUnavailable("public data unavailable") from exc
-        raise PublicDataUnavailable("public data unavailable") from last_error
+                if not is_retryable_exception(exc):
+                    raise public_data_unavailable_error() from exc
+                last_error = exc
+                if attempt == 2:
+                    break
+                self._delay(delays[attempt])
+        raise public_data_unavailable_error(retry_after_seconds) from last_error
 
     def scan(
         self,
@@ -434,6 +518,18 @@ class PublicPolymarket:
             self.sleep(seconds)
 
     def request_books(self, token_ids: list[str]) -> Any:
+        """Safe POST for CLOB books with issue #35 short bounded local retry.
+
+        Issue #35 R3 (review P0/P1-4): non-retryable 4xx (401, 403, 404, etc.)
+        fail immediately via DeterministicPublicDataError which does NOT
+        cross the workflow boundary as retry-later. This prevents deterministic
+        failures from entering durable network recovery.
+        """
+        from trader.net_retry import (
+            is_retryable_exception,
+            is_retryable_http_status,
+        )
+
         delays = (0.50, 1.00)
         last_error: BaseException | None = None
         for attempt in range(3):
@@ -442,26 +538,35 @@ class PublicPolymarket:
                     f"{CLOB}/books",
                     json=[{"token_id": token_id} for token_id in token_ids],
                 )
-                if response.status_code == 429 or response.status_code >= 500:
-                    raise _RetryableStatus(response.status_code)
-                if response.status_code >= 400:
-                    response.raise_for_status()
+                status_code = response.status_code
+                if is_retryable_http_status(status_code):
+                    raise _RetryableStatus(status_code)
+                if status_code >= 400:
+                    # Issue #35 R3 (review P0/P1-4): non-retryable 4xx
+                    # (401, 403, 404, 422, etc.) fail immediately via a
+                    # distinct error that is NOT classified as retry-later.
+                    reason = getattr(response, "reason_phrase", "") or ""
+                    raise DeterministicPublicDataError(
+                        f"HTTP {status_code}{': ' + reason if reason else ''}"
+                    )
                 data = response.json()
                 # Verify books are not empty (bids/asks can be [] but book must exist)
                 if not data or not isinstance(data, list):
                     raise _RetryableStatus(503)
                 return data
-            except (httpx.TimeoutException, _RetryableStatus) as exc:
+            except _RetryableStatus as exc:
                 last_error = exc
                 if attempt == 2:
                     break
                 self._delay(delays[attempt])
             except httpx.HTTPError as exc:
+                if not is_retryable_exception(exc):
+                    raise public_data_unavailable_error() from exc
                 last_error = exc
                 if attempt == 2:
                     break
                 self._delay(delays[attempt])
-        raise PublicDataUnavailable("public data unavailable") from last_error
+        raise public_data_unavailable_error() from last_error
 
 
 class _RetryableStatus(Exception):
