@@ -72,6 +72,12 @@ def is_retryable_exception(exc: BaseException) -> bool:
       request was not confirmed delivered — connect errors and pool
       issues; write-timeout ambiguity is irrelevant for reads because a
       GET has no side effect)
+    * Issue #35 R5 (review P1-5): read-side proxy/network transport
+      failures — ``httpx.ProxyError`` (the issue's core failure mode:
+      upstream proxy instability) and ``httpx.NetworkError`` reads that
+      died mid-response — are transient for safe reads ONLY. They must
+      never be retried on execution write paths (order submit/cancel/
+      replace/reprice stay zero-generic-retry).
     """
     if isinstance(exc, httpx.TimeoutException):
         return True
@@ -80,6 +86,10 @@ def is_retryable_exception(exc: BaseException) -> bool:
     if isinstance(exc, (httpx.ConnectError, httpx.PoolTimeout)):
         return True
     if isinstance(exc, httpx.RemoteProtocolError):
+        return True
+    # Issue #35 R5 (review P1-5): read-side proxy/network transport
+    # failures are transient for safe reads only (see docstring).
+    if isinstance(exc, (httpx.ProxyError, httpx.NetworkError)):
         return True
     return False
 

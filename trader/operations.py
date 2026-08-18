@@ -2366,6 +2366,7 @@ class DailyOperationsService:
                         workflow_id=run.id,
                         retry_reason=str(failed.last_error or "transient_network_failure"),
                         now=now,
+                        hours=self.horizon_hours,
                     )
             self._set_pending(run.id, "investigate", now)
             return None, self._result(
@@ -2500,6 +2501,7 @@ class DailyOperationsService:
                     workflow_id=run.id,
                     retry_reason=str(run.last_error or "transient_network_failure"),
                     now=now,
+                    hours=self.horizon_hours,
                 )
         else:
             # Candidate-scoped work: just update the run state (no retry row).
@@ -3994,6 +3996,7 @@ def persist_base_scan_retry_later(
     workflow_id: str,
     retry_reason: str,
     now: datetime,
+    hours: int | None = None,
 ) -> None:
     """Persist/advance the durable ``base_scan`` network retry row.
 
@@ -4011,6 +4014,13 @@ def persist_base_scan_retry_later(
     message (``(retry_after=NNN)``, capped) wins over the schedule.
     Recovery of the same workflow later clears the row
     (:func:`trader.net_recovery.clear_network_retry`).
+
+    Issue #35 R5 (review P0-1): ``hours`` records the ORIGINAL Base
+    occurrence horizon (the service's ``horizon_hours``) in the row's
+    payload so recovery-dispatch resumes with the same candidate
+    universe instead of deriving a horizon from trading config —
+    resuming a 48h Base workflow with ``trading.t2_hours`` (2) would
+    silently shrink prepare_t24's universe to the T-2 window.
     """
     from trader.net_recovery import (
         FAILURE_DOMAIN_PROXY,
@@ -4027,4 +4037,5 @@ def persist_base_scan_retry_later(
         now=now,
         workflow_id=workflow_id,
         retry_after_seconds=extract_retry_after_seconds(retry_reason),
+        payload={"hours": int(hours)} if hours is not None else None,
     )

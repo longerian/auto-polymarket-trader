@@ -90,6 +90,10 @@ class _SleepRecorder:
         httpx.TimeoutException("generic timeout"),
         httpx.ConnectError("connection refused"),
         httpx.RemoteProtocolError("peer closed"),
+        # Issue #35 R5 (review P1-5): read-side proxy/network transport
+        # failures are transient for safe reads (real httpx classes).
+        httpx.ProxyError("proxy tunnel refused"),
+        httpx.ReadError("read failed mid-response"),
     ],
 )
 def test_issue35_real_httpx_transient_classes_retryable(exc):
@@ -333,6 +337,7 @@ class _Issue35BaseOutageActions:
         )
         self.retry_after = retry_after
         self.failing = True
+        self.prepare_hours: list[int] = []
         self.sync_calls = 0
 
     def for_background(self):
@@ -352,6 +357,17 @@ class _Issue35BaseOutageActions:
         return {"ready": True}
 
     def prepare_t24(self, hours, now, *, excluded_market_ids=()):
+        # Issue #35 R5 (review P0-1): mirror the REAL scanner's horizon
+        # semantics — prepare_daily_run scans
+        # starts_before=now + timedelta(hours=hours), so only candidates
+        # whose kickoff falls inside the requested horizon window are
+        # included. The old fake accepted ANY horizon, hiding the
+        # universe-shrinking bug (a 2h resume produced an empty manifest
+        # instead of an assertion failure).
+        self.prepare_hours.append(int(hours))
+        if int(hours) <= 0:
+            raise ValueError(f"horizon must be positive, got {hours}")
+        horizon_end = now + timedelta(hours=hours)
         self.run_dir.mkdir(parents=True, exist_ok=True)
         manifest = self._daily["DailyManifest"](
             run_id="r1",
@@ -374,6 +390,7 @@ class _Issue35BaseOutageActions:
                 )
                 for key, market_id, kickoff in self.candidates
                 if market_id not in excluded_market_ids
+                and now < kickoff <= horizon_end
             ),
         )
         candidates_json = self.run_dir / "candidates.json"
@@ -677,6 +694,152 @@ def test_issue35_base_scan_recovers_before_next_6h_slot(tmp_path):
             ).fetchone()["status"]
             == "resolved"
         )
+    finally:
+        storage.close()
+
+
+def test_issue35_recovery_resume_preserves_base_48h_horizon(tmp_path):
+    """P0-1 (review 4959356522): the production recovery resume must use
+    the ORIGINAL Base scan horizon (48h canonical), never trading.t2_hours
+    (2h). Driven through the REAL ``CodexTraderApp.recovery_dispatch()``
+    WITHOUT an injected resume runner: a first-failure Base workflow at
+    SYNCING enters durable recovery, the fault repairs before the next
+    due tick, and the resumed ``prepare_t24`` must receive the same 48h
+    universe as the normal Base occurrence (the tightened fake raises
+    AssertionError on any shrunken horizon).
+    """
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    try:
+        actions = _Issue35BaseOutageActions(
+            _tmp_root_of(storage), retry_after=300.0, now=NOW
+        )
+        # First-failure persistence through the REAL service path.
+        service = DailyOperationsService(OperationsStorage(storage), actions)
+        created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+        assert (
+            storage.conn.execute(
+                "SELECT COUNT(*) FROM network_retries WHERE retry_kind = 'base_scan' "
+                "AND workflow_id = ?",
+                (created.workflow_id,),
+            ).fetchone()[0]
+            == 1
+        )
+
+        # Real CLI app wired like production (no injected resume_runner).
+        cfg = tmp_path / "cfg.toml"
+        cfg.write_text(_CLI_CONFIG, encoding="utf-8")
+
+        def operations_builder(app, hours):
+            return DailyOperationsService(
+                OperationsStorage(app.storage), actions, horizon_hours=hours
+            )
+
+        app = CodexTraderApp(
+            config_path=cfg,
+            db_path=tmp_path / "trader.db",
+            operations_builder=operations_builder,
+            wall_clock=lambda: NOW,
+        )
+        try:
+            actions.failing = False  # the outage repairs before the tick
+            result = app.recovery_dispatch(
+                now_tick=True,
+                inspect_only=False,
+                now=NOW + timedelta(minutes=5, seconds=30),
+            )
+            assert result["resumed_ok"] == 1
+            # The production resume ran prepare_t24 with the canonical
+            # Base horizon (payload-persisted or the constant) — the
+            # tightened fake would have raised on anything < 48.
+            assert actions.seen_prepare_hours, "resume must reach prepare_t24"
+            assert all(h == 48 for h in actions.seen_prepare_hours)
+        finally:
+            app.storage.close()
+    finally:
+        storage.close()
+
+
+def test_issue35_continuing_outage_via_real_classifier_stops_session(tmp_path):
+    """P0-2 (review 4959356522): the PRODUCTION ``_resume_base``
+    classifier must not report recovery for a still-down network when
+    the #49-preserved workflow is ACTIVE (first/second transient
+    failure). Driven through the REAL ``CodexTraderApp.recovery_dispatch()``
+    WITHOUT an injected resume runner; the fake network stays down at
+    the next due tick:
+    resumed_ok == 0; session_action == 'stop'; the durable row remains
+    (advanced exactly once by this episode); the network diagnostic
+    stays open.
+    """
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    try:
+        actions = _Issue35BaseOutageActions(
+            _tmp_root_of(storage), retry_after=300.0, now=NOW
+        )
+        service = DailyOperationsService(OperationsStorage(storage), actions)
+        created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+        assert (
+            storage.conn.execute(
+                "SELECT COUNT(*) FROM network_retries WHERE retry_kind = 'base_scan'"
+            ).fetchone()[0]
+            == 1
+        )
+
+        cfg = tmp_path / "cfg.toml"
+        cfg.write_text(_CLI_CONFIG, encoding="utf-8")
+
+        def operations_builder(app, hours):
+            return DailyOperationsService(
+                OperationsStorage(app.storage), actions, horizon_hours=hours
+            )
+
+        app = CodexTraderApp(
+            config_path=cfg,
+            db_path=tmp_path / "trader.db",
+            operations_builder=operations_builder,
+            wall_clock=lambda: NOW,
+        )
+        try:
+            # Network STILL down at the next due tick (failing stays
+            # True): the production resume re-exhausts, the workflow
+            # stays ACTIVE + transient last_error (#49 semantics), and
+            # the classifier must report transient — never resumed_ok.
+            result = app.recovery_dispatch(
+                now_tick=True,
+                inspect_only=False,
+                now=NOW + timedelta(minutes=5, seconds=30),
+            )
+            assert result["resumed_ok"] == 0
+            assert result["session_action"] == "stop"
+            # The durable row remains for the next fixed tick; exactly
+            # one row for this workflow (advanced, not duplicated).
+            rows = app.storage.conn.execute(
+                "SELECT retry_count, workflow_id FROM network_retries "
+                "WHERE retry_kind = 'base_scan'"
+            ).fetchall()
+            assert len(rows) == 1
+            assert str(rows[0]["workflow_id"]) == created.workflow_id
+            assert int(rows[0]["retry_count"]) >= 1
+            # The network diagnostic is still open — the outage persists.
+            diag = app.storage.conn.execute(
+                "SELECT status FROM diagnostics WHERE code = "
+                "'network_retry_pending' AND scope_id = ?",
+                (created.workflow_id,),
+            ).fetchone()
+            assert diag is not None and str(diag["status"]) == "open"
+        finally:
+            app.storage.close()
     finally:
         storage.close()
 
@@ -1164,7 +1327,9 @@ def test_issue35_cli_recovery_dispatch_inspect_and_tick(tmp_path, capsys):
         # A REAL owning Base workflow driven into exhausted retry-later
         # through the app's own operations service (the same service the
         # recovery tick's daily-run resume uses).
-        service = operations_builder(app, 2)
+        # Production shape: the Base occurrence scans the 48h universe
+        # (R5 P0-1 — never a 2h T-2 horizon for Base work).
+        service = operations_builder(app, 48)
         from trader.operations_models import WorkflowSource as _WS
 
         created = service.create(source=_WS.AUTOMATION, now=NOW)
@@ -1228,18 +1393,20 @@ def test_issue35_cli_recovery_dispatch_inspect_and_tick(tmp_path, capsys):
         ).fetchone()
         assert str(wf_row["status"]) != "failed"
         # Only the Base row is cleared; T-2 row remains for t2-dispatch/reconcile.
+        # R5 (review P1-4): the worker-facing due/inspect view is
+        # base_scan-only — the still-gated T-2 sidecar is NOT recovery
+        # surface (it must never defeat the empty-tick NO_REPLY contract).
         inspect = app.recovery_dispatch(
             inspect_only=True, now_tick=False, now=after_cutoff
         )
-        assert inspect["due"] == [  # T-2 row still due for T-2 authority
-            {
-                "failure_domain": "polymarket_proxy",
-                "retry_kind": "t2_candidate",
-                "scope_key": "t2-cli-run",
-                "retry_count": 0,
-                "next_retry_at": "2026-08-17T11:55:00Z",
-            }
-        ]
+        assert inspect["due"] == []
+        # The T-2 gate itself is still durable and untouched.
+        assert (
+            app.storage.conn.execute(
+                "SELECT COUNT(*) FROM network_retries WHERE retry_kind = 't2_candidate'"
+            ).fetchone()[0]
+            == 1
+        )
 
         # P0-3 (review 4957297528): cutoff/missed terminalization is
         # owned by the AUTHORITATIVE t2-dispatch reconcile path under the

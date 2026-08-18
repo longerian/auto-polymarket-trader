@@ -59,6 +59,9 @@ class RecoveryDispatchReport:
     """One recovery tick outcome."""
 
     now: datetime
+    # Base-only worker view (issue #35 R5 review P1-4): a due T-2
+    # sidecar must never make this dispatcher report due > 0 — its due/
+    # inspect surface is base_scan-filtered, mirroring the claim filter.
     due: tuple[NetworkRetryRow, ...]
     claimed: tuple[NetworkRetryRow, ...]
     resumed_ok: tuple[NetworkRetryRow, ...]  # transient: recovered + cleared
@@ -94,6 +97,11 @@ def recovery_dispatch_tick(
 ) -> RecoveryDispatchReport:
     """One recovery tick: claim due Base rows, resume base work.
 
+    Issue #35 R5 (review P1-4): the due/inspect surface is
+    base_scan-filtered — a due T-2 sidecar must never make recovery
+    output ``due > 0`` (T-2 pacing/claims are t2-dispatch authority and
+    would otherwise break the empty-tick NO_REPLY delivery contract).
+
     Issue #35 R3 (review P0-2 + P0-3) two-phase flow, the #55 pattern:
 
     1. **Claim** — ``claim_due_network_retries_atomic`` opens a real
@@ -120,7 +128,15 @@ def recovery_dispatch_tick(
        owner's outcome stands.
     """
     now = now.astimezone(UTC)
-    due = tuple(due_network_retries(conn, now=now))
+    # Issue #35 R5 (review P1-4): the worker-facing due/inspect view is
+    # base_scan-only — a due T-2 passive gate is recovery chatter about
+    # work this dispatcher does not own (and would defeat the empty-tick
+    # NO_REPLY delivery contract).
+    due = tuple(
+        due_network_retries(
+            conn, now=now, retry_kinds=(RETRY_KIND_BASE_SCAN,)
+        )
+    )
     # Issue #35 R4 (review P0-3): claim Base retry rows ONLY. T-2
     # candidate sidecars are never claimed here — not even transiently —
     # so the recovery poll can never perturb T-2 pacing, claims, or

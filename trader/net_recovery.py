@@ -247,22 +247,42 @@ def _row_from(r: sqlite3.Row) -> NetworkRetryRow:
 
 
 def due_network_retries(
-    conn: sqlite3.Connection, *, now: datetime
+    conn: sqlite3.Connection,
+    *,
+    now: datetime,
+    retry_kinds: tuple[str, ...] | None = None,
 ) -> list[NetworkRetryRow]:
     """All durable retry-later rows whose ``next_retry_at <= now``.
 
     Read-only view; execution requires :func:`claim_due_network_retries_atomic`.
+    ``retry_kinds`` restricts the view (Issue #35 R5 review P1-4: the
+    recovery worker's due/inspect surface is base_scan-only so a due
+    T-2 passive gate can never surface as recovery work); ``None`` lists
+    every kind (diagnostic use).
     """
     now = now.astimezone(UTC)
-    rows = conn.execute(
-        """
-        SELECT * FROM network_retries
-        WHERE next_retry_at <= ?
-          AND (lease_expires_at IS NULL OR lease_expires_at <= ?)
-        ORDER BY next_retry_at
-        """,
-        (_stamp(now), _stamp(now)),
-    ).fetchall()
+    if retry_kinds is None:
+        rows = conn.execute(
+            """
+            SELECT * FROM network_retries
+            WHERE next_retry_at <= ?
+              AND (lease_expires_at IS NULL OR lease_expires_at <= ?)
+            ORDER BY next_retry_at
+            """,
+            (_stamp(now), _stamp(now)),
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            """
+            SELECT * FROM network_retries
+            WHERE next_retry_at <= ?
+              AND (lease_expires_at IS NULL OR lease_expires_at <= ?)
+              AND retry_kind IN (%s)
+            ORDER BY next_retry_at
+            """
+            % ",".join("?" for _ in retry_kinds),
+            (_stamp(now), _stamp(now), *retry_kinds),
+        ).fetchall()
     return [_row_from(r) for r in rows]
 
 

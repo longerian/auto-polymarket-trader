@@ -26,6 +26,7 @@ from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
 from trader.config import load_config
 from trader.daily import (
+    BASE_SCAN_HORIZON_HOURS,
     RUN_ID_PATTERN,
     finalize_daily_run,
     finalize_t2_run,
@@ -96,6 +97,27 @@ def _format_sync_summary(summary: Any, cash_reconciliation: Any | None = None) -
             f" cash_reconcile_ambiguous={cash_reconciliation.ambiguous}"
         )
     return message
+
+
+def _base_retry_horizon_hours(row) -> int:
+    """Issue #35 R5 (review P0-1): the horizon a Base recovery resume uses.
+
+    Prefers the ORIGINAL occurrence ``hours`` persisted in the Base retry
+    payload (written by ``persist_base_scan_retry_later`` from the
+    service's ``horizon_hours``); falls back to the canonical Base scan
+    horizon constant for legacy rows persisted before the payload existed.
+    NEVER derives the horizon from ``trading.t2_hours``.
+    """
+    try:
+        payload = json.loads(row.payload_json) if row.payload_json else {}
+    except (ValueError, TypeError):
+        payload = {}
+    if not isinstance(payload, dict):
+        payload = {}
+    hours = payload.get("hours")
+    if isinstance(hours, int) and not isinstance(hours, bool) and hours > 0:
+        return hours
+    return BASE_SCAN_HORIZON_HOURS
 
 
 class CodexTraderApp:
@@ -774,10 +796,12 @@ class CodexTraderApp:
         Stateless over durable ``network_retries`` state: atomically claims
         due rows under a lease, resumes the exact original Base workflow
         through the existing ``daily_run(workflow_id=...)`` continuation,
-        advances backoff on continuing outages, and routes past-cutoff T-2
-        rows through the authoritative ``_mark_t2_missed`` path. Never
-        sleeps, never creates dynamic crons, never touches a remote write
-        path. T-2 claims stay exclusively with ``t2-dispatch``.
+        and advances backoff on continuing outages. T-2 sidecars are
+        passive gates left exclusively to ``t2-dispatch`` /
+        ``reconcile_t2_occurrences()`` (never claimed, advanced, or
+        terminalized here), and the due/inspect view is base_scan-only.
+        Never sleeps, never creates dynamic crons, never touches a remote
+        write path. T-2 claims stay exclusively with ``t2-dispatch``.
         """
         from trader.net_recovery import (
             due_network_retries,
@@ -787,7 +811,13 @@ class CodexTraderApp:
         conn = self.storage.conn
         moment = now or datetime.now(UTC)
         if inspect_only:
-            due = due_network_retries(conn, now=moment)
+            # Issue #35 R5 (review P1-4): the worker-facing inspect view is
+            # base_scan-only, matching the recovery dispatcher's authority.
+            from trader.net_recovery import RETRY_KIND_BASE_SCAN
+
+            due = due_network_retries(
+                conn, now=moment, retry_kinds=(RETRY_KIND_BASE_SCAN,)
+            )
             return {
                 "command": "recovery-dispatch",
                 "mode": "inspect",
@@ -824,6 +854,15 @@ class CodexTraderApp:
             ``required_action='investigate'``; a genuinely completed one
             derives ``required_action='none'`` — the old string parsing
             had exactly those two backwards.
+
+            Issue #35 R5 (reviews P0-1 + P0-2 4959356522): the resume
+            uses the ORIGINAL Base occurrence horizon persisted in the
+            retry payload (fallback: the canonical Base scan horizon
+            constant), NEVER ``trading.t2_hours``. And classification
+            derives from post-resume evidence INCLUDING transient
+            ``last_error`` / pending retry obligation — an ACTIVE
+            workflow with a newly persisted retry-later failure is NOT
+            recovered.
             """
             if resume_runner is not None:
                 return resume_runner(row)
@@ -832,7 +871,7 @@ class CodexTraderApp:
             self.daily_run(
                 workflow_id=row.workflow_id,
                 source="automation",
-                hours=int(self.config.trading.t2_hours),
+                hours=_base_retry_horizon_hours(row),
                 remote_writes_allowed=False,
             )
             # Load authoritative workflow state after the resume attempt.
@@ -851,8 +890,19 @@ class CodexTraderApp:
             # Deterministic FAILED/BLOCKED → stop retrying, clear gate.
             if status in (WorkflowStatus.FAILED, WorkflowStatus.BLOCKED):
                 return (False, False)
-            # Otherwise (ACTIVE/WAITING/COMPLETED ...) → progressed or
-            # terminal-success: recovered, clear the gate.
+            # Issue #35 R5 (review P0-1 4959356522): status alone cannot classify a
+            # continuing outage. R4's first/second transient failure keeps the
+            # workflow ACTIVE + pending_action='investigate' with a transient
+            # last_error and RE-PERSISTS the durable retry row; a clean stage
+            # progression clears last_error (complete_stage sets last_error=NULL).
+            # So any post-resume row still carrying retry-later-classified evidence
+            # means THIS resume just failed transiently again: not recovered —
+            # advance the backoff and stop this occurrence. Never force the
+            # workflow to FAILED early just to simplify classification (#49).
+            if is_retry_later_error(last_error):
+                return (False, True)
+            # Otherwise (ACTIVE/WAITING/COMPLETED with cleared transient evidence)
+            # → progressed: recovered, clear the gate.
             return (True, False)
 
         report = recovery_dispatch_tick(
@@ -1734,7 +1784,7 @@ def _build_parser() -> argparse.ArgumentParser:
     daily_run.add_argument(
         "--source", choices=("interactive", "automation"), default="interactive"
     )
-    daily_run.add_argument("--hours", type=int, default=48)
+    daily_run.add_argument("--hours", type=int, default=BASE_SCAN_HORIZON_HOURS)
     daily_run.add_argument("--read-only", action="store_true")
     daily_run.add_argument("--json", action="store_true")
 
@@ -1798,24 +1848,24 @@ def _build_parser() -> argparse.ArgumentParser:
     recovery_dispatch = subcommands.add_parser(
         "recovery-dispatch",
         help=(
-            "fixed recurring recovery dispatcher tick over durable "
+            "fixed recurring recovery dispatcher tick over durable Base "
             "network retry-later state (issue #35; SQLite authority; "
-            "deadline-aware terminalization; never a remote write)"
+            "Base-scan only; never a remote write)"
         ),
     )
     recovery_dispatch.add_argument(
         "--now",
         action="store_true",
         help=(
-            "run one recovery tick: consume due retry-later rows "
-            "(terminalize T-2 rows past their usable cutoff; report "
-            "remaining due rows for the operator retry wiring)"
+            "run one recovery tick: claim due Base retry rows, resume the "
+            "owning Base workflow, finalize (clear/advance) — T-2 sidecars "
+            "stay with t2-dispatch"
         ),
     )
     recovery_dispatch.add_argument(
         "--inspect",
         action="store_true",
-        help="read-only listing of due durable retry-later state",
+        help="read-only listing of due durable Base retry-later state",
     )
     recovery_dispatch.add_argument("--json", action="store_true")
 
