@@ -41,6 +41,7 @@ from trader.net_recovery import (
     claim_due_network_retries_atomic,
     due_network_retries,
     finalize_network_retry,
+    load_network_retry,
     release_network_retry_lease,
 )
 from trader.operations import extract_retry_after_seconds
@@ -173,14 +174,38 @@ def recovery_dispatch_tick(
             # fresh bounded Retry-After embedded in the row's reason (the
             # resume re-exhausted against the venue's header) wins over
             # the schedule, exactly like the first exhaustion.
-            finalize_network_retry(
+            #
+            # Issue #35 R6 (review 4960319136 P1-1): the production resume
+            # usually re-arms the row itself (persist_base_scan_retry_later
+            # under the #49 path advances backoff and clears our lease), so
+            # the finalize CAS loses ownership on purpose. The reported
+            # outcome must then come from the CURRENT durable row — the
+            # stale claimed snapshot's next_retry_at is already past. If
+            # the row vanished entirely (another owner cleared it), report
+            # nothing for this worker: we no longer own the outcome.
+            owned_advance = finalize_network_retry(
                 conn,
                 row=row,
                 action="advance",
                 now=now,
                 retry_after_seconds=extract_retry_after_seconds(row.retry_reason),
             )
-            advanced.append(row)
+            if owned_advance:
+                advanced.append(row)
+            else:
+                try:
+                    current = load_network_retry(
+                        conn,
+                        failure_domain=row.failure_domain,
+                        retry_kind=row.retry_kind,
+                        scope_key=row.scope_key,
+                    )
+                except KeyError:
+                    current = None
+                if current is not None:
+                    advanced.append(current)
+                # Row gone: conservatively report no outcome this worker
+                # no longer owns.
         else:
             # Deterministic failure: never loop through network retry; the
             # workflow's own semantics own the terminal state. Clear the

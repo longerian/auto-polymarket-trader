@@ -804,33 +804,51 @@ def test_issue35_continuing_outage_via_real_classifier_stops_session(tmp_path):
                 OperationsStorage(app.storage), actions, horizon_hours=hours
             )
 
+        clock = {"t": NOW}
+
+        def wall_clock():
+            return clock["t"]
+
         app = CodexTraderApp(
             config_path=cfg,
             db_path=tmp_path / "trader.db",
             operations_builder=operations_builder,
-            wall_clock=lambda: NOW,
+            wall_clock=wall_clock,
         )
         try:
             # Network STILL down at the next due tick (failing stays
             # True): the production resume re-exhausts, the workflow
             # stays ACTIVE + transient last_error (#49 semantics), and
             # the classifier must report transient — never resumed_ok.
+            tick_moment = NOW + timedelta(minutes=5, seconds=30)
+            clock["t"] = tick_moment  # the resume stamps its re-arm now
             result = app.recovery_dispatch(
                 now_tick=True,
                 inspect_only=False,
-                now=NOW + timedelta(minutes=5, seconds=30),
+                now=tick_moment,
             )
             assert result["resumed_ok"] == 0
             assert result["session_action"] == "stop"
             # The durable row remains for the next fixed tick; exactly
             # one row for this workflow (advanced, not duplicated).
             rows = app.storage.conn.execute(
-                "SELECT retry_count, workflow_id FROM network_retries "
-                "WHERE retry_kind = 'base_scan'"
+                "SELECT retry_count, next_retry_at, workflow_id "
+                "FROM network_retries WHERE retry_kind = 'base_scan'"
             ).fetchall()
             assert len(rows) == 1
             assert str(rows[0]["workflow_id"]) == created.workflow_id
             assert int(rows[0]["retry_count"]) >= 1
+            # Issue #35 R6 (review 4960319136 P1-1): the CLI-reported
+            # advanced.next_retry_at must be the AUTHORITATIVE durable
+            # value (the production resume re-armed the row; the stale
+            # claimed snapshot is already past) and must be future-due
+            # relative to this recovery tick.
+            assert result["advanced"], "transient outcome must be reported"
+            db_next = str(rows[0]["next_retry_at"])
+            assert result["advanced"][0]["next_retry_at"] == db_next
+            tick_moment = NOW + timedelta(minutes=5, seconds=30)
+            reported_next = datetime.fromisoformat(db_next.replace("Z", "+00:00"))
+            assert reported_next > tick_moment
             # The network diagnostic is still open — the outage persists.
             diag = app.storage.conn.execute(
                 "SELECT status FROM diagnostics WHERE code = "
