@@ -155,6 +155,7 @@ class T2DispatchJob:
     command: str
     claim_count: int
     lease_expires_at: datetime
+    claimed_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -633,11 +634,17 @@ def claim_due_t2_work(
                     market_id=market_id,
                     scheduled_for=scheduled_for,
                     kickoff=kickoff,
+                    claimed_at=now,
                     prompt=prompt,
                     command=(
                         "python trader.py daily-run "
                         f"--workflow {workflow_id} --market {market_id} "
-                        "--source automation --read-only --hours 48 --json"
+                        "--source automation --read-only --hours 48 --json "
+                        # Issue #63 R3 review P0: the claim token binds the
+                        # worker's ownership at handoff time; daily-run's
+                        # budget-defer CASs against THIS token, never an
+                        # identity rediscovered from the live row.
+                        f"--claim-token {run_id}:{_utc_stamp(now)}"
                     ),
                     claim_count=claim_count + 1,
                     lease_expires_at=lease_expires_at,
@@ -1163,6 +1170,195 @@ def record_automation_result_in_transaction(
                 now=now,
             )
     return stored_id
+
+
+# === Issue #63 P2-1: tick budget awareness (T-24 catch-up fail-fast) ===
+# The dispatcher cron job runs with timeoutSeconds=900 (15 minutes).
+TICK_BUDGET_SECONDS = 900
+# One heavy research step (source ladder retrieval ~6 min + model
+# inference ~6 min + padding) structurally cannot fit in less than
+# this; starting one without this much remaining budget risks the cron
+# timeout killing the Agent mid-research.
+HEAVY_RESEARCH_MIN_SECONDS = 720
+# Issue #63 R2 review P1-2: post-research completion headroom. Starting a
+# heavy research step must leave room for writing the final checkpoint,
+# rerunning the finalize/report ladder, and a durable defer/terminal
+# transition — the 2026-08-16 incident showed a non-zero post-research
+# finalize/report tail. 120s reserve chosen from that production trace.
+HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS = 120
+# The daily-run required actions that mean "the next step is a heavy
+# research write" (T-24 catch-up research or the T-2 source ladder).
+HEAVY_RESEARCH_REQUIRED_ACTIONS = frozenset({"research_t24", "research_t2"})
+
+
+def validate_t2_claim_token(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    claim_token: str | None,
+) -> bool:
+    """Issue #63 R4 review P0: handoff-token ownership pre-check.
+
+    For dispatcher-owned candidate work (source=automation + market),
+    the claim token handed to the worker at t2-dispatch claim time MUST
+    still match the authoritative durable row (same run id, still
+    ``running``, same ``claimed_at`` stamp) BEFORE any
+    ``service.resume()`` / candidate workflow mutation happens. A
+    stale worker replaying its original command after a newer
+    dispatcher tick reclaimed the row fails this check and must stop
+    with ``claim_ownership_lost`` — never touch the candidate, never
+    adopt the newer worker's running status. Returns ``True`` only when
+    the token matches the live claim.
+    """
+    if not claim_token:
+        return False
+    parts = claim_token.split(":", 1)
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        return False
+    run_id, claimed_at = parts
+    row = operations.conn.execute(
+        """
+        SELECT id, status, claimed_at FROM automation_runs
+        WHERE id = ? AND workflow_id = ? AND scope_key = ?
+        """,
+        (run_id, workflow_id, market_id),
+    ).fetchone()
+    if row is None:
+        return False
+    status = str(row["status"])
+    if status == "running":
+        return str(row["claimed_at"]) == claimed_at
+    if status in T2_TERMINAL_STATUSES:
+        # This worker already drove ITS OWN row to a terminal outcome;
+        # replaying its own command to read the final payload is safe —
+        # there is no live lease to steal and no newer claim can exist
+        # on this terminal row id. Accept either the terminal transition
+        # kept the worker's own claim stamp, or a later path cleared it.
+        return row["claimed_at"] is None or str(row["claimed_at"]) == claimed_at
+    # scheduled/requeued (a reconcile rearmed this row after the lease
+    # expired — possibly awaiting a NEWER worker's claim): reject. The
+    # stale worker must stop; the next fixed tick owns the reclaim.
+    return False
+
+
+def t2_tick_budget(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    now: datetime,
+) -> tuple[float, float, str, str] | None:
+    """Issue #63 P2-1 (R1 review P0-1): real elapsed/remaining tick budget.
+
+    The dispatcher claim stamps ``claimed_at`` on the authoritative
+    T-2 row when the tick hands the candidate to the Agent worker —
+    that existing timestamp IS the tick start for this candidate's
+    processing session (no new durable state). Returns
+    ``(elapsed_seconds, remaining_seconds)`` derived from it, or
+    ``None`` when there is no running claimed row (nothing to gate).
+
+    Returns ``(elapsed_seconds, remaining_seconds, run_id,
+    claimed_at_stamp)`` — the claim identity travels with the reading so
+    the budget-defer CAS can prove it still owns the row it measured
+    (R2 review P0-1: a stale worker must never release a newer
+    worker's live lease).
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    row = operations.conn.execute(
+        """
+        SELECT id, status, claimed_at FROM automation_runs
+        WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+        ORDER BY scheduled_for DESC, id DESC
+        LIMIT 1
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    if row is None or str(row["status"]) != "running" or row["claimed_at"] is None:
+        return None
+    claimed_at = _parse_timestamp(str(row["claimed_at"]))
+    elapsed = max(0.0, (now - claimed_at).total_seconds())
+    return (
+        elapsed,
+        max(0.0, TICK_BUDGET_SECONDS - elapsed),
+        str(row["id"]),
+        str(row["claimed_at"]),
+    )
+
+
+def requeue_budget_deferred_t2_occurrence(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    now: datetime,
+    run_id: str | None = None,
+    claimed_at: str | None = None,
+) -> str | None:
+    """Issue #63 P2-1 (R1 review P0-3): durable budget defer.
+
+    When the remaining tick budget cannot fit one heavy research step,
+    the Agent must NOT start it: the claimed occurrence is atomically
+    returned to ``scheduled`` with the claim lease released
+    (``claimed_at`` / ``lease_expires_at`` cleared) while ``claim_count``
+    is preserved, so the next fixed 15-minute dispatcher tick can
+    reclaim it inside the bounded reclaim budget. Existing research
+    checkpoints (``research/<candidate>.json``) stay intact — the next
+    occurrence resumes from the durable checkpoint, never from scratch.
+
+    Deliberately a small dedicated path on the existing
+    ``automation_runs`` authority (not the #35 network-retry sidecar:
+    this is a budget defer, not a transient network failure; no
+    growing backoff, no same-tick hot-loop risk because the session
+    signal is ``stop``).
+
+    R2 review P0-1: ownership CAS. The caller carries the claim identity
+    it measured the budget against (``run_id`` + ``claimed_at`` from
+    :func:`t2_tick_budget`); the requeue only fires when the durable row
+    STILL holds that exact claim (same row id, still ``running``, same
+    ``claimed_at`` stamp). A stale worker whose lease expired and whose
+    row was rearmed/reclaimed by a newer dispatcher tick therefore
+    CANNOT release the new worker's live lease — the CAS misses, ``None``
+    returns, and the caller re-derives the authoritative outcome.
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    if run_id is None or claimed_at is None:
+        raise ValueError("budget-defer requeue requires the measured claim identity")
+    now = now.astimezone(UTC)
+    with operations.storage.transaction() as conn:
+        row = conn.execute(
+            """
+            SELECT id, status, finding_json FROM automation_runs
+            WHERE id = ? AND status = 'running' AND claimed_at = ?
+            """,
+            (run_id, claimed_at),
+        ).fetchone()
+        if row is None:
+            # Ownership lost (rearmed + reclaimed by a newer tick, or
+            # already terminal): never touch the newer claim.
+            return None
+        finding = _finding(str(row["finding_json"]))
+        finding["reason"] = "budget_deferred"
+        finding["budget_deferred_at"] = now.isoformat().replace("+00:00", "Z")
+        finding["tick_budget_seconds"] = TICK_BUDGET_SECONDS
+        finding["heavy_research_min_seconds"] = HEAVY_RESEARCH_MIN_SECONDS
+        finding["finalize_reserve_seconds"] = HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS
+        updated = conn.execute(
+            """
+            UPDATE automation_runs
+            SET status = 'scheduled', started_at = NULL,
+                completed_at = NULL, claimed_at = NULL,
+                lease_expires_at = NULL, finding_json = ?
+            WHERE id = ? AND status = 'running' AND claimed_at = ?
+            """,
+            (_canonical_finding(finding), row["id"], claimed_at),
+        ).rowcount
+        if updated != 1:
+            return None
+        return str(row["id"])
 
 
 def requeue_retryable_t2_occurrence(

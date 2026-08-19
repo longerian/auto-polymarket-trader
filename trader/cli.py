@@ -15,6 +15,13 @@ from pydantic import BaseModel
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
+    _parse_timestamp as _parse_ts,
+    validate_t2_claim_token,
+    HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
+    HEAVY_RESEARCH_MIN_SECONDS,
+    HEAVY_RESEARCH_REQUIRED_ACTIONS,
+    requeue_budget_deferred_t2_occurrence,
+    t2_tick_budget,
     T2_DISPATCH_DEFAULT_BATCH,
     dispatch_due_t2_work,
     inspect_t2_dispatch_state,
@@ -120,6 +127,12 @@ def _base_retry_horizon_hours(row) -> int:
     if isinstance(hours, int) and not isinstance(hours, bool) and hours > 0:
         return hours
     return BASE_SCAN_HORIZON_HOURS
+
+
+def _coerce_utc(value):
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
+    return _parse_ts(value)
 
 
 class CodexTraderApp:
@@ -308,6 +321,7 @@ class CodexTraderApp:
         hours: int,
         remote_writes_allowed: bool,
         market_id: str | None = None,
+        claim_token: str | None = None,
     ) -> dict[str, Any]:
         workflow_source = WorkflowSource(source)
         if workflow_source is WorkflowSource.AUTOMATION:
@@ -319,6 +333,32 @@ class CodexTraderApp:
         now = self._wall_clock()
         background = workflow_source is WorkflowSource.AUTOMATION
         candidate_key = None
+        # Issue #63 R4 review P0: for dispatcher-owned candidate work the
+        # handoff claim token is validated BEFORE any service.resume() /
+        # candidate workflow mutation. A stale worker replaying its
+        # original command after a newer tick reclaimed the row must stop
+        # here (claim_ownership_lost) — never resume, never research, and
+        # never adopt the newer worker's running status.
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and market_id is not None
+        ):
+            if not validate_t2_claim_token(
+                service.operations,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                claim_token=claim_token,
+            ):
+                return {
+                    "command": "daily-run",
+                    "workflow_id": workflow_id,
+                    "market_id": market_id,
+                    "required_action": "none",
+                    "session_action": "stop",
+                    "continue_dispatch": False,
+                    "session_reason": "claim_ownership_lost",
+                    "remote_writes_allowed": False,
+                }
         if market_id is not None:
             if workflow_id is None:
                 raise ValueError("--market requires --workflow")
@@ -406,6 +446,71 @@ class CodexTraderApp:
             # terminal reason — a terminal candidate (NO_TRADE completed /
             # missed / deterministic failed) STOPS the session instead of
             # rerunning through the batch-level wait_t2 view.
+            # Issue #63 P2-1 (R1 review P0-2/P0-3): heavy-research
+            # budget gate, encoded in code — NOT natural-language
+            # arithmetic. When the NEXT step is a heavy research write
+            # (research_t24 / research_t2) and the remaining tick
+            # budget cannot fit one heavy research step
+            # (HEAVY_RESEARCH_MIN_SECONDS = 720s of the 900s cron
+            # budget), the Agent must NOT start it: the occurrence is
+            # durably requeued (lease released, claim_count preserved)
+            # and the session stops — the next fixed 15-minute tick
+            # reclaims it and resumes from the durable research
+            # checkpoint.
+            budget = t2_tick_budget(
+                service.operations,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                now=now,
+            )
+            if budget is not None:
+                elapsed, remaining, claim_run_id, claim_stamp = budget
+                # Issue #63 R3 review P0: ownership comes ONLY from the
+                # token handed to this worker at t2-dispatch claim time
+                # (carried by the candidate command). A stale worker
+                # replaying its ORIGINAL command after a newer reclaim
+                # presents the OLD token; if the live row now holds a
+                # different claim, the CAS below must miss — never
+                # rediscover and adopt the new worker's identity here.
+                if claim_token is not None:
+                    token_parts = claim_token.split(":", 1)
+                    if len(token_parts) != 2:
+                        raise ValueError("malformed --claim-token")
+                    claim_run_id, claim_stamp = token_parts
+                payload["tick_elapsed_seconds"] = elapsed
+                payload["tick_budget_remaining_seconds"] = remaining
+                heavy_next = getattr(result, "required_action", None) in (
+                    HEAVY_RESEARCH_REQUIRED_ACTIONS
+                )
+                # R2 review P1-2: the start threshold includes explicit
+                # post-research finalize/checkpoint headroom — starting a
+                # heavy step must leave room to write the checkpoint,
+                # rerun finalize/report, and durably defer/terminalize
+                # before the 900s hard kill.
+                if (
+                    heavy_next
+                    and remaining
+                    < HEAVY_RESEARCH_MIN_SECONDS
+                    + HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS
+                ):
+                    deferred = requeue_budget_deferred_t2_occurrence(
+                        service.operations,
+                        workflow_id=workflow_id,
+                        market_id=market_id,
+                        now=now,
+                        run_id=claim_run_id,
+                        claimed_at=claim_stamp,
+                    )
+                    if deferred is not None:
+                        payload["session_action"] = "stop"
+                        payload["continue_dispatch"] = False
+                        payload["session_reason"] = "budget_deferred"
+                        return payload
+                    # R2 review P0-1: ownership CAS missed (a newer
+                    # worker reclaimed the row after our lease expired).
+                    # Do NOT report budget_deferred as if this worker
+                    # performed it — fall through and derive the
+                    # authoritative outcome from the durable row.
             action, session_reason = t2_occurrence_outcome(
                 service.operations,
                 workflow_id=workflow_id,
@@ -801,6 +906,22 @@ class CodexTraderApp:
             # work; "stop" ends the session (nothing further to do).
             "session_action": result.session_action,
             "continue_dispatch": result.session_action == "continue",
+            # Issue #63 P2-1 (R1 review P0-1): real tick elapsed from the
+            # claimed row's authoritative claimed_at (the dispatcher claim
+            # IS the tick start for this candidate). The Agent combines it
+            # with the per-step daily-run budget gate (see daily_run).
+            "tick_elapsed_seconds": (
+                max(
+                    0.0,
+                    (
+                        moment
+                        - _coerce_utc(getattr(result.claimed[0], "claimed_at"))
+                    ).total_seconds(),
+                )
+                if result.claimed
+                and getattr(result.claimed[0], "claimed_at", None)
+                else 0.0
+            ),
         }
 
     def recovery_dispatch(
@@ -1811,6 +1932,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     daily_run.add_argument("--hours", type=int, default=BASE_SCAN_HORIZON_HOURS)
     daily_run.add_argument("--read-only", action="store_true")
+    daily_run.add_argument(
+        "--claim-token",
+        help=(
+            "ownership token (run_id:claimed_at) handed to the worker by "
+            "t2-dispatch at claim time; required for the budget-defer CAS"
+        ),
+    )
     daily_run.add_argument("--json", action="store_true")
 
     daily_status = subcommands.add_parser(
@@ -2080,6 +2208,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             source=args.source,
             hours=args.hours,
             remote_writes_allowed=remote_writes_allowed,
+            claim_token=getattr(args, "claim_token", None),
         )
     if args.command == "daily-status":
         return app.daily_status(workflow_id=args.workflow)

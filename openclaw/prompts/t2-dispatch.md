@@ -17,7 +17,17 @@
 2. python trader.py t2-dispatch --now --json
    （默认 batch-size 1：一次 tick 只认领最早到期的一个候选）
 3. 若 claimed 非空，处理这一个任务直到终态：
-   - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环）
+   - Issue #63 P2-1 预算自检（代码契约，不由 Agent 心算）：每次候选级
+     daily-run 输出携带 tick_elapsed_seconds / tick_budget_remaining_seconds
+     （由持久行 claimed_at 推导的真实信度）；当下一步是重研究
+     （research_t24 / research_t2）且剩余预算 < 840s（HEAVY_RESEARCH_MIN_SECONDS 720 + FINALIZE_RESERVE 120，含 finalize/checkpoint 尾部余量）
+     时，daily-run 输出 session_action=stop / session_reason=budget_deferred，
+     该候选已 durable requeue（租约释放、claim_count 保留、checkpoint 完好），
+     直接结束本次 session，归下一个 15 分钟 tick 认领续跑
+   - 绝不在看到 session_reason=budget_deferred 后自行继续研究或重跑循环
+   - 预算自检仅适用于 research 分支；auto-execute 终态仍按 session_action stop 契约执行
+   - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环；
+     command 自带 --claim-token，逐字使用，绝不自行截断/改写/省略该参数）
    - **T-24 追补分支（Issue #54 R3）**：若某次输出 required_action ==
      research_t24，说明该候选的 T-24 研究缺失（被有界 base batch 延迟，
      T-2 窗口先于下一个 base 槽位开启）：把该候选的 T-24 研究写入该
@@ -72,6 +82,17 @@
      ② missed != [] / 需人工关注的诊断——永远正常 actionable 报告
 5. 有 missed → 报告 missed run_id 与诊断（t2_recheck_missing），提醒人工补查，
    然后 session 结束（missed 属于 stop 信号，照常报告，绝不 NO_REPLY）
+
+## 预算自检的原因（#63 P2-1，不得回退）
+- 单次重研究（research_t24 / research_t2）典型耗时：
+  - source ladder 检索约 6 分钟
+  - 模型单次推理生成 research JSON 约 6 分钟
+  - 最小安全余量：720 秒（HEAVY_RESEARCH_MIN_SECONDS，代码常量）
+- tick 预算：900 秒（dispatcher cron timeoutSeconds）
+- 判定由代码执行（daily-run 输出 budget_deferred），不由 Agent 心算
+- 剩余预算不足 840s（720 研究 + 120 finalize/checkpoint 尾部余量）时不启动下一步重研究：durable requeue（租约释放、
+  claim_count 保留），research/<candidate>.json checkpoint 已 durable（#54），
+  下一个 tick 从 checkpoint 续跑，绝不从头重做
 
 ## 一次只认领一个的原因（生产契约，不得回退）
 - Agent 是串行 worker，没有 per-job start/ack 机制；租约只能保护
