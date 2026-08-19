@@ -133,6 +133,11 @@
   prompt_file: prompts/daily-review.md
   description: >
     每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。
+    Issue #52 收尾契约：聚合报告与记忆备份先于调优落盘执行；
+    AUTO_TUNING_RULES.md 等记忆文件只写 workspace 权威副本
+    （~/.openclaw/workspace/memory/polymarket/），读全文后一次
+    整文件重写，禁止对同一文件多次增量 edit；收尾步骤失败
+    不中止 run、不取消投递。
     大标题：# 📊 每日复盘
 
 # ============================================================

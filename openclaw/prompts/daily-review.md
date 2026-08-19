@@ -28,11 +28,36 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 - 复盘文件（reviews/）只做定性归因分析，不做定量统计
 - lessons-learned.md 的数字必须可追溯回 DB 查询结果
 
+## 🛡️ 记忆文件写入契约（Issue #52，必须遵守）
+2026-08-14 事故根因：对 AUTO_TUNING_RULES.md 连续多次增量 edit，前一次 edit
+成功后文件已变化，后续 edit 的 oldText 失配；单个工具错误被升级为整个 run
+失败 + 报告不投递（主体工作全部完成却整体"隐形"）。因此：
+
+1. **唯一可变副本**：`~/.openclaw/workspace/memory/polymarket/` 是记忆文件的
+   唯一编辑目标（patterns/AUTO_TUNING_RULES.md、patterns/lessons-learned.md、
+   reviews/）。仓库内 `memory/` 目录只是 backup_memory.sh 的 rsync 目的地，
+   **绝不直接编辑**（rsync --delete 会把 repo 侧改动当作多余文件回滚覆盖）。
+2. **同文件单次写入**：更新 AUTO_TUNING_RULES.md / lessons-learned.md 等
+   记忆文件时，先读当前全文 → 在内存中计算全部章节变更 → **一次整文件
+   重写**（write）。禁止对同一文件做增量 edit，也禁止同一次 run 内对同一
+   文件多次写入——连续 edit 的 oldText 失配正是 #52 根因。
+3. **格式保真**：整文件重写必须保留原有章节结构与表格列格式，特别是
+   「🚫 联赛熔断」表——`trader/fuse.py` 按
+   `| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |` 的列格式解析该表；
+   格式破坏 = 熔断静默失效（fuse fail-open 为"不熔断"）。
+4. **收尾失败不升级**：调优落盘等收尾步骤失败时，不得中止 run、不得放弃
+   投递：把失败项记入报告「✅ 执行状态汇总」，照常完成剩余步骤并正常
+   输出最终报告（防止 8/14 not-delivered 复发；核心产物已在前序步骤落盘）。
+
 ## 完整流程
 1. 读取 lessons-learned.md + AUTO_TUNING_RULES.md + 最近3天 reviews/
+   （一律读 `~/.openclaw/workspace/memory/polymarket/` 下的权威副本）
 2. 纸盘结算：python scripts/paper_settle.py --dry-run → 搜比赛结果 → 写 strategy_results
-3. 归因复盘：赛后分析（xG、控球、关键事件）→ 写复盘报告到 memory/reviews/
-4. 量化统计：从 SQLite/strategy_results 读取并更新 lessons-learned.md；DB 是统计唯一事实源
+3. 归因复盘：赛后分析（xG、控球、关键事件）→ 写复盘报告到
+   ~/.openclaw/workspace/memory/polymarket/reviews/
+4. 量化统计：从 SQLite/strategy_results 读取并更新 lessons-learned.md
+   （DB 是统计唯一事实源；更新遵循「记忆文件写入契约」：读全文 → 一次
+   整文件重写 workspace 副本）
 5. Continuous Eval（替代旧 run_agent_evals.py）：
    - python scripts/run_continuous_eval.py --db data/trader.db --limit 20
    - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例
@@ -64,7 +89,9 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
    - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
    - **Tool isolation**：judge subagent 使用 dedicated agent config（`polymarket-judge-a` / `polymarket-judge-b`），agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter 工具
-6. 策略调优：检查5条调优规则；任何提案仍遵循 shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
+6. 策略调优检查（仅分析，不落盘）：基于 DB 统计评估5条调优规则，结果写入
+   报告「🎚️ 策略调优」；规则文件的写入统一推迟到第 9 步。任何提案仍遵循
+   shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
 6a. Evolution Review（策略调优后自动执行）:
    - ⚠️ **安全边界**：evolution 默认关闭。需要 `data/evolution/.enabled` sentinel 文件存在才会执行任何 evolution 操作。
    - 收集 evidence 并检查是否有新的充分证据：
@@ -90,8 +117,16 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      - 这会导致 previous_status 被覆盖，READY→HOLD/REJECT 回归检测失效
    - 将 evolution review 结果写入当日报告的「🧬 进化复盘」部分
    - **安全边界**：不修改 config.toml、不自动 promote、不弱化阈值、不绕过 .enabled sentinel
-7. 聚合报告：生成 memory/reviews/YYYY-MM-DD_daily.md
+7. 聚合报告（核心产出，先于调优落盘固化）：生成
+   ~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh
+   （把 workspace 权威副本同步进仓库 memory/ 并 commit；至此本次 run 的
+   核心产出全部落盘，后续收尾步骤失败也不再丢失报告/备份）
+9. 策略调优落盘（Issue #52，最后一步）：把第 6 步评估出的规则变更写入
+   AUTO_TUNING_RULES.md——读当前全文 → 一次整文件重写 workspace 权威副本
+   （契约见上）。本步失败不得中止 run（契约第 4 条）；仓库侧副本由下一次
+   backup_memory.sh（扫描/复盘 cron 均执行）同步，熔断等参数最多滞后一个
+   扫描周期（≤6h，熔断语义为天粒度，可接受）
 
 ## 报告格式（中文，队名中英对照，北京时间）
 # 📊 每日复盘 YYYY-MM-DD（📝纸盘模式）
