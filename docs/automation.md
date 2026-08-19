@@ -75,6 +75,25 @@ the T-2 dispatcher (alert after 2 consecutive failed runs, 1h cooldown,
 no new alerting system is built here, and no runtime code reads or writes
 platform cron state.
 
+## Model idle watchdog (Issue #63 P2-2 — native capability, config-only)
+
+The installed OpenClaw runtime (2026.6.6, `docs/concepts/agent-loop.md`
+"Timeouts") natively ships a model idle watchdog: a model request is
+aborted when no response chunks arrive before the idle window
+(`models.providers.<id>.timeoutSeconds`, capped at 120s by default).
+Caveat: cron-triggered runs with NO explicit model or agent timeout
+DISABLE the idle watchdog and rely only on the cron outer timeout —
+that is exactly the 2026-08-16 incident configuration (a model call
+hung 29 minutes inside a 900s-tick cron whose watchdog was disabled).
+
+No custom watchdog architecture exists here. The native capability is
+enabled at the gateway config level (operator step, post-merge):
+set `models.providers.<zai>.timeoutSeconds` to comfortably exceed the
+longest expected silent inference (single research JSON inference is
+~6 minutes; 480s is the suggested value) while staying well under the
+900s tick budget. This is a provider-level config change owned by the
+OpenClaw operator, not trader code.
+
 ## Design: SQLite authority + one fixed Agent dispatcher
 
 ```text

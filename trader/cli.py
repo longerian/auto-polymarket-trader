@@ -15,6 +15,11 @@ from pydantic import BaseModel
 from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
+    _parse_timestamp as _parse_ts,
+    HEAVY_RESEARCH_MIN_SECONDS,
+    HEAVY_RESEARCH_REQUIRED_ACTIONS,
+    requeue_budget_deferred_t2_occurrence,
+    t2_tick_budget,
     T2_DISPATCH_DEFAULT_BATCH,
     dispatch_due_t2_work,
     inspect_t2_dispatch_state,
@@ -122,8 +127,12 @@ def _base_retry_horizon_hours(row) -> int:
     return BASE_SCAN_HORIZON_HOURS
 
 
-TICK_BUDGET_SECONDS = 900  # cron job timeoutSeconds (15 minutes)
-RESEARCH_MIN_DURATION_SECONDS = 720  # Safe margin: 6 min source ladder + 6 min model inference + padding
+def _coerce_utc(value):
+    if isinstance(value, datetime):
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
+    return _parse_ts(value)
+
+
 class CodexTraderApp:
     def __init__(
         self,
@@ -408,6 +417,41 @@ class CodexTraderApp:
             # terminal reason — a terminal candidate (NO_TRADE completed /
             # missed / deterministic failed) STOPS the session instead of
             # rerunning through the batch-level wait_t2 view.
+            # Issue #63 P2-1 (R1 review P0-2/P0-3): heavy-research
+            # budget gate, encoded in code — NOT natural-language
+            # arithmetic. When the NEXT step is a heavy research write
+            # (research_t24 / research_t2) and the remaining tick
+            # budget cannot fit one heavy research step
+            # (HEAVY_RESEARCH_MIN_SECONDS = 720s of the 900s cron
+            # budget), the Agent must NOT start it: the occurrence is
+            # durably requeued (lease released, claim_count preserved)
+            # and the session stops — the next fixed 15-minute tick
+            # reclaims it and resumes from the durable research
+            # checkpoint.
+            budget = t2_tick_budget(
+                service.operations,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                now=now,
+            )
+            if budget is not None:
+                elapsed, remaining = budget
+                payload["tick_elapsed_seconds"] = elapsed
+                payload["tick_budget_remaining_seconds"] = remaining
+                heavy_next = getattr(result, "required_action", None) in (
+                    HEAVY_RESEARCH_REQUIRED_ACTIONS
+                )
+                if heavy_next and remaining < HEAVY_RESEARCH_MIN_SECONDS:
+                    requeue_budget_deferred_t2_occurrence(
+                        service.operations,
+                        workflow_id=workflow_id,
+                        market_id=market_id,
+                        now=now,
+                    )
+                    payload["session_action"] = "stop"
+                    payload["continue_dispatch"] = False
+                    payload["session_reason"] = "budget_deferred"
+                    return payload
             action, session_reason = t2_occurrence_outcome(
                 service.operations,
                 workflow_id=workflow_id,
@@ -803,12 +847,22 @@ class CodexTraderApp:
             # work; "stop" ends the session (nothing further to do).
             "session_action": result.session_action,
             "continue_dispatch": result.session_action == "continue",
-            # Issue #63 P2-1: tick budget awareness for T-24 catch-up.
-            # The Agent uses this field to avoid starting a new research
-            # (research_t24 or research_t2) when remaining tick budget
-            # is insufficient for the minimum research duration (720s).
-            # Zero on first tick claim; increases as the Agent loops.
-            "tick_elapsed_seconds": 0.0,  # TODO: compute from tick start (requires tracking tick_started_at per candidate)
+            # Issue #63 P2-1 (R1 review P0-1): real tick elapsed from the
+            # claimed row's authoritative claimed_at (the dispatcher claim
+            # IS the tick start for this candidate). The Agent combines it
+            # with the per-step daily-run budget gate (see daily_run).
+            "tick_elapsed_seconds": (
+                max(
+                    0.0,
+                    (
+                        moment
+                        - _coerce_utc(getattr(result.claimed[0], "claimed_at"))
+                    ).total_seconds(),
+                )
+                if result.claimed
+                and getattr(result.claimed[0], "claimed_at", None)
+                else 0.0
+            ),
         }
 
     def recovery_dispatch(

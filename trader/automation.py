@@ -155,6 +155,7 @@ class T2DispatchJob:
     command: str
     claim_count: int
     lease_expires_at: datetime
+    claimed_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -633,6 +634,7 @@ def claim_due_t2_work(
                     market_id=market_id,
                     scheduled_for=scheduled_for,
                     kickoff=kickoff,
+                    claimed_at=now,
                     prompt=prompt,
                     command=(
                         "python trader.py daily-run "
@@ -1163,6 +1165,111 @@ def record_automation_result_in_transaction(
                 now=now,
             )
     return stored_id
+
+
+# === Issue #63 P2-1: tick budget awareness (T-24 catch-up fail-fast) ===
+# The dispatcher cron job runs with timeoutSeconds=900 (15 minutes).
+TICK_BUDGET_SECONDS = 900
+# One heavy research step (source ladder retrieval ~6 min + model
+# inference ~6 min + padding) structurally cannot fit in less than
+# this; starting one without this much remaining budget risks the cron
+# timeout killing the Agent mid-research.
+HEAVY_RESEARCH_MIN_SECONDS = 720
+# The daily-run required actions that mean "the next step is a heavy
+# research write" (T-24 catch-up research or the T-2 source ladder).
+HEAVY_RESEARCH_REQUIRED_ACTIONS = frozenset({"research_t24", "research_t2"})
+
+
+def t2_tick_budget(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    now: datetime,
+) -> tuple[float, float] | None:
+    """Issue #63 P2-1 (R1 review P0-1): real elapsed/remaining tick budget.
+
+    The dispatcher claim stamps ``claimed_at`` on the authoritative
+    T-2 row when the tick hands the candidate to the Agent worker —
+    that existing timestamp IS the tick start for this candidate's
+    processing session (no new durable state). Returns
+    ``(elapsed_seconds, remaining_seconds)`` derived from it, or
+    ``None`` when there is no running claimed row (nothing to gate).
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    row = operations.conn.execute(
+        """
+        SELECT status, claimed_at FROM automation_runs
+        WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+        ORDER BY scheduled_for DESC, id DESC
+        LIMIT 1
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    if row is None or str(row["status"]) != "running" or row["claimed_at"] is None:
+        return None
+    claimed_at = _parse_timestamp(str(row["claimed_at"]))
+    elapsed = max(0.0, (now - claimed_at).total_seconds())
+    return elapsed, max(0.0, TICK_BUDGET_SECONDS - elapsed)
+
+
+def requeue_budget_deferred_t2_occurrence(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    now: datetime,
+) -> str | None:
+    """Issue #63 P2-1 (R1 review P0-3): durable budget defer.
+
+    When the remaining tick budget cannot fit one heavy research step,
+    the Agent must NOT start it: the claimed occurrence is atomically
+    returned to ``scheduled`` with the claim lease released
+    (``claimed_at`` / ``lease_expires_at`` cleared) while ``claim_count``
+    is preserved, so the next fixed 15-minute dispatcher tick can
+    reclaim it inside the bounded reclaim budget. Existing research
+    checkpoints (``research/<candidate>.json``) stay intact — the next
+    occurrence resumes from the durable checkpoint, never from scratch.
+
+    Deliberately a small dedicated path on the existing
+    ``automation_runs`` authority (not the #35 network-retry sidecar:
+    this is a budget defer, not a transient network failure; no
+    growing backoff, no same-tick hot-loop risk because the session
+    signal is ``stop``).
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    with operations.storage.transaction() as conn:
+        row = conn.execute(
+            """
+            SELECT id, status, finding_json FROM automation_runs
+            WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+            ORDER BY scheduled_for DESC, id DESC
+            LIMIT 1
+            """,
+            (workflow_id, market_id),
+        ).fetchone()
+        if row is None or str(row["status"]) != "running":
+            return None
+        finding = _finding(str(row["finding_json"]))
+        finding["reason"] = "budget_deferred"
+        finding["budget_deferred_at"] = now.isoformat().replace("+00:00", "Z")
+        finding["tick_budget_seconds"] = TICK_BUDGET_SECONDS
+        finding["heavy_research_min_seconds"] = HEAVY_RESEARCH_MIN_SECONDS
+        conn.execute(
+            """
+            UPDATE automation_runs
+            SET status = 'scheduled', started_at = NULL,
+                completed_at = NULL, claimed_at = NULL,
+                lease_expires_at = NULL, finding_json = ?
+            WHERE id = ?
+            """,
+            (_canonical_finding(finding), row["id"]),
+        )
+        return str(row["id"])
 
 
 def requeue_retryable_t2_occurrence(

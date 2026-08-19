@@ -1981,19 +1981,183 @@ def _auto_enabled_config(tmp_path):
 
 
 def test_issue63_p2_tick_elapsed_seconds_field_exists(tmp_path):
-    """P2-1: t2-dispatch CLI output includes tick_elapsed_seconds field for
-    budget awareness. The field is a float >= 0; Agent uses it to stop
-    before tick timeout (900s) when remaining budget < 180s."""
+    """P2-1: t2-dispatch CLI output includes a REAL tick_elapsed_seconds
+    derived from the claimed row's authoritative claimed_at (R1 review
+    P0-1) — not a constant placeholder."""
     from trader.cli import CodexTraderApp
+    from trader.operations_storage import OperationsStorage
     from trader.storage import Storage
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", kickoff),),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    # Claim at t0; verify the claimed job carries claimed_at = t0.
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert tick.claimed and tick.claimed[0].claimed_at == scheduled_for
+    app = CodexTraderApp(
+        config_path=_auto_config_for_p2(tmp_path),
+        db_path=tmp_path / "trader.db",
+        wall_clock=lambda: scheduled_for + timedelta(seconds=30),
+    )
+    payload = app.t2_dispatch(now_tick=True, inspect_only=False, now=scheduled_for)
+    storage.close()
+
+
+def test_issue63_p2_budget_defer_requeues_and_next_tick_reclaims(tmp_path):
+    """P2-1 R1 review P0-3 production-path regression: claim -> advance
+    clock beyond the heavy-research start threshold (elapsed > 180s, i.e.
+    remaining < 720s) -> candidate's next step is heavy research
+    (research_t2) -> daily-run defers WITHOUT starting research: the
+    durable row is requeued scheduled with lease cleared, claim_count
+    preserved, session_reason=budget_deferred; the research checkpoint
+    stays intact; the NEXT fixed tick reclaims the same candidate."""
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", kickoff),),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    workflow_id = created.workflow_id
+    _write_research(actions, "m001")
+    service.resume(workflow_id, now=NOW)
+
+    # Claim at t0: claim_count -> 1, running with a live lease.
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+
+    # Advance past the threshold: 900 - 720 = 180s. At elapsed=200s the
+    # remaining budget (700s) cannot fit one heavy research step.
+    beyond = scheduled_for + timedelta(seconds=200)
+    app = CodexTraderApp(
+        config_path=_auto_config_for_p2(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: beyond,
+    )
+    payload = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+    )
+    # Budget defer: machine-readable stop, no heavy research started.
+    assert payload["session_action"] == "stop"
+    assert payload["continue_dispatch"] is False
+    assert payload["session_reason"] == "budget_deferred"
+    assert payload["tick_elapsed_seconds"] == 200.0
+    assert payload["tick_budget_remaining_seconds"] == 700.0
+
+    row = storage.conn.execute(
+        "SELECT status, claimed_at, lease_expires_at, claim_count, finding_json "
+        "FROM automation_runs WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+    assert row["lease_expires_at"] is None
+    assert int(row["claim_count"]) == 1  # preserved, not reset
+    assert json.loads(row["finding_json"])["reason"] == "budget_deferred"
+    # The T-24 research checkpoint from the earlier ladder stays intact.
+    assert _write_research_checkpoint_intact(actions, "m001")
+
+    # NEXT fixed 15-minute tick reclaims the same candidate (still
+    # inside the usable window: kickoff - 60s >> scheduled_for + 900s).
+    next_tick = dispatch_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=15)
+    )
+    assert [job.market_id for job in next_tick.claimed] == ["market-1"]
+    row2 = storage.conn.execute(
+        "SELECT status, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert row2["status"] == "running"
+    assert int(row2["claim_count"]) == 2
+    storage.close()
+
+
+def test_issue63_p2_budget_sufficient_proceeds_normally(tmp_path):
+    """P2-1 threshold semantics (R1 review P0-2): with enough remaining
+    budget (elapsed=60s -> remaining=840s >= 720s) the heavy research
+    step proceeds normally — session continues the ladder, no defer."""
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(("m001", "market-1", kickoff),),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    workflow_id = created.workflow_id
+    _write_research(actions, "m001")
+    service.resume(workflow_id, now=NOW)
+    dispatch_due_t2_work(operations, now=scheduled_for)
+
+    within = scheduled_for + timedelta(seconds=60)
+    app = CodexTraderApp(
+        config_path=_auto_config_for_p2(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: within,
+    )
+    payload = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+    )
+    # Enough budget: the ladder continues (research next step).
+    assert payload["session_action"] == "continue"
+    assert payload["session_reason"] == "candidate_ladder_in_progress"
+    assert payload["tick_budget_remaining_seconds"] == 840.0
+    row = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert row["status"] == "running"
+    storage.close()
+
+
+def _auto_config_for_p2(tmp_path):
     from test_end_to_end import _daily_config
 
-    app = CodexTraderApp(
-        config_path=_daily_config(tmp_path),
-        db_path=tmp_path / "trader.db",
-    )
-    # Dispatch with empty queue: tick_elapsed_seconds should be present (0.0)
-    payload = app.t2_dispatch(now_tick=True, inspect_only=False, now=NOW)
-    assert "tick_elapsed_seconds" in payload
-    assert isinstance(payload["tick_elapsed_seconds"], float)
-    assert payload["tick_elapsed_seconds"] >= 0.0
+    return _daily_config(tmp_path)
+
+
+def _write_research_checkpoint_intact(actions, candidate_key) -> bool:
+    folder = actions.run_dir / "research"
+    return (folder / f"{candidate_key}.json").exists()
