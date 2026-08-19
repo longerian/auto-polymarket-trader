@@ -1910,9 +1910,10 @@ def test_issue55_dispatcher_claims_and_runs_candidate_scoped_t2_flow(tmp_path):
     assert job["kickoff"] == (OPS_NOW + timedelta(hours=4)).isoformat().replace(
         "+00:00", "Z"
     )
-    assert job["command"] == (
+    assert job["command"].startswith(
         f"python trader.py daily-run --workflow {created.workflow_id} "
-        "--market market-1 --source automation --read-only --hours 48 --json"
+        "--market market-1 --source automation --read-only "
+        "--hours 48 --json --claim-token "
     )
 
     # A replayed tick cannot double-claim the running candidate.

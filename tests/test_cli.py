@@ -220,7 +220,14 @@ class FakeOperationsCliApp(FakeCliApp):
         self.prepared_approval = False
 
     def daily_run(
-        self, *, workflow_id, market_id, source, hours, remote_writes_allowed
+        self,
+        *,
+        workflow_id,
+        market_id,
+        source,
+        hours,
+        remote_writes_allowed,
+        claim_token=None,
     ):
         self.calls.append(
             (
