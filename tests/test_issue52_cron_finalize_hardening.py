@@ -170,6 +170,73 @@ def test_prompt_mandates_post_tuning_repropagation_for_fuse_visibility() -> None
     assert "留痕" in flat
 
 
+def test_prompt_finalizes_daily_report_at_step7() -> None:
+    """Review 4970736571 P1-1: the persisted daily report is finalized by
+    step 7 (and backed up at step 8); step 9/9a status must never be
+    written back into reviews/YYYY-MM-DD_daily.md — it only reaches the
+    execution-status summary of the final delivered message."""
+    prompt = _read(PROMPT)
+
+    # The memory-write contract carries the finalized-report rule as item 5.
+    assert "日报一次成型" in prompt
+    contract = prompt.split("记忆文件写入契约", 1)[1].split("## 完整流程", 1)[0]
+    flat = "".join(contract.split())
+    # No second write to the daily report file after step 7...
+    assert "第7步之后禁止再次写入或改写该文件" in flat
+    # ...tail status lives only in the delivered message's summary.
+    assert "只进入**最终投递消息**" in flat
+
+    flow = prompt.split("## 完整流程", 1)[1]
+    step7 = flow.find("7. 聚合报告")
+    assert step7 != -1, "aggregate report step must exist in the flow"
+    step7_clause = "".join(flow[step7 : step7 + 400].split())
+    assert "唯一一次写入" in step7_clause
+
+    # The report format notes the delivered summary is the superset that
+    # carries the tail steps' final status.
+    fmt = prompt.split("## 报告格式", 1)[1]
+    fmt_flat = "".join(fmt.split())
+    assert "追加第9/9a步的最终状态" in fmt_flat
+
+
+def test_prompt_routes_step9_status_to_delivery_summary_only() -> None:
+    """Steps 9 and 9a must each state that their final status goes to the
+    delivered message's execution summary and does NOT rewrite the daily
+    report file (review 4970736571 P1-1)."""
+    prompt = _read(PROMPT)
+    flow = prompt.split("## 完整流程", 1)[1]
+
+    step9 = flow.find("9. 策略调优落盘")
+    step9a = flow.find("9a.")
+    for start, name in ((step9, "step 9"), (step9a, "step 9a")):
+        assert start != -1, f"{name} must exist in the flow"
+        flat = "".join(flow[start : start + 700].split())
+        assert "最终投递消息" in flat, (
+            f"{name} final status must target the delivered message summary"
+        )
+        assert "不回写" in flat, f"{name} must not rewrite the daily report"
+
+
+def test_mirrors_pin_delivery_only_tail_status() -> None:
+    """Manifest + docs mirrors pin the same contract: tail status goes to
+    the delivered summary only, the report file is never rewritten after
+    its step-7 write + step-8 backup."""
+    manifest = _read(MANIFEST)
+    review_job = manifest.split("Polymarket 每日赛后复盘", 1)[1]
+    review_job = review_job.split("大标题", 1)[0]
+    flat = "".join(review_job.split())
+    assert "只记入最终投递消息" in flat
+    assert "不再回写" in flat
+
+    doc = _read(AUTOMATION_DOC)
+    section = doc.split("## Daily review finalize hardening (Issue #52)", 1)[1]
+    section = " ".join(section.split("## ", 1)[0].split())
+    assert "Finalized daily report" in section
+    assert "never reopen or rewrite" in section
+    assert "ONLY in the execution-status summary" in section
+    assert "final delivered" in section
+
+
 def test_no_mirror_accepts_fuse_activation_lag_tradeoff() -> None:
     """No contract mirror may (re)document the <=6h fuse-authority lag as an
     accepted trade-off (review 4970493821 P0-1)."""

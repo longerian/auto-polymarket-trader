@@ -46,8 +46,16 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    `| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |` 的列格式解析该表；
    格式破坏 = 熔断静默失效（fuse fail-open 为"不熔断"）。
 4. **收尾失败不升级**：调优落盘等收尾步骤失败时，不得中止 run、不得放弃
-   投递：把失败项记入报告「✅ 执行状态汇总」，照常完成剩余步骤并正常
-   输出最终报告（防止 8/14 not-delivered 复发；核心产物已在前序步骤落盘）。
+   投递：把失败项记入**最终投递消息**的「✅ 执行状态汇总」，照常完成剩余
+   步骤并正常输出最终报告（防止 8/14 not-delivered 复发；核心产物已在
+   前序步骤落盘）。
+5. **日报一次成型**（PR #69 review 4970736571 P1-1）：reviews/ 下的
+   YYYY-MM-DD_daily.md 在第 7 步整文件写入、第 8 步随记忆备份固化，即为
+   本次 run 的最终版本；第 7 步之后禁止再次写入或改写该文件。第 9/9a 步
+   的最终成功/失败状态只进入**最终投递消息**的「✅ 执行状态汇总」（投递
+   消息在全部收尾完成后输出，可以也应当携带收尾状态），绝不回写日报
+   文件——回写违反第 2 条「同文件单次写入」，且会使已备份快照与实际
+   内容分叉。
 
 ## 完整流程
 1. 读取 lessons-learned.md + AUTO_TUNING_RULES.md + 最近3天 reviews/
@@ -119,12 +127,16 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - **安全边界**：不修改 config.toml、不自动 promote、不弱化阈值、不绕过 .enabled sentinel
 7. 聚合报告（核心产出，先于调优落盘固化）：生成
    ~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md
+   （此 write 即该文件本次 run 的唯一一次写入：写入后不得再次写入或改写，
+   第 9/9a 步状态只进投递消息，契约第 5 条）
 8. 记忆备份：bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh
    （把 workspace 权威副本同步进仓库 memory/ 并 commit；至此本次 run 的
    核心产出全部落盘，后续收尾步骤失败也不再丢失报告/备份）
 9. 策略调优落盘（Issue #52，最后一步）：把第 6 步评估出的规则变更写入
    AUTO_TUNING_RULES.md——读当前全文 → 一次整文件重写 workspace 权威副本
-   （契约见上）。本步失败不得中止 run（契约第 4 条）。
+   （契约见上）。本步失败不得中止 run（契约第 4 条）；本步的最终成功/
+   失败状态只记入最终投递消息的「✅ 执行状态汇总」，不回写已定型的
+   daily report 文件（契约第 5 条）。
 9a. 调优后二次同步（fuse 即时生效，紧跟第 9 步执行）：重新执行
    bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh。
    trader/fuse.py 只认仓库副本 memory/patterns/AUTO_TUNING_RULES.md 为熔断
@@ -132,14 +144,17 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    对下一次 dispatcher invocation 即时可见，不允许留到下一个 6h 扫描
    cron 的 backup 才同步——fuse 激活延迟 ≤6h 不可接受（PR #69 review
    4970493821 P0-1）。本步 best-effort：失败不中止 run、不取消投递，但
-   必须在「✅ 执行状态汇总」留痕（含失败原因，并告警：熔断变更目前仅
-   存在于 workspace 权威副本，仓库权威副本待下一次 backup 补同步，次日
-   run 需复查）；核心报告与第一次备份均已落盘，不受影响。
+   必须在最终投递消息的「✅ 执行状态汇总」留痕（含失败原因，并告警：
+   熔断变更目前仅存在于 workspace 权威副本，仓库权威副本待下一次 backup
+   补同步，次日 run 需复查；不回写 daily report 文件，契约第 5 条）；
+   核心报告与第一次备份均已落盘，不受影响。
 
 ## 报告格式（中文，队名中英对照，北京时间）
 # 📊 每日复盘 YYYY-MM-DD（📝纸盘模式）
 
 ### ✅ 执行状态汇总
+（日报文件中的此节覆盖第 1–7 步；最终投递消息中的此节在此基础上追加
+第 9/9a 步的最终状态——日报文件不因收尾结果回写，契约第 5 条）
 ### 今日结算
 ### 归因分析
 ### 🧪 Agent Production Eval

@@ -114,7 +114,7 @@ mandate:
    BEFORE the tuning-rules rewrite, so core outputs are durably
    persisted before the (now last) mutation step; a failure there must
    not abort the run or cancel delivery — it is recorded in the
-   report's status summary instead.
+   status summary of the final delivered message instead (item 6).
 
 5. **Post-tuning re-propagation** — immediately after a successful
    tuning rewrite, the run re-executes `backup_memory.sh` as a
@@ -125,9 +125,18 @@ mandate:
    activation lag of up to one scan slot (≤6h) is explicitly
    NOT accepted. A failure of this second propagation is non-fatal (the
    core report and the first backup are already durable) but MUST be
-   recorded in the report's status summary, warning that the fuse
-   change exists only in the workspace authority copy until the next
-   backup lands (next-day review run must re-check).
+   recorded in the final delivered message's status summary, warning that
+   the fuse change exists only in the workspace authority copy until the
+   next backup lands (next-day review run must re-check).
+6. **Finalized daily report** — the persisted
+   `reviews/YYYY-MM-DD_daily.md` is the stable artifact of steps 7–8
+   (written once, already backed up). After step 7 the run must never
+   reopen or rewrite that file (PR #69 review 4970736571 P1-1): a
+   second write would violate the one-write rule above and diverge the
+   backed-up snapshot. The final success/failure of steps 9/9a lives
+   ONLY in the execution-status summary of the final delivered
+   response, so tail failures still surface to the operator without
+   any post-backup mutation of the report file.
 
 ## Model idle watchdog (Issue #63 P2-2 — native capability, config-only)
 
