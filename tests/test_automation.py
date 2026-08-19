@@ -1,4 +1,5 @@
 import json
+from decimal import Decimal
 import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -1748,3 +1749,232 @@ def test_issue63_r2_repo_authority_file_parses():
         DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 21, tzinfo=UTC)
     )
     assert "kor" not in after
+
+
+# ── Issue #63 R2 review 4967585970: expired-lease legacy + auto-execute ──
+
+
+def test_issue63_r3_legacy_expired_lease_fused_row_not_reclaimed_same_tick(
+    operations, tmp_path
+):
+    """R2 review P1-2: a REAL pre-PR legacy row (no `competition` field)
+    in `running` with an EXPIRED lease whose league is fused must be
+    fuse-skipped terminally by the reconcile inside dispatch_due_t2_work
+    — the SAME tick's claim pass must NOT re-claim it (claim_count does
+    not increase, no research burn), and the row ends in the fused
+    terminal state."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m021", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    # Forge the legacy expired-lease running shape (pre-PR: no
+    # competition in finding).
+    operations.conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'running', claim_count = 1, claimed_at = ?,
+            lease_expires_at = ?, started_at = ?
+        WHERE id = ?
+        """,
+        (
+            (scheduled_for - timedelta(minutes=60)).isoformat(),
+            (scheduled_for - timedelta(minutes=30)).isoformat(),
+            (scheduled_for - timedelta(minutes=60)).isoformat(),
+            run_id,
+        ),
+    )
+    operations.conn.commit()
+    manifest = tmp_path / "candidates.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "candidates": [
+                    {
+                        "candidate_key": "m021",
+                        "market_id": "m021",
+                        "competition": "kor",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    _forge_scanned_manifest_stage(operations, manifest, "m021", "kor")
+
+    result = dispatch_due_t2_work(
+        operations,
+        now=scheduled_for,
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert result.claimed == ()  # never re-claimed in the same tick
+    assert run_id in result.reconciled
+    row = operations.conn.execute(
+        "SELECT status, claim_count, finding_json FROM automation_runs "
+        "WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "completed"  # fused terminal state
+    assert int(row["claim_count"]) == 1  # NOT bumped by a re-claim
+    finding = json.loads(str(row["finding_json"]))
+    assert finding["reason"] == "league_no_trade_skip"
+    assert finding["competition"] == "kor"
+
+
+def test_issue63_r3_auto_execute_clean_terminal_stops_session(
+    tmp_path, monkeypatch
+):
+    """R2 review P1-1: in a REAL auto-enabled flow with a sibling
+    pending, after a clean auto execution (submitted + synchronized) the
+    current occurrence's output must STOP the session —
+    session_action=stop, continue_dispatch=false, terminal reason — and
+    the sibling's claim_count must remain untouched until the next
+    fixed tick. The durable sibling state comes from a real dispatcher
+    workflow driven through HardenedFakeActions; the auto execution
+    path is exercised through the real CodexTraderApp layer with the
+    execution service faked at its seam (same pattern as
+    test_end_to_end)."""
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from test_operations import (
+        DailyOperationsService,
+        HardenedFakeActions,
+        _write_research,
+    )
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.automation import dispatch_due_t2_work
+    from trader.cli import CodexTraderApp
+    from trader.models import ExecutionMode
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", kickoff),
+            ("m002", "market-2", kickoff + timedelta(minutes=30)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    workflow_id = created.workflow_id
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(workflow_id, now=NOW)
+
+    # Claim + drive market-1 to its approve_trade snapshot (the exact
+    # gate daily-auto-execute requires), via the real resume ladder.
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    candidate_key = service.candidate_key_for_market(workflow_id, "market-1")
+    gated = None
+    for _ in range(5):
+        gated = service.resume(
+            workflow_id,
+            now=scheduled_for,
+            candidate_key=candidate_key,
+            background=True,
+        )
+        if gated.required_action != "research_t2":
+            break
+        _write_research(actions, candidate_key, phase="T2")
+    assert gated is not None and gated.required_action == "approve_trade"
+
+    # Real app, auto mode: fake only the execution service seam; the
+    # CLI session-signal layer under test is fully real.
+    app = CodexTraderApp(
+        config_path=_auto_enabled_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: scheduled_for,
+    )
+    app.config.trading.mode = ExecutionMode.AUTO
+    app.config.auto_trading.enabled = True
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    class FakeAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            assert now.tzinfo is not None
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(fingerprint="f" * 64),
+                remote_order_id="remote-1",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FakeAutoExecutionService)
+    # The app has no live/public adapters in this harness; the real
+    # app.sync() path is covered by test_end_to_end — stub the seam.
+    monkeypatch.setattr(app, "sync", lambda: "synced open_orders=0")
+    payload = app.daily_auto_execute(
+        workflow_id=workflow_id, market_id="market-1"
+    )
+
+    # The clean submitted+synchronized terminal STOPS the session (#63
+    # candidate-scoped contract) — same-session sibling chaining retired.
+    assert payload["session_action"] == "stop"
+    assert payload["continue_dispatch"] is False
+    clean = (
+        payload.get("status") != "submitted_unverified"
+        and payload.get("remote_order_id") is not None
+    )
+    assert clean
+    assert payload["session_reason"] == "terminal_completed"
+
+    # The pending sibling was never touched in this session.
+    sibling = storage.conn.execute(
+        "SELECT status, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-2'"
+    ).fetchone()
+    assert sibling["status"] == "scheduled"
+    assert int(sibling["claim_count"]) == 0
+    storage.close()
+
+
+def _auto_enabled_config(tmp_path):
+    path = tmp_path / "auto-config.toml"
+    path.write_text(
+        """
+        [risk]
+        per_match_fraction = "0.02"
+        per_match_cap_usd = "5"
+        daily_fraction = "0.05"
+        daily_cap_usd = "25"
+        unresolved_fraction = "0.10"
+        unresolved_cap_usd = "50"
+
+        [trading]
+        mode = "auto"
+        strategy_mode = "conservative"
+        balanced_single_threshold = "0.60"
+        t24_hours = 24
+        t2_hours = 2
+
+        [competitions]
+        codes = ["epl"]
+        """,
+        encoding="utf-8",
+    )
+    return path

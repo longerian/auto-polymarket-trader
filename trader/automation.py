@@ -952,7 +952,7 @@ def _terminal_skip_league_fused(
         """
         UPDATE automation_runs
         SET status = 'completed', completed_at = ?, finding_json = ?
-        WHERE id = ? AND status = 'scheduled'
+        WHERE id = ? AND status IN ('scheduled', 'running')
         """,
         (_utc_stamp(now), _canonical_finding(evidence), str(row["id"])),
     )
@@ -1387,6 +1387,29 @@ def reconcile_t2_occurrences(
                         # Active dispatcher claim: never overdue mid-lease.
                         continue
                     if claim_count < T2_DISPATCH_MAX_CLAIMS:
+                        # R2 review 4967585970 P1-2: ownership is no longer
+                        # live (lease expired), so BEFORE re-arming this
+                        # legacy running row back to claimable scheduled,
+                        # resolve its competition (backfilling pre-PR rows
+                        # via the scanned manifest) and — if the league is
+                        # fused — fuse-skip it terminally here instead of
+                        # re-arming, so the SAME tick's claim pass can
+                        # never re-claim it (no claim_count bump, no
+                        # research burn on a fused league).
+                        if no_trade_competitions:
+                            resolved = _resolve_row_competition(
+                                conn, row=row, finding=finding
+                            )
+                            if resolved and resolved in no_trade_competitions:
+                                _terminal_skip_league_fused(
+                                    conn,
+                                    operations,
+                                    row=row,
+                                    finding=finding,
+                                    now=now,
+                                )
+                                repaired.append(str(row["id"]))
+                                continue
                         conn.execute(
                             """
                             UPDATE automation_runs
