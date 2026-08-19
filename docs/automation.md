@@ -140,7 +140,8 @@ same fields derived from the durable `automation_runs` row state — see
 
 | Transition | Rule |
 |---|---|
-| persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); persisted when the usable window is open — future T-2 moments **and** already-due candidates first discovered after their T-2 moment (immediately claimable); only past kickoff − 60s is omitted (#53 `expired_no_trade` owns those) |
+| persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); persisted when the usable window is open — future T-2 moments **and** already-due candidates first discovered after their T-2 moment (immediately claimable); only past kickoff − 60s is omitted (#53 `expired_no_trade` owns those). Issue #63 P1-1: candidates whose league is fused are **never persisted** — no row, no claim budget, no research burn; persisted rows carry their `competition` in the durable finding. The fuse set is derived live from the SINGLE authority — the review-cron-maintained AUTO_TUNING_RULES.md fuse table (`trader/fuse.py`, with 熔断到期 expiry semantics: fused through the end of the expiry day Beijing; auto-unfused after; future fuse edits observed on the next invocation) — never a static config mirror |
+| fused after persist (#63 P1-1) | a league that fused AFTER the row was persisted is short-circuited terminally by reconcile **before any claim** — but ONLY for unowned `scheduled` rows: a `running` row under a live unexpired lease belongs to its worker and is never stolen (#55 ownership unchanged); an expired-lease running row re-arms via the existing #55 logic and the NEXT tick fuse-skips it. Legacy pre-#63 rows (no `competition` field) are classified via the workflow's scanned candidates manifest and backfilled in the same transaction; unclassifiable rows stay claimable (no silent veto). Terminal skip: `completed` + reason `league_no_trade_skip`, no claim consumed, no research run, no zombie row (idempotent). The claim query additionally filters fused rows in SQL so they never occupy a batch slot |
 | `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; **production claims one candidate per tick** (`T2_DISPATCH_DEFAULT_BATCH = 1`, earliest kickoff first — the worker completes it fully, then re-invokes the tick for the next due sibling; explicit larger `--batch-size` is a diagnostics/manual opt-in only) |
 | lease expiry, claims left | reconcile re-arms the row to `scheduled` (bounded recovery by a later tick) |
 | lease expiry, claims exhausted (3) | row fails closed as `missed` + `t2_recheck_missing` blocker diagnostic |
@@ -254,11 +255,20 @@ started work, and the dispatcher session loops
 `claim 1 → process → re-invoke` until the tick claims nothing. The R4 rule
 governs **when that loop may re-invoke `t2-dispatch` at all**:
 
-- After a candidate reaches a clearly **successful terminal durable
-  outcome** — the durable row is `completed` (terminal no-trade,
-  `approve_trade` snapshot reached, or reported), or the approval-auto
-  path submitted and synchronized cleanly — the session may immediately
-  claim the next due sibling (`session_action: "continue"`).
+- Issue #63 P1-2 tightens the candidate-scoped signal the Agent consumes
+  from the processed `daily-run` payload: **every terminal outcome of the
+  CURRENT candidate — including a successful terminal `completed`
+  (no_trade / approve_trade report) — stops the session** with an explicit
+  machine-readable `session_reason`. Only a candidate whose own durable row
+  is still `running` (mid research-ladder) continues the daily-run lineage;
+  the Agent never reruns a finished candidate through the batch-level
+  `wait_t2` view while siblings are still pending. Any due sibling is owned
+  by the next fixed 15-minute tick (batch-size=1 / lease / retry semantics
+  unchanged).
+- Before #63, a successful terminal allowed the same session to chain the
+  sibling immediately; that chaining is retired: it coupled session length
+  to sibling count and burned tick budget rerunning terminal candidates
+  (the 2026-08-16 17:00 K-league tick lost its whole slot to exactly this).
 - Any other outcome — a #49 retry-later failure that requeues the row to
   `scheduled` (lease released, `claim_count` preserved), an
   `investigate`/blocker, a deterministic `failed`, a fail-closed

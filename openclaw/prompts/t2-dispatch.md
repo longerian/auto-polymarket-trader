@@ -42,14 +42,16 @@
      durable 行 running，session_action == "continue"）→ 继续 rerun 该候选
      自己的 command，此时不得调用 t2-dispatch
    - 该候选处理结束（approve_trade 已按规则处理 / 终态 no_trade /
-     blocker / failed / missed）后，看最后一次输出的 session_action：
-     为 "continue"（durable 行 completed 的成功终态）才允许再次运行
-     python trader.py t2-dispatch --now --json 认领下一个到期候选；
-     claimed 非空且 session 时间预算还够就继续
-     「claim 1 → 完成 → 仅在 continue 时重新调用」
-   - 只要输出 session_action == "stop"（retry-later 重回 scheduled、
-     确定性 failed、missed、investigate/blocker、manual_review 等
-     非明确成功终态）→ 立即结束本次 dispatcher session，绝不再调用
+     blocker / failed / missed / auto-execute 干净提交）后，看最后一次
+     输出的 session_action：
+     #63 契约：候选级终态一律 stop——包括干净提交成功
+     （daily-auto-execute 成功后 session_action 也是 stop），
+     为 "stop"；任何到期兄弟候选归下一个固定 15 分钟 tick 认领，
+     同一 session 不得再调用 t2-dispatch
+     「claim 1 → 完成到终态 → session 结束（stop）」
+   - 只要输出 session_action == "stop"（干净提交成功 / retry-later 重回
+     scheduled、确定性 failed、missed、investigate/blocker、manual_review
+     等非阶梯中状态）→ 立即结束本次 dispatcher session，绝不再调用
      t2-dispatch；SQLite 权威状态留给下一个 15 分钟 tick 决定是否重领
    - 空 tick 判定（三个条件必须同时成立，缺一不可）：
      claimed == [] AND missed == [] AND 本次 session 从未认领/处理过任何候选
@@ -79,13 +81,16 @@
   kickoff−60s 截止而 missed
 - ❌ 不得用 --batch-size > 1 预认领多个顺序任务（那是诊断/人工专用）
 
-## 非成功结果必须停止本次 session 的原因（R4 契约，不得回退）
+## 非成功结果及终态必须停止本次 session 的原因（#63 契约，不得回退）
 - retry-later（瞬时 PublicDataUnavailable 等 #49 路径）会把同一 durable 行
   放回 scheduled 并释放租约；若同一 session 立即再次 t2-dispatch，
   该行仍是「最早到期」而被反复重领，几分钟内烧光 3 次 claim 预算，
   违背「重试分散到后续 15 分钟 tick」的重试节奏
+- 终态同样必须停止（#63 P1-2）：干净提交成功也是本候选的终态；
+  同 session 链式认领兄弟会把 session 时长与兄弟数量耦合，
+  曾把整个 900s tick 烧在重跑已终态候选上（2026-08-16 K联赛事故）
 - 因此续停决策只看机器可读的 session_action（由持久行状态推导，
-  绝不解析错误字符串）：明确成功终态才 continue，其余一律 stop
+  绝不解析错误字符串）：仅阶梯中（running）才 continue，其余一律 stop
 - stop 不丢工作：SQLite 是权威，下一个固定 tick 会重领 retryable 行、
   或跳过已 failed/missed 的行去认领下一个到期兄弟
 

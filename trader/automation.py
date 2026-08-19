@@ -1,8 +1,9 @@
 import json
 import sqlite3
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from hashlib import sha256
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -116,7 +117,24 @@ T2_DISPATCH_MAX_BATCH = 10
 # 15-minute scheduler tick owns any reclaim; an in-session re-dispatch
 # would otherwise burn the bounded claim budget on the same transient
 # failure within minutes instead of spreading attempts across ticks.
+# Issue #55 R4: clearly successful durable outcomes (completed, or
+# running while the research ladder is still in progress) keep a
+# DISPATCHER-TICK session looping — completion frees the session to
+# claim the next sibling candidate within the same occurrence.
 T2_SESSION_CONTINUE_STATUSES = frozenset({"completed", "running"})
+# Issue #63 P1-2: the CANDIDATE-SCOPED daily-run signal is stricter than
+# the tick-level loop signal: only ``running`` (this candidate itself
+# still has a legal next ladder step) continues the daily-run lineage.
+# A terminal occurrence (``completed`` NO_TRADE/approve_trade report,
+# deterministic ``failed``, fail-closed ``missed``) STOPS the session
+# with an explicit terminal reason so the Agent never reruns a finished
+# candidate through the batch-level wait_t2 view (#63 timeline: the
+# 17:00 tick burned a full 15-minute slot diagnosing exactly this).
+T2_CANDIDATE_CONTINUE_STATUSES = frozenset({"running"})
+# R2 review P1-3: statuses that terminally end a candidate's lineage; a
+# terminal row's session_reason must identify terminality, never echo a
+# stale non-terminal required_action like wait_t2.
+T2_TERMINAL_STATUSES = frozenset({"completed", "failed", "missed"})
 # Issue #53 alignment: the T2 strategy itself expires at kickoff − 60s, so
 # that moment is also the durable scheduler's fail-closed boundary.
 T2_USABLE_WINDOW_SECONDS = int(
@@ -374,6 +392,8 @@ def persist_future_t2_directives(
     directives: Iterable[AutomationDirective],
     *,
     now: datetime,
+    competition_by_market: Mapping[str, str] | None = None,
+    no_trade_competitions: frozenset[str] = frozenset(),
 ) -> tuple[str, ...]:
     """Persist T-2 directives as durable ``scheduled`` work.
 
@@ -408,11 +428,17 @@ def persist_future_t2_directives(
         raise ValueError("now must be timezone-aware")
     now = now.astimezone(UTC)
     persisted: list[str] = []
+    competitions = competition_by_market or {}
     with operations.storage.transaction() as conn:
         for directive in directives:
             if directive.kind is not AutomationKind.T2:
                 continue
             if directive.market_id is None:
+                continue
+            # Issue #63 P1-1: fused/no-trade leagues never create T-2
+            # durable work — no row, no claim budget, no research burn.
+            competition = competitions.get(directive.market_id, "").strip().lower()
+            if competition and competition in no_trade_competitions:
                 continue
             kickoff = directive.scheduled_for + _T2_KICKOFF_OFFSET
             if now >= t2_usable_until(kickoff):
@@ -438,6 +464,7 @@ def persist_future_t2_directives(
                     scheduled_for,
                     _canonical_finding(
                         {
+                            "competition": competition,
                             "kickoff": _utc_stamp(kickoff),
                             "market_id": directive.market_id,
                             "prompt": directive.prompt,
@@ -459,6 +486,7 @@ def claim_due_t2_work(
     now: datetime,
     batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
     lease: timedelta | None = None,
+    no_trade_competitions: frozenset[str] = frozenset(),
 ) -> T2DispatchClaim:
     """Claim due T-2 work ordered by scheduled_for (earliest kickoff first).
 
@@ -508,17 +536,38 @@ def claim_due_t2_work(
                 (_utc_stamp(now),),
             ).fetchall()
         }
+        # Issue #63 P1-1: fused-league rows are filtered in SQL so they
+        # never occupy a batch_size slot that would otherwise starve the
+        # next healthy sibling (reconcile owns the terminal skip; claim
+        # simply never hands fused work out). Empty competition (missing
+        # or "") means not fused: the COALESCE/NULLIF pair keeps those
+        # rows claimable, and an empty fuse set omits the clause entirely
+        # (x NOT IN ('') would be a silent full filter).
+        fused_filter = ""
+        if no_trade_competitions:
+            slots = ",".join("?" for _ in no_trade_competitions)
+            fused_filter = (
+                "AND COALESCE("
+                "NULLIF(lower(json_extract(finding_json, '$.competition')), ''),"
+                "'') NOT IN "
+                f"({slots})"
+            )
         rows = conn.execute(
-            """
+            f"""
             SELECT id, workflow_id, scope_key, scheduled_for, claim_count,
                    finding_json
             FROM automation_runs
             WHERE kind = 't2' AND status = 'scheduled'
               AND scheduled_for <= ?
+              {fused_filter}
             ORDER BY scheduled_for ASC, id ASC
             LIMIT ?
             """,
-            (_utc_stamp(now), batch_size),
+            (
+                _utc_stamp(now),
+                *sorted(no_trade_competitions),
+                batch_size,
+            ),
         ).fetchall()
         for row in rows:
             run_id = str(row["id"])
@@ -602,6 +651,7 @@ def dispatch_due_t2_work(
     *,
     now: datetime,
     batch_size: int = T2_DISPATCH_DEFAULT_BATCH,
+    no_trade_competitions: frozenset[str] = frozenset(),
 ) -> T2DispatchResult:
     """One fixed dispatcher tick: reconcile, then claim due work.
 
@@ -619,8 +669,15 @@ def dispatch_due_t2_work(
     research loop.
     """
 
-    reconciled = reconcile_t2_occurrences(operations, now=now)
-    claim = claim_due_t2_work(operations, now=now, batch_size=batch_size)
+    reconciled = reconcile_t2_occurrences(
+        operations, now=now, no_trade_competitions=no_trade_competitions
+    )
+    claim = claim_due_t2_work(
+        operations,
+        now=now,
+        batch_size=batch_size,
+        no_trade_competitions=no_trade_competitions,
+    )
     return T2DispatchResult(
         now=now.astimezone(UTC),
         claimed=claim.claimed,
@@ -667,9 +724,29 @@ def t2_occurrence_session_action(
     15-minute tick. A missing row fails conservative (``"stop"``).
     """
 
+    return t2_occurrence_outcome(
+        operations, workflow_id=workflow_id, market_id=market_id
+    )[0]
+
+
+def t2_occurrence_outcome(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+) -> tuple[Literal["continue", "stop"], str]:
+    """Issue #63 P1-2: the candidate-scoped session signal WITH reason.
+
+    Returns ``(action, reason)`` derived purely from the authoritative
+    durable row. Only ``running`` (the candidate itself still has a legal
+    next ladder step) continues; every terminal outcome stops the
+    dispatcher session with an explicit machine-readable reason so the
+    Agent never reruns a finished candidate through the batch-level
+    wait_t2 view. A missing row fails conservative.
+    """
     row = operations.conn.execute(
         """
-        SELECT status FROM automation_runs
+        SELECT status, finding_json FROM automation_runs
         WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
         ORDER BY scheduled_for DESC, id DESC
         LIMIT 1
@@ -677,8 +754,34 @@ def t2_occurrence_session_action(
         (workflow_id, market_id),
     ).fetchone()
     if row is None:
-        return "stop"
-    return t2_dispatcher_session_action(str(row["status"]))
+        return "stop", "automation_row_missing"
+    status = str(row["status"])
+    # Candidate-scoped: ONLY a running ladder continues the daily-run
+    # lineage (see T2_CANDIDATE_CONTINUE_STATUSES above). Every terminal
+    # status — including ``completed`` (a finished NO_TRADE/approve_trade
+    # report for THIS candidate) — stops with a machine-readable reason.
+    action = (
+        "continue"
+        if status in T2_CANDIDATE_CONTINUE_STATUSES
+        else "stop"
+    )
+    if action == "continue":
+        return action, "candidate_ladder_in_progress"
+    finding = _finding(str(row["finding_json"]))
+    # R2 review P1-3: a TERMINAL status must never be reported through a
+    # stale non-terminal ``required_action`` (a missed row whose finding
+    # still says wait_t2 must NOT report "wait_t2"). Terminality is
+    # dominated by the status: a real terminal finding reason
+    # (league_no_trade_skip / t2_window_passed / t2_claims_exhausted ...)
+    # wins when present; otherwise a stable status-derived reason.
+    written = str(finding.get("reason") or "").strip()
+    if status in T2_TERMINAL_STATUSES:
+        reason = written or f"terminal_{status}"
+    else:
+        # Non-terminal stop (a #49 retry-later requeue back to scheduled):
+        # report the requeue, never a stale wait_t2-style action either.
+        reason = written or "retry_later_requeued"
+    return action, reason
 
 
 def inspect_t2_dispatch_state(
@@ -756,6 +859,122 @@ def _utc_stamp(value: datetime) -> str:
 
 def _canonical_finding(finding: dict[str, object]) -> str:
     return json.dumps(finding, sort_keys=True, separators=(",", ":"))
+
+
+def _resolve_row_competition(
+    conn: sqlite3.Connection,
+    *,
+    row: sqlite3.Row,
+    finding: dict[str, object],
+) -> str:
+    """Issue #63 P1-1 (R2 review P1-4): classify a durable T-2 row's
+    league, backfilling legacy rows.
+
+    Rows persisted by this PR carry ``competition`` in their durable
+    finding. Rows persisted BEFORE the PR do not — for those, resolve
+    the league from the workflow's scanned candidates manifest (the
+    same manifest the service persists directives from) and backfill
+    the finding in the same transaction, so the fuse filters can
+    classify every real pre-PR row without a manual retrofit. Returns
+    the lowercase competition code, or ``""`` when unresolvable (row
+    stays claimable — conservative for throughput, never a silent
+    veto of unclassifiable work).
+    """
+    competition = str(finding.get("competition") or "").strip().lower()
+    if competition:
+        return competition
+    competition = _competition_from_scanned_manifest(
+        conn, workflow_id=str(row["workflow_id"]), market_id=str(row["scope_key"])
+    )
+    if competition:
+        finding["competition"] = competition
+        conn.execute(
+            "UPDATE automation_runs SET finding_json = ? WHERE id = ?",
+            (_canonical_finding(finding), str(row["id"])),
+        )
+    return competition
+
+
+def _competition_from_scanned_manifest(
+    conn: sqlite3.Connection, *, workflow_id: str, market_id: str
+) -> str:
+    """Latest completed ``scanned`` stage manifest lookup for one market."""
+    attempts = conn.execute(
+        """
+        SELECT output_json FROM workflow_stage_attempts
+        WHERE workflow_id = ? AND stage = 'scanned' AND status = 'completed'
+          AND output_json IS NOT NULL
+        ORDER BY attempt DESC
+        """,
+        (workflow_id,),
+    ).fetchall()
+    for attempt in attempts:
+        try:
+            output = json.loads(str(attempt["output_json"]))
+            manifest_path = output.get("candidates_json")
+            if not manifest_path:
+                continue
+            manifest = json.loads(
+                Path(str(manifest_path)).read_text(encoding="utf-8")
+            )
+            for candidate in manifest.get("candidates", []):
+                if str(candidate.get("market_id")) == market_id:
+                    return str(candidate.get("competition") or "").strip().lower()
+        except (OSError, ValueError):
+            continue
+    return ""
+
+
+def _terminal_skip_league_fused(
+    conn: sqlite3.Connection,
+    operations: OperationsStorage,
+    *,
+    row: sqlite3.Row,
+    finding: dict[str, object],
+    now: datetime,
+) -> None:
+    """Issue #63 P1-1: terminal no-op skip for a fused/no-trade league.
+
+    Marks the durable T-2 row ``completed`` with an explicit
+    ``league_no_trade_skip`` reason — a terminal outcome that consumes no
+    claim, runs no research, and opens no blocker (the league is fused in
+    operator config; research would be pure budget burn). Idempotent via
+    the status guard applied by the caller.
+    """
+    evidence = {
+        "reason": "league_no_trade_skip",
+        "competition": str(finding.get("competition") or ""),
+        "required_action": "none",
+        "status": "completed",
+        "workflow_id": str(row["workflow_id"]),
+    }
+    conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'completed', completed_at = ?, finding_json = ?
+        WHERE id = ? AND status IN ('scheduled', 'running')
+        """,
+        (_utc_stamp(now), _canonical_finding(evidence), str(row["id"])),
+    )
+    # A fused skip must not leave a network gate behind (#35 helper is
+    # row-scoped and diagnostic-aware; no-op when no sidecar exists).
+    # R2 review P1-5: no broad exception swallow — the helper already
+    # no-ops cleanly when no sidecar row exists, and a real DB/integrity
+    # failure must roll this transaction back instead of committing a
+    # terminal row over stale retry/diagnostic state.
+    from trader.net_recovery import (
+        FAILURE_DOMAIN_PROXY,
+        RETRY_KIND_T2_CANDIDATE,
+        clear_network_retry,
+    )
+
+    clear_network_retry(
+        conn,
+        failure_domain=FAILURE_DOMAIN_PROXY,
+        retry_kind=RETRY_KIND_T2_CANDIDATE,
+        scope_key=str(row["id"]),
+        now=now,
+    )
 
 
 def _mark_t2_missed(
@@ -1051,6 +1270,7 @@ def reconcile_t2_occurrences(
     operations: OperationsStorage,
     *,
     now: datetime,
+    no_trade_competitions: frozenset[str] = frozenset(),
 ) -> tuple[str, ...]:
     """Repair premature T-2 completions and flag genuinely missed checks.
 
@@ -1088,6 +1308,30 @@ def reconcile_t2_occurrences(
         for row in rows:
             scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
             finding = _finding(str(row["finding_json"]))
+            # Issue #63 P1-1: a league that fused AFTER this durable row
+            # was persisted short-circuits terminally here — completed
+            # with an explicit league_no_trade_skip reason, BEFORE any
+            # claim/lease/research: no claim budget consumed, no research
+            # burned, no zombie row left for later ticks.
+            #
+            # R2 review P0-2: ONLY unowned ``scheduled`` rows are
+            # fuse-skipped. A ``running`` row carrying an unexpired
+            # dispatcher lease is ANOTHER WORKER's live occurrence —
+            # reconcile must never steal or terminalize it (#55 lease
+            # ownership semantics unchanged). An expired-lease running
+            # row flows into the existing #55 bounded-recovery logic
+            # below, which re-arms it to ``scheduled``; the NEXT tick's
+            # reconcile then owns the fuse skip.
+            if no_trade_competitions and row["status"] == "scheduled":
+                row_competition = _resolve_row_competition(
+                    conn, row=row, finding=finding
+                )
+                if row_competition and row_competition in no_trade_competitions:
+                    _terminal_skip_league_fused(
+                        conn, operations, row=row, finding=finding, now=now
+                    )
+                    repaired.append(str(row["id"]))
+                    continue
             required_action = str(finding.get("required_action") or "")
             premature_completion = (
                 row["status"] == "completed"
@@ -1143,6 +1387,29 @@ def reconcile_t2_occurrences(
                         # Active dispatcher claim: never overdue mid-lease.
                         continue
                     if claim_count < T2_DISPATCH_MAX_CLAIMS:
+                        # R2 review 4967585970 P1-2: ownership is no longer
+                        # live (lease expired), so BEFORE re-arming this
+                        # legacy running row back to claimable scheduled,
+                        # resolve its competition (backfilling pre-PR rows
+                        # via the scanned manifest) and — if the league is
+                        # fused — fuse-skip it terminally here instead of
+                        # re-arming, so the SAME tick's claim pass can
+                        # never re-claim it (no claim_count bump, no
+                        # research burn on a fused league).
+                        if no_trade_competitions:
+                            resolved = _resolve_row_competition(
+                                conn, row=row, finding=finding
+                            )
+                            if resolved and resolved in no_trade_competitions:
+                                _terminal_skip_league_fused(
+                                    conn,
+                                    operations,
+                                    row=row,
+                                    finding=finding,
+                                    now=now,
+                                )
+                                repaired.append(str(row["id"]))
+                                continue
                         conn.execute(
                             """
                             UPDATE automation_runs

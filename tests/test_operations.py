@@ -3348,9 +3348,12 @@ def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
 
     # Dispatcher occurrence 2 (the next fixed 15-minute tick): the fault
     # is repaired and the later tick CAN reclaim the retryable candidate.
-    # The reclaimed occurrence completes the research ladder, reaches
-    # approve_trade (successful terminal durable outcome → continue), and
-    # ONLY THEN does the same session claim the waiting sibling.
+    # Issue #63 P1-2: the reclaimed occurrence completes the research
+    # ladder and reaches approve_trade (successful terminal durable
+    # outcome) — the session now STOPS with an explicit terminal reason
+    # instead of chaining the sibling in the same occurrence; the waiting
+    # sibling is owned by the NEXT fixed tick (never rerun, never
+    # starved).
     assert int(scheduler_row("market-1")["claim_count"]) == 1
     actions.prepare_t2 = original_prepare_t2
     t2_tick = t1 + timedelta(minutes=15)
@@ -3363,9 +3366,23 @@ def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
             phase="T2",
         ),
     )
-    assert decisions_2 == [("market-1", "continue"), ("market-2", "continue")]
+    assert decisions_2 == [("market-1", "stop")]
     # The retryable row was reclaimed exactly once more by the later tick.
     assert int(scheduler_row("market-1")["claim_count"]) == 2
+
+    # Dispatcher occurrence 3: the sibling is claimed by the next fixed
+    # tick, reaches its own terminal outcome, and stops cleanly too.
+    decisions_3 = run_production_dispatcher_session(
+        t2_tick + timedelta(minutes=15),
+        write_t2_research=lambda job: _write_research(
+            actions, service.candidate_key_for_market(
+                job.workflow_id, job.market_id
+            ),
+            phase="T2",
+        ),
+    )
+    assert decisions_3 == [("market-2", "stop")]
+    assert int(scheduler_row("market-2")["claim_count"]) == 1
 
     for market_id in ("market-1", "market-2"):
         final_row = scheduler_row(market_id)
@@ -5436,3 +5453,116 @@ def test_issue54_t24_catchup_finalize_failure_keeps_scope_and_requeues(
     assert [job.run_id for job in later.claimed] == [claimed_id]
     assert later.claimed[0].claim_count == 2
     storage.close()
+
+
+def test_issue63_r2_daily_run_payload_reports_terminal_reason_with_sibling_pending(
+    tmp_path,
+):
+    """Issue #63 R2 review P1-3: a REAL candidate-scoped CodexTraderApp
+    daily_run() payload for a candidate that reached its own terminal
+    completed outcome — while a sibling candidate is still pending in
+    the same workflow — must carry session_action=stop,
+    continue_dispatch=false, and a TERMINAL session_reason (never a
+    stale non-terminal wait_t2-style required_action)."""
+    from trader.automation import (
+        dispatch_due_t2_work,
+        t2_occurrence_outcome,
+    )
+    from trader.cli import CodexTraderApp
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", kickoff),
+            ("m002", "market-2", kickoff + timedelta(minutes=30)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(created.workflow_id, now=NOW)  # persists both rows
+    workflow_id = created.workflow_id
+
+    # The dispatcher claims market-1 and drives it to its own terminal
+    # completed outcome (approve_trade report with auto disabled).
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    candidate_key = service.candidate_key_for_market(workflow_id, "market-1")
+    for _ in range(5):  # bounded research ladder
+        result = service.resume(
+            workflow_id,
+            now=scheduled_for,
+            candidate_key=candidate_key,
+            background=True,
+        )
+        if result.required_action != "research_t2":
+            break
+        _write_research(actions, candidate_key, phase="T2")
+    action, reason = t2_occurrence_outcome(
+        operations, workflow_id=workflow_id, market_id="market-1"
+    )
+    assert action == "stop"
+    assert reason
+    assert not reason.startswith("wait_t2")
+
+    # Sibling still pending: the terminal signal is candidate-scoped.
+    sibling = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE scope_key = 'market-2'"
+    ).fetchone()
+    assert sibling["status"] == "scheduled"
+
+    # Real app payload: the dispatcher Agent consumes exactly this.
+    app = CodexTraderApp(
+        config_path=_cli_minimal_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+    )
+    payload = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+    )
+    assert payload["session_action"] == "stop"
+    assert payload["continue_dispatch"] is False
+    session_reason = str(payload["session_reason"])
+    assert session_reason
+    assert not session_reason.startswith("wait_t2")
+    assert "terminal" in session_reason or session_reason == reason
+
+    storage.close()
+
+
+def _cli_minimal_config(tmp_path):
+    path = tmp_path / "cli-config.toml"
+    path.write_text(
+        """
+        [risk]
+        per_match_fraction = "0.02"
+        per_match_cap_usd = "5"
+        daily_fraction = "0.05"
+        daily_cap_usd = "25"
+        unresolved_fraction = "0.10"
+        unresolved_cap_usd = "50"
+
+        [trading]
+        mode = "manual"
+        strategy_mode = "conservative"
+        balanced_single_threshold = "0.60"
+        t24_hours = 24
+        t2_hours = 2
+
+        [competitions]
+        codes = ["epl"]
+        """,
+        encoding="utf-8",
+    )
+    return path

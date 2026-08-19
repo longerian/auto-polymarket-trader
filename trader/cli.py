@@ -20,10 +20,12 @@ from trader.automation import (
     inspect_t2_dispatch_state,
     reconcile_t2_occurrences,
     t2_directive_usable_until,
-    t2_occurrence_session_action,
+    t2_occurrence_session_action,  # compat re-export
+    t2_occurrence_outcome,
 )
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
+from trader.fuse import load_fused_competitions
 from trader.config import load_config
 from trader.daily import (
     BASE_SCAN_HORIZON_HOURS,
@@ -400,13 +402,18 @@ class CodexTraderApp:
             # ends this dispatcher session instead of re-invoking
             # t2-dispatch and burning the bounded claim budget on the
             # same transient failure within minutes.
-            action = t2_occurrence_session_action(
+            # Issue #63 P1-2: the signal now also carries an explicit
+            # terminal reason — a terminal candidate (NO_TRADE completed /
+            # missed / deterministic failed) STOPS the session instead of
+            # rerunning through the batch-level wait_t2 view.
+            action, session_reason = t2_occurrence_outcome(
                 service.operations,
                 workflow_id=workflow_id,
                 market_id=market_id,
             )
             payload["session_action"] = action
             payload["continue_dispatch"] = action == "continue"
+            payload["session_reason"] = session_reason
         return payload
 
     def daily_status(self, *, workflow_id: str | None) -> dict[str, Any]:
@@ -594,6 +601,7 @@ class CodexTraderApp:
                 # path is not a clearly successful terminal outcome.
                 "session_action": "stop",
                 "continue_dispatch": False,
+                "session_reason": "auto_trading_disabled",
             }
         service = self._operations_builder(self, 48)
         candidate_key = service.candidate_key_for_market(workflow_id, market_id)
@@ -614,6 +622,7 @@ class CodexTraderApp:
                 # decision; conservatively stop the session.
                 "session_action": "stop",
                 "continue_dispatch": False,
+                "session_reason": "not_at_approval_gate",
             }
         context = _validated_approval_context(workflow)
         if context is None:
@@ -696,18 +705,21 @@ class CodexTraderApp:
                 payload["blockers"] = [
                     "automatic post-submit synchronization failed"
                 ]
-        # Issue #55 R4 (review 4943390797): the approval-auto output
-        # carries the same state-driven dispatcher loop signal. Only a
-        # clean submitted-and-synchronized execution (remote order id
-        # present, verified post-submit sync) is a clearly successful
-        # approval-auto decision; everything else - manual review,
-        # halt, or an unverified submit - conservatively stops the
-        # session so the next fixed 15-minute tick owns any follow-up.
+        # Issue #63 P1-2 (R2 review 4967585970): the candidate-scoped
+        # terminal contract now applies here too. A clean
+        # submitted-and-synchronized execution is a TERMINAL outcome for
+        # the CURRENT candidate — the session STOPS with an explicit
+        # reason and any due sibling belongs to the next fixed
+        # 15-minute tick, exactly like a daily-run terminal. The old
+        # #55 same-session sibling chaining is retired.
         auto_success = result.remote_order_id is not None and payload.get(
             "status"
         ) != "submitted_unverified"
-        payload["session_action"] = "continue" if auto_success else "stop"
-        payload["continue_dispatch"] = auto_success
+        payload["session_action"] = "stop"
+        payload["continue_dispatch"] = False
+        payload["session_reason"] = (
+            "terminal_completed" if auto_success else "auto_execute_not_clean"
+        )
         return payload
 
     def t2_dispatch(
@@ -748,7 +760,15 @@ class CodexTraderApp:
         if not now_tick:
             raise ValueError("t2-dispatch requires --now or --inspect")
         result = dispatch_due_t2_work(
-            operations, now=moment, batch_size=batch_size
+            operations,
+            now=moment,
+            batch_size=batch_size,
+            # Issue #63 P1-1 (R2 review P0-1): fused leagues derived from
+            # the authoritative AUTO_TUNING_RULES fuse table (with expiry)
+            # never claim/advance T-2 work.
+            no_trade_competitions=load_fused_competitions(
+                self.config.competitions.fuse_rules_path
+            ),
         )
         return {
             "command": "t2-dispatch",
@@ -1583,6 +1603,11 @@ def _build_operations_service(
         auto_execute=(
             app.config.auto_trading.enabled
             and app.config.trading.mode is ExecutionMode.AUTO
+        ),
+        # Issue #63 P1-1 (R2 review P0-1): fused leagues derived from the
+        # authoritative AUTO_TUNING_RULES fuse table (with expiry).
+        no_trade_competitions=load_fused_competitions(
+            app.config.competitions.fuse_rules_path
         ),
     )
 

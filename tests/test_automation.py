@@ -1,4 +1,5 @@
 import json
+from decimal import Decimal
 import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -1331,7 +1332,11 @@ def test_issue55_occurrence_session_action_follows_durable_row(operations):
         == "continue"
     )  # research ladder in progress: keep processing this candidate
 
-    # Successful terminal outcome: the session may claim the next sibling.
+    # Issue #63 P1-2: a SUCCESSFUL terminal outcome for THIS candidate
+    # stops the session with an explicit machine-readable reason — the
+    # Agent never reruns daily-run on a finished candidate through the
+    # batch-level wait_t2 view; any due sibling is owned by the next
+    # fixed 15-minute tick.
     record_automation_result(
         operations,
         run_id=run_id,
@@ -1340,12 +1345,13 @@ def test_issue55_occurrence_session_action_follows_durable_row(operations):
         finding={"required_action": "none"},
         now=scheduled_for + timedelta(minutes=10),
     )
-    assert (
-        t2_occurrence_session_action(
-            operations, workflow_id="wf-1", market_id="market-1"
-        )
-        == "continue"
+    from trader.automation import t2_occurrence_outcome
+
+    action, reason = t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="market-1"
     )
+    assert action == "stop"
+    assert reason  # explicit terminal reason, never empty
 
     # Retry-later requeue (the #49 path, from a fresh claim): the session
     # must stop — a later 15-minute tick, not this session, owns the
@@ -1388,3 +1394,587 @@ def test_issue55_occurrence_session_action_follows_durable_row(operations):
         )
         == "stop"
     )
+
+
+# ── Issue #63 P1-1: fused leagues never enter or burn the T-2 dispatcher ──
+
+
+def test_issue63_p1_fused_league_never_creates_durable_t2_work(operations):
+    """P1-1 (creation filter): persist_future_t2_directives drops T-2
+    directives for fused/no-trade leagues — no row, no claim budget, no
+    research burn. Non-fused siblings persist normally and carry their
+    competition in the durable finding so a later fuse can short-circuit
+    them in reconcile."""
+    kickoff = NOW + timedelta(hours=6)
+    fused = build_t2_directive("wf-1", "m022", kickoff)
+    healthy = build_t2_directive("wf-1", "m023", kickoff)
+
+    persisted = persist_future_t2_directives(
+        operations,
+        (fused, healthy),
+        now=NOW,
+        competition_by_market={"m022": "kor", "m023": "epl"},
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert persisted == (automation_run_id(healthy),)
+    rows = operations.conn.execute(
+        "SELECT scope_key, finding_json FROM automation_runs"
+    ).fetchall()
+    assert [row["scope_key"] for row in rows] == ["m023"]
+    finding = json.loads(str(rows[0]["finding_json"]))
+    assert finding["competition"] == "epl"
+
+
+def _forge_scanned_manifest_stage(operations, tmp_manifest_path, market_id, competition):
+    """Insert a real completed `scanned` stage attempt whose output points
+    at a candidates manifest file — the exact durable shape the service
+    writes, so legacy-row classification exercises the real lookup."""
+    operations.conn.execute(
+        """
+        INSERT INTO workflow_stage_attempts(
+          workflow_id, stage, attempt, input_fingerprint, status,
+          started_at, completed_at, output_json, error
+        ) VALUES ('wf-1', 'scanned', 1, 'fg-test', 'completed', ?, ?, ?, NULL)
+        """,
+        (
+            NOW.isoformat(),
+            NOW.isoformat(),
+            json.dumps({"candidates_json": str(tmp_manifest_path)}),
+        ),
+    )
+    operations.conn.commit()
+
+
+def test_issue63_p1_fused_after_persist_short_circuits_before_claim(
+    operations, tmp_path
+):
+    """P1-1 (reconcile short-circuit, R2 review P1-4 legacy shape): a
+    durable row persisted BEFORE this PR (no `competition` field in its
+    finding) for a league that has since fused is classified via the
+    workflow's real scanned candidates manifest, backfilled, and
+    terminally skipped by the dispatcher tick — completed with an
+    explicit league_no_trade_skip reason, BEFORE any claim/lease/research:
+    no claim budget consumed, no zombie row left, idempotent."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m021", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    manifest = tmp_path / "candidates.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "candidates": [
+                    {
+                        "candidate_key": "m021",
+                        "market_id": "m021",
+                        "competition": "kor",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    _forge_scanned_manifest_stage(operations, manifest, "m021", "kor")
+
+    result = dispatch_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert result.claimed == ()  # no claim, no research
+    assert result.missed == ()
+    assert run_id in result.reconciled  # terminally reconciled
+    row = operations.conn.execute(
+        "SELECT status, claim_count, started_at, lease_expires_at, "
+        "completed_at, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "completed"
+    assert int(row["claim_count"]) == 0  # no claim budget consumed
+    assert row["started_at"] is None
+    assert row["lease_expires_at"] is None
+    assert row["completed_at"] is not None
+    finding = json.loads(str(row["finding_json"]))
+    assert finding["reason"] == "league_no_trade_skip"
+    assert finding["competition"] == "kor"  # backfilled durably
+
+    # Idempotent: a second tick re-skips nothing and still claims nothing.
+    second = dispatch_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=20),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+    assert second.claimed == ()
+    assert second.reconciled == ()
+
+
+def test_issue63_p1_legacy_row_without_manifest_stays_claimable(operations):
+    """R2 review P1-4: a legacy row with NO competition field and NO
+    resolvable manifest is never silently vetoed — it stays claimable
+    (conservative for throughput; the fuse only applies to rows it can
+    positively classify)."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m024", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+
+    claim = claim_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+    assert [job.run_id for job in claim.claimed] == [run_id]
+
+
+def test_issue63_p1_standalone_claim_passes_over_fused_row(operations):
+    """P1-1 (claim-side belt-and-braces): a row persisted WITH its
+    competition (post-PR shape) for a fused league is filtered out of
+    the claim query in SQL — never claimed, never occupying a batch
+    slot; a non-fused sibling in the same table is still claimable."""
+    kickoff = NOW + timedelta(hours=6)
+    scheduled_for = kickoff - timedelta(hours=2)
+    fused = build_t2_directive("wf-1", "m022", kickoff)
+    healthy = build_t2_directive("wf-1", "m023", kickoff)
+    persist_future_t2_directives(
+        operations,
+        (fused, healthy),
+        now=NOW,
+        competition_by_market={"m022": "kor", "m023": "epl"},
+    )
+
+    claim = claim_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+    assert [job.market_id for job in claim.claimed] == ["m023"]
+
+    row = operations.conn.execute(
+        "SELECT status, claim_count FROM automation_runs "
+        "WHERE scope_key = 'm022'"
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert int(row["claim_count"]) == 0
+
+
+# ── Issue #63 P1-2: a terminal candidate stops the session with a reason ──
+
+
+def test_issue63_p1_terminal_candidate_stops_with_explicit_reason(operations):
+    """P1-2: the candidate-scoped daily-run signal (what the t2-dispatch
+    Agent consumes from the daily-run payload) returns stop + terminal
+    reason for EVERY terminal outcome of the CURRENT candidate — even
+    while sibling candidates are still pending (the batch-level wait_t2
+    view must never cause a rerun of a finished candidate). Only a
+    running ladder continues."""
+    from trader.automation import t2_occurrence_outcome
+
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    directive = build_t2_directive("wf-1", "market-1", kickoff)
+
+    def outcome():
+        return t2_occurrence_outcome(
+            operations, workflow_id="wf-1", market_id="market-1"
+        )
+
+    # Missing row fails conservative.
+    assert t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="no-such-market"
+    ) == ("stop", "automation_row_missing")
+
+    # Running ladder: the candidate itself still has a legal next step.
+    claim_due_t2_work(operations, now=kickoff - timedelta(hours=2))
+    assert outcome() == ("continue", "candidate_ladder_in_progress")
+
+    # The sibling stays pending throughout (same workflow, later row):
+    # market-1's terminal signal must not depend on the batch view.
+    _persist_scheduled_market(operations, "market-2", kickoff)
+
+    # NO_TRADE-style successful terminal: stop + explicit reason, even
+    # though sibling market-2 is still scheduled.
+    record_automation_result(
+        operations,
+        run_id=run_id,
+        directive=directive,
+        status="completed",
+        finding={"required_action": "none", "reason": "no_trade"},
+        now=kickoff - timedelta(hours=1, minutes=30),
+    )
+    assert outcome() == ("stop", "no_trade")
+
+    # Fail-closed missed: stop + STATUS-DERIVED terminal reason — a
+    # stale non-terminal required_action (wait_t2) must never be echoed
+    # for a terminal row (R2 review P1-3).
+    missed = _persist_scheduled_market(operations, "market-3", kickoff)
+    record_automation_result(
+        operations,
+        run_id=missed,
+        directive=build_t2_directive("wf-1", "market-3", kickoff),
+        status="missed",
+        finding={"required_action": "wait_t2"},
+        now=kickoff - timedelta(minutes=30),
+    )
+    assert t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="market-3"
+    ) == ("stop", "terminal_missed")
+
+    # Deterministic failed: stop + status-derived reason.
+    failed = _persist_scheduled_market(operations, "market-4", kickoff)
+    record_automation_result(
+        operations,
+        run_id=failed,
+        directive=build_t2_directive("wf-1", "market-4", kickoff),
+        status="failed",
+        finding={},
+        now=kickoff - timedelta(minutes=25),
+    )
+    assert t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="market-4"
+    ) == ("stop", "terminal_failed")
+
+
+# ── Issue #63 R2 (review 4967409331): P0-2 live-lease + P0-1 authority ──
+
+
+def test_issue63_r2_fuse_reconcile_never_steals_live_running_lease(operations):
+    """R2 review P0-2: a fused-league policy change while the durable row
+    is `running` under ANOTHER WORKER's unexpired dispatcher lease must
+    NOT be terminalized by reconcile — the row, its lease, and its claim
+    accounting stay untouched (#55 lease ownership semantics)."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m021", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    # Simulate another worker's live claim: running + future lease.
+    operations.conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'running', claim_count = 1, claimed_at = ?,
+            lease_expires_at = ?, started_at = ?
+        WHERE id = ?
+        """,
+        (
+            scheduled_for.isoformat(),
+            (scheduled_for + timedelta(minutes=60)).isoformat(),
+            scheduled_for.isoformat(),
+            run_id,
+        ),
+    )
+    operations.conn.commit()
+
+    reconciled = reconcile_t2_occurrences(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert reconciled == ()  # not touched, not fuse-skipped
+    row = operations.conn.execute(
+        "SELECT status, claim_count, lease_expires_at FROM automation_runs "
+        "WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "running"
+    assert int(row["claim_count"]) == 1
+    assert row["lease_expires_at"] is not None
+
+
+def test_issue63_r2_fuse_authority_has_expiry_semantics(tmp_path):
+    """R2 review P0-1: the fuse policy is derived from the authoritative
+    AUTO_TUNING_RULES fuse table WITH expiry — before the 熔断到期 date
+    the league is fused, after it the league is automatically tradeable
+    again (no manual config edit), and a future fuse edit in the file is
+    observed by the next invocation without any second copy."""
+    from trader.fuse import load_fused_competitions
+
+    rules = tmp_path / "AUTO_TUNING_RULES.md"
+    rules.write_text(
+        "# 规则\n\n## 🚫 联赛熔断（自动 veto）\n\n"
+        "| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |\n"
+        "|---|---|---|---|---|\n"
+        "| K联赛 | 🔴 熔断中 | 3 | 2026-08-20 | 连续3场错误 |\n"
+        "| 巴甲 | 正常 | 0 | - | - |\n",
+        encoding="utf-8",
+    )
+    before = datetime(2026, 8, 19, 12, tzinfo=UTC)
+    after = datetime(2026, 8, 21, 12, tzinfo=UTC)
+
+    # Before expiry (inclusive of the expiry day, Beijing): fused.
+    assert load_fused_competitions(rules, now=before) == frozenset({"kor"})
+    # On the expiry day itself (UTC morning = Beijing same day): fused.
+    assert load_fused_competitions(
+        rules, now=datetime(2026, 8, 20, 4, tzinfo=UTC)
+    ) == frozenset({"kor"})
+    # After expiry: automatically tradeable again, no manual edit.
+    assert load_fused_competitions(rules, now=after) == frozenset()
+
+    # A future fuse edit by the review cron is observed on the next
+    # invocation — no second hand-maintained copy anywhere.
+    rules.write_text(
+        "# 规则\n\n## 🚫 联赛熔断（自动 veto）\n\n"
+        "| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |\n"
+        "|---|---|---|---|---|\n"
+        "| K联赛 | 🔴 熔断中 | 3 | 2026-09-20 | 连续3场错误 |\n"
+        "| 巴甲 | 🔴 熔断中 | 3 | 2026-09-01 | 连续3场错误 |\n",
+        encoding="utf-8",
+    )
+    assert load_fused_competitions(rules, now=after) == frozenset(
+        {"kor", "bra"}
+    )
+
+
+def test_issue63_r2_fuse_missing_rules_file_fails_open(tmp_path):
+    """A missing/unreadable rules file yields an empty fuse set — the
+    pre-#63 dispatcher behaviour, never a hard failure."""
+    from trader.fuse import load_fused_competitions
+
+    assert (
+        load_fused_competitions(
+            tmp_path / "no-such-file.md", now=datetime(2026, 8, 19, tzinfo=UTC)
+        )
+        == frozenset()
+    )
+
+
+def test_issue63_r2_repo_authority_file_parses():
+    """The repository's REAL AUTO_TUNING_RULES.md (K联赛 熔断至
+    2026-08-20) parses through the authority path with fixed clocks."""
+    from trader.fuse import DEFAULT_FUSE_RULES_PATH, load_fused_competitions
+
+    fused_during = load_fused_competitions(
+        DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 19, tzinfo=UTC)
+    )
+    assert "kor" in fused_during
+    after = load_fused_competitions(
+        DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 21, tzinfo=UTC)
+    )
+    assert "kor" not in after
+
+
+# ── Issue #63 R2 review 4967585970: expired-lease legacy + auto-execute ──
+
+
+def test_issue63_r3_legacy_expired_lease_fused_row_not_reclaimed_same_tick(
+    operations, tmp_path
+):
+    """R2 review P1-2: a REAL pre-PR legacy row (no `competition` field)
+    in `running` with an EXPIRED lease whose league is fused must be
+    fuse-skipped terminally by the reconcile inside dispatch_due_t2_work
+    — the SAME tick's claim pass must NOT re-claim it (claim_count does
+    not increase, no research burn), and the row ends in the fused
+    terminal state."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m021", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    # Forge the legacy expired-lease running shape (pre-PR: no
+    # competition in finding).
+    operations.conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'running', claim_count = 1, claimed_at = ?,
+            lease_expires_at = ?, started_at = ?
+        WHERE id = ?
+        """,
+        (
+            (scheduled_for - timedelta(minutes=60)).isoformat(),
+            (scheduled_for - timedelta(minutes=30)).isoformat(),
+            (scheduled_for - timedelta(minutes=60)).isoformat(),
+            run_id,
+        ),
+    )
+    operations.conn.commit()
+    manifest = tmp_path / "candidates.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "candidates": [
+                    {
+                        "candidate_key": "m021",
+                        "market_id": "m021",
+                        "competition": "kor",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    _forge_scanned_manifest_stage(operations, manifest, "m021", "kor")
+
+    result = dispatch_due_t2_work(
+        operations,
+        now=scheduled_for,
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert result.claimed == ()  # never re-claimed in the same tick
+    assert run_id in result.reconciled
+    row = operations.conn.execute(
+        "SELECT status, claim_count, finding_json FROM automation_runs "
+        "WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "completed"  # fused terminal state
+    assert int(row["claim_count"]) == 1  # NOT bumped by a re-claim
+    finding = json.loads(str(row["finding_json"]))
+    assert finding["reason"] == "league_no_trade_skip"
+    assert finding["competition"] == "kor"
+
+
+def test_issue63_r3_auto_execute_clean_terminal_stops_session(
+    tmp_path, monkeypatch
+):
+    """R2 review P1-1: in a REAL auto-enabled flow with a sibling
+    pending, after a clean auto execution (submitted + synchronized) the
+    current occurrence's output must STOP the session —
+    session_action=stop, continue_dispatch=false, terminal reason — and
+    the sibling's claim_count must remain untouched until the next
+    fixed tick. The durable sibling state comes from a real dispatcher
+    workflow driven through HardenedFakeActions; the auto execution
+    path is exercised through the real CodexTraderApp layer with the
+    execution service faked at its seam (same pattern as
+    test_end_to_end)."""
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from test_operations import (
+        DailyOperationsService,
+        HardenedFakeActions,
+        _write_research,
+    )
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.automation import dispatch_due_t2_work
+    from trader.cli import CodexTraderApp
+    from trader.models import ExecutionMode
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs",
+        candidates=(
+            ("m001", "market-1", kickoff),
+            ("m002", "market-2", kickoff + timedelta(minutes=30)),
+        ),
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    workflow_id = created.workflow_id
+    _write_research(actions, "m001")
+    _write_research(actions, "m002")
+    service.resume(workflow_id, now=NOW)
+
+    # Claim + drive market-1 to its approve_trade snapshot (the exact
+    # gate daily-auto-execute requires), via the real resume ladder.
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    candidate_key = service.candidate_key_for_market(workflow_id, "market-1")
+    gated = None
+    for _ in range(5):
+        gated = service.resume(
+            workflow_id,
+            now=scheduled_for,
+            candidate_key=candidate_key,
+            background=True,
+        )
+        if gated.required_action != "research_t2":
+            break
+        _write_research(actions, candidate_key, phase="T2")
+    assert gated is not None and gated.required_action == "approve_trade"
+
+    # Real app, auto mode: fake only the execution service seam; the
+    # CLI session-signal layer under test is fully real.
+    app = CodexTraderApp(
+        config_path=_auto_enabled_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: scheduled_for,
+    )
+    app.config.trading.mode = ExecutionMode.AUTO
+    app.config.auto_trading.enabled = True
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    class FakeAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            assert now.tzinfo is not None
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(fingerprint="f" * 64),
+                remote_order_id="remote-1",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FakeAutoExecutionService)
+    # The app has no live/public adapters in this harness; the real
+    # app.sync() path is covered by test_end_to_end — stub the seam.
+    monkeypatch.setattr(app, "sync", lambda: "synced open_orders=0")
+    payload = app.daily_auto_execute(
+        workflow_id=workflow_id, market_id="market-1"
+    )
+
+    # The clean submitted+synchronized terminal STOPS the session (#63
+    # candidate-scoped contract) — same-session sibling chaining retired.
+    assert payload["session_action"] == "stop"
+    assert payload["continue_dispatch"] is False
+    clean = (
+        payload.get("status") != "submitted_unverified"
+        and payload.get("remote_order_id") is not None
+    )
+    assert clean
+    assert payload["session_reason"] == "terminal_completed"
+
+    # The pending sibling was never touched in this session.
+    sibling = storage.conn.execute(
+        "SELECT status, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-2'"
+    ).fetchone()
+    assert sibling["status"] == "scheduled"
+    assert int(sibling["claim_count"]) == 0
+    storage.close()
+
+
+def _auto_enabled_config(tmp_path):
+    path = tmp_path / "auto-config.toml"
+    path.write_text(
+        """
+        [risk]
+        per_match_fraction = "0.02"
+        per_match_cap_usd = "5"
+        daily_fraction = "0.05"
+        daily_cap_usd = "25"
+        unresolved_fraction = "0.10"
+        unresolved_cap_usd = "50"
+
+        [trading]
+        mode = "auto"
+        strategy_mode = "conservative"
+        balanced_single_threshold = "0.60"
+        t24_hours = 24
+        t2_hours = 2
+
+        [competitions]
+        codes = ["epl"]
+        """,
+        encoding="utf-8",
+    )
+    return path

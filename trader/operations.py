@@ -311,6 +311,7 @@ class DailyOperationsService:
         *,
         horizon_hours: int = 48,
         auto_execute: bool = False,
+        no_trade_competitions: frozenset[str] = frozenset(),
     ):
         if horizon_hours <= 0:
             raise ValueError("horizon_hours must be positive")
@@ -318,6 +319,9 @@ class DailyOperationsService:
         self.actions = actions
         self.horizon_hours = horizon_hours
         self.auto_execute = auto_execute
+        # Issue #63 P1-1: fused/no-trade leagues (from
+        # [competitions].no_trade config) never create T-2 durable work.
+        self.no_trade_competitions = frozenset(no_trade_competitions)
         # Issue #49: per-invocation auto-recovery budget. One resume()
         # occurrence may trigger at most one in-process auto recovery;
         # further 3-failure retry-later errors fall through to a
@@ -1404,6 +1408,8 @@ class DailyOperationsService:
                 self.operations,
                 self._directives(result.workflow_id),
                 now=now,
+                competition_by_market=self._competition_map(result.workflow_id),
+                no_trade_competitions=self.no_trade_competitions,
             )
         scheduled_for = directive.scheduled_for
         finding = {
@@ -1704,8 +1710,15 @@ class DailyOperationsService:
         # research runs — so a later Agent timeout cannot lose the work.
         persist_future_t2_directives(
             self.operations,
-            _t2_directives(run.id, manifest, auto_execute=self.auto_execute),
+            _t2_directives(
+                run.id,
+                manifest,
+                auto_execute=self.auto_execute,
+                no_trade_competitions=self.no_trade_competitions,
+            ),
             now=now,
+            competition_by_market=_competition_by_market(manifest),
+            no_trade_competitions=self.no_trade_competitions,
         )
         if not manifest.candidates:
             return self._await_t24_research(
@@ -3421,8 +3434,20 @@ class DailyOperationsService:
             return ()
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
         return _t2_directives(
-            workflow_id, manifest, auto_execute=self.auto_execute
+            workflow_id,
+            manifest,
+            auto_execute=self.auto_execute,
+            no_trade_competitions=self.no_trade_competitions,
         )
+
+    def _competition_map(self, workflow_id: str) -> dict[str, str]:
+        prepared = self._latest_attempt(
+            workflow_id, WorkflowStage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return {}
+        manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
+        return _competition_by_market(manifest)
 
     def _current_candidate_lineage(
         self, workflow_id: str, candidate_key: str
@@ -3855,6 +3880,7 @@ def _t2_directives(
     manifest: DailyManifest,
     *,
     auto_execute: bool = False,
+    no_trade_competitions: frozenset[str] = frozenset(),
 ) -> tuple[AutomationDirective, ...]:
     return tuple(
         build_t2_directive(
@@ -3864,7 +3890,19 @@ def _t2_directives(
             auto_execute=auto_execute,
         )
         for candidate in manifest.candidates
+        # Issue #63 P1-1: fused leagues never create T-2 durable work.
+        if candidate.competition.strip().lower() not in no_trade_competitions
     )
+
+
+def _competition_by_market(manifest: DailyManifest) -> dict[str, str]:
+    """Issue #63 P1-1: market_id -> competition mapping for durable
+    T-2 persistence (rows store their league so a later fuse can
+    short-circuit them terminally in reconcile)."""
+    return {
+        candidate.market_id: candidate.competition
+        for candidate in manifest.candidates
+    }
 
 
 def _artifact_paths(output: Mapping[str, Any]) -> Mapping[str, str]:
