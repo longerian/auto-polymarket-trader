@@ -5,6 +5,7 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
+from trader.fuse import DEFAULT_FUSE_RULES_PATH
 from trader.models import ExecutionMode, StrategyLifecycle, StrategyMode
 
 UnitFraction = Annotated[Decimal, Field(ge=0, le=1)]
@@ -78,16 +79,12 @@ class CompetitionConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     codes: CompetitionCodes
-    # Issue #63 P1-1: machine-readable no-trade (fused/circuit-broken)
-    # competition codes. Mirrors the operator's AUTO_TUNING_RULES fuse
-    # table into durable config: T-2 durable work for these leagues is
-    # never created, and already-persisted rows are short-circuited
-    # terminally by reconcile (no claim, no research, no zombie row).
-    no_trade: tuple[NonEmptyString, ...] = ()
-
-    @property
-    def no_trade_set(self) -> frozenset[str]:
-        return frozenset(code.strip().lower() for code in self.no_trade)
+    # Issue #63 P1-1 (R2 review P0-1): the SINGLE authoritative fuse
+    # policy is the review-cron-maintained AUTO_TUNING_RULES.md fuse
+    # table (league / 状态 / 熔断到期). The dispatcher derives its
+    # fused-league set from that file via trader.fuse — with expiry
+    # semantics — instead of a static non-expiring mirror here.
+    fuse_rules_path: NonEmptyString = str(DEFAULT_FUSE_RULES_PATH)
 
 
 class StrategyDefinitionConfig(BaseModel):

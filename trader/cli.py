@@ -25,6 +25,7 @@ from trader.automation import (
 )
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
+from trader.fuse import load_fused_competitions
 from trader.config import load_config
 from trader.daily import (
     BASE_SCAN_HORIZON_HOURS,
@@ -757,9 +758,12 @@ class CodexTraderApp:
             operations,
             now=moment,
             batch_size=batch_size,
-            # Issue #63 P1-1: fused leagues from [competitions].no_trade
+            # Issue #63 P1-1 (R2 review P0-1): fused leagues derived from
+            # the authoritative AUTO_TUNING_RULES fuse table (with expiry)
             # never claim/advance T-2 work.
-            no_trade_competitions=self.config.competitions.no_trade_set,
+            no_trade_competitions=load_fused_competitions(
+                self.config.competitions.fuse_rules_path
+            ),
         )
         return {
             "command": "t2-dispatch",
@@ -1595,8 +1599,11 @@ def _build_operations_service(
             app.config.auto_trading.enabled
             and app.config.trading.mode is ExecutionMode.AUTO
         ),
-        # Issue #63 P1-1: fused leagues from [competitions].no_trade.
-        no_trade_competitions=app.config.competitions.no_trade_set,
+        # Issue #63 P1-1 (R2 review P0-1): fused leagues derived from the
+        # authoritative AUTO_TUNING_RULES fuse table (with expiry).
+        no_trade_competitions=load_fused_competitions(
+            app.config.competitions.fuse_rules_path
+        ),
     )
 
 

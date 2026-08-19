@@ -1425,27 +1425,55 @@ def test_issue63_p1_fused_league_never_creates_durable_t2_work(operations):
     assert finding["competition"] == "epl"
 
 
-def test_issue63_p1_fused_after_persist_short_circuits_before_claim(operations):
-    """P1-1 (reconcile short-circuit): a durable row persisted BEFORE the
-    league fused is terminally skipped by the dispatcher tick — completed
-    with an explicit league_no_trade_skip reason, BEFORE any
-    claim/lease/research: no claim budget consumed, no zombie row left,
-    idempotent across ticks."""
+def _forge_scanned_manifest_stage(operations, tmp_manifest_path, market_id, competition):
+    """Insert a real completed `scanned` stage attempt whose output points
+    at a candidates manifest file — the exact durable shape the service
+    writes, so legacy-row classification exercises the real lookup."""
+    operations.conn.execute(
+        """
+        INSERT INTO workflow_stage_attempts(
+          workflow_id, stage, attempt, input_fingerprint, status,
+          started_at, completed_at, output_json, error
+        ) VALUES ('wf-1', 'scanned', 1, 'fg-test', 'completed', ?, ?, ?, NULL)
+        """,
+        (
+            NOW.isoformat(),
+            NOW.isoformat(),
+            json.dumps({"candidates_json": str(tmp_manifest_path)}),
+        ),
+    )
+    operations.conn.commit()
+
+
+def test_issue63_p1_fused_after_persist_short_circuits_before_claim(
+    operations, tmp_path
+):
+    """P1-1 (reconcile short-circuit, R2 review P1-4 legacy shape): a
+    durable row persisted BEFORE this PR (no `competition` field in its
+    finding) for a league that has since fused is classified via the
+    workflow's real scanned candidates manifest, backfilled, and
+    terminally skipped by the dispatcher tick — completed with an
+    explicit league_no_trade_skip reason, BEFORE any claim/lease/research:
+    no claim budget consumed, no zombie row left, idempotent."""
     kickoff = NOW + timedelta(hours=6)
     run_id = _persist_scheduled_market(operations, "m021", kickoff)
     scheduled_for = kickoff - timedelta(hours=2)
-    # The row was persisted pre-fuse: stamp its competition retroactively
-    # exactly like a row persisted with the competition field would read.
-    row = operations.conn.execute(
-        "SELECT finding_json FROM automation_runs WHERE id = ?", (run_id,)
-    ).fetchone()
-    finding = json.loads(str(row["finding_json"]))
-    finding["competition"] = "kor"
-    operations.conn.execute(
-        "UPDATE automation_runs SET finding_json = ? WHERE id = ?",
-        (json.dumps(finding, sort_keys=True, separators=(",", ":")), run_id),
+    manifest = tmp_path / "candidates.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "candidates": [
+                    {
+                        "candidate_key": "m021",
+                        "market_id": "m021",
+                        "competition": "kor",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
     )
-    operations.conn.commit()
+    _forge_scanned_manifest_stage(operations, manifest, "m021", "kor")
 
     result = dispatch_due_t2_work(
         operations,
@@ -1466,9 +1494,9 @@ def test_issue63_p1_fused_after_persist_short_circuits_before_claim(operations):
     assert row["started_at"] is None
     assert row["lease_expires_at"] is None
     assert row["completed_at"] is not None
-    assert json.loads(str(row["finding_json"]))["reason"] == (
-        "league_no_trade_skip"
-    )
+    finding = json.loads(str(row["finding_json"]))
+    assert finding["reason"] == "league_no_trade_skip"
+    assert finding["competition"] == "kor"  # backfilled durably
 
     # Idempotent: a second tick re-skips nothing and still claims nothing.
     second = dispatch_due_t2_work(
@@ -1480,46 +1508,52 @@ def test_issue63_p1_fused_after_persist_short_circuits_before_claim(operations):
     assert second.reconciled == ()
 
 
-def test_issue63_p1_standalone_claim_passes_over_fused_row(operations):
-    """P1-1 (claim-side belt-and-braces): even when reconcile was skipped
-    (standalone claim usage), a fused-league row is never claimed — the
-    authoritative row stays untouched for reconcile to short-circuit."""
+def test_issue63_p1_legacy_row_without_manifest_stays_claimable(operations):
+    """R2 review P1-4: a legacy row with NO competition field and NO
+    resolvable manifest is never silently vetoed — it stays claimable
+    (conservative for throughput; the fuse only applies to rows it can
+    positively classify)."""
     kickoff = NOW + timedelta(hours=6)
-    run_id = _persist_scheduled_market(operations, "m022", kickoff)
+    run_id = _persist_scheduled_market(operations, "m024", kickoff)
     scheduled_for = kickoff - timedelta(hours=2)
-    row = operations.conn.execute(
-        "SELECT finding_json FROM automation_runs WHERE id = ?", (run_id,)
-    ).fetchone()
-    finding = json.loads(str(row["finding_json"]))
-    finding["competition"] = "kor"
-    operations.conn.execute(
-        "UPDATE automation_runs SET finding_json = ? WHERE id = ?",
-        (json.dumps(finding, sort_keys=True, separators=(",", ":")), run_id),
-    )
-    operations.conn.commit()
 
     claim = claim_due_t2_work(
         operations,
         now=scheduled_for + timedelta(minutes=5),
         no_trade_competitions=frozenset({"kor"}),
     )
+    assert [job.run_id for job in claim.claimed] == [run_id]
 
-    assert claim.claimed == ()
+
+def test_issue63_p1_standalone_claim_passes_over_fused_row(operations):
+    """P1-1 (claim-side belt-and-braces): a row persisted WITH its
+    competition (post-PR shape) for a fused league is filtered out of
+    the claim query in SQL — never claimed, never occupying a batch
+    slot; a non-fused sibling in the same table is still claimable."""
+    kickoff = NOW + timedelta(hours=6)
+    scheduled_for = kickoff - timedelta(hours=2)
+    fused = build_t2_directive("wf-1", "m022", kickoff)
+    healthy = build_t2_directive("wf-1", "m023", kickoff)
+    persist_future_t2_directives(
+        operations,
+        (fused, healthy),
+        now=NOW,
+        competition_by_market={"m022": "kor", "m023": "epl"},
+    )
+
+    claim = claim_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+    assert [job.market_id for job in claim.claimed] == ["m023"]
+
     row = operations.conn.execute(
-        "SELECT status, claim_count FROM automation_runs WHERE id = ?",
-        (run_id,),
+        "SELECT status, claim_count FROM automation_runs "
+        "WHERE scope_key = 'm022'"
     ).fetchone()
     assert row["status"] == "scheduled"
     assert int(row["claim_count"]) == 0
-
-    # A non-fused sibling in the same table is still claimable.
-    sibling = _persist_scheduled_market(operations, "m023", kickoff)
-    healthy = claim_due_t2_work(
-        operations,
-        now=scheduled_for + timedelta(minutes=6),
-        no_trade_competitions=frozenset({"kor"}),
-    )
-    assert [job.run_id for job in healthy.claimed] == [sibling]
 
 
 # ── Issue #63 P1-2: a terminal candidate stops the session with a reason ──
@@ -1568,7 +1602,9 @@ def test_issue63_p1_terminal_candidate_stops_with_explicit_reason(operations):
     )
     assert outcome() == ("stop", "no_trade")
 
-    # Fail-closed missed: stop + status-derived reason.
+    # Fail-closed missed: stop + STATUS-DERIVED terminal reason — a
+    # stale non-terminal required_action (wait_t2) must never be echoed
+    # for a terminal row (R2 review P1-3).
     missed = _persist_scheduled_market(operations, "market-3", kickoff)
     record_automation_result(
         operations,
@@ -1580,7 +1616,7 @@ def test_issue63_p1_terminal_candidate_stops_with_explicit_reason(operations):
     )
     assert t2_occurrence_outcome(
         operations, workflow_id="wf-1", market_id="market-3"
-    ) == ("stop", "wait_t2")
+    ) == ("stop", "terminal_missed")
 
     # Deterministic failed: stop + status-derived reason.
     failed = _persist_scheduled_market(operations, "market-4", kickoff)
@@ -1594,4 +1630,121 @@ def test_issue63_p1_terminal_candidate_stops_with_explicit_reason(operations):
     )
     assert t2_occurrence_outcome(
         operations, workflow_id="wf-1", market_id="market-4"
-    ) == ("stop", "failed")
+    ) == ("stop", "terminal_failed")
+
+
+# ── Issue #63 R2 (review 4967409331): P0-2 live-lease + P0-1 authority ──
+
+
+def test_issue63_r2_fuse_reconcile_never_steals_live_running_lease(operations):
+    """R2 review P0-2: a fused-league policy change while the durable row
+    is `running` under ANOTHER WORKER's unexpired dispatcher lease must
+    NOT be terminalized by reconcile — the row, its lease, and its claim
+    accounting stay untouched (#55 lease ownership semantics)."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m021", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    # Simulate another worker's live claim: running + future lease.
+    operations.conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'running', claim_count = 1, claimed_at = ?,
+            lease_expires_at = ?, started_at = ?
+        WHERE id = ?
+        """,
+        (
+            scheduled_for.isoformat(),
+            (scheduled_for + timedelta(minutes=60)).isoformat(),
+            scheduled_for.isoformat(),
+            run_id,
+        ),
+    )
+    operations.conn.commit()
+
+    reconciled = reconcile_t2_occurrences(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert reconciled == ()  # not touched, not fuse-skipped
+    row = operations.conn.execute(
+        "SELECT status, claim_count, lease_expires_at FROM automation_runs "
+        "WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "running"
+    assert int(row["claim_count"]) == 1
+    assert row["lease_expires_at"] is not None
+
+
+def test_issue63_r2_fuse_authority_has_expiry_semantics(tmp_path):
+    """R2 review P0-1: the fuse policy is derived from the authoritative
+    AUTO_TUNING_RULES fuse table WITH expiry — before the 熔断到期 date
+    the league is fused, after it the league is automatically tradeable
+    again (no manual config edit), and a future fuse edit in the file is
+    observed by the next invocation without any second copy."""
+    from trader.fuse import load_fused_competitions
+
+    rules = tmp_path / "AUTO_TUNING_RULES.md"
+    rules.write_text(
+        "# 规则\n\n## 🚫 联赛熔断（自动 veto）\n\n"
+        "| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |\n"
+        "|---|---|---|---|---|\n"
+        "| K联赛 | 🔴 熔断中 | 3 | 2026-08-20 | 连续3场错误 |\n"
+        "| 巴甲 | 正常 | 0 | - | - |\n",
+        encoding="utf-8",
+    )
+    before = datetime(2026, 8, 19, 12, tzinfo=UTC)
+    after = datetime(2026, 8, 21, 12, tzinfo=UTC)
+
+    # Before expiry (inclusive of the expiry day, Beijing): fused.
+    assert load_fused_competitions(rules, now=before) == frozenset({"kor"})
+    # On the expiry day itself (UTC morning = Beijing same day): fused.
+    assert load_fused_competitions(
+        rules, now=datetime(2026, 8, 20, 4, tzinfo=UTC)
+    ) == frozenset({"kor"})
+    # After expiry: automatically tradeable again, no manual edit.
+    assert load_fused_competitions(rules, now=after) == frozenset()
+
+    # A future fuse edit by the review cron is observed on the next
+    # invocation — no second hand-maintained copy anywhere.
+    rules.write_text(
+        "# 规则\n\n## 🚫 联赛熔断（自动 veto）\n\n"
+        "| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |\n"
+        "|---|---|---|---|---|\n"
+        "| K联赛 | 🔴 熔断中 | 3 | 2026-09-20 | 连续3场错误 |\n"
+        "| 巴甲 | 🔴 熔断中 | 3 | 2026-09-01 | 连续3场错误 |\n",
+        encoding="utf-8",
+    )
+    assert load_fused_competitions(rules, now=after) == frozenset(
+        {"kor", "bra"}
+    )
+
+
+def test_issue63_r2_fuse_missing_rules_file_fails_open(tmp_path):
+    """A missing/unreadable rules file yields an empty fuse set — the
+    pre-#63 dispatcher behaviour, never a hard failure."""
+    from trader.fuse import load_fused_competitions
+
+    assert (
+        load_fused_competitions(
+            tmp_path / "no-such-file.md", now=datetime(2026, 8, 19, tzinfo=UTC)
+        )
+        == frozenset()
+    )
+
+
+def test_issue63_r2_repo_authority_file_parses():
+    """The repository's REAL AUTO_TUNING_RULES.md (K联赛 熔断至
+    2026-08-20) parses through the authority path with fixed clocks."""
+    from trader.fuse import DEFAULT_FUSE_RULES_PATH, load_fused_competitions
+
+    fused_during = load_fused_competitions(
+        DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 19, tzinfo=UTC)
+    )
+    assert "kor" in fused_during
+    after = load_fused_competitions(
+        DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 21, tzinfo=UTC)
+    )
+    assert "kor" not in after

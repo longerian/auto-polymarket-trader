@@ -3,6 +3,7 @@ import sqlite3
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from hashlib import sha256
 from typing import Literal
 from zoneinfo import ZoneInfo
@@ -130,6 +131,10 @@ T2_SESSION_CONTINUE_STATUSES = frozenset({"completed", "running"})
 # candidate through the batch-level wait_t2 view (#63 timeline: the
 # 17:00 tick burned a full 15-minute slot diagnosing exactly this).
 T2_CANDIDATE_CONTINUE_STATUSES = frozenset({"running"})
+# R2 review P1-3: statuses that terminally end a candidate's lineage; a
+# terminal row's session_reason must identify terminality, never echo a
+# stale non-terminal required_action like wait_t2.
+T2_TERMINAL_STATUSES = frozenset({"completed", "failed", "missed"})
 # Issue #53 alignment: the T2 strategy itself expires at kickoff − 60s, so
 # that moment is also the durable scheduler's fail-closed boundary.
 T2_USABLE_WINDOW_SECONDS = int(
@@ -763,7 +768,19 @@ def t2_occurrence_outcome(
     if action == "continue":
         return action, "candidate_ladder_in_progress"
     finding = _finding(str(row["finding_json"]))
-    reason = str(finding.get("reason") or finding.get("required_action") or status)
+    # R2 review P1-3: a TERMINAL status must never be reported through a
+    # stale non-terminal ``required_action`` (a missed row whose finding
+    # still says wait_t2 must NOT report "wait_t2"). Terminality is
+    # dominated by the status: a real terminal finding reason
+    # (league_no_trade_skip / t2_window_passed / t2_claims_exhausted ...)
+    # wins when present; otherwise a stable status-derived reason.
+    written = str(finding.get("reason") or "").strip()
+    if status in T2_TERMINAL_STATUSES:
+        reason = written or f"terminal_{status}"
+    else:
+        # Non-terminal stop (a #49 retry-later requeue back to scheduled):
+        # report the requeue, never a stale wait_t2-style action either.
+        reason = written or "retry_later_requeued"
     return action, reason
 
 
@@ -844,6 +861,70 @@ def _canonical_finding(finding: dict[str, object]) -> str:
     return json.dumps(finding, sort_keys=True, separators=(",", ":"))
 
 
+def _resolve_row_competition(
+    conn: sqlite3.Connection,
+    *,
+    row: sqlite3.Row,
+    finding: dict[str, object],
+) -> str:
+    """Issue #63 P1-1 (R2 review P1-4): classify a durable T-2 row's
+    league, backfilling legacy rows.
+
+    Rows persisted by this PR carry ``competition`` in their durable
+    finding. Rows persisted BEFORE the PR do not — for those, resolve
+    the league from the workflow's scanned candidates manifest (the
+    same manifest the service persists directives from) and backfill
+    the finding in the same transaction, so the fuse filters can
+    classify every real pre-PR row without a manual retrofit. Returns
+    the lowercase competition code, or ``""`` when unresolvable (row
+    stays claimable — conservative for throughput, never a silent
+    veto of unclassifiable work).
+    """
+    competition = str(finding.get("competition") or "").strip().lower()
+    if competition:
+        return competition
+    competition = _competition_from_scanned_manifest(
+        conn, workflow_id=str(row["workflow_id"]), market_id=str(row["scope_key"])
+    )
+    if competition:
+        finding["competition"] = competition
+        conn.execute(
+            "UPDATE automation_runs SET finding_json = ? WHERE id = ?",
+            (_canonical_finding(finding), str(row["id"])),
+        )
+    return competition
+
+
+def _competition_from_scanned_manifest(
+    conn: sqlite3.Connection, *, workflow_id: str, market_id: str
+) -> str:
+    """Latest completed ``scanned`` stage manifest lookup for one market."""
+    attempts = conn.execute(
+        """
+        SELECT output_json FROM workflow_stage_attempts
+        WHERE workflow_id = ? AND stage = 'scanned' AND status = 'completed'
+          AND output_json IS NOT NULL
+        ORDER BY attempt DESC
+        """,
+        (workflow_id,),
+    ).fetchall()
+    for attempt in attempts:
+        try:
+            output = json.loads(str(attempt["output_json"]))
+            manifest_path = output.get("candidates_json")
+            if not manifest_path:
+                continue
+            manifest = json.loads(
+                Path(str(manifest_path)).read_text(encoding="utf-8")
+            )
+            for candidate in manifest.get("candidates", []):
+                if str(candidate.get("market_id")) == market_id:
+                    return str(candidate.get("competition") or "").strip().lower()
+        except (OSError, ValueError):
+            continue
+    return ""
+
+
 def _terminal_skip_league_fused(
     conn: sqlite3.Connection,
     operations: OperationsStorage,
@@ -871,28 +952,29 @@ def _terminal_skip_league_fused(
         """
         UPDATE automation_runs
         SET status = 'completed', completed_at = ?, finding_json = ?
-        WHERE id = ? AND status IN ('scheduled', 'running')
+        WHERE id = ? AND status = 'scheduled'
         """,
         (_utc_stamp(now), _canonical_finding(evidence), str(row["id"])),
     )
     # A fused skip must not leave a network gate behind (#35 helper is
     # row-scoped and diagnostic-aware; no-op when no sidecar exists).
+    # R2 review P1-5: no broad exception swallow — the helper already
+    # no-ops cleanly when no sidecar row exists, and a real DB/integrity
+    # failure must roll this transaction back instead of committing a
+    # terminal row over stale retry/diagnostic state.
     from trader.net_recovery import (
         FAILURE_DOMAIN_PROXY,
         RETRY_KIND_T2_CANDIDATE,
         clear_network_retry,
     )
 
-    try:
-        clear_network_retry(
-            conn,
-            failure_domain=FAILURE_DOMAIN_PROXY,
-            retry_kind=RETRY_KIND_T2_CANDIDATE,
-            scope_key=str(row["id"]),
-            now=now,
-        )
-    except Exception:
-        pass  # no sidecar row: nothing to clear
+    clear_network_retry(
+        conn,
+        failure_domain=FAILURE_DOMAIN_PROXY,
+        retry_kind=RETRY_KIND_T2_CANDIDATE,
+        scope_key=str(row["id"]),
+        now=now,
+    )
 
 
 def _mark_t2_missed(
@@ -1231,18 +1313,25 @@ def reconcile_t2_occurrences(
             # with an explicit league_no_trade_skip reason, BEFORE any
             # claim/lease/research: no claim budget consumed, no research
             # burned, no zombie row left for later ticks.
-            row_competition = str(finding.get("competition") or "").strip().lower()
-            if (
-                no_trade_competitions
-                and row_competition
-                and row_competition in no_trade_competitions
-                and row["status"] in ("scheduled", "running")
-            ):
-                _terminal_skip_league_fused(
-                    conn, operations, row=row, finding=finding, now=now
+            #
+            # R2 review P0-2: ONLY unowned ``scheduled`` rows are
+            # fuse-skipped. A ``running`` row carrying an unexpired
+            # dispatcher lease is ANOTHER WORKER's live occurrence —
+            # reconcile must never steal or terminalize it (#55 lease
+            # ownership semantics unchanged). An expired-lease running
+            # row flows into the existing #55 bounded-recovery logic
+            # below, which re-arms it to ``scheduled``; the NEXT tick's
+            # reconcile then owns the fuse skip.
+            if no_trade_competitions and row["status"] == "scheduled":
+                row_competition = _resolve_row_competition(
+                    conn, row=row, finding=finding
                 )
-                repaired.append(str(row["id"]))
-                continue
+                if row_competition and row_competition in no_trade_competitions:
+                    _terminal_skip_league_fused(
+                        conn, operations, row=row, finding=finding, now=now
+                    )
+                    repaired.append(str(row["id"]))
+                    continue
             required_action = str(finding.get("required_action") or "")
             premature_completion = (
                 row["status"] == "completed"

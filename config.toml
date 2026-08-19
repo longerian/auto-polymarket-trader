@@ -30,12 +30,10 @@ max_preflight_age_seconds = 120
 
 [competitions]
 codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fifa", "mls", "mex", "bra", "kor"]
-# Issue #63 P1-1: machine-readable fuse table mirroring the operator's
-# AUTO_TUNING_RULES circuit-breaker. Durable T-2 work for these leagues is
-# never created, and already-persisted rows are terminally skipped by
-# reconcile (no claim, no research, no zombie row).
-# K联赛熔断至 2026-08-20（AUTO_TUNING_RULES 2026-08-16）。
-no_trade = ["kor"]
+# Issue #63 P1-1: 联赛熔断的单一权威是 AUTO_TUNING_RULES.md 的熔断表
+# （复盘 cron 自动维护，带 熔断到期 日期）；T-2 dispatcher 通过
+# trader.fuse 从该文件实时推导熔断联赛（含到期语义），不在此处维护静态副本。
+# 如需指向其他规则文件可设置 fuse_rules_path。
 
 [[strategies]]
 key = "football_1x2_coverage"
