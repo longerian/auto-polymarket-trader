@@ -137,7 +137,9 @@
     AUTO_TUNING_RULES.md 等记忆文件只写 workspace 权威副本
     （~/.openclaw/workspace/memory/polymarket/），读全文后一次
     整文件重写，禁止对同一文件多次增量 edit；收尾步骤失败
-    不中止 run、不取消投递。
+    不中止 run、不取消投递。调优落盘后紧跟 best-effort 二次 backup_memory.sh：
+    新触发的熔断需对下一次 dispatcher invocation 即时可见（fuse.py 以仓库副本
+    为权威）；二次同步失败仅留痕不升级。
     大标题：# 📊 每日复盘
 
 # ============================================================

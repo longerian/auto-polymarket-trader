@@ -116,6 +116,11 @@ def test_manifest_mirror_carries_finalize_contract() -> None:
     assert "禁止对同一文件多次增量 edit" in review_job
     assert "~/.openclaw/workspace/memory/polymarket/" in review_job
     assert "不中止 run、不取消投递" in review_job
+    # Post-tuning re-propagation (review 4970493821 P0-1).
+    assert "二次 backup_memory.sh" in review_job
+    assert "下一次 dispatcher invocation" in review_job
+    assert "即时可见" in review_job
+    assert "留痕不升级" in review_job
 
 
 def test_automation_doc_mirror_carries_finalize_contract() -> None:
@@ -127,6 +132,55 @@ def test_automation_doc_mirror_carries_finalize_contract() -> None:
     assert "Single mutable copy" in section
     assert "aggregate report and the memory backup run" in section
     assert "trader/fuse.py" in section
-    # The accepted propagation trade-off is documented (fuse authority
-    # refreshes at the next backup_memory.sh execution, <= one scan slot).
-    assert "≤6h" in section or "<=6h" in section or "6h" in section
+    # Post-tuning re-propagation contract (review 4970493821 P0-1): a
+    # best-effort second backup right after the tuning rewrite.
+    assert "Post-tuning re-propagation" in section
+    assert "NEXT dispatcher invocation" in section
+    assert "NOT accepted" in section
+    # The old accepted-by-design <=6h fuse-activation-lag trade-off is gone.
+    assert "accepted by design" not in section
+
+
+def test_prompt_mandates_post_tuning_repropagation_for_fuse_visibility() -> None:
+    """Review 4970493821 P0-1: immediately after the tuning rewrite the run
+    must re-propagate (a second best-effort backup_memory.sh) so a
+    review-evening fuse edit is visible to the NEXT dispatcher invocation
+    — the contract must not accept <=6h fuse activation lag."""
+    prompt = _read(PROMPT)
+    flow = prompt.split("## 完整流程", 1)[1]
+
+    tuning_at = flow.find("9. 策略调优落盘")
+    reprop_at = flow.find("9a.")
+    assert tuning_at != -1, "tuning persist step must exist in the flow"
+    assert reprop_at != -1, "post-tuning second propagation step must exist"
+    assert reprop_at > tuning_at, (
+        "the second propagation must come after the tuning rewrite"
+    )
+
+    clause = flow[reprop_at : reprop_at + 900]
+    assert "backup_memory.sh" in clause
+    assert "trader/fuse.py" in clause
+    assert "下一次 dispatcher invocation" in clause
+    assert "best-effort" in clause
+    # Fuse authority visibility is immediate, not next-scan-slot.
+    assert "不可接受" in clause
+    # The second propagation failure is non-fatal but must leave a trace.
+    flat = "".join(clause.split())
+    assert "不中止run" in flat or "不得中止run" in flat
+    assert "留痕" in flat
+
+
+def test_no_mirror_accepts_fuse_activation_lag_tradeoff() -> None:
+    """No contract mirror may (re)document the <=6h fuse-authority lag as an
+    accepted trade-off (review 4970493821 P0-1)."""
+    prompt = _read(PROMPT)
+    manifest = _read(MANIFEST)
+    doc = _read(AUTOMATION_DOC)
+
+    assert "最多滞后一个扫描周期" not in prompt
+    assert "熔断语义为天粒度，可接受" not in prompt
+    assert "Trade-off, accepted by design" not in doc
+    assert "Trade-off, accepted by design" not in manifest
+    # And the immediate re-propagation duty lives in the prompt + doc.
+    assert "下一次 dispatcher invocation" in prompt
+    assert "NEXT dispatcher invocation" in doc

@@ -124,9 +124,17 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    核心产出全部落盘，后续收尾步骤失败也不再丢失报告/备份）
 9. 策略调优落盘（Issue #52，最后一步）：把第 6 步评估出的规则变更写入
    AUTO_TUNING_RULES.md——读当前全文 → 一次整文件重写 workspace 权威副本
-   （契约见上）。本步失败不得中止 run（契约第 4 条）；仓库侧副本由下一次
-   backup_memory.sh（扫描/复盘 cron 均执行）同步，熔断等参数最多滞后一个
-   扫描周期（≤6h，熔断语义为天粒度，可接受）
+   （契约见上）。本步失败不得中止 run（契约第 4 条）。
+9a. 调优后二次同步（fuse 即时生效，紧跟第 9 步执行）：重新执行
+   bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh。
+   trader/fuse.py 只认仓库副本 memory/patterns/AUTO_TUNING_RULES.md 为熔断
+   权威（每次 dispatcher invocation 重读）；本次 run 新触发/解除的熔断必须
+   对下一次 dispatcher invocation 即时可见，不允许留到下一个 6h 扫描
+   cron 的 backup 才同步——fuse 激活延迟 ≤6h 不可接受（PR #69 review
+   4970493821 P0-1）。本步 best-effort：失败不中止 run、不取消投递，但
+   必须在「✅ 执行状态汇总」留痕（含失败原因，并告警：熔断变更目前仅
+   存在于 workspace 权威副本，仓库权威副本待下一次 backup 补同步，次日
+   run 需复查）；核心报告与第一次备份均已落盘，不受影响。
 
 ## 报告格式（中文，队名中英对照，北京时间）
 # 📊 每日复盘 YYYY-MM-DD（📝纸盘模式）

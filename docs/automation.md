@@ -116,15 +116,18 @@ mandate:
    not abort the run or cancel delivery — it is recorded in the
    report's status summary instead.
 
-Trade-off, accepted by design: because the tuning rewrite lands after
-the backup, repository-side copies (including the fuse authority that
-`trader/fuse.py` reads) refresh at the NEXT `backup_memory.sh`
-execution — every base scan and every review cron runs it, so the
-delay is at most one scan slot (≤6h). Fuse semantics are day-granular
-(fused through the end of the expiry day, Beijing), so this cannot
-change a fuse decision — and when the tail step does fail, the
-incident shows same-evening tuning persistence was never guaranteed
-anyway, while the core outputs now survive it.
+5. **Post-tuning re-propagation** — immediately after a successful
+   tuning rewrite, the run re-executes `backup_memory.sh` as a
+   best-effort second propagation (PR #69 review 4970493821 P0-1).
+   The fuse authority `trader/fuse.py` reads is the repository copy
+   (re-read on every dispatcher invocation), so a review-evening fuse
+   must be visible to the NEXT dispatcher invocation — a fuse
+   activation lag of up to one scan slot (≤6h) is explicitly
+   NOT accepted. A failure of this second propagation is non-fatal (the
+   core report and the first backup are already durable) but MUST be
+   recorded in the report's status summary, warning that the fuse
+   change exists only in the workspace authority copy until the next
+   backup lands (next-day review run must re-check).
 
 ## Model idle watchdog (Issue #63 P2-2 — native capability, config-only)
 

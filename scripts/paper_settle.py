@@ -153,6 +153,10 @@ def settle_paper_order(
 ) -> dict:
     """Record a strategy_result for a paper order.
 
+    Idempotent: when a row already exists for the strategy, the upsert
+    below keeps the FIRST durable resolved_at (same-input retries are
+    byte-identical; see the comment on the ON CONFLICT clause).
+
     Returns the result dict.
     """
     bet_hit = determine_bet_hit(covered_outcomes, winning_outcome)
@@ -183,6 +187,15 @@ def settle_paper_order(
         }, ensure_ascii=False),
     }
 
+    # Idempotency contract (issue #52 / PR #69 review 4970493821 P1-2):
+    # on conflict the FIRST durable resolved_at is kept (self-reference to
+    # strategy_results, NOT excluded), so a same-input manual --strategy
+    # retry is byte-identical. reporting (trader/reporting.py) filters/
+    # orders strategy_results by resolved_at and derives first_observed_at /
+    # last_observed_at from it — a timestamp refresh would silently move
+    # samples across report windows. Result fields still refresh from
+    # excluded, so a corrected-outcome retry can fix the row's outcome while
+    # the original settlement timestamp stays put.
     conn.execute(
         """
         INSERT INTO strategy_results(
@@ -192,7 +205,7 @@ def settle_paper_order(
             realized_pnl, payload_json
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(strategy_id) DO UPDATE SET
-            resolved_at = excluded.resolved_at,
+            resolved_at = strategy_results.resolved_at,
             winning_outcome = excluded.winning_outcome,
             decision_hit = excluded.decision_hit,
             decision_return_per_share = excluded.decision_return_per_share,
