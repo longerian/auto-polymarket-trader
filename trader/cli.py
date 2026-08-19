@@ -122,7 +122,7 @@ def _base_retry_horizon_hours(row) -> int:
     return BASE_SCAN_HORIZON_HOURS
 
 
-TICK_BUDGET_SECONDS = 900  # OpenClaw cron timeoutSeconds (15 minutes)
+TICK_BUDGET_SECONDS = 900  # cron job timeoutSeconds (15 minutes)
 RESEARCH_MIN_DURATION_SECONDS = 720  # Safe margin: 6 min source ladder + 6 min model inference + padding
 class CodexTraderApp:
     def __init__(
