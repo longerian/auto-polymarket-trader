@@ -75,6 +75,69 @@ the T-2 dispatcher (alert after 2 consecutive failed runs, 1h cooldown,
 no new alerting system is built here, and no runtime code reads or writes
 platform cron state.
 
+## Daily review finalize hardening (Issue #52)
+
+The 2026-08-14 incident: the 21:00 review cron completed every
+substantive step (settlement, reviews, DB stats, Continuous Eval +
+Trajectory), then died on the final tuning update — consecutive
+incremental `edit` calls against
+`memory/patterns/AUTO_TUNING_RULES.md` whose `oldText` anchors went
+stale after the first edit succeeded. The single tool error escalated
+to a failed run, cancelled delivery (`lastDeliveryStatus:
+not-delivered`), and a skipped memory backup. The 2026-08-18 run hit
+the same first-edit mismatch and only survived by retrying with
+different anchors — and by re-doing every memory edit on a second,
+diverged copy. Session evidence: runs `baaeeddb` (8/14 21:51) and
+`275c31d6` (8/18 21:00).
+
+The repo contract mirrors (`openclaw/prompts/daily-review.md`,
+`openclaw/cron/cron-manifest.yaml`, and the gateway cron payload
+itself — operator sync step, like every other mirror change) now
+mandate:
+
+1. **Single mutable copy** — memory files are edited only under
+   `~/.openclaw/workspace/memory/polymarket/`; the repository's
+   `memory/` directory is purely the rsync destination of
+   `backup_memory.sh` (`--delete` would silently revert repo-side
+   edits, which is exactly the divergence the 8/18 run fought).
+2. **One whole-file write per file** — read the full current file,
+   compute every section change, then rewrite the file once. No
+   incremental `edit`, no multiple writes to the same file in one run.
+   Whole-file rewrites have no `oldText` matching, so the #52 failure
+   class cannot recur.
+3. **Format preservation** — a rewrite must keep the section layout
+   and table columns intact, above all the league fuse table
+   (`| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |`): `trader/fuse.py`
+   parses it positionally, and a mangled table silently fails open to
+   "no league fused".
+4. **Ordering** — the aggregate report and the memory backup run
+   BEFORE the tuning-rules rewrite, so core outputs are durably
+   persisted before the (now last) mutation step; a failure there must
+   not abort the run or cancel delivery — it is recorded in the
+   status summary of the final delivered message instead (item 6).
+
+5. **Post-tuning re-propagation** — immediately after a successful
+   tuning rewrite, the run re-executes `backup_memory.sh` as a
+   best-effort second propagation (PR #69 review 4970493821 P0-1).
+   The fuse authority `trader/fuse.py` reads is the repository copy
+   (re-read on every dispatcher invocation), so a review-evening fuse
+   must be visible to the NEXT dispatcher invocation — a fuse
+   activation lag of up to one scan slot (≤6h) is explicitly
+   NOT accepted. A failure of this second propagation is non-fatal (the
+   core report and the first backup are already durable) but MUST be
+   recorded in the final delivered message's status summary, warning that
+   the fuse change exists only in the workspace authority copy until the
+   next backup lands (next-day review run must re-check).
+6. **Finalized daily report** — the persisted
+   `reviews/YYYY-MM-DD_daily.md` is the stable artifact of steps 7–8
+   (written once, already backed up). After step 7 the run must never
+   reopen or rewrite that file (PR #69 review 4970736571 P1-1): a
+   second write would violate the one-write rule above and diverge the
+   backed-up snapshot. The final success/failure of steps 9/9a lives
+   ONLY in the execution-status summary of the final delivered
+   response, so tail failures still surface to the operator without
+   any post-backup mutation of the report file.
+
 ## Model idle watchdog (Issue #63 P2-2 — native capability, config-only)
 
 The installed OpenClaw runtime (2026.6.6, `docs/concepts/agent-loop.md`

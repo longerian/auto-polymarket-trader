@@ -133,6 +133,15 @@
   prompt_file: prompts/daily-review.md
   description: >
     每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。
+    Issue #52 收尾契约：聚合报告与记忆备份先于调优落盘执行；
+    AUTO_TUNING_RULES.md 等记忆文件只写 workspace 权威副本
+    （~/.openclaw/workspace/memory/polymarket/），读全文后一次
+    整文件重写，禁止对同一文件多次增量 edit；收尾步骤失败
+    不中止 run、不取消投递。调优落盘后紧跟 best-effort 二次 backup_memory.sh：
+    新触发的熔断需对下一次 dispatcher invocation 即时可见（fuse.py 以仓库副本
+    为权威）；二次同步失败仅留痕不升级。收尾（调优落盘/二次同步）的
+    最终状态只记入最终投递消息的执行状态汇总；第 7 步写盘并备份后，
+    日报文件（reviews/）本次 run 内不再回写。
     大标题：# 📊 每日复盘
 
 # ============================================================
