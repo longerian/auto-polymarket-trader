@@ -20,7 +20,7 @@
    - Issue #63 P2-1 预算自检（代码契约，不由 Agent 心算）：每次候选级
      daily-run 输出携带 tick_elapsed_seconds / tick_budget_remaining_seconds
      （由持久行 claimed_at 推导的真实信度）；当下一步是重研究
-     （research_t24 / research_t2）且剩余预算 < 720s（HEAVY_RESEARCH_MIN_SECONDS）
+     （research_t24 / research_t2）且剩余预算 < 840s（HEAVY_RESEARCH_MIN_SECONDS 720 + FINALIZE_RESERVE 120，含 finalize/checkpoint 尾部余量）
      时，daily-run 输出 session_action=stop / session_reason=budget_deferred，
      该候选已 durable requeue（租约释放、claim_count 保留、checkpoint 完好），
      直接结束本次 session，归下一个 15 分钟 tick 认领续跑
@@ -89,7 +89,7 @@
   - 最小安全余量：720 秒（HEAVY_RESEARCH_MIN_SECONDS，代码常量）
 - tick 预算：900 秒（dispatcher cron timeoutSeconds）
 - 判定由代码执行（daily-run 输出 budget_deferred），不由 Agent 心算
-- 剩余预算不足 720s 时不启动下一步重研究：durable requeue（租约释放、
+- 剩余预算不足 840s（720 研究 + 120 finalize/checkpoint 尾部余量）时不启动下一步重研究：durable requeue（租约释放、
   claim_count 保留），research/<candidate>.json checkpoint 已 durable（#54），
   下一个 tick 从 checkpoint 续跑，绝不从头重做
 

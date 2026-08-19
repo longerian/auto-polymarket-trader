@@ -1175,6 +1175,12 @@ TICK_BUDGET_SECONDS = 900
 # this; starting one without this much remaining budget risks the cron
 # timeout killing the Agent mid-research.
 HEAVY_RESEARCH_MIN_SECONDS = 720
+# Issue #63 R2 review P1-2: post-research completion headroom. Starting a
+# heavy research step must leave room for writing the final checkpoint,
+# rerunning the finalize/report ladder, and a durable defer/terminal
+# transition — the 2026-08-16 incident showed a non-zero post-research
+# finalize/report tail. 120s reserve chosen from that production trace.
+HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS = 120
 # The daily-run required actions that mean "the next step is a heavy
 # research write" (T-24 catch-up research or the T-2 source ladder).
 HEAVY_RESEARCH_REQUIRED_ACTIONS = frozenset({"research_t24", "research_t2"})
@@ -1195,13 +1201,19 @@ def t2_tick_budget(
     processing session (no new durable state). Returns
     ``(elapsed_seconds, remaining_seconds)`` derived from it, or
     ``None`` when there is no running claimed row (nothing to gate).
+
+    Returns ``(elapsed_seconds, remaining_seconds, run_id,
+    claimed_at_stamp)`` — the claim identity travels with the reading so
+    the budget-defer CAS can prove it still owns the row it measured
+    (R2 review P0-1: a stale worker must never release a newer
+    worker's live lease).
     """
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     now = now.astimezone(UTC)
     row = operations.conn.execute(
         """
-        SELECT status, claimed_at FROM automation_runs
+        SELECT id, status, claimed_at FROM automation_runs
         WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
         ORDER BY scheduled_for DESC, id DESC
         LIMIT 1
@@ -1212,7 +1224,12 @@ def t2_tick_budget(
         return None
     claimed_at = _parse_timestamp(str(row["claimed_at"]))
     elapsed = max(0.0, (now - claimed_at).total_seconds())
-    return elapsed, max(0.0, TICK_BUDGET_SECONDS - elapsed)
+    return (
+        elapsed,
+        max(0.0, TICK_BUDGET_SECONDS - elapsed),
+        str(row["id"]),
+        str(row["claimed_at"]),
+    )
 
 
 def requeue_budget_deferred_t2_occurrence(
@@ -1221,6 +1238,8 @@ def requeue_budget_deferred_t2_occurrence(
     workflow_id: str,
     market_id: str,
     now: datetime,
+    run_id: str | None = None,
+    claimed_at: str | None = None,
 ) -> str | None:
     """Issue #63 P2-1 (R1 review P0-3): durable budget defer.
 
@@ -1238,37 +1257,51 @@ def requeue_budget_deferred_t2_occurrence(
     this is a budget defer, not a transient network failure; no
     growing backoff, no same-tick hot-loop risk because the session
     signal is ``stop``).
+
+    R2 review P0-1: ownership CAS. The caller carries the claim identity
+    it measured the budget against (``run_id`` + ``claimed_at`` from
+    :func:`t2_tick_budget`); the requeue only fires when the durable row
+    STILL holds that exact claim (same row id, still ``running``, same
+    ``claimed_at`` stamp). A stale worker whose lease expired and whose
+    row was rearmed/reclaimed by a newer dispatcher tick therefore
+    CANNOT release the new worker's live lease — the CAS misses, ``None``
+    returns, and the caller re-derives the authoritative outcome.
     """
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
+    if run_id is None or claimed_at is None:
+        raise ValueError("budget-defer requeue requires the measured claim identity")
     now = now.astimezone(UTC)
     with operations.storage.transaction() as conn:
         row = conn.execute(
             """
             SELECT id, status, finding_json FROM automation_runs
-            WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
-            ORDER BY scheduled_for DESC, id DESC
-            LIMIT 1
+            WHERE id = ? AND status = 'running' AND claimed_at = ?
             """,
-            (workflow_id, market_id),
+            (run_id, claimed_at),
         ).fetchone()
-        if row is None or str(row["status"]) != "running":
+        if row is None:
+            # Ownership lost (rearmed + reclaimed by a newer tick, or
+            # already terminal): never touch the newer claim.
             return None
         finding = _finding(str(row["finding_json"]))
         finding["reason"] = "budget_deferred"
         finding["budget_deferred_at"] = now.isoformat().replace("+00:00", "Z")
         finding["tick_budget_seconds"] = TICK_BUDGET_SECONDS
         finding["heavy_research_min_seconds"] = HEAVY_RESEARCH_MIN_SECONDS
-        conn.execute(
+        finding["finalize_reserve_seconds"] = HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS
+        updated = conn.execute(
             """
             UPDATE automation_runs
             SET status = 'scheduled', started_at = NULL,
                 completed_at = NULL, claimed_at = NULL,
                 lease_expires_at = NULL, finding_json = ?
-            WHERE id = ?
+            WHERE id = ? AND status = 'running' AND claimed_at = ?
             """,
-            (_canonical_finding(finding), row["id"]),
-        )
+            (_canonical_finding(finding), row["id"], claimed_at),
+        ).rowcount
+        if updated != 1:
+            return None
         return str(row["id"])
 
 

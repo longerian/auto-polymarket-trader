@@ -16,6 +16,7 @@ from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
+    HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
     HEAVY_RESEARCH_MIN_SECONDS,
     HEAVY_RESEARCH_REQUIRED_ACTIONS,
     requeue_budget_deferred_t2_occurrence,
@@ -435,23 +436,41 @@ class CodexTraderApp:
                 now=now,
             )
             if budget is not None:
-                elapsed, remaining = budget
+                elapsed, remaining, claim_run_id, claim_stamp = budget
                 payload["tick_elapsed_seconds"] = elapsed
                 payload["tick_budget_remaining_seconds"] = remaining
                 heavy_next = getattr(result, "required_action", None) in (
                     HEAVY_RESEARCH_REQUIRED_ACTIONS
                 )
-                if heavy_next and remaining < HEAVY_RESEARCH_MIN_SECONDS:
-                    requeue_budget_deferred_t2_occurrence(
+                # R2 review P1-2: the start threshold includes explicit
+                # post-research finalize/checkpoint headroom — starting a
+                # heavy step must leave room to write the checkpoint,
+                # rerun finalize/report, and durably defer/terminalize
+                # before the 900s hard kill.
+                if (
+                    heavy_next
+                    and remaining
+                    < HEAVY_RESEARCH_MIN_SECONDS
+                    + HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS
+                ):
+                    deferred = requeue_budget_deferred_t2_occurrence(
                         service.operations,
                         workflow_id=workflow_id,
                         market_id=market_id,
                         now=now,
+                        run_id=claim_run_id,
+                        claimed_at=claim_stamp,
                     )
-                    payload["session_action"] = "stop"
-                    payload["continue_dispatch"] = False
-                    payload["session_reason"] = "budget_deferred"
-                    return payload
+                    if deferred is not None:
+                        payload["session_action"] = "stop"
+                        payload["continue_dispatch"] = False
+                        payload["session_reason"] = "budget_deferred"
+                        return payload
+                    # R2 review P0-1: ownership CAS missed (a newer
+                    # worker reclaimed the row after our lease expired).
+                    # Do NOT report budget_deferred as if this worker
+                    # performed it — fall through and derive the
+                    # authoritative outcome from the durable row.
             action, session_reason = t2_occurrence_outcome(
                 service.operations,
                 workflow_id=workflow_id,

@@ -9,6 +9,7 @@ import pytest
 
 import trader.automation as automation
 from trader.automation import (
+    requeue_budget_deferred_t2_occurrence,
     BASE_AUTOMATION_RRULE,
     BASE_AUTOMATION_TIMEZONE,
     BackgroundPolicy,
@@ -2013,6 +2014,10 @@ def test_issue63_p2_tick_elapsed_seconds_field_exists(tmp_path):
         wall_clock=lambda: scheduled_for + timedelta(seconds=30),
     )
     payload = app.t2_dispatch(now_tick=True, inspect_only=False, now=scheduled_for)
+    # Empty claim pass this tick (already claimed above): elapsed 0.0;
+    # the REAL elapsed surface is the claimed job + daily-run gate,
+    # covered by the defer/sufficient regressions below.
+    assert payload["tick_elapsed_seconds"] == 0.0
     storage.close()
 
 
@@ -2161,3 +2166,172 @@ def _auto_config_for_p2(tmp_path):
 def _write_research_checkpoint_intact(actions, candidate_key) -> bool:
     folder = actions.run_dir / "research"
     return (folder / f"{candidate_key}.json").exists()
+
+def test_issue63_p2_boundary_just_enough_budget_starts_research(tmp_path):
+    """R2 review P1-2 boundary: remaining == 720 + 120 (finalize
+    reserve) is JUST ENOUGH — the heavy step starts, ladder continues."""
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=(("m001", "market-1", kickoff),)
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    dispatch_due_t2_work(operations, now=scheduled_for)
+
+    # elapsed=60s -> remaining=840 == 720+120: start boundary inclusive.
+    within = scheduled_for + timedelta(seconds=60)
+    app = CodexTraderApp(
+        config_path=_auto_config_for_p2(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: within,
+    )
+    payload = app.daily_run(
+        workflow_id=created.workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+    )
+    assert payload["session_action"] == "continue"
+    assert payload["tick_budget_remaining_seconds"] == 840.0
+    row = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert row["status"] == "running"
+    storage.close()
+
+
+def test_issue63_p2_boundary_just_insufficient_budget_defers(tmp_path):
+    """R2 review P1-2 boundary: remaining one second BELOW the
+    threshold (839s < 720+120) defers — the finalize reserve is part of
+    the start decision, not optional slack."""
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=(("m001", "market-1", kickoff),)
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    dispatch_due_t2_work(operations, now=scheduled_for)
+
+    # elapsed=61s -> remaining=839 < 840: defer.
+    just_under = scheduled_for + timedelta(seconds=61)
+    app = CodexTraderApp(
+        config_path=_auto_config_for_p2(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: just_under,
+    )
+    payload = app.daily_run(
+        workflow_id=created.workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+    )
+    assert payload["session_action"] == "stop"
+    assert payload["session_reason"] == "budget_deferred"
+    row = storage.conn.execute(
+        "SELECT status, claimed_at FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+    storage.close()
+
+
+def test_issue63_p2_stale_worker_cannot_release_newer_lease(tmp_path):
+    """R2 review P0-1 regression: claim A -> A's lease expires -> row is
+    rearmed and RECLAIMED by a newer tick as claim B -> stale A tries
+    budget-defer with its OLD claim identity -> CAS misses, B remains
+    running with B's own lease/claim_count untouched, and the stale
+    worker's payload derives the authoritative outcome instead of
+    reporting budget_deferred."""
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=(("m001", "market-1", kickoff),)
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    workflow_id = created.workflow_id
+    _write_research(actions, "m001")
+    service.resume(workflow_id, now=NOW)
+
+    # Claim A at t0.
+    tick_a = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert [job.market_id for job in tick_a.claimed] == ["market-1"]
+    claim_a_row = storage.conn.execute(
+        "SELECT id, claimed_at FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+
+    # A's 60-minute lease expires; reconcile rearms the row; a later
+    # tick reclaims it as claim B with a NEW claimed_at.
+    later = scheduled_for + timedelta(minutes=75)
+    reconcile_t2_occurrences(operations, now=later)
+    tick_b = dispatch_due_t2_work(operations, now=later)
+    assert [job.market_id for job in tick_b.claimed] == ["market-1"]
+    claim_b_row = storage.conn.execute(
+        "SELECT id, status, claimed_at, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert claim_b_row["status"] == "running"
+    assert claim_b_row["claimed_at"] != claim_a_row["claimed_at"]
+    assert int(claim_b_row["claim_count"]) == 2
+
+    # Stale worker A (still holding its OLD claim identity) attempts a
+    # budget-defer: the ownership CAS must miss.
+    stale = requeue_budget_deferred_t2_occurrence(
+        operations,
+        workflow_id=workflow_id,
+        market_id="market-1",
+        now=later + timedelta(seconds=200),
+        run_id=str(claim_a_row["id"]),
+        claimed_at=str(claim_a_row["claimed_at"]),
+    )
+    assert stale is None
+    after = storage.conn.execute(
+        "SELECT status, claimed_at, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert after["status"] == "running"  # B's claim survives untouched
+    assert after["claimed_at"] == claim_b_row["claimed_at"]
+    assert int(after["claim_count"]) == 2
+    storage.close()
