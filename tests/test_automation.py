@@ -1978,3 +1978,22 @@ def _auto_enabled_config(tmp_path):
         encoding="utf-8",
     )
     return path
+
+
+def test_issue63_p2_tick_elapsed_seconds_field_exists(tmp_path):
+    """P2-1: t2-dispatch CLI output includes tick_elapsed_seconds field for
+    budget awareness. The field is a float >= 0; Agent uses it to stop
+    before tick timeout (900s) when remaining budget < 180s."""
+    from trader.cli import CodexTraderApp
+    from trader.storage import Storage
+    from test_end_to_end import _daily_config
+
+    app = CodexTraderApp(
+        config_path=_daily_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+    )
+    # Dispatch with empty queue: tick_elapsed_seconds should be present (0.0)
+    payload = app.t2_dispatch(now_tick=True, inspect_only=False, now=NOW)
+    assert "tick_elapsed_seconds" in payload
+    assert isinstance(payload["tick_elapsed_seconds"], float)
+    assert payload["tick_elapsed_seconds"] >= 0.0

@@ -17,6 +17,11 @@
 2. python trader.py t2-dispatch --now --json
    （默认 batch-size 1：一次 tick 只认领最早到期的一个候选）
 3. 若 claimed 非空，处理这一个任务直到终态：
+   - 每一步都读取 t2-dispatch 输出的 tick_elapsed_seconds 字段（预留字段，当前为 0）
+   - Issue #63 P2-1 预算自检：当剩余预算 < 180 秒时（900s 总预算 - 720s 单次 research 最小耗时），
+     即使 required_action == research_t24 或 research_t2，也停止循环，归下一个 15 分钟 tick
+     （安全余量：避免被 timeoutSeconds=900 中途 kill，保存已有 checkpoint，重试节奏归下一 tick）
+   - 预算自检仅适用于 research 分支；auto-execute 终态仍按 session_action stop 契约执行
    - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环）
    - **T-24 追补分支（Issue #54 R3）**：若某次输出 required_action ==
      research_t24，说明该候选的 T-24 研究缺失（被有界 base batch 延迟，
@@ -72,6 +77,15 @@
      ② missed != [] / 需人工关注的诊断——永远正常 actionable 报告
 5. 有 missed → 报告 missed run_id 与诊断（t2_recheck_missing），提醒人工补查，
    然后 session 结束（missed 属于 stop 信号，照常报告，绝不 NO_REPLY）
+
+## 预算自检的原因（#63 P2-1，不得回退）
+- 单次 research（research_t24 或 research_t2）的典型耗时：
+  - 韩语 source ladder 检索约 6 分钟
+  - 模型单次推理生成 research JSON 约 6 分钟
+  - 最小安全余量：720 秒
+- tick 预算：900 秒（OpenClaw cron timeoutSeconds）
+- 剩余预算 < 180 秒时停止循环，避免被 timeoutSeconds 中途 kill
+- 已有的 checkpoint（research/<candidate>.json）已 durable，下一个 tick 会继续
 
 ## 一次只认领一个的原因（生产契约，不得回退）
 - Agent 是串行 worker，没有 per-job start/ack 机制；租约只能保护

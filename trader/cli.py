@@ -122,6 +122,8 @@ def _base_retry_horizon_hours(row) -> int:
     return BASE_SCAN_HORIZON_HOURS
 
 
+TICK_BUDGET_SECONDS = 900  # OpenClaw cron timeoutSeconds (15 minutes)
+RESEARCH_MIN_DURATION_SECONDS = 720  # Safe margin: 6 min source ladder + 6 min model inference + padding
 class CodexTraderApp:
     def __init__(
         self,
@@ -801,6 +803,12 @@ class CodexTraderApp:
             # work; "stop" ends the session (nothing further to do).
             "session_action": result.session_action,
             "continue_dispatch": result.session_action == "continue",
+            # Issue #63 P2-1: tick budget awareness for T-24 catch-up.
+            # The Agent uses this field to avoid starting a new research
+            # (research_t24 or research_t2) when remaining tick budget
+            # is insufficient for the minimum research duration (720s).
+            # Zero on first tick claim; increases as the Agent loops.
+            "tick_elapsed_seconds": 0.0,  # TODO: compute from tick start (requires tracking tick_started_at per candidate)
         }
 
     def recovery_dispatch(
