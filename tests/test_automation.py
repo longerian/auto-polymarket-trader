@@ -2428,3 +2428,47 @@ def test_issue63_p2_stale_replayed_command_cannot_defer_newer_claim(tmp_path):
     assert after["claimed_at"] == before["claimed_at"]
     assert int(after["claim_count"]) == 2
     storage.close()
+
+def test_issue63_p2_stale_token_rejected_while_row_requeued_scheduled(tmp_path):
+    """R4 boundary: after budget-defer/requeue (or a #49 retry-later),
+    the row sits ``scheduled`` with the lease cleared while awaiting a
+    NEWER worker's claim. A stale worker replaying its old token must be
+    rejected (claim_ownership_lost) — the reclaim belongs to the next
+    fixed tick, never to the stale session."""
+    from trader.automation import validate_t2_claim_token
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=(("m001", "market-1", kickoff),)
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    _write_research(actions, "m001")
+    service.resume(created.workflow_id, now=NOW)
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    token = _claim_token_of(tick)
+
+    # Simulate the durable requeue (budget-defer or retry-later): the
+    # row returns to scheduled with the lease cleared.
+    storage.conn.execute(
+        "UPDATE automation_runs SET status = 'scheduled', claimed_at = NULL, "
+        "lease_expires_at = NULL WHERE scope_key = 'market-1'"
+    )
+    storage.conn.commit()
+
+    assert not validate_t2_claim_token(
+        operations,
+        workflow_id=created.workflow_id,
+        market_id="market-1",
+        claim_token=token,
+    )
+    storage.close()

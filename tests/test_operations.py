@@ -5518,6 +5518,12 @@ def test_issue63_r2_daily_run_payload_reports_terminal_reason_with_sibling_pendi
     ).fetchone()
     assert sibling["status"] == "scheduled"
 
+    # R4: the production command carries the handoff claim token; this
+    # worker legitimately owns the claim it was handed.
+    from test_automation import _claim_token_of
+
+    token = _claim_token_of(tick)
+
     # Real app payload: the dispatcher Agent consumes exactly this.
     app = CodexTraderApp(
         config_path=_cli_minimal_config(tmp_path),
@@ -5530,6 +5536,7 @@ def test_issue63_r2_daily_run_payload_reports_terminal_reason_with_sibling_pendi
         hours=48,
         remote_writes_allowed=False,
         market_id="market-1",
+        claim_token=token,
     )
     assert payload["session_action"] == "stop"
     assert payload["continue_dispatch"] is False

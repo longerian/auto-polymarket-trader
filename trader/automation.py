@@ -1219,13 +1219,27 @@ def validate_t2_claim_token(
     run_id, claimed_at = parts
     row = operations.conn.execute(
         """
-        SELECT id FROM automation_runs
+        SELECT id, status, claimed_at FROM automation_runs
         WHERE id = ? AND workflow_id = ? AND scope_key = ?
-          AND status = 'running' AND claimed_at = ?
         """,
-        (run_id, workflow_id, market_id, claimed_at),
+        (run_id, workflow_id, market_id),
     ).fetchone()
-    return row is not None
+    if row is None:
+        return False
+    status = str(row["status"])
+    if status == "running":
+        return str(row["claimed_at"]) == claimed_at
+    if status in T2_TERMINAL_STATUSES:
+        # This worker already drove ITS OWN row to a terminal outcome;
+        # replaying its own command to read the final payload is safe —
+        # there is no live lease to steal and no newer claim can exist
+        # on this terminal row id. Accept either the terminal transition
+        # kept the worker's own claim stamp, or a later path cleared it.
+        return row["claimed_at"] is None or str(row["claimed_at"]) == claimed_at
+    # scheduled/requeued (a reconcile rearmed this row after the lease
+    # expired — possibly awaiting a NEWER worker's claim): reject. The
+    # stale worker must stop; the next fixed tick owns the reclaim.
+    return False
 
 
 def t2_tick_budget(
