@@ -2054,6 +2054,7 @@ def test_issue63_p2_budget_defer_requeues_and_next_tick_reclaims(tmp_path):
     # Claim at t0: claim_count -> 1, running with a live lease.
     tick = dispatch_due_t2_work(operations, now=scheduled_for)
     assert [job.market_id for job in tick.claimed] == ["market-1"]
+    token = _claim_token_of(tick)
 
     # Advance past the threshold: 900 - 720 = 180s. At elapsed=200s the
     # remaining budget (700s) cannot fit one heavy research step.
@@ -2070,6 +2071,7 @@ def test_issue63_p2_budget_defer_requeues_and_next_tick_reclaims(tmp_path):
         hours=48,
         remote_writes_allowed=False,
         market_id="market-1",
+        claim_token=token,
     )
     # Budget defer: machine-readable stop, no heavy research started.
     assert payload["session_action"] == "stop"
@@ -2130,7 +2132,8 @@ def test_issue63_p2_budget_sufficient_proceeds_normally(tmp_path):
     workflow_id = created.workflow_id
     _write_research(actions, "m001")
     service.resume(workflow_id, now=NOW)
-    dispatch_due_t2_work(operations, now=scheduled_for)
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    token = _claim_token_of(tick)
 
     within = scheduled_for + timedelta(seconds=60)
     app = CodexTraderApp(
@@ -2145,6 +2148,7 @@ def test_issue63_p2_budget_sufficient_proceeds_normally(tmp_path):
         hours=48,
         remote_writes_allowed=False,
         market_id="market-1",
+        claim_token=token,
     )
     # Enough budget: the ladder continues (research next step).
     assert payload["session_action"] == "continue"
@@ -2161,6 +2165,12 @@ def _auto_config_for_p2(tmp_path):
     from test_end_to_end import _daily_config
 
     return _daily_config(tmp_path)
+
+
+def _claim_token_of(tick):
+    """Extract the handoff claim token embedded in a claimed job's
+    command (R4: tests replay the REAL production command)."""
+    return tick.claimed[0].command.split("--claim-token ", 1)[1].split()[0]
 
 
 def _write_research_checkpoint_intact(actions, candidate_key) -> bool:
@@ -2189,7 +2199,8 @@ def test_issue63_p2_boundary_just_enough_budget_starts_research(tmp_path):
     created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
     _write_research(actions, "m001")
     service.resume(created.workflow_id, now=NOW)
-    dispatch_due_t2_work(operations, now=scheduled_for)
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    token = _claim_token_of(tick)
 
     # elapsed=60s -> remaining=840 == 720+120: start boundary inclusive.
     within = scheduled_for + timedelta(seconds=60)
@@ -2205,6 +2216,7 @@ def test_issue63_p2_boundary_just_enough_budget_starts_research(tmp_path):
         hours=48,
         remote_writes_allowed=False,
         market_id="market-1",
+        claim_token=token,
     )
     assert payload["session_action"] == "continue"
     assert payload["tick_budget_remaining_seconds"] == 840.0
@@ -2238,7 +2250,8 @@ def test_issue63_p2_boundary_just_insufficient_budget_defers(tmp_path):
     created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
     _write_research(actions, "m001")
     service.resume(created.workflow_id, now=NOW)
-    dispatch_due_t2_work(operations, now=scheduled_for)
+    tick = dispatch_due_t2_work(operations, now=scheduled_for)
+    token = _claim_token_of(tick)
 
     # elapsed=61s -> remaining=839 < 840: defer.
     just_under = scheduled_for + timedelta(seconds=61)
@@ -2254,6 +2267,7 @@ def test_issue63_p2_boundary_just_insufficient_budget_defers(tmp_path):
         hours=48,
         remote_writes_allowed=False,
         market_id="market-1",
+        claim_token=token,
     )
     assert payload["session_action"] == "stop"
     assert payload["session_reason"] == "budget_deferred"
@@ -2401,9 +2415,11 @@ def test_issue63_p2_stale_replayed_command_cannot_defer_newer_claim(tmp_path):
         market_id="market-1",
         claim_token=token_a,
     )
-    # The CAS missed: NOT budget_deferred — the authoritative outcome is
-    # derived from the durable row (B still running its ladder).
-    assert payload["session_reason"] != "budget_deferred"
+    # R4: ownership is rejected BEFORE any resume — stale A stops with
+    # claim_ownership_lost and never touched the candidate workflow.
+    assert payload["session_action"] == "stop"
+    assert payload["continue_dispatch"] is False
+    assert payload["session_reason"] == "claim_ownership_lost"
     after = storage.conn.execute(
         "SELECT status, claimed_at, claim_count FROM automation_runs "
         "WHERE scope_key = 'market-1'"

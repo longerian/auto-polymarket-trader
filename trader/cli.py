@@ -16,6 +16,7 @@ from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
+    validate_t2_claim_token,
     HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
     HEAVY_RESEARCH_MIN_SECONDS,
     HEAVY_RESEARCH_REQUIRED_ACTIONS,
@@ -332,6 +333,32 @@ class CodexTraderApp:
         now = self._wall_clock()
         background = workflow_source is WorkflowSource.AUTOMATION
         candidate_key = None
+        # Issue #63 R4 review P0: for dispatcher-owned candidate work the
+        # handoff claim token is validated BEFORE any service.resume() /
+        # candidate workflow mutation. A stale worker replaying its
+        # original command after a newer tick reclaimed the row must stop
+        # here (claim_ownership_lost) — never resume, never research, and
+        # never adopt the newer worker's running status.
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and market_id is not None
+        ):
+            if not validate_t2_claim_token(
+                service.operations,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                claim_token=claim_token,
+            ):
+                return {
+                    "command": "daily-run",
+                    "workflow_id": workflow_id,
+                    "market_id": market_id,
+                    "required_action": "none",
+                    "session_action": "stop",
+                    "continue_dispatch": False,
+                    "session_reason": "claim_ownership_lost",
+                    "remote_writes_allowed": False,
+                }
         if market_id is not None:
             if workflow_id is None:
                 raise ValueError("--market requires --workflow")

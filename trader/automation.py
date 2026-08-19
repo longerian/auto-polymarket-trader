@@ -1191,6 +1191,43 @@ HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS = 120
 HEAVY_RESEARCH_REQUIRED_ACTIONS = frozenset({"research_t24", "research_t2"})
 
 
+def validate_t2_claim_token(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    claim_token: str | None,
+) -> bool:
+    """Issue #63 R4 review P0: handoff-token ownership pre-check.
+
+    For dispatcher-owned candidate work (source=automation + market),
+    the claim token handed to the worker at t2-dispatch claim time MUST
+    still match the authoritative durable row (same run id, still
+    ``running``, same ``claimed_at`` stamp) BEFORE any
+    ``service.resume()`` / candidate workflow mutation happens. A
+    stale worker replaying its original command after a newer
+    dispatcher tick reclaimed the row fails this check and must stop
+    with ``claim_ownership_lost`` — never touch the candidate, never
+    adopt the newer worker's running status. Returns ``True`` only when
+    the token matches the live claim.
+    """
+    if not claim_token:
+        return False
+    parts = claim_token.split(":", 1)
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        return False
+    run_id, claimed_at = parts
+    row = operations.conn.execute(
+        """
+        SELECT id FROM automation_runs
+        WHERE id = ? AND workflow_id = ? AND scope_key = ?
+          AND status = 'running' AND claimed_at = ?
+        """,
+        (run_id, workflow_id, market_id, claimed_at),
+    ).fetchone()
+    return row is not None
+
+
 def t2_tick_budget(
     operations: OperationsStorage,
     *,
