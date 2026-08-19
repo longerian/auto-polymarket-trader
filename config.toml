@@ -30,6 +30,12 @@ max_preflight_age_seconds = 120
 
 [competitions]
 codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fifa", "mls", "mex", "bra", "kor"]
+# Issue #63 P1-1: machine-readable fuse table mirroring the operator's
+# AUTO_TUNING_RULES circuit-breaker. Durable T-2 work for these leagues is
+# never created, and already-persisted rows are terminally skipped by
+# reconcile (no claim, no research, no zombie row).
+# K联赛熔断至 2026-08-20（AUTO_TUNING_RULES 2026-08-16）。
+no_trade = ["kor"]
 
 [[strategies]]
 key = "football_1x2_coverage"

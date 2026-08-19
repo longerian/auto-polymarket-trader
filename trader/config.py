@@ -78,6 +78,16 @@ class CompetitionConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     codes: CompetitionCodes
+    # Issue #63 P1-1: machine-readable no-trade (fused/circuit-broken)
+    # competition codes. Mirrors the operator's AUTO_TUNING_RULES fuse
+    # table into durable config: T-2 durable work for these leagues is
+    # never created, and already-persisted rows are short-circuited
+    # terminally by reconcile (no claim, no research, no zombie row).
+    no_trade: tuple[NonEmptyString, ...] = ()
+
+    @property
+    def no_trade_set(self) -> frozenset[str]:
+        return frozenset(code.strip().lower() for code in self.no_trade)
 
 
 class StrategyDefinitionConfig(BaseModel):

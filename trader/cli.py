@@ -20,7 +20,8 @@ from trader.automation import (
     inspect_t2_dispatch_state,
     reconcile_t2_occurrences,
     t2_directive_usable_until,
-    t2_occurrence_session_action,
+    t2_occurrence_session_action,  # compat re-export
+    t2_occurrence_outcome,
 )
 from trader.batch import execute_t2_plan
 from trader.cash_reconciliation import CashReconciliationService
@@ -400,13 +401,18 @@ class CodexTraderApp:
             # ends this dispatcher session instead of re-invoking
             # t2-dispatch and burning the bounded claim budget on the
             # same transient failure within minutes.
-            action = t2_occurrence_session_action(
+            # Issue #63 P1-2: the signal now also carries an explicit
+            # terminal reason — a terminal candidate (NO_TRADE completed /
+            # missed / deterministic failed) STOPS the session instead of
+            # rerunning through the batch-level wait_t2 view.
+            action, session_reason = t2_occurrence_outcome(
                 service.operations,
                 workflow_id=workflow_id,
                 market_id=market_id,
             )
             payload["session_action"] = action
             payload["continue_dispatch"] = action == "continue"
+            payload["session_reason"] = session_reason
         return payload
 
     def daily_status(self, *, workflow_id: str | None) -> dict[str, Any]:
@@ -748,7 +754,12 @@ class CodexTraderApp:
         if not now_tick:
             raise ValueError("t2-dispatch requires --now or --inspect")
         result = dispatch_due_t2_work(
-            operations, now=moment, batch_size=batch_size
+            operations,
+            now=moment,
+            batch_size=batch_size,
+            # Issue #63 P1-1: fused leagues from [competitions].no_trade
+            # never claim/advance T-2 work.
+            no_trade_competitions=self.config.competitions.no_trade_set,
         )
         return {
             "command": "t2-dispatch",
@@ -1584,6 +1595,8 @@ def _build_operations_service(
             app.config.auto_trading.enabled
             and app.config.trading.mode is ExecutionMode.AUTO
         ),
+        # Issue #63 P1-1: fused leagues from [competitions].no_trade.
+        no_trade_competitions=app.config.competitions.no_trade_set,
     )
 
 

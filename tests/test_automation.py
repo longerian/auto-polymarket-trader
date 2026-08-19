@@ -1331,7 +1331,11 @@ def test_issue55_occurrence_session_action_follows_durable_row(operations):
         == "continue"
     )  # research ladder in progress: keep processing this candidate
 
-    # Successful terminal outcome: the session may claim the next sibling.
+    # Issue #63 P1-2: a SUCCESSFUL terminal outcome for THIS candidate
+    # stops the session with an explicit machine-readable reason — the
+    # Agent never reruns daily-run on a finished candidate through the
+    # batch-level wait_t2 view; any due sibling is owned by the next
+    # fixed 15-minute tick.
     record_automation_result(
         operations,
         run_id=run_id,
@@ -1340,12 +1344,13 @@ def test_issue55_occurrence_session_action_follows_durable_row(operations):
         finding={"required_action": "none"},
         now=scheduled_for + timedelta(minutes=10),
     )
-    assert (
-        t2_occurrence_session_action(
-            operations, workflow_id="wf-1", market_id="market-1"
-        )
-        == "continue"
+    from trader.automation import t2_occurrence_outcome
+
+    action, reason = t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="market-1"
     )
+    assert action == "stop"
+    assert reason  # explicit terminal reason, never empty
 
     # Retry-later requeue (the #49 path, from a fresh claim): the session
     # must stop — a later 15-minute tick, not this session, owns the
@@ -1388,3 +1393,205 @@ def test_issue55_occurrence_session_action_follows_durable_row(operations):
         )
         == "stop"
     )
+
+
+# ── Issue #63 P1-1: fused leagues never enter or burn the T-2 dispatcher ──
+
+
+def test_issue63_p1_fused_league_never_creates_durable_t2_work(operations):
+    """P1-1 (creation filter): persist_future_t2_directives drops T-2
+    directives for fused/no-trade leagues — no row, no claim budget, no
+    research burn. Non-fused siblings persist normally and carry their
+    competition in the durable finding so a later fuse can short-circuit
+    them in reconcile."""
+    kickoff = NOW + timedelta(hours=6)
+    fused = build_t2_directive("wf-1", "m022", kickoff)
+    healthy = build_t2_directive("wf-1", "m023", kickoff)
+
+    persisted = persist_future_t2_directives(
+        operations,
+        (fused, healthy),
+        now=NOW,
+        competition_by_market={"m022": "kor", "m023": "epl"},
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert persisted == (automation_run_id(healthy),)
+    rows = operations.conn.execute(
+        "SELECT scope_key, finding_json FROM automation_runs"
+    ).fetchall()
+    assert [row["scope_key"] for row in rows] == ["m023"]
+    finding = json.loads(str(rows[0]["finding_json"]))
+    assert finding["competition"] == "epl"
+
+
+def test_issue63_p1_fused_after_persist_short_circuits_before_claim(operations):
+    """P1-1 (reconcile short-circuit): a durable row persisted BEFORE the
+    league fused is terminally skipped by the dispatcher tick — completed
+    with an explicit league_no_trade_skip reason, BEFORE any
+    claim/lease/research: no claim budget consumed, no zombie row left,
+    idempotent across ticks."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m021", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    # The row was persisted pre-fuse: stamp its competition retroactively
+    # exactly like a row persisted with the competition field would read.
+    row = operations.conn.execute(
+        "SELECT finding_json FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    finding = json.loads(str(row["finding_json"]))
+    finding["competition"] = "kor"
+    operations.conn.execute(
+        "UPDATE automation_runs SET finding_json = ? WHERE id = ?",
+        (json.dumps(finding, sort_keys=True, separators=(",", ":")), run_id),
+    )
+    operations.conn.commit()
+
+    result = dispatch_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert result.claimed == ()  # no claim, no research
+    assert result.missed == ()
+    assert run_id in result.reconciled  # terminally reconciled
+    row = operations.conn.execute(
+        "SELECT status, claim_count, started_at, lease_expires_at, "
+        "completed_at, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "completed"
+    assert int(row["claim_count"]) == 0  # no claim budget consumed
+    assert row["started_at"] is None
+    assert row["lease_expires_at"] is None
+    assert row["completed_at"] is not None
+    assert json.loads(str(row["finding_json"]))["reason"] == (
+        "league_no_trade_skip"
+    )
+
+    # Idempotent: a second tick re-skips nothing and still claims nothing.
+    second = dispatch_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=20),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+    assert second.claimed == ()
+    assert second.reconciled == ()
+
+
+def test_issue63_p1_standalone_claim_passes_over_fused_row(operations):
+    """P1-1 (claim-side belt-and-braces): even when reconcile was skipped
+    (standalone claim usage), a fused-league row is never claimed — the
+    authoritative row stays untouched for reconcile to short-circuit."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "m022", kickoff)
+    scheduled_for = kickoff - timedelta(hours=2)
+    row = operations.conn.execute(
+        "SELECT finding_json FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    finding = json.loads(str(row["finding_json"]))
+    finding["competition"] = "kor"
+    operations.conn.execute(
+        "UPDATE automation_runs SET finding_json = ? WHERE id = ?",
+        (json.dumps(finding, sort_keys=True, separators=(",", ":")), run_id),
+    )
+    operations.conn.commit()
+
+    claim = claim_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=5),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+
+    assert claim.claimed == ()
+    row = operations.conn.execute(
+        "SELECT status, claim_count FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert int(row["claim_count"]) == 0
+
+    # A non-fused sibling in the same table is still claimable.
+    sibling = _persist_scheduled_market(operations, "m023", kickoff)
+    healthy = claim_due_t2_work(
+        operations,
+        now=scheduled_for + timedelta(minutes=6),
+        no_trade_competitions=frozenset({"kor"}),
+    )
+    assert [job.run_id for job in healthy.claimed] == [sibling]
+
+
+# ── Issue #63 P1-2: a terminal candidate stops the session with a reason ──
+
+
+def test_issue63_p1_terminal_candidate_stops_with_explicit_reason(operations):
+    """P1-2: the candidate-scoped daily-run signal (what the t2-dispatch
+    Agent consumes from the daily-run payload) returns stop + terminal
+    reason for EVERY terminal outcome of the CURRENT candidate — even
+    while sibling candidates are still pending (the batch-level wait_t2
+    view must never cause a rerun of a finished candidate). Only a
+    running ladder continues."""
+    from trader.automation import t2_occurrence_outcome
+
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    directive = build_t2_directive("wf-1", "market-1", kickoff)
+
+    def outcome():
+        return t2_occurrence_outcome(
+            operations, workflow_id="wf-1", market_id="market-1"
+        )
+
+    # Missing row fails conservative.
+    assert t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="no-such-market"
+    ) == ("stop", "automation_row_missing")
+
+    # Running ladder: the candidate itself still has a legal next step.
+    claim_due_t2_work(operations, now=kickoff - timedelta(hours=2))
+    assert outcome() == ("continue", "candidate_ladder_in_progress")
+
+    # The sibling stays pending throughout (same workflow, later row):
+    # market-1's terminal signal must not depend on the batch view.
+    _persist_scheduled_market(operations, "market-2", kickoff)
+
+    # NO_TRADE-style successful terminal: stop + explicit reason, even
+    # though sibling market-2 is still scheduled.
+    record_automation_result(
+        operations,
+        run_id=run_id,
+        directive=directive,
+        status="completed",
+        finding={"required_action": "none", "reason": "no_trade"},
+        now=kickoff - timedelta(hours=1, minutes=30),
+    )
+    assert outcome() == ("stop", "no_trade")
+
+    # Fail-closed missed: stop + status-derived reason.
+    missed = _persist_scheduled_market(operations, "market-3", kickoff)
+    record_automation_result(
+        operations,
+        run_id=missed,
+        directive=build_t2_directive("wf-1", "market-3", kickoff),
+        status="missed",
+        finding={"required_action": "wait_t2"},
+        now=kickoff - timedelta(minutes=30),
+    )
+    assert t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="market-3"
+    ) == ("stop", "wait_t2")
+
+    # Deterministic failed: stop + status-derived reason.
+    failed = _persist_scheduled_market(operations, "market-4", kickoff)
+    record_automation_result(
+        operations,
+        run_id=failed,
+        directive=build_t2_directive("wf-1", "market-4", kickoff),
+        status="failed",
+        finding={},
+        now=kickoff - timedelta(minutes=25),
+    )
+    assert t2_occurrence_outcome(
+        operations, workflow_id="wf-1", market_id="market-4"
+    ) == ("stop", "failed")

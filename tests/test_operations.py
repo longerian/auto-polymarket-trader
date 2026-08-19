@@ -3348,9 +3348,12 @@ def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
 
     # Dispatcher occurrence 2 (the next fixed 15-minute tick): the fault
     # is repaired and the later tick CAN reclaim the retryable candidate.
-    # The reclaimed occurrence completes the research ladder, reaches
-    # approve_trade (successful terminal durable outcome → continue), and
-    # ONLY THEN does the same session claim the waiting sibling.
+    # Issue #63 P1-2: the reclaimed occurrence completes the research
+    # ladder and reaches approve_trade (successful terminal durable
+    # outcome) — the session now STOPS with an explicit terminal reason
+    # instead of chaining the sibling in the same occurrence; the waiting
+    # sibling is owned by the NEXT fixed tick (never rerun, never
+    # starved).
     assert int(scheduler_row("market-1")["claim_count"]) == 1
     actions.prepare_t2 = original_prepare_t2
     t2_tick = t1 + timedelta(minutes=15)
@@ -3363,9 +3366,23 @@ def test_issue55_r4_retry_later_stops_dispatcher_session_preserving_cadence(
             phase="T2",
         ),
     )
-    assert decisions_2 == [("market-1", "continue"), ("market-2", "continue")]
+    assert decisions_2 == [("market-1", "stop")]
     # The retryable row was reclaimed exactly once more by the later tick.
     assert int(scheduler_row("market-1")["claim_count"]) == 2
+
+    # Dispatcher occurrence 3: the sibling is claimed by the next fixed
+    # tick, reaches its own terminal outcome, and stops cleanly too.
+    decisions_3 = run_production_dispatcher_session(
+        t2_tick + timedelta(minutes=15),
+        write_t2_research=lambda job: _write_research(
+            actions, service.candidate_key_for_market(
+                job.workflow_id, job.market_id
+            ),
+            phase="T2",
+        ),
+    )
+    assert decisions_3 == [("market-2", "stop")]
+    assert int(scheduler_row("market-2")["claim_count"]) == 1
 
     for market_id in ("market-1", "market-2"):
         final_row = scheduler_row(market_id)
