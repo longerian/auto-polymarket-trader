@@ -26,7 +26,8 @@
      直接结束本次 session，归下一个 15 分钟 tick 认领续跑
    - 绝不在看到 session_reason=budget_deferred 后自行继续研究或重跑循环
    - 预算自检仅适用于 research 分支；auto-execute 终态仍按 session_action stop 契约执行
-   - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环）
+   - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环；
+     command 自带 --claim-token，逐字使用，绝不自行截断/改写/省略该参数）
    - **T-24 追补分支（Issue #54 R3）**：若某次输出 required_action ==
      research_t24，说明该候选的 T-24 研究缺失（被有界 base batch 延迟，
      T-2 窗口先于下一个 base 槽位开启）：把该候选的 T-24 研究写入该

@@ -725,9 +725,9 @@ def test_issue55_persist_skips_directives_past_the_usable_window(operations):
     claim = claim_due_t2_work(operations, now=NOW)
     assert [job.market_id for job in claim.claimed] == ["market-due"]
     assert claim.claimed[0].claim_count == 1
-    assert claim.claimed[0].command == (
+    assert claim.claimed[0].command.startswith(
         "python trader.py daily-run --workflow wf-1 --market market-due "
-        "--source automation --read-only --hours 48 --json"
+        "--source automation --read-only --hours 48 --json --claim-token "
     )
 
 
@@ -770,9 +770,9 @@ def test_issue55_dispatch_claims_each_due_candidate_at_most_once(operations):
     assert (
         job.lease_expires_at - (scheduled_for + timedelta(minutes=5))
     ).total_seconds() == T2_DISPATCH_LEASE_MINUTES * 60
-    assert job.command == (
+    assert job.command.startswith(
         "python trader.py daily-run --workflow wf-1 --market market-1 "
-        "--source automation --read-only --hours 48 --json"
+        "--source automation --read-only --hours 48 --json --claim-token "
     )
     assert job.prompt.startswith(
         "Invoke $run-polymarket-daily for workflow wf-1 and market market-1"
@@ -2333,5 +2333,82 @@ def test_issue63_p2_stale_worker_cannot_release_newer_lease(tmp_path):
     ).fetchone()
     assert after["status"] == "running"  # B's claim survives untouched
     assert after["claimed_at"] == claim_b_row["claimed_at"]
+    assert int(after["claim_count"]) == 2
+    storage.close()
+
+def test_issue63_p2_stale_replayed_command_cannot_defer_newer_claim(tmp_path):
+    """R3 review P0 production-path regression: the claim token is bound
+    at t2-dispatch handoff and carried by the ORIGINAL candidate
+    command. A stale worker A replays its original command (with A's
+    token) after B reclaimed the row; the budget gate must CAS against
+    A's token, MISS, and leave B's live lease untouched — never adopt
+    B's identity rediscovered from the live row."""
+    from trader.cli import CodexTraderApp
+    from trader.operations import DailyOperationsService
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+    from trader.storage import Storage
+    from test_operations import HardenedFakeActions, _write_research
+
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    kickoff = NOW + timedelta(hours=4)
+    actions = HardenedFakeActions(
+        tmp_path / "runs", candidates=(("m001", "market-1", kickoff),)
+    )
+    service = DailyOperationsService(operations, actions)
+    scheduled_for = kickoff - timedelta(hours=2)
+    created = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    workflow_id = created.workflow_id
+    _write_research(actions, "m001")
+    service.resume(workflow_id, now=NOW)
+
+    # Claim A: its command embeds A's claim token (run_id:claimed_at).
+    tick_a = dispatch_due_t2_work(operations, now=scheduled_for)
+    assert [job.market_id for job in tick_a.claimed] == ["market-1"]
+    command_a = tick_a.claimed[0].command
+    token_a = command_a.split("--claim-token ", 1)[1].split()[0]
+    assert token_a.startswith("t2-") and ":" in token_a
+
+    # A stalls past its 60-minute lease; reconcile rearms; B reclaims.
+    later = scheduled_for + timedelta(minutes=75)
+    reconcile_t2_occurrences(operations, now=later)
+    tick_b = dispatch_due_t2_work(operations, now=later)
+    assert [job.market_id for job in tick_b.claimed] == ["market-1"]
+    before = storage.conn.execute(
+        "SELECT status, claimed_at, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert before["status"] == "running"
+    assert int(before["claim_count"]) == 2
+
+    # Stale A replays its ORIGINAL command (A's token) at a moment when
+    # the budget gate WOULD fire (elapsed past the 840s threshold
+    # measured from B's claimed_at).
+    replay_at = later + timedelta(seconds=200)
+    app = CodexTraderApp(
+        config_path=_auto_config_for_p2(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: replay_at,
+    )
+    payload = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+        claim_token=token_a,
+    )
+    # The CAS missed: NOT budget_deferred — the authoritative outcome is
+    # derived from the durable row (B still running its ladder).
+    assert payload["session_reason"] != "budget_deferred"
+    after = storage.conn.execute(
+        "SELECT status, claimed_at, claim_count FROM automation_runs "
+        "WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert after["status"] == "running"  # B's live lease survives
+    assert after["claimed_at"] == before["claimed_at"]
     assert int(after["claim_count"]) == 2
     storage.close()

@@ -639,7 +639,12 @@ def claim_due_t2_work(
                     command=(
                         "python trader.py daily-run "
                         f"--workflow {workflow_id} --market {market_id} "
-                        "--source automation --read-only --hours 48 --json"
+                        "--source automation --read-only --hours 48 --json "
+                        # Issue #63 R3 review P0: the claim token binds the
+                        # worker's ownership at handoff time; daily-run's
+                        # budget-defer CASs against THIS token, never an
+                        # identity rediscovered from the live row.
+                        f"--claim-token {run_id}:{_utc_stamp(now)}"
                     ),
                     claim_count=claim_count + 1,
                     lease_expires_at=lease_expires_at,
@@ -1192,7 +1197,7 @@ def t2_tick_budget(
     workflow_id: str,
     market_id: str,
     now: datetime,
-) -> tuple[float, float] | None:
+) -> tuple[float, float, str, str] | None:
     """Issue #63 P2-1 (R1 review P0-1): real elapsed/remaining tick budget.
 
     The dispatcher claim stamps ``claimed_at`` on the authoritative

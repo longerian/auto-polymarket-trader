@@ -320,6 +320,7 @@ class CodexTraderApp:
         hours: int,
         remote_writes_allowed: bool,
         market_id: str | None = None,
+        claim_token: str | None = None,
     ) -> dict[str, Any]:
         workflow_source = WorkflowSource(source)
         if workflow_source is WorkflowSource.AUTOMATION:
@@ -437,6 +438,18 @@ class CodexTraderApp:
             )
             if budget is not None:
                 elapsed, remaining, claim_run_id, claim_stamp = budget
+                # Issue #63 R3 review P0: ownership comes ONLY from the
+                # token handed to this worker at t2-dispatch claim time
+                # (carried by the candidate command). A stale worker
+                # replaying its ORIGINAL command after a newer reclaim
+                # presents the OLD token; if the live row now holds a
+                # different claim, the CAS below must miss — never
+                # rediscover and adopt the new worker's identity here.
+                if claim_token is not None:
+                    token_parts = claim_token.split(":", 1)
+                    if len(token_parts) != 2:
+                        raise ValueError("malformed --claim-token")
+                    claim_run_id, claim_stamp = token_parts
                 payload["tick_elapsed_seconds"] = elapsed
                 payload["tick_budget_remaining_seconds"] = remaining
                 heavy_next = getattr(result, "required_action", None) in (
@@ -1892,6 +1905,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     daily_run.add_argument("--hours", type=int, default=BASE_SCAN_HORIZON_HOURS)
     daily_run.add_argument("--read-only", action="store_true")
+    daily_run.add_argument(
+        "--claim-token",
+        help=(
+            "ownership token (run_id:claimed_at) handed to the worker by "
+            "t2-dispatch at claim time; required for the budget-defer CAS"
+        ),
+    )
     daily_run.add_argument("--json", action="store_true")
 
     daily_status = subcommands.add_parser(
@@ -2161,6 +2181,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             source=args.source,
             hours=args.hours,
             remote_writes_allowed=remote_writes_allowed,
+            claim_token=getattr(args, "claim_token", None),
         )
     if args.command == "daily-status":
         return app.daily_status(workflow_id=args.workflow)
