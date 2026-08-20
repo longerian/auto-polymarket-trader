@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Read-only detector for the issue #28 duplicate cohort (issue #45 Phase 1).
+"""Read-only detector + guarded cleanup for the issue #28 duplicate cohort
+(issues #45 Phase 1 / Phase 2).
 
 Per the ChatGPT triage on issue #45 (comment 5291807507) and the R1 review
 (review 4972240996 on head fe691be):
@@ -89,8 +90,49 @@ Safety rails (triage Phase-2 rules + R1 review P1-2)
 * a duplicate's ``strategy_results`` row is only ``delete-safe`` when the
   survivor (or another retained row) preserves the cohort's settled
   observation — otherwise ``requires-human-review``;
-* the whole tool is strictly read-only (``mode=ro`` + ``query_only=ON``);
-  there is no apply/delete path in Phase 1.
+* the default mode is strictly read-only (``mode=ro`` + ``query_only=ON``);
+  Phase 1 shipped no apply/delete path at all, and Phase 2 keeps that
+  default byte-for-byte identical (see the guarded-apply section below).
+
+Phase 2: guarded ``--apply`` cleanup (issue #45 operator instructions)
+---------------------------------------------------------------------
+The detector stays the SINGLE deletion authority.  ``--apply`` deletes
+exactly the rows the in-transaction ``detect()`` classifies
+``delete-safe`` — nothing more — and is wrapped in hard guards:
+
+* **Default dry-run.**  Without ``--apply`` the tool never opens the DB
+  read-write.  ``--plan PATH`` writes a sanitized JSON apply-plan artifact
+  (still read-only).
+* **Verified backup required.**  ``--apply --backup PATH`` refuses (exit 2)
+  unless the backup exists, is a non-empty SQLite file, passes
+  ``PRAGMA quick_check``, matches its sha256 sidecar / explicit
+  ``--backup-sha256`` value (explicit wins), and has the same user-table
+  set as the target DB.
+* **Production DB hard guard.**  ``--apply`` refuses (exit 2) when the
+  target resolves to a production-shaped path — ``trader.db`` inside a
+  ``data/`` directory whose parent looks like a repo checkout (has
+  ``.git`` or both ``scripts/detect_issue28_duplicates.py`` and
+  ``trader/``).  This covers the main checkout and every git worktree;
+  there is no override flag in this phase.
+* **In-transaction plan.**  The deletion plan is computed by ``detect()``
+  on the SAME read-write connection, inside the SAME ``BEGIN IMMEDIATE``
+  transaction that performs the deletes, so the plan always describes the
+  exact state being modified.  Deletes run in dependency order
+  (``strategy_results`` → ``strategies`` → ``research_runs``) with
+  parameterized chunked IN-lists; rowcounts must equal the plan sizes.
+* **FK enforcement.**  ``PRAGMA foreign_keys = ON`` is asserted to read
+  back 1; ``PRAGMA foreign_key_check`` must return no rows before COMMIT
+  (else ROLLBACK + exit 3).
+* **VACUUM is opt-in and strictly AFTER the correctness transaction.**
+* **Convergence.**  After COMMIT, ``detect()`` is re-run; any remaining
+  ``delete-safe`` proposal is an exit-3 failure.
+* **Idempotent.**  A second ``--apply`` with a still-valid backup is an
+  exit-0 no-op reporting convergence.
+
+Exit codes: 0 success (incl. empty-plan no-op); 2 guarded refusal
+(missing/invalid backup, production DB); 3 apply/runtime failure
+(sanity violation, dirty FK check, convergence failure, rowcount
+mismatch).
 
 Determinism: two runs over an unchanged database produce identical
 *proposal content*; only the ``generated_at`` timestamp differs.
@@ -101,25 +143,36 @@ fingerprint churn continued after the forward fix (see the 2026-08-14
 measurement in issue #45: 40 strategy_results rows for 15 real matches).
 
 Usage:
+    # read-only dry run (default)
     python scripts/detect_issue28_duplicates.py
         [--db PATH] [--repo-root PATH] [--json PATH] [--markdown PATH]
+        [--plan PATH]
+
+    # guarded apply (refuses on production DB / unverified backup)
+    python scripts/detect_issue28_duplicates.py --apply
+        --db PATH --backup PATH [--backup-sha256 VALUE] [--vacuum]
+        [--apply-report PATH] [--json PATH] [--markdown PATH]
 
 Written reports are sanitized (credential-shaped strings redacted, database
-path reduced to its file name) so they can be attached to the PR/issue.
+and backup paths reduced to their file names) so they can be attached to
+the PR/issue.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sqlite3
 import sys
 from collections import defaultdict
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 
 REPORT_VERSION = 3
+APPLY_REPORT_VERSION = 1
 ISSUE28_FIX_COMMIT = "888764cd4ed34e2594ab2bef9d58aeb983b308fd"
 # Author date of 888764c: 2026-08-09 22:34:22 +0800 == 14:34:22 UTC.
 ISSUE28_FIX_UTC = "2026-08-09T14:34:22Z"
@@ -1044,11 +1097,510 @@ def _default_repo_root(db_path: str | Path) -> Path:
     return path.parent
 
 
+# ---------------------------------------------------------------------------
+# Phase 2: guarded --apply cleanup (issue #45 operator instructions)
+# ---------------------------------------------------------------------------
+
+EXIT_OK = 0
+EXIT_REFUSED = 2
+EXIT_FAILED = 3
+
+SQLITE_MAGIC = b"SQLite format 3\x00"
+DELETE_CHUNK_SIZE = 500
+PRODUCTION_DB_NAME = "trader.db"
+PRODUCTION_DATA_DIR = "data"
+
+APPLY_TRANSACTION_NOTE = (
+    "BEGIN IMMEDIATE; detect+delete+foreign_key_check; COMMIT "
+    "(VACUUM strictly after)"
+)
+_HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
+_CHECKSUM_LINE_RE = re.compile(r"^\s*([0-9a-fA-F]{64})\s+\S")
+
+
+class Refused(Exception):
+    """A guard refused the apply before any write (exit code 2)."""
+
+
+class ApplyError(Exception):
+    """An in-transaction/post-commit invariant failed (exit code 3).
+
+    ``report`` carries the partial apply report so the failure can still be
+    recorded in ``--apply-report`` (e.g. non-converged post-apply counts).
+    """
+
+    def __init__(self, message: str, report: dict | None = None):
+        super().__init__(message)
+        self.report = report
+
+
+def is_production_db(db_path: str | Path) -> bool:
+    """True when the target looks like a production checkout DB.
+
+    Shape: a file literally named ``trader.db`` inside a directory named
+    ``data`` whose parent looks like a repo checkout — it contains ``.git``
+    (main checkout or a git worktree) or both this very script under
+    ``scripts/`` and a ``trader/`` package.  Phase 2 hard-refuses apply on
+    such paths; there is no override flag.
+    """
+    path = Path(db_path).resolve()
+    if path.name != PRODUCTION_DB_NAME or path.parent.name != PRODUCTION_DATA_DIR:
+        return False
+    repo = path.parent.parent
+    return (repo / ".git").exists() or (
+        (repo / "scripts" / Path(__file__).name).exists()
+        and (repo / "trader").is_dir()
+    )
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _user_tables(conn: sqlite3.Connection) -> list[str]:
+    rows = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table'"
+        " AND name NOT LIKE 'sqlite_%' ORDER BY name"
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
+def _expected_backup_sha256(value: str | None) -> tuple[str | None, str]:
+    """Resolve ``--backup-sha256`` to a hex digest.
+
+    Accepts a literal 64-char hex string or a path to a ``sha256sum``-style
+    checksum file (``<hex>  <filename>``).  Returns ``(digest, source)``.
+    """
+    if value is None:
+        return None, "none"
+    if _HEX64_RE.match(value):
+        return value.lower(), "explicit"
+    checksum_file = Path(value)
+    if checksum_file.is_file():
+        text = checksum_file.read_text(encoding="utf-8", errors="replace")
+        for line in text.splitlines():
+            m = _CHECKSUM_LINE_RE.match(line)
+            if m:
+                return m.group(1).lower(), "explicit"
+        raise Refused(
+            f"backup checksum file {checksum_file.name} has no usable "
+            "'<sha256>  <filename>' line"
+        )
+    raise Refused(
+        "--backup-sha256 must be a 64-char hex digest or a path to an "
+        f"existing checksum file (got: {value!r})"
+    )
+
+
+def verify_backup(
+    backup_path: str | Path,
+    backup_sha256: str | None,
+    target_tables: list[str],
+) -> dict:
+    """Verify the backup is a usable, trustworthy restore point.
+
+    Every check must pass before the target is opened read-write; any failure
+    raises :class:`Refused` (exit 2) without touching the target.
+    """
+    path = Path(backup_path)
+    if not path.exists():
+        raise Refused(f"backup not found: {path} (--backup is required with --apply)")
+    if not path.is_file():
+        raise Refused(f"backup is not a regular file: {path}")
+    size = path.stat().st_size
+    if size <= 0:
+        raise Refused(f"backup is empty (0 bytes): {path}")
+
+    with path.open("rb") as fh:
+        if fh.read(len(SQLITE_MAGIC)) != SQLITE_MAGIC:
+            raise Refused(
+                f"backup is not a SQLite database (bad magic header): {path.name}"
+            )
+
+    conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        quick_check = conn.execute("PRAGMA quick_check").fetchone()[0]
+        if quick_check != "ok":
+            raise Refused(
+                f"backup failed PRAGMA quick_check ({quick_check!r}): {path.name}"
+            )
+        backup_tables = _user_tables(conn)
+    finally:
+        conn.close()
+
+    computed = _sha256_file(path)
+    expected, source = _expected_backup_sha256(backup_sha256)
+    if expected is None and source == "none":
+        sidecar = path.with_name(path.name + ".sha256")
+        if sidecar.is_file():
+            expected, source = _sidecar_sha256(sidecar), "sidecar"
+    if expected is not None and expected != computed:
+        raise Refused(
+            f"backup sha256 mismatch ({source}): expected {expected}, "
+            f"computed {computed} for {path.name}"
+        )
+
+    if backup_tables != target_tables:
+        raise Refused(
+            "backup table set differs from the target database "
+            f"(backup-only: {sorted(set(backup_tables) - set(target_tables))}, "
+            f"target-only: {sorted(set(target_tables) - set(backup_tables))}) — "
+            "refusing: this may be a backup of the wrong database"
+        )
+
+    return {
+        "path": path.name,
+        "sha256": computed,
+        "bytes": size,
+        "quick_check": "ok",
+        "sha256_source": source,
+        "tables_match": True,
+        "verified": True,
+    }
+
+
+def _sidecar_sha256(sidecar: Path) -> str:
+    for line in sidecar.read_text(
+        encoding="utf-8", errors="replace"
+    ).splitlines():
+        m = _CHECKSUM_LINE_RE.match(line)
+        if m:
+            return m.group(1).lower()
+    raise Refused(
+        f"backup sidecar {sidecar.name} has no usable '<sha256>  <filename>' line"
+    )
+
+
+def _plan_from_report(report: dict) -> dict:
+    """Extract the exact deletion plan from a detection report.
+
+    The detector stays the SINGLE deletion authority: the plan is derived
+    from its per-row proposals and cross-checked against its own summary
+    counters, so a reporting bug can never silently widen the scope.
+    """
+    strategy_ids = sorted(
+        row["strategy_id"]
+        for cohort in report["cohorts"]
+        for row in cohort["rows"]
+        if row["proposed_action"] == ACTION_DELETE_SAFE
+    )
+    result_strategy_ids = sorted(
+        row["strategy_id"]
+        for row in report["strategy_results"]
+        if row["proposed_action"] == ACTION_DELETE_SAFE
+    )
+    research_ids = sorted(
+        row["research_id"]
+        for row in report["research_runs"]
+        if row["proposed_action"] == ACTION_DELETE_SAFE
+    )
+    summary = report["summary"]
+    for label, extracted, counted in (
+        ("strategies", strategy_ids, summary["strategies"]),
+        ("strategy_results", result_strategy_ids, summary["strategy_results"]),
+        ("research_runs", research_ids, summary["research_runs"]),
+    ):
+        if len(extracted) != counted[ACTION_DELETE_SAFE]:
+            raise ApplyError(
+                f"internal error: extracted {len(extracted)} delete-safe {label} "
+                f"ids but the report summary counts {counted[ACTION_DELETE_SAFE]}"
+            )
+    if not set(result_strategy_ids) <= set(strategy_ids):
+        raise ApplyError(
+            "internal error: a delete-safe strategy_results row rides on a "
+            "strategy that is not proposed delete-safe"
+        )
+    return {
+        "strategies": len(strategy_ids),
+        "strategy_results": len(result_strategy_ids),
+        "research_runs": len(research_ids),
+        "strategy_ids": strategy_ids,
+        "result_strategy_ids": result_strategy_ids,
+        "research_ids": research_ids,
+    }
+
+
+def _chunks(ids: list[str]) -> Iterator[list[str]]:
+    for start in range(0, len(ids), DELETE_CHUNK_SIZE):
+        yield ids[start : start + DELETE_CHUNK_SIZE]
+
+
+def _delete_by_ids(
+    conn: sqlite3.Connection, table: str, column: str, ids: list[str]
+) -> int:
+    """Parameterized chunked IN-list delete; returns the deleted rowcount."""
+    deleted = 0
+    for chunk in _chunks(ids):
+        placeholders = ",".join("?" for _ in chunk)
+        deleted += conn.execute(
+            f"DELETE FROM {table} WHERE {column} IN ({placeholders})",
+            chunk,
+        ).rowcount
+    return deleted
+
+
+def _assert_no_retained_strategy_references(
+    conn: sqlite3.Connection, plan: dict
+) -> None:
+    """No retained strategy may reference a to-be-deleted research run.
+
+    Equivalent to ``SELECT COUNT(*) FROM strategies WHERE research_id IN
+    (research_ids) AND id NOT IN (strategy_ids) == 0``, chunked so the bind
+    list never exceeds :data:`DELETE_CHUNK_SIZE` parameters.
+    """
+    if not plan["research_ids"]:
+        return
+    deletable = set(plan["strategy_ids"])
+    for chunk in _chunks(plan["research_ids"]):
+        placeholders = ",".join("?" for _ in chunk)
+        referencing = {
+            row[0]
+            for row in conn.execute(
+                f"SELECT id FROM strategies WHERE research_id IN "
+                f"({placeholders})",
+                chunk,
+            )
+        }
+        leaked = referencing - deletable
+        if leaked:
+            raise ApplyError(
+                f"sanity violation: {len(leaked)} retained strategie(s) "
+                f"({', '.join(sorted(leaked)[:3])}"
+                f"{', …' if len(leaked) > 3 else ''}) reference a research "
+                "run proposed for deletion"
+            )
+
+
+def run_apply(
+    db_path: str | Path,
+    repo_root: Path,
+    backup: str | Path,
+    backup_sha256: str | None,
+    vacuum: bool,
+) -> tuple[dict, dict]:
+    """Run the guarded cleanup. Returns ``(apply_report, post_detect_report)``.
+
+    Raises :class:`Refused` (exit 2) before any write and :class:`ApplyError`
+    (exit 3) on any in-transaction or post-commit invariant failure.
+    """
+    db_path = Path(db_path)
+    if is_production_db(db_path):
+        raise Refused(
+            f"{db_path} is a production-shaped database (data/trader.db "
+            "inside a repo checkout); applying to production is disabled by "
+            "a hard guard in this phase"
+        )
+
+    try:
+        target_conn = connect_read_only(db_path)
+    except FileNotFoundError as exc:
+        raise Refused(str(exc)) from exc
+    try:
+        target_tables = _user_tables(target_conn)
+    finally:
+        target_conn.close()
+
+    backup_info = verify_backup(backup, backup_sha256, target_tables)
+
+    conn = sqlite3.connect(db_path, isolation_level=None)
+    conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("PRAGMA foreign_keys = ON")
+        fk_enabled = conn.execute("PRAGMA foreign_keys").fetchone()[0] == 1
+        if not fk_enabled:
+            raise ApplyError(
+                "PRAGMA foreign_keys = ON did not read back 1 — aborting"
+            )
+
+        apply_report: dict = {
+            "tool": "detect_issue28_duplicates",
+            "mode": "apply",
+            "report_version": APPLY_REPORT_VERSION,
+            "issue": "#45 Phase 2 (refs #28)",
+            "db_path": db_path.name,
+            "generated_at": datetime.now(UTC).isoformat(),
+            "backup": backup_info,
+            "guards": {
+                "production_db": False,
+                "foreign_keys_enabled": True,
+            },
+            "plan": None,
+            "deleted": {"strategy_results": 0, "strategies": 0, "research_runs": 0},
+            "foreign_key_check": {"violations": None},
+            "convergence": None,
+            "vacuum": {"requested": vacuum, "executed": False},
+            "transaction": APPLY_TRANSACTION_NOTE,
+        }
+
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            # The plan is computed from the exact state being modified: the
+            # detector runs on this connection, inside this transaction.
+            report = detect(conn, db_path=db_path, repo_root=repo_root)
+            plan = _plan_from_report(report)
+            apply_report["plan"] = plan
+            _assert_no_retained_strategy_references(conn, plan)
+
+            deleted_results = _delete_by_ids(
+                conn, "strategy_results", "strategy_id", plan["result_strategy_ids"]
+            )
+            deleted_strategies = _delete_by_ids(
+                conn, "strategies", "id", plan["strategy_ids"]
+            )
+            deleted_runs = _delete_by_ids(
+                conn, "research_runs", "id", plan["research_ids"]
+            )
+            apply_report["deleted"] = {
+                "strategy_results": deleted_results,
+                "strategies": deleted_strategies,
+                "research_runs": deleted_runs,
+            }
+            if (
+                deleted_results != plan["strategy_results"]
+                or deleted_strategies != plan["strategies"]
+                or deleted_runs != plan["research_runs"]
+            ):
+                raise ApplyError(
+                    "deleted rowcounts do not match the plan sizes "
+                    f"(plan: strategy_results={plan['strategy_results']}, "
+                    f"strategies={plan['strategies']}, "
+                    f"research_runs={plan['research_runs']}; "
+                    f"deleted: strategy_results={deleted_results}, "
+                    f"strategies={deleted_strategies}, "
+                    f"research_runs={deleted_runs})",
+                    report=apply_report,
+                )
+
+            violations = conn.execute("PRAGMA foreign_key_check").fetchall()
+            apply_report["foreign_key_check"] = {"violations": len(violations)}
+            if violations:
+                raise ApplyError(
+                    f"PRAGMA foreign_key_check reported {len(violations)} "
+                    "violation(s) before COMMIT — rolled back",
+                    report=apply_report,
+                )
+            conn.execute("COMMIT")
+        except BaseException:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK")
+            raise
+
+        # Post-commit convergence: the detector is re-run on the same
+        # connection and must now propose zero delete-safe rows anywhere.
+        post = detect(conn, db_path=db_path, repo_root=repo_root)
+        post_counts = {
+            table: post["summary"][table][ACTION_DELETE_SAFE]
+            for table in ("strategies", "strategy_results", "research_runs")
+        }
+        apply_report["convergence"] = {
+            "post_apply_delete_safe": post_counts,
+            "converged": not any(post_counts.values()),
+        }
+        if not apply_report["convergence"]["converged"]:
+            raise ApplyError(
+                "post-apply detection still proposes delete-safe rows "
+                f"({post_counts}) — the apply did not converge",
+                report=apply_report,
+            )
+
+        # VACUUM is strictly outside (and after) the correctness transaction.
+        if vacuum:
+            conn.execute("VACUUM")
+            apply_report["vacuum"]["executed"] = True
+
+        return apply_report, post
+    finally:
+        conn.close()
+
+
+def build_plan_artifact(report: dict, db_path: str | Path) -> dict:
+    """Sanitized, read-only apply-plan artifact for ``--plan``."""
+    plan = _plan_from_report(report)
+    return {
+        "tool": "detect_issue28_duplicates",
+        "mode": "plan",
+        "report_version": APPLY_REPORT_VERSION,
+        "issue": "#45 Phase 2 (refs #28)",
+        "db_path": Path(db_path).name,
+        "generated_at": report["generated_at"],
+        "summary": report["summary"],
+        "strategy_ids": plan["strategy_ids"],
+        "result_strategy_ids": plan["result_strategy_ids"],
+        "research_ids": plan["research_ids"],
+        "plan_counts": {
+            "strategies": plan["strategies"],
+            "strategy_results": plan["strategy_results"],
+            "research_runs": plan["research_runs"],
+        },
+        "notes": {
+            "read_only": (
+                "This artifact was produced by a read-only dry run; nothing "
+                "was deleted."
+            ),
+            "apply_requires_verified_backup": (
+                "Applying requires --apply with a verified backup "
+                "(--backup PATH, optionally --backup-sha256)."
+            ),
+            "production_guard": (
+                "Applying to a production data/trader.db is currently "
+                "disabled by a hard guard."
+            ),
+        },
+    }
+
+
+def _print_apply_summary(apply_report: dict, apply_report_path: str | None) -> None:
+    plan = apply_report["plan"]
+    deleted = apply_report["deleted"]
+    conv = apply_report["convergence"]
+    print(f"Guarded #28 duplicate cleanup applied to: {apply_report['db_path']}")
+    backup = apply_report["backup"]
+    print(
+        f"Backup verified: {backup['path']} (sha256={backup['sha256']}, "
+        f"{backup['bytes']} bytes, quick_check ok, tables match)"
+    )
+    print(
+        "Plan (delete-safe): "
+        f"strategies={plan['strategies']}, "
+        f"strategy_results={plan['strategy_results']}, "
+        f"research_runs={plan['research_runs']}"
+    )
+    print(
+        "Deleted: strategy_results="
+        f"{deleted['strategy_results']}, strategies={deleted['strategies']}, "
+        f"research_runs={deleted['research_runs']}"
+    )
+    print(
+        f"foreign_key_check: {apply_report['foreign_key_check']['violations']} "
+        "violation(s)"
+    )
+    post = conv["post_apply_delete_safe"]
+    print(
+        "Convergence (post-apply delete-safe): "
+        f"strategies={post['strategies']}, "
+        f"strategy_results={post['strategy_results']}, "
+        f"research_runs={post['research_runs']} "
+        f"(converged={conv['converged']})"
+    )
+    vacuum = apply_report["vacuum"]
+    print(
+        f"VACUUM: requested={vacuum['requested']}, "
+        f"executed={vacuum['executed']}"
+    )
+    if apply_report_path:
+        print(f"Sanitized apply report written to: {apply_report_path}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Read-only detector for the issue #28 duplicate cohort (#45 "
-            "Phase 1). Never mutates the database."
+            "Phase 1), with a guarded --apply cleanup (Phase 2). Default "
+            "mode never mutates the database."
         )
     )
     parser.add_argument(
@@ -1073,9 +1625,64 @@ def main(argv: list[str] | None = None) -> int:
         "--markdown",
         help="Write a sanitized markdown summary to this path",
     )
+    parser.add_argument(
+        "--plan",
+        help=(
+            "Dry-run mode: write a sanitized JSON apply-plan artifact (the "
+            "exact delete-safe id lists). Read-only."
+        ),
+    )
+    parser.add_argument(
+        "--apply",
+        action="store_true",
+        help=(
+            "Delete exactly the detector's delete-safe rows. Requires "
+            "--backup; refuses on production databases."
+        ),
+    )
+    parser.add_argument(
+        "--backup",
+        help="Path to a verified backup of the target DB (required with --apply)",
+    )
+    parser.add_argument(
+        "--backup-sha256",
+        help=(
+            "Explicit backup checksum: a 64-char hex digest or a path to a "
+            "'<sha256>  <filename>' checksum file. Takes precedence over a "
+            "<backup>.sha256 sidecar."
+        ),
+    )
+    parser.add_argument(
+        "--vacuum",
+        action="store_true",
+        help=(
+            "After the correctness transaction commits, VACUUM the target. "
+            "Only meaningful with --apply."
+        ),
+    )
+    parser.add_argument(
+        "--apply-report",
+        help="Apply mode: write the sanitized JSON apply report here",
+    )
     args = parser.parse_args(argv)
 
+    if args.vacuum and not args.apply:
+        print(
+            "warning: --vacuum is only meaningful with --apply; ignoring it "
+            "for the read-only dry run",
+            file=sys.stderr,
+        )
+    if args.plan and args.apply:
+        print(
+            "warning: --plan is a dry-run artifact and is ignored in apply "
+            "mode; use --apply-report instead",
+            file=sys.stderr,
+        )
+
     repo_root = Path(args.repo_root) if args.repo_root else _default_repo_root(args.db)
+
+    if args.apply:
+        return _run_cli_apply(args, repo_root)
 
     conn = connect_read_only(args.db)
     try:
@@ -1083,6 +1690,11 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         conn.close()
 
+    if args.plan:
+        Path(args.plan).write_text(
+            sanitize_report_json(build_plan_artifact(report, args.db)),
+            encoding="utf-8",
+        )
     if args.json:
         Path(args.json).write_text(
             sanitize_report_json(report), encoding="utf-8"
@@ -1110,12 +1722,60 @@ def main(argv: list[str] | None = None) -> int:
         f"cohorts: {s['cohorts']['total']} total, {s['cohorts']['multi_row']} "
         "multi-row"
     )
+    if args.plan:
+        print(f"Sanitized apply plan written to: {args.plan}")
     if args.json:
         print(f"Sanitized JSON report written to: {args.json}")
     if args.markdown:
         print(f"Sanitized markdown report written to: {args.markdown}")
     print("(read-only dry run — nothing was modified)")
     return 0
+
+
+def _run_cli_apply(args: argparse.Namespace, repo_root: Path) -> int:
+    """Apply-mode CLI driver: guards first, then the guarded cleanup."""
+    if not args.backup:
+        print(
+            "refused: --apply requires --backup PATH (a verified backup of "
+            "the target database)",
+            file=sys.stderr,
+        )
+        return EXIT_REFUSED
+    try:
+        apply_report, post_report = run_apply(
+            args.db,
+            repo_root,
+            args.backup,
+            args.backup_sha256,
+            vacuum=args.vacuum,
+        )
+    except Refused as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return EXIT_REFUSED
+    except ApplyError as exc:
+        print(f"apply failed: {exc}", file=sys.stderr)
+        report = exc.report or {}
+        if args.apply_report and report:
+            Path(args.apply_report).write_text(
+                sanitize_report_json(report), encoding="utf-8"
+            )
+        return EXIT_FAILED
+
+    if args.apply_report:
+        Path(args.apply_report).write_text(
+            sanitize_report_json(apply_report), encoding="utf-8"
+        )
+    # --json/--markdown in apply mode describe the POST-apply state.
+    if args.json:
+        Path(args.json).write_text(
+            sanitize_report_json(post_report), encoding="utf-8"
+        )
+    if args.markdown:
+        Path(args.markdown).write_text(
+            _sanitize_text(render_markdown(post_report)), encoding="utf-8"
+        )
+    _print_apply_summary(apply_report, args.apply_report)
+    return EXIT_OK
 
 
 if __name__ == "__main__":
