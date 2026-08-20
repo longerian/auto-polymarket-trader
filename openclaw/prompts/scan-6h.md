@@ -1,6 +1,6 @@
 # Polymarket 每日扫描 Prompt
 # ID: 21732329-dde6-4434-b956-0fe9f5d5d905
-# Schedule: 0 */6 * * * Asia/Shanghai（每6小时：00/06/12/18；Issue #54 R2 唯一权威 cadence）
+# Schedule: 0 8,20 * * * Asia/Shanghai（每12小时：08:00 主力 + 20:00 补充；2026-08-20 恢复，与 live job 双向对齐）
 # sessionTarget: isolated (#54 起扫描禁止创建任何平台任务，tick 无状态，isolated 即可；2026-08-16 部署对齐)
 # ⚠️ 若未来需改 sessionTarget 须单独 patch（会被 schedule 覆盖）
 # Delivery: #polymarket (discord:1535132427918385212)
@@ -36,7 +36,7 @@
    - batch 全部写完后，重跑第 3 步的 daily-run：finalize 会幂等覆盖新完成
      的候选，并返回更新后的 `scan_batch`。
    - **一次 occurrence 只处理一个 batch**：不得继续研究剩余候选，把它们
-     留给下一个 6 小时槽位（00/06/12/18；收敛由多次 occurrence 完成）。
+     留给下一个 12 小时槽位（08:00/20:00；收敛由多次 occurrence 完成）。
      batch 顺序本身 deadline-aware：cutoff（kickoff−60s）落在下一槽位前的
      候选排在更强 leadership 的晚开赛候选之前——按 batch_keys 顺序研究即可。
    - 失败/超时/异常时，报告末尾必须给出机器可读进度行（随时可用
