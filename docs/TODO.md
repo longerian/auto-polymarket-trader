@@ -1,8 +1,18 @@
 # 待办与运营验证
 
+> **Backlog 权威说明**：工程/缺陷/功能 backlog 的唯一权威是 GitHub issue
+> 列表，本文件不维护第二套 prose backlog。截至 2026-08-20，open issue 仅
+> #23（本文档清理本身）与 #34（workflow graph engineering：per-node agent
+> loop + DAG 编排，后续路线图）。2026-08 稳定性集群（#35 #45 #47 #49
+> #52 #53 #54 #55 #56 #57 #61 #63）与治理式自进化主线（#22 #39 #40 #41
+> #42）均已闭环，细节以各 issue 为准。此处只保留**不在 issue 里跟踪的
+> 长期运营提醒**。
+
 第一版工程开发已完成。系统已具备比赛扫描、结构化研究、T-24/T-2
 工作流、有限损失方向策略、人工批准、严格预检、真实下单、同步、结算、
-现金对账、报告、只读运营面板和六小时只读巡检。
+现金对账、报告、只读运营面板和六小时只读巡检。当前生产路径为
+Linux + OpenClaw cron + 确定性 Python 引擎（Windows + Codex 路径已转
+legacy；见 README 与 docs/scheduling.md）。
 
 ## 当前待办
 
@@ -23,19 +33,34 @@
 手续费重建器。实现前必须用 Polymarket 官方规则和真实样本验证，且不得覆盖原始
 远端记录。
 
+### 3. 自进化转入持续运营（已实现，默认关闭）
+
+- 治理式自进化（#22/#39–#42）已实现且**默认关闭**；启用与操作入口在
+  `docs/evolution/README.md` 与 `docs/evolution/self-evolution-runbook.md`。
+- 晋升一律走人治协议（`docs/promotion-guide.md` +
+  `scripts/apply_promotion.py` 的 `PROMOTE` / `KEEP_SHADOW` / `RETIRE`），
+  **不**通过手动改 `config.toml` 或 `strategy-promote` 完成。
+- 积累影子实验与配对评估样本，验证 Promotion Gate 阈值是否需要调整
+  （阈值变更同样走版本化提案，不直接改参数）。
+
 ## 已完成里程碑
 
 - 首笔真实交易完成下单、同步、结算和现金兑付闭环；官方赎回与项目预期均为
   5 USDC，token 对账状态为 `matched`。
-- 活跃策略为 `football_1x2_bounded_loss/1.0.0`；只买 Codex 研究排名第一的
-  90 分钟赛果，实际订单成本即最大损失，未投入现金可继续分配给其他比赛。
+- 活跃策略以 `config.toml` 为权威（写作时为
+  `football_1x2_bounded_loss/1.1.1` 市场共识有界损失方向策略）；只买研究
+  排名第一且与市场领先一致的 90 分钟赛果，实际订单成本即最大损失，未投入
+  现金可继续分配给其他比赛。
 - 策略版本具有 immutable 定义、生命周期、代码 revision 和独立账本；inactive、
-  shadow、draft、retired 与旧版候选均不能执行。
+  shadow、draft、retired 与旧版候选均不能执行；晋升走 #42 人治协议。
 - SQLite schema、备份、健康检查、订单幂等、部分成交、断点恢复、SELL 会计、
   通知和诊断链路已实现。
 - 同钱包 token 级现金对账已实现；平台手动交易导致归属不清时标记 `ambiguous`，
   不做比例猜测。
-- Codex 六小时基础巡检和比赛 T-2 单次复核均为强制只读；真实交易继续要求当前
-  精确快照的人工批准。
-- 研究生产者已解耦，可由 Codex、Kimi CLI、GPT Researcher 或人工流程生成同一
-  `ResearchAssessment` JSON 契约；任何 schema、证据或反方审查缺失均为 NO TRADE。
+- OpenClaw 六小时基础巡检（#54 bounded batch + durable checkpoint）、固定
+  T-2 dispatcher（#55）与 recovery dispatcher（#35）均为强制只读调度；
+  真实交易继续要求当前精确快照的人工批准（或纸盘 auto 试点内的
+  `daily-auto-execute` 专属通道）。
+- 研究生产者已解耦，可由 OpenClaw（当前默认）、Kimi CLI、GPT Researcher、
+  人工流程或 legacy Codex 生成同一 `ResearchAssessment` JSON 契约；任何
+  schema、证据或反方审查缺失均为 NO TRADE。

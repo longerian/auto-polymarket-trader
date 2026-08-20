@@ -1,19 +1,25 @@
 # auto-polymarket-trader
 
 Lightweight Polymarket football 90-minute win/draw/loss trading system. The
-project is script-first and platform-agnostic: it runs on **Windows + Codex**
-or **Linux + OpenClaw**, while Python code handles storage, preflight, sizing
-caps, reporting, and the optional live SDK boundary.
+current production path is **Linux + OpenClaw** orchestrating a deterministic
+Python engine that owns storage, preflight, sizing caps, reporting, and the
+optional live SDK boundary. The earlier **Windows + Codex** deployment is kept
+as a legacy/alternate path. The research producer is interchangeable
+(OpenClaw today; Codex, Kimi CLI, or any web-capable assistant also work),
+but the deterministic Python safety gates are authoritative no matter who
+writes the research JSON.
 
 ## Supported platforms
 
-| Platform | Scheduler | Research driver | Shell |
-|---|---|---|---|
-| Windows + Codex | `scripts/daily-cycle.ps1` + Task Scheduler | Codex Automation / Kimi CLI | PowerShell |
-| Linux + OpenClaw | `scripts/daily-cycle.sh` + cron / OpenClaw cron | OpenClaw web_search + Tavily | Bash |
+| Path | Status | Scheduler | Research driver | Shell |
+|---|---|---|---|---|
+| Linux + OpenClaw | **current default** | OpenClaw cron (gateway runtime; see [docs/scheduling.md](docs/scheduling.md)) | OpenClaw web_search + Tavily | Bash |
+| Windows + Codex | legacy / alternate | `scripts/daily-cycle.ps1` + Task Scheduler | Codex Automation / Kimi CLI | PowerShell |
 
-Both modes share the same Python engine, SQLite database schema, strategy
-definitions, and research JSON contract.
+Both paths share the same Python engine, SQLite database schema, strategy
+definitions, and research JSON contract. Operator documentation in this repo
+describes the OpenClaw path as primary; Windows/Codex material is retained
+for history and alternate deployments.
 
 ## Setup
 
@@ -28,7 +34,7 @@ pip install -e ".[dev]"
 The default config is `config.toml`; SQLite data is stored in `data/trader.db`;
 reports are written to `reports/`.
 
-### Windows (Codex)
+### Windows (legacy alternate, Codex era)
 
 ```powershell
 python -m pip install -e ".[dev]"
@@ -36,16 +42,17 @@ python -m pip install -e ".[dev]"
 
 ## Local read-only operations dashboard
 
-Ask Codex `打开运营面板`. Codex health-checks the local server, starts it as a
-hidden background process when absent, opens `http://127.0.0.1:8765/` in the
-in-app browser, and reports the dashboard data timestamp. The user does not need
-to open PowerShell or type a command.
+Start the dashboard for operator diagnostics:
 
-For operator diagnostics only, the equivalent manual entry point is:
-
-```powershell
+```bash
 python trader.py dashboard --host 127.0.0.1 --port 8765
 ```
+
+(Historical note: on the legacy Windows + Codex path, asking Codex
+`打开运营面板` health-checked this server, started it as a hidden background
+process when absent, opened `http://127.0.0.1:8765/` in the in-app browser,
+and reported the dashboard data timestamp, so the operator never typed a
+command.)
 
 The server accepts only the loopback host, reads the existing SQLite database in
 read-only mode, and exposes only GET routes. It has no approval, order, cancel,
@@ -58,15 +65,19 @@ see `AGENTS.md` for the frontend governance rule.
 
 ## Strategy versions and shadow evaluation
 
-The live strategy is the 1.1.1 market-consensus bounded-loss directional
-strategy. The market supplies the direction, Codex looks for material contrary
-evidence, and the engine buys only the market-leading YES token when Codex's
-first-ranked result agrees. Account-level caps limit the entire fee-inclusive
-order cost. The remaining cash stays in the wallet and can support other
-matches; it is not locked.
+The live strategy is the market-consensus bounded-loss directional strategy
+(authoritative definition: `config.toml` — at the time of writing
+`football_1x2_bounded_loss/1.1.1`; check the config or
+`python trader.py strategy-versions` for the current truth). The market
+supplies the direction, the research agent looks for material contrary
+evidence, and the engine buys only the market-leading YES token when the
+research's first-ranked result agrees. Account-level caps limit the entire
+fee-inclusive order cost. The remaining cash stays in the wallet and can
+support other matches; it is not locked.
 
-The default configuration selects the bounded-loss key as the only active
-trading strategy:
+The configuration selects the bounded-loss key as the only active trading
+strategy (snapshot of `config.toml` at the time of writing — the file itself
+is authoritative):
 
 ```toml
 [trading]
@@ -101,19 +112,37 @@ recommended. Exact preflight reports `strategy definition is not live`.
 
 Changing selection, coverage, limit-price, evidence gates, or sizing parameters requires a new
 minor strategy version. Do not edit parameters under an existing version.
-Promoting a tested shadow version is an explicit configuration change: mark the
-old version `retired` and the new version `live`. Candidates created while a
-definition was shadow remain non-executable after promotion; generate a fresh
-live candidate instead.
+Promoting a tested shadow version to live is **not** done by hand-editing
+`config.toml`: since issue #42, promotion follows the human-governed
+protocol — collect paired live-vs-shadow evidence, pass the read-only
+Promotion Gate, and apply the explicit human decision
+(`PROMOTE` / `KEEP_SHADOW` / `RETIRE`) with `scripts/apply_promotion.py`.
+See [docs/evolution/README.md](docs/evolution/README.md),
+[docs/evolution/self-evolution-runbook.md](docs/evolution/self-evolution-runbook.md),
+and [docs/promotion-guide.md](docs/promotion-guide.md). Candidates created
+while a definition was shadow remain non-executable after promotion;
+generate a fresh live candidate instead.
 
 On startup, SQLite applies additive migrations and backfills legacy strategies
 as `football_1x2_coverage/1.0.0` with a `legacy-import` code revision. Existing
 orders, fills, settlements, and performance rows are not deleted or rebuilt.
 Keep a backup of `data/trader.db` before deploying a new application schema.
 
+## Strategy self-evolution (default-off)
+
+A governed self-evolution loop — evidence review → falsifiable proposal →
+shadow materialization → paired live-vs-shadow evaluation → read-only
+Promotion Gate → explicit human `PROMOTE` / `KEEP_SHADOW` / `RETIRE` — is
+implemented and **default-off**; enabling it is an explicit operator step.
+Start at [docs/evolution/README.md](docs/evolution/README.md); the operating
+procedure is
+[docs/evolution/self-evolution-runbook.md](docs/evolution/self-evolution-runbook.md)
+and the human decision semantics are in
+[docs/promotion-guide.md](docs/promotion-guide.md).
+
 ## Public dry run
 
-```powershell
+```bash
 python trader.py --help
 python trader.py scan --hours 24
 python trader.py diagnose-leagues --days 30
@@ -122,23 +151,26 @@ python trader.py diagnose-leagues --days 30
 Scanning uses public Polymarket data only. It must not require wallet secrets or
 initialize the live gateway.
 
-The default competition set includes MLS (`mls`), Liga MX (`mex`), Brazil Serie A
-(`bra`), and K League 1 (`kor`) as trial leagues while the European major leagues
-are out of season. Trial competitions pass through the same strict 90-minute
-three-way market and verified-rules filters; no totals, handicaps, props, or
-season-winner markets are admitted.
+The competition set is configured in `config.toml` (`[competitions] codes`;
+currently the European major leagues plus trial leagues such as MLS (`mls`),
+Liga MX (`mex`), Brazil Serie A (`bra`), and K League 1 (`kor`)). Trial
+competitions pass through the same strict 90-minute three-way market and
+verified-rules filters; no totals, handicaps, props, or season-winner markets
+are admitted.
 
 `diagnose-leagues` shows, for every configured competition, whether discovery is
 using a Gamma sport tag or a series slug, how many public events were returned,
 how many qualified as 90-minute three-way markets, and the most common rejection
 reasons.
 
-## Codex daily decision workflow
+## Daily decision workflow
 
-### Conversational entry and lightweight automation
+### Entry points and lightweight automation
 
-Normal operation does not require memorizing commands. In a Codex conversation,
-ask for examples such as:
+Normal operation does not require memorizing commands: the deployed OpenClaw
+cron jobs drive this cycle unattended (see
+[docs/scheduling.md](docs/scheduling.md)). On the legacy Windows + Codex path,
+a conversational request drove the same deterministic CLI, for example:
 
 - `运行今天的足球交易流程，只做只读研究和预检`
 - `扫描未来 48 小时的五大联赛和世界杯 90 分钟胜平负盘口`
@@ -146,12 +178,14 @@ ask for examples such as:
 - `比较这场比赛的保守、平衡和激进策略，不要交易`
 - `同步余额、持仓、订单和结算，然后显示诊断`
 
-Codex uses the repository skill
-`$run-polymarket-daily` and the deterministic JSON CLI behind it. Research and
-scheduled runs may read remote data and write SQLite, reports, diagnostics, and
-run artifacts locally. The six-hour task and all research/preflight phases stay
-read-only. A future auto-enabled T-2 task may submit one new order only through
-the dedicated `daily-auto-execute` guard; automation can never cancel, replace,
+The OpenClaw cron prompts (repository reference copies under
+`openclaw/prompts/`; the gateway runtime is authoritative) and the legacy
+Codex skill `$run-polymarket-daily` both drive the deterministic JSON CLI
+behind this workflow. Research and scheduled runs may read remote data and
+write SQLite, reports, diagnostics, and run artifacts locally. The six-hour
+task and all research/preflight phases stay read-only. A future auto-enabled
+T-2 task may submit one new order only through the dedicated
+`daily-auto-execute` guard; automation can never cancel, replace,
 close, reprice, chase, top up, or retry an order.
 
 The lightweight recurring task runs at 00:00, 06:00, 12:00, and 18:00
@@ -172,24 +206,27 @@ and scheduled runs share `data/trader.db` and `runs/`. Pause or resume it from
 the OpenClaw gateway configuration. Pausing automation does not alter
 existing orders or authorize any remote action.
 
-In manual mode, if a strategy reaches the live gate, Codex displays its exact
-snapshot and waits in an interactive task. Only the exact phrase `批准当前策略` or
-`approve the current strategy` authorizes that single unchanged snapshot.
-`继续`, `可以`, `确认`, and ordinary conversation never authorize a trade. Any
-price, size, fee, account, research, market, or preflight change invalidates the
-approval and requires a new displayed snapshot.
+In manual mode, if a strategy reaches the live gate, the driving agent
+displays its exact snapshot and waits in an interactive task. Only the exact
+phrase `批准当前策略` or `approve the current strategy` authorizes that single
+unchanged snapshot. `继续`, `可以`, `确认`, and ordinary conversation never
+authorize a trade. Any price, size, fee, account, research, market, or
+preflight change invalidates the approval and requires a new displayed
+snapshot.
 
 In the bounded automatic pilot, fee-inclusive maximum loss must be at or below
 the lower of 1% of current equity or 8 USDC. Between that limit and the lower of
 2% or 16 USDC requires manual approval; larger candidates are rejected.
 Automatic daily additions and unresolved-risk additions are each capped at the
-lower of 3% or 24 USDC, with no more than three automatic orders per UTC day.
+lower of 3% or 24 USDC, with a per-UTC-day automatic order cap
+(`[auto_trading] max_orders_per_day`: 3 in live mode; the current paper-mode
+config relaxes it — see `config.toml`).
 Any submission exception or post-submit sync failure opens a global automatic
 halt; no automatic retry is attempted.
 
 Prepare the next 48 hours of eligible matches using public data only:
 
-```powershell
+```bash
 python trader.py daily-prepare --hours 48
 ```
 
@@ -197,18 +234,19 @@ The command creates `runs/<RUN_ID>/` containing:
 
 - `candidates.json`: complete machine-readable matches and quotes;
 - `candidates.md`: Beijing-time operator table;
-- `research-brief.md`: the exact Codex research instructions;
+- `research-brief.md`: the exact research-agent instructions;
 - `research/`: one `<candidate-key>.json` file per researched match.
 
-Ask Codex to read those artifacts, research a useful subset with its own web
-access, and save the research JSON files. No Tavily, Brave Search, or model API
-key is required for this operator-triggered workflow. Research must include
-source evidence and a non-empty `contrary_case`; the program does not ask Codex
-to invent a replacement probability.
+Have the research agent (OpenClaw by default; the alternates below also work)
+read those artifacts, research a useful subset with web access, and save the
+research JSON files. No Tavily, Brave Search, or model API key is required for
+this operator-triggered workflow. Research must include source evidence and a
+non-empty `contrary_case`; the program never asks the agent to invent a
+replacement probability.
 
 Then generate the account-aware read-only comparison:
 
-```powershell
+```bash
 python trader.py daily-finalize --run RUN_ID
 ```
 
@@ -218,52 +256,18 @@ blocked, the match is `NO TRADE`; the workflow never falls back to a legacy
 coverage mode. Finalize may read the account and market but never submits or
 cancels an order. A real order remains a separate explicit command:
 
-```powershell
+```bash
 python trader.py execute --strategy STRATEGY_ID --approve
 ```
 
-## Research without Codex (Kimi CLI, OpenClaw, or any AI)
+## Research producers (agent-agnostic contract)
 
 The pipeline is agent-agnostic: the only contract between research and trading
-is a schema-valid `research/<candidate-key>.json`. Codex is one possible
-producer; any assistant that can browse the web and write that file works just
-as well. The deterministic gates (finalize, preflight, approval, execution) do
-not change, no matter who wrote the research.
-
-### Automated: Kimi CLI as the research worker
-
-With [Kimi CLI](https://github.com/MoonshotAI/kimi-cli) installed and logged
-in, run the wrapper between `daily-prepare` and `daily-finalize`:
-
-```powershell
-python scripts/kimi_research.py --run RUN_ID
-python scripts/kimi_research.py --run RUN_ID --t2   # T-2 recheck pass
-```
-
-The wrapper renders `scripts/research-agent-prompt.md`, invokes
-`kimi -p "<prompt>"` headless in the project root, and then validates every
-research file that appeared against the strict schema. It does no research
-itself — match analysis, web searching, and source judgement all come from
-the agent's own web search and reasoning. Missing or invalid files fail
-closed: the candidate stays `awaiting_research` and therefore NO TRADE.
-
-Be clear about the ceiling: Kimi CLI is a general agent with web search,
-**not** the Kimi app's Deep Research (Kimi-Researcher) pipeline, which is
-app/web-only and has no API. For the narrow per-match fact-finding this
-workflow needs (form, injuries, lineups, late news), CLI search is usually
-sufficient. For high-stakes matches where you want the full Deep Research
-report grade, use the manual path below with the app.
-
-For unattended operation the agent needs its auto-approval mode for file
-writes (Kimi CLI YOLO mode); pass it through explicitly:
-
-```powershell
-python scripts/kimi_research.py --run RUN_ID --agent-arg=--yolo
-```
-
-Use `--dry-run` to inspect the exact prompt before invoking the agent. Any
-agent CLI with a `-p "<prompt>"` headless mode can be substituted via
-`--agent`.
+is a schema-valid `research/<candidate-key>.json`. OpenClaw is the current
+default producer; any assistant that can browse the web and write that file
+works just as well (Kimi CLI, a manual AI session, or the legacy Codex
+Automation). The deterministic gates (finalize, preflight, approval,
+execution) do not change, no matter who wrote the research.
 
 ### Automated: OpenClaw as the research worker
 
@@ -290,6 +294,41 @@ For fully unattended operation, an OpenClaw cron job can orchestrate the
 entire cycle: daily-run → research → finalize → sync/settle. See
 [docs/scheduling.md](docs/scheduling.md) for the OpenClaw cron configuration.
 
+### Automated: Kimi CLI as the research worker
+
+With [Kimi CLI](https://github.com/MoonshotAI/kimi-cli) installed and logged
+in, run the wrapper between `daily-prepare` and `daily-finalize`:
+
+```bash
+python scripts/kimi_research.py --run RUN_ID
+python scripts/kimi_research.py --run RUN_ID --t2   # T-2 recheck pass
+```
+
+The wrapper renders `scripts/research-agent-prompt.md`, invokes
+`kimi -p "<prompt>"` headless in the project root, and then validates every
+research file that appeared against the strict schema. It does no research
+itself — match analysis, web searching, and source judgement all come from
+the agent's own web search and reasoning. Missing or invalid files fail
+closed: the candidate stays `awaiting_research` and therefore NO TRADE.
+
+Be clear about the ceiling: Kimi CLI is a general agent with web search,
+**not** the Kimi app's Deep Research (Kimi-Researcher) pipeline, which is
+app/web-only and has no API. For the narrow per-match fact-finding this
+workflow needs (form, injuries, lineups, late news), CLI search is usually
+sufficient. For high-stakes matches where you want the full Deep Research
+report grade, use the manual path below with the app.
+
+For unattended operation the agent needs its auto-approval mode for file
+writes (Kimi CLI YOLO mode); pass it through explicitly:
+
+```bash
+python scripts/kimi_research.py --run RUN_ID --agent-arg=--yolo
+```
+
+Use `--dry-run` to inspect the exact prompt before invoking the agent. Any
+agent CLI with a `-p "<prompt>"` headless mode can be substituted via
+`--agent`.
+
 ### Engine choice: `--engine agent` vs `--engine gpt-researcher`
 
 The default `agent` engine asks the CLI to do the web research itself — free
@@ -298,7 +337,7 @@ beyond the agent subscription and good for narrow fact checks. The optional
 ([GPT Researcher](https://github.com/assafelovic/gpt-researcher), pip
 installable):
 
-```powershell
+```bash
 pip install gpt-researcher
 python scripts/kimi_research.py --run RUN_ID --engine gpt-researcher
 ```
@@ -336,18 +375,18 @@ The T-24 plan is research input, not the final batch-execution artifact. When a
 saved match enters the final two-hour window, refresh public books and create a
 late-news research pass:
 
-```powershell
+```bash
 python trader.py daily-recheck-prepare --run RUN_ID --hours-before 2
 ```
 
 This public-only command writes `t2-candidates.json`,
-`t2-research-brief.md`, and templates under `research-t2/`. Ask Codex to check
-late injuries, lineups, weather, travel, and material news, then save each final
-result as `research-t2/<candidate-key>.json`.
+`t2-research-brief.md`, and templates under `research-t2/`. Have the research
+agent check late injuries, lineups, weather, travel, and material news, then
+save each final result as `research-t2/<candidate-key>.json`.
 
 Build the fresh account-aware T-2 plan:
 
-```powershell
+```bash
 python trader.py daily-recheck-finalize --run RUN_ID
 ```
 
@@ -358,7 +397,7 @@ cancels it automatically.
 
 Only the finalized T-2 plan can be batch executed:
 
-```powershell
+```bash
 python trader.py daily-execute --run RUN_ID --approve
 ```
 
@@ -405,8 +444,8 @@ explicitly; it does not install a scheduler or background trader.
 
 Then preview strategies:
 
-```powershell
-python trader.py calculate --research path\to\research.json
+```bash
+python trader.py calculate --research path/to/research.json
 ```
 
 The system stores one bounded-loss directional candidate when the research is
@@ -416,13 +455,17 @@ portfolio exposure.
 
 ## Manual execution gate
 
-Manual mode is the default. Executing a strategy requires explicit approval:
+Manual approval is the engine default. Executing a strategy requires
+explicit approval:
 
-```powershell
+```bash
 python trader.py execute --strategy STRATEGY_ID --approve
 ```
 
-Without `--approve`, the command exits with code `2`.
+Without `--approve`, the command exits with code `2`. A deployment may set
+`[trading] mode = "auto"` in `config.toml` (see "Auto-mode pilot" below) —
+check `config.toml` for the runtime truth; auto mode only removes the manual
+`--approve` step, never any other gate.
 
 ## Wallet environment variables
 
@@ -430,14 +473,16 @@ Live commands require a small-value wallet and these variables. A wallet shared
 with manual trades is supported; token cash reconciliation reports same
 condition/outcome overlap as ambiguous instead of guessing attribution:
 
-```powershell
-$env:POLYMARKET_PRIVATE_KEY = "..."
-$env:POLYMARKET_FUNDER_ADDRESS = "..."
-$env:POLYMARKET_SIGNATURE_TYPE = "3"
+```bash
+export POLYMARKET_PRIVATE_KEY="..."
+export POLYMARKET_FUNDER_ADDRESS="..."
+export POLYMARKET_SIGNATURE_TYPE="3"
 ```
 
-If Codex cannot see Windows user environment variables, create a local
-`.env.local` file in the project directory instead:
+(On the legacy Windows path these were set as
+`$env:POLYMARKET_PRIVATE_KEY = "..."` etc.) If the agent cannot see user
+environment variables, create a local `.env.local` file in the project
+directory instead:
 
 ```text
 POLYMARKET_PRIVATE_KEY=...
@@ -459,7 +504,7 @@ Never put real secrets in git, logs, screenshots, issues, or prompts.
 
 Before any live order, run:
 
-```powershell
+```bash
 python trader.py preflight-live
 ```
 
@@ -479,7 +524,7 @@ order size are checked later for the selected strategy by `execute`.
 
 For a saved strategy, run the full read-only preview before execution:
 
-```powershell
+```bash
 python trader.py preflight-strategy --strategy STRATEGY_ID
 ```
 
@@ -511,7 +556,7 @@ Do not execute until the operator approves the exact strategy ID and preview.
 
 ## Sync and reports
 
-```powershell
+```bash
 python trader.py sync
 python trader.py settle
 python trader.py reconcile
@@ -533,9 +578,9 @@ return separately from actual executed count and realized P&L. Groups include
 strategy key/version, lifecycle at creation, current lifecycle, risk mode,
 T-24/T-2 phase, and league. Filter the grouped export when comparing releases:
 
-```powershell
-python trader.py report --days 30 `
-  --strategy-key football_1x2_bounded_loss `
+```bash
+python trader.py report --days 30 \
+  --strategy-key football_1x2_bounded_loss \
   --strategy-version 1.0.0
 ```
 
@@ -569,12 +614,10 @@ diagnostic and flows through `notify`.
 
 ## Operations: health, backup, strategy versions, notifications
 
-```powershell
+```bash
 python trader.py health
 python trader.py db-backup --dir backups --keep 14
 python trader.py strategy-versions
-python trader.py strategy-promote --key football_1x2_coverage --version 1.1.0
-python trader.py strategy-retire --key football_1x2_coverage --version 1.0.0
 python trader.py notify
 ```
 
@@ -586,11 +629,17 @@ as the gate before any unattended run.
 `db-backup` copies the database via the SQLite backup API to a timestamped
 file and prunes old copies to `--keep`.
 
-Strategy lifecycle is owned by `config.toml` (the database re-syncs from it on
-every startup), so `strategy-promote` and `strategy-retire` edit the config
-file in place — promote also retires the previously live version of the same
-key — validate the result, and re-register immediately. `strategy-versions`
-lists each definition with generated and executed counts.
+Strategy lifecycle is owned by `config.toml` (the database re-syncs from it
+on every startup). The low-level `strategy-promote` / `strategy-retire`
+commands still exist for direct config maintenance — they edit the config
+file in place (promote also retires the previously live version of the same
+key), validate the result, and re-register immediately — but they are **not**
+the promotion procedure for shadow experiments: governed promotion goes
+through the human-decision protocol in
+[docs/promotion-guide.md](docs/promotion-guide.md) and
+`scripts/apply_promotion.py` (see "Strategy self-evolution" above).
+`strategy-versions` lists each definition with generated and executed
+counts.
 
 `notify` sends a digest of new fills, settlements, and open diagnostics since
 the last notification. Configure a sink via environment variables
@@ -600,13 +649,22 @@ no-op and the digest is printed locally.
 
 ## Unattended scheduling
 
-`scripts/daily-cycle.ps1` runs the safe read-only cycle
-(`health -> db-backup -> daily-run --read-only -> sync -> settle -> reconcile -> notify`),
-aborting on degraded health and never submitting orders. See
-[docs/scheduling.md](docs/scheduling.md) for the Windows Task Scheduler setup,
-the prerequisites (health + notifications + a manual sync/settle first), and
-how research is supplied unattended (Codex Automation, the Kimi CLI research
-wrapper, or a manual AI session).
+Production scheduling is OpenClaw cron: a base scan every six hours at
+Beijing 00/06/12/18, a fixed T-2 dispatcher every 15 minutes, a fixed
+recovery dispatcher, and a 21:00 daily review. The repository-side reference
+copies live in `openclaw/cron/cron-manifest.yaml` and `openclaw/prompts/`;
+the deployed gateway runtime is the source of truth (registering or updating
+a job is an operator-side deployment step). See
+[docs/scheduling.md](docs/scheduling.md) for the full contract, the
+prerequisites (health + notifications + a manual sync/settle first), the
+legacy Windows Task Scheduler / system-crontab alternates, and how research
+is supplied unattended (the OpenClaw research adapter, the Kimi CLI wrapper,
+or a manual AI session).
+
+`scripts/daily-cycle.sh` (and the legacy `scripts/daily-cycle.ps1`) run the
+same safe read-only cycle
+(`health -> db-backup -> daily-run --read-only -> sync -> settle -> reconcile -> notify`)
+in one shot, aborting on degraded health and never submitting orders.
 
 ## Auto-mode pilot
 
@@ -615,7 +673,7 @@ Auto mode is not a shortcut around safety. It only removes the manual
 caps, idempotency, live strategy/schema, minimum size, and tick-size checks still
 apply. The only scheduled submission entry is:
 
-```powershell
+```bash
 python trader.py daily-auto-execute --workflow WORKFLOW_ID --market MARKET_ID --json
 ```
 
@@ -632,7 +690,7 @@ directive as durable `scheduled` work in SQLite, and the fixed recurring
 dispatcher job (registered once by the operator, see `docs/automation.md`)
 claims due work with idempotent leases:
 
-```powershell
+```bash
 python trader.py t2-dispatch --now --json
 python trader.py t2-dispatch --inspect --json
 ```
@@ -645,7 +703,7 @@ anywhere.
 
 ## Emergency
 
-```powershell
+```bash
 python trader.py cancel-all
 python trader.py sync
 ```

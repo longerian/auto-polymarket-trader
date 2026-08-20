@@ -1,3 +1,7 @@
+> ⚠️ **Historical Codex-era artifact (2026-07), kept for audit — not a
+> current runbook.** See `docs/superpowers/README.md` and the repo
+> README for the current OpenClaw + deterministic-engine path.
+
 # Strategy Versioning and Evolution Design
 
 **Date:** 2026-07-16

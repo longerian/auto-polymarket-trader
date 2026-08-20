@@ -7,7 +7,7 @@
 #
 # Intended to be invoked by cron, systemd timer, or OpenClaw cron (see
 # docs/scheduling.md). This wrapper NEVER submits, cancels, or approves real
-# orders. Auto trading requires separately enabling execution.mode = "auto" in
+# orders. Auto trading requires separately enabling [trading] mode = "auto" in
 # config.toml and is not part of this cycle.
 #
 # Usage:
