@@ -63,19 +63,37 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 2. 纸盘结算：python scripts/paper_settle.py --dry-run → 搜比赛结果 → 写 strategy_results
 3. 归因复盘：赛后分析（xG、控球、关键事件）→ 写复盘报告到
    ~/.openclaw/workspace/memory/polymarket/reviews/
-3a. Hindsight Gap 检查（归因复盘的强制子步，2026-08-20 新增）：
-   - 对象：当日所有预测错误（DB strategy_results 命中=0）的场次
-   - 对每场错误比赛，搜索赛后专业分析：评论员/媒体赛后分析（如 BBC Match of the Day、The Athletic、卫报赛后报告）、主教练赛后新闻发布会（rotation/lineup 意图、战术调整原因）、官方比赛报告（xG、伤停、红黄牌）
-   - 对比当时 pre-match evidence 列表（research JSON 的 evidence[]），逐项记录：
+3a. Hindsight Gap 检查（归因复盘的强制子步，PR #74，2026-08-20）：
+   - **错误样本定义（按市场去重）**：对当日已 resolve 的比赛，按 unique
+     market 去重（同 market 多 strategy variant 只算一场）；取决策时真正
+     使用的 research artifact（若 T-2 覆盖了 T-24，用 T-2 那份），
+     预测错误 = research.ranking[0] != market_resolutions.winning_outcome
+     （不是 strategy_results.decision_hit，那是策略下注维度）
+   - **bounded batch + checkpoint**：一次 run 最多分析 3 场错误比赛；
+     处理状态记入 data/hindsight-gaps/state.json（durable checkpoint：
+     pending/analyzed 名单 + 日期），本次没分析完的留给下一次 run 续跑，
+     禁止单 run 无上限逐场多源搜索（外层有硬 timeout，防 gateway hard kill）
+   - 对每场错误比赛，搜索赛后专业分析：评论员/媒体赛后分析（BBC Match
+     of the Day、The Athletic、卫报赛后报告）、主教练赛后新闻发布会
+     （rotation/lineup 意图、战术调整原因）、官方比赛报告（xG、伤停、红黄牌）
+   - 对比决策时 research JSON 的 evidence[]，逐项记录：
      * 赛后揭示的关键信号（如：次回合大比分领先 → 主教练赛前已明示轮换）
-     * 该信号当时是否公开可得（kickoff 前就存在 vs 真正的突发信息）
-     * 研究当时为什么没捡到（未查 vs 查了但被支持性证据淹没 vs source ladder 垃圾源）
-   - 把「当时公开可得但研究漏掉」的信号写成结构化条目，追加到
+     * 该信号当时是否公开可得：必须有 pre_match_source_url 且其
+       published_at < kickoff（或 cutoff_at），两者缺一即视为不可证明
+     * 研究当时为什么没捡到（未查 vs 查了但被支持性证据淹没 vs 垃圾源）
+   - **防 hindsight leakage（fail closed）**：只有 published_at < kickoff
+     可验证的信号才允许写入必查项；公开时间无法证明的只能在报告里作
+     观察记录，绝不进强制必查库
+   - 把「公开可得但漏掉」的信号写成结构化条目，追加到
      ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
-     （格式：| 日期 | 联赛/场景 | missing_signal | 赛后证据源 | 分类（未查/被淹没/源质量） |）
-   - 分类为「未查」的条目，下次同场景研究时必须作为必查项（见 scan-6h.md 第 4 步）
+     （workspace 权威副本，格式见该文件表头；登记表列含
+     pre_match_source_url/published_at/occurrence_count/first_seen_at/
+     last_seen_at，同场景复发时递增计数，不重复建行）
+   - 分类为「未查」的条目，下次同场景研究时必须作为必查项（scan-6h.md
+     第 4 步 + t2-dispatch.md T-2 阶梯均消费该登记表）
    - 遵循记忆文件写入契约：读全文 → 一次整文件重写（同文件单次写入）
-   - 本步产出写入当日报告「🔍 Hindsight Gap」小节；失败不中止 run（契约第 4 条）
+   - 本步产出写入当日报告「🔍 Hindsight Gap」小节（含 pending 剩余数）；
+     失败不中止 run（契约第 4 条），checkpoint 保留待下次续跑
 4. 量化统计：从 SQLite/strategy_results 读取并更新 lessons-learned.md
    （DB 是统计唯一事实源；更新遵循「记忆文件写入契约」：读全文 → 一次
    整文件重写 workspace 副本）
@@ -176,6 +194,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 第 9/9a 步的最终状态——日报文件不因收尾结果回写，契约第 5 条）
 ### 今日结算
 ### 归因分析
+### 🔍 Hindsight Gap（错误样本、登记表新增条目、pending 剩余数）
 ### 🧪 Agent Production Eval
 ### 🎚️ 策略调优
 ### 🧬 进化复盘

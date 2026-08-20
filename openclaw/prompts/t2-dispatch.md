@@ -38,6 +38,13 @@
      t2-dispatch
    - 完成 T-2 research source ladder，写 research JSON，rerun 同一命令直到
      approve_trade / 终态 no_trade / blocker
+   - **必查项刷新（missing-signals 反馈闭环，PR #74，2026-08-20）**：T-2
+     研究前必读
+     ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
+     （workspace 权威副本，不要用裸相对路径）。轮换/伤停/首发类信号往往
+     接近开赛才公开，T-24 已覆盖的必查项在 T-2 阶梯必须重新检索刷新一遍；
+     命中同联赛/同场景的 missing_signal 未被最新证据覆盖时，不得给
+     high confidence（与 scan-6h.md 第 4 步同一契约）。
    - 仅当（a）该任务 prompt 明确为 auto-enabled 变体，且（b）已到达精确的
      approve_trade snapshot 时，才允许运行它给出的唯一命令：
      python trader.py daily-auto-execute --workflow <wf> --market <market> --json

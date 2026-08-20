@@ -75,6 +75,40 @@ the T-2 dispatcher (alert after 2 consecutive failed runs, 1h cooldown,
 no new alerting system is built here, and no runtime code reads or writes
 platform cron state.
 
+## Hindsight Gap feedback loop (PR #74)
+
+The 21:00 review cron's step 3a mines, for every wrong prediction,
+what information was publicly available pre-match but missed by the
+research evidence. Contract mirrors: `openclaw/prompts/daily-review.md`
+(3a step), `openclaw/prompts/scan-6h.md` (step 4 must-check injection),
+`openclaw/prompts/t2-dispatch.md` (T-2 ladder must-check refresh),
+`openclaw/cron/cron-manifest.yaml`, and the gateway cron payloads
+themselves (operator sync step, like every other mirror change).
+
+Key semantics:
+
+1. **Wrong-sample definition** — unique market (strategy variants
+   collapse), decision-time research artifact (T-2 overrides T-24),
+   `ranking[0] != market_resolutions.winning_outcome`.
+2. **Bounded batch** — at most 3 wrong matches per run; durable
+   checkpoint in `data/hindsight-gaps/state.json`; leftovers resume
+   next run (the outer cron has a hard timeout).
+3. **Anti-hindsight-leakage, fail closed** — a signal enters the
+   must-check register only with a `pre_match_source_url` whose
+   `published_at` precedes kickoff/cutoff; unverifiable publication
+   time stays an observation in the report, never a must-check.
+4. **Register consumers** — the T-24 scan injects same-scenario
+   must-check queries into the source ladder; the T-2 dispatcher
+   re-refreshes them (rotation/lineup news often breaks near
+   kickoff); uncovered must-checks forbid `high confidence`.
+5. **Register format** — workspace-authority file
+   `~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md`
+   with `pre_match_source_url` / `published_at` / `occurrence_count` /
+   `first_seen_at` / `last_seen_at`; recurrence increments the count,
+   and `occurrence_count >= 2` suggests promotion into
+   AUTO_TUNING_RULES observational items (still via shadow/eval/
+   human approval — never directly to live).
+
 ## Daily review finalize hardening (Issue #52)
 
 The 2026-08-14 incident: the 21:00 review cron completed every

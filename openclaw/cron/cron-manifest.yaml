@@ -133,6 +133,11 @@
   prompt_file: prompts/daily-review.md
   description: >
     每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。
+    3a 步 Hindsight Gap（PR #74）：错误样本按 unique market 去重（ranking[0] vs
+    winning_outcome，T-2 覆盖时用决策时那份 artifact），bounded batch ≤3 场 +
+    data/hindsight-gaps/state.json durable checkpoint；只有 published_at < kickoff
+    可验证的赛前公开信号才进 missing-signals 必查库（fail closed）；登记表由
+    scan-6h.md 与 t2-dispatch.md 消费（T-24 注入 + T-2 刷新）。
     Issue #52 收尾契约：聚合报告与记忆备份先于调优落盘执行；
     AUTO_TUNING_RULES.md 等记忆文件只写 workspace 权威副本
     （~/.openclaw/workspace/memory/polymarket/），读全文后一次
