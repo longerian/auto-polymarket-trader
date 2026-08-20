@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read-only detector + guarded cleanup for the issue #28 duplicate cohort
-(issues #45 Phase 1 / Phase 2).
+(issues #45 Phase 1 / Phase 2 / Phase 3).
 
 Per the ChatGPT triage on issue #45 (comment 5291807507) and the R1 review
 (review 4972240996 on head fe691be):
@@ -123,7 +123,7 @@ exactly the rows the in-transaction ``detect()`` classifies
   ``data/`` directory whose parent looks like a repo checkout (has
   ``.git`` or both ``scripts/detect_issue28_duplicates.py`` and
   ``trader/``).  This covers the main checkout and every git worktree;
-  there is no override flag in this phase.
+  the only override is the explicit Phase-3 operator flag below.
 * **In-transaction plan.**  The deletion plan is computed by ``detect()``
   on the SAME read-write connection, inside the SAME ``BEGIN IMMEDIATE``
   transaction that performs the deletes, so the plan always describes the
@@ -140,9 +140,9 @@ exactly the rows the in-transaction ``detect()`` classifies
   exit-0 no-op reporting convergence.
 
 Exit codes: 0 success (incl. empty-plan no-op); 2 guarded refusal
-(missing/invalid backup, production DB); 3 apply/runtime failure
-(sanity violation, dirty FK check, convergence failure, rowcount
-mismatch).
+(missing/invalid backup, production DB without the Phase-3 operator
+flag); 3 apply/runtime failure (sanity violation, dirty FK check,
+convergence failure, rowcount mismatch).
 
 Determinism: two runs over an unchanged database produce identical
 *proposal content*; only the ``generated_at`` timestamp differs.
@@ -152,18 +152,39 @@ The 888764c fix timestamp is reported as informational window metadata only
 fingerprint churn continued after the forward fix (see the 2026-08-14
 measurement in issue #45: 40 strategy_results rows for 15 real matches).
 
+Phase 3: operator-authorized production apply (``--allow-production-apply``)
+-----------------------------------------------------------------------
+``--allow-production-apply`` is the explicit operator authorization to run
+``--apply`` against a production-shaped ``data/trader.db``.  It lifts ONLY
+the ``is_production_db()`` guard — nothing else.  Every Phase-2
+precondition remains mandatory and unchanged: the explicit ``--repo-root``
+whose path matches the reviewed plan's recorded provenance, the
+operator-reviewed ``--expected-plan`` with an exact id match, the verified
+backup (sha256 + logical-content equality) re-bound to the target inside
+``BEGIN IMMEDIATE`` before any write, ``PRAGMA foreign_keys = ON``,
+in-transaction convergence=0 and a clean ``PRAGMA foreign_key_check``
+before COMMIT.
+
+The flag alone refuses: without the other preconditions apply still fails
+closed exactly as before.  There is deliberately no way to bypass the other
+guards — e.g. copying a cleaned DB over production still requires
+re-running the detector in-transaction against that file, so the plan
+equality and backup binding checks cannot be short-circuited.
+
 Usage:
     # read-only dry run (default)
     python scripts/detect_issue28_duplicates.py
         [--db PATH] [--repo-root PATH] [--json PATH] [--markdown PATH]
         [--plan PATH]
 
-    # guarded apply (refuses on production DB / unverified backup / missing
-    # or mismatched reviewed plan); --expected-plan and an explicit
-    # --repo-root matching the plan's recorded repo root are REQUIRED
+    # guarded apply (refuses on production DB without the explicit operator
+    # flag / unverified backup / missing or mismatched reviewed plan);
+    # --expected-plan and an explicit --repo-root matching the plan's
+    # recorded repo root are REQUIRED
     python scripts/detect_issue28_duplicates.py --apply
         --db PATH --backup PATH [--backup-sha256 VALUE] [--vacuum]
         --expected-plan PATH --repo-root PATH
+        [--allow-production-apply]
         [--apply-report PATH] [--json PATH] [--markdown PATH]
 
 Written reports are sanitized (credential-shaped strings redacted, database
@@ -181,11 +202,16 @@ import sqlite3
 import sys
 from collections import defaultdict
 from collections.abc import Iterator
-from datetime import datetime, timezone as _tz
+from datetime import UTC, datetime
 from pathlib import Path
 
 REPORT_VERSION = 3
-APPLY_REPORT_VERSION = 1
+# v2: the apply-report / plan-artifact schema gains the production
+# authorization fields (guards.production_db is now the actual value and
+# guards.production_apply_authorized is new).  Bumping it forces existing
+# plans to be regenerated and re-reviewed with the Phase-3 tool, mirroring
+# the existing report-version discipline.
+APPLY_REPORT_VERSION = 2
 # Self-describing plan-artifact provenance (R2 review 4978996319): a plan
 # loaded by --expected-plan must prove it was produced by this tool, in plan
 # mode, at the current apply-report version.
@@ -952,7 +978,7 @@ def detect(
         "issue": "#45 (refs #28)",
         "read_only": True,
         "db_path": Path(db_path).name,
-        "generated_at": datetime.now(_tz.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "issue28_fix": {
             "commit": ISSUE28_FIX_COMMIT,
             "committed_at_utc": ISSUE28_FIX_UTC,
@@ -1158,8 +1184,9 @@ def is_production_db(db_path: str | Path) -> bool:
     Shape: a file literally named ``trader.db`` inside a directory named
     ``data`` whose parent looks like a repo checkout — it contains ``.git``
     (main checkout or a git worktree) or both this very script under
-    ``scripts/`` and a ``trader/`` package.  Phase 2 hard-refuses apply on
-    such paths; there is no override flag.
+    ``scripts/`` and a ``trader/`` package.  Apply hard-refuses on such
+    paths unless the operator explicitly passes
+    ``--allow-production-apply`` (which lifts only this guard).
     """
     path = Path(db_path).resolve()
     if path.name != PRODUCTION_DB_NAME or path.parent.name != PRODUCTION_DATA_DIR:
@@ -1486,8 +1513,8 @@ def _load_expected_plan(plan_path: str | Path) -> dict:
     if len(plan["result_strategy_ids"]) != plan["strategy_results"]:
         raise Refused(
             f"expected plan {path.name} has inconsistent strategy_results count: "
-            f"strategy_results={plan['strategy_results']} but result_strategy_ids length="
-            f"{len(plan['result_strategy_ids'])}"
+            f"strategy_results={plan['strategy_results']} but "
+            f"result_strategy_ids length={len(plan['result_strategy_ids'])}"
         )
     if len(plan["research_ids"]) != plan["research_runs"]:
         raise Refused(
@@ -1561,8 +1588,9 @@ def _compare_plans(computed: dict, expected: dict, expected_plan_path: Path) -> 
 
     if mismatches:
         raise Refused(
-            f"computed plan does not match the reviewed plan ({expected_plan_path.name}) — "
-            f"refusing to apply: {'; '.join(mismatches)}"
+            f"computed plan does not match the reviewed plan "
+            f"({expected_plan_path.name}) — refusing to apply: "
+            f"{'; '.join(mismatches)}"
         )
 
 
@@ -1660,6 +1688,8 @@ def run_apply(
     backup_sha256: str | None,
     vacuum: bool,
     expected_plan: str | None = None,
+    *,
+    allow_production: bool = False,
 ) -> tuple[dict, dict]:
     """Run the guarded cleanup. Returns ``(apply_report, post_detect_report)``.
 
@@ -1667,13 +1697,20 @@ def run_apply(
     operator-reviewed ``expected_plan`` or an explicit ``repo_root`` is
     missing/mismatched — and :class:`ApplyError` (exit 3) on any
     in-transaction or post-commit invariant failure.
+
+    ``allow_production`` is the Phase-3 operator authorization: it lifts
+    ONLY the ``is_production_db()`` guard below.  Every other precondition
+    still applies, unchanged and in the same order.
     """
     db_path = Path(db_path)
-    if is_production_db(db_path):
+    production_db = is_production_db(db_path)
+    if production_db and not allow_production:
         raise Refused(
             f"{db_path} is a production-shaped database (data/trader.db "
-            "inside a repo checkout); applying to production is disabled by "
-            "a hard guard in this phase"
+            "inside a repo checkout); applying to production requires the "
+            "explicit operator flag --allow-production-apply, which lifts "
+            "ONLY this production guard (every other precondition still "
+            "applies)"
         )
     if repo_root is None or not str(repo_root).strip():
         raise Refused(
@@ -1731,10 +1768,15 @@ def run_apply(
             "report_version": APPLY_REPORT_VERSION,
             "issue": "#45 Phase 2 (refs #28)",
             "db_path": db_path.name,
-            "generated_at": datetime.now(_tz.utc).isoformat(),
+            "generated_at": datetime.now(UTC).isoformat(),
             "backup": backup_info,
             "guards": {
-                "production_db": False,
+                # Actual value (Phase 3): True when the target is
+                # production-shaped, in which case the operator must have
+                # authorized the apply with --allow-production-apply (which
+                # lifts only that guard).
+                "production_db": production_db,
+                "production_apply_authorized": allow_production,
                 "foreign_keys_enabled": True,
                 # An operator-reviewed exact plan is a hard precondition of
                 # apply (R2 review 4978996319): run_apply refuses earlier
@@ -1815,7 +1857,8 @@ def run_apply(
             }
             if not apply_report["convergence"]["converged"]:
                 raise ApplyError(
-                    "in-transaction post-delete detection still proposes delete-safe rows "
+                    "in-transaction post-delete detection still proposes "
+                    "delete-safe rows "
                     f"({post_delete_counts}) — refusing to COMMIT (rolled back)",
                     report=apply_report,
                 )
@@ -1896,8 +1939,10 @@ def build_plan_artifact(
                 "(--backup PATH, optionally --backup-sha256)."
             ),
             "production_guard": (
-                "Applying to a production data/trader.db is currently "
-                "disabled by a hard guard."
+                "Applying to a production data/trader.db requires the "
+                "explicit operator flag --allow-production-apply, which "
+                "lifts only the production guard (all other preconditions "
+                "still apply)."
             ),
         },
     }
@@ -1911,6 +1956,11 @@ def _print_apply_summary(apply_report: dict, apply_report_path: str | None) -> N
     deleted = apply_report["deleted"]
     conv = apply_report["convergence"]
     print(f"Guarded #28 duplicate cleanup applied to: {apply_report['db_path']}")
+    if apply_report["guards"].get("production_apply_authorized"):
+        print(
+            "Production apply authorized: target is production-shaped; "
+            "--allow-production-apply lifted only the production guard"
+        )
     backup = apply_report["backup"]
     print(
         f"Backup verified: {backup['path']} (sha256={backup['sha256']}, "
@@ -1991,7 +2041,18 @@ def main(argv: list[str] | None = None) -> int:
         help=(
             "Delete exactly the detector's delete-safe rows. Requires "
             "--backup, --expected-plan and an explicit --repo-root; refuses "
-            "on production databases."
+            "on production databases unless --allow-production-apply is "
+            "explicitly given."
+        ),
+    )
+    parser.add_argument(
+        "--allow-production-apply",
+        action="store_true",
+        help=(
+            "Explicit operator authorization to apply to a production-shaped "
+            "data/trader.db. Lifts ONLY the production guard — every other "
+            "precondition (explicit --repo-root, reviewed --expected-plan, "
+            "verified backup) still applies."
         ),
     )
     parser.add_argument(
@@ -2032,6 +2093,12 @@ def main(argv: list[str] | None = None) -> int:
         print(
             "warning: --vacuum is only meaningful with --apply; ignoring it "
             "for the read-only dry run",
+            file=sys.stderr,
+        )
+    if args.allow_production_apply and not args.apply:
+        print(
+            "warning: --allow-production-apply is only meaningful with "
+            "--apply; ignoring it for the read-only dry run",
             file=sys.stderr,
         )
     if args.plan and args.apply:
@@ -2116,6 +2183,7 @@ def _run_cli_apply(args: argparse.Namespace, repo_root: Path | None) -> int:
             args.backup_sha256,
             vacuum=args.vacuum,
             expected_plan=args.expected_plan,
+            allow_production=args.allow_production_apply,
         )
     except Refused as exc:
         print(f"refused: {exc}", file=sys.stderr)

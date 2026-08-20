@@ -435,12 +435,13 @@ def test_apply_deletes_exactly_the_delete_safe_set(
     # Apply report counts match the fixture-derived expectations exactly.
     report = json.loads(report_path.read_text())
     assert report["mode"] == "apply"
-    assert report["report_version"] == 1
+    assert report["report_version"] == 2
     assert report["backup"]["verified"] is True
     assert report["backup"]["sha256"] == _sha256(backup)
     assert report["backup"]["bytes"] == backup.stat().st_size
     assert report["guards"] == {
-        "production_db": False, "foreign_keys_enabled": True,
+        "production_db": False, "production_apply_authorized": False,
+        "foreign_keys_enabled": True,
         "expected_plan_used": True,
         "backup_rebound_in_transaction": True,
     }

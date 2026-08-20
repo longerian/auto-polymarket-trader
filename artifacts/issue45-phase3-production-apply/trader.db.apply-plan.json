@@ -1,0 +1,88 @@
+{
+  "db_path": "trader.db",
+  "db_sha256": "6684387c30ec52ba48bf493083f0e1fabddc00f196f932d886f6fbb270c3aada",
+  "generated_at": "2026-08-20T05:19:54.859321+00:00",
+  "issue": "#45 Phase 2 (refs #28)",
+  "mode": "plan",
+  "notes": {
+    "apply_requires_verified_backup": "Applying requires --apply with a verified backup (--backup PATH, optionally --backup-sha256).",
+    "production_guard": "Applying to a production data/trader.db requires the explicit operator flag --allow-production-apply, which lifts only the production guard (all other preconditions still apply).",
+    "read_only": "This artifact was produced by a read-only dry run; nothing was deleted."
+  },
+  "plan_counts": {
+    "research_runs": 13,
+    "strategies": 13,
+    "strategy_results": 10
+  },
+  "repo_root": "/home/longerian/Documents/auto-polymarket-trader",
+  "report_version": 2,
+  "research_ids": [
+    "daily-20260808T045913Z-m001-t24-c2ddb4b29ce4",
+    "daily-20260808T045913Z-m001-t24-d549a75a0c5b",
+    "daily-20260808T045913Z-m011-t24-a503197a452e",
+    "daily-20260808T045913Z-m012-t24-a503197a452e",
+    "daily-20260808T045913Z-m013-t24-a503197a452e",
+    "daily-20260808T045913Z-m016-t24-a503197a452e",
+    "daily-20260814T120042Z-m001-t24-405e8af3fb96",
+    "daily-20260814T120042Z-m006-t24-d641f47870d5",
+    "daily-20260814T120042Z-m015-t24-d641f47870d5",
+    "daily-20260814T120042Z-m017-t24-d641f47870d5",
+    "daily-20260814T120042Z-m018-t24-4e3a8a0ffb86",
+    "daily-20260814T120042Z-m018-t24-d641f47870d5",
+    "daily-20260814T120042Z-m019-t24-d641f47870d5"
+  ],
+  "result_strategy_ids": [
+    "daily-20260808T045913Z-m011-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260808T045913Z-m012-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260808T045913Z-m013-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260808T045913Z-m016-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260814T120042Z-m006-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m015-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m017-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m018-t24-4e3a8a0ffb86-1_1_1-conservative",
+    "daily-20260814T120042Z-m018-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m019-t24-d641f47870d5-1_1_1-conservative"
+  ],
+  "strategy_ids": [
+    "daily-20260808T045913Z-m001-t24-c2ddb4b29ce4-1_1_1-conservative",
+    "daily-20260808T045913Z-m001-t24-d549a75a0c5b-1_1_1-conservative",
+    "daily-20260808T045913Z-m011-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260808T045913Z-m012-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260808T045913Z-m013-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260808T045913Z-m016-t24-a503197a452e-1_1_1-conservative",
+    "daily-20260814T120042Z-m001-t24-405e8af3fb96-1_1_1-conservative",
+    "daily-20260814T120042Z-m006-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m015-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m017-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m018-t24-4e3a8a0ffb86-1_1_1-conservative",
+    "daily-20260814T120042Z-m018-t24-d641f47870d5-1_1_1-conservative",
+    "daily-20260814T120042Z-m019-t24-d641f47870d5-1_1_1-conservative"
+  ],
+  "summary": {
+    "cohorts": {
+      "issue28-pattern": 35,
+      "multi_row": 38,
+      "review-cross-run-lineage": 3,
+      "total": 99
+    },
+    "research_runs": {
+      "delete-safe": 13,
+      "preserve": 189,
+      "requires-human-review": 15,
+      "total": 217
+    },
+    "strategies": {
+      "delete-safe": 13,
+      "preserve": 193,
+      "requires-human-review": 15,
+      "total": 221
+    },
+    "strategy_results": {
+      "delete-safe": 10,
+      "preserve": 159,
+      "requires-human-review": 9,
+      "total": 178
+    }
+  },
+  "tool": "detect_issue28_duplicates"
+}
