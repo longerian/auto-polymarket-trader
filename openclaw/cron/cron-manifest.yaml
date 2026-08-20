@@ -85,7 +85,7 @@
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
   schedule:
     kind: cron
-    expr: "0 */6 * * *"  # Issue #54 R2: 唯一权威 cadence —— 每6小时一次
+    expr: "0 8,20 * * *"  # 每12小时一次（08:00 主力 + 20:00 补充，用户 2026-08-09 裁定；2026-08-20 恢复，同步修 live job 防再漂移）
     tz: Asia/Shanghai
   sessionTarget: isolated  # 2026-08-16 部署对齐：#54/#55 契约下扫描不再创建任何平台任务，
   # tick 无状态（权威在 SQLite + research 文件），isolated 即可
