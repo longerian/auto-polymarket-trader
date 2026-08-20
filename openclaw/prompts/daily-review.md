@@ -97,6 +97,12 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
    - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
    - **Tool isolation**：judge subagent 使用 dedicated agent config（`polymarket-judge-a` / `polymarket-judge-b`），agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter 工具
+5c. Human-review 介入通知（Dual-Judge 后必须执行，2026-08-20 补配置缺口）：
+   - 检查 data/research-bench/review/ 目录：本次 run 新产生的 human-review case，以及历史积压且尚未在 adjudication-state.json 标记 completed 的 case，全部纳入通知范围
+   - 对每条待裁决 case，用 message 工具（action=send）发送到 Discord 频道 #evolve（channel: discord, target: 1536535757907566652），消息必须 @ 用户（<@1124593678384631829>），内容包含：case_id、review_reason（judge 分歧 / 低置信度 / 结构检查失败等）、两个 judge 的 label + confidence、material evidence ID 摘要、对应比赛与日期
+   - 一条消息汇总所有待裁决 case 亦可，但 @ 用户和大标题（🧑‍⚖️ 待人工裁决）不可省略
+   - 通知失败不得中止 run、不取消投递，记入「✅ 执行状态汇总」
+   - 路由纪律：本通知只发 #evolve；日常复盘报告仍投递 #polymarket，两者不可混发
 6. 策略调优检查（仅分析，不落盘）：基于 DB 统计评估5条调优规则，结果写入
    报告「🎚️ 策略调优」；规则文件的写入统一推迟到第 9 步。任何提案仍遵循
    shadow/paper/versioned promotion，不因 Eval FAIL 直接修改 live
