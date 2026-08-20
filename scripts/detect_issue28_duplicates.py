@@ -168,7 +168,7 @@ import sqlite3
 import sys
 from collections import defaultdict
 from collections.abc import Iterator
-from datetime import UTC, datetime
+from datetime import datetime, timezone as _tz
 from pathlib import Path
 
 REPORT_VERSION = 3
@@ -934,7 +934,7 @@ def detect(
         "issue": "#45 (refs #28)",
         "read_only": True,
         "db_path": Path(db_path).name,
-        "generated_at": datetime.now(UTC).isoformat(),
+        "generated_at": datetime.now(_tz.utc).isoformat(),
         "issue28_fix": {
             "commit": ISSUE28_FIX_COMMIT,
             "committed_at_utc": ISSUE28_FIX_UTC,
@@ -1200,12 +1200,15 @@ def verify_backup(
     backup_path: str | Path,
     backup_sha256: str | None,
     target_tables: list[str],
+    target_path: str | Path | None = None,
 ) -> dict:
     """Verify the backup is a usable, trustworthy restore point.
 
     Every check must pass before the target is opened read-write; any failure
     raises :class:`Refused` (exit 2) without touching the target.
     """
+    import os
+
     path = Path(backup_path)
     if not path.exists():
         raise Refused(f"backup not found: {path} (--backup is required with --apply)")
@@ -1214,6 +1217,20 @@ def verify_backup(
     size = path.stat().st_size
     if size <= 0:
         raise Refused(f"backup is empty (0 bytes): {path}")
+
+    # Blocker 3.2: Reject backup == target (same underlying file)
+    if target_path is not None:
+        target = Path(target_path)
+        if target.exists() and target.is_file():
+            try:
+                if os.path.samefile(path, target):
+                    raise Refused(
+                        f"backup and target are the same file ({path}) — "
+                        "refusing: a backup must be a distinct restore point"
+                    )
+            except OSError:
+                # samefile may fail on Windows or with unusual paths; ignore
+                pass
 
     with path.open("rb") as fh:
         if fh.read(len(SQLITE_MAGIC)) != SQLITE_MAGIC:
@@ -1238,7 +1255,16 @@ def verify_backup(
         sidecar = path.with_name(path.name + ".sha256")
         if sidecar.is_file():
             expected, source = _sidecar_sha256(sidecar), "sidecar"
-    if expected is not None and expected != computed:
+
+    # Blocker 3.1: Reject when no explicit sha256 or sidecar exists
+    if expected is None:
+        raise Refused(
+            f"backup has no checksum verification (--backup-sha256 not provided "
+            f"and no {path.name}.sha256 sidecar found) — refusing: "
+            "a verified restore point is required for apply"
+        )
+
+    if expected != computed:
         raise Refused(
             f"backup sha256 mismatch ({source}): expected {expected}, "
             f"computed {computed} for {path.name}"
@@ -1324,6 +1350,129 @@ def _plan_from_report(report: dict) -> dict:
     }
 
 
+def _load_expected_plan(plan_path: str | Path) -> dict:
+    """Load and validate an operator-reviewed plan artifact.
+
+    The plan must have been created by --plan and contains the exact
+    delete-safe id lists that were reviewed and approved.
+    """
+    path = Path(plan_path)
+    if not path.exists():
+        raise Refused(
+            f"expected plan not found: {path} (--expected-plan is required "
+            "for safe apply)"
+        )
+    if not path.is_file():
+        raise Refused(f"expected plan is not a regular file: {path}")
+
+    try:
+        plan = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        raise Refused(
+            f"expected plan {path.name} is not valid JSON: {exc}"
+        ) from exc
+
+    # Validate the plan structure
+    required_keys = {
+        "strategy_ids", "result_strategy_ids", "research_ids",
+        "strategies", "strategy_results", "research_runs",
+    }
+    missing = required_keys - set(plan.keys())
+    if missing:
+        raise Refused(
+            f"expected plan {path.name} is missing required keys: {sorted(missing)}"
+        )
+
+    # Validate the counts match the list lengths
+    if len(plan["strategy_ids"]) != plan["strategies"]:
+        raise Refused(
+            f"expected plan {path.name} has inconsistent strategy count: "
+            f"strategies={plan['strategies']} but strategy_ids length="
+            f"{len(plan['strategy_ids'])}"
+        )
+    if len(plan["result_strategy_ids"]) != plan["strategy_results"]:
+        raise Refused(
+            f"expected plan {path.name} has inconsistent strategy_results count: "
+            f"strategy_results={plan['strategy_results']} but result_strategy_ids length="
+            f"{len(plan['result_strategy_ids'])}"
+        )
+    if len(plan["research_ids"]) != plan["research_runs"]:
+        raise Refused(
+            f"expected plan {path.name} has inconsistent research_runs count: "
+            f"research_runs={plan['research_runs']} but research_ids length="
+            f"{len(plan['research_ids'])}"
+        )
+
+    return plan
+
+
+def _compare_plans(computed: dict, expected: dict, expected_plan_path: Path) -> None:
+    """Compare computed plan with expected plan; raise Refused on mismatch.
+
+    Any drift between the reviewed plan and the current state is a hard refusal.
+    """
+    mismatches = []
+
+    # Check strategy_ids
+    if computed["strategy_ids"] != expected["strategy_ids"]:
+        computed_set = set(computed["strategy_ids"])
+        expected_set = set(expected["strategy_ids"])
+        only_in_computed = sorted(computed_set - expected_set)
+        only_in_expected = sorted(expected_set - computed_set)
+        if only_in_computed:
+            mismatches.append(
+                f"strategy_ids drift: {len(only_in_computed)} new delete-safe "
+                f"strategies not in reviewed plan (e.g., {only_in_computed[:3]}"
+                f"{', …' if len(only_in_computed) > 3 else ''})"
+            )
+        if only_in_expected:
+            mismatches.append(
+                f"strategy_ids drift: {len(only_in_expected)} reviewed strategies "
+                f"no longer delete-safe (e.g., {only_in_expected[:3]}"
+                f"{', …' if len(only_in_expected) > 3 else ''})"
+            )
+
+    # Check result_strategy_ids
+    if computed["result_strategy_ids"] != expected["result_strategy_ids"]:
+        computed_set = set(computed["result_strategy_ids"])
+        expected_set = set(expected["result_strategy_ids"])
+        only_in_computed = sorted(computed_set - expected_set)
+        only_in_expected = sorted(expected_set - computed_set)
+        if only_in_computed:
+            mismatches.append(
+                f"result_strategy_ids drift: {len(only_in_computed)} new delete-safe "
+                f"results not in reviewed plan"
+            )
+        if only_in_expected:
+            mismatches.append(
+                f"result_strategy_ids drift: {len(only_in_expected)} reviewed results "
+                f"no longer delete-safe"
+            )
+
+    # Check research_ids
+    if computed["research_ids"] != expected["research_ids"]:
+        computed_set = set(computed["research_ids"])
+        expected_set = set(expected["research_ids"])
+        only_in_computed = sorted(computed_set - expected_set)
+        only_in_expected = sorted(expected_set - computed_set)
+        if only_in_computed:
+            mismatches.append(
+                f"research_ids drift: {len(only_in_computed)} new delete-safe "
+                f"research runs not in reviewed plan"
+            )
+        if only_in_expected:
+            mismatches.append(
+                f"research_ids drift: {len(only_in_expected)} reviewed research runs "
+                f"no longer delete-safe"
+            )
+
+    if mismatches:
+        raise Refused(
+            f"computed plan does not match the reviewed plan ({expected_plan_path.name}) — "
+            f"refusing to apply: {'; '.join(mismatches)}"
+        )
+
+
 def _chunks(ids: list[str]) -> Iterator[list[str]]:
     for start in range(0, len(ids), DELETE_CHUNK_SIZE):
         yield ids[start : start + DELETE_CHUNK_SIZE]
@@ -1381,6 +1530,7 @@ def run_apply(
     backup: str | Path,
     backup_sha256: str | None,
     vacuum: bool,
+    expected_plan: str | None = None,
 ) -> tuple[dict, dict]:
     """Run the guarded cleanup. Returns ``(apply_report, post_detect_report)``.
 
@@ -1404,7 +1554,7 @@ def run_apply(
     finally:
         target_conn.close()
 
-    backup_info = verify_backup(backup, backup_sha256, target_tables)
+    backup_info = verify_backup(backup, backup_sha256, target_tables, db_path)
 
     conn = sqlite3.connect(db_path, isolation_level=None)
     conn.row_factory = sqlite3.Row
@@ -1422,11 +1572,12 @@ def run_apply(
             "report_version": APPLY_REPORT_VERSION,
             "issue": "#45 Phase 2 (refs #28)",
             "db_path": db_path.name,
-            "generated_at": datetime.now(UTC).isoformat(),
+            "generated_at": datetime.now(_tz.utc).isoformat(),
             "backup": backup_info,
             "guards": {
                 "production_db": False,
                 "foreign_keys_enabled": True,
+                "expected_plan_used": expected_plan is not None,
             },
             "plan": None,
             "deleted": {"strategy_results": 0, "strategies": 0, "research_runs": 0},
@@ -1443,6 +1594,11 @@ def run_apply(
             report = detect(conn, db_path=db_path, repo_root=repo_root)
             plan = _plan_from_report(report)
             apply_report["plan"] = plan
+
+            # Blocker 1: Compare with expected plan if provided
+            if loaded_expected_plan:
+                _compare_plans(plan, loaded_expected_plan, Path(expected_plan))
+
             _assert_no_retained_strategy_references(conn, plan)
 
             deleted_results = _delete_by_ids(
@@ -1475,6 +1631,25 @@ def run_apply(
                     report=apply_report,
                 )
 
+            # Blocker 2: In-transaction convergence check BEFORE COMMIT
+            # The detector sees its own deletes and must propose zero delete-safe rows.
+            post_delete_report = detect(conn, db_path=db_path, repo_root=repo_root)
+            post_delete_counts = {
+                table: post_delete_report["summary"][table][ACTION_DELETE_SAFE]
+                for table in ("strategies", "strategy_results", "research_runs")
+            }
+            apply_report["convergence"] = {
+                "post_delete_delete_safe": post_delete_counts,
+                "converged": not any(post_delete_counts.values()),
+            }
+            if not apply_report["convergence"]["converged"]:
+                raise ApplyError(
+                    "in-transaction post-delete detection still proposes delete-safe rows "
+                    f"({post_delete_counts}) — refusing to COMMIT (rolled back)",
+                    report=apply_report,
+                )
+
+            # FK check only after convergence is confirmed
             violations = conn.execute("PRAGMA foreign_key_check").fetchall()
             apply_report["foreign_key_check"] = {"violations": len(violations)}
             if violations:
@@ -1489,23 +1664,17 @@ def run_apply(
                 conn.execute("ROLLBACK")
             raise
 
-        # Post-commit convergence: the detector is re-run on the same
-        # connection and must now propose zero delete-safe rows anywhere.
+        # Post-commit diagnostic convergence check (for logging/reporting only)
         post = detect(conn, db_path=db_path, repo_root=repo_root)
         post_counts = {
             table: post["summary"][table][ACTION_DELETE_SAFE]
             for table in ("strategies", "strategy_results", "research_runs")
         }
-        apply_report["convergence"] = {
-            "post_apply_delete_safe": post_counts,
-            "converged": not any(post_counts.values()),
+        # This should always be converged if the in-transaction check passed
+        apply_report["post_commit_diagnostic"] = {
+            "delete_safe": post_counts,
+            "matches_in_transaction": post_counts == post_delete_counts,
         }
-        if not apply_report["convergence"]["converged"]:
-            raise ApplyError(
-                "post-apply detection still proposes delete-safe rows "
-                f"({post_counts}) — the apply did not converge",
-                report=apply_report,
-            )
 
         # VACUUM is strictly outside (and after) the correctness transaction.
         if vacuum:
@@ -1653,6 +1822,13 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--expected-plan",
+        help=(
+            "Path to a previously reviewed plan artifact (--plan output). "
+            "Apply will verify the computed plan matches exactly before any deletion."
+        ),
+    )
+    parser.add_argument(
         "--vacuum",
         action="store_true",
         help=(
@@ -1692,7 +1868,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.plan:
         Path(args.plan).write_text(
-            sanitize_report_json(build_plan_artifact(report, args.db)),
+            sanitize_report_json(build_plan_artifact(report, args.db, repo_root)),
             encoding="utf-8",
         )
     if args.json:
@@ -1748,6 +1924,7 @@ def _run_cli_apply(args: argparse.Namespace, repo_root: Path) -> int:
             args.backup,
             args.backup_sha256,
             vacuum=args.vacuum,
+            expected_plan=args.expected_plan,
         )
     except Refused as exc:
         print(f"refused: {exc}", file=sys.stderr)
