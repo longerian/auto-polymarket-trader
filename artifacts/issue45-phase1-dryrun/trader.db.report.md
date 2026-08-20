@@ -1,7 +1,7 @@
 # Issue #28 duplicate cohort — read-only dry-run report
 
 - DB: `trader.db`
-- Generated (UTC): 2026-08-19T23:40:37.418575+00:00
+- Generated (UTC): 2026-08-20T00:18:01.505436+00:00
 - Reference fix commit: `888764cd4ed34e2594ab2bef9d58aeb983b308fd` (2026-08-09T14:34:22Z, informational only)
 
 ## Proposed actions by table

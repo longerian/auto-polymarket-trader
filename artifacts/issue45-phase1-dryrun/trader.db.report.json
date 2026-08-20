@@ -12,25 +12,30 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260808T045913Z-m001-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m001-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m001-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m001-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m001-t24-c2ddb4b29ce4-1_1_1-conservative",
-            "t24_attempt_fingerprint": "c2ddb4b29ce4"
+            "attempt_fingerprint": "c2ddb4b29ce4",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m001-t24-c2ddb4b29ce4-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m001-t24-d549a75a0c5b-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d549a75a0c5b"
+            "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m001-t24-d549a75a0c5b-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m001"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260808T045913Z"
         ],
@@ -57,6 +62,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -94,6 +100,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "c2ddb4b29ce4",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -131,6 +138,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -168,6 +176,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -215,37 +224,45 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260807T034207Z-m004-t24-92d4e9e1f3ba-1_1_1-conservative",
-            "t24_attempt_fingerprint": "92d4e9e1f3ba"
+            "attempt_fingerprint": "92d4e9e1f3ba",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260807T034207Z-m004-t24-92d4e9e1f3ba-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260807T034207Z-m004-t24-cdb0b5160613-1_1_1-conservative",
-            "t24_attempt_fingerprint": "cdb0b5160613"
+            "attempt_fingerprint": "cdb0b5160613",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260807T034207Z-m004-t24-cdb0b5160613-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m004-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m004-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m004-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m004-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m004-t24-7c288287c5cb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "7c288287c5cb"
+            "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m004-t24-7c288287c5cb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m004-t24-c2ddb4b29ce4-1_1_1-conservative",
-            "t24_attempt_fingerprint": "c2ddb4b29ce4"
+            "attempt_fingerprint": "c2ddb4b29ce4",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m004-t24-c2ddb4b29ce4-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m004-t24-d549a75a0c5b-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d549a75a0c5b"
+            "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m004-t24-d549a75a0c5b-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m004"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260807T034207Z",
           "20260808T045913Z"
@@ -273,6 +290,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "92d4e9e1f3ba",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260807T034207Z",
@@ -310,6 +328,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "cdb0b5160613",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260807T034207Z",
@@ -347,6 +366,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -384,6 +404,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -421,6 +442,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "c2ddb4b29ce4",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -458,6 +480,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -495,6 +518,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -542,25 +566,30 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260807T034207Z-m003-t24-cdb0b5160613-1_1_1-conservative",
-            "t24_attempt_fingerprint": "cdb0b5160613"
+            "attempt_fingerprint": "cdb0b5160613",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260807T034207Z-m003-t24-cdb0b5160613-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m003-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m003-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m003-t24-c2ddb4b29ce4-1_1_1-conservative",
-            "t24_attempt_fingerprint": "c2ddb4b29ce4"
+            "attempt_fingerprint": "c2ddb4b29ce4",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m003-t24-c2ddb4b29ce4-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m003-t24-d549a75a0c5b-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d549a75a0c5b"
+            "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m003-t24-d549a75a0c5b-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m003"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260807T034207Z",
           "20260808T045913Z"
@@ -588,6 +617,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "cdb0b5160613",
+            "attempt_kind": "t24",
             "candidate_key": "m003",
             "mode": "conservative",
             "run_id": "20260807T034207Z",
@@ -625,6 +655,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "c2ddb4b29ce4",
+            "attempt_kind": "t24",
             "candidate_key": "m003",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -662,6 +693,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
             "candidate_key": "m003",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -699,6 +731,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m003",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -746,41 +779,50 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260807T034207Z-m009-t24-92d4e9e1f3ba-1_1_1-conservative",
-            "t24_attempt_fingerprint": "92d4e9e1f3ba"
+            "attempt_fingerprint": "92d4e9e1f3ba",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260807T034207Z-m009-t24-92d4e9e1f3ba-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260807T034207Z-m009-t24-cdb0b5160613-1_1_1-conservative",
-            "t24_attempt_fingerprint": "cdb0b5160613"
+            "attempt_fingerprint": "cdb0b5160613",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260807T034207Z-m009-t24-cdb0b5160613-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m009-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260808T045913Z-m009-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m009-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m009-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m009-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m009-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m009-t24-7c288287c5cb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "7c288287c5cb"
+            "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m009-t24-7c288287c5cb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m009-t24-a503197a452e-1_1_1-conservative",
-            "t24_attempt_fingerprint": "a503197a452e"
+            "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m009-t24-a503197a452e-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m009-t24-d549a75a0c5b-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d549a75a0c5b"
+            "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m009-t24-d549a75a0c5b-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m009"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260807T034207Z",
           "20260808T045913Z"
@@ -808,6 +850,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "92d4e9e1f3ba",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260807T034207Z",
@@ -845,6 +888,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "cdb0b5160613",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260807T034207Z",
@@ -884,6 +928,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -921,6 +966,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -960,6 +1006,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -999,6 +1046,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1036,6 +1084,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1073,6 +1122,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1120,29 +1170,35 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260808T045913Z-m011-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260808T045913Z-m011-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m011-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m011-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m011-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m011-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m011-t24-7c288287c5cb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "7c288287c5cb"
+            "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m011-t24-7c288287c5cb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m011-t24-a503197a452e-1_1_1-conservative",
-            "t24_attempt_fingerprint": "a503197a452e"
+            "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m011-t24-a503197a452e-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m011"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260808T045913Z"
         ],
@@ -1171,6 +1227,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1208,6 +1265,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1247,6 +1305,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1286,6 +1345,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1325,6 +1385,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1372,29 +1433,35 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260808T045913Z-m012-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260808T045913Z-m012-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m012-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m012-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m012-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m012-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m012-t24-7c288287c5cb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "7c288287c5cb"
+            "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m012-t24-7c288287c5cb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m012-t24-a503197a452e-1_1_1-conservative",
-            "t24_attempt_fingerprint": "a503197a452e"
+            "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m012-t24-a503197a452e-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m012"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260808T045913Z"
         ],
@@ -1423,6 +1490,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1460,6 +1528,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1499,6 +1568,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "7c288287c5cb",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1538,6 +1608,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1577,6 +1648,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1624,25 +1696,30 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260808T045913Z-m013-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260808T045913Z-m013-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m013-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m013-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m013-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m013-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m013-t24-a503197a452e-1_1_1-conservative",
-            "t24_attempt_fingerprint": "a503197a452e"
+            "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m013-t24-a503197a452e-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m013"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260808T045913Z"
         ],
@@ -1671,6 +1748,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1708,6 +1786,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1747,6 +1826,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1786,6 +1866,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1833,17 +1914,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260808T045913Z-m015-t24-59fd8adece33-1_1_1-conservative",
-            "t24_attempt_fingerprint": "59fd8adece33"
+            "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m015-t24-59fd8adece33-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m015-t24-d549a75a0c5b-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d549a75a0c5b"
+            "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m015-t24-d549a75a0c5b-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m015"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260808T045913Z"
         ],
@@ -1872,6 +1956,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d549a75a0c5b",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1909,6 +1994,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "59fd8adece33",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -1956,21 +2042,25 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260808T045913Z-m016-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260808T045913Z-m016-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m016-t24-0a3b1bc151bb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "0a3b1bc151bb"
+            "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m016-t24-0a3b1bc151bb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260808T045913Z-m016-t24-a503197a452e-1_1_1-conservative",
-            "t24_attempt_fingerprint": "a503197a452e"
+            "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260808T045913Z-m016-t24-a503197a452e-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m016"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260808T045913Z"
         ],
@@ -1999,6 +2089,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -2036,6 +2127,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "a503197a452e",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -2075,6 +2167,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "0a3b1bc151bb",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260808T045913Z",
@@ -2122,17 +2215,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260812T000017Z-m002-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260812T000017Z-m002-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260812T000017Z-m002-t24-84f7dd9bff56-1_1_1-conservative",
-            "t24_attempt_fingerprint": "84f7dd9bff56"
+            "attempt_fingerprint": "84f7dd9bff56",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260812T000017Z-m002-t24-84f7dd9bff56-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m002"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260812T000017Z"
         ],
@@ -2161,6 +2257,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m002",
             "mode": "conservative",
             "run_id": "20260812T000017Z",
@@ -2200,6 +2297,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "84f7dd9bff56",
+            "attempt_kind": "t24",
             "candidate_key": "m002",
             "mode": "conservative",
             "run_id": "20260812T000017Z",
@@ -2247,17 +2345,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260812T000017Z-m011-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260812T000017Z-m011-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260812T000017Z-m011-t24-84f7dd9bff56-1_1_1-conservative",
-            "t24_attempt_fingerprint": "84f7dd9bff56"
+            "attempt_fingerprint": "84f7dd9bff56",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260812T000017Z-m011-t24-84f7dd9bff56-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m011"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260812T000017Z"
         ],
@@ -2286,6 +2387,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260812T000017Z",
@@ -2325,6 +2427,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "84f7dd9bff56",
+            "attempt_kind": "t24",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260812T000017Z",
@@ -2372,37 +2475,45 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m001-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260814T120042Z-m001-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m001-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m001-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m001-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m001-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m001-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m001-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m001-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m001-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m001-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m001-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m001-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m001-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m001"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -2432,6 +2543,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2471,6 +2583,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2510,6 +2623,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2549,6 +2663,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2586,6 +2701,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2623,6 +2739,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2660,6 +2777,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2707,41 +2825,50 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m006-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260814T120042Z-m006-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m006-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m006-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m006"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -2771,6 +2898,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2810,6 +2938,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2847,6 +2976,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2886,6 +3016,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2925,6 +3056,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -2964,6 +3096,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3004,6 +3137,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3044,6 +3178,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3091,41 +3226,50 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m015-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260814T120042Z-m015-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m015-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m015-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m015"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -3155,6 +3299,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3194,6 +3339,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3231,6 +3377,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3270,6 +3417,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3309,6 +3457,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3348,6 +3497,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3388,6 +3538,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3428,6 +3579,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3475,25 +3627,30 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m009-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m009-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m009-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m009-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m009-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m009-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m009-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m009-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m009"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -3522,6 +3679,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3561,6 +3719,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3601,6 +3760,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3640,6 +3800,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3687,25 +3848,30 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m010-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m010-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m010-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m010-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m010-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m010-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m010-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m010-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m010"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -3734,6 +3900,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m010",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3773,6 +3940,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m010",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3813,6 +3981,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m010",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3852,6 +4021,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m010",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3899,25 +4069,30 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m014-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m014-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m014-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m014-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m014-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m014-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m014-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m014-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m014"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -3946,6 +4121,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m014",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -3985,6 +4161,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m014",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4025,6 +4202,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m014",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4064,6 +4242,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m014",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4111,37 +4290,45 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m013-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m013-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m013"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -4170,6 +4357,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4209,6 +4397,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4248,6 +4437,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4287,6 +4477,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4326,6 +4517,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4366,6 +4558,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4406,6 +4599,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m013",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4453,37 +4647,45 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m017-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m017-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m017"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -4512,6 +4714,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4549,6 +4752,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4588,6 +4792,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4627,6 +4832,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4666,6 +4872,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4705,6 +4912,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4744,6 +4952,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m017",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4791,41 +5000,50 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m016-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260814T120042Z-m016-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m016-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m016-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m016"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -4855,6 +5073,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4894,6 +5113,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4933,6 +5153,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -4972,6 +5193,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5011,6 +5233,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5050,6 +5273,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5090,6 +5314,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5129,6 +5354,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m016",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5176,33 +5402,40 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m019-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m019-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m019-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m019-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m019-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m019-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m019-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m019-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m019-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m019-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m019-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m019-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m019"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -5229,6 +5462,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m019",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5268,6 +5502,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m019",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5307,6 +5542,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m019",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5346,6 +5582,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m019",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5386,6 +5623,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m019",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5426,6 +5664,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m019",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5473,41 +5712,50 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m018-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260814T120042Z-m018-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m018-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m018-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m018"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -5537,6 +5785,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5574,6 +5823,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5611,6 +5861,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5650,6 +5901,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5689,6 +5941,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5728,6 +5981,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5768,6 +6022,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5807,6 +6062,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m018",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5854,37 +6110,45 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m005-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m005-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m005"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -5913,6 +6177,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5952,6 +6217,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -5991,6 +6257,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6030,6 +6297,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6069,6 +6337,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6109,6 +6378,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6148,6 +6418,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6195,41 +6466,50 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260814T120042Z-m012-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260814T120042Z-m012-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-363326839a74-1_1_1-conservative",
-            "t24_attempt_fingerprint": "363326839a74"
+            "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-363326839a74-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-405e8af3fb96-1_1_1-conservative",
-            "t24_attempt_fingerprint": "405e8af3fb96"
+            "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-405e8af3fb96-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-4e3a8a0ffb86-1_1_1-conservative",
-            "t24_attempt_fingerprint": "4e3a8a0ffb86"
+            "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-4e3a8a0ffb86-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-51361fdd48eb-1_1_1-conservative",
-            "t24_attempt_fingerprint": "51361fdd48eb"
+            "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-51361fdd48eb-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-d641f47870d5-1_1_1-conservative",
-            "t24_attempt_fingerprint": "d641f47870d5"
+            "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-d641f47870d5-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-dd8e1376e179-1_1_1-conservative",
-            "t24_attempt_fingerprint": "dd8e1376e179"
+            "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-dd8e1376e179-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260814T120042Z-m012-t24-f7e4b7f9f634-1_1_1-conservative",
-            "t24_attempt_fingerprint": "f7e4b7f9f634"
+            "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260814T120042Z-m012-t24-f7e4b7f9f634-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m012"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260814T120042Z"
         ],
@@ -6259,6 +6539,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6298,6 +6579,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "4e3a8a0ffb86",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6337,6 +6619,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "d641f47870d5",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6376,6 +6659,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "dd8e1376e179",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6415,6 +6699,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "363326839a74",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6454,6 +6739,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "405e8af3fb96",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6493,6 +6779,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "f7e4b7f9f634",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6533,6 +6820,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "51361fdd48eb",
+            "attempt_kind": "t24",
             "candidate_key": "m012",
             "mode": "conservative",
             "run_id": "20260814T120042Z",
@@ -6580,17 +6868,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260816T102012Z-m004-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260816T102012Z-m004-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260816T102012Z-m004-t24-eacaec18a39f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "eacaec18a39f"
+            "attempt_fingerprint": "eacaec18a39f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260816T102012Z-m004-t24-eacaec18a39f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m004"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260816T102012Z"
         ],
@@ -6620,6 +6911,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260816T102012Z",
@@ -6660,6 +6952,7 @@
           "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "eacaec18a39f",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260816T102012Z",
@@ -6707,17 +7000,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T040214Z-m001-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T040214Z-m001-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T040214Z-m001-t24-9d741f337acd-1_1_1-conservative",
-            "t24_attempt_fingerprint": "9d741f337acd"
+            "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T040214Z-m001-t24-9d741f337acd-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m001"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T040214Z"
         ],
@@ -6747,6 +7043,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -6787,6 +7084,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -6834,17 +7132,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T040214Z-m008-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T040214Z-m008-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T040214Z-m008-t24-9d741f337acd-1_1_1-conservative",
-            "t24_attempt_fingerprint": "9d741f337acd"
+            "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T040214Z-m008-t24-9d741f337acd-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m008"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T040214Z"
         ],
@@ -6873,6 +7174,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m008",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -6913,6 +7215,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
             "candidate_key": "m008",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -6960,17 +7263,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T040214Z-m009-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T040214Z-m009-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T040214Z-m009-t24-9d741f337acd-1_1_1-conservative",
-            "t24_attempt_fingerprint": "9d741f337acd"
+            "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T040214Z-m009-t24-9d741f337acd-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m009"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T040214Z"
         ],
@@ -6999,6 +7305,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7039,6 +7346,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
             "candidate_key": "m009",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7086,17 +7394,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T040214Z-m011-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T040214Z-m011-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T040214Z-m011-t24-9d741f337acd-1_1_1-conservative",
-            "t24_attempt_fingerprint": "9d741f337acd"
+            "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T040214Z-m011-t24-9d741f337acd-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m011"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T040214Z"
         ],
@@ -7126,6 +7437,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7166,6 +7478,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
             "candidate_key": "m011",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7213,17 +7526,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T040214Z-m015-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T040214Z-m015-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T040214Z-m015-t24-9d741f337acd-1_1_1-conservative",
-            "t24_attempt_fingerprint": "9d741f337acd"
+            "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T040214Z-m015-t24-9d741f337acd-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m015"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T040214Z"
         ],
@@ -7253,6 +7569,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7293,6 +7610,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
             "candidate_key": "m015",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7340,17 +7658,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T040214Z-m014-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T040214Z-m014-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T040214Z-m014-t24-9d741f337acd-1_1_1-conservative",
-            "t24_attempt_fingerprint": "9d741f337acd"
+            "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T040214Z-m014-t24-9d741f337acd-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m014"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T040214Z"
         ],
@@ -7379,6 +7700,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m014",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7419,6 +7741,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
+            "attempt_kind": "t24",
             "candidate_key": "m014",
             "mode": "conservative",
             "run_id": "20260818T040214Z",
@@ -7466,17 +7789,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m005-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m005-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m005-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m005-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m005"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -7506,6 +7832,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7546,6 +7873,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m005",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7593,17 +7921,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m001-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m001-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m001-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m001-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m001"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -7633,6 +7964,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7673,6 +8005,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m001",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7720,17 +8053,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m004-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m004-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m004-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m004-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m004"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -7760,6 +8096,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7800,6 +8137,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m004",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7847,17 +8185,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m002-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m002-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m002-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m002-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m002"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -7887,6 +8228,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m002",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7927,6 +8269,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m002",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -7974,17 +8317,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m007-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m007-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m007-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m007-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m007"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -8014,6 +8360,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m007",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -8054,6 +8401,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m007",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -8101,17 +8449,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m006-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m006-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m006-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m006-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m006"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -8141,6 +8492,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -8181,6 +8533,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m006",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -8228,17 +8581,20 @@
       "lineage": {
         "attempt_fingerprints": [
           {
-            "strategy_id": "daily-20260818T220051Z-m010-1_1_1-conservative",
-            "t24_attempt_fingerprint": "(base)"
+            "attempt_fingerprint": null,
+            "attempt_kind": "base",
+            "strategy_id": "daily-20260818T220051Z-m010-1_1_1-conservative"
           },
           {
-            "strategy_id": "daily-20260818T220051Z-m010-t24-acf468e9fe6f-1_1_1-conservative",
-            "t24_attempt_fingerprint": "acf468e9fe6f"
+            "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
+            "strategy_id": "daily-20260818T220051Z-m010-t24-acf468e9fe6f-1_1_1-conservative"
           }
         ],
         "candidate_keys": [
           "m010"
         ],
+        "db_identity_binding_consistent": true,
         "distinct_daily_runs": [
           "20260818T220051Z"
         ],
@@ -8268,6 +8624,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": null,
+            "attempt_kind": "base",
             "candidate_key": "m010",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -8308,6 +8665,7 @@
           "has_strategy_result": false,
           "lineage": {
             "attempt_fingerprint": "acf468e9fe6f",
+            "attempt_kind": "t24",
             "candidate_key": "m010",
             "mode": "conservative",
             "run_id": "20260818T220051Z",
@@ -8425,7 +8783,7 @@
       }
     ]
   },
-  "generated_at": "2026-08-19T23:40:37.418575+00:00",
+  "generated_at": "2026-08-20T00:18:01.505436+00:00",
   "issue": "#45 (refs #28)",
   "issue28_fix": {
     "commit": "888764cd4ed34e2594ab2bef9d58aeb983b308fd",
@@ -8433,7 +8791,7 @@
     "note": "fix timestamp is informational window metadata only; the settlement-side duplication and T24 fingerprint churn continued after the forward fix, so it is NOT used as a gate"
   },
   "read_only": true,
-  "report_version": 2,
+  "report_version": 3,
   "research_runs": [
     {
       "created_at": "2026-08-08T22:03:08.082832Z",
