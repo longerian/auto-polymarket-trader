@@ -152,8 +152,11 @@ The OpenClaw cron prompts (repository reference copies under
 `openclaw/prompts/`; the deployed gateway runtime is the authoritative
 source — see docs/scheduling.md) are the normal automation entry; the legacy
 Codex skill `$run-polymarket-daily` drove the same CLI conversationally. The
-base scan occurrence runs every six hours at 00:00, 06:00, 12:00, and 18:00
-Asia/Shanghai; T-2 work is durable SQLite rows claimed by the fixed recurring
+base scan occurrence currently runs at 08:00 and 20:00 Asia/Shanghai
+(every 12 hours; restored 2026-08-20 and kept aligned with the gateway job
+— the engine's internal 6-hour slot model is a known tracked drift, see
+docs/scheduling.md); T-2 work is durable SQLite rows claimed by the fixed
+recurring
 dispatcher (every 15 minutes, issue #55) — **no per-match one-shot cron tasks
 are created anymore**. The base occurrence and every T-24/T-2
 research/preflight phase must invoke

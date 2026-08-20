@@ -10,7 +10,8 @@
 
 第一版工程开发已完成。系统已具备比赛扫描、结构化研究、T-24/T-2
 工作流、有限损失方向策略、人工批准、严格预检、真实下单、同步、结算、
-现金对账、报告、只读运营面板和六小时只读巡检。当前生产路径为
+现金对账、报告、只读运营面板和定时只读巡检（当前每 12 小时，
+北京 08:00/20:00）。当前生产路径为
 Linux + OpenClaw cron + 确定性 Python 引擎（Windows + Codex 路径已转
 legacy；见 README 与 docs/scheduling.md）。
 
@@ -43,6 +44,19 @@ legacy；见 README 与 docs/scheduling.md）。
 - 积累影子实验与配对评估样本，验证 Promotion Gate 阈值是否需要调整
   （阈值变更同样走版本化提案，不直接改参数）。
 
+### 4. runtime 与 engine 的 cadence 漂移（需后续单独 issue 跟踪）
+
+部署侧：OpenClaw 基础扫描 runtime 自 2026-08-20 起为每 12 小时
+（`0 8,20 * * *`，北京 08:00/20:00，已与 live job 双向对齐，仓库参考
+副本 `openclaw/cron/cron-manifest.yaml` 与 `openclaw/prompts/scan-6h.md`
+同步）。引擎侧：`trader/daily.py`（`BASE_SCAN_SLOT_INTERVAL = 6h`）、
+`trader/automation.py`（`BASE_AUTOMATION_RRULE`）与
+`docs/automation.md` 的 deadline-tier / batch-drain 契约（每 6h 槽 8 个
+候选、t₀ → t₀+6h → t₀+12h 收敛）仍按 00/06/12/18 六小时网格建模。两
+者尚未收敛：要么把引擎槽位模型改到 12h，要么恢复 6h 部署。按 PR #73
+R1 review 4981962875 要求，该漂移显式记录并单独立 issue 跟踪，不由
+#23 docs 清理掩盖或顺手“修掉”（本 PR 不改代码与 cron 部署）。
+
 ## 已完成里程碑
 
 - 首笔真实交易完成下单、同步、结算和现金兑付闭环；官方赎回与项目预期均为
@@ -57,7 +71,8 @@ legacy；见 README 与 docs/scheduling.md）。
   通知和诊断链路已实现。
 - 同钱包 token 级现金对账已实现；平台手动交易导致归属不清时标记 `ambiguous`，
   不做比例猜测。
-- OpenClaw 六小时基础巡检（#54 bounded batch + durable checkpoint）、固定
+- OpenClaw 基础巡检（当前每 12 小时 08:00/20:00，2026-08-20 恢复；
+  #54 bounded batch + durable checkpoint）、固定
   T-2 dispatcher（#55）与 recovery dispatcher（#35）均为强制只读调度；
   真实交易继续要求当前精确快照的人工批准（或纸盘 auto 试点内的
   `daily-auto-execute` 专属通道）。

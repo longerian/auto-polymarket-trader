@@ -182,14 +182,18 @@ The OpenClaw cron prompts (repository reference copies under
 `openclaw/prompts/`; the gateway runtime is authoritative) and the legacy
 Codex skill `$run-polymarket-daily` both drive the deterministic JSON CLI
 behind this workflow. Research and scheduled runs may read remote data and
-write SQLite, reports, diagnostics, and run artifacts locally. The six-hour
-task and all research/preflight phases stay read-only. A future auto-enabled
+write SQLite, reports, diagnostics, and run artifacts locally. The base
+scan task and all research/preflight phases stay read-only. A future
+auto-enabled
 T-2 task may submit one new order only through the dedicated
 `daily-auto-execute` guard; automation can never cancel, replace,
 close, reprice, chase, top up, or retry an order.
 
-The lightweight recurring task runs at 00:00, 06:00, 12:00, and 18:00
-Asia/Shanghai. An accepted T-24 candidate produces exactly one event-specific
+The base scan task currently runs at 08:00 and 20:00 Asia/Shanghai (every
+12 hours; restored 2026-08-20 and kept aligned with the gateway job — the
+engine's internal 6-hour slot model is a known tracked drift, see
+[docs/scheduling.md](docs/scheduling.md)). An accepted T-24 candidate
+produces exactly one event-specific
 recheck for kickoff minus two hours. Every future T-2 directive is persisted
 as durable scheduled work in project SQLite the moment the scan prepares its
 manifest, and one fixed recurring dispatcher job (every 15 minutes, see
@@ -649,8 +653,9 @@ no-op and the digest is printed locally.
 
 ## Unattended scheduling
 
-Production scheduling is OpenClaw cron: a base scan every six hours at
-Beijing 00/06/12/18, a fixed T-2 dispatcher every 15 minutes, a fixed
+Production scheduling is OpenClaw cron: a base scan every 12 hours at
+Beijing 08:00/20:00 (restored 2026-08-20; the engine still models 6-hour
+slots — a known tracked drift), a fixed T-2 dispatcher every 15 minutes, a fixed
 recovery dispatcher, and a 21:00 daily review. The repository-side reference
 copies live in `openclaw/cron/cron-manifest.yaml` and `openclaw/prompts/`;
 the deployed gateway runtime is the source of truth (registering or updating

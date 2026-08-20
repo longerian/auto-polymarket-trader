@@ -15,7 +15,8 @@ gates that must be in place before you do.
    found in Git is not proof that it is currently deployed.**
 2. **Deployed OpenClaw runtime (authoritative).** The OpenClaw gateway's cron
    jobs are the actual production scheduler — currently the base scan
-   (every 6 hours at Beijing 00/06/12/18), the fixed T-2 dispatcher (every
+   (every 12 hours at Beijing 08:00/20:00, restored 2026-08-20 and kept
+   aligned with the repo reference copies), the fixed T-2 dispatcher (every
    15 minutes, issue #55), the fixed recovery dispatcher (issue #35), and
    the 21:00 daily review. Registering, updating, pausing, or resuming a job
    is an operator-side deployment step at the gateway, mirrored back into
@@ -57,9 +58,26 @@ before submitting any order**. Four things can fill the research pause:
    `daily-run` from the cloud on a 6-hour cadence and produced the research
    JSON itself. Retained here for history; not the current deployment.
 
-Order submission is always gated by `[trading] mode` in `config.toml`
-(engine default `manual`) plus a manual `--approve`. The wrapper below never
-flips that and never approves.
+Order submission has exactly two gated paths, selected by `[trading] mode`
+in `config.toml` (engine default `manual`):
+
+1. **Manual mode** — a human must explicitly run the execution command with
+   `--approve` (for example `python trader.py daily-execute --run RUN_ID
+   --approve`, or `python trader.py execute --strategy STRATEGY_ID
+   --approve`) against the exact approval snapshot. Without `--approve` the
+   command exits with code `2`.
+2. **Auto mode** — automation may submit **only** through the dedicated
+   `python trader.py daily-auto-execute --workflow WORKFLOW_ID --market
+   MARKET_ID --json` path, and only after the exact approval-ready snapshot
+   exists and every automatic gate (geoblock, stale market data, allowance,
+   balance, risk caps, idempotency, live strategy/schema, minimum size,
+   tick size) has passed. There is no manual `--approve` in this path; auto
+   mode removes only the manual approval step, never any other gate.
+
+The current deployment runs `mode = "auto"` with `paper_trading = true`
+and `[auto_trading] enabled = true` — the paper auto pilot (see "Enabling
+auto execution" below). The read-only wrappers and scheduled research
+phases in this document never flip the mode and never submit anything.
 
 ## Prerequisites before enabling any schedule
 
@@ -117,7 +135,9 @@ Notes:
 - Wallet environment variables (`POLYMARKET_*`) must be available, e.g. via
   `.env.local` in the project directory.
 - Keep `[trading] mode = "manual"` unless you deliberately enable the
-  auto-mode pilot (see below). The schedule only observes and records.
+  auto-mode pilot (see "Enabling auto execution" below). In manual mode the
+  schedule only observes and records; in auto mode, submission still goes
+  only through the dedicated `daily-auto-execute` path.
 
 ## Repo-side reference: OpenClaw cron manifest and prompts
 
@@ -138,7 +158,8 @@ appears in this repository, and do not assume the gateway matches the
 manifest without checking.
 
 An early illustrative form of the base-scan cron job (kept for context; the
-checked-in prompts above are the maintained copies):
+checked-in prompts above are the maintained copies, and the 6-hour schedule
+shown here is the historical form, not the current 08:00/20:00 runtime):
 
 ```text
 # OpenClaw cron job (isolated agentTurn)
@@ -170,23 +191,41 @@ the durable remaining set — never from scratch. Timeouts leave a durable
 post-mortems. Full policy and payload contract:
 [automation.md "Base scan bounded batches"](automation.md#base-scan-bounded-batches--durable-checkpointresume-issue-54).
 
-Cadence + deadline policy (issue #54 R2, review 4943983201): exactly ONE
-production cadence exists — a fixed base occurrence **every 6 hours at
-Beijing 00/06/12/18** (`BASE_SCAN_SLOT_INTERVAL` in `trader/daily.py`, the
-automation RRULE, and the production cron job `0 */6 * * *` are the same
-contract; the gateway job update is an operator-side deployment step, same
-as the #55 dispatcher registration). Batch ordering is deadline-aware: a
-candidate whose usable cutoff (`kickoff − 60s`) falls before the NEXT
-scheduled occurrence is served ahead of stronger-leadership later-kickoff
-siblings, so an initially serviceable candidate never expires solely
-because it sat behind the bounded research backlog. The queue drains at
-8 candidates per 6-hour slot; the only residual limit is more than 8
-candidates whose cutoffs all fall inside one final slot — a throughput
-bound, not a ranking starvation (documented in
-[automation.md](automation.md)). Deadline pressure is never solved by
-raising the 600/900s occurrence timeout or by dynamic T-2 cron/one-shots.
-Gateway-level failure alerting uses the cron jobs' native `failureAlert`
-block referenced in the repo manifest — no separate alerting system.
+Cadence + deadline policy (issue #54 R2, review 4943983201; updated for the
+2026-08-20 cadence restoration per PR #73 R1 review 4981962875): the
+**deployed runtime cadence** is a base occurrence **every 12 hours at
+Beijing 08:00/20:00** (`0 8,20 * * *` Asia/Shanghai, restored 2026-08-20
+and synchronized bidirectionally with the live gateway job; the repo
+reference copies — `openclaw/cron/cron-manifest.yaml` and
+`openclaw/prompts/scan-6h.md` — record the same expression).
+
+**Known runtime-vs-engine drift (explicitly tracked, not hidden):** the
+engine still models a 6-hour grid — `BASE_SCAN_SLOT_INTERVAL =
+timedelta(hours=6)` in `trader/daily.py`, `BASE_AUTOMATION_RRULE` in
+`trader/automation.py`, and the cadence/deadline-tier/batch-drain contract
+in [automation.md](automation.md) (8 candidates per 6h slot, the
+t₀ → t₀+6h → t₀+12h convergence, and its statement that the 12h schedule
+is "retired" predate the 2026-08-20 restoration) all assume the
+00/06/12/18 grid. On the 12-hour runtime, the deadline tiers and drain
+guarantees those constants compute no longer match what is actually
+deployed. This document therefore makes **no claim that exactly one
+cadence contract currently exists**; reconciling engine and runtime
+(either moving the engine slot model to 12h or restoring a 6h deployment)
+belongs to a separate follow-up tracking issue — this docs cleanup
+intentionally changes neither code nor cron deployment.
+
+Batch ordering itself is deadline-aware and unchanged: a candidate whose
+usable cutoff (`kickoff − 60s`) falls before the NEXT scheduled occurrence
+is served ahead of stronger-leadership later-kickoff siblings, so an
+initially serviceable candidate never expires solely because it sat behind
+the bounded research backlog. The queue drains at 8 candidates per engine
+slot; the only residual limit is more than 8 candidates whose cutoffs all
+fall inside one final slot — a throughput bound, not a ranking starvation
+(documented in [automation.md](automation.md), on the engine's 6h model).
+Deadline pressure is never solved by raising the 600/900s occurrence
+timeout or by dynamic T-2 cron/one-shots. Gateway-level failure alerting
+uses the cron jobs' native `failureAlert` block referenced in the repo
+manifest — no separate alerting system.
 
 ## Enabling auto execution (do this last)
 
@@ -241,7 +280,7 @@ evidence:
 
 There is no separate lifecycle cron. The **base/background occurrence**
 (`DailyOperationsService.resume(background=True)` — the entry point for
-all base scan occurrences on the 00/06/12/18 cadence and for T-2
+all base scan occurrences (currently the 08:00/20:00 cadence) and for T-2
 dispatcher candidate-scoped
 occurrences) runs **one bounded lifecycle reconcile pass before it
 selects or reuses any live workflow**. Eligible historical zombies
