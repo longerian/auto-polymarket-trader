@@ -1,9 +1,11 @@
 # 待办与运营验证
 
 > **Backlog 权威说明**：工程/缺陷/功能 backlog 的唯一权威是 GitHub issue
-> 列表，本文件不维护第二套 prose backlog。截至 2026-08-20，open issue 仅
-> #23（本文档清理本身）与 #34（workflow graph engineering：per-node agent
-> loop + DAG 编排，后续路线图）。2026-08 稳定性集群（#35 #45 #47 #49
+> 列表，本文件不维护第二套 prose backlog。截至 2026-08-20，open issue 为
+> #23（本文档清理本身）、#34（workflow graph engineering：per-node agent
+> loop + DAG 编排，后续路线图）与 #75（cadence 漂移收敛：部署 12h vs
+> 引擎 6h 槽位模型）。（open 集合以 GitHub 实时查询为准，不在此处维持
+> 易过期的穷举断言。）2026-08 稳定性集群（#35 #45 #47 #49
 > #52 #53 #54 #55 #56 #57 #61 #63）与治理式自进化主线（#22 #39 #40 #41
 > #42）均已闭环，细节以各 issue 为准。此处只保留**不在 issue 里跟踪的
 > 长期运营提醒**。
