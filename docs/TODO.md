@@ -44,7 +44,7 @@ legacy；见 README 与 docs/scheduling.md）。
 - 积累影子实验与配对评估样本，验证 Promotion Gate 阈值是否需要调整
   （阈值变更同样走版本化提案，不直接改参数）。
 
-### 4. runtime 与 engine 的 cadence 漂移（需后续单独 issue 跟踪）
+### 4. runtime 与 engine 的 cadence 漂移（跟踪于 [#75](https://github.com/longerian/auto-polymarket-trader/issues/75)）
 
 部署侧：OpenClaw 基础扫描 runtime 自 2026-08-20 起为每 12 小时
 （`0 8,20 * * *`，北京 08:00/20:00，已与 live job 双向对齐，仓库参考
@@ -53,9 +53,10 @@ legacy；见 README 与 docs/scheduling.md）。
 `trader/automation.py`（`BASE_AUTOMATION_RRULE`）与
 `docs/automation.md` 的 deadline-tier / batch-drain 契约（每 6h 槽 8 个
 候选、t₀ → t₀+6h → t₀+12h 收敛）仍按 00/06/12/18 六小时网格建模。两
-者尚未收敛：要么把引擎槽位模型改到 12h，要么恢复 6h 部署。按 PR #73
-R1 review 4981962875 要求，该漂移显式记录并单独立 issue 跟踪，不由
-#23 docs 清理掩盖或顺手“修掉”（本 PR 不改代码与 cron 部署）。
+者尚未收敛：要么把引擎槽位模型改到 12h，要么恢复 6h 部署。该漂移由 [#75](https://github.com/longerian/auto-polymarket-trader/issues/75)
+作为唯一跟踪权威（由 PR #73 R1/R2 review 要求建立）；收敛方案（引擎改
+12h 或恢复 6h 部署）在那里裁定，不由 #23 docs 清理掩盖或顺手“修掉”
+（本 PR 不改代码与 cron 部署）。
 
 ## 已完成里程碑
 

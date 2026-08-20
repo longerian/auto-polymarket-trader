@@ -209,8 +209,10 @@ is "retired" predate the 2026-08-20 restoration) all assume the
 00/06/12/18 grid. On the 12-hour runtime, the deadline tiers and drain
 guarantees those constants compute no longer match what is actually
 deployed. This document therefore makes **no claim that exactly one
-cadence contract currently exists**; reconciling engine and runtime
-(either moving the engine slot model to 12h or restoring a 6h deployment)
+cadence contract currently exists**; the drift is tracked in
+[#75](https://github.com/longerian/auto-polymarket-trader/issues/75),
+and reconciling engine and runtime (either moving the engine slot model
+to 12h or restoring a 6h deployment)
 belongs to a separate follow-up tracking issue — this docs cleanup
 intentionally changes neither code nor cron deployment.
 
