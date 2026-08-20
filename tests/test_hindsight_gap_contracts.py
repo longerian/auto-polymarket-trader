@@ -208,3 +208,99 @@ def test_workspace_register_migrated_to_v2_schema() -> None:
     register = _read(WORKSPACE_REGISTER)
     assert SCHEMA_HEADER in register
     assert "decision_cutoff_at" in register
+
+# ---------------------------------------------------------------------------
+# R3 — consumer eligibility filter (scan-6h / t2-dispatch must-check gate)
+# ---------------------------------------------------------------------------
+
+
+def test_scan_and_t2_gate_only_eligible_unverified_rows() -> None:
+    """R3 P0: consumers must filter to 分类=未查 + all fields valid +
+    published_at <= decision_cutoff_at; anything else fails closed."""
+    for path in (PROMPT_SCAN, PROMPT_T2):
+        prompt = _read(path)
+        assert "未查" in prompt
+        assert "decision_cutoff_at" in prompt
+        assert "published_at <= decision_cutoff_at" in prompt
+        # Fail-closed markers for missing/unverified fields.
+        assert "待验证" in prompt or "fail" in prompt.lower()
+        # Category consumption semantics pinned.
+        assert "观察" in prompt and "源质量" in prompt and "被淹没" in prompt
+
+
+def test_schema_pins_consumer_eligibility_and_legacy_demotion() -> None:
+    schema = _read(SCHEMA_DOC)
+    assert "Consumer eligibility filter" in schema
+    assert "Legacy migration" in schema
+    # 观察/源质量/被淹没 must not be must-check query gates.
+    assert "never injected" in schema or "post-mortem record only" in schema
+    assert "source exclusion" in schema
+    assert "contrary_case" in schema
+
+
+# ---------------------------------------------------------------------------
+# R3 supplement — post-match evidence collection contract
+# ---------------------------------------------------------------------------
+
+
+def test_prompt_pins_post_match_source_ladder() -> None:
+    prompt = _read(PROMPT_REVIEW)
+    # Ladder tiers: official / local-language media / beat reporters / data.
+    assert "post-match source ladder" in prompt
+    assert "官方" in prompt and "主教练" in prompt  # tier 1
+    assert "本地语言" in prompt  # tier 2 local-language priority
+    assert "记者" in prompt or "correspondent" in prompt  # tier 3
+    assert "xG" in prompt  # tier 4 structured data
+    # Aggregators cannot replace original statements.
+    assert "聚合页" in prompt or "二手转述" in prompt
+
+
+def test_prompt_pins_structured_post_match_evidence_fields() -> None:
+    prompt = _read(PROMPT_REVIEW)
+    for field in (
+        "post_match_claim",
+        "post_match_source_url",
+        "post_match_source_name",
+        "post_match_source_type",
+        "post_match_published_at",
+        "reliability_note",
+        "observed_match_fact",
+    ):
+        assert field in prompt, field
+
+
+def test_prompt_pins_claim_backsearch_and_evidence_diff_chain() -> None:
+    prompt = _read(PROMPT_REVIEW)
+    assert "post_match_claim" in prompt
+    assert "反向搜索赛前资料" in prompt  # back-search pre-match material
+    assert "evidence[]" in prompt  # diff against decision-time evidence
+    assert "被淹没" in prompt and "源质量" in prompt
+
+
+def test_prompt_pins_variance_vs_research_gap_taxonomy() -> None:
+    prompt = _read(PROMPT_REVIEW)
+    for cat in (
+        "research_gap",
+        "execution_of_known_risk",
+        "match_variance",
+        "post_decision_information",
+    ):
+        assert cat in prompt, cat
+    # Only research_gap may enter the register.
+    assert "只有 research_gap" in prompt
+
+
+def test_schema_pins_post_match_ladder_and_taxonomy() -> None:
+    schema = _read(SCHEMA_DOC)
+    assert "Post-match source ladder" in schema
+    assert "official_club | coach_presser" in schema.replace("\n  ", " ")
+    assert "Attribution taxonomy" in schema
+    assert "match_variance" in schema and "post_decision_information" in schema
+    assert "never become must-checks" in schema
+
+
+def test_match_variance_never_must_check_in_prompts() -> None:
+    """R3 #4: variance / post-decision info must not train into rules."""
+    prompt = _read(PROMPT_REVIEW)
+    assert "不新增 missing signal" in prompt
+    assert "防止把随机输球训练成规则" in prompt or "随机输球" in prompt

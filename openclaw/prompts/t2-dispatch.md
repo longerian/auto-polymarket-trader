@@ -41,9 +41,17 @@
    - **必查项刷新（missing-signals 反馈闭环，PR #74，2026-08-20）**：T-2
      研究前必读
      ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
-     （workspace 权威副本，不要用裸相对路径）。轮换/伤停/首发类信号往往
+     （workspace 权威副本，不要用裸相对路径）。**消费资格过滤（must-check
+     gate，R3 契约）**：只有满足以下全部条件的行才是强制必查项：
+     分类 == 未查，且 pre_match_source_url、published_at、
+     decision_cutoff_at 三个字段全部有效（非缺失/非 (待验证)/非 n/a）且
+     published_at <= decision_cutoff_at；任何字段缺失或待验证一律 fail
+     closed，不影响 high confidence。观察 类绝不注入查询、不 gate
+     confidence（仅复盘记录）；源质量 类只作 source 排除/降权规则；
+     被淹没 类只要求在 contrary_case/证据权重中显式处理，不走 must-check
+     query gate。轮换/伤停/首发类信号往往
      接近开赛才公开，T-24 已覆盖的必查项在 T-2 阶梯必须重新检索刷新一遍；
-     命中同联赛/同场景的 missing_signal 未被最新证据覆盖时，不得给
+     命中同联赛/同场景的有效 must-check 未被最新证据覆盖时，不得给
      high confidence（与 scan-6h.md 第 4 步同一契约）。
    - 仅当（a）该任务 prompt 明确为 auto-enabled 变体，且（b）已到达精确的
      approve_trade snapshot 时，才允许运行它给出的唯一命令：

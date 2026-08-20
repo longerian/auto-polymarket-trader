@@ -103,10 +103,23 @@ Key semantics:
    have been known by that research, so it stays a post-match
    observation only. Unverifiable publication time, or a missing
    `decision_cutoff_at`, also fail closed to observation.
-4. **Register consumers** — the T-24 scan injects same-scenario
-   must-check queries into the source ladder; the T-2 dispatcher
-   re-refreshes them (rotation/lineup news often breaks near
-   kickoff); uncovered must-checks forbid `high confidence`.
+4. **Register consumers (eligibility-filtered, R3)** — the must-check
+   gate (T-24 scan step 4 + T-2 dispatcher ladder) consumes ONLY
+   `分类 == 未查` rows whose `pre_match_source_url` / `published_at` /
+   `decision_cutoff_at` are all valid and satisfy
+   `published_at <= decision_cutoff_at`; any missing or unverified
+   field fails closed (no confidence impact). `观察` rows are
+   post-mortem records only (never injected, never gating); `源质量`
+   rows act only as source exclusion/down-rank rules; `被淹没` rows
+   only require explicit contrary_case/evidence-weight handling.
+   Eligible must-checks are injected into the T-24 source ladder and
+   re-refreshed by the T-2 dispatcher (rotation/lineup news often
+   breaks near kickoff); uncovered eligible must-checks forbid
+   `high confidence`. Every wrong market is classified
+   `research_gap` / `execution_of_known_risk` / `match_variance` /
+   `post_decision_information` — only decision-cutoff-verified
+   `research_gap` may enter the register (variance never becomes a
+   rule).
 5. **Register format** — workspace-authority file
    `~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md`
    with `pre_match_source_url` / `published_at` / `decision_cutoff_at` /
@@ -118,7 +131,12 @@ Key semantics:
    column contract is the versioned schema
    `docs/missing-signals-schema.md` (repo-side, CI-verifiable);
    the live workspace register follows it and was migrated in the
-   same PR.
+   same PR. Post-match evidence gathering follows the R3 post-match
+   source ladder (first-party official → local-language professional
+   media → beat reporters/tactical analysts → structured match data),
+   is structured per `post_match_*` fields, and each candidate gap
+   walks the claim → pre-match backsearch → `evidence[]` diff chain
+   (all pinned in `docs/missing-signals-schema.md`).
 6. **Checkpoint isolation & resume** —
    `data/hindsight-gaps/` is gitignored runtime state (never
    committed); each run drains the previous `pending` backlog

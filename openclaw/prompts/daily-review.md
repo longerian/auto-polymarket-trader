@@ -76,14 +76,43 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      drain 完才追加当天新 resolve 的错误市场；日期变化绝不重置未处理
      backlog；本次没分析完的留给下一次 run 续跑，
      禁止单 run 无上限逐场多源搜索（外层有硬 timeout，防 gateway hard kill）
-   - 对每场错误比赛，搜索赛后专业分析：评论员/媒体赛后分析（BBC Match
-     of the Day、The Athletic、卫报赛后报告）、主教练赛后新闻发布会
-     （rotation/lineup 意图、战术调整原因）、官方比赛报告（xG、伤停、红黄牌）
-   - 对比决策时 research JSON 的 evidence[]，逐项记录：
-     * 赛后揭示的关键信号（如：次回合大比分领先 → 主教练赛前已明示轮换）
-     * 该信号当时是否公开可得：必须有 pre_match_source_url 且其
-       published_at <= decision_cutoff_at（见下），两者缺一即视为不可证明
-     * 研究当时为什么没捡到（未查 vs 查了但被支持性证据淹没 vs 垃圾源）
+   - 对每场错误比赛，按 **post-match source ladder（严格优先级，不是随便
+     web search）**检索赛后专业证据：
+     1. **一手官方来源**：俱乐部官网/官方社媒/官方 YouTube、主教练赛后
+        发布会、球员赛后采访、联赛/杯赛官方 match report、disciplinary/
+        injury update
+     2. **高质量专业媒体**：比赛所在国/联赛本地语言主流体育媒体优先
+        （K League 优先韩文官方/韩国媒体，Liga MX 优先西语官方/墨西哥
+        媒体），再补 The Athletic/BBC/Sky/Guardian/ESPN；禁止英语搜索一把梭
+     3. **可靠跟队记者/football correspondent/tactical analyst**：解释
+        rotation/lineup intent/战术变化/伤病背景/赛程目标的"为什么"
+     4. **结构化比赛数据**：xG、shots、field tilt、阵容变化、换人时间、
+        红黄牌、伤病（官方/高质量数据源），用于区分"研究逻辑错"还是
+        "比赛 variance"
+     检索可用 Tavily（官方站点/媒体报道 discovery）+ TikHub（官方/记者
+     社媒、采访线索）；但工具只是入口，最终证据必须保存原始来源 URL、
+     发布者和发布时间；聚合页/二手转述不能替代原始声明。关键归因优先
+     要求一手来源，或至少两个独立可靠来源交叉印证；低质量单一来源
+     不得直接进入 attribution
+   - **赛后证据必须结构化**（写入当日报告，不只是一个字符串）：每条含
+     post_match_claim / post_match_source_url / post_match_source_name /
+     post_match_source_type（official_club|coach_presser|player_interview|
+     official_match_report|professional_media|beat_reporter|
+     tactical_analysis|match_data）/ post_match_published_at /
+     reliability_note / observed_match_fact（可选，xG/阵容/红牌/换人事实）
+   - 对比决策时 research JSON 的 evidence[]，逐项记录，形成
+     **赛后原因 → 赛前反查 → 原 evidence[] diff 的完整链条**：
+     1. 从赛后专业资料提炼 post_match_claim（如"首回合大比分领先，本场
+        主动轮换并控节奏"）
+     2. 针对该 claim **反向搜索赛前资料**，找 pre_match_source_url
+     3. 校验 published_at <= decision_cutoff_at（见下）；不满足只能是 观察
+     4. 读取真正被决策采用的 research artifact 的原始 evidence[]，逐项
+        判断：赛前完全没搜到 → 未查；evidence[] 已有该风险但 conclusion/
+        ranking 没充分吸收 → 被淹没；证据被 SEO/垃圾源/过期源污染 → 源质量；
+        决策后才公开/时间无法证明 → 观察
+     5. 在日报「🔍 Hindsight Gap」输出该映射（不是只写一个总结句）。
+     最终必须能回答三件事：比赛为什么和预测不同？这个原因在决策时是否
+     已可知？如果可知，当时 research 为什么没有正确利用它？
    - **防 hindsight leakage（fail closed，时间边界 = decision cutoff）**：
      decision_cutoff_at 取「实际决策所采用 research artifact」的
      生成/冻结时间戳（T-2 覆盖 T-24 时取 T-2 决策 artifact 的时间），
@@ -92,6 +121,17 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      可验证的信号才允许写入必查项；decision_cutoff_at 缺失/不可得时
      整条 fail closed 记为观察。公开时间无法证明的同样只能在报告里作
      观察记录，绝不进强制必查库
+   - **variance vs research gap 判断**（防止把随机输球训练成规则）：每场
+     错误比赛必须归入且仅归入一类：
+     * research_gap：有可验证赛前信号被漏查/淹没/错误源污染 → 唯一有
+       资格进 must-check register 的类别（且需过 decision-cutoff 验证）
+     * execution_of_known_risk：赛前已识别风险但结果落在 contrary case，
+       不新增 missing signal
+     * match_variance：模型逻辑总体成立但结果受 finishing variance、门
+       将超常、折射/红牌等随机性主导，不新增 missing signal
+     * post_decision_information：决策后才出现的新信息，仅观察
+     只有 research_gap 且 published_at <= decision_cutoff_at 的条目，才能
+     进入 must-check register
    - 把「公开可得但漏掉」的信号写成结构化条目，追加到
      ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
      （workspace 权威副本，格式以 repo 内 versioned schema
