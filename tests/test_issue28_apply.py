@@ -16,6 +16,12 @@ The detector stays the single deletion authority: apply deletes exactly the
 11. review cohorts (cross-run lineage) are never deleted;
 12. the CLI subprocess apply path works end to end.
 
+Every successful ``--apply`` is driven by a reviewed ``--expected-plan``
+artifact (R2 review 4978996319): apply refuses without one.  The plan must
+be generated from the state apply will see — after any fixture mutation
+that changes the delete-safe set — and re-generated fresh (empty) for
+idempotent re-applies over an already-clean DB.
+
 All expected numbers are derived from the fixtures built below.
 """
 
@@ -363,6 +369,19 @@ def _apply_args(db: Path, tmp_path: Path, backup: Path,
     return args
 
 
+def _gen_plan(db: Path, repo_root: Path, plan_path: Path, capsys: Any) -> None:
+    """Generate the operator-reviewed plan artifact for a subsequent apply.
+
+    The plan must describe the state that apply will see: call this AFTER any
+    fixture mutation that changes the delete-safe set.
+    """
+    rc, _, err = _run_cli(
+        ["--db", str(db), "--repo-root", str(repo_root), "--plan", str(plan_path)],
+        capsys,
+    )
+    assert rc == 0, err
+
+
 # ---------------------------------------------------------------------------
 # 1. apply deletes exactly the detector's delete-safe set
 # ---------------------------------------------------------------------------
@@ -374,11 +393,15 @@ def test_apply_deletes_exactly_the_delete_safe_set(
     expected = _build_fixture(db_path)
     before = _row_sets(db_path)
     backup = _make_backup(db_path, tmp_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
     report_path = tmp_path / "apply.json"
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     rc, out, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, report_path), capsys
+        _apply_args(db_path, tmp_path, backup, report_path,
+                    expected_plan=str(plan_path)), capsys
     )
     assert rc == 0, err
     after = _row_sets(db_path)
@@ -418,7 +441,8 @@ def test_apply_deletes_exactly_the_delete_safe_set(
     assert report["backup"]["bytes"] == backup.stat().st_size
     assert report["guards"] == {
         "production_db": False, "foreign_keys_enabled": True,
-        "expected_plan_used": False,
+        "expected_plan_used": True,
+        "backup_rebound_in_transaction": True,
     }
     assert report["plan"]["strategy_ids"] == expected["strategies"]
     assert report["plan"]["result_strategy_ids"] == expected[
@@ -450,10 +474,14 @@ def test_apply_is_idempotent(
 ) -> None:
     _build_fixture(db_path)
     backup = _make_backup(db_path, tmp_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, tmp_path / "apply1.json"),
+        _apply_args(db_path, tmp_path, backup, tmp_path / "apply1.json",
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 0, err
@@ -462,8 +490,13 @@ def test_apply_is_idempotent(
     # Re-verify a fresh restore point: after the first apply the target has
     # changed, so the original backup is now stale by design (blocker 3.3).
     backup2 = _make_backup(db_path, tmp_path, "backup2.db")
+    # And a fresh (now empty) reviewed plan of the cleaned state.
+    plan2_path = tmp_path / "plan2.json"
+    _gen_plan(db_path, repo_root, plan2_path, capsys)
+    assert json.loads(plan2_path.read_text())["strategy_ids"] == []
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup2, tmp_path / "apply2.json"),
+        _apply_args(db_path, tmp_path, backup2, tmp_path / "apply2.json",
+                    expected_plan=str(plan2_path)),
         capsys,
     )
     assert rc == 0, err
@@ -490,9 +523,13 @@ def test_foreign_key_integrity_after_apply(db_path: Path, tmp_path: Path,
                                            capsys: Any) -> None:
     _build_fixture(db_path)
     backup = _make_backup(db_path, tmp_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup), capsys
+        _apply_args(db_path, tmp_path, backup, expected_plan=str(plan_path)),
+        capsys,
     )
     assert rc == 0, err
 
@@ -536,27 +573,40 @@ def test_backup_verification_refusals(
 ) -> None:
     _build_fixture(db_path)
     before = _sha256(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    # Every scenario except missing-backup-flag still supplies a valid
+    # reviewed plan so the refusal demonstrably comes from the backup stage.
+    plan_path = tmp_path / "plan.json"
+    if scenario != "missing-backup-flag":
+        _gen_plan(db_path, repo_root, plan_path, capsys)
+        expected_plan = str(plan_path)
+    else:
+        expected_plan = None
 
     args: list[str] = []
     if scenario == "missing-backup-flag":
         args = ["--db", str(db_path), "--repo-root",
-                str(tmp_path / "repo-root"), "--apply"]
+                str(repo_root), "--apply"]
     elif scenario == "nonexistent-path":
-        args = _apply_args(db_path, tmp_path, tmp_path / "nope.db")
+        args = _apply_args(db_path, tmp_path, tmp_path / "nope.db",
+                           expected_plan=expected_plan)
     elif scenario == "not-sqlite":
         junk = tmp_path / "junk.db"
         junk.write_bytes(b"not a sqlite database at all" * 8)
-        args = _apply_args(db_path, tmp_path, junk)
+        args = _apply_args(db_path, tmp_path, junk,
+                           expected_plan=expected_plan)
     elif scenario == "wrong-sidecar":
         backup = _make_backup(
             db_path, tmp_path, sidecar="0" * 64,
         )
-        args = _apply_args(db_path, tmp_path, backup)
+        args = _apply_args(db_path, tmp_path, backup,
+                           expected_plan=expected_plan)
     elif scenario == "wrong-explicit-hex":
         backup = _make_backup(db_path, tmp_path)
         args = _apply_args(
             db_path, tmp_path, backup, backup_sha256="f" * 64,
+            expected_plan=expected_plan,
         )
     elif scenario == "different-schema":
         other = tmp_path / "other.db"
@@ -571,7 +621,8 @@ def test_backup_verification_refusals(
         src.backup(dst)
         dst.close()
         src.close()
-        args = _apply_args(db_path, tmp_path, tmp_path / "wrong-target.db")
+        args = _apply_args(db_path, tmp_path, tmp_path / "wrong-target.db",
+                           expected_plan=expected_plan)
 
     rc, out, err = _run_cli(args, capsys)
     assert rc == 2, err
@@ -591,14 +642,18 @@ def test_correct_sidecar_backup_applies(
     db_path: Path, tmp_path: Path, capsys: Any,
 ) -> None:
     _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
     backup = _make_backup(db_path, tmp_path)
     # Sidecar written after the backup exists (correct digest).
     (tmp_path / "backup.db.sha256").write_text(
         f"{_correct_sidecar(backup)}  {backup.name}\n", encoding="utf-8"
     )
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, tmp_path / "apply.json"),
+        _apply_args(db_path, tmp_path, backup, tmp_path / "apply.json",
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 0, err
@@ -699,11 +754,16 @@ def test_evidence_artifact_reference_preserves_duplicate_on_apply(
         encoding="utf-8",
     )
     backup = _make_backup(db_path, tmp_path)
+    # The plan must be generated AFTER the evidence artifacts exist: their
+    # references demote DUP1 to preserve, so the reviewed ids are [DUP2].
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
+    assert json.loads(plan_path.read_text())["strategy_ids"] == [DUP2]
 
     rc, _, err = _run_cli(
         ["--db", str(db_path), "--repo-root", str(repo_root), "--apply",
-         "--backup", str(backup), "--apply-report",
-         str(tmp_path / "apply.json")],
+         "--backup", str(backup), "--expected-plan", str(plan_path),
+         "--apply-report", str(tmp_path / "apply.json")],
         capsys,
     )
     assert rc == 0, err
@@ -771,10 +831,14 @@ def test_plan_artifact_is_read_only(
 def test_vacuum_opt_in(db_path: Path, tmp_path: Path, capsys: Any) -> None:
     _build_fixture(db_path)
     backup = _make_backup(db_path, tmp_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, tmp_path / "apply.json"),
+        _apply_args(db_path, tmp_path, backup, tmp_path / "apply.json",
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 0, err
@@ -783,11 +847,16 @@ def test_vacuum_opt_in(db_path: Path, tmp_path: Path, capsys: Any) -> None:
     }
 
     # Fresh restore point for the second apply (blocker 3.3: the original
-    # backup is stale once the first apply has changed the target).
+    # backup is stale once the first apply has changed the target) and a
+    # fresh empty plan of the already-clean state.
     backup_vac = _make_backup(db_path, tmp_path, "backup-vac.db")
+    plan_vac = tmp_path / "plan-vac.json"
+    _gen_plan(db_path, repo_root, plan_vac, capsys)
+    assert json.loads(plan_vac.read_text())["strategy_ids"] == []
     rc, _, err = _run_cli(
         _apply_args(db_path, tmp_path, backup_vac,
-                    tmp_path / "apply-vacuum.json") + ["--vacuum"],
+                    tmp_path / "apply-vacuum.json",
+                    expected_plan=str(plan_vac)) + ["--vacuum"],
         capsys,
     )
     assert rc == 0, err
@@ -813,13 +882,17 @@ def test_review_cohorts_never_deleted(
 ) -> None:
     _build_fixture(db_path, cross_run=True)
     backup = _make_backup(db_path, tmp_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     pre = _detect(db_path)
     assert pre["summary"]["cohorts"]["review-cross-run-lineage"] == 1
 
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, tmp_path / "apply.json"),
+        _apply_args(db_path, tmp_path, backup, tmp_path / "apply.json",
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 0, err
@@ -850,18 +923,24 @@ def test_empty_plan_apply_is_a_successful_no_op(
     """A DB with nothing delete-safe applies as an exit-0 empty-plan no-op."""
     _build_fixture(db_path)
     backup = _make_backup(db_path, tmp_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, tmp_path / "pre.json"), capsys
+        _apply_args(db_path, tmp_path, backup, tmp_path / "pre.json",
+                    expected_plan=str(plan_path)), capsys
     )
     assert rc == 0, err
     assert _detect(db_path)["summary"]["strategies"]["delete-safe"] == 0
 
-    # Second apply over an already-clean DB: empty plan, still a success.
+    # Second apply over an already-clean DB: a fresh empty reviewed plan.
     clean_backup = _make_backup(db_path, tmp_path, name="clean.db")
+    clean_plan = tmp_path / "clean-plan.json"
+    _gen_plan(db_path, repo_root, clean_plan, capsys)
     rc, out, err = _run_cli(
         _apply_args(db_path, tmp_path, clean_backup,
-                    tmp_path / "noop.json"),
+                    tmp_path / "noop.json", expected_plan=str(clean_plan)),
         capsys,
     )
     assert rc == 0, err
@@ -880,25 +959,34 @@ def test_explicit_backup_sha256_forms(
     """The explicit value wins over the sidecar; the checksum-file form is
     accepted too."""
     _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
     # A deliberately WRONG sidecar, to prove the explicit value overrides it.
     backup = _make_backup(db_path, tmp_path, sidecar="0" * 64)
     digest = _correct_sidecar(backup)
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, backup_sha256=digest), capsys
+        _apply_args(db_path, tmp_path, backup, backup_sha256=digest,
+                    expected_plan=str(plan_path)), capsys
     )
     assert rc == 0, err
 
     # The already-clean DB re-applied with the checksum-FILE form: a fresh
-    # backup plus a sha256sum-style checksum file passed via --backup-sha256.
+    # backup plus a sha256sum-style checksum file passed via --backup-sha256,
+    # and a fresh empty reviewed plan.
     backup2 = _make_backup(db_path, tmp_path, name="second.db")
+    plan2_path = tmp_path / "plan2.json"
+    _gen_plan(db_path, repo_root, plan2_path, capsys)
+    assert json.loads(plan2_path.read_text())["strategy_ids"] == []
     checksum_file = tmp_path / "checksums.txt"
     checksum_file.write_text(
         f"{_correct_sidecar(backup2)}  {backup2.name}\n", encoding="utf-8"
     )
     rc, _, err = _run_cli(
         _apply_args(db_path, tmp_path, backup2,
-                    backup_sha256=str(checksum_file)),
+                    backup_sha256=str(checksum_file),
+                    expected_plan=str(plan2_path)),
         capsys,
     )
     assert rc == 0, err
@@ -916,6 +1004,18 @@ def test_cli_subprocess_apply(
     backup = _make_backup(db_path, tmp_path)
     repo_root = tmp_path / "repo-root"
     repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "detect_issue28_duplicates.py"),
+            "--db", str(db_path),
+            "--repo-root", str(repo_root),
+            "--plan", str(plan_path),
+        ],
+        capture_output=True, text=True, cwd=str(SCRIPTS.parent),
+    )
+    assert proc.returncode == 0, proc.stderr
     base = [
         sys.executable,
         str(SCRIPTS / "detect_issue28_duplicates.py"),
@@ -923,6 +1023,7 @@ def test_cli_subprocess_apply(
         "--repo-root", str(repo_root),
         "--apply",
         "--backup", str(backup),
+        "--expected-plan", str(plan_path),
     ]
 
     proc = subprocess.run(
@@ -933,6 +1034,19 @@ def test_cli_subprocess_apply(
     assert "strategy_results=1" in proc.stdout
     assert DUP1 not in _table_ids(db_path, "strategies", "id")
 
+    # Rerun over the cleaned DB: a fresh empty plan is the reviewed artifact.
+    plan_rerun = tmp_path / "plan-rerun.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "detect_issue28_duplicates.py"),
+            "--db", str(db_path),
+            "--repo-root", str(repo_root),
+            "--plan", str(plan_rerun),
+        ],
+        capture_output=True, text=True, cwd=str(SCRIPTS.parent),
+    )
+    assert proc.returncode == 0, proc.stderr
     rerun_base = [
         sys.executable,
         str(SCRIPTS / "detect_issue28_duplicates.py"),
@@ -940,6 +1054,7 @@ def test_cli_subprocess_apply(
         "--repo-root", str(repo_root),
         "--apply",
         "--backup", str(_make_backup(db_path, tmp_path, "backup-rerun.db")),
+        "--expected-plan", str(plan_rerun),
     ]
     rerun = subprocess.run(
         rerun_base, capture_output=True, text=True, cwd=str(SCRIPTS.parent)

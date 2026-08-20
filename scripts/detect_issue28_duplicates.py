@@ -107,7 +107,17 @@ exactly the rows the in-transaction ``detect()`` classifies
   unless the backup exists, is a non-empty SQLite file, passes
   ``PRAGMA quick_check``, matches its sha256 sidecar / explicit
   ``--backup-sha256`` value (explicit wins), and has the same user-table
-  set as the target DB.
+  set and logical content as the target DB.  The backup↔target
+  logical-content binding is additionally re-verified under
+  ``BEGIN IMMEDIATE`` before any write (R2 review 4978996319), closing the
+  preflight→transaction TOCTOU window.
+* **Operator-reviewed exact plan required.**  ``--apply`` requires
+  ``--expected-plan PATH`` — a ``--plan`` artifact reviewed by the operator
+  — and refuses (exit 2) without one, for programmatic callers too.  The
+  artifact must carry the Phase-2 plan shape (``tool``, ``mode=plan``,
+  matching ``report_version``, non-empty ``repo_root``), its recorded repo
+  root must match the explicit ``--repo-root`` passed at apply time, and
+  the in-transaction computed plan must equal it exactly.
 * **Production DB hard guard.**  ``--apply`` refuses (exit 2) when the
   target resolves to a production-shaped path — ``trader.db`` inside a
   ``data/`` directory whose parent looks like a repo checkout (has
@@ -148,9 +158,12 @@ Usage:
         [--db PATH] [--repo-root PATH] [--json PATH] [--markdown PATH]
         [--plan PATH]
 
-    # guarded apply (refuses on production DB / unverified backup)
+    # guarded apply (refuses on production DB / unverified backup / missing
+    # or mismatched reviewed plan); --expected-plan and an explicit
+    # --repo-root matching the plan's recorded repo root are REQUIRED
     python scripts/detect_issue28_duplicates.py --apply
         --db PATH --backup PATH [--backup-sha256 VALUE] [--vacuum]
+        --expected-plan PATH --repo-root PATH
         [--apply-report PATH] [--json PATH] [--markdown PATH]
 
 Written reports are sanitized (credential-shaped strings redacted, database
@@ -173,6 +186,11 @@ from pathlib import Path
 
 REPORT_VERSION = 3
 APPLY_REPORT_VERSION = 1
+# Self-describing plan-artifact provenance (R2 review 4978996319): a plan
+# loaded by --expected-plan must prove it was produced by this tool, in plan
+# mode, at the current apply-report version.
+PLAN_TOOL = "detect_issue28_duplicates"
+PLAN_MODE = "plan"
 ISSUE28_FIX_COMMIT = "888764cd4ed34e2594ab2bef9d58aeb983b308fd"
 # Author date of 888764c: 2026-08-09 22:34:22 +0800 == 14:34:22 UTC.
 ISSUE28_FIX_UTC = "2026-08-09T14:34:22Z"
@@ -1417,6 +1435,36 @@ def _load_expected_plan(plan_path: str | Path) -> dict:
         for key, value in plan["plan_counts"].items():
             plan.setdefault(key, value)
 
+    # Validate the artifact shape: it must really be a Phase-2 --plan artifact
+    # (R2 review 4978996319).  A hand-written or wrong-tool JSON that happens
+    # to carry the right keys is not an operator-reviewed plan.
+    if plan.get("tool") != PLAN_TOOL:
+        raise Refused(
+            f"expected plan {path.name} was not produced by {PLAN_TOOL} "
+            f"(tool={plan.get('tool')!r}) — refusing: only a reviewed "
+            "--plan artifact may drive apply"
+        )
+    if plan.get("mode") != PLAN_MODE:
+        raise Refused(
+            f"expected plan {path.name} is not a {PLAN_MODE!r}-mode artifact "
+            f"(mode={plan.get('mode')!r}) — refusing: only a reviewed dry-run "
+            "--plan artifact may drive apply"
+        )
+    if plan.get("report_version") != APPLY_REPORT_VERSION:
+        raise Refused(
+            f"expected plan {path.name} carries report_version="
+            f"{plan.get('report_version')!r} but apply expects "
+            f"{APPLY_REPORT_VERSION} — refusing: regenerate and re-review the "
+            "plan with matching tool versions"
+        )
+    plan_repo_root = plan.get("repo_root")
+    if not isinstance(plan_repo_root, str) or not plan_repo_root.strip():
+        raise Refused(
+            f"expected plan {path.name} has no repo_root provenance "
+            f"(repo_root={plan_repo_root!r}) — refusing: the reviewed "
+            "evidence-scan context is unknown"
+        )
+
     # Validate the plan structure
     required_keys = {
         "strategy_ids", "result_strategy_ids", "research_ids",
@@ -1569,9 +1617,45 @@ def _assert_no_retained_strategy_references(
             )
 
 
+def _rebind_backup_to_locked_target(
+    tx_conn: sqlite3.Connection, backup_path: Path
+) -> str:
+    """Re-verify the backup↔target logical-content binding under the write
+    lock (R2 review TOCTOU): verify_backup() compared digests outside any
+    lock; the target may have drifted between preflight and this
+    transaction. Recompute both logical digests with the lock held and
+    refuse on drift — zero writes."""
+    try:
+        b_conn = sqlite3.connect(f"file:{backup_path}?mode=ro", uri=True)
+    except sqlite3.Error as exc:
+        raise Refused(
+            f"backup cannot be re-opened under the write lock "
+            f"({backup_path.name}): {exc}"
+        ) from exc
+    try:
+        backup_digest = _logical_content_digest(b_conn)
+    except sqlite3.Error as exc:
+        raise Refused(
+            f"backup logical digest failed under the write lock "
+            f"({backup_path.name}): {exc}"
+        ) from exc
+    finally:
+        b_conn.close()
+    target_digest = _logical_content_digest(tx_conn)
+    if backup_digest != target_digest:
+        raise Refused(
+            f"backup no longer matches the target state under the write lock "
+            f"(logical sha256: backup {backup_digest[:12]}…, target "
+            f"{target_digest[:12]}…) — the target changed between backup "
+            "verification and the transaction; refusing with zero writes; "
+            "re-create the backup from the current target"
+        )
+    return target_digest
+
+
 def run_apply(
     db_path: str | Path,
-    repo_root: Path,
+    repo_root: Path | str | None,
     backup: str | Path,
     backup_sha256: str | None,
     vacuum: bool,
@@ -1579,8 +1663,10 @@ def run_apply(
 ) -> tuple[dict, dict]:
     """Run the guarded cleanup. Returns ``(apply_report, post_detect_report)``.
 
-    Raises :class:`Refused` (exit 2) before any write and :class:`ApplyError`
-    (exit 3) on any in-transaction or post-commit invariant failure.
+    Raises :class:`Refused` (exit 2) before any write — including when the
+    operator-reviewed ``expected_plan`` or an explicit ``repo_root`` is
+    missing/mismatched — and :class:`ApplyError` (exit 3) on any
+    in-transaction or post-commit invariant failure.
     """
     db_path = Path(db_path)
     if is_production_db(db_path):
@@ -1588,6 +1674,34 @@ def run_apply(
             f"{db_path} is a production-shaped database (data/trader.db "
             "inside a repo checkout); applying to production is disabled by "
             "a hard guard in this phase"
+        )
+    if repo_root is None or not str(repo_root).strip():
+        raise Refused(
+            "apply requires an explicit --repo-root (the reviewed repo/evidence "
+            "context); no default is applied in apply mode"
+        )
+    if expected_plan is None or not str(expected_plan).strip():
+        raise Refused(
+            "run_apply requires an operator-reviewed expected plan "
+            "(--expected-plan PATH); refusing: apply without a reviewed exact "
+            "plan is disabled"
+        )
+
+    # Blocker 1 / R2 review: load and validate the operator-reviewed plan
+    # (fail fast, before any write connection is opened).
+    loaded_expected_plan = _load_expected_plan(expected_plan)
+
+    # Bind the runtime evidence context to the reviewed one: the plan's ids
+    # were reviewed against a specific repo root (evidence roots, audit
+    # payloads); scanning a different tree silently changes delete-safety.
+    plan_repo_root = Path(loaded_expected_plan["repo_root"])
+    runtime_repo_root = Path(repo_root)
+    if plan_repo_root.resolve() != runtime_repo_root.resolve():
+        raise Refused(
+            f"repo/evidence context mismatch: the reviewed plan was generated "
+            f"against repo root {plan_repo_root} but apply runs with "
+            f"{runtime_repo_root} — refusing (evidence-scan context must match "
+            "the reviewed artifact)"
         )
 
     try:
@@ -1600,12 +1714,6 @@ def run_apply(
         target_conn.close()
 
     backup_info = verify_backup(backup, backup_sha256, target_tables, db_path)
-
-    # Blocker 1: load and validate the operator-reviewed plan (fail fast,
-    # before any write connection is opened).
-    loaded_expected_plan = None
-    if expected_plan:
-        loaded_expected_plan = _load_expected_plan(expected_plan)
 
     conn = sqlite3.connect(db_path, isolation_level=None)
     conn.row_factory = sqlite3.Row
@@ -1628,7 +1736,14 @@ def run_apply(
             "guards": {
                 "production_db": False,
                 "foreign_keys_enabled": True,
-                "expected_plan_used": expected_plan is not None,
+                # An operator-reviewed exact plan is a hard precondition of
+                # apply (R2 review 4978996319): run_apply refuses earlier
+                # without one, so this is always True here.
+                "expected_plan_used": True,
+                # The backup↔target logical-content binding is re-verified
+                # under BEGIN IMMEDIATE, closing the preflight→transaction
+                # TOCTOU window (R2 review 4978996319).
+                "backup_rebound_in_transaction": True,
             },
             "plan": None,
             "deleted": {"strategy_results": 0, "strategies": 0, "research_runs": 0},
@@ -1640,15 +1755,20 @@ def run_apply(
 
         conn.execute("BEGIN IMMEDIATE")
         try:
+            # Re-bind the backup to the now-locked target BEFORE any write:
+            # verify_backup() compared logical digests outside any lock, so
+            # the target may have drifted between preflight and here.
+            _rebind_backup_to_locked_target(conn, Path(backup))
+
             # The plan is computed from the exact state being modified: the
             # detector runs on this connection, inside this transaction.
             report = detect(conn, db_path=db_path, repo_root=repo_root)
             plan = _plan_from_report(report)
             apply_report["plan"] = plan
 
-            # Blocker 1: Compare with expected plan if provided
-            if loaded_expected_plan:
-                _compare_plans(plan, loaded_expected_plan, Path(expected_plan))
+            # Blocker 1: the computed plan must match the reviewed plan
+            # exactly; any drift is a hard refusal.
+            _compare_plans(plan, loaded_expected_plan, Path(expected_plan))
 
             _assert_no_retained_strategy_references(conn, plan)
 
@@ -1742,13 +1862,20 @@ def build_plan_artifact(
 ) -> dict:
     """Sanitized, read-only apply-plan artifact for ``--plan``."""
     plan = _plan_from_report(report)
+    try:
+        db_sha256 = _sha256_file(Path(db_path))
+    except OSError:
+        # Provenance only (never validated at apply time): a transient read
+        # failure must not break the read-only dry run.
+        db_sha256 = None
     artifact = {
-        "tool": "detect_issue28_duplicates",
-        "mode": "plan",
+        "tool": PLAN_TOOL,
+        "mode": PLAN_MODE,
         "report_version": APPLY_REPORT_VERSION,
         "issue": "#45 Phase 2 (refs #28)",
         "db_path": Path(db_path).name,
         "repo_root": str(Path(repo_root)) if repo_root is not None else None,
+        "db_sha256": db_sha256,
         "generated_at": report["generated_at"],
         "summary": report["summary"],
         "strategy_ids": plan["strategy_ids"],
@@ -1863,7 +1990,8 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help=(
             "Delete exactly the detector's delete-safe rows. Requires "
-            "--backup; refuses on production databases."
+            "--backup, --expected-plan and an explicit --repo-root; refuses "
+            "on production databases."
         ),
     )
     parser.add_argument(
@@ -1881,8 +2009,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--expected-plan",
         help=(
-            "Path to a previously reviewed plan artifact (--plan output). "
-            "Apply will verify the computed plan matches exactly before any deletion."
+            "Path to a previously reviewed plan artifact (--plan output); "
+            "REQUIRED with --apply. Apply verifies the computed plan matches "
+            "exactly before any deletion."
         ),
     )
     parser.add_argument(
@@ -1912,10 +2041,15 @@ def main(argv: list[str] | None = None) -> int:
             file=sys.stderr,
         )
 
-    repo_root = Path(args.repo_root) if args.repo_root else _default_repo_root(args.db)
-
     if args.apply:
-        return _run_cli_apply(args, repo_root)
+        # No silent repo-root default in apply mode: pass the raw explicit
+        # value through and let run_apply fail closed when it is missing.
+        explicit = (
+            args.repo_root if (args.repo_root and str(args.repo_root).strip())
+            else None
+        )
+        return _run_cli_apply(args, Path(explicit) if explicit else None)
+    repo_root = Path(args.repo_root) if args.repo_root else _default_repo_root(args.db)
 
     conn = connect_read_only(args.db)
     try:
@@ -1965,7 +2099,7 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
-def _run_cli_apply(args: argparse.Namespace, repo_root: Path) -> int:
+def _run_cli_apply(args: argparse.Namespace, repo_root: Path | None) -> int:
     """Apply-mode CLI driver: guards first, then the guarded cleanup."""
     if not args.backup:
         print(

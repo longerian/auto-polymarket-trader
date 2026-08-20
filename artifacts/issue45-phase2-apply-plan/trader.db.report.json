@@ -7434,7 +7434,7 @@
             "audit_events",
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
             "attempt_kind": "base",
@@ -7450,7 +7450,7 @@
           "proposed_action": "preserve",
           "reason": "referenced by durable evidence (audit_events, workflow_stage_attempts) — Eval/ResearchBench/paired-evaluator/audit lineage must stay reproducible",
           "research_id": "daily-20260818T040214Z-m011",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T04:01:40Z",
           "status": "superseded",
           "strategy_definition": {
             "id": 4,
@@ -7475,7 +7475,7 @@
             "audit_events",
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
             "attempt_kind": "t24",
@@ -7491,7 +7491,7 @@
           "proposed_action": "preserve",
           "reason": "cohort survivor: active lineage head (status=candidate, newest non-superseded row kept by the 888764c supersede semantics)",
           "research_id": "daily-20260818T040214Z-m011-t24-9d741f337acd",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T04:01:40Z",
           "status": "candidate",
           "strategy_definition": {
             "id": 4,
@@ -8711,8 +8711,8 @@
       {
         "kind": "db-payload",
         "label": "audit_events",
-        "refs_found": 166,
-        "rows_scanned": 696
+        "refs_found": 171,
+        "rows_scanned": 701
       },
       {
         "kind": "db-payload",
@@ -8783,7 +8783,7 @@
       }
     ]
   },
-  "generated_at": "2026-08-20T04:10:28.846884+00:00",
+  "generated_at": "2026-08-20T04:44:50.189804+00:00",
   "issue": "#45 (refs #28)",
   "issue28_fix": {
     "commit": "888764cd4ed34e2594ab2bef9d58aeb983b308fd",
@@ -11094,6 +11094,66 @@
       "research_id": "daily-20260817T220037Z-m002"
     },
     {
+      "created_at": "2026-08-20T04:28:09.492702Z",
+      "evidence_references": [],
+      "market_id": "3414410",
+      "phase": "T24",
+      "proposed_action": "preserve",
+      "reason": "referenced by at least one retained strategy",
+      "referenced_by_strategies": [
+        "daily-20260820T040251Z-m001-t24-072f7ff31ea3-1_1_1-conservative"
+      ],
+      "research_id": "daily-20260820T040251Z-m001-t24-072f7ff31ea3"
+    },
+    {
+      "created_at": "2026-08-20T04:28:09.492702Z",
+      "evidence_references": [],
+      "market_id": "3414490",
+      "phase": "T24",
+      "proposed_action": "preserve",
+      "reason": "referenced by at least one retained strategy",
+      "referenced_by_strategies": [
+        "daily-20260820T040251Z-m002-t24-072f7ff31ea3-1_1_1-conservative"
+      ],
+      "research_id": "daily-20260820T040251Z-m002-t24-072f7ff31ea3"
+    },
+    {
+      "created_at": "2026-08-20T04:28:09.492702Z",
+      "evidence_references": [],
+      "market_id": "3416124",
+      "phase": "T24",
+      "proposed_action": "preserve",
+      "reason": "referenced by at least one retained strategy",
+      "referenced_by_strategies": [
+        "daily-20260820T040251Z-m003-t24-072f7ff31ea3-1_1_1-conservative"
+      ],
+      "research_id": "daily-20260820T040251Z-m003-t24-072f7ff31ea3"
+    },
+    {
+      "created_at": "2026-08-20T04:28:09.492702Z",
+      "evidence_references": [],
+      "market_id": "3422392",
+      "phase": "T24",
+      "proposed_action": "preserve",
+      "reason": "referenced by at least one retained strategy",
+      "referenced_by_strategies": [
+        "daily-20260820T040251Z-m006-t24-072f7ff31ea3-1_1_1-conservative"
+      ],
+      "research_id": "daily-20260820T040251Z-m006-t24-072f7ff31ea3"
+    },
+    {
+      "created_at": "2026-08-20T04:28:09.492702Z",
+      "evidence_references": [],
+      "market_id": "3452516",
+      "phase": "T24",
+      "proposed_action": "preserve",
+      "reason": "referenced by at least one retained strategy",
+      "referenced_by_strategies": [
+        "daily-20260820T040251Z-m004-t24-072f7ff31ea3-1_1_1-conservative"
+      ],
+      "research_id": "daily-20260820T040251Z-m004-t24-072f7ff31ea3"
+    },
+    {
       "created_at": "2026-08-18T17:02:55.204670Z",
       "evidence_references": [],
       "market_id": "3545709",
@@ -13058,6 +13118,26 @@
       "strategy_id": "daily-20260818T040214Z-m009-t24-9d741f337acd-1_1_1-conservative"
     },
     {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381908",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T04:01:40Z",
+      "strategy_id": "daily-20260818T040214Z-m011-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381908",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T04:01:40Z",
+      "strategy_id": "daily-20260818T040214Z-m011-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
       "decision_hit": 1,
       "decision_phase": "T24",
       "execution_status": "not_executed",
@@ -13113,25 +13193,25 @@
       "issue28-pattern": 35,
       "multi_row": 38,
       "review-cross-run-lineage": 3,
-      "total": 94
+      "total": 99
     },
     "research_runs": {
       "delete-safe": 13,
-      "preserve": 184,
+      "preserve": 189,
       "requires-human-review": 15,
-      "total": 212
+      "total": 217
     },
     "strategies": {
       "delete-safe": 13,
-      "preserve": 188,
+      "preserve": 193,
       "requires-human-review": 15,
-      "total": 216
+      "total": 221
     },
     "strategy_results": {
       "delete-safe": 10,
-      "preserve": 157,
+      "preserve": 159,
       "requires-human-review": 9,
-      "total": 176
+      "total": 178
     }
   },
   "tool": "detect_issue28_duplicates"

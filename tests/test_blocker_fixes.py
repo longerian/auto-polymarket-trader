@@ -4,6 +4,8 @@ These tests cover:
 - Blocker 1: --expected-plan exact match enforcement
 - Blocker 2: Convergence check before COMMIT (forced non-convergence rollback)
 - Blocker 3: Strict backup verification (no checksum, same file, stale/wrong backup)
+- R2 review (4978996319): --expected-plan/--repo-root as hard preconditions,
+  plan-artifact shape validation, and the backup↔target TOCTOU re-bind.
 """
 
 import hashlib
@@ -12,6 +14,8 @@ import sqlite3
 import sys
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 # Import from parent test file
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -24,6 +28,7 @@ from test_issue28_apply import (  # noqa: E402
     EXPECTED_STRATEGY_IDS,
     _build_fixture,
     _correct_sidecar,
+    _gen_plan,
     _make_backup,
     _open_rw,
     _rid,
@@ -269,14 +274,18 @@ def test_blocker_3_backup_no_checksum_refused(
 ) -> None:
     """Apply refuses when backup has no checksum (no explicit, no sidecar)."""
     _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     # Make backup WITHOUT sidecar and without --backup-sha256
     backup = _make_backup(db_path, tmp_path, sidecar=None, write_sidecar=False)
     assert not (tmp_path / "backup.db.sha256").exists()
 
     rc, out, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup),
+        _apply_args(db_path, tmp_path, backup,
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 2  # EXIT_REFUSED
@@ -289,7 +298,10 @@ def test_blocker_3_backup_same_file_refused(
 ) -> None:
     """Apply refuses when backup points to the same file as target."""
     _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     # Create a hardlink to the same file (same inode)
     backup = tmp_path / "backup.db"
@@ -297,7 +309,8 @@ def test_blocker_3_backup_same_file_refused(
 
     # Try to apply - should refuse
     rc, out, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, backup_sha256="f" * 64),
+        _apply_args(db_path, tmp_path, backup, backup_sha256="f" * 64,
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 2  # EXIT_REFUSED
@@ -310,7 +323,12 @@ def test_blocker_3_backup_stale_wrong_content_refused(
 ) -> None:
     """Apply refuses when backup has same schema but wrong content digest."""
     _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    # Reviewed plan of the fixture state: adding a market afterwards does not
+    # change the delete-safe ids, so this plan stays valid for the refusal.
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     # Create a backup with the right schema but different content
     # (create a new DB with same schema but different data)
@@ -353,7 +371,8 @@ def test_blocker_3_backup_stale_wrong_content_refused(
 
     # Now the checksum in the sidecar matches the WRONG state
     rc, out, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup),
+        _apply_args(db_path, tmp_path, backup,
+                    expected_plan=str(plan_path)),
         capsys,
     )
     assert rc == 2  # EXIT_REFUSED
@@ -366,7 +385,10 @@ def test_blocker_3_backup_explicit_checksum_works(
 ) -> None:
     """Explicit --backup-sha256 takes precedence and allows apply."""
     expected = _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     backup = _make_backup(db_path, tmp_path)
     correct_digest = _correct_sidecar(backup)
@@ -382,6 +404,7 @@ def test_blocker_3_backup_explicit_checksum_works(
             db_path, tmp_path, backup,
             tmp_path / "apply.json",
             backup_sha256=correct_digest,
+            expected_plan=str(plan_path),
         ),
         capsys,
     )
@@ -452,9 +475,13 @@ def test_blocker_2_real_forced_nonconvergence_rollback(
     import detect_issue28_duplicates as det
 
     _build_fixture(db_path)
-    (tmp_path / "repo-root").mkdir()
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
 
     before = _row_sets(db_path)
+
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
 
     backup = _make_backup(db_path, tmp_path)
     (tmp_path / "backup.db.sha256").write_text(
@@ -478,10 +505,11 @@ def test_blocker_2_real_forced_nonconvergence_rollback(
     try:
         det.run_apply(
             db_path,
-            tmp_path / "repo-root",
+            repo_root,
             backup,
             None,
             vacuum=False,
+            expected_plan=str(plan_path),
         )
         raised = None
     except det.ApplyError as exc:
@@ -494,3 +522,231 @@ def test_blocker_2_real_forced_nonconvergence_rollback(
     # Transaction rolled back: nothing deleted, DB logically identical
     after = _row_sets(db_path)
     assert after == before
+
+
+# ---------------------------------------------------------------------------
+# R2 review (4978996319) regressions
+# ---------------------------------------------------------------------------
+
+
+def test_r2_run_apply_without_expected_plan_refused(
+    db_path: Path, tmp_path: Path,
+) -> None:
+    """Programmatic run_apply() without an expected plan refuses (R2 P0)."""
+    import detect_issue28_duplicates as det
+
+    _build_fixture(db_path)
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    backup = _make_backup(db_path, tmp_path)
+
+    before_rows = _row_sets(db_path)
+    before_sha = _sha256(db_path)
+
+    with pytest.raises(det.Refused, match=r"expected[- ]plan"):
+        det.run_apply(
+            db_path,
+            repo_root,
+            backup,
+            None,
+            vacuum=False,
+        )
+
+    # Zero writes.
+    assert _row_sets(db_path) == before_rows
+    assert _sha256(db_path) == before_sha
+
+
+def test_r2_cli_missing_expected_plan_refused(
+    db_path: Path, tmp_path: Path, capsys: Any,
+) -> None:
+    """CLI --apply without --expected-plan refuses with exit 2."""
+    _build_fixture(db_path)
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    backup = _make_backup(db_path, tmp_path)
+
+    before_rows = _row_sets(db_path)
+    before_sha = _sha256(db_path)
+
+    rc, _, err = _run_cli(_apply_args(db_path, tmp_path, backup), capsys)
+    assert rc == 2
+    assert "refused" in err
+    assert "expected" in err.lower()
+    assert _row_sets(db_path) == before_rows
+    assert _sha256(db_path) == before_sha
+
+
+@pytest.mark.parametrize("repo_root_value", [None, ""])
+def test_r2_missing_repo_root_refused(
+    db_path: Path, tmp_path: Path, capsys: Any, repo_root_value: str | None,
+) -> None:
+    """Apply with no (or empty) --repo-root refuses; no silent default."""
+    _build_fixture(db_path)
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
+    backup = _make_backup(db_path, tmp_path)
+
+    before_rows = _row_sets(db_path)
+    before_sha = _sha256(db_path)
+
+    args = [
+        "--db", str(db_path), "--apply", "--backup", str(backup),
+        "--expected-plan", str(plan_path),
+    ]
+    if repo_root_value is not None:
+        args += ["--repo-root", repo_root_value]
+
+    rc, _, err = _run_cli(args, capsys)
+    assert rc == 2
+    assert "refused" in err
+    assert "repo-root" in err or "repo root" in err
+    assert _row_sets(db_path) == before_rows
+    assert _sha256(db_path) == before_sha
+
+
+def test_r2_wrong_repo_root_refused(
+    db_path: Path, tmp_path: Path, capsys: Any,
+) -> None:
+    """A repo root differing from the plan's recorded one refuses."""
+    _build_fixture(db_path)
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
+    backup = _make_backup(db_path, tmp_path)
+
+    other_root = tmp_path / "other-root"
+    other_root.mkdir()
+
+    before_rows = _row_sets(db_path)
+    before_sha = _sha256(db_path)
+
+    args = [
+        "--db", str(db_path), "--apply", "--backup", str(backup),
+        "--expected-plan", str(plan_path),
+        "--repo-root", str(other_root),
+    ]
+    rc, _, err = _run_cli(args, capsys)
+    assert rc == 2
+    assert "refused" in err
+    assert "repo/evidence context" in err
+    assert _row_sets(db_path) == before_rows
+    assert _sha256(db_path) == before_sha
+
+
+@pytest.mark.parametrize(
+    "corrupt",
+    [
+        pytest.param(("tool", "other-tool"), id="wrong-tool"),
+        pytest.param(("mode", "apply"), id="wrong-mode"),
+        pytest.param(("report_version", 99), id="wrong-report-version"),
+        pytest.param(("repo_root", None), id="missing-repo-root"),
+    ],
+)
+def test_r2_plan_artifact_shape_validation(
+    db_path: Path, tmp_path: Path, capsys: Any, corrupt: tuple[str, Any],
+) -> None:
+    """A plan artifact with corrupted provenance fields refuses."""
+    _build_fixture(db_path)
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
+    backup = _make_backup(db_path, tmp_path)
+
+    key, value = corrupt
+    plan = json.loads(plan_path.read_text())
+    if value is None:
+        plan.pop(key, None)
+    else:
+        plan[key] = value
+    bad_plan = tmp_path / "bad-plan.json"
+    bad_plan.write_text(json.dumps(plan), encoding="utf-8")
+
+    before_rows = _row_sets(db_path)
+    before_sha = _sha256(db_path)
+
+    rc, _, err = _run_cli(
+        _apply_args(db_path, tmp_path, backup,
+                    expected_plan=str(bad_plan)),
+        capsys,
+    )
+    assert rc == 2
+    assert "refused" in err
+    assert key in err
+    assert _row_sets(db_path) == before_rows
+    assert _sha256(db_path) == before_sha
+
+
+def test_r2_backup_toctou_drift_refused(
+    db_path: Path, tmp_path: Path, capsys: Any, monkeypatch: Any,
+) -> None:
+    """Target drift between preflight and BEGIN IMMEDIATE refuses (TOCTOU).
+
+    verify_backup() passes (the mutation happens after it returns), so only
+    the in-transaction re-bind catches the drift — with zero writes.
+    """
+    import detect_issue28_duplicates as det
+
+    _build_fixture(db_path)
+    repo_root = tmp_path / "repo-root"
+    repo_root.mkdir()
+    plan_path = tmp_path / "plan.json"
+    _gen_plan(db_path, repo_root, plan_path, capsys)
+
+    before = _row_sets(db_path)
+
+    backup = _make_backup(db_path, tmp_path)
+    (tmp_path / "backup.db.sha256").write_text(
+        f"{_correct_sidecar(backup)}  backup.db\n", encoding="utf-8"
+    )
+
+    real_verify_backup = det.verify_backup
+
+    def drifting_verify_backup(*verify_args, **verify_kwargs):
+        info = real_verify_backup(*verify_args, **verify_kwargs)
+        # verify_backup has just confirmed backup ≡ target; mutate the target
+        # through a separate connection before run_apply takes the write lock.
+        drift = sqlite3.connect(db_path)
+        try:
+            drift.execute(
+                "INSERT INTO markets(market_id, event_id, league, title,"
+                " starts_at, rules, rules_verified, neg_risk, payload_json)"
+                " VALUES ('toctou-drift', 'ev', 'epl', 'm',"
+                " '2026-08-16T00:00:00Z', 'r', 1, 0, '{}')"
+            )
+            drift.commit()
+        finally:
+            drift.close()
+        return info
+
+    monkeypatch.setattr(det, "verify_backup", drifting_verify_backup)
+
+    try:
+        det.run_apply(
+            db_path,
+            repo_root,
+            backup,
+            None,
+            vacuum=False,
+            expected_plan=str(plan_path),
+        )
+        raised = None
+    except det.Refused as exc:
+        raised = exc
+    assert raised is not None, "backup↔target drift must raise Refused"
+    assert "write lock" in str(raised)
+    assert "no longer matches" in str(raised)
+
+    monkeypatch.undo()
+
+    # Zero writes: the drifted row stays (it is a legitimate concurrent
+    # write), but nothing the plan described was deleted.
+    after = _row_sets(db_path)
+    assert after["strategies"] == before["strategies"]
+    assert after["strategy_results"] == before["strategy_results"]
+    assert after["research_runs"] == before["research_runs"]
+    assert {DUP1, DUP2} <= after["strategies"]

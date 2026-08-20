@@ -1,20 +1,20 @@
 # Issue #28 duplicate cohort — read-only dry-run report
 
 - DB: `trader.db`
-- Generated (UTC): 2026-08-20T04:10:28.846884+00:00
+- Generated (UTC): 2026-08-20T04:44:50.189804+00:00
 - Reference fix commit: `888764cd4ed34e2594ab2bef9d58aeb983b308fd` (2026-08-09T14:34:22Z, informational only)
 
 ## Proposed actions by table
 
 | table | total | preserve | delete-safe | requires-human-review |
 |---|---|---|---|---|
-| `strategies` | 216 | 188 | 13 | 15 |
-| `strategy_results` | 176 | 157 | 10 | 9 |
-| `research_runs` | 212 | 184 | 13 | 15 |
+| `strategies` | 221 | 193 | 13 | 15 |
+| `strategy_results` | 178 | 159 | 10 | 9 |
+| `research_runs` | 217 | 189 | 13 | 15 |
 
 ## Cohorts
 
-- total (market, phase) cohorts: 94
+- total (market, phase) cohorts: 99
 - multi-row cohorts: 38
 - `issue28-pattern`: 35
 - `review-cross-run-lineage`: 3
@@ -28,7 +28,7 @@
 
 | source | kind | status | files/rows | errors |
 |---|---|---|---|---|
-| `audit_events` | db-payload | scanned | 696 | — |
+| `audit_events` | db-payload | scanned | 701 | — |
 | `workflow_stage_attempts` | db-payload | scanned | 70 | — |
 | `diagnostics` | db-payload | scanned | 32 | — |
 | `diagnostic_events` | db-payload | scanned | 419 | — |
