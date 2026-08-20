@@ -1,6 +1,6 @@
 {
   "db_path": "trader.db",
-  "generated_at": "2026-08-20T01:43:35.349421+00:00",
+  "generated_at": "2026-08-20T04:10:28.846884+00:00",
   "issue": "#45 Phase 2 (refs #28)",
   "mode": "plan",
   "notes": {
@@ -13,6 +13,7 @@
     "strategies": 13,
     "strategy_results": 10
   },
+  "repo_root": "/home/longerian/Documents/auto-polymarket-trader",
   "report_version": 1,
   "research_ids": [
     "daily-20260808T045913Z-m001-t24-c2ddb4b29ce4",
@@ -77,9 +78,9 @@
     },
     "strategy_results": {
       "delete-safe": 10,
-      "preserve": 146,
+      "preserve": 157,
       "requires-human-review": 9,
-      "total": 165
+      "total": 176
     }
   },
   "tool": "detect_issue28_duplicates"

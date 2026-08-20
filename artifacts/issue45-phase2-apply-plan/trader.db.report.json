@@ -7040,7 +7040,7 @@
             "audit_events",
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
             "attempt_kind": "base",
@@ -7056,7 +7056,7 @@
           "proposed_action": "preserve",
           "reason": "referenced by durable evidence (audit_events, workflow_stage_attempts) — Eval/ResearchBench/paired-evaluator/audit lineage must stay reproducible",
           "research_id": "daily-20260818T040214Z-m001",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T02:01:10Z",
           "status": "superseded",
           "strategy_definition": {
             "id": 4,
@@ -7081,7 +7081,7 @@
             "audit_events",
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
             "attempt_kind": "t24",
@@ -7097,7 +7097,7 @@
           "proposed_action": "preserve",
           "reason": "cohort survivor: active lineage head (status=candidate, newest non-superseded row kept by the 888764c supersede semantics)",
           "research_id": "daily-20260818T040214Z-m001-t24-9d741f337acd",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T02:01:10Z",
           "status": "candidate",
           "strategy_definition": {
             "id": 4,
@@ -7171,7 +7171,7 @@
           "evidence_references": [
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
             "attempt_kind": "base",
@@ -7187,7 +7187,7 @@
           "proposed_action": "preserve",
           "reason": "referenced by durable evidence (workflow_stage_attempts) — Eval/ResearchBench/paired-evaluator/audit lineage must stay reproducible",
           "research_id": "daily-20260818T040214Z-m008",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T02:42:42Z",
           "status": "superseded",
           "strategy_definition": {
             "id": 4,
@@ -7212,7 +7212,7 @@
             "audit_events",
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
             "attempt_kind": "t24",
@@ -7228,7 +7228,7 @@
           "proposed_action": "preserve",
           "reason": "cohort survivor: active lineage head (status=candidate, newest non-superseded row kept by the 888764c supersede semantics)",
           "research_id": "daily-20260818T040214Z-m008-t24-9d741f337acd",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T02:42:42Z",
           "status": "candidate",
           "strategy_definition": {
             "id": 4,
@@ -7302,7 +7302,7 @@
           "evidence_references": [
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": null,
             "attempt_kind": "base",
@@ -7318,7 +7318,7 @@
           "proposed_action": "preserve",
           "reason": "referenced by durable evidence (workflow_stage_attempts) — Eval/ResearchBench/paired-evaluator/audit lineage must stay reproducible",
           "research_id": "daily-20260818T040214Z-m009",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T02:57:42Z",
           "status": "superseded",
           "strategy_definition": {
             "id": 4,
@@ -7343,7 +7343,7 @@
             "audit_events",
             "workflow_stage_attempts"
           ],
-          "has_strategy_result": false,
+          "has_strategy_result": true,
           "lineage": {
             "attempt_fingerprint": "9d741f337acd",
             "attempt_kind": "t24",
@@ -7359,7 +7359,7 @@
           "proposed_action": "preserve",
           "reason": "cohort survivor: active lineage head (status=candidate, newest non-superseded row kept by the 888764c supersede semantics)",
           "research_id": "daily-20260818T040214Z-m009-t24-9d741f337acd",
-          "resolved_at": null,
+          "resolved_at": "2026-08-20T02:57:42Z",
           "status": "candidate",
           "strategy_definition": {
             "id": 4,
@@ -8783,7 +8783,7 @@
       }
     ]
   },
-  "generated_at": "2026-08-20T01:43:35.349421+00:00",
+  "generated_at": "2026-08-20T04:10:28.846884+00:00",
   "issue": "#45 (refs #28)",
   "issue28_fix": {
     "commit": "888764cd4ed34e2594ab2bef9d58aeb983b308fd",
@@ -12968,6 +12968,106 @@
       "strategy_id": "daily-20260816T102012Z-m001-t2-910fe5396231-1_1_1-conservative"
     },
     {
+      "decision_hit": 1,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3375989",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-19T21:28:13Z",
+      "strategy_id": "daily-20260817T220037Z-m001-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381391",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T02:01:10Z",
+      "strategy_id": "daily-20260818T040214Z-m001-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381391",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T02:01:10Z",
+      "strategy_id": "daily-20260818T040214Z-m001-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381472",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T01:53:31Z",
+      "strategy_id": "daily-20260818T040214Z-m002-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 1,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381539",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T03:49:43Z",
+      "strategy_id": "daily-20260818T040214Z-m005-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381689",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T02:42:42Z",
+      "strategy_id": "daily-20260818T040214Z-m008-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381689",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T02:42:42Z",
+      "strategy_id": "daily-20260818T040214Z-m008-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381762",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T02:57:42Z",
+      "strategy_id": "daily-20260818T040214Z-m009-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3381762",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-20T02:57:42Z",
+      "strategy_id": "daily-20260818T040214Z-m009-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 1,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3386381",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-19T21:13:42Z",
+      "strategy_id": "daily-20260817T220037Z-m002-1_1_1-conservative"
+    },
+    {
       "decision_hit": 0,
       "decision_phase": "T2",
       "execution_status": "not_executed",
@@ -12996,6 +13096,16 @@
       "reason": "strategy retained; result stays",
       "resolved_at": "2026-08-18T21:18:43Z",
       "strategy_id": "daily-20260817T040141Z-m002-1_1_1-conservative"
+    },
+    {
+      "decision_hit": 0,
+      "decision_phase": "T24",
+      "execution_status": "not_executed",
+      "market_id": "3545741",
+      "proposed_action": "preserve",
+      "reason": "strategy retained; result stays",
+      "resolved_at": "2026-08-19T21:17:43Z",
+      "strategy_id": "daily-20260817T220037Z-m005-1_1_1-conservative"
     }
   ],
   "summary": {
@@ -13019,9 +13129,9 @@
     },
     "strategy_results": {
       "delete-safe": 10,
-      "preserve": 146,
+      "preserve": 157,
       "requires-human-review": 9,
-      "total": 165
+      "total": 176
     }
   },
   "tool": "detect_issue28_duplicates"

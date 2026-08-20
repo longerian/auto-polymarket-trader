@@ -16,8 +16,9 @@ from typing import Any
 # Import from parent test file
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from tests.test_issue28_apply import (  # noqa: E402
+from test_issue28_apply import (  # noqa: E402
     EXPECTED_RESEARCH_IDS,
     EXPECTED_RESULT_IDS,
     EXPECTED_STRATEGY_IDS,
@@ -30,6 +31,7 @@ from tests.test_issue28_apply import (  # noqa: E402
     _run_cli,
     _sha256,
     _sid,
+    db_path,  # noqa: F401  pytest fixture re-export for this module
 )
 
 RUN = "20260814T120042Z"
@@ -126,7 +128,7 @@ def test_blocker_1_expected_plan_drift_detection(
     assert rc == 0, err
 
     initial_plan = json.loads(initial_plan_path.read_text())
-    initial_count = initial_plan["strategies"]
+    initial_count = initial_plan["plan_counts"]["strategies"]
 
     # Step 2: Add a new #28 duplicate that would become delete-safe
     # This simulates DB drift after the plan was reviewed
@@ -270,7 +272,7 @@ def test_blocker_3_backup_no_checksum_refused(
     (tmp_path / "repo-root").mkdir()
 
     # Make backup WITHOUT sidecar and without --backup-sha256
-    backup = _make_backup(db_path, tmp_path, sidecar=None)
+    backup = _make_backup(db_path, tmp_path, sidecar=None, write_sidecar=False)
     assert not (tmp_path / "backup.db.sha256").exists()
 
     rc, out, err = _run_cli(
@@ -440,3 +442,55 @@ def test_blocker_integration_full_flow(
     assert SURVIVOR in rows["strategies"]
     assert DUP1 not in rows["strategies"]
     assert DUP2 not in rows["strategies"]
+
+def test_blocker_2_real_forced_nonconvergence_rollback(
+    db_path: Path, tmp_path: Path, capsys: Any, monkeypatch: Any,
+) -> None:
+    """REAL forced-nonconvergence regression: post-delete detect still
+    proposes delete-safe rows → ApplyError, transaction rolled back, all
+    original rows intact."""
+    import detect_issue28_duplicates as det
+
+    _build_fixture(db_path)
+    (tmp_path / "repo-root").mkdir()
+
+    before = _row_sets(db_path)
+
+    backup = _make_backup(db_path, tmp_path)
+    (tmp_path / "backup.db.sha256").write_text(
+        f"{_correct_sidecar(backup)}  backup.db\n", encoding="utf-8"
+    )
+
+    real_detect = det.detect
+    calls = {"n": 0}
+
+    def fake_detect(conn, db_path=None, repo_root=None):
+        calls["n"] += 1
+        report = real_detect(conn, db_path=db_path, repo_root=repo_root)
+        if calls["n"] >= 2:
+            # Post-delete detection (in-transaction convergence check):
+            # force non-convergence by fabricating a delete-safe proposal.
+            report["summary"]["strategies"]["delete-safe"] = 1
+        return report
+
+    monkeypatch.setattr(det, "detect", fake_detect)
+
+    try:
+        det.run_apply(
+            db_path,
+            tmp_path / "repo-root",
+            backup,
+            None,
+            vacuum=False,
+        )
+        raised = None
+    except det.ApplyError as exc:
+        raised = exc
+    assert raised is not None, "non-convergence must raise ApplyError"
+    assert "refusing to COMMIT" in str(raised) or "delete-safe" in str(raised)
+
+    monkeypatch.undo()
+
+    # Transaction rolled back: nothing deleted, DB logically identical
+    after = _row_sets(db_path)
+    assert after == before

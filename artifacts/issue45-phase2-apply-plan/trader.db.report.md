@@ -1,7 +1,7 @@
 # Issue #28 duplicate cohort — read-only dry-run report
 
 - DB: `trader.db`
-- Generated (UTC): 2026-08-20T01:43:35.349421+00:00
+- Generated (UTC): 2026-08-20T04:10:28.846884+00:00
 - Reference fix commit: `888764cd4ed34e2594ab2bef9d58aeb983b308fd` (2026-08-09T14:34:22Z, informational only)
 
 ## Proposed actions by table
@@ -9,7 +9,7 @@
 | table | total | preserve | delete-safe | requires-human-review |
 |---|---|---|---|---|
 | `strategies` | 216 | 188 | 13 | 15 |
-| `strategy_results` | 165 | 146 | 10 | 9 |
+| `strategy_results` | 176 | 157 | 10 | 9 |
 | `research_runs` | 212 | 184 | 13 | 15 |
 
 ## Cohorts

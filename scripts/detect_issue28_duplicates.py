@@ -1161,6 +1161,19 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _logical_content_digest(conn: sqlite3.Connection) -> str:
+    """Digest of the logical DB content (schema + data) via ``iterdump``.
+
+    Byte-level digests of two logically identical SQLite files differ (page
+    layout, free pages), so "is this backup a copy of the current target"
+    must be answered on the logical dump, not on raw bytes.
+    """
+    digest = hashlib.sha256()
+    for line in conn.iterdump():
+        digest.update(line.encode("utf-8"))
+    return digest.hexdigest()
+
+
 def _user_tables(conn: sqlite3.Connection) -> list[str]:
     rows = conn.execute(
         "SELECT name FROM sqlite_master WHERE type = 'table'"
@@ -1278,6 +1291,31 @@ def verify_backup(
             "refusing: this may be a backup of the wrong database"
         )
 
+    # Blocker 3.3: same schema is not enough — the backup must be a logical
+    # copy of the *current* target. A stale backup (target moved on after the
+    # copy) or a same-schema wrong-database backup must fail closed.
+    if target_path is not None:
+        target = Path(target_path)
+        if target.exists() and target.is_file():
+            t_conn = sqlite3.connect(f"file:{target}?mode=ro", uri=True)
+            try:
+                target_digest = _logical_content_digest(t_conn)
+            finally:
+                t_conn.close()
+            b_conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+            try:
+                backup_digest = _logical_content_digest(b_conn)
+            finally:
+                b_conn.close()
+            if target_digest != backup_digest:
+                raise Refused(
+                    f"backup content does not match the current target database "
+                    f"({path.name}: logical sha256 {backup_digest[:12]}…, "
+                    f"target: {target_digest[:12]}…) — refusing: stale or "
+                    "wrong-database backup; re-create the backup from the "
+                    "current target"
+                )
+
     return {
         "path": path.name,
         "sha256": computed,
@@ -1371,6 +1409,13 @@ def _load_expected_plan(plan_path: str | Path) -> dict:
         raise Refused(
             f"expected plan {path.name} is not valid JSON: {exc}"
         ) from exc
+
+    # Accept both the --plan artifact shape (counts nested under
+    # "plan_counts") and the flat shape, so a reviewed --plan output can be
+    # round-tripped directly as --expected-plan.
+    if "plan_counts" in plan:
+        for key, value in plan["plan_counts"].items():
+            plan.setdefault(key, value)
 
     # Validate the plan structure
     required_keys = {
@@ -1556,6 +1601,12 @@ def run_apply(
 
     backup_info = verify_backup(backup, backup_sha256, target_tables, db_path)
 
+    # Blocker 1: load and validate the operator-reviewed plan (fail fast,
+    # before any write connection is opened).
+    loaded_expected_plan = None
+    if expected_plan:
+        loaded_expected_plan = _load_expected_plan(expected_plan)
+
     conn = sqlite3.connect(db_path, isolation_level=None)
     conn.row_factory = sqlite3.Row
     try:
@@ -1686,15 +1737,18 @@ def run_apply(
         conn.close()
 
 
-def build_plan_artifact(report: dict, db_path: str | Path) -> dict:
+def build_plan_artifact(
+    report: dict, db_path: str | Path, repo_root: str | Path | None = None
+) -> dict:
     """Sanitized, read-only apply-plan artifact for ``--plan``."""
     plan = _plan_from_report(report)
-    return {
+    artifact = {
         "tool": "detect_issue28_duplicates",
         "mode": "plan",
         "report_version": APPLY_REPORT_VERSION,
         "issue": "#45 Phase 2 (refs #28)",
         "db_path": Path(db_path).name,
+        "repo_root": str(Path(repo_root)) if repo_root is not None else None,
         "generated_at": report["generated_at"],
         "summary": report["summary"],
         "strategy_ids": plan["strategy_ids"],
@@ -1720,6 +1774,9 @@ def build_plan_artifact(report: dict, db_path: str | Path) -> dict:
             ),
         },
     }
+    if repo_root is None:
+        artifact.pop("repo_root", None)
+    return artifact
 
 
 def _print_apply_summary(apply_report: dict, apply_report_path: str | None) -> None:
@@ -1747,7 +1804,7 @@ def _print_apply_summary(apply_report: dict, apply_report_path: str | None) -> N
         f"foreign_key_check: {apply_report['foreign_key_check']['violations']} "
         "violation(s)"
     )
-    post = conv["post_apply_delete_safe"]
+    post = conv["post_delete_delete_safe"]
     print(
         "Convergence (post-apply delete-safe): "
         f"strategies={post['strategies']}, "

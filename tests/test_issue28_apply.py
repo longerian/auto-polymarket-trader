@@ -288,7 +288,8 @@ def _build_fixture(
 
 
 def _make_backup(db_path: Path, tmp_path: Path, name: str = "backup.db",
-                 *, sidecar: str | None = None) -> Path:
+                 *, sidecar: str | None = None,
+                 write_sidecar: bool = True) -> Path:
     """Copy the fixture DB via the sqlite3 backup API (+ optional sidecar).
 
     ``sidecar`` writes that exact digest into ``<backup>.sha256`` — pass the
@@ -303,6 +304,12 @@ def _make_backup(db_path: Path, tmp_path: Path, name: str = "backup.db",
     if sidecar is not None:
         (tmp_path / f"{name}.sha256").write_text(
             f"{sidecar}  {name}\n", encoding="utf-8"
+        )
+    elif write_sidecar:
+        # Default: a correct sidecar (verified backups are mandatory for
+        # apply since the blocker-3 hardening).
+        (tmp_path / f"{name}.sha256").write_text(
+            f"{_sha256(backup)}  {name}\n", encoding="utf-8"
         )
     return backup
 
@@ -411,6 +418,7 @@ def test_apply_deletes_exactly_the_delete_safe_set(
     assert report["backup"]["bytes"] == backup.stat().st_size
     assert report["guards"] == {
         "production_db": False, "foreign_keys_enabled": True,
+        "expected_plan_used": False,
     }
     assert report["plan"]["strategy_ids"] == expected["strategies"]
     assert report["plan"]["result_strategy_ids"] == expected[
@@ -451,8 +459,11 @@ def test_apply_is_idempotent(
     assert rc == 0, err
     after_first = _row_sets(db_path)
 
+    # Re-verify a fresh restore point: after the first apply the target has
+    # changed, so the original backup is now stale by design (blocker 3.3).
+    backup2 = _make_backup(db_path, tmp_path, "backup2.db")
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup, tmp_path / "apply2.json"),
+        _apply_args(db_path, tmp_path, backup2, tmp_path / "apply2.json"),
         capsys,
     )
     assert rc == 0, err
@@ -771,8 +782,11 @@ def test_vacuum_opt_in(db_path: Path, tmp_path: Path, capsys: Any) -> None:
         "requested": False, "executed": False,
     }
 
+    # Fresh restore point for the second apply (blocker 3.3: the original
+    # backup is stale once the first apply has changed the target).
+    backup_vac = _make_backup(db_path, tmp_path, "backup-vac.db")
     rc, _, err = _run_cli(
-        _apply_args(db_path, tmp_path, backup,
+        _apply_args(db_path, tmp_path, backup_vac,
                     tmp_path / "apply-vacuum.json") + ["--vacuum"],
         capsys,
     )
@@ -919,8 +933,16 @@ def test_cli_subprocess_apply(
     assert "strategy_results=1" in proc.stdout
     assert DUP1 not in _table_ids(db_path, "strategies", "id")
 
+    rerun_base = [
+        sys.executable,
+        str(SCRIPTS / "detect_issue28_duplicates.py"),
+        "--db", str(db_path),
+        "--repo-root", str(repo_root),
+        "--apply",
+        "--backup", str(_make_backup(db_path, tmp_path, "backup-rerun.db")),
+    ]
     rerun = subprocess.run(
-        base, capture_output=True, text=True, cwd=str(SCRIPTS.parent)
+        rerun_base, capture_output=True, text=True, cwd=str(SCRIPTS.parent)
     )
     assert rerun.returncode == 0, rerun.stderr
     assert "strategy_results=0" in rerun.stdout
