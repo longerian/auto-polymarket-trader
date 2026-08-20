@@ -14,7 +14,7 @@
 
 ## 完整流程（Issue #54：bounded batch + durable checkpoint/resume）
 1. health + db-backup
-2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md + 检查熔断
+2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md + patterns/missing-signals.md（必查项清单）+ 检查熔断
 3. `python trader.py daily-run --source automation --hours 48 --read-only --json`
    - manifest 产出时，全部未来 T-2 指令已先于任何 research 落入 SQLite
      durable scheduler（#55 权威，见 docs/automation.md）。
@@ -24,6 +24,12 @@
    - **只研究 `batch_keys` 列出的候选**（Tavily → Twitter → web_search 兜底，
      按 research-brief.md 的 source ladder）；**绝不重做** `completed_keys`
      里已有的候选（它们的 research 文件已是 durable checkpoint）。
+   - **必查项注入（missing-signals 反馈闭环，2026-08-20 新增）**：研究每个
+     候选前，先读 patterns/missing-signals.md，命中同联赛/同场景的
+     missing_signal（如「UEL 次回合大比分领先 → 轮换/摆烂动机」）时，必须
+     在 source ladder 检索中加入对应查询（教练赛前发布会/轮换新闻），并在
+     research JSON 的 limitations 或 contrary_case 中体现该信号是否被覆盖；
+     未覆盖时不得给 high confidence。
    - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约）；
      **每个文件落盘即 checkpoint**——中途超时/失败时已写文件保留，
      下一个 occurrence 从剩余集合续跑，不从头再来。

@@ -63,6 +63,19 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 2. 纸盘结算：python scripts/paper_settle.py --dry-run → 搜比赛结果 → 写 strategy_results
 3. 归因复盘：赛后分析（xG、控球、关键事件）→ 写复盘报告到
    ~/.openclaw/workspace/memory/polymarket/reviews/
+3a. Hindsight Gap 检查（归因复盘的强制子步，2026-08-20 新增）：
+   - 对象：当日所有预测错误（DB strategy_results 命中=0）的场次
+   - 对每场错误比赛，搜索赛后专业分析：评论员/媒体赛后分析（如 BBC Match of the Day、The Athletic、卫报赛后报告）、主教练赛后新闻发布会（rotation/lineup 意图、战术调整原因）、官方比赛报告（xG、伤停、红黄牌）
+   - 对比当时 pre-match evidence 列表（research JSON 的 evidence[]），逐项记录：
+     * 赛后揭示的关键信号（如：次回合大比分领先 → 主教练赛前已明示轮换）
+     * 该信号当时是否公开可得（kickoff 前就存在 vs 真正的突发信息）
+     * 研究当时为什么没捡到（未查 vs 查了但被支持性证据淹没 vs source ladder 垃圾源）
+   - 把「当时公开可得但研究漏掉」的信号写成结构化条目，追加到
+     ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
+     （格式：| 日期 | 联赛/场景 | missing_signal | 赛后证据源 | 分类（未查/被淹没/源质量） |）
+   - 分类为「未查」的条目，下次同场景研究时必须作为必查项（见 scan-6h.md 第 4 步）
+   - 遵循记忆文件写入契约：读全文 → 一次整文件重写（同文件单次写入）
+   - 本步产出写入当日报告「🔍 Hindsight Gap」小节；失败不中止 run（契约第 4 条）
 4. 量化统计：从 SQLite/strategy_results 读取并更新 lessons-learned.md
    （DB 是统计唯一事实源；更新遵循「记忆文件写入契约」：读全文 → 一次
    整文件重写 workspace 副本）
