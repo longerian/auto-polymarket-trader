@@ -42,7 +42,10 @@ A multi-row T24 cohort is only classified ``issue28-pattern`` when ALL of
 the following hold:
 
 1. every sibling's strategy id AND research id parse to the canonical
-   ``daily-*`` lineage shape and agree on ``(run_id, candidate_key)``;
+   ``daily-*`` lineage shape and agree on ``(run_id, candidate_key,
+   attempt kind, attempt fingerprint)``, AND the id-encoded phase matches
+   ``strategies.decision_phase`` / ``research_runs.phase`` (R2 review
+   4977776003, which also binds the id mode/version to the DB columns);
 2. every sibling belongs to the *same single* lineage — cross-run /
    base-scan siblings fail closed to ``requires-human-review``;
 3. every sibling shares the same ``strategy_definition_id`` and
@@ -116,7 +119,7 @@ from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
-REPORT_VERSION = 2
+REPORT_VERSION = 3
 ISSUE28_FIX_COMMIT = "888764cd4ed34e2594ab2bef9d58aeb983b308fd"
 # Author date of 888764c: 2026-08-09 22:34:22 +0800 == 14:34:22 UTC.
 ISSUE28_FIX_UTC = "2026-08-09T14:34:22Z"
@@ -137,16 +140,18 @@ _MODE = r"conservative|balanced|aggressive"
 
 # Strategy ids produced by trader/daily.py ``_finalize_candidate``:
 #   daily-<run_id>-<candidate>[-t24-<fp12>|-t2[-<fp12>]]-<version>-<mode>
+# ``attempt`` captures the whole infix so a bare ``-t2`` stays
+# distinguishable from a base attempt (R2 review 4977776003).
 STRATEGY_LINEAGE_RE = re.compile(
     rf"^daily-(?P<run_id>{_RUN_ID})-(?P<candidate>{_CANDIDATE})"
-    rf"(?:-t24-(?P<t24_fp>{_FP})|-t2(?:-(?P<t2_fp>{_FP}))?)?"
+    rf"(?P<attempt>-t24-(?P<t24_fp>{_FP})|-t2(?:-(?P<t2_fp>{_FP}))?)?"
     rf"-(?P<version>{_VERSION})-(?P<mode>{_MODE})$"
 )
 # Research ids produced by trader/daily.py:
 #   daily-<run_id>-<candidate>[-t24-<fp12>|-t2[-<fp12>]]
 RESEARCH_LINEAGE_RE = re.compile(
     rf"^daily-(?P<run_id>{_RUN_ID})-(?P<candidate>{_CANDIDATE})"
-    rf"(?:-t24-(?P<t24_fp>{_FP})|-t2(?:-(?P<t2_fp>{_FP}))?)?$"
+    rf"(?P<attempt>-t24-(?P<t24_fp>{_FP})|-t2(?:-(?P<t2_fp>{_FP}))?)?$"
 )
 
 # Material decision parameters (from strategies.payload_json) that must be
@@ -164,6 +169,14 @@ MATERIAL_DECISION_KEYS = (
 )
 
 
+def _attempt_kind(attempt: str | None) -> str:
+    """Map the captured attempt infix to its kind: ``base`` (no infix),
+    ``t24`` (changed-input T24 retry) or ``t2`` (T2 finalize attempt)."""
+    if not attempt:
+        return "base"
+    return "t24" if attempt.startswith("-t24") else "t2"
+
+
 def parse_strategy_lineage(strategy_id: str) -> dict | None:
     m = STRATEGY_LINEAGE_RE.match(strategy_id or "")
     if not m:
@@ -171,6 +184,7 @@ def parse_strategy_lineage(strategy_id: str) -> dict | None:
     return {
         "run_id": m.group("run_id"),
         "candidate_key": m.group("candidate"),
+        "attempt_kind": _attempt_kind(m.group("attempt")),
         "attempt_fingerprint": m.group("t24_fp") or m.group("t2_fp"),
         "version": m.group("version"),
         "mode": m.group("mode"),
@@ -184,6 +198,7 @@ def parse_research_lineage(research_id: str) -> dict | None:
     return {
         "run_id": m.group("run_id"),
         "candidate_key": m.group("candidate"),
+        "attempt_kind": _attempt_kind(m.group("attempt")),
         "attempt_fingerprint": m.group("t24_fp") or m.group("t2_fp"),
     }
 
@@ -301,7 +316,9 @@ def _load_strategies(conn: sqlite3.Connection) -> list[dict]:
             (SELECT COUNT(*) FROM strategy_results sr
               WHERE sr.strategy_id = s.id) AS result_count,
             (SELECT MIN(sr.resolved_at) FROM strategy_results sr
-              WHERE sr.strategy_id = s.id) AS resolved_at
+              WHERE sr.strategy_id = s.id) AS resolved_at,
+            (SELECT rr.phase FROM research_runs rr WHERE rr.id = s.research_id)
+              AS research_phase
         FROM strategies s
         LEFT JOIN strategy_definitions sd ON sd.id = s.strategy_definition_id
         ORDER BY s.market_id, s.decision_phase, s.created_at, s.id
@@ -471,36 +488,74 @@ def _cohort_uniformity(rows: list[dict]) -> dict[str, bool]:
 
 
 def _lineage_state(rows: list[dict]) -> dict:
-    """Parse and cross-check the canonical attempt lineage of a cohort."""
+    """Parse and cross-check the canonical attempt lineage of a cohort.
+
+    R2 (review 4977776003) hardens the binding on two levels:
+
+    * id-level: strategy and research ids must agree on the full tuple
+      ``(run_id, candidate_key, attempt_kind, attempt_fingerprint)`` — a
+      strategy carrying ``-t24-fpA`` over a research id carrying
+      ``-t24-fpB`` is a cross-wire, not a proven lineage;
+    * DB-level: the id-encoded phase/kind/mode/version must match what the
+      row itself records (``strategies.decision_phase``, the referenced
+      ``research_runs.phase``, ``strategies.mode`` and the definition
+      version) — any divergence fails closed.
+    """
     run_ids = set()
     candidates = set()
     parse_failures = []
     mismatches = []
+    binding_conflicts = []
     attempts = []
     for r in rows:
         lin, rlin = r["lineage"], r["research_lineage"]
         if lin is None:
             parse_failures.append(r["strategy_id"])
             continue
+        identity = (
+            lin["run_id"], lin["candidate_key"],
+            lin["attempt_kind"], lin["attempt_fingerprint"],
+        )
         if rlin is None or (
-            rlin["run_id"], rlin["candidate_key"]
-        ) != (lin["run_id"], lin["candidate_key"]):
+            rlin["run_id"], rlin["candidate_key"],
+            rlin["attempt_kind"], rlin["attempt_fingerprint"],
+        ) != identity:
             mismatches.append(r["strategy_id"])
+            continue
+        expected_phase = "T2" if lin["attempt_kind"] == "t2" else "T24"
+        if (
+            r["decision_phase"] != expected_phase
+            or (r["research_phase"] is not None
+                and r["research_phase"] != expected_phase)
+            or lin["mode"] != r["mode"]
+            or (
+                r["definition_version"] is not None
+                and lin["version"] != r["definition_version"].replace(".", "_")
+            )
+        ):
+            binding_conflicts.append(r["strategy_id"])
             continue
         run_ids.add(lin["run_id"])
         candidates.add(lin["candidate_key"])
         attempts.append(
-            (r["strategy_id"], lin["attempt_fingerprint"] or "(base)")
+            (r["strategy_id"], lin["attempt_kind"], lin["attempt_fingerprint"])
         )
     return {
-        "parseable": not parse_failures and not mismatches,
+        "parseable": (
+            not parse_failures and not mismatches and not binding_conflicts
+        ),
         "strategy_research_lineage_consistent": not mismatches,
+        "db_identity_binding_consistent": not binding_conflicts,
         "distinct_daily_runs": sorted(run_ids),
         "candidate_keys": sorted(candidates),
         "single_lineage": len(run_ids) == 1 and len(candidates) == 1,
         "attempt_fingerprints": [
-            {"strategy_id": sid, "t24_attempt_fingerprint": fp}
-            for sid, fp in sorted(attempts, key=lambda x: x[0])
+            {
+                "strategy_id": sid,
+                "attempt_kind": kind,
+                "attempt_fingerprint": fp,
+            }
+            for sid, kind, fp in sorted(attempts, key=lambda x: x[0])
         ],
     }
 
@@ -552,8 +607,11 @@ def detect(
             cohort_class = "review-lineage-unproven"
             note = (
                 "sibling ids do not parse to the canonical daily run/candidate"
-                "/T24-attempt lineage (or strategy and research lineage "
-                "disagree) — the #28 attempt-lineage identity cannot be "
+                "/T24-attempt lineage, or strategy and research ids disagree "
+                "on (run_id, candidate_key, attempt kind, attempt "
+                "fingerprint), or the id-encoded phase/mode/version does not "
+                "match the DB decision_phase/research phase/mode/definition "
+                "version — the #28 attempt-lineage identity cannot be "
                 "proven, so these rows are not proven duplicates"
             )
         elif not lineage["single_lineage"]:

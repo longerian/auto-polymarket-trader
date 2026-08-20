@@ -212,6 +212,7 @@ def test_lineage_parsers() -> None:
     assert t24 == {
         "run_id": "20260807T034207Z",
         "candidate_key": "m004",
+        "attempt_kind": "t24",
         "attempt_fingerprint": "92d4e9e1f3ba",
         "version": "1_1_1",
         "mode": "conservative",
@@ -220,29 +221,34 @@ def test_lineage_parsers() -> None:
         "daily-20260808T045913Z-m009-1_1_1-conservative"
     )
     assert base is not None
+    assert base["attempt_kind"] == "base"
     assert base["attempt_fingerprint"] is None
     assert base["run_id"] == "20260808T045913Z"
     t2 = parse_strategy_lineage(
         "daily-20260808T045913Z-m009-t2-a503197a452e-1_1_1-conservative"
     )
     assert t2 is not None
+    assert t2["attempt_kind"] == "t2"
     assert t2["attempt_fingerprint"] == "a503197a452e"
     t2_base = parse_strategy_lineage(
         "daily-20260808T045913Z-m009-t2-1_1_1-conservative"
     )
-    assert t2_base is not None and t2_base["attempt_fingerprint"] is None
+    assert t2_base is not None
+    assert t2_base["attempt_kind"] == "t2"
+    assert t2_base["attempt_fingerprint"] is None
 
     assert parse_research_lineage("daily-20260808T045913Z-m009") == {
         "run_id": "20260808T045913Z",
         "candidate_key": "m009",
+        "attempt_kind": "base",
         "attempt_fingerprint": None,
     }
-    assert (
-        parse_research_lineage(
-            "daily-20260807T034207Z-m004-t24-92d4e9e1f3ba"
-        )["attempt_fingerprint"]
-        == "92d4e9e1f3ba"
+    t24_research = parse_research_lineage(
+        "daily-20260807T034207Z-m004-t24-92d4e9e1f3ba"
     )
+    assert t24_research is not None
+    assert t24_research["attempt_kind"] == "t24"
+    assert t24_research["attempt_fingerprint"] == "92d4e9e1f3ba"
 
     # Non-canonical / garbage ids never parse.
     for bad in ("s-aaa1", "daily-x-m001-t24-aaa1", "", None):
@@ -428,6 +434,71 @@ def test_strategy_research_lineage_mismatch_needs_review(db_path: Path) -> None:
         cohort["lineage"]["strategy_research_lineage_consistent"] is False
     )
     assert report["summary"]["strategies"][ACTION_DELETE_SAFE] == 0
+
+
+def test_attempt_fingerprint_crosswire_needs_review(db_path: Path) -> None:
+    """R2 regression (review 4977776003): a strategy id carrying
+    ``-t24-fpB`` whose research id carries ``-t24-fpA`` is a cross-wire,
+    not a proven fingerprint-churn sibling — the (run, candidate, attempt
+    kind, fingerprint) tuple must agree on BOTH ids."""
+    conn = _open_rw(db_path)
+    _mk_market(conn, "mkt1")
+    # ONE research run only; both strategies claim it.
+    _mk_run(conn, _rid(RUN, "m001", "aaa111222333"), "mkt1", "T24",
+            "2026-08-14T01:00:00Z")
+    _mk_strategy(
+        conn, strategy_id=_sid(RUN, "m001", "aaa111222333"), market_id="mkt1",
+        research_id=_rid(RUN, "m001", "aaa111222333"),
+        phase="T24", created_at="2026-08-14T01:00:00Z", status="superseded",
+    )
+    # The cross-wire: newer strategy id claims fingerprint bbb but still
+    # references the aaa research run.
+    _mk_strategy(
+        conn, strategy_id=_sid(RUN, "m001", "bbb444555666"), market_id="mkt1",
+        research_id=_rid(RUN, "m001", "aaa111222333"),
+        phase="T24", created_at="2026-08-14T02:00:00Z", status="candidate",
+    )
+    conn.commit()
+    conn.close()
+
+    report = _detect(db_path)
+    cohort = report["cohorts"][0]
+    assert cohort["cohort_class"] == "review-lineage-unproven"
+    assert (
+        cohort["lineage"]["strategy_research_lineage_consistent"] is False
+    )
+    assert report["summary"]["strategies"][ACTION_DELETE_SAFE] == 0
+    assert report["summary"]["research_runs"][ACTION_DELETE_SAFE] == 0
+
+
+def test_t2_lineage_on_t24_db_row_fails_closed(db_path: Path) -> None:
+    """R2 regression (review 4977776003): a ``-t2`` lineage marker on a row
+    whose DB phase is ``T24`` diverges from the recorded identity — the
+    id-encoded phase must bind to ``strategies.decision_phase`` and the
+    research run's phase, else the row fails closed."""
+    conn = _open_rw(db_path)
+    _mk_market(conn, "mkt1")
+    for fp, status, created in [
+        ("aaa111222333", "superseded", "2026-08-14T01:00:00Z"),
+        ("bbb444555666", "candidate", "2026-08-14T02:00:00Z"),
+    ]:
+        # Research ids and strategies carry the -t2 lineage marker, but the
+        # DB rows themselves were recorded with phase T24.
+        _mk_run(conn, f"daily-{RUN}-m001-t2-{fp}", "mkt1", "T24", created)
+        _mk_strategy(
+            conn, strategy_id=_sid(RUN, "m001", fp, t2=True), market_id="mkt1",
+            research_id=f"daily-{RUN}-m001-t2-{fp}",
+            phase="T24", created_at=created, status=status,
+        )
+    conn.commit()
+    conn.close()
+
+    report = _detect(db_path)
+    cohort = report["cohorts"][0]
+    assert cohort["cohort_class"] == "review-lineage-unproven"
+    assert cohort["lineage"]["db_identity_binding_consistent"] is False
+    assert report["summary"]["strategies"][ACTION_DELETE_SAFE] == 0
+    assert report["summary"]["research_runs"][ACTION_DELETE_SAFE] == 0
 
 
 def test_material_decision_difference_not_delete_safe(db_path: Path) -> None:
@@ -918,7 +989,7 @@ def test_cli_writes_reports_and_exits_zero(db_path: Path, tmp_path_factory) -> N
     assert rc == 0
     report = json.loads(json_path.read_text())
     assert report["read_only"] is True
-    assert report["report_version"] == 2
+    assert report["report_version"] == 3
     assert "evidence_reference_scan" in report
     assert "strategies" in report["summary"]
     md = md_path.read_text()
