@@ -1,3 +1,7 @@
+> ⚠️ **Historical Codex-era artifact (2026-07), kept for audit — not a
+> current runbook.** See `docs/superpowers/README.md` and the repo
+> README for the current OpenClaw + deterministic-engine path.
+
 # Live Position Reporting Compatibility Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

@@ -3,12 +3,17 @@
   Read-only daily operations cycle for the Polymarket trader.
 
 .DESCRIPTION
+  LEGACY / ALTERNATE (Codex-era Windows wrapper, kept for history and for
+  Windows deployments; current production scheduling is OpenClaw cron —
+  see docs/scheduling.md "Three kinds of scheduling state").
+
   Runs the safe, deterministic parts of the daily cycle in one shot:
   health -> backup -> daily-run (read-only) -> sync -> settle -> reconcile -> notify.
-  Intended to be invoked by Windows Task Scheduler (see docs/scheduling.md).
+  Intended to be invoked by Windows Task Scheduler (see docs/scheduling.md,
+  "Legacy: registering a Windows Scheduled Task").
 
   This wrapper NEVER submits, cancels, or approves real orders. Auto trading
-  requires separately enabling execution.mode = "auto" in config.toml and is
+  requires separately enabling [trading] mode = "auto" in config.toml and is
   not part of this cycle. The cycle aborts before sync/settle if health is
   degraded, so an unknown order state or open blocker diagnostic halts the
   run instead of papering over it.

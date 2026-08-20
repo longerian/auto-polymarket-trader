@@ -1,9 +1,11 @@
 # Operating Rules
 
-This repository is a Codex-operated Polymarket football workflow. The default
-path is research, preview, manual approval, and strict preflight. Live execution
-is never automatic unless the config is explicitly changed to auto mode and the
-operator has already validated the exact wallet, geography, and risk state.
+This repository is an OpenClaw-orchestrated Polymarket football workflow
+(previously Codex-operated; the Windows + Codex path is legacy — see README
+"Supported platforms"). The default path is research, preview, manual
+approval, and strict preflight. Live execution is never automatic unless the
+config is explicitly changed to auto mode and the operator has already
+validated the exact wallet, geography, and risk state.
 
 ## Local dashboard remains read-only
 
@@ -36,7 +38,7 @@ scorers, and other derivative markets are out of scope.
 
 ## T-24 workflow: scan -> research -> calculate -> preview
 
-Run `python trader.py scan --hours 24`, gather Codex research for each eligible
+Run `python trader.py scan --hours 24`, gather agent research for each eligible
 market, save a research JSON file, then run `python trader.py calculate
 --research path/to/research.json`. Treat the result as a preview, not permission
 to trade.
@@ -45,7 +47,7 @@ Prefer the auditable daily workflow for normal operation:
 
 ```text
 python trader.py daily-prepare --hours 48
-Codex researches selected candidates into runs/<RUN_ID>/research/*.json
+the research agent (OpenClaw by default) writes runs/<RUN_ID>/research/*.json
 python trader.py daily-finalize --run RUN_ID
 ```
 
@@ -73,7 +75,9 @@ makes an older shadow-created candidate executable; generate a fresh candidate.
 
 Research must include evidence links and a non-empty `contrary_case`. Under the
 retired 1.0.0 gate, low confidence or any full-ranking disagreement stops
-generation. Under live `football_1x2_bounded_loss/1.1.1`, low confidence and
+generation. Under live `football_1x2_bounded_loss/1.1.1` (version truth:
+`config.toml` / `python trader.py strategy-versions`; 1.1.1 is the version
+at the time of writing), low confidence and
 non-material information gaps are soft `limitations`: they may proceed only
 after the source ladder was genuinely completed, the configured independent
 source minimum is met, the first-ranked result matches the market leader, and
@@ -97,7 +101,7 @@ medical/team-news, press-conference, and match pages before secondary sources.
 
 ## Research producer is interchangeable
 
-Research JSON may be produced by Codex, by Kimi CLI through
+Research JSON may be produced by OpenClaw (current default), by Kimi CLI through
 `scripts/kimi_research.py` (headless; YOLO mode for unattended file writes), or
 by any manual AI session. The producer is interchangeable; the schema, evidence,
 veto, and contrary-case requirements are not. Approval phrases and execution
@@ -129,8 +133,10 @@ currently live bounded-loss strategy. Fee-inclusive maximum loss must be at or
 below both 1% of current equity and 8 USDC. A trade above that automatic limit
 but at or below both 2% and 16 USDC requires manual approval; anything larger is
 rejected. Automatic daily and unresolved-risk additions are each capped at the
-lower of 3% of equity or 24 USDC, with at most three automatic orders per UTC
-day. These automatic caps are stricter than the account-wide 5% daily hard stop.
+lower of 3% of equity or 24 USDC, with a per-UTC-day automatic order cap (3 in
+live mode; the current paper-mode config relaxes it — see
+`[auto_trading] max_orders_per_day` in `config.toml`). These automatic caps are
+stricter than the account-wide 5% daily hard stop.
 Run `python trader.py preflight-live` before the first live order in a session;
 it is read-only and does not replace the strategy-specific `execute` gates.
 Run `python trader.py preflight-strategy --strategy STRATEGY_ID` for the exact
@@ -142,11 +148,19 @@ or token merely to satisfy the minimum.
 
 ## Scheduled research remains read-only; automatic submission is narrowly bounded
 
-The repository skill `$run-polymarket-daily` is the normal conversational entry.
-The base Scheduled task runs every six hours at 00:00, 06:00, 12:00, and 18:00
-Asia/Shanghai; accepted T-24 candidates create one named T-2 one-shot at kickoff
-minus two hours. The base task and every T-24/T-2 research/preflight phase must
-invoke `daily-run --source automation --read-only --hours 48 --json`, persist a
+The OpenClaw cron prompts (repository reference copies under
+`openclaw/prompts/`; the deployed gateway runtime is the authoritative
+source — see docs/scheduling.md) are the normal automation entry; the legacy
+Codex skill `$run-polymarket-daily` drove the same CLI conversationally. The
+base scan occurrence currently runs at 08:00 and 20:00 Asia/Shanghai
+(every 12 hours; restored 2026-08-20 and kept aligned with the gateway job
+— the engine's internal 6-hour slot model is a known tracked drift, see
+docs/scheduling.md); T-2 work is durable SQLite rows claimed by the fixed
+recurring
+dispatcher (every 15 minutes, issue #55) — **no per-match one-shot cron tasks
+are created anymore**. The base occurrence and every T-24/T-2
+research/preflight phase must invoke
+`daily-run --source automation --read-only --hours 48 --json`, persist a
 base/T-2 automation occurrence, and keep `remote_writes_allowed` false.
 
 Only a future T-2 directive generated while both `[trading].mode = "auto"` and
@@ -162,21 +176,23 @@ until an operator diagnoses and explicitly resolves it. Existing manual T-2
 tasks do not become automatic when config changes; only newly emitted directives
 carry the automatic command.
 
-The production recurring task is active only in the integrated primary
+The production recurring jobs are active only in the integrated primary
 checkout. A worktree dry run is manual, fake/read-only, and its local scheduling
-artifact must be archived afterward. Production requires the computer on,
-Codex desktop running, and the primary project available. Findings belong in
-the Scheduled inbox; pause/resume is managed through Codex Scheduled tasks and
-never grants trade approval.
+artifact must be archived afterward. Production requires the computer on and
+the OpenClaw gateway running (legacy: Codex desktop). Findings are announced
+to the configured delivery channel; pause/resume is managed at the OpenClaw
+gateway (legacy: Codex Scheduled tasks) and never grants trade approval.
 
-Materialize each T-2 directive with its emitted date-anchored `rrule` verbatim;
-never reconstruct it as `FREQ=DAILY;COUNT=1`, which can consume the occurrence
-on the wrong date. A T-2 task must continue in the same turn after preparation:
+The per-match one-shot materialization flow (date-anchored `rrule` handling) is
+retired with issue #55: the fixed dispatcher claims durable T-2 rows instead,
+and a T-2 occurrence must still continue in the same turn after preparation:
 when `required_action` is `research_t2`, complete the scoped local-language
 research artifact and rerun the exact command until it reaches an approval
-snapshot, terminal no-trade result, or blocker. It must not stop at the template.
-For T-24 automation, complete at most the first three unfinished candidates in
-the generated automation priority batch before attempting lower-priority work.
+snapshot, terminal no-trade result, or blocker. It must not stop at the
+template. For T-24 automation, complete the bounded `scan_batch` surfaced by
+`daily-run --source automation --json` (at most `SCAN_RESEARCH_BATCH_LIMIT = 8`
+unfinished candidates, deterministic deadline-aware order; see
+`docs/automation.md`) before attempting lower-priority work.
 
 Only `批准当前策略` or `approve the current strategy` may approve the one exact
 snapshot shown in an interactive task. Ordinary acknowledgements do not count,
