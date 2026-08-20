@@ -71,7 +71,10 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      （不是 strategy_results.decision_hit，那是策略下注维度）
    - **bounded batch + checkpoint**：一次 run 最多分析 3 场错误比赛；
      处理状态记入 data/hindsight-gaps/state.json（durable checkpoint：
-     pending/analyzed 名单 + 日期），本次没分析完的留给下一次 run 续跑，
+     pending/analyzed 名单 + 日期，repo 内被 .gitignore 隔离，不入 Git）；
+     **resume 语义**：每次 run 先 drain 老 pending（上一次没分析完的），
+     drain 完才追加当天新 resolve 的错误市场；日期变化绝不重置未处理
+     backlog；本次没分析完的留给下一次 run 续跑，
      禁止单 run 无上限逐场多源搜索（外层有硬 timeout，防 gateway hard kill）
    - 对每场错误比赛，搜索赛后专业分析：评论员/媒体赛后分析（BBC Match
      of the Day、The Athletic、卫报赛后报告）、主教练赛后新闻发布会
@@ -79,16 +82,22 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 对比决策时 research JSON 的 evidence[]，逐项记录：
      * 赛后揭示的关键信号（如：次回合大比分领先 → 主教练赛前已明示轮换）
      * 该信号当时是否公开可得：必须有 pre_match_source_url 且其
-       published_at < kickoff（或 cutoff_at），两者缺一即视为不可证明
+       published_at <= decision_cutoff_at（见下），两者缺一即视为不可证明
      * 研究当时为什么没捡到（未查 vs 查了但被支持性证据淹没 vs 垃圾源）
-   - **防 hindsight leakage（fail closed）**：只有 published_at < kickoff
-     可验证的信号才允许写入必查项；公开时间无法证明的只能在报告里作
+   - **防 hindsight leakage（fail closed，时间边界 = decision cutoff）**：
+     decision_cutoff_at 取「实际决策所采用 research artifact」的
+     生成/冻结时间戳（T-2 覆盖 T-24 时取 T-2 决策 artifact 的时间），
+     不是 kickoff——决策之后、开赛之前才公开的消息不可能被当时的研究
+     知道，只能作赛后观察。只有 published_at <= decision_cutoff_at
+     可验证的信号才允许写入必查项；decision_cutoff_at 缺失/不可得时
+     整条 fail closed 记为观察。公开时间无法证明的同样只能在报告里作
      观察记录，绝不进强制必查库
    - 把「公开可得但漏掉」的信号写成结构化条目，追加到
      ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
-     （workspace 权威副本，格式见该文件表头；登记表列含
-     pre_match_source_url/published_at/occurrence_count/first_seen_at/
-     last_seen_at，同场景复发时递增计数，不重复建行）
+     （workspace 权威副本，格式以 repo 内 versioned schema
+     docs/missing-signals-schema.md 为契约；登记表列含
+     pre_match_source_url/published_at/decision_cutoff_at/occurrence_count/
+     first_seen_at/last_seen_at，同场景复发时递增计数，不重复建行）
    - 分类为「未查」的条目，下次同场景研究时必须作为必查项（scan-6h.md
      第 4 步 + t2-dispatch.md T-2 阶梯均消费该登记表）
    - 遵循记忆文件写入契约：读全文 → 一次整文件重写（同文件单次写入）

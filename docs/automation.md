@@ -93,21 +93,37 @@ Key semantics:
 2. **Bounded batch** — at most 3 wrong matches per run; durable
    checkpoint in `data/hindsight-gaps/state.json`; leftovers resume
    next run (the outer cron has a hard timeout).
-3. **Anti-hindsight-leakage, fail closed** — a signal enters the
-   must-check register only with a `pre_match_source_url` whose
-   `published_at` precedes kickoff/cutoff; unverifiable publication
-   time stays an observation in the report, never a must-check.
+3. **Anti-hindsight-leakage, fail closed — time boundary is the
+   decision cutoff, not kickoff** — a signal enters the must-check
+   register only with a `pre_match_source_url` whose `published_at`
+   satisfies `published_at <= decision_cutoff_at`, where
+   `decision_cutoff_at` is the generated/frozen timestamp of the
+   research artifact the decision actually used (T-2 overrides T-24).
+   News published after the decision but before kickoff could not
+   have been known by that research, so it stays a post-match
+   observation only. Unverifiable publication time, or a missing
+   `decision_cutoff_at`, also fail closed to observation.
 4. **Register consumers** — the T-24 scan injects same-scenario
    must-check queries into the source ladder; the T-2 dispatcher
    re-refreshes them (rotation/lineup news often breaks near
    kickoff); uncovered must-checks forbid `high confidence`.
 5. **Register format** — workspace-authority file
    `~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md`
-   with `pre_match_source_url` / `published_at` / `occurrence_count` /
-   `first_seen_at` / `last_seen_at`; recurrence increments the count,
+   with `pre_match_source_url` / `published_at` / `decision_cutoff_at` /
+   `occurrence_count` / `first_seen_at` / `last_seen_at`; recurrence
+   increments the count,
    and `occurrence_count >= 2` suggests promotion into
    AUTO_TUNING_RULES observational items (still via shadow/eval/
-   human approval — never directly to live).
+   human approval — never directly to live). The authoritative
+   column contract is the versioned schema
+   `docs/missing-signals-schema.md` (repo-side, CI-verifiable);
+   the live workspace register follows it and was migrated in the
+   same PR.
+6. **Checkpoint isolation & resume** —
+   `data/hindsight-gaps/` is gitignored runtime state (never
+   committed); each run drains the previous `pending` backlog
+   before appending newly resolved wrong markets, and a date
+   change never resets the unprocessed backlog.
 
 ## Daily review finalize hardening (Issue #52)
 

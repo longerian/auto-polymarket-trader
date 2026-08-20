@@ -6,14 +6,18 @@ so the semantics ChatGPT reviewed cannot silently drift:
 - wrong-sample definition (unique market, decision-time artifact,
   ranking[0] vs winning_outcome — NOT strategy_results.decision_hit),
 - bounded batch (<=3 per run) + durable checkpoint state file,
-- anti-hindsight-leakage fail-closed (published_at < kickoff required
-  for must-check entries),
+- anti-hindsight-leakage fail closed with the **decision cutoff**
+  (published_at <= decision_cutoff_at) — not kickoff — as the time
+  boundary,
 - workspace-authority paths (no bare relative memory paths),
+- runtime checkpoint isolation (data/hindsight-gaps/ gitignored) and
+  resume semantics (drain pending backlog before appending; date
+  change never resets backlog),
+- versioned register schema pinned via docs/missing-signals-schema.md
+  (repo-side, CI-verifiable without the OpenClaw workspace),
 - T-24 scan AND T-2 dispatcher both consume the missing-signals
   register (T-2 refreshes near-kickoff signals),
-- report template carries the Hindsight Gap section,
-- register format carries occurrence_count / first_seen_at /
-  last_seen_at / pre_match_source_url columns.
+- report template carries the Hindsight Gap section.
 
 Production-path style: read the real repository contract files (no
 mocks), following the issue #61 / #52 mirror-sync precedents.
@@ -28,10 +32,18 @@ PROMPT_SCAN = PROJECT_ROOT / "openclaw" / "prompts" / "scan-6h.md"
 PROMPT_T2 = PROJECT_ROOT / "openclaw" / "prompts" / "t2-dispatch.md"
 MANIFEST = PROJECT_ROOT / "openclaw" / "cron" / "cron-manifest.yaml"
 AUTOMATION_DOC = PROJECT_ROOT / "docs" / "automation.md"
+SCHEMA_DOC = PROJECT_ROOT / "docs" / "missing-signals-schema.md"
+GITIGNORE = PROJECT_ROOT / ".gitignore"
 
 WORKSPACE_REGISTER = Path(
     "~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md"
 ).expanduser()
+
+SCHEMA_HEADER = (
+    "| first_seen_at | last_seen_at | occurrence_count | 日期 | 联赛/场景 | "
+    "missing_signal | pre_match_source_url | published_at | "
+    "decision_cutoff_at | 赛后证据源 | 分类 |"
+)
 
 
 def _read(path: Path) -> str:
@@ -59,6 +71,25 @@ def test_prompt_mandates_bounded_batch_and_durable_checkpoint() -> None:
     assert "bounded batch" in prompt.lower() or "有界" in prompt or "最多分析 3 场" in prompt
 
 
+def test_prompt_checkpoint_resume_drains_pending_before_appending() -> None:
+    prompt = _read(PROMPT_REVIEW)
+    # Resume semantics: drain old pending first; date change must not
+    # reset the backlog (R2 blocker 2).
+    assert "drain" in prompt.lower() or "先 drain" in prompt
+    assert "不重置" in prompt or "绝不重置" in prompt
+
+
+def test_anti_leakage_boundary_is_decision_cutoff_not_kickoff() -> None:
+    """R2 P0: the fail-closed time boundary must be decision_cutoff_at."""
+    prompt = _read(PROMPT_REVIEW)
+    assert "decision_cutoff_at" in prompt
+    assert "published_at <= decision_cutoff_at" in prompt
+    # T-2 overrides T-24 for the cutoff artifact.
+    assert "T-2" in prompt and "artifact" in prompt
+    # The old kickoff-only boundary must not survive as the rule.
+    assert "published_at < kickoff" not in prompt
+
+
 def test_prompt_mandates_anti_leakage_fail_closed() -> None:
     prompt = _read(PROMPT_REVIEW)
     assert "pre_match_source_url" in prompt
@@ -69,6 +100,37 @@ def test_prompt_mandates_anti_leakage_fail_closed() -> None:
 def test_prompt_report_template_has_hindsight_section() -> None:
     prompt = _read(PROMPT_REVIEW)
     assert "### 🔍 Hindsight Gap" in prompt
+
+
+# ---------------------------------------------------------------------------
+# runtime checkpoint isolation — gitignore + resume
+# ---------------------------------------------------------------------------
+
+
+def test_hindsight_checkpoint_dir_is_gitignored() -> None:
+    gitignore = _read(GITIGNORE)
+    assert "data/hindsight-gaps/" in gitignore
+
+
+# ---------------------------------------------------------------------------
+# versioned register schema contract (CI-verifiable without workspace)
+# ---------------------------------------------------------------------------
+
+
+def test_schema_doc_pins_versioned_header_with_decision_cutoff() -> None:
+    schema = _read(SCHEMA_DOC)
+    assert "Schema version:" in schema
+    # The canonical header line pinned verbatim.
+    assert SCHEMA_HEADER in schema
+    assert "decision_cutoff_at" in schema
+    # Fail-closed invariant: boundary is the decision cutoff, not kickoff.
+    assert "published_at <= decision_cutoff_at" in schema
+    assert "not kickoff" in schema or "**not kickoff**" in schema
+
+
+def test_schema_doc_declares_workspace_authority_follows_schema() -> None:
+    schema = _read(SCHEMA_DOC)
+    assert "~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md" in schema
 
 
 # ---------------------------------------------------------------------------
@@ -116,6 +178,9 @@ def test_manifest_describes_hindsight_gap_loop() -> None:
     manifest = _read(MANIFEST)
     assert "Hindsight Gap" in manifest
     assert "missing-signals" in manifest
+    # R2 P0: manifest mirror must state the decision-cutoff boundary.
+    assert "decision_cutoff_at" in manifest
+    assert "published_at < kickoff" not in manifest
 
 
 def test_automation_doc_documents_hindsight_gap_loop() -> None:
@@ -124,18 +189,22 @@ def test_automation_doc_documents_hindsight_gap_loop() -> None:
     assert "pre_match_source_url" in doc
     assert "occurrence_count" in doc
     assert "scan-6h.md" in doc and "t2-dispatch.md" in doc
+    # R2 blockers: decision-cutoff boundary + gitignored checkpoint +
+    # versioned schema pointer.
+    assert "decision_cutoff_at" in doc
+    assert "published_at <= decision_cutoff_at" in doc
+    assert "gitignored" in doc
+    assert "missing-signals-schema.md" in doc
 
 
 # ---------------------------------------------------------------------------
-# workspace authority register — format columns (only when present locally)
+# workspace authority register — schema migration (only when present locally)
 # ---------------------------------------------------------------------------
 
 
-def test_register_has_recurrence_and_verification_columns() -> None:
+def test_workspace_register_migrated_to_v2_schema() -> None:
     if not WORKSPACE_REGISTER.exists():
-        return  # repo-side rsync copy may lag; authority lives in workspace
+        return  # authority lives in workspace; schema pinned repo-side above
     register = _read(WORKSPACE_REGISTER)
-    assert "occurrence_count" in register
-    assert "first_seen_at" in register
-    assert "last_seen_at" in register
-    assert "pre_match_source_url" in register
+    assert SCHEMA_HEADER in register
+    assert "decision_cutoff_at" in register
