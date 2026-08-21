@@ -304,3 +304,45 @@ def test_match_variance_never_must_check_in_prompts() -> None:
     prompt = _read(PROMPT_REVIEW)
     assert "不新增 missing signal" in prompt
     assert "防止把随机输球训练成规则" in prompt or "随机输球" in prompt
+
+# ---------------------------------------------------------------------------
+# Budget hardening (follow-up PR) — 1200s timeout + <3min remaining guard
+# ---------------------------------------------------------------------------
+
+
+def test_prompt_pins_deterministic_budget_guard() -> None:
+    """P0: guard must be computed, not estimated — epoch anchor +
+    elapsed/remaining calculation + 180s gate."""
+    prompt = _read(PROMPT_REVIEW)
+    # Deterministic anchor + calculation commands.
+    assert "run_started_at_epoch=$(date +%s)" in prompt
+    assert "elapsed = $(date +%s) - run_started_at_epoch" in prompt
+    assert "remaining = 1200 - elapsed" in prompt
+    # The gate: only start a new market when remaining >= 180.
+    assert "remaining >= 180" in prompt
+    assert "绝不启动" in prompt
+    # Not-started markets preserved in pending checkpoint.
+    assert "pending checkpoint" in prompt
+    # Audit trail in the report.
+    assert "事后审计" in prompt or "elapsed/remaining/是否启动" in prompt
+    # R2 P0: the anchor lives in step 0 (before 完整流程 step 1), covering
+    # the WHOLE run, and 3a only reads it.
+    step0 = prompt.find("0. **记录 run 锚点")
+    flow = prompt.find("## 完整流程")
+    assert step0 > flow and "早于 step 1" in prompt
+    # Fallback "re-anchor at 3a start / ignore earlier elapsed" must be gone.
+    assert "保守估计忽略之前的耗时" not in prompt
+    assert "3a 开始时才补记" not in prompt
+    # Missing anchor fails closed: no new market at all this run.
+    assert "锚点缺失时 fail closed" in prompt
+    assert "不启动任何新的 Hindsight market" in prompt
+
+
+def test_manifest_daily_review_timeout_is_1200() -> None:
+    manifest = _read(MANIFEST)
+    # The daily-review job block must carry timeoutSeconds: 1200 (not 600).
+    assert "timeoutSeconds: 1200" in manifest
+    # The t2-confirm one-shot block keeps its own independent 600.
+    assert "timeoutSeconds: 600" in manifest
+
+

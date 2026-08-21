@@ -129,10 +129,12 @@
     channel: discord
     to: "1535132427918385212"
   deleteAfterRun: false
-  timeoutSeconds: 600
+  timeoutSeconds: 1200  # budget hardening: repo mirror 600→1200；live job dec9d961 实际 900→1200（merge 前已同步）。Hindsight bounded ≤3 + whole-run 锚点 budget guard（step 0 记 run_started_at_epoch，remaining<180 不启动新 market）
   prompt_file: prompts/daily-review.md
   description: >
-    每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。
+    每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。timeout 600 → 1200
+    （budget hardening）。3a 步时间预算保护：剩余执行预算不足 3 分钟不启动
+    新的 Hindsight market，保留 pending checkpoint 给下一次 run。
     3a 步 Hindsight Gap（PR #74）：错误样本按 unique market 去重（ranking[0] vs
     winning_outcome，T-2 覆盖时用决策时那份 artifact），bounded batch ≤3 场 +
     data/hindsight-gaps/state.json durable checkpoint（repo 内被 .gitignore 隔离，run 先 drain 老
