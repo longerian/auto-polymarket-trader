@@ -1,6 +1,6 @@
 # Automation contract
 
-The six-hour base task and every research/preflight phase are limited to remote
+The twelve-hour base task and every research/preflight phase are limited to remote
 reads, evidence-backed web research, deterministic preflight, and local project
 writes. A future auto-enabled T-2 directive may additionally invoke only the
 dedicated deterministic `daily-auto-execute` command described below. No other
@@ -41,7 +41,7 @@ Schedule the recurring base task at `00:00, 06:00, 12:00, 18:00` in
 `Asia/Shanghai` using:
 
 ```text
-RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0
+RRULE:FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0
 ```
 
 Use this exact base prompt:

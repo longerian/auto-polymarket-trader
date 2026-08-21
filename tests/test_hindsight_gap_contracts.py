@@ -28,7 +28,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 PROMPT_REVIEW = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review.md"
-PROMPT_SCAN = PROJECT_ROOT / "openclaw" / "prompts" / "scan-6h.md"
+PROMPT_SCAN = PROJECT_ROOT / "openclaw" / "prompts" / "scan-12h.md"
 PROMPT_T2 = PROJECT_ROOT / "openclaw" / "prompts" / "t2-dispatch.md"
 MANIFEST = PROJECT_ROOT / "openclaw" / "cron" / "cron-manifest.yaml"
 AUTOMATION_DOC = PROJECT_ROOT / "docs" / "automation.md"
@@ -134,7 +134,7 @@ def test_schema_doc_declares_workspace_authority_follows_schema() -> None:
 
 
 # ---------------------------------------------------------------------------
-# scan-6h.md — T-24 must-check injection with workspace paths
+# scan-12h.md — T-24 must-check injection with workspace paths
 # ---------------------------------------------------------------------------
 
 
@@ -188,7 +188,7 @@ def test_automation_doc_documents_hindsight_gap_loop() -> None:
     assert "Hindsight Gap feedback loop" in doc
     assert "pre_match_source_url" in doc
     assert "occurrence_count" in doc
-    assert "scan-6h.md" in doc and "t2-dispatch.md" in doc
+    assert "scan-12h.md" in doc and "t2-dispatch.md" in doc
     # R2 blockers: decision-cutoff boundary + gitignored checkpoint +
     # versioned schema pointer.
     assert "decision_cutoff_at" in doc
@@ -210,7 +210,7 @@ def test_workspace_register_migrated_to_v2_schema() -> None:
     assert "decision_cutoff_at" in register
 
 # ---------------------------------------------------------------------------
-# R3 — consumer eligibility filter (scan-6h / t2-dispatch must-check gate)
+# R3 — consumer eligibility filter (scan-12h / t2-dispatch must-check gate)
 # ---------------------------------------------------------------------------
 
 

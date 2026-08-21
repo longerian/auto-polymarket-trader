@@ -43,7 +43,7 @@
    to `观察`. The boundary is **not kickoff** — kickoff is never the rule.
 4. Recurrence updates `last_seen_at` + increments `occurrence_count`; never
    duplicates a row for the same scenario.
-5. **Consumer eligibility filter (R3):** the must-check gate (scan-6h.md
+5. **Consumer eligibility filter (R3):** the must-check gate (scan-12h.md
    step 4 + t2-dispatch.md T-2 ladder) consumes ONLY rows with
    `分类 == 未查` AND all three of `pre_match_source_url` /
    `published_at` / `decision_cutoff_at` valid (not missing, not

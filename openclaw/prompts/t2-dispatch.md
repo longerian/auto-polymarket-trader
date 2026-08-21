@@ -52,7 +52,7 @@
      query gate。轮换/伤停/首发类信号往往
      接近开赛才公开，T-24 已覆盖的必查项在 T-2 阶梯必须重新检索刷新一遍；
      命中同联赛/同场景的有效 must-check 未被最新证据覆盖时，不得给
-     high confidence（与 scan-6h.md 第 4 步同一契约）。
+     high confidence（与 scan-12h.md 第 4 步同一契约）。
    - 仅当（a）该任务 prompt 明确为 auto-enabled 变体，且（b）已到达精确的
      approve_trade snapshot 时，才允许运行它给出的唯一命令：
      python trader.py daily-auto-execute --workflow <wf> --market <market> --json

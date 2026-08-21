@@ -81,7 +81,7 @@
     已处理行后再遇队列空仍照常报告，绝不转成 NO_REPLY。
     绝不创建/修改/删除 cron 或 one-shot 任务。
 
-- name: "Polymarket 每日扫描（每6小时：00/06/12/18）"
+- name: "Polymarket 每日扫描（每12小时：08:00/20:00）"
   id: "21732329-dde6-4434-b956-0fe9f5d5d905"
   schedule:
     kind: cron
@@ -96,7 +96,7 @@
     to: "1535132427918385212"  # #polymarket
   deleteAfterRun: false
   timeoutSeconds: 900  # 与 gateway 实际部署一致（历史遗留 600，未回退）
-  prompt_file: prompts/scan-6h.md
+  prompt_file: prompts/scan-12h.md
   # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
   # 8/14 事故：4 次超时后静默放弃 → 11.5h 覆盖空档；改为连续 2 次失败即告警，
   # 1 小时冷却。注册/更新 job 时由 operator 在 gateway 侧生效，字段契约见
@@ -107,7 +107,7 @@
     to: "1535132427918385212"  # #polymarket
     cooldownMs: 3600000
   description: >
-    每6小时一次扫描（北京时间 00/06/12/18，与 trader.daily.BASE_SCAN_SLOT_INTERVAL /
+    每12小时一次扫描（北京时间 08:00/20:00，与 trader.daily.BASE_SCAN_SLOT_INTERVAL /
     BASE_AUTOMATION_RRULE 同一契约；gateway job 由 operator 在部署时更新，同 #55
     dispatcher 注册）。T-24 研究采用 Issue #54 的 bounded batch + durable checkpoint
     契约：一次 occurrence 只研究 daily-run JSON scan_batch.batch_keys（≤8 个，
@@ -142,7 +142,7 @@
     decision_cutoff_at（决策所采用 research artifact 的生成/冻结时间，T-2 覆盖 T-24 时
     取 T-2 artifact 时间）可验证的赛前公开信号才进 missing-signals 必查库（fail closed）;
     登记表由
-    scan-6h.md 与 t2-dispatch.md 消费（T-24 注入 + T-2 刷新）。
+    scan-12h.md 与 t2-dispatch.md 消费（T-24 注入 + T-2 刷新）。
     Issue #52 收尾契约：聚合报告与记忆备份先于调优落盘执行；
     AUTO_TUNING_RULES.md 等记忆文件只写 workspace 权威副本
     （~/.openclaw/workspace/memory/polymarket/），读全文后一次

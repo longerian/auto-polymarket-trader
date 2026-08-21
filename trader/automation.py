@@ -18,15 +18,15 @@ from trader.operations_models import (
 from trader.operations_storage import OperationsStorage
 
 # Issue #54 R2 (review 4943983201 blocker 2): the ONE authoritative
-# production base cadence — one fixed base occurrence every six hours
-# at Beijing 00/06/12/18. This RRULE must stay in lockstep with
+# production base cadence — one fixed base occurrence every twelve hours
+# at Beijing 08:00/20:00. This RRULE must stay in lockstep with
 # trader.daily.BASE_SCAN_SLOT_INTERVAL (which drives the deadline tier
 # of rank_research_candidates) and the production cron job
-# (openclaw/cron/cron-manifest.yaml, `0 */6 * * *` Asia/Shanghai,
+# (openclaw/cron/cron-manifest.yaml, `0 8,20 * * *` Asia/Shanghai,
 # applied operator-side at deployment). Never widen this gap to fix
 # deadline pressure — make the batching deadline-aware instead.
 BASE_AUTOMATION_RRULE = (
-    "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
+    "RRULE:FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0"
 )
 BASE_AUTOMATION_TIMEZONE = "Asia/Shanghai"
 BASE_AUTOMATION_PROMPT = (
@@ -267,17 +267,25 @@ def one_shot_rrule(scheduled_for: datetime) -> str:
 
 
 def base_scheduled_for(now: datetime) -> datetime:
-    """Return the current six-hour Beijing occurrence boundary in UTC."""
+    """Return the current twelve-hour Beijing occurrence boundary in UTC.
+
+    The production base cadence is one fixed occurrence every 12 hours at
+    Beijing 08:00/20:00 (issue #75): before 08:00 local the current
+    occurrence is the previous day's 20:00; from 08:00 to before 20:00 it
+    is 08:00; from 20:00 onward it is 20:00.
+    """
 
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     local = now.astimezone(_BEIJING)
-    slot = local.replace(
-        hour=(local.hour // 6) * 6,
-        minute=0,
-        second=0,
-        microsecond=0,
-    )
+    if local.hour < 8:
+        slot = (local - timedelta(days=1)).replace(
+            hour=20, minute=0, second=0, microsecond=0
+        )
+    elif local.hour < 20:
+        slot = local.replace(hour=8, minute=0, second=0, microsecond=0)
+    else:
+        slot = local.replace(hour=20, minute=0, second=0, microsecond=0)
     return slot.astimezone(UTC)
 
 

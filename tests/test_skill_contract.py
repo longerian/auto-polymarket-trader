@@ -103,7 +103,7 @@ def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     assert "Asia/Shanghai" in text
     assert "kickoff minus two hours" in text
     assert (
-        "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0" in text
+        "RRULE:FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0" in text
     )
     assert CANONICAL_BASE_PROMPT in text
     assert EXACT_T2_PROMPT in text

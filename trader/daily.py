@@ -47,23 +47,23 @@ RUN_ID_PATTERN = re.compile(r"^\d{8}T\d{6}Z$")
 SCAN_RESEARCH_BATCH_LIMIT = 8
 
 #: Issue #54 R2 (review 4943983201 blocker 2): the single authoritative
-#: production base-scan cadence — one fixed base occurrence every six
-#: hours at Beijing 00/06/12/18. Exactly ONE cadence contract exists:
+#: production base-scan cadence — one fixed base occurrence every twelve
+#: hours at Beijing 08:00/20:00. Exactly ONE cadence contract exists:
 #: this constant drives the deadline tier of ``rank_research_candidates``
 #: (a candidate whose usable cutoff falls before the NEXT occurrence is
 #: served ahead of stronger-leadership later-kickoff siblings), and it
 #: must match ``BASE_AUTOMATION_RRULE`` (trader/automation.py), the
-#: production cron job (openclaw/cron/cron-manifest.yaml, ``0 */6 * * *``
+#: production cron job (openclaw/cron/cron-manifest.yaml, ``0 8,20 * * *``
 #: Asia/Shanghai), and docs/scheduling.md. The gateway job update is an
 #: operator-side deployment step, same as the #55 dispatcher
 #: registration. Do not solve deadline pressure by raising the 600/900s
 #: timeout or reintroducing dynamic T-2 cron/one-shots.
-BASE_SCAN_SLOT_INTERVAL = timedelta(hours=6)
+BASE_SCAN_SLOT_INTERVAL = timedelta(hours=12)
 
 #: Issue #35 R5 (review 4959356522 P0-1): the canonical production Base
 #: scan horizon. The fixed 6h base scan occurrence runs
 #: ``daily-run --source automation --hours 48 --read-only --json``
-#: (openclaw/prompts/scan-6h.md step 3), so this constant owns the CLI
+#: (openclaw/prompts/scan-12h.md step 3), so this constant owns the CLI
 #: ``--hours`` default AND the Base recovery-dispatch resume fallback.
 #: Base recovery must NEVER derive its horizon from ``trading.t2_hours``
 #: (the T-2 horizon, normally 2): resuming a Base workflow with 2h would
@@ -1435,7 +1435,7 @@ below). Each written `research/<candidate-key>.json` file is a durable
 checkpoint: never redo a candidate whose file already exists; the next
 occurrence resumes from the remaining set. The order below places any
 candidate whose usable cutoff (kickoff − 60s) falls before the NEXT
-scheduled base occurrence (every {slot_hours}h at 00/06/12/18) FIRST —
+scheduled base occurrence (every {slot_hours}h at 08:00/20:00 Beijing) FIRST —
 this occurrence is its last serviceable slot — then orders by clearer
 current market leadership and an earlier kickoff so bounded-loss
 strategy has a realistic chance to pass its deterministic market
@@ -1519,7 +1519,7 @@ def rank_research_candidates(
     initially serviceable can therefore no longer expire solely
     because it sat behind the bounded research backlog; the
     ``BASE_SCAN_SLOT_INTERVAL`` cadence guarantees the queue drains
-    (8 candidates per 6h slot) faster than candidates accumulate.
+    (8 candidates per 12h slot) faster than candidates accumulate.
     The residual boundary — more than ``SCAN_RESEARCH_BATCH_LIMIT``
     candidates whose cutoffs all fall inside one final slot — is a
     hard throughput limit, not a ranking starvation, and is

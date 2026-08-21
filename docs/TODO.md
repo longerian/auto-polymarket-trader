@@ -50,14 +50,14 @@ legacy；见 README 与 docs/scheduling.md）。
 
 部署侧：OpenClaw 基础扫描 runtime 自 2026-08-20 起为每 12 小时
 （`0 8,20 * * *`，北京 08:00/20:00，已与 live job 双向对齐，仓库参考
-副本 `openclaw/cron/cron-manifest.yaml` 与 `openclaw/prompts/scan-6h.md`
-同步）。引擎侧：`trader/daily.py`（`BASE_SCAN_SLOT_INTERVAL = 6h`）、
-`trader/automation.py`（`BASE_AUTOMATION_RRULE`）与
-`docs/automation.md` 的 deadline-tier / batch-drain 契约（每 6h 槽 8 个
-候选、t₀ → t₀+6h → t₀+12h 收敛）仍按 00/06/12/18 六小时网格建模。两
-者尚未收敛：要么把引擎槽位模型改到 12h，要么恢复 6h 部署。该漂移由 [#75](https://github.com/longerian/auto-polymarket-trader/issues/75)
-作为唯一跟踪权威（由 PR #73 R1/R2 review 要求建立）；收敛方案（引擎改
-12h 或恢复 6h 部署）在那里裁定，不由 #23 docs 清理掩盖或顺手“修掉”
+副本 `openclaw/cron/cron-manifest.yaml` 与 `openclaw/prompts/scan-12h.md`
+同步）。引擎侧已由 [#75](https://github.com/longerian/auto-polymarket-trader/issues/75)
+收敛到同一 12h 契约：`trader/daily.py`
+（`BASE_SCAN_SLOT_INTERVAL = 12h`）、`trader/automation.py`
+（`BASE_AUTOMATION_RRULE`，`BYHOUR=8,20`）与
+`docs/automation.md` 的 deadline-tier / batch-drain 契约（每 12h 槽 8 个
+候选、t₀ → t₀+12h → t₀+24h 收敛）均按北京 08:00/20:00 网格建模。
+引擎与 runtime 的 cadence 漂移已消除
 （本 PR 不改代码与 cron 部署）。
 
 ## 已完成里程碑

@@ -10,7 +10,7 @@ Acceptance mapping (ChatGPT scope comment 5314621544):
 7. T-2 retry beyond usable cutoff terminalizes, not re-delayed
 8. (covered by #49/#55 wiring — candidate retry stops session, siblings
    untouched; regression asserts the durable row model only)
-9. base-scan retry can resume before the next 6h slot
+9. base-scan retry can resume before the next 12h slot
 10. breaker OPEN survives restart, suppresses until next_probe_at,
     HALF_OPEN closes/reopens deterministically
 11. real httpx exception classes classify correctly
