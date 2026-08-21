@@ -33,7 +33,7 @@ new exact phrase. Never reuse, broaden, or infer approval.
 
 ## Bound the sole unattended submission path
 
-The six-hour base task and all T-24/T-2 research and preflight commands remain
+The twelve-hour base task and all T-24/T-2 research and preflight commands remain
 read-only. The sole unattended mutation is one new order submitted by the
 dedicated `daily-auto-execute --workflow <workflow-id> --market <market-id>
 --json` command from a future auto-enabled T-2 directive. It is allowed only

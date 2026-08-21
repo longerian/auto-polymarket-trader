@@ -159,7 +159,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      docs/missing-signals-schema.md 为契约；登记表列含
      pre_match_source_url/published_at/decision_cutoff_at/occurrence_count/
      first_seen_at/last_seen_at，同场景复发时递增计数，不重复建行）
-   - 分类为「未查」的条目，下次同场景研究时必须作为必查项（scan-6h.md
+   - 分类为「未查」的条目，下次同场景研究时必须作为必查项（scan-12h.md
      第 4 步 + t2-dispatch.md T-2 阶梯均消费该登记表）
    - 遵循记忆文件写入契约：读全文 → 一次整文件重写（同文件单次写入）
    - 本步产出写入当日报告「🔍 Hindsight Gap」小节（含 pending 剩余数）；

@@ -39,7 +39,7 @@ Load only the reference needed for the current action:
 - Read [references/safety-rules.md](references/safety-rules.md) before read-only
   preflight, the bounded automatic T-2 command, or an exact displayed-snapshot
   approval.
-- Read [references/automation.md](references/automation.md) for a six-hour base
+- Read [references/automation.md](references/automation.md) for a twelve-hour base
   run or a match-specific T-2 directive.
 - Read [references/evals.md](references/evals.md) when running the Polymarket
   daily review, diagnosing a production anomaly, or changing this repository's

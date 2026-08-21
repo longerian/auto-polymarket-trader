@@ -14,7 +14,7 @@ openclaw/
 ├── cron/
 │   └── cron-manifest.yaml     ← 所有 cron 任务清单 + 触发规则
 ├── prompts/
-│   ├── scan-6h.md             ← 6小时扫描任务 prompt
+│   ├── scan-12h.md             ← 12小时（08:00/20:00）基础扫描任务 prompt
 │   ├── daily-review.md        ← 每日复盘任务 prompt（含 evolution review 集成）
 │   ├── evolution-review.md     ← 进化复盘 prompt（evidence 收集 + proposal 提交）
 │   ├── promotion-trigger.md   ← 晋升评估触发 prompt（版本绑定 Eval + 报告同步）

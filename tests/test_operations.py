@@ -1213,9 +1213,13 @@ def test_background_occurrence_is_stable_within_slot_and_distinct_next_slot(
     operations = OperationsStorage(storage)
     actions = HardenedFakeActions(tmp_path / "runs")
     service = DailyOperationsService(operations, actions)
+    # 12h cadence (issue #75): first_at 12:01Z is Beijing 20:01 → the
+    # 20:00 occurrence (12:00Z); retry_at 23:59:59Z is Beijing next-day
+    # 07:59:59 — still the same 12h slot; next_slot_at crosses Beijing
+    # 08:00 (00:00Z) into the next occurrence.
     first_at = datetime(2026, 7, 20, 12, 1, tzinfo=UTC)
-    retry_at = datetime(2026, 7, 20, 15, 59, 59, tzinfo=UTC)
-    next_slot_at = datetime(2026, 7, 20, 16, 0, tzinfo=UTC)
+    retry_at = datetime(2026, 7, 20, 23, 59, 59, tzinfo=UTC)
+    next_slot_at = datetime(2026, 7, 21, 0, 0, tzinfo=UTC)
 
     first = service.create(
         source=WorkflowSource.AUTOMATION,
@@ -1239,8 +1243,8 @@ def test_background_occurrence_is_stable_within_slot_and_distinct_next_slot(
         "WHERE kind = 'base' ORDER BY scheduled_for"
     ).fetchall()
     assert [row["scheduled_for"] for row in rows] == [
-        "2026-07-20T10:00:00Z",
-        "2026-07-20T16:00:00Z",
+        "2026-07-20T12:00:00Z",
+        "2026-07-21T00:00:00Z",
     ]
     assert (
         storage.scalar(
@@ -5030,25 +5034,26 @@ def test_issue54_real_cadence_no_initially_serviceable_candidate_starves(
 
 
 def test_issue54_deadline_tier_outranks_leadership_within_batch(tmp_path):
-    """Issue #54 R2 (review 4943983201 blocker 2, regression 2): a
-    weaker-market but earlier-deadline candidate (cutoff before the
-    NEXT 6-hour occurrence) competes with 8 later stronger-market
-    candidates: the deterministic ranking must serve it in the CURRENT
-    batch — first, ahead of every stronger sibling — instead of
-    silently starving the deadline behind the leadership queue."""
+    """Issue #54 R2 (review 4943983201 blocker 2, regression 2; issue #75
+    re-anchored to the 12h cadence): a weaker-market but earlier-deadline
+    candidate (cutoff before the NEXT 12-hour occurrence) competes with 8
+    later stronger-market candidates: the deterministic ranking must serve
+    it in the CURRENT batch — first, ahead of every stronger sibling —
+    instead of silently starving the deadline behind the leadership queue."""
     service, actions, operations, storage = _issue54_quoted_service(
         tmp_path, count=9
     )
-    # Fixture: 23-style keys m001..m009 with kickoffs NOW+7h..NOW+15h
-    # and leadership m001 weakest .. m009 strongest. Re-anchor m001 to
-    # NOW+5h30m: its cutoff (NOW+5h29m) falls before the next slot
-    # (NOW+6h), so the current occurrence is its last serviceable one.
+    # Fixture: 23-style keys m001..m009 and leadership m001 weakest ..
+    # m009 strongest. Re-anchor m001 to NOW+11h30m: its cutoff
+    # (NOW+11h29m) falls before the next slot (NOW+12h), so the current
+    # occurrence is its last serviceable one. The strong siblings are
+    # anchored past NOW+12h so only m001 occupies the deadline tier.
     actions.candidates = tuple(
         (
             f"m{index:03d}",
             f"market-{index}",
-            NOW + timedelta(minutes=330) if index == 1 else NOW
-            + timedelta(hours=6 + index),
+            NOW + timedelta(minutes=690) if index == 1 else NOW
+            + timedelta(hours=12 + index),
         )
         for index in range(1, 10)
     )
@@ -5072,7 +5077,7 @@ def test_issue54_deadline_tier_outranks_leadership_within_batch(tmp_path):
     # slot then never sees m001 as window-closed backlog starvation.
     for key in view.batch_keys:
         _write_research(actions, key)
-    next_slot = NOW + timedelta(hours=6)
+    next_slot = NOW + timedelta(hours=12)
     service.resume(created.workflow_id, now=next_slot, background=True)
     second = service.scan_batch_view(created.workflow_id, now=next_slot)
     assert "m001" in second.completed_keys

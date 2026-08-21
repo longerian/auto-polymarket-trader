@@ -46,9 +46,9 @@ Policy:
 
 | Dimension | Contract |
 |---|---|
-| Batch bound | `SCAN_RESEARCH_BATCH_LIMIT = 8` unfinished candidates per occurrence (`trader/daily.py`). At the observed ~39s/candidate pace the research phase stays ≈350–450s, leaving headroom in the shortest (600s) occurrence; 23 candidates converge in three base occurrences (t₀ → t₀+6h → t₀+12h on the cadence below), inside the 48h horizon. |
-| Cadence | **One authoritative production cadence** (issue #54 R2, review 4943983201): a fixed base occurrence every **6 hours** at Beijing 00/06/12/18 — `BASE_SCAN_SLOT_INTERVAL = timedelta(hours=6)` (`trader/daily.py`), `BASE_AUTOMATION_RRULE` (`trader/automation.py`), and the production cron job (`openclaw/cron/cron-manifest.yaml`, `0 */6 * * *` Asia/Shanghai) are the same contract; the gateway job update is an operator-side deployment step, like the #55 dispatcher registration. The 12-hour `0 8,20` schedule from the 8/14 incident era is retired: it is exactly the slot gap that starved candidates near their cutoffs. |
-| Selection order | `rank_research_candidates`: **deadline tier first** — a candidate whose usable cutoff (kickoff − 60s, the #53/#55 boundary) falls before the NEXT scheduled base occurrence (i.e. the current occurrence is its last serviceable slot) outranks every stronger-leadership later-kickoff sibling, so an initially serviceable candidate cannot expire solely because it sat behind the bounded backlog. Within each tier: clearer current market leadership (top-quote gap, then top quote), then earlier kickoff, then candidate key — a total order, so batch selection is deterministic and idempotent across retries. Residual capacity boundary: more than 8 candidates whose cutoffs all fall inside one final 6h slot is a hard throughput limit (8 per slot), not a ranking starvation — at the observed scan density (23 candidates / 48h horizon ≈ 3 per 6h) it cannot be reached. |
+| Batch bound | `SCAN_RESEARCH_BATCH_LIMIT = 8` unfinished candidates per occurrence (`trader/daily.py`). At the observed ~39s/candidate pace the research phase stays ≈350–450s, leaving headroom in the shortest (600s) occurrence; 23 candidates converge in three base occurrences (t₀ → t₀+12h → t₀+24h on the cadence below), inside the 48h horizon (issue #75: re-derived for the 12h cadence). |
+| Cadence | **One authoritative production cadence** (issue #75, superseding the #54 R2 6h model per the 2026-08-20 operator decision): a fixed base occurrence every **12 hours** at Beijing 08:00/20:00 — `BASE_SCAN_SLOT_INTERVAL = timedelta(hours=12)` (`trader/daily.py`), `BASE_AUTOMATION_RRULE` (`trader/automation.py`), and the production cron job (`openclaw/cron/cron-manifest.yaml`, `0 8,20 * * *` Asia/Shanghai) are the same contract; the gateway job update is an operator-side deployment step, like the #55 dispatcher registration. The retired 6h `0 */6` grid is preserved only as history: under 12h the deadline tier widens (candidates enter the last-serviceable tier up to 12h early) and the hard throughput limit becomes 8 candidates per 12h slot. At the observed scan density (≈6 candidates / 12h) the average has headroom, but if any single final-serviceable 12h slot ever has more than 8 candidates whose cutoffs fall inside it, that is a **known hard throughput limit** — some candidates may not be processed in time. It is a documented limit, not a hidden one, and it is not promised never to happen. |
+| Selection order | `rank_research_candidates`: **deadline tier first** — a candidate whose usable cutoff (kickoff − 60s, the #53/#55 boundary) falls before the NEXT scheduled base occurrence (i.e. the current occurrence is its last serviceable slot) outranks every stronger-leadership later-kickoff sibling, so an initially serviceable candidate cannot expire solely because it sat behind the bounded backlog. The NEXT occurrence is the true fixed 08:00/20:00 grid point (`next_base_occurrence`, `trader/automation.py`) — not a rolling 12h window from `now`. Within each tier: clearer current market leadership (top-quote gap, then top quote), then earlier kickoff, then candidate key — a total order, so batch selection is deterministic and idempotent across retries. Residual capacity boundary: more than 8 candidates whose cutoffs all fall inside one final 12h slot is a **known hard throughput limit** (8 per slot), not a ranking starvation — the observed average (23 candidates / 48h horizon ≈ 6 per 12h) has headroom, but a denser final slot would leave some candidates unprocessed in time; no promise is made that it never happens. |
 | Checkpoint granularity | The per-candidate research file on disk (`research/<candidate>.json`) — exactly the #53 candidate-scoped lineage digest source. `finalize_t24` stays idempotent (`_finalize_covers_all`); window-closed candidates terminalize via #53 `expired_no_trade`; malformed files fail their own candidate closed (investigate), never silently re-researched. |
 | Resume | Every occurrence recomputes the remaining set from durable state (manifest + files + usable windows). No in-memory or session-local selection exists, so timeouts, retries, and later occurrences all hand out the identical next batch until files land. |
 
@@ -80,7 +80,7 @@ platform cron state.
 The 21:00 review cron's step 3a mines, for every wrong prediction,
 what information was publicly available pre-match but missed by the
 research evidence. Contract mirrors: `openclaw/prompts/daily-review.md`
-(3a step), `openclaw/prompts/scan-6h.md` (step 4 must-check injection),
+(3a step), `openclaw/prompts/scan-12h.md` (step 4 must-check injection),
 `openclaw/prompts/t2-dispatch.md` (T-2 ladder must-check refresh),
 `openclaw/cron/cron-manifest.yaml`, and the gateway cron payloads
 themselves (operator sync step, like every other mirror change).
@@ -190,7 +190,7 @@ mandate:
    The fuse authority `trader/fuse.py` reads is the repository copy
    (re-read on every dispatcher invocation), so a review-evening fuse
    must be visible to the NEXT dispatcher invocation — a fuse
-   activation lag of up to one scan slot (≤6h) is explicitly
+   activation lag of up to one scan slot (≤12h) is explicitly
    NOT accepted. A failure of this second propagation is non-fatal (the
    core report and the first backup are already durable) but MUST be
    recorded in the final delivered message's status summary, warning that
@@ -458,12 +458,12 @@ R3's one-at-a-time lease semantics are unchanged.
   FREQ=DAILY;COUNT=1" contract in the skill automation reference was replaced
   by the durable dispatcher contract (see
   `.agents/skills/run-polymarket-daily/references/automation.md`).
-- `openclaw/prompts/scan-6h.md` no longer asks scan sessions to `cron add`
+- `openclaw/prompts/scan-12h.md` no longer asks scan sessions to `cron add`
   one-shots; the scan only verifies durable rows via `t2-dispatch --inspect`.
   Since issue #54 it additionally consumes the bounded-batch contract: one
   occurrence researches only `scan_batch.batch_keys` (≤8), checkpoints per
   research file, and reports machine-readable progress instead of attempting
   the whole manifest in one session.
 
-See `docs/scheduling.md` for the six-hour base cycle and general unattended
+See `docs/scheduling.md` for the twelve-hour base cycle and general unattended
 operation.

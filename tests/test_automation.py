@@ -39,19 +39,18 @@ def operations(tmp_path):
         storage.close()
 
 
-def test_base_schedule_is_six_hour_beijing_cadence():
-    """Issue #54 R2 (review 4943983201 blocker 2): exactly ONE cadence
-    contract — the automation RRULE, the deadline-tier slot interval,
-    and the production cron expression (`0 */6 * * *` Asia/Shanghai in
-    openclaw/cron/cron-manifest.yaml) must all describe the same
-    6-hour base grid."""
+def test_base_schedule_is_twelve_hour_beijing_cadence():
+    """Issue #75: exactly ONE cadence contract — the automation RRULE,
+    the deadline-tier slot interval, and the production cron expression
+    (`0 8,20 * * *` Asia/Shanghai in openclaw/cron/cron-manifest.yaml)
+    must all describe the same 12-hour base grid at Beijing 08:00/20:00."""
     from trader.daily import BASE_SCAN_SLOT_INTERVAL
 
     assert BASE_AUTOMATION_RRULE == (
-        "RRULE:FREQ=DAILY;BYHOUR=0,6,12,18;BYMINUTE=0;BYSECOND=0"
+        "RRULE:FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0"
     )
     assert BASE_AUTOMATION_TIMEZONE == "Asia/Shanghai"
-    assert BASE_SCAN_SLOT_INTERVAL == timedelta(hours=6)
+    assert BASE_SCAN_SLOT_INTERVAL == timedelta(hours=12)
     manifest_text = (
         Path(__file__)
         .resolve()
@@ -61,32 +60,46 @@ def test_base_schedule_is_six_hour_beijing_cadence():
     )
     scan_job = manifest_text.split('- name: "Polymarket 每日扫描', 1)[1]
     scan_job = scan_job.split("- name:", 1)[0]
-    assert 'expr: "0 */6 * * *"' in scan_job
-    assert 'expr: "0 8,20 * * *"' not in scan_job
+    assert 'expr: "0 8,20 * * *"' in scan_job
+    assert 'expr: "0 */6 * * *"' not in scan_job
 
 
 @pytest.mark.parametrize(
     ("instant", "expected"),
     [
+        # Beijing 09:59:59 (day slot) -> 08:00 Beijing occurrence
         (
-            datetime(2026, 7, 20, 5, 59, 59, tzinfo=UTC),
-            datetime(2026, 7, 20, 4, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 1, 59, 59, tzinfo=UTC),
+            datetime(2026, 7, 20, 0, 0, tzinfo=UTC),
         ),
+        # Beijing 10:00 -> still the 08:00 occurrence
         (
-            datetime(2026, 7, 20, 6, 0, 0, tzinfo=UTC),
-            datetime(2026, 7, 20, 4, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 2, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 0, 0, tzinfo=UTC),
         ),
+        # Beijing 19:59:59 -> last instant of the 08:00 occurrence
         (
-            datetime(2026, 7, 20, 15, 59, 59, tzinfo=UTC),
-            datetime(2026, 7, 20, 10, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 11, 59, 59, tzinfo=UTC),
+            datetime(2026, 7, 20, 0, 0, tzinfo=UTC),
         ),
+        # Beijing 20:00:00 -> the 20:00 occurrence begins
         (
-            datetime(2026, 7, 20, 16, 0, 0, tzinfo=UTC),
-            datetime(2026, 7, 20, 16, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
+        ),
+        # Beijing next-day 01:00 -> still the previous 20:00 occurrence
+        (
+            datetime(2026, 7, 20, 17, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
+        ),
+        # Beijing 07:59:59 -> previous day's 20:00 occurrence
+        (
+            datetime(2026, 7, 20, 23, 59, 59, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, tzinfo=UTC),
         ),
     ],
 )
-def test_base_scheduled_for_uses_current_beijing_six_hour_slot(
+def test_base_scheduled_for_uses_current_beijing_twelve_hour_slot(
     instant, expected
 ):
     assert automation.base_scheduled_for(instant) == expected
@@ -95,14 +108,63 @@ def test_base_scheduled_for_uses_current_beijing_six_hour_slot(
 def test_base_scheduled_for_handles_beijing_midnight_and_rejects_naive():
     beijing = ZoneInfo("Asia/Shanghai")
 
+    # Beijing 00:00 belongs to the previous day's 20:00 occurrence
     assert automation.base_scheduled_for(
         datetime(2026, 7, 21, 0, 0, 0, tzinfo=beijing)
-    ) == datetime(2026, 7, 20, 16, 0, tzinfo=UTC)
+    ) == datetime(2026, 7, 20, 12, 0, tzinfo=UTC)
+    # Beijing 23:59:59 is still the same day's 20:00 occurrence
     assert automation.base_scheduled_for(
         datetime(2026, 7, 20, 23, 59, 59, tzinfo=beijing)
-    ) == datetime(2026, 7, 20, 10, 0, tzinfo=UTC)
+    ) == datetime(2026, 7, 20, 12, 0, tzinfo=UTC)
     with pytest.raises(ValueError, match="timezone-aware"):
         automation.base_scheduled_for(datetime(2026, 7, 21, 0, 0, 0))
+
+
+@pytest.mark.parametrize(
+    ("instant", "expected"),
+    [
+        # Issue #75 (PR #78 R1 review 4989904014 blocker 1): the true
+        # next 08:00/20:00 grid point, never a rolling 12h window.
+        # Beijing 19:50 (a retry inside the 08:00 occurrence) -> 20:00,
+        # ten minutes away — NOT next-day 07:50.
+        (
+            datetime(2026, 7, 20, 11, 50, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 20:01 -> the next-day 08:00 occurrence.
+        (
+            datetime(2026, 7, 20, 12, 1, 0, tzinfo=UTC),
+            datetime(2026, 7, 21, 0, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 07:59 (inside the previous 20:00 occurrence) -> 08:00.
+        (
+            datetime(2026, 7, 20, 23, 59, 0, tzinfo=UTC),
+            datetime(2026, 7, 21, 0, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 08:00 sharp -> the same-day 20:00 occurrence.
+        (
+            datetime(2026, 7, 20, 0, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 20:00 sharp -> the next-day 08:00 occurrence.
+        (
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 21, 0, 0, 0, tzinfo=UTC),
+        ),
+    ],
+)
+def test_next_base_occurrence_is_true_fixed_grid_point(instant, expected):
+    assert automation.next_base_occurrence(instant) == expected
+
+
+def test_next_base_occurrence_rejects_naive_and_is_strictly_after_now():
+    with pytest.raises(ValueError, match="timezone-aware"):
+        automation.next_base_occurrence(datetime(2026, 7, 21, 0, 0, 0))
+    # The boundary is always strictly after `now` — a retry at 19:59:59
+    # still sees 20:00, never the slot it is already inside.
+    assert automation.next_base_occurrence(
+        datetime(2026, 7, 20, 11, 59, 59, tzinfo=UTC)
+    ) == datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC)
 
 
 def _read_repo_text(relative: str) -> str:

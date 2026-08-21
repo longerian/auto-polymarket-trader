@@ -147,7 +147,7 @@ The checked-in reference copies for the deployed OpenClaw cron jobs are:
   scan, T-2 dispatcher, recovery dispatcher, daily review, plus the retired
   one-shot T-2 templates kept as historical disaster-recovery reference);
 - `openclaw/prompts/*.md` — the checked-in prompt for each job (for example
-  `scan-6h.md` for the base scan).
+  `scan-12h.md` for the base scan).
 
 These mirror the intended gateway configuration, but **the deployed gateway
 runtime is authoritative**: job registration/update/pause/resume happens at
@@ -197,24 +197,18 @@ Cadence + deadline policy (issue #54 R2, review 4943983201; updated for the
 Beijing 08:00/20:00** (`0 8,20 * * *` Asia/Shanghai, restored 2026-08-20
 and synchronized bidirectionally with the live gateway job; the repo
 reference copies — `openclaw/cron/cron-manifest.yaml` and
-`openclaw/prompts/scan-6h.md` — record the same expression).
+`openclaw/prompts/scan-12h.md` — record the same expression).
 
-**Known runtime-vs-engine drift (explicitly tracked, not hidden):** the
-engine still models a 6-hour grid — `BASE_SCAN_SLOT_INTERVAL =
-timedelta(hours=6)` in `trader/daily.py`, `BASE_AUTOMATION_RRULE` in
-`trader/automation.py`, and the cadence/deadline-tier/batch-drain contract
-in [automation.md](automation.md) (8 candidates per 6h slot, the
-t₀ → t₀+6h → t₀+12h convergence, and its statement that the 12h schedule
-is "retired" predate the 2026-08-20 restoration) all assume the
-00/06/12/18 grid. On the 12-hour runtime, the deadline tiers and drain
-guarantees those constants compute no longer match what is actually
-deployed. This document therefore makes **no claim that exactly one
-cadence contract currently exists**; the drift is tracked in
-[#75](https://github.com/longerian/auto-polymarket-trader/issues/75),
-and reconciling engine and runtime (either moving the engine slot model
-to 12h or restoring a 6h deployment)
-belongs to a separate follow-up tracking issue — this docs cleanup
-intentionally changes neither code nor cron deployment.
+**Cadence reconciliation (issue #75):** the engine slot model was moved
+to the same 12-hour grid — `BASE_SCAN_SLOT_INTERVAL =
+timedelta(hours=12)` in `trader/daily.py`, `BASE_AUTOMATION_RRULE`
+(`BYHOUR=8,20`) in `trader/automation.py`, and the
+cadence/deadline-tier/batch-drain contract in
+[automation.md](automation.md) (8 candidates per 12h slot, the
+t₀ → t₀+12h → t₀+24h convergence) now all describe Beijing
+08:00/20:00. Exactly one current cadence contract exists across engine
+constants, deployed runtime, repo reference copies, and active docs;
+the 6-hour grid survives only in explicitly-marked historical sections.
 
 Batch ordering itself is deadline-aware and unchanged: a candidate whose
 usable cutoff (`kickoff − 60s`) falls before the NEXT scheduled occurrence
@@ -223,7 +217,7 @@ initially serviceable candidate never expires solely because it sat behind
 the bounded research backlog. The queue drains at 8 candidates per engine
 slot; the only residual limit is more than 8 candidates whose cutoffs all
 fall inside one final slot — a throughput bound, not a ranking starvation
-(documented in [automation.md](automation.md), on the engine's 6h model).
+(documented in [automation.md](automation.md), on the 12h engine model).
 Deadline pressure is never solved by raising the 600/900s occurrence
 timeout or by dynamic T-2 cron/one-shots. Gateway-level failure alerting
 uses the cron jobs' native `failureAlert` block referenced in the repo
