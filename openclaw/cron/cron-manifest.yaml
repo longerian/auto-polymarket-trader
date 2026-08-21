@@ -129,10 +129,12 @@
     channel: discord
     to: "1535132427918385212"
   deleteAfterRun: false
-  timeoutSeconds: 600
+  timeoutSeconds: 1200  # budget hardening: PR#74 hindsight 证据链路变长，600 → 1200（Hindsight 仍 bounded ≤3 + 剩余预算 <3min 不启动新 market）
   prompt_file: prompts/daily-review.md
   description: >
-    每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。
+    每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。timeout 600 → 1200
+    （budget hardening）。3a 步时间预算保护：剩余执行预算不足 3 分钟不启动
+    新的 Hindsight market，保留 pending checkpoint 给下一次 run。
     3a 步 Hindsight Gap（PR #74）：错误样本按 unique market 去重（ranking[0] vs
     winning_outcome，T-2 覆盖时用决策时那份 artifact），bounded batch ≤3 场 +
     data/hindsight-gaps/state.json durable checkpoint（repo 内被 .gitignore 隔离，run 先 drain 老

@@ -76,6 +76,11 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      drain 完才追加当天新 resolve 的错误市场；日期变化绝不重置未处理
      backlog；本次没分析完的留给下一次 run 续跑，
      禁止单 run 无上限逐场多源搜索（外层有硬 timeout，防 gateway hard kill）
+   - **时间预算保护（budget guard，follow-up PR，2026-08-21）**：整个 run
+     的硬 timeout 为 1200s；开始处理下一场 Hindsight market 前先估剩余
+     执行预算，**剩余不足 3 分钟（180s）时不启动新的 Hindsight market**，
+     该市场保留在 pending checkpoint 里留给下一次 run（不会丢失，仅延后）；
+     已在处理中的 market 继续完成并写 checkpoint；batch 上限仍为 ≤3 场
    - 对每场错误比赛，按 **post-match source ladder（严格优先级，不是随便
      web search）**检索赛后专业证据：
      1. **一手官方来源**：俱乐部官网/官方社媒/官方 YouTube、主教练赛后
