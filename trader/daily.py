@@ -41,7 +41,7 @@ RUN_ID_PATTERN = re.compile(r"^\d{8}T\d{6}Z$")
 #: research phase around ~350–450s at the observed ~39s/candidate pace,
 #: leaving headroom in the shortest (600s) occurrence for sync, health,
 #: finalize, and reporting; 23 candidates then converge in three base
-#: occurrences (t₀ → t₀+6h → t₀+12h on the cadence below), well inside
+#: occurrences (t₀ → t₀+12h → t₀+24h on the cadence below), well inside
 #: the 48-hour scan horizon. Consumed by ``scan_batch_view`` and mirrored
 #: in the research brief / scan prompt contract.
 SCAN_RESEARCH_BATCH_LIMIT = 8
@@ -61,7 +61,7 @@ SCAN_RESEARCH_BATCH_LIMIT = 8
 BASE_SCAN_SLOT_INTERVAL = timedelta(hours=12)
 
 #: Issue #35 R5 (review 4959356522 P0-1): the canonical production Base
-#: scan horizon. The fixed 6h base scan occurrence runs
+#: scan horizon. The fixed 12h base scan occurrence runs
 #: ``daily-run --source automation --hours 48 --read-only --json``
 #: (openclaw/prompts/scan-12h.md step 3), so this constant owns the CLI
 #: ``--hours`` default AND the Base recovery-dispatch resume fallback.
@@ -1524,7 +1524,20 @@ def rank_research_candidates(
     candidates whose cutoffs all fall inside one final slot — is a
     hard throughput limit, not a ranking starvation, and is
     documented in docs/automation.md.
+
+    Issue #75 (PR #78 R1 review 4989904014, blocker 1): the "NEXT
+    scheduled base occurrence" is the TRUE next fixed grid point
+    (Beijing 08:00/20:00, via ``trader.automation.next_base_occurrence``
+    — ``BASE_SCAN_SLOT_INTERVAL`` is only its 12h length), never a
+    rolling ``now + BASE_SCAN_SLOT_INTERVAL`` window. A retry at 19:50
+    must see 20:00 ten minutes away, so a candidate kicking off before
+    the next morning is served NOW; the old rolling window pushed that
+    boundary to next-day 07:50 and wrongly over-admitted candidates.
     """
+
+    # Imported here (not at module load) because trader.automation
+    # imports from this module — same pattern as trader/evals.py.
+    from trader.automation import next_base_occurrence
 
     def market_signal(candidate: DailyCandidate) -> tuple[Decimal, Decimal]:
         prices: list[Decimal] = []
@@ -1548,7 +1561,7 @@ def rank_research_candidates(
         return (
             0
             if strategy_expiry(candidate.kickoff_utc, "T2")
-            < now + BASE_SCAN_SLOT_INTERVAL
+            < next_base_occurrence(now)
             else 1
         )
 

@@ -99,7 +99,12 @@ def test_skill_contains_remote_write_and_approval_guards() -> None:
 def test_automation_reference_pins_cadence_and_exact_t2_behavior() -> None:
     text = _read("references/automation.md")
 
-    assert "00:00, 06:00, 12:00, 18:00" in text
+    # Issue #75: the pinned cadence is the 12-hour Beijing 08:00/20:00
+    # grid; the retired 6-hour 00/06/12/18 grid must stay out of the
+    # active reference.
+    assert "08:00" in text
+    assert "20:00" in text
+    assert "00:00, 06:00, 12:00, 18:00" not in text
     assert "Asia/Shanghai" in text
     assert "kickoff minus two hours" in text
     assert (

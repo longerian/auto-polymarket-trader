@@ -8,7 +8,10 @@ from hashlib import sha256
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+from trader.daily import (
+    BASE_SCAN_SLOT_INTERVAL,
+    SCAN_RESEARCH_BATCH_LIMIT,
+)
 from trader.operations_models import (
     AutomationDirective,
     AutomationKind,
@@ -20,8 +23,9 @@ from trader.operations_storage import OperationsStorage
 # Issue #54 R2 (review 4943983201 blocker 2): the ONE authoritative
 # production base cadence — one fixed base occurrence every twelve hours
 # at Beijing 08:00/20:00. This RRULE must stay in lockstep with
-# trader.daily.BASE_SCAN_SLOT_INTERVAL (which drives the deadline tier
-# of rank_research_candidates) and the production cron job
+# trader.daily.BASE_SCAN_SLOT_INTERVAL (whose length drives the deadline
+# tier of rank_research_candidates via next_base_occurrence) and the
+# production cron job
 # (openclaw/cron/cron-manifest.yaml, `0 8,20 * * *` Asia/Shanghai,
 # applied operator-side at deployment). Never widen this gap to fix
 # deadline pressure — make the batching deadline-aware instead.
@@ -287,6 +291,24 @@ def base_scheduled_for(now: datetime) -> datetime:
     else:
         slot = local.replace(hour=20, minute=0, second=0, microsecond=0)
     return slot.astimezone(UTC)
+
+
+def next_base_occurrence(now: datetime) -> datetime:
+    """Return the NEXT twelve-hour Beijing occurrence boundary in UTC.
+
+    Issue #75 (PR #78 R1 review, blocker 1): the base cadence is FIXED
+    occurrences at Beijing 08:00/20:00 — not a rolling
+    ``BASE_SCAN_SLOT_INTERVAL`` window. The deadline tier of
+    ``rank_research_candidates`` (trader/daily.py) must compare cutoffs
+    against this true grid, so a 19:50 retry sees 20:00 (10 minutes
+    away), never a next-day boundary. ``base_scheduled_for`` returns the
+    occurrence slot that CONTAINS ``now`` (08:00 inclusive through
+    19:59:59), so one slot interval later is strictly the next grid
+    point; the same branch logic therefore stays the single source of
+    truth, with no duplicated grid arithmetic here.
+    """
+
+    return base_scheduled_for(now) + BASE_SCAN_SLOT_INTERVAL
 
 
 def build_base_directive(

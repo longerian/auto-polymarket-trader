@@ -7,12 +7,16 @@ import pytest
 
 from trader.config import AppConfig, StrategyDefinitionConfig
 from trader.daily import (
+    BEIJING,
+    DailyCandidate,
     DailyManifest,
+    DailyQuote,
     DailyStrategyPlan,
     finalize_daily_run,
     finalize_t2_run,
     prepare_daily_run,
     prepare_t2_run,
+    rank_research_candidates,
 )
 from trader.execution import StrategyPreflightReport
 from trader.models import (
@@ -1644,3 +1648,179 @@ def test_research_brief_deadline_tier_places_last_serviceable_slot_first(
     assert len(listed) == SCAN_RESEARCH_BATCH_LIMIT
     # The weak-leadership urgent candidate leads the bounded hint.
     assert listed[0].startswith("- m001: Urgent")
+
+
+# ── Issue #75 (PR #78 R1 review 4989904014, blocker 1): the deadline
+# tier must compare cutoffs against the TRUE next fixed 08:00/20:00 grid
+# point, never a rolling now+12h window. ──
+
+
+def _tier_quotes(gap: str):
+    """Two-sided quotes whose top-quote gap is exactly `gap` (HOME mid
+    0.50 + gap/2, AWAY mid 0.50 − gap/2), so leadership can be set
+    independently of kickoff order inside a tier."""
+
+    def quote(outcome, bid, ask):
+        return DailyQuote(
+            outcome=outcome,
+            yes_token_id=f"yes-{outcome.value}",
+            no_token_id=f"no-{outcome.value}",
+            best_bid=bid,
+            best_ask=ask,
+            no_bid=Decimal("1") - ask,
+            no_ask=Decimal("1") - bid,
+            yes_spread=ask - bid,
+            no_spread=ask - bid,
+            min_order_size=Decimal("1"),
+            tick_size=Decimal("0.01"),
+        )
+
+    top_mid = Decimal("0.50") + Decimal(gap) / Decimal("2")
+    second_mid = Decimal("0.50") - Decimal(gap) / Decimal("2")
+    half_spread = Decimal("0.01")
+    return (
+        quote(Outcome.HOME, top_mid - half_spread, top_mid + half_spread),
+        quote(Outcome.AWAY, second_mid - half_spread, second_mid + half_spread),
+    )
+
+
+def _ranked_keys(markets, now):
+    """Rank candidates by the real function under a chosen `now`.
+
+    ``markets`` maps candidate key -> (kickoff, leadership gap): the
+    urgent candidate under test always carries the WEAKEST leadership,
+    so it only ever ranks first via the deadline tier — any assertion
+    on its position therefore fails if the tier boundary drifts back
+    to a rolling window that also admits the stronger siblings.
+    """
+
+    manifest = DailyManifest(
+        run_id="20260720T195000Z",
+        created_at=now,
+        horizon_hours=48,
+        candidates=tuple(
+            DailyCandidate(
+                candidate_key=key,
+                market_id=key,
+                event_id=f"event-{key}",
+                question=f"{key} match",
+                competition="epl",
+                home_team=key,
+                away_team=f"{key} Away",
+                kickoff_utc=kickoff,
+                kickoff_beijing=kickoff.astimezone(BEIJING),
+                rules="Regulation time.",
+                rules_verified=True,
+                quotes=_tier_quotes(gap),
+            )
+            for key, (kickoff, gap) in markets.items()
+        ),
+    )
+    return [
+        candidate.candidate_key
+        for candidate in rank_research_candidates(manifest, now=now)
+    ]
+
+
+def test_rank_deadline_tier_at_1950_retry_sees_2000_next_occurrence():
+    """A 19:50 retry: the true next occurrence is 20:00 (ten minutes
+    away), NOT next-day 07:50 as the retired rolling now+12h window
+    computed. Only the candidate whose cutoff falls before 20:00 is
+    tier-0; a stronger-leadership sibling whose cutoff sits after 20:00
+    but before next-day 08:00 (wrongly tier-0 under the rolling window,
+    where it would have ranked FIRST on leadership) stays tier-1."""
+    # Beijing 19:50 on 2026-07-20; true next grid point 20:00.
+    now = datetime(2026, 7, 20, 11, 50, tzinfo=UTC)
+    keys = _ranked_keys(
+        {
+            # Cutoff 21:34:59 — after 20:00, tier-1 under the fixed grid
+            # (the 20:00 occurrence can still serve it).
+            "m-strong-later": (
+                now + timedelta(hours=9, minutes=44, seconds=59),
+                "0.20",
+            ),
+            # Cutoff 19:59:59 — before 20:00: tier-0 despite the weakest
+            # leadership.
+            "m-urgent": (now + timedelta(minutes=9, seconds=59), "0.02"),
+        },
+        now,
+    )
+    assert keys == ["m-urgent", "m-strong-later"]
+
+
+def test_rank_deadline_tier_at_2001_sees_next_day_0800():
+    """Beijing 20:01: the 20:00 occurrence has begun, so the next
+    occurrence is next-day 08:00 (the retired rolling window would say
+    20:01 + 12h = next-day 08:01). A cutoff at next-day 07:58:59 is
+    tier-0; a stronger-leadership cutoff at next-day 08:00:01 — inside
+    the one-minute band the rolling model got wrong — is tier-1."""
+    # Beijing 20:01 on 2026-07-20; true next grid point next-day 08:00.
+    now = datetime(2026, 7, 20, 12, 1, tzinfo=UTC)
+    # Kickoff is 60s after the usable cutoff (kickoff − 60s), so:
+    # urgent cutoff 07:58:59 needs kickoff 07:59:59 next day; strong
+    # cutoff 08:00:01 needs kickoff 08:01:01 next day.
+    next_morning = datetime(2026, 7, 21, 0, 0, tzinfo=UTC)
+    keys = _ranked_keys(
+        {
+            # Cutoff next-day 08:00:01 — after the boundary: tier-1
+            # (under the rolling window whose boundary was 08:01 it was
+            # tier-0 and would have outranked the urgent candidate on
+            # leadership).
+            "m-strong-morning": (next_morning + timedelta(seconds=61), "0.20"),
+            # Cutoff next-day 07:58:59 — before the boundary: tier-0.
+            "m-urgent": (next_morning - timedelta(seconds=1), "0.02"),
+        },
+        now,
+    )
+    assert keys == ["m-urgent", "m-strong-morning"]
+
+
+def test_rank_deadline_tier_at_0759_sees_0800():
+    """Beijing 07:59 (inside the previous day's 20:00 occurrence): the
+    next occurrence is 08:00 the same morning — not 19:59 as the
+    retired rolling window computed. A cutoff at 07:58:59 is tier-0; a
+    stronger-leadership cutoff at 08:00:01 is tier-1."""
+    # Beijing 2026-07-21 07:59; true next grid point 08:00.
+    now = datetime(2026, 7, 20, 23, 59, tzinfo=UTC)
+    boundary = datetime(2026, 7, 21, 0, 0, tzinfo=UTC)
+    keys = _ranked_keys(
+        {
+            # Cutoff 08:00:01 — after the boundary: tier-1 (under the
+            # rolling window, whose boundary was 19:59, it would have
+            # been tier-0 and ranked first on leadership).
+            "m-strong-morning": (boundary + timedelta(seconds=61), "0.20"),
+            # Cutoff 07:58:59 — before the boundary: tier-0.
+            "m-urgent": (boundary - timedelta(seconds=1), "0.02"),
+        },
+        now,
+    )
+    assert keys == ["m-urgent", "m-strong-morning"]
+
+
+def test_rank_deadline_tier_at_1950_does_not_over_admit():
+    """Prove the 19:50 tier does NOT over-admit non-urgent candidates:
+    with the true 20:00 boundary, ONLY the pre-20:00 cutoff is hoisted
+    to tier-0. A cluster of stronger-leadership later cutoffs (21:30,
+    23:00, next-day 02:00 — all before next-day 08:00, hence all
+    wrongly tier-0 under the retired rolling window, where the weakest
+    urgent candidate would have ranked LAST) stay tier-1 and keep their
+    pure leadership order behind the single urgent candidate."""
+    # Beijing 19:50 on 2026-07-20; true next grid point 20:00.
+    now = datetime(2026, 7, 20, 11, 50, tzinfo=UTC)
+    keys = _ranked_keys(
+        {
+            # Cutoff 19:59:59 — the only pre-20:00 cutoff: tier-0, but
+            # the weakest leader of the whole manifest.
+            "m-urgent": (now + timedelta(minutes=9, seconds=59), "0.02"),
+            # Cutoffs 21:30 / 23:00 / next-day 02:00 — all tier-1 at
+            # 19:50 (after 20:00), ordered among themselves by
+            # leadership (strongest first).
+            "m-later-a": (now + timedelta(hours=1, minutes=40), "0.10"),
+            "m-later-b": (now + timedelta(hours=3, minutes=10), "0.14"),
+            "m-later-c": (now + timedelta(hours=6, minutes=10), "0.18"),
+        },
+        now,
+    )
+    # The single urgent candidate leads; the rest keep leadership
+    # order, NOT kickoff order — proving they were never tier-0.
+    assert keys == ["m-urgent", "m-later-c", "m-later-b", "m-later-a"]

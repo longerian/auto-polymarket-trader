@@ -120,6 +120,53 @@ def test_base_scheduled_for_handles_beijing_midnight_and_rejects_naive():
         automation.base_scheduled_for(datetime(2026, 7, 21, 0, 0, 0))
 
 
+@pytest.mark.parametrize(
+    ("instant", "expected"),
+    [
+        # Issue #75 (PR #78 R1 review 4989904014 blocker 1): the true
+        # next 08:00/20:00 grid point, never a rolling 12h window.
+        # Beijing 19:50 (a retry inside the 08:00 occurrence) -> 20:00,
+        # ten minutes away — NOT next-day 07:50.
+        (
+            datetime(2026, 7, 20, 11, 50, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 20:01 -> the next-day 08:00 occurrence.
+        (
+            datetime(2026, 7, 20, 12, 1, 0, tzinfo=UTC),
+            datetime(2026, 7, 21, 0, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 07:59 (inside the previous 20:00 occurrence) -> 08:00.
+        (
+            datetime(2026, 7, 20, 23, 59, 0, tzinfo=UTC),
+            datetime(2026, 7, 21, 0, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 08:00 sharp -> the same-day 20:00 occurrence.
+        (
+            datetime(2026, 7, 20, 0, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+        ),
+        # Beijing 20:00 sharp -> the next-day 08:00 occurrence.
+        (
+            datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC),
+            datetime(2026, 7, 21, 0, 0, 0, tzinfo=UTC),
+        ),
+    ],
+)
+def test_next_base_occurrence_is_true_fixed_grid_point(instant, expected):
+    assert automation.next_base_occurrence(instant) == expected
+
+
+def test_next_base_occurrence_rejects_naive_and_is_strictly_after_now():
+    with pytest.raises(ValueError, match="timezone-aware"):
+        automation.next_base_occurrence(datetime(2026, 7, 21, 0, 0, 0))
+    # The boundary is always strictly after `now` — a retry at 19:59:59
+    # still sees 20:00, never the slot it is already inside.
+    assert automation.next_base_occurrence(
+        datetime(2026, 7, 20, 11, 59, 59, tzinfo=UTC)
+    ) == datetime(2026, 7, 20, 12, 0, 0, tzinfo=UTC)
+
+
 def _read_repo_text(relative: str) -> str:
     return (
         Path(__file__).resolve().parents[1].joinpath(relative).read_text(

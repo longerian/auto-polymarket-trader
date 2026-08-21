@@ -35,10 +35,10 @@ Project SQLite is the single source of truth for T-2 scheduling:
 - `python trader.py t2-dispatch --inspect --json` shows the durable scheduler
   state read-only for observability.
 
-## Six-hour base task
+## Twelve-hour base task
 
-Schedule the recurring base task at `00:00, 06:00, 12:00, 18:00` in
-`Asia/Shanghai` using:
+Schedule the recurring base task at Beijing `08:00` and `20:00` in
+`Asia/Shanghai` (production cron `0 8,20 * * *`) using:
 
 ```text
 RRULE:FREQ=DAILY;BYHOUR=8,20;BYMINUTE=0;BYSECOND=0
