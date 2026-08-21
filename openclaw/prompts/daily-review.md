@@ -248,8 +248,8 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    bash ~/.openclaw/workspace/memory/polymarket/backup_memory.sh。
    trader/fuse.py 只认仓库副本 memory/patterns/AUTO_TUNING_RULES.md 为熔断
    权威（每次 dispatcher invocation 重读）；本次 run 新触发/解除的熔断必须
-   对下一次 dispatcher invocation 即时可见，不允许留到下一个 6h 扫描
-   cron 的 backup 才同步——fuse 激活延迟 ≤6h 不可接受（PR #69 review
+   对下一次 dispatcher invocation 即时可见，不允许留到下一个 12h 扫描
+   cron 的 backup 才同步——fuse 激活延迟 ≤12h 不可接受（PR #69 review
    4970493821 P0-1）。本步 best-effort：失败不中止 run、不取消投递，但
    必须在最终投递消息的「✅ 执行状态汇总」留痕（含失败原因，并告警：
    熔断变更目前仅存在于 workspace 权威副本，仓库权威副本待下一次 backup
