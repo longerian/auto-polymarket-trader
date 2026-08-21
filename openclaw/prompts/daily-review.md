@@ -58,6 +58,10 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    内容分叉。
 
 ## 完整流程
+0. **记录 run 锚点（本 run 的第一批 shell action，早于 step 1 一切工作）**：
+   `cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate` 后立即执行
+   `run_started_at_epoch=$(date +%s)` 并在本次 run 内记住该值；timeoutSeconds=1200
+   约束的是**整个 run**，锚点必须覆盖 step 1 起的全部耗时
 1. 读取 lessons-learned.md + AUTO_TUNING_RULES.md + 最近3天 reviews/
    （一律读 `~/.openclaw/workspace/memory/polymarket/` 下的权威副本）
 2. 纸盘结算：python scripts/paper_settle.py --dry-run → 搜比赛结果 → 写 strategy_results
@@ -78,17 +82,19 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      禁止单 run 无上限逐场多源搜索（外层有硬 timeout，防 gateway hard kill）
    - **时间预算保护（budget guard，follow-up PR，2026-08-21；确定性计算，
      不靠估计）**：整个 run 的硬 timeout 为 1200s；
-     1. 进入 3a 步前先记录确定性锚点：
-        `run_started_at_epoch=$(date +%s)`（在开始处理第一场 Hindsight
-        market 前的 shell 步骤里执行并记下该值；若 3a 开始时才补记，
-        以 3a 第一个命令的执行时刻为锚点，保守估计忽略之前的耗时）
+     1. 锚点 = step 0 记录的 `run_started_at_epoch`（覆盖整个 run，
+        包括 step 1-3 的全部耗时）；3a 只**读取**该值，不得在 3a
+        重新记录新起点
      2. 每次准备启动下一场新的 Hindsight market 前，重新取当前时间并
         计算：`elapsed = $(date +%s) - run_started_at_epoch`，
         `remaining = 1200 - elapsed`
      3. **仅当 remaining >= 180 时才允许启动新的 Hindsight market**；
         remaining < 180 时绝不启动（哪怕估计“很快”），该市场保留在
         pending checkpoint 里留给下一次 run（不丢失，仅延后）
-     4. 已在处理中的 market 继续完成并写 checkpoint；
+     4. **锚点缺失时 fail closed**：若进入 3a 时 `run_started_at_epoch`
+        不存在/不可得，本 run 不启动任何新的 Hindsight market，全部
+        保留 pending 给下一次 run；禁止从 3a 起记新锚点继续算
+     5. 已在处理中的 market 继续完成并写 checkpoint；
      batch 上限仍为 ≤3 场；计算结果（elapsed/remaining/是否启动）
         记入当日报告「🔍 Hindsight Gap」小节供事后审计
    - 对每场错误比赛，按 **post-match source ladder（严格优先级，不是随便

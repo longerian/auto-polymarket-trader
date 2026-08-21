@@ -129,7 +129,7 @@
     channel: discord
     to: "1535132427918385212"
   deleteAfterRun: false
-  timeoutSeconds: 1200  # budget hardening: PR#74 hindsight 证据链路变长，600 → 1200（Hindsight 仍 bounded ≤3 + 剩余预算 <3min 不启动新 market）
+  timeoutSeconds: 1200  # budget hardening: repo mirror 600→1200；live job dec9d961 实际 900→1200（merge 前已同步）。Hindsight bounded ≤3 + whole-run 锚点 budget guard（step 0 记 run_started_at_epoch，remaining<180 不启动新 market）
   prompt_file: prompts/daily-review.md
   description: >
     每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。timeout 600 → 1200

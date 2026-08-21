@@ -325,6 +325,17 @@ def test_prompt_pins_deterministic_budget_guard() -> None:
     assert "pending checkpoint" in prompt
     # Audit trail in the report.
     assert "事后审计" in prompt or "elapsed/remaining/是否启动" in prompt
+    # R2 P0: the anchor lives in step 0 (before 完整流程 step 1), covering
+    # the WHOLE run, and 3a only reads it.
+    step0 = prompt.find("0. **记录 run 锚点")
+    flow = prompt.find("## 完整流程")
+    assert step0 > flow and "早于 step 1" in prompt
+    # Fallback "re-anchor at 3a start / ignore earlier elapsed" must be gone.
+    assert "保守估计忽略之前的耗时" not in prompt
+    assert "3a 开始时才补记" not in prompt
+    # Missing anchor fails closed: no new market at all this run.
+    assert "锚点缺失时 fail closed" in prompt
+    assert "不启动任何新的 Hindsight market" in prompt
 
 
 def test_manifest_daily_review_timeout_is_1200() -> None:
