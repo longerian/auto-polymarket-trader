@@ -310,6 +310,23 @@ def test_match_variance_never_must_check_in_prompts() -> None:
 # ---------------------------------------------------------------------------
 
 
+def test_prompt_pins_deterministic_budget_guard() -> None:
+    """P0: guard must be computed, not estimated — epoch anchor +
+    elapsed/remaining calculation + 180s gate."""
+    prompt = _read(PROMPT_REVIEW)
+    # Deterministic anchor + calculation commands.
+    assert "run_started_at_epoch=$(date +%s)" in prompt
+    assert "elapsed = $(date +%s) - run_started_at_epoch" in prompt
+    assert "remaining = 1200 - elapsed" in prompt
+    # The gate: only start a new market when remaining >= 180.
+    assert "remaining >= 180" in prompt
+    assert "绝不启动" in prompt
+    # Not-started markets preserved in pending checkpoint.
+    assert "pending checkpoint" in prompt
+    # Audit trail in the report.
+    assert "事后审计" in prompt or "elapsed/remaining/是否启动" in prompt
+
+
 def test_manifest_daily_review_timeout_is_1200() -> None:
     manifest = _read(MANIFEST)
     # The daily-review job block must carry timeoutSeconds: 1200 (not 600).
@@ -318,12 +335,3 @@ def test_manifest_daily_review_timeout_is_1200() -> None:
     assert "timeoutSeconds: 600" in manifest
 
 
-def test_prompt_pins_budget_guard_three_minutes() -> None:
-    prompt = _read(PROMPT_REVIEW)
-    assert "1200" in prompt  # hard timeout stated
-    assert "180" in prompt or "3 分钟" in prompt  # guard threshold
-    # Not starting a new market when budget is low; pending preserved.
-    assert "不启动新的 Hindsight market" in prompt
-    assert "pending checkpoint" in prompt or "pending" in prompt
-    # Batch cap still <= 3.
-    assert "≤3" in prompt or "最多分析 3 场" in prompt
