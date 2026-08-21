@@ -45,3 +45,6 @@ Thumbs.db
 trader.db
 data/evolution/promotion.lock
 data/evolution/lifecycle.lock
+
+# PR #74: hindsight-gap runtime checkpoint state (never committed)
+data/hindsight-gaps/

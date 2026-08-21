@@ -14,7 +14,10 @@
 
 ## 完整流程（Issue #54：bounded batch + durable checkpoint/resume）
 1. health + db-backup
-2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md + 检查熔断
+2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md（均在
+   ~/.openclaw/workspace/memory/polymarket/patterns/ 下的 workspace 权威副本）
+   + missing-signals.md 必查项清单（同目录）+ 检查熔断。⚠️ 不要用裸相对
+   路径（AUTO_TUNING_RULES.md 裸路径会被解释到 repo root 并报不存在）
 3. `python trader.py daily-run --source automation --hours 48 --read-only --json`
    - manifest 产出时，全部未来 T-2 指令已先于任何 research 落入 SQLite
      durable scheduler（#55 权威，见 docs/automation.md）。
@@ -24,6 +27,23 @@
    - **只研究 `batch_keys` 列出的候选**（Tavily → Twitter → web_search 兜底，
      按 research-brief.md 的 source ladder）；**绝不重做** `completed_keys`
      里已有的候选（它们的 research 文件已是 durable checkpoint）。
+   - **必查项注入（missing-signals 反馈闭环，PR #74，2026-08-20）**：
+     研究每个候选前，先读
+     ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md
+     （workspace 权威副本，不要用裸相对路径）。**消费资格过滤（must-check
+     gate，R3 契约）**：只有满足以下全部条件的行才是强制必查项：
+     分类 == 未查，且 pre_match_source_url、published_at、
+     decision_cutoff_at 三个字段全部有效（非缺失/非 (待验证)/非 n/a）且
+     published_at <= decision_cutoff_at；任何字段缺失或待验证一律 fail
+     closed，不影响 high confidence。观察 类绝不注入查询、不 gate
+     confidence；源质量 类只作 source 排除/降权规则；被淹没 类只要求在
+     contrary_case/证据权重中显式处理，不走 must-check query gate。命中
+     同联赛/同场景的有效 must-check（如「UEL 次回合大比分领先 → 轮换/
+     摆烂动机」）时，必须
+     在 source ladder 检索中加入对应查询（教练赛前发布会/轮换新闻），并在
+     research JSON 的 limitations 或 contrary_case 中体现该信号是否被覆盖；
+     未覆盖时不得给 high confidence。T-2 阶梯同样按此过滤消费该登记表
+     （见 prompts/t2-dispatch.md）。
    - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约）；
      **每个文件落盘即 checkpoint**——中途超时/失败时已写文件保留，
      下一个 occurrence 从剩余集合续跑，不从头再来。
