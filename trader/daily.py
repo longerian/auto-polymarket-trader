@@ -1518,12 +1518,13 @@ def rank_research_candidates(
     stronger-leadership later-kickoff sibling. A candidate that was
     initially serviceable can therefore no longer expire solely
     because it sat behind the bounded research backlog; the
-    ``BASE_SCAN_SLOT_INTERVAL`` cadence guarantees the queue drains
-    (8 candidates per 12h slot) faster than candidates accumulate.
-    The residual boundary — more than ``SCAN_RESEARCH_BATCH_LIMIT``
-    candidates whose cutoffs all fall inside one final slot — is a
-    hard throughput limit, not a ranking starvation, and is
-    documented in docs/automation.md.
+    ``BASE_SCAN_SLOT_INTERVAL`` cadence lets the queue drain
+    (8 candidates per 12h slot) faster than candidates accumulate
+    on average, but a burst of more than ``SCAN_RESEARCH_BATCH_LIMIT``
+    candidates whose cutoffs all fall inside one final slot is a
+    known hard throughput limit — not a guarantee of full coverage
+    and not a ranking starvation — documented in
+    docs/automation.md.
 
     Issue #75 (PR #78 R1 review 4989904014, blocker 1): the "NEXT
     scheduled base occurrence" is the TRUE next fixed grid point
