@@ -47,32 +47,48 @@
    - **K3 specialist 委派门控（Issue #77 Phase 1，默认关闭）**：
      开始研究 batch 候选前，先做一次确定性开关检查：
      `python -c "from trader.config import load_config; k = load_config().k3_specialists; print('k3-on' if k.enabled and k.t24_research else 'k3-off')"`
-     - 输出 `k3-off`（默认）→ **按下方既有流程由本 session 直接研究，
-       行为与本改动之前完全一致**（本小节之外的所有既有小节照旧适用）。
+     - 输出 `k3-off`（默认）→ **按下方既有流程由本 session 直接研究**：
+       legacy direct-research 路径与确定性 Python 行为保持不变（本小节
+       之外的所有既有小节照旧适用）。注意：本扫描 prompt 新增了本段
+       明确门控的条件文本，属**已记录的 prompt drift**，k3-off 并非与
+       master prompt byte-identical。
      - 输出 `k3-on` → T-24 研究改由 K3 specialist 委派执行，严格遵循
        `openclaw/prompts/specialist-delegation.md`（单一事实来源）：对
        batch_keys 中每个候选，按信封构建一个 bounded specialist task 并
        spawn `agentId="polymarket-specialist"`（**1 candidate = 1 task，
        串行；batch ≤8 与 batch_keys 顺序、一次 occurrence 一个 batch 均
        不变**）。上下文隔离与最小充分输入（含上方 must-check gate 过滤后
-       与该候选相关的必查项）；specialist 输出仍逐个写入
-       `research_dir/<candidate-key>.json`（同一 JSON 契约）。每个候选：
-       spawn 前记 `scan-note --stage started`；specialist 返回后先做
-       确定性验证（`python scripts/openclaw_research.py --run <RUN_ID>
-       --validate-only` 或等价 load_research），**验证通过后才记
-       `--stage completed`**——"subagent 说做完了"不是 checkpoint。
+       与该候选相关的必查项）；specialist 输出**只写 staging 路径**
+       `research_dir/.staging/<candidate-key>.json`（同一 JSON 契约；
+       绝不直写权威 research 路径）。每个候选：spawn 前记
+       `scan-note --stage started`；specialist 返回后由本 session 对
+       staging 文件做确定性验证（等价 `trader.research.load_research`，
+       确定性辅助 `trader.delegation.promote_valid_research`；promote 后
+       可用 `python scripts/openclaw_research.py --run <RUN_ID>
+       --validate-only` 复核权威路径），
+       **验证通过后先原子 promote（os.replace）到
+       `research_dir/<candidate-key>.json`，再记 `--stage completed`**——
+       "subagent 说做完了"不是 checkpoint，staging 文件也不是。
        失败/超时/无效产物按 specialist-delegation.md §5 fallback 状态机
-       处理（provider 类失败 → turn-local GLM native fallback；确定性
-       验证失败 → 至多一次预算门控 GLM semantic retry；仍失败 → 候选
-       保持 pending，fail-closed，绝不标 completed）。每次委派用
+       处理（provider 类失败在 specialist spawn 内部由 OpenClaw native
+       K3→GLM failover 处理，成功则按 requested=K3/effective=GLM、
+       fallback_layer=native_provider 记录后照常验证；provider failure
+       冒泡到父 = native 链已耗尽 → 保持 pending fail-closed，不再 spawn
+       任何 fallback；确定性验证失败 → 至多一次预算门控 GLM semantic
+       retry；仍失败 → 确定性删除 staging 文件，候选保持 pending，
+       fail-closed，绝不标 completed，也不得把 schema-invalid 文件留在
+       权威路径）。每次委派用
        `python scripts/openclaw_delegation.py --run <RUN_ID> --record-json '<...>'`
        追加非敏感 metadata 到 `runs/<RUN_ID>/delegations.jsonl`
        （requested_model vs effective_model 分开记录）。
        completed_keys 绝不重做；checkpoint/resume/deadline 顺序、batch 后
        重跑 daily-run、进度行契约全部不变；汇总报告附 K3 delegation
        执行状态简行（如 `K3 delegation: research N/M valid, K pending(reason)`）。
-   - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约）；
-     **每个文件落盘即 checkpoint**——中途超时/失败时已写文件保留，
+   - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约；k3-off
+     由本 session 直写，k3-on 只经 staging 验证 promote 到达此路径）；
+     **authoritative 路径上每个文件落盘即 checkpoint**（仅指 k3-off 直写
+     与 k3-on 已通过验证并 promote 的文件；k3-on 的 staging 文件不是
+     checkpoint）——中途超时/失败时已写（已 promote）文件保留，
      下一个 occurrence 从剩余集合续跑，不从头再来。
    - **进度 marker（Issue #54 R3，硬杀可观测）**：研究每个候选前、
      写完它的 research JSON 后，各记一条 durable 本地 marker：

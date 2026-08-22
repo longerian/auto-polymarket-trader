@@ -19,20 +19,28 @@ Model references:
   Kimi Coding Plan context ceiling is 262144 tokens — that is a
   deployment constraint, NOT part of the model name; never append
   context-size suffixes to the model id.
-- the GLM fallback reuses the current production orchestrator model
-  (see ``openclaw/model-task-mapping.md``; fallback is turn-local — the
-  next new specialist task starts from the K3 primary again).
+- the K3→GLM native provider failover (Layer A) happens INSIDE the
+  ``polymarket-specialist`` spawn (OpenClaw agent profile primary→
+  fallback, turn-local — the next new specialist task starts from the
+  K3 primary again). When it succeeds the parent receives a normal
+  specialist result with ``effective_model=GLM`` recorded as
+  ``fallback_layer=native_provider``; a provider failure surfacing to
+  the parent means the native chain is already exhausted.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from trader.models import ResearchAssessment
+from trader.research import load_research
 
 # Model references (issue #77 amendment: the model id is exactly "k3").
 K3_MODEL_REF = "kimi/k3"
@@ -83,34 +91,51 @@ class FallbackReason(StrEnum):
 
 
 class FallbackAction(StrEnum):
-    """Next action decided by the fallback state machine."""
+    """Next action decided by the PARENT-workflow fallback state machine.
+
+    Native provider failover is spawn-internal (Layer A, inside the
+    polymarket-specialist agent profile) and is therefore deliberately
+    NOT a parent action here.
+    """
 
     NONE = "none"  # continue; no fallback needed
-    NATIVE_PROVIDER_FAILOVER = "native_provider_failover"
     SEMANTIC_RETRY = "semantic_retry"
     PENDING_FAIL_CLOSED = "pending_fail_closed"
 
 
 class DelegationOutcome(StrEnum):
-    """Input to the fallback state machine (issue amendment §4)."""
+    """Input to the fallback state machine (issue amendment §4).
+
+    ``PROVIDER_FAILURE`` is a TERMINAL provider failure surfacing to the
+    parent workflow — the spawn-internal native chain (K3→GLM) has
+    already been exhausted inside the specialist agent profile.
+    """
 
     VALID = "valid"
     INVALID_ARTIFACT = "invalid_artifact"
     PROVIDER_FAILURE = "provider_failure"
 
 
-# Secret-like value patterns. A record whose string fields contain any of
-# these is rejected instead of being persisted to the ledger.
-_SECRET_VALUE_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"sk-[A-Za-z0-9_-]{16,}"),
-    re.compile(r"Bearer[ \t]+[A-Za-z0-9._~+/-]{16,}", re.IGNORECASE),
-    re.compile(
-        r"(?:api[\s_-]?key|secret|password|passphrase|authorization|token)"
-        r"[ \t]*[=:][ \t]*[^\s,;]+",
-        re.IGNORECASE,
+# Secret-like value patterns with their categories. A record whose string
+# fields match any of these is rejected instead of being persisted to the
+# ledger. Only the CATEGORY is ever reported — the matched text itself is
+# a secret and must never be echoed into any error message or log.
+_SECRET_VALUE_PATTERN_CATEGORIES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"sk-[A-Za-z0-9_-]{16,}"), "api_key_prefix"),
+    (
+        re.compile(r"Bearer[ \t]+[A-Za-z0-9._~+/-]{16,}", re.IGNORECASE),
+        "bearer_token",
+    ),
+    (
+        re.compile(
+            r"(?:api[\s_-]?key|secret|password|passphrase|authorization|token)"
+            r"[ \t]*[=:][ \t]*[^\s,;]+",
+            re.IGNORECASE,
+        ),
+        "credential_assignment",
     ),
     # Long opaque credential-shaped runs (no separators).
-    re.compile(r"[A-Za-z0-9+/_=-]{40,}"),
+    (re.compile(r"[A-Za-z0-9+/_=-]{40,}"), "opaque_credential"),
 )
 
 _SECRET_FIELD_NAME_PATTERN = re.compile(
@@ -119,14 +144,17 @@ _SECRET_FIELD_NAME_PATTERN = re.compile(
 )
 
 
-def _contains_secret_like(value: object) -> str | None:
-    """Return the offending pattern snippet if ``value`` looks secret-like."""
+def _secret_like_category(value: object) -> str | None:
+    """Return the secret-like CATEGORY for ``value``, or ``None``.
+
+    Never returns (and never materializes elsewhere) the matched
+    substring: the rejection path must not echo the secret.
+    """
     if not isinstance(value, str):
         return None
-    for pattern in _SECRET_VALUE_PATTERNS:
-        match = pattern.search(value)
-        if match:
-            return match.group(0)[:32]
+    for pattern, category in _SECRET_VALUE_PATTERN_CATEGORIES:
+        if pattern.search(value):
+            return category
     return None
 
 
@@ -167,11 +195,13 @@ class DelegationRecord(BaseModel):
                 raise ValueError(
                     f"delegation record field name '{name}' is secret-like"
                 )
-            offending = _contains_secret_like(value)
-            if offending:
+            category = _secret_like_category(value)
+            if category:
+                # Field name + category ONLY; echoing the matched value
+                # would put the secret into the error/stderr (R1 review).
                 raise ValueError(
-                    "delegation record refuses secret-like content in "
-                    f"'{name}': '{offending}...'"
+                    f"delegation record field '{name}' contains a "
+                    f"secret-like value (category: {category})"
                 )
         return self
 
@@ -239,15 +269,18 @@ def decide_fallback(
     deadline_sufficient: bool = True,
     semantic_retry_available: bool = True,
 ) -> FallbackDecision:
-    """Decide the fallback action per issue amendment §4 state machine.
+    """Decide the PARENT-workflow fallback action (amendment §4, R1 fix).
 
     State machine (T-24 policy):
 
-    - valid -> continue, no fallback;
-    - provider failover-worthy error -> GLM native fallback in the SAME
-      specialist task (turn-local; the next new task starts from K3
-      again), unless the deadline gate says there is no room for any
-      fallback spawn;
+    - valid -> continue, no fallback. This includes results produced by
+      the spawn-internal native failover (requested=K3,
+      effective=GLM, fallback_layer=native_provider): the parent just
+      runs deterministic validation as for any other result;
+    - provider failure surfacing to the parent -> the spawn-internal
+      native chain (K3→GLM, Layer A inside the polymarket-specialist
+      profile) is already exhausted: never spawn another fallback;
+      the candidate stays pending (fail-closed);
     - deterministic validation failed (invalid artifact) -> if the
       phase budget/deadline still permits AND no semantic retry was
       used yet, exactly ONE GLM semantic retry; otherwise the candidate
@@ -264,18 +297,11 @@ def decide_fallback(
         )
 
     if outcome is DelegationOutcome.PROVIDER_FAILURE:
-        if not deadline_sufficient:
-            return FallbackDecision(
-                action=FallbackAction.PENDING_FAIL_CLOSED,
-                fallback_layer=FallbackLayer.NONE,
-                fallback_reason=classify_provider_failure(
-                    provider_error or "provider failure"
-                ),
-                candidate_advances=False,
-            )
+        # Terminal: the native chain was already exhausted inside the
+        # spawn; the parent never starts a "native failover".
         return FallbackDecision(
-            action=FallbackAction.NATIVE_PROVIDER_FAILOVER,
-            fallback_layer=FallbackLayer.NATIVE_PROVIDER,
+            action=FallbackAction.PENDING_FAIL_CLOSED,
+            fallback_layer=FallbackLayer.NONE,
             fallback_reason=classify_provider_failure(
                 provider_error or "provider failure"
             ),
@@ -303,6 +329,55 @@ def default_ledger_path(runs_dir: str | Path, run_id: str) -> Path:
     return Path(runs_dir) / run_id / LEDGER_FILE_NAME
 
 
+# Issue #77 R1 (PR #79 review): specialist artifacts land on a STAGING
+# path first. Only validation-passed artifacts are promoted atomically to
+# the authoritative research path, so a parseable-but-schema-invalid
+# artifact can never reach ``scan_batch_view``'s completed_keys and
+# break pending/resume.
+RESEARCH_STAGING_DIRNAME = ".staging"
+
+
+def research_staging_path(research_dir: str | Path, candidate_key: str) -> Path:
+    """Staging artifact path: ``research_dir/.staging/<candidate-key>.json``.
+
+    The staging directory is invisible to ``scan_batch_view`` (which only
+    looks at ``research_dir/<candidate-key>.json``), so a staged file is
+    never a durable checkpoint.
+    """
+    return Path(research_dir) / RESEARCH_STAGING_DIRNAME / f"{candidate_key}.json"
+
+
+def promote_valid_research(
+    staging_path: str | Path,
+    authoritative_path: str | Path,
+    expected_market_id: str,
+) -> ResearchAssessment:
+    """Deterministically validate a staged artifact, then promote it.
+
+    Runs :func:`trader.research.load_research` on the staging file (the
+    same validation authority as ``scripts/openclaw_research.py
+    --validate-only``); only on success does ``os.replace`` atomically
+    move it to the authoritative research path. On ``ResearchError`` the
+    staging file is left in place for the caller's semantic-retry /
+    discard decision — the authoritative path is never touched.
+    """
+    assessment = load_research(Path(staging_path), expected_market_id)
+    final = Path(authoritative_path)
+    final.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(staging_path, final)
+    return assessment
+
+
+def discard_staged_research(staging_path: str | Path) -> None:
+    """Deterministically remove a staged artifact (fail-closed pending).
+
+    Called when validation failed and no semantic-retry budget remains:
+    the candidate stays pending and the next occurrence's
+    ``scan_batch_view`` still sees it as unfinished.
+    """
+    Path(staging_path).unlink(missing_ok=True)
+
+
 def append_delegation_record(
     record: DelegationRecord, ledger_path: str | Path
 ) -> Path:
@@ -322,15 +397,23 @@ def record_from_mapping(payload: dict[str, object]) -> DelegationRecord:
     """Build a record from a plain mapping (CLI path), fail-closed.
 
     Unknown keys raise ``ValidationError``; secret-like keys or values
-    raise ``ValueError``/``ValidationError`` before anything is persisted.
-    The secret-like *key* check runs before model validation so that a
-    secret-named extra field is reported as secret-like (not merely as an
-    unknown field, whose message would not name the violation).
+    raise ``ValueError`` before anything is persisted. Both the key and
+    the value checks run BEFORE model validation so that the rejection
+    message reports only the field name and the secret-like category —
+    pydantic's own error text echoes the raw input payload and must
+    never reach stderr for the secret case.
     """
     for key in payload:
         if _SECRET_FIELD_NAME_PATTERN.search(str(key)):
             raise ValueError(
                 f"delegation record refuses secret-like field name: '{key}'"
+            )
+    for key, value in payload.items():
+        category = _secret_like_category(value)
+        if category:
+            raise ValueError(
+                f"delegation record field '{key}' contains a secret-like "
+                f"value (category: {category})"
             )
     return DelegationRecord.model_validate(payload)
 

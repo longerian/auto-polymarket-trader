@@ -37,7 +37,9 @@
 | `output_contract` | 输出 schema（T-24 = research JSON 契约：完整 ranking、
 | | confidence、market_consistency、veto_reasons、limitations、
 | | evidence[]、非空 contrary_case、summary） |
-| `output_path` | 唯一允许写入的产物路径：`runs/<RUN_ID>/research/<candidate-key>.json` |
+| `output_path` | 唯一允许写入的产物路径（**staging**）：
+| | `runs/<RUN_ID>/research/.staging/<candidate-key>.json`（绝不直写权威
+| | research 路径；由 orchestrator 验证后原子 promote，见 §4） |
 | `authority_boundary` | specialist 无任何交易/配置/调度权限（见 §3） |
 | `failure_semantics` | 本契约 §4/§5 的状态与 fallback 语义 |
 
@@ -58,7 +60,7 @@ specialist **可用**：
 - web search / web fetch（按 source ladder 与 research-brief）
 - 读取仓库/运行目录文件（read-only）
 
-specialist **只允许写入**一个产物：信封指定的 `output_path`。
+specialist **只允许写入**一个产物：信封指定的 `output_path`（staging 路径）。
 
 `forbidden_actions`（显式随信封下发，违反即任务作废）：
 
@@ -88,10 +90,20 @@ SPAWNED
 ```
 
 - **只有 `COMPLETED_VALID` 可推进下游**；
-- 有效性由**确定性验证**判定（T-24：`python scripts/openclaw_research.py
-  --run <RUN_ID> --validate-only` 或等价 `trader.research.load_research`）；
-- **"subagent 说做完了" 不是 checkpoint**——权威完成事实只有通过验证的
-  durable artifact（`completed` marker 只在验证成功后写）。
+- **staging → 验证 → promote（R1 修订）**：specialist 只写 staging 路径
+  `runs/<RUN_ID>/research/.staging/<candidate-key>.json`；orchestrator 对
+  staging 文件跑确定性验证（`trader.research.load_research`，等价
+  `python scripts/openclaw_research.py --run <RUN_ID> --validate-only` 的
+  同一权威），**只有通过验证才原子 promote（`os.replace`）到权威路径**
+  `runs/<RUN_ID>/research/<candidate-key>.json`。权威路径因此永远只出现
+  已验证产物——parseable 但 schema-invalid 的文件不可能进入
+  `scan_batch_view` 的 `completed_keys` 破坏 pending/resume；
+- 验证失败且无/用尽 semantic retry 预算时，**确定性删除/隔离 staging
+  文件**（`trader.delegation.discard_staged_research`），candidate 保持
+  pending，下一 occurrence 仍视其为未完成；
+- **"subagent 说做完了" 不是 checkpoint**，staging 文件也不是——权威完成
+  事实只有验证通过并 promote 后的 durable artifact（`completed` marker
+  只在 promote 成功后写）。
 
 ## 5. 生命周期与 fallback 状态机（issue #77 amendment §4）
 
@@ -103,36 +115,45 @@ SPAWNED
 3. 记 scan-note started marker
 4. 构建信封 → spawn polymarket-specialist（K3 primary）
 5. 有界等待完成
-6. 确定性验证产物
-7a. valid   → 记 completed marker，继续下一 candidate
-7b. invalid → §5 fallback 决策；候选不得标 completed
+6. 确定性验证 staging 产物（load_research）；通过 → 原子 promote 到权威路径
+7a. valid（已 promote）→ 记 completed marker，继续下一 candidate
+7b. invalid → §5 fallback 决策；最终 pending 时删除/隔离 staging 文件，
+    候选不得标 completed
 8. 全 batch 完成 → 重跑 daily-run 让 finalize 幂等覆盖
 ```
 
-fallback 状态机（Layer A = OpenClaw native model failover，
-Layer B = workflow-level semantic fallback）：
+fallback 状态机（R1 修订：Layer A = spawn 内部的 OpenClaw native model
+failover，**不是父 workflow 的 action**；父 workflow 只保留 semantic retry
+与 fail-closed 两个动作）：
 
 ```text
-K3 primary
-  ├── provider/quota/auth/timeout 类失败（failover-worthy）
-  │     → deadline 仍允许 → GLM native fallback（同一 specialist task 内，
-  │       turn-local；下一个新 task 仍先试 K3）
-  │     → deadline 不足 → 不启动 fallback spawn，candidate 保持 pending
+K3 primary（spawn 内部）
+  ├── K3 provider/quota/auth/timeout 类失败
+  │     → GLM native fallback（Layer A：发生在 polymarket-specialist
+  │       agent profile 内部，同一 specialist task，turn-local；下一个新
+  │       task 仍先试 K3）
+  │     → 成功：父收到正常 specialist result（requested=K3,
+  │       effective=GLM，fallback_layer=native_provider）→ 照常进入
+  │       确定性验证（不构成额外的父层 fallback）
+  ├── native 链耗尽（K3+GLM 均失败，provider failure 冒泡到父 workflow）
+  │     → 父不再启动任何 fallback spawn；candidate 保持 pending
   │       （fail-closed；T-2 风格截止不足尤其如此）
-  └── 返回产物 → 确定性验证
-        ├── valid → COMPLETED_VALID
+  └── 返回产物（staging）→ 确定性验证
+        ├── valid → promote → COMPLETED_VALID
         └── invalid → 预算/deadline gate
               ├── 允许 且 尚未用过 → 恰好一次 GLM semantic retry
-              │     （重试验证通过 → COMPLETED_VALID；
-              │       仍失败 → candidate 保持 pending）
-              └── 不允许/已用过 → candidate 保持 pending（fail-closed）
+              │     （重试验证通过 → promote → COMPLETED_VALID；
+              │       仍失败 → 删除/隔离 staging，candidate 保持 pending）
+              └── 不允许/已用过 → 删除/隔离 staging，candidate 保持
+                    pending（fail-closed）
 ```
 
 - 每 task **至多一次** semantic retry；禁止 K3↔GLM 无限 ping-pong；
 - 二者均失败 / 超时 / deadline 取消 → candidate 保持 pending，
   无 valid research = NO TRADE，下一 occurrence 从剩余集合续跑；
 - fallback 决策使用确定性辅助：`trader.delegation.decide_fallback(...)`
-  （bucket 分类 `classify_provider_failure`）。
+  （bucket 分类 `classify_provider_failure`；`PROVIDER_FAILURE` 语义 =
+  native 链已耗尽的 terminal 失败 → 恒为 pending fail-closed）。
 
 ## 6. 可观测性（delegation ledger）
 

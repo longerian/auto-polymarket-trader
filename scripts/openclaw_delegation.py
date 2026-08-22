@@ -23,6 +23,8 @@ import json
 import sys
 from pathlib import Path
 
+from pydantic import ValidationError
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
@@ -70,8 +72,23 @@ def main(argv: list[str] | None = None) -> int:
     try:
         payload = json.loads(raw)
         record = record_from_mapping(payload)
-    except Exception as exc:  # fail closed; never persist a bad record
-        print(f"error: invalid delegation record: {exc}", file=sys.stderr)
+    except ValidationError:
+        # Pydantic's error text echoes the raw input payload; never print
+        # it (the payload may contain a secret we must not log).
+        print(
+            "error: invalid delegation record: schema validation failed "
+            "(input redacted)",
+            file=sys.stderr,
+        )
+        return 2
+    except Exception as exc:
+        # Controlled messages only (e.g. secret-like rejection reports the
+        # field name and category, never the matched value). Fail closed;
+        # never persist a bad record.
+        print(
+            f"error: invalid delegation record: {exc} (input redacted)",
+            file=sys.stderr,
+        )
         return 2
 
     ledger = default_ledger_path(args.runs_dir, args.run)

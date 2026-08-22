@@ -29,6 +29,7 @@ from trader.config import (
 from trader.delegation import (
     K3_CONTEXT_LIMIT_TOKENS,
     K3_MODEL_REF,
+    RESEARCH_STAGING_DIRNAME,
     DelegationOutcome,
     DelegationRecord,
     DelegationStatus,
@@ -39,9 +40,13 @@ from trader.delegation import (
     classify_provider_failure,
     decide_fallback,
     default_ledger_path,
+    discard_staged_research,
     parse_ledger,
+    promote_valid_research,
     record_from_mapping,
+    research_staging_path,
 )
+from trader.research import ResearchError
 
 PROMPT_SCAN = PROJECT_ROOT / "openclaw" / "prompts" / "scan-12h.md"
 PROMPT_DELEGATION = (
@@ -127,7 +132,7 @@ def test_scan_prompt_delegation_step_pins_phase1_contract() -> None:
     assert "串行" in prompt and "batch ≤8" in prompt
     # Deterministic validation before the completed marker.
     assert "--validate-only" in prompt
-    assert "验证通过后才记" in prompt
+    assert "验证通过后先原子 promote" in prompt
     # Fail-closed on failure.
     assert "保持 pending" in prompt
     # Delegation ledger wiring.
@@ -308,22 +313,48 @@ def test_valid_outcome_needs_no_fallback_and_advances() -> None:
     assert decision.candidate_advances is True
 
 
-def test_provider_failure_uses_turn_local_native_fallback() -> None:
+def test_native_provider_failover_success_validates_as_normal_result() -> None:
+    """R1 review: Layer A (K3→GLM native failover) is spawn-internal.
+
+    When the in-spawn native failover succeeds, the parent receives a
+    normal specialist result (requested=K3, effective=GLM,
+    fallback_layer=native_provider) and simply runs deterministic
+    validation — no extra parent-level fallback action.
+    """
+    record = _valid_record(
+        effective_model="zai/glm-5.2",
+        fallback_used=True,
+        fallback_layer=FallbackLayer.NATIVE_PROVIDER,
+        fallback_reason=FallbackReason.QUOTA,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    decision = decide_fallback(DelegationOutcome.VALID)
+    assert decision.action is FallbackAction.NONE
+    assert decision.candidate_advances is True
+
+
+def test_terminal_provider_failure_fails_closed_without_fallback_spawn() -> None:
+    """R1 review: a provider failure surfacing to the parent means the
+    spawn-internal native chain (K3→GLM) is already exhausted — the
+    parent never spawns another fallback and stays pending."""
     decision = decide_fallback(
         DelegationOutcome.PROVIDER_FAILURE,
         provider_error="HTTP 429 too many requests",
     )
-    assert decision.action is FallbackAction.NATIVE_PROVIDER_FAILOVER
-    assert decision.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+    assert decision.action is FallbackAction.PENDING_FAIL_CLOSED
+    assert decision.fallback_layer is FallbackLayer.NONE
     assert decision.fallback_reason is FallbackReason.RATE_LIMIT
     assert decision.candidate_advances is False
-    # Turn-local: the decision function is pure/per-task, so the next task
-    # starts from the K3 primary again (no sticky downgrade).
-    fresh = decide_fallback(DelegationOutcome.VALID)
-    assert fresh.action is FallbackAction.NONE
+    # The parent action enum has no native-failover member at all: the
+    # only spawn-worthy parent fallback is the semantic retry.
+    assert {member.value for member in FallbackAction} == {
+        "none",
+        "semantic_retry",
+        "pending_fail_closed",
+    }
 
 
-def test_provider_failure_with_insufficient_deadline_never_spawns_fallback() -> None:
+def test_provider_failure_with_insufficient_deadline_stays_fail_closed() -> None:
     decision = decide_fallback(
         DelegationOutcome.PROVIDER_FAILURE,
         provider_error="usage window quota exceeded",
@@ -482,5 +513,110 @@ def test_cli_appends_record_and_rejects_secrets(tmp_path: Path) -> None:
     )
     assert rejected.returncode == 2
     assert "secret-like" in rejected.stderr
+    # R1 review: the rejection path must never echo the secret itself.
+    assert "sk-abcdef0123456789abcdef" not in rejected.stderr
+    assert rejected.stderr.count("KIMI_API_KEY") <= 1  # field echo only
+    ledger_text = ledger.read_text(encoding="utf-8")
+    assert "sk-abcdef0123456789abcdef" not in ledger_text
     # Ledger unchanged after the rejected append.
     assert len(parse_ledger(ledger)) == 1
+
+
+def test_cli_schema_rejection_redacts_input_payload(tmp_path: Path) -> None:
+    """Pydantic's ValidationError text echoes the raw input payload; the
+    CLI must print a redacted message instead (R1 review)."""
+    runs_dir = tmp_path / "runs"
+    bad = _valid_record().model_dump()
+    bad["error_class"] = (
+        "opaque c29tZXRoaW5nLXNlY3JldC1saWtlLXZhbHVl" "Zm9vYmFyMTIzNDU2Nzg5"
+    )
+    rejected = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            "--run",
+            "run1",
+            "--runs-dir",
+            str(runs_dir),
+            "--record-json",
+            json.dumps(bad),
+        ],
+        capture_output=True,
+        text=True,
+    )
+    assert rejected.returncode == 2
+    assert "input redacted" in rejected.stderr
+    assert "c29tZXRoaW5n" not in rejected.stderr
+
+
+# ---------------------------------------------------------------------------
+# Staging path — schema-invalid artifacts never reach the final path (R1)
+# ---------------------------------------------------------------------------
+
+
+def _valid_research_payload(market_id: str) -> dict[str, object]:
+    return {
+        "market_id": market_id,
+        "researched_at": "2026-08-22T00:00:00Z",
+        "ranking": ["home", "draw", "away"],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+            {
+                "claim": "home side favored",
+                "source_url": "https://example.com/x",
+                "source_name": "example",
+            }
+        ],
+        "veto_reasons": [],
+        "limitations": [],
+        "contrary_case": "away side may steal a point",
+        "summary": "home favored on form",
+    }
+
+
+def test_research_staging_path_shape() -> None:
+    assert research_staging_path("runs/r1/research", "epl-a-b") == Path(
+        f"runs/r1/research/{RESEARCH_STAGING_DIRNAME}/epl-a-b.json"
+    )
+
+
+def test_promote_valid_research_moves_artifact_atomically(
+    tmp_path: Path,
+) -> None:
+    research_dir = tmp_path / "research"
+    staging = research_staging_path(research_dir, "epl-a-b")
+    staging.parent.mkdir(parents=True)
+    staging.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+    final = research_dir / "epl-a-b.json"
+    assessment = promote_valid_research(staging, final, "market-1")
+    assert assessment.market_id == "market-1"
+    assert final.is_file()
+    assert not staging.exists()
+
+
+def test_promote_valid_research_rejects_schema_invalid_artifact(
+    tmp_path: Path,
+) -> None:
+    research_dir = tmp_path / "research"
+    staging = research_staging_path(research_dir, "epl-a-b")
+    staging.parent.mkdir(parents=True)
+    # Parseable JSON object that fails load_research (wrong market_id,
+    # missing required fields, empty evidence).
+    staging.write_text(
+        json.dumps({"market_id": "wrong-market", "candidate_key": "epl-a-b"}),
+        encoding="utf-8",
+    )
+    final = research_dir / "epl-a-b.json"
+    with pytest.raises(ResearchError):
+        promote_valid_research(staging, final, "market-1")
+    # Fail closed: nothing reached the authoritative path, staging stays
+    # for the caller's retry/discard decision.
+    assert not final.exists()
+    assert staging.exists()
+    discard_staged_research(staging)
+    assert not staging.exists()
+    # Discard is idempotent (missing_ok).
+    discard_staged_research(staging)
