@@ -1,0 +1,168 @@
+# Specialist Delegation Contract (Issue #77 Phase 1)
+
+> 单一事实来源（single source of truth）：主 GLM orchestrator 向 Kimi K3
+> specialist subagent 委派有界认知任务时，一律遵循本契约。
+> `openclaw/prompts/scan-12h.md`（T-24 门控步骤）统一引用本文件。
+> 本契约只控制 **cognition routing**，绝不改变 fail-closed、风险、
+> scheduler/promotion/execution 权威边界。
+
+## 0. 常量与模型引用
+
+- specialist agent：`agentId = "polymarket-specialist"`
+- K3 model ref：**`kimi/k3`**（provider=kimi, model id=k3）
+  - ⚠️ 256K / 262144 只是 Kimi Coding Plan 的 context 上限，**不是模型名**；
+    严禁在模型名上附加任何 context 大小后缀（如 `256k`/`256` 之类写法）
+  - context budget 按 262144 tokens 上限设计；上限不是目标
+- GLM fallback：复用当前生产主 orchestrator 模型
+  （权威 ref 见 `openclaw/model-task-mapping.md`，当前 zai/glm-5.2）；
+  fallback 是 **turn-local** —— 下一个新 specialist task 仍从 K3 primary 开始
+- 特性开关：`config.toml` `[k3_specialists]`（`enabled` 主开关默认
+  `false`；`t24_research` 级联开关仅在主开关为 true 时生效）
+
+## 1. 委派请求信封（每个 specialist task 必须显式携带）
+
+| 字段 | 说明 |
+|---|---|
+| `task_id` | 本次委派唯一 ID（如 `<run>-t24-<candidate-key>`） |
+| `phase` | 委派阶段（Phase 1 仅 `t24_research`） |
+| `parent_run_id` / `workflow_id` | 父 run / workflow 标识（审计关联） |
+| `subject_id` | 委派对象（T-24 = candidate key；1 candidate = 1 task） |
+| `model_ref` | `kimi/k3`（specialist profile primary） |
+| `reasoning_effort` | 本次任务的推理预算档位（显式声明，不默认） |
+| `input_refs` | 最小充分输入清单（见 §2；引用路径，不内联全文） |
+| `cutoff` / `deadline` | 决策 cutoff（kickoff−60s）与本次 task 的绝对 deadline |
+| `time_budget` | 本次 task 时间预算（秒）；超时即 TIMED_OUT |
+| `allowed_tools` | 见 §3（web search / fetch / read + 指定 output artifact 写入） |
+| `forbidden_actions` | 见 §3 禁令清单（显式随信封下发） |
+| `output_contract` | 输出 schema（T-24 = research JSON 契约：完整 ranking、
+| | confidence、market_consistency、veto_reasons、limitations、
+| | evidence[]、非空 contrary_case、summary） |
+| `output_path` | 唯一允许写入的产物路径：`runs/<RUN_ID>/research/<candidate-key>.json` |
+| `authority_boundary` | specialist 无任何交易/配置/调度权限（见 §3） |
+| `failure_semantics` | 本契约 §4/§5 的状态与 fallback 语义 |
+
+## 2. 上下文隔离
+
+- 只传入**最小充分上下文**：candidate identity（competition / kickoff /
+  market question）、exact `market_id`、对应 research-brief 指引、research
+  schema 与 hard rules、source ladder、decision cutoff、经过 must-check
+  gate 过滤后与该 candidate 相关的 missing-signals、output_path。
+- **绝不传入 parent session 的整个 transcript**；不把多场比赛的上下文
+  混进同一 specialist task（1 candidate = 1 task 正是为此）。
+- 262144 tokens 是**上限不是目标**：按需引用文件路径，不整页内联无关网页。
+
+## 3. 工具权限与禁令
+
+specialist **可用**：
+
+- web search / web fetch（按 source ladder 与 research-brief）
+- 读取仓库/运行目录文件（read-only）
+
+specialist **只允许写入**一个产物：信封指定的 `output_path`。
+
+`forbidden_actions`（显式随信封下发，违反即任务作废）：
+
+- ❌ 执行任何交易相关命令：`daily-auto-execute`、`execute`、
+  `daily-approve`、`cancel-all`、`preflight-live`、submit/cancel/replace/
+  close/reprice 任何真实订单
+- ❌ 任何配置变更：编辑 `config.toml`、策略定义、风险参数、
+  feature flags
+- ❌ promotion / lifecycle 相关：`submit_proposal.py`、
+  `create_shadow_strategy.py`、promotion executor、lifecycle 变更
+- ❌ scheduler 变更：创建/修改/删除任何 cron、one-shot、T-2 durable 行
+  （`t2-dispatch` 只读检查除外，Phase 1 不委派 T-2）
+- ❌ **spawning**：v1 禁止递归 spawn 任何 subagent / child agent
+  （`GLM parent → K3 specialist` 一层为限，禁止 `K3 → child → …`）
+- ❌ 写入 ledger/DB/checkpoint 之外的任何持久状态；secret 严禁出现在
+  任何输入、输出、日志、报告里
+
+## 4. 结果状态契约
+
+```text
+SPAWNED
+  → COMPLETED_VALID      确定性验证通过（唯一可推进下游的状态）
+  → COMPLETED_INVALID    产物存在但确定性验证失败
+  → FAILED_PROVIDER      provider/quota/auth 等模型侧失败
+  → TIMED_OUT            超出 time_budget / deadline
+  → CANCELLED_DEADLINE   deadline 取消（如 T-2 风格截止不足）
+```
+
+- **只有 `COMPLETED_VALID` 可推进下游**；
+- 有效性由**确定性验证**判定（T-24：`python scripts/openclaw_research.py
+  --run <RUN_ID> --validate-only` 或等价 `trader.research.load_research`）；
+- **"subagent 说做完了" 不是 checkpoint**——权威完成事实只有通过验证的
+  durable artifact（`completed` marker 只在验证成功后写）。
+
+## 5. 生命周期与 fallback 状态机（issue #77 amendment §4）
+
+每个 candidate 的生命周期：
+
+```text
+1. 主 GLM 从 scan_batch 取 candidate（completed_keys 绝不重做）
+2. 检查 deadline / batch 预算（batch ≤8、串行、一次 occurrence 一个 batch 不变）
+3. 记 scan-note started marker
+4. 构建信封 → spawn polymarket-specialist（K3 primary）
+5. 有界等待完成
+6. 确定性验证产物
+7a. valid   → 记 completed marker，继续下一 candidate
+7b. invalid → §5 fallback 决策；候选不得标 completed
+8. 全 batch 完成 → 重跑 daily-run 让 finalize 幂等覆盖
+```
+
+fallback 状态机（Layer A = OpenClaw native model failover，
+Layer B = workflow-level semantic fallback）：
+
+```text
+K3 primary
+  ├── provider/quota/auth/timeout 类失败（failover-worthy）
+  │     → deadline 仍允许 → GLM native fallback（同一 specialist task 内，
+  │       turn-local；下一个新 task 仍先试 K3）
+  │     → deadline 不足 → 不启动 fallback spawn，candidate 保持 pending
+  │       （fail-closed；T-2 风格截止不足尤其如此）
+  └── 返回产物 → 确定性验证
+        ├── valid → COMPLETED_VALID
+        └── invalid → 预算/deadline gate
+              ├── 允许 且 尚未用过 → 恰好一次 GLM semantic retry
+              │     （重试验证通过 → COMPLETED_VALID；
+              │       仍失败 → candidate 保持 pending）
+              └── 不允许/已用过 → candidate 保持 pending（fail-closed）
+```
+
+- 每 task **至多一次** semantic retry；禁止 K3↔GLM 无限 ping-pong；
+- 二者均失败 / 超时 / deadline 取消 → candidate 保持 pending，
+  无 valid research = NO TRADE，下一 occurrence 从剩余集合续跑；
+- fallback 决策使用确定性辅助：`trader.delegation.decide_fallback(...)`
+  （bucket 分类 `classify_provider_failure`）。
+
+## 6. 可观测性（delegation ledger）
+
+每次委派（含 fallback 过程）追加一条非敏感 metadata 到
+`runs/<RUN_ID>/delegations.jsonl`（Phase 1 本地 artifact，不写生产 DB 表）：
+
+```text
+task_id, phase, run_id/workflow_id, subject_id,
+requested_model vs effective_model（分开记录！GLM fallback 不得计为 K3 结果）,
+status, fallback_used, fallback_layer（none|native_provider|semantic_retry）,
+fallback_reason（rate_limit|quota|billing|timeout|provider|auth|invalid_artifact）,
+output_artifact, validation_result, error_class, resume_decision,
+started_at, finished_at, elapsed_seconds
+```
+
+写入方式（任一）：
+
+```bash
+python scripts/openclaw_delegation.py --run <RUN_ID> --record-json '<JSON>'
+python scripts/openclaw_delegation.py --run <RUN_ID> --record-file rec.json
+```
+
+（`DelegationRecord` 校验拒绝 secret-like 值；**严禁记录 API key、
+Authorization 头或 reasoning traces**。）
+
+汇总报告可简写执行状态，例如：
+
+```text
+K3 delegation: research 5/6 valid, 1 pending(provider timeout)
+research: candidate=A model=K3 valid
+research: candidate=B model=GLM fallback=K3_quota valid
+research: candidate=C model=GLM fallback=K3_quota invalid → pending
+```

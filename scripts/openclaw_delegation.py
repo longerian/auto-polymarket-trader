@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""OpenClaw delegation ledger helper (Issue #77 Phase 1, minimal).
+
+Appends one ``DelegationRecord`` (see ``trader/delegation.py``) to the
+run-local JSONL ledger ``runs/<RUN_ID>/delegations.jsonl``. The main
+orchestrator uses this to persist non-sensitive delegation metadata
+(requested vs effective model, fallback layer/reason, validation
+result). Phase 1 writes this local artifact only — never a production
+DB table — and the record validator rejects secret-like content.
+
+Usage:
+
+    python scripts/openclaw_delegation.py \
+        --run <RUN_ID> \
+        --record-json '{"task_id": "...", "phase": "t24_research", ...}'
+
+    # or read the payload from a file:
+    python scripts/openclaw_delegation.py --run <RUN_ID> --record-file rec.json
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from trader.delegation import (  # noqa: E402
+    append_delegation_record,
+    default_ledger_path,
+    record_from_mapping,
+)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="openclaw_delegation",
+        description=(
+            "Append one delegation metadata record to the run-local "
+            "delegations.jsonl ledger (Issue #77 Phase 1)."
+        ),
+    )
+    parser.add_argument("--run", required=True, help="daily run ID")
+    parser.add_argument(
+        "--runs-dir",
+        default=str(PROJECT_ROOT / "runs"),
+        help="runs directory (default: repo runs/)",
+    )
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument(
+        "--record-json",
+        help="DelegationRecord payload as a JSON string",
+    )
+    source.add_argument(
+        "--record-file",
+        help="DelegationRecord payload as a JSON file path",
+    )
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+
+    if args.record_file:
+        raw = Path(args.record_file).read_text(encoding="utf-8")
+    else:
+        raw = args.record_json
+    try:
+        payload = json.loads(raw)
+        record = record_from_mapping(payload)
+    except Exception as exc:  # fail closed; never persist a bad record
+        print(f"error: invalid delegation record: {exc}", file=sys.stderr)
+        return 2
+
+    ledger = default_ledger_path(args.runs_dir, args.run)
+    append_delegation_record(record, ledger)
+    print(f"appended {record.task_id} -> {ledger}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -44,6 +44,33 @@
      research JSON 的 limitations 或 contrary_case 中体现该信号是否被覆盖；
      未覆盖时不得给 high confidence。T-2 阶梯同样按此过滤消费该登记表
      （见 prompts/t2-dispatch.md）。
+   - **K3 specialist 委派门控（Issue #77 Phase 1，默认关闭）**：
+     开始研究 batch 候选前，先做一次确定性开关检查：
+     `python -c "from trader.config import load_config; k = load_config().k3_specialists; print('k3-on' if k.enabled and k.t24_research else 'k3-off')"`
+     - 输出 `k3-off`（默认）→ **按下方既有流程由本 session 直接研究，
+       行为与本改动之前完全一致**（本小节之外的所有既有小节照旧适用）。
+     - 输出 `k3-on` → T-24 研究改由 K3 specialist 委派执行，严格遵循
+       `openclaw/prompts/specialist-delegation.md`（单一事实来源）：对
+       batch_keys 中每个候选，按信封构建一个 bounded specialist task 并
+       spawn `agentId="polymarket-specialist"`（**1 candidate = 1 task，
+       串行；batch ≤8 与 batch_keys 顺序、一次 occurrence 一个 batch 均
+       不变**）。上下文隔离与最小充分输入（含上方 must-check gate 过滤后
+       与该候选相关的必查项）；specialist 输出仍逐个写入
+       `research_dir/<candidate-key>.json`（同一 JSON 契约）。每个候选：
+       spawn 前记 `scan-note --stage started`；specialist 返回后先做
+       确定性验证（`python scripts/openclaw_research.py --run <RUN_ID>
+       --validate-only` 或等价 load_research），**验证通过后才记
+       `--stage completed`**——"subagent 说做完了"不是 checkpoint。
+       失败/超时/无效产物按 specialist-delegation.md §5 fallback 状态机
+       处理（provider 类失败 → turn-local GLM native fallback；确定性
+       验证失败 → 至多一次预算门控 GLM semantic retry；仍失败 → 候选
+       保持 pending，fail-closed，绝不标 completed）。每次委派用
+       `python scripts/openclaw_delegation.py --run <RUN_ID> --record-json '<...>'`
+       追加非敏感 metadata 到 `runs/<RUN_ID>/delegations.jsonl`
+       （requested_model vs effective_model 分开记录）。
+       completed_keys 绝不重做；checkpoint/resume/deadline 顺序、batch 后
+       重跑 daily-run、进度行契约全部不变；汇总报告附 K3 delegation
+       执行状态简行（如 `K3 delegation: research N/M valid, K pending(reason)`）。
    - 逐个写 `research_dir/<candidate-key>.json`（严格 JSON 契约）；
      **每个文件落盘即 checkpoint**——中途超时/失败时已写文件保留，
      下一个 occurrence 从剩余集合续跑，不从头再来。
