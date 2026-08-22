@@ -29,7 +29,8 @@ max_orders_per_day = 10  # 纸盘模式放宽到10，实盘恢复3
 max_preflight_age_seconds = 120
 
 [competitions]
-codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fifa", "mls", "mex", "bra", "kor"]
+# 2026-08-22 用户裁定：专注欧洲联赛，移除 mls/mex/bra/kor（104 条 T-2 积压主要来自 MLS 30 条）
+codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fifa"]
 # Issue #63 P1-1: 联赛熔断的单一权威是 AUTO_TUNING_RULES.md 的熔断表
 # （复盘 cron 自动维护，带 熔断到期 日期）；T-2 dispatcher 通过
 # trader.fuse 从该文件实时推导熔断联赛（含到期语义），不在此处维护静态副本。
