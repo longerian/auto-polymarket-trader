@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -355,6 +356,35 @@ def test_untrusted_stage_failure_does_not_persist_or_return_secret(
     assert sentinel not in str(run.last_error)
     assert sentinel not in str(attempt["error"])
     assert result.blockers == (f"{error_type.__name__}: operation failed",)
+
+
+def test_integrity_error_failure_persists_constraint_detail(harness):
+    """Issue #80: the durable stage-attempt error must name the violated
+    constraint (sqlite's message is table/column names only), otherwise
+    the sanitized "IntegrityError: operation failed" hid which write
+    collided and the incident had to be reconstructed by hand."""
+    service, actions, operations = harness
+    actions.fail_sync = True
+    actions.sync_exception_type = sqlite3.IntegrityError
+    actions.sync_error = "UNIQUE constraint failed: research_runs.id"
+
+    result = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    run = operations.load_workflow(result.workflow_id)
+    attempt = operations.conn.execute(
+        """
+        SELECT error FROM workflow_stage_attempts
+        WHERE workflow_id = ? ORDER BY id DESC LIMIT 1
+        """,
+        (result.workflow_id,),
+    ).fetchone()
+
+    assert attempt["error"] == (
+        "IntegrityError: UNIQUE constraint failed: research_runs.id"
+    )
+    assert run.last_error == attempt["error"]
+    assert result.blockers == (
+        "IntegrityError: UNIQUE constraint failed: research_runs.id",
+    )
 
 
 def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):

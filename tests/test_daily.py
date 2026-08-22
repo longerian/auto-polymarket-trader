@@ -1181,6 +1181,59 @@ def test_finalize_changed_t24_research_creates_immutable_attempt(
     assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 2
 
 
+def test_finalize_retry_after_interrupted_attempt_is_idempotent(
+    tmp_path, storage
+):
+    """Issue #80 (m002, wf-20260821T000241Z): a finalize_t24 attempt that
+    committed its research/strategy rows but died before writing the plan
+    files (or raced with a concurrent occurrence on the same input
+    fingerprint) left the deterministic ids behind. Every retry re-ran
+    rmtree → snapshot → plain INSERT and hit UNIQUE constraint failed:
+    research_runs.id, failing the workflow closed forever. Re-entry must
+    skip the already-persisted rows and complete the plan."""
+    prepared = _prepare_one(tmp_path, storage)
+    research_path = prepared.research_dir / "m001.json"
+    _write_research(research_path, "m1")
+
+    def callback(strategy_id, now):
+        return _preflight_report(strategy_id, ready=True)
+
+    finalize_daily_run(
+        storage, _config(), tmp_path / "runs", prepared.run_id, NOW, callback
+    )
+    revised = json.loads(research_path.read_text(encoding="utf-8"))
+    revised["summary"] = "Revised after deeper local-language research."
+    research_path.write_text(json.dumps(revised), encoding="utf-8")
+    second = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=5),
+        callback,
+    )
+    assert second.plan_json.parent.parent.name == "t24-attempts"
+
+    # Simulate the interrupted attempt: the rows are durable but the plan
+    # files were never written (crash / killed occurrence).
+    (second.run_dir / "strategy-plan.json").unlink()
+    (second.run_dir / "strategy-plan.md").unlink()
+
+    retried = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=10),
+        callback,
+    )
+
+    assert retried.plan_json == second.plan_json
+    assert retried.plan_json.is_file()
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 2
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 2
+
+
 def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
     tmp_path, storage
 ) -> None:

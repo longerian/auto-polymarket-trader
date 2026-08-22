@@ -3763,6 +3763,12 @@ def _recommended_strategy_ids(value: Any) -> list[str]:
 def _safe_operation_error(exc: Exception) -> str:
     if isinstance(exc, SafeOperatorError):
         return f"{exc.code}: {exc.public_message}"
+    if isinstance(exc, sqlite3.IntegrityError):
+        # Issue #80: the sqlite message is the constraint itself
+        # ("UNIQUE constraint failed: research_runs.id") — table/column
+        # names only, no operator-unsafe detail, and it is the only way
+        # to tell which write collided from the durable error row.
+        return f"IntegrityError: {exc}"
     retry_after = getattr(exc, "retry_after_seconds", None)
     if retry_after is not None:
         # Issue #35 R3 (P0-1): a bounded venue Retry-After captured by the

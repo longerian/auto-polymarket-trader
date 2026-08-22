@@ -181,11 +181,19 @@ class Storage:
         created_at: datetime,
     ) -> None:
         with self.transaction() as conn:
+            # Issue #80: the id is deterministic (run + candidate + T24
+            # fingerprint infix), so a re-entry after an interrupted
+            # finalize — or a concurrent occurrence racing on the same
+            # input fingerprint — re-inserts the identical row. A plain
+            # INSERT hit UNIQUE constraint failed: research_runs.id and
+            # failed the workflow closed forever; same id ⟹ same inputs,
+            # so skipping is safe and idempotent.
             conn.execute(
                 """
                 INSERT INTO research_runs(
                     id, market_id, phase, created_at, assessment_json
                 ) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO NOTHING
                 """,
                 (
                     research_id,
@@ -255,6 +263,7 @@ class Storage:
             ).fetchone()
             if snapshot is None:
                 raise LookupError("strategy requires a saved market snapshot")
+            # Issue #80: same idempotency rationale as save_research above.
             conn.execute(
                 """
                 INSERT INTO strategies(
@@ -264,6 +273,7 @@ class Storage:
                     definition_lifecycle, parameters_json, code_revision,
                     created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO NOTHING
                 """,
                 (
                     strategy_id,
