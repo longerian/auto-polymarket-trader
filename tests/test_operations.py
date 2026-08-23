@@ -387,6 +387,37 @@ def test_integrity_error_failure_persists_constraint_detail(harness):
     )
 
 
+def test_integrity_error_with_untrusted_message_is_masked(harness):
+    """Issue #80 R1 (5): sqlite's IntegrityError str() is untrusted — a
+    CHECK constraint embeds its expression, which operators can seed with
+    credential material. Only allowlisted constraint-name shapes
+    (table.column lists) may be echoed into durable error rows."""
+    service, actions, operations = harness
+    sentinel = "SENTINEL-PRIVATE-CREDENTIAL"
+    actions.fail_sync = True
+    actions.sync_exception_type = sqlite3.IntegrityError
+    actions.sync_error = (
+        f"CHECK constraint failed: rules != '{sentinel}'"
+    )
+
+    result = service.create(source=WorkflowSource.AUTOMATION, now=NOW)
+    run = operations.load_workflow(result.workflow_id)
+    attempt = operations.conn.execute(
+        """
+        SELECT error FROM workflow_stage_attempts
+        WHERE workflow_id = ? ORDER BY id DESC LIMIT 1
+        """,
+        (result.workflow_id,),
+    ).fetchone()
+
+    assert attempt["error"] == "IntegrityError: operation failed"
+    assert run.last_error == "IntegrityError: operation failed"
+    assert sentinel not in " ".join(result.blockers)
+    assert sentinel not in str(run.last_error)
+    assert sentinel not in str(attempt["error"])
+    assert result.blockers == ("IntegrityError: operation failed",)
+
+
 def test_t24_completion_emits_one_t2_directive_per_candidate(tmp_path):
     storage = Storage.open(tmp_path / "trader.db")
     storage.initialize()

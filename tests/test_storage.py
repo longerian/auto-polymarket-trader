@@ -19,7 +19,13 @@ from trader.models import (
     StrategyLifecycle,
     StrategyMode,
 )
-from trader.storage import ACTIVE_ORDER_STATUSES, DuplicateSubmission, Storage
+from trader.storage import (
+    ACTIVE_ORDER_STATUSES,
+    DuplicateSubmission,
+    Storage,
+    StorageConflictError,
+    _assessment_json,
+)
 from trader.strategy_versions import (
     BOUNDED_LOSS_V1_0_DEFINITION,
     BOUNDED_LOSS_V1_1_0_DEFINITION,
@@ -978,6 +984,130 @@ def test_save_strategy_rejects_market_mismatch(tmp_path: Path) -> None:
             _candidate("market-2"),
             datetime(2026, 7, 13, tzinfo=UTC),
         )
+
+
+def test_save_research_same_id_identical_retry_is_idempotent_noop(
+    tmp_path: Path,
+) -> None:
+    """Issue #80 R1 (1): a re-entry after an interrupted finalize rebuilds
+    the same deterministic id from the same inputs — that must stay a
+    successful no-op (created_at keeps its first-write value)."""
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, 1, tzinfo=UTC))
+    first_created = datetime(2026, 7, 12, 2, tzinfo=UTC)
+    db.save_research("research-1", "T24", _assessment(), first_created)
+
+    db.save_research(
+        "research-1",
+        "T24",
+        _assessment(),
+        datetime(2026, 7, 12, 9, tzinfo=UTC),
+    )
+
+    row = db.conn.execute(
+        "SELECT created_at, assessment_json FROM research_runs "
+        "WHERE id = 'research-1'"
+    ).fetchone()
+    assert db.scalar("SELECT COUNT(*) FROM research_runs") == 1
+    assert row["created_at"] == "2026-07-12T02:00:00Z"
+
+
+def test_save_research_same_id_different_assessment_fails_closed(
+    tmp_path: Path,
+) -> None:
+    """Issue #80 R1 (2): the first finalize's id carries no fingerprint
+    infix, so a retry after a research edit rebuilds the same id with
+    different content — blind ON CONFLICT DO NOTHING would silently split
+    plan vs durable lineage, so the retry must fail closed and leave the
+    original row untouched."""
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, 1, tzinfo=UTC))
+    original = _assessment()
+    db.save_research(
+        "research-1", "T24", original, datetime(2026, 7, 12, 2, tzinfo=UTC)
+    )
+    revised = original.model_copy(
+        update={"summary": "Revised after deeper local-language research."}
+    )
+
+    with pytest.raises(StorageConflictError, match="research_runs.id"):
+        db.save_research(
+            "research-1", "T24", revised, datetime(2026, 7, 12, 2, tzinfo=UTC)
+        )
+
+    assert db.scalar("SELECT COUNT(*) FROM research_runs") == 1
+    assert db.scalar(
+        "SELECT assessment_json FROM research_runs WHERE id = 'research-1'"
+    ) == _assessment_json(original)
+
+
+def test_save_strategy_same_id_identical_retry_is_idempotent_noop(
+    tmp_path: Path,
+) -> None:
+    """Issue #80 R1 (3): re-running the same deterministic strategy write
+    (a newer market snapshot id aside, which is environmental) is a
+    successful no-op."""
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db)
+
+    _save_strategy(db)
+
+    assert db.scalar("SELECT COUNT(*) FROM strategies") == 1
+
+
+def test_save_strategy_same_id_different_payload_fails_closed(
+    tmp_path: Path,
+) -> None:
+    """Issue #80 R1 (3): same id with a different semantic payload must
+    fail closed instead of keeping the first row while the plan claims
+    the second."""
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    _save_strategy(db, strategy_id="strategy-1", max_loss="0.80")
+
+    with pytest.raises(StorageConflictError) as excinfo:
+        _save_strategy(db, strategy_id="strategy-1", max_loss="2.00")
+
+    assert "strategies.id" in str(excinfo.value)
+    assert "payload_json" in str(excinfo.value)
+    assert db.scalar("SELECT COUNT(*) FROM strategies") == 1
+
+
+def test_save_strategy_same_id_different_lineage_fails_closed(
+    tmp_path: Path,
+) -> None:
+    """Issue #80 R1 (3): same strategy id pointing at a different
+    research lineage is a persistence-relevant semantic change and must
+    fail closed."""
+    db = Storage.open(tmp_path / "trader.db")
+    db.initialize()
+    db.save_market_snapshot(_market(), datetime(2026, 7, 12, 1, tzinfo=UTC))
+    db.save_research(
+        "research-1", "T24", _assessment(), datetime(2026, 7, 12, 2, tzinfo=UTC)
+    )
+    db.save_research(
+        "research-2", "T2", _assessment(), datetime(2026, 7, 12, 3, tzinfo=UTC)
+    )
+    db.save_strategy(
+        "strategy-1",
+        "research-1",
+        _candidate(),
+        datetime(2026, 7, 13, tzinfo=UTC),
+    )
+
+    with pytest.raises(StorageConflictError) as excinfo:
+        db.save_strategy(
+            "strategy-1",
+            "research-2",
+            _candidate(),
+            datetime(2026, 7, 13, tzinfo=UTC),
+        )
+
+    assert "research_id" in str(excinfo.value)
+    assert db.scalar("SELECT COUNT(*) FROM strategies") == 1
 
 
 def test_update_order_changes_only_requested_row_and_missing_is_observable(

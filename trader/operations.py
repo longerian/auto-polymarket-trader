@@ -47,6 +47,7 @@ from trader.operations_models import (
     WorkflowStatus,
 )
 from trader.operations_storage import OperationsStorage
+from trader.storage import StorageConflictError
 
 RequiredAction = Literal[
     "research_t24",
@@ -3760,15 +3761,36 @@ def _recommended_strategy_ids(value: Any) -> list[str]:
     ]
 
 
+# Issue #80 R1: an IntegrityError's str() is untrusted input under the
+# sanitization contract — a CHECK constraint, for example, embeds the
+# constraint expression, which operators can seed with anything. Only
+# messages whose full shape is known-safe (a table.column name list)
+# may be echoed into the durable error row; everything else is masked.
+_INTEGRITY_DETAIL_ALLOWED = re.compile(
+    r"(?:UNIQUE|NOT NULL) constraint failed: "
+    r"[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*"
+    r"(?:, [A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*)*"
+)
+
+
 def _safe_operation_error(exc: Exception) -> str:
     if isinstance(exc, SafeOperatorError):
         return f"{exc.code}: {exc.public_message}"
+    if isinstance(exc, StorageConflictError):
+        # Issue #80 R1: the message is built from table/column names and
+        # the colliding deterministic id only — safe by construction.
+        return f"StorageConflictError: {exc.public_message}"
     if isinstance(exc, sqlite3.IntegrityError):
-        # Issue #80: the sqlite message is the constraint itself
-        # ("UNIQUE constraint failed: research_runs.id") — table/column
-        # names only, no operator-unsafe detail, and it is the only way
-        # to tell which write collided from the durable error row.
-        return f"IntegrityError: {exc}"
+        # Issue #80: the constraint detail is the only way to tell which
+        # write collided from the durable error row, but it is echoed
+        # only when the message shape is on the allowlist above. The FK
+        # message is a fixed string with no table detail.
+        message = str(exc)
+        if message == "FOREIGN KEY constraint failed" or (
+            _INTEGRITY_DETAIL_ALLOWED.fullmatch(message)
+        ):
+            return f"IntegrityError: {message}"
+        return "IntegrityError: operation failed"
     retry_after = getattr(exc, "retry_after_seconds", None)
     if retry_after is not None:
         # Issue #35 R3 (P0-1): a bounded venue Retry-After captured by the
