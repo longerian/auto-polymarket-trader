@@ -270,9 +270,15 @@ schema）：
 - `proposal` 内层：#39 StrategyProposal schema 全部必填字段，必须能被
   真实 `trader.proposal.StrategyProposal.model_validate()` 接受（多了
   任何 extra field 都会被拒）；`source` 必须为 `k3-evolution-specialist`
+- **`proposal.evidence.references` 必须精确包含
+  `data/evolution/snapshots/<snapshot_id>.json`**（repo-relative 路径，
+  即本 envelope 综合的 authoritative snapshot；validator 会
+  deterministic reject 缺失该引用的 proposal——audit chain：
+  proposal → immutable evidence）
 - `snapshot_id`：只能取 `run_evolution_review.py` stderr 输出的
-  identity（内容 SHA-256 派生），**禁止自行发明**——validator 会核对
-  `data/evolution/snapshots/<snapshot_id>.json` 存在
+  identity（内容 SHA-256 派生），**禁止自行发明**——validator 会做
+  content-hash binding：id 精确匹配 `evo-[0-9a-f]{16}`、snapshot 文件
+  存在、且存储内容重算哈希必须重现同一 id
 - `synthesis`：Phase 3 结构化字段（§7.4 K3 responsibility）——
   persistent_patterns[]（非空，每条含 description）、
   known_confounders[]、expected_effect
@@ -290,7 +296,7 @@ schema）：
    - `evolution-k3-on` → 主 GLM 只做编排（不重复 synthesis cognition），
      spawn K3 生成 staged proposal
 3. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证
-   （含真实 StrategyProposal.model_validate + snapshot 存在性绑定）→
+   （含真实 StrategyProposal.model_validate + snapshot content-hash 绑定）→
    `promote_evolution_proposal` 原子 promote：写出 **canonical proposal
    JSON** 到 `data/evolution/k3-proposals/<snapshot_id>.json`（该文件即
    submit_proposal.py 的直接输入），成功后清理 staging

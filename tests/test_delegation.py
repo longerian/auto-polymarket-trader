@@ -1423,7 +1423,7 @@ def test_evolution_non_hex_snapshot_id_rejected_even_if_file_exists(
     staging = _write_staged_evolution(
         tmp_path, _valid_evolution_envelope(bogus), bogus
     )
-    with pytest.raises(EvolutionProposalValidationError, match="evo-\[0-9a-f\]"):
+    with pytest.raises(EvolutionProposalValidationError, match=r"evo-\[0-9a-f\]"):
         validate_evolution_proposal(
             staging, expected_snapshot_id=bogus, data_dir=tmp_path
         )
@@ -1702,3 +1702,42 @@ def test_proposal_generation_prompt_uses_canonical_firewall() -> None:
         "禁止**直接调用 create_shadow_strategy.py 绕过", ""
     )
     assert "k3-evolution-specialist" in text
+
+
+# R3 (5002017854): prompt must pin the mandatory snapshot reference
+def test_prompts_pin_mandatory_snapshot_reference_in_proposal() -> None:
+    contract = (
+        Path(__file__).resolve().parents[1]
+        / "openclaw" / "prompts" / "specialist-delegation.md"
+    )
+    review = (
+        Path(__file__).resolve().parents[1]
+        / "openclaw" / "prompts" / "evolution-review.md"
+    )
+    c = contract.read_text(encoding="utf-8")
+    r = review.read_text(encoding="utf-8")
+    # exact repo-relative snapshot path requirement in both prompts
+    assert "data/evolution/snapshots/<snapshot_id>.json" in c
+    assert c.count("proposal.evidence.references") >= 1
+    assert "data/evolution/snapshots/<snapshot_id>.json" in r
+    # wording reflects content-hash binding, not mere existence
+    assert "content-hash" in c
+
+
+def test_validator_enforces_reference_matching_prompt_contract(
+    tmp_path: Path,
+) -> None:
+    # Cross-check: the exact path pinned in the prompt is the same one
+    # the validator derives (prompt↔validator contract lock).
+    from trader.delegation import validate_evolution_proposal
+
+    snap = _make_snapshot(tmp_path, "P1")
+    envelope = _valid_evolution_envelope(snap)
+    expected_ref = f"data/evolution/snapshots/{snap}.json"
+    assert expected_ref in envelope["proposal"]["evidence"]["references"]
+    envelope["proposal"]["evidence"]["references"] = [expected_ref]
+    staging = _write_staged_evolution(tmp_path, envelope, snap)
+    result = validate_evolution_proposal(
+        staging, expected_snapshot_id=snap, data_dir=tmp_path
+    )
+    assert list(result["proposal"].evidence.references) == [expected_ref]

@@ -56,7 +56,10 @@ python scripts/run_evolution_review.py --db data/trader.db --config config.toml 
   1. spawn → K3 写 staging `data/evolution/.staging/<snapshot_id>.json`
      （envelope：snapshot_id + synthesis + exact canonical #39 proposal，
      见 specialist-delegation.md §8；snapshot_id 取 producer stderr 的
-     identity 行，禁止自造）
+     identity 行，禁止自造；inner proposal 的
+     `evidence.references` 必须精确包含
+     `data/evolution/snapshots/<snapshot_id>.json`，否则 validator
+     必拒）
   2. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证 →
      `promote_evolution_proposal` 原子 promote 到
      `data/evolution/k3-proposals/<snapshot_id>.json`
