@@ -1227,3 +1227,182 @@ def validate_evolution_task_identity(
             "subject_id must equal the evidence snapshot id",
         )
     return evolution_ledger_path(data_dir), None
+
+
+# ---------------------------------------------------------------------------
+# Phase 4 (issue #77 §7.2): T-2 selective K3 escalation.
+#
+# T-2 stays GLM-default. K3 may only be spawned for ONE material
+# ambiguity after the deterministic deadline gate passes. K3 resolves
+# the ambiguity only — it never rewrites the whole T-2 research
+# artifact, so a native K3→GLM fallback can never produce a second
+# authoritative GLM cognition or a double write.
+# ---------------------------------------------------------------------------
+
+#: Material ambiguity taxonomy (issue §7.2 — exactly these classes may
+#: trigger an escalation; anything else is not escalatable).
+T2_AMBIGUITY_CLASSES = frozenset(
+    {
+        "key_absence_lineup_conflict",  # official/reliable source conflict on key absence/lineup
+        "major_late_injury_suspension",  # major late injury or suspension
+        "lineup_ambiguity",  # lineup not settled
+        "coach_rotation_intent_unclear",  # rotation intent unclear
+        "must_check_unconfirmable",  # must-check hit but GLM cannot reliably confirm
+        "ranking_veto_source_conflict",  # source conflict that may change ranking/veto
+    }
+)
+
+
+class T2EscalationError(ValueError):
+    """Deterministic failure of the T-2 escalation gate or artifact."""
+
+
+def t2_escalation_gate(
+    *,
+    enabled: bool,
+    t2_escalation: bool,
+    remaining_to_cutoff_seconds: float,
+    minimum_window_seconds: int,
+) -> tuple[bool, str]:
+    """Deterministic deadline gate for any T-2 K3 escalation spawn.
+
+    Returns ``(allowed, reason)``. The minimum window is an explicit
+    contract (issue §7.2) — never model-judged. Failing the gate means
+    DO NOT SPAWN: existing T-2 fail-closed / no-trade semantics apply.
+    """
+    if not enabled or not t2_escalation:
+        return False, "t2_escalation disabled (default-off)"
+    if remaining_to_cutoff_seconds < minimum_window_seconds:
+        return (
+            False,
+            f"deadline gate: remaining {remaining_to_cutoff_seconds:.0f}s < "
+            f"minimum window {minimum_window_seconds}s — DO NOT SPAWN, "
+            "fail-closed/no-trade semantics apply",
+        )
+    return True, "gate passed"
+
+
+def t2_staging_path(data_dir: str | Path, market_id: str) -> Path:
+    """Staging path for one T-2 ambiguity-resolution artifact."""
+    _require_clean_component(market_id, "market_id")
+    return (
+        Path(data_dir) / "t2-escalations" / ".staging" / f"{market_id}.json"
+    )
+
+
+def t2_resolution_path(data_dir: str | Path, market_id: str) -> Path:
+    """Authoritative promoted T-2 ambiguity-resolution path."""
+    _require_clean_component(market_id, "market_id")
+    return (
+        Path(data_dir) / "t2-escalations" / "resolutions" / f"{market_id}.json"
+    )
+
+
+def validate_t2_resolution(
+    staging_path: str | Path,
+    *,
+    expected_market_id: str,
+    expected_ambiguity_class: str,
+) -> dict[str, object]:
+    """Deterministic validation for a staged T-2 ambiguity resolution.
+
+    Fail-closed checks:
+    - ambiguity_class is one of the §7.2 taxonomy classes and matches
+      the class the orchestrator escalated on (no scope widening);
+    - a resolution verdict exists (``resolved`` boolean) plus, when
+      resolved, a structured ``resolution`` object with sources;
+    - every cited source carries a URL and a timezone-aware timestamp;
+    - NO T-2 decision fields: the artifact must not contain
+      ranking/veto/order/confidence overrides — K3 resolves the
+      ambiguity, the main GLM workflow remains the decision owner
+      (prevents double cognition / double authoritative writes);
+    - ``market_id`` binding matches the escalated market.
+    """
+    path = Path(staging_path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise T2EscalationError(f"staged resolution unreadable: {exc}") from exc
+    if not isinstance(payload, dict):
+        raise T2EscalationError("staged resolution must be a JSON object")
+
+    if payload.get("market_id") != expected_market_id:
+        raise T2EscalationError(
+            "market_id does not match the escalated market (fail closed)"
+        )
+
+    ambiguity = payload.get("ambiguity_class")
+    if ambiguity not in T2_AMBIGUITY_CLASSES:
+        raise T2EscalationError(
+            "ambiguity_class not in issue #77 §7.2 taxonomy"
+        )
+    if ambiguity != expected_ambiguity_class:
+        raise T2EscalationError(
+            "ambiguity_class differs from the escalated class (scope widening)"
+        )
+
+    if not isinstance(payload.get("resolved"), bool):
+        raise T2EscalationError("resolved must be an explicit boolean")
+
+    forbidden = {
+        "ranking", "veto", "order", "confidence", "decision",
+        "approve", "trade", "execute",
+    }
+    illegal = forbidden & set(payload)
+    if illegal:
+        raise T2EscalationError(
+            "T-2 decision fields present (decision authority stays with "
+            f"the main GLM workflow): {sorted(illegal)}"
+        )
+
+    if payload["resolved"]:
+        resolution = payload.get("resolution")
+        if not isinstance(resolution, dict):
+            raise T2EscalationError(
+                "resolved=True requires a structured resolution object"
+            )
+        sources = resolution.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise T2EscalationError(
+                "resolution must cite at least one source"
+            )
+        for index, source in enumerate(sources):
+            if not isinstance(source, dict) or not source.get("url"):
+                raise T2EscalationError(
+                    f"resolution.sources[{index}] must carry a url"
+                )
+            ts = _parse_iso_or_none(source.get("published_at"))
+            if ts is None or ts.tzinfo is None:
+                raise T2EscalationError(
+                    f"resolution.sources[{index}] published_at must be "
+                    "timezone-aware"
+                )
+    return payload
+
+
+def promote_t2_resolution(
+    staging_path: str | Path,
+    data_dir: str | Path,
+    *,
+    expected_market_id: str,
+    expected_ambiguity_class: str,
+) -> Path:
+    """Validate then atomically promote a T-2 ambiguity resolution.
+
+    The promoted artifact is ambiguity-scoped evidence for the main T-2
+    workflow to consume; it is NOT a T-2 decision artifact. Validation
+    failure raises — the caller returns to the main flow and makes the
+    existing fail-closed/no-trade decision (issue §8.5).
+    """
+    validate_t2_resolution(
+        staging_path,
+        expected_market_id=expected_market_id,
+        expected_ambiguity_class=expected_ambiguity_class,
+    )
+    destination = t2_resolution_path(data_dir, expected_market_id)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    tmp = destination.with_suffix(".json.tmp")
+    tmp.write_text(Path(staging_path).read_text(encoding="utf-8"))
+    os.replace(tmp, destination)
+    Path(staging_path).unlink(missing_ok=True)
+    return destination

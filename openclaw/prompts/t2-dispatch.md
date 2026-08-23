@@ -38,6 +38,39 @@
      t2-dispatch
    - 完成 T-2 research source ladder，写 research JSON，rerun 同一命令直到
      approve_trade / 终态 no_trade / blocker
+   - **K3 selective escalation（issue #77 Phase 4 §7.2，default-off）**：
+     T-2 默认始终由主 GLM（本 session）执行快速复核。只有当本 session
+     在研究中遇到**明确的 material ambiguity**（且仅限以下六类 taxonomy：
+     key_absence_lineup_conflict / major_late_injury_suspension /
+     lineup_ambiguity / coach_rotation_intent_unclear /
+     must_check_unconfirmable / ranking_veto_source_conflict）时，才允许
+     考虑委派 `polymarket-specialist` 做该 ambiguity 的定向解决：
+     1. 先执行确定性 gate（机器结果分支，不靠记忆）：
+        `python -c "from trader.config import load_config; from trader.delegation import t2_escalation_gate; from datetime import datetime, timezone; k = load_config().k3_specialists; cutoff = <该候选 decision cutoff>; now = datetime.now(timezone.utc); ok, reason = t2_escalation_gate(enabled=k.enabled, t2_escalation=k.t2_escalation, remaining_to_cutoff_seconds=(cutoff - now).total_seconds(), minimum_window_seconds=k.t2_k3_minimum_window_seconds); print('t2-k3-on' if ok else 't2-k3-off: ' + reason)"`
+        - 输出 `t2-k3-off: ...`（默认）→ **不 spawn**，按既有 T-2
+          fail-closed / no-trade 语义，主 GLM 基于现有 evidence + cutoff
+          做决策
+        - 输出 `t2-k3-on` → spawn `polymarket-specialist`（agent profile
+          已含 kimi/k3 → zai/glm-5.2 native fallback，经 smoke 验证），
+          **K3 只解决该条 ambiguity**（明确的问题 + 期望的 resolution
+          证据格式），不重做整场 T-2 research
+     2. specialist 写 staging `data/t2-escalations/.staging/<market_id>.json`
+        （market_id + ambiguity_class + resolved + resolution.sources，
+        **禁止**任何 decision 字段：ranking/veto/order/confidence/
+        approve/trade/execute——决策权始终在本 T-2 主流程）
+     3. 编排层 `trader.delegation.validate_t2_resolution` 确定性验证
+        （taxonomy + scope 绑定 + decision-free + source tz-aware）→
+        `promote_t2_resolution` 原子 promote 到
+        `data/t2-escalations/resolutions/<market_id>.json`
+     4. 主流程读取 promoted resolution 作为 ambiguity 证据输入，继续
+        既有 T-2 决策链（approve_trade / no_trade 仍由主流程做）
+     5. escalation 失败/超时（§8.5）→ 返回主流程，按现有 evidence +
+        cutoff 做 fail-closed decision，不允许无限 retry 越过 cutoff；
+        每次尝试记 delegation ledger row（requested=kimi/k3，
+        effective=实际模型，fallback observability 复用既有 infra）
+     - **禁止**：为了 K3 修改 SQLite T-2 authority、全量 T-2 迁移 K3、
+       双写 research artifact（K3 只写 t2-escalations/，research JSON
+       唯一作者仍是主 GLM）
    - **必查项刷新（missing-signals 反馈闭环，PR #74，2026-08-20）**：T-2
      研究前必读
      ~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md

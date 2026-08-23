@@ -167,10 +167,13 @@ def test_scan_prompt_existing_checkpoint_contract_unchanged() -> None:
 
 
 def test_phase1_does_not_touch_t2_prompt_and_review_gates_phase2(tmp_path=None) -> None:
-    # T-2 prompt must remain untouched (Phase 4 scope, not delegated yet).
+    # T-2 prompt stays GLM-default; the Phase 4 escalation reference must
+    # be a clearly gated conditional block on the default-off switch.
     prompt = _read(PROMPT_T2)
-    assert "k3_specialists" not in prompt
-    assert "polymarket-specialist" not in prompt
+    if "polymarket-specialist" in prompt:
+        assert "t2-k3-on" in prompt
+        assert "t2-k3-off" in prompt
+        assert "fail-closed" in prompt
     # Phase 2: the review prompt may reference delegation, but ONLY as a
     # clearly gated conditional block on the default-off master switch.
     review = _read(PROMPT_REVIEW)
@@ -1741,3 +1744,223 @@ def test_validator_enforces_reference_matching_prompt_contract(
         staging, expected_snapshot_id=snap, data_dir=tmp_path
     )
     assert list(result["proposal"].evidence.references) == [expected_ref]
+
+
+# Phase 4 (issue #77 §7.2): T-2 selective K3 escalation tests
+def _valid_t2_resolution(market_id: str = "3435015",
+                         cls: str = "lineup_ambiguity") -> dict:
+    return {
+        "market_id": market_id,
+        "ambiguity_class": cls,
+        "resolved": True,
+        "resolution": {
+            "summary": "官方发布会确认主力门将首发，无轮换",
+            "sources": [
+                {
+                    "url": "https://example.com/presser",
+                    "published_at": "2026-08-23T15:00:00Z",
+                    "note": "official club presser",
+                }
+            ],
+        },
+    }
+
+
+def _write_staged_t2(tmp_path: Path, payload: dict, market_id: str) -> Path:
+    from trader.delegation import t2_staging_path
+
+    payload["market_id"] = market_id
+    staging = t2_staging_path(tmp_path, market_id)
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    return staging
+
+
+def test_t2_gate_disabled_by_default() -> None:
+    from trader.delegation import t2_escalation_gate
+
+    allowed, reason = t2_escalation_gate(
+        enabled=True, t2_escalation=False,
+        remaining_to_cutoff_seconds=3600, minimum_window_seconds=900,
+    )
+    assert allowed is False and "disabled" in reason
+
+
+def test_t2_gate_passes_with_sufficient_window() -> None:
+    from trader.delegation import t2_escalation_gate
+
+    allowed, reason = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        remaining_to_cutoff_seconds=1200, minimum_window_seconds=900,
+    )
+    assert allowed is True
+
+
+def test_t2_gate_blocks_when_window_insufficient() -> None:
+    from trader.delegation import t2_escalation_gate
+
+    allowed, reason = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        remaining_to_cutoff_seconds=899, minimum_window_seconds=900,
+    )
+    assert allowed is False and "DO NOT SPAWN" in reason
+
+
+def test_t2_config_flags_default_off() -> None:
+    from trader.config import K3SpecialistsConfig
+
+    cfg = K3SpecialistsConfig()
+    assert cfg.t2_escalation is False
+    assert cfg.t2_k3_minimum_window_seconds == 900
+    cfg_on = K3SpecialistsConfig(enabled=True, t24_research=True)
+    assert cfg_on.t2_escalation is False  # legacy GLM T-2 path
+
+
+def test_t2_valid_resolution_promotes(tmp_path: Path) -> None:
+    from trader.delegation import promote_t2_resolution, t2_resolution_path
+
+    staging = _write_staged_t2(
+        tmp_path, _valid_t2_resolution(), "3435015"
+    )
+    dest = promote_t2_resolution(
+        staging, tmp_path,
+        expected_market_id="3435015",
+        expected_ambiguity_class="lineup_ambiguity",
+    )
+    assert dest == t2_resolution_path(tmp_path, "3435015")
+    assert dest.exists() and not staging.exists()
+
+
+def test_t2_market_mismatch_rejected(tmp_path: Path) -> None:
+    from trader.delegation import T2EscalationError, promote_t2_resolution
+
+    staging = _write_staged_t2(
+        tmp_path, _valid_t2_resolution("9999999"), "9999999"
+    )
+    with pytest.raises(T2EscalationError, match="market_id"):
+        promote_t2_resolution(
+            staging, tmp_path,
+            expected_market_id="3435015",
+            expected_ambiguity_class="lineup_ambiguity",
+        )
+
+
+def test_t2_scope_widening_rejected(tmp_path: Path) -> None:
+    from trader.delegation import T2EscalationError, validate_t2_resolution
+
+    staging = _write_staged_t2(
+        tmp_path, _valid_t2_resolution(cls="major_late_injury_suspension"),
+        "3435015",
+    )
+    with pytest.raises(T2EscalationError, match="scope widening"):
+        validate_t2_resolution(
+            staging,
+            expected_market_id="3435015",
+            expected_ambiguity_class="lineup_ambiguity",
+        )
+
+
+def test_t2_unknown_ambiguity_class_rejected(tmp_path: Path) -> None:
+    from trader.delegation import T2EscalationError, validate_t2_resolution
+
+    payload = _valid_t2_resolution()
+    payload["ambiguity_class"] = "generic_doubt"
+    staging = _write_staged_t2(tmp_path, payload, "3435015")
+    with pytest.raises(T2EscalationError, match="taxonomy"):
+        validate_t2_resolution(
+            staging,
+            expected_market_id="3435015",
+            expected_ambiguity_class="generic_doubt",
+        )
+
+
+def test_t2_decision_fields_rejected(tmp_path: Path) -> None:
+    from trader.delegation import T2EscalationError, validate_t2_resolution
+
+    for key in ("ranking", "veto", "confidence", "order"):
+        payload = _valid_t2_resolution()
+        payload[key] = "override"
+        staging = _write_staged_t2(tmp_path, payload, "3435015")
+        with pytest.raises(T2EscalationError, match="decision authority"):
+            validate_t2_resolution(
+                staging,
+                expected_market_id="3435015",
+                expected_ambiguity_class="lineup_ambiguity",
+            )
+
+
+def test_t2_resolved_without_sources_rejected(tmp_path: Path) -> None:
+    from trader.delegation import T2EscalationError, validate_t2_resolution
+
+    payload = _valid_t2_resolution()
+    payload["resolution"]["sources"] = []
+    staging = _write_staged_t2(tmp_path, payload, "3435015")
+    with pytest.raises(T2EscalationError, match="at least one source"):
+        validate_t2_resolution(
+            staging,
+            expected_market_id="3435015",
+            expected_ambiguity_class="lineup_ambiguity",
+        )
+
+
+def test_t2_naive_source_timestamp_rejected(tmp_path: Path) -> None:
+    from trader.delegation import T2EscalationError, validate_t2_resolution
+
+    payload = _valid_t2_resolution()
+    payload["resolution"]["sources"][0]["published_at"] = "2026-08-23T15:00:00"
+    staging = _write_staged_t2(tmp_path, payload, "3435015")
+    with pytest.raises(T2EscalationError, match="timezone-aware"):
+        validate_t2_resolution(
+            staging,
+            expected_market_id="3435015",
+            expected_ambiguity_class="lineup_ambiguity",
+        )
+
+
+def test_t2_unresolved_resolution_valid(tmp_path: Path) -> None:
+    # resolved=False is legitimate: ambiguity stays open, main flow
+    # makes the existing fail-closed/no-trade decision.
+    from trader.delegation import validate_t2_resolution
+
+    payload = _valid_t2_resolution()
+    payload["resolved"] = False
+    payload.pop("resolution")
+    staging = _write_staged_t2(tmp_path, payload, "3435015")
+    result = validate_t2_resolution(
+        staging,
+        expected_market_id="3435015",
+        expected_ambiguity_class="lineup_ambiguity",
+    )
+    assert result["resolved"] is False
+
+
+def test_t2_prompts_pin_gate_and_decision_authority() -> None:
+    dispatch = (
+        Path(__file__).resolve().parents[1]
+        / "openclaw" / "prompts" / "t2-dispatch.md"
+    )
+    contract = (
+        Path(__file__).resolve().parents[1]
+        / "openclaw" / "prompts" / "specialist-delegation.md"
+    )
+    d = dispatch.read_text(encoding="utf-8")
+    c = contract.read_text(encoding="utf-8")
+    # deterministic gate command + machine branch
+    assert "t2_escalation_gate" in d and "t2-k3-on" in d and "t2-k3-off" in d
+    assert "t2_k3_minimum_window_seconds" in d
+    assert "不允许模型自行判断" in c or "不允许" in c
+    # taxonomy six classes pinned in both prompts
+    for cls in (
+        "key_absence_lineup_conflict",
+        "major_late_injury_suspension",
+        "lineup_ambiguity",
+        "coach_rotation_intent_unclear",
+        "must_check_unconfirmable",
+        "ranking_veto_source_conflict",
+    ):
+        assert cls in d and cls in c
+    # decision authority stays with main flow; no double research write
+    assert "research JSON" in d and "唯一作者" in d
+    assert "禁止任何 decision 字段" in c or "decision 字段" in c
+    # §8.5 fail-closed semantics
+    assert "fail-closed" in d and "无限 retry" in d

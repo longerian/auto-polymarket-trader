@@ -319,3 +319,64 @@ schema）：
 - ❌ lifecycle live / bypass one-active-shadow
 - ❌ threshold weakening
 - ❌ auto promotion（K3 = hypothesis generator，不是 strategy authority）
+
+
+## 9. Phase 4 — T-2 selective K3 escalation (issue #77 §7.2)
+
+> T-2 默认 GLM；K3 仅在 material ambiguity + deterministic deadline gate
+> 通过后被 spawn，只解决**那一条** ambiguity。
+
+### Escalation 前置（main GLM owns）
+
+1. 明确识别 material ambiguity，且类别 ∈ §7.2 六类 taxonomy
+   （key_absence_lineup_conflict / major_late_injury_suspension /
+   lineup_ambiguity / coach_rotation_intent_unclear /
+   must_check_unconfirmable / ranking_veto_source_conflict）
+2. 确定性 deadline gate：
+   `remaining_to_cutoff >= k3_specialists.t2_k3_minimum_window_seconds`
+   （显式 config 契约，默认 900s；**不允许模型自行判断"来得及"**）
+   不足 → DO NOT SPAWN → 既有 fail-closed / no-trade 语义
+3. gate 通过才 spawn（agent profile 的 kimi/k3→zai/glm-5.2 native
+   fallback 已由 2026-08-23 smoke 验证）
+
+### 信封（在 Phase 1 通用信封之上）
+
+- `phase = "t2_escalation"`
+- `task_id = <market_id>-<ambiguity_class>`（attempt suffix 由 ledger 区分）
+- 输入：market identity + 该条 ambiguity 的具体问题 + 期望证据格式 +
+  source ladder 指引 + T-2 cutoff
+- specialist 只写 staging：`data/t2-escalations/.staging/<market_id>.json`
+
+### 输出契约（ambiguity-scoped resolution）
+
+```json
+{
+  "market_id": "...",
+  "ambiguity_class": "lineup_ambiguity",
+  "resolved": true,
+  "resolution": {"summary": "...", "sources": [{"url": "...", "published_at": "...Z"}]}
+}
+```
+
+- `ambiguity_class` 必须等于被 escalate 的类别（validator 拒绝 scope widening）
+- `resolved` 必须显式 boolean；false = ambiguity 仍开放（合法，主流程
+  走 fail-closed）
+- sources 每条带 url + timezone-aware published_at
+- **禁止任何 decision 字段**（ranking/veto/order/confidence/approve/
+  trade/execute）——K3 不是 T-2 决策者；research JSON 唯一作者仍是主 GLM
+  （防止 K3 fallback 到 GLM 后产生第二套 GLM cognition / 双写）
+
+### 编排层职责
+
+1. validate_t2_resolution 确定性验证 → promote_t2_resolution 原子
+   promote（`data/t2-escalations/resolutions/<market_id>.json`）
+2. 主流程消费 resolution 后继续既有 T-2 决策链
+3. 失败/超时（§8.5）→ 返回主流程 fail-closed，不无限 retry 越过 cutoff
+4. ledger：requested=kimi/k3，effective=实际模型，fallback observability
+   复用既有 delegation infrastructure
+
+### 不改变
+
+- SQLite T-2 authority（首版不为 K3 修改）
+- trading cutoff / risk / scheduler / execution authority
+- T-2 主路径（GLM 快速复核流程不变）
