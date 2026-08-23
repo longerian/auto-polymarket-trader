@@ -622,6 +622,7 @@ diagnostic and flows through `notify`.
 python trader.py health
 python trader.py db-backup --dir backups --keep 14
 python trader.py strategy-versions
+python trader.py strategy-promote
 python trader.py notify
 ```
 
@@ -715,3 +716,32 @@ python trader.py sync
 
 `cancel-all` requests remote order cancellation; `sync` records the latest open
 orders, trades, and positions.
+
+## CI (GitHub Actions)
+
+Every PR and push to `master` runs two required checks (`.github/workflows/ci.yml`):
+
+- `focused-tests` — fast deterministic contract suite: delegation/K3 routing,
+  automation/T-2 scheduler, risk/execution safety, strategy/proposal
+  validators, packaging contracts. Fully hermetic (fixtures/`tmp_path`).
+- `full-suite` — the complete pytest suite, also hermetic: no network,
+  no provider keys, no production DB, no trading side effects.
+
+### Reproduce locally
+
+```bash
+pip install -e ".[dev]"
+# focused (same file set as CI)
+pytest tests/test_delegation.py tests/test_hindsight_gap_contracts.py \
+  tests/test_automation.py tests/test_auto_execution.py tests/test_risk.py \
+  tests/test_execution.py tests/test_proposal.py tests/test_proposal_budget.py \
+  tests/test_strategy.py tests/test_strategy_management.py \
+  tests/test_strategy_versions.py tests/test_packaging.py -q
+# full
+pytest -q
+```
+
+Network/integration boundary: the suite is hermetic by contract — any test
+that would need the real network, OpenClaw runtime, Kimi/GLM providers, or
+`data/trader.db` must be redesigned against fixtures before joining CI; there
+is no `continue-on-error` or ignore-list for flaky tests.

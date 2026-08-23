@@ -1,0 +1,59 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+# No secrets needed: everything below is hermetic (fixtures/tmp_path).
+# No real providers, no production DB, no trading, no remote writes.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  focused-tests:
+    name: focused-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Focused deterministic contract tests
+        run: >
+          pytest tests/test_delegation.py
+          tests/test_hindsight_gap_contracts.py
+          tests/test_automation.py
+          tests/test_auto_execution.py
+          tests/test_risk.py
+          tests/test_execution.py
+          tests/test_proposal.py
+          tests/test_proposal_budget.py
+          tests/test_strategy.py
+          tests/test_strategy_management.py
+          tests/test_strategy_versions.py
+          tests/test_packaging.py
+          -q
+
+  full-suite:
+    name: full-suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Full test suite
+        run: pytest -q
