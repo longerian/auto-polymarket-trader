@@ -332,17 +332,27 @@ schema）：
    （key_absence_lineup_conflict / major_late_injury_suspension /
    lineup_ambiguity / coach_rotation_intent_unclear /
    must_check_unconfirmable / ranking_veto_source_conflict）
-2. 确定性 deadline gate：
-   `remaining_to_cutoff >= k3_specialists.t2_k3_minimum_window_seconds`
-   （显式 config 契约，默认 900s；**不允许模型自行判断"来得及"**）
-   不足 → DO NOT SPAWN → 既有 fail-closed / no-trade 语义
-3. gate 通过才 spawn（agent profile 的 kimi/k3→zai/glm-5.2 native
-   fallback 已由 2026-08-23 smoke 验证）
+2. 确定性 deadline gate（`t2_escalation_gate`）：cutoff 由 durable
+   T-2 job 的 kickoff 经 canonical `t2_usable_until()`（kickoff−60s）
+   计算——**绝不允许 GLM 自填 cutoff**；要求
+   `remaining_to_cutoff >= max(t2_k3_minimum_window_seconds,
+   specialist_time_budget)` 且当前 tick 剩余预算 >= specialist
+   time budget（窗口显式 config 契约，默认 900s；**不允许模型自行
+   判断"来得及"**）。不足 → DO NOT SPAWN → 既有 fail-closed / no-trade
+3. **确定性 ambiguity identity**：spawn 前生成
+   `ambiguity_id = t2_ambiguity_id(market_id, ambiguity_class,
+   question)`（market+class+归一化问题内容哈希，同 class 不同问题
+   id 不同）；request/artifact/validator/promoted path/ledger 全链
+   绑定同一 id
+4. gate 通过才 spawn（agent profile 的 kimi/k3→zai/glm-5.2 native
+   fallback 已由 2026-08-23 smoke 验证），并传入 bounded time budget
 
 ### 信封（在 Phase 1 通用信封之上）
 
 - `phase = "t2_escalation"`
-- `task_id = <market_id>-<ambiguity_class>`（attempt suffix 由 ledger 区分）
+- `task_id = <ambiguity_id>-a<attempt>`（ambiguity_id 为确定性身份；
+  ledger task_id 与 CLI 一致，subject_id = market_id，workflow_id =
+  所属 T-2 workflow）
 - 输入：market identity + 该条 ambiguity 的具体问题 + 期望证据格式 +
   source ladder 指引 + T-2 cutoff
 - specialist 只写 staging：`data/t2-escalations/.staging/<market_id>.json`
@@ -352,28 +362,40 @@ schema）：
 ```json
 {
   "market_id": "...",
+  "ambiguity_id": "amb-<16hex>",
   "ambiguity_class": "lineup_ambiguity",
   "resolved": true,
   "resolution": {"summary": "...", "sources": [{"url": "...", "published_at": "...Z"}]}
 }
 ```
 
+- `ambiguity_id` 必须等于被 escalate 的确定性身份（validator 会由
+  market+class+question 重新 derive 比对；同 class 换问题必拒）
 - `ambiguity_class` 必须等于被 escalate 的类别（validator 拒绝 scope widening）
 - `resolved` 必须显式 boolean；false = ambiguity 仍开放（合法，主流程
-  走 fail-closed）
-- sources 每条带 url + timezone-aware published_at
-- **禁止任何 decision 字段**（ranking/veto/order/confidence/approve/
-  trade/execute）——K3 不是 T-2 决策者；research JSON 唯一作者仍是主 GLM
-  （防止 K3 fallback 到 GLM 后产生第二套 GLM cognition / 双写）
+  走 fail-closed）；true 时 summary 必须非空
+- sources 每条带 url + timezone-aware published_at，且 published_at
+  不得晚于 canonical cutoff（post-cutoff 证据必拒）
+- **禁止任何 decision 字段（含嵌套，如 resolution.confidence/
+  sources[].decision）**——validator 递归扫描；K3 不是 T-2 决策者；
+  research JSON 唯一作者仍是主 GLM（防止 K3 fallback 到 GLM 后产生
+  第二套 GLM cognition / 双写）
 
 ### 编排层职责
 
-1. validate_t2_resolution 确定性验证 → promote_t2_resolution 原子
-   promote（`data/t2-escalations/resolutions/<market_id>.json`）
-2. 主流程消费 resolution 后继续既有 T-2 决策链
-3. 失败/超时（§8.5）→ 返回主流程 fail-closed，不无限 retry 越过 cutoff
-4. ledger：requested=kimi/k3，effective=实际模型，fallback observability
-   复用既有 delegation infrastructure
+1. specialist 返回后、promote/consume 前 re-check cutoff
+   （`t2_consume_gate`：now >= canonical cutoff → 不消费，fail closed）
+2. validate_t2_resolution 确定性验证 → promote_t2_resolution 原子
+   promote 到 `data/t2-escalations/resolutions/<market_id>/
+   <ambiguity_id>.json`（主流程只消费本次 promote 返回的 exact
+   path；不同 ambiguity/失败尝试不互相覆盖）
+3. 主流程消费 resolution 后继续既有 T-2 决策链
+4. 失败/超时（§8.5）→ 返回主流程 fail-closed，不无限 retry 越过 cutoff
+5. ledger（确定性 writer，不得手写 JSONL）：
+   `python scripts/openclaw_delegation.py --t2-escalation --t2-market
+   <market_id> --t2-ambiguity-id <ambiguity_id> --record-json '...'`
+   → `data/t2-escalations/delegations.jsonl`；requested=kimi/k3，
+   effective=实际模型，fallback observability 复用既有 infrastructure
 
 ### 不改变
 

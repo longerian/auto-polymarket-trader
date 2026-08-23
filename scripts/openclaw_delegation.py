@@ -42,8 +42,10 @@ from trader.delegation import (  # noqa: E402
     evolution_ledger_path,
     hindsight_ledger_path,
     record_from_mapping,
+    t2_escalation_ledger_path,
     validate_evolution_task_identity,
     validate_hindsight_task_identity,
+    validate_t2_task_identity,
 )
 
 
@@ -65,6 +67,17 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     mode.add_argument(
+        "--t2-escalation",
+        action="store_const",
+        const=True,
+        default=None,
+        help=(
+            "Phase 4 T-2 escalation ledger; requires --t2-market and "
+            "--t2-ambiguity-id. task_id = <ambiguity_id>-a<attempt>, "
+            "phase=t2_escalation, subject_id=market_id"
+        ),
+    )
+    mode.add_argument(
         "--evolution-snapshot",
         help=(
             "Phase 3 evolution ledger snapshot id (evo-<16 hex>); writes "
@@ -80,7 +93,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--data-dir",
         default=str(PROJECT_ROOT / "data"),
-        help="data directory (default: repo data/, --hindsight-date mode only)",
+        help="data directory (default: repo data/, hindsight/evolution/t2 modes)",
+    )
+    parser.add_argument(
+        "--t2-market",
+        help="escalated market id (--t2-escalation mode)",
+    )
+    parser.add_argument(
+        "--t2-ambiguity-id",
+        help="escalated ambiguity id (--t2-escalation mode)",
     )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument(
@@ -132,6 +153,30 @@ def main(argv: list[str] | None = None) -> int:
                 subject_id=record.subject_id,
                 review_date=args.hindsight_date,
             )
+        except ValueError as exc:
+            print(f"error: {exc} (input redacted)", file=sys.stderr)
+            return 2
+    elif args.t2_escalation is not None:
+        if not args.t2_market or not args.t2_ambiguity_id:
+            print(
+                "error: --t2-escalation requires --t2-market and "
+                "--t2-ambiguity-id (input redacted)",
+                file=sys.stderr,
+            )
+            return 2
+        try:
+            error = validate_t2_task_identity(
+                task_id=record.task_id,
+                phase=record.phase,
+                subject_id=record.subject_id,
+                ambiguity_id=args.t2_ambiguity_id,
+                market_id=args.t2_market,
+                workflow_id=record.workflow_id,
+            )
+            if error is not None:
+                print(f"error: {error} (input redacted)", file=sys.stderr)
+                return 2
+            ledger = t2_escalation_ledger_path(args.data_dir)
         except ValueError as exc:
             print(f"error: {exc} (input redacted)", file=sys.stderr)
             return 2

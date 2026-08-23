@@ -45,29 +45,53 @@
      lineup_ambiguity / coach_rotation_intent_unclear /
      must_check_unconfirmable / ranking_veto_source_conflict）时，才允许
      考虑委派 `polymarket-specialist` 做该 ambiguity 的定向解决：
-     1. 先执行确定性 gate（机器结果分支，不靠记忆）：
-        `python -c "from trader.config import load_config; from trader.delegation import t2_escalation_gate; from datetime import datetime, timezone; k = load_config().k3_specialists; cutoff = <该候选 decision cutoff>; now = datetime.now(timezone.utc); ok, reason = t2_escalation_gate(enabled=k.enabled, t2_escalation=k.t2_escalation, remaining_to_cutoff_seconds=(cutoff - now).total_seconds(), minimum_window_seconds=k.t2_k3_minimum_window_seconds); print('t2-k3-on' if ok else 't2-k3-off: ' + reason)"`
+     1. 先执行确定性 gate（机器结果分支，不靠记忆；**cutoff 一律由
+        durable/claimed T-2 job 的 kickoff 经 canonical
+        `t2_usable_until()` 计算，绝不自填 datetime**；同时纳入当前
+        tick 剩余预算）：
+        `python -c "from trader.config import load_config; from trader.delegation import t2_escalation_gate; from datetime import datetime, timezone; k = load_config().k3_specialists; ok, reason, budget = t2_escalation_gate(enabled=k.enabled, t2_escalation=k.t2_escalation, kickoff=<claimed job kickoff>, now=datetime.now(timezone.utc), minimum_window_seconds=k.t2_k3_minimum_window_seconds, tick_budget_remaining_seconds=<本 tick 剩余秒数>); print('t2-k3-on budget=%d' % budget if ok else 't2-k3-off: ' + reason)"`
         - 输出 `t2-k3-off: ...`（默认）→ **不 spawn**，按既有 T-2
           fail-closed / no-trade 语义，主 GLM 基于现有 evidence + cutoff
           做决策
-        - 输出 `t2-k3-on` → spawn `polymarket-specialist`（agent profile
-          已含 kimi/k3 → zai/glm-5.2 native fallback，经 smoke 验证），
+        - 输出 `t2-k3-on budget=N` → spawn `polymarket-specialist` 并把
+          time budget N 传入信封（bounded，不拖垮本 tick）；agent profile
+          已含 kimi/k3 → zai/glm-5.2 native fallback（经 smoke 验证），
           **K3 只解决该条 ambiguity**（明确的问题 + 期望的 resolution
           证据格式），不重做整场 T-2 research
-     2. specialist 写 staging `data/t2-escalations/.staging/<market_id>.json`
-        （market_id + ambiguity_class + resolved + resolution.sources，
-        **禁止**任何 decision 字段：ranking/veto/order/confidence/
-        approve/trade/execute——决策权始终在本 T-2 主流程）
-     3. 编排层 `trader.delegation.validate_t2_resolution` 确定性验证
-        （taxonomy + scope 绑定 + decision-free + source tz-aware）→
+     1a. **ambiguity identity（确定性）**：spawn 前用
+         `trader.delegation.t2_ambiguity_id(market_id, ambiguity_class,
+         question)` 生成 `ambiguity_id`（market+class+归一化具体问题的
+         内容哈希）；request/artifact/validator/promoted path/ledger
+         全链绑定同一 id——同 class 不同问题 id 不同，validator 拒绝
+         same-class scope widening
+     2. specialist 写 staging
+        `data/t2-escalations/.staging/<market_id>/<ambiguity_id>.json`
+        （market_id + ambiguity_id + ambiguity_class + resolved +
+        resolution.summary + resolution.sources，
+        **禁止任何 decision 字段（含嵌套）**：ranking/veto/order/
+        confidence/decision/approve/trade/execute——validator 递归扫描，
+        决策权始终在本 T-2 主流程）
+     3. specialist 返回后、promote/consume **之前**重新检查 cutoff
+        （`t2_consume_gate`：now >= canonical cutoff → resolution 不
+        消费，fail closed）；随后
+        `trader.delegation.validate_t2_resolution` 确定性验证（taxonomy
+        + ambiguity_id 重derive 绑定 + 递归 decision-free + source
+        tz-aware + **source published_at 不得晚于 canonical cutoff**）→
         `promote_t2_resolution` 原子 promote 到
-        `data/t2-escalations/resolutions/<market_id>.json`
+        `data/t2-escalations/resolutions/<market_id>/<ambiguity_id>.json`
+        （主流程只消费本次 promote 返回的 exact path，不按 market-only
+        path 猜）
      4. 主流程读取 promoted resolution 作为 ambiguity 证据输入，继续
         既有 T-2 决策链（approve_trade / no_trade 仍由主流程做）
      5. escalation 失败/超时（§8.5）→ 返回主流程，按现有 evidence +
-        cutoff 做 fail-closed decision，不允许无限 retry 越过 cutoff；
-        每次尝试记 delegation ledger row（requested=kimi/k3，
-        effective=实际模型，fallback observability 复用既有 infra）
+        cutoff 做 fail-closed decision，不允许无限 retry 越过 cutoff
+     6. **ledger writer（确定性命令，绕过即违规）**：每次尝试经
+        `python scripts/openclaw_delegation.py --t2-escalation --t2-market <market_id> --t2-ambiguity-id <ambiguity_id> --record-json '<JSON>'`
+        写入 `data/t2-escalations/delegations.jsonl`（append-only
+        attempt ledger：task_id=`<ambiguity_id>-a<attempt>`、
+        phase=t2_escalation、subject_id=market_id、workflow_id=所属
+        T-2 workflow；CLI 校验 phase/market/ambiguity 一致，不得手写
+        JSONL 绕过）
      - **禁止**：为了 K3 修改 SQLite T-2 authority、全量 T-2 迁移 K3、
        双写 research artifact（K3 只写 t2-escalations/，research JSON
        唯一作者仍是主 GLM）

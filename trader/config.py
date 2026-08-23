@@ -106,7 +106,7 @@ class K3SpecialistsConfig(BaseModel):
     # Explicit contract (issue §7.2): the minimum remaining time to the
     # trading cutoff, in seconds, required before a K3 escalation spawn
     # is allowed. Pure deterministic config — never model-judged.
-    t2_k3_minimum_window_seconds: int = 900
+    t2_k3_minimum_window_seconds: PositiveInt = 900
 
 
 class CompetitionConfig(BaseModel):
