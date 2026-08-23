@@ -39,10 +39,10 @@ codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fi
 [k3_specialists]
 # Issue #77 Phase 1/2: K3 specialist delegation (cognition routing ONLY —
 # never touches risk/trading/scheduler authority; fail-closed semantics
-# unchanged). Master switch default OFF; phase flags (t24_research,
-# hindsight_attribution) cascade only when enabled = true.
-# See openclaw/prompts/specialist-delegation.md.
-enabled = false
+# unchanged). Schema default is OFF (fail-safe); repo activation state
+# is controlled by Issue #90 rollout. When enabled=true, phase flags cascade.
+# See openclaw/prompts/specialist-delegation.md and Issue #90.
+enabled = true
 t24_research = true
 # Phase 2 rollout gate: independent of t24_research; default OFF.
 hindsight_attribution = false

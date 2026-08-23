@@ -86,10 +86,23 @@ def test_app_config_without_section_is_disabled() -> None:
     assert config.k3_specialists.enabled is False
 
 
-def test_repo_config_ships_flag_disabled() -> None:
+def test_repo_config_matches_i90_step1_t24_only_rollout() -> None:
+    """Regression guard for Issue #90 Step 1 rollout.
+    Repo config.toml now has enabled=true for T-24 delegation rollout,
+    but all other phase flags remain OFF.
+    Schema default (K3SpecialistsConfig()) and missing-section config still
+    default to OFF via separate tests (test_k3_specialists_flag_defaults_to_disabled,
+    test_app_config_without_section_is_disabled).
+    """
     config = load_config(PROJECT_ROOT / "config.toml")
-    assert config.k3_specialists.enabled is False
+    # Step 1: T-24 delegation ONLY enabled
+    assert config.k3_specialists.enabled is True
     assert config.k3_specialists.t24_research is True
+    # All other rollout flags OFF ( guarded by Issue #90 )
+    assert config.k3_specialists.hindsight_attribution is False
+    assert config.k3_specialists.evolution_review is False
+    assert config.k3_specialists.t2_escalation is False
+    assert config.k3_specialists.cross_model_judge is False
 
 
 def test_cascade_flag_only_meaningful_when_enabled() -> None:
