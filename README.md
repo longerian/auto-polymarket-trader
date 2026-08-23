@@ -719,7 +719,9 @@ orders, trades, and positions.
 
 ## CI (GitHub Actions)
 
-Every PR and push to `master` runs two required checks (`.github/workflows/ci.yml`):
+Every PR and push to `master` runs two CI checks (`.github/workflows/ci.yml`; this private
+repo cannot enforce branch-protection required checks, so treat a green CI as the de-facto
+merge gate):
 
 - `focused-tests` — fast deterministic contract suite: delegation/K3 routing,
   automation/T-2 scheduler, risk/execution safety, strategy/proposal
