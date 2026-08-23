@@ -76,7 +76,7 @@ class AutoTradingConfig(BaseModel):
 
 
 class K3SpecialistsConfig(BaseModel):
-    """Issue #77 Phase 1: K3 specialist delegation routing flags.
+    """Issue #77: K3 specialist delegation routing flags.
 
     These flags control ONLY cognition routing (which model performs a
     delegated cognitive task). They never bypass or alter risk limits,
@@ -89,6 +89,9 @@ class K3SpecialistsConfig(BaseModel):
 
     enabled: bool = False
     t24_research: bool = True
+    # Phase 2 (issue #77): single wrong-market hindsight attribution
+    # delegation. Cascades only when the master switch is enabled.
+    hindsight_attribution: bool = True
 
 
 class CompetitionConfig(BaseModel):

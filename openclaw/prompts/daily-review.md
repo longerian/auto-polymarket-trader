@@ -169,6 +169,42 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 遵循记忆文件写入契约：读全文 → 一次整文件重写（同文件单次写入）
    - 本步产出写入当日报告「🔍 Hindsight Gap」小节（含 pending 剩余数）；
      失败不中止 run（契约第 4 条），checkpoint 保留待下次续跑
+   - **K3 specialist 委派（issue #77 Phase 2）——互斥 cognition path**：
+     进入 3a 的第一批 Hindsight 工作前，先执行确定性 gate（与
+     scan-12h.md Phase 1 同一模式，按机器结果分支，不靠记忆）：
+     `python -c "from trader.config import load_config; k = load_config().k3_specialists; print('hindsight-k3-on' if k.enabled and k.hindsight_attribution else 'hindsight-k3-off')"`
+     每场错误市场的归因 cognition 二选一，**互斥、不得并行/重复**：
+     - 输出 `hindsight-k3-off`（默认）→ **按本节上方既有流程由本
+       session 直接归因研究**（legacy 主 GLM 路径：source ladder、
+       post-match search、reverse pre-match search、evidence diff 全部
+       由主 GLM 执行；行为与 master 相同，本 gated 条件块属已记录
+       的 prompt drift）
+     - 输出 `hindsight-k3-on` → **主 GLM 不重复执行该场的任何
+       web/search 归因 cognition（不跑 source ladder、不做正/反向
+       search），只做编排**，按 specialist-delegation.md §7 委派
+       `polymarket-specialist`（1 market = 1 task）：
+       - spawn → specialist 写 staging → 编排层确定性验证 →
+          promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
+       - **consume-before-analyzed（顺序强制）**：promote 成功 ≠ 完成。
+          必须按以下顺序推进，任何一步失败该 market 保持 pending、
+          daily review 主体继续（不中止 run）：
+          1. spawn → specialist 写 staging → 编排层确定性验证 →
+             promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
+          2. 主 GLM **读取 promoted artifact**（权威产物）
+          3. 把 attribution 写入日报「🔍 Hindsight Gap」小节（含
+             attribution_class 与结构化 evidence 摘要）
+          4. 若有合格 `missing_signal_candidates`（仅 research_gap），按
+             既有 missing-signals schema 更新 workspace 登记表
+          5. 以上全部完成后才把该 market 从 pending 划入 analyzed；
+             spawn/validation/消费任一失败 → 该 market 留 pending
+       - **ledger writer（确定性命令，绕过即违规）**：每 task 恰好一条
+          attempt row，经
+          `python scripts/openclaw_delegation.py --hindsight-date <YYYY-MM-DD> --record-json '<JSON>'`
+          写入 `data/hindsight-gaps/delegations-<YYYY-MM-DD>.jsonl`
+          （append-only attempt ledger：同一 task 重试各记一行，由
+          task_id/attempt 区分；**不是幂等追加**；不得手写 JSONL 绕过
+          validator）；task_id 格式
+          `<YYYY-MM-DD>-hindsight-<market_id>-a<attempt>`
 4. 量化统计：`python trader.py performance-summary --json` 读取 canonical
    统计并更新 lessons-learned.md（canonical projection 是统计唯一事实源，
    禁止 raw ad-hoc COUNT(strategy_results)；更新遵循「记忆文件写入契约」：
