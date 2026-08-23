@@ -67,39 +67,84 @@ def main() -> int:
         print(json.dumps({"error": str(exc)}, ensure_ascii=False))
         return 2
 
-    data_dir = Path(args.data_dir)
-    results_dir = data_dir / "cross-judge" / "results"
-    results_dir.mkdir(parents=True, exist_ok=True)
-    case_id = outcome.case_id
-    result_path = results_dir / f"{case_id}.json"
-    result_path.write_text(
-        json.dumps(
-            {
-                "case_id": case_id,
-                "silver": outcome.silver,
-                "review": outcome.review,
-                "errors": list(outcome.errors),
-                "cross_model_independent": outcome.cross_model_independent,
-                "effective_models": list(outcome.effective_models),
-            },
-            indent=2 if args.pretty else None,
-            ensure_ascii=False,
-            default=str,
-        ) + "\n",
-        encoding="utf-8",
+    # R2 P1-2: the AUTHORITATIVE eval result goes through the EXISTING
+    # ResearchBench persistence helpers (judges/ + silver/ + review/),
+    # never a parallel result namespace.
+    from trader.dual_judge import (
+        persist_adjudication,
+        persist_judge_results,
     )
 
-    ledger = data_dir / "cross-judge" / "delegations.jsonl"
+    if outcome.canonical is None:
+        print(json.dumps({"error": "missing canonical DualJudgeResult"}))
+        return 2
+
+    provenance_map = {
+        prov_a.judge_id: {
+            "session_key": prov_a.session_id,
+            "run_id": prov_a.session_id,
+            "model": prov_a.effective_model,  # externally-bound identity
+        },
+        prov_b.judge_id: {
+            "session_key": prov_b.session_id,
+            "run_id": prov_b.session_id,
+            "model": prov_b.effective_model,
+        },
+    }
+    # Judge artifacts: canonical path data/research-bench/judges/...
+    judge_paths = persist_judge_results(
+        outcome.case_id,
+        outcome.canonical,
+        output_dir=Path(args.data_dir) / "research-bench" / "judges",
+        provenance=provenance_map,
+        require_provenance=False,  # error outcomes may lack full decisions
+    )
+    # Silver/review artifacts: canonical path data/research-bench/{silver,review}/
+    silver_path, review_path = persist_adjudication(
+        outcome.case_id,
+        outcome.canonical,
+        output_dir=Path(args.data_dir) / "research-bench",
+    )
+
+    # Supplemental Phase 5 provenance ONLY (R2): delegations.jsonl stays
+    # non-authoritative metadata; the cross-model gate outcome summary is
+    # appended alongside so audit can reconstruct the effective-model
+    # decision without touching the canonical namespaces.
+    ledger = Path(args.data_dir) / "cross-judge" / "delegations.jsonl"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
     with ledger.open("a", encoding="utf-8") as fh:
         for provenance in (prov_a, prov_b):
             fh.write(
-                json.dumps(
-                    provenance.__dict__, ensure_ascii=False, default=str
-                )
+                json.dumps(provenance.__dict__, ensure_ascii=False, default=str)
                 + "\n"
             )
+        fh.write(
+            json.dumps(
+                {
+                    "case_id": outcome.case_id,
+                    "cross_model_independent": outcome.cross_model_independent,
+                    "effective_models": list(outcome.effective_models),
+                    "silver_count": len(outcome.silver),
+                    "review_count": len(outcome.review),
+                },
+                ensure_ascii=False,
+                default=str,
+            )
+            + "\n"
+        )
 
-    print(result_path)
+    print(
+        json.dumps(
+            {
+                "judges": [str(p) for p in judge_paths],
+                "silver": str(silver_path),
+                "review": str(review_path),
+                "cross_model_independent": outcome.cross_model_independent,
+                "effective_models": list(outcome.effective_models),
+            },
+            ensure_ascii=False,
+        )
+    )
     return 0
 
 

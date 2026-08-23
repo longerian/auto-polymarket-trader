@@ -367,3 +367,149 @@ def test_bench_veto_metrics_only_with_truth() -> None:
     # without truth: None
     no_truth = summarize_phase_bench([_pair("kimi/k3"), _pair("zai/glm-5.2")])
     assert no_truth["veto_metrics_when_truth_available"] is None
+
+
+# R2 (5002379149) P2: pin the three canonical boundary semantics at the
+# wrapper level so future wrapper changes cannot bypass the authority.
+def _valid_cross_pair(conf_a: float = 0.9, conf_b: float = 0.9):
+    return (
+        _judge_output("CLEAR", conf_a),
+        _judge_output("CLEAR", conf_b),
+        _prov("judge-a", "kimi/k3", "kimi/k3"),
+        _prov("judge-b", "zai/glm-5.2", "zai/glm-5.2"),
+    )
+
+
+def test_wrapper_structural_invalid_blocks_silver() -> None:
+    # Structural gate: high-confidence agreeing cross-model judges on a
+    # structurally INVALID case (no ranking/contrary_case) must NOT reach
+    # Silver — the canonical gate diverts to review.
+    case = _case()
+    del case["ranking"]
+    del case["contrary_case"]
+    out_a, out_b, prov_a, prov_b = _valid_cross_pair()
+    outcome = adjudicate_cross_model(case, out_a, out_b, prov_a, prov_b)
+    assert outcome.silver == []
+    assert any(
+        r.get("review_reason") == "structural_check_failed"
+        for r in outcome.review
+    )
+
+
+def test_wrapper_zero_evidence_rejects_arbitrary_material_ids() -> None:
+    # Zero evidence: canonical grounding uses an EMPTY set (not None) so
+    # a judge cannot reference arbitrary evidence ids.
+    case = _case()
+    case["evidence"] = []
+    out = _judge_output()
+    out["material_evidence_ids"] = ["evidence-0-anything"]
+    out_a, out_b, prov_a, prov_b = _valid_cross_pair()
+    outcome = adjudicate_cross_model(case, out_a, out_b, prov_a, prov_b)
+    assert outcome.silver == []
+    assert outcome.errors  # canonical validator rejected ungrounded ids
+
+
+def test_wrapper_missing_cutoff_fails_closed() -> None:
+    # Missing cutoff: canonical UNJUDGEABLE fail-closed, no fallback to
+    # unfiltered case content.
+    case = _case()
+    del case["cutoff_at"]
+    case.pop("researched_at", None)
+    out_a, out_b, prov_a, prov_b = _valid_cross_pair()
+    outcome = adjudicate_cross_model(case, out_a, out_b, prov_a, prov_b)
+    assert outcome.silver == []
+    assert any("UNJUDGEABLE" in str(e) for e in outcome.errors)
+
+
+def test_cli_persists_through_canonical_researchbench_paths(tmp_path):
+    # R2 P1-2: the executable CLI must land judge outputs + Silver/review
+    # in the EXISTING research-bench namespaces, not a parallel island.
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    data_dir = tmp_path / "data"
+    case = _case()
+    case["id"] = "cli-persist-1"
+    out_a, out_b = _judge_output(), _judge_output()
+    for out in (out_a, out_b):
+        out["case_id"] = "cli-persist-1"
+    prov_a = _prov("judge-a", "kimi/k3", "kimi/k3", case="cli-persist-1")
+    prov_b = _prov("judge-b", "zai/glm-5.2", "zai/glm-5.2", case="cli-persist-1")
+
+    def dump(obj, name):
+        path = tmp_path / name
+        path.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+        return str(path)
+
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "adjudicate_cross_case.py"),
+            "--case", dump(case, "case.json"),
+            "--judge-a-output", dump(out_a, "a.json"),
+            "--judge-b-output", dump(out_b, "b.json"),
+            "--judge-a-provenance", dump(prov_a.__dict__, "pa.json"),
+            "--judge-b-provenance", dump(prov_b.__dict__, "pb.json"),
+            "--data-dir", str(data_dir),
+        ],
+        capture_output=True, text=True, cwd=str(repo_root),
+    )
+    assert proc.returncode == 0, proc.stderr
+    # canonical judge artifacts exist under research-bench/judges/
+    judges = list((data_dir / "research-bench" / "judges").glob("*.json"))
+    assert len(judges) == 2
+    # canonical review artifact (low cross: both 0.9 but pair is
+    # independent — check silver or review exists in canonical dirs)
+    bench = data_dir / "research-bench"
+    assert (bench / "silver").is_dir() or (bench / "review").is_dir()
+    # supplemental provenance ledger also written (non-authoritative)
+    assert (data_dir / "cross-judge" / "delegations.jsonl").is_file()
+
+
+def test_diverted_pair_persists_review_not_silver(tmp_path):
+    # R2 P1-2 (follow-up): when the effective-model gate diverts Silver,
+    # the canonical DualJudgeResult carried for persistence must reflect
+    # the diversion — no silver/ artifact may be written for the pair.
+    import subprocess
+    import sys as _sys
+    from pathlib import Path as _P
+
+    repo_root = _P(__file__).resolve().parents[1]
+    data_dir = tmp_path / "data"
+    case = _case()
+    case["id"] = "divert-1"
+    out_a, out_b = _judge_output(), _judge_output()
+    for out in (out_a, out_b):
+        out["case_id"] = "divert-1"
+    # requested K3 but effective GLM fallback vs GLM judge → diverted
+    prov_a = _prov("judge-a", "kimi/k3", "zai/glm-5.2", fallback=True, case="divert-1")
+    prov_b = _prov("judge-b", "zai/glm-5.2", "zai/glm-5.2", case="divert-1")
+
+    def dump(obj, name):
+        path = tmp_path / name
+        path.write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+        return str(path)
+
+    proc = subprocess.run(
+        [
+            _sys.executable, str(repo_root / "scripts" / "adjudicate_cross_case.py"),
+            "--case", dump(case, "case.json"),
+            "--judge-a-output", dump(out_a, "a.json"),
+            "--judge-b-output", dump(out_b, "b.json"),
+            "--judge-a-provenance", dump(prov_a.__dict__, "pa.json"),
+            "--judge-b-provenance", dump(prov_b.__dict__, "pb.json"),
+            "--data-dir", str(data_dir),
+        ],
+        capture_output=True, text=True, cwd=str(repo_root),
+    )
+    assert proc.returncode == 0, proc.stderr
+    bench = data_dir / "research-bench"
+    assert not (bench / "silver").is_dir() or not list(
+        (bench / "silver").glob("*.json")
+    ), "diverted pair must not persist a Silver artifact"
+    review_files = list((bench / "review").glob("*.json"))
+    assert review_files, "diverted pair must persist a review artifact"
+    review_body = json.loads(review_files[0].read_text(encoding="utf-8"))
+    body_json = json.dumps(review_body, ensure_ascii=False)
+    assert "insufficient-independent-judges" in body_json

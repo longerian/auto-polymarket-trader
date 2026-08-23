@@ -21,6 +21,7 @@ Judge is an eval/quality layer. It never enters trading authority.
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import math
@@ -124,6 +125,11 @@ class CrossJudgeOutcome:
     errors: tuple[str, ...]
     cross_model_independent: bool
     effective_models: tuple[str, str]
+    #: The canonical DualJudgeResult from run_dual_judge_offline, so the
+    #: executable path can persist through the EXISTING ResearchBench
+    #: helpers (persist_judge_results / persist_adjudication) instead of
+    #: a parallel result namespace (R2 P1-2).
+    canonical: DualJudgeResult | None = None
 
     @property
     def all_succeeded(self) -> bool:
@@ -199,6 +205,7 @@ def adjudicate_cross_model(
             errors=canonical.errors,
             cross_model_independent=independent,
             effective_models=effective_models,
+            canonical=canonical,
         )
 
     silver = list(canonical.silver)
@@ -215,11 +222,18 @@ def adjudicate_cross_model(
             )
         review.extend(silver)
         silver = []
+        # The diversion MUST propagate to the canonical result the
+        # executable path persists (R2 P1-2): a diverted pair must
+        # never leave a Silver artifact under research-bench/silver/.
+        canonical = dataclasses.replace(
+            canonical, silver=[], review=review
+        )
 
     return CrossJudgeOutcome(
         case_id=case_id, silver=silver, review=review, errors=(),
         cross_model_independent=independent,
         effective_models=effective_models,
+        canonical=canonical,
     )
 
 

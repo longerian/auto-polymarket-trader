@@ -30,17 +30,25 @@ envelope = render_judge_envelope(case, judge_id=..., requested_model=..., cutoff
 
 ## Step 3 — 双 isolated judge spawn（核心）
 
-- **Judge A**：`sessions_spawn(agentId="polymarket-specialist", mode="run", model="kimi/k3")`
-  — polymarket-specialist profile 已含 kimi/k3 → zai/glm-5.2 native fallback
-- **Judge B**：`sessions_spawn(agentId="polymarket-specialist", mode="run", model="zai/glm-5.2")`
+- **Judge A（K3 侧）**：`sessions_spawn(agentId="polymarket-specialist", mode="run")`
+  — **禁止显式 model override**（issue #77 fallback amendment：override 会改变
+  fallback 语义、绕过 profile 的 kimi/k3 → zai/glm-5.2 native chain；与已验证的
+  native fallback smoke 同一路径）
+- **Judge B（GLM 侧）**：`sessions_spawn(agentId="polymarket-specialist", mode="run", model="zai/glm-5.2")`
+  （显式 GLM；与 Judge A 独立 session）
 - 每个 judge 只收到自己的 envelope（同一 packet_hash；无 parent transcript、
   无 final score/PnL/closing price/post-cutoff evidence、无另一 judge 输出）
-- **spawn 返回的 resolvedModel 即 effective_model**（外部运行时事实，非模型自报）：
-  - `requested_model = "kimi/k3"`，`resolvedModel = "kimi/k3"` → effective K3
-  - `resolvedModel = "zai/glm-5.2"`（native fallback 发生）→ effective GLM，
-    fallback_used=true, fallback_layer=native_provider
+- **effective_model 绑定（不靠单一 resolvedModel，模型自报无效）**，按已验证
+  smoke 的 runtime evidence 方式：
+  1. judge 回复第一行强制输出 `MODEL_ECHO: <model id>`（结果级身份回显）
+  2. fallback 发生时，从网关日志取 `model_fallback_decision` 的
+     `candidate_succeeded candidateModel=...` 作为实际成功模型的
+     authority 证据
+  3. effective_model = runtime evidence（MODEL_ECHO + 网关 fallback decision）
+     综合判定，写入 provenance；requested=kimi/k3 且 effective=zai/glm-5.2
+     时 fallback_used=true, fallback_layer=native_provider
 - 输出仅限 Judge JSON contract（case_id/label/confidence/
-  material_evidence_ids/rationale）
+  material_evidence_ids/rationale + MODEL_ECHO 行）
 
 ## Step 4 — provenance 捕获（每个 judge 一份 JSON）
 
