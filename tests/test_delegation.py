@@ -710,3 +710,70 @@ def test_long_opaque_token_in_non_exempt_field_still_rejected() -> None:
     payload["error_class"] = "a" * 48
     with pytest.raises(ValidationError, match="opaque_credential"):
         DelegationRecord.model_validate(payload)
+
+
+# R4: invalid_artifact + no-retry-budget ledger contract + CLI exemption wiring
+def test_completed_invalid_with_invalid_artifact_reason_no_retry_validates() -> None:
+    record = _valid_record(
+        status=DelegationStatus.COMPLETED_INVALID,
+        validation_result="invalid",
+        fallback_used=False,
+        fallback_layer=FallbackLayer.NONE,
+        fallback_reason=FallbackReason.INVALID_ARTIFACT,
+        resume_decision="pending",
+    )
+    assert record.resume_decision == "pending"
+
+
+def test_completed_invalid_with_provider_reason_still_rejected() -> None:
+    payload = _valid_record(
+        status=DelegationStatus.COMPLETED_INVALID,
+        validation_result="invalid",
+        fallback_used=False,
+        fallback_layer=FallbackLayer.NONE,
+        fallback_reason=FallbackReason.INVALID_ARTIFACT,
+        resume_decision="pending",
+    ).model_dump()
+    payload["fallback_reason"] = FallbackReason.QUOTA.value
+    with pytest.raises(ValidationError, match="fallback_reason"):
+        DelegationRecord.model_validate(payload)
+
+
+def test_decide_fallback_invalid_artifact_no_retry_maps_to_valid_record() -> None:
+    decision = decide_fallback(
+        DelegationOutcome.INVALID_ARTIFACT, semantic_retry_available=False
+    )
+    assert decision.action is FallbackAction.PENDING_FAIL_CLOSED
+    assert decision.fallback_layer is FallbackLayer.NONE
+    assert decision.fallback_reason is FallbackReason.INVALID_ARTIFACT
+    # The ledger row for this deterministic decision must validate (R4 P1).
+    record = _valid_record(
+        status=DelegationStatus.COMPLETED_INVALID,
+        validation_result="invalid",
+        fallback_used=decision.fallback_used if hasattr(decision, "fallback_used") else False,
+        fallback_layer=decision.fallback_layer,
+        fallback_reason=decision.fallback_reason,
+        resume_decision="pending",
+    )
+    assert record.fallback_reason is FallbackReason.INVALID_ARTIFACT
+
+
+def test_record_from_mapping_accepts_long_opaque_ids() -> None:
+    from trader.delegation import record_from_mapping
+
+    payload = _valid_record(
+        task_id="a" * 48,
+        subject_id=f"epl-{'b' * 44}",
+        workflow_id=f"wf-{'c' * 44}",
+    ).model_dump()
+    record = record_from_mapping(payload)
+    assert record.task_id == "a" * 48
+
+
+def test_record_from_mapping_rejects_opaque_token_in_non_exempt_field() -> None:
+    from trader.delegation import record_from_mapping
+
+    payload = _valid_record().model_dump()
+    payload["error_class"] = "d" * 48
+    with pytest.raises(ValueError, match="opaque_credential"):
+        record_from_mapping(payload)

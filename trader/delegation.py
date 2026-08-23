@@ -250,15 +250,22 @@ class DelegationRecord(BaseModel):
                 f"fallback_used={self.fallback_used} must match "
                 f"fallback_layer={self.fallback_layer.value}"
             )
-        # Fallback reason is meaningful when a fallback happened, or when the
-        # status is a terminal failure (documents the failure bucket, R3 P1-2).
+        # Fallback reason is meaningful when a fallback happened, when the
+        # status is a terminal failure (documents the failure bucket, R3 P1-2),
+        # or when validation failed and no retry budget remained (R4 P1:
+        # COMPLETED_INVALID + fallback_layer=none + INVALID_ARTIFACT is the
+        # canonical fail-closed/no-retry outcome of decide_fallback()).
         # Only clean/no-fallback successes must not carry one.
         terminal_failure = self.status in (
             DelegationStatus.FAILED_PROVIDER,
             DelegationStatus.TIMED_OUT,
             DelegationStatus.CANCELLED_DEADLINE,
         )
-        if not self.fallback_used and not terminal_failure:
+        invalid_no_retry = (
+            self.status == DelegationStatus.COMPLETED_INVALID
+            and self.fallback_reason is FallbackReason.INVALID_ARTIFACT
+        )
+        if not self.fallback_used and not terminal_failure and not invalid_no_retry:
             if self.fallback_reason is not None:
                 raise ValueError(
                     f"fallback_reason={self.fallback_reason.value} on status="
@@ -505,11 +512,15 @@ def record_from_mapping(payload: dict[str, object]) -> DelegationRecord:
     """
     for key in payload:
         if _SECRET_FIELD_NAME_PATTERN.search(str(key)):
+            # Never echo the raw key: the key itself may embed secret
+            # material (R4 hardening).
             raise ValueError(
-                f"delegation record refuses secret-like field name: '{key}'"
+                "delegation record refuses secret-like field name (redacted)"
             )
     for key, value in payload.items():
-        category = _secret_like_category(value)
+        category = _secret_like_category(
+            value, opaque_exempt=key in _OPAQUE_EXEMPT_FIELDS
+        )
         if category:
             raise ValueError(
                 f"delegation record field '{key}' contains a secret-like "
