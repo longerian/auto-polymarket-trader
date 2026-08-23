@@ -32,6 +32,24 @@ ACTIVE_ORDER_STATUSES = ("live", "delayed", "pending_submit", "unknown_remote")
 UNRESOLVED_SUBMISSION_STATUSES = (*ACTIVE_ORDER_STATUSES, "matched")
 
 
+# Issue #80 R1: strategy columns whose values carry the row's immutable
+# semantics; a same-id retry must reproduce all of them exactly.
+_STRATEGY_SEMANTIC_COLUMNS = (
+    "research_id",
+    "market_id",
+    "mode",
+    "is_baseline",
+    "valid_until",
+    "payload_json",
+    "strategy_definition_id",
+    "decision_phase",
+    "payload_schema_version",
+    "definition_lifecycle",
+    "parameters_json",
+    "code_revision",
+)
+
+
 @dataclass(frozen=True)
 class MarketIdentity:
     event_id: str
@@ -40,6 +58,16 @@ class MarketIdentity:
 
 class DuplicateSubmission(RuntimeError):
     """An order already exists for the requested idempotency key."""
+
+
+class StorageConflictError(RuntimeError):
+    """Issue #80 R1: a deterministic id was re-inserted with different
+    content. The message is constructed only from table/column names and
+    the colliding id, so it is safe to persist and surface."""
+
+    def __init__(self, message: str):
+        self.public_message = message
+        super().__init__(message)
 
 
 class Storage:
@@ -180,21 +208,56 @@ class Storage:
         assessment: ResearchAssessment,
         created_at: datetime,
     ) -> None:
+        assessment_json = _assessment_json(assessment)
         with self.transaction() as conn:
-            conn.execute(
+            # Issue #80: the id is deterministic (run + candidate + T24
+            # fingerprint infix), so a re-entry after an interrupted
+            # finalize — or a concurrent occurrence racing on the same
+            # input fingerprint — re-inserts the identical row. A plain
+            # INSERT hit UNIQUE constraint failed: research_runs.id and
+            # failed the workflow closed forever; same id ⟹ same inputs,
+            # so skipping is safe and idempotent.
+            cursor = conn.execute(
                 """
                 INSERT INTO research_runs(
                     id, market_id, phase, created_at, assessment_json
                 ) VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO NOTHING
                 """,
                 (
                     research_id,
                     assessment.market_id,
                     phase,
                     _normalize_timestamp(created_at),
-                    _assessment_json(assessment),
+                    assessment_json,
                 ),
             )
+            if cursor.rowcount == 0:
+                # Issue #80 R1: DO NOTHING must not blind-swallow the
+                # conflict — the first finalize writes an id without a
+                # fingerprint infix, so a retry after a research edit can
+                # rebuild the same id with different content and silently
+                # split plan vs durable lineage. Verify the persisted row
+                # carries exactly this write's semantics (created_at keeps
+                # its first-write value); anything else fails closed.
+                existing = conn.execute(
+                    """
+                    SELECT market_id, phase, assessment_json
+                    FROM research_runs WHERE id = ?
+                    """,
+                    (research_id,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["market_id"] != assessment.market_id
+                    or existing["phase"] != phase
+                    or existing["assessment_json"] != assessment_json
+                ):
+                    raise StorageConflictError(
+                        f"research_runs.id={research_id!r} already exists "
+                        "with different content "
+                        "(market_id/phase/assessment_json)"
+                    )
 
     def save_strategy(
         self,
@@ -255,7 +318,8 @@ class Storage:
             ).fetchone()
             if snapshot is None:
                 raise LookupError("strategy requires a saved market snapshot")
-            conn.execute(
+            # Issue #80: same idempotency rationale as save_research above.
+            cursor = conn.execute(
                 """
                 INSERT INTO strategies(
                     id, research_id, market_id, mode, is_baseline, status,
@@ -264,6 +328,7 @@ class Storage:
                     definition_lifecycle, parameters_json, code_revision,
                     created_at
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO NOTHING
                 """,
                 (
                     strategy_id,
@@ -285,6 +350,52 @@ class Storage:
                     research["created_at"],
                 ),
             )
+            if cursor.rowcount == 0:
+                # Issue #80 R1: same insert-or-verify contract as
+                # save_research. market_snapshot_id (whichever snapshot
+                # was latest at attempt time), status (mutable
+                # lifecycle) and created_at (first-write value) are
+                # deliberately excluded; the remaining semantic fields
+                # must match this write exactly or the retry fails
+                # closed instead of silently splitting lineage.
+                existing = conn.execute(
+                    """
+                    SELECT research_id, market_id, mode, is_baseline,
+                           valid_until, payload_json,
+                           strategy_definition_id, decision_phase,
+                           payload_schema_version, definition_lifecycle,
+                           parameters_json, code_revision
+                    FROM strategies WHERE id = ?
+                    """,
+                    (strategy_id,),
+                ).fetchone()
+                mismatched = [
+                    column
+                    for column, value in zip(
+                        _STRATEGY_SEMANTIC_COLUMNS,
+                        (
+                            research_id,
+                            candidate.market_id,
+                            candidate.mode.value,
+                            int(is_baseline),
+                            _normalize_timestamp(valid_until),
+                            candidate.model_dump_json(),
+                            registered["id"],
+                            research["phase"],
+                            registered["payload_schema_version"],
+                            registered["lifecycle"],
+                            parameters_json,
+                            code_revision
+                            or strategy_code_revision(definition),
+                        ),
+                    )
+                    if existing is None or existing[column] != value
+                ]
+                if mismatched:
+                    raise StorageConflictError(
+                        f"strategies.id={strategy_id!r} already exists "
+                        f"with different content ({', '.join(mismatched)})"
+                    )
 
     def update_order(
         self,

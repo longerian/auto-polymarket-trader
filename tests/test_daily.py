@@ -28,7 +28,7 @@ from trader.models import (
     StrategyLifecycle,
     StrategyMode,
 )
-from trader.storage import Storage
+from trader.storage import Storage, StorageConflictError
 
 NOW = datetime(2026, 7, 13, 12, tzinfo=UTC)
 
@@ -1179,6 +1179,117 @@ def test_finalize_changed_t24_research_creates_immutable_attempt(
     assert first.plan_json.read_bytes() == first_bytes
     assert (second.run_dir / "strategy-plan.inputs.sha256").is_file()
     assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 2
+
+
+def test_finalize_retry_after_interrupted_attempt_is_idempotent(
+    tmp_path, storage
+):
+    """Issue #80 (m002, wf-20260821T000241Z): a finalize_t24 attempt that
+    committed its research/strategy rows but died before writing the plan
+    files (or raced with a concurrent occurrence on the same input
+    fingerprint) left the deterministic ids behind. Every retry re-ran
+    rmtree → snapshot → plain INSERT and hit UNIQUE constraint failed:
+    research_runs.id, failing the workflow closed forever. Re-entry must
+    skip the already-persisted rows and complete the plan."""
+    prepared = _prepare_one(tmp_path, storage)
+    research_path = prepared.research_dir / "m001.json"
+    _write_research(research_path, "m1")
+
+    def callback(strategy_id, now):
+        return _preflight_report(strategy_id, ready=True)
+
+    finalize_daily_run(
+        storage, _config(), tmp_path / "runs", prepared.run_id, NOW, callback
+    )
+    revised = json.loads(research_path.read_text(encoding="utf-8"))
+    revised["summary"] = "Revised after deeper local-language research."
+    research_path.write_text(json.dumps(revised), encoding="utf-8")
+    second = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=5),
+        callback,
+    )
+    assert second.plan_json.parent.parent.name == "t24-attempts"
+
+    # Simulate the interrupted attempt: the rows are durable but the plan
+    # files were never written (crash / killed occurrence).
+    (second.run_dir / "strategy-plan.json").unlink()
+    (second.run_dir / "strategy-plan.md").unlink()
+
+    retried = finalize_daily_run(
+        storage,
+        _config(),
+        tmp_path / "runs",
+        prepared.run_id,
+        NOW + timedelta(minutes=10),
+        callback,
+    )
+
+    assert retried.plan_json == second.plan_json
+    assert retried.plan_json.is_file()
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 2
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") == 2
+
+
+def test_finalize_retry_after_research_edit_fails_closed_not_split_brain(
+    tmp_path, storage
+):
+    """Issue #80 R1 (4): the first finalize writes ids WITHOUT the
+    fingerprint infix. If that attempt dies before the plan files land
+    and the research file is then edited, the retry rebuilds the SAME id
+    with DIFFERENT content. Blind ON CONFLICT DO NOTHING would return
+    success with a plan built from the revised research while the
+    durable lineage still holds the original row (silent split-brain);
+    the retry must instead fail closed and leave the DB untouched."""
+    prepared = _prepare_one(tmp_path, storage)
+    research_path = prepared.research_dir / "m001.json"
+    _write_research(research_path, "m1")
+
+    def callback(strategy_id, now):
+        return _preflight_report(strategy_id, ready=True)
+
+    first = finalize_daily_run(
+        storage, _config(), tmp_path / "runs", prepared.run_id, NOW, callback
+    )
+    research_id = f"daily-{prepared.run_id}-m001"
+    original_json = storage.scalar(
+        "SELECT assessment_json FROM research_runs WHERE id = ?",
+        (research_id,),
+    )
+    assert original_json is not None
+
+    # Simulate the interrupted attempt: rows durable, plan files never
+    # written — then the operator revises the research.
+    (first.run_dir / "strategy-plan.json").unlink()
+    (first.run_dir / "strategy-plan.md").unlink()
+    revised = json.loads(research_path.read_text(encoding="utf-8"))
+    revised["summary"] = "Revised after deeper local-language research."
+    research_path.write_text(json.dumps(revised), encoding="utf-8")
+
+    with pytest.raises(StorageConflictError, match="research_runs.id"):
+        finalize_daily_run(
+            storage,
+            _config(),
+            tmp_path / "runs",
+            prepared.run_id,
+            NOW + timedelta(minutes=5),
+            callback,
+        )
+
+    # The durable lineage keeps the original content and no new plan
+    # was produced from the revised research.
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 1
+    assert storage.scalar(
+        "SELECT assessment_json FROM research_runs WHERE id = ?",
+        (research_id,),
+    ) == original_json
+    assert not (first.run_dir / "strategy-plan.json").exists()
+    assert not (
+        first.run_dir / "t24-attempts"
+    ).exists()
 
 
 def test_finalize_t2_persists_fresh_phase_and_supersedes_t24_selection(
