@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 from trader.config import AppConfig, StrategyLifecycle, load_config
+from trader.performance_query import SCOPE_CASH, SCOPE_PHASE, canonical_result_rows
 from trader.proposal import TUNABLE_PARAMETERS
 
 EVALS_DIR = Path("data/evals")
@@ -150,7 +151,21 @@ def _query_strategy_performance(
     strategy_key: str,
     version: str,
 ) -> dict[str, Any] | None:
-    """Query performance metrics for a single strategy version."""
+    """Query performance metrics for a single strategy version.
+
+    Issue #82 P1-2: decision evidence counts canonical *phase
+    observations* (per (market, phase, definition, mode, is_baseline)
+    last lineage via trader.performance_query), never raw
+    strategy_results rows — fingerprint siblings must not inflate the
+    evidence watermark.
+
+    Issue #82 R2: executed_samples / total_pnl / total_cost are *cash*
+    evidence — they read the canonical cash projection (final decisions
+    plus every strategy with a real fill or executed/fee-incomplete
+    settlement) so a superseded sibling's real loss/profit is never
+    erased from the evidence by phase dedup. Cash rows never feed
+    ``samples`` / ``hit_rate`` / ``league_breakdown``.
+    """
     try:
         def_row = conn.execute(
             """
@@ -161,25 +176,22 @@ def _query_strategy_performance(
         ).fetchone()
         if def_row is None:
             return None
-        def_id = int(def_row["id"])
         lifecycle = str(def_row["lifecycle"]) if def_row["lifecycle"] else "unknown"
 
-        result = conn.execute(
-            """
-            SELECT
-                COUNT(*) AS total,
-                SUM(CASE WHEN sr.decision_hit = 1 THEN 1 ELSE 0 END) AS hits,
-                SUM(CASE WHEN sr.execution_status = 'executed' THEN 1 ELSE 0 END) AS executed,
-                SUM(CASE WHEN sr.realized_pnl IS NOT NULL THEN sr.realized_pnl ELSE 0 END) AS total_pnl,
-                SUM(CASE WHEN sr.executed_cost IS NOT NULL THEN sr.executed_cost ELSE 0 END) AS total_cost
-            FROM strategies s
-            JOIN strategy_results sr ON sr.strategy_id = s.id
-            WHERE s.strategy_definition_id = ?
-              AND s.decision_phase IS NOT NULL
-            """,
-            (def_id,),
-        ).fetchone()
-        if result is None or result["total"] == 0:
+        rows = canonical_result_rows(
+            conn,
+            scope=SCOPE_PHASE,
+            strategy_key=strategy_key,
+            strategy_version=version,
+        )
+        cash_rows = canonical_result_rows(
+            conn,
+            scope=SCOPE_CASH,
+            strategy_key=strategy_key,
+            strategy_version=version,
+        )
+        total = len(rows)
+        if total == 0 and not cash_rows:
             return {
                 "strategy_key": strategy_key,
                 "version": version,
@@ -191,11 +203,16 @@ def _query_strategy_performance(
                 "total_cost": 0.0,
             }
 
-        total = int(result["total"])
-        hits = int(result["hits"] or 0)
-        executed = int(result["executed"] or 0)
-        total_pnl = float(result["total_pnl"] or 0)
-        total_cost = float(result["total_cost"] or 0)
+        hits = sum(1 for row in rows if row["decision_hit"] == 1)
+        executed = sum(
+            1 for row in cash_rows if row["execution_status"] == "executed"
+        )
+        total_pnl = sum(
+            float(row["realized_pnl"] or 0) for row in cash_rows
+        )
+        total_cost = sum(
+            float(row["executed_cost"] or 0) for row in cash_rows
+        )
 
         return {
             "strategy_key": strategy_key,
@@ -207,38 +224,25 @@ def _query_strategy_performance(
             "executed_samples": executed,
             "total_pnl": round(total_pnl, 6),
             "total_cost": round(total_cost, 6),
-            "league_breakdown": _query_league_breakdown(conn, def_id),
+            "league_breakdown": _league_breakdown(rows),
         }
     except sqlite3.Error:
         return None
 
 
-def _query_league_breakdown(
-    conn: sqlite3.Connection,
-    strategy_definition_id: int,
-) -> dict[str, int]:
-    """Query per-league settled sample counts for a strategy definition.
+def _league_breakdown(rows: tuple[dict[str, Any], ...]) -> dict[str, int]:
+    """Per-league settled canonical sample counts.
 
     Returns a dict mapping league name → settled sample count.
     Used by the budget validator to enforce MIN_LEAGUE_SAMPLE_SIZE.
     """
-    try:
-        rows = conn.execute(
-            """
-            SELECT m.league AS league, COUNT(*) AS cnt
-            FROM strategies s
-            JOIN strategy_results sr ON sr.strategy_id = s.id
-            JOIN markets m ON m.market_id = s.market_id
-            JOIN market_resolutions mr ON mr.market_id = s.market_id
-            WHERE s.strategy_definition_id = ?
-              AND s.decision_phase IS NOT NULL
-            GROUP BY m.league
-            """,
-            (strategy_definition_id,),
-        ).fetchall()
-        return {row["league"]: int(row["cnt"]) for row in rows}
-    except sqlite3.Error:
-        return {}
+    breakdown: dict[str, int] = {}
+    for row in rows:
+        league = row["league"]
+        if league is None:
+            continue
+        breakdown[str(league)] = breakdown.get(str(league), 0) + 1
+    return breakdown
 
 
 def _collect_paired_evaluations(experiments_dir: Path) -> list[dict[str, Any]]:
@@ -433,7 +437,12 @@ def _count_resolved_samples(
     db_path: str | Path,
     config: AppConfig,
 ) -> int:
-    """Count total resolved samples for the active strategy key."""
+    """Count total resolved samples for the active strategy key.
+
+    Issue #82 P1-2: counts canonical phase observations (last lineage
+    per (market, phase, definition, mode, is_baseline)) so fingerprint
+    siblings cannot push the evidence watermark past its threshold.
+    """
     db = Path(db_path)
     if not db.exists():
         return 0
@@ -463,19 +472,14 @@ def _count_resolved_samples(
         ).fetchone()
         if def_row is None:
             return 0
-        row = conn.execute(
-            """
-            SELECT COUNT(*) AS cnt
-            FROM strategies s
-            JOIN strategy_results sr ON sr.strategy_id = s.id
-            JOIN market_resolutions mr ON mr.market_id = s.market_id
-            WHERE s.strategy_definition_id = ?
-              AND s.decision_phase IS NOT NULL
-            """,
-            (int(def_row["id"]),),
-        ).fetchone()
+        rows = canonical_result_rows(
+            conn,
+            scope=SCOPE_PHASE,
+            strategy_key=active_key,
+            strategy_version=live_def.version,
+        )
         conn.execute("COMMIT")
-        return int(row["cnt"]) if row else 0
+        return len(rows)
     except sqlite3.Error:
         return 0
     finally:

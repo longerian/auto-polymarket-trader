@@ -1,0 +1,433 @@
+"""Canonical performance projection (issue #82).
+
+Single source of truth for quantitative performance statistics. The raw
+``strategy_results`` ledger stays one-row-per-strategy (T24/T2 lineages,
+live/shadow creation snapshots, fill attribution all keep their own rows);
+every *statistic* is computed over a canonical projection defined here:
+
+- **phase observation** (B1): per ``(market_id, decision phase,
+  strategy_definition_id, mode, is_baseline)`` keep only the last
+  lineage, ranked by ``created_at DESC, id DESC``. Multiple T24
+  fingerprint siblings of the same version collapse to one observation.
+- **final production decision** (B2): the phase observations whose
+  creation-time ``definition_lifecycle`` is live **and whose mode is the
+  production strategy mode**, reduced to exactly one row per market —
+  T2 overrides T24; ties break deterministically by
+  ``created_at DESC, strategy_id DESC``. This mirrors
+  ``_finalize_candidate()``'s contract: the recommended strategy is the
+  live conservative-mode strategy, not whichever mode wins a lexicographic
+  coin flip.
+- **execution attribution** (B3): any strategy with a real confirmed fill
+  or an executed/fee-incomplete settlement stays in the cash ledger even
+  when a newer lineage superseded it — market dedup must never drop real
+  money attribution.
+
+``is_baseline`` keeps its benchmark semantics: benchmarks never become
+actual-decision rows and are excluded from production statistics, but
+benchmark and production lineages rank separately (issue #82 P1-1) so a
+newer benchmark cannot evict a production observation from its own
+lineage group.
+
+Legacy rows written before strategy definitions existed carry NULL
+``definition_lifecycle`` / ``strategy_definition_id``; they default to the
+production ledger so historical samples stay countable.
+"""
+
+from decimal import Decimal
+from typing import Any
+
+# The production strategy mode every final/cash projection binds to
+# (P1-4): mirrors ``config.trading.strategy_mode`` / the
+# ``_finalize_candidate()`` recommendation contract.
+PRODUCTION_MODE = "conservative"
+
+_CTE_LINEAGE = """
+WITH lineage AS (
+    SELECT strategies.id AS strategy_id,
+           strategies.market_id,
+           COALESCE(strategies.decision_phase, research_runs.phase) AS phase,
+           strategies.strategy_definition_id,
+           strategies.mode,
+           strategies.definition_lifecycle,
+           strategies.is_baseline,
+           strategies.created_at,
+           ROW_NUMBER() OVER (
+               PARTITION BY strategies.market_id,
+                            COALESCE(strategies.decision_phase,
+                                     research_runs.phase),
+                            strategies.strategy_definition_id,
+                            strategies.mode,
+                            strategies.is_baseline
+               ORDER BY strategies.created_at DESC, strategies.id DESC
+           ) AS lineage_rank
+    FROM strategies
+    JOIN research_runs ON research_runs.id = strategies.research_id
+    {market_clause}
+)
+"""
+
+# ``final`` binds to the production mode: among same-phase live
+# strategies the production decision is the configured strategy mode's
+# row, never a ``strategy_id`` lexicographic coin flip between modes
+# sharing ``created_at``.
+_CTE_FINAL = """
+, final AS (
+    SELECT * FROM lineage
+    WHERE lineage_rank = 1
+      AND is_baseline = 0
+      AND COALESCE(definition_lifecycle, 'live') = 'live'
+      AND mode = ?
+),
+ranked AS (
+    SELECT final.*,
+           ROW_NUMBER() OVER (
+               PARTITION BY market_id
+               ORDER BY CASE phase WHEN 'T2' THEN 0 ELSE 1 END,
+                        created_at DESC, strategy_id DESC
+           ) AS final_rank
+    FROM final
+)
+"""
+
+_PHASE_IDS_SQL = "SELECT strategy_id FROM lineage WHERE lineage_rank = 1"
+
+_FINAL_IDS_SQL = "SELECT strategy_id FROM ranked WHERE final_rank = 1"
+
+
+def _execution_ids_sql(market_clause: str) -> str:
+    return _FINAL_IDS_SQL + """
+UNION
+SELECT DISTINCT strategies.id AS strategy_id
+FROM strategies
+JOIN orders ON orders.strategy_id = strategies.id
+JOIN order_fills ON order_fills.order_id = orders.id
+WHERE order_fills.status = 'confirmed'
+  AND strategies.is_baseline = 0
+  """ + market_clause + """
+UNION
+SELECT strategy_results.strategy_id
+FROM strategy_results
+JOIN strategies ON strategies.id = strategy_results.strategy_id
+WHERE strategy_results.execution_status IN ('executed', 'fee_incomplete')
+  AND strategies.is_baseline = 0
+  """ + market_clause
+
+
+_RESULT_COLUMNS = """
+SELECT strategy_results.strategy_id,
+       strategy_results.market_id,
+       strategy_results.resolved_at,
+       strategy_results.decision_hit,
+       strategy_results.decision_return_per_share,
+       strategy_results.execution_status,
+       strategy_results.realized_pnl,
+       strategy_results.executed_cost,
+       strategies.mode,
+       strategies.is_baseline,
+       strategies.payload_json,
+       COALESCE(strategies.decision_phase, research_runs.phase) AS phase,
+       strategies.definition_lifecycle AS creation_lifecycle,
+       strategy_definitions.lifecycle AS current_lifecycle,
+       strategy_definitions.strategy_key,
+       strategy_definitions.version AS strategy_version,
+       markets.league
+FROM strategy_results
+JOIN strategies ON strategies.id = strategy_results.strategy_id
+JOIN research_runs ON research_runs.id = strategies.research_id
+JOIN markets ON markets.market_id = strategies.market_id
+LEFT JOIN strategy_definitions
+  ON strategy_definitions.id = strategies.strategy_definition_id
+"""
+
+SCOPE_PHASE = "phase"
+SCOPE_FINAL = "final"
+SCOPE_CASH = "cash"
+
+
+def _lineage_sql(market_id: str | None) -> str:
+    market_clause = (
+        "WHERE strategies.market_id = ?" if market_id is not None else ""
+    )
+    return _CTE_LINEAGE.format(market_clause=market_clause)
+
+
+def canonical_phase_strategy_ids(
+    conn: Any, market_id: str | None = None
+) -> tuple[str, ...]:
+    """B1: last lineage per (market, phase, definition, mode)."""
+    sql = _lineage_sql(market_id) + _PHASE_IDS_SQL
+    rows = conn.execute(sql, () if market_id is None else (market_id,))
+    return tuple(str(row[0]) for row in rows)
+
+
+def canonical_final_strategy_ids(
+    conn: Any,
+    market_id: str | None = None,
+    *,
+    production_mode: str = PRODUCTION_MODE,
+) -> tuple[str, ...]:
+    """B2: one live-creation production decision per market."""
+    sql = _lineage_sql(market_id) + _CTE_FINAL + _FINAL_IDS_SQL
+    params: tuple[Any, ...] = (production_mode,)
+    if market_id is not None:
+        params = (market_id, production_mode)
+    rows = conn.execute(sql, params)
+    return tuple(str(row[0]) for row in rows)
+
+
+def execution_attribution_strategy_ids(
+    conn: Any,
+    market_id: str | None = None,
+    *,
+    production_mode: str = PRODUCTION_MODE,
+) -> tuple[str, ...]:
+    """B3: final decisions plus every strategy that must keep cash
+    attribution (confirmed fills or an executed/fee-incomplete result),
+    superseded or not."""
+    market_clause = (
+        "AND strategies.market_id = ?" if market_id is not None else ""
+    )
+    sql = _lineage_sql(market_id) + _CTE_FINAL + _execution_ids_sql(
+        market_clause
+    )
+    params: tuple[Any, ...] = (production_mode,)
+    if market_id is not None:
+        params = (market_id, production_mode, market_id, market_id)
+    rows = conn.execute(sql, params)
+    return tuple(str(row[0]) for row in rows)
+
+
+def canonical_result_rows(
+    conn: Any,
+    *,
+    scope: str,
+    resolved_from: str | None = None,
+    resolved_to: str | None = None,
+    mode: str | None = None,
+    league: str | None = None,
+    strategy_key: str | None = None,
+    strategy_version: str | None = None,
+    production_mode: str = PRODUCTION_MODE,
+) -> tuple[dict[str, Any], ...]:
+    """Canonical ``strategy_results`` rows for statistics.
+
+    The canonical projection is computed first (scope), then the analysis
+    filters are applied to the selected rows. ``final``/``cash`` scopes
+    bind to ``production_mode`` (P1-4); ``phase`` observations are
+    per-mode and never mode-filtered.
+    """
+    ctes = _lineage_sql(None)
+    if scope == SCOPE_PHASE:
+        ids_sql = _PHASE_IDS_SQL + " AND is_baseline = 0"
+    elif scope == SCOPE_FINAL:
+        ctes += _CTE_FINAL
+        ids_sql = _FINAL_IDS_SQL
+    elif scope == SCOPE_CASH:
+        ctes += _CTE_FINAL
+        ids_sql = _execution_ids_sql("")
+    else:
+        raise ValueError(f"unknown canonical scope: {scope!r}")
+
+    conditions = [f"strategy_results.strategy_id IN ({ids_sql})"]
+    params: list[Any] = [production_mode] if scope != SCOPE_PHASE else []
+    if resolved_from is not None:
+        conditions.append("strategy_results.resolved_at >= ?")
+        params.append(resolved_from)
+    if resolved_to is not None:
+        conditions.append("strategy_results.resolved_at <= ?")
+        params.append(resolved_to)
+    if mode is not None:
+        conditions.append("strategies.mode = ?")
+        params.append(str(mode))
+    if league is not None:
+        conditions.append("markets.league = ?")
+        params.append(str(league))
+    if strategy_key is not None:
+        conditions.append("strategy_definitions.strategy_key = ?")
+        params.append(strategy_key)
+    if strategy_version is not None:
+        conditions.append("strategy_definitions.version = ?")
+        params.append(strategy_version)
+
+    sql = (
+        ctes
+        + _RESULT_COLUMNS
+        + "WHERE "
+        + " AND ".join(conditions)
+        + " ORDER BY strategy_results.resolved_at, "
+        "strategy_results.strategy_id"
+    )
+    rows = conn.execute(sql, tuple(params)).fetchall()
+    return tuple(dict(row) for row in rows)
+
+
+def settlement_strategy_rows(conn: Any, market_id: str) -> tuple[dict[str, Any], ...]:
+    """Issue #82 settlement write-set for one market.
+
+    Only materialize results for:
+
+    1. the last lineage of every (phase, definition, mode, is_baseline)
+       group — same selector as the canonical phase projection
+       (baselines included; benchmark and production lineages each keep
+       their own last row);
+    2. plus any strategy with confirmed fills or an executed /
+       fee-incomplete attribution, so superseded money is still settled.
+
+    Deliberately NOT filtered by ``status != 'superseded'`` — that would
+    drop the whole T24 phase evaluation.
+    """
+    sql = (
+        _lineage_sql(market_id)
+        + ", settlement AS (\n"
+        + _PHASE_IDS_SQL
+        + "\nUNION\n"
+        + "SELECT DISTINCT strategies.id AS strategy_id\n"
+        "FROM strategies\n"
+        "JOIN orders ON orders.strategy_id = strategies.id\n"
+        "JOIN order_fills ON order_fills.order_id = orders.id\n"
+        "WHERE order_fills.status = 'confirmed'\n"
+        "  AND strategies.market_id = ?\n"
+        "UNION\n"
+        "SELECT strategy_results.strategy_id\n"
+        "FROM strategy_results\n"
+        "JOIN strategies ON strategies.id = strategy_results.strategy_id\n"
+        "WHERE strategy_results.execution_status IN "
+        "('executed', 'fee_incomplete')\n"
+        "  AND strategies.market_id = ?\n"
+        ")\n"
+        "SELECT strategies.id, strategies.payload_json,\n"
+        "       strategies.payload_schema_version, research_runs.phase\n"
+        "FROM strategies\n"
+        "JOIN research_runs ON research_runs.id = strategies.research_id\n"
+        "WHERE strategies.id IN (SELECT strategy_id FROM settlement)\n"
+        "ORDER BY strategies.id"
+    )
+    rows = conn.execute(sql, (market_id, market_id, market_id)).fetchall()
+    return tuple(dict(row) for row in rows)
+
+
+def _decimal(value: Any) -> Decimal:
+    return Decimal(str(value))
+
+
+def performance_summary(
+    conn: Any, *, production_mode: str = PRODUCTION_MODE
+) -> dict[str, Any]:
+    """Machine-readable canonical statistics (``trader.py
+    performance-summary --json``). This CLI — not raw ad-hoc
+    ``COUNT(strategy_results)`` — is the quantitative entry point for
+    daily-review / lessons-learned (issue #82)."""
+    final_rows = canonical_result_rows(
+        conn, scope=SCOPE_FINAL, production_mode=production_mode
+    )
+    phase_rows = canonical_result_rows(conn, scope=SCOPE_PHASE)
+    cash_rows = canonical_result_rows(
+        conn, scope=SCOPE_CASH, production_mode=production_mode
+    )
+
+    final_markets = {row["market_id"] for row in final_rows}
+    by_phase: dict[str, int] = {}
+    hits = 0
+    cumulative = Decimal("0")
+    for row in final_rows:
+        by_phase[str(row["phase"])] = by_phase.get(str(row["phase"]), 0) + 1
+        hits += int(bool(row["decision_hit"]))
+        cumulative += _decimal(row["decision_return_per_share"])
+
+    groups: dict[tuple[str, ...], dict[str, Any]] = {}
+    for row in phase_rows:
+        key = (
+            str(row["strategy_key"] or "unknown"),
+            str(row["strategy_version"] or "unknown"),
+            str(row["creation_lifecycle"] or "unknown"),
+            str(row["mode"]),
+            str(row["phase"]),
+            str(row["league"] or "unknown"),
+        )
+        group = groups.setdefault(
+            key,
+            {
+                "sample_count": 0,
+                "hit_count": 0,
+                "decision_cumulative_return": Decimal("0"),
+                "actual_executed_count": 0,
+                "actual_realized_pnl": Decimal("0"),
+                "fee_incomplete_count": 0,
+            },
+        )
+        group["sample_count"] += 1
+        group["hit_count"] += int(bool(row["decision_hit"]))
+        group["decision_cumulative_return"] += _decimal(
+            row["decision_return_per_share"]
+        )
+        if (
+            row["execution_status"] == "executed"
+            and row["realized_pnl"] is not None
+        ):
+            group["actual_executed_count"] += 1
+            group["actual_realized_pnl"] += _decimal(row["realized_pnl"])
+        if row["execution_status"] == "fee_incomplete":
+            group["fee_incomplete_count"] += 1
+
+    executed = [
+        row
+        for row in cash_rows
+        if row["execution_status"] == "executed"
+        and row["realized_pnl"] is not None
+    ]
+    return {
+        "canonical": {
+            "final_production_decision": {
+                "sample_count": len(final_rows),
+                "distinct_markets": len(final_markets),
+                "hit_count": hits,
+                "hit_rate": (
+                    str(Decimal(hits) / Decimal(len(final_rows)))
+                    if final_rows
+                    else "0"
+                ),
+                "decision_cumulative_return": str(cumulative),
+                "by_phase": by_phase,
+            },
+            "phase_observation_groups": [
+                {
+                    "strategy_key": key[0],
+                    "strategy_version": key[1],
+                    "creation_lifecycle": key[2],
+                    "mode": key[3],
+                    "phase": key[4],
+                    "league": key[5],
+                    "sample_count": group["sample_count"],
+                    "hit_count": group["hit_count"],
+                    "decision_hit_rate": str(
+                        Decimal(group["hit_count"])
+                        / Decimal(group["sample_count"])
+                    ),
+                    "decision_cumulative_return": str(
+                        group["decision_cumulative_return"]
+                    ),
+                    "actual_executed_count": group["actual_executed_count"],
+                    "actual_realized_pnl": str(group["actual_realized_pnl"]),
+                    "fee_incomplete_count": group["fee_incomplete_count"],
+                }
+                for key, group in sorted(groups.items())
+            ],
+            "actual_cash": {
+                "executed_count": len(executed),
+                "realized_pnl": str(
+                    sum(
+                        (_decimal(row["realized_pnl"]) for row in executed),
+                        Decimal("0"),
+                    )
+                ),
+                "fee_incomplete_count": sum(
+                    row["execution_status"] == "fee_incomplete"
+                    for row in cash_rows
+                ),
+            },
+        },
+        "invariant": {
+            "final_rows_equal_distinct_markets": len(final_rows)
+            == len(final_markets)
+        },
+    }

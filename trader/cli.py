@@ -1449,6 +1449,21 @@ class CodexTraderApp:
             f"token reconciliation: {paths.token_reconciliation_csv}"
         )
 
+    def performance_summary(self) -> dict[str, Any]:
+        """Issue #82: machine-readable canonical performance statistics.
+
+        Daily-review / lessons-learned quantitative data must come from
+        this projection, never from raw ad-hoc COUNT(strategy_results).
+        """
+        from trader.performance_query import performance_summary
+
+        # P1-4: the final/cash projections bind to the configured
+        # production strategy mode, mirroring _finalize_candidate().
+        return performance_summary(
+            self.storage.conn,
+            production_mode=self.config.trading.strategy_mode.value,
+        )
+
     def cancel_all(self) -> str:
         service = ExecutionService(self.config, self.storage, self.public, self.live)
         summary = service.cancel_all(datetime.now(UTC))
@@ -2148,6 +2163,15 @@ def _build_parser() -> argparse.ArgumentParser:
     report.add_argument("--strategy-key")
     report.add_argument("--strategy-version")
 
+    performance_summary = subcommands.add_parser(
+        "performance-summary",
+        help=(
+            "canonical performance statistics (issue #82); the single "
+            "quantitative entry point for daily-review / lessons-learned"
+        ),
+    )
+    performance_summary.add_argument("--json", action="store_true")
+
     subcommands.add_parser("cancel-all", help="cancel all open remote orders")
 
     diagnose = subcommands.add_parser(
@@ -2290,6 +2314,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
     if args.command == "cancel-all":
         return app.cancel_all()
+    if args.command == "performance-summary":
+        return app.performance_summary()
     if args.command == "diagnose-leagues":
         return app.diagnose_leagues(days=args.days)
     if args.command == "health":
