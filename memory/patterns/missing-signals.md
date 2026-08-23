@@ -1,7 +1,7 @@
 # Missing Signals Register（研究缺口登记表）
 
 > 闭环契约：复盘 3a 步（daily-review.md）从赛后专业分析反向挖掘研究时漏掉的公开信号，写入本表；
-> 扫描第 4 步（scan-12h.md）+ T-2 dispatcher（t2-dispatch.md）研究前读取本表，同联赛/同场景命中时作为必查项注入/刷新 source ladder。
+> 扫描第 4 步（scan-6h.md）+ T-2 dispatcher（t2-dispatch.md）研究前读取本表，同联赛/同场景命中时作为必查项注入/刷新 source ladder。
 > 权威副本：`~/.openclaw/workspace/memory/polymarket/patterns/missing-signals.md`（仓库副本由 backup_memory.sh 同步，绝不直接编辑）。
 > 分类：`未查`（检索遗漏，下次必查）| `被淹没`（查了但支持性偏差盖过反面证据）| `源质量`（垃圾/伪装源污染）| `观察`（公开时间不可证明，仅记录，不进必查）
 > 防泄漏（fail closed）：`未查` 类条目必须有 pre_match_source_url 且 published_at <= decision_cutoff_at（决策所采用 research artifact 的生成/冻结时间，T-2 覆盖 T-24 时取 T-2 artifact 时间；不是 kickoff——决策后开赛前才公开的消息只能记观察）；decision_cutoff_at 缺失时整条 fail closed 记为观察。列结构契约：repo 内 docs/missing-signals-schema.md（schema v2）。
