@@ -51,6 +51,11 @@ evolution_review = false
 # Phase 4 rollout gate: T-2 selective K3 escalation (GLM default; K3 only
 # for material ambiguity behind the deterministic deadline gate); default OFF.
 t2_escalation = false
+# Phase 5 rollout gate: cross-model judge (eval layer only); default OFF.
+cross_model_judge = false
+judge_max_concurrent_cases = 2
+judge_timeout_seconds = 240
+judge_overall_run_budget_seconds = 3600
 # Explicit minimum remaining-to-cutoff seconds for any T-2 K3 escalation
 # spawn (issue #77 §7.2: contract, never model-judged).
 t2_k3_minimum_window_seconds = 900

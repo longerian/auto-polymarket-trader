@@ -99,6 +99,14 @@ class K3SpecialistsConfig(BaseModel):
     # deterministic submit_proposal firewall (no auto promotion).
     # Default OFF for phased rollout, independent of the other phases.
     evolution_review: bool = False
+    # Phase 5 (issue #77): cross-model judge execution. Default OFF;
+    # judge is an eval/quality layer only and never enters trading
+    # authority. Bounded concurrency is explicit deterministic config
+    # (never model-decided).
+    cross_model_judge: bool = False
+    judge_max_concurrent_cases: int = 2
+    judge_timeout_seconds: int = 240
+    judge_overall_run_budget_seconds: int = 3600
     # Phase 4 (issue #77 §7.2): T-2 selective K3 escalation. T-2 stays
     # GLM-default; K3 may ONLY be spawned for a material ambiguity after
     # the deterministic deadline gate passes. Default OFF.
