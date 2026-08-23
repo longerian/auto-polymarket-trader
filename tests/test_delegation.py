@@ -259,6 +259,7 @@ def test_ledger_appends_jsonl_and_round_trips(tmp_path: Path) -> None:
         task_id="run1-t24-epl-c-d",
         subject_id="epl-c-d-2026-08-23",
         status=DelegationStatus.COMPLETED_INVALID,
+        validation_result="invalid",  # cross-field consistency (R2)
     )
     append_delegation_record(first, ledger)
     append_delegation_record(second, ledger)
@@ -628,10 +629,6 @@ def test_scan_batch_resumes_after_schema_invalid_staging_discarded(tmp_path: Pat
     Regression: After staging discard of schema-invalid artifact, next occurrence's
     scan_batch_view must list candidate in remaining/batch_keys, NOT completed_keys.
     """
-    from trader.operations import Operations
-    from trader.workflow import rank_research_candidates
-    from trader.daily import _utc_datetime
-
     # Setup: workflow with 2 candidates, both pending (no final research files)
     run_dir = tmp_path / "runs" / "20260823T120000Z"
     run_dir.mkdir(parents=True)
@@ -651,6 +648,7 @@ def test_scan_batch_resumes_after_schema_invalid_staging_discarded(tmp_path: Pat
     # Simulate m001: schema-invalid staging file exists, final path absent
     from trader.delegation import research_staging_path
     invalid_staging = research_staging_path(research_dir, "m001")
+    invalid_staging.parent.mkdir(parents=True, exist_ok=True)
     invalid_staging.write_text('{"market_id":"wrong","assessment_json":{}}')  # parseable but schema-invalid
 
     # m002: final research exists (simulates normal completed)
