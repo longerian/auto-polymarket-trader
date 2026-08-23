@@ -75,6 +75,22 @@ class AutoTradingConfig(BaseModel):
         return self
 
 
+class K3SpecialistsConfig(BaseModel):
+    """Issue #77 Phase 1: K3 specialist delegation routing flags.
+
+    These flags control ONLY cognition routing (which model performs a
+    delegated cognitive task). They never bypass or alter risk limits,
+    trading mode, scheduler authority, or fail-closed semantics. The
+    master switch defaults to OFF; phase-level flags cascade only when
+    the master switch is enabled.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    t24_research: bool = True
+
+
 class CompetitionConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -151,6 +167,7 @@ class AppConfig(BaseModel):
     risk: RiskConfig
     trading: TradingConfig
     auto_trading: AutoTradingConfig = Field(default_factory=AutoTradingConfig)
+    k3_specialists: K3SpecialistsConfig = Field(default_factory=K3SpecialistsConfig)
     competitions: CompetitionConfig
     strategies: tuple[StrategyDefinitionConfig, ...] = Field(
         default_factory=_default_strategy_definitions,

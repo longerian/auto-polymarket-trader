@@ -36,6 +36,14 @@ codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fi
 # trader.fuse 从该文件实时推导熔断联赛（含到期语义），不在此处维护静态副本。
 # 如需指向其他规则文件可设置 fuse_rules_path。
 
+[k3_specialists]
+# Issue #77 Phase 1: K3 specialist delegation (cognition routing ONLY —
+# never touches risk/trading/scheduler authority; fail-closed semantics
+# unchanged). Master switch default OFF; phase flags cascade only when
+# enabled = true. See openclaw/prompts/specialist-delegation.md.
+enabled = false
+t24_research = true
+
 [[strategies]]
 key = "football_1x2_coverage"
 version = "1.0.0"

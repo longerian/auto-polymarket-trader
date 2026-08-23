@@ -5639,3 +5639,45 @@ def _cli_minimal_config(tmp_path):
         encoding="utf-8",
     )
     return path
+
+
+def test_issue54_schema_invalid_staging_keeps_candidate_resumable(tmp_path):
+    """Issue #77 R3: a parseable-but-schema-invalid staging artifact must
+    keep the candidate in the real ``scan_batch_view`` remaining/batch
+    keys (never completed_keys), so the next occurrence resumes it."""
+    from trader.delegation import (
+        discard_staged_research,
+        research_staging_path,
+    )
+
+    service, actions, operations, storage = _issue54_service(tmp_path)
+    created = service.create(
+        source=WorkflowSource.AUTOMATION, now=NOW, background=True
+    )
+
+    # m001 completes normally (valid artifact on authoritative path).
+    _write_research(actions, "m001")
+
+    # m002: schema-invalid staging exists, authoritative path empty.
+    staging = research_staging_path(actions.run_dir / "research", "m002")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(
+        json.dumps({"market_id": "wrong-market"}), encoding="utf-8"
+    )
+
+    view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert view is not None
+    assert "m001" in view.completed_keys
+    assert "m002" not in view.completed_keys
+    assert "m002" in view.remaining_keys
+    assert "m002" in view.batch_keys
+
+    # Discard the invalid staging: final path still absent, next
+    # occurrence still sees m002 unfinished.
+    discard_staged_research(staging)
+    assert not staging.exists()
+    assert not (actions.run_dir / "research" / "m002.json").exists()
+    resumed_view = service.scan_batch_view(created.workflow_id, now=NOW)
+    assert "m002" not in resumed_view.completed_keys
+    assert "m002" in resumed_view.batch_keys
+    storage.close()
