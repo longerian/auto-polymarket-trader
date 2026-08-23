@@ -355,7 +355,7 @@ schema）：
   所属 T-2 workflow）
 - 输入：market identity + 该条 ambiguity 的具体问题 + 期望证据格式 +
   source ladder 指引 + T-2 cutoff
-- specialist 只写 staging：`data/t2-escalations/.staging/<market_id>.json`
+- specialist 只写 staging：`data/t2-escalations/.staging/<market_id>/<ambiguity_id>.json`（与 trader.delegation.t2_staging_path() 一致）
 
 ### 输出契约（ambiguity-scoped resolution）
 
@@ -365,9 +365,15 @@ schema）：
   "ambiguity_id": "amb-<16hex>",
   "ambiguity_class": "lineup_ambiguity",
   "resolved": true,
-  "resolution": {"summary": "...", "sources": [{"url": "...", "published_at": "...Z"}]}
+  "resolution": {"summary": "...", "sources": [{"url": "...", "published_at": "...Z", "note": "..."}]}
 }
 ```
+
+（严格 allowlist schema：envelope 只允许 market_id/ambiguity_id/
+ambiguity_class/resolved/resolution；resolution 只允许 summary/
+sources；source 只允许 url/published_at/note——**任何其他字段
+（含 approve_trade/no_trade/veto_reasons/recommendation 等 decision
+字段，无论顶层还是嵌套）一律 extra=forbid fail closed**）
 
 - `ambiguity_id` 必须等于被 escalate 的确定性身份（validator 会由
   market+class+question 重新 derive 比对；同 class 换问题必拒）
@@ -393,8 +399,10 @@ schema）：
 4. 失败/超时（§8.5）→ 返回主流程 fail-closed，不无限 retry 越过 cutoff
 5. ledger（确定性 writer，不得手写 JSONL）：
    `python scripts/openclaw_delegation.py --t2-escalation --t2-market
-   <market_id> --t2-ambiguity-id <ambiguity_id> --record-json '...'`
-   → `data/t2-escalations/delegations.jsonl`；requested=kimi/k3，
+   <market_id> --t2-ambiguity-id <ambiguity_id> --t2-workflow
+   <owning_workflow_id> --record-json '...'`
+   → `data/t2-escalations/delegations.jsonl`（workflow_id 必填且必须
+   等于所属 T-2 workflow，缺失/错误必拒）；requested=kimi/k3，
    effective=实际模型，fallback observability 复用既有 infrastructure
 
 ### 不改变

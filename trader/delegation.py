@@ -1323,6 +1323,12 @@ def t2_resolution_path(data_dir: str | Path, market_id: str, ambiguity_id: str) 
 # Deterministic deadline gate (R1 P1-1)
 # ---------------------------------------------------------------------------
 
+#: Post-specialist reserve: after the specialist returns, the
+#: orchestrator still needs validate + atomic promote + main-GLM final
+#: T-2 decision/checkpoint time inside the SAME tick (R2 P1-2).
+T2_POST_RETURN_RESERVE_SECONDS = 120
+
+
 def t2_escalation_gate(
     *,
     enabled: bool,
@@ -1330,18 +1336,21 @@ def t2_escalation_gate(
     kickoff: datetime,
     now: datetime,
     minimum_window_seconds: int,
-    tick_budget_remaining_seconds: float | None = None,
+    tick_budget_remaining_seconds: float,
     specialist_time_budget_seconds: int = 300,
+    post_return_reserve_seconds: int = T2_POST_RETURN_RESERVE_SECONDS,
 ) -> tuple[bool, str, float]:
     """Deterministic deadline gate for any T-2 K3 escalation spawn.
 
     The cutoff is AUTHORITATIVE: computed from the durable T-2 job's
     kickoff via the canonical ``trader.automation.t2_usable_until``
-    (kickoff − 60s) — never Agent-supplied. Both the trading window and
-    (when provided) the current dispatcher tick budget must accommodate
-    the bounded specialist ``time_budget``. Returns
-    ``(allowed, reason, time_budget_seconds)``; failing the gate means
-    DO NOT SPAWN: existing T-2 fail-closed / no-trade semantics apply.
+    (kickoff − 60s) — never Agent-supplied. The current dispatcher tick
+    budget is REQUIRED (no None fail-open) and must accommodate the
+    specialist budget PLUS the post-return reserve (validate/promote/
+    final-decision), so a spawn can never consume the whole tick.
+    Returns ``(allowed, reason, time_budget_seconds)``; failing the gate
+    means DO NOT SPAWN: existing T-2 fail-closed / no-trade semantics
+    apply.
     """
     from trader.automation import t2_usable_until
 
@@ -1349,6 +1358,14 @@ def t2_escalation_gate(
         return False, "t2_escalation disabled (default-off)", 0
     if kickoff.tzinfo is None or now.tzinfo is None:
         raise T2EscalationError("kickoff and now must be timezone-aware")
+    if tick_budget_remaining_seconds is None:
+        # fail closed: the tick budget is a required input, never optional
+        return (
+            False,
+            "tick budget gate: tick_budget_remaining_seconds is required "
+            "(no None fail-open) — DO NOT SPAWN",
+            0,
+        )
     cutoff = t2_usable_until(kickoff)
     remaining = (cutoff - now).total_seconds()
     required = max(minimum_window_seconds, specialist_time_budget_seconds)
@@ -1361,23 +1378,29 @@ def t2_escalation_gate(
             "DO NOT SPAWN, fail-closed/no-trade semantics apply",
             0,
         )
-    if (
-        tick_budget_remaining_seconds is not None
-        and tick_budget_remaining_seconds < specialist_time_budget_seconds
-    ):
+    tick_needed = specialist_time_budget_seconds + post_return_reserve_seconds
+    if tick_budget_remaining_seconds < tick_needed:
         return (
             False,
             f"tick budget gate: remaining {tick_budget_remaining_seconds:.0f}s "
-            f"< specialist budget {specialist_time_budget_seconds}s — "
+            f"< specialist budget {specialist_time_budget_seconds}s + "
+            f"post-return reserve {post_return_reserve_seconds}s — "
             "DO NOT SPAWN",
             0,
         )
-    # bounded budget: never let the specialist outlive either window
-    budget = int(min(remaining - 60, specialist_time_budget_seconds))
+    # bounded budget: never outlive the trading window, the tick window
+    # (minus reserve), or the configured specialist budget
+    budget = int(
+        min(
+            remaining - 60,
+            specialist_time_budget_seconds,
+            tick_budget_remaining_seconds - post_return_reserve_seconds,
+        )
+    )
     if budget <= 0:
         return (
             False,
-            "deadline gate: no positive budget after cutoff margin — "
+            "deadline gate: no positive budget after reserves — "
             "DO NOT SPAWN",
             0,
         )
@@ -1419,6 +1442,35 @@ def _reject_nested_decision_keys(node: object, path: str) -> None:
     elif isinstance(node, list):
         for index, item in enumerate(node):
             _reject_nested_decision_keys(item, f"{path}[{index}]")
+
+
+#: Strict allowlist schema (R2 P1-3): ambiguity evidence ONLY — any
+#: field outside these names is rejected (extra="forbid" semantics),
+#: so real decision keys (approve_trade/no_trade/veto_reasons/
+#: recommendation/...) can never ride along nested or top-level.
+class _T2ResolutionSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    url: str = Field(min_length=1)
+    published_at: str = Field(min_length=1)
+    note: str | None = None
+
+
+class _T2ResolutionBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    summary: str = Field(min_length=1)
+    sources: list[_T2ResolutionSource] = Field(min_length=1)
+
+
+class _T2ResolutionEnvelope(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    market_id: str = Field(min_length=1)
+    ambiguity_id: str = Field(min_length=1)
+    ambiguity_class: str = Field(min_length=1)
+    resolved: bool
+    resolution: _T2ResolutionBody | None = None
 
 
 def validate_t2_resolution(
@@ -1465,6 +1517,18 @@ def validate_t2_resolution(
         raise T2EscalationError(f"staged resolution unreadable: {exc}") from exc
     if not isinstance(payload, dict):
         raise T2EscalationError("staged resolution must be a JSON object")
+
+    # R2 P1-3: strict allowlist schema — anything outside the contract
+    # (including real decision keys like approve_trade/no_trade) fails
+    # closed BEFORE identity checks.
+    try:
+        _T2ResolutionEnvelope.model_validate(payload)
+    except Exception as exc:
+        raise T2EscalationError(
+            "resolution envelope rejected by strict allowlist schema "
+            "(extra fields / decision-shaped extras forbidden): "
+            f"{getattr(exc, 'title', exc)}"
+        ) from exc
 
     if payload.get("market_id") != expected_market_id:
         raise T2EscalationError(
@@ -1589,14 +1653,16 @@ def validate_t2_task_identity(
     subject_id: str,
     ambiguity_id: str,
     market_id: str,
+    expected_workflow_id: str,
     workflow_id: str | None = None,
 ) -> str | None:
     """Deterministic identity check for --t2-escalation CLI mode.
 
     Returns an error string, or None when every rule passes:
     phase == t2_escalation; task_id == ``<ambiguity_id>-a<attempt>``
-    with positive attempt; subject_id == market_id; the ambiguity_id
-    inside task_id matches the expected ambiguity.
+    with positive attempt; subject_id == market_id; the record's
+    workflow_id must be present and equal the expected OWNING T-2
+    workflow (R2 P1-4 — no None fail-open, no wrong-workflow rows).
     """
     if phase != "t2_escalation":
         return "t2 escalation ledger records must have phase=t2_escalation"
@@ -1606,6 +1672,8 @@ def validate_t2_task_identity(
         return "task_id must be <ambiguity_id>-a<attempt>"
     if subject_id != market_id:
         return "subject_id must equal the escalated market_id"
-    if workflow_id is not None and not workflow_id.strip():
-        return "workflow_id, when provided, must be non-empty"
+    if not workflow_id or not workflow_id.strip():
+        return "workflow_id is required (owning T-2 workflow binding)"
+    if workflow_id != expected_workflow_id:
+        return "workflow_id does not match the owning T-2 workflow"
     return None

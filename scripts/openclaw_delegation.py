@@ -103,6 +103,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--t2-ambiguity-id",
         help="escalated ambiguity id (--t2-escalation mode)",
     )
+    parser.add_argument(
+        "--t2-workflow",
+        help="owning T-2 workflow id (--t2-escalation mode, required)",
+    )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument(
         "--record-json",
@@ -157,10 +161,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error: {exc} (input redacted)", file=sys.stderr)
             return 2
     elif args.t2_escalation is not None:
-        if not args.t2_market or not args.t2_ambiguity_id:
+        if not args.t2_market or not args.t2_ambiguity_id or not args.t2_workflow:
             print(
-                "error: --t2-escalation requires --t2-market and "
-                "--t2-ambiguity-id (input redacted)",
+                "error: --t2-escalation requires --t2-market, "
+                "--t2-ambiguity-id and --t2-workflow (input redacted)",
                 file=sys.stderr,
             )
             return 2
@@ -171,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
                 subject_id=record.subject_id,
                 ambiguity_id=args.t2_ambiguity_id,
                 market_id=args.t2_market,
+                expected_workflow_id=args.t2_workflow,
                 workflow_id=record.workflow_id,
             )
             if error is not None:

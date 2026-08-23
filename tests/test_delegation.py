@@ -1816,6 +1816,7 @@ def test_t2_gate_disabled_by_default() -> None:
         enabled=True, t2_escalation=False,
         kickoff=_T2_KICKOFF, now=_T2_NOW,
         minimum_window_seconds=900,
+        tick_budget_remaining_seconds=800,
     )
     assert allowed is False and "disabled" in reason
 
@@ -1828,9 +1829,23 @@ def test_t2_gate_uses_canonical_cutoff_from_kickoff() -> None:
         enabled=True, t2_escalation=True,
         kickoff=_T2_KICKOFF, now=_T2_NOW,
         minimum_window_seconds=900,
+        tick_budget_remaining_seconds=800,
     )
     assert allowed is True
     assert budget > 0
+
+
+def test_t2_gate_requires_tick_budget_no_none_fail_open() -> None:
+    # R2 P1-2: None tick budget must fail closed, never skip the check
+    from trader.delegation import t2_escalation_gate
+
+    allowed, reason, _ = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        kickoff=_T2_KICKOFF, now=_T2_NOW,
+        minimum_window_seconds=900,
+        tick_budget_remaining_seconds=None,
+    )
+    assert allowed is False and "required" in reason
 
 
 def test_t2_gate_blocks_when_window_insufficient() -> None:
@@ -1842,6 +1857,7 @@ def test_t2_gate_blocks_when_window_insufficient() -> None:
         enabled=True, t2_escalation=True,
         kickoff=_T2_KICKOFF, now=late,
         minimum_window_seconds=900,
+        tick_budget_remaining_seconds=800,
     )
     assert allowed is False and "DO NOT SPAWN" in reason
 
@@ -1849,14 +1865,28 @@ def test_t2_gate_blocks_when_window_insufficient() -> None:
 def test_t2_gate_blocks_when_tick_budget_insufficient() -> None:
     from trader.delegation import t2_escalation_gate
 
+    # exact boundary: budget == specialist (no reserve) must BLOCK
     allowed, reason, _ = t2_escalation_gate(
         enabled=True, t2_escalation=True,
         kickoff=_T2_KICKOFF, now=_T2_NOW,
         minimum_window_seconds=900,
-        tick_budget_remaining_seconds=120,  # < specialist budget 300
+        tick_budget_remaining_seconds=300,  # == specialist 300
         specialist_time_budget_seconds=300,
+        post_return_reserve_seconds=120,
     )
     assert allowed is False and "tick budget" in reason
+    # exact boundary pass: budget == specialist + reserve
+    allowed, reason, budget = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        kickoff=_T2_KICKOFF, now=_T2_NOW,
+        minimum_window_seconds=900,
+        tick_budget_remaining_seconds=420,  # == 300 + 120
+        specialist_time_budget_seconds=300,
+        post_return_reserve_seconds=120,
+    )
+    assert allowed is True
+    # bounded by tick remaining minus reserve
+    assert budget <= 300
 
 
 def test_t2_gate_budget_bounded_by_cutoff() -> None:
@@ -1866,6 +1896,7 @@ def test_t2_gate_budget_bounded_by_cutoff() -> None:
         enabled=True, t2_escalation=True,
         kickoff=_T2_KICKOFF, now=_T2_NOW,
         minimum_window_seconds=900,
+        tick_budget_remaining_seconds=800,
         specialist_time_budget_seconds=300,
     )
     assert 0 < budget <= 300
@@ -1979,6 +2010,27 @@ def test_t2_unknown_ambiguity_class_rejected(tmp_path: Path) -> None:
                   question="whatever")
 
 
+def test_t2_real_decision_keys_rejected_by_strict_schema(tmp_path: Path) -> None:
+    # R2 P1-3: canonical T-2 decision field names must fail closed via
+    # the strict allowlist (extra=forbid), nested or top-level.
+    from trader.delegation import T2EscalationError
+
+    for nested in (
+        {"approve_trade": True},
+        {"no_trade": False},
+        {"veto_reasons": ["x"]},
+        {"recommendation": "BET HOME"},
+    ):
+        payload = _valid_t2_resolution()
+        payload["resolution"].update(nested)
+        with pytest.raises(T2EscalationError, match="allowlist schema"):
+            _validate(tmp_path, payload)
+    payload = _valid_t2_resolution()
+    payload["approve_trade"] = True
+    with pytest.raises(T2EscalationError, match="allowlist schema"):
+        _validate(tmp_path, payload)
+
+
 def test_t2_nested_decision_fields_rejected(tmp_path: Path) -> None:
     # R1 P1-3: recursive firewall — nested decision keys must fail closed
     from trader.delegation import T2EscalationError
@@ -1992,7 +2044,7 @@ def test_t2_nested_decision_fields_rejected(tmp_path: Path) -> None:
     ):
         payload = _valid_t2_resolution()
         payload["resolution"].update(nested)
-        with pytest.raises(T2EscalationError, match="decision-authority"):
+        with pytest.raises(T2EscalationError, match="allowlist schema|decision-authority"):
             _validate(tmp_path, payload)
 
 
@@ -2002,7 +2054,7 @@ def test_t2_top_level_decision_fields_rejected(tmp_path: Path) -> None:
     for key in ("ranking", "veto", "confidence", "order"):
         payload = _valid_t2_resolution()
         payload[key] = "override"
-        with pytest.raises(T2EscalationError, match="decision-authority"):
+        with pytest.raises(T2EscalationError, match="allowlist schema|decision-authority"):
             _validate(tmp_path, payload)
 
 
@@ -2020,7 +2072,7 @@ def test_t2_resolved_without_sources_rejected(tmp_path: Path) -> None:
 
     payload = _valid_t2_resolution()
     payload["resolution"]["sources"] = []
-    with pytest.raises(T2EscalationError, match="at least one source"):
+    with pytest.raises(T2EscalationError, match="allowlist schema|at least one source"):
         _validate(tmp_path, payload)
 
 
@@ -2054,31 +2106,33 @@ def test_t2_unresolved_resolution_valid(tmp_path: Path) -> None:
 
 
 def _run_t2_cli(tmp_path: Path, record: dict, ambiguity_id: str,
-                market: str) -> int:
+                market: str, workflow: str = "wf-test-1") -> int:
     import subprocess
     import sys as _sys
 
     repo_root = Path(__file__).resolve().parents[1]
-    proc = subprocess.run(
-        [
-            _sys.executable,
-            str(repo_root / "scripts" / "openclaw_delegation.py"),
-            "--t2-escalation",
-            "--t2-market", market,
-            "--t2-ambiguity-id", ambiguity_id,
-            "--data-dir", str(tmp_path / "data"),
-            "--record-json", json.dumps(record),
-        ],
-        capture_output=True, text=True, cwd=str(repo_root),
-    )
+    args = [
+        _sys.executable,
+        str(repo_root / "scripts" / "openclaw_delegation.py"),
+        "--t2-escalation",
+        "--t2-market", market,
+        "--t2-ambiguity-id", ambiguity_id,
+        "--data-dir", str(tmp_path / "data"),
+        "--record-json", json.dumps(record),
+    ]
+    if workflow is not None:
+        args += ["--t2-workflow", workflow]
+    proc = subprocess.run(args, capture_output=True, text=True, cwd=str(repo_root))
     return proc.returncode
 
 
-def _t2_record(ambiguity_id: str, market: str, attempt: int = 1) -> dict:
+def _t2_record(ambiguity_id: str, market: str, attempt: int = 1,
+               workflow: str | None = "wf-test-1") -> dict:
     return _valid_record(
         task_id=f"{ambiguity_id}-a{attempt}",
         phase="t2_escalation",
         subject_id=market,
+        workflow_id=workflow,
     ).model_dump()
 
 
@@ -2118,6 +2172,48 @@ def test_cli_t2_retry_attempts_distinguishable(tmp_path: Path) -> None:
     assert {json.loads(line)["task_id"] for line in lines} == {
         f"{amb}-a1", f"{amb}-a2",
     }
+
+
+def test_cli_t2_mode_rejects_missing_workflow_binding(tmp_path: Path) -> None:
+    # R2 P1-4: no workflow_id in the record (and/or --t2-workflow) → refusal
+    amb = _ambiguity_id()
+    record = _t2_record(amb, "3435015", workflow=None)
+    assert _run_t2_cli(tmp_path, record, amb, "3435015") == 2
+
+
+def test_cli_t2_mode_rejects_wrong_workflow(tmp_path: Path) -> None:
+    amb = _ambiguity_id()
+    record = _t2_record(amb, "3435015", workflow="wf-other")
+    assert _run_t2_cli(tmp_path, record, amb, "3435015") == 2
+
+
+def test_cli_t2_mode_accepts_correct_workflow(tmp_path: Path) -> None:
+    amb = _ambiguity_id()
+    assert _run_t2_cli(
+        tmp_path, _t2_record(amb, "3435015"), amb, "3435015",
+        workflow="wf-test-1",
+    ) == 0
+
+
+def test_prompts_pin_ambiguity_keyed_staging_path() -> None:
+    # R2 P1-1: both prompts must match t2_staging_path() shape
+    from trader.delegation import t2_staging_path
+
+    expected = "data/t2-escalations/.staging/<market_id>/<ambiguity_id>.json"
+    for name in ("t2-dispatch.md", "specialist-delegation.md"):
+        prompt = (
+            Path(__file__).resolve().parents[1]
+            / "openclaw" / "prompts" / name
+        ).read_text(encoding="utf-8")
+        assert ".staging/<market_id>/<ambiguity_id>.json" in prompt.replace(
+            "data/t2-escalations/", ""
+        ) or expected in prompt, name
+    # sanity: implementation actually uses that shape
+    assert "<market_id>" not in str(
+        t2_staging_path("data", "m1", "amb-0123456789abcdef")
+    ) and "m1/amb-0123456789abcdef.json" in str(
+        t2_staging_path("data", "m1", "amb-0123456789abcdef")
+    )
 
 
 def test_cli_t2_mode_requires_market_and_ambiguity(tmp_path: Path) -> None:

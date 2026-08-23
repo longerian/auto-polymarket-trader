@@ -86,7 +86,7 @@
      5. escalation 失败/超时（§8.5）→ 返回主流程，按现有 evidence +
         cutoff 做 fail-closed decision，不允许无限 retry 越过 cutoff
      6. **ledger writer（确定性命令，绕过即违规）**：每次尝试经
-        `python scripts/openclaw_delegation.py --t2-escalation --t2-market <market_id> --t2-ambiguity-id <ambiguity_id> --record-json '<JSON>'`
+        `python scripts/openclaw_delegation.py --t2-escalation --t2-market <market_id> --t2-ambiguity-id <ambiguity_id> --t2-workflow <所属 T-2 workflow id> --record-json '<JSON>'`
         写入 `data/t2-escalations/delegations.jsonl`（append-only
         attempt ledger：task_id=`<ambiguity_id>-a<attempt>`、
         phase=t2_escalation、subject_id=market_id、workflow_id=所属
