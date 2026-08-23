@@ -144,16 +144,42 @@ _SECRET_FIELD_NAME_PATTERN = re.compile(
     re.IGNORECASE,
 )
 
+#: Fields where long opaque-looking strings are legitimate identifiers,
+#: paths, or model refs — the opaque-token heuristic must skip them
+#: (R3 P2: 40+ char task_id/subject_id/workflow_id/output_artifact false
+#: positives). Explicit credential patterns (sk-/Bearer/assignment) still
+#: apply to ALL fields unconditionally.
+_OPAQUE_EXEMPT_FIELDS = frozenset(
+    {
+        "task_id",
+        "phase",
+        "subject_id",
+        "run_id",
+        "workflow_id",
+        "requested_model",
+        "effective_model",
+        "output_artifact",
+    }
+)
 
-def _secret_like_category(value: object) -> str | None:
+
+def _secret_like_category(
+    value: object, *, opaque_exempt: bool = False
+) -> str | None:
     """Return the secret-like CATEGORY for ``value``, or ``None``.
 
     Never returns (and never materializes elsewhere) the matched
     substring: the rejection path must not echo the secret.
+
+    ``opaque_exempt`` skips only the heuristic long-opaque-token pattern;
+    the explicit credential patterns (api_key_prefix, bearer_token,
+    credential_assignment) always run.
     """
     if not isinstance(value, str):
         return None
     for pattern, category in _SECRET_VALUE_PATTERN_CATEGORIES:
+        if opaque_exempt and category == "opaque_credential":
+            continue
         if pattern.search(value):
             return category
     return None
@@ -196,7 +222,9 @@ class DelegationRecord(BaseModel):
                 raise ValueError(
                     f"delegation record field name '{name}' is secret-like"
                 )
-            category = _secret_like_category(value)
+            category = _secret_like_category(
+                value, opaque_exempt=name in _OPAQUE_EXEMPT_FIELDS
+            )
             if category:
                 # Field name + category ONLY; echoing the matched value
                 # would put the secret into the error/stderr (R1 review).
@@ -208,7 +236,13 @@ class DelegationRecord(BaseModel):
 
     @model_validator(mode="after")
     def cross_field_consistency(self) -> DelegationRecord:
-        """Pin cross-field invariants to prevent contradictory audit facts (R2)."""
+        """Pin cross-field invariants to prevent contradictory audit facts (R2/R3).
+
+        Distinguishes "fallback happened" (fallback_used/fallback_layer) from
+        "terminal failure reason": terminal failure statuses may carry
+        fallback_reason with fallback_layer=none, because the reason documents
+        the terminal provider failure bucket, not a fallback.
+        """
         # Fallback layer and used flag must be consistent.
         has_fallback = self.fallback_layer != FallbackLayer.NONE
         if self.fallback_used != has_fallback:
@@ -216,17 +250,32 @@ class DelegationRecord(BaseModel):
                 f"fallback_used={self.fallback_used} must match "
                 f"fallback_layer={self.fallback_layer.value}"
             )
-        # Fallback reason only meaningful when fallback_used=true.
-        if not self.fallback_used and self.fallback_reason is not None:
-            raise ValueError(
-                f"fallback_reason={self.fallback_reason.value} but fallback_used=false"
-            )
-        # COMPLETED_VALID must have validation_result="valid".
+        # Fallback reason is meaningful when a fallback happened, or when the
+        # status is a terminal failure (documents the failure bucket, R3 P1-2).
+        # Only clean/no-fallback successes must not carry one.
+        terminal_failure = self.status in (
+            DelegationStatus.FAILED_PROVIDER,
+            DelegationStatus.TIMED_OUT,
+            DelegationStatus.CANCELLED_DEADLINE,
+        )
+        if not self.fallback_used and not terminal_failure:
+            if self.fallback_reason is not None:
+                raise ValueError(
+                    f"fallback_reason={self.fallback_reason.value} on status="
+                    f"{self.status.value} without fallback or terminal failure"
+                )
+        # COMPLETED_VALID must have validation_result="valid" (and vice versa).
         if self.status == DelegationStatus.COMPLETED_VALID:
             if self.validation_result != "valid":
                 raise ValueError(
                     f"status=COMPLETED_VALID requires validation_result='valid', "
                     f"got validation_result={self.validation_result}"
+                )
+        if self.validation_result == "valid":
+            if self.status != DelegationStatus.COMPLETED_VALID:
+                raise ValueError(
+                    f"validation_result='valid' requires status=COMPLETED_VALID, "
+                    f"got status={self.status.value}"
                 )
         # COMPLETED_INVALID must not claim validation_result="valid".
         if self.status == DelegationStatus.COMPLETED_INVALID:
@@ -234,11 +283,25 @@ class DelegationRecord(BaseModel):
                 raise ValueError(
                     f"status=COMPLETED_INVALID contradicts validation_result='valid'"
                 )
-        # SEMANTIC_RETRY should only be flagged when fallback_layer=semantic_retry.
-        if self.fallback_layer == FallbackLayer.SEMANTIC_RETRY:
-            if self.effective_model != "GLM":
+        # native_provider fallback: requested/effective must differ and the
+        # effective model must be the authoritative GLM ref (R3).
+        if self.fallback_layer == FallbackLayer.NATIVE_PROVIDER:
+            if self.effective_model == self.requested_model:
                 raise ValueError(
-                    f"semantic_retry fallback requires effective_model=GLM, got {self.effective_model}"
+                    "native_provider fallback requires effective_model != requested_model"
+                )
+            if self.effective_model != GLM_FALLBACK_MODEL_REF:
+                raise ValueError(
+                    f"native_provider fallback requires effective_model="
+                    f"{GLM_FALLBACK_MODEL_REF}, got {self.effective_model}"
+                )
+        # semantic_retry fallback: effective model must be the authoritative
+        # GLM ref (machine identity, not the display label, R3 P1-1).
+        if self.fallback_layer == FallbackLayer.SEMANTIC_RETRY:
+            if self.effective_model != GLM_FALLBACK_MODEL_REF:
+                raise ValueError(
+                    f"semantic_retry fallback requires effective_model="
+                    f"{GLM_FALLBACK_MODEL_REF}, got {self.effective_model}"
                 )
         return self
 
