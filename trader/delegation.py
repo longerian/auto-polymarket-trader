@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import date
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
@@ -647,11 +648,67 @@ def hindsight_ledger_path(data_dir: str | Path, review_date: str) -> Path:
     (R2 P1-2: an attempt ledger must not silently dedupe).
     ``review_date`` must match ``YYYY-MM-DD``.
     """
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_date):
+    try:
+        parsed_date = date.fromisoformat(review_date)
+    except ValueError as exc:
         raise ValueError(
-            "review_date must be YYYY-MM-DD"
+            "review_date must be a real calendar date in YYYY-MM-DD form"
+        ) from exc
+    if parsed_date.isoformat() != review_date:
+        raise ValueError(
+            "review_date must be a real calendar date in YYYY-MM-DD form"
         )
     return hindsight_gaps_root(data_dir) / f"delegations-{review_date}.jsonl"
+
+
+#: Canonical hindsight task_id format (R3 ledger identity):
+#: ``<YYYY-MM-DD>-hindsight-<market_id>-a<attempt>`` — the attempt
+#: suffix makes retry rows uniquely identifiable in the append-only
+#: attempt ledger.
+HINDSIGHT_TASK_ID_PATTERN = (
+    r"(?P<date>\d{4}-\d{2}-\d{2})"
+    r"-hindsight-(?P<market_id>[^/\s]+)"
+    r"-a(?P<attempt>[1-9]\d*)"
+)
+
+
+def hindsight_task_id(review_date: str, market_id: str, attempt: int) -> str:
+    """Build a canonical hindsight task_id with explicit attempt."""
+    if attempt < 1:
+        raise ValueError("attempt must be >= 1")
+    # validate date through the ledger path helper (same rule)
+    hindsight_ledger_path(".", review_date)
+    return f"{review_date}-hindsight-{market_id}-a{attempt}"
+
+
+def validate_hindsight_task_identity(
+    *, task_id: str, phase: str, subject_id: str, review_date: str
+) -> None:
+    """Deterministic cross-check for --hindsight-date CLI mode (R3).
+
+    The record must be a hindsight_attribution task whose task_id date
+    matches the ledger date, whose subject_id equals the market_id in
+    the task_id, and whose attempt suffix is a positive integer.
+    """
+    if phase != "hindsight_attribution":
+        raise ValueError(
+            "hindsight ledger records must have phase=hindsight_attribution"
+        )
+    match = re.fullmatch(HINDSIGHT_TASK_ID_PATTERN, task_id)
+    if match is None:
+        raise ValueError(
+            "task_id must match <YYYY-MM-DD>-hindsight-<market_id>-a<attempt>"
+        )
+    # ledger date itself already validated by hindsight_ledger_path
+    hindsight_ledger_path(".", review_date)
+    if match.group("date") != review_date:
+        raise ValueError(
+            "task_id date does not match --hindsight-date ledger date"
+        )
+    if match.group("market_id") != subject_id:
+        raise ValueError(
+            "task_id market_id does not match subject_id"
+        )
 
 
 def validate_hindsight_attribution(

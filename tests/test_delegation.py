@@ -1109,8 +1109,9 @@ def test_cli_hindsight_mode_writes_validated_row(tmp_path: Path) -> None:
     repo_root = Path(__file__).resolve().parents[1]
     data_dir = tmp_path / "data"
     record = _valid_record(
-        task_id="2026-08-23-hindsight-3435015",
+        task_id="2026-08-23-hindsight-3435015-a1",
         phase="hindsight_attribution",
+        subject_id="3435015",
     ).model_dump()
     proc = subprocess.run(
         [
@@ -1131,7 +1132,7 @@ def test_cli_hindsight_mode_writes_validated_row(tmp_path: Path) -> None:
     ledger = data_dir / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
     lines = ledger.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 1
-    assert "2026-08-23-hindsight-3435015" in lines[0]
+    assert "2026-08-23-hindsight-3435015-a1" in lines[0]
 
 
 def test_cli_hindsight_mode_rejects_secret_row_no_leak_no_file(tmp_path: Path) -> None:
@@ -1141,8 +1142,9 @@ def test_cli_hindsight_mode_rejects_secret_row_no_leak_no_file(tmp_path: Path) -
     repo_root = Path(__file__).resolve().parents[1]
     data_dir = tmp_path / "data"
     record = _valid_record(
-        task_id="2026-08-23-hindsight-3435015",
+        task_id="2026-08-23-hindsight-3435015-a1",
         phase="hindsight_attribution",
+        subject_id="3435015",
     ).model_dump()
     record["error_class"] = "sk-abcdefghijklmnop1234"
     proc = subprocess.run(
@@ -1207,3 +1209,74 @@ def test_daily_review_pins_exclusive_cognition_and_consume_before_analyzed() -> 
     assert "不得手写 JSONL 绕过" in text
     # append-only attempt semantics, not idempotent.
     assert "不是幂等追加" in text or "append-only" in text
+
+
+# R3 (5001794520) regressions
+def _run_hindsight_cli(tmp_path: Path, record: dict, date: str = "2026-08-23") -> int:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            date,
+            "--data-dir",
+            str(tmp_path / "data"),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    return proc.returncode
+
+
+def test_cli_hindsight_mode_rejects_wrong_phase(tmp_path: Path) -> None:
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015-a1",
+        phase="t24_research",
+        subject_id="3435015",
+    ).model_dump()
+    assert _run_hindsight_cli(tmp_path, record) == 2
+
+
+def test_cli_hindsight_mode_rejects_task_date_mismatch(tmp_path: Path) -> None:
+    record = _valid_record(
+        task_id="2026-08-22-hindsight-3435015-a1",
+        phase="hindsight_attribution",
+        subject_id="3435015",
+    ).model_dump()
+    assert _run_hindsight_cli(tmp_path, record) == 2
+
+
+def test_cli_hindsight_mode_rejects_subject_mismatch(tmp_path: Path) -> None:
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015-a1",
+        phase="hindsight_attribution",
+        subject_id="9999999",
+    ).model_dump()
+    assert _run_hindsight_cli(tmp_path, record) == 2
+
+
+def test_cli_hindsight_retry_attempts_are_distinguishable(tmp_path: Path) -> None:
+    for attempt in (1, 2):
+        record = _valid_record(
+            task_id=f"2026-08-23-hindsight-3435015-a{attempt}",
+            phase="hindsight_attribution",
+            subject_id="3435015",
+        ).model_dump()
+        assert _run_hindsight_cli(tmp_path, record) == 0
+    ledger = (
+        tmp_path / "data" / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    )
+    lines = ledger.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+    task_ids = {json.loads(line)["task_id"] for line in lines}
+    assert task_ids == {
+        "2026-08-23-hindsight-3435015-a1",
+        "2026-08-23-hindsight-3435015-a2",
+    }

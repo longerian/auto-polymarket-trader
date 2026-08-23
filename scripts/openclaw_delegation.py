@@ -41,6 +41,7 @@ from trader.delegation import (  # noqa: E402
     default_ledger_path,
     hindsight_ledger_path,
     record_from_mapping,
+    validate_hindsight_task_identity,
 )
 
 
@@ -115,6 +116,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.hindsight_date is not None:
         try:
             ledger = hindsight_ledger_path(args.data_dir, args.hindsight_date)
+            validate_hindsight_task_identity(
+                task_id=record.task_id,
+                phase=record.phase,
+                subject_id=record.subject_id,
+                review_date=args.hindsight_date,
+            )
         except ValueError as exc:
             print(f"error: {exc} (input redacted)", file=sys.stderr)
             return 2
