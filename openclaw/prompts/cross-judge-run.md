@@ -55,13 +55,15 @@ envelope = render_judge_envelope(case, judge_id=..., requested_model=..., cutoff
 ```json
 {
   "case_id": "...", "judge_id": "judge-a", "session_id": "<spawn session>",
-  "requested_model": "kimi/k3", "effective_model": "<resolvedModel>",
+  "requested_model": "kimi/k3", "effective_model": "<externally-bound runtime effective model>",
   "fallback_used": false, "fallback_layer": "none", "fallback_reason": null,
   "template_version": "<get_judge_template_version()>",
   "validation_result": "valid", "label": "...", "confidence": 0.9,
   "started_at": "...", "finished_at": "...", "elapsed_seconds": 12
 }
 ```
+
+`effective_model` 必须来自 Step 3 的外部 runtime evidence 绑定；不得仅使用 spawn `resolvedModel`，也不得仅相信模型自报。
 
 ## Step 5 — deterministic adjudication（canonical authority）
 
@@ -77,8 +79,11 @@ python scripts/adjudicate_cross_case.py \
 - **effective-model gate**：两 judge effective model 相同（如 requested K3
   fallback 成 GLM 对 GLM judge）→ Silver 转入 review
   （insufficient-independent-judges），不 retry 不 ping-pong
-- 产物：`data/cross-judge/results/<case_id>.json` + provenance 追加
-  `data/cross-judge/delegations.jsonl`
+- authoritative eval 产物复用既有 ResearchBench persistence：
+  `data/research-bench/judges/` + `data/research-bench/silver/` 或
+  `data/research-bench/review/`
+- supplemental provenance 仅追加到 `data/cross-judge/delegations.jsonl`；
+  `data/cross-judge/` 不拥有 Silver/review authority
 
 ## Step 6 — bench summary（可选，非权威）
 
