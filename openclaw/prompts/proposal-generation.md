@@ -72,16 +72,22 @@
     "references": ["data/evals/...", "memory/patterns/lessons-learned.md"]
   },
   "created_at": "2026-08-11T12:00:00Z",
-  "source": "openclaw-evolution-review"
+  "source": "k3-evolution-specialist（K3 specialist 路径）或 openclaw-evolution-review（主 GLM legacy 路径）——按调用路径选择"
 }
 ```
 
-## 提交流程
+## 提交流程（canonical — 唯一提交防火墙）
 
-1. 将 proposal 写入 JSON 文件
-2. 先 dry-run 验证：`python scripts/create_shadow_strategy.py --proposal <path> --dry-run`
-3. 确认无误后实际提交：`python scripts/create_shadow_strategy.py --proposal <path>`
+1. 将 proposal 写入 JSON 文件（schema 必须是 canonical #39
+   StrategyProposal，extra fields 会被 extra="forbid" 拒绝）
+2. 先 dry-run 验证：`python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --dry-run`
+3. 确认无误后实际提交：`python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db`
 4. 根据返回状态处理结果
+
+> ⚠️ 必须经过 submit_proposal.py 防火墙（内部含 #39 schema 验证 +
+> #41 budget 验证）；**禁止**直接调用 create_shadow_strategy.py 绕过。
+> `source` 按调用路径选择：K3 specialist 生成 = `k3-evolution-specialist`；
+> 主 GLM 生成 = `openclaw-evolution-review`（不要照抄示例的 K3 值）。
 
 ## 绝对禁止
 

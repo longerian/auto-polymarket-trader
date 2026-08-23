@@ -43,7 +43,34 @@ python scripts/run_evolution_review.py --db data/trader.db --config config.toml 
 
 ### 4. 生成 Proposal（仅在证据充分且无 active shadow 时）
 
-按照 `proposal-generation.md` 中的质量合约生成 proposal。
+**K3 specialist 委派（issue #77 Phase 3）——互斥 synthesis path**：
+进入本步前先执行确定性 gate（与 scan-12h/daily-review 同一模式，按
+机器结果分支，不靠记忆）：
+`python -c "from trader.config import load_config; k = load_config().k3_specialists; print('evolution-k3-on' if k.enabled and k.evolution_review else 'evolution-k3-off')"`
+- 输出 `evolution-k3-off`（默认）→ **按本 prompt 既有流程由本 session
+  直接 synthesis**（legacy 主 GLM 路径，行为与 master 相同；本 gated
+  条件块属已记录的 prompt drift）
+- 输出 `evolution-k3-on` → **主 GLM 不重复执行 synthesis cognition，
+  只做编排**，按 specialist-delegation.md §8 委派 `polymarket-specialist`
+  （1 authoritative evidence snapshot = 1 K3 task）：
+  1. spawn → K3 写 staging `data/evolution/.staging/<snapshot_id>.json`
+     （envelope：snapshot_id + synthesis + exact canonical #39 proposal，
+     见 specialist-delegation.md §8；snapshot_id 取 producer stderr 的
+     identity 行，禁止自造；inner proposal 的
+     `evidence.references` 必须精确包含
+     `data/evolution/snapshots/<snapshot_id>.json`，否则 validator
+     必拒）
+  2. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证 →
+     `promote_evolution_proposal` 原子 promote 到
+     `data/evolution/k3-proposals/<snapshot_id>.json`
+  3. 主 GLM **读取 promoted proposal**，继续走下方第 5 步既有提交防火墙
+     （submit_proposal --dry-run → 确认 → 提交）
+  4. K3 failure / validation failure → 本 run 无 proposal（§8.4），
+     不降低 evidence threshold、不绕 validator
+  - ledger：每 task 经
+    `python scripts/openclaw_delegation.py --evolution-snapshot <snapshot_id> --record-json '<JSON>'`
+    写入 `data/evolution/delegations.jsonl`（phase=evolution_review，
+    subject_id=snapshot_id，task_id=<snapshot_id>-a<attempt>）
 
 ### 5. 提交 Proposal
 

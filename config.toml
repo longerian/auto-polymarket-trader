@@ -46,6 +46,8 @@ enabled = false
 t24_research = true
 # Phase 2 rollout gate: independent of t24_research; default OFF.
 hindsight_attribution = false
+# Phase 3 rollout gate: evolution review synthesis delegation; default OFF.
+evolution_review = false
 
 [[strategies]]
 key = "football_1x2_coverage"

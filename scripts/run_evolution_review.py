@@ -32,6 +32,7 @@ from trader.evidence_watermark import (  # noqa: E402
     check_new_evidence_trigger,
     DEFAULT_WATERMARK_PATH,
 )
+from trader.delegation import persist_evolution_snapshot  # noqa: E402
 from trader.evolution_evidence import collect_evidence  # noqa: E402
 from trader.proposal_budget import MIN_RESOLVED_SAMPLES  # noqa: E402
 
@@ -205,9 +206,34 @@ def main() -> int:
     }
 
     rendered = json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n"
+
+    # Deterministic immutable snapshot identity (issue #77 Phase 3):
+    # snapshot_id is a pure content hash minted by the shared helper in
+    # trader.delegation — same content always yields the same identity;
+    # any content change yields a new one. The immutable snapshot is
+    # persisted under data/evolution/snapshots/ so later runs overwriting
+    # evidence-latest.json cannot destroy the audit trail.
+    snapshot_id = None
+    snapshot_path = None
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
+        snapshot_id, snapshot_path = persist_evolution_snapshot(
+            rendered, args.output.parent
+        )
+        # latest stays a plain copy/pointer; snapshots/ is the authority
         args.output.write_text(rendered, encoding="utf-8")
+
+    # Machine-readable identity line for the orchestrator (stderr keeps
+    # stdout clean for the evidence JSON itself).
+    print(
+        json.dumps(
+            {
+                "snapshot_id": snapshot_id,
+                "snapshot_path": str(snapshot_path) if snapshot_path else None,
+            }
+        ),
+        file=sys.stderr,
+    )
     print(rendered, end="")
 
     return 0
