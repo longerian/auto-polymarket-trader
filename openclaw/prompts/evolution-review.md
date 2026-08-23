@@ -54,7 +54,9 @@ python scripts/run_evolution_review.py --db data/trader.db --config config.toml 
   只做编排**，按 specialist-delegation.md §8 委派 `polymarket-specialist`
   （1 authoritative evidence snapshot = 1 K3 task）：
   1. spawn → K3 写 staging `data/evolution/.staging/<snapshot_id>.json`
-     （#39 schema + Phase 3 结构化 synthesis 字段）
+     （envelope：snapshot_id + synthesis + exact canonical #39 proposal，
+     见 specialist-delegation.md §8；snapshot_id 取 producer stderr 的
+     identity 行，禁止自造）
   2. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证 →
      `promote_evolution_proposal` 原子 promote 到
      `data/evolution/k3-proposals/<snapshot_id>.json`
@@ -63,8 +65,9 @@ python scripts/run_evolution_review.py --db data/trader.db --config config.toml 
   4. K3 failure / validation failure → 本 run 无 proposal（§8.4），
      不降低 evidence threshold、不绕 validator
   - ledger：每 task 经
-    `python scripts/openclaw_delegation.py --run <RUN_ID> --record-json '<JSON>'`
-    写入 run ledger（phase=evolution_review，subject_id=snapshot_id）
+    `python scripts/openclaw_delegation.py --evolution-snapshot <snapshot_id> --record-json '<JSON>'`
+    写入 `data/evolution/delegations.jsonl`（phase=evolution_review，
+    subject_id=snapshot_id，task_id=<snapshot_id>-a<attempt>）
 
 ### 5. 提交 Proposal
 

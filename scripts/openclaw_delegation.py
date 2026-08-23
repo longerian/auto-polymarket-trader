@@ -39,8 +39,10 @@ if str(PROJECT_ROOT) not in sys.path:
 from trader.delegation import (  # noqa: E402
     append_delegation_record,
     default_ledger_path,
+    evolution_ledger_path,
     hindsight_ledger_path,
     record_from_mapping,
+    validate_evolution_task_identity,
     validate_hindsight_task_identity,
 )
 
@@ -60,6 +62,14 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Phase 2 hindsight ledger date (YYYY-MM-DD); writes to "
             "data/hindsight-gaps/delegations-<date>.jsonl"
+        ),
+    )
+    mode.add_argument(
+        "--evolution-snapshot",
+        help=(
+            "Phase 3 evolution ledger snapshot id (evo-<16 hex>); writes "
+            "to data/evolution/delegations.jsonl (append-only attempt "
+            "ledger; task_id = <snapshot_id>-a<attempt>)"
         ),
     )
     parser.add_argument(
@@ -122,6 +132,21 @@ def main(argv: list[str] | None = None) -> int:
                 subject_id=record.subject_id,
                 review_date=args.hindsight_date,
             )
+        except ValueError as exc:
+            print(f"error: {exc} (input redacted)", file=sys.stderr)
+            return 2
+    elif args.evolution_snapshot is not None:
+        try:
+            ledger, identity_error = validate_evolution_task_identity(
+                task_id=record.task_id,
+                phase=record.phase,
+                subject_id=record.subject_id,
+                snapshot_id=args.evolution_snapshot,
+                data_dir=args.data_dir,
+            )
+            if identity_error is not None:
+                print(f"error: {identity_error} (input redacted)", file=sys.stderr)
+                return 2
         except ValueError as exc:
             print(f"error: {exc} (input redacted)", file=sys.stderr)
             return 2

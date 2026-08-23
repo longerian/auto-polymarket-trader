@@ -18,6 +18,7 @@ pattern cannot re-trigger proposals after it has been seen.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -205,9 +206,47 @@ def main() -> int:
     }
 
     rendered = json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n"
+
+    # Deterministic immutable snapshot identity (issue #77 Phase 3, R1 P1-2):
+    # snapshot_id is a pure content hash — same content always yields the
+    # same identity; any content change yields a new one. The immutable
+    # snapshot is persisted under data/evolution/snapshots/ so later runs
+    # overwriting evidence-latest.json cannot destroy the audit trail.
+    snapshot_digest = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+    snapshot_id = f"evo-{snapshot_digest[:16]}"
+
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
+        snapshots_dir = args.output.parent / "snapshots"
+        snapshots_dir.mkdir(parents=True, exist_ok=True)
+        snapshot_path = snapshots_dir / f"{snapshot_id}.json"
+        if snapshot_path.exists():
+            existing = snapshot_path.read_text(encoding="utf-8")
+            if existing != rendered:
+                # Content-addressed collision (practically impossible);
+                # fail loudly rather than silently rewrite history.
+                raise RuntimeError(
+                    f"snapshot content collision at {snapshot_path}"
+                )
+        else:
+            snapshot_path.write_text(rendered, encoding="utf-8")
+        # latest stays a plain copy/pointer; snapshots/ is the authority
         args.output.write_text(rendered, encoding="utf-8")
+    else:
+        snapshot_path = None
+
+    # Machine-readable identity line for the orchestrator (stderr keeps
+    # stdout clean for the evidence JSON itself).
+    print(
+        json.dumps(
+            {
+                "snapshot_id": snapshot_id,
+                "sha256": snapshot_digest,
+                "snapshot_path": str(snapshot_path) if snapshot_path else None,
+            }
+        ),
+        file=sys.stderr,
+    )
     print(rendered, end="")
 
     return 0

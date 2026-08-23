@@ -247,22 +247,37 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
 - specialist 只写 staging：
   `data/evolution/.staging/<snapshot_id>.json`
 
-### 输出契约（staged proposal artifact）
+### 输出契约（staged envelope artifact）
 
-- 遵守 #39 StrategyProposal schema 全部必填字段
-  （proposal_schema_version=1 / proposal_id / strategy_key / base_version /
-  hypothesis / falsification / changes / evidence / created_at / source）
-- `source` 必须为 `k3-evolution-specialist`（provenance 标记）
-- 必须携带 `snapshot_id`（等于它所综合的 evidence snapshot id）
-- Phase 3 结构化 synthesis 字段（§7.4 K3 responsibility）：
-  - `persistent_patterns[]`（非空，每条含 description；跨样本 persistent
-    pattern synthesis）
-  - `known_confounders[]`（已知混杂因素）
-  - `expected_effect`（预期效果，量化方向）
-- `changes` 必须是参数 override 的非空对象（禁止任何 config.toml prose）
-- `created_at` 必须 timezone-aware ISO timestamp
-- **禁止字段**（出现即 fail closed）：auto_promote / promote / lifecycle /
-  threshold_weaken / skip_validation / force
+staging 文件是一个 envelope（R1 5001882628 P1-1：promote 出去的
+submittable artifact 必须是 exact canonical StrategyProposal，不得自建
+schema）：
+
+```json
+{
+  "snapshot_id": "<producer 内容哈希 snapshot id，禁止自造>",
+  "synthesis": {
+    "persistent_patterns": [{"description": "..."}],
+    "known_confounders": ["..."],
+    "expected_effect": "..."
+  },
+  "proposal": {
+    ...exact canonical #39 StrategyProposal fields（extra="forbid"）...
+  }
+}
+```
+
+- `proposal` 内层：#39 StrategyProposal schema 全部必填字段，必须能被
+  真实 `trader.proposal.StrategyProposal.model_validate()` 接受（多了
+  任何 extra field 都会被拒）；`source` 必须为 `k3-evolution-specialist`
+- `snapshot_id`：只能取 `run_evolution_review.py` stderr 输出的
+  identity（内容 SHA-256 派生），**禁止自行发明**——validator 会核对
+  `data/evolution/snapshots/<snapshot_id>.json` 存在
+- `synthesis`：Phase 3 结构化字段（§7.4 K3 responsibility）——
+  persistent_patterns[]（非空，每条含 description）、
+  known_confounders[]、expected_effect
+- envelope **禁止字段**（出现即 fail closed）：auto_promote / promote /
+  lifecycle / threshold_weaken / skip_validation / force
 
 ### 编排层职责（main GLM）
 
@@ -274,13 +289,23 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
      自己做 synthesis（legacy 路径，行为与 master 相同）
    - `evolution-k3-on` → 主 GLM 只做编排（不重复 synthesis cognition），
      spawn K3 生成 staged proposal
-3. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证 →
-   `promote_evolution_proposal` 原子 promote 到
-   `data/evolution/k3-proposals/<snapshot_id>.json`
+3. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证
+   （含真实 StrategyProposal.model_validate + snapshot 存在性绑定）→
+   `promote_evolution_proposal` 原子 promote：写出 **canonical proposal
+   JSON** 到 `data/evolution/k3-proposals/<snapshot_id>.json`（该文件即
+   submit_proposal.py 的直接输入），成功后清理 staging
 4. promote 后主 GLM 读取 promoted proposal，仍必须走既有提交防火墙：
    `python scripts/submit_proposal.py ... --dry-run` → 确认 → 实际提交
 5. **绝不 auto promotion**；K3 failure → 本 run 无 proposal（§8.4），
    不降低 evidence threshold、不绕 validator
+
+### ledger writer（确定性命令，绕过即违规）
+
+- 每 task 一条 attempt row，经
+  `python scripts/openclaw_delegation.py --evolution-snapshot <snapshot_id> --record-json '<JSON>'`
+  写入 `data/evolution/delegations.jsonl`（append-only attempt ledger，
+  task_id = `<snapshot_id>-a<attempt>`，attempt 从 1 递增；subject_id =
+  snapshot_id；不得手写 JSONL 绕过 validator）
 
 ### forbidden_actions（Phase 3 新增显式项）
 

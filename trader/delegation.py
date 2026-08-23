@@ -875,22 +875,17 @@ EVOLUTION_DIRNAME = "evolution"
 EVOLUTION_STAGING_DIRNAME = ".staging"
 EVOLUTION_PROPOSALS_DIRNAME = "k3-proposals"
 
-#: Fields required in every staged K3 evolution proposal artifact.
-#: Mirrors the #39 StrategyProposal schema plus Phase 3 contract fields
-#: (persistent pattern synthesis, causal hypothesis, known confounders,
-#: expected effect, falsification condition — see issue #77 §7.4).
-EVOLUTION_PROPOSAL_REQUIRED_FIELDS = (
-    "proposal_schema_version",
-    "proposal_id",
-    "strategy_key",
-    "base_version",
-    "hypothesis",
-    "falsification",
-    "changes",
-    "evidence",
-    "created_at",
-    "source",
-    # Phase 3 structured-synthesis additions
+#: Envelope required fields for a staged K3 evolution artifact (R1 P1-1:
+#: the submittable payload must be an exact canonical StrategyProposal —
+#: no parallel schema, no drift).
+EVOLUTION_ENVELOPE_REQUIRED_FIELDS = (
+    "snapshot_id",
+    "synthesis",
+    "proposal",
+)
+
+#: Phase 3 structured synthesis fields (issue #77 §7.4 K3 responsibility).
+EVOLUTION_SYNTHESIS_REQUIRED_FIELDS = (
     "persistent_patterns",
     "known_confounders",
     "expected_effect",
@@ -931,6 +926,33 @@ def evolution_authoritative_path(data_dir: str | Path, snapshot_id: str) -> Path
     )
 
 
+def evolution_snapshot_path(data_dir: str | Path, snapshot_id: str) -> Path:
+    """Immutable evidence snapshot path produced by run_evolution_review."""
+    _require_clean_component(snapshot_id, "snapshot_id")
+    return (
+        Path(data_dir)
+        / EVOLUTION_DIRNAME
+        / "snapshots"
+        / f"{snapshot_id}.json"
+    )
+
+
+def validate_evolution_snapshot_binding(
+    data_dir: str | Path, snapshot_id: str
+) -> None:
+    """The expected snapshot must exist as an immutable artifact (R1 P1-2).
+
+    Snapshot ids are content hashes minted by the deterministic producer;
+    a task may only bind to a snapshot that actually exists on disk.
+    """
+    snapshot = evolution_snapshot_path(data_dir, snapshot_id)
+    if not snapshot.is_file():
+        raise EvolutionProposalValidationError(
+            f"evidence snapshot {snapshot} does not exist — snapshot_id "
+            "must come from run_evolution_review.py output, never invented"
+        )
+
+
 def _require_clean_component(value: str, name: str) -> None:
     if not value or not re.fullmatch(r"[A-Za-z0-9._-]+", value):
         raise ValueError(f"{name} must be a clean path component")
@@ -940,59 +962,54 @@ def validate_evolution_proposal(
     staging_path: str | Path,
     *,
     expected_snapshot_id: str,
+    data_dir: str | Path,
 ) -> dict[str, object]:
-    """Deterministic validation for a staged K3 evolution proposal.
+    """Deterministic validation for a staged K3 evolution proposal envelope.
+
+    Envelope shape (R1 P1-1)::
+
+        {
+          "snapshot_id": "<matches expected>",
+          "synthesis": {persistent_patterns, known_confounders, expected_effect},
+          "proposal": {exact canonical StrategyProposal fields}
+        }
 
     Fail-closed checks:
-    - parseable JSON object with all required fields;
-    - ``source`` must be the K3 evolution specialist marker (provenance);
-    - ``snapshot_id`` binding: the artifact must carry the evidence
-      snapshot id it synthesizes, matching the expected task snapshot;
-    - ``changes`` must be a non-empty object of parameter overrides
-      (never config.toml prose);
-    - no forbidden keys that would bypass the submit firewall
-      (auto-promotion, lifecycle, threshold-weakening hints);
-    - ``persistent_patterns`` non-empty and structured (cross-sample
-      synthesis is the point of the phase);
-    - timestamps timezone-aware.
+    - snapshot binding: expected snapshot must exist as an immutable
+      artifact, and the envelope snapshot_id must match it;
+    - the inner ``proposal`` must pass the REAL canonical
+      ``trader.proposal.StrategyProposal.model_validate()`` (single
+      schema authority — no parallel validator drift);
+    - ``proposal.source`` must be the K3 evolution specialist marker;
+    - structured synthesis fields present (non-empty persistent_patterns
+      with descriptions, known_confounders, expected_effect);
+    - forbidden envelope keys that would bypass the submit firewall
+      (auto_promote/promote/lifecycle/threshold_weaken/skip_validation/force).
 
-    Returns the validated payload. Raises
-    ``EvolutionProposalValidationError`` on any failure.
+    Returns ``{"synthesis": ..., "proposal": StrategyProposal}``.
     """
+    from trader.proposal import StrategyProposal
+
     path = Path(staging_path)
     try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        envelope = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         raise EvolutionProposalValidationError(
-            f"staged proposal unreadable/unparseable: {exc}"
+            f"staged artifact unreadable/unparseable: {exc}"
         ) from exc
-    if not isinstance(payload, dict):
-        raise EvolutionProposalValidationError("proposal must be a JSON object")
+    if not isinstance(envelope, dict):
+        raise EvolutionProposalValidationError("staged artifact must be a JSON object")
 
-    for field in EVOLUTION_PROPOSAL_REQUIRED_FIELDS:
-        if field not in payload or payload[field] in (None, "", [], {}):
-            raise EvolutionProposalValidationError(f"missing required field: {field}")
+    for field in EVOLUTION_ENVELOPE_REQUIRED_FIELDS:
+        if field not in envelope or envelope[field] in (None, "", [], {}):
+            raise EvolutionProposalValidationError(f"missing envelope field: {field}")
 
-    if payload["source"] != EVOLUTION_PROPOSAL_SOURCE:
+    # snapshot identity is producer-minted, never caller-invented
+    validate_evolution_snapshot_binding(data_dir, expected_snapshot_id)
+    if envelope["snapshot_id"] != expected_snapshot_id:
         raise EvolutionProposalValidationError(
-            f"source must be {EVOLUTION_PROPOSAL_SOURCE!r}"
-        )
-
-    if payload.get("snapshot_id") != expected_snapshot_id:
-        raise EvolutionProposalValidationError(
-            "snapshot_id does not match the delegated evidence snapshot "
-            "(task identity broken, fail closed)"
-        )
-
-    if payload["proposal_schema_version"] != 1:
-        raise EvolutionProposalValidationError(
-            "unsupported proposal_schema_version"
-        )
-
-    changes = payload["changes"]
-    if not isinstance(changes, dict) or not changes:
-        raise EvolutionProposalValidationError(
-            "changes must be a non-empty object of parameter overrides"
+            "envelope snapshot_id does not match the delegated evidence "
+            "snapshot (task identity broken, fail closed)"
         )
 
     forbidden = {
@@ -1003,18 +1020,25 @@ def validate_evolution_proposal(
         "skip_validation",
         "force",
     }
-    illegal = forbidden & set(payload)
+    illegal = forbidden & set(envelope)
     if illegal:
         raise EvolutionProposalValidationError(
-            f"forbidden keys present (submit firewall cannot be bypassed): "
+            f"forbidden envelope keys (submit firewall cannot be bypassed): "
             f"{sorted(illegal)}"
         )
 
-    patterns = payload["persistent_patterns"]
-    if not isinstance(patterns, list) or not patterns:
+    synthesis = envelope["synthesis"]
+    if not isinstance(synthesis, dict):
+        raise EvolutionProposalValidationError("synthesis must be a JSON object")
+    for field in EVOLUTION_SYNTHESIS_REQUIRED_FIELDS:
+        if field not in synthesis or synthesis[field] in (None, "", [], {}):
+            raise EvolutionProposalValidationError(
+                f"synthesis missing required field: {field}"
+            )
+    patterns = synthesis["persistent_patterns"]
+    if not isinstance(patterns, list):
         raise EvolutionProposalValidationError(
-            "persistent_patterns must be a non-empty list (cross-sample "
-            "pattern synthesis is required)"
+            "persistent_patterns must be a list"
         )
     for index, pattern in enumerate(patterns):
         if not isinstance(pattern, dict) or not pattern.get("description"):
@@ -1022,13 +1046,24 @@ def validate_evolution_proposal(
                 f"persistent_patterns[{index}] must carry a description"
             )
 
-    created = _parse_iso_or_none(payload["created_at"])
-    if created is None or created.tzinfo is None:
+    proposal_payload = envelope["proposal"]
+    if not isinstance(proposal_payload, dict):
+        raise EvolutionProposalValidationError("proposal must be a JSON object")
+    if proposal_payload.get("source") != EVOLUTION_PROPOSAL_SOURCE:
         raise EvolutionProposalValidationError(
-            "created_at must be a parseable timezone-aware timestamp"
+            f"proposal.source must be {EVOLUTION_PROPOSAL_SOURCE!r}"
         )
+    # THE canonical schema authority — the submittable payload must be
+    # accepted by the real StrategyProposal model (extra="forbid").
+    try:
+        proposal = StrategyProposal.model_validate(proposal_payload)
+    except Exception as exc:
+        raise EvolutionProposalValidationError(
+            "inner proposal rejected by canonical StrategyProposal schema: "
+            f"{exc}"
+        ) from exc
 
-    return payload
+    return {"synthesis": synthesis, "proposal": proposal}
 
 
 def promote_evolution_proposal(
@@ -1039,16 +1074,85 @@ def promote_evolution_proposal(
 ) -> Path:
     """Validate then atomically promote a staged K3 proposal.
 
-    The authoritative destination is the valid-only ``k3-proposals``
-    zone; promotion (os.replace) is atomic and the staging artifact is
-    never a checkpoint. Validation failure raises — the caller keeps no
+    The promoted file contains ONLY the canonical StrategyProposal JSON
+    (exactly what ``submit_proposal.py`` consumes); the synthesis
+    envelope is not written to the submittable artifact. Promotion
+    (os.replace-style atomic write via a temp file) never rewrites
+    existing snapshots. Validation failure raises — the caller keeps no
     proposal this run (issue #77 §8.4).
     """
-    payload = validate_evolution_proposal(
-        staging_path, expected_snapshot_id=expected_snapshot_id
+    result = validate_evolution_proposal(
+        staging_path, expected_snapshot_id=expected_snapshot_id,
+        data_dir=data_dir,
     )
-    del payload  # validation result already enforced
+    proposal = result["proposal"]
     destination = evolution_authoritative_path(data_dir, expected_snapshot_id)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    os.replace(staging_path, destination)
+    tmp = destination.with_suffix(".json.tmp")
+    tmp.write_text(
+        json.dumps(proposal.model_dump(), indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    os.replace(tmp, destination)
+    # staging is not a checkpoint: a successful promote consumes staging
+    Path(staging_path).unlink(missing_ok=True)
     return destination
+
+
+#: Canonical evolution task_id format (R1 P2 ledger identity):
+#: ``<snapshot_id>-a<attempt>`` — same attempt-suffix convention as
+#: hindsight tasks.
+EVOLUTION_TASK_ID_SUFFIX = "-a"
+
+
+def evolution_ledger_path(data_dir: str | Path) -> Path:
+    """Deterministic evolution delegation ledger path.
+
+    ``data/evolution/delegations.jsonl`` — append-only attempt ledger;
+    the snapshot id in task_id disambiguates tasks, the attempt suffix
+    disambiguates retries. Evolution review is not naturally tied to a
+    calendar date, so a single ledger file is the stable audit surface.
+    """
+    return (
+        Path(data_dir) / EVOLUTION_DIRNAME / "delegations.jsonl"
+    )
+
+
+def validate_evolution_task_identity(
+    *,
+    task_id: str,
+    phase: str,
+    subject_id: str,
+    snapshot_id: str,
+    data_dir: str | Path,
+) -> tuple[Path, str | None]:
+    """Deterministic cross-check for --evolution-snapshot CLI mode.
+
+    Returns ``(ledger_path, error)``; error is None when every identity
+    rule passes. The snapshot must exist as an immutable artifact (the
+    caller cannot invent ids), phase must be evolution_review, subject
+    must equal the snapshot id, and task_id must be
+    ``<snapshot_id>-a<positive attempt>``.
+    """
+    if phase != "evolution_review":
+        return (
+            evolution_ledger_path(data_dir),
+            "evolution ledger records must have phase=evolution_review",
+        )
+    try:
+        validate_evolution_snapshot_binding(data_dir, snapshot_id)
+    except EvolutionProposalValidationError as exc:
+        return evolution_ledger_path(data_dir), str(exc)
+    if not re.fullmatch(
+        re.escape(snapshot_id) + r"-a[1-9]\d*", task_id
+    ):
+        return (
+            evolution_ledger_path(data_dir),
+            "task_id must be <snapshot_id>-a<attempt>",
+        )
+    if subject_id != snapshot_id:
+        return (
+            evolution_ledger_path(data_dir),
+            "subject_id must equal the evidence snapshot id",
+        )
+    return evolution_ledger_path(data_dir), None
