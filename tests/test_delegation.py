@@ -166,11 +166,17 @@ def test_scan_prompt_existing_checkpoint_contract_unchanged() -> None:
     assert "scan-progress --json" in prompt
 
 
-def test_phase1_does_not_touch_t2_hindsight_or_review_prompts() -> None:
-    for path in (PROMPT_T2, PROMPT_REVIEW):
-        prompt = _read(path)
-        assert "k3_specialists" not in prompt
-        assert "polymarket-specialist" not in prompt
+def test_phase1_does_not_touch_t2_prompt_and_review_gates_phase2(tmp_path=None) -> None:
+    # T-2 prompt must remain untouched (Phase 4 scope, not delegated yet).
+    prompt = _read(PROMPT_T2)
+    assert "k3_specialists" not in prompt
+    assert "polymarket-specialist" not in prompt
+    # Phase 2: the review prompt may reference delegation, but ONLY as a
+    # clearly gated conditional block on the default-off master switch.
+    review = _read(PROMPT_REVIEW)
+    if "polymarket-specialist" in review:
+        assert "hindsight-k3-on" in review
+        assert "hindsight-k3-off" in review
 
 
 # ---------------------------------------------------------------------------
@@ -777,3 +783,500 @@ def test_record_from_mapping_rejects_opaque_token_in_non_exempt_field() -> None:
     payload["error_class"] = "d" * 48
     with pytest.raises(ValueError, match="opaque_credential"):
         record_from_mapping(payload)
+
+
+# ── Phase 2 (issue #77): hindsight attribution delegation ──────────────
+
+def _valid_hindsight_payload(market_id: str = "3435015") -> dict:
+    return {
+        "market_id": market_id,
+        "attribution_class": "research_gap",
+        "post_match_evidence": [
+            {
+                "post_match_claim": "首回合大比分领先，本场主动轮换并控节奏",
+                "post_match_source_url": "https://example.com/official",
+                "post_match_source_name": "Club Official",
+                "post_match_source_type": "coach_presser",
+                "post_match_published_at": "2026-08-22T20:00:00Z",
+                "reliability_note": "一手来源",
+                "observed_match_fact": "xG 0.4 vs 1.8",
+            }
+        ],
+        "missing_signal_candidates": [
+            {
+                "post_match_claim": "首回合大比分领先，本场主动轮换并控节奏",
+                "pre_match_source_url": "https://example.com/pre",
+                "pre_match_published_at": "2026-08-20T10:00:00Z",
+                "decision_cutoff_at": "2026-08-21T18:00:00Z",
+                "evidence_diff_class": "未查",
+                "original_evidence_ref": "absent",
+            }
+        ],
+    }
+
+
+def test_hindsight_staging_is_invisible_to_state_checkpoint(tmp_path: Path) -> None:
+    from trader.delegation import hindsight_staging_path
+
+    staging = hindsight_staging_path(tmp_path, "m001")
+    assert HINDSIGHT_STAGING_DIRNAME_PART in str(staging)
+
+
+HINDSIGHT_STAGING_DIRNAME_PART = ".staging"
+
+
+def test_valid_hindsight_attribution_validates_and_promotes(tmp_path: Path) -> None:
+    from trader.delegation import (
+        hindsight_authoritative_path,
+        hindsight_staging_path,
+        promote_hindsight_attribution,
+    )
+
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(_valid_hindsight_payload()), encoding="utf-8")
+
+    final = promote_hindsight_attribution(staging, tmp_path, "3435015")
+    assert final == hindsight_authoritative_path(tmp_path, "3435015")
+    assert final.is_file()
+    assert not staging.exists()
+
+
+def test_hindsight_market_id_mismatch_fails_closed(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(_valid_hindsight_payload("999")), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="market_id"):
+        validate_hindsight_attribution(staging, "3435015")
+    assert staging.exists()  # not promoted, left for discard decision
+
+
+def test_hindsight_bad_attribution_class_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["attribution_class"] = "bad_luck"
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="taxonomy"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_evidence_missing_required_field_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    del payload["post_match_evidence"][0]["reliability_note"]
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="reliability_note"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_leakage_fails_closed(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    # pre-match signal published AFTER the decision cutoff = leakage.
+    payload["missing_signal_candidates"][0]["pre_match_published_at"] = (
+        "2026-08-21T19:00:00Z"
+    )
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="leakage"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_match_variance_without_register_items_validates(tmp_path: Path) -> None:
+    from trader.delegation import (
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["attribution_class"] = "match_variance"
+    payload["missing_signal_candidates"] = []
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    result = validate_hindsight_attribution(staging, "3435015")
+    assert result["attribution_class"] == "match_variance"
+
+
+def test_hindsight_config_flag_defaults_off_for_phased_rollout() -> None:
+    from trader.config import K3SpecialistsConfig
+
+    cfg = K3SpecialistsConfig()
+    assert cfg.enabled is False
+    assert cfg.t24_research is True
+    # R1 P1-1: hindsight defaults OFF so T24 and Hindsight rollouts are
+    # independently controllable once the master switch turns on.
+    assert cfg.hindsight_attribution is False
+
+
+def test_gate_semantics_t24_on_hindsight_off_routes_legacy() -> None:
+    from trader.config import K3SpecialistsConfig
+
+    cfg = K3SpecialistsConfig(enabled=True, t24_research=True)
+    assert cfg.hindsight_attribution is False  # legacy GLM attribution
+
+
+# R1 (5001723492) regressions
+def test_hindsight_non_research_gap_with_candidates_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    for cls in (
+        "match_variance",
+        "execution_of_known_risk",
+        "post_decision_information",
+    ):
+        payload = _valid_hindsight_payload()
+        payload["attribution_class"] = cls
+        payload["market_id"] = f"3435015-{cls}"
+        staging = hindsight_staging_path(tmp_path, f"3435015-{cls}")
+        staging.parent.mkdir(parents=True, exist_ok=True)
+        staging.write_text(json.dumps(payload), encoding="utf-8")
+        with pytest.raises(
+            HindsightValidationError, match="only allowed for research_gap"
+        ):
+            validate_hindsight_attribution(staging, f"3435015-{cls}")
+
+
+def test_hindsight_research_gap_without_candidates_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["missing_signal_candidates"] = []
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="at least one"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_candidate_claim_not_in_evidence_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["missing_signal_candidates"][0]["post_match_claim"] = "unlinked claim"
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="chain broken"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_naive_timestamp_rejected_fail_closed(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["missing_signal_candidates"][0]["pre_match_published_at"] = (
+        "2026-08-20T10:00:00"  # naive, no timezone
+    )
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="timezone-aware"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_candidate_missing_original_evidence_ref_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    del payload["missing_signal_candidates"][0]["original_evidence_ref"]
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="original_evidence_ref"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_daily_review_prompt_pins_deterministic_hindsight_gate() -> None:
+    review = Path(
+        __file__).resolve().parents[1] / "openclaw" / "prompts" / "daily-review.md"
+    text = review.read_text(encoding="utf-8")
+    # R1 P1-2: deterministic machine gate (same pattern as scan-12h).
+    assert "hindsight-k3-on" in text and "hindsight-k3-off" in text
+    assert "load_config" in text and "hindsight_attribution" in text
+    # R1 P2: stable ledger identity/path.
+    assert "delegations-<YYYY-MM-DD>.jsonl" in text
+    assert "data/hindsight-gaps" in text
+
+
+def test_specialist_contract_uses_canonical_post_match_field_names() -> None:
+    contract = Path(
+        __file__
+    ).resolve().parents[1] / "openclaw" / "prompts" / "specialist-delegation.md"
+    text = contract.read_text(encoding="utf-8")
+    # R1 P1-3: contract must not use prefix-less shorthand.
+    phase2 = text.split("## 7.")[1]
+    assert "post_match_source_url" in phase2
+    assert "post_match_published_at" in phase2
+    assert "post_match_source_type" in phase2
+
+
+# R2 (5001743137) regressions
+def test_hindsight_research_gap_with_only_observation_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["missing_signal_candidates"][0]["evidence_diff_class"] = "观察"
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="观察"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_post_match_published_at_must_be_tz_aware(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["post_match_evidence"][0]["post_match_published_at"] = "not-a-date"
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="post_match_published_at"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_ledger_path_is_deterministic_and_validated(tmp_path: Path) -> None:
+    from trader.delegation import hindsight_ledger_path
+
+    assert hindsight_ledger_path(tmp_path, "2026-08-23") == (
+        tmp_path / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    )
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        hindsight_ledger_path(tmp_path, "2026/08/23")
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        hindsight_ledger_path(tmp_path, "not-a-date")
+
+
+def test_cli_hindsight_mode_writes_validated_row(tmp_path: Path) -> None:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    data_dir = tmp_path / "data"
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015-a1",
+        phase="hindsight_attribution",
+        subject_id="3435015",
+    ).model_dump()
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            "2026-08-23",
+            "--data-dir",
+            str(data_dir),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    assert proc.returncode == 0, proc.stderr
+    ledger = data_dir / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    lines = ledger.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    assert "2026-08-23-hindsight-3435015-a1" in lines[0]
+
+
+def test_cli_hindsight_mode_rejects_secret_row_no_leak_no_file(tmp_path: Path) -> None:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    data_dir = tmp_path / "data"
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015-a1",
+        phase="hindsight_attribution",
+        subject_id="3435015",
+    ).model_dump()
+    record["error_class"] = "sk-abcdefghijklmnop1234"
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            "2026-08-23",
+            "--data-dir",
+            str(data_dir),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    assert proc.returncode == 2
+    assert "sk-abcdefghijklmnop1234" not in proc.stderr
+    ledger = data_dir / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    assert not ledger.exists()
+
+
+def test_cli_hindsight_mode_rejects_bad_date(tmp_path: Path) -> None:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    record = _valid_record(
+        task_id="x-hindsight-m", phase="hindsight_attribution"
+    ).model_dump()
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            "not-a-date",
+            "--data-dir",
+            str(tmp_path / "data"),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    assert proc.returncode == 2
+    assert "YYYY-MM-DD" in proc.stderr
+
+
+def test_daily_review_pins_exclusive_cognition_and_consume_before_analyzed() -> None:
+    review = Path(
+        __file__).resolve().parents[1] / "openclaw" / "prompts" / "daily-review.md"
+    text = review.read_text(encoding="utf-8")
+    # R2 P1-1: K3-on is an exclusive path (main GLM must not redo cognition).
+    assert "互斥" in text and "不重复执行" in text
+    # consume-before-analyzed ordering is pinned.
+    assert "consume-before-analyzed" in text
+    assert "promote 成功 ≠ 完成" in text
+    # deterministic ledger writer command (no hand-written JSONL).
+    assert "--hindsight-date" in text
+    assert "不得手写 JSONL 绕过" in text
+    # append-only attempt semantics, not idempotent.
+    assert "不是幂等追加" in text or "append-only" in text
+
+
+# R3 (5001794520) regressions
+def _run_hindsight_cli(tmp_path: Path, record: dict, date: str = "2026-08-23") -> int:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            date,
+            "--data-dir",
+            str(tmp_path / "data"),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    return proc.returncode
+
+
+def test_cli_hindsight_mode_rejects_wrong_phase(tmp_path: Path) -> None:
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015-a1",
+        phase="t24_research",
+        subject_id="3435015",
+    ).model_dump()
+    assert _run_hindsight_cli(tmp_path, record) == 2
+
+
+def test_cli_hindsight_mode_rejects_task_date_mismatch(tmp_path: Path) -> None:
+    record = _valid_record(
+        task_id="2026-08-22-hindsight-3435015-a1",
+        phase="hindsight_attribution",
+        subject_id="3435015",
+    ).model_dump()
+    assert _run_hindsight_cli(tmp_path, record) == 2
+
+
+def test_cli_hindsight_mode_rejects_subject_mismatch(tmp_path: Path) -> None:
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015-a1",
+        phase="hindsight_attribution",
+        subject_id="9999999",
+    ).model_dump()
+    assert _run_hindsight_cli(tmp_path, record) == 2
+
+
+def test_cli_hindsight_retry_attempts_are_distinguishable(tmp_path: Path) -> None:
+    for attempt in (1, 2):
+        record = _valid_record(
+            task_id=f"2026-08-23-hindsight-3435015-a{attempt}",
+            phase="hindsight_attribution",
+            subject_id="3435015",
+        ).model_dump()
+        assert _run_hindsight_cli(tmp_path, record) == 0
+    ledger = (
+        tmp_path / "data" / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    )
+    lines = ledger.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 2
+    task_ids = {json.loads(line)["task_id"] for line in lines}
+    assert task_ids == {
+        "2026-08-23-hindsight-3435015-a1",
+        "2026-08-23-hindsight-3435015-a2",
+    }

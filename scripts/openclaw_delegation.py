@@ -16,6 +16,13 @@ Usage:
 
     # or read the payload from a file:
     python scripts/openclaw_delegation.py --run <RUN_ID> --record-file rec.json
+
+    # Phase 2 hindsight mode (issue #77): daily-review delegation ledger,
+    # deterministic path data/hindsight-gaps/delegations-<YYYY-MM-DD>.jsonl
+    # (append-only attempt ledger; task_id disambiguates retries):
+    python scripts/openclaw_delegation.py \
+        --hindsight-date 2026-08-23 \
+        --record-json '{"task_id": "2026-08-23-hindsight-<market_id>", ...}'
 """
 
 import argparse
@@ -32,7 +39,9 @@ if str(PROJECT_ROOT) not in sys.path:
 from trader.delegation import (  # noqa: E402
     append_delegation_record,
     default_ledger_path,
+    hindsight_ledger_path,
     record_from_mapping,
+    validate_hindsight_task_identity,
 )
 
 
@@ -44,11 +53,24 @@ def build_parser() -> argparse.ArgumentParser:
             "delegations.jsonl ledger (Issue #77 Phase 1)."
         ),
     )
-    parser.add_argument("--run", required=True, help="daily run ID")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--run", help="daily run ID (Phase 1 run ledger)")
+    mode.add_argument(
+        "--hindsight-date",
+        help=(
+            "Phase 2 hindsight ledger date (YYYY-MM-DD); writes to "
+            "data/hindsight-gaps/delegations-<date>.jsonl"
+        ),
+    )
     parser.add_argument(
         "--runs-dir",
         default=str(PROJECT_ROOT / "runs"),
-        help="runs directory (default: repo runs/)",
+        help="runs directory (default: repo runs/, --run mode only)",
+    )
+    parser.add_argument(
+        "--data-dir",
+        default=str(PROJECT_ROOT / "data"),
+        help="data directory (default: repo data/, --hindsight-date mode only)",
     )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument(
@@ -91,7 +113,20 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 2
 
-    ledger = default_ledger_path(args.runs_dir, args.run)
+    if args.hindsight_date is not None:
+        try:
+            ledger = hindsight_ledger_path(args.data_dir, args.hindsight_date)
+            validate_hindsight_task_identity(
+                task_id=record.task_id,
+                phase=record.phase,
+                subject_id=record.subject_id,
+                review_date=args.hindsight_date,
+            )
+        except ValueError as exc:
+            print(f"error: {exc} (input redacted)", file=sys.stderr)
+            return 2
+    else:
+        ledger = default_ledger_path(args.runs_dir, args.run)
     append_delegation_record(record, ledger)
     print(f"appended {record.task_id} -> {ledger}")
     return 0

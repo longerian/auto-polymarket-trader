@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import date
 from datetime import UTC, datetime
 from enum import StrEnum
 from pathlib import Path
@@ -541,3 +542,320 @@ def parse_ledger(ledger_path: str | Path) -> list[DelegationRecord]:
         if line.strip():
             records.append(DelegationRecord.model_validate(json.loads(line)))
     return records
+
+
+# ── Phase 2 (issue #77): hindsight attribution delegation ──────────────
+
+#: Root for hindsight delegation artifacts (durable, git-ignored).
+HINDSIGHT_GAPS_DIRNAME = "hindsight-gaps"
+HINDSIGHT_STAGING_DIRNAME = ".staging"
+HINDSIGHT_ATTRIBUTIONS_DIRNAME = "attributions"
+
+#: Attribution classes (daily-review.md 3a variance-vs-gap taxonomy).
+HINDSIGHT_ATTRIBUTION_CLASSES = frozenset(
+    {
+        "research_gap",
+        "execution_of_known_risk",
+        "match_variance",
+        "post_decision_information",
+    }
+)
+
+#: Required structured post-match evidence fields (daily-review.md 3a).
+_HINDSIGHT_EVIDENCE_REQUIRED_FIELDS = (
+    "post_match_claim",
+    "post_match_source_url",
+    "post_match_source_name",
+    "post_match_source_type",
+    "post_match_published_at",
+    "reliability_note",
+)
+
+_HINDSIGHT_EVIDENCE_SOURCE_TYPES = frozenset(
+    {
+        "official_club",
+        "coach_presser",
+        "player_interview",
+        "official_match_report",
+        "professional_media",
+        "beat_reporter",
+        "tactical_analysis",
+        "match_data",
+    }
+)
+
+#: Fields required for a research_gap claim to be eligible for the
+#: must-check register (anti-leakage: pre-match signal must be proven
+#: published before decision_cutoff_at). The candidate must also carry
+#: the linked post_match_claim and an original_evidence_ref so the full
+#: claim -> backsearch -> evidence-diff chain is deterministic (R1 P1-4).
+_HINDSIGHT_BACKSEARCH_FIELDS = (
+    "post_match_claim",
+    "pre_match_source_url",
+    "pre_match_published_at",
+    "decision_cutoff_at",
+    "evidence_diff_class",
+    "original_evidence_ref",
+)
+
+#: Register-eligible diff classes only (R2 taxonomy hole): `观察` is
+#: post-mortem-only and may never found a must-check register item.
+HINDSIGHT_REGISTER_DIFF_CLASSES = frozenset(
+    {
+        "未查",
+        "被淹没",
+        "源质量",
+    }
+)
+
+
+class HindsightValidationError(ValueError):
+    """Deterministic validation of a staged hindsight artifact failed."""
+
+
+def hindsight_gaps_root(data_dir: str | Path) -> Path:
+    return Path(data_dir) / HINDSIGHT_GAPS_DIRNAME
+
+
+def hindsight_staging_path(data_dir: str | Path, market_id: str) -> Path:
+    """Staging path for one wrong-market hindsight attribution task.
+
+    ``data/hindsight-gaps/.staging/<market_id>.json`` — invisible to the
+    pending/resume checkpoint semantics of ``state.json``; only a
+    validated+promoted attribution counts as analyzed.
+    """
+    return (
+        hindsight_gaps_root(data_dir)
+        / HINDSIGHT_STAGING_DIRNAME
+        / f"{market_id}.json"
+    )
+
+
+def hindsight_authoritative_path(data_dir: str | Path, market_id: str) -> Path:
+    return (
+        hindsight_gaps_root(data_dir)
+        / HINDSIGHT_ATTRIBUTIONS_DIRNAME
+        / f"{market_id}.json"
+    )
+
+
+def hindsight_ledger_path(data_dir: str | Path, review_date: str) -> Path:
+    """Deterministic daily delegation ledger path for hindsight tasks.
+
+    ``data/hindsight-gaps/delegations-<YYYY-MM-DD>.jsonl`` — one file per
+    review date; append-only attempt ledger (one row per delegation
+    attempt, task_id disambiguates retries), NOT idempotent append
+    (R2 P1-2: an attempt ledger must not silently dedupe).
+    ``review_date`` must match ``YYYY-MM-DD``.
+    """
+    try:
+        parsed_date = date.fromisoformat(review_date)
+    except ValueError as exc:
+        raise ValueError(
+            "review_date must be a real calendar date in YYYY-MM-DD form"
+        ) from exc
+    if parsed_date.isoformat() != review_date:
+        raise ValueError(
+            "review_date must be a real calendar date in YYYY-MM-DD form"
+        )
+    return hindsight_gaps_root(data_dir) / f"delegations-{review_date}.jsonl"
+
+
+#: Canonical hindsight task_id format (R3 ledger identity):
+#: ``<YYYY-MM-DD>-hindsight-<market_id>-a<attempt>`` — the attempt
+#: suffix makes retry rows uniquely identifiable in the append-only
+#: attempt ledger.
+HINDSIGHT_TASK_ID_PATTERN = (
+    r"(?P<date>\d{4}-\d{2}-\d{2})"
+    r"-hindsight-(?P<market_id>[^/\s]+)"
+    r"-a(?P<attempt>[1-9]\d*)"
+)
+
+
+def hindsight_task_id(review_date: str, market_id: str, attempt: int) -> str:
+    """Build a canonical hindsight task_id with explicit attempt."""
+    if attempt < 1:
+        raise ValueError("attempt must be >= 1")
+    # validate date through the ledger path helper (same rule)
+    hindsight_ledger_path(".", review_date)
+    return f"{review_date}-hindsight-{market_id}-a{attempt}"
+
+
+def validate_hindsight_task_identity(
+    *, task_id: str, phase: str, subject_id: str, review_date: str
+) -> None:
+    """Deterministic cross-check for --hindsight-date CLI mode (R3).
+
+    The record must be a hindsight_attribution task whose task_id date
+    matches the ledger date, whose subject_id equals the market_id in
+    the task_id, and whose attempt suffix is a positive integer.
+    """
+    if phase != "hindsight_attribution":
+        raise ValueError(
+            "hindsight ledger records must have phase=hindsight_attribution"
+        )
+    match = re.fullmatch(HINDSIGHT_TASK_ID_PATTERN, task_id)
+    if match is None:
+        raise ValueError(
+            "task_id must match <YYYY-MM-DD>-hindsight-<market_id>-a<attempt>"
+        )
+    # ledger date itself already validated by hindsight_ledger_path
+    hindsight_ledger_path(".", review_date)
+    if match.group("date") != review_date:
+        raise ValueError(
+            "task_id date does not match --hindsight-date ledger date"
+        )
+    if match.group("market_id") != subject_id:
+        raise ValueError(
+            "task_id market_id does not match subject_id"
+        )
+
+
+def validate_hindsight_attribution(
+    staging_path: str | Path, expected_market_id: str
+) -> dict[str, object]:
+    """Deterministically validate a staged hindsight attribution artifact.
+
+    Enforces the daily-review.md 3a structured contract: market identity,
+    attribution class taxonomy, per-claim structured post-match evidence
+    with source types, and — for ``research_gap`` claims only — the
+    anti-leakage backsearch chain (pre-match source, publish times,
+    ``pre_match_published_at <= decision_cutoff_at``, evidence diff
+    class). Raises :class:`HindsightValidationError` on any violation;
+    never mutates the staging file.
+    """
+    path = Path(staging_path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise HindsightValidationError(
+            f"hindsight artifact is not readable JSON: {type(exc).__name__}"
+        ) from exc
+    if not isinstance(payload, dict):
+        raise HindsightValidationError(
+            "hindsight artifact must be a JSON object"
+        )
+
+    market_id = payload.get("market_id")
+    if market_id != expected_market_id:
+        raise HindsightValidationError(
+            "hindsight artifact market_id mismatch"
+        )
+
+    attribution_class = payload.get("attribution_class")
+    if attribution_class not in HINDSIGHT_ATTRIBUTION_CLASSES:
+        raise HindsightValidationError(
+            "attribution_class not in taxonomy"
+        )
+
+    # Only research_gap may register missing signals, and research_gap
+    # without any verified gap candidate is contradictory (R1 P1-4).
+    candidates = payload.get("missing_signal_candidates", [])
+    if attribution_class != "research_gap":
+        if candidates:
+            raise HindsightValidationError(
+                "missing_signal_candidates only allowed for research_gap"
+            )
+    if attribution_class == "research_gap" and not candidates:
+        raise HindsightValidationError(
+            "research_gap requires at least one missing_signal_candidate"
+        )
+
+    evidence = payload.get("post_match_evidence")
+    if not isinstance(evidence, list) or not evidence:
+        raise HindsightValidationError(
+            "post_match_evidence must be a non-empty list"
+        )
+    for index, item in enumerate(evidence):
+        if not isinstance(item, dict):
+            raise HindsightValidationError(
+                f"post_match_evidence[{index}] must be an object"
+            )
+        for field in _HINDSIGHT_EVIDENCE_REQUIRED_FIELDS:
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise HindsightValidationError(
+                    f"post_match_evidence[{index}] missing '{field}'"
+                )
+        source_type = item.get("post_match_source_type")
+        if source_type not in _HINDSIGHT_EVIDENCE_SOURCE_TYPES:
+            raise HindsightValidationError(
+                f"post_match_evidence[{index}] source_type invalid"
+            )
+        published = _parse_iso_or_none(item.get("post_match_published_at"))
+        if published is None or published.tzinfo is None:
+            raise HindsightValidationError(
+                f"post_match_evidence[{index}] post_match_published_at must "
+                "be a parseable timezone-aware timestamp"
+            )
+
+    # research_gap candidates must carry the full anti-leakage backsearch
+    # chain per claim; the linked post_match_claim must exist in evidence.
+    register_items = candidates
+    evidence_claims = {
+        item.get("post_match_claim") for item in evidence
+    }
+    for index, item in enumerate(register_items):
+        if not isinstance(item, dict):
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] must be an object"
+            )
+        for field in _HINDSIGHT_BACKSEARCH_FIELDS:
+            value = item.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise HindsightValidationError(
+                    f"missing_signal_candidates[{index}] missing '{field}'"
+                )
+        if (
+            item.get("evidence_diff_class")
+            not in HINDSIGHT_REGISTER_DIFF_CLASSES
+        ):
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] evidence_diff_class "
+                "must be one of 未查/被淹没/源质量 (观察 is post-mortem-only "
+                "and may not enter the register)"
+            )
+        if item.get("post_match_claim") not in evidence_claims:
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] post_match_claim "
+                "not found in post_match_evidence (chain broken)"
+            )
+        cutoff = _parse_iso_or_none(item.get("decision_cutoff_at"))
+        published = _parse_iso_or_none(item.get("pre_match_published_at"))
+        if cutoff is None or published is None:
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] timestamps unparseable"
+            )
+        if cutoff.tzinfo is None or published.tzinfo is None:
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] timestamps must be "
+                "timezone-aware (naive input rejected, fail closed)"
+            )
+        if published > cutoff:
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] pre_match_published_at "
+                "is after decision_cutoff_at (hindsight leakage, fail closed)"
+            )
+    return payload
+
+
+def _parse_iso_or_none(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def promote_hindsight_attribution(
+    staging_path: str | Path,
+    data_dir: str | Path,
+    expected_market_id: str,
+) -> Path:
+    """Validate then atomically promote a hindsight attribution artifact."""
+    validate_hindsight_attribution(staging_path, expected_market_id)
+    final = hindsight_authoritative_path(data_dir, expected_market_id)
+    final.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(staging_path, final)
+    return final

@@ -1,8 +1,9 @@
-# Specialist Delegation Contract (Issue #77 Phase 1)
+# Specialist Delegation Contract (Issue #77 Phase 1/2)
 
 > 单一事实来源（single source of truth）：主 GLM orchestrator 向 Kimi K3
 > specialist subagent 委派有界认知任务时，一律遵循本契约。
-> `openclaw/prompts/scan-12h.md`（T-24 门控步骤）统一引用本文件。
+> `openclaw/prompts/scan-12h.md`（T-24 门控步骤）与
+> `openclaw/prompts/daily-review.md`（3a Hindsight 委派）统一引用本文件。
 > 本契约只控制 **cognition routing**，绝不改变 fail-closed、风险、
 > scheduler/promotion/execution 权威边界。
 
@@ -17,7 +18,8 @@
   （权威 ref 见 `openclaw/model-task-mapping.md`，当前 zai/glm-5.2）；
   fallback 是 **turn-local** —— 下一个新 specialist task 仍从 K3 primary 开始
 - 特性开关：`config.toml` `[k3_specialists]`（`enabled` 主开关默认
-  `false`；`t24_research` 级联开关仅在主开关为 true 时生效）
+  `false`；`t24_research` / `hindsight_attribution` 级联开关仅在主开关
+> 为 true 时生效）
 
 ## 1. 委派请求信封（每个 specialist task 必须显式携带）
 
@@ -187,3 +189,40 @@ research: candidate=A model=K3 valid
 research: candidate=B model=GLM fallback=K3_quota valid
 research: candidate=C model=GLM fallback=K3_quota invalid → pending
 ```
+
+---
+
+## 7. Phase 2：hindsight_attribution 委派（issue #77）
+
+Phase 1 全部契约（信封、上下文隔离、工具禁令、状态机、fallback 分层、
+ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下：
+
+- `phase = "hindsight_attribution"`；`subject_id` = market_id（1 wrong
+  market = 1 task）
+- 调用方：`daily-review.md` 3a 步骤（batch ≤3、remaining >=180 预算守卫
+  优先于委派决策，不在 specialist 内部执行）
+- `output_path`（staging）：`data/hindsight-gaps/.staging/<market_id>.json`
+- `output_contract`：结构化归因产物 —— `market_id`、四分类之一
+  `attribution_class`（research_gap | execution_of_known_risk |
+  match_variance | post_decision_information）、非空
+  `post_match_evidence[]`（每条含 **post_match_claim /
+  post_match_source_url / post_match_source_name / post_match_source_type**
+  （official_club|coach_presser|player_interview|official_match_report|
+  professional_media|beat_reporter|tactical_analysis|match_data）**
+  / post_match_published_at / reliability_note**，字段名与
+  `docs/missing-signals-schema.md` 及 validator 的 canonical 命名一致，
+  不得使用无前缀简写）、`missing_signal_candidates[]`（**仅
+  research_gap 类允许且必须非空**；其他三类必须为空数组。每条必须含
+  关联的 `post_match_claim`（必须在 post_match_evidence 中存在）、
+  pre_match_source_url / pre_match_published_at / decision_cutoff_at /
+  evidence_diff_class（未查|被淹没|源质量|观察）、以及
+  `original_evidence_ref`（原 research artifact evidence[] 中对应条目的
+  id/引用或明确的 "absent" 标记），且 pre_match_published_at <=
+  decision_cutoff_at 可验证，否则整条 fail closed 不入登记表。两个
+  时间戳必须带 timezone（Z 或 ±HH:MM），naive 时间戳直接拒绝）
+- 确定性验证：`trader.delegation.validate_hindsight_attribution`；
+  通过后 `promote_hindsight_attribution` 原子 promote 到
+  `data/hindsight-gaps/attributions/<market_id>.json`
+- 权威完成事实 = promote 后的 authoritative artifact；staging 不是
+  checkpoint，验证失败且无 retry 预算 → `discard_staged_research`，
+  market 保持 pending 留给下一次复盘 run

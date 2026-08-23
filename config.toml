@@ -37,12 +37,15 @@ codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fi
 # 如需指向其他规则文件可设置 fuse_rules_path。
 
 [k3_specialists]
-# Issue #77 Phase 1: K3 specialist delegation (cognition routing ONLY —
+# Issue #77 Phase 1/2: K3 specialist delegation (cognition routing ONLY —
 # never touches risk/trading/scheduler authority; fail-closed semantics
-# unchanged). Master switch default OFF; phase flags cascade only when
-# enabled = true. See openclaw/prompts/specialist-delegation.md.
+# unchanged). Master switch default OFF; phase flags (t24_research,
+# hindsight_attribution) cascade only when enabled = true.
+# See openclaw/prompts/specialist-delegation.md.
 enabled = false
 t24_research = true
+# Phase 2 rollout gate: independent of t24_research; default OFF.
+hindsight_attribution = false
 
 [[strategies]]
 key = "football_1x2_coverage"
