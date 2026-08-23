@@ -36,6 +36,7 @@ from trader.dual_judge import (
     adjudicate,
     get_judge_template_version,
     prepare_blind_packet,
+    run_dual_judge_offline,
     validate_judge_output,
 )
 
@@ -142,21 +143,22 @@ def adjudicate_cross_model(
     *,
     min_confidence: float = 0.75,
     cutoff_at: str | None = None,
-    valid_evidence_ids: frozenset[str] | None = None,
 ) -> CrossJudgeOutcome:
-    """Validate + cross-model-check + adjudicate two judge outputs.
+    """Cross-model wrapper around the CANONICAL dual-judge authority.
 
-    Flow (deterministic, reuses dual_judge authority):
+    R1 P1-1: this function does NOT fork cutoff/evidence/structural
+    semantics. It delegates validation + structural ResearchBench gate +
+    adjudication entirely to ``run_dual_judge_offline`` (the sole
+    authority), then applies the ONE new Phase 5 rule around its Silver:
+    effective-model independence.
+
     1. external identity: judge ids differ; provenance case binding;
-    2. validate both outputs via existing ``validate_judge_output``
-       (label/confidence/evidence grounding/hindsight-key checks);
-    3. effective-model independence: same effective models → the pair is
-       NOT cross-model evidence → NO SILVER, review with
-       ``insufficient-independent-judges`` (requested-K3-fell-back is a
-       GLM judge and cannot masquerade as K3);
-    4. independent pair → existing ``adjudicate()`` Silver/review policy
-       (agreement + confidence >= 0.75); disagreements/low-confidence
-       stay in human review.
+    2. ``run_dual_judge_offline`` handles missing-cutoff fail-closed
+       (UNJUDGEABLE), canonical ``evidence_id`` grounding (empty-set for
+       zero evidence), structural gate, agreement/confidence policy;
+    3. effective-model gate: if the two judges' EFFECTIVE models are the
+       same (e.g. requested K3 native-fell-back to GLM), any Silver is
+       diverted to review with ``insufficient-independent-judges``.
     """
     if provenance_a.judge_id == provenance_b.judge_id:
         raise CrossJudgeError("judges must have distinct external IDs")
@@ -167,72 +169,57 @@ def adjudicate_cross_model(
                 f"provenance case binding broken for {provenance.judge_id}"
             )
 
-    effective_cutoff = cutoff_at or case.get("cutoff_at") or case.get("researched_at")
-    blind = prepare_blind_packet(case, cutoff_at=effective_cutoff) if effective_cutoff else case
-    packet_evidence_ids = frozenset(
-        evidence.get("id")
-        for evidence in blind.get("evidence", [])
-        if isinstance(evidence, dict) and evidence.get("id")
-    )
-    if valid_evidence_ids is not None:
-        packet_evidence_ids = valid_evidence_ids
-
-    errors: list[str] = []
-    outputs: list[JudgeOutput] = []
-    for provenance, raw in (
-        (provenance_a, judge_a_output),
-        (provenance_b, judge_b_output),
-    ):
-        try:
-            outputs.append(
-                validate_judge_output(
-                    raw, case_id, provenance.judge_id,
-                    valid_evidence_ids=packet_evidence_ids or None,
-                )
-            )
-        except Exception as exc:
-            errors.append(f"judge {provenance.judge_id}: {exc}")
-
     independent = cross_model_independent(provenance_a, provenance_b)
     effective_models = (
         provenance_a.effective_model,
         provenance_b.effective_model,
     )
 
-    if errors:
+    # Canonical authority: validation, structural gate, adjudication.
+    # (min_confidence flows through adjudicate() inside the canonical
+    # pipeline via its default; run_dual_judge_offline keeps thresholds.)
+    canonical: DualJudgeResult = run_dual_judge_offline(
+        case,
+        judge_a_output,
+        judge_b_output,
+        judge_a_id=provenance_a.judge_id,
+        judge_b_id=provenance_b.judge_id,
+        cutoff_at=cutoff_at,
+    )
+
+    if canonical.errors:
         return CrossJudgeOutcome(
-            case_id=case_id, silver=[], review=[{
+            case_id=case_id,
+            silver=[],
+            review=[{
                 "case_id": case_id,
-                "reason": "invalid_judge_output",
-                "errors": list(errors),
-            }],
-            errors=tuple(errors),
+                "reason": "canonical_authority_errors",
+                "errors": list(canonical.errors),
+            }] + list(canonical.review),
+            errors=canonical.errors,
             cross_model_independent=independent,
             effective_models=effective_models,
         )
 
-    if not independent:
-        return CrossJudgeOutcome(
-            case_id=case_id, silver=[], review=[{
-                "case_id": case_id,
-                "reason": "insufficient-independent-judges",
-                "effective_models": list(effective_models),
-                "note": (
-                    "requested K3 but effective GLM fallback does not count "
-                    "as cross-model evidence (Phase 5 §4)"
-                ),
-            }],
-            errors=(),
-            cross_model_independent=False,
-            effective_models=effective_models,
-        )
+    silver = list(canonical.silver)
+    review = list(canonical.review)
+    if silver and not independent:
+        # Phase 5 §4: requested-K3-effective-GLM pairs (or any
+        # same-effective-model pair) are NOT cross-model evidence.
+        for item in silver:
+            item["review_reason"] = "insufficient-independent-judges"
+            item["effective_models"] = list(effective_models)
+            item["note"] = (
+                "requested K3 but effective GLM fallback does not count "
+                "as cross-model evidence (Phase 5 §4)"
+            )
+        review.extend(silver)
+        silver = []
 
-    silver, review = adjudicate(
-        outputs[0], outputs[1], min_confidence=min_confidence
-    )
     return CrossJudgeOutcome(
         case_id=case_id, silver=silver, review=review, errors=(),
-        cross_model_independent=True, effective_models=effective_models,
+        cross_model_independent=independent,
+        effective_models=effective_models,
     )
 
 
@@ -338,7 +325,12 @@ def summarize_phase_bench(results: list[dict[str, Any]]) -> dict[str, Any]:
 
     valid = [r for r in results if r.get("valid")]
     fallback = [r for r in results if r.get("fallback_used")]
-    k3_effective = [r for r in valid if str(r.get("effective_model", "")).startswith("kimi/")]
+    # Per-model denominators (R1 P1-3): quality is conditional on each
+    # model's OWN attempts — with the normal one-K3+one-GLM pair shape a
+    # global denominator makes K3 rate cap at ~0.5 and KEEP_K3 unreachable.
+    k3_attempts = [r for r in results if str(r.get("effective_model", "")).startswith("kimi/")]
+    glm_attempts = [r for r in results if str(r.get("effective_model", "")).startswith("zai/")]
+    k3_effective = [r for r in k3_attempts if r.get("valid")]
 
     # agreement: both judges same label (pair fields label_a/label_b)
     pairs = [r for r in valid if r.get("label_a") and r.get("label_b")]
@@ -362,20 +354,59 @@ def summarize_phase_bench(results: list[dict[str, Any]]) -> dict[str, Any]:
         idx = min(len(latencies) - 1, max(0, int(round(p * (len(latencies) - 1)))))
         return latencies[idx]
 
-    k3_valid_rate = (len(k3_effective) / total) if total else 0.0
-    if k3_valid_rate >= 0.8 and len(k3_effective) >= 10:
+    k3_valid_rate = (len(k3_effective) / len(k3_attempts)) if k3_attempts else None
+    glm_valid = [r for r in glm_attempts if r.get("valid")]
+    glm_valid_rate = (len(glm_valid) / len(glm_attempts)) if glm_attempts else None
+    if k3_valid_rate is not None and k3_valid_rate >= 0.8 and len(k3_attempts) >= 10:
         recommendation = "KEEP_K3"
-    elif k3_valid_rate <= 0.2 and len(fallback) >= 10:
+    elif (
+        k3_valid_rate is not None and k3_valid_rate <= 0.2
+        and len(fallback) >= 10
+    ):
         recommendation = "GLM_SUFFICIENT"
     else:
         recommendation = "NEED_MORE_DATA"
 
+    # veto precision/recall only when ground-truth labels are available
+    veto_metrics: dict[str, Any] | None = None
+    truth_pairs = [
+        r for r in pairs if r.get("truth_label") in ("CLEAR", "WATCH", "VETO")
+    ]
+    if truth_pairs:
+        tp = sum(
+            1 for r in truth_pairs
+            if "VETO" in (r.get("label_a"), r.get("label_b"))
+            and r["truth_label"] == "VETO"
+        )
+        fp = sum(
+            1 for r in truth_pairs
+            if "VETO" in (r.get("label_a"), r.get("label_b"))
+            and r["truth_label"] != "VETO"
+        )
+        fn = sum(
+            1 for r in truth_pairs
+            if "VETO" not in (r.get("label_a"), r.get("label_b"))
+            and r["truth_label"] == "VETO"
+        )
+        veto_metrics = {
+            "veto_precision": round(tp / (tp + fp), 4) if (tp + fp) else None,
+            "veto_recall": round(tp / (tp + fn), 4) if (tp + fn) else None,
+            "truth_sample_count": len(truth_pairs),
+        }
+
     return {
         "sample_count": total,
         "valid_artifact_rate": round(len(valid) / total, 4),
+        "per_model": {
+            "k3": {"attempts": len(k3_attempts), "valid": len(k3_effective),
+                   "valid_rate": round(k3_valid_rate, 4) if k3_valid_rate is not None else None},
+            "glm": {"attempts": len(glm_attempts), "valid": len(glm_valid),
+                    "valid_rate": round(glm_valid_rate, 4) if glm_valid_rate is not None else None},
+        },
         "judge_agreement_rate": (
             round(len(agreements) / len(pairs), 4) if pairs else None
         ),
+        "veto_metrics_when_truth_available": veto_metrics,
         "label_distribution": labels,
         "fallback_rate": round(len(fallback) / total, 4),
         "latency_p50_seconds": pct(0.50),

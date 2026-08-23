@@ -104,9 +104,9 @@ class K3SpecialistsConfig(BaseModel):
     # authority. Bounded concurrency is explicit deterministic config
     # (never model-decided).
     cross_model_judge: bool = False
-    judge_max_concurrent_cases: int = 2
-    judge_timeout_seconds: int = 240
-    judge_overall_run_budget_seconds: int = 3600
+    judge_max_concurrent_cases: PositiveInt = 2
+    judge_timeout_seconds: PositiveInt = 240
+    judge_overall_run_budget_seconds: PositiveInt = 3600
     # Phase 4 (issue #77 §7.2): T-2 selective K3 escalation. T-2 stays
     # GLM-default; K3 may ONLY be spawned for a material ambiguity after
     # the deterministic deadline gate passes. Default OFF.

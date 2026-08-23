@@ -24,15 +24,44 @@ from trader.dual_judge import get_judge_template_version
 
 
 def _case() -> dict:
+    """Production-shaped research artifact (R1 P1-1): claim/source_url/
+    source_name/published_at evidence from 2 publishers, satisfies the
+    canonical structural gate (min_evidence=3, min_publishers=2)."""
     return {
         "id": "case-1",
         "question": "Did research ground the favourite-no-go call?",
         "cutoff_at": "2026-08-20T18:00:00Z",
+        "ranking": ["home", "draw", "away"],
+        "contrary_case": "If the resting report is confirmed, downgrade to WATCH",
         "evidence": [
-            {"id": "e1", "text": "presser notes", "published_at": "2026-08-20T10:00:00Z"},
-            {"id": "e2", "text": "injury report", "published_at": "2026-08-20T11:00:00Z"},
+            {
+                "claim": "head coach confirms full-strength lineup",
+                "source_url": "https://example.com/presser",
+                "source_name": "Official Club",
+                "published_at": "2026-08-20T10:00:00Z",
+            },
+            {
+                "claim": "key striker fit after late test",
+                "source_url": "https://example.com/injury",
+                "source_name": "Official Club",
+                "published_at": "2026-08-20T11:00:00Z",
+            },
+            {
+                "claim": "away side resting two starters",
+                "source_url": "https://example.com/beat",
+                "source_name": "Beat Reporter",
+                "published_at": "2026-08-20T12:00:00Z",
+            },
         ],
     }
+
+
+def _evidence_id(index: int, source_name: str) -> str:
+    """Canonical evidence_id contract: evidence-{index}-{source_slug}."""
+    import re as _re
+
+    slug = _re.sub(r"[^a-z0-9]+", "-", source_name.lower()).strip("-") or "unknown"
+    return f"evidence-{index}-{slug}"
 
 
 def _judge_output(label: str = "CLEAR", confidence: float = 0.9) -> dict:
@@ -40,8 +69,8 @@ def _judge_output(label: str = "CLEAR", confidence: float = 0.9) -> dict:
         "case_id": "case-1",
         "label": label,
         "confidence": confidence,
-        "material_evidence_ids": ["e1"],
-        "rationale": "grounded in presser notes",
+        "material_evidence_ids": [_evidence_id(0, "Official Club")],
+        "rationale": "grounded in the official presser claim",
     }
 
 
@@ -98,8 +127,11 @@ def test_requested_k3_effective_glm_not_cross_model() -> None:
     )
     assert outcome.silver == []
     assert outcome.cross_model_independent is False
-    assert outcome.review[0]["reason"] == "insufficient-independent-judges"
-    assert "requested K3 but effective GLM" in outcome.review[0]["note"]
+    diverted = [
+        r for r in outcome.review
+        if r.get("review_reason") == "insufficient-independent-judges"
+    ]
+    assert diverted and "requested K3 but effective GLM" in diverted[0]["note"]
 
 
 # 5. distinct judge IDs but same effective model → not independent
@@ -119,7 +151,7 @@ def test_invalid_output_no_silver() -> None:
         _prov("judge-b", "zai/glm-5.2", "zai/glm-5.2"),
     )
     assert outcome.silver == []
-    assert outcome.review[0]["reason"] == "invalid_judge_output"
+    assert outcome.errors and "MAYBE" in str(outcome.errors)
 
 
 # 7. hindsight field leak → reject
@@ -132,7 +164,7 @@ def test_hindsight_leak_rejected() -> None:
         _prov("judge-b", "zai/glm-5.2", "zai/glm-5.2"),
     )
     assert outcome.silver == []
-    assert "hindsight" in str(outcome.review)
+    assert any("hindsight" in str(e).lower() for e in outcome.errors)
 
 
 # 8. unknown evidence ID → reject
@@ -145,20 +177,26 @@ def test_unknown_evidence_id_rejected() -> None:
         _prov("judge-b", "zai/glm-5.2", "zai/glm-5.2"),
     )
     assert outcome.silver == []
-    assert "unknown" in str(outcome.review).lower() or "invalid" in str(outcome.review)
+    assert outcome.errors  # canonical validator rejected the ungrounded id
 
 
 # 9. post-cutoff evidence filtered from blind packet
 def test_post_cutoff_evidence_excluded_from_packet() -> None:
     packet, _ = blind_packet_identity(_case())
-    ids = [e["id"] for e in packet.get("evidence", [])]
-    assert "e1" in ids and "e2" in ids
+    ids = [e["evidence_id"] for e in packet.get("evidence", [])]
+    assert len(ids) == 3  # all pre-cutoff evidence survives
     late = _case()
     late["evidence"].append(
-        {"id": "e3", "text": "post-cutoff", "published_at": "2026-08-20T19:00:00Z"}
+        {
+            "claim": "post-cutoff claim",
+            "source_url": "https://example.com/late",
+            "source_name": "Beat Reporter",
+            "published_at": "2026-08-20T19:00:00Z",
+        }
     )
     packet2, _ = blind_packet_identity(late)
-    assert "e3" not in [e["id"] for e in packet2.get("evidence", [])]
+    ids2 = [e["evidence_id"] for e in packet2.get("evidence", [])]
+    assert len(ids2) == 3  # post-cutoff item filtered out
 
 
 # 10. structural fail → no silver (adjudicate authority preserved)
@@ -256,6 +294,10 @@ def test_envelope_binds_same_packet_hash_for_both_judges() -> None:
     for forbidden in ("final_score", "realized_pnl", "closing_price"):
         assert forbidden not in packet_blob
     assert env_a["output_contract"]["label"] == "CLEAR|WATCH|VETO"
+    # canonical evidence_id present in packet
+    assert any(
+        "evidence_id" in item for item in env_a["packet"].get("evidence", [])
+    )
 
 
 def test_external_judge_ids_must_differ() -> None:
@@ -276,20 +318,52 @@ def test_provenance_case_binding_enforced() -> None:
         )
 
 
+def _pair(model: str, valid: bool = True, label: str = "CLEAR",
+          fallback: bool = False, elapsed: float = 10.0,
+          truth: str | None = None) -> dict:
+    row = {
+        "effective_model": model, "fallback_used": fallback, "valid": valid,
+        "label_a": label, "label_b": label, "elapsed_seconds": elapsed,
+    }
+    if truth:
+        row["truth_label"] = truth
+    return row
+
+
 def test_bench_summary_is_non_authoritative_evidence() -> None:
+    # Normal paired shape: 1 K3 + 1 GLM per case (12 attempts = 6 pairs).
     results = [
-        {
-            "effective_model": "kimi/k3", "fallback_used": False, "valid": True,
-            "label_a": "CLEAR", "label_b": "CLEAR", "elapsed_seconds": 10,
-        },
-        {
-            "effective_model": "zai/glm-5.2", "fallback_used": False, "valid": True,
-            "label_a": "CLEAR", "label_b": "CLEAR", "elapsed_seconds": 20,
-        },
+        _pair("kimi/k3"),
+        _pair("zai/glm-5.2", elapsed=20),
     ] * 6
     summary = summarize_phase_bench(results)
     assert summary["authoritative"] is False
     assert summary["sample_count"] == 12
     assert summary["judge_agreement_rate"] == 1.0
-    assert summary["recommendation"] in ("KEEP_K3", "GLM_SUFFICIENT", "NEED_MORE_DATA")
     assert summary["effective_model_usage"] == {"kimi/k3": 6, "zai/glm-5.2": 6}
+
+
+def test_bench_keep_k3_uses_per_model_denominator() -> None:
+    # R1 P1-3: with the paired shape, per-model K3 valid rate must be
+    # able to reach 1.0 (old global denominator capped it at ~0.5 and
+    # made KEEP_K3 unreachable).
+    results = [_pair("kimi/k3"), _pair("zai/glm-5.2", elapsed=20)] * 10
+    summary = summarize_phase_bench(results)
+    assert summary["per_model"]["k3"]["valid_rate"] == 1.0
+    assert summary["recommendation"] == "KEEP_K3"
+
+
+def test_bench_veto_metrics_only_with_truth() -> None:
+    results = [
+        _pair("kimi/k3", label="VETO", truth="VETO"),
+        _pair("zai/glm-5.2", label="VETO", truth="VETO"),
+        _pair("kimi/k3", label="CLEAR", truth="VETO"),
+        _pair("zai/glm-5.2", label="CLEAR", truth="VETO"),
+    ]
+    summary = summarize_phase_bench(results)
+    vm = summary["veto_metrics_when_truth_available"]
+    assert vm is not None and vm["truth_sample_count"] == 4
+    assert vm["veto_recall"] == 0.5  # 1 of 2 truth-VETO pairs detected
+    # without truth: None
+    no_truth = summarize_phase_bench([_pair("kimi/k3"), _pair("zai/glm-5.2")])
+    assert no_truth["veto_metrics_when_truth_available"] is None
