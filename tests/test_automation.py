@@ -1886,6 +1886,12 @@ def test_issue63_r3_legacy_expired_lease_fused_row_not_reclaimed_same_tick(
 def test_issue63_r3_auto_execute_clean_terminal_stops_session(
     tmp_path, monkeypatch
 ):
+    # Hermetic (issue #87): the auto-execute path builds the live
+    # gateway eagerly; inject FAKE credentials so this test never
+    # depends on a real environment (same pattern as test_polymarket_live).
+    monkeypatch.setenv("POLYMARKET_PRIVATE_KEY", "11" * 32)  # valid-hex fake key
+    monkeypatch.setenv("POLYMARKET_FUNDER_ADDRESS", "0x0000000000000000000000000000000000000001")
+    monkeypatch.setenv("POLYMARKET_SIGNATURE_TYPE", "0")
     """R2 review P1-1: in a REAL auto-enabled flow with a sibling
     pending, after a clean auto execution (submitted + synchronized) the
     current occurrence's output must STOP the session —
