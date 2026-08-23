@@ -1353,9 +1353,14 @@ def test_complete_t24_t2_fill_settlement_and_report_chain_with_fake_gateway(
     paths = write_report(app.storage, tmp_path / "reports", 30, None, None)
 
     assert settlement.markets_resolved == 1
+    # Issue #82: the ledger keeps one row per legitimate lineage — the T24
+    # evaluation and the overriding T2 decision both settle (distinct
+    # (phase, definition, mode) groups).
     assert settlement.strategy_results == 2
     assert paths.metrics.actual.executed_count == 1
-    assert paths.metrics.decision_evaluation.sample_count == 2
+    # Decision statistics use the canonical final production projection:
+    # exactly one decision per market, T2 overrides T24 (issue #82).
+    assert paths.metrics.decision_evaluation.sample_count == 1
     assert paths.metrics.actual.realized_pnl < 0
     assert "not cash P&L" in paths.csv.read_text(encoding="utf-8")
 

@@ -635,23 +635,46 @@ def test_performance_sample_labels_match_reporting_thresholds(
     path = _seeded_operations_database(tmp_path)
     writable = sqlite3.connect(path)
     try:
-        writable.execute(
+        # Issue #82: one canonical observation per market — siblings of
+        # the same lineage collapse, so each sample lives in its own
+        # market to exercise the label thresholds.
+        writable.executemany(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (?, ?, 'fifwc', 'Sample Home vs Sample Away',
+                      '2026-07-20T17:00:00Z', '90-minute rules', 1, 0, '{}')
+            """,
+            (
+                (f"m-sample-{index}", f"e-sample-{index}")
+                for index in range(count)
+            ),
+        )
+        writable.executemany(
             """
             INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
-            VALUES ('r-sample', 'm-final', 'T24', '2026-07-18T08:00:00Z', '{}')
-            """
+            VALUES (?, ?, 'T24', '2026-07-18T08:00:00Z', '{}')
+            """,
+            (
+                (f"r-sample-{index}", f"m-sample-{index}")
+                for index in range(count)
+            ),
         )
         writable.executemany(
             """
             INSERT INTO strategies(
                 id, research_id, market_id, mode, is_baseline, status,
                 valid_until, payload_json, decision_phase, created_at
-            ) VALUES (?, 'r-sample', 'm-final', 'conservative', 0, 'settled',
+            ) VALUES (?, ?, ?, 'conservative', 0, 'settled',
                       '2026-07-20T17:00:00Z',
                       '{"covered_outcomes":["home","draw"]}', 'T24',
                       '2026-07-18T08:00:00Z')
             """,
-            ((f"s-sample-{index}",) for index in range(count)),
+            (
+                (f"s-sample-{index}", f"r-sample-{index}", f"m-sample-{index}")
+                for index in range(count)
+            ),
         )
         writable.executemany(
             """
@@ -659,11 +682,14 @@ def test_performance_sample_labels_match_reporting_thresholds(
                 strategy_id, market_id, resolved_at, winning_outcome,
                 decision_hit, decision_return_per_share, execution_status,
                 realized_pnl, payload_json
-            ) VALUES (?, 'm-final', '2026-07-19T07:00:00Z', 'home',
+            ) VALUES (?, ?, '2026-07-19T07:00:00Z', 'home',
                       1, '0.20', 'not_executed', NULL,
                       '{"not_cash_pnl":true}')
             """,
-            ((f"s-sample-{index}",) for index in range(count)),
+            (
+                (f"s-sample-{index}", f"m-sample-{index}")
+                for index in range(count)
+            ),
         )
         writable.commit()
     finally:

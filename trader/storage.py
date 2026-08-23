@@ -703,18 +703,15 @@ class Storage:
     def strategies_for_market(
         self, market_id: str
     ) -> tuple[dict[str, Any], ...]:
-        rows = self.conn.execute(
-            """
-            SELECT strategies.id, strategies.payload_json,
-                   strategies.payload_schema_version, research_runs.phase
-            FROM strategies
-            JOIN research_runs ON research_runs.id = strategies.research_id
-            WHERE strategies.market_id = ?
-            ORDER BY strategies.id
-            """,
-            (market_id,),
-        ).fetchall()
-        return tuple(dict(row) for row in rows)
+        """Issue #82 canonical settlement write-set: the last lineage of
+        every (phase, definition, mode) group for this market, plus any
+        strategy that still needs cash attribution (confirmed fills or an
+        executed/fee-incomplete result) even when superseded. Superseded
+        T24 evaluations are NOT excluded — dedup is by lineage, not by
+        status."""
+        from trader.performance_query import settlement_strategy_rows
+
+        return settlement_strategy_rows(self.conn, market_id)
 
     def confirmed_fills_for_strategy(
         self, strategy_id: str

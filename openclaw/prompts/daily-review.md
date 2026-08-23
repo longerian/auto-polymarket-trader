@@ -22,11 +22,16 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 
 不要把这些规则写回或扩展到 OpenClaw 全局 workspace，也不要影响邮件、日历、股票监控或其他项目。
 
-## ⚠️ 统计数据原则（重要！）
-- **DB（strategy_results 表）是唯一 source of truth**
-- 统计数据（场次、胜率、盈亏）必须从 DB 聚合查询，禁止 AI 估算或手写
+## ⚠️ 统计数据原则（重要！Issue #82）
+- **canonical performance query/CLI 是定量统计唯一入口**：所有场次、
+  胜率、盈亏统计必须来自 `python trader.py performance-summary --json`
+  （trader/performance_query.py 的 canonical projection），禁止对
+  strategy_results 写 raw ad-hoc `COUNT(*)`——raw ledger 是每 strategy
+  一条（T24/T2 lineage、live/shadow、fill attribution 各自有行），
+  直接 COUNT 会把同一市场的多个 lineage 重复计入
+- 统计数据禁止 AI 估算或手写
 - 复盘文件（reviews/）只做定性归因分析，不做定量统计
-- lessons-learned.md 的数字必须可追溯回 DB 查询结果
+- lessons-learned.md 的数字必须可追溯回 performance-summary CLI 输出
 
 ## 🛡️ 记忆文件写入契约（Issue #52，必须遵守）
 2026-08-14 事故根因：对 AUTO_TUNING_RULES.md 连续多次增量 edit，前一次 edit
@@ -164,9 +169,10 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 遵循记忆文件写入契约：读全文 → 一次整文件重写（同文件单次写入）
    - 本步产出写入当日报告「🔍 Hindsight Gap」小节（含 pending 剩余数）；
      失败不中止 run（契约第 4 条），checkpoint 保留待下次续跑
-4. 量化统计：从 SQLite/strategy_results 读取并更新 lessons-learned.md
-   （DB 是统计唯一事实源；更新遵循「记忆文件写入契约」：读全文 → 一次
-   整文件重写 workspace 副本）
+4. 量化统计：`python trader.py performance-summary --json` 读取 canonical
+   统计并更新 lessons-learned.md（canonical projection 是统计唯一事实源，
+   禁止 raw ad-hoc COUNT(strategy_results)；更新遵循「记忆文件写入契约」：
+   读全文 → 一次整文件重写 workspace 副本）
 5. Continuous Eval（替代旧 run_agent_evals.py）：
    - python scripts/run_continuous_eval.py --db data/trader.db --limit 20
    - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例

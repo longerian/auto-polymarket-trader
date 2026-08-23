@@ -3,96 +3,75 @@
 from __future__ import annotations
 
 import json
-import sqlite3
 import textwrap
 from pathlib import Path
 
 import pytest
 
 from trader.evolution_evidence import collect_evidence
+from trader.storage import Storage
 
 
 @pytest.fixture()
 def tmp_db(tmp_path: Path) -> Path:
-    """Create a minimal DB with strategy_definitions and results."""
-    db = tmp_path / "test.db"
-    conn = sqlite3.connect(str(db))
-    conn.executescript(
-        """
-        CREATE TABLE strategy_definitions (
-            id INTEGER PRIMARY KEY,
-            strategy_key TEXT NOT NULL,
-            version TEXT NOT NULL,
-            lifecycle TEXT NOT NULL DEFAULT 'live'
-        );
-        CREATE TABLE strategies (
-            id INTEGER PRIMARY KEY,
-            market_id TEXT NOT NULL,
-            decision_phase TEXT,
-            research_id TEXT,
-            market_snapshot_id INTEGER DEFAULT 0,
-            strategy_definition_id INTEGER NOT NULL,
-            payload_json TEXT DEFAULT '{}',
-            created_at TEXT DEFAULT ''
-        );
-        CREATE TABLE strategy_results (
-            strategy_id INTEGER PRIMARY KEY,
-            decision_hit INTEGER DEFAULT 0,
-            decision_return_per_share REAL DEFAULT 0,
-            execution_status TEXT DEFAULT 'not_executed',
-            realized_pnl REAL,
-            executed_cost REAL,
-            resolved_at TEXT,
-            winning_outcome TEXT
-        );
-        CREATE TABLE market_resolutions (
-            market_id TEXT PRIMARY KEY,
-            winning_outcome TEXT
-        );
-        CREATE TABLE markets (
-            market_id TEXT PRIMARY KEY,
-            league TEXT DEFAULT 'unknown'
-        );
-        CREATE TABLE research_runs (
-            id TEXT PRIMARY KEY,
-            market_id TEXT,
-            phase TEXT
-        );
-        """
-    )
-    # Insert a live strategy definition
-    conn.execute(
-        "INSERT INTO strategy_definitions (id, strategy_key, version, lifecycle) "
-        "VALUES (1, 'football_1x2_bounded_loss', '1.1.1', 'live')"
-    )
-    # Insert some strategies with results
-    for i in range(5):
+    """Full-schema DB with lineage-complete strategy results.
+
+    Issue #82 P1-2: collect_evidence reads through the canonical phase
+    projection (trader.performance_query), which JOINs research_runs /
+    markets / strategy_definitions lineage columns. A bare ledger fixture
+    drops every strategy from the projection, so all statistics read 0.
+    """
+    db = Storage.open(tmp_path / "test.db")
+    db.initialize()
+    with db.transaction() as conn:
+        for i in range(5):
+            market_id = f"market_{i}"
+            conn.execute(
+                "INSERT INTO markets(market_id, event_id, league, title,"
+                " starts_at, rules, rules_verified, neg_risk, payload_json)"
+                " VALUES (?, ?, 'brasileirao', 'm',"
+                " '2026-08-01T00:00:00Z', 'r', 1, 0, '{}')",
+                (market_id, f"event-{market_id}"),
+            )
+        # id 101: avoid the strategy_definitions rows migrations preseed
         conn.execute(
-            "INSERT INTO strategies (id, market_id, decision_phase, research_id, "
-            "strategy_definition_id) VALUES (?, ?, 'T24', ?, 1)",
-            (i + 1, f"market_{i}", f"research_{i}"),
+            "INSERT INTO strategy_definitions(id, strategy_key, version,"
+            " lifecycle, payload_schema_version, parameters_json,"
+            " code_revision, created_at) VALUES (101,"
+            " 'football_1x2_bounded_loss', '1.1.1', 'live', 1, '{}',"
+            " 'r1', '2026-08-01T00:00:00Z')",
         )
-        conn.execute(
-            "INSERT INTO strategy_results (strategy_id, decision_hit, "
-            "execution_status, resolved_at) VALUES (?, ?, 'not_executed', '')",
-            (i + 1, 1 if i < 3 else 0),
-        )
-        conn.execute(
-            "INSERT INTO market_resolutions (market_id, winning_outcome) "
-            "VALUES (?, 'home')",
-            (f"market_{i}",),
-        )
-        conn.execute(
-            "INSERT INTO markets (market_id, league) VALUES (?, 'brasileirao')",
-            (f"market_{i}",),
-        )
-        conn.execute(
-            "INSERT INTO research_runs (id, market_id, phase) VALUES (?, ?, 'T24')",
-            (f"research_{i}", f"market_{i}"),
-        )
-    conn.commit()
-    conn.close()
-    return db
+        # 5 canonical phase observations: one lineage per market, hits 1-3
+        for i in range(5):
+            strategy_id = f"s{i}"
+            market_id = f"market_{i}"
+            research_id = f"research_{i}"
+            conn.execute(
+                "INSERT INTO research_runs(id, market_id, phase, created_at,"
+                " assessment_json) VALUES (?, ?, 'T24',"
+                " '2026-08-01T00:00:00Z', '{}')",
+                (research_id, market_id),
+            )
+            conn.execute(
+                "INSERT INTO strategies(id, research_id, market_id, mode,"
+                " is_baseline, status, valid_until, payload_json,"
+                " strategy_definition_id, decision_phase,"
+                " payload_schema_version, definition_lifecycle, created_at)"
+                " VALUES (?, ?, ?, 'conservative', 0, 'candidate',"
+                " '2026-08-02T00:00:00Z', '{}', 101, 'T24', 1, 'live',"
+                " '2026-08-01T00:00:00Z')",
+                (strategy_id, research_id, market_id),
+            )
+            conn.execute(
+                "INSERT INTO strategy_results(strategy_id, market_id,"
+                " resolved_at, winning_outcome, decision_hit,"
+                " decision_return_per_share, execution_status, payload_json)"
+                " VALUES (?, ?, '2026-08-01T12:00:00Z', 'home', ?, '0',"
+                " 'not_executed', '{}')",
+                (strategy_id, market_id, 1 if i < 3 else 0),
+            )
+    db.conn.close()
+    return tmp_path / "test.db"
 
 
 @pytest.fixture()

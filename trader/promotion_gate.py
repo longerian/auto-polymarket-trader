@@ -7,6 +7,8 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from trader.performance_query import SCOPE_CASH, SCOPE_PHASE, canonical_result_rows
+
 
 @dataclass(frozen=True)
 class StrategyPerformance:
@@ -94,6 +96,22 @@ class PromotionGateResult:
 def load_strategy_performance(
     db_path: str | Path, strategy_key: str, version: str
 ) -> StrategyPerformance:
+    """Load per-version performance, decision vs cash evidence split.
+
+    Issue #82 P1-2: the sample size / hit-rate inputs to the promotion
+    gate reuse the canonical phase projection (last lineage per
+    (market, phase, definition, mode, is_baseline)) — fingerprint
+    siblings must not inflate ``candidate_sample_size`` past its
+    threshold. The paired evaluator (#40) keeps its own lineage-aware
+    paired identity and is unaffected.
+
+    Issue #82 R2: executed_count / executed_cost / realized_pnl / ROI /
+    drawdown are *cash* evidence — they read the canonical cash
+    projection (final decisions plus every strategy with a real fill or
+    executed/fee-incomplete settlement) so a superseded sibling's real
+    loss/profit is never erased from the gate inputs by phase dedup.
+    Cash rows never feed ``samples`` / ``hit_rate``.
+    """
     conn = sqlite3.connect(Path(db_path))
     conn.row_factory = sqlite3.Row
     try:
@@ -109,22 +127,24 @@ def load_strategy_performance(
             raise LookupError(
                 f"strategy definition not found: {strategy_key}/{version}"
             )
-        rows = conn.execute(
-            """
-            SELECT sr.resolved_at, sr.decision_hit, sr.executed_cost, sr.realized_pnl
-            FROM strategy_results sr
-            JOIN strategies s ON s.id = sr.strategy_id
-            WHERE s.strategy_definition_id = ?
-            ORDER BY sr.resolved_at, sr.strategy_id
-            """,
-            (int(definition["id"]),),
-        ).fetchall()
+        rows = canonical_result_rows(
+            conn,
+            scope=SCOPE_PHASE,
+            strategy_key=strategy_key,
+            strategy_version=version,
+        )
+        cash_rows = canonical_result_rows(
+            conn,
+            scope=SCOPE_CASH,
+            strategy_key=strategy_key,
+            strategy_version=version,
+        )
     finally:
         conn.close()
 
     samples = len(rows)
     hits = sum(int(row["decision_hit"]) == 1 for row in rows)
-    executed = [row for row in rows if row["executed_cost"] is not None]
+    executed = [row for row in cash_rows if row["executed_cost"] is not None]
     costs = [_decimal(row["executed_cost"]) for row in executed]
     pnls = [_decimal(row["realized_pnl"]) for row in executed]
     total_cost = sum(costs, Decimal("0"))

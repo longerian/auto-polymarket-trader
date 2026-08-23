@@ -21,6 +21,13 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
+from trader.performance_query import (  # noqa: E402
+    SCOPE_CASH,
+    SCOPE_FINAL,
+    SCOPE_PHASE,
+    canonical_result_rows,
+)
+
 CSV_FIELDS = [
     "day",
     "cash",
@@ -80,6 +87,10 @@ class SelectionUplift:
     selected_pnl: Decimal
     baseline_pnl: Decimal
     pnl_uplift: Decimal
+    # Issue #82 P1: distinguish "no baseline settled yet" from a true
+    # baseline_pnl of 0 — is_baseline stays a benchmark flag, never a
+    # canonical dedup key.
+    baseline_available: bool = True
 
 
 @dataclass(frozen=True)
@@ -132,7 +143,12 @@ def compute_drawdown(values: list[Decimal]) -> Decimal:
 def compute_selection_uplift(selected, baseline) -> SelectionUplift:
     selected_pnl = sum((row["pnl"] for row in selected), Decimal("0"))
     baseline_pnl = sum((row["pnl"] for row in baseline), Decimal("0"))
-    return SelectionUplift(selected_pnl, baseline_pnl, selected_pnl - baseline_pnl)
+    return SelectionUplift(
+        selected_pnl,
+        baseline_pnl,
+        selected_pnl - baseline_pnl,
+        baseline_available=bool(baseline),
+    )
 
 
 def compute_metrics(rows) -> PerformanceMetrics:
@@ -265,8 +281,16 @@ def write_report(
                     "sample_count": str(len(account_rows)),
                     "max_drawdown": str(max_drawdown),
                     "selected_pnl": str(uplift.selected_pnl),
-                    "baseline_pnl": str(uplift.baseline_pnl),
-                    "pnl_uplift": str(uplift.pnl_uplift),
+                    "baseline_pnl": (
+                        str(uplift.baseline_pnl)
+                        if uplift.baseline_available
+                        else "baseline unavailable"
+                    ),
+                    "pnl_uplift": (
+                        str(uplift.pnl_uplift)
+                        if uplift.baseline_available
+                        else "baseline unavailable"
+                    ),
                     "actual_executed_count": str(actual.executed_count),
                     "fee_incomplete_count": str(actual.fee_incomplete_count),
                     "decision_sample_count": str(decision.sample_count),
@@ -325,62 +349,26 @@ def _write_strategy_versions_csv(
     strategy_key: str | None,
     strategy_version: str | None,
 ) -> None:
-    conditions: list[str] = []
-    params: list[str] = []
-    if cutoff is not None:
-        conditions.append("strategy_results.resolved_at >= ?")
-        params.append(cutoff)
-    if as_of is not None:
-        conditions.append("strategy_results.resolved_at <= ?")
-        params.append(as_of)
-    if mode is not None:
-        conditions.append("strategies.mode = ?")
-        params.append(str(mode))
-    if league is not None:
-        conditions.append("markets.league = ?")
-        params.append(str(league))
-    if strategy_key is not None:
-        conditions.append("strategy_definitions.strategy_key = ?")
-        params.append(strategy_key)
-    if strategy_version is not None:
-        conditions.append("strategy_definitions.version = ?")
-        params.append(strategy_version)
-    where = f"WHERE {' AND '.join(conditions)}" if conditions else ""
-    rows = storage.conn.execute(
-        f"""
-        SELECT
-            strategy_definitions.strategy_key,
-            strategy_definitions.version AS strategy_version,
-            strategies.definition_lifecycle AS creation_lifecycle,
-            strategy_definitions.lifecycle AS current_lifecycle,
-            strategies.mode,
-            research_runs.phase,
-            markets.league,
-            strategy_results.resolved_at,
-            strategy_results.decision_hit,
-            strategy_results.decision_return_per_share,
-            strategy_results.execution_status,
-            strategy_results.realized_pnl
-        FROM strategy_results
-        JOIN strategies ON strategies.id = strategy_results.strategy_id
-        JOIN strategy_definitions
-          ON strategy_definitions.id = strategies.strategy_definition_id
-        JOIN research_runs ON research_runs.id = strategies.research_id
-        JOIN markets ON markets.market_id = strategies.market_id
-        {where}
-        ORDER BY strategy_definitions.strategy_key,
-                 strategy_definitions.version,
-                 strategies.definition_lifecycle,
-                 strategies.mode,
-                 research_runs.phase,
-                 markets.league,
-                 strategy_results.resolved_at
-        """,
-        tuple(params),
-    ).fetchall()
+    # Issue #82: statistics reuse the canonical phase projection — one
+    # observation per (market, phase, definition, mode) lineage — instead
+    # of raw strategy_results rows.
+    rows = canonical_result_rows(
+        storage.conn,
+        scope=SCOPE_PHASE,
+        resolved_from=cutoff,
+        resolved_to=as_of,
+        mode=mode,
+        league=league,
+        strategy_key=strategy_key,
+        strategy_version=strategy_version,
+    )
 
     groups: dict[tuple[str, ...], dict[str, Any]] = {}
     for row in rows:
+        if row["strategy_key"] is None:
+            # Preserve the versioned-ledger contract: only strategies
+            # bound to a registered definition have a version column.
+            continue
         key = (
             row["strategy_key"],
             row["strategy_version"],
@@ -492,35 +480,19 @@ def _actual_metrics(
     strategy_key: str | None = None,
     strategy_version: str | None = None,
 ) -> ActualResultMetrics:
-    conditions = ["strategy_results.resolved_at <= ?", "strategies.is_baseline = 0"]
-    params = [as_of]
-    if cutoff is not None:
-        conditions.append("strategy_results.resolved_at >= ?")
-        params.append(cutoff)
-    if mode is not None:
-        conditions.append("strategies.mode = ?")
-        params.append(str(mode))
-    if league is not None:
-        conditions.append("markets.league = ?")
-        params.append(str(league))
-    if strategy_key is not None:
-        conditions.append("strategy_definitions.strategy_key = ?")
-        params.append(strategy_key)
-    if strategy_version is not None:
-        conditions.append("strategy_definitions.version = ?")
-        params.append(strategy_version)
-    rows = storage.conn.execute(
-        f"""
-        SELECT strategy_results.execution_status, strategy_results.realized_pnl
-        FROM strategy_results
-        JOIN strategies ON strategies.id = strategy_results.strategy_id
-        LEFT JOIN strategy_definitions
-          ON strategy_definitions.id = strategies.strategy_definition_id
-        JOIN markets ON markets.market_id = strategy_results.market_id
-        WHERE {" AND ".join(conditions)}
-        """,
-        tuple(params),
-    ).fetchall()
+    # Issue #82: actual cash P&L uses the canonical cash scope — final
+    # production decisions UNION every strategy with real execution
+    # attribution, so market dedup never drops superseded money.
+    rows = canonical_result_rows(
+        storage.conn,
+        scope=SCOPE_CASH,
+        resolved_from=cutoff,
+        resolved_to=as_of,
+        mode=mode,
+        league=league,
+        strategy_key=strategy_key,
+        strategy_version=strategy_version,
+    )
     exact = [
         row
         for row in rows
@@ -547,36 +519,25 @@ def _decision_metrics(
     strategy_key: str | None = None,
     strategy_version: str | None = None,
 ) -> DecisionEvaluationMetrics:
-    conditions = ["strategy_results.resolved_at <= ?", "strategies.is_baseline = 0"]
-    params = [as_of]
-    if cutoff is not None:
-        conditions.append("strategy_results.resolved_at >= ?")
-        params.append(cutoff)
-    if mode is not None:
-        conditions.append("strategies.mode = ?")
-        params.append(str(mode))
-    if league is not None:
-        conditions.append("markets.league = ?")
-        params.append(str(league))
-    if strategy_key is not None:
-        conditions.append("strategy_definitions.strategy_key = ?")
-        params.append(strategy_key)
-    if strategy_version is not None:
-        conditions.append("strategy_definitions.version = ?")
-        params.append(strategy_version)
-    rows = storage.conn.execute(
-        f"""
-        SELECT strategy_results.decision_hit,
-               strategy_results.decision_return_per_share
-        FROM strategy_results
-        JOIN strategies ON strategies.id = strategy_results.strategy_id
-        LEFT JOIN strategy_definitions
-          ON strategy_definitions.id = strategies.strategy_definition_id
-        JOIN markets ON markets.market_id = strategy_results.market_id
-        WHERE {" AND ".join(conditions)}
-        """,
-        tuple(params),
-    ).fetchall()
+    # Issue #82: the default decision evaluation counts canonical final
+    # production decisions — exactly one per market (T2 overrides T24).
+    # A strategy_key/version drill-down inspects one definition's ledger,
+    # so it uses the per-(market, phase, definition, mode) phase scope.
+    scope = (
+        SCOPE_FINAL
+        if strategy_key is None and strategy_version is None
+        else SCOPE_PHASE
+    )
+    rows = canonical_result_rows(
+        storage.conn,
+        scope=scope,
+        resolved_from=cutoff,
+        resolved_to=as_of,
+        mode=mode,
+        league=league,
+        strategy_key=strategy_key,
+        strategy_version=strategy_version,
+    )
     count = len(rows)
     hits = sum(bool(row["decision_hit"]) for row in rows)
     return DecisionEvaluationMetrics(

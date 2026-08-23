@@ -644,8 +644,12 @@ def _insert_strategy_result(
         INSERT INTO strategies(
             id, research_id, market_id, mode, is_baseline, status,
             valid_until, payload_json
-        ) VALUES (?, ?, ?, 'balanced', 0, 'settled', ?, '{}')
+        ) VALUES (?, ?, ?, 'conservative', 0, 'settled', ?, '{}')
         """,
+        # Issue #82: 'conservative' is PRODUCTION_MODE — the canonical
+        # final/cash scopes bind decision evaluation to the production
+        # mode, so a 'balanced' fixture row would vanish from the
+        # projection.
         (
             strategy_id, f"research-{strategy_id}", market_id,
             "2026-07-13T18:00:00Z",

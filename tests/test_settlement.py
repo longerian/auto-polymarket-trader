@@ -230,8 +230,21 @@ def test_settlement_skips_unsupported_payload_schema_and_audits_blocker(
 
     summary = SettlementService(db, ResolutionPublic(resolution)).settle(NOW)
 
-    assert summary.strategy_results == 3
-    assert db.scalar("SELECT COUNT(*) FROM strategy_results") == 3
+    # Issue #82 canonical settlement write-set: only the last lineage of
+    # each (phase, definition, mode) group settles (plus fill-attribution
+    # exceptions — none here). All four fixture strategies share one
+    # research run (T24) and one LEGACY definition, so the groups split
+    # only by mode and the deterministic id tie-break picks
+    # "fee-incomplete" (conservative) and "not-executed" (aggressive).
+    # The schema-99 strategy is exactly the aggressive canonical pick: it
+    # is audited as blocked, so that lineage yields no row;
+    # "executed-hit"/"executed-miss" are superseded siblings without
+    # fills and are no longer materialized.
+    assert summary.strategy_results == 1
+    assert db.scalar("SELECT COUNT(*) FROM strategy_results") == 1
+    assert db.scalar(
+        "SELECT COUNT(*) FROM strategy_results WHERE strategy_id = 'fee-incomplete'"
+    ) == 1
     assert db.scalar(
         "SELECT COUNT(*) FROM strategy_results WHERE strategy_id = 'not-executed'"
     ) == 0

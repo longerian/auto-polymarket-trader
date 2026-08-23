@@ -26,6 +26,11 @@ from trader.dashboard_models import (
     UpcomingMatchView,
     WorkflowView,
 )
+from trader.performance_query import (
+    SCOPE_CASH,
+    SCOPE_PHASE,
+    canonical_result_rows,
+)
 
 _ACCOUNT_FRESH_FOR = timedelta(minutes=15)
 _WORKFLOW_FRESH_FOR = timedelta(minutes=15)
@@ -139,20 +144,14 @@ class DashboardReadStore:
             """,
             (_timestamp(now),),
         ).fetchall()
-        result_rows = self.conn.execute(
-            """
-            SELECT strategy_results.strategy_id,
-                   strategy_results.resolved_at,
-                   strategy_results.execution_status,
-                   strategy_results.realized_pnl
-            FROM strategy_results
-            JOIN strategies ON strategies.id = strategy_results.strategy_id
-            WHERE strategy_results.resolved_at <= ?
-              AND strategies.is_baseline = 0
-            ORDER BY strategy_results.resolved_at, strategy_results.strategy_id
-            """,
-            (_timestamp(now),),
-        ).fetchall()
+        # Issue #82: actual cash P&L reuses the canonical cash projection
+        # (final production decisions UNION execution attribution) so a
+        # superseded strategy with real fills is never dropped by dedup.
+        result_rows = canonical_result_rows(
+            self.conn,
+            scope=SCOPE_CASH,
+            resolved_to=_timestamp(now),
+        )
         exact = tuple(
             ActualPnlPoint(
                 occurred_at=_parse_time(row["resolved_at"]),
@@ -629,33 +628,13 @@ class DashboardReadStore:
     def _performance_groups(
         self, now: datetime
     ) -> tuple[PerformanceGroup, ...]:
-        rows = self.conn.execute(
-            """
-            SELECT
-                COALESCE(strategy_definitions.strategy_key, 'unknown') strategy_key,
-                COALESCE(strategy_definitions.version, 'unknown') strategy_version,
-                COALESCE(strategies.definition_lifecycle, 'unknown') creation_lifecycle,
-                strategies.mode,
-                COALESCE(
-                    strategies.decision_phase, research_runs.phase, 'unknown'
-                ) phase,
-                COALESCE(markets.league, 'unknown') league,
-                strategies.payload_json,
-                strategy_results.decision_hit,
-                strategy_results.decision_return_per_share,
-                strategy_results.execution_status,
-                strategy_results.realized_pnl
-            FROM strategy_results
-            JOIN strategies ON strategies.id = strategy_results.strategy_id
-            JOIN research_runs ON research_runs.id = strategies.research_id
-            JOIN markets ON markets.market_id = strategy_results.market_id
-            LEFT JOIN strategy_definitions
-              ON strategy_definitions.id = strategies.strategy_definition_id
-            WHERE strategy_results.resolved_at <= ? AND strategies.is_baseline = 0
-            ORDER BY strategy_results.resolved_at, strategies.id
-            """,
-            (_timestamp(now),),
-        ).fetchall()
+        # Issue #82: groups aggregate the canonical phase projection —
+        # one observation per (market, phase, definition, mode) lineage.
+        rows = canonical_result_rows(
+            self.conn,
+            scope=SCOPE_PHASE,
+            resolved_to=_timestamp(now),
+        )
         grouped: dict[tuple[str, ...], dict[str, Any]] = {}
         for row in rows:
             payload = _object_json(row["payload_json"])
@@ -670,12 +649,12 @@ class DashboardReadStore:
                 "unknown",
             )
             key = (
-                str(row["strategy_key"]),
-                str(row["strategy_version"]),
-                str(row["creation_lifecycle"]),
+                str(row["strategy_key"] or "unknown"),
+                str(row["strategy_version"] or "unknown"),
+                str(row["creation_lifecycle"] or "unknown"),
                 str(row["mode"]),
                 str(row["phase"]),
-                str(row["league"]),
+                str(row["league"] or "unknown"),
                 coverage,
             )
             item = grouped.setdefault(

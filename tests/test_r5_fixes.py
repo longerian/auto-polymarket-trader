@@ -58,6 +58,13 @@ def _make_fixture_db(db_path: Path) -> None:
         CREATE TABLE IF NOT EXISTS market_snapshots (
           id INTEGER PRIMARY KEY, market_id TEXT, captured_at TEXT,
           payload_json TEXT);
+        CREATE TABLE IF NOT EXISTS orders (
+          id TEXT PRIMARY KEY, market_id TEXT, strategy_id TEXT,
+          status TEXT, side TEXT, price TEXT, shares TEXT,
+          created_at TEXT);
+        CREATE TABLE IF NOT EXISTS order_fills (
+          id TEXT PRIMARY KEY, order_id TEXT, status TEXT,
+          price TEXT, shares TEXT, fee TEXT, created_at TEXT);
         CREATE TABLE IF NOT EXISTS research_runs (
           id TEXT PRIMARY KEY, market_id TEXT, phase TEXT,
           created_at TEXT, assessment_json TEXT);
@@ -76,6 +83,10 @@ def _make_fixture_db(db_path: Path) -> None:
         ],
     )
     # Add some market data for league breakdown tests
+    # Issue #82 P1-2: league statistics flow through the canonical phase
+    # projection, which INNER JOINs research_runs and drops is_baseline=1
+    # rows — the fixture needs one research_run per market and non-baseline
+    # lineages so canonical counts match the raw ledger.
     for i in range(35):
         league = "epl" if i % 3 == 0 else "laliga"
         conn.execute(
@@ -90,6 +101,11 @@ def _make_fixture_db(db_path: Path) -> None:
             "source, payload_json) VALUES(?, ?, ?, ?, ?)",
             (f"m{i:04d}", "2026-08-10", "home", "poly", "{}"),
         )
+        conn.execute(
+            "INSERT INTO research_runs(id, market_id, phase, created_at, "
+            "assessment_json) VALUES(?, ?, 't24', '2026-08-01', '{}')",
+            (f"r{i}", f"m{i:04d}"),
+        )
         for def_id in (1, 2):
             conn.execute(
                 "INSERT INTO strategies(id, research_id, market_id, mode, "
@@ -99,7 +115,7 @@ def _make_fixture_db(db_path: Path) -> None:
                 "code_revision, created_at) "
                 "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (f"s{def_id}_{i:04d}", f"r{i}", f"m{i:04d}", "decision",
-                 1 if def_id == 1 else 0, "active", "2026-08-10",
+                 0, "active", "2026-08-10",
                  "{}", def_id, i + 1, "t24", 2,
                  "live" if def_id == 1 else "shadow",
                  params_base if def_id == 1 else params_shadow,
@@ -559,19 +575,25 @@ class TestP04LeagueBudget:
     """P0-4: League sample counts flow from DB → evidence → budget."""
 
     def test_query_league_breakdown(self, tmp_path):
-        """_query_league_breakdown returns per-league counts."""
-        from trader.evolution_evidence import _query_league_breakdown
+        """Per-league counts come back from the canonical phase projection."""
+        # Issue #82 P1-2 replaced _query_league_breakdown (raw ledger scan)
+        # with league_breakdown computed over canonical phase observations
+        # inside _query_strategy_performance.
+        from trader.evolution_evidence import _query_strategy_performance
         db_path = tmp_path / "trader.db"
         _make_fixture_db(db_path)
 
         conn = sqlite3.connect(db_path)
         conn.row_factory = sqlite3.Row
-        breakdown = _query_league_breakdown(conn, 1)  # definition_id=1 (live)
+        perf = _query_strategy_performance(
+            conn, "football_1x2_bounded_loss", "1.1.1"
+        )  # live definition
         conn.close()
 
-        # 35 samples total, 12 epl (i%3==0), 23 laliga
-        assert "epl" in breakdown
-        assert "laliga" in breakdown
+        breakdown = perf["league_breakdown"]
+        # 35 canonical samples total, 12 epl (i%3==0), 23 laliga
+        assert breakdown["epl"] == 12
+        assert breakdown["laliga"] == 23
         assert breakdown["epl"] + breakdown["laliga"] == 35
 
     def test_strategy_performance_has_league_breakdown(self, tmp_path):
