@@ -226,3 +226,65 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
 - 权威完成事实 = promote 后的 authoritative artifact；staging 不是
   checkpoint，验证失败且无 retry 预算 → `discard_staged_research`，
   market 保持 pending 留给下一次复盘 run
+
+
+## 8. Phase 3 — Evolution Review delegation (issue #77 §7.4)
+
+> 先由现有确定性脚本产生 authoritative evidence snapshot：
+> `python scripts/run_evolution_review.py --db data/trader.db --config config.toml --output data/evolution/evidence-latest.json`
+> **只有 deterministic recommendation = evidence_sufficient（允许 further
+> reasoning）时，GLM 才 spawn K3 evolution task。** 粒度契约：
+> **1 authoritative evolution evidence snapshot = 1 K3 task**（不按比赛
+> 拆——目标就是跨样本 pattern synthesis）。
+
+### 信封（在 Phase 1 通用信封之上新增/覆盖）
+
+- `phase = "evolution_review"`
+- `task_id = <snapshot_id>`（snapshot id 即任务身份；重试经 attempt
+  suffix 区分，同 hindsight 惯例）
+- 输入 = evidence snapshot 的 repo 相对路径 + proposal-generation.md
+  的 StrategyProposal schema（#39）+ Phase 3 结构化 synthesis 字段契约
+- specialist 只写 staging：
+  `data/evolution/.staging/<snapshot_id>.json`
+
+### 输出契约（staged proposal artifact）
+
+- 遵守 #39 StrategyProposal schema 全部必填字段
+  （proposal_schema_version=1 / proposal_id / strategy_key / base_version /
+  hypothesis / falsification / changes / evidence / created_at / source）
+- `source` 必须为 `k3-evolution-specialist`（provenance 标记）
+- 必须携带 `snapshot_id`（等于它所综合的 evidence snapshot id）
+- Phase 3 结构化 synthesis 字段（§7.4 K3 responsibility）：
+  - `persistent_patterns[]`（非空，每条含 description；跨样本 persistent
+    pattern synthesis）
+  - `known_confounders[]`（已知混杂因素）
+  - `expected_effect`（预期效果，量化方向）
+- `changes` 必须是参数 override 的非空对象（禁止任何 config.toml prose）
+- `created_at` 必须 timezone-aware ISO timestamp
+- **禁止字段**（出现即 fail closed）：auto_promote / promote / lifecycle /
+  threshold_weaken / skip_validation / force
+
+### 编排层职责（main GLM）
+
+1. 跑 deterministic `run_evolution_review.py` 产生 snapshot；
+   recommendation != evidence_sufficient → 本 run 不 spawn，走既有路径
+2. deterministic gate（同 Phase 1/2 模式）：
+   `python -c "from trader.config import load_config; k = load_config().k3_specialists; print('evolution-k3-on' if k.enabled and k.evolution_review else 'evolution-k3-off')"`
+   - `evolution-k3-off`（默认）→ 主 GLM 按既有 evolution-review.md 流程
+     自己做 synthesis（legacy 路径，行为与 master 相同）
+   - `evolution-k3-on` → 主 GLM 只做编排（不重复 synthesis cognition），
+     spawn K3 生成 staged proposal
+3. 编排层 `trader.delegation.validate_evolution_proposal` 确定性验证 →
+   `promote_evolution_proposal` 原子 promote 到
+   `data/evolution/k3-proposals/<snapshot_id>.json`
+4. promote 后主 GLM 读取 promoted proposal，仍必须走既有提交防火墙：
+   `python scripts/submit_proposal.py ... --dry-run` → 确认 → 实际提交
+5. **绝不 auto promotion**；K3 failure → 本 run 无 proposal（§8.4），
+   不降低 evidence threshold、不绕 validator
+
+### forbidden_actions（Phase 3 新增显式项）
+
+- ❌ direct `config.toml` edit
+- ❌ lifecycle live / bypass one-active-shadow
+- ❌ threshold weakening
+- ❌ auto promotion（K3 = hypothesis generator，不是 strategy authority）

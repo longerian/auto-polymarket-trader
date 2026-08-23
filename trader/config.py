@@ -94,6 +94,11 @@ class K3SpecialistsConfig(BaseModel):
     # rollouts must be independently controllable); cascades only when
     # the master switch is enabled (R1 review P1-1).
     hindsight_attribution: bool = False
+    # Phase 3 (issue #77): evolution review pattern-synthesis delegation.
+    # K3 = hypothesis generator only; submission still goes through the
+    # deterministic submit_proposal firewall (no auto promotion).
+    # Default OFF for phased rollout, independent of the other phases.
+    evolution_review: bool = False
 
 
 class CompetitionConfig(BaseModel):

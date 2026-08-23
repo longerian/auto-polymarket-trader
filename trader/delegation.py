@@ -859,3 +859,196 @@ def promote_hindsight_attribution(
     final.parent.mkdir(parents=True, exist_ok=True)
     os.replace(staging_path, final)
     return final
+
+
+# ---------------------------------------------------------------------------
+# Phase 3 (issue #77): Evolution review — K3 pattern-synthesis delegation.
+#
+# K3 is a hypothesis generator ONLY. The authoritative evidence snapshot
+# comes from the deterministic ``run_evolution_review.py``; the structured
+# proposal artifact K3 produces is staged, deterministically validated,
+# and atomically promoted. Submission still goes through the unchanged
+# ``submit_proposal`` firewall (dry-run → submit); no auto promotion.
+# ---------------------------------------------------------------------------
+
+EVOLUTION_DIRNAME = "evolution"
+EVOLUTION_STAGING_DIRNAME = ".staging"
+EVOLUTION_PROPOSALS_DIRNAME = "k3-proposals"
+
+#: Fields required in every staged K3 evolution proposal artifact.
+#: Mirrors the #39 StrategyProposal schema plus Phase 3 contract fields
+#: (persistent pattern synthesis, causal hypothesis, known confounders,
+#: expected effect, falsification condition — see issue #77 §7.4).
+EVOLUTION_PROPOSAL_REQUIRED_FIELDS = (
+    "proposal_schema_version",
+    "proposal_id",
+    "strategy_key",
+    "base_version",
+    "hypothesis",
+    "falsification",
+    "changes",
+    "evidence",
+    "created_at",
+    "source",
+    # Phase 3 structured-synthesis additions
+    "persistent_patterns",
+    "known_confounders",
+    "expected_effect",
+)
+
+#: The only authoritative evidence source for a K3 evolution task is the
+#: deterministic run_evolution_review.py snapshot (never Agent prose).
+EVOLUTION_PROPOSAL_SOURCE = "k3-evolution-specialist"
+
+
+class EvolutionProposalValidationError(ValueError):
+    """Deterministic validation failure for a staged K3 proposal."""
+
+
+def evolution_staging_path(data_dir: str | Path, snapshot_id: str) -> Path:
+    """Staging artifact path for one K3 evolution task.
+
+    ``data/evolution/.staging/<snapshot_id>.json`` — one authoritative
+    evidence snapshot = one K3 task (issue #77 §7.4 granularity).
+    """
+    _require_clean_component(snapshot_id, "snapshot_id")
+    return (
+        Path(data_dir)
+        / EVOLUTION_DIRNAME
+        / EVOLUTION_STAGING_DIRNAME
+        / f"{snapshot_id}.json"
+    )
+
+
+def evolution_authoritative_path(data_dir: str | Path, snapshot_id: str) -> Path:
+    """Authoritative promoted proposal path (valid-only zone)."""
+    _require_clean_component(snapshot_id, "snapshot_id")
+    return (
+        Path(data_dir)
+        / EVOLUTION_DIRNAME
+        / EVOLUTION_PROPOSALS_DIRNAME
+        / f"{snapshot_id}.json"
+    )
+
+
+def _require_clean_component(value: str, name: str) -> None:
+    if not value or not re.fullmatch(r"[A-Za-z0-9._-]+", value):
+        raise ValueError(f"{name} must be a clean path component")
+
+
+def validate_evolution_proposal(
+    staging_path: str | Path,
+    *,
+    expected_snapshot_id: str,
+) -> dict[str, object]:
+    """Deterministic validation for a staged K3 evolution proposal.
+
+    Fail-closed checks:
+    - parseable JSON object with all required fields;
+    - ``source`` must be the K3 evolution specialist marker (provenance);
+    - ``snapshot_id`` binding: the artifact must carry the evidence
+      snapshot id it synthesizes, matching the expected task snapshot;
+    - ``changes`` must be a non-empty object of parameter overrides
+      (never config.toml prose);
+    - no forbidden keys that would bypass the submit firewall
+      (auto-promotion, lifecycle, threshold-weakening hints);
+    - ``persistent_patterns`` non-empty and structured (cross-sample
+      synthesis is the point of the phase);
+    - timestamps timezone-aware.
+
+    Returns the validated payload. Raises
+    ``EvolutionProposalValidationError`` on any failure.
+    """
+    path = Path(staging_path)
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise EvolutionProposalValidationError(
+            f"staged proposal unreadable/unparseable: {exc}"
+        ) from exc
+    if not isinstance(payload, dict):
+        raise EvolutionProposalValidationError("proposal must be a JSON object")
+
+    for field in EVOLUTION_PROPOSAL_REQUIRED_FIELDS:
+        if field not in payload or payload[field] in (None, "", [], {}):
+            raise EvolutionProposalValidationError(f"missing required field: {field}")
+
+    if payload["source"] != EVOLUTION_PROPOSAL_SOURCE:
+        raise EvolutionProposalValidationError(
+            f"source must be {EVOLUTION_PROPOSAL_SOURCE!r}"
+        )
+
+    if payload.get("snapshot_id") != expected_snapshot_id:
+        raise EvolutionProposalValidationError(
+            "snapshot_id does not match the delegated evidence snapshot "
+            "(task identity broken, fail closed)"
+        )
+
+    if payload["proposal_schema_version"] != 1:
+        raise EvolutionProposalValidationError(
+            "unsupported proposal_schema_version"
+        )
+
+    changes = payload["changes"]
+    if not isinstance(changes, dict) or not changes:
+        raise EvolutionProposalValidationError(
+            "changes must be a non-empty object of parameter overrides"
+        )
+
+    forbidden = {
+        "auto_promote",
+        "promote",
+        "lifecycle",
+        "threshold_weaken",
+        "skip_validation",
+        "force",
+    }
+    illegal = forbidden & set(payload)
+    if illegal:
+        raise EvolutionProposalValidationError(
+            f"forbidden keys present (submit firewall cannot be bypassed): "
+            f"{sorted(illegal)}"
+        )
+
+    patterns = payload["persistent_patterns"]
+    if not isinstance(patterns, list) or not patterns:
+        raise EvolutionProposalValidationError(
+            "persistent_patterns must be a non-empty list (cross-sample "
+            "pattern synthesis is required)"
+        )
+    for index, pattern in enumerate(patterns):
+        if not isinstance(pattern, dict) or not pattern.get("description"):
+            raise EvolutionProposalValidationError(
+                f"persistent_patterns[{index}] must carry a description"
+            )
+
+    created = _parse_iso_or_none(payload["created_at"])
+    if created is None or created.tzinfo is None:
+        raise EvolutionProposalValidationError(
+            "created_at must be a parseable timezone-aware timestamp"
+        )
+
+    return payload
+
+
+def promote_evolution_proposal(
+    staging_path: str | Path,
+    data_dir: str | Path,
+    *,
+    expected_snapshot_id: str,
+) -> Path:
+    """Validate then atomically promote a staged K3 proposal.
+
+    The authoritative destination is the valid-only ``k3-proposals``
+    zone; promotion (os.replace) is atomic and the staging artifact is
+    never a checkpoint. Validation failure raises — the caller keeps no
+    proposal this run (issue #77 §8.4).
+    """
+    payload = validate_evolution_proposal(
+        staging_path, expected_snapshot_id=expected_snapshot_id
+    )
+    del payload  # validation result already enforced
+    destination = evolution_authoritative_path(data_dir, expected_snapshot_id)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(staging_path, destination)
+    return destination
