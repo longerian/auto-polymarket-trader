@@ -1055,3 +1055,155 @@ def test_specialist_contract_uses_canonical_post_match_field_names() -> None:
     assert "post_match_source_url" in phase2
     assert "post_match_published_at" in phase2
     assert "post_match_source_type" in phase2
+
+
+# R2 (5001743137) regressions
+def test_hindsight_research_gap_with_only_observation_rejected(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["missing_signal_candidates"][0]["evidence_diff_class"] = "观察"
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="观察"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_post_match_published_at_must_be_tz_aware(tmp_path: Path) -> None:
+    from trader.delegation import (
+        HindsightValidationError,
+        hindsight_staging_path,
+        validate_hindsight_attribution,
+    )
+
+    payload = _valid_hindsight_payload()
+    payload["post_match_evidence"][0]["post_match_published_at"] = "not-a-date"
+    staging = hindsight_staging_path(tmp_path, "3435015")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(HindsightValidationError, match="post_match_published_at"):
+        validate_hindsight_attribution(staging, "3435015")
+
+
+def test_hindsight_ledger_path_is_deterministic_and_validated(tmp_path: Path) -> None:
+    from trader.delegation import hindsight_ledger_path
+
+    assert hindsight_ledger_path(tmp_path, "2026-08-23") == (
+        tmp_path / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    )
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        hindsight_ledger_path(tmp_path, "2026/08/23")
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        hindsight_ledger_path(tmp_path, "not-a-date")
+
+
+def test_cli_hindsight_mode_writes_validated_row(tmp_path: Path) -> None:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    data_dir = tmp_path / "data"
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015",
+        phase="hindsight_attribution",
+    ).model_dump()
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            "2026-08-23",
+            "--data-dir",
+            str(data_dir),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    assert proc.returncode == 0, proc.stderr
+    ledger = data_dir / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    lines = ledger.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+    assert "2026-08-23-hindsight-3435015" in lines[0]
+
+
+def test_cli_hindsight_mode_rejects_secret_row_no_leak_no_file(tmp_path: Path) -> None:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    data_dir = tmp_path / "data"
+    record = _valid_record(
+        task_id="2026-08-23-hindsight-3435015",
+        phase="hindsight_attribution",
+    ).model_dump()
+    record["error_class"] = "sk-abcdefghijklmnop1234"
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            "2026-08-23",
+            "--data-dir",
+            str(data_dir),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    assert proc.returncode == 2
+    assert "sk-abcdefghijklmnop1234" not in proc.stderr
+    ledger = data_dir / "hindsight-gaps" / "delegations-2026-08-23.jsonl"
+    assert not ledger.exists()
+
+
+def test_cli_hindsight_mode_rejects_bad_date(tmp_path: Path) -> None:
+    import subprocess
+    import sys as _sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    record = _valid_record(
+        task_id="x-hindsight-m", phase="hindsight_attribution"
+    ).model_dump()
+    proc = subprocess.run(
+        [
+            _sys.executable,
+            str(repo_root / "scripts" / "openclaw_delegation.py"),
+            "--hindsight-date",
+            "not-a-date",
+            "--data-dir",
+            str(tmp_path / "data"),
+            "--record-json",
+            json.dumps(record),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo_root),
+    )
+    assert proc.returncode == 2
+    assert "YYYY-MM-DD" in proc.stderr
+
+
+def test_daily_review_pins_exclusive_cognition_and_consume_before_analyzed() -> None:
+    review = Path(
+        __file__).resolve().parents[1] / "openclaw" / "prompts" / "daily-review.md"
+    text = review.read_text(encoding="utf-8")
+    # R2 P1-1: K3-on is an exclusive path (main GLM must not redo cognition).
+    assert "互斥" in text and "不重复执行" in text
+    # consume-before-analyzed ordering is pinned.
+    assert "consume-before-analyzed" in text
+    assert "promote 成功 ≠ 完成" in text
+    # deterministic ledger writer command (no hand-written JSONL).
+    assert "--hindsight-date" in text
+    assert "不得手写 JSONL 绕过" in text
+    # append-only attempt semantics, not idempotent.
+    assert "不是幂等追加" in text or "append-only" in text

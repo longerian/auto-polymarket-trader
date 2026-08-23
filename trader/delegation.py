@@ -597,12 +597,13 @@ _HINDSIGHT_BACKSEARCH_FIELDS = (
     "original_evidence_ref",
 )
 
-HINDSIGHT_EVIDENCE_DIFF_CLASSES = frozenset(
+#: Register-eligible diff classes only (R2 taxonomy hole): `观察` is
+#: post-mortem-only and may never found a must-check register item.
+HINDSIGHT_REGISTER_DIFF_CLASSES = frozenset(
     {
         "未查",
         "被淹没",
         "源质量",
-        "观察",
     }
 )
 
@@ -635,6 +636,22 @@ def hindsight_authoritative_path(data_dir: str | Path, market_id: str) -> Path:
         / HINDSIGHT_ATTRIBUTIONS_DIRNAME
         / f"{market_id}.json"
     )
+
+
+def hindsight_ledger_path(data_dir: str | Path, review_date: str) -> Path:
+    """Deterministic daily delegation ledger path for hindsight tasks.
+
+    ``data/hindsight-gaps/delegations-<YYYY-MM-DD>.jsonl`` — one file per
+    review date; append-only attempt ledger (one row per delegation
+    attempt, task_id disambiguates retries), NOT idempotent append
+    (R2 P1-2: an attempt ledger must not silently dedupe).
+    ``review_date`` must match ``YYYY-MM-DD``.
+    """
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_date):
+        raise ValueError(
+            "review_date must be YYYY-MM-DD"
+        )
+    return hindsight_gaps_root(data_dir) / f"delegations-{review_date}.jsonl"
 
 
 def validate_hindsight_attribution(
@@ -708,6 +725,12 @@ def validate_hindsight_attribution(
             raise HindsightValidationError(
                 f"post_match_evidence[{index}] source_type invalid"
             )
+        published = _parse_iso_or_none(item.get("post_match_published_at"))
+        if published is None or published.tzinfo is None:
+            raise HindsightValidationError(
+                f"post_match_evidence[{index}] post_match_published_at must "
+                "be a parseable timezone-aware timestamp"
+            )
 
     # research_gap candidates must carry the full anti-leakage backsearch
     # chain per claim; the linked post_match_claim must exist in evidence.
@@ -726,9 +749,14 @@ def validate_hindsight_attribution(
                 raise HindsightValidationError(
                     f"missing_signal_candidates[{index}] missing '{field}'"
                 )
-        if item.get("evidence_diff_class") not in HINDSIGHT_EVIDENCE_DIFF_CLASSES:
+        if (
+            item.get("evidence_diff_class")
+            not in HINDSIGHT_REGISTER_DIFF_CLASSES
+        ):
             raise HindsightValidationError(
-                f"missing_signal_candidates[{index}] evidence_diff_class invalid"
+                f"missing_signal_candidates[{index}] evidence_diff_class "
+                "must be one of 未查/被淹没/源质量 (观察 is post-mortem-only "
+                "and may not enter the register)"
             )
         if item.get("post_match_claim") not in evidence_claims:
             raise HindsightValidationError(
