@@ -44,6 +44,8 @@ codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fi
 # See openclaw/prompts/specialist-delegation.md.
 enabled = false
 t24_research = true
+# Phase 2 rollout gate: independent of t24_research; default OFF.
+hindsight_attribution = false
 
 [[strategies]]
 key = "football_1x2_coverage"

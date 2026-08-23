@@ -90,8 +90,10 @@ class K3SpecialistsConfig(BaseModel):
     enabled: bool = False
     t24_research: bool = True
     # Phase 2 (issue #77): single wrong-market hindsight attribution
-    # delegation. Cascades only when the master switch is enabled.
-    hindsight_attribution: bool = True
+    # delegation. Default OFF for phased rollout (T24 and Hindsight
+    # rollouts must be independently controllable); cascades only when
+    # the master switch is enabled (R1 review P1-1).
+    hindsight_attribution: bool = False
 
 
 class CompetitionConfig(BaseModel):

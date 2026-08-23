@@ -585,12 +585,16 @@ _HINDSIGHT_EVIDENCE_SOURCE_TYPES = frozenset(
 
 #: Fields required for a research_gap claim to be eligible for the
 #: must-check register (anti-leakage: pre-match signal must be proven
-#: published before decision_cutoff_at).
+#: published before decision_cutoff_at). The candidate must also carry
+#: the linked post_match_claim and an original_evidence_ref so the full
+#: claim -> backsearch -> evidence-diff chain is deterministic (R1 P1-4).
 _HINDSIGHT_BACKSEARCH_FIELDS = (
+    "post_match_claim",
     "pre_match_source_url",
     "pre_match_published_at",
     "decision_cutoff_at",
     "evidence_diff_class",
+    "original_evidence_ref",
 )
 
 HINDSIGHT_EVIDENCE_DIFF_CLASSES = frozenset(
@@ -670,6 +674,19 @@ def validate_hindsight_attribution(
             "attribution_class not in taxonomy"
         )
 
+    # Only research_gap may register missing signals, and research_gap
+    # without any verified gap candidate is contradictory (R1 P1-4).
+    candidates = payload.get("missing_signal_candidates", [])
+    if attribution_class != "research_gap":
+        if candidates:
+            raise HindsightValidationError(
+                "missing_signal_candidates only allowed for research_gap"
+            )
+    if attribution_class == "research_gap" and not candidates:
+        raise HindsightValidationError(
+            "research_gap requires at least one missing_signal_candidate"
+        )
+
     evidence = payload.get("post_match_evidence")
     if not isinstance(evidence, list) or not evidence:
         raise HindsightValidationError(
@@ -692,13 +709,12 @@ def validate_hindsight_attribution(
                 f"post_match_evidence[{index}] source_type invalid"
             )
 
-    # research_gap claims must carry the full anti-leakage backsearch
-    # chain per claim; other classes may not register must-check items.
-    register_items = payload.get("missing_signal_candidates", [])
-    if not isinstance(register_items, list):
-        raise HindsightValidationError(
-            "missing_signal_candidates must be a list"
-        )
+    # research_gap candidates must carry the full anti-leakage backsearch
+    # chain per claim; the linked post_match_claim must exist in evidence.
+    register_items = candidates
+    evidence_claims = {
+        item.get("post_match_claim") for item in evidence
+    }
     for index, item in enumerate(register_items):
         if not isinstance(item, dict):
             raise HindsightValidationError(
@@ -714,11 +730,21 @@ def validate_hindsight_attribution(
             raise HindsightValidationError(
                 f"missing_signal_candidates[{index}] evidence_diff_class invalid"
             )
+        if item.get("post_match_claim") not in evidence_claims:
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] post_match_claim "
+                "not found in post_match_evidence (chain broken)"
+            )
         cutoff = _parse_iso_or_none(item.get("decision_cutoff_at"))
         published = _parse_iso_or_none(item.get("pre_match_published_at"))
         if cutoff is None or published is None:
             raise HindsightValidationError(
                 f"missing_signal_candidates[{index}] timestamps unparseable"
+            )
+        if cutoff.tzinfo is None or published.tzinfo is None:
+            raise HindsightValidationError(
+                f"missing_signal_candidates[{index}] timestamps must be "
+                "timezone-aware (naive input rejected, fail closed)"
             )
         if published > cutoff:
             raise HindsightValidationError(
