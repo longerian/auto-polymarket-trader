@@ -72,7 +72,7 @@
     "references": ["data/evals/...", "memory/patterns/lessons-learned.md"]
   },
   "created_at": "2026-08-11T12:00:00Z",
-  "source": "k3-evolution-specialist"
+  "source": "k3-evolution-specialist（K3 specialist 路径）或 openclaw-evolution-review（主 GLM legacy 路径）——按调用路径选择"
 }
 ```
 
@@ -86,8 +86,8 @@
 
 > ⚠️ 必须经过 submit_proposal.py 防火墙（内部含 #39 schema 验证 +
 > #41 budget 验证）；**禁止**直接调用 create_shadow_strategy.py 绕过。
-> K3 specialist 生成的 proposal 一律 `source = k3-evolution-specialist`；
-> 主 GLM 生成的用 `source = openclaw-evolution-review`。
+> `source` 按调用路径选择：K3 specialist 生成 = `k3-evolution-specialist`；
+> 主 GLM 生成 = `openclaw-evolution-review`（不要照抄示例的 K3 值）。
 
 ## 绝对禁止
 

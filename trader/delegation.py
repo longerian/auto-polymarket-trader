@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import json
 import os
+import hashlib
 import re
 from datetime import date
 from datetime import UTC, datetime
@@ -937,20 +938,74 @@ def evolution_snapshot_path(data_dir: str | Path, snapshot_id: str) -> Path:
     )
 
 
+#: Snapshot ids are content hashes minted by the deterministic
+#: producer: exactly ``evo-`` + 16 lowercase hex chars.
+EVOLUTION_SNAPSHOT_ID_PATTERN = r"evo-[0-9a-f]{16}"
+
+
+def evolution_snapshot_identity(rendered: str) -> str:
+    """Deterministic snapshot id for canonical rendered evidence bytes."""
+    digest = hashlib.sha256(rendered.encode("utf-8")).hexdigest()
+    return f"evo-{digest[:16]}"
+
+
+def persist_evolution_snapshot(
+    rendered: str, output_parent: Path
+) -> tuple[str, Path]:
+    """Mint and persist an immutable evidence snapshot (R1/R2 authority).
+
+    The snapshot id is a pure content hash; identical content always
+    yields the same identity. An existing snapshot with different
+    content is a collision — fail loudly, never rewrite history. Returns
+    ``(snapshot_id, snapshot_path)``.
+    """
+    output_parent = Path(output_parent)
+    snapshot_id = evolution_snapshot_identity(rendered)
+    snapshots_dir = output_parent / "snapshots"
+    snapshots_dir.mkdir(parents=True, exist_ok=True)
+    snapshot_path = snapshots_dir / f"{snapshot_id}.json"
+    if snapshot_path.exists():
+        if snapshot_path.read_text(encoding="utf-8") != rendered:
+            raise RuntimeError(
+                f"snapshot content collision at {snapshot_path}"
+            )
+    else:
+        snapshot_path.write_text(rendered, encoding="utf-8")
+    return snapshot_id, snapshot_path
+
+
 def validate_evolution_snapshot_binding(
     data_dir: str | Path, snapshot_id: str
-) -> None:
-    """The expected snapshot must exist as an immutable artifact (R1 P1-2).
+) -> tuple[Path, str]:
+    """Verify a snapshot id against its immutable artifact content (R2 P1).
 
-    Snapshot ids are content hashes minted by the deterministic producer;
-    a task may only bind to a snapshot that actually exists on disk.
+    Enforces:
+    1. snapshot_id exact pattern ``evo-[0-9a-f]{16}``;
+    2. the immutable snapshot file exists;
+    3. sha256 of the stored bytes re-derives the SAME id (content-hash
+       authority — a same-named file with unrelated content fails closed).
+
+    Returns ``(snapshot_path, digest)`` for downstream binding.
     """
+    if not re.fullmatch(EVOLUTION_SNAPSHOT_ID_PATTERN, snapshot_id):
+        raise EvolutionProposalValidationError(
+            "snapshot_id must match evo-[0-9a-f]{16} (producer-minted "
+            "content hash, never invented)"
+        )
     snapshot = evolution_snapshot_path(data_dir, snapshot_id)
     if not snapshot.is_file():
         raise EvolutionProposalValidationError(
             f"evidence snapshot {snapshot} does not exist — snapshot_id "
             "must come from run_evolution_review.py output, never invented"
         )
+    content = snapshot.read_text(encoding="utf-8")
+    digest = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    if snapshot_id != f"evo-{digest[:16]}":
+        raise EvolutionProposalValidationError(
+            "snapshot content does not re-derive the snapshot_id "
+            "(content-hash mismatch, fail closed)"
+        )
+    return snapshot, digest
 
 
 def _require_clean_component(value: str, name: str) -> None:
@@ -1004,8 +1059,13 @@ def validate_evolution_proposal(
         if field not in envelope or envelope[field] in (None, "", [], {}):
             raise EvolutionProposalValidationError(f"missing envelope field: {field}")
 
-    # snapshot identity is producer-minted, never caller-invented
-    validate_evolution_snapshot_binding(data_dir, expected_snapshot_id)
+    # snapshot identity is producer-minted and content-verified
+    snapshot_path, _digest = validate_evolution_snapshot_binding(
+        data_dir, expected_snapshot_id
+    )
+    snapshot_ref = (
+        f"data/evolution/snapshots/{expected_snapshot_id}.json"
+    )
     if envelope["snapshot_id"] != expected_snapshot_id:
         raise EvolutionProposalValidationError(
             "envelope snapshot_id does not match the delegated evidence "
@@ -1062,6 +1122,17 @@ def validate_evolution_proposal(
             "inner proposal rejected by canonical StrategyProposal schema: "
             f"{exc}"
         ) from exc
+
+    # R2 P1: the submittable proposal must reference the authoritative
+    # snapshot it synthesizes (audit chain: proposal → immutable evidence).
+    references = list(
+        getattr(proposal.evidence, "references", []) or []
+    )
+    if snapshot_ref not in references:
+        raise EvolutionProposalValidationError(
+            "proposal.evidence.references must include the authoritative "
+            f"snapshot path: {snapshot_ref}"
+        )
 
     return {"synthesis": synthesis, "proposal": proposal}
 

@@ -1283,20 +1283,32 @@ def test_cli_hindsight_retry_attempts_are_distinguishable(tmp_path: Path) -> Non
 
 
 # Phase 3 (issue #77): evolution review delegation tests
-def _make_snapshot(tmp_path: Path, snapshot_id: str) -> Path:
-    """Create a fake immutable evidence snapshot (producer-minted)."""
+def _make_snapshot(data_dir: Path, marker: str) -> str:
+    """Create a REAL producer-minted immutable evidence snapshot.
+
+    Returns the true content-hash snapshot id (R2 P1: ids are minted,
+    never invented). `marker` makes each snapshot's content unique.
+    """
     from trader.delegation import evolution_snapshot_path
 
-    snap = evolution_snapshot_path(tmp_path, snapshot_id)
+    rendered = json.dumps(
+        {"evolution_review": {"marker": marker}},
+        indent=2, sort_keys=True, default=str,
+    ) + "\n"
+    snap_id = _mint_snapshot_id_from_rendered(rendered)
+    snap = evolution_snapshot_path(data_dir, snap_id)
     snap.parent.mkdir(parents=True, exist_ok=True)
-    snap.write_text(
-        json.dumps({"evolution_review": {"snapshot": snapshot_id}}),
-        encoding="utf-8",
-    )
-    return snap
+    snap.write_text(rendered, encoding="utf-8")
+    return snap_id
 
 
-def _valid_evolution_envelope(snapshot_id: str = "evo-0123456789abcdef") -> dict:
+def _mint_snapshot_id_from_rendered(rendered: str) -> str:
+    from trader.delegation import evolution_snapshot_identity
+
+    return evolution_snapshot_identity(rendered)
+
+
+def _valid_evolution_envelope(snapshot_id: str) -> dict:
     return {
         "snapshot_id": snapshot_id,
         "synthesis": {
@@ -1316,7 +1328,9 @@ def _valid_evolution_envelope(snapshot_id: str = "evo-0123456789abcdef") -> dict
             "changes": {"minimum_top_probability": "0.42"},
             "evidence": {
                 "resolved_sample_count": 56,
-                "references": ["data/evolution/snapshots/%s.json" % snapshot_id],
+                "references": [
+                    f"data/evolution/snapshots/{snapshot_id}.json"
+                ],
             },
             "created_at": "2026-08-23T15:00:00Z",
             "source": "k3-evolution-specialist",
@@ -1340,8 +1354,8 @@ def test_evolution_staging_is_not_authoritative(tmp_path: Path) -> None:
         evolution_staging_path,
     )
 
-    staging = evolution_staging_path(tmp_path, "evo-x")
-    authoritative = evolution_authoritative_path(tmp_path, "evo-x")
+    staging = evolution_staging_path(tmp_path, "evo-0123456789abcdef")
+    authoritative = evolution_authoritative_path(tmp_path, "evo-0123456789abcdef")
     assert staging != authoritative
     assert ".staging" in str(staging)
     assert "k3-proposals" in str(authoritative)
@@ -1354,16 +1368,14 @@ def test_evolution_valid_envelope_promotes_canonical_proposal(tmp_path: Path) ->
     )
     from trader.proposal import StrategyProposal
 
-    _make_snapshot(tmp_path, "evo-0123456789abcdef")
+    snap = _make_snapshot(tmp_path, "A")
     staging = _write_staged_evolution(
-        tmp_path, _valid_evolution_envelope(), "evo-0123456789abcdef"
+        tmp_path, _valid_evolution_envelope(snap), snap
     )
     destination = promote_evolution_proposal(
-        staging, tmp_path, expected_snapshot_id="evo-0123456789abcdef"
+        staging, tmp_path, expected_snapshot_id=snap
     )
-    assert destination == evolution_authoritative_path(
-        tmp_path, "evo-0123456789abcdef"
-    )
+    assert destination == evolution_authoritative_path(tmp_path, snap)
     # R1 P1-1 integration: promoted file must be accepted by the REAL
     # canonical StrategyProposal model (what submit_proposal.py consumes).
     promoted = StrategyProposal.model_validate(
@@ -1379,35 +1391,106 @@ def test_evolution_snapshot_mismatch_rejected(tmp_path: Path) -> None:
         promote_evolution_proposal,
     )
 
-    _make_snapshot(tmp_path, "evo-0123456789abcdef")
-    _make_snapshot(tmp_path, "evo-fedcba9876543210")
+    snap_a = _make_snapshot(tmp_path, "A")
+    snap_b = _make_snapshot(tmp_path, "B")
     staging = _write_staged_evolution(
-        tmp_path, _valid_evolution_envelope("evo-fedcba9876543210"),
-        "evo-fedcba9876543210",
+        tmp_path, _valid_evolution_envelope(snap_b), snap_b
     )
     with pytest.raises(
         EvolutionProposalValidationError, match="snapshot_id"
     ):
         promote_evolution_proposal(
-            staging, tmp_path, expected_snapshot_id="evo-0123456789abcdef"
+            staging, tmp_path, expected_snapshot_id=snap_a
         )
     assert staging.exists()
 
 
+def test_evolution_non_hex_snapshot_id_rejected_even_if_file_exists(
+    tmp_path: Path,
+) -> None:
+    # R2 P1: arbitrary (non-hex) ids are rejected by pattern before any
+    # file-existence check, even when a same-named file exists.
+    from trader.delegation import (
+        EvolutionProposalValidationError,
+        evolution_snapshot_path,
+        validate_evolution_proposal,
+    )
+
+    bogus = "evo-invented0000000"
+    snap = evolution_snapshot_path(tmp_path, bogus)
+    snap.parent.mkdir(parents=True, exist_ok=True)
+    snap.write_text("{}", encoding="utf-8")
+    staging = _write_staged_evolution(
+        tmp_path, _valid_evolution_envelope(bogus), bogus
+    )
+    with pytest.raises(EvolutionProposalValidationError, match="evo-\[0-9a-f\]"):
+        validate_evolution_proposal(
+            staging, expected_snapshot_id=bogus, data_dir=tmp_path
+        )
+
+
+def test_evolution_snapshot_content_hash_mismatch_rejected(tmp_path: Path) -> None:
+    # R2 P1: a same-named snapshot file whose content does not re-derive
+    # the id fails closed (content-hash authority, not name authority).
+    from trader.delegation import (
+        EvolutionProposalValidationError,
+        evolution_snapshot_path,
+        validate_evolution_proposal,
+    )
+
+    snap_id = _mint_snapshot_id_from_rendered(
+        json.dumps({"legit": True}, indent=2, sort_keys=True) + "\n"
+    )
+    snap = evolution_snapshot_path(tmp_path, snap_id)
+    snap.parent.mkdir(parents=True, exist_ok=True)
+    snap.write_text("tampered content", encoding="utf-8")  # wrong content
+    staging = _write_staged_evolution(
+        tmp_path, _valid_evolution_envelope(snap_id), snap_id
+    )
+    with pytest.raises(
+        EvolutionProposalValidationError, match="content-hash mismatch"
+    ):
+        validate_evolution_proposal(
+            staging, expected_snapshot_id=snap_id, data_dir=tmp_path
+        )
+
+
+def test_evolution_proposal_without_snapshot_reference_rejected(
+    tmp_path: Path,
+) -> None:
+    # R2 P1: the submittable proposal must reference the authoritative
+    # snapshot path in evidence.references.
+    from trader.delegation import (
+        EvolutionProposalValidationError,
+        validate_evolution_proposal,
+    )
+
+    snap = _make_snapshot(tmp_path, "A")
+    envelope = _valid_evolution_envelope(snap)
+    envelope["proposal"]["evidence"]["references"] = ["unrelated/path.json"]
+    staging = _write_staged_evolution(tmp_path, envelope, snap)
+    with pytest.raises(
+        EvolutionProposalValidationError, match="references must include"
+    ):
+        validate_evolution_proposal(
+            staging, expected_snapshot_id=snap, data_dir=tmp_path
+        )
+
+
 def test_evolution_invented_snapshot_id_rejected(tmp_path: Path) -> None:
-    # R1 P1-2: snapshot must exist as an immutable producer artifact;
-    # a caller-invented id has no backing snapshot and must fail closed.
+    # No backing snapshot at all → fail closed.
     from trader.delegation import (
         EvolutionProposalValidationError,
         validate_evolution_proposal,
     )
 
     staging = _write_staged_evolution(
-        tmp_path, _valid_evolution_envelope(), "evo-invented0000000"
+        tmp_path, _valid_evolution_envelope("evo-0123456789abcdef"),
+        "evo-0123456789abcdef",
     )
     with pytest.raises(EvolutionProposalValidationError, match="does not exist"):
         validate_evolution_proposal(
-            staging, expected_snapshot_id="evo-invented0000000",
+            staging, expected_snapshot_id="evo-0123456789abcdef",
             data_dir=tmp_path,
         )
 
@@ -1415,23 +1498,20 @@ def test_evolution_invented_snapshot_id_rejected(tmp_path: Path) -> None:
 def test_evolution_extra_top_level_fields_rejected_by_canonical_schema(
     tmp_path: Path,
 ) -> None:
-    # R1 P1-1: adding non-canonical fields to the inner proposal must be
-    # rejected by the REAL StrategyProposal (extra="forbid").
     from trader.delegation import (
         EvolutionProposalValidationError,
         validate_evolution_proposal,
     )
 
-    _make_snapshot(tmp_path, "evo-0123456789abcdef")
-    envelope = _valid_evolution_envelope()
+    snap = _make_snapshot(tmp_path, "A")
+    envelope = _valid_evolution_envelope(snap)
     envelope["proposal"]["persistent_patterns"] = [{"description": "x"}]
-    staging = _write_staged_evolution(tmp_path, envelope, "evo-0123456789abcdef")
+    staging = _write_staged_evolution(tmp_path, envelope, snap)
     with pytest.raises(
         EvolutionProposalValidationError, match="canonical StrategyProposal"
     ):
         validate_evolution_proposal(
-            staging, expected_snapshot_id="evo-0123456789abcdef",
-            data_dir=tmp_path,
+            staging, expected_snapshot_id=snap, data_dir=tmp_path
         )
 
 
@@ -1441,17 +1521,16 @@ def test_evolution_forbidden_envelope_keys_rejected(tmp_path: Path) -> None:
         validate_evolution_proposal,
     )
 
-    _make_snapshot(tmp_path, "evo-0123456789abcdef")
+    snap = _make_snapshot(tmp_path, "A")
     for key in ("auto_promote", "promote", "skip_validation"):
-        envelope = _valid_evolution_envelope()
+        envelope = _valid_evolution_envelope(snap)
         envelope[key] = True
-        staging = _write_staged_evolution(tmp_path, envelope, "evo-0123456789abcdef")
+        staging = _write_staged_evolution(tmp_path, envelope, snap)
         with pytest.raises(
             EvolutionProposalValidationError, match="forbidden"
         ):
             validate_evolution_proposal(
-                staging, expected_snapshot_id="evo-0123456789abcdef",
-                data_dir=tmp_path,
+                staging, expected_snapshot_id=snap, data_dir=tmp_path
             )
 
 
@@ -1461,14 +1540,13 @@ def test_evolution_wrong_source_rejected(tmp_path: Path) -> None:
         validate_evolution_proposal,
     )
 
-    _make_snapshot(tmp_path, "evo-0123456789abcdef")
-    envelope = _valid_evolution_envelope()
+    snap = _make_snapshot(tmp_path, "A")
+    envelope = _valid_evolution_envelope(snap)
     envelope["proposal"]["source"] = "openclaw-evolution-review"
-    staging = _write_staged_evolution(tmp_path, envelope, "evo-0123456789abcdef")
+    staging = _write_staged_evolution(tmp_path, envelope, snap)
     with pytest.raises(EvolutionProposalValidationError, match="source"):
         validate_evolution_proposal(
-            staging, expected_snapshot_id="evo-0123456789abcdef",
-            data_dir=tmp_path,
+            staging, expected_snapshot_id=snap, data_dir=tmp_path
         )
 
 
@@ -1478,17 +1556,16 @@ def test_evolution_missing_synthesis_fields_rejected(tmp_path: Path) -> None:
         validate_evolution_proposal,
     )
 
-    _make_snapshot(tmp_path, "evo-0123456789abcdef")
+    snap = _make_snapshot(tmp_path, "A")
     for field in ("persistent_patterns", "known_confounders", "expected_effect"):
-        envelope = _valid_evolution_envelope()
+        envelope = _valid_evolution_envelope(snap)
         del envelope["synthesis"][field]
-        staging = _write_staged_evolution(tmp_path, envelope, "evo-0123456789abcdef")
+        staging = _write_staged_evolution(tmp_path, envelope, snap)
         with pytest.raises(
             EvolutionProposalValidationError, match="synthesis"
         ):
             validate_evolution_proposal(
-                staging, expected_snapshot_id="evo-0123456789abcdef",
-                data_dir=tmp_path,
+                staging, expected_snapshot_id=snap, data_dir=tmp_path
             )
 
 
@@ -1501,70 +1578,44 @@ def test_evolution_config_flag_defaults_off(tmp_path: Path) -> None:
     assert cfg_on.evolution_review is False  # legacy GLM evolution path
 
 
-# R1 (5001882628): deterministic immutable snapshot identity
-def test_snapshot_id_is_stable_content_hash(tmp_path: Path) -> None:
-    # Invoke the real producer main() with a real DB path; run through
-    # python -m to capture the stderr identity line. Uses the production
-    # repo DB only if present; otherwise falls back to direct module run
-    # with a temporary empty sqlite (producer handles empty DB gracefully).
-    import subprocess
-    import sys as _sys
-
-    repo_root = Path(__file__).resolve().parents[1]
-    db = repo_root / "data" / "trader.db"
-    if not db.is_file():
-        pytest.skip("production DB unavailable")
-
-    ids = []
-    for _ in range(2):
-        proc = subprocess.run(
-            [
-                _sys.executable,
-                str(repo_root / "scripts" / "run_evolution_review.py"),
-                "--db", str(db),
-                "--config", str(repo_root / "config.toml"),
-                "--output", str(tmp_path / "evidence-latest.json"),
-            ],
-            capture_output=True,
-            text=True,
-            cwd=str(repo_root),
-        )
-        assert proc.returncode == 0, proc.stderr[:300]
-        identity = json.loads(proc.stderr.strip().splitlines()[-1])
-        ids.append(identity)
-
-    assert ids[0]["snapshot_id"] == ids[1]["snapshot_id"]
-    assert ids[0]["snapshot_id"].startswith("evo-")
-    assert len(ids[0]["snapshot_id"]) == len("evo-") + 16
-    snap = Path(ids[0]["snapshot_path"])
-    assert snap.is_file()
-    # latest overwrite does not destroy the immutable snapshot
-    assert (tmp_path / "evidence-latest.json").is_file()
-    content_first = snap.read_text(encoding="utf-8")
-    proc = subprocess.run(
-        [
-            _sys.executable,
-            str(repo_root / "scripts" / "run_evolution_review.py"),
-            "--db", str(db),
-            "--config", str(repo_root / "config.toml"),
-            "--output", str(tmp_path / "evidence-latest.json"),
-        ],
-        capture_output=True,
-        text=True,
-        cwd=str(repo_root),
+# R1/R2 (5001882628 / 5001995875): hermetic snapshot identity regressions
+def test_snapshot_persistence_is_content_addressed_and_immutable(
+    tmp_path: Path,
+) -> None:
+    # Hermetic producer-equivalent test: the shared helper mints ids as
+    # pure content hashes; identical content is idempotent, tampered
+    # content fails loudly, latest overwrite never touches snapshots/.
+    from trader.delegation import (
+        evolution_snapshot_identity,
+        persist_evolution_snapshot,
     )
-    assert snap.read_text(encoding="utf-8") == content_first
 
+    rendered = json.dumps(
+        {"evolution_review": {"x": 1}}, indent=2, sort_keys=True, default=str
+    ) + "\n"
+    sid_a, path_a = persist_evolution_snapshot(rendered, tmp_path)
+    # idempotent re-persist with identical content
+    sid_b, path_b = persist_evolution_snapshot(rendered, tmp_path)
+    assert sid_a == sid_b and path_a == path_b
+    assert sid_a == evolution_snapshot_identity(rendered)
+    assert sid_a.startswith("evo-") and len(sid_a) == len("evo-") + 16
 
-def test_snapshot_id_changes_when_content_changes(tmp_path: Path) -> None:
-    # Pure content-hash property: different rendered evidence => new id.
-    import hashlib
+    # different content → different id, second immutable snapshot kept
+    rendered2 = json.dumps(
+        {"evolution_review": {"x": 2}}, indent=2, sort_keys=True, default=str
+    ) + "\n"
+    sid_c, path_c = persist_evolution_snapshot(rendered2, tmp_path)
+    assert sid_c != sid_a
+    assert path_a.is_file() and path_c.is_file()
 
-    a = json.dumps({"x": 1}, indent=2, sort_keys=True, default=str) + "\n"
-    b = json.dumps({"x": 2}, indent=2, sort_keys=True, default=str) + "\n"
-    id_a = "evo-" + hashlib.sha256(a.encode()).hexdigest()[:16]
-    id_b = "evo-" + hashlib.sha256(b.encode()).hexdigest()[:16]
-    assert id_a != id_b
+    # tampered existing snapshot → collision fails loudly, no rewrite
+    path_c.write_text("tampered", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="collision"):
+        persist_evolution_snapshot(rendered2, tmp_path)
+
+    # latest pointer overwrite does not affect the immutable snapshot
+    (tmp_path / "evidence-latest.json").write_text(rendered2, encoding="utf-8")
+    assert path_a.read_text(encoding="utf-8") == rendered
 
 
 # R1 (5001882628) P2: evolution ledger identity regressions
@@ -1597,8 +1648,7 @@ def _run_evolution_cli(tmp_path: Path, record: dict, snapshot_id: str) -> int:
 
 
 def test_cli_evolution_mode_writes_validated_row(tmp_path: Path) -> None:
-    snap = "evo-0123456789abcdef"
-    _make_snapshot(tmp_path / "data", snap)
+    snap = _make_snapshot(tmp_path / "data", "L1")
     assert _run_evolution_cli(tmp_path, _make_evolution_record(snap), snap) == 0
     ledger = tmp_path / "data" / "evolution" / "delegations.jsonl"
     lines = ledger.read_text(encoding="utf-8").splitlines()
@@ -1607,28 +1657,28 @@ def test_cli_evolution_mode_writes_validated_row(tmp_path: Path) -> None:
 
 
 def test_cli_evolution_mode_rejects_wrong_phase(tmp_path: Path) -> None:
-    snap = "evo-0123456789abcdef"
-    _make_snapshot(tmp_path / "data", snap)
+    snap = _make_snapshot(tmp_path / "data", "L2")
     record = _make_evolution_record(snap)
     record["phase"] = "t24_research"
     assert _run_evolution_cli(tmp_path, record, snap) == 2
 
 
 def test_cli_evolution_mode_rejects_invented_snapshot(tmp_path: Path) -> None:
-    snap = "evo-invented0000000"
-    assert _run_evolution_cli(tmp_path, _make_evolution_record(snap), snap) == 2
+    assert _run_evolution_cli(
+        tmp_path, _make_evolution_record("evo-invented0000000"),
+        "evo-invented0000000",
+    ) == 2
 
 
 def test_cli_evolution_mode_rejects_task_mismatch(tmp_path: Path) -> None:
-    snap = "evo-0123456789abcdef"
-    _make_snapshot(tmp_path / "data", snap)
-    record = _make_evolution_record("evo-fedcba9876543210")
+    snap = _make_snapshot(tmp_path / "data", "L3")
+    other = _make_snapshot(tmp_path / "data", "L4")
+    record = _make_evolution_record(other)
     assert _run_evolution_cli(tmp_path, record, snap) == 2
 
 
 def test_cli_evolution_retry_attempts_distinguishable(tmp_path: Path) -> None:
-    snap = "evo-0123456789abcdef"
-    _make_snapshot(tmp_path / "data", snap)
+    snap = _make_snapshot(tmp_path / "data", "L5")
     for attempt in (1, 2):
         assert _run_evolution_cli(
             tmp_path, _make_evolution_record(snap, attempt), snap

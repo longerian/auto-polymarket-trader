@@ -240,8 +240,8 @@ ledger、staging→验证→promote）对 Phase 2 同样适用，差异仅如下
 ### 信封（在 Phase 1 通用信封之上新增/覆盖）
 
 - `phase = "evolution_review"`
-- `task_id = <snapshot_id>`（snapshot id 即任务身份；重试经 attempt
-  suffix 区分，同 hindsight 惯例）
+- `task_id = <snapshot_id>-a<attempt>`（attempt 从 1 递增；与 ledger
+  contract 一致，禁止在 spawn envelope 与 ledger row 使用两套 identity）
 - 输入 = evidence snapshot 的 repo 相对路径 + proposal-generation.md
   的 StrategyProposal schema（#39）+ Phase 3 结构化 synthesis 字段契约
 - specialist 只写 staging：
