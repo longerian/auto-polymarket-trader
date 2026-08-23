@@ -30,6 +30,7 @@ jobs:
       - name: Focused deterministic contract tests
         run: >
           pytest tests/test_delegation.py
+          tests/test_cross_judge.py
           tests/test_hindsight_gap_contracts.py
           tests/test_automation.py
           tests/test_auto_execution.py

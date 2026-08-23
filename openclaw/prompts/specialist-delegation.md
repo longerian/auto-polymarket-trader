@@ -410,3 +410,67 @@ sources；source 只允许 url/published_at/note——**任何其他字段
 - SQLite T-2 authority（首版不为 K3 修改）
 - trading cutoff / risk / scheduler / execution authority
 - T-2 主路径（GLM 快速复核流程不变）
+
+## 10. Phase 5 — Cross-model Judge（issue #77，default-off）
+
+> 复用既有 dual_judge deterministic authority（blind packet / no-hindsight
+> filtering / validation / Silver vs human-review），只补 OpenClaw isolated
+> judge execution 层。Judge 是 eval/quality layer，绝不进入 trading
+> authority。feature flag：`[k3_specialists] cross_model_judge = false`。
+
+### Cross-model independence（核心契约，§4）
+
+```text
+cross_model_independent = effective_model_A != effective_model_B
+```
+
+- **按 effective model 判断，不是 requested model**：requested K3 native
+  fallback 后 effective GLM 的 judge = GLM judge；两个 GLM judge 不是
+  cross-model evidence → NO SILVER → review（insufficient-independent-judges）
+- 严禁在模型名上附加任何 context-size 后缀等旧 RFC 写法（全仓库
+  regression 禁止该字面量）；真实 profile：
+  `kimi/k3`（primary）/ `zai/glm-5.2`（fallback）
+- 绝不为了凑第二模型无限 retry/ping-pong
+
+### Judge 隔离（§3）
+
+- 两 judge 收到完全相同的 authoritative blind packet（同一
+  `packet_hash`，由 `render_judge_envelope()` 生成）
+- 不传 parent transcript / final score / realized PnL / closing price /
+  post-cutoff evidence / 另一 judge 的输出
+- judge_id 与 model identity 由 orchestrator 外部绑定（模型自报无效）
+- 输出仅限现有 Judge JSON contract（case_id/label/confidence/
+  material_evidence_ids/rationale）
+
+### Provenance（§5）
+
+每个 judge 记录（复用 delegation observability 模式）：case_id /
+judge_id / session / requested_model / effective_model / fallback_used /
+fallback_layer / fallback_reason / template_version / validation_result /
+label / confidence / started_at / finished_at / elapsed_seconds。
+不记 API key、不记 hidden reasoning；requested-K3-effective-GLM 归入
+GLM/fallback bucket，不污染 K3 quality metrics。
+
+### Adjudication 不变（§6）
+
+现有语义保持：双有效 cross-model judge + same label + confidence>=0.75
++ structural pass → Silver；disagreement / low confidence / invalid /
+hindsight leak / unknown evidence / structural fail / same effective
+model / insufficient independent judges → human review。Gold promotion
+仍 human-only，不降阈值。
+
+### Bounded concurrency（§8）
+
+显式 deterministic config（`judge_max_concurrent_cases` /
+`judge_timeout_seconds` / `judge_overall_run_budget_seconds`），每 case
+最多 1 K3 judge + 1 GLM judge，模型不得自定并发；quota/cooldown 复用
+OpenClaw native provider behavior，不自建 billing tracker。
+
+### Optimization = evidence only（§9）
+
+`trader.cross_judge.summarize_phase_bench()` 产出 phase/model bench
+summary（valid rate / agreement rate / label distribution / veto
+precision-recall（truth available 时）/ latency p50-p95 / fallback rate /
+effective-model usage / sample count）+ 非权威 recommendation（KEEP_K3 /
+GLM_SUFFICIENT / NEED_MORE_DATA）。不自动改 config、不开 flag、不改
+production routing。
