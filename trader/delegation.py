@@ -134,8 +134,9 @@ _SECRET_VALUE_PATTERN_CATEGORIES: tuple[tuple[re.Pattern[str], str], ...] = (
         ),
         "credential_assignment",
     ),
-    # Long opaque credential-shaped runs (no separators).
-    (re.compile(r"[A-Za-z0-9+/_=-]{40,}"), "opaque_credential"),
+    # Long opaque credential-shaped runs (no separators). Excluding `/` to
+    # avoid false positives on filesystem paths like /home/user/.../runs/...
+    (re.compile(r"[A-Za-z0-9+_=-]{40,}"), "opaque_credential"),
 )
 
 _SECRET_FIELD_NAME_PATTERN = re.compile(
@@ -202,6 +203,42 @@ class DelegationRecord(BaseModel):
                 raise ValueError(
                     f"delegation record field '{name}' contains a "
                     f"secret-like value (category: {category})"
+                )
+        return self
+
+    @model_validator(mode="after")
+    def cross_field_consistency(self) -> DelegationRecord:
+        """Pin cross-field invariants to prevent contradictory audit facts (R2)."""
+        # Fallback layer and used flag must be consistent.
+        has_fallback = self.fallback_layer != FallbackLayer.NONE
+        if self.fallback_used != has_fallback:
+            raise ValueError(
+                f"fallback_used={self.fallback_used} must match "
+                f"fallback_layer={self.fallback_layer.value}"
+            )
+        # Fallback reason only meaningful when fallback_used=true.
+        if not self.fallback_used and self.fallback_reason is not None:
+            raise ValueError(
+                f"fallback_reason={self.fallback_reason.value} but fallback_used=false"
+            )
+        # COMPLETED_VALID must have validation_result="valid".
+        if self.status == DelegationStatus.COMPLETED_VALID:
+            if self.validation_result != "valid":
+                raise ValueError(
+                    f"status=COMPLETED_VALID requires validation_result='valid', "
+                    f"got validation_result={self.validation_result}"
+                )
+        # COMPLETED_INVALID must not claim validation_result="valid".
+        if self.status == DelegationStatus.COMPLETED_INVALID:
+            if self.validation_result == "valid":
+                raise ValueError(
+                    f"status=COMPLETED_INVALID contradicts validation_result='valid'"
+                )
+        # SEMANTIC_RETRY should only be flagged when fallback_layer=semantic_retry.
+        if self.fallback_layer == FallbackLayer.SEMANTIC_RETRY:
+            if self.effective_model != "GLM":
+                raise ValueError(
+                    f"semantic_retry fallback requires effective_model=GLM, got {self.effective_model}"
                 )
         return self
 
