@@ -1368,7 +1368,10 @@ def t2_escalation_gate(
         )
     cutoff = t2_usable_until(kickoff)
     remaining = (cutoff - now).total_seconds()
-    required = max(minimum_window_seconds, specialist_time_budget_seconds)
+    required = max(
+        minimum_window_seconds,
+        specialist_time_budget_seconds + post_return_reserve_seconds,
+    )
     if remaining < required:
         return (
             False,
@@ -1389,10 +1392,10 @@ def t2_escalation_gate(
             0,
         )
     # bounded budget: never outlive the trading window, the tick window
-    # (minus reserve), or the configured specialist budget
+    # (each minus the SAME post-return reserve), or the specialist budget
     budget = int(
         min(
-            remaining - 60,
+            remaining - post_return_reserve_seconds,
             specialist_time_budget_seconds,
             tick_budget_remaining_seconds - post_return_reserve_seconds,
         )
@@ -1471,6 +1474,20 @@ class _T2ResolutionEnvelope(BaseModel):
     ambiguity_class: str = Field(min_length=1)
     resolved: bool
     resolution: _T2ResolutionBody | None = None
+
+    @model_validator(mode="after")
+    def resolution_presence_matches_resolved(self) -> "_T2ResolutionEnvelope":
+        if self.resolved and self.resolution is None:
+            raise ValueError(
+                "resolved=True requires a resolution body"
+            )
+        if not self.resolved and self.resolution is not None:
+            raise ValueError(
+                "resolved=False must not carry a resolution (unresolved "
+                "artifacts express an open ambiguity only — no partial "
+                "evidence can ride along unvalidated)"
+            )
+        return self
 
 
 def validate_t2_resolution(

@@ -2232,3 +2232,58 @@ def test_cli_t2_mode_requires_market_and_ambiguity(tmp_path: Path) -> None:
         capture_output=True, text=True, cwd=str(repo_root),
     )
     assert proc.returncode == 2
+
+
+# R3 (5002144950) regressions
+def test_t2_resolved_false_with_resolution_rejected(tmp_path: Path) -> None:
+    # R3 P1-1: unresolved artifact must not carry partial evidence
+    from trader.delegation import T2EscalationError
+
+    payload = _valid_t2_resolution()
+    payload["resolved"] = False
+    # keep the resolution body attached — must fail closed
+    with pytest.raises(T2EscalationError, match="allowlist schema"):
+        _validate(tmp_path, payload)
+
+
+def test_t2_trading_cutoff_boundary_low_minimum_window() -> None:
+    # R3 P1-2: with a legal low minimum window, the trading cutoff must
+    # still reserve the post-return reserve for both gate and budget.
+    from trader.delegation import t2_escalation_gate
+
+    # kickoff 19:00 → cutoff 18:59; now 18:53:10 → remaining 350s
+    now = datetime(2026, 8, 23, 18, 53, 10, tzinfo=_tz.utc)
+    # specialist 300 + reserve 120 = 420 > 350 → must BLOCK
+    allowed, reason, _ = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        kickoff=_T2_KICKOFF, now=now,
+        minimum_window_seconds=300,
+        tick_budget_remaining_seconds=800,
+        specialist_time_budget_seconds=300,
+        post_return_reserve_seconds=120,
+    )
+    assert allowed is False and "deadline gate" in reason
+
+    # now 18:51 → remaining 480s >= 420 → pass; budget <= remaining-120=360
+    now2 = datetime(2026, 8, 23, 18, 51, tzinfo=_tz.utc)
+    allowed, reason, budget = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        kickoff=_T2_KICKOFF, now=now2,
+        minimum_window_seconds=300,
+        tick_budget_remaining_seconds=800,
+        specialist_time_budget_seconds=300,
+        post_return_reserve_seconds=120,
+    )
+    assert allowed is True
+    assert budget <= 300
+    # exact boundary: remaining == specialist+reserve (420s) → pass
+    now3 = datetime(2026, 8, 23, 18, 52, 0, tzinfo=_tz.utc)  # remaining 420
+    allowed, _, budget3 = t2_escalation_gate(
+        enabled=True, t2_escalation=True,
+        kickoff=_T2_KICKOFF, now=now3,
+        minimum_window_seconds=300,
+        tick_budget_remaining_seconds=800,
+        specialist_time_budget_seconds=300,
+        post_return_reserve_seconds=120,
+    )
+    assert allowed is True and budget3 <= 300
