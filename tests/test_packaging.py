@@ -70,7 +70,10 @@ def test_operations_and_scheduling_artifacts_ship() -> None:
     readme = (PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
     assert "python trader.py health" in readme
     assert "python trader.py db-backup" in readme
-    assert "python trader.py strategy-promote" in readme
+    assert (
+        "python trader.py strategy-promote --key <strategy-key> --version <version>"
+        in readme
+    )  # executable form (issue #87 R1): bare command fails argparse
     assert "python trader.py notify" in readme
     assert (PROJECT_ROOT / "scripts" / "daily-cycle.ps1").is_file()
     scheduling = (

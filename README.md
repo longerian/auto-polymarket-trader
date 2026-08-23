@@ -622,7 +622,7 @@ diagnostic and flows through `notify`.
 python trader.py health
 python trader.py db-backup --dir backups --keep 14
 python trader.py strategy-versions
-python trader.py strategy-promote
+python trader.py strategy-promote --key <strategy-key> --version <version>
 python trader.py notify
 ```
 
