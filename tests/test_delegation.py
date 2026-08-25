@@ -143,14 +143,18 @@ def test_scan_prompt_delegation_step_pins_phase1_contract() -> None:
     assert "1 candidate = 1 task" in prompt
     # Serial, batch ceiling and occurrence semantics unchanged.
     assert "串行" in prompt and "batch ≤8" in prompt
-    # Deterministic validation before the completed marker.
-    assert "--validate-only" in prompt
-    assert "验证通过后先原子 promote" in prompt
+    # Issue #96: k3-on delegation is dispatched by the deterministic
+    # k3-dispatch command, not prompt-instructed manual orchestration.
+    assert "k3-dispatch" in prompt
+    # Durable ledger intent before dispatch (SPAWNED row) is wired in
+    # code; the prompt still pins the ledger artifact.
+    assert "delegations.jsonl" in prompt
+    # Routing invariant: no receipt => no completed marker (parent
+    # direct research is not a success path).
+    assert "COMPLETED_VALID" in prompt
+    assert "直接研究不是合法" in prompt
     # Fail-closed on failure.
     assert "保持 pending" in prompt
-    # Delegation ledger wiring.
-    assert "openclaw_delegation.py" in prompt
-    assert "delegations.jsonl" in prompt
     # The contract document itself pins the envelope and status names.
     for field in (
         "task_id",

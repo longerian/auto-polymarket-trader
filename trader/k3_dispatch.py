@@ -1,0 +1,462 @@
+"""Issue #96: deterministic K3 T-24 specialist dispatch runner.
+
+Root cause of #96: the k3-on routing decision and the delegation ledger
+write both lived in prompt-instructed session steps, so the cron session
+model could (and did) skip them — parent GLM silently researched the
+candidate itself (no specialist spawn) and even successful delegations
+never wrote ``delegations.jsonl``.
+
+This module moves the whole T-24 delegation lifecycle out of prompt
+compliance into deterministic code, without expanding architecture:
+
+- Routing decision: when ``k3_specialists.enabled`` and
+  ``t24_research`` are both on, every ``scan_batch.batch_keys``
+  candidate MUST go through a ``polymarket-specialist`` spawn. The
+  parent session directly researching a candidate is not a valid
+  success path (enforced structurally by
+  :func:`trader.operations.AutomationService.record_scan_research_marker`
+  via :func:`candidate_has_valid_delegation_receipt`, and by this
+  runner being the only thing that promotes staging → authoritative).
+- Dispatch: this runner builds the Phase 1 envelope per candidate,
+  persists the delegation intent (``SPAWNED`` ledger row) BEFORE the
+  spawn, invokes the deployed OpenClaw CLI deterministically
+  (``openclaw agent --agent polymarket-specialist --message-file …
+  --session-key … --json``), then deterministically validates the
+  staging artifact and atomically promotes it, finally persisting the
+  terminal outcome. The model requested/effective identity comes from
+  the CLI's native ``executionTrace`` (winnerProvider/winnerModel/
+  fallbackUsed), so the native K3→GLM fallback is recorded without any
+  custom Kimi HTTP client.
+- Crash/restart reconciliation: ledger rows are append-only keyed by
+  ``task_id``; ``reconcile_terminal_accounting`` re-derives the outcome
+  from durable artifacts (staging/authoritative files), so an
+  interrupted run can be idempotently reconciled instead of losing the
+  sample.
+
+Scope guards (unchanged #77 boundaries): no trading/risk/execution/
+lifecycle authority, no scheduler redesign, no new generic agent
+framework, no provider HTTP clients.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from dataclasses import dataclass
+from datetime import datetime, UTC
+from pathlib import Path
+
+from trader.delegation import (
+    DelegationRecord,
+    DelegationStatus,
+    FallbackLayer,
+    FallbackReason,
+    K3_MODEL_REF,
+    GLM_FALLBACK_MODEL_REF,
+    SPECIALIST_AGENT_ID,
+    append_delegation_record,
+    default_ledger_path,
+    discard_staged_research,
+    parse_ledger,
+    promote_valid_research,
+    research_staging_path,
+    utc_now_iso,
+)
+
+#: Dispatch phase identifier pinned by the Phase 1 contract.
+T24_DELEGATION_PHASE = "t24_research"
+
+#: Single-candidate envelope body sections (mirrors
+#: openclaw/prompts/specialist-delegation.md §1/§2 — minimal sufficient
+#: context, never the parent transcript).
+_ENVELOPE_HEADER = (
+    "You are the polymarket-specialist agent. Execute this bounded "
+    "T-24 research task per openclaw/prompts/specialist-delegation.md. "
+    "Write your ONLY output artifact to the staging output_path below. "
+    "Do not touch any other file, do not spawn subagents, do not run "
+    "trading or configuration commands.\n"
+)
+
+
+@dataclass(frozen=True)
+class SpawnOutcome:
+    """Machine-readable result of one specialist spawn invocation."""
+
+    returncode: int
+    effective_model: str
+    fallback_used: bool
+    fallback_layer: FallbackLayer
+    fallback_reason: FallbackReason | None
+    raw_trace: dict | None
+
+
+def k3_t24_enabled(config) -> bool:
+    """True when T-24 research must be routed to the specialist."""
+    k3 = getattr(config, "k3_specialists", None)
+    return bool(k3 is not None and k3.enabled and k3.t24_research)
+
+
+def t24_task_id(run_id: str, candidate_key: str) -> str:
+    """Envelope task id: ``<RUN_ID>-t24-<candidate-key>`` (§1)."""
+    return f"{run_id}-t24-{candidate_key}"
+
+
+def build_t24_envelope(
+    *,
+    run_id: str,
+    workflow_id: str,
+    candidate,
+    research_dir: str | Path,
+    time_budget_seconds: int,
+    now: datetime | None = None,
+) -> tuple[str, Path]:
+    """Deterministically render the Phase 1 envelope for one candidate.
+
+    Returns ``(task_id, message_path)`` where the message file is the
+    exact payload handed to the specialist spawn (idempotent rewrite,
+    parent does not compose it by hand).
+    """
+    task_id = t24_task_id(run_id, candidate.candidate_key)
+    staging = research_staging_path(research_dir, candidate.candidate_key)
+    deadline = candidate.kickoff_utc.timestamp() - 60
+    envelope = {
+        "task_id": task_id,
+        "phase": T24_DELEGATION_PHASE,
+        "parent_run_id": run_id,
+        "workflow_id": workflow_id,
+        "subject_id": candidate.candidate_key,
+        "model_ref": K3_MODEL_REF,
+        "reasoning_effort": "medium",
+        "candidate": {
+            "competition": candidate.competition,
+            "home_team": candidate.home_team,
+            "away_team": candidate.away_team,
+            "kickoff_utc": candidate.kickoff_utc.isoformat(),
+            "question": candidate.question,
+            "market_id": candidate.market_id,
+            "rules": candidate.rules,
+        },
+        "deadline_epoch": deadline,
+        "time_budget_seconds": time_budget_seconds,
+        "output_path": str(staging),
+        "output_contract": (
+            "research JSON per trader.research.load_research: ranking, "
+            "confidence, market_consistency, veto_reasons, limitations, "
+            "evidence[], non-empty contrary_case, summary"
+        ),
+        "authority_boundary": (
+            "specialist has zero trading/config/scheduler authority"
+        ),
+    }
+    lines = [_ENVELOPE_HEADER, json.dumps(envelope, indent=2, sort_keys=True)]
+    msg_path = staging.parent / f"{candidate.candidate_key}.envelope.json"
+    msg_path.parent.mkdir(parents=True, exist_ok=True)
+    msg_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return task_id, msg_path
+
+
+def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
+    """Extract (effective_model, fallback_used, layer) from the CLI trace."""
+    if not isinstance(trace, dict):
+        return "", False, FallbackLayer.NONE
+    provider = str(trace.get("winnerProvider") or "")
+    model = str(trace.get("winnerModel") or "")
+    fallback_used = bool(trace.get("fallbackUsed"))
+    effective = f"{provider}/{model}" if provider and model else ""
+    layer = FallbackLayer.NATIVE_PROVIDER if fallback_used else FallbackLayer.NONE
+    return effective, fallback_used, layer
+
+
+def spawn_specialist(
+    *,
+    task_id: str,
+    message_path: str | Path,
+    timeout_seconds: int,
+    cli_argv: list[str] | None = None,
+    runner=subprocess.run,
+) -> SpawnOutcome:
+    """Invoke the deployed OpenClaw CLI deterministically.
+
+    Default entry point (verified on production OpenClaw 2026.7.1-2)::
+
+        openclaw agent --agent polymarket-specialist \\
+            --session-key agent:polymarket-specialist:<task_id> \\
+            --message-file <envelope> --json --timeout <seconds>
+
+    ``cli_argv``/``runner`` are injection points for tests only; the
+    production path never overrides them.
+    """
+    argv = cli_argv or ["openclaw"]
+    cmd = [
+        *argv,
+        "agent",
+        "--agent",
+        SPECIALIST_AGENT_ID,
+        "--session-key",
+        f"agent:{SPECIALIST_AGENT_ID}:{task_id}",
+        "--message-file",
+        str(message_path),
+        "--json",
+        "--timeout",
+        str(timeout_seconds),
+    ]
+    completed = runner(cmd, capture_output=True, text=True, timeout=timeout_seconds + 60)
+    trace = None
+    if completed.returncode == 0:
+        try:
+            payload = json.loads(completed.stdout)
+            # --json nests per-attempt trace under result/data depending
+            # on CLI version; search deterministically.
+            trace = _find_execution_trace(payload)
+        except (json.JSONDecodeError, TypeError):
+            trace = None
+    if completed.returncode != 0 or trace is None:
+        return SpawnOutcome(
+            returncode=completed.returncode,
+            effective_model="",
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            fallback_reason=FallbackReason.PROVIDER,
+            raw_trace=None,
+        )
+    effective, fallback_used, layer = _trace_model(trace)
+    reason = None
+    if fallback_used:
+        reason = FallbackReason.PROVIDER
+    return SpawnOutcome(
+        returncode=0,
+        effective_model=effective,
+        fallback_used=fallback_used,
+        fallback_layer=layer,
+        fallback_reason=reason,
+        raw_trace=trace,
+    )
+
+
+def _find_execution_trace(payload: object) -> dict | None:
+    """Locate the ``executionTrace`` block in a CLI --json payload."""
+    if isinstance(payload, dict):
+        if "executionTrace" in payload:
+            trace = payload["executionTrace"]
+            return trace if isinstance(trace, dict) else None
+        for value in payload.values():
+            found = _find_execution_trace(value)
+            if found is not None:
+                return found
+    elif isinstance(payload, list):
+        for item in payload:
+            found = _find_execution_trace(item)
+            if found is not None:
+                return found
+    return None
+
+
+def delegate_t24_candidate(
+    *,
+    run_id: str,
+    workflow_id: str,
+    candidate,
+    research_dir: str | Path,
+    runs_dir: str | Path,
+    time_budget_seconds: int = 600,
+    now: datetime | None = None,
+    spawn=spawn_specialist,
+) -> DelegationRecord:
+    """Full deterministic lifecycle for ONE k3-on T-24 candidate.
+
+    1. persist SPAWNED intent (durable, before dispatch)
+    2. deterministic specialist spawn (native CLI)
+    3. deterministic validation of the staging artifact
+    4. atomic promote on validity; discard on invalid (fail-closed
+       pending — never a completed_key)
+    5. persist terminal outcome (crash between 4 and 5 is repaired by
+       :func:`reconcile_terminal_accounting`)
+    """
+    now = now or datetime.now(UTC)
+    task_id = t24_task_id(run_id, candidate.candidate_key)
+    ledger = default_ledger_path(runs_dir, run_id)
+    staging = research_staging_path(research_dir, candidate.candidate_key)
+    final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
+
+    _, message_path = build_t24_envelope(
+        run_id=run_id,
+        workflow_id=workflow_id,
+        candidate=candidate,
+        research_dir=research_dir,
+        time_budget_seconds=time_budget_seconds,
+        now=now,
+    )
+
+    # 1. durable intent BEFORE dispatch (#96: no silent spawn skip).
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase=T24_DELEGATION_PHASE,
+            subject_id=candidate.candidate_key,
+            run_id=run_id,
+            workflow_id=workflow_id,
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at=utc_now_iso(),
+        ),
+        ledger,
+    )
+
+    # 2. deterministic dispatch.
+    outcome = spawn(
+        task_id=task_id,
+        message_path=message_path,
+        timeout_seconds=time_budget_seconds,
+    )
+    effective = outcome.effective_model or K3_MODEL_REF
+
+    terminal_status: DelegationStatus
+    validation_result: str | None = None
+    output_artifact: str | None = None
+    error_class: str | None = None
+
+    if outcome.returncode != 0:
+        # Provider chain exhausted at the parent boundary (native
+        # K3→GLM failover already ran inside the agent profile).
+        terminal_status = DelegationStatus.FAILED_PROVIDER
+        error_class = "spawn_nonzero"
+    elif not staging.is_file():
+        terminal_status = DelegationStatus.COMPLETED_INVALID
+        error_class = "staging_artifact_missing"
+    else:
+        # 3+4. deterministic validate → atomic promote (or discard).
+        try:
+            promote_valid_research(staging, final_path, candidate.market_id)
+        except Exception:
+            discard_staged_research(staging)
+            terminal_status = DelegationStatus.COMPLETED_INVALID
+            validation_result = "invalid"
+            error_class = "schema_invalid"
+        else:
+            terminal_status = DelegationStatus.COMPLETED_VALID
+            validation_result = "valid"
+            output_artifact = str(final_path)
+
+    # 5. durable terminal outcome.
+    record = DelegationRecord(
+        task_id=task_id,
+        phase=T24_DELEGATION_PHASE,
+        subject_id=candidate.candidate_key,
+        run_id=run_id,
+        workflow_id=workflow_id,
+        requested_model=K3_MODEL_REF,
+        effective_model=effective,
+        status=terminal_status,
+        fallback_used=outcome.fallback_used,
+        fallback_layer=outcome.fallback_layer,
+        fallback_reason=outcome.fallback_reason,
+        output_artifact=output_artifact,
+        validation_result=validation_result,
+        error_class=error_class,
+        finished_at=utc_now_iso(),
+    )
+    append_delegation_record(record, ledger)
+    return record
+
+
+def candidate_has_valid_delegation_receipt(
+    *, run_id: str, candidate_key: str, runs_dir: str | Path
+) -> bool:
+    """True when the ledger holds a COMPLETED_VALID t24 receipt.
+
+    Machine-visible routing evidence: a k3-on candidate may only be
+    marked ``completed`` when this returns True (parent direct research
+    is not a valid success path — issue #96 acceptance invariant).
+    """
+    ledger = default_ledger_path(runs_dir, run_id)
+    if not ledger.is_file():
+        return False
+    task_id = t24_task_id(run_id, candidate_key)
+    for record in parse_ledger(ledger):
+        if (
+            record.task_id == task_id
+            and record.phase == T24_DELEGATION_PHASE
+            and record.subject_id == candidate_key
+            and record.status == DelegationStatus.COMPLETED_VALID
+        ):
+            return True
+    return False
+
+
+def reconcile_terminal_accounting(
+    *,
+    run_id: str,
+    workflow_id: str,
+    candidate,
+    research_dir: str | Path,
+    runs_dir: str | Path,
+    now: datetime | None = None,
+) -> DelegationRecord | None:
+    """Idempotently repair a crash between promote and terminal record.
+
+    Re-derives the outcome from durable artifacts: if the authoritative
+    research file exists (promote succeeded) but the ledger's latest
+    row for the task is SPAWNED, append the COMPLETED_VALID terminal
+    row. If staging exists instead, validate/promote/discard then
+    record. Otherwise (no artifact, no terminal row) record
+    FAILED_PROVIDER fail-closed pending. No-op when a terminal row
+    already exists (idempotent).
+    """
+    now = now or datetime.now(UTC)
+    ledger = default_ledger_path(runs_dir, run_id)
+    task_id = t24_task_id(run_id, candidate.candidate_key)
+    records = [r for r in parse_ledger(ledger) if r.task_id == task_id] if ledger.is_file() else []
+    if records and records[-1].status != DelegationStatus.SPAWNED:
+        return records[-1]
+
+    staging = research_staging_path(research_dir, candidate.candidate_key)
+    final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
+    status = DelegationStatus.FAILED_PROVIDER
+    validation_result: str | None = None
+    output_artifact: str | None = None
+    error_class: str | None = "reconciled_no_artifact"
+    effective = records[-1].effective_model if records else K3_MODEL_REF
+    fallback_used = records[-1].fallback_used if records else False
+    fallback_layer = records[-1].fallback_layer if records else FallbackLayer.NONE
+    fallback_reason = records[-1].fallback_reason if records else FallbackReason.PROVIDER
+
+    if final_path.is_file():
+        # promote already happened; finish the terminal accounting.
+        status = DelegationStatus.COMPLETED_VALID
+        validation_result = "valid"
+        output_artifact = str(final_path)
+        error_class = None
+    elif staging.is_file():
+        try:
+            promote_valid_research(staging, final_path, candidate.market_id)
+        except Exception:
+            discard_staged_research(staging)
+            status = DelegationStatus.COMPLETED_INVALID
+            validation_result = "invalid"
+            error_class = "reconciled_schema_invalid"
+        else:
+            status = DelegationStatus.COMPLETED_VALID
+            validation_result = "valid"
+            output_artifact = str(final_path)
+            error_class = "reconciled_promoted"
+
+    record = DelegationRecord(
+        task_id=task_id,
+        phase=T24_DELEGATION_PHASE,
+        subject_id=candidate.candidate_key,
+        run_id=run_id,
+        workflow_id=workflow_id,
+        requested_model=K3_MODEL_REF,
+        effective_model=effective,
+        status=status,
+        fallback_used=fallback_used,
+        fallback_layer=fallback_layer,
+        fallback_reason=fallback_reason,
+        output_artifact=output_artifact,
+        validation_result=validation_result,
+        error_class=error_class,
+        finished_at=utc_now_iso(),
+    )
+    append_delegation_record(record, ledger)
+    return record

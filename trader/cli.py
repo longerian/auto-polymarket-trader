@@ -594,6 +594,104 @@ class CodexTraderApp:
             **view.payload(),
         }
 
+    def k3_dispatch(
+        self,
+        *,
+        workflow_id: str | None,
+        budget_seconds: int,
+    ) -> dict[str, Any]:
+        """Issue #96: deterministically run the k3-on T-24 delegation
+        batch for one workflow. This is the structural replacement for
+        the prompt-instructed specialist spawn in scan-12h.md: the
+        cron session invokes this command instead of researching the
+        candidates itself; every batch_keys candidate goes through a
+        polymarket-specialist spawn with durable ledger accounting.
+        k3-off workflows are refused (legacy prompt path unchanged)."""
+
+        from trader.k3_dispatch import (
+            T24_DELEGATION_PHASE,
+            delegate_t24_candidate,
+            k3_t24_enabled,
+        )
+
+        if not k3_t24_enabled(self.config):
+            raise ValueError(
+                "k3-dispatch requires k3_specialists.enabled=true and "
+                "t24_research=true (k3-off scans use the legacy path)"
+            )
+        service = self._operations_builder(self, 48)
+        now = self._wall_clock()
+        if wf is None:
+            # Same canonical unfinished-base selector as scan-progress
+            # (#54 R2): the default owner is never an unrelated newer
+            # workflow while the checkpointed automation base still owns
+            # unfinished T-24 research.
+            select_base = getattr(
+                service.operations,
+                "latest_automation_pre_t2_workflow",
+                None,
+            )
+            if callable(select_base):
+                current = select_base(now=now)
+            else:
+                current = service.operations.latest_active_workflow()
+            if current is None:
+                raise LookupError("no active workflow with T-24 research")
+            wf = current.id
+        view = service.scan_batch_view(wf, now=now)
+        if view is None:
+            raise LookupError(
+                f"workflow {wf} has no prepared T24 manifest"
+            )
+        from trader.daily import DailyManifest
+
+        manifest = DailyManifest.model_validate(
+            json.loads(
+                Path(view.research_dir).parent.joinpath(
+                    "candidates.json"
+                ).read_text(encoding="utf-8")
+            )
+        )
+        by_key = {
+            c.candidate_key: c for c in manifest.candidates
+        }
+        results: list[dict[str, Any]] = []
+        for key in view.batch_keys:
+            candidate = by_key.get(key)
+            if candidate is None:
+                raise LookupError(
+                    f"batch key {key} missing from manifest"
+                )
+            record = delegate_t24_candidate(
+                run_id=view.manifest_run_id,
+                workflow_id=wf,
+                candidate=candidate,
+                research_dir=view.research_dir,
+                runs_dir=self.runs_dir,
+                time_budget_seconds=budget_seconds,
+                now=now,
+            )
+            results.append(
+                {
+                    "candidate_key": key,
+                    "task_id": record.task_id,
+                    "phase": T24_DELEGATION_PHASE,
+                    "status": record.status.value,
+                    "requested_model": record.requested_model,
+                    "effective_model": record.effective_model,
+                    "fallback_used": record.fallback_used,
+                    "validation_result": record.validation_result,
+                }
+            )
+        return {
+            "command": "k3-dispatch",
+            "workflow_id": wf,
+            "manifest_run_id": view.manifest_run_id,
+            "batch_keys": list(view.batch_keys),
+            "results": results,
+            "remote_writes_allowed": False,
+        }
+
     def scan_note(
         self,
         *,
@@ -608,6 +706,28 @@ class CodexTraderApp:
         scheduling state, never touches a remote service."""
 
         service = self._operations_builder(self, 48)
+        # Issue #96: when K3 T-24 routing is enabled, a `completed`
+        # marker is only valid with a matching COMPLETED_VALID
+        # delegation receipt — parent-session direct research is not a
+        # success path. Fail closed (routing invariant violation)
+        # instead of letting the cron GLM silently complete candidates.
+        from trader.k3_dispatch import (
+            candidate_has_valid_delegation_receipt,
+            k3_t24_enabled,
+        )
+
+        if stage == "completed" and k3_t24_enabled(self.config):
+            view = service.scan_batch_view(workflow_id, now=self._wall_clock())
+            if view is not None and not candidate_has_valid_delegation_receipt(
+                run_id=view.manifest_run_id,
+                candidate_key=candidate_key,
+                runs_dir=self.runs_dir,
+            ):
+                raise ValueError(
+                    "k3-on routing invariant: refusing completed marker "
+                    f"for {candidate_key} without a COMPLETED_VALID "
+                    "delegation receipt (issue #96)"
+                )
         payload = service.record_scan_research_marker(
             workflow_id,
             candidate_key=candidate_key,
@@ -2103,6 +2223,26 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     scan_note.add_argument("--json", action="store_true")
 
+    k3_dispatch_parser = subcommands.add_parser(
+        "k3-dispatch",
+        help=(
+            "issue #96: deterministically run the k3-on T-24 "
+            "specialist delegation batch for one workflow (envelope "
+            "→ spawn → validate → promote → ledger, fail-closed)"
+        ),
+    )
+    k3_dispatch_parser.add_argument(
+        "--workflow",
+        help="the workflow whose T-24 batch to dispatch (default: latest active)",
+    )
+    k3_dispatch_parser.add_argument(
+        "--budget-seconds",
+        type=int,
+        default=600,
+        help="per-candidate specialist time budget in seconds (default 600)",
+    )
+    k3_dispatch_parser.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -2276,6 +2416,11 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
     if args.command == "scan-progress":
         return app.scan_progress(workflow_id=args.workflow)
+    if args.command == "k3-dispatch":
+        return app.k3_dispatch(
+            workflow_id=args.workflow,
+            budget_seconds=args.budget_seconds,
+        )
     if args.command == "scan-note":
         return app.scan_note(
             workflow_id=args.workflow,
