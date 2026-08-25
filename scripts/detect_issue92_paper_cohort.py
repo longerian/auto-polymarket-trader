@@ -116,9 +116,13 @@ def detect(conn: sqlite3.Connection, db_path: str) -> dict:
         ).fetchall()
         open_diag = [d for d in diagnostics if d["status"] == "open"]
 
-        identity_consistent = (
-            payload_paper is True or payload_paper is None
-        )
+        # Review 5014159829: production repair classification fail-closes
+        # on missing/unparseable paper_trading evidence (None) or an
+        # explicit contradiction (False). Only a positive
+        # paper_trading=true payload counts as identity-consistent; the
+        # known 23-row incident all carry positive evidence, so the
+        # automatic repair cohort is not widened.
+        identity_consistent = payload_paper is True
 
         if row["order_status"] == "unknown_remote" and open_diag:
             if identity_consistent:
@@ -151,45 +155,26 @@ def detect(conn: sqlite3.Connection, db_path: str) -> dict:
             }
         )
 
-    # ---- auto_execution_halted (#140) evidence gating --------------------
+        # ---- auto_execution_halted (#140) evidence gating ----------------
+    # Issue #92 review 5014159829: a positive resolution recommendation
+    # requires EXACT causal evidence binding the halt to this paper
+    # incident. Global absence checks cannot prove that, so every open
+    # auto_execution_halted stays requires-human-review; this tool never
+    # proposes or performs a resolve for it.
     halted_rows = conn.execute(
         "SELECT id, status, evidence_json FROM diagnostics WHERE code = ?",
         (SYSTEM_HALTED_CODE,),
     ).fetchall()
-    halted = []
-    for r in halted_rows:
-        evidence = _load_payload_json(r["evidence_json"])
-        # A halted diagnostic can only be proposed for resolution when EVERY
-        # repaired paper order is settled and no unknown_remote order remains
-        # anywhere in the orders table (contract conditions 2 & 4 require
-        # proof; a detector run cannot fully prove condition 1/3 before the
-        # repair+settlement completes, so open ones are always
-        # requires-human-review).
-        no_live_unknown = conn.execute(
-            "SELECT COUNT(*) FROM orders WHERE status = 'unknown_remote' "
-            "AND remote_order_id NOT LIKE 'paper-%'"
-        ).fetchone()[0] == 0
-        no_open_paper_diag = conn.execute(
-            """
-            SELECT COUNT(*) FROM diagnostics d
-            JOIN orders o ON o.id = d.scope_id AND d.scope_type = 'order'
-            WHERE d.code = ? AND d.status = 'open'
-              AND o.remote_order_id LIKE 'paper-%'
-            """,
-            (REMOTE_DETAIL_CODE,),
-        ).fetchone()[0] == 0
-        if r["status"] == "open" and no_live_unknown and no_open_paper_diag:
-            proposal = "resolve-proposed"
-        else:
-            proposal = ACTION_REVIEW
-        halted.append(
-            {
-                "diagnostic_id": r["id"],
-                "status": r["status"],
-                "proposed_action": proposal,
-                "evidence_keys": sorted(evidence.keys()),
-            }
-        )
+    halted = [
+        {
+            "diagnostic_id": r["id"],
+            "status": r["status"],
+            "proposed_action": (
+                ACTION_REVIEW if r["status"] == "open" else "already-resolved"
+            ),
+        }
+        for r in halted_rows
+    ]
 
     summary = {
         "candidates_total": len(candidates),
@@ -233,11 +218,7 @@ def build_plan_artifact(report: dict, db_path: str) -> dict:
         "db_sha256": _file_sha256(db_path),
         "generated_at": report["generated_at"],
         "repair_orders": repair,
-        "halted_resolve_proposals": [
-            h["diagnostic_id"]
-            for h in report["auto_execution_halted"]
-            if h["proposed_action"] == "resolve-proposed"
-        ],
+        "auto_execution_halted": "never-auto-resolved",
     }
     return artifact
 
@@ -267,7 +248,30 @@ def is_production_db(db_path: str) -> bool:
     )
 
 
-def _verify_backup(backup_path: str, target_path: str) -> None:
+def _logical_digest(conn: sqlite3.Connection) -> str:
+    """Canonical logical digest over the tables this tool may mutate
+    (orders, diagnostics). Used to prove the backup is a logical-content
+    snapshot of the target being modified (#45 discipline)."""
+    h = hashlib.sha256()
+    for table, order_col in (("orders", "id"), ("diagnostics", "id")):
+        rows = conn.execute(
+            f"SELECT * FROM {table} ORDER BY {order_col}"
+        ).fetchall()
+        for row in rows:
+            h.update(
+                json.dumps(
+                    [str(v) for v in tuple(row)], ensure_ascii=False
+                ).encode("utf-8")
+            )
+    return h.hexdigest()
+
+
+def _verify_backup(backup_path: str, target_conn: sqlite3.Connection, target_path: str) -> None:
+    """#45-grade backup verification, called under the write lock:
+    - sha256 sidecar self-consistency;
+    - not the same file as the target;
+    - quick_check ok on the backup;
+    - logical-content equality (orders + diagnostics) with the target."""
     backup = Path(backup_path)
     if not backup.exists():
         raise Refused(f"backup not found: {backup}")
@@ -280,6 +284,52 @@ def _verify_backup(backup_path: str, target_path: str) -> None:
         raise Refused("backup sha256 mismatch — backup verification failed")
     if backup.resolve() == Path(target_path).resolve():
         raise Refused("backup is the same file as the target — not a real backup")
+    bconn = sqlite3.connect(f"file:{backup.resolve()}?mode=ro", uri=True)
+    bconn.row_factory = sqlite3.Row
+    try:
+        quick = bconn.execute("PRAGMA quick_check").fetchone()[0]
+        if str(quick).lower() != "ok":
+            raise Refused(f"backup quick_check failed: {quick}")
+        if _logical_digest(bconn) != _logical_digest(target_conn):
+            raise Refused(
+                "backup logical content does not match the target "
+                "(orders/diagnostics differ) — not a snapshot of this DB"
+            )
+    finally:
+        bconn.close()
+
+
+def _check_expected_plan(
+    reviewed: dict, computed: dict, target_path: str
+) -> None:
+    """Full artifact provenance binding (#45 discipline): tool, mode,
+    report version, db name, and the target's exact sha256 (computed
+    under the write lock) must all match."""
+    for field, expected in (
+        ("tool", PLAN_TOOL),
+        ("mode", PLAN_MODE),
+        ("report_version", APPLY_REPORT_VERSION),
+    ):
+        if reviewed.get(field) != expected:
+            raise Refused(
+                f"expected plan {field} mismatch: {reviewed.get(field)!r} "
+                f"!= {expected!r}"
+            )
+    if reviewed.get("db") != Path(target_path).name:
+        raise Refused(
+            f"expected plan db binding mismatch: {reviewed.get('db')!r} "
+            f"!= {Path(target_path).name!r}"
+        )
+    target_sha = _file_sha256(target_path)
+    if reviewed.get("db_sha256") != target_sha:
+        raise Refused(
+            "expected plan db_sha256 does not match the target database "
+            "— refusing (state drifted since review)"
+        )
+    if reviewed.get("repair_orders") != computed["repair_orders"]:
+        raise Refused(
+            "computed plan drifts from reviewed expected plan — refusing"
+        )
 
 
 def run_apply(
@@ -301,33 +351,33 @@ def run_apply(
             "production database detected; requires explicit operator "
             "authorization --allow-production-apply"
         )
-    _verify_backup(backup_path, db_path)
 
     with open(expected_plan, encoding="utf-8") as f:
         reviewed = json.load(f)
-    if reviewed.get("tool") != PLAN_TOOL or reviewed.get("mode") != PLAN_MODE:
-        raise Refused("expected plan provenance mismatch")
 
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     try:
+        # Take the write lock FIRST; plan computation, backup binding and
+        # provenance checks all happen inside the same transaction that
+        # mutates (no preflight -> transaction TOCTOU window).
+        conn.execute("BEGIN IMMEDIATE")
+        _verify_backup(backup_path, conn, db_path)
         report = detect(conn, db_path)
         plan = build_plan_artifact(report, db_path)
-        if plan["repair_orders"] != reviewed.get("repair_orders", []):
-            raise Refused(
-                "computed plan drifts from reviewed expected plan — refusing"
-            )
-        now = datetime.now(UTC).isoformat()
+        _check_expected_plan(reviewed, plan, db_path)
 
-        conn.execute("BEGIN IMMEDIATE")
+        repair_orders = reviewed["repair_orders"]
+        now = datetime.now(UTC).isoformat()
         repaired = 0
         resolved = 0
-        for entry in reviewed["repair_orders"]:
+        for entry in repair_orders:
             cur = conn.execute(
                 "UPDATE orders SET status = 'PAPER', updated_at = ? "
-                "WHERE id = ? AND remote_order_id LIKE 'paper-%' "
+                "WHERE id = ? AND remote_order_id = ? "
+                "AND remote_order_id LIKE 'paper-%' "
                 "AND status = 'unknown_remote'",
-                (now, entry["order_id"]),
+                (now, entry["order_id"], entry["remote_order_id"]),
             )
             if cur.rowcount != 1:
                 conn.execute("ROLLBACK")
@@ -337,11 +387,15 @@ def run_apply(
                 )
             repaired += 1
             for diag_id in entry["diagnostic_ids"]:
+                # scope_id is bound to the reviewed order_id: a drifted
+                # plan can never resolve a diagnostic attached to a
+                # different order.
                 cur = conn.execute(
                     "UPDATE diagnostics SET status = 'resolved', "
                     "resolved_at = ? WHERE id = ? AND code = ? "
-                    "AND scope_type = 'order' AND status = 'open'",
-                    (now, diag_id, REMOTE_DETAIL_CODE),
+                    "AND scope_type = 'order' AND scope_id = ? "
+                    "AND status = 'open'",
+                    (now, diag_id, REMOTE_DETAIL_CODE, str(entry["order_id"])),
                 )
                 if cur.rowcount != 1:
                     conn.execute("ROLLBACK")
@@ -351,24 +405,34 @@ def run_apply(
                     )
                 resolved += 1
 
-        # convergence check (inside the transaction, before COMMIT):
-        # re-run detection; every repaired order must now be preserve,
-        # and no open paper-scoped remote_order_detail_unavailable may
-        # remain.
-        post = detect(conn, db_path)
-        remaining_open = [
-            c
-            for c in post["candidates"]
-            if c["open_remote_detail_diagnostic_ids"]
-            and c["proposed_action"] != ACTION_PRESERVE
-        ]
+        # Convergence check (inside the transaction, before COMMIT):
+        # explicitly assert ZERO open paper-scoped
+        # remote_order_detail_unavailable diagnostics remain across ALL
+        # paper candidates — independent of proposed_action
+        # classification.
+        remaining_open = conn.execute(
+            """
+            SELECT COUNT(*) FROM diagnostics d
+            JOIN orders o ON o.id = d.scope_id AND d.scope_type = 'order'
+            WHERE d.code = ? AND d.status = 'open'
+              AND o.remote_order_id LIKE 'paper-%'
+            """,
+            (REMOTE_DETAIL_CODE,),
+        ).fetchone()[0]
         if remaining_open:
             conn.execute("ROLLBACK")
             raise ApplyError(
                 "convergence check failed: "
-                f"{len(remaining_open)} candidates still actionable"
+                f"{remaining_open} open paper-scoped "
+                "remote_order_detail_unavailable diagnostics remain"
             )
         conn.execute("COMMIT")
+    except (Refused, ApplyError):
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.OperationalError:
+            pass
+        raise
     finally:
         conn.close()
 
@@ -381,7 +445,7 @@ def run_apply(
         "diagnostics_resolved": resolved,
         "halted_diagnostics_touched": 0,
         "note": "auto_execution_halted is never auto-resolved by this tool; "
-        "review the detector report for the evidence-gated proposal",
+        "it always remains requires-human-review (review 5014159829)",
     }
 
 

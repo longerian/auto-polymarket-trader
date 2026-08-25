@@ -108,7 +108,8 @@ UNION
 SELECT strategy_results.strategy_id
 FROM strategy_results
 JOIN strategies ON strategies.id = strategy_results.strategy_id
-WHERE strategy_results.execution_status IN ('executed', 'fee_incomplete')
+WHERE strategy_results.execution_status IN
+    ('executed', 'fee_incomplete', 'paper_settled')
   AND strategies.is_baseline = 0
   """ + market_clause
 
@@ -375,6 +376,16 @@ def performance_summary(
         if row["execution_status"] == "executed"
         and row["realized_pnl"] is not None
     ]
+    # Issue #92: paper executions are surfaced as an explicit, separate
+    # paper_cash section — never folded into actual_cash (live/real money
+    # only). Superseded paper strategies carrying paper P&L are preserved
+    # because the cash-attribution id selection includes paper_settled.
+    paper_rows = [
+        row
+        for row in cash_rows
+        if row["execution_status"] == "paper_settled"
+        and row["realized_pnl"] is not None
+    ]
     return {
         "canonical": {
             "final_production_decision": {
@@ -423,6 +434,25 @@ def performance_summary(
                 "fee_incomplete_count": sum(
                     row["execution_status"] == "fee_incomplete"
                     for row in cash_rows
+                ),
+            },
+            "paper_cash": {
+                "settled_count": len(paper_rows),
+                "executed_cost": str(
+                    sum(
+                        (
+                            _decimal(row["executed_cost"])
+                            for row in paper_rows
+                            if row["executed_cost"] is not None
+                        ),
+                        Decimal("0"),
+                    )
+                ),
+                "realized_pnl": str(
+                    sum(
+                        (_decimal(row["realized_pnl"]) for row in paper_rows),
+                        Decimal("0"),
+                    )
                 ),
             },
         },

@@ -27,6 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from trader.execution import ExecutionService  # noqa: E402
+from trader.performance_query import performance_summary   # noqa: E402
 from trader.storage import Storage  # noqa: E402
 
 import scripts.paper_settle as paper_settle_module  # noqa: E402
@@ -255,6 +256,38 @@ def test_d1_paper_order_never_enters_remote_reconciliation(tmp_path) -> None:
     conn.close()
 
 
+def test_d1_paper_identity_mismatch_is_audited_not_reconciled(tmp_path) -> None:
+    """Review 5014159829 P2: the consumer boundary must actually see a
+    paper-prefixed row whose payload contradicts paper identity and
+    audit it (paper_order_identity_mismatch) instead of silently
+    dropping or reconciling it."""
+    db_path = _make_db(tmp_path)
+    conn = sqlite3.connect(db_path)
+    _seed_market(conn)
+    _seed_strategy(conn, "s-mismatch")
+    _insert_order(
+        conn, 9, "paper-s-mismatch-1", "PAPER",
+        strategy_id="s-mismatch", paper_payload=False,  # prefix vs payload disagree
+    )
+    conn.commit()
+    conn.close()
+
+    live = FakeLive()
+    service = _service(db_path, live)
+    service.sync(NOW)
+
+    assert live.order_calls == []  # never reconciled as live
+    conn = sqlite3.connect(db_path)
+    status = conn.execute("SELECT status FROM orders WHERE id = 9").fetchone()[0]
+    audits = conn.execute(
+        "SELECT payload_json FROM audit_events"
+        " WHERE kind = 'paper_order_identity_mismatch'"
+    ).fetchall()
+    conn.close()
+    assert status == "PAPER"  # lifecycle untouched
+    assert len(audits) == 1  # advertised audit is reachable
+
+
 def test_d2_live_lookup_failure_still_fails_closed(tmp_path) -> None:
     db_path = _make_db(tmp_path)
     conn = sqlite3.connect(db_path)
@@ -386,19 +419,25 @@ def test_d5_end_to_end_paper_chain(tmp_path, monkeypatch) -> None:
     # 3. paper settle
     _run_paper_settle(db_path, monkeypatch)
 
-    # 4. canonical performance query
+    # 4. canonical performance summary (issue #82 contract: the sole
+    # quantitative entry point — review 5014159829 P0)
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
-    rows = conn.execute(
-        "SELECT execution_status, realized_pnl, payout, executed_cost"
-        " FROM strategy_results WHERE strategy_id = 's5'"
-    ).fetchall()
-    assert len(rows) == 1
-    assert rows[0]["execution_status"] == "paper_settled"
-    assert Decimal(rows[0]["realized_pnl"]) == Decimal("3.2")
-    assert Decimal(rows[0]["payout"]) == Decimal("8")
-    assert Decimal(rows[0]["executed_cost"]) == Decimal("4.8")
+    summary = performance_summary(conn)
+    conn.close()
+
+    paper = summary["canonical"]["paper_cash"]
+    assert paper["settled_count"] == 1
+    assert Decimal(paper["executed_cost"]) == Decimal("4.8")
+    assert Decimal(paper["realized_pnl"]) == Decimal("3.2")
+
+    # paper P&L is NEVER folded into actual_cash (live/real money only)
+    actual = summary["canonical"]["actual_cash"]
+    assert actual["executed_count"] == 0
+    assert Decimal(actual["realized_pnl"]) == Decimal("0")
+
     # no duplicate settlement effect
+    conn = sqlite3.connect(db_path)
     total = conn.execute(
         "SELECT COUNT(*) FROM strategy_results WHERE strategy_id = 's5'"
     ).fetchone()[0]
@@ -568,9 +607,54 @@ def test_d6_guarded_apply_requires_plan_and_is_idempotent(tmp_path) -> None:
     assert diag == "resolved"
     assert result == "not_executed"
 
-    # repeat apply is converged (idempotent): re-detect finds nothing to do
+    # Repeat apply of the SAME reviewed plan is refused, not converged:
+    # the target db_sha256 changed after the first apply, so the plan's
+    # provenance binding no longer matches (true #45-style idempotency:
+    # a stale plan can never re-mutate).
+    with __import__("pytest").raises(detector_module.Refused):
+        detector_module.run_apply(
+            str(db_path), str(plan_path), str(backup_path), str(plan_path),
+            allow_production=False,
+        )
+    # re-detect: the repaired cohort is fully converged (0 actionable)
     report2 = _detect(db_path)
     assert report2["summary"]["repair-safe"] == 0
+
+
+def test_d6_missing_paper_payload_evidence_fails_closed_review(tmp_path) -> None:
+    """Review 5014159829: a stranded paper order without positive
+    paper_trading payload evidence must NOT widen the automatic repair
+    cohort — classify requires-human-review."""
+    db_path = _make_db(tmp_path)
+    conn = sqlite3.connect(db_path)
+    _seed_market(conn)
+    _seed_strategy(conn, "s-none")
+    _insert_order(
+        conn, 10, "paper-s-none-1", "unknown_remote",
+        strategy_id="s-none", paper_payload=None,  # no consistency signal
+    )
+    conn.execute(
+        """
+        INSERT INTO diagnostics(
+            code, severity, scope_type, scope_id, status, approval_required,
+            evidence_json, recommendation, first_seen_at, last_seen_at,
+            occurrence_count
+        ) VALUES ('remote_order_detail_unavailable', 'blocker', 'order', '10',
+                  'open', 1, '{}', 'investigate', ?, ?, 1)
+        """,
+        (NOW_ISO, NOW_ISO),
+    )
+    conn.commit()
+    conn.close()
+
+    report = _detect(db_path)
+    cand = report["candidates"][0]
+    assert cand["payload_paper_trading"] is None
+    assert cand["proposed_action"] == "requires-human-review"
+
+    # and the repair plan contains no repair orders for it
+    plan = detector_module.build_plan_artifact(report, str(db_path))
+    assert plan["repair_orders"] == []
 
 
 def test_d6_halted_140_not_blindly_resolved(tmp_path) -> None:
