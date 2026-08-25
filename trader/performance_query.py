@@ -95,6 +95,10 @@ _FINAL_IDS_SQL = "SELECT strategy_id FROM ranked WHERE final_rank = 1"
 
 
 def _execution_ids_sql(market_clause: str) -> str:
+    """Real-cash attribution ONLY (issue #92 R2 review 5014229899):
+    paper_settled must never leak into this shared scope — promotion
+    gate / evolution evidence / reporting treat SCOPE_CASH as real
+    execution evidence. Paper attribution lives in SCOPE_PAPER."""
     return _FINAL_IDS_SQL + """
 UNION
 SELECT DISTINCT strategies.id AS strategy_id
@@ -108,10 +112,22 @@ UNION
 SELECT strategy_results.strategy_id
 FROM strategy_results
 JOIN strategies ON strategies.id = strategy_results.strategy_id
-WHERE strategy_results.execution_status IN
-    ('executed', 'fee_incomplete', 'paper_settled')
+WHERE strategy_results.execution_status IN ('executed', 'fee_incomplete')
   AND strategies.is_baseline = 0
   """ + market_clause
+
+
+def _paper_ids_sql() -> str:
+    """Paper attribution projection (issue #92): every paper_settled
+    strategy id, including superseded paper lineages — superseded paper
+    strategies carrying paper P&L stay visible in paper_cash."""
+    return """
+SELECT strategy_results.strategy_id
+FROM strategy_results
+JOIN strategies ON strategies.id = strategy_results.strategy_id
+WHERE strategy_results.execution_status = 'paper_settled'
+  AND strategies.is_baseline = 0
+"""
 
 
 _RESULT_COLUMNS = """
@@ -143,6 +159,10 @@ LEFT JOIN strategy_definitions
 SCOPE_PHASE = "phase"
 SCOPE_FINAL = "final"
 SCOPE_CASH = "cash"
+# Issue #92: dedicated paper attribution scope — completely separate from
+# SCOPE_CASH so promotion gate / evolution evidence / reporting real-cash
+# semantics are unchanged (R2 review 5014229899).
+SCOPE_PAPER = "paper"
 
 
 def _lineage_sql(market_id: str | None) -> str:
@@ -226,11 +246,21 @@ def canonical_result_rows(
     elif scope == SCOPE_CASH:
         ctes += _CTE_FINAL
         ids_sql = _execution_ids_sql("")
+    elif scope == SCOPE_PAPER:
+        # Issue #92: paper projection deliberately reuses the same CTE
+        # chain shape but selects ALL paper_settled ids — including
+        # superseded paper lineages — without the final dedup, because
+        # paper_cash must keep superseded paper P&L visible.
+        ids_sql = _paper_ids_sql()
     else:
         raise ValueError(f"unknown canonical scope: {scope!r}")
 
     conditions = [f"strategy_results.strategy_id IN ({ids_sql})"]
-    params: list[Any] = [production_mode] if scope != SCOPE_PHASE else []
+    # only the final/cash scopes bind the production mode placeholder in
+    # their CTE chain (mode = ?); phase and paper projections do not.
+    params: list[Any] = (
+        [production_mode] if scope in (SCOPE_FINAL, SCOPE_CASH) else []
+    )
     if resolved_from is not None:
         conditions.append("strategy_results.resolved_at >= ?")
         params.append(resolved_from)
@@ -327,6 +357,16 @@ def performance_summary(
     )
 
     final_markets = {row["market_id"] for row in final_rows}
+    # Issue #92 R2: paper attribution comes from the dedicated SCOPE_PAPER
+    # projection — SCOPE_CASH stays real-only so promotion/evolution/report
+    # semantics are unchanged.
+    paper_rows_raw = canonical_result_rows(conn, scope=SCOPE_PAPER)
+    paper_rows = [
+        row
+        for row in paper_rows_raw
+        if row["execution_status"] == "paper_settled"
+        and row["realized_pnl"] is not None
+    ]
     by_phase: dict[str, int] = {}
     hits = 0
     cumulative = Decimal("0")
@@ -374,16 +414,6 @@ def performance_summary(
         row
         for row in cash_rows
         if row["execution_status"] == "executed"
-        and row["realized_pnl"] is not None
-    ]
-    # Issue #92: paper executions are surfaced as an explicit, separate
-    # paper_cash section — never folded into actual_cash (live/real money
-    # only). Superseded paper strategies carrying paper P&L are preserved
-    # because the cash-attribution id selection includes paper_settled.
-    paper_rows = [
-        row
-        for row in cash_rows
-        if row["execution_status"] == "paper_settled"
         and row["realized_pnl"] is not None
     ]
     return {

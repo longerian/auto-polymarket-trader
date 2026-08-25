@@ -558,7 +558,7 @@ def test_d6_identity_mismatch_fails_closed_review_only(tmp_path) -> None:
     assert cand["identity_consistent"] is False
 
 
-def test_d6_guarded_apply_requires_plan_and_is_idempotent(tmp_path) -> None:
+def test_d6_guarded_apply_stale_plan_replay_is_refused(tmp_path) -> None:
     db_path = _make_db(tmp_path)
     conn = sqlite3.connect(db_path)
     _seed_false_positive_cohort(conn)
@@ -607,10 +607,12 @@ def test_d6_guarded_apply_requires_plan_and_is_idempotent(tmp_path) -> None:
     assert diag == "resolved"
     assert result == "not_executed"
 
-    # Repeat apply of the SAME reviewed plan is refused, not converged:
-    # the target db_sha256 changed after the first apply, so the plan's
-    # provenance binding no longer matches (true #45-style idempotency:
-    # a stale plan can never re-mutate).
+    # Repeat apply of the SAME reviewed plan is REFUSED (fail-closed),
+    # not a converged no-op: after the first apply the target state
+    # changed, so both the plan's provenance binding (db_sha256) and the
+    # repair preconditions no longer match. This is deliberately
+    # different from #45's converged-no-op idempotency; the stale-plan
+    # refusal semantics are asserted instead (review 5014229899 P2).
     with __import__("pytest").raises(detector_module.Refused):
         detector_module.run_apply(
             str(db_path), str(plan_path), str(backup_path), str(plan_path),
@@ -701,3 +703,176 @@ def test_d6_halted_140_not_blindly_resolved(tmp_path) -> None:
     ).fetchone()[0]
     conn.close()
     assert halted_status == "open"
+
+
+# ---------------------------------------------------------------------------
+# R2 review 5014229899 regressions
+# ---------------------------------------------------------------------------
+
+from trader.performance_query import SCOPE_CASH  # noqa: E402
+from trader.promotion_gate import load_strategy_performance  # noqa: E402
+import trader.evolution_evidence as evolution_evidence_module  # noqa: E402
+
+
+def _seed_definition(conn: sqlite3.Connection, key: str = "sk", version: str = "1") -> None:
+    conn.execute(
+        """
+        INSERT INTO strategy_definitions(
+            id, strategy_key, version, lifecycle, payload_schema_version,
+            parameters_json, code_revision, created_at
+        ) VALUES (1, ?, ?, 'live', 1, '{}', 'rev-1', ?)
+        """,
+        (key, version, NOW_ISO),
+    )
+
+
+def _seed_lineage_strategy_with_definition(
+    conn: sqlite3.Connection,
+    strategy_id: str,
+    market_id: str,
+    *,
+    created_at: str,
+    definition_id: int = 1,
+) -> None:
+    conn.execute(
+        "INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)"
+        " VALUES (?, ?, 'T24', ?, '{}')",
+        (f"r-{strategy_id}", market_id, created_at),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json, strategy_definition_id,
+            definition_lifecycle, created_at
+        ) VALUES (?, ?, ?, 'conservative', 0, 'executed',
+                  '2026-08-26T00:00:00Z', ?, ?, 'live', ?)
+        """,
+        (
+            strategy_id,
+            f"r-{strategy_id}",
+            market_id,
+            json.dumps({"covered_outcomes": ["home"], "side": "BUY"}),
+            definition_id,
+            created_at,
+        ),
+    )
+
+
+def _seed_paper_result(
+    conn: sqlite3.Connection,
+    strategy_id: str,
+    market_id: str,
+    *,
+    executed_cost: str = "4.8",
+    realized_pnl: str = "3.2",
+    resolved_at: str = "2026-08-25T02:00:00Z",
+) -> None:
+    conn.execute(
+        """
+        INSERT INTO strategy_results(
+            strategy_id, market_id, resolved_at, winning_outcome,
+            decision_hit, decision_return_per_share, execution_status,
+            executed_shares, executed_cost, fee_amount, payout,
+            realized_pnl, payload_json
+        ) VALUES (?, ?, ?, 'home', 1, '0.4', 'paper_settled', '8', ?, '0',
+                  '8', ?, '{}')
+        """,
+        (strategy_id, market_id, resolved_at, executed_cost, realized_pnl),
+    )
+
+
+def test_r2_paper_scope_isolation(tmp_path) -> None:
+    """R2 review 5014229899 P0: paper attribution must live in a separate
+    SCOPE_PAPER projection; SCOPE_CASH (and therefore promotion gate +
+    evolution evidence) stays real-only for paper-only data."""
+    db_path = _make_db(tmp_path)
+    conn = sqlite3.connect(db_path)
+    _seed_definition(conn)
+    _seed_market(conn, "m-p")
+    # superseded paper lineage (older) + current lineage (newer, not executed)
+    _seed_lineage_strategy_with_definition(conn, "p-old", "m-p", created_at="2026-08-24T01:00:00Z")
+    _seed_lineage_strategy_with_definition(conn, "p-new", "m-p", created_at="2026-08-24T02:00:00Z")
+    _seed_paper_result(conn, "p-old", "m-p")
+    conn.commit()
+    conn.close()
+
+    # 1. superseded paper_settled IS visible in paper_cash
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    summary = performance_summary(conn)
+    paper = summary["canonical"]["paper_cash"]
+    assert paper["settled_count"] == 1
+    assert Decimal(paper["executed_cost"]) == Decimal("4.8")
+    assert Decimal(paper["realized_pnl"]) == Decimal("3.2")
+
+    # 2. actual_cash remains zero for paper-only data
+    actual = summary["canonical"]["actual_cash"]
+    assert actual["executed_count"] == 0
+    assert Decimal(actual["realized_pnl"]) == Decimal("0")
+    conn.close()
+
+    # 3a. SCOPE_CASH itself returns no paper rows
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    from trader.performance_query import canonical_result_rows
+    cash = canonical_result_rows(conn, scope=SCOPE_CASH)
+    assert all(r["execution_status"] != "paper_settled" for r in cash)
+    assert cash == ()
+    conn.close()
+
+    # 3b. promotion gate cash metrics unchanged for paper-only rows
+    perf = load_strategy_performance(db_path, "sk", "1")
+    assert perf.executed_samples == 0
+    assert perf.total_cost == 0.0
+    assert perf.total_pnl == 0.0
+    assert perf.max_drawdown == 0.0
+
+    # 3c. evolution evidence cash metrics unchanged for paper-only rows
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    evidence = evolution_evidence_module._query_strategy_performance(conn, "sk", "1")
+    conn.close()
+    assert evidence["executed_samples"] == 0
+    assert evidence["total_pnl"] == 0.0
+    assert evidence["total_cost"] == 0.0
+
+
+def test_r2_stale_backup_of_unrelated_tables_is_refused(tmp_path) -> None:
+    """R2 review 5014229899 P1: a backup with identical orders/diagnostics
+    but older unrelated durable state must be refused by apply (whole-DB
+    logical binding, #45 discipline)."""
+    db_path = _make_db(tmp_path)
+    conn = sqlite3.connect(db_path)
+    _seed_false_positive_cohort(conn)
+    conn.commit()
+    conn.close()
+
+    # backup taken from the current state
+    backup_path = tmp_path / "backup.db"
+    backup_path.write_bytes(db_path.read_bytes())
+    (tmp_path / "backup.db.sha256").write_text(
+        detector_module._file_sha256(str(backup_path)) + "  backup.db"
+    )
+
+    # mutate an UNRELATED durable table in the target AFTER the backup:
+    # a new market_resolutions row; orders/diagnostics stay untouched
+    conn = sqlite3.connect(db_path)
+    _seed_market(conn, "m-other")
+    _seed_resolution(conn, market_id="m-other", winning_outcome="away")
+    conn.commit()
+    conn.close()
+
+    # regenerate an expected plan for the NEW target state (cohort
+    # unchanged: the false-positive order is still stranded)
+    report = _detect(db_path)
+    plan = detector_module.build_plan_artifact(report, str(db_path))
+    plan_path = tmp_path / "plan.json"
+    plan_path.write_text(json.dumps(plan), encoding="utf-8")
+
+    # apply must refuse the stale backup via whole-DB logical binding
+    with __import__("pytest").raises(detector_module.Refused, match="logical"):
+        detector_module.run_apply(
+            str(db_path), str(plan_path), str(backup_path), str(plan_path),
+            allow_production=False,
+        )

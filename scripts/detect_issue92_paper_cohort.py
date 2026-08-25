@@ -27,10 +27,10 @@ performs the reviewed repair only:
 After apply, the repaired ``scripts/paper_settle.py`` selector processes
 markets whose resolution is known.
 
-``auto_execution_halted`` (#140) is evidence-gated: it is only proposed for
-resolution when the detector can prove the four conditions from the
-contract; otherwise it is reported as requires-human-review and never
-touched.
+``auto_execution_halted`` (#140) is evidence-gated: the detector never
+proposes a positive resolution and never touches it — every open halt
+stays ``requires-human-review`` for the operator (an exact causal matcher
+is intentionally not implemented; see review 5014229899).
 """
 
 from __future__ import annotations
@@ -249,29 +249,35 @@ def is_production_db(db_path: str) -> bool:
 
 
 def _logical_digest(conn: sqlite3.Connection) -> str:
-    """Canonical logical digest over the tables this tool may mutate
-    (orders, diagnostics). Used to prove the backup is a logical-content
-    snapshot of the target being modified (#45 discipline)."""
-    h = hashlib.sha256()
-    for table, order_col in (("orders", "id"), ("diagnostics", "id")):
-        rows = conn.execute(
-            f"SELECT * FROM {table} ORDER BY {order_col}"
-        ).fetchall()
-        for row in rows:
-            h.update(
-                json.dumps(
-                    [str(v) for v in tuple(row)], ensure_ascii=False
-                ).encode("utf-8")
-            )
-    return h.hexdigest()
+    """Whole-DB logical content digest (schema + data) via ``iterdump`` —
+    the #45 discipline: a stale backup with identical orders/diagnostics
+    but older unrelated durable state (strategies, results, research,
+    automation, …) must NOT pass backup validation (R2 review 5014229899).
+    Byte-level digests of logically identical SQLite files differ (page
+    layout), so the binding is computed on the logical dump."""
+    digest = hashlib.sha256()
+    for line in conn.iterdump():
+        digest.update(line.encode("utf-8"))
+    return digest.hexdigest()
+
+
+def _user_tables(conn: sqlite3.Connection) -> list[str]:
+    rows = conn.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table'"
+        " AND name NOT LIKE 'sqlite_%' ORDER BY name"
+    ).fetchall()
+    return [r[0] for r in rows]
 
 
 def _verify_backup(backup_path: str, target_conn: sqlite3.Connection, target_path: str) -> None:
-    """#45-grade backup verification, called under the write lock:
+    """#45-grade whole-DB backup verification, under the write lock:
     - sha256 sidecar self-consistency;
     - not the same file as the target;
     - quick_check ok on the backup;
-    - logical-content equality (orders + diagnostics) with the target."""
+    - same user-table set (schema binding);
+    - whole-DB logical-content equality (iterdump digest) with the target
+      (R2 review 5014229899: orders/diagnostics-only digest is
+      insufficient — a stale backup of the rest of the DB must refuse)."""
     backup = Path(backup_path)
     if not backup.exists():
         raise Refused(f"backup not found: {backup}")
@@ -290,10 +296,15 @@ def _verify_backup(backup_path: str, target_conn: sqlite3.Connection, target_pat
         quick = bconn.execute("PRAGMA quick_check").fetchone()[0]
         if str(quick).lower() != "ok":
             raise Refused(f"backup quick_check failed: {quick}")
+        if _user_tables(bconn) != _user_tables(target_conn):
+            raise Refused(
+                "backup user-table set differs from the target — "
+                "not a snapshot of this database"
+            )
         if _logical_digest(bconn) != _logical_digest(target_conn):
             raise Refused(
-                "backup logical content does not match the target "
-                "(orders/diagnostics differ) — not a snapshot of this DB"
+                "backup whole-DB logical content does not match the "
+                "target — not a snapshot of this DB"
             )
     finally:
         bconn.close()

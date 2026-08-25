@@ -339,10 +339,10 @@ class ExecutionService:
             # ── issue #92 paper/live reconciliation boundary ─────────────
             # Paper orders never enter remote order reconciliation: their
             # lifecycle is owned by the local paper settlement path
-            # (scripts/paper_settle.py). tracked_orders() already filters
-            # `paper-` prefixed ids, but this consumer-side re-check keeps
-            # the boundary fail-closed even if a paper order reaches here
-            # through another path.
+            # (scripts/paper_settle.py). The consumer boundary owns the
+            # filter: tracked_orders() deliberately returns paper rows too
+            # (with payload_json) so prefix/payload disagreements reach this
+            # audit instead of being silently dropped.
             if is_paper_order(tracked):
                 payload_flag = paper_payload_flag(tracked)
                 if payload_flag is False:
