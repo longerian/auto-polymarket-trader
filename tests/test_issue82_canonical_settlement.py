@@ -756,9 +756,8 @@ def test_paper_settle_detector_covers_not_executed_upgrade_path(tmp_path):
         assert len(find_unsettled_paper_orders(conn)) == 1
 
         # After a not_executed result lands (e.g. `trader.py settle`
-        # materialized the canonical phase row), the PAPER order is
-        # not observed in the current snapshot of the selector — the
-        # audited observation (detector=0), not a permanence claim.
+        # materialized the canonical phase row), the PAPER order remains
+        # eligible for historical repair selection (issue #92).
         _settle_strategy(
             db,
             strategy_id="paper-strategy",
@@ -773,7 +772,13 @@ def test_paper_settle_detector_covers_not_executed_upgrade_path(tmp_path):
             "AND sr.execution_status = 'not_executed'"
         ).fetchone()[0]
         assert detector_count == 1
-        assert len(find_unsettled_paper_orders(conn)) == 0
+        # Issue #92 (contract comment 5403118145): a PAPER order whose
+        # strategy_result is stranded `not_executed` (e.g. `trader.py
+        # settle` materialized the canonical phase row, or the sync
+        # false-positive stranded it) IS eligible for the historical paper
+        # settlement repair — the selector must keep observing it so the
+        # canonical paper path can correct the row to `paper_settled`.
+        assert len(find_unsettled_paper_orders(conn)) == 1
     finally:
         conn.close()
 

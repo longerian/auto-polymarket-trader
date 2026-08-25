@@ -152,6 +152,42 @@ def idempotency_key(draft: OrderDraft) -> str:
     return sha256(value.encode("utf-8")).hexdigest()
 
 
+PAPER_ORDER_ID_PREFIX = "paper-"
+
+
+def is_paper_order(tracked: dict[str, Any]) -> bool:
+    """Canonical paper-order identity (issue #92).
+
+    The discriminator is the ``paper-`` remote-order-id prefix — NOT the
+    current ``[trading].paper_trading`` config, because historical paper
+    orders must remain identifiable after a future switch to live mode.
+    """
+    return str(tracked.get("remote_order_id") or "").startswith(
+        PAPER_ORDER_ID_PREFIX
+    )
+
+
+def paper_payload_flag(tracked: dict[str, Any]) -> bool | None:
+    """Read ``paper_trading`` from the tracked order's payload, if present.
+
+    Returns True/False when the flag exists, None when payload is missing
+    or unparseable (no consistency signal available).
+    """
+    raw = tracked.get("payload_json")
+    if not raw:
+        return None
+    try:
+        payload = json.loads(raw)
+    except (TypeError, ValueError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    flag = payload.get("paper_trading")
+    if isinstance(flag, bool):
+        return flag
+    return None
+
+
 class ExecutionService:
     def __init__(self, config: Any, storage: Any, public: Any, live: Any):
         self.config = config
@@ -300,6 +336,32 @@ class ExecutionService:
         for tracked in tracked_orders():
             local_id = int(tracked["id"])
             remote_order_id = str(tracked["remote_order_id"])
+            # ── issue #92 paper/live reconciliation boundary ─────────────
+            # Paper orders never enter remote order reconciliation: their
+            # lifecycle is owned by the local paper settlement path
+            # (scripts/paper_settle.py). tracked_orders() already filters
+            # `paper-` prefixed ids, but this consumer-side re-check keeps
+            # the boundary fail-closed even if a paper order reaches here
+            # through another path.
+            if is_paper_order(tracked):
+                payload_flag = paper_payload_flag(tracked)
+                if payload_flag is False:
+                    # prefix says paper, payload says live → identity
+                    # disagreement; fail conservatively via audit instead of
+                    # silently treating it as live.
+                    self._audit_reconciliation(
+                        "paper_order_identity_mismatch",
+                        local_id,
+                        remote_order_id,
+                        ReconciliationError(
+                            "paper-prefixed order lacks paper_trading payload "
+                            "evidence"
+                        ),
+                        now,
+                        evidence={"payload_paper_trading": payload_flag},
+                    )
+                continue
+            # ── end paper/live boundary ──────────────────────────────────
             try:
                 remote = dict(self.live.order(remote_order_id))
                 status = normalize_order_status(remote.get("status"))

@@ -612,15 +612,25 @@ class Storage:
         )
 
     def tracked_orders(self) -> tuple[dict[str, Any], ...]:
+        """Remote-reconcilable tracked orders.
+
+        Issue #92: paper orders (``remote_order_id LIKE 'paper-%'``) must
+        never enter remote order reconciliation — their lifecycle is owned
+        by the local paper settlement path. They are excluded here; the
+        consumer (``ExecutionService._reconcile_project_orders``) still
+        re-verifies paper identity on its side so a wrongly-shaped row
+        fails closed instead of being silently reconciled.
+        """
         rows = self.conn.execute(
             """
             SELECT orders.id, orders.strategy_id, orders.remote_order_id,
-                   orders.status
+                   orders.status, orders.payload_json
             FROM orders
             LEFT JOIN strategy_results
               ON strategy_results.strategy_id = orders.strategy_id
             WHERE orders.remote_order_id IS NOT NULL
               AND strategy_results.strategy_id IS NULL
+              AND orders.remote_order_id NOT LIKE 'paper-%'
             ORDER BY orders.id
             """
         ).fetchall()
