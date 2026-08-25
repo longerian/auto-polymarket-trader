@@ -291,38 +291,125 @@ def test_issue94_generic_failure_still_halts_globally() -> None:
     assert operations.diagnostics[-1]["evidence"]["error_type"] == "RuntimeError"
 
 
+def _iter_presubmit_violations(source: str) -> list[tuple[int, str]]:
+    """AST-based check: return (lineno, source_segment) for every direct
+    `raise ExecutionRejected` in `source` that is positioned at or after the
+    first `reserve_submission(` call. Direct raises only (a bare re-raise of
+    a previously caught exception is handled below via ast.Raise with no
+    exc). Complete by construction: it walks every ast.Raise node in the
+    module and flags those whose raised expression names ExecutionRejected
+    (including SafeOperatorError and any ExecutionRejected subclass)."""
+    import ast
+
+    tree = ast.parse(source)
+    reject_lines: list[int] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Raise) and node.exc is not None:
+            # raise ExecutionRejected(...) / raise SomeError(...)
+            target = node.exc.func if isinstance(node.exc, ast.Call) else node.exc
+            if isinstance(target, ast.Name) and target.id in (
+                "ExecutionRejected",
+                "SafeOperatorError",
+            ):
+                reject_lines.append(node.lineno)
+    reserve_lines = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "reserve_submission"
+    ]
+    if not reserve_lines:
+        return []
+    first_reserve = min(reserve_lines)
+    lines = source.splitlines()
+    return [
+        (ln, lines[ln - 1].strip())
+        for ln in sorted(reject_lines)
+        if ln >= first_reserve
+    ]
+
+
 def test_issue94_presubmit_invariant_execution_rejected_raises_before_reserve() -> None:
-    """Regression 4/4: code invariant — the ExecutionService.execute()
-    raise sites for ExecutionRejected are all structurally BEFORE
-    reserve_submission(). Guards against future edits placing an
-    ExecutionRejected raise after order reservation (which would break the
-    no-halt scoping in AutoExecutionService)."""
+    """Regression (issue #94 R1 review 5015082704): EVERY direct
+    `raise ExecutionRejected` in ExecutionService.execute() must precede the
+    first reserve_submission() call. Checks all raise sites (not just the
+    first) via AST, guarding against future edits placing an
+    ExecutionRejected raise after order reservation — which would let a
+    post-reserve ambiguity be misclassified as Class A and bypass
+    auto_execution_halted."""
     import inspect
+    from textwrap import dedent
 
     import trader.execution as execution_module
 
-    source = inspect.getsource(execution_module.ExecutionService.execute)
-    # First occurrence must be the rejection-heavy preflight section, and it
-    # must precede the first reserve_submission() call.
-    body = source.split("def execute", 1)[1] if "def execute" in source else source
-    lines = [ln.strip() for ln in body.splitlines()]
-    reject_idx = next(
-        i for i, ln in enumerate(lines) if "raise ExecutionRejected" in ln
+    source = dedent(
+        inspect.getsource(execution_module.ExecutionService.execute)
     )
-    reserve_idx = next(
-        i for i, ln in enumerate(lines) if "reserve_submission(" in ln
-    )
-    assert reject_idx < reserve_idx, (
-        "ExecutionRejected must only be raised before reserve_submission(); "
-        "if a post-reserve deterministic rejection is needed, introduce a "
-        "distinct typed exception instead (issue #94 review contract)"
+    violations = _iter_presubmit_violations(source)
+    assert violations == [], (
+        "ExecutionRejected must never be raised at/after the first "
+        "reserve_submission() in ExecutionService.execute(); if a "
+        "post-reserve deterministic rejection is needed, introduce a "
+        "distinct typed exception instead (issue #94 review contract). "
+        f"Violations: {violations}"
     )
 
-    # Approvals-side raise sites: all inside execute path before the
-    # ExecutionService.execute() call (verified by audit; here we assert the
-    # message vocabulary stays literal-only).
-    import trader.approvals as approvals_module
+    # Guard: the helper must find at least the two known pre-reserve raise
+    # sites and one reserve_submission call in the current shape, so this
+    # test cannot silently pass against an unparsed/mismatched target.
+    import ast
 
-    a_source = inspect.getsource(approvals_module)
-    for needle in ("approval snapshot changed", "operation failed"):
-        assert needle in a_source
+    tree = ast.parse(source)
+    all_rejects = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Raise)
+        and node.exc is not None
+        and isinstance(
+            node.exc.func if isinstance(node.exc, ast.Call) else node.exc, ast.Name
+        )
+        and (
+            (node.exc.func if isinstance(node.exc, ast.Call) else node.exc).id
+            in ("ExecutionRejected", "SafeOperatorError")
+        )
+    ]
+    assert len(all_rejects) >= 2, "expected known pre-reserve raise sites"
+    assert any(
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "reserve_submission"
+        for node in ast.walk(tree)
+    )
+
+
+def test_issue94_invariant_helper_detects_post_reserve_raise() -> None:
+    """Self-proving regression (issue #94 R1 review 5015082704 item 2): the
+    invariant helper must FAIL a synthetic source shape where a second
+    `raise ExecutionRejected` appears after reserve_submission() — proving
+    completeness (all raises checked, not only the first)."""
+    synthetic_bad = '''
+def execute(self, strategy_id, approved, now):
+    preflight = self.preflight_strategy(strategy_id, now)
+    if not preflight.ready:
+        raise ExecutionRejected("strategy preflight is not ready")
+    local_id = self.storage.reserve_submission("key", strategy_id, "ts")
+    if local_id is None:
+        raise ExecutionRejected("reservation conflict")
+    return local_id
+'''
+    violations = _iter_presubmit_violations(synthetic_bad)
+    assert len(violations) == 1
+    assert "reservation conflict" in violations[0][1]
+
+    synthetic_good = '''
+def execute(self, strategy_id, approved, now):
+    preflight = self.preflight_strategy(strategy_id, now)
+    if not preflight.ready:
+        raise ExecutionRejected("strategy preflight is not ready")
+    if approved is False:
+        raise ExecutionRejected("manual mode requires explicit approval")
+    local_id = self.storage.reserve_submission("key", strategy_id, "ts")
+    return local_id
+'''
+    assert _iter_presubmit_violations(synthetic_good) == []

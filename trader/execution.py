@@ -125,8 +125,6 @@ def safe_rejection_reason(exc: BaseException) -> str | None:
     if parts and all(part in SAFE_REJECTION_BLOCKERS for part in parts):
         return text
     return None
-    pass
-
 
 class SafeOperatorError(ExecutionRejected):
     def __init__(self, code: str, public_message: str):
