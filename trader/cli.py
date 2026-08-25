@@ -610,8 +610,12 @@ class CodexTraderApp:
 
         from trader.k3_dispatch import (
             T24_DELEGATION_PHASE,
+            candidate_has_valid_delegation_receipt,
+            dangling_spawned_tasks,
             delegate_t24_candidate,
             k3_t24_enabled,
+            quarantine_unauthorized_artifact,
+            reconcile_terminal_accounting,
         )
 
         if not k3_t24_enabled(self.config):
@@ -621,6 +625,7 @@ class CodexTraderApp:
             )
         service = self._operations_builder(self, 48)
         now = self._wall_clock()
+        wf = workflow_id
         if wf is None:
             # Same canonical unfinished-base selector as scan-progress
             # (#54 R2): the default owner is never an unrelated newer
@@ -643,18 +648,109 @@ class CodexTraderApp:
             raise LookupError(
                 f"workflow {wf} has no prepared T24 manifest"
             )
+        # Load the manifest through the same authority as
+        # scan_batch_view (the prepared attempt's candidates_json), not
+        # by guessing the run-dir layout.
+        from trader.operations_models import WorkflowStage as _Stage
+
+        prepared = service._latest_attempt(  # noqa: SLF001
+            wf, _Stage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            raise LookupError(
+                f"workflow {wf} has no prepared T24 manifest"
+            )
         from trader.daily import DailyManifest
 
         manifest = DailyManifest.model_validate(
             json.loads(
-                Path(view.research_dir).parent.joinpath(
-                    "candidates.json"
-                ).read_text(encoding="utf-8")
+                Path(str(prepared.output["candidates_json"])).read_text(
+                    encoding="utf-8"
+                )
             )
         )
-        by_key = {
-            c.candidate_key: c for c in manifest.candidates
-        }
+        by_key = {c.candidate_key: c for c in manifest.candidates}
+
+        run_id = view.manifest_run_id
+        research_dir = view.research_dir
+
+        # R1 P0-3: reconcile dangling SPAWNED rows for EVERY manifest
+        # candidate (including already-promoted ones that left
+        # batch_keys) BEFORE quarantine/batch selection — a dangling
+        # SPAWNED row means the artifact may be a legitimate specialist
+        # promote whose terminal accounting crashed, NOT parent direct
+        # research; reconciling first prevents mis-quarantine.
+        reconciled: list[dict[str, Any]] = []
+        for key, spawned_row in sorted(
+            dangling_spawned_tasks(run_id=run_id, runs_dir=self.runs_dir).items()
+        ):
+            candidate = by_key.get(key)
+            if candidate is None:
+                continue
+            record = reconcile_terminal_accounting(
+                run_id=run_id,
+                workflow_id=wf,
+                candidate=candidate,
+                research_dir=research_dir,
+                runs_dir=self.runs_dir,
+                now=now,
+            )
+            if record is not None:
+                reconciled.append(
+                    {
+                        "candidate_key": key,
+                        "task_id": spawned_row.task_id,
+                        "status": record.status.value,
+                        "effective_model": record.effective_model,
+                    }
+                )
+
+        # R1 P0-2: routing invariant enforced at the authoritative
+        # completion path — any manifest candidate whose authoritative
+        # research file exists WITHOUT a fully-valid K3 receipt is
+        # parent direct research: quarantine the artifact so it can
+        # never count as a completed_key, and leave the candidate
+        # pending for the specialist path.
+        quarantined: list[dict[str, Any]] = []
+        for key in view.completed_keys:
+            if candidate_has_valid_delegation_receipt(
+                run_id=run_id,
+                candidate_key=key,
+                runs_dir=self.runs_dir,
+                research_dir=research_dir,
+                workflow_id=wf,
+            ):
+                continue
+            destination = quarantine_unauthorized_artifact(
+                research_dir, key
+            )
+            quarantined.append(
+                {
+                    "candidate_key": key,
+                    "quarantined_to": str(destination) if destination else None,
+                    "reason": "no_valid_k3_delegation_receipt",
+                }
+            )
+
+        # Refresh the batch view after quarantine + reconciliation so
+        # the dispatch batch reflects the true pending set.
+        view = service.scan_batch_view(wf, now=now)
+        if view is None:
+            raise LookupError(
+                f"workflow {wf} has no prepared T24 manifest"
+            )
+
+        def _marker(candidate_key: str, stage: str) -> None:
+            # R1 P1-6: #54 hard-kill observability preserved inside the
+            # deterministic runner (started before spawn, completed
+            # only after promote + durable receipt).
+            service.record_scan_research_marker(
+                wf,
+                candidate_key=candidate_key,
+                stage=stage,
+                now=self._wall_clock(),
+            )
+
         results: list[dict[str, Any]] = []
         for key in view.batch_keys:
             candidate = by_key.get(key)
@@ -663,13 +759,14 @@ class CodexTraderApp:
                     f"batch key {key} missing from manifest"
                 )
             record = delegate_t24_candidate(
-                run_id=view.manifest_run_id,
+                run_id=run_id,
                 workflow_id=wf,
                 candidate=candidate,
-                research_dir=view.research_dir,
+                research_dir=research_dir,
                 runs_dir=self.runs_dir,
                 time_budget_seconds=budget_seconds,
                 now=now,
+                marker=_marker,
             )
             results.append(
                 {
@@ -686,8 +783,10 @@ class CodexTraderApp:
         return {
             "command": "k3-dispatch",
             "workflow_id": wf,
-            "manifest_run_id": view.manifest_run_id,
+            "manifest_run_id": run_id,
             "batch_keys": list(view.batch_keys),
+            "quarantined": quarantined,
+            "reconciled": reconciled,
             "results": results,
             "remote_writes_allowed": False,
         }
@@ -722,6 +821,8 @@ class CodexTraderApp:
                 run_id=view.manifest_run_id,
                 candidate_key=candidate_key,
                 runs_dir=self.runs_dir,
+                research_dir=view.research_dir,
+                workflow_id=workflow_id,
             ):
                 raise ValueError(
                     "k3-on routing invariant: refusing completed marker "

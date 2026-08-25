@@ -294,7 +294,10 @@ def test_delegate_provider_failure_stays_fail_closed(tmp_path: Path) -> None:
     assert record.status is DelegationStatus.FAILED_PROVIDER
     assert not (tmp_path / "research" / "epl-a-b.json").exists()
     assert not candidate_has_valid_delegation_receipt(
-        run_id="run-1", candidate_key="epl-a-b", runs_dir=tmp_path / "runs"
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
     )
 
 
@@ -315,7 +318,10 @@ def test_delegate_invalid_artifact_discarded_and_pending(tmp_path: Path) -> None
     # fail closed: no authoritative artifact, no valid receipt
     assert not (tmp_path / "research" / "epl-a-b.json").exists()
     assert not candidate_has_valid_delegation_receipt(
-        run_id="run-1", candidate_key="epl-a-b", runs_dir=tmp_path / "runs"
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
     )
 
 
@@ -348,14 +354,24 @@ def test_valid_receipt_requires_completed_valid_terminal_row(tmp_path: Path) -> 
         spawn=spawn,
     )
     assert candidate_has_valid_delegation_receipt(
-        run_id=run_id, candidate_key=key, runs_dir=runs_dir
+        run_id=run_id,
+        candidate_key=key,
+        runs_dir=runs_dir,
+        research_dir=tmp_path / "research",
+        workflow_id="wf-1",
     )
     # wrong candidate / wrong run never match
     assert not candidate_has_valid_delegation_receipt(
-        run_id=run_id, candidate_key="other", runs_dir=runs_dir
+        run_id=run_id,
+        candidate_key="other",
+        runs_dir=runs_dir,
+        research_dir=tmp_path / "research",
     )
     assert not candidate_has_valid_delegation_receipt(
-        run_id="run-2", candidate_key=key, runs_dir=runs_dir
+        run_id="run-2",
+        candidate_key=key,
+        runs_dir=runs_dir,
+        research_dir=tmp_path / "research",
     )
 
 
@@ -474,7 +490,10 @@ def test_reconcile_no_artifact_fails_closed_pending(tmp_path: Path) -> None:
     )
     assert record.status is DelegationStatus.FAILED_PROVIDER
     assert not candidate_has_valid_delegation_receipt(
-        run_id="run-1", candidate_key="epl-a-b", runs_dir=tmp_path / "runs"
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
     )
 
 

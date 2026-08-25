@@ -140,6 +140,11 @@ def test_k3_on_completed_marker_allowed_with_valid_receipt(tmp_path, capsys):
     view = service.scan_batch_view(workflow_id, now=now)
     run_id = view.manifest_run_id
 
+    research_dir = actions.run_dir / "research"
+    research_dir.mkdir(parents=True, exist_ok=True)
+    (research_dir / "m001.json").write_text(
+        json.dumps({"candidate_key": "m001"}), encoding="utf-8"
+    )
     ledger = default_ledger_path(tmp_path / "runs", run_id)
     append_delegation_record(
         DelegationRecord(
@@ -152,13 +157,9 @@ def test_k3_on_completed_marker_allowed_with_valid_receipt(tmp_path, capsys):
             effective_model=K3_MODEL_REF,
             status=DelegationStatus.COMPLETED_VALID,
             validation_result="valid",
+            output_artifact=str(research_dir / "m001.json"),
         ),
         ledger,
-    )
-    research_dir = actions.run_dir / "research"
-    research_dir.mkdir(parents=True, exist_ok=True)
-    (research_dir / "m001.json").write_text(
-        json.dumps({"candidate_key": "m001"}), encoding="utf-8"
     )
     assert (
         main(
