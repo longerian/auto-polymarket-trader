@@ -200,7 +200,7 @@ class _ModuleSpawn:
         self.rc = rc
         self.calls: list[str] = []
 
-    def __call__(self, *, task_id, message_path, timeout_seconds):
+    def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
         self.calls.append(task_id)
         if self.rc != 0:
             return SimpleNamespace(
@@ -471,3 +471,83 @@ def test_receipt_negative_cases(tmp_path):
     default_ledger_path(runs_dir, run_id).unlink()
     # missing artifact binding
     assert not _receipt({"workflow_id": "wf-1", "output_artifact": None})
+
+
+def test_daily_run_gate_uses_canonical_base_selector(tmp_path, capsys):
+    """R3 P0-1: when daily-run resolves workflow_id=None the receipt
+    gate must inspect the EXACT workflow the occurrence will resume —
+    the canonical Base selector — never a divergent latest_active
+    workflow. Here latest_active points at workflow A (fresh, k3-on,
+    with a receipt-less T-24 artifact) while the canonical selector
+    returns workflow B; the gate must quarantine A's artifact (not
+    skip it as 'someone else's workflow') and never gate B twice."""
+    import trader.cli as climod
+
+    app, actions, service, now, wf = _prepare_workflow(tmp_path, capsys)
+    research_dir = actions.run_dir / "research"
+    research_dir.mkdir(parents=True, exist_ok=True)
+    # parent direct research artifact for m001 — no receipt
+    (research_dir / "m001.json").write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+
+    gate_calls: list[str] = []
+
+    real_gate = climod.CodexTraderApp._k3_receipt_gate
+
+    def _spy_gate(self, service, workflow_id, *, now, marker=None):
+        gate_calls.append(workflow_id)
+        return real_gate(self, service, workflow_id, now=now, marker=marker)
+
+    climod.CodexTraderApp._k3_receipt_gate = _spy_gate
+    try:
+        from trader.cli import main
+
+        assert (
+            main(
+                ["daily-run", "--source", "automation", "--json"],
+                app=app,
+            )
+            == 0
+        )
+    finally:
+        climod.CodexTraderApp._k3_receipt_gate = real_gate
+    # the gated workflow is exactly the one the occurrence resumed
+    assert gate_calls, "receipt gate never ran for k3-on daily-run"
+    assert len(set(gate_calls)) == 1
+    assert gate_calls[0] == wf
+    # the receipt-less artifact was quarantined by the pre-resume gate
+    assert not (research_dir / "m001.json").exists()
+
+
+def test_daily_run_gate_error_fails_closed_before_resume(
+    tmp_path, capsys, monkeypatch
+):
+    """R3 P0-1: for k3-on workflows with prepared T24 evidence, a gate
+    failure must FAIL CLOSED — resume never runs, so receipt-less
+    research can never be consumed downstream."""
+    import trader.cli as climod
+
+    app, actions, service, now, wf = _prepare_workflow(tmp_path, capsys)
+    resumed: list[str] = []
+
+    def _boom(self, service, workflow_id, *, now, marker=None):
+        raise RuntimeError("ledger unreadable (gate failure)")
+
+    monkeypatch.setattr(
+        climod.CodexTraderApp, "_k3_receipt_gate", _boom
+    )
+    real_resume = service.resume
+
+    def _tracking_resume(*a, **k):
+        resumed.append(a[0] if a else None)
+        return real_resume(*a, **k)
+
+    service.resume = _tracking_resume
+    from trader.cli import main
+
+    rc = main(["daily-run", "--source", "automation", "--json"], app=app)
+    # the CLI safety net converts the RuntimeError into a nonzero exit
+    # code; what matters for fail-closed is that resume NEVER ran
+    assert rc != 0, "gate failure was swallowed — fail-open regression"
+    assert not resumed, "resume ran despite a fatal k3 receipt gate failure"

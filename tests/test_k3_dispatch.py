@@ -25,8 +25,10 @@ from types import SimpleNamespace
 import pytest
 
 from trader.delegation import (
+    DelegationRecord,
     DelegationStatus,
     FallbackLayer,
+    FallbackReason,
     default_ledger_path,
     parse_ledger,
 )
@@ -89,7 +91,7 @@ def _candidate(market_id: str = "market-1", key: str = "epl-a-b"):
 def _ok_spawn(staging_writer, *, trace=None, returncode=0):
     """Build an injectable spawn stub mirroring spawn_specialist's sig."""
 
-    def spawn(*, task_id, message_path, timeout_seconds):
+    def spawn(*, task_id, message_path, timeout_seconds, **kwargs):
         if returncode != 0 or trace is None:
             return SimpleNamespace(
                 returncode=returncode,
@@ -139,9 +141,13 @@ class _WritingSpawn:
         self.rc = rc
         self.calls: list[dict] = []
 
-    def __call__(self, *, task_id, message_path, timeout_seconds):
+    def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
         self.calls.append(
-            {"task_id": task_id, "message_path": str(message_path)}
+            {
+                "task_id": task_id,
+                "message_path": str(message_path),
+                "model_override": kwargs.get("model_override"),
+            }
         )
         if self.rc == 0 and self.payload is not None:
             envelope = json.loads(
@@ -160,6 +166,18 @@ class _WritingSpawn:
                 raw_trace=None,
             )
         t = self.trace or _k3_trace()
+        # R3 P0-2: a real runner enforces --model at the boundary —
+        # when a model_override is requested the actual execution
+        # identity reflects it. A runner that IGNORES the override is a
+        # routing violation covered by a dedicated negative regression
+        # (test_delegate_semantic_retry_model_violation_fails_closed).
+        if kwargs.get("model_override"):
+            t = {
+                "effective_model": kwargs["model_override"],
+                "fallback_used": True,
+                "fallback_layer": FallbackLayer.SEMANTIC_RETRY,
+                "fallback_reason": None,
+            }
         return SimpleNamespace(
             returncode=0,
             effective_model=t["effective_model"],
@@ -669,3 +687,195 @@ def test_reconcile_output_without_sidecar_never_fabricates_k3(tmp_path: Path) ->
         research_dir=research_dir,
         workflow_id="wf-1",
     )
+
+
+def test_delegate_semantic_retry_enforces_glm_model_override(tmp_path: Path) -> None:
+    """R3 P0-2: the semantic retry round is dispatched with a REAL
+    --model GLM execution override (runner boundary), and the stub's
+    enforced identity is recorded truthfully."""
+    class _RetryValidSpawn(_WritingSpawn):
+        def __init__(self):
+            super().__init__(
+                json.dumps({"market_id": "wrong", "junk": True}), None
+            )
+
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            # first (K3) round writes an invalid artifact; the enforced
+            # GLM retry round writes a valid one
+            if kwargs.get("model_override"):
+                self.payload = json.dumps(_valid_research_payload("market-1"))
+            return super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+
+    spawn = _RetryValidSpawn()
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    # both rounds ran; the retry round carried a model override
+    assert len(spawn.calls) == 2
+    assert spawn.calls[1]["model_override"] == GLM_FALLBACK_MODEL_REF
+    assert spawn.calls[0]["model_override"] is None
+    # stub-enforced retry produced a valid artifact → GLM success row
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+
+
+def test_delegate_semantic_retry_model_violation_fails_closed(tmp_path: Path) -> None:
+    """R3 P0-2 negative: if the retry round's ACTUAL trace reports a
+    non-GLM model (runner ignored the override), the terminal row must
+    fail closed, record the truthful (non-GLM) identity, quarantine the
+    artifact and never promote/count it as a GLM sample."""
+
+    class _ViolatingSpawn(_WritingSpawn):
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            result = super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+            if kwargs.get("model_override"):
+                # simulate a runner that ignored --model: trace still K3
+                result.effective_model = K3_MODEL_REF
+                result.fallback_layer = FallbackLayer.NONE
+                result.fallback_used = False
+            return result
+
+    spawn = _ViolatingSpawn(
+        json.dumps({"market_id": "wrong", "junk": True}), None
+    )
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "semantic_retry_model_violation"
+    assert record.effective_model == K3_MODEL_REF  # truthful, not GLM
+    # no artifact promoted, no valid receipt
+    assert not (tmp_path / "research" / "epl-a-b.json").exists()
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
+    )
+
+
+def test_semantic_retry_in_flight_spawned_row_is_dangling(tmp_path: Path) -> None:
+    """R3 P1-3: the semantic retry is durable IN-FLIGHT work — a crash
+    after the retry dispatch leaves a trailing SPAWNED retry row that
+    dangling_spawned_tasks() still reports (so the receipt gate
+    reconciles it), instead of a terminal row closing the task."""
+    from trader.delegation import append_delegation_record
+
+    ledger = default_ledger_path(tmp_path / "runs", "run-1")
+    task_id = t24_task_id("run-1", "epl-a-b")
+    # initial SPAWNED, then a retry SPAWNED row (in-flight)
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            fallback_used=True,
+            fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+            fallback_reason=FallbackReason.INVALID_ARTIFACT,
+            validation_result="invalid",
+            error_class="schema_invalid_semantic_retry",
+            started_at="2026-08-25T00:01:00+00:00",
+        ),
+        ledger,
+    )
+    from trader.k3_dispatch import dangling_spawned_tasks
+
+    dangling = dangling_spawned_tasks(
+        run_id="run-1", runs_dir=tmp_path / "runs"
+    )
+    assert "epl-a-b" in dangling  # retry crash stays reconcilable
+
+
+def test_semantic_retry_at_most_once_from_durable_history(tmp_path: Path) -> None:
+    """R3 P1-3: a prior occurrence's semantic retry row (any status)
+    closes the retry door — a later invalid result fails closed with
+    schema_invalid_retry_already_used instead of retrying again."""
+    from trader.delegation import append_delegation_record
+
+    # pre-existing terminal retry row from a prior occurrence
+    ledger = default_ledger_path(tmp_path / "runs", "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            status=DelegationStatus.COMPLETED_INVALID,
+            fallback_used=True,
+            fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+            fallback_reason=FallbackReason.INVALID_ARTIFACT,
+            validation_result="invalid",
+            error_class="schema_invalid_after_retry",
+            finished_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+
+    class _OnceSpawn(_WritingSpawn):
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            # overwrite staging with an invalid payload again (the
+            # authoritative file from the prior round is absent)
+            self.payload = json.dumps({"market_id": "wrong"})
+            return super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+
+    spawn = _OnceSpawn(None, _k3_trace())
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.error_class == "schema_invalid_retry_already_used"
+    # exactly ONE spawn round — no second retry
+    assert len(spawn.calls) == 1

@@ -209,6 +209,7 @@ def spawn_specialist(
     timeout_seconds: int,
     cli_argv: list[str] | None = None,
     runner=subprocess.run,
+    model_override: str | None = None,
 ) -> SpawnOutcome:
     """Invoke the deployed OpenClaw CLI deterministically.
 
@@ -217,6 +218,11 @@ def spawn_specialist(
         openclaw agent --agent polymarket-specialist \\
             --session-key agent:polymarket-specialist:<task_id> \\
             --message-file <envelope> --json --timeout <seconds>
+
+    ``model_override`` appends ``--model <id>`` — a REAL execution
+    control (R3 P0-2), not message content. The #96 GLM semantic
+    retry must be enforced at the runner boundary so the specialist
+    profile's K3 primary can never win the retry round.
 
     ``cli_argv``/``runner`` are injection points for tests only. A
     ``TimeoutExpired`` is mapped to a deterministic timeout outcome
@@ -237,6 +243,8 @@ def spawn_specialist(
         "--timeout",
         str(timeout_seconds),
     ]
+    if model_override:
+        cmd.extend(["--model", model_override])
     try:
         completed = runner(
             cmd, capture_output=True, text=True, timeout=timeout_seconds + 60
@@ -347,6 +355,8 @@ def _spawn_wrapped(
     task_id: str,
     message_path: Path,
     timeout_seconds: int,
+    *,
+    model_override: str | None = None,
 ) -> SpawnOutcome:
     """Invoke the spawn and persist its identity sidecar immediately.
 
@@ -361,6 +371,7 @@ def _spawn_wrapped(
             task_id=task_id,
             message_path=message_path,
             timeout_seconds=timeout_seconds,
+            model_override=model_override,
         )
     except subprocess.TimeoutExpired:
         outcome = SpawnOutcome(
@@ -515,7 +526,26 @@ def delegate_t24_candidate(
                 validation_result = "invalid"
                 error_class = "schema_invalid"
                 break
-            # exactly one GLM semantic retry: durable record first
+            # R3 P1-3: at-most-one semantic retry enforced from DURABLE
+            # ledger history, not just process-local state — a prior
+            # occurrence's retry row (any status) closes the door.
+            history = (
+                parse_ledger(ledger) if ledger.is_file() else []
+            )
+            already_retried = any(
+                r.task_id == task_id
+                and r.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+                for r in history
+            )
+            if already_retried:
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                validation_result = "invalid"
+                error_class = "schema_invalid_retry_already_used"
+                break
+            # R3 P1-3: the retry is durable IN-FLIGHT work — a SPAWNED
+            # retry row keeps the task dangling (reconcilable by the
+            # receipt gate) until its terminal accounting lands. It is
+            # NOT a terminal row.
             append_delegation_record(
                 DelegationRecord(
                     task_id=task_id,
@@ -525,13 +555,13 @@ def delegate_t24_candidate(
                     workflow_id=workflow_id,
                     requested_model=K3_MODEL_REF,
                     effective_model=GLM_FALLBACK_MODEL_REF,
-                    status=DelegationStatus.FAILED_PROVIDER,
+                    status=DelegationStatus.SPAWNED,
                     fallback_used=True,
                     fallback_layer=FallbackLayer.SEMANTIC_RETRY,
                     fallback_reason=FallbackReason.INVALID_ARTIFACT,
                     validation_result="invalid",
                     error_class="schema_invalid_semantic_retry",
-                    finished_at=utc_now_iso(),
+                    started_at=utc_now_iso(),
                 ),
                 ledger,
             )
@@ -547,8 +577,16 @@ def delegate_t24_candidate(
                 now=now,
                 model_ref=GLM_FALLBACK_MODEL_REF,
             )
+            # R3 P0-2: the retry round is GLM-ENFORCED at the runner
+            # boundary (--model is an execution control, not message
+            # content) — the specialist profile's K3 primary cannot
+            # win the retry round.
             outcome = _spawn_wrapped(
-                spawn, task_id, message_path, time_budget_seconds
+                spawn,
+                task_id,
+                message_path,
+                time_budget_seconds,
+                model_override=GLM_FALLBACK_MODEL_REF,
             )
             _persist_spawn_identity(
                 runs_dir=runs_dir,
@@ -558,6 +596,21 @@ def delegate_t24_candidate(
             )
             effective = outcome.effective_model or GLM_FALLBACK_MODEL_REF
             fallback_used = True
+            # R3 P0-2: the retry round was dispatched with an enforced
+            # GLM model override. If its actual execution trace reports
+            # any non-GLM identity, that is a routing violation — fail
+            # closed IMMEDIATELY (any terminal bucket), never promote
+            # and never count the sample.
+            if (
+                outcome.effective_model
+                and outcome.effective_model != GLM_FALLBACK_MODEL_REF
+            ):
+                if staging.is_file():
+                    discard_staged_research(staging)
+                terminal_status = DelegationStatus.FAILED_PROVIDER
+                error_class = "semantic_retry_model_violation"
+                # effective stays TRUTHFUL (the actual non-GLM model)
+                break
             continue
         else:
             terminal_status = DelegationStatus.COMPLETED_VALID
@@ -575,10 +628,28 @@ def delegate_t24_candidate(
     # 7. durable terminal outcome (BEFORE the completed marker so the
     #    scan-note receipt guard sees its own receipt).
     if semantic_retry_used:
-        # the retry round is GLM-authored by construction (the runner
-        # dispatched it with model_ref=GLM); the terminal row carries
-        # the retry identity, never the failed K3 round's.
-        effective = GLM_FALLBACK_MODEL_REF
+        # R3 P0-2: terminal identity must be TRUTHFUL — derived from
+        # the retry round's actual execution trace, never fabricated
+        # from the requested envelope. If the enforced-GLM retry round
+        # nonetheless reports a non-GLM effective model (routing
+        # violation), fail closed: quarantine the artifact and record
+        # the violation; it must never be counted as a GLM semantic
+        # retry sample nor promoted as valid research.
+        retry_effective = effective or GLM_FALLBACK_MODEL_REF
+        if (
+            terminal_status is DelegationStatus.COMPLETED_VALID
+            and retry_effective != GLM_FALLBACK_MODEL_REF
+        ):
+            if final_path.is_file():
+                quarantine_unauthorized_artifact(
+                    research_dir, candidate.candidate_key
+                )
+            terminal_status = DelegationStatus.FAILED_PROVIDER
+            validation_result = None
+            output_artifact = None
+            error_class = "semantic_retry_model_violation"
+            if staging.is_file():
+                discard_staged_research(staging)
     record = DelegationRecord(
         task_id=task_id,
         phase=T24_DELEGATION_PHASE,

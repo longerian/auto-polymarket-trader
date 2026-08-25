@@ -363,24 +363,52 @@ class CodexTraderApp:
             if workflow_id is None:
                 raise ValueError("--market requires --workflow")
             candidate_key = service.candidate_key_for_market(workflow_id, market_id)
-        # Issue #96 R2 P0-1: for k3-on workflows the reconcile→quarantine
+        # Issue #96 R3 P0-1: for k3-on workflows the reconcile→quarantine
         # receipt gate runs HERE — at the completion authority, BEFORE
-        # service.resume() — so parent direct research artifacts can
-        # never be consumed by downstream stages even if the k3-dispatch
-        # batch runner is never invoked afterwards. k3-off workflows and
-        # workflows without a prepared manifest are a no-op.
-        try:
+        # service.resume() — and gates the EXACT workflow this occurrence
+        # will resume, resolved with the SAME canonical selector as the
+        # resume below (#57/#54 lifecycle/freshness semantics), never a
+        # divergent latest_active fallback. For k3-on + prepared T24
+        # evidence any gate failure is FATAL (fail closed): the error
+        # propagates and resume never runs, so receipt-less research can
+        # never be consumed downstream. k3-off workflows and the genuine
+        # no-manifest/new-workflow case remain a no-op.
+        from trader.k3_dispatch import k3_t24_enabled as _k3_enabled
+
+        if _k3_enabled(self.config):
             gate_wf = workflow_id
             if gate_wf is None:
-                latest = service.operations.latest_active_workflow()
-                gate_wf = latest.id if latest is not None else None
-            if gate_wf is not None:
-                self._k3_receipt_gate(service, gate_wf, now=now)
-        except Exception:
-            # the gate is observability/hygiene at this entry point;
-            # never let it block the canonical resume path. Failures
-            # surface in the k3-dispatch invocation's own accounting.
-            pass
+                if workflow_source is WorkflowSource.AUTOMATION:
+                    _select_base = getattr(
+                        service, "select_base_occurrence_workflow", None
+                    )
+                    gate_current = (
+                        _select_base(now)
+                        if callable(_select_base)
+                        else service.operations.latest_active_workflow()
+                    )
+                else:
+                    gate_current = service.operations.latest_active_workflow()
+                gate_wf = gate_current.id if gate_current is not None else None
+            if gate_wf is not None and (
+                service.scan_batch_view(gate_wf, now=now) is not None
+            ):
+                # prepared T24 evidence exists: no swallow — a gate error
+                # raises here and resume never happens (fail closed).
+
+                def _gate_marker(candidate_key: str, stage: str) -> None:
+                    # R3 P1-4: reconciled completions close the #54
+                    # progress marker at the production daily-run path.
+                    service.record_scan_research_marker(
+                        gate_wf,
+                        candidate_key=candidate_key,
+                        stage=stage,
+                        now=self._wall_clock(),
+                    )
+
+                self._k3_receipt_gate(
+                    service, gate_wf, now=now, marker=_gate_marker
+                )
         if workflow_id is not None:
             result = service.resume(
                 workflow_id,
@@ -618,6 +646,7 @@ class CodexTraderApp:
         workflow_id: str,
         *,
         now: Any,
+        marker: Any = None,
     ) -> dict[str, Any]:
         """Issue #96 R2 P0-1: the deterministic reconcile→quarantine
         receipt gate, shared by k3-dispatch AND daily-run pre-resume.
@@ -690,6 +719,7 @@ class CodexTraderApp:
                 research_dir=research_dir,
                 runs_dir=self.runs_dir,
                 now=now,
+                marker=marker,
             )
             if record is not None:
                 reconciled.append(
@@ -809,7 +839,22 @@ class CodexTraderApp:
         run_id = view.manifest_run_id
         research_dir = view.research_dir
 
-        gate = self._k3_receipt_gate(service, wf, now=now)
+        def _marker(candidate_key: str, stage: str) -> None:
+            # R1 P1-6: #54 hard-kill observability preserved inside the
+            # deterministic runner (started before spawn, completed
+            # only after promote + durable receipt). R3 P1-4: defined
+            # BEFORE the receipt gate so reconciled completions close
+            # the marker in the production k3-dispatch path too.
+            service.record_scan_research_marker(
+                wf,
+                candidate_key=candidate_key,
+                stage=stage,
+                now=self._wall_clock(),
+            )
+
+        gate = self._k3_receipt_gate(
+            service, wf, now=now, marker=_marker
+        )
         reconciled = gate["reconciled"]
         quarantined = gate["quarantined"]
 
@@ -819,17 +864,6 @@ class CodexTraderApp:
         if view is None:
             raise LookupError(
                 f"workflow {wf} has no prepared T24 manifest"
-            )
-
-        def _marker(candidate_key: str, stage: str) -> None:
-            # R1 P1-6: #54 hard-kill observability preserved inside the
-            # deterministic runner (started before spawn, completed
-            # only after promote + durable receipt).
-            service.record_scan_research_marker(
-                wf,
-                candidate_key=candidate_key,
-                stage=stage,
-                now=self._wall_clock(),
             )
 
         results: list[dict[str, Any]] = []
