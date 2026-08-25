@@ -27,12 +27,17 @@ DB_PATH = Path(__file__).resolve().parent.parent / "data" / "trader.db"
 
 
 def find_unsettled_paper_orders(conn: sqlite3.Connection) -> list[dict]:
-    """Find PAPER orders that have a strategy but no strategy_result yet.
+    """Find PAPER orders eligible for paper settlement (issue #92).
 
-    Returns a list of dicts with all fields needed for settlement:
-    - order info (id, strategy_id, payload_json)
-    - strategy info (market_id, covered_outcomes, side, price, size from payload)
-    - resolution info (winning_outcome from market_resolutions, if available)
+    Eligible when either:
+    - no strategy_result exists, OR
+    - existing strategy_result.execution_status == 'not_executed'
+      (historical repair: the sync false-positive path previously stranded
+      these rows; restoring order status to PAPER alone would never select
+      them because the result row already exists).
+
+    Non-paper `not_executed` results are never selected (order status must
+    be 'PAPER').
     """
     rows = conn.execute(
         """
@@ -45,6 +50,7 @@ def find_unsettled_paper_orders(conn: sqlite3.Connection) -> list[dict]:
             o.created_at,
             s.market_id,
             s.payload_json  AS strategy_payload,
+            sr.execution_status AS existing_execution_status,
             mr.winning_outcome,
             mr.resolved_at,
             mr.source       AS resolution_source
@@ -53,7 +59,10 @@ def find_unsettled_paper_orders(conn: sqlite3.Connection) -> list[dict]:
         LEFT JOIN strategy_results sr ON sr.strategy_id = o.strategy_id
         LEFT JOIN market_resolutions mr ON mr.market_id = s.market_id
         WHERE o.status = 'PAPER'
-          AND sr.strategy_id IS NULL
+          AND (
+                sr.strategy_id IS NULL
+                OR sr.execution_status = 'not_executed'
+              )
         """
     ).fetchall()
 

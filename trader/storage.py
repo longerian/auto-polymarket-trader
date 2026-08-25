@@ -612,10 +612,20 @@ class Storage:
         )
 
     def tracked_orders(self) -> tuple[dict[str, Any], ...]:
+        """Remote-reconcilable tracked orders (with payload for identity checks).
+
+        Issue #92: paper orders (``remote_order_id LIKE 'paper-%'``) are
+        filtered at the consumer boundary
+        (``ExecutionService._reconcile_project_orders``), NOT here — the
+        consumer must see every tracked row so it can audit a paper-
+        prefixed order whose payload contradicts paper identity
+        (``paper_order_identity_mismatch``) instead of silently dropping
+        it from reconciliation.
+        """
         rows = self.conn.execute(
             """
             SELECT orders.id, orders.strategy_id, orders.remote_order_id,
-                   orders.status
+                   orders.status, orders.payload_json
             FROM orders
             LEFT JOIN strategy_results
               ON strategy_results.strategy_id = orders.strategy_id
