@@ -363,6 +363,24 @@ class CodexTraderApp:
             if workflow_id is None:
                 raise ValueError("--market requires --workflow")
             candidate_key = service.candidate_key_for_market(workflow_id, market_id)
+        # Issue #96 R2 P0-1: for k3-on workflows the reconcile→quarantine
+        # receipt gate runs HERE — at the completion authority, BEFORE
+        # service.resume() — so parent direct research artifacts can
+        # never be consumed by downstream stages even if the k3-dispatch
+        # batch runner is never invoked afterwards. k3-off workflows and
+        # workflows without a prepared manifest are a no-op.
+        try:
+            gate_wf = workflow_id
+            if gate_wf is None:
+                latest = service.operations.latest_active_workflow()
+                gate_wf = latest.id if latest is not None else None
+            if gate_wf is not None:
+                self._k3_receipt_gate(service, gate_wf, now=now)
+        except Exception:
+            # the gate is observability/hygiene at this entry point;
+            # never let it block the canonical resume path. Failures
+            # surface in the k3-dispatch invocation's own accounting.
+            pass
         if workflow_id is not None:
             result = service.resume(
                 workflow_id,
@@ -594,6 +612,123 @@ class CodexTraderApp:
             **view.payload(),
         }
 
+    def _k3_receipt_gate(
+        self,
+        service: Any,
+        workflow_id: str,
+        *,
+        now: Any,
+    ) -> dict[str, Any]:
+        """Issue #96 R2 P0-1: the deterministic reconcile→quarantine
+        receipt gate, shared by k3-dispatch AND daily-run pre-resume.
+
+        Runs the SAME authority sequence the k3-dispatch batch runner
+        uses: (1) reconcile dangling SPAWNED rows for every manifest
+        candidate (R1 P0-3), then (2) quarantine any authoritative
+        research artifact without a fully-valid K3 delegation receipt
+        (R1 P0-2). Centralizing it here means the routing invariant is
+        enforced at the completion authority (daily-run resume) rather
+        than depending on a later k3-dispatch invocation to clean up
+        parent direct research.
+
+        Tolerant by design for daily-run: workflows without a prepared
+        T24 manifest return empty lists (nothing to gate).
+        """
+        from trader.k3_dispatch import (
+            candidate_has_valid_delegation_receipt,
+            dangling_spawned_tasks,
+            k3_t24_enabled,
+            quarantine_unauthorized_artifact,
+            reconcile_terminal_accounting,
+        )
+
+        if not k3_t24_enabled(self.config):
+            return {"reconciled": [], "quarantined": []}
+
+        view = service.scan_batch_view(workflow_id, now=now)
+        if view is None:
+            return {"reconciled": [], "quarantined": []}
+
+        from trader.operations_models import WorkflowStage as _Stage
+
+        prepared = service._latest_attempt(  # noqa: SLF001
+            workflow_id, _Stage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return {"reconciled": [], "quarantined": []}
+        from trader.daily import DailyManifest
+
+        manifest = DailyManifest.model_validate(
+            json.loads(
+                Path(str(prepared.output["candidates_json"])).read_text(
+                    encoding="utf-8"
+                )
+            )
+        )
+        by_key = {c.candidate_key: c for c in manifest.candidates}
+
+        run_id = view.manifest_run_id
+        research_dir = view.research_dir
+
+        # R1 P0-3: reconcile dangling SPAWNED rows for EVERY manifest
+        # candidate (including already-promoted ones that left
+        # batch_keys) BEFORE quarantine/batch selection — a dangling
+        # SPAWNED row means the artifact may be a legitimate specialist
+        # promote whose terminal accounting crashed, NOT parent direct
+        # research; reconciling first prevents mis-quarantine.
+        reconciled: list[dict[str, Any]] = []
+        for key, spawned_row in sorted(
+            dangling_spawned_tasks(run_id=run_id, runs_dir=self.runs_dir).items()
+        ):
+            candidate = by_key.get(key)
+            if candidate is None:
+                continue
+            record = reconcile_terminal_accounting(
+                run_id=run_id,
+                workflow_id=workflow_id,
+                candidate=candidate,
+                research_dir=research_dir,
+                runs_dir=self.runs_dir,
+                now=now,
+            )
+            if record is not None:
+                reconciled.append(
+                    {
+                        "candidate_key": key,
+                        "task_id": spawned_row.task_id,
+                        "status": record.status.value,
+                        "effective_model": record.effective_model,
+                    }
+                )
+
+        # R1 P0-2: routing invariant enforced at the authoritative
+        # completion path — any manifest candidate whose authoritative
+        # research file exists WITHOUT a fully-valid K3 receipt is
+        # parent direct research: quarantine the artifact so it can
+        # never count as a completed_key, and leave the candidate
+        # pending for the specialist path.
+        quarantined: list[dict[str, Any]] = []
+        for key in view.completed_keys:
+            if candidate_has_valid_delegation_receipt(
+                run_id=run_id,
+                candidate_key=key,
+                runs_dir=self.runs_dir,
+                research_dir=research_dir,
+                workflow_id=workflow_id,
+            ):
+                continue
+            destination = quarantine_unauthorized_artifact(
+                research_dir, key
+            )
+            quarantined.append(
+                {
+                    "candidate_key": key,
+                    "quarantined_to": str(destination) if destination else None,
+                    "reason": "no_valid_k3_delegation_receipt",
+                }
+            )
+        return {"reconciled": reconciled, "quarantined": quarantined}
+
     def k3_dispatch(
         self,
         *,
@@ -674,63 +809,9 @@ class CodexTraderApp:
         run_id = view.manifest_run_id
         research_dir = view.research_dir
 
-        # R1 P0-3: reconcile dangling SPAWNED rows for EVERY manifest
-        # candidate (including already-promoted ones that left
-        # batch_keys) BEFORE quarantine/batch selection — a dangling
-        # SPAWNED row means the artifact may be a legitimate specialist
-        # promote whose terminal accounting crashed, NOT parent direct
-        # research; reconciling first prevents mis-quarantine.
-        reconciled: list[dict[str, Any]] = []
-        for key, spawned_row in sorted(
-            dangling_spawned_tasks(run_id=run_id, runs_dir=self.runs_dir).items()
-        ):
-            candidate = by_key.get(key)
-            if candidate is None:
-                continue
-            record = reconcile_terminal_accounting(
-                run_id=run_id,
-                workflow_id=wf,
-                candidate=candidate,
-                research_dir=research_dir,
-                runs_dir=self.runs_dir,
-                now=now,
-            )
-            if record is not None:
-                reconciled.append(
-                    {
-                        "candidate_key": key,
-                        "task_id": spawned_row.task_id,
-                        "status": record.status.value,
-                        "effective_model": record.effective_model,
-                    }
-                )
-
-        # R1 P0-2: routing invariant enforced at the authoritative
-        # completion path — any manifest candidate whose authoritative
-        # research file exists WITHOUT a fully-valid K3 receipt is
-        # parent direct research: quarantine the artifact so it can
-        # never count as a completed_key, and leave the candidate
-        # pending for the specialist path.
-        quarantined: list[dict[str, Any]] = []
-        for key in view.completed_keys:
-            if candidate_has_valid_delegation_receipt(
-                run_id=run_id,
-                candidate_key=key,
-                runs_dir=self.runs_dir,
-                research_dir=research_dir,
-                workflow_id=wf,
-            ):
-                continue
-            destination = quarantine_unauthorized_artifact(
-                research_dir, key
-            )
-            quarantined.append(
-                {
-                    "candidate_key": key,
-                    "quarantined_to": str(destination) if destination else None,
-                    "reason": "no_valid_k3_delegation_receipt",
-                }
-            )
+        gate = self._k3_receipt_gate(service, wf, now=now)
+        reconciled = gate["reconciled"]
+        quarantined = gate["quarantined"]
 
         # Refresh the batch view after quarantine + reconciliation so
         # the dispatch batch reflects the true pending set.

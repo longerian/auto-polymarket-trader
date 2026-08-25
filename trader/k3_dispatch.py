@@ -50,14 +50,17 @@ from pathlib import Path
 from typing import Callable
 
 from trader.delegation import (
+    DelegationOutcome,
     DelegationRecord,
     DelegationStatus,
+    FallbackAction,
     FallbackLayer,
     FallbackReason,
     K3_MODEL_REF,
     GLM_FALLBACK_MODEL_REF,
     SPECIALIST_AGENT_ID,
     append_delegation_record,
+    decide_fallback,
     default_ledger_path,
     discard_staged_research,
     parse_ledger,
@@ -67,6 +70,9 @@ from trader.delegation import (
 )
 
 #: Dispatch phase identifier pinned by the Phase 1 contract.
+#: R2 P1-4: explicit non-countable identity for reconciled outputs
+#: whose true effective model is unknowable (sidecar absent).
+UNKNOWN_IDENTITY_MODEL_REF = "unknown/unrecoverable"
 T24_DELEGATION_PHASE = "t24_research"
 
 #: Directory (inside the run dir) holding per-task spawn identity
@@ -125,6 +131,7 @@ def build_t24_envelope(
     research_dir: str | Path,
     time_budget_seconds: int,
     now: datetime | None = None,
+    model_ref: str = K3_MODEL_REF,
 ) -> tuple[str, Path]:
     """Deterministically render the Phase 1 envelope for one candidate.
 
@@ -141,7 +148,7 @@ def build_t24_envelope(
         "parent_run_id": run_id,
         "workflow_id": workflow_id,
         "subject_id": candidate.candidate_key,
-        "model_ref": K3_MODEL_REF,
+        "model_ref": model_ref,
         "reasoning_effort": "medium",
         "candidate": {
             "competition": candidate.competition,
@@ -181,6 +188,18 @@ def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
     effective = f"{provider}/{model}" if provider and model else ""
     layer = FallbackLayer.NATIVE_PROVIDER if fallback_used else FallbackLayer.NONE
     return effective, fallback_used, layer
+
+
+def _trustworthy_identity(outcome: SpawnOutcome) -> bool:
+    """R2 P0-2: rc=0 success requires a recognized execution identity.
+
+    The trace-extracted effective model must be exactly one of the
+    two sanctioned identities (K3 request target, or the single GLM
+    fallback). An empty / unrecognized winner means the CLI exited 0
+    without a trustworthy ``executionTrace`` — never a success path.
+    """
+    sanctioned = {K3_MODEL_REF, GLM_FALLBACK_MODEL_REF}
+    return outcome.effective_model in sanctioned
 
 
 def spawn_specialist(
@@ -293,13 +312,17 @@ def _persist_spawn_identity(
     """
     sidecar = _sidecar_path(runs_dir, run_id, task_id)
     sidecar.parent.mkdir(parents=True, exist_ok=True)
+    layer = outcome.fallback_layer
+    if not isinstance(layer, FallbackLayer):
+        # tolerate duck-typed injected outcomes (tests pass raw strings)
+        layer = FallbackLayer(layer or FallbackLayer.NONE.value)
     payload = {
         "task_id": task_id,
         "recorded_at": utc_now_iso(),
         "returncode": outcome.returncode,
         "effective_model": outcome.effective_model,
         "fallback_used": outcome.fallback_used,
-        "fallback_layer": outcome.fallback_layer.value,
+        "fallback_layer": layer.value,
     }
     sidecar.write_text(
         json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
@@ -317,6 +340,38 @@ def _load_spawn_identity(
         return payload if isinstance(payload, dict) else None
     except (json.JSONDecodeError, OSError):
         return None
+
+
+def _spawn_wrapped(
+    spawn: Callable[..., SpawnOutcome],
+    task_id: str,
+    message_path: Path,
+    timeout_seconds: int,
+) -> SpawnOutcome:
+    """Invoke the spawn and persist its identity sidecar immediately.
+
+    TimeoutExpired from injected/in-process spawns is converted to a
+    deterministic timeout outcome (R1 P1-6). The sidecar write stays
+    inside this wrapper so EVERY dispatch round (K3 request or GLM
+    semantic retry) persists its durable identity before the promote
+    crash window (R1 P1-4).
+    """
+    try:
+        outcome = spawn(
+            task_id=task_id,
+            message_path=message_path,
+            timeout_seconds=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired:
+        outcome = SpawnOutcome(
+            returncode=124,
+            effective_model="",
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            fallback_reason=FallbackReason.TIMEOUT,
+            raw_trace=None,
+        )
+    return outcome
 
 
 def delegate_t24_candidate(
@@ -338,9 +393,11 @@ def delegate_t24_candidate(
     3. deterministic specialist spawn (native CLI)
     4. persist actual spawn identity to the sidecar (before promote)
     5. deterministic validation of the staging artifact
-    6. atomic promote on validity; discard on invalid (fail-closed
-       pending — never a completed_key); scan-note ``completed`` only
-       after a successful promote
+    6. atomic promote on validity; discard on invalid. Invalid via the
+       K3 request → ONE deadline-gated GLM semantic retry
+       (:func:`trader.delegation.decide_fallback`, issue #77 R2
+       contract preserved — no K3↔GLM ping-pong); scan-note
+       ``completed`` only after a successful promote
     7. persist terminal outcome (crash between 6 and 7 is repaired by
        :func:`reconcile_terminal_accounting`)
     """
@@ -383,62 +440,145 @@ def delegate_t24_candidate(
     # production entry point monkeypatch-able for CLI e2e tests).
     if spawn is None:
         spawn = spawn_specialist
-    try:
-        outcome = spawn(
-            task_id=task_id,
-            message_path=message_path,
-            timeout_seconds=time_budget_seconds,
-        )
-    except subprocess.TimeoutExpired:
-        # injected/in-process spawns bypass spawn_specialist's own
-        # conversion; the terminal TIMED_OUT accounting must never be
-        # lost to an unhandled escape (R1 P1-6).
-        outcome = SpawnOutcome(
-            returncode=124,
-            effective_model="",
-            fallback_used=False,
-            fallback_layer=FallbackLayer.NONE,
-            fallback_reason=FallbackReason.TIMEOUT,
-            raw_trace=None,
-        )
-    # 4. durable spawn identity BEFORE the promote crash window.
+    deadline_ts = candidate.kickoff_utc.timestamp() - 60
+    outcome = _spawn_wrapped(
+        spawn, task_id, message_path, time_budget_seconds
+    )
+    # 4. durable spawn identity BEFORE the promote crash window
+    #    (R1 P1-4, kept for every dispatch round).
     _persist_spawn_identity(
         runs_dir=runs_dir, run_id=run_id, task_id=task_id, outcome=outcome
     )
-    effective = outcome.effective_model or K3_MODEL_REF
-
-    terminal_status: DelegationStatus
+    # R2 P1-3: the #77 amendment §4 fallback state machine runs the
+    # SAME deterministic lifecycle for the one GLM semantic retry —
+    # bounded by deadline/budget and never K3↔GLM ping-pong (the retry
+    # spawn targets GLM directly; an invalid retry artifact fails
+    # closed pending, exactly as decide_fallback() prescribes).
+    semantic_retry_used = False
+    fallback_layer = None
+    fallback_reason = None
+    terminal_status: DelegationStatus | None = None
     validation_result: str | None = None
     output_artifact: str | None = None
     error_class: str | None = None
+    effective = outcome.effective_model
+    fallback_used = outcome.fallback_used
 
-    if outcome.returncode == 124 or outcome.fallback_reason is FallbackReason.TIMEOUT:
-        terminal_status = DelegationStatus.TIMED_OUT
-        error_class = "spawn_timeout"
-    elif outcome.returncode != 0:
-        # Provider chain exhausted at the parent boundary (native
-        # K3→GLM failover already ran inside the agent profile).
-        terminal_status = DelegationStatus.FAILED_PROVIDER
-        error_class = "spawn_nonzero"
-    elif not staging.is_file():
-        terminal_status = DelegationStatus.COMPLETED_INVALID
-        error_class = "staging_artifact_missing"
-    else:
+    while True:
+        if (
+            outcome.returncode == 124
+            or outcome.fallback_reason is FallbackReason.TIMEOUT
+        ):
+            terminal_status = DelegationStatus.TIMED_OUT
+            error_class = "spawn_timeout"
+            break
+        if outcome.returncode != 0:
+            terminal_status = DelegationStatus.FAILED_PROVIDER
+            error_class = "spawn_nonzero"
+            break
+        if not _trustworthy_identity(outcome):
+            # R2 P0-2: rc=0 with a missing/unparseable executionTrace
+            # (or an unrecognized winner identity) is NOT a success
+            # path — fail closed before validation/promote so an
+            # identity-unknown artifact can never be promoted or
+            # counted as a K3 sample.
+            terminal_status = DelegationStatus.FAILED_PROVIDER
+            error_class = "spawn_identity_untrusted"
+            if staging.is_file():
+                discard_staged_research(staging)
+            break
+        if not staging.is_file():
+            terminal_status = DelegationStatus.COMPLETED_INVALID
+            error_class = "staging_artifact_missing"
+            break
         # 5+6. deterministic validate → atomic promote (or discard).
         try:
             promote_valid_research(staging, final_path, candidate.market_id)
         except Exception:
             discard_staged_research(staging)
-            terminal_status = DelegationStatus.COMPLETED_INVALID
-            validation_result = "invalid"
-            error_class = "schema_invalid"
+            # R2 P1-3: preserve the #77 decide_fallback contract —
+            # invalid artifact → exactly ONE deadline-gated GLM
+            # semantic retry, else fail-closed pending.
+            if semantic_retry_used:
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                validation_result = "invalid"
+                error_class = "schema_invalid_after_retry"
+                break
+            decision = decide_fallback(
+                DelegationOutcome.INVALID_ARTIFACT,
+                deadline_sufficient=(datetime.now(UTC).timestamp() + time_budget_seconds)
+                < deadline_ts,
+                semantic_retry_available=True,
+            )
+            if decision.action is not FallbackAction.SEMANTIC_RETRY:
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                validation_result = "invalid"
+                error_class = "schema_invalid"
+                break
+            # exactly one GLM semantic retry: durable record first
+            append_delegation_record(
+                DelegationRecord(
+                    task_id=task_id,
+                    phase=T24_DELEGATION_PHASE,
+                    subject_id=candidate.candidate_key,
+                    run_id=run_id,
+                    workflow_id=workflow_id,
+                    requested_model=K3_MODEL_REF,
+                    effective_model=GLM_FALLBACK_MODEL_REF,
+                    status=DelegationStatus.FAILED_PROVIDER,
+                    fallback_used=True,
+                    fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+                    fallback_reason=FallbackReason.INVALID_ARTIFACT,
+                    validation_result="invalid",
+                    error_class="schema_invalid_semantic_retry",
+                    finished_at=utc_now_iso(),
+                ),
+                ledger,
+            )
+            semantic_retry_used = True
+            fallback_layer = FallbackLayer.SEMANTIC_RETRY
+            fallback_reason = FallbackReason.INVALID_ARTIFACT
+            _, message_path = build_t24_envelope(
+                run_id=run_id,
+                workflow_id=workflow_id,
+                candidate=candidate,
+                research_dir=research_dir,
+                time_budget_seconds=time_budget_seconds,
+                now=now,
+                model_ref=GLM_FALLBACK_MODEL_REF,
+            )
+            outcome = _spawn_wrapped(
+                spawn, task_id, message_path, time_budget_seconds
+            )
+            _persist_spawn_identity(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                outcome=outcome,
+            )
+            effective = outcome.effective_model or GLM_FALLBACK_MODEL_REF
+            fallback_used = True
+            continue
         else:
             terminal_status = DelegationStatus.COMPLETED_VALID
             validation_result = "valid"
             output_artifact = str(final_path)
+            if semantic_retry_used:
+                # success came from the GLM retry: record the actual
+                # retry identity on the terminal row
+                fallback_used = True
+                fallback_layer = FallbackLayer.SEMANTIC_RETRY
+                fallback_reason = FallbackReason.INVALID_ARTIFACT
+                effective = outcome.effective_model or GLM_FALLBACK_MODEL_REF
+            break
 
     # 7. durable terminal outcome (BEFORE the completed marker so the
     #    scan-note receipt guard sees its own receipt).
+    if semantic_retry_used:
+        # the retry round is GLM-authored by construction (the runner
+        # dispatched it with model_ref=GLM); the terminal row carries
+        # the retry identity, never the failed K3 round's.
+        effective = GLM_FALLBACK_MODEL_REF
     record = DelegationRecord(
         task_id=task_id,
         phase=T24_DELEGATION_PHASE,
@@ -446,11 +586,15 @@ def delegate_t24_candidate(
         run_id=run_id,
         workflow_id=workflow_id,
         requested_model=K3_MODEL_REF,
-        effective_model=effective,
+        effective_model=effective or K3_MODEL_REF,
         status=terminal_status,
-        fallback_used=outcome.fallback_used,
-        fallback_layer=outcome.fallback_layer,
-        fallback_reason=outcome.fallback_reason,
+        fallback_used=fallback_used,
+        fallback_layer=(
+            outcome.fallback_layer if fallback_layer is None else fallback_layer
+        ),
+        fallback_reason=(
+            outcome.fallback_reason if fallback_reason is None else fallback_reason
+        ),
         output_artifact=output_artifact,
         validation_result=validation_result,
         error_class=error_class,
@@ -555,6 +699,7 @@ def reconcile_terminal_accounting(
     research_dir: str | Path,
     runs_dir: str | Path,
     now: datetime | None = None,
+    marker: Callable[[str, str], None] | None = None,
 ) -> DelegationRecord | None:
     """Idempotently repair a crash between promote and terminal record.
 
@@ -565,6 +710,16 @@ def reconcile_terminal_accounting(
     COMPLETED_VALID; staging file → validate/promote/discard; neither →
     FAILED_PROVIDER fail-closed pending. No-op when a terminal row
     already exists (idempotent).
+
+    R2 P1-4: when output exists but the sidecar (durable execution
+    identity) is ABSENT, the true effective model is unknowable — a
+    hard kill may have struck between the specialist writing staging
+    and the parent persisting the sidecar (possibly after a GLM
+    fallback). Never fabricate K3 identity: the artifact is moved to
+    the routing-violations quarantine (auditable, candidate returns
+    to pending for re-dispatch) and a terminal failed row records
+    ``reconciled_identity_unknown``. When reconciliation completes a
+    task, the #54 ``completed`` marker is closed idempotently.
     """
     now = now or datetime.now(UTC)
     ledger = default_ledger_path(runs_dir, run_id)
@@ -582,6 +737,50 @@ def reconcile_terminal_accounting(
         return None
 
     identity = _load_spawn_identity(runs_dir, run_id, task_id)
+
+    staging = research_staging_path(research_dir, candidate.candidate_key)
+    final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
+    status = DelegationStatus.FAILED_PROVIDER
+    validation_result: str | None = None
+    output_artifact: str | None = None
+    error_class: str | None = "reconciled_no_artifact"
+    fallback_reason: FallbackReason | None = None
+
+    has_output = final_path.is_file() or staging.is_file()
+    if identity is None and has_output:
+        # R2 P1-4: output exists but the durable execution identity is
+        # ABSENT — the true effective model (possibly GLM fallback) is
+        # unknowable. Never fabricate K3 identity: quarantine the
+        # artifact (auditable, candidate returns to pending for
+        # re-dispatch) and fail closed with an explicit
+        # non-countable state.
+        if final_path.is_file():
+            quarantine_unauthorized_artifact(research_dir, candidate.candidate_key)
+        else:
+            discard_staged_research(staging)
+        status = DelegationStatus.FAILED_PROVIDER
+        error_class = "reconciled_identity_unknown"
+        fallback_reason = FallbackReason.PROVIDER
+        record = DelegationRecord(
+            task_id=task_id,
+            phase=T24_DELEGATION_PHASE,
+            subject_id=candidate.candidate_key,
+            run_id=run_id,
+            workflow_id=workflow_id,
+            requested_model=K3_MODEL_REF,
+            effective_model=UNKNOWN_IDENTITY_MODEL_REF,
+            status=status,
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            fallback_reason=fallback_reason,
+            output_artifact=None,
+            validation_result=None,
+            error_class=error_class,
+            finished_at=utc_now_iso(),
+        )
+        append_delegation_record(record, ledger)
+        return record
+
     if identity is not None:
         effective = str(identity.get("effective_model") or "") or K3_MODEL_REF
         fallback_used = bool(identity.get("fallback_used"))
@@ -592,14 +791,6 @@ def reconcile_terminal_accounting(
         effective = spawned.effective_model
         fallback_used = spawned.fallback_used
         fallback_layer = spawned.fallback_layer
-
-    staging = research_staging_path(research_dir, candidate.candidate_key)
-    final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
-    status = DelegationStatus.FAILED_PROVIDER
-    validation_result: str | None = None
-    output_artifact: str | None = None
-    error_class: str | None = "reconciled_no_artifact"
-    fallback_reason: FallbackReason | None = None
 
     if final_path.is_file():
         status = DelegationStatus.COMPLETED_VALID
@@ -646,4 +837,9 @@ def reconcile_terminal_accounting(
         finished_at=utc_now_iso(),
     )
     append_delegation_record(record, ledger)
+    # R2 P1-4: close the #54 progress marker idempotently — a
+    # previously recorded ``started`` marker must never stay
+    # observably in-flight after a successful recovery.
+    if marker is not None and status is DelegationStatus.COMPLETED_VALID:
+        marker(candidate.candidate_key, "completed")
     return record

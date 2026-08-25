@@ -33,6 +33,7 @@ from trader.delegation import (
 from trader.k3_dispatch import (
     K3_MODEL_REF,
     GLM_FALLBACK_MODEL_REF,
+    UNKNOWN_IDENTITY_MODEL_REF,
     build_t24_envelope,
     candidate_has_valid_delegation_receipt,
     delegate_t24_candidate,
@@ -402,6 +403,23 @@ def test_reconcile_repairs_crash_between_promote_and_terminal_row(
     final = research_dir / "epl-a-b.json"
     final.parent.mkdir(parents=True, exist_ok=True)
     final.write_text(json.dumps(_valid_research_payload("market-1")), encoding="utf-8")
+    # R2 P1-4: durable sidecar identity present → recovery succeeds
+    from trader.k3_dispatch import _persist_spawn_identity
+    from types import SimpleNamespace
+
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=t24_task_id("run-1", "epl-a-b"),
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+    )
 
     record = reconcile_terminal_accounting(
         run_id="run-1",
@@ -454,6 +472,24 @@ def test_reconcile_staged_artifact_validates_then_promotes(tmp_path: Path) -> No
     staging = research_staging_path(research_dir, "epl-a-b")
     staging.parent.mkdir(parents=True, exist_ok=True)
     staging.write_text(json.dumps(_valid_research_payload("market-1")), encoding="utf-8")
+    # R2 P1-4: durable sidecar identity present → staged artifact
+    # validates and promotes on recovery
+    from trader.k3_dispatch import _persist_spawn_identity
+    from types import SimpleNamespace
+
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=t24_task_id("run-1", "epl-a-b"),
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+    )
 
     record = reconcile_terminal_accounting(
         run_id="run-1",
@@ -581,3 +617,55 @@ def test_spawn_specialist_nonzero_rc_maps_provider_failure(tmp_path: Path) -> No
 # test asserts that a k3-on completed marker without a receipt is
 # refused. Covered in test_k3_dispatch_cli_guard.py (service fixtures
 # for the workflow/manifest scaffolding live there).
+
+
+def test_reconcile_output_without_sidecar_never_fabricates_k3(tmp_path: Path) -> None:
+    """R2 P1-4: a hard kill between the specialist writing output and
+    the parent persisting the sidecar leaves the true effective model
+    unknowable (it may have been a GLM fallback). Reconciliation must
+    NOT fabricate K3 identity: quarantine/discard the output and fail
+    closed with an explicit non-countable state."""
+    from trader.delegation import append_delegation_record, DelegationRecord
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    ledger = default_ledger_path(runs_dir, "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+    final = research_dir / "epl-a-b.json"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    final.write_text(json.dumps(_valid_research_payload("market-1")), encoding="utf-8")
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "reconciled_identity_unknown"
+    assert record.effective_model == UNKNOWN_IDENTITY_MODEL_REF
+    # authoritative artifact quarantined (auditable), not counted
+    assert not final.is_file()
+    assert (research_dir / ".routing-violations").is_dir()
+    # candidate back to pending: no valid receipt
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+        workflow_id="wf-1",
+    )
