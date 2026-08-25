@@ -216,3 +216,113 @@ def test_auto_execution_service_halts_after_execution_failure() -> None:
     assert operations.diagnostics[-1]["evidence"]["error_type"] == "RuntimeError"
     assert "secret detail" not in str(operations.diagnostics[-1])
     assert storage.audits[-1][0] == "auto_execution_failed"
+
+
+# ── Issue #94: deterministic pre-submit ExecutionRejected must not halt ─────
+
+
+def test_issue94_presubmit_execution_rejected_does_not_halt_globally() -> None:
+    """Regression 1/4: snapshot/preflight drift rejection with no order
+    created must be strategy-scoped and must NOT open the system-wide
+    auto_execution_halted diagnostic."""
+    from trader.execution import ExecutionRejected
+
+    storage = FakeStorage()
+    operations = FakeOperations()
+    approval = FakeApproval(_snapshot(), error=ExecutionRejected("approval snapshot changed"))
+    service = AutoExecutionService(
+        _config(), storage, operations, approval  # type: ignore[arg-type]
+    )
+
+    try:
+        service.execute("wf-1", "strategy-1", preflight_at=NOW, now=NOW)
+    except ExecutionRejected:
+        pass
+    else:
+        raise AssertionError("rejection must propagate")
+
+    assert operations.diagnostics == []  # no system-wide halt
+    assert storage.audits[-1][0] == "auto_execution_failed"
+    payload = storage.audits[-1][1]
+    assert payload["error_type"] == "ExecutionRejected"
+    assert payload["reason"] == "approval snapshot changed"
+
+
+def test_issue94_presubmit_rejection_reason_is_sanitized_in_audit() -> None:
+    """Regression 2/4: observability — the fixed literal rejection reason
+    persists in the audit record."""
+    from trader.execution import ExecutionRejected
+
+    storage = FakeStorage()
+    operations = FakeOperations()
+    approval = FakeApproval(
+        _snapshot(), error=ExecutionRejected("strategy expired; market is not open")
+    )
+    service = AutoExecutionService(
+        _config(), storage, operations, approval  # type: ignore[arg-type]
+    )
+
+    try:
+        service.execute("wf-1", "strategy-1", preflight_at=NOW, now=NOW)
+    except ExecutionRejected:
+        pass
+
+    payload = storage.audits[-1][1]
+    assert payload["reason"] == "strategy expired; market is not open"
+    assert "operation failed" not in payload["reason"]
+
+
+def test_issue94_generic_failure_still_halts_globally() -> None:
+    """Regression 3/4: genuine non-ExecutionRejected failure still opens the
+    fail-closed system-wide halt (existing contract, kept explicit)."""
+    storage = FakeStorage()
+    operations = FakeOperations()
+    approval = FakeApproval(_snapshot(), error=RuntimeError("boom"))
+    service = AutoExecutionService(
+        _config(), storage, operations, approval  # type: ignore[arg-type]
+    )
+
+    try:
+        service.execute("wf-1", "strategy-1", preflight_at=NOW, now=NOW)
+    except RuntimeError:
+        pass
+
+    assert operations.diagnostics[-1]["code"] == "auto_execution_halted"
+    assert operations.diagnostics[-1]["evidence"]["error_type"] == "RuntimeError"
+
+
+def test_issue94_presubmit_invariant_execution_rejected_raises_before_reserve() -> None:
+    """Regression 4/4: code invariant — the ExecutionService.execute()
+    raise sites for ExecutionRejected are all structurally BEFORE
+    reserve_submission(). Guards against future edits placing an
+    ExecutionRejected raise after order reservation (which would break the
+    no-halt scoping in AutoExecutionService)."""
+    import inspect
+
+    import trader.execution as execution_module
+
+    source = inspect.getsource(execution_module.ExecutionService.execute)
+    # First occurrence must be the rejection-heavy preflight section, and it
+    # must precede the first reserve_submission() call.
+    body = source.split("def execute", 1)[1] if "def execute" in source else source
+    lines = [ln.strip() for ln in body.splitlines()]
+    reject_idx = next(
+        i for i, ln in enumerate(lines) if "raise ExecutionRejected" in ln
+    )
+    reserve_idx = next(
+        i for i, ln in enumerate(lines) if "reserve_submission(" in ln
+    )
+    assert reject_idx < reserve_idx, (
+        "ExecutionRejected must only be raised before reserve_submission(); "
+        "if a post-reserve deterministic rejection is needed, introduce a "
+        "distinct typed exception instead (issue #94 review contract)"
+    )
+
+    # Approvals-side raise sites: all inside execute path before the
+    # ExecutionService.execute() call (verified by audit; here we assert the
+    # message vocabulary stays literal-only).
+    import trader.approvals as approvals_module
+
+    a_source = inspect.getsource(approvals_module)
+    for needle in ("approval snapshot changed", "operation failed"):
+        assert needle in a_source

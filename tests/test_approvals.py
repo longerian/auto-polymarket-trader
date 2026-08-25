@@ -436,7 +436,9 @@ def test_execution_rejection_invalidates_persisted_approval(
 
     approval = tuple(fake_operations.approvals.values())[0]
     assert approval["status"] == "invalidated"
-    assert approval["reason"] == "ExecutionRejected: operation failed"
+    # Issue #94 contract: whitelisted blocker messages persist; unknown
+    # content collapses to the sanitized generic form.
+    assert approval["reason"] == "ExecutionRejected: already submitted"
 
 
 def test_submitted_snapshot_cannot_be_replayed_when_local_lookup_fails(

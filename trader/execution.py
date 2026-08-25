@@ -51,6 +51,80 @@ from trader.reconciliation import (
 
 
 class ExecutionRejected(RuntimeError):
+    """Deterministic, pre-submit execution rejection.
+
+    Issue #94 invariant: production code must only raise this BEFORE
+    ExecutionService.execute() reaches reserve_submission() — i.e. before
+    any order row is created or a remote/paper order is submitted. Messages
+    are expected to come from the fixed vocabulary below; persistence of the
+    raw message is gated by safe_rejection_reason().
+    """
+
+
+# Fixed, safe-by-construction rejection vocabulary (issue #94).
+# Preflight blocker strings (trader/execution.py) ...
+SAFE_REJECTION_BLOCKERS: frozenset[str] = frozenset(
+    {
+        "geographic restriction blocks trading",
+        "collateral balance is unavailable or zero",
+        "collateral allowance is unavailable or zero",
+        "daily risk capacity is unavailable or exhausted",
+        "open risk capacity is unavailable or exhausted",
+        "strategy is not ready",
+        "strategy definition is not live",
+        "strategy is not the active trading strategy",
+        "strategy expired",
+        "90-minute rules not verified",
+        "market is not open",
+        "current ask is unavailable",
+        "approved maximum price exceeded",
+        "tick size is unavailable",
+        "price does not align with tick size",
+        "minimum order size is unavailable or invalid",
+        "already submitted",
+        "strategy risk budget multiplier is invalid",
+        "authoritative platform fee is unavailable",
+        "risk budget is unavailable or zero",
+        "approved limit price is invalid",
+        "risk-sized order is below market minimum",
+    }
+)
+# ... and standalone raise-site literals (trader/approvals.py + execution.py).
+SAFE_REJECTION_MESSAGES: frozenset[str] = frozenset(
+    {
+        "automatic execution mode is disabled",
+        "approval snapshot changed",
+        "approval preflight has no executable draft",
+        "approval strategy token changed",
+        "configured funder is unavailable",
+        "configured signature type is unavailable",
+        "approval order expiry is unavailable",
+        "manual mode requires explicit approval",
+        "approved token is not available",
+        "strategy preflight is not ready",
+    }
+)
+
+
+def safe_rejection_reason(exc: BaseException) -> str | None:
+    """Return the rejection message if — and only if — every component is
+    from the fixed safe vocabulary; otherwise None (caller must collapse).
+
+    This is the bounded stable mapping required by issue #94 review: a
+    blocker join is persisted only when all ';'-separated parts match
+    SAFE_REJECTION_BLOCKERS; standalone messages must match
+    SAFE_REJECTION_MESSAGES exactly. Any dynamic/provider content falls
+    back to the sanitized generic form.
+    """
+    text = str(exc).strip()
+    if not text or len(text) > 500:
+        return None
+    if text in SAFE_REJECTION_MESSAGES:
+        return text
+    parts = [part.strip() for part in text.split(";")]
+    if parts and all(part in SAFE_REJECTION_BLOCKERS for part in parts):
+        return text
+    return None
     pass
 
 

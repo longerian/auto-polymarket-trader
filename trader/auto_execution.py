@@ -6,6 +6,7 @@ from typing import Any
 
 from trader.approvals import ApprovalService, ApprovalSnapshot
 from trader.config import AppConfig
+from trader.execution import ExecutionRejected, safe_rejection_reason
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
 
@@ -95,6 +96,30 @@ class AutoExecutionService:
                 snapshot.fingerprint,
                 now,
             )
+        except ExecutionRejected as exc:
+            # Deterministic pre-submit rejection (issue #94 / Class A).
+            #
+            # Invariant: every production-path `raise ExecutionRejected` in
+            # trader/approvals.py and trader/execution.py occurs strictly
+            # BEFORE ExecutionService.execute() reaches reserve_submission()
+            # (i.e. before any order row is created or a remote/paper order
+            # is submitted). See the raise-site audit in issue #94. Such
+            # rejections carry no unresolved order/risk obligation, so they
+            # are recorded as a workflow/strategy-scoped failure and must NOT
+            # open or reopen the system-wide `auto_execution_halted`
+            # diagnostic. Guarded by tests:
+            # test_execution_rejected_is_presubmit_and_does_not_halt_globally
+            # and the pre-submit invariant regression suite.
+            self._audit(
+                "auto_execution_failed",
+                workflow_id,
+                strategy_id,
+                decision,
+                now,
+                error_type=type(exc).__name__,
+                reason=_safe_rejection_reason(exc),
+            )
+            raise
         except Exception as exc:
             self.operations.upsert_diagnostic(
                 code="auto_execution_halted",
@@ -164,6 +189,21 @@ class AutoExecutionService:
             },
             now,
         )
+
+
+def _safe_rejection_reason(exc: Exception) -> str:
+    """Sanitized rejection reason for durable audit records (issue #94).
+
+    Delegates to trader.execution.safe_rejection_reason: the message is
+    persisted only when every component is from the fixed safe vocabulary
+    (bounded stable mapping). Any dynamic/provider content collapses to the
+    sanitized generic form — no secrets or raw exchange errors can enter
+    durable logs.
+    """
+    reason = safe_rejection_reason(exc)
+    if reason is not None:
+        return reason
+    return f"{type(exc).__name__}: operation failed"
 
 
 def evaluate_auto_policy(

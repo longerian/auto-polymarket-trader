@@ -11,6 +11,7 @@ from trader.execution import (
     ExecutionRejected,
     SafeOperatorError,
     StrategyPreflightReport,
+    safe_rejection_reason,
 )
 from trader.models import ExecutionMode
 
@@ -362,4 +363,12 @@ def _required_text(value: str | None, name: str) -> str:
 def _safe_failure_reason(exc: Exception) -> str:
     if isinstance(exc, SafeOperatorError):
         return f"{exc.code}: {exc.public_message}"
+    if isinstance(exc, ExecutionRejected):
+        # Issue #94 observability: persist the rejection message only when
+        # every component is from the fixed safe vocabulary (bounded stable
+        # mapping, see trader.execution.safe_rejection_reason); otherwise
+        # collapse to the sanitized generic form.
+        reason = safe_rejection_reason(exc)
+        if reason is not None:
+            return f"ExecutionRejected: {reason}"
     return f"{type(exc).__name__}: operation failed"
