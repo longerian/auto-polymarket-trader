@@ -141,7 +141,12 @@ def render_instructions(
         "3. **web_fetch** — extract full article content from relevant URLs.\n\n"
         "Save each research result as "
         f"`runs/{run_id}/{research_dir}/<candidate-key>.json` following "
-        "the schema exactly. Validate with:\n"
+        "the schema exactly — UNLESS your task arrived as a "
+        "polymarket-specialist delegation envelope (a JSON envelope "
+        "with an `output_path` field): in that case write your ONLY "
+        "artifact to the envelope's exact `output_path` (a staging "
+        "path) and ignore this generic save-location rule. Validate "
+        "with:\n"
         f"  python scripts/openclaw_research.py --run {run_id}"
         + (" --t2" if t2 else "")
         + " --validate-only\n"

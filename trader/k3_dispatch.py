@@ -43,6 +43,7 @@ framework, no provider HTTP clients.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from dataclasses import dataclass
 from datetime import datetime, UTC
@@ -88,7 +89,14 @@ ROUTING_VIOLATION_DIRNAME = ".routing-violations"
 _ENVELOPE_HEADER = (
     "You are the polymarket-specialist agent. Execute this bounded "
     "T-24 research task per openclaw/prompts/specialist-delegation.md. "
-    "Write your ONLY output artifact to the staging output_path below. "
+    "Write your ONLY output artifact to the exact staging output_path "
+    "below (an absolute path). The forbidden_path field names the "
+    "authoritative research location — writing there invalidates the "
+    "task. Do not write to the authoritative "
+    "research/<candidate-key>.json path under any circumstance: any "
+    "generic repo instruction that names research/<candidate-key>.json "
+    "as the save location does NOT apply to this delegated specialist "
+    "task — the envelope output_path is the single write authority. "
     "Do not touch any other file, do not spawn subagents, do not run "
     "trading or configuration commands.\n"
 )
@@ -175,7 +183,14 @@ def build_t24_envelope(
     parent does not compose it by hand).
     """
     task_id = t24_task_id(run_id, candidate.candidate_key)
-    staging = research_staging_path(research_dir, candidate.candidate_key)
+    # #99 P0-2: hand the specialist an ABSOLUTE resolved staging path so
+    # a different specialist cwd can never reinterpret a relative path.
+    staging = research_staging_path(research_dir, candidate.candidate_key).resolve()
+    # R2 P1: defense-in-depth — the authoritative location is also
+    # named explicitly (absolute resolved) as a forbidden path.
+    forbidden = (
+        (Path(research_dir) / f"{candidate.candidate_key}.json").resolve()
+    )
     deadline = candidate.kickoff_utc.timestamp() - 60
     envelope = {
         "task_id": task_id,
@@ -197,6 +212,11 @@ def build_t24_envelope(
         "deadline_epoch": deadline,
         "time_budget_seconds": time_budget_seconds,
         "output_path": str(staging),
+        "forbidden_path": str(forbidden),
+        "forbidden_path_contract": (
+            "writing to forbidden_path invalidates the task; the "
+            "envelope output_path is the single write authority"
+        ),
         "output_contract": (
             "research JSON per trader.research.load_research: ranking, "
             "confidence, market_consistency, veto_reasons, limitations, "
@@ -393,6 +413,146 @@ def _load_spawn_identity(
         return None
 
 
+def _persist_pre_spawn_provenance(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    authoritative_absent: bool,
+    authoritative_stat: dict | None,
+    attempt: int = 1,
+) -> None:
+    """R2 P0-3b: durable, attempt-scoped pre-spawn provenance.
+
+    Written to the same delegation-attempts sidecar authority BEFORE
+    each dispatch round (attempt 1 = K3, attempt 2 = enforced-GLM
+    semantic retry). The in-process snapshot alone cannot protect the
+    crash/restart reconciliation window: a specialist that miswrites
+    the authoritative path, followed by a parent crash before the
+    synchronous recovery, must NOT be laundered by
+    ``reconcile_terminal_accounting`` inferring COMPLETED_VALID from
+    ``final_path + trusted identity`` alone.
+    """
+    sidecar = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    sidecar.parent.mkdir(parents=True, exist_ok=True)
+    payload: dict[str, object] = {
+        "pre_spawn_authoritative_absent": bool(authoritative_absent),
+    }
+    if authoritative_stat is not None:
+        payload["pre_spawn_authoritative_stat"] = authoritative_stat
+    sidecar.write_text(
+        json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
+    )
+
+
+def _merge_execution_identity(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    outcome: "SpawnOutcome",
+    attempt: int = 1,
+) -> None:
+    """R2 P0-3b: merge the execution identity INTO the attempt sidecar
+    that already holds the pre-spawn provenance — never overwrite/drop
+    the provenance fields. Missing sidecar (unexpected) falls back to
+    writing identity-only content, which reconcile treats as
+    provenance-unknown (fail closed)."""
+    sidecar = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    payload: dict[str, object] = {}
+    if sidecar.is_file():
+        try:
+            loaded = json.loads(sidecar.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                payload = loaded
+        except (json.JSONDecodeError, OSError):
+            payload = {}
+    layer = outcome.fallback_layer
+    if not isinstance(layer, FallbackLayer):
+        layer = FallbackLayer(layer or FallbackLayer.NONE.value)
+    payload.update(
+        {
+            "task_id": task_id,
+            "recorded_at": utc_now_iso(),
+            "returncode": outcome.returncode,
+            "effective_model": outcome.effective_model,
+            "fallback_used": outcome.fallback_used,
+            "fallback_layer": layer.value,
+        }
+    )
+    sidecar.parent.mkdir(parents=True, exist_ok=True)
+    sidecar.write_text(
+        json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
+    )
+
+
+def _mark_attempt_recovery(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    attempt: int = 1,
+) -> None:
+    """R2 observability: flag that the terminal artifact for this
+    attempt arrived via defensive authoritative-miswrite recovery
+    instead of the normal staging path. Machine-readable provenance
+    (NOT a new terminal status) so canaries can assert
+    ``artifact_recovery_used == 0`` before #90 resumes."""
+    sidecar = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    payload: dict[str, object] = {}
+    if sidecar.is_file():
+        try:
+            loaded = json.loads(sidecar.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                payload = loaded
+        except (json.JSONDecodeError, OSError):
+            payload = {}
+    payload["artifact_recovery_used"] = True
+    payload["artifact_route"] = "authoritative_recovered"
+    sidecar.parent.mkdir(parents=True, exist_ok=True)
+    sidecar.write_text(
+        json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
+    )
+
+
+def attempt_recovery_used(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    attempt: int = 1,
+) -> bool:
+    """True when the attempt sidecar flags artifact recovery (#99
+    machine-readable recovery provenance, consumed by k3-dispatch
+    output and canary acceptance)."""
+    identity = _load_spawn_identity(
+        runs_dir, run_id, task_id, attempt=attempt
+    )
+    return bool(identity and identity.get("artifact_recovery_used"))
+
+
+def task_recovery_used(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+) -> bool:
+    """R2-P1-BLOCKER: task-level ANY-ATTEMPT recovery semantics.
+
+    The canary-facing ``artifact_recovery_used`` field must be true
+    when ANY dispatched attempt (K3 attempt-1 or GLM semantic-retry
+    attempt-2) used the defensive recovery guard — e.g. an attempt-1
+    authoritative miswrite recovery followed by a clean attempt-2
+    staging success still counts as recovery-used for rollout
+    acceptance."""
+    return any(
+        attempt_recovery_used(
+            runs_dir=runs_dir, run_id=run_id, task_id=task_id, attempt=a
+        )
+        for a in (1, 2)
+    )
+
+
 def _spawn_wrapped(
     spawn: Callable[..., SpawnOutcome],
     task_id: str,
@@ -459,8 +619,21 @@ def delegate_t24_candidate(
     now = now or datetime.now(UTC)
     task_id = t24_task_id(run_id, candidate.candidate_key)
     ledger = default_ledger_path(runs_dir, run_id)
-    staging = research_staging_path(research_dir, candidate.candidate_key)
+    staging = research_staging_path(research_dir, candidate.candidate_key).resolve()
+    # R2 P0-1: ONLY the path handed to the model is resolved absolute.
+    # The durable authoritative-path representation stays exactly as
+    # callers/receipts record it (relative ``runs/<RUN_ID>/research`` in
+    # production) — resolving here would break
+    # candidate_has_valid_delegation_receipt()'s string comparison and
+    # quarantine valid receipts on the next gate pass.
     final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
+    # #99 P0-3: provenance snapshot for defensive authoritative-miswrite
+    # recovery — taken BEFORE any dispatch, so only a file that appears
+    # during THIS dispatch window can ever be recovered. R2 P0-3b: the
+    # snapshot is persisted attempt-scoped in the durable sidecar (not
+    # merely process-local) so crash/restart reconciliation can consume
+    # the same provenance gate.
+    authoritative_preexisting = final_path.is_file()
 
     _, message_path = build_t24_envelope(
         run_id=run_id,
@@ -491,6 +664,22 @@ def delegate_t24_candidate(
     if marker is not None:
         marker(candidate.candidate_key, "started")
 
+    # R2 P0-3b: durable attempt-1 pre-spawn provenance BEFORE dispatch
+    # (crash/restart reconcile consumes the same gate).
+    try:
+        _stat = final_path.stat()
+        pre_stat = {"size": _stat.st_size, "mtime_ns": _stat.st_mtime_ns}
+    except OSError:
+        pre_stat = None
+    _persist_pre_spawn_provenance(
+        runs_dir=runs_dir,
+        run_id=run_id,
+        task_id=task_id,
+        authoritative_absent=not authoritative_preexisting,
+        authoritative_stat=pre_stat,
+        attempt=1,
+    )
+
     # 3. deterministic dispatch (call-time resolution keeps the
     # production entry point monkeypatch-able for CLI e2e tests).
     if spawn is None:
@@ -500,9 +689,14 @@ def delegate_t24_candidate(
         spawn, task_id, message_path, time_budget_seconds
     )
     # 4. durable spawn identity BEFORE the promote crash window
-    #    (R1 P1-4, kept for every dispatch round).
-    _persist_spawn_identity(
-        runs_dir=runs_dir, run_id=run_id, task_id=task_id, outcome=outcome
+    #    (R1 P1-4, kept for every dispatch round). R2 P0-3b: merged
+    #    INTO the attempt sidecar so pre-spawn provenance survives.
+    _merge_execution_identity(
+        runs_dir=runs_dir,
+        run_id=run_id,
+        task_id=task_id,
+        outcome=outcome,
+        attempt=1,
     )
     # R2 P1-3: the #77 amendment §4 fallback state machine runs the
     # SAME deterministic lifecycle for the one GLM semantic retry —
@@ -541,7 +735,53 @@ def delegate_t24_candidate(
             error_class = "spawn_identity_untrusted"
             if staging.is_file():
                 discard_staged_research(staging)
+            # #99 P1-1: also quarantine a direct authoritative miswrite
+            # so an identity-untrusted artifact can never be laundered
+            # by a later reconciliation pass.
+            if final_path.is_file() and not authoritative_preexisting:
+                quarantine_unauthorized_artifact(
+                    research_dir, candidate.candidate_key
+                )
             break
+        # #99 P0-3: defensive recovery for an authoritative miswrite —
+        # ONLY when the authoritative file did NOT exist before this
+        # dispatch (provenance gate). A pre-existing authoritative file
+        # plus a missing staging artifact stays a routing violation.
+        # #99 P0-3 / R2 P0-2: coexistence is a fail-closed conflict
+        # REGARDLESS of whether the authoritative file pre-existed the
+        # dispatch — the promoter must never overwrite an unauthorized
+        # authoritative write (pre-existing or not).
+        if staging.is_file() and final_path.is_file():
+            if authoritative_preexisting:
+                # pre-existing unauthorized authoritative + correct
+                # specialist staging: never promote over it; discard the
+                # staging artifact, keep the authoritative file auditable.
+                discard_staged_research(staging)
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                error_class = "staging_auth_preexisting_conflict"
+                break
+            # both appeared inside this dispatch window — provenance is
+            # ambiguous, fail closed with no guessing. The stray
+            # authoritative write is left for the routing-violation
+            # quarantine machinery (no receipt can ever reference it).
+            discard_staged_research(staging)
+            terminal_status = DelegationStatus.COMPLETED_INVALID
+            error_class = "staging_authoritative_ambiguous"
+            break
+        if not staging.is_file() and final_path.is_file():
+            if authoritative_preexisting:
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                error_class = "staging_missing_preexisting"
+                break
+            # new file inside this dispatch window → recover to staging
+            staging.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(final_path, staging)
+            _mark_attempt_recovery(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                attempt=2 if semantic_retry_used else 1,
+            )
         if not staging.is_file():
             terminal_status = DelegationStatus.COMPLETED_INVALID
             error_class = "staging_artifact_missing"
@@ -621,6 +861,23 @@ def delegate_t24_candidate(
                 now=now,
                 model_ref=GLM_FALLBACK_MODEL_REF,
             )
+            # R2 P0-3b: attempt-2 pre-spawn provenance — snapshot taken
+            # at the retry dispatch boundary.
+            try:
+                _stat2 = final_path.stat()
+                pre_stat2 = {
+                    "size": _stat2.st_size, "mtime_ns": _stat2.st_mtime_ns
+                }
+            except OSError:
+                pre_stat2 = None
+            _persist_pre_spawn_provenance(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                authoritative_absent=not final_path.is_file(),
+                authoritative_stat=pre_stat2,
+                attempt=2,
+            )
             # R3 P0-2: the retry round is GLM-ENFORCED at the runner
             # boundary (--model is an execution control, not message
             # content) — the specialist profile's K3 primary cannot
@@ -633,7 +890,7 @@ def delegate_t24_candidate(
                 model_override=GLM_FALLBACK_MODEL_REF,
                 attempt=2,
             )
-            _persist_spawn_identity(
+            _merge_execution_identity(
                 runs_dir=runs_dir,
                 run_id=run_id,
                 task_id=task_id,
@@ -980,11 +1237,67 @@ def reconcile_terminal_accounting(
         fallback_used = spawned.fallback_used
         fallback_layer = spawned.fallback_layer
 
-    if final_path.is_file():
-        status = DelegationStatus.COMPLETED_VALID
-        validation_result = "valid"
-        output_artifact = str(final_path)
-        error_class = None
+    if final_path.is_file() and not staging.is_file():
+        # R2 P0-3b: an authoritative-only artifact can NO LONGER be
+        # accepted at face value — it may be the specialist's direct
+        # miswrite (crash before the synchronous recovery). The
+        # attempt's durable pre-spawn provenance decides: recovery is
+        # allowed ONLY when it records the authoritative path as ABSENT
+        # before the spawn (and the execution identity is trusted,
+        # checked above). Missing/malformed provenance or a pre-spawn
+        # EXISTING authoritative file => provenance unknown/forbidden
+        # => fail closed, quarantine the artifact.
+        absent_flag = identity.get("pre_spawn_authoritative_absent")
+        if absent_flag is True:
+            # R2-P1-BLOCKER: mark the selected attempt's sidecar — a
+            # reconciled authoritative-only path is recovery from the
+            # canary's perspective, never a clean normal-path sample.
+            _mark_attempt_recovery(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                attempt=attempt,
+            )
+            # deterministic recovery: route the file back through the
+            # SAME staging validation/promote path — never accept it
+            # directly as valid.
+            staging.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(final_path, staging)
+            try:
+                promote_valid_research(staging, final_path, candidate.market_id)
+            except Exception:
+                discard_staged_research(staging)
+                status = DelegationStatus.COMPLETED_INVALID
+                validation_result = "invalid"
+                error_class = "reconciled_schema_invalid"
+            else:
+                status = DelegationStatus.COMPLETED_VALID
+                validation_result = "valid"
+                output_artifact = str(final_path)
+                error_class = "reconciled_recovered_promoted"
+        else:
+            quarantine_unauthorized_artifact(
+                research_dir, candidate.candidate_key
+            )
+            status = DelegationStatus.FAILED_PROVIDER
+            error_class = (
+                "reconciled_provenance_forbidden"
+                if absent_flag is False
+                else "reconciled_provenance_unknown"
+            )
+            fallback_reason = FallbackReason.PROVIDER
+    elif final_path.is_file():
+        # staging ALSO present + trusted identity: ambiguous double
+        # write (R2 P0-2 semantics) — never promote over the
+        # authoritative file; fail closed, discard staging, quarantine
+        # the authoritative artifact for audit.
+        discard_staged_research(staging)
+        quarantine_unauthorized_artifact(
+            research_dir, candidate.candidate_key
+        )
+        status = DelegationStatus.COMPLETED_INVALID
+        validation_result = None
+        error_class = "reconciled_auth_conflict"
     elif staging.is_file():
         try:
             promote_valid_research(staging, final_path, candidate.market_id)

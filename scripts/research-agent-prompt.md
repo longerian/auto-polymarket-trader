@@ -14,6 +14,15 @@ Task:
    `runs/{RUN_ID}/{RESEARCH_DIR}/<candidate-key>.json`, following the schema
    in the research brief exactly.
 
+   EXCEPTION (delegated specialist tasks): when your task arrives as a
+   polymarket-specialist delegation envelope (a JSON envelope with an
+   `output_path` field), ignore this generic save-location rule entirely
+   and write your ONLY artifact to the envelope's exact `output_path`
+   (a staging path, `.../research/.staging/<candidate-key>.json`). The
+   envelope `output_path` is the single write authority for delegated
+   specialist tasks; the generic authoritative path above does not
+   apply.
+
 Hard rules:
 
 - Search in the competition's primary local language first, then in English
