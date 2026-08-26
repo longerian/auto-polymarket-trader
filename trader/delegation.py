@@ -304,13 +304,29 @@ class DelegationRecord(BaseModel):
                     f"native_provider fallback requires effective_model="
                     f"{GLM_FALLBACK_MODEL_REF}, got {self.effective_model}"
                 )
-        # semantic_retry fallback: effective model must be the authoritative
-        # GLM ref (machine identity, not the display label, R3 P1-1).
+        # semantic_retry fallback: a COUNTABLE (completed_valid) row
+        # must carry the authoritative GLM machine identity (R3 P1-1).
+        # Failure rows (R3 P0-2) must stay TRUTHFUL: if the enforced-GLM
+        # retry round actually executed another model (routing
+        # violation), the terminal row records that actual identity so
+        # the violation is auditable — never fabricated as GLM.
         if self.fallback_layer == FallbackLayer.SEMANTIC_RETRY:
-            if self.effective_model != GLM_FALLBACK_MODEL_REF:
+            if (
+                self.status is DelegationStatus.COMPLETED_VALID
+                and self.effective_model != GLM_FALLBACK_MODEL_REF
+            ):
                 raise ValueError(
-                    f"semantic_retry fallback requires effective_model="
+                    f"semantic_retry fallback success requires effective_model="
                     f"{GLM_FALLBACK_MODEL_REF}, got {self.effective_model}"
+                )
+            if (
+                self.status is not DelegationStatus.COMPLETED_VALID
+                and self.effective_model == self.requested_model
+                and self.error_class != "semantic_retry_model_violation"
+            ):
+                raise ValueError(
+                    "semantic_retry failure row must not fabricate the "
+                    "requested model as its actual execution identity"
                 )
         return self
 

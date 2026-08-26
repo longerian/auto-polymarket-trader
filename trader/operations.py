@@ -1078,6 +1078,59 @@ class DailyOperationsService:
         )
         return in_flight
 
+    def ensure_scan_completed_marker(
+        self,
+        workflow_id: str,
+        *,
+        candidate_key: str,
+        now: datetime,
+    ) -> bool:
+        """Issue #96 R4 (review 5020558019 P1): idempotently ensure the
+        #54 ``completed`` marker exists for a candidate whose T-24
+        work is already terminally accounted.
+
+        Normal success ordering is promote → terminal receipt →
+        ``completed`` marker; a hard kill between the durable terminal
+        row and the marker leaves the candidate's LATEST marker stuck
+        at ``started`` forever, because ``dangling_spawned_tasks`` no
+        longer reports it (any non-SPAWNED terminal row removes the
+        candidate), so ``reconcile_terminal_accounting`` is never
+        invoked for it. This helper heals that window independently
+        of "dangling SPAWNED": it inspects the marker rows directly
+        (NOT ``scan_in_flight`` — a landed research file already
+        supersedes the started marker for in-flight purposes, which
+        is exactly why the stale marker needs explicit closure). A
+        write happens only when the candidate's LATEST marker is
+        still ``started``. Returns True when a marker was written.
+        """
+        rows = self.operations.storage.conn.execute(
+            "SELECT payload_json FROM audit_events "
+            "WHERE kind = 'scan_research_progress' "
+            "ORDER BY created_at, rowid"
+        ).fetchall()
+        latest_stage: str | None = None
+        for row in rows:
+            try:
+                payload = json.loads(str(row["payload_json"]))
+            except ValueError:
+                continue
+            if not isinstance(payload, Mapping):
+                continue
+            if str(payload.get("workflow_id")) != workflow_id:
+                continue
+            if str(payload.get("candidate_key") or "") != candidate_key:
+                continue
+            latest_stage = str(payload.get("stage") or "")
+        if latest_stage != "started":
+            return False
+        self.record_scan_research_marker(
+            workflow_id,
+            candidate_key=candidate_key,
+            stage="completed",
+            now=now,
+        )
+        return True
+
     def _lifecycle_fail_closed_skip(
         self, run: WorkflowRun
     ) -> LifecycleSkip | None:

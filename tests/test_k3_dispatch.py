@@ -1,0 +1,1111 @@
+"""Issue #96: deterministic K3 T-24 specialist dispatch regression tests.
+
+Pins the acceptance invariants from the implementation directive:
+
+- k3-on batch emits specialist work for every batch_key candidate;
+- k3-on cannot fall through to legacy parent direct research
+  (completed marker without a COMPLETED_VALID receipt is refused);
+- successful specialist result produces durable delegation accounting
+  and a validated atomic promote;
+- native K3→GLM fallback records requested/effective models correctly
+  (from the CLI executionTrace);
+- crash between promote and terminal accounting is idempotently
+  reconciled;
+- provider failure / invalid artifact remains pending (no false
+  completed artifact, no valid receipt);
+- k3-off legacy path unchanged (guard inert, k3-dispatch refused).
+"""
+
+import json
+import subprocess
+from datetime import datetime, UTC
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from trader.delegation import (
+    DelegationRecord,
+    DelegationStatus,
+    FallbackLayer,
+    FallbackReason,
+    default_ledger_path,
+    parse_ledger,
+)
+from trader.k3_dispatch import (
+    K3_MODEL_REF,
+    GLM_FALLBACK_MODEL_REF,
+    UNKNOWN_IDENTITY_MODEL_REF,
+    build_t24_envelope,
+    candidate_has_valid_delegation_receipt,
+    delegate_t24_candidate,
+    k3_t24_enabled,
+    reconcile_terminal_accounting,
+    spawn_specialist,
+    t24_task_id,
+)
+from trader.config import AppConfig, K3SpecialistsConfig
+
+
+def _valid_research_payload(market_id: str) -> dict[str, object]:
+    return {
+        "market_id": market_id,
+        "researched_at": "2026-08-25T00:00:00Z",
+        "ranking": ["home", "draw", "away"],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+            {
+                "claim": "home side favored",
+                "source_url": "https://example.com/x",
+                "source_name": "example",
+            }
+        ],
+        "veto_reasons": [],
+        "limitations": [],
+        "contrary_case": "away side may steal a point",
+        "summary": "home favored on form",
+    }
+
+
+def _candidate(market_id: str = "market-1", key: str = "epl-a-b"):
+    from trader.daily import DailyCandidate
+
+    kickoff = datetime(2026, 8, 27, 12, 0, tzinfo=UTC)
+    return DailyCandidate(
+        candidate_key=key,
+        market_id=market_id,
+        event_id="event-1",
+        question=f"Will {key} home team win?",
+        competition="EPL",
+        home_team="Alpha",
+        away_team="Beta",
+        kickoff_utc=kickoff,
+        kickoff_beijing=kickoff,
+        rules="90 minutes",
+        rules_verified=True,
+        quotes=(),
+    )
+
+
+def _ok_spawn(staging_writer, *, trace=None, returncode=0):
+    """Build an injectable spawn stub mirroring spawn_specialist's sig."""
+
+    def spawn(*, task_id, message_path, timeout_seconds, **kwargs):
+        if returncode != 0 or trace is None:
+            return SimpleNamespace(
+                returncode=returncode,
+                effective_model="",
+                fallback_used=False,
+                fallback_layer=FallbackLayer.NONE,
+                fallback_reason=None,
+                raw_trace=None,
+            )
+        return SimpleNamespace(
+            returncode=0,
+            effective_model=trace["effective_model"],
+            fallback_used=trace["fallback_used"],
+            fallback_layer=trace["fallback_layer"],
+            fallback_reason=trace.get("fallback_reason"),
+            raw_trace={"winnerProvider": trace["effective_model"].split("/")[0]},
+        )
+
+    return spawn
+
+
+def _k3_trace():
+    return {
+        "effective_model": K3_MODEL_REF,
+        "fallback_used": False,
+        "fallback_layer": FallbackLayer.NONE,
+        "fallback_reason": None,
+    }
+
+
+def _glm_fallback_trace():
+    return {
+        "effective_model": GLM_FALLBACK_MODEL_REF,
+        "fallback_used": True,
+        "fallback_layer": FallbackLayer.NATIVE_PROVIDER,
+        "fallback_reason": None,
+    }
+
+
+class _WritingSpawn:
+    """Spawn stub that also writes the staged artifact (simulating the
+    specialist's only allowed write), before returning a trace."""
+
+    def __init__(self, payload: str | None, trace: dict | None, *, rc: int = 0):
+        self.payload = payload
+        self.trace = trace
+        self.rc = rc
+        self.calls: list[dict] = []
+
+    def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+        self.calls.append(
+            {
+                "task_id": task_id,
+                "message_path": str(message_path),
+                "model_override": kwargs.get("model_override"),
+            }
+        )
+        if self.rc == 0 and self.payload is not None:
+            envelope = json.loads(
+                Path(message_path).read_text(encoding="utf-8").split("\n", 1)[1]
+            )
+            out = Path(envelope["output_path"])
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(self.payload, encoding="utf-8")
+        if self.rc != 0:
+            return SimpleNamespace(
+                returncode=self.rc,
+                effective_model="",
+                fallback_used=False,
+                fallback_layer=FallbackLayer.NONE,
+                fallback_reason=None,
+                raw_trace=None,
+            )
+        t = self.trace or _k3_trace()
+        # R3 P0-2: a real runner enforces --model at the boundary —
+        # when a model_override is requested the actual execution
+        # identity reflects it. A runner that IGNORES the override is a
+        # routing violation covered by a dedicated negative regression
+        # (test_delegate_semantic_retry_model_violation_fails_closed).
+        if kwargs.get("model_override"):
+            t = {
+                "effective_model": kwargs["model_override"],
+                "fallback_used": True,
+                "fallback_layer": FallbackLayer.SEMANTIC_RETRY,
+                "fallback_reason": None,
+            }
+        return SimpleNamespace(
+            returncode=0,
+            effective_model=t["effective_model"],
+            fallback_used=t["fallback_used"],
+            fallback_layer=t["fallback_layer"],
+            fallback_reason=t.get("fallback_reason"),
+            raw_trace={},
+        )
+
+
+# --- feature-flag routing ------------------------------------------------
+
+
+def _cfg(enabled: bool | None = None, t24: bool | None = None):
+    if enabled is None:
+        return SimpleNamespace(k3_specialists=None)
+    k3 = SimpleNamespace(enabled=enabled, t24_research=t24 if t24 is not None else True)
+    return SimpleNamespace(k3_specialists=k3)
+
+
+def test_k3_t24_enabled_flag_matrix() -> None:
+    assert k3_t24_enabled(_cfg(enabled=True))
+    assert not k3_t24_enabled(_cfg())
+    assert not k3_t24_enabled(_cfg(enabled=False))
+    assert not k3_t24_enabled(_cfg(enabled=True, t24=False))
+
+
+def test_task_id_shape() -> None:
+    assert t24_task_id("run-1", "epl-a-b") == "run-1-t24-epl-a-b"
+
+
+# --- envelope -------------------------------------------------------------
+
+
+def test_build_t24_envelope_writes_deterministic_message(tmp_path: Path) -> None:
+    research_dir = tmp_path / "research"
+    task_id, msg_path = build_t24_envelope(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        time_budget_seconds=300,
+    )
+    assert task_id == "run-1-t24-epl-a-b"
+    assert msg_path.is_file()
+    envelope = json.loads(
+        msg_path.read_text(encoding="utf-8").split("\n", 1)[1]
+    )
+    assert envelope["task_id"] == task_id
+    assert envelope["phase"] == "t24_research"
+    assert envelope["model_ref"] == K3_MODEL_REF
+    assert envelope["subject_id"] == "epl-a-b"
+    assert envelope["output_path"].endswith(
+        f"{research_dir}/.staging/epl-a-b.json".replace(f"{research_dir}", "")
+        or "/.staging/epl-a-b.json"
+    )
+    assert ".staging" in envelope["output_path"]
+    # Idempotent rewrite: same inputs → same file, no drift.
+    _, msg_path2 = build_t24_envelope(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        time_budget_seconds=300,
+    )
+    assert msg_path2 == msg_path
+
+
+# --- full lifecycle -------------------------------------------------------
+
+
+def test_delegate_success_writes_intent_then_valid_terminal_and_promotes(
+    tmp_path: Path,
+) -> None:
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    spawn = _WritingSpawn(json.dumps(_valid_research_payload("market-1")), _k3_trace())
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.requested_model == K3_MODEL_REF
+    assert record.effective_model == K3_MODEL_REF
+    assert record.fallback_used is False
+    assert record.output_artifact == str(research_dir / "epl-a-b.json")
+    assert (research_dir / "epl-a-b.json").is_file()
+
+    ledger = parse_ledger(default_ledger_path(runs_dir, "run-1"))
+    assert [r.status for r in ledger] == [
+        DelegationStatus.SPAWNED,
+        DelegationStatus.COMPLETED_VALID,
+    ]
+    # ledger intent row was persisted BEFORE dispatch (first row SPAWNED)
+    assert spawn.calls, "spawn was invoked"
+
+
+def test_delegate_native_fallback_records_requested_and_effective(
+    tmp_path: Path,
+) -> None:
+    spawn = _WritingSpawn(
+        json.dumps(_valid_research_payload("market-1")), _glm_fallback_trace()
+    )
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.requested_model == K3_MODEL_REF
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+    assert record.fallback_used is True
+    assert record.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+
+
+def test_delegate_provider_failure_stays_fail_closed(tmp_path: Path) -> None:
+    spawn = _WritingSpawn(None, None, rc=1)
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert not (tmp_path / "research" / "epl-a-b.json").exists()
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
+    )
+
+
+def test_delegate_invalid_artifact_discarded_and_pending(tmp_path: Path) -> None:
+    spawn = _WritingSpawn(
+        json.dumps({"market_id": "wrong", "junk": True}), _k3_trace()
+    )
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.validation_result == "invalid"
+    # fail closed: no authoritative artifact, no valid receipt
+    assert not (tmp_path / "research" / "epl-a-b.json").exists()
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
+    )
+
+
+def test_delegate_missing_staging_artifact_is_invalid(tmp_path: Path) -> None:
+    spawn = _WritingSpawn(None, _k3_trace())  # ok spawn, wrote nothing
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.error_class == "staging_artifact_missing"
+
+
+# --- receipts & reconciliation -------------------------------------------
+
+
+def test_valid_receipt_requires_completed_valid_terminal_row(tmp_path: Path) -> None:
+    run_id, key, runs_dir = "run-1", "epl-a-b", tmp_path / "runs"
+    spawn = _WritingSpawn(json.dumps(_valid_research_payload("market-1")), _k3_trace())
+    delegate_t24_candidate(
+        run_id=run_id,
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=runs_dir,
+        spawn=spawn,
+    )
+    assert candidate_has_valid_delegation_receipt(
+        run_id=run_id,
+        candidate_key=key,
+        runs_dir=runs_dir,
+        research_dir=tmp_path / "research",
+        workflow_id="wf-1",
+    )
+    # wrong candidate / wrong run never match
+    assert not candidate_has_valid_delegation_receipt(
+        run_id=run_id,
+        candidate_key="other",
+        runs_dir=runs_dir,
+        research_dir=tmp_path / "research",
+    )
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-2",
+        candidate_key=key,
+        runs_dir=runs_dir,
+        research_dir=tmp_path / "research",
+    )
+
+
+def test_reconcile_repairs_crash_between_promote_and_terminal_row(
+    tmp_path: Path,
+) -> None:
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    # Simulate a crash: SPAWNED row persisted, spawn promoted the
+    # artifact, but the terminal row was never appended.
+    from trader.delegation import append_delegation_record, DelegationRecord
+
+    ledger = default_ledger_path(runs_dir, "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+    final = research_dir / "epl-a-b.json"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    final.write_text(json.dumps(_valid_research_payload("market-1")), encoding="utf-8")
+    # R2 P1-4: durable sidecar identity present → recovery succeeds
+    from trader.k3_dispatch import _persist_spawn_identity
+    from types import SimpleNamespace
+
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=t24_task_id("run-1", "epl-a-b"),
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    # idempotent: second reconciliation is a no-op (no duplicate row)
+    again = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert again.status is DelegationStatus.COMPLETED_VALID
+    rows = [
+        r
+        for r in parse_ledger(ledger)
+        if r.status is DelegationStatus.COMPLETED_VALID
+    ]
+    assert len(rows) == 1
+
+
+def test_reconcile_staged_artifact_validates_then_promotes(tmp_path: Path) -> None:
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    from trader.delegation import (
+        append_delegation_record,
+        DelegationRecord,
+        research_staging_path,
+    )
+
+    ledger = default_ledger_path(runs_dir, "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+        ),
+        ledger,
+    )
+    staging = research_staging_path(research_dir, "epl-a-b")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(json.dumps(_valid_research_payload("market-1")), encoding="utf-8")
+    # R2 P1-4: durable sidecar identity present → staged artifact
+    # validates and promotes on recovery
+    from trader.k3_dispatch import _persist_spawn_identity
+    from types import SimpleNamespace
+
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=t24_task_id("run-1", "epl-a-b"),
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert (research_dir / "epl-a-b.json").is_file()
+
+
+def test_reconcile_no_artifact_fails_closed_pending(tmp_path: Path) -> None:
+    from trader.delegation import append_delegation_record, DelegationRecord
+
+    ledger = default_ledger_path(tmp_path / "runs", "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+        ),
+        ledger,
+    )
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
+    )
+
+
+# --- CLI spawn adapter ----------------------------------------------------
+
+
+def test_spawn_specialist_extracts_models_from_execution_trace(
+    tmp_path: Path, monkeypatch
+) -> None:
+    msg = tmp_path / "envelope.json"
+    msg.write_text("{}", encoding="utf-8")
+    trace_payload = {
+        "result": {
+            "executionTrace": {
+                "winnerProvider": "kimi",
+                "winnerModel": "k3",
+                "fallbackUsed": False,
+            }
+        }
+    }
+
+    def fake_run(cmd, **kwargs):
+        assert cmd[:2] == ["openclaw", "agent"]
+        assert "--agent" in cmd and "polymarket-specialist" in cmd
+        return SimpleNamespace(
+            returncode=0, stdout=json.dumps(trace_payload), stderr=""
+        )
+
+    outcome = spawn_specialist(
+        task_id="run-1-t24-epl-a-b",
+        message_path=msg,
+        timeout_seconds=60,
+        runner=fake_run,
+    )
+    assert outcome.returncode == 0
+    assert outcome.effective_model == "kimi/k3"
+    assert outcome.fallback_used is False
+
+
+def test_spawn_specialist_fallback_trace_marks_native_layer(
+    tmp_path: Path,
+) -> None:
+    msg = tmp_path / "envelope.json"
+    msg.write_text("{}", encoding="utf-8")
+    trace_payload = {
+        "executionTrace": {
+            "winnerProvider": "zai",
+            "winnerModel": "glm-5.2",
+            "fallbackUsed": True,
+        }
+    }
+
+    def fake_run(cmd, **kwargs):
+        return SimpleNamespace(
+            returncode=0, stdout=json.dumps(trace_payload), stderr=""
+        )
+
+    outcome = spawn_specialist(
+        task_id="t",
+        message_path=msg,
+        timeout_seconds=60,
+        runner=fake_run,
+    )
+    assert outcome.fallback_used is True
+    assert outcome.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+
+
+def test_spawn_specialist_nonzero_rc_maps_provider_failure(tmp_path: Path) -> None:
+    msg = tmp_path / "envelope.json"
+    msg.write_text("{}", encoding="utf-8")
+
+    def fake_run(cmd, **kwargs):
+        return SimpleNamespace(returncode=1, stdout="", stderr="boom")
+
+    outcome = spawn_specialist(
+        task_id="t", message_path=msg, timeout_seconds=60, runner=fake_run
+    )
+    assert outcome.returncode != 0
+    assert outcome.fallback_reason is not None
+
+
+# --- completed-marker routing guard (contract test) -----------------------
+
+# The guard lives in trader.cli.scan_note; a focused CLI-level contract
+# test asserts that a k3-on completed marker without a receipt is
+# refused. Covered in test_k3_dispatch_cli_guard.py (service fixtures
+# for the workflow/manifest scaffolding live there).
+
+
+def test_reconcile_output_without_sidecar_never_fabricates_k3(tmp_path: Path) -> None:
+    """R2 P1-4: a hard kill between the specialist writing output and
+    the parent persisting the sidecar leaves the true effective model
+    unknowable (it may have been a GLM fallback). Reconciliation must
+    NOT fabricate K3 identity: quarantine/discard the output and fail
+    closed with an explicit non-countable state."""
+    from trader.delegation import append_delegation_record, DelegationRecord
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    ledger = default_ledger_path(runs_dir, "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+    final = research_dir / "epl-a-b.json"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    final.write_text(json.dumps(_valid_research_payload("market-1")), encoding="utf-8")
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "reconciled_identity_unknown"
+    assert record.effective_model == UNKNOWN_IDENTITY_MODEL_REF
+    # authoritative artifact quarantined (auditable), not counted
+    assert not final.is_file()
+    assert (research_dir / ".routing-violations").is_dir()
+    # candidate back to pending: no valid receipt
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+        workflow_id="wf-1",
+    )
+
+
+def test_delegate_semantic_retry_enforces_glm_model_override(tmp_path: Path) -> None:
+    """R3 P0-2: the semantic retry round is dispatched with a REAL
+    --model GLM execution override (runner boundary), and the stub's
+    enforced identity is recorded truthfully."""
+    class _RetryValidSpawn(_WritingSpawn):
+        def __init__(self):
+            super().__init__(
+                json.dumps({"market_id": "wrong", "junk": True}), None
+            )
+
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            # first (K3) round writes an invalid artifact; the enforced
+            # GLM retry round writes a valid one
+            if kwargs.get("model_override"):
+                self.payload = json.dumps(_valid_research_payload("market-1"))
+            return super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+
+    spawn = _RetryValidSpawn()
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    # both rounds ran; the retry round carried a model override
+    assert len(spawn.calls) == 2
+    assert spawn.calls[1]["model_override"] == GLM_FALLBACK_MODEL_REF
+    assert spawn.calls[0]["model_override"] is None
+    # stub-enforced retry produced a valid artifact → GLM success row
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+
+
+def test_delegate_semantic_retry_model_violation_fails_closed(tmp_path: Path) -> None:
+    """R3 P0-2 negative: if the retry round's ACTUAL trace reports a
+    non-GLM model (runner ignored the override), the terminal row must
+    fail closed, record the truthful (non-GLM) identity, quarantine the
+    artifact and never promote/count it as a GLM sample."""
+
+    class _ViolatingSpawn(_WritingSpawn):
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            result = super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+            if kwargs.get("model_override"):
+                # simulate a runner that ignored --model: trace still K3
+                result.effective_model = K3_MODEL_REF
+                result.fallback_layer = FallbackLayer.NONE
+                result.fallback_used = False
+            return result
+
+    spawn = _ViolatingSpawn(
+        json.dumps({"market_id": "wrong", "junk": True}), None
+    )
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "semantic_retry_model_violation"
+    assert record.effective_model == K3_MODEL_REF  # truthful, not GLM
+    # no artifact promoted, no valid receipt
+    assert not (tmp_path / "research" / "epl-a-b.json").exists()
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=tmp_path / "research",
+    )
+
+
+def test_semantic_retry_in_flight_spawned_row_is_dangling(tmp_path: Path) -> None:
+    """R3 P1-3: the semantic retry is durable IN-FLIGHT work — a crash
+    after the retry dispatch leaves a trailing SPAWNED retry row that
+    dangling_spawned_tasks() still reports (so the receipt gate
+    reconciles it), instead of a terminal row closing the task."""
+    from trader.delegation import append_delegation_record
+
+    ledger = default_ledger_path(tmp_path / "runs", "run-1")
+    task_id = t24_task_id("run-1", "epl-a-b")
+    # initial SPAWNED, then a retry SPAWNED row (in-flight)
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            fallback_used=True,
+            fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+            fallback_reason=FallbackReason.INVALID_ARTIFACT,
+            validation_result="invalid",
+            error_class="schema_invalid_semantic_retry",
+            started_at="2026-08-25T00:01:00+00:00",
+        ),
+        ledger,
+    )
+    from trader.k3_dispatch import dangling_spawned_tasks
+
+    dangling = dangling_spawned_tasks(
+        run_id="run-1", runs_dir=tmp_path / "runs"
+    )
+    assert "epl-a-b" in dangling  # retry crash stays reconcilable
+
+
+def test_semantic_retry_at_most_once_from_durable_history(tmp_path: Path) -> None:
+    """R3 P1-3: a prior occurrence's semantic retry row (any status)
+    closes the retry door — a later invalid result fails closed with
+    schema_invalid_retry_already_used instead of retrying again."""
+    from trader.delegation import append_delegation_record
+
+    # pre-existing terminal retry row from a prior occurrence
+    ledger = default_ledger_path(tmp_path / "runs", "run-1")
+    append_delegation_record(
+        DelegationRecord(
+            task_id=t24_task_id("run-1", "epl-a-b"),
+            phase="t24_research",
+            subject_id="epl-a-b",
+            run_id="run-1",
+            workflow_id="wf-1",
+            requested_model=K3_MODEL_REF,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            status=DelegationStatus.COMPLETED_INVALID,
+            fallback_used=True,
+            fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+            fallback_reason=FallbackReason.INVALID_ARTIFACT,
+            validation_result="invalid",
+            error_class="schema_invalid_after_retry",
+            finished_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+
+    class _OnceSpawn(_WritingSpawn):
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            # overwrite staging with an invalid payload again (the
+            # authoritative file from the prior round is absent)
+            self.payload = json.dumps({"market_id": "wrong"})
+            return super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+
+    spawn = _OnceSpawn(None, _k3_trace())
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.error_class == "schema_invalid_retry_already_used"
+    # exactly ONE spawn round — no second retry
+    assert len(spawn.calls) == 1
+
+
+# --- R4 (review 5020558019): attempt-aware identity + marker healing ---
+
+
+def _append_rows(rows, ledger) -> None:
+    from trader.delegation import append_delegation_record
+
+    for row in rows:
+        append_delegation_record(row, ledger)
+
+
+def _spawned_row(task_id: str, started_at: str, **overrides):
+    base = dict(
+        task_id=task_id,
+        phase="t24_research",
+        subject_id="epl-a-b",
+        run_id="run-1",
+        workflow_id="wf-1",
+        requested_model=K3_MODEL_REF,
+        effective_model=K3_MODEL_REF,
+        status=DelegationStatus.SPAWNED,
+        started_at=started_at,
+    )
+    base.update(overrides)
+    return DelegationRecord(**base)
+
+
+def test_r4_stale_k3_sidecar_retry_crash_never_recovers_as_k3(
+    tmp_path: Path,
+) -> None:
+    """R4 P0 crash regression 1: initial K3 sidecar durable (attempt-1),
+    retry SPAWNED row durable, GLM retry produced a valid staging
+    artifact, parent killed BEFORE the retry identity sidecar is
+    written. Reconciliation must NEVER recover this as a K3 success —
+    the only durable identity (attempt-1 sidecar) belongs to the
+    INVALID K3 round, not the retry artifact."""
+    from trader.k3_dispatch import (
+        _persist_spawn_identity,
+        research_staging_path,
+    )
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    ledger = default_ledger_path(runs_dir, "run-1")
+    _append_rows(
+        [
+            _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+            _spawned_row(
+                task_id,
+                "2026-08-25T00:01:00+00:00",
+                effective_model=GLM_FALLBACK_MODEL_REF,
+                fallback_used=True,
+                fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+                fallback_reason=FallbackReason.INVALID_ARTIFACT,
+                validation_result="invalid",
+                error_class="schema_invalid_semantic_retry",
+            ),
+        ],
+        ledger,
+    )
+    # stale attempt-1 K3 sidecar only; attempt-2 sidecar missing (crash)
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+        attempt=1,
+    )
+    # the GLM retry round DID write a valid staging artifact
+    staging = research_staging_path(research_dir, "epl-a-b")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class in (
+        "reconciled_identity_untrusted",
+        "reconciled_identity_unknown",
+    )
+    assert record.effective_model == UNKNOWN_IDENTITY_MODEL_REF
+    # the ambiguous artifact was discarded — never promoted
+    assert not staging.is_file()
+    final = research_dir / "epl-a-b.json"
+    assert not final.is_file()
+    # and it did NOT count as a K3/valid receipt
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+        workflow_id="wf-1",
+    )
+
+
+def test_r4_retry_with_glm_sidecar_recovers_as_semantic_retry(
+    tmp_path: Path,
+) -> None:
+    """R4 P0 crash regression 2: retry SPAWNED row + durable GLM
+    identity sidecar (attempt-2) + valid promoted artifact → recovery
+    is COMPLETED_VALID with effective_model=zai/glm-5.2,
+    fallback_used=true, fallback_layer=semantic_retry — including when
+    the raw trace's fallback_layer is 'none' (an explicit --model GLM
+    run is a semantic retry, not a native provider fallback)."""
+    from trader.k3_dispatch import _persist_spawn_identity
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    ledger = default_ledger_path(runs_dir, "run-1")
+    _append_rows(
+        [
+            _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+            _spawned_row(
+                task_id,
+                "2026-08-25T00:01:00+00:00",
+                effective_model=GLM_FALLBACK_MODEL_REF,
+                fallback_used=True,
+                fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+                fallback_reason=FallbackReason.INVALID_ARTIFACT,
+                validation_result="invalid",
+                error_class="schema_invalid_semantic_retry",
+            ),
+        ],
+        ledger,
+    )
+    # durable attempt-2 GLM identity; raw trace fallback_layer 'none'
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+        attempt=2,
+    )
+    final = research_dir / "epl-a-b.json"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    final.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+    assert record.fallback_used is True
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    assert record.fallback_reason is FallbackReason.INVALID_ARTIFACT
+    assert candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+        workflow_id="wf-1",
+    )
+
+
+def test_r4_delegate_retry_round_writes_attempt2_sidecar(
+    tmp_path: Path,
+) -> None:
+    """R4 P0 structural: the delegate lifecycle persists TWO distinct
+    sidecars — the initial K3 round at <task_id>.json and the GLM
+    semantic retry at <task_id>.attempt2.json (no aliasing)."""
+    from trader.k3_dispatch import _sidecar_path
+
+    runs_dir = tmp_path / "runs"
+    task_id = t24_task_id("run-1", "epl-a-b")
+
+    class _FlakyThenRetry(_WritingSpawn):
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            if kwargs.get("model_override"):
+                self.payload = json.dumps(
+                    _valid_research_payload("market-1")
+                )
+            else:
+                # initial K3 round writes an INVALID artifact
+                self.payload = json.dumps({"market_id": "wrong"})
+            return super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+
+    spawn = _FlakyThenRetry(None, _k3_trace())
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=runs_dir,
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    attempt1 = _sidecar_path(runs_dir, "run-1", task_id, attempt=1)
+    attempt2 = _sidecar_path(runs_dir, "run-1", task_id, attempt=2)
+    assert attempt1.is_file() and attempt2.is_file()
+    assert attempt1 != attempt2
+    first = json.loads(attempt1.read_text(encoding="utf-8"))
+    second = json.loads(attempt2.read_text(encoding="utf-8"))
+    assert first["effective_model"] == K3_MODEL_REF
+    assert second["effective_model"] == GLM_FALLBACK_MODEL_REF

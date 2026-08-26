@@ -363,6 +363,52 @@ class CodexTraderApp:
             if workflow_id is None:
                 raise ValueError("--market requires --workflow")
             candidate_key = service.candidate_key_for_market(workflow_id, market_id)
+        # Issue #96 R3 P0-1: for k3-on workflows the reconcile→quarantine
+        # receipt gate runs HERE — at the completion authority, BEFORE
+        # service.resume() — and gates the EXACT workflow this occurrence
+        # will resume, resolved with the SAME canonical selector as the
+        # resume below (#57/#54 lifecycle/freshness semantics), never a
+        # divergent latest_active fallback. For k3-on + prepared T24
+        # evidence any gate failure is FATAL (fail closed): the error
+        # propagates and resume never runs, so receipt-less research can
+        # never be consumed downstream. k3-off workflows and the genuine
+        # no-manifest/new-workflow case remain a no-op.
+        from trader.k3_dispatch import k3_t24_enabled as _k3_enabled
+
+        if _k3_enabled(self.config):
+            gate_wf = workflow_id
+            if gate_wf is None:
+                if workflow_source is WorkflowSource.AUTOMATION:
+                    _select_base = getattr(
+                        service, "select_base_occurrence_workflow", None
+                    )
+                    gate_current = (
+                        _select_base(now)
+                        if callable(_select_base)
+                        else service.operations.latest_active_workflow()
+                    )
+                else:
+                    gate_current = service.operations.latest_active_workflow()
+                gate_wf = gate_current.id if gate_current is not None else None
+            if gate_wf is not None and (
+                service.scan_batch_view(gate_wf, now=now) is not None
+            ):
+                # prepared T24 evidence exists: no swallow — a gate error
+                # raises here and resume never happens (fail closed).
+
+                def _gate_marker(candidate_key: str, stage: str) -> None:
+                    # R3 P1-4: reconciled completions close the #54
+                    # progress marker at the production daily-run path.
+                    service.record_scan_research_marker(
+                        gate_wf,
+                        candidate_key=candidate_key,
+                        stage=stage,
+                        now=self._wall_clock(),
+                    )
+
+                self._k3_receipt_gate(
+                    service, gate_wf, now=now, marker=_gate_marker
+                )
         if workflow_id is not None:
             result = service.resume(
                 workflow_id,
@@ -594,6 +640,306 @@ class CodexTraderApp:
             **view.payload(),
         }
 
+    def _k3_receipt_gate(
+        self,
+        service: Any,
+        workflow_id: str,
+        *,
+        now: Any,
+        marker: Any = None,
+    ) -> dict[str, Any]:
+        """Issue #96 R2 P0-1: the deterministic reconcile→quarantine
+        receipt gate, shared by k3-dispatch AND daily-run pre-resume.
+
+        Runs the SAME authority sequence the k3-dispatch batch runner
+        uses: (1) reconcile dangling SPAWNED rows for every manifest
+        candidate (R1 P0-3), then (2) quarantine any authoritative
+        research artifact without a fully-valid K3 delegation receipt
+        (R1 P0-2). Centralizing it here means the routing invariant is
+        enforced at the completion authority (daily-run resume) rather
+        than depending on a later k3-dispatch invocation to clean up
+        parent direct research.
+
+        Tolerant by design for daily-run: workflows without a prepared
+        T24 manifest return empty lists (nothing to gate).
+        """
+        from trader.k3_dispatch import (
+            candidate_has_valid_delegation_receipt,
+            dangling_spawned_tasks,
+            k3_t24_enabled,
+            quarantine_unauthorized_artifact,
+            reconcile_terminal_accounting,
+        )
+
+        if not k3_t24_enabled(self.config):
+            return {"reconciled": [], "quarantined": [], "marker_repaired": []}
+
+        view = service.scan_batch_view(workflow_id, now=now)
+        if view is None:
+            return {"reconciled": [], "quarantined": [], "marker_repaired": []}
+
+        from trader.operations_models import WorkflowStage as _Stage
+
+        prepared = service._latest_attempt(  # noqa: SLF001
+            workflow_id, _Stage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            return {"reconciled": [], "quarantined": [], "marker_repaired": []}
+        from trader.daily import DailyManifest
+
+        manifest = DailyManifest.model_validate(
+            json.loads(
+                Path(str(prepared.output["candidates_json"])).read_text(
+                    encoding="utf-8"
+                )
+            )
+        )
+        by_key = {c.candidate_key: c for c in manifest.candidates}
+
+        run_id = view.manifest_run_id
+        research_dir = view.research_dir
+
+        # R1 P0-3: reconcile dangling SPAWNED rows for EVERY manifest
+        # candidate (including already-promoted ones that left
+        # batch_keys) BEFORE quarantine/batch selection — a dangling
+        # SPAWNED row means the artifact may be a legitimate specialist
+        # promote whose terminal accounting crashed, NOT parent direct
+        # research; reconciling first prevents mis-quarantine.
+        reconciled: list[dict[str, Any]] = []
+        for key, spawned_row in sorted(
+            dangling_spawned_tasks(run_id=run_id, runs_dir=self.runs_dir).items()
+        ):
+            candidate = by_key.get(key)
+            if candidate is None:
+                continue
+            record = reconcile_terminal_accounting(
+                run_id=run_id,
+                workflow_id=workflow_id,
+                candidate=candidate,
+                research_dir=research_dir,
+                runs_dir=self.runs_dir,
+                now=now,
+                marker=marker,
+            )
+            if record is not None:
+                reconciled.append(
+                    {
+                        "candidate_key": key,
+                        "task_id": spawned_row.task_id,
+                        "status": record.status.value,
+                        "effective_model": record.effective_model,
+                    }
+                )
+
+        # R4 P1 (review 5020558019): marker repair must be independent
+        # of "dangling SPAWNED". A crash between the durable terminal
+        # receipt and the #54 completed marker leaves the candidate
+        # observably in flight forever (any non-SPAWNED terminal row
+        # removes it from dangling_spawned_tasks). For EVERY manifest
+        # candidate with a fully-valid receipt, idempotently ensure
+        # the completed marker exists (no-op when already closed or
+        # never opened).
+        marker_repaired: list[dict[str, Any]] = []
+        if marker is not None and hasattr(
+            service, "ensure_scan_completed_marker"
+        ):
+            for key in sorted(by_key):
+                if not candidate_has_valid_delegation_receipt(
+                    run_id=run_id,
+                    candidate_key=key,
+                    runs_dir=self.runs_dir,
+                    research_dir=research_dir,
+                    workflow_id=workflow_id,
+                ):
+                    continue
+                if service.ensure_scan_completed_marker(
+                    workflow_id,
+                    candidate_key=key,
+                    now=self._wall_clock(),
+                ):
+                    marker_repaired.append({"candidate_key": key})
+
+        # R1 P0-2: routing invariant enforced at the authoritative
+        # completion path — any manifest candidate whose authoritative
+        # research file exists WITHOUT a fully-valid K3 receipt is
+        # parent direct research: quarantine the artifact so it can
+        # never count as a completed_key, and leave the candidate
+        # pending for the specialist path.
+        quarantined: list[dict[str, Any]] = []
+        for key in view.completed_keys:
+            if candidate_has_valid_delegation_receipt(
+                run_id=run_id,
+                candidate_key=key,
+                runs_dir=self.runs_dir,
+                research_dir=research_dir,
+                workflow_id=workflow_id,
+            ):
+                continue
+            destination = quarantine_unauthorized_artifact(
+                research_dir, key
+            )
+            quarantined.append(
+                {
+                    "candidate_key": key,
+                    "quarantined_to": str(destination) if destination else None,
+                    "reason": "no_valid_k3_delegation_receipt",
+                }
+            )
+        return {
+            "reconciled": reconciled,
+            "quarantined": quarantined,
+            "marker_repaired": marker_repaired,
+        }
+
+    def k3_dispatch(
+        self,
+        *,
+        workflow_id: str | None,
+        budget_seconds: int,
+    ) -> dict[str, Any]:
+        """Issue #96: deterministically run the k3-on T-24 delegation
+        batch for one workflow. This is the structural replacement for
+        the prompt-instructed specialist spawn in scan-12h.md: the
+        cron session invokes this command instead of researching the
+        candidates itself; every batch_keys candidate goes through a
+        polymarket-specialist spawn with durable ledger accounting.
+        k3-off workflows are refused (legacy prompt path unchanged)."""
+
+        from trader.k3_dispatch import (
+            T24_DELEGATION_PHASE,
+            candidate_has_valid_delegation_receipt,
+            dangling_spawned_tasks,
+            delegate_t24_candidate,
+            k3_t24_enabled,
+            quarantine_unauthorized_artifact,
+            reconcile_terminal_accounting,
+        )
+
+        if not k3_t24_enabled(self.config):
+            raise ValueError(
+                "k3-dispatch requires k3_specialists.enabled=true and "
+                "t24_research=true (k3-off scans use the legacy path)"
+            )
+        service = self._operations_builder(self, 48)
+        now = self._wall_clock()
+        wf = workflow_id
+        if wf is None:
+            # Same canonical unfinished-base selector as scan-progress
+            # (#54 R2): the default owner is never an unrelated newer
+            # workflow while the checkpointed automation base still owns
+            # unfinished T-24 research.
+            select_base = getattr(
+                service.operations,
+                "latest_automation_pre_t2_workflow",
+                None,
+            )
+            if callable(select_base):
+                current = select_base(now=now)
+            else:
+                current = service.operations.latest_active_workflow()
+            if current is None:
+                raise LookupError("no active workflow with T-24 research")
+            wf = current.id
+        view = service.scan_batch_view(wf, now=now)
+        if view is None:
+            raise LookupError(
+                f"workflow {wf} has no prepared T24 manifest"
+            )
+        # Load the manifest through the same authority as
+        # scan_batch_view (the prepared attempt's candidates_json), not
+        # by guessing the run-dir layout.
+        from trader.operations_models import WorkflowStage as _Stage
+
+        prepared = service._latest_attempt(  # noqa: SLF001
+            wf, _Stage.SCANNED, "prepare_t24"
+        )
+        if prepared is None or prepared.output is None:
+            raise LookupError(
+                f"workflow {wf} has no prepared T24 manifest"
+            )
+        from trader.daily import DailyManifest
+
+        manifest = DailyManifest.model_validate(
+            json.loads(
+                Path(str(prepared.output["candidates_json"])).read_text(
+                    encoding="utf-8"
+                )
+            )
+        )
+        by_key = {c.candidate_key: c for c in manifest.candidates}
+
+        run_id = view.manifest_run_id
+        research_dir = view.research_dir
+
+        def _marker(candidate_key: str, stage: str) -> None:
+            # R1 P1-6: #54 hard-kill observability preserved inside the
+            # deterministic runner (started before spawn, completed
+            # only after promote + durable receipt). R3 P1-4: defined
+            # BEFORE the receipt gate so reconciled completions close
+            # the marker in the production k3-dispatch path too.
+            service.record_scan_research_marker(
+                wf,
+                candidate_key=candidate_key,
+                stage=stage,
+                now=self._wall_clock(),
+            )
+
+        gate = self._k3_receipt_gate(
+            service, wf, now=now, marker=_marker
+        )
+        reconciled = gate["reconciled"]
+        quarantined = gate["quarantined"]
+        marker_repaired = gate.get("marker_repaired", [])
+
+        # Refresh the batch view after quarantine + reconciliation so
+        # the dispatch batch reflects the true pending set.
+        view = service.scan_batch_view(wf, now=now)
+        if view is None:
+            raise LookupError(
+                f"workflow {wf} has no prepared T24 manifest"
+            )
+
+        results: list[dict[str, Any]] = []
+        for key in view.batch_keys:
+            candidate = by_key.get(key)
+            if candidate is None:
+                raise LookupError(
+                    f"batch key {key} missing from manifest"
+                )
+            record = delegate_t24_candidate(
+                run_id=run_id,
+                workflow_id=wf,
+                candidate=candidate,
+                research_dir=research_dir,
+                runs_dir=self.runs_dir,
+                time_budget_seconds=budget_seconds,
+                now=now,
+                marker=_marker,
+            )
+            results.append(
+                {
+                    "candidate_key": key,
+                    "task_id": record.task_id,
+                    "phase": T24_DELEGATION_PHASE,
+                    "status": record.status.value,
+                    "requested_model": record.requested_model,
+                    "effective_model": record.effective_model,
+                    "fallback_used": record.fallback_used,
+                    "validation_result": record.validation_result,
+                }
+            )
+        return {
+            "command": "k3-dispatch",
+            "workflow_id": wf,
+            "manifest_run_id": run_id,
+            "batch_keys": list(view.batch_keys),
+            "quarantined": quarantined,
+            "reconciled": reconciled,
+            "marker_repaired": marker_repaired,
+            "results": results,
+            "remote_writes_allowed": False,
+        }
+
     def scan_note(
         self,
         *,
@@ -608,6 +954,30 @@ class CodexTraderApp:
         scheduling state, never touches a remote service."""
 
         service = self._operations_builder(self, 48)
+        # Issue #96: when K3 T-24 routing is enabled, a `completed`
+        # marker is only valid with a matching COMPLETED_VALID
+        # delegation receipt — parent-session direct research is not a
+        # success path. Fail closed (routing invariant violation)
+        # instead of letting the cron GLM silently complete candidates.
+        from trader.k3_dispatch import (
+            candidate_has_valid_delegation_receipt,
+            k3_t24_enabled,
+        )
+
+        if stage == "completed" and k3_t24_enabled(self.config):
+            view = service.scan_batch_view(workflow_id, now=self._wall_clock())
+            if view is not None and not candidate_has_valid_delegation_receipt(
+                run_id=view.manifest_run_id,
+                candidate_key=candidate_key,
+                runs_dir=self.runs_dir,
+                research_dir=view.research_dir,
+                workflow_id=workflow_id,
+            ):
+                raise ValueError(
+                    "k3-on routing invariant: refusing completed marker "
+                    f"for {candidate_key} without a COMPLETED_VALID "
+                    "delegation receipt (issue #96)"
+                )
         payload = service.record_scan_research_marker(
             workflow_id,
             candidate_key=candidate_key,
@@ -2103,6 +2473,26 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     scan_note.add_argument("--json", action="store_true")
 
+    k3_dispatch_parser = subcommands.add_parser(
+        "k3-dispatch",
+        help=(
+            "issue #96: deterministically run the k3-on T-24 "
+            "specialist delegation batch for one workflow (envelope "
+            "→ spawn → validate → promote → ledger, fail-closed)"
+        ),
+    )
+    k3_dispatch_parser.add_argument(
+        "--workflow",
+        help="the workflow whose T-24 batch to dispatch (default: latest active)",
+    )
+    k3_dispatch_parser.add_argument(
+        "--budget-seconds",
+        type=int,
+        default=600,
+        help="per-candidate specialist time budget in seconds (default 600)",
+    )
+    k3_dispatch_parser.add_argument("--json", action="store_true")
+
     diagnostics = subcommands.add_parser(
         "diagnostics", help="show structured operations diagnostics"
     )
@@ -2276,6 +2666,11 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         )
     if args.command == "scan-progress":
         return app.scan_progress(workflow_id=args.workflow)
+    if args.command == "k3-dispatch":
+        return app.k3_dispatch(
+            workflow_id=args.workflow,
+            budget_seconds=args.budget_seconds,
+        )
     if args.command == "scan-note":
         return app.scan_note(
             workflow_id=args.workflow,
