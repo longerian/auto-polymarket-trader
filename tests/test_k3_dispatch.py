@@ -1797,3 +1797,134 @@ def test_issue99_r2_crash5_staging_and_final_conflict_never_promotes(tmp_path):
     assert record.status is DelegationStatus.COMPLETED_INVALID
     assert record.error_class == "reconciled_auth_conflict"
     assert not (research_dir / ".staging" / "epl-a-b.json").is_file()
+
+
+# --- R2-P1-BLOCKER (review 5031664513): recovery observability ----------
+
+
+def test_issue99_r3_attempt1_recovery_then_retry_valid_reports_true(tmp_path):
+    """Regression 1: attempt-1 authoritative recovery -> invalid ->
+    attempt-2 normal staging valid => task-level artifact_recovery_used
+    must be TRUE (any-attempt semantics), not hidden by the terminal
+    attempt-2 lookup."""
+    research_dir = tmp_path / "research"
+
+    invalid = json.dumps({"market_id": "market-1", "garbage": True})
+    valid = json.dumps(_valid_research_payload("market-1"))
+
+    class _RecoveryThenRetry:
+        def __init__(self):
+            self.round = 0
+
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            self.round += 1
+            envelope = json.loads(
+                Path(message_path).read_text(encoding="utf-8").split("\n", 1)[1]
+            )
+            if self.round == 1:
+                # miswrite authoritative (invalid payload)
+                authoritative = Path(envelope["output_path"]).parent.parent / (
+                    Path(envelope["output_path"]).name
+                )
+                authoritative.parent.mkdir(parents=True, exist_ok=True)
+                authoritative.write_text(invalid, encoding="utf-8")
+                return SimpleNamespace(
+                    returncode=0,
+                    effective_model=K3_MODEL_REF,
+                    fallback_used=False,
+                    fallback_layer=FallbackLayer.NONE,
+                    fallback_reason=None,
+                    raw_trace={},
+                )
+            # round 2: GLM retry writes staging CORRECTLY (no recovery)
+            staging = Path(envelope["output_path"])
+            staging.parent.mkdir(parents=True, exist_ok=True)
+            staging.write_text(valid, encoding="utf-8")
+            return SimpleNamespace(
+                returncode=0,
+                effective_model=GLM_FALLBACK_MODEL_REF,
+                fallback_used=True,
+                fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+                fallback_reason=None,
+                raw_trace={},
+            )
+
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=_RecoveryThenRetry(),
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    # attempt-level: 1=True, 2=False; task-level must OR to True
+    from trader.k3_dispatch import attempt_recovery_used, task_recovery_used
+
+    task_id = t24_task_id("run-1", "epl-a-b")
+    assert attempt_recovery_used(
+        runs_dir=tmp_path / "runs", run_id="run-1", task_id=task_id, attempt=1
+    )
+    assert not attempt_recovery_used(
+        runs_dir=tmp_path / "runs", run_id="run-1", task_id=task_id, attempt=2
+    )
+    assert task_recovery_used(
+        runs_dir=tmp_path / "runs", run_id="run-1", task_id=task_id
+    )
+
+
+def test_issue99_r3_crash_reconcile_marks_sidecar_and_flag(tmp_path):
+    """Regression 2: crash authoritative-only reconciliation => the
+    selected attempt sidecar carries artifact_recovery_used=true AND
+    task_recovery_used() is true (gate reconciled[] consumers)."""
+    runs_dir, research_dir = _crash_fixture(
+        tmp_path, attempt=1, effective_model=K3_MODEL_REF,
+        fallback_layer=FallbackLayer.NONE, provenance_absent=True,
+    )
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.error_class == "reconciled_recovered_promoted"
+    from trader.k3_dispatch import (
+        attempt_recovery_used,
+        task_recovery_used,
+    )
+
+    task_id = t24_task_id("run-1", "epl-a-b")
+    assert attempt_recovery_used(
+        runs_dir=runs_dir, run_id="run-1", task_id=task_id, attempt=1
+    )
+    assert task_recovery_used(
+        runs_dir=runs_dir, run_id="run-1", task_id=task_id
+    )
+
+
+def test_issue99_r3_clean_staging_only_reports_false(tmp_path):
+    """Regression 3: clean staging-only success (both attempts absent
+    recovery) => task-level artifact_recovery_used is False."""
+    research_dir = tmp_path / "research"
+    spawn = _WritingSpawn(
+        json.dumps(_valid_research_payload("market-1")), _k3_trace()
+    )
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    from trader.k3_dispatch import task_recovery_used
+
+    assert not task_recovery_used(
+        runs_dir=tmp_path / "runs",
+        run_id="run-1",
+        task_id=t24_task_id("run-1", "epl-a-b"),
+    )

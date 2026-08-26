@@ -531,6 +531,28 @@ def attempt_recovery_used(
     return bool(identity and identity.get("artifact_recovery_used"))
 
 
+def task_recovery_used(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+) -> bool:
+    """R2-P1-BLOCKER: task-level ANY-ATTEMPT recovery semantics.
+
+    The canary-facing ``artifact_recovery_used`` field must be true
+    when ANY dispatched attempt (K3 attempt-1 or GLM semantic-retry
+    attempt-2) used the defensive recovery guard — e.g. an attempt-1
+    authoritative miswrite recovery followed by a clean attempt-2
+    staging success still counts as recovery-used for rollout
+    acceptance."""
+    return any(
+        attempt_recovery_used(
+            runs_dir=runs_dir, run_id=run_id, task_id=task_id, attempt=a
+        )
+        for a in (1, 2)
+    )
+
+
 def _spawn_wrapped(
     spawn: Callable[..., SpawnOutcome],
     task_id: str,
@@ -1227,6 +1249,15 @@ def reconcile_terminal_accounting(
         # => fail closed, quarantine the artifact.
         absent_flag = identity.get("pre_spawn_authoritative_absent")
         if absent_flag is True:
+            # R2-P1-BLOCKER: mark the selected attempt's sidecar — a
+            # reconciled authoritative-only path is recovery from the
+            # canary's perspective, never a clean normal-path sample.
+            _mark_attempt_recovery(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                attempt=attempt,
+            )
             # deterministic recovery: route the file back through the
             # SAME staging validation/promote path — never accept it
             # directly as valid.
