@@ -43,6 +43,7 @@ framework, no provider HTTP clients.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from dataclasses import dataclass
 from datetime import datetime, UTC
@@ -88,7 +89,12 @@ ROUTING_VIOLATION_DIRNAME = ".routing-violations"
 _ENVELOPE_HEADER = (
     "You are the polymarket-specialist agent. Execute this bounded "
     "T-24 research task per openclaw/prompts/specialist-delegation.md. "
-    "Write your ONLY output artifact to the staging output_path below. "
+    "Write your ONLY output artifact to the exact staging output_path "
+    "below (an absolute path). Do not write to the authoritative "
+    "research/<candidate-key>.json path under any circumstance: any "
+    "generic repo instruction that names research/<candidate-key>.json "
+    "as the save location does NOT apply to this delegated specialist "
+    "task — the envelope output_path is the single write authority. "
     "Do not touch any other file, do not spawn subagents, do not run "
     "trading or configuration commands.\n"
 )
@@ -175,7 +181,9 @@ def build_t24_envelope(
     parent does not compose it by hand).
     """
     task_id = t24_task_id(run_id, candidate.candidate_key)
-    staging = research_staging_path(research_dir, candidate.candidate_key)
+    # #99 P0-2: hand the specialist an ABSOLUTE resolved staging path so
+    # a different specialist cwd can never reinterpret a relative path.
+    staging = research_staging_path(research_dir, candidate.candidate_key).resolve()
     deadline = candidate.kickoff_utc.timestamp() - 60
     envelope = {
         "task_id": task_id,
@@ -459,8 +467,12 @@ def delegate_t24_candidate(
     now = now or datetime.now(UTC)
     task_id = t24_task_id(run_id, candidate.candidate_key)
     ledger = default_ledger_path(runs_dir, run_id)
-    staging = research_staging_path(research_dir, candidate.candidate_key)
-    final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
+    staging = research_staging_path(research_dir, candidate.candidate_key).resolve()
+    final_path = (Path(research_dir) / f"{candidate.candidate_key}.json").resolve()
+    # #99 P0-3: provenance snapshot for defensive authoritative-miswrite
+    # recovery — taken BEFORE any dispatch, so only a file that appears
+    # during THIS dispatch window can ever be recovered.
+    authoritative_preexisting = final_path.is_file()
 
     _, message_path = build_t24_envelope(
         run_id=run_id,
@@ -541,6 +553,27 @@ def delegate_t24_candidate(
             error_class = "spawn_identity_untrusted"
             if staging.is_file():
                 discard_staged_research(staging)
+            break
+        # #99 P0-3: defensive recovery for an authoritative miswrite —
+        # ONLY when the authoritative file did NOT exist before this
+        # dispatch (provenance gate). A pre-existing authoritative file
+        # plus a missing staging artifact stays a routing violation.
+        if not staging.is_file() and final_path.is_file():
+            if authoritative_preexisting:
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                error_class = "staging_missing_preexisting"
+                break
+            # new file inside this dispatch window → recover to staging
+            staging.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(final_path, staging)
+        elif staging.is_file() and final_path.is_file() and not authoritative_preexisting:
+            # both appeared inside this dispatch window — provenance is
+            # ambiguous, fail closed with no guessing. The stray
+            # authoritative write is left for the routing-violation
+            # quarantine machinery (no receipt can ever reference it).
+            discard_staged_research(staging)
+            terminal_status = DelegationStatus.COMPLETED_INVALID
+            error_class = "staging_authoritative_ambiguous"
             break
         if not staging.is_file():
             terminal_status = DelegationStatus.COMPLETED_INVALID

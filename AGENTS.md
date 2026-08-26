@@ -48,6 +48,12 @@ Prefer the auditable daily workflow for normal operation:
 ```text
 python trader.py daily-prepare --hours 48
 the research agent (OpenClaw by default) writes runs/<RUN_ID>/research/*.json
+  (EXCEPTION: when a task is delegated to the polymarket-specialist
+  under the k3_specialists contract, the specialist writes ONLY the
+  envelope's exact staging output_path — runs/<RUN_ID>/research/.staging/<candidate-key>.json
+  — and the deterministic dispatcher validates and promotes it to the
+  authoritative path. Generic authoritative-path write instructions
+  never apply to a delegated specialist task.)
 python trader.py daily-finalize --run RUN_ID
 ```
 
