@@ -807,6 +807,7 @@ class CodexTraderApp:
 
         from trader.k3_dispatch import (
             T24_DELEGATION_PHASE,
+            attempt_recovery_used,
             candidate_has_valid_delegation_receipt,
             dangling_spawned_tasks,
             delegate_t24_candidate,
@@ -926,6 +927,18 @@ class CodexTraderApp:
                     "effective_model": record.effective_model,
                     "fallback_used": record.fallback_used,
                     "validation_result": record.validation_result,
+                    # #99 machine-readable recovery provenance (NOT a
+                    # terminal status): canary acceptance asserts
+                    # artifact_recovery_used == 0 before #90 resumes.
+                    "artifact_recovery_used": attempt_recovery_used(
+                        runs_dir=self.runs_dir,
+                        run_id=run_id,
+                        task_id=record.task_id,
+                        attempt=2
+                        if record.fallback_layer is not None
+                        and record.fallback_layer.value == "semantic_retry"
+                        else 1,
+                    ),
                 }
             )
         return {

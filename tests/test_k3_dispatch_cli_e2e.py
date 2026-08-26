@@ -342,10 +342,25 @@ def test_k3_dispatch_reconciles_already_promoted_crash(tmp_path, capsys, monkeyp
     research_dir = actions.run_dir / "research"
     research_dir.mkdir(parents=True, exist_ok=True)
 
-    # Simulate the crash window: spawn identity sidecar says GLM
-    # fallback, artifact already promoted, SPAWNED row dangling.
+    # Simulate the crash window: the real dispatcher layout —
+    # attempt-1 sidecar holds pre-spawn provenance (authoritative
+    # absent) MERGED with the GLM fallback execution identity
+    # (R2 P0-3b), artifact already promoted, SPAWNED row dangling.
     task_id = t24_task_id(run_id, "m001")
-    _persist_spawn_identity(
+    from trader.k3_dispatch import (
+        _merge_execution_identity,
+        _persist_pre_spawn_provenance,
+    )
+
+    _persist_pre_spawn_provenance(
+        runs_dir=tmp_path / "runs",
+        run_id=run_id,
+        task_id=task_id,
+        authoritative_absent=True,
+        authoritative_stat=None,
+        attempt=1,
+    )
+    _merge_execution_identity(
         runs_dir=tmp_path / "runs",
         run_id=run_id,
         task_id=task_id,
@@ -357,6 +372,7 @@ def test_k3_dispatch_reconciles_already_promoted_crash(tmp_path, capsys, monkeyp
             fallback_reason=None,
             raw_trace={},
         ),
+        attempt=1,
     )
     (research_dir / "m001.json").write_text(
         json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
