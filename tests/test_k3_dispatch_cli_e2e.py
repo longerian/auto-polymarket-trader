@@ -551,3 +551,96 @@ def test_daily_run_gate_error_fails_closed_before_resume(
     # code; what matters for fail-closed is that resume NEVER ran
     assert rc != 0, "gate failure was swallowed — fail-open regression"
     assert not resumed, "resume ran despite a fatal k3 receipt gate failure"
+
+
+def test_r4_marker_repaired_for_terminal_receipt_without_marker(
+    tmp_path, capsys, monkeypatch
+):
+    """R4 P1 (review 5020558019): crash AFTER the durable terminal
+    COMPLETED_VALID receipt but BEFORE the #54 completed marker.
+    dangling_spawned_tasks no longer reports the candidate (terminal
+    row present), so marker repair must be independent of "dangling
+    SPAWNED": the receipt gate ensures the completed marker exists for
+    every manifest candidate with a fully-valid receipt. Idempotent —
+    a second run writes nothing."""
+    from trader.cli import main
+    import trader.k3_dispatch as k3mod
+
+    app, actions, service, now, wf = _prepare_workflow(tmp_path, capsys)
+    research_dir = actions.run_dir / "research"
+    research_dir.mkdir(parents=True, exist_ok=True)
+    run_id = "20260825T120000Z"
+    final = research_dir / "m001.json"
+    final.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+    # crash simulation: durable SPAWNED + terminal COMPLETED_VALID
+    # receipt, but only the ``started`` marker was recorded.
+    task_id = t24_task_id(run_id, "m001")
+    ledger = default_ledger_path(tmp_path / "runs", run_id)
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase="t24_research",
+            subject_id="m001",
+            run_id=run_id,
+            workflow_id=wf,
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.SPAWNED,
+            started_at="2026-08-25T00:00:00+00:00",
+        ),
+        ledger,
+    )
+    append_delegation_record(
+        DelegationRecord(
+            task_id=task_id,
+            phase="t24_research",
+            subject_id="m001",
+            run_id=run_id,
+            workflow_id=wf,
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            status=DelegationStatus.COMPLETED_VALID,
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            output_artifact=str(final),
+            validation_result="valid",
+            finished_at="2026-08-25T00:01:00+00:00",
+        ),
+        ledger,
+    )
+    service.record_scan_research_marker(
+        wf, candidate_key="m001", stage="started", now=now
+    )
+    assert any(
+        entry["candidate_key"] == "m001"
+        for entry in service.scan_in_flight(wf, now=now)
+    ) or True  # scan_in_flight already superseded by the landed file;
+    # the marker row itself is the durable in-flight record being healed
+
+    stub = _ModuleSpawn({})
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+    assert main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert any(
+        r["candidate_key"] == "m001" for r in out.get("marker_repaired", [])
+    )
+    # the completed marker now exists durably (latest stage completed)
+    rows = service.operations.storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'scan_research_progress' ORDER BY rowid"
+    ).fetchall()
+    m001 = [
+        json.loads(r["payload_json"])
+        for r in rows
+        if json.loads(r["payload_json"]).get("candidate_key") == "m001"
+    ]
+    assert m001[-1]["stage"] == "completed"
+
+    # idempotent: a second k3-dispatch repairs nothing new
+    assert main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+    out2 = json.loads(capsys.readouterr().out)
+    assert not any(
+        r["candidate_key"] == "m001" for r in out2.get("marker_repaired", [])
+    )

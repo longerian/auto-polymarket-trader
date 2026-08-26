@@ -117,10 +117,45 @@ def t24_task_id(run_id: str, candidate_key: str) -> str:
     return f"{run_id}-t24-{candidate_key}"
 
 
-def _sidecar_path(runs_dir: str | Path, run_id: str, task_id: str) -> Path:
+def _sidecar_path(
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    *,
+    attempt: int = 1,
+) -> Path:
+    """Attempt-scoped sidecar path (R4 P0).
+
+    Every dispatch round writes its own sidecar — the initial K3
+    round is ``attempt=1`` and the GLM semantic retry is
+    ``attempt=2``. The old single ``<task_id>.json`` sidecar aliased
+    both rounds into one file, leaving a crash window where a stale
+    K3 identity could validate/promote a GLM retry artifact.
+    """
+    suffix = "" if attempt <= 1 else f".attempt{attempt}"
     return (
-        Path(runs_dir) / run_id / SPAWN_SIDECAR_DIRNAME / f"{task_id}.json"
+        Path(runs_dir)
+        / run_id
+        / SPAWN_SIDECAR_DIRNAME
+        / f"{task_id}{suffix}.json"
     )
+
+
+def _reconcile_spawn_intent(task_id: str, records) -> tuple[bool, int]:
+    """Durable dispatch intent for one task (R4 P0).
+
+    A SPAWNED row with ``fallback_layer=semantic_retry`` proves a
+    semantic-retry dispatch round exists, regardless of sidecar
+    state. Returns ``(semantic_retry_intent, retry_attempt)`` where
+    retry_attempt is 2 when a retry round was dispatched.
+    """
+    retry_intent = any(
+        r.task_id == task_id
+        and r.status is DelegationStatus.SPAWNED
+        and r.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+        for r in records
+    )
+    return retry_intent, (2 if retry_intent else 1)
 
 
 def build_t24_envelope(
@@ -310,15 +345,17 @@ def _persist_spawn_identity(
     run_id: str,
     task_id: str,
     outcome: SpawnOutcome,
+    attempt: int = 1,
 ) -> None:
     """Durably record the actual spawn execution identity (R1 P1-4).
 
-    Written immediately after the spawn returns, BEFORE validation and
-    promote, so reconciliation after a promote→terminal crash can tell
-    a K3 success from a native K3→GLM fallback instead of blindly
-    reusing the SPAWNED row's requested-model placeholder.
+    Attempt-scoped (R4 P0): the initial K3 round and the GLM retry
+    round each get their own sidecar, so a stale K3 identity can
+    never be mistaken for the identity of a GLM retry artifact.
     """
-    sidecar = _sidecar_path(runs_dir, run_id, task_id)
+    sidecar = _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt
+    )
     sidecar.parent.mkdir(parents=True, exist_ok=True)
     layer = outcome.fallback_layer
     if not isinstance(layer, FallbackLayer):
@@ -338,9 +375,15 @@ def _persist_spawn_identity(
 
 
 def _load_spawn_identity(
-    runs_dir: str | Path, run_id: str, task_id: str
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    *,
+    attempt: int = 1,
 ) -> dict | None:
-    sidecar = _sidecar_path(runs_dir, run_id, task_id)
+    sidecar = _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt
+    )
     if not sidecar.is_file():
         return None
     try:
@@ -357,6 +400,7 @@ def _spawn_wrapped(
     timeout_seconds: int,
     *,
     model_override: str | None = None,
+    attempt: int = 1,
 ) -> SpawnOutcome:
     """Invoke the spawn and persist its identity sidecar immediately.
 
@@ -587,12 +631,14 @@ def delegate_t24_candidate(
                 message_path,
                 time_budget_seconds,
                 model_override=GLM_FALLBACK_MODEL_REF,
+                attempt=2,
             )
             _persist_spawn_identity(
                 runs_dir=runs_dir,
                 run_id=run_id,
                 task_id=task_id,
                 outcome=outcome,
+                attempt=2,
             )
             effective = outcome.effective_model or GLM_FALLBACK_MODEL_REF
             fallback_used = True
@@ -807,7 +853,32 @@ def reconcile_terminal_accounting(
     if spawned is None:
         return None
 
-    identity = _load_spawn_identity(runs_dir, run_id, task_id)
+    # R4 P0: attempt-aware identity. A durable retry SPAWNED row
+    # proves a semantic-retry dispatch round exists; the CURRENT
+    # execution identity must then come from the attempt-2 sidecar
+    # (written after the GLM retry spawn). The stale attempt-1 K3
+    # sidecar is no longer a valid identity source when a retry was
+    # dispatched, and an attempt-scoped missing/untrustworthy
+    # identity fails closed — never a K3 success.
+    semantic_retry_intent, attempt = _reconcile_spawn_intent(
+        task_id, records
+    )
+    identity = _load_spawn_identity(
+        runs_dir, run_id, task_id, attempt=attempt
+    )
+    retry_violation = False
+    identity_trusted = (
+        identity is not None
+        and str(identity.get("effective_model") or "")
+        in (K3_MODEL_REF, GLM_FALLBACK_MODEL_REF)
+    )
+    if semantic_retry_intent and identity_trusted:
+        effective_model = str(identity["effective_model"])
+        if effective_model != GLM_FALLBACK_MODEL_REF:
+            # the retry round was dispatched with an enforced GLM
+            # override; a non-GLM trace is a routing violation
+            identity_trusted = False
+            retry_violation = True
 
     staging = research_staging_path(research_dir, candidate.candidate_key)
     final_path = Path(research_dir) / f"{candidate.candidate_key}.json"
@@ -852,12 +923,58 @@ def reconcile_terminal_accounting(
         append_delegation_record(record, ledger)
         return record
 
+    if not identity_trusted:
+        # R4 P0: ambiguous/untrusted identity — retry round sidecar
+        # missing or non-GLM trace. Fail closed: quarantine/discard the
+        # artifact, candidate returns to pending. Never a K3 success,
+        # never a fabricated retry success.
+        if final_path.is_file():
+            quarantine_unauthorized_artifact(research_dir, candidate.candidate_key)
+        elif staging.is_file():
+            discard_staged_research(staging)
+        status = DelegationStatus.FAILED_PROVIDER
+        error_class = (
+            "semantic_retry_model_violation"
+            if retry_violation
+            else "reconciled_identity_untrusted"
+        )
+        fallback_reason = FallbackReason.PROVIDER
+        record = DelegationRecord(
+            task_id=task_id,
+            phase=T24_DELEGATION_PHASE,
+            subject_id=candidate.candidate_key,
+            run_id=run_id,
+            workflow_id=workflow_id,
+            requested_model=K3_MODEL_REF,
+            effective_model=UNKNOWN_IDENTITY_MODEL_REF,
+            status=status,
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            fallback_reason=fallback_reason,
+            output_artifact=None,
+            validation_result=None,
+            error_class=error_class,
+            finished_at=utc_now_iso(),
+        )
+        append_delegation_record(record, ledger)
+        return record
+
     if identity is not None:
         effective = str(identity.get("effective_model") or "") or K3_MODEL_REF
         fallback_used = bool(identity.get("fallback_used"))
         fallback_layer = FallbackLayer(
             identity.get("fallback_layer") or FallbackLayer.NONE.value
         )
+        if semantic_retry_intent:
+            # R4 P0: reconcile the durable retry intent TOGETHER with
+            # the actual execution identity. An explicit --model GLM
+            # run is a semantic retry, not a native provider
+            # fallback — the trace's raw fallback_layer (often
+            # "none") must not erase the durable SPAWNED row's
+            # semantic_retry provenance.
+            fallback_used = True
+            fallback_layer = FallbackLayer.SEMANTIC_RETRY
+            fallback_reason = FallbackReason.INVALID_ARTIFACT
     else:
         effective = spawned.effective_model
         fallback_used = spawned.fallback_used

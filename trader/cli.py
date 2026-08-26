@@ -672,11 +672,11 @@ class CodexTraderApp:
         )
 
         if not k3_t24_enabled(self.config):
-            return {"reconciled": [], "quarantined": []}
+            return {"reconciled": [], "quarantined": [], "marker_repaired": []}
 
         view = service.scan_batch_view(workflow_id, now=now)
         if view is None:
-            return {"reconciled": [], "quarantined": []}
+            return {"reconciled": [], "quarantined": [], "marker_repaired": []}
 
         from trader.operations_models import WorkflowStage as _Stage
 
@@ -684,7 +684,7 @@ class CodexTraderApp:
             workflow_id, _Stage.SCANNED, "prepare_t24"
         )
         if prepared is None or prepared.output is None:
-            return {"reconciled": [], "quarantined": []}
+            return {"reconciled": [], "quarantined": [], "marker_repaired": []}
         from trader.daily import DailyManifest
 
         manifest = DailyManifest.model_validate(
@@ -731,6 +731,34 @@ class CodexTraderApp:
                     }
                 )
 
+        # R4 P1 (review 5020558019): marker repair must be independent
+        # of "dangling SPAWNED". A crash between the durable terminal
+        # receipt and the #54 completed marker leaves the candidate
+        # observably in flight forever (any non-SPAWNED terminal row
+        # removes it from dangling_spawned_tasks). For EVERY manifest
+        # candidate with a fully-valid receipt, idempotently ensure
+        # the completed marker exists (no-op when already closed or
+        # never opened).
+        marker_repaired: list[dict[str, Any]] = []
+        if marker is not None and hasattr(
+            service, "ensure_scan_completed_marker"
+        ):
+            for key in sorted(by_key):
+                if not candidate_has_valid_delegation_receipt(
+                    run_id=run_id,
+                    candidate_key=key,
+                    runs_dir=self.runs_dir,
+                    research_dir=research_dir,
+                    workflow_id=workflow_id,
+                ):
+                    continue
+                if service.ensure_scan_completed_marker(
+                    workflow_id,
+                    candidate_key=key,
+                    now=self._wall_clock(),
+                ):
+                    marker_repaired.append({"candidate_key": key})
+
         # R1 P0-2: routing invariant enforced at the authoritative
         # completion path — any manifest candidate whose authoritative
         # research file exists WITHOUT a fully-valid K3 receipt is
@@ -757,7 +785,11 @@ class CodexTraderApp:
                     "reason": "no_valid_k3_delegation_receipt",
                 }
             )
-        return {"reconciled": reconciled, "quarantined": quarantined}
+        return {
+            "reconciled": reconciled,
+            "quarantined": quarantined,
+            "marker_repaired": marker_repaired,
+        }
 
     def k3_dispatch(
         self,
@@ -857,6 +889,7 @@ class CodexTraderApp:
         )
         reconciled = gate["reconciled"]
         quarantined = gate["quarantined"]
+        marker_repaired = gate.get("marker_repaired", [])
 
         # Refresh the batch view after quarantine + reconciliation so
         # the dispatch batch reflects the true pending set.
@@ -902,6 +935,7 @@ class CodexTraderApp:
             "batch_keys": list(view.batch_keys),
             "quarantined": quarantined,
             "reconciled": reconciled,
+            "marker_repaired": marker_repaired,
             "results": results,
             "remote_writes_allowed": False,
         }

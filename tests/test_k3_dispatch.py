@@ -879,3 +879,233 @@ def test_semantic_retry_at_most_once_from_durable_history(tmp_path: Path) -> Non
     assert record.error_class == "schema_invalid_retry_already_used"
     # exactly ONE spawn round — no second retry
     assert len(spawn.calls) == 1
+
+
+# --- R4 (review 5020558019): attempt-aware identity + marker healing ---
+
+
+def _append_rows(rows, ledger) -> None:
+    from trader.delegation import append_delegation_record
+
+    for row in rows:
+        append_delegation_record(row, ledger)
+
+
+def _spawned_row(task_id: str, started_at: str, **overrides):
+    base = dict(
+        task_id=task_id,
+        phase="t24_research",
+        subject_id="epl-a-b",
+        run_id="run-1",
+        workflow_id="wf-1",
+        requested_model=K3_MODEL_REF,
+        effective_model=K3_MODEL_REF,
+        status=DelegationStatus.SPAWNED,
+        started_at=started_at,
+    )
+    base.update(overrides)
+    return DelegationRecord(**base)
+
+
+def test_r4_stale_k3_sidecar_retry_crash_never_recovers_as_k3(
+    tmp_path: Path,
+) -> None:
+    """R4 P0 crash regression 1: initial K3 sidecar durable (attempt-1),
+    retry SPAWNED row durable, GLM retry produced a valid staging
+    artifact, parent killed BEFORE the retry identity sidecar is
+    written. Reconciliation must NEVER recover this as a K3 success —
+    the only durable identity (attempt-1 sidecar) belongs to the
+    INVALID K3 round, not the retry artifact."""
+    from trader.k3_dispatch import (
+        _persist_spawn_identity,
+        research_staging_path,
+    )
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    ledger = default_ledger_path(runs_dir, "run-1")
+    _append_rows(
+        [
+            _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+            _spawned_row(
+                task_id,
+                "2026-08-25T00:01:00+00:00",
+                effective_model=GLM_FALLBACK_MODEL_REF,
+                fallback_used=True,
+                fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+                fallback_reason=FallbackReason.INVALID_ARTIFACT,
+                validation_result="invalid",
+                error_class="schema_invalid_semantic_retry",
+            ),
+        ],
+        ledger,
+    )
+    # stale attempt-1 K3 sidecar only; attempt-2 sidecar missing (crash)
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+        attempt=1,
+    )
+    # the GLM retry round DID write a valid staging artifact
+    staging = research_staging_path(research_dir, "epl-a-b")
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class in (
+        "reconciled_identity_untrusted",
+        "reconciled_identity_unknown",
+    )
+    assert record.effective_model == UNKNOWN_IDENTITY_MODEL_REF
+    # the ambiguous artifact was discarded — never promoted
+    assert not staging.is_file()
+    final = research_dir / "epl-a-b.json"
+    assert not final.is_file()
+    # and it did NOT count as a K3/valid receipt
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+        workflow_id="wf-1",
+    )
+
+
+def test_r4_retry_with_glm_sidecar_recovers_as_semantic_retry(
+    tmp_path: Path,
+) -> None:
+    """R4 P0 crash regression 2: retry SPAWNED row + durable GLM
+    identity sidecar (attempt-2) + valid promoted artifact → recovery
+    is COMPLETED_VALID with effective_model=zai/glm-5.2,
+    fallback_used=true, fallback_layer=semantic_retry — including when
+    the raw trace's fallback_layer is 'none' (an explicit --model GLM
+    run is a semantic retry, not a native provider fallback)."""
+    from trader.k3_dispatch import _persist_spawn_identity
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    ledger = default_ledger_path(runs_dir, "run-1")
+    _append_rows(
+        [
+            _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+            _spawned_row(
+                task_id,
+                "2026-08-25T00:01:00+00:00",
+                effective_model=GLM_FALLBACK_MODEL_REF,
+                fallback_used=True,
+                fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+                fallback_reason=FallbackReason.INVALID_ARTIFACT,
+                validation_result="invalid",
+                error_class="schema_invalid_semantic_retry",
+            ),
+        ],
+        ledger,
+    )
+    # durable attempt-2 GLM identity; raw trace fallback_layer 'none'
+    _persist_spawn_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            fallback_used=False,
+            fallback_layer="none",
+            fallback_reason=None,
+            raw_trace={},
+        ),
+        attempt=2,
+    )
+    final = research_dir / "epl-a-b.json"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    final.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+    assert record.fallback_used is True
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    assert record.fallback_reason is FallbackReason.INVALID_ARTIFACT
+    assert candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+        workflow_id="wf-1",
+    )
+
+
+def test_r4_delegate_retry_round_writes_attempt2_sidecar(
+    tmp_path: Path,
+) -> None:
+    """R4 P0 structural: the delegate lifecycle persists TWO distinct
+    sidecars — the initial K3 round at <task_id>.json and the GLM
+    semantic retry at <task_id>.attempt2.json (no aliasing)."""
+    from trader.k3_dispatch import _sidecar_path
+
+    runs_dir = tmp_path / "runs"
+    task_id = t24_task_id("run-1", "epl-a-b")
+
+    class _FlakyThenRetry(_WritingSpawn):
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
+            if kwargs.get("model_override"):
+                self.payload = json.dumps(
+                    _valid_research_payload("market-1")
+                )
+            else:
+                # initial K3 round writes an INVALID artifact
+                self.payload = json.dumps({"market_id": "wrong"})
+            return super().__call__(
+                task_id=task_id,
+                message_path=message_path,
+                timeout_seconds=timeout_seconds,
+                **kwargs,
+            )
+
+    spawn = _FlakyThenRetry(None, _k3_trace())
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=tmp_path / "research",
+        runs_dir=runs_dir,
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
+    attempt1 = _sidecar_path(runs_dir, "run-1", task_id, attempt=1)
+    attempt2 = _sidecar_path(runs_dir, "run-1", task_id, attempt=2)
+    assert attempt1.is_file() and attempt2.is_file()
+    assert attempt1 != attempt2
+    first = json.loads(attempt1.read_text(encoding="utf-8"))
+    second = json.loads(attempt2.read_text(encoding="utf-8"))
+    assert first["effective_model"] == K3_MODEL_REF
+    assert second["effective_model"] == GLM_FALLBACK_MODEL_REF
