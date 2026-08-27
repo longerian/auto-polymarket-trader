@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "updated_at": "2026-08-27T09:02:39Z",
- "note": "2026-08-27T09:02:39Z: boss-approved maintenance — 6 retired-league (MLS/MEX) pending lightly classified as match_variance; Craiova research_gap requeued for re-run; Benfica rotation entry upgraded to 未查 (sources verified). Remaining pending: 2 (incl. Osasuna-LaLiga + Craiova rerun).",
+ "updated_at": "2026-08-27T13:05:00Z",
+ "note": "2026-08-27 run: web search quota exhausted (Tavily 432) — no Hindsight source ladder possible; backlog (Osasuna, Craiova rerun) + new Lyon retained pending for next run.",
  "pending": [
   {
    "market_id": "3507994",
@@ -16,6 +16,13 @@
    "league": "uel",
    "added_at": "2026-08-27",
    "origin": "20260820-resolved；8/22 判 research_gap 但报告未落盘，2026-08-27 补录登记表(观察)后重跑"
+  },
+  {
+   "market_id": "3566700",
+   "title": "Olympique Lyonnais vs. Fenerbahçe SK",
+   "league": "ucl",
+   "added_at": "2026-08-27",
+   "origin": "20260826-resolved；research ranking home>draw>away low conf，实果 away（欧冠附加赛次回合）"
   }
  ],
  "analyzed": [
