@@ -745,3 +745,25 @@ class TestEvolutionSupervisionInvariant:
             db, tmp_path / "j", template_version="1", completion_state_path=state
         )
         return pending[0]
+
+    def test_hindsight_supervision_uses_resolutions_not_adjudication(self):
+        """§5 hindsight side: hindsight/missing-signal supervision derives
+        from market_resolutions (actual match outcomes), never from judge
+        silver or adjudication state — incomplete cases cannot contaminate
+        hindsight.  Locked via the authoritative prompt contract + module
+        audit: hindsight gap analysis compares research.ranking[0] against
+        market_resolutions.winning_outcome (daily-review.md §3a); no python
+        hindsight path reads silver/ or adjudication-state.json."""
+        # Hindsight consumer modules (gap analysis, delegation, config)
+        # must not read silver/ or adjudication state.  dual_judge.py and
+        # research_bench.py legitimately mention "hindsight" only for
+        # blind-packet no-hindsight leakage filtering (judge side), not as
+        # hindsight supervision consumers — excluded explicitly.
+        import trader.delegation, trader.config
+        import scripts.openclaw_delegation
+        for mod in (trader.delegation, trader.config, scripts.openclaw_delegation):
+            src = Path(mod.__file__).read_text(encoding="utf-8")
+            assert "silver" not in src, f"{mod.__name__} reads silver"
+            assert "adjudicat" not in src.lower(), (
+                f"{mod.__name__} reads adjudication state"
+            )
