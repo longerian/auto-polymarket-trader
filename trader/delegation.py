@@ -210,10 +210,15 @@ class DelegationRecord(BaseModel):
     fallback_layer: FallbackLayer = FallbackLayer.NONE
     fallback_reason: FallbackReason | None = None
     output_artifact: str | None = None
-    # Issue #108: durable pointer to the quarantined invalid artifact
-    # (diagnostic evidence), kept SEPARATE from output_artifact (which
-    # only ever names a promoted, authoritative output).
+    # Issue #108: durable pointer to the LAST quarantined invalid
+    # artifact (diagnostic evidence), kept SEPARATE from
+    # output_artifact (which only ever names a promoted authoritative
+    # output).
     quarantine_artifact: str | None = None
+    # R1 P0-4: EVERY quarantined attempt of this task must be durably
+    # reachable from accounting (no orphaned negative samples a
+    # cleanup pass cannot distinguish from garbage).
+    quarantine_artifacts: list[str] = []
     validation_result: str | None = None
     error_class: str | None = None
     resume_decision: str | None = None
@@ -547,8 +552,16 @@ def quarantine_invalid_research(
         return None
     task_dir = staging.parent / INVALID_QUARANTINE_DIRNAME / task_id
     task_dir.mkdir(parents=True, exist_ok=True)
+    # R1 P0-3: append-only — the same task_id CAN recur across scans
+    # (m013 was delegated five times), and two model runs are not
+    # byte-identical, so a fixed attempt-N path would overwrite earlier
+    # evidence. First occurrence keeps attempt-N.json; collisions get a
+    # deterministic next round suffix (r2, r3, ...).
     destination = task_dir / f"attempt-{attempt}.json"
-    # atomic rename; same-attempt re-quarantine replaces byte-identically
+    round_no = 2
+    while destination.exists():
+        destination = task_dir / f"attempt-{attempt}.r{round_no}.json"
+        round_no += 1
     staging.replace(destination)
     meta = {
         "quarantined_at": utc_now_iso(),

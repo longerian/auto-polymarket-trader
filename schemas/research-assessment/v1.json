@@ -85,6 +85,7 @@
           "title": "Evidence",
           "type": "object"
         },
+        "minItems": 1,
         "title": "Evidence",
         "type": "array"
       },
@@ -142,7 +143,8 @@
           }
         ],
         "title": "Ranking",
-        "type": "array"
+        "type": "array",
+        "uniqueItems": true
       },
       "researched_at": {
         "format": "date-time",
@@ -174,7 +176,7 @@
     ],
     "type": "object"
   },
-  "schema_hash": "sha256:6e5f6b24fe90bd0102dda332b164625315940a94e670e4e6abbaa3a430f4d086",
+  "schema_hash": "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
   "schema_id": "research-assessment",
   "schema_version": 1
 }

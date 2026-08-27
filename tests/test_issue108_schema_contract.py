@@ -19,6 +19,7 @@ Triage (ChatGPT, 2026-08-27) acceptance covered here:
 import json
 from datetime import datetime, UTC
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -414,3 +415,291 @@ def test_issue108_quarantine_invisible_to_authority(tmp_path: Path) -> None:
         research_dir=research_dir,
     )
     assert not (research_dir / "epl-a-b.json").exists()
+
+
+# --- R1 P0-1: producer contract must predict runtime acceptance -------
+
+
+def test_issue108_r1_schema_projects_runtime_constraints() -> None:
+    """The canonical schema-valid-but-runtime-invalid traps from R1:
+    duplicate ranking and empty evidence must be rejected by the
+    machine-readable contract itself (manual constraint check — no
+    jsonschema dependency, scope stays minimal)."""
+    schema = current_research_json_schema()
+    assert schema["properties"]["ranking"]["uniqueItems"] is True
+    assert schema["properties"]["evidence"]["minItems"] == 1
+
+    def _passes_projection(payload: dict) -> bool:
+        # minimal structural check mirroring the projection constraints
+        from trader.models import ResearchAssessment
+
+        ranking = payload.get("ranking")
+        if not (
+            isinstance(ranking, list)
+            and len(ranking) == 3
+            and len(set(ranking)) == 3
+        ):
+            return False
+        evidence = payload.get("evidence")
+        if not isinstance(evidence, list) or len(evidence) < 1:
+            return False
+        # full model-level shape check (the projection's basis)
+        try:
+            ResearchAssessment.model_validate(payload)
+        except Exception:
+            return False
+        return True
+
+    base = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    ok = json.loads(json.dumps(_valid_research_payload("market-1")))
+    dup_ranking = dict(ok, ranking=["home", "home", "draw"])
+    no_evidence = dict(ok, evidence=[])
+    assert _passes_projection(ok)
+    assert not _passes_projection(dup_ranking)
+    assert not _passes_projection(no_evidence)
+    assert not _passes_projection(base)  # the real m013 artifact
+
+
+def test_issue108_r1_envelope_carries_expected_market_id(tmp_path) -> None:
+    task_id, msg_path = build_t24_envelope(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(market_id="market-42"),
+        research_dir=tmp_path / "research",
+        time_budget_seconds=300,
+    )
+    envelope = json.loads(
+        msg_path.read_text(encoding="utf-8").split("\n", 1)[1]
+    )
+    assert envelope["output_constraints"]["expected_market_id"] == "market-42"
+
+
+# --- R1 P0-3: quarantine is append-only across occurrences -------------
+
+
+def test_issue108_r1_quarantine_append_only_across_occurrences(
+    tmp_path: Path,
+) -> None:
+    """Same task/attempt recurring across scans with DIFFERENT bytes:
+    every occurrence must survive (no overwrite)."""
+    staging = tmp_path / "research" / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    first = json.dumps({"occurrence": 1})
+    second = json.dumps({"occurrence": 2, "note": "different bytes"})
+    staging.write_text(first, encoding="utf-8")
+    q1 = quarantine_invalid_research(
+        staging, task_id="t-1", attempt=1, effective_model="kimi/k3",
+        error_class="schema_invalid",
+    )
+    staging.write_text(second, encoding="utf-8")
+    q2 = quarantine_invalid_research(
+        staging, task_id="t-1", attempt=1, effective_model="kimi/k3",
+        error_class="schema_invalid",
+    )
+    assert q1 != q2
+    assert q1.read_text(encoding="utf-8") == first
+    assert q2.read_text(encoding="utf-8") == second
+    assert q2.name == "attempt-1.r2.json"
+
+
+# --- R1 P0-4: every quarantined attempt durably referenced --------------
+
+
+def test_issue108_r1_all_quarantines_referenced_by_ledger(
+    tmp_path: Path,
+) -> None:
+    from trader.delegation import default_ledger_path, parse_ledger
+
+    research_dir = tmp_path / "research"
+    spawn = _WritingSpawn(_m013_payload(), _k3_trace())
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    # reference completeness: both attempts durably reachable
+    assert record.quarantine_artifacts and len(record.quarantine_artifacts) == 2
+    quarantine_dir = research_dir / ".staging" / ".invalid"
+    referenced = set()
+    ledger = default_ledger_path(tmp_path / "runs", "run-1")
+    for row in parse_ledger(ledger):
+        referenced.update(row.quarantine_artifacts)
+    on_disk = {
+        str(p)
+        for p in quarantine_dir.rglob("*.json")
+        if not p.name.endswith(".meta.json")
+    }
+    assert on_disk == referenced  # no orphans, no dangling references
+    assert all(Path(p).is_file() for p in referenced)
+
+
+# --- R1 P0-2: reconcile paths never unlink evidence ---------------------
+
+
+def test_issue108_r1_reconcile_invalid_staging_quarantines(tmp_path) -> None:
+    """Crash with a schema-invalid staged artifact + trusted identity:
+    reconcile must quarantine (not unlink) and classify truthfully."""
+    from trader.delegation import append_delegation_record, default_ledger_path
+    from trader.k3_dispatch import (
+        _merge_execution_identity,
+        _persist_pre_spawn_provenance,
+        reconcile_terminal_accounting,
+        t24_task_id,
+    )
+    from test_k3_dispatch import _spawned_row
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    append_delegation_record(
+        _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+        default_ledger_path(runs_dir, "run-1"),
+    )
+    _persist_pre_spawn_provenance(
+        runs_dir=runs_dir, run_id="run-1", task_id=task_id,
+        authoritative_absent=True, authoritative_stat=None, attempt=1,
+    )
+    _merge_execution_identity(
+        runs_dir=runs_dir, run_id="run-1", task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0, effective_model="kimi/k3", fallback_used=False,
+            fallback_layer="none", fallback_reason=None, raw_trace={},
+        ),
+        attempt=1,
+    )
+    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.error_class == "reconciled_schema_invalid"
+    assert not staging.exists()  # moved, not unlinked
+    quarantined = [
+        p
+        for p in (research_dir / ".staging" / ".invalid").rglob("attempt-*.json")
+        if not p.name.endswith(".meta.json")
+    ]
+    assert len(quarantined) == 1
+    assert quarantined[0].read_text(encoding="utf-8") == _m013_payload()
+    assert str(quarantined[0]) in record.quarantine_artifacts
+
+
+def test_issue108_r1_reconcile_identity_unknown_keeps_evidence(
+    tmp_path,
+) -> None:
+    """Staging output + missing execution identity: quarantined for
+    audit, never unlinked (R1 P0-2 fourth bullet)."""
+    from trader.delegation import append_delegation_record, default_ledger_path
+    from trader.k3_dispatch import (
+        reconcile_terminal_accounting,
+        t24_task_id,
+    )
+    from test_k3_dispatch import _spawned_row
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    append_delegation_record(
+        _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+        default_ledger_path(runs_dir, "run-1"),
+    )
+    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.error_class == "reconciled_identity_unknown"
+    assert not staging.exists()
+    quarantined = [
+        p
+        for p in (research_dir / ".staging" / ".invalid").rglob("attempt-*.json")
+        if not p.name.endswith(".meta.json")
+    ]
+    assert len(quarantined) == 1
+    assert str(quarantined[0]) in record.quarantine_artifacts
+
+
+# --- R1 P0-5: read-side OSError never counts as semantic invalid -------
+
+
+def test_issue108_r1_read_io_error_not_semantic_invalid(
+    tmp_path, monkeypatch
+) -> None:
+    import trader.k3_dispatch as k3
+    from trader.research import ResearchError
+
+    research_dir = tmp_path / "research"
+    spawn = _WritingSpawn(
+        json.dumps(_valid_research_payload("market-1")), _k3_trace()
+    )
+    calls = {"n": 0}
+
+    def _raising_promote(staging, final, market_id):
+        calls["n"] += 1
+        err = ResearchError("read error")
+        err.__cause__ = OSError("permission denied")
+        raise err
+
+    monkeypatch.setattr(k3, "promote_valid_research", _raising_promote)
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.error_class == "artifact_read_io_error"
+    assert calls["n"] == 1  # no semantic retry consumed
+    assert (research_dir / ".staging" / "epl-a-b.json").is_file()  # kept
+    assert record.quarantine_artifacts == []  # never quarantined as invalid
+
+
+# --- R1 P1: snapshot registry immutability ------------------------------
+
+
+def test_issue108_r1_snapshot_registry_immutable() -> None:
+    """Every retained snapshot must match its registered hash forever;
+    the CURRENT projection must match the current registered version."""
+    from trader.research_contract import (
+        RESEARCH_ASSESSMENT_CONTRACT_VERSION,
+        RESEARCH_SNAPSHOT_HASHES,
+        snapshot_path,
+    )
+
+    snapshot_dir = snapshot_path().parent
+    files = sorted(snapshot_dir.glob("v*.json"))
+    assert {f.stem.lstrip("v") for f in files} == {
+        str(v) for v in RESEARCH_SNAPSHOT_HASHES
+    }
+    import hashlib
+
+    for f in files:
+        version = int(f.stem.lstrip("v"))
+        data = json.loads(f.read_text(encoding="utf-8"))
+        assert data["schema_hash"] == RESEARCH_SNAPSHOT_HASHES[version]
+        canonical = json.dumps(
+            data["json_schema"], sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False,
+        )
+        assert (
+            "sha256:"
+            + hashlib.sha256(canonical.encode()).hexdigest()
+        ) == RESEARCH_SNAPSHOT_HASHES[version]
+    current = RESEARCH_SNAPSHOT_HASHES[RESEARCH_ASSESSMENT_CONTRACT_VERSION]
+    assert current == research_schema_hash()

@@ -331,6 +331,12 @@ def build_t24_envelope(
         "output_schema_version": descriptor["schema_version"],
         "output_schema_hash": descriptor["schema_hash"],
         "output_schema": descriptor["json_schema"],
+        # R1 P0-1: task-bound acceptance constraints that cannot live in
+        # the versioned schema (they differ per delegation): load_research
+        # enforces market_id == the requested market exactly.
+        "output_constraints": {
+            "expected_market_id": candidate.market_id,
+        },
         "authority_boundary": (
             "specialist has zero trading/config/scheduler authority"
         ),
@@ -828,6 +834,7 @@ def delegate_t24_candidate(
     validation_result: str | None = None
     output_artifact: str | None = None
     quarantine_artifact: str | None = None
+    quarantine_artifacts: list[str] = []
     error_class: str | None = None
     effective = outcome.effective_model
     fallback_used = outcome.fallback_used
@@ -912,11 +919,20 @@ def delegate_t24_candidate(
         try:
             promote_valid_research(staging, final_path, candidate.market_id)
         except ResearchError as exc:
+            if isinstance(exc.__cause__, OSError):
+                # R1 P0-5: read-side I/O failure (load_research wraps
+                # OSError into ResearchError WITH cause preserved) —
+                # this is NOT model semantic invalidity: no quarantine
+                # fiction, no semantic retry, artifact stays in place,
+                # fail closed pending.
+                terminal_status = DelegationStatus.COMPLETED_INVALID
+                error_class = "artifact_read_io_error"
+                break
             # deterministic research validation failure: producer wrote
             # output that violates the contract — quarantine the exact
             # bytes with provenance (never unlink), then the single
             # #77 GLM semantic retry decision applies.
-            quarantine_artifact = quarantine_invalid_research(
+            _q = quarantine_invalid_research(
                 staging,
                 task_id=task_id,
                 attempt=2 if semantic_retry_used else 1,
@@ -926,6 +942,9 @@ def delegate_t24_candidate(
                 schema_version=research_schema_descriptor()["schema_version"],
                 schema_hash=research_schema_descriptor()["schema_hash"],
             )
+            quarantine_artifact = _q
+            if _q is not None:
+                quarantine_artifacts.append(str(_q))
             # R2 P1-3: preserve the #77 decide_fallback contract —
             # invalid artifact → exactly ONE deadline-gated GLM
             # semantic retry, else fail-closed pending.
@@ -1123,6 +1142,7 @@ def delegate_t24_candidate(
         quarantine_artifact=(
             str(quarantine_artifact) if quarantine_artifact else None
         ),
+        quarantine_artifacts=list(quarantine_artifacts),
         validation_result=validation_result,
         error_class=error_class,
         finished_at=utc_now_iso(),
@@ -1218,6 +1238,51 @@ def dangling_spawned_tasks(
     return latest
 
 
+def _reconcile_validate_promote(
+    *,
+    staging: Path,
+    final_path: Path,
+    market_id: str,
+    task_id: str,
+    effective_model: str,
+    quarantine_artifacts: list[str],
+) -> tuple[bool, str, str | None]:
+    """R1 P0-2: typed validate->promote used by BOTH reconcile sites.
+
+    Mirrors the live dispatch loop's classification so crash recovery
+    can never reintroduce #108's unlink-the-evidence behavior:
+
+    returns ``(promoted, error_class, quarantine_path)`` —
+    - promoted=True                -> caller records COMPLETED_VALID
+    - ResearchError (no OSError cause) -> quarantine + reconciled_schema_invalid
+    - OSError (read or rename)     -> reconciled artifact_io_error, file kept
+    - unexpected                   -> reconciled_internal_error, file kept
+    """
+    try:
+        promote_valid_research(staging, final_path, market_id)
+    except ResearchError as exc:
+        if isinstance(exc.__cause__, OSError):
+            return False, "reconciled_artifact_read_io_error", None
+        q = quarantine_invalid_research(
+            staging,
+            task_id=task_id,
+            attempt=1,
+            effective_model=effective_model,
+            error_class="reconciled_schema_invalid",
+            validation_errors=(str(exc)[:2000],),
+            schema_version=research_schema_descriptor()["schema_version"],
+            schema_hash=research_schema_descriptor()["schema_hash"],
+        )
+        if q is not None:
+            quarantine_artifacts.append(str(q))
+        return False, "reconciled_schema_invalid", q
+    except OSError:
+        return False, "reconciled_promotion_io_error", None
+    except Exception:
+        return False, "reconciled_internal_error", None
+    return True, "reconciled_promoted", None
+
+
 def reconcile_terminal_accounting(
     *,
     run_id: str,
@@ -1295,10 +1360,10 @@ def reconcile_terminal_accounting(
     status = DelegationStatus.FAILED_PROVIDER
     validation_result: str | None = None
     output_artifact: str | None = None
-    # Issue #108: reconcile accounting rows never name a quarantine
-    # destination (quarantine happens in the live dispatch loop; this
-    # pointer stays None here).
+    # Issue #108 / R1 P0-2: reconcile now uses the SAME typed
+    # validation/quarantine semantics as the live dispatch loop.
     quarantine_artifact: str | None = None
+    quarantine_artifacts: list[str] = []
     error_class: str | None = "reconciled_no_artifact"
     fallback_reason: FallbackReason | None = None
 
@@ -1313,7 +1378,18 @@ def reconcile_terminal_accounting(
         if final_path.is_file():
             quarantine_unauthorized_artifact(research_dir, candidate.candidate_key)
         else:
-            discard_staged_research(staging)
+            # R1 P0-2: quarantine (never unlink) — the producer bytes
+            # are retained evidence even when identity is unknowable.
+            _q = quarantine_invalid_research(
+                staging,
+                task_id=task_id,
+                attempt=1,
+                effective_model=UNKNOWN_IDENTITY_MODEL_REF,
+                error_class="reconciled_identity_unknown",
+            )
+            if _q is not None:
+                quarantine_artifacts.append(str(_q))
+                quarantine_artifact = _q
         status = DelegationStatus.FAILED_PROVIDER
         error_class = "reconciled_identity_unknown"
         fallback_reason = FallbackReason.PROVIDER
@@ -1330,6 +1406,10 @@ def reconcile_terminal_accounting(
             fallback_layer=FallbackLayer.NONE,
             fallback_reason=fallback_reason,
             output_artifact=None,
+            quarantine_artifact=(
+                str(quarantine_artifact) if quarantine_artifact else None
+            ),
+            quarantine_artifacts=list(quarantine_artifacts),
             validation_result=None,
             error_class=error_class,
             finished_at=utc_now_iso(),
@@ -1345,7 +1425,17 @@ def reconcile_terminal_accounting(
         if final_path.is_file():
             quarantine_unauthorized_artifact(research_dir, candidate.candidate_key)
         elif staging.is_file():
-            discard_staged_research(staging)
+            # R1 P0-2: quarantine instead of unlink
+            _q = quarantine_invalid_research(
+                staging,
+                task_id=task_id,
+                attempt=1,
+                effective_model=effective or "",
+                error_class="reconciled_identity_untrusted",
+            )
+            if _q is not None:
+                quarantine_artifacts.append(str(_q))
+                quarantine_artifact = _q
         status = DelegationStatus.FAILED_PROVIDER
         error_class = (
             "semantic_retry_model_violation"
@@ -1420,18 +1510,30 @@ def reconcile_terminal_accounting(
             # directly as valid.
             staging.parent.mkdir(parents=True, exist_ok=True)
             os.replace(final_path, staging)
-            try:
-                promote_valid_research(staging, final_path, candidate.market_id)
-            except Exception:
-                discard_staged_research(staging)
-                status = DelegationStatus.COMPLETED_INVALID
-                validation_result = "invalid"
-                error_class = "reconciled_schema_invalid"
-            else:
+            promoted, classify, q = _reconcile_validate_promote(
+                staging=staging,
+                final_path=final_path,
+                market_id=candidate.market_id,
+                task_id=task_id,
+                effective_model=effective,
+                quarantine_artifacts=quarantine_artifacts,
+            )
+            if q is not None:
+                quarantine_artifact = q
+            if promoted:
                 status = DelegationStatus.COMPLETED_VALID
                 validation_result = "valid"
                 output_artifact = str(final_path)
                 error_class = "reconciled_recovered_promoted"
+            elif classify == "reconciled_schema_invalid":
+                status = DelegationStatus.COMPLETED_INVALID
+                validation_result = "invalid"
+                error_class = classify
+            else:
+                # I/O or internal: fail closed, evidence retained
+                status = DelegationStatus.COMPLETED_INVALID
+                validation_result = None
+                error_class = classify
         else:
             quarantine_unauthorized_artifact(
                 research_dir, candidate.candidate_key
@@ -1448,7 +1550,16 @@ def reconcile_terminal_accounting(
         # write (R2 P0-2 semantics) — never promote over the
         # authoritative file; fail closed, discard staging, quarantine
         # the authoritative artifact for audit.
-        discard_staged_research(staging)
+        _q = quarantine_invalid_research(
+            staging,
+            task_id=task_id,
+            attempt=1,
+            effective_model=effective or "",
+            error_class="reconciled_auth_conflict",
+        )
+        if _q is not None:
+            quarantine_artifacts.append(str(_q))
+            quarantine_artifact = _q
         quarantine_unauthorized_artifact(
             research_dir, candidate.candidate_key
         )
@@ -1456,18 +1567,30 @@ def reconcile_terminal_accounting(
         validation_result = None
         error_class = "reconciled_auth_conflict"
     elif staging.is_file():
-        try:
-            promote_valid_research(staging, final_path, candidate.market_id)
-        except Exception:
-            discard_staged_research(staging)
-            status = DelegationStatus.COMPLETED_INVALID
-            validation_result = "invalid"
-            error_class = "reconciled_schema_invalid"
-        else:
+        promoted, classify, q = _reconcile_validate_promote(
+            staging=staging,
+            final_path=final_path,
+            market_id=candidate.market_id,
+            task_id=task_id,
+            effective_model=effective,
+            quarantine_artifacts=quarantine_artifacts,
+        )
+        if q is not None:
+            quarantine_artifact = q
+        if promoted:
             status = DelegationStatus.COMPLETED_VALID
             validation_result = "valid"
             output_artifact = str(final_path)
-            error_class = "reconciled_promoted"
+            error_class = classify  # reconciled_promoted
+        elif classify == "reconciled_schema_invalid":
+            status = DelegationStatus.COMPLETED_INVALID
+            validation_result = "invalid"
+            error_class = classify
+        else:
+            # I/O or internal: fail closed, evidence retained
+            status = DelegationStatus.COMPLETED_INVALID
+            validation_result = None
+            error_class = classify
 
     if status is DelegationStatus.FAILED_PROVIDER:
         # terminal failure bucket only — no fallback actually happened
@@ -1493,6 +1616,7 @@ def reconcile_terminal_accounting(
         quarantine_artifact=(
             str(quarantine_artifact) if quarantine_artifact else None
         ),
+        quarantine_artifacts=list(quarantine_artifacts),
         validation_result=validation_result,
         error_class=error_class,
         finished_at=utc_now_iso(),

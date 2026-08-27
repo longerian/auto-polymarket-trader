@@ -26,11 +26,6 @@ from typing import Any
 #: Contract schema version of the current research assessment shape.
 RESEARCH_ASSESSMENT_CONTRACT_VERSION = 1
 
-#: Version of the machine-readable JSON Schema projection carried by
-#: delegation envelopes (issue #108: producer/validator single source
-#: of truth). Bump ONLY when the projection semantics change (never
-#: silently — the contract test locks the exact serialized form).
-RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION = 1
 
 #: Required top-level fields of the research assessment payload.
 #: Negative-result fields are flagged so contract tests can lock them
@@ -173,6 +168,18 @@ def current_research_json_schema() -> dict[str, Any]:
     schema = _inline(schema)
     schema.pop("$defs", None)
     schema.pop("title", None)
+    # R1 P0-1: project the FULL runtime acceptance surface of
+    # load_research() / the model validator, so a payload satisfying
+    # this schema cannot be rejected by the deterministic validator on
+    # these constraints:
+    # - require_complete_unique_ranking(): exactly three UNIQUE
+    #   outcomes -> uniqueItems (runtime validator still authoritative)
+    # - load_research(): at least one evidence source -> minItems
+    # - load_research(): task-bound exact market_id is NOT projectable
+    #   into the versioned schema; it is carried per-envelope in
+    #   output_constraints.expected_market_id (#108 R1 P0-1).
+    schema["properties"]["ranking"]["uniqueItems"] = True
+    schema["properties"]["evidence"]["minItems"] = 1
     return schema
 
 
@@ -210,3 +217,12 @@ def snapshot_path(schema_version: int = RESEARCH_ASSESSMENT_CONTRACT_VERSION) ->
     return (
         REPO_ROOT / RESEARCH_SCHEMA_SNAPSHOT_DIR / f"v{schema_version}.json"
     )
+
+
+#: R1 P1: immutable version -> expected canonical hash registry. Each
+#: retained snapshot file must match its registered hash FOREVER —
+#: editing a historical snapshot silently fails CI even after newer
+#: versions exist. Add-only, exactly like the contract registry.
+RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
+    1: "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
+}
