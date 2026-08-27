@@ -171,7 +171,8 @@ class TestGap2StructuredAdapterAndInvalidCutoff:
             "market_id": "m1", "phase": "T24",
             "created_at": "2026-08-10T00:00:00Z",
             "assessment": {"researched_at": "2026-08-10T08:34:00Z",
-                           "ranking": ["home", "draw", "away"]},
+                           "ranking": ["home", "draw", "away"],
+                           "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]},
         }])
         pending = discover_pending_judge_cases(
             db, tmp_path / "judges", template_version="1"
@@ -257,7 +258,8 @@ class TestGap3CompletionStateIdempotency:
         conn.execute(
             "INSERT INTO research_runs VALUES (?, ?, ?, ?, ?)",
             ("case-crash-1", "m1", "T24", "2026-08-10T00:00:00Z",
-             json.dumps({"researched_at": "2026-08-10T08:34:00Z"})),
+             json.dumps({"researched_at": "2026-08-10T08:34:00Z",
+                         "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]})),
         )
         conn.commit()
         conn.close()
@@ -277,8 +279,11 @@ class TestGap3CompletionStateIdempotency:
         (judges_dir / "case-crash-1_judge-b_v1.json").write_text(
             json.dumps({"case_id": "case-crash-1", "label": "CLEAR"})
         )
-        # No adjudication-state.json → completion state is empty
+        # Issue #100 E: missing state now fails closed; this test's intent
+        # is "judge files exist but no completion ENTRY" → pre-write an
+        # empty (valid) state file.
         state_path = tmp_path / "adjudication-state.json"
+        state_path.write_text("{}", encoding="utf-8")
         pending = discover_pending_judge_cases(
             db, judges_dir,
             template_version="1",
@@ -296,7 +301,8 @@ class TestGap3CompletionStateIdempotency:
         judges_dir.mkdir()
         state_path = tmp_path / "adjudication-state.json"
         # Compute the correct hash using the normalized cutoff (same as discover)
-        assessment_raw = json.dumps({"researched_at": "2026-08-10T08:34:00Z"})
+        assessment_raw = json.dumps({"researched_at": "2026-08-10T08:34:00Z",
+            "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]})
         normalized_cutoff = _parse_cutoff(json.loads(assessment_raw))
         case_hash = _compute_case_hash(
             "case-crash-1", "m1", "T24", normalized_cutoff, assessment_raw
@@ -339,7 +345,8 @@ class TestGap3CompletionStateIdempotency:
         )
         assert not is_case_completed("case-crash-1", "1", state_path)
         # Compute matching hash using normalized cutoff (same as discover)
-        assessment_raw = json.dumps({"researched_at": "2026-08-10T08:34:00Z"})
+        assessment_raw = json.dumps({"researched_at": "2026-08-10T08:34:00Z",
+            "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]})
         from discover_judge_cases import _parse_cutoff
         normalized_cutoff = _parse_cutoff(json.loads(assessment_raw))
         case_hash = _compute_case_hash(
@@ -744,8 +751,13 @@ class TestGap7StructuralGate:
         case = {
             "id": "struct-bad-1",
             "cutoff_at": "2026-08-09T12:00:00Z",
-            # Missing ranking, no contrary_case, no evidence
-            "evidence": [],
+            # Missing ranking, no contrary_case (structurally invalid),
+            # but evidence present so the case is judgeable and the
+            # structural gate — not the empty-packet guard — blocks Silver.
+            "evidence": [
+                {"claim": "Fact A", "source_url": "https://a.example",
+                 "source_name": "SourceA", "published_at": "2026-08-09T08:00:00Z"},
+            ],
             "veto_reasons": [],
         }
         result = run_dual_judge_offline(
@@ -772,7 +784,10 @@ class TestGap7StructuralGate:
         case = {
             "id": "struct-skip-1",
             "cutoff_at": "2026-08-09T12:00:00Z",
-            "evidence": [],
+            "evidence": [
+                {"claim": "Fact A", "source_url": "https://a.example",
+                 "source_name": "SourceA", "published_at": "2026-08-09T08:00:00Z"},
+            ],
             "veto_reasons": [],
         }
         result = run_dual_judge_offline(

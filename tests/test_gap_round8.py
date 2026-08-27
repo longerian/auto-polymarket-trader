@@ -170,7 +170,8 @@ class TestGap2CompletionStateInvariant:
         conn.execute(
             "INSERT INTO research_runs VALUES (?, ?, ?, ?, ?)",
             ("case-stale", "m1", "T24", "2026-08-10T00:00:00Z",
-             json.dumps({"researched_at": "2026-08-10T08:34:00Z"})),
+             json.dumps({"researched_at": "2026-08-10T08:34:00Z",
+                         "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]})),
         )
         conn.commit()
         conn.close()

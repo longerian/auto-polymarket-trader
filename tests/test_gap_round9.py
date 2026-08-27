@@ -382,7 +382,8 @@ def test_gap3_changed_assessment_invalidates_completion(tmp_path: Path):
         );
     """)
 
-    assessment_v1 = json.dumps({"confidence": "high", "ranking": ["home", "draw", "away"], "cutoff_at": "2026-08-11T00:00:00Z"})
+    assessment_v1 = json.dumps({"confidence": "high", "ranking": ["home", "draw", "away"], "cutoff_at": "2026-08-11T00:00:00Z",
+                               "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-10T00:00:00Z", "supports": "home"}]})
     conn.execute(
         "INSERT INTO research_runs (id, market_id, phase, created_at, assessment_json) "
         "VALUES ('case-1', 'mkt-1', 'T2', '2026-08-11T00:00:00Z', ?)",
@@ -395,6 +396,8 @@ def test_gap3_changed_assessment_invalidates_completion(tmp_path: Path):
     judges_dir = tmp_path / "judges"
 
     # First discovery: should find case-1 as pending
+    # (issue #100 E: missing state now fails closed → pre-write empty state)
+    completion_state_path.write_text("{}", encoding="utf-8")
     pending = discover_pending_judge_cases(
         db_path, judges_dir, template_version="1",
         completion_state_path=completion_state_path,
@@ -429,7 +432,8 @@ def test_gap3_changed_assessment_invalidates_completion(tmp_path: Path):
 
     # Now change the assessment in DB
     conn = sqlite3.connect(db_path)
-    assessment_v2 = json.dumps({"confidence": "low", "ranking": ["away", "draw", "home"], "cutoff_at": "2026-08-11T00:00:00Z"})
+    assessment_v2 = json.dumps({"confidence": "low", "ranking": ["away", "draw", "home"], "cutoff_at": "2026-08-11T00:00:00Z",
+                               "evidence": [{"claim": "Away surge", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-10T00:00:00Z", "supports": "away"}]})
     conn.execute(
         "UPDATE research_runs SET assessment_json = ? WHERE id = 'case-1'",
         (assessment_v2,),

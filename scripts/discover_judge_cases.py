@@ -31,6 +31,38 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from trader.judge_materialization import (  # noqa: E402
+    STATUS_COMPLETED,
+    STATUS_READY,
+    classify_case,
+)
+
+# Hard batch limit for judge-ready cases per discovery run (issue #100 G).
+# Deterministic Python enforcement — not just prompt prose.
+MAX_BATCH_DEFAULT = 20
+
+
+class AdjudicationStateError(RuntimeError):
+    """adjudication-state.json is missing/corrupt in production mode.
+
+    Fail closed instead of silently re-discovering the full history.
+    """
+
+
+def _normalize_case_hash(value: str | None) -> str | None:
+    """Normalize case_hash for comparison: strip an optional 'sha256:' prefix.
+
+    Issue #100 root cause 2: state written by older code stored the bare hex
+    while discovery computes the 'sha256:'-prefixed form, so completed cases
+    were never suppressed.
+    """
+    if not value:
+        return None
+    v = str(value).strip()
+    if v.startswith("sha256:"):
+        v = v[len("sha256:"):]
+    return v.lower() or None
+
 
 # Status constants for discovered cases
 STATUS_PENDING = "PENDING"
@@ -89,6 +121,9 @@ def discover_pending_judge_cases(
     template_version: str | None = None,
     required_judge_ids: tuple[str, ...] = ("judge-a", "judge-b"),
     completion_state_path: Path | None = None,
+    *,
+    fail_closed_on_state_error: bool = True,
+    max_batch: int | None = MAX_BATCH_DEFAULT,
 ) -> list[dict[str, Any]]:
     """Query DB for research artifacts and find those without complete judge coverage.
 
@@ -112,15 +147,38 @@ def discover_pending_judge_cases(
     # AND the stored case_hash matches the current case_hash.
     completed_state: dict[str, dict] = {}
     use_completion_state = completion_state_path is not None
-    if use_completion_state and completion_state_path and completion_state_path.exists():
-        try:
-            raw_state = json.loads(completion_state_path.read_text(encoding="utf-8"))
-            if isinstance(raw_state, dict):
-                for key, val in raw_state.items():
-                    if isinstance(val, dict):
-                        completed_state[key] = val
-        except (json.JSONDecodeError, OSError):
-            pass  # corrupt state → don't skip anything
+    if use_completion_state and completion_state_path:
+        if completion_state_path.exists():
+            try:
+                raw_state = json.loads(completion_state_path.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError) as exc:
+                if fail_closed_on_state_error:
+                    # Issue #100 E: corrupt state must fail closed, not
+                    # silently re-discover the whole history.
+                    raise AdjudicationStateError(
+                        f"adjudication-state.json is corrupt: {exc}; "
+                        "refusing to overwrite pending-judge-cases.json "
+                        "with a mass rediscovery"
+                    ) from exc
+            else:
+                if isinstance(raw_state, dict):
+                    for key, val in raw_state.items():
+                        if isinstance(val, dict):
+                            completed_state[key] = val
+                elif fail_closed_on_state_error:
+                    raise AdjudicationStateError(
+                        "adjudication-state.json has unexpected top-level "
+                        f"type {type(raw_state).__name__}; refusing mass "
+                        "rediscovery"
+                    )
+        elif fail_closed_on_state_error:
+            # Issue #100 E: missing state in production mode → fail closed.
+            # Explicit bootstrap is provided via --bootstrap-state CLI flag.
+            raise AdjudicationStateError(
+                f"adjudication state not found at {completion_state_path}; "
+                "normal production discovery refuses to run without it "
+                "(use --bootstrap-state for a fresh install)"
+            )
 
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
@@ -188,6 +246,8 @@ def discover_pending_judge_cases(
         #   A case is skipped ONLY when completed=True, all_succeeded=True,
         #   AND stored case_hash == current case_hash.
         # - When no completion_state_path, fall back to file existence.
+        # Hash comparison is prefix-normalized (issue #100): the legacy
+        # writer stored the bare hex; discovery computes 'sha256:<hex>'.
         state_key = f"{case_id}_v{template_version}"
         if use_completion_state:
             entry = completed_state.get(state_key)
@@ -195,7 +255,8 @@ def discover_pending_judge_cases(
                 entry
                 and entry.get("completed") is True
                 and entry.get("all_succeeded") is True
-                and entry.get("case_hash") == case_hash
+                and _normalize_case_hash(entry.get("case_hash"))
+                == _normalize_case_hash(case_hash)
             ):
                 continue
         else:
@@ -209,6 +270,30 @@ def discover_pending_judge_cases(
             if all_present:
                 continue
 
+        # Issue #100 A: deterministic eligibility classification AFTER
+        # blind/cutoff filtering.  Only READY cases may enter the queue;
+        # unjudgeable ones are reported separately with stable reason codes.
+        classification = classify_case({
+            "case_id": case_id,
+            "market_id": market_id,
+            "phase": phase,
+            "cutoff_at": cutoff_at,
+            "research": assessment,
+        })
+        if classification["status"] != STATUS_READY:
+            pending.append({
+                "case_id": case_id,
+                "market_id": market_id,
+                "phase": phase,
+                "cutoff_at": cutoff_at,
+                "case_hash": None,
+                "template_version": template_version,
+                "status": STATUS_UNJUDGEABLE,
+                "reason": classification["reason"],
+                "research": assessment,
+            })
+            continue
+
         pending.append({
             "case_id": case_id,
             "market_id": market_id,
@@ -221,6 +306,16 @@ def discover_pending_judge_cases(
             "research": assessment,
         })
 
+    # Issue #100 G: deterministic hard batch limit. Rows are already in
+    # stable created_at order; only the first max_batch READY cases enter
+    # this occurrence's queue (unjudgeable entries are reported, not judged).
+    if max_batch is not None and max_batch >= 0:
+        ready = [c for c in pending if c.get("status") == STATUS_PENDING]
+        overflow = ready[max_batch:]
+        for c in overflow:
+            c["status"] = "DEFERRED_BATCH_LIMIT"
+        pending = [c for c in pending if c.get("status") != "DEFERRED_BATCH_LIMIT"]
+        # keep unjudgeable + bounded ready list
     return pending
 
 
@@ -258,6 +353,18 @@ def main() -> int:
         default=None,
         help="Path to adjudication-state.json for completion-based idempotency",
     )
+    parser.add_argument(
+        "--bootstrap-state",
+        action="store_true",
+        help="Allow discovery when adjudication state is missing (fresh install "
+             "bootstrap); corrupt state still fails closed",
+    )
+    parser.add_argument(
+        "--max-batch",
+        type=int,
+        default=MAX_BATCH_DEFAULT,
+        help=f"Hard batch limit for judge-ready cases per run (default {MAX_BATCH_DEFAULT})",
+    )
     args = parser.parse_args()
 
     if not args.db.exists():
@@ -269,19 +376,48 @@ def main() -> int:
         PROJECT_ROOT / "data/research-bench/adjudication-state.json"
     )
 
-    pending = discover_pending_judge_cases(
-        args.db, args.judges_dir,
-        template_version=args.template_version,
-        completion_state_path=completion_state,
-    )
+    try:
+        discovered = discover_pending_judge_cases(
+            args.db, args.judges_dir,
+            template_version=args.template_version,
+            completion_state_path=completion_state,
+            fail_closed_on_state_error=not args.bootstrap_state,
+            max_batch=args.max_batch,
+        )
+    except AdjudicationStateError as exc:
+        # Issue #100 E: fail closed — do NOT overwrite pending-judge-cases.json.
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
 
-    output = json.dumps(pending, ensure_ascii=False, indent=2)
+    # Issue #100 A: pending-judge-cases.json contains READY only;
+    # unjudgeable cases are persisted separately with stable reason codes.
+    ready = [c for c in discovered if c.get("status") == STATUS_PENDING]
+    unjudgeable = [
+        {k: v for k, v in c.items() if k != "research"}
+        for c in discovered
+        if c.get("status") == STATUS_UNJUDGEABLE
+    ]
+
+    output = json.dumps(ready, ensure_ascii=False, indent=2)
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(output + "\n", encoding="utf-8")
-        print(f"Found {len(pending)} pending judge cases → {args.output}")
+        print(f"Found {len(ready)} READY judge cases → {args.output}")
     else:
         print(output)
+
+    if unjudgeable:
+        report_path = (
+            args.output.parent / "unjudgeable-cases.json"
+            if args.output
+            else PROJECT_ROOT / "data/research-bench/unjudgeable-cases.json"
+        )
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(
+            json.dumps(unjudgeable, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Recorded {len(unjudgeable)} UNJUDGEABLE cases → {report_path}")
 
     return 0
 

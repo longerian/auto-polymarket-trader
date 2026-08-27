@@ -58,7 +58,8 @@ class TestGap1JudgeDiscovery:
         db = self._make_db(tmp_path, [
             {"id": "case-1", "market_id": "m1", "phase": "T24",
              "created_at": "2026-08-10T00:00:00Z",
-             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z"}},
+             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z",
+                           "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]}},
         ])
         judges_dir = tmp_path / "judges"
         judges_dir.mkdir()
@@ -78,10 +79,12 @@ class TestGap1JudgeDiscovery:
         db = self._make_db(tmp_path, [
             {"id": "case-judged", "market_id": "m1", "phase": "T24",
              "created_at": "2026-08-10T00:00:00Z",
-             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z"}},
+             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z",
+                           "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]}},
             {"id": "case-pending", "market_id": "m2", "phase": "T24",
              "created_at": "2026-08-10T00:00:00Z",
-             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z"}},
+             "assessment": {"ranking": ["home", "draw", "away"], "researched_at": "2026-08-10T08:34:00Z",
+                           "evidence": [{"claim": "Home strong", "source_url": "https://e.com", "source_name": "E", "published_at": "2026-08-09T00:00:00Z", "supports": "home"}]}},
         ])
         judges_dir = tmp_path / "judges"
         judges_dir.mkdir()
@@ -223,6 +226,12 @@ class TestGap2CutoffPropagation:
             "cutoff_at": "2026-08-09T10:00:00Z",  # earlier than researched_at
             "evidence": [
                 {
+                    "claim": "before cutoff",
+                    "source_url": "https://example.com",
+                    "source_name": "Source",
+                    "published_at": "2026-08-09T09:00:00Z",  # pre-cutoff, retained
+                },
+                {
                     "claim": "between cutoff and researched_at",
                     "source_url": "https://example.com",
                     "source_name": "Source",
@@ -254,7 +263,9 @@ class TestGap2CutoffPropagation:
             "ranking": ["home", "draw", "away"],
             "veto_reasons": [],
         }
-        # Judge references a fake evidence ID — should be rejected
+        # Issue #100 B: zero retained evidence now fails closed BEFORE judge
+        # spawn (stronger than the old ungrounded-ID check) — the case is
+        # unjudgeable, judges are never run on an empty blind packet.
         result = run_dual_judge_offline(
             case,
             {"case_id": "empty-ev", "label": "CLEAR", "confidence": 0.9,
@@ -262,9 +273,9 @@ class TestGap2CutoffPropagation:
             {"case_id": "empty-ev", "label": "CLEAR", "confidence": 0.9,
              "material_evidence_ids": [], "rationale": "OK"},
         )
-        # judge-a should fail validation because evidence IDs are ungrounded
         assert not result.all_succeeded
-        assert any("unknown IDs" in e for e in result.errors)
+        assert any("UNJUDGEABLE" in e for e in result.errors)
+        assert not result.decisions  # no judge decision persisted
 
     def test_tool_isolation_documented(self):
         """Acceptance point 3: tool isolation constraint documented via dedicated agents."""
