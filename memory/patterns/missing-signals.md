@@ -11,8 +11,9 @@
 
 | first_seen_at | last_seen_at | occurrence_count | 日期 | 联赛/场景 | missing_signal | pre_match_source_url | published_at | decision_cutoff_at | 赛后证据源 | 分类 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 2026-08-13 | 2026-08-13 | 1 | 2026-08-13 | UEL 次回合（首回合 6-1 大比分领先） | 强队次回合轮换/控场动机：Benfica 首回合 6-1 领先后教练明确轮换，1-1 平局；研究高置信排 away 第一未覆盖 | (待补验：需找到赛前已公开的轮换预告报道) | (待验证) | (待验证) | Polymarket resolution context + 赛后报告 | 观察（未验证前不进必查） |
+| 2026-08-13 | 2026-08-13 | 1 | 2026-08-13 | UEL 次回合（首回合大比分领先） | 强队次回合轮换/控场动机：Benfica 首回合 6-1 领先后轮换（Pavlidis 轮休、Duran 首发），1-1 平局；研究高置信排 away 第一未覆盖 | https://www.sportsmole.co.uk/football/hearts/europa-league/preview/hearts-vs-benfica-prediction-team-news-lineups_602801.html （另有 https://www.mightytips.com/football-predictions/hearts-vs-benfica-prediction-13-08-2026 ） | 2026-08-12（赛前 preview，页面未显精确时间戳，早于开球 8/13） | 2026-08-12/13（T-2 artifact 冻结时刻） | Sports Mole 赛后复盘 + Polymarket resolution | 未查 |
 | 2026-08-12 | 2026-08-12 | 1 | 2026-08-12 | 研究 source ladder 通用 | 伪装源污染：mshale.com 伪装为 "Cloverdale Rodeo Preview" 的 SEO 垃圾站点进入 evidence，且证据陈旧（8/5 研究 8/13 比赛，evidence_freshness=false） | n/a（源质量类，非比赛信号） | n/a | n/a | dual-judge 结构检查（case m011） | 源质量 |
+| 2026-08-20 | 2026-08-20 | 1 | 2026-08-20 | UEL 首回合（次级联赛冠军 vs 罗马尼亚冠军级） | 研究高估主胜（Craiova 0.66）：Ararat-Armenia 客场韧性被低估，1-1 平局（Malis 先进球）；8/22 复盘曾判 research_gap 但报告未落盘（网络故障期），此为 2026-08-27 补录，待下次 3a 重跑确认缺口细节 | (待补验：首回合赛前预览) | (待验证) | (待验证) | TheStatsZone/SportsMole 首回合赛前预览 + resolution | 观察（补录，待重跑升级） |
 
 ## 使用规则
 
