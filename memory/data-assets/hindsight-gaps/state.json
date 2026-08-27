@@ -1,147 +1,143 @@
 {
- "schema": 1,
- "updated_at": "2026-08-27T13:05:00Z",
- "note": "2026-08-27 run: web search quota exhausted (Tavily 432) — no Hindsight source ladder possible; backlog (Osasuna, Craiova rerun) + new Lyon retained pending for next run.",
- "pending": [
-  {
-   "market_id": "3507994",
-   "title": "CA Osasuna vs. Levante UD",
-   "league": "lal",
-   "added_at": "2026-08-26",
-   "origin": "20260824-25-resolved"
-  },
-  {
-   "market_id": "3608301",
-   "title": "Universitatea Craiova CS vs. Ararat-Armenia FA",
-   "league": "uel",
-   "added_at": "2026-08-27",
-   "origin": "20260820-resolved；8/22 判 research_gap 但报告未落盘，2026-08-27 补录登记表(观察)后重跑"
-  },
-  {
-   "market_id": "3566700",
-   "title": "Olympique Lyonnais vs. Fenerbahçe SK",
-   "league": "ucl",
-   "added_at": "2026-08-27",
-   "origin": "20260826-resolved；research ranking home>draw>away low conf，实果 away（欧冠附加赛次回合）"
-  }
- ],
- "analyzed": [
-  {
-   "market_id": 3608335,
-   "title": "KF Egnatia vs Lillestrøm SK",
-   "date": "2026-08-22",
-   "classification": "execution_of_known_risk"
-  },
-  {
-   "market_id": 3608324,
-   "title": "Trabzonspor vs Ferencvárosi TC",
-   "date": "2026-08-22",
-   "classification": "execution_of_known_risk"
-  },
-  {
-   "market_id": 3608301,
-   "title": "Universitatea Craiova CS vs Ararat-Armenia FA",
-   "date": "2026-08-22",
-   "classification": "research_gap"
-  },
-  {
-   "market_id": 3381391,
-   "title": "Columbus Crew vs. CF Montréal",
-   "date": "2026-08-22",
-   "classification": "execution_of_known_risk"
-  },
-  {
-   "market_id": 3381472,
-   "title": "D.C. United SC vs. New England Revolution",
-   "date": "2026-08-22",
-   "classification": "execution_of_known_risk"
-  },
-  {
-   "market_id": 3381689,
-   "title": "Sporting Kansas City vs. St. Louis City SC",
-   "date": "2026-08-22",
-   "classification": "match_variance"
-  },
-  {
-   "market_id": "3381762",
-   "title": "Minnesota United FC vs. Atlanta United FC",
-   "date": "2026-08-24",
-   "classification": "execution_of_known_risk"
-  },
-  {
-   "market_id": "3381908",
-   "title": "Real Salt Lake vs. FC Dallas",
-   "date": "2026-08-24",
-   "classification": "execution_of_known_risk"
-  },
-  {
-   "market_id": "3381948",
-   "title": "Vancouver Whitecaps FC vs. Houston Dynamo",
-   "date": "2026-08-24",
-   "classification": "match_variance"
-  },
-  {
-   "market_id": 3432432,
-   "title": "Udinese Calcio vs Como 1907",
-   "date": "2026-08-26",
-   "classification": "execution_of_known_risk",
-   "note": "post 1-1 draw; opener variance + tight margins already in contrary_case/limitations"
-  },
-  {
-   "market_id": 3434986,
-   "title": "Hull City AFC vs. Manchester United FC",
-   "date": "2026-08-26",
-   "classification": "execution_of_known_risk",
-   "note": "post Hull 2-0; opening-day upset vector in contrary_case; predicted XI (Ajayi/Mendy/Tzolakis) already in evidence"
-  },
-  {
-   "market_id": 3438295,
-   "title": "Athletic Club vs. Sevilla FC",
-   "date": "2026-08-26",
-   "classification": "execution_of_known_risk",
-   "note": "post Athletic 1-3 Sevilla; Terzic zero-competitive-minutes risk explicitly in limitations[0]"
-  },
-  {
-   "market_id": 3451177,
-   "title": "Inter Miami CF vs. Toronto FC",
-   "date": "2026-08-27",
-   "classification": "match_variance",
-   "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（away 误判 home），保守归 match_variance，不进登记表"
-  },
-  {
-   "market_id": 3451213,
-   "title": "FC Cincinnati vs. Seattle Sounders FC",
-   "date": "2026-08-27",
-   "classification": "match_variance",
-   "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（draw 误判 home），保守归 match_variance，不进登记表"
-  },
-  {
-   "market_id": 3451253,
-   "title": "CF Montréal vs. Los Angeles Galaxy",
-   "date": "2026-08-27",
-   "classification": "match_variance",
-   "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（draw 误判 home），保守归 match_variance，不进登记表"
-  },
-  {
-   "market_id": 3451415,
-   "title": "Los Angeles FC vs. Portland Timbers",
-   "date": "2026-08-27",
-   "classification": "match_variance",
-   "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（draw 误判 home），保守归 match_variance，不进登记表"
-  },
-  {
-   "market_id": 3452516,
-   "title": "Club León FC vs. CF Monterrey",
-   "date": "2026-08-27",
-   "classification": "match_variance",
-   "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（home 误判 away），保守归 match_variance，不进登记表"
-  },
-  {
-   "market_id": 3452523,
-   "title": "CF Cruz Azul vs. Atlas FC",
-   "date": "2026-08-27",
-   "classification": "match_variance",
-   "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（away 误判 home），保守归 match_variance，不进登记表"
-  }
- ]
+  "schema": 1,
+  "updated_at": "2026-08-27T13:55:00Z",
+  "note": "2026-08-27 manual catch-up run (Tavily restored): 3 pending markets analyzed post-match via source ladder; classifications: Osasuna=execution_of_known_risk, Craiova=research_gap (domestic form signal verified pre-cutoff, register upgraded to 未查), Lyon=execution_of_known_risk (Rus ACL=8/23 post-cutoff observation only).",
+  "pending": [],
+  "analyzed": [
+    {
+      "market_id": 3608335,
+      "title": "KF Egnatia vs Lillestrøm SK",
+      "date": "2026-08-22",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": 3608324,
+      "title": "Trabzonspor vs Ferencvárosi TC",
+      "date": "2026-08-22",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": 3608301,
+      "title": "Universitatea Craiova CS vs Ararat-Armenia FA",
+      "date": "2026-08-22",
+      "classification": "research_gap"
+    },
+    {
+      "market_id": 3381391,
+      "title": "Columbus Crew vs. CF Montréal",
+      "date": "2026-08-22",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": 3381472,
+      "title": "D.C. United SC vs. New England Revolution",
+      "date": "2026-08-22",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": 3381689,
+      "title": "Sporting Kansas City vs. St. Louis City SC",
+      "date": "2026-08-22",
+      "classification": "match_variance"
+    },
+    {
+      "market_id": "3381762",
+      "title": "Minnesota United FC vs. Atlanta United FC",
+      "date": "2026-08-24",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3381908",
+      "title": "Real Salt Lake vs. FC Dallas",
+      "date": "2026-08-24",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3381948",
+      "title": "Vancouver Whitecaps FC vs. Houston Dynamo",
+      "date": "2026-08-24",
+      "classification": "match_variance"
+    },
+    {
+      "market_id": 3432432,
+      "title": "Udinese Calcio vs Como 1907",
+      "date": "2026-08-26",
+      "classification": "execution_of_known_risk",
+      "note": "post 1-1 draw; opener variance + tight margins already in contrary_case/limitations"
+    },
+    {
+      "market_id": 3434986,
+      "title": "Hull City AFC vs. Manchester United FC",
+      "date": "2026-08-26",
+      "classification": "execution_of_known_risk",
+      "note": "post Hull 2-0; opening-day upset vector in contrary_case; predicted XI (Ajayi/Mendy/Tzolakis) already in evidence"
+    },
+    {
+      "market_id": 3438295,
+      "title": "Athletic Club vs. Sevilla FC",
+      "date": "2026-08-26",
+      "classification": "execution_of_known_risk",
+      "note": "post Athletic 1-3 Sevilla; Terzic zero-competitive-minutes risk explicitly in limitations[0]"
+    },
+    {
+      "market_id": 3451177,
+      "title": "Inter Miami CF vs. Toronto FC",
+      "date": "2026-08-27",
+      "classification": "match_variance",
+      "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（away 误判 home），保守归 match_variance，不进登记表"
+    },
+    {
+      "market_id": 3451213,
+      "title": "FC Cincinnati vs. Seattle Sounders FC",
+      "date": "2026-08-27",
+      "classification": "match_variance",
+      "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（draw 误判 home），保守归 match_variance，不进登记表"
+    },
+    {
+      "market_id": 3451253,
+      "title": "CF Montréal vs. Los Angeles Galaxy",
+      "date": "2026-08-27",
+      "classification": "match_variance",
+      "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（draw 误判 home），保守归 match_variance，不进登记表"
+    },
+    {
+      "market_id": 3451415,
+      "title": "Los Angeles FC vs. Portland Timbers",
+      "date": "2026-08-27",
+      "classification": "match_variance",
+      "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（draw 误判 home），保守归 match_variance，不进登记表"
+    },
+    {
+      "market_id": 3452516,
+      "title": "Club León FC vs. CF Monterrey",
+      "date": "2026-08-27",
+      "classification": "match_variance",
+      "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（home 误判 away），保守归 match_variance，不进登记表"
+    },
+    {
+      "market_id": 3452523,
+      "title": "CF Cruz Azul vs. Atlas FC",
+      "date": "2026-08-27",
+      "classification": "match_variance",
+      "note": "轻量分类（联赛已退役，未做赛后源分析）：预测未中（away 误判 home），保守归 match_variance，不进登记表"
+    },
+    {
+      "market_id": 3507994,
+      "title": "CA Osasuna vs. Levante UD",
+      "date": "2026-08-27",
+      "classification": "execution_of_known_risk"
+    },
+    {
+      "market_id": 3608301,
+      "title": "Universitatea Craiova CS vs. Ararat-Armenia FA",
+      "date": "2026-08-27",
+      "classification": "research_gap"
+    },
+    {
+      "market_id": 3566700,
+      "title": "Olympique Lyonnais vs. Fenerbahçe SK",
+      "date": "2026-08-27",
+      "classification": "execution_of_known_risk"
+    }
+  ]
 }

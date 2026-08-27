@@ -13,7 +13,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-08-13 | 2026-08-13 | 1 | 2026-08-13 | UEL 次回合（首回合大比分领先） | 强队次回合轮换/控场动机：Benfica 首回合 6-1 领先后轮换（Pavlidis 轮休、Duran 首发），1-1 平局；研究高置信排 away 第一未覆盖 | https://www.sportsmole.co.uk/football/hearts/europa-league/preview/hearts-vs-benfica-prediction-team-news-lineups_602801.html （另有 https://www.mightytips.com/football-predictions/hearts-vs-benfica-prediction-13-08-2026 ） | 2026-08-12（赛前 preview，页面未显精确时间戳，早于开球 8/13） | 2026-08-12/13（T-2 artifact 冻结时刻） | Sports Mole 赛后复盘 + Polymarket resolution | 未查 |
 | 2026-08-12 | 2026-08-12 | 1 | 2026-08-12 | 研究 source ladder 通用 | 伪装源污染：mshale.com 伪装为 "Cloverdale Rodeo Preview" 的 SEO 垃圾站点进入 evidence，且证据陈旧（8/5 研究 8/13 比赛，evidence_freshness=false） | n/a（源质量类，非比赛信号） | n/a | n/a | dual-judge 结构检查（case m011） | 源质量 |
-| 2026-08-20 | 2026-08-20 | 1 | 2026-08-20 | UEL 首回合（次级联赛冠军 vs 罗马尼亚冠军级） | 研究高估主胜（Craiova 0.66）：Ararat-Armenia 客场韧性被低估，1-1 平局（Malis 先进球）；8/22 复盘曾判 research_gap 但报告未落盘（网络故障期），此为 2026-08-27 补录，待下次 3a 重跑确认缺口细节 | (待补验：首回合赛前预览) | (待验证) | (待验证) | TheStatsZone/SportsMole 首回合赛前预览 + resolution | 观察（补录，待重跑升级） |
+| 2026-08-20 | 2026-08-27 | 1 | 2026-08-20 | UEL 首回合（欧战夹击下的国内联赛状态） | 国内联赛降温信号被欧洲战线叙事淹没：决策前两轮联赛 0-1 负 FC Argeș(8/9)、1-1 平 Oțelul(8/16) 均未进 evidence[]；研究仅引欧战战绩（Vitebsk 5-1/KuPS 3-2）判 "competitive form"，叠加 66% 模型+聚合预览给 home 中置信，1-1 平局。主力中卫 Adrian Rus ACL 受伤发生于 8/23 Voluntari 一役（decision cutoff 8/18 之后）→ post_decision，仅观察 | https://www.transfermarkt.ro/universitatea-craiova/spielplan/verein/40812 | 2026-08-16（第5轮 Oțelul 1-1 赛果公开） | 2026-08-18T22:30Z（T-24 artifact researched_at） | Mediafax 首回合直播战报 + Sports Mole 次回合预览(Rus ACL) + LPF/Transfermarkt 赛程 | 未查（2026-08-27 补跑验证升级） |
 
 ## 使用规则
 
