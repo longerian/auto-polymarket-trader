@@ -138,6 +138,7 @@ CREATE TABLE IF NOT EXISTS workflow_stage_attempts (
   completed_at TEXT,
   output_json TEXT,
   error TEXT,
+  candidate_key TEXT,
   UNIQUE(workflow_id, stage, attempt)
 );
 CREATE TABLE IF NOT EXISTS automation_runs (

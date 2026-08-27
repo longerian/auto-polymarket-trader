@@ -49,6 +49,7 @@ def apply_migrations(
         _create_operations_tables(conn)
         _record_migration(conn, OPERATIONS_LAYER_MIGRATION)
         _add_missing_automation_columns(conn)
+        _add_missing_workflow_attempt_candidate_column(conn)
         _create_external_fills_table(conn)
         _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
         _create_token_reconciliation_tables(conn)
@@ -208,6 +209,7 @@ def _create_operations_tables(conn: sqlite3.Connection) -> None:
           completed_at TEXT,
           output_json TEXT,
           error TEXT,
+          candidate_key TEXT,
           UNIQUE(workflow_id, stage, attempt)
         );
         CREATE TABLE IF NOT EXISTS automation_runs (
@@ -303,6 +305,29 @@ def _add_missing_network_retry_columns(conn: sqlite3.Connection) -> None:
         )
         """
     )
+
+
+def _add_missing_workflow_attempt_candidate_column(
+    conn: sqlite3.Connection,
+) -> None:
+    """PR #105 (blocker 5438014001): candidate attribution on attempts.
+
+    Existing databases gain ``workflow_stage_attempts.candidate_key``
+    idempotently (NULL = base/workflow-wide work, exactly how freshly
+    created rows store it). The storage layer's concurrent-lane guards
+    (progress-rank stage writes + sibling-open-failure-aware
+    completion) read this column; legacy NULL rows simply behave as
+    base work, which preserves the pre-#105 single-lane semantics.
+    """
+    existing = {
+        row[1] for row in conn.execute("PRAGMA table_info(workflow_stage_attempts)")
+    }
+    if not existing:
+        return
+    if "candidate_key" not in existing:
+        conn.execute(
+            "ALTER TABLE workflow_stage_attempts ADD COLUMN candidate_key TEXT"
+        )
 
 
 def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:

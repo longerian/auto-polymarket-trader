@@ -1115,3 +1115,421 @@ def test_issue102_dual_worker_claim_ownership_and_stale_token_isolation(tmp_path
         lane_a.storage.close()
         lane_b.storage.close()
     storage.close()
+
+
+# ---------------------- PR #105 P0 blocker 5438014001: production-path
+# concurrent candidate-scoped resume() over the REAL daily-run control
+# path (_resume -> _perform -> begin_stage/complete_stage/fail_stage).
+
+
+class _HookLaneActions:
+    """FakeActions-style lane wrapper with thread hooks for controlled
+    overlap between two independent DailyOperationsService workers.
+
+    Deliberately built on tests/test_operations.FakeActions so both
+    lanes run the REAL service/_perform/stage-transaction machinery;
+    only the hook points (and an optional candidate-scoped retryable
+    finalize failure) are test-controlled.
+    """
+
+    def __init__(self, root, candidates, *, finalize_t24_hook=None,
+                 failing_finalize=None, fail_hook=None):
+        from test_operations import FakeActions
+
+        self._inner = FakeActions(root, candidates=candidates)
+        self.finalize_t24_hook = finalize_t24_hook
+        self.failing_finalize = failing_finalize or frozenset()
+        self.fail_hook = fail_hook
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+    def finalize_t24(self, run_id, now):
+        if self.finalize_t24_hook is not None:
+            self.finalize_t24_hook()
+        return self._inner.finalize_t24(run_id, now)
+
+    def finalize_t2(self, run_id, now, candidate_key=None, lineage=None):
+        if candidate_key in self.failing_finalize:
+            if self.fail_hook is not None:
+                self.fail_hook()
+            raise ConnectionError(
+                "ConnectionError: public-data gateway unreachable "
+                "(retry_after=30)"
+            )
+        return self._inner.finalize_t2(
+            run_id, now, candidate_key=candidate_key, lineage=lineage
+        )
+
+
+def _production_base(tmp_path, *, both_researched):
+    """Prepare one shared automation workflow through the real service.
+
+    Returns (db_path, workflow_id, base_actions). The workflow stops at
+    ``awaiting_t2_window`` with the batch finalize covering exactly the
+    candidates whose T24 research existed at base-resume time.
+    """
+    from test_operations import NOW as OPS_NOW
+    from test_operations import FakeActions, _write_research
+    from trader.operations import DailyOperationsService
+
+    kickoff = OPS_NOW + timedelta(hours=4)
+    candidates = (
+        ("m001", "market-1", kickoff),
+        ("m002", "market-2", kickoff),
+    )
+    db_path = tmp_path / "ops.db"
+    storage = Storage.open(db_path)
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs", candidates=candidates)
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    workflow_id = service.create(
+        source=WorkflowSource.AUTOMATION, now=OPS_NOW
+    ).workflow_id
+    _write_research(actions, "m001")
+    if both_researched:
+        _write_research(actions, "m002")
+    service.resume(workflow_id, now=OPS_NOW)
+    run = operations.load_workflow(workflow_id)
+    assert run.stage.value == "awaiting_t2_window", run.stage
+    assert run.consecutive_failures == 0
+    storage.close()
+    return db_path, workflow_id, actions, candidates
+
+
+def _lane_worker(db_path, actions):
+    """One independent worker: own SQLite connection + own service."""
+    from trader.operations import DailyOperationsService
+
+    storage = Storage.open(db_path)
+    operations = OperationsStorage(storage)
+    service = DailyOperationsService(operations, actions, horizon_hours=48)
+    return storage, operations, service
+
+
+_T2_REGION_MIN_RANK = 7  # awaiting_t2_window and every later T-2 stage
+
+
+def _stage_rank(value: str) -> int:
+    try:
+        from trader.operations_storage import _STAGE_PROGRESS_RANK
+        from trader.operations_models import WorkflowStage
+
+        return _STAGE_PROGRESS_RANK[WorkflowStage(value)]
+    except ImportError:  # pre-fix red run: fall back to the literal ladder
+        return {
+            "created": 1,
+            "syncing": 2,
+            "health_checked": 3,
+            "scanned": 4,
+            "awaiting_t24_research": 5,
+            "t24_finalized": 6,
+            "awaiting_t2_window": 7,
+            "awaiting_t2_research": 7,
+            "t2_finalized": 7,
+            "preflight_ready": 7,
+            "awaiting_trade_approval": 8,
+            "executing": 9,
+            "monitoring": 9,
+            "reporting": 9,
+            "completed": 10,
+        }[value]
+
+
+def test_issue102_production_path_success_success_late_earlier_stage_no_control_regression(
+    tmp_path,
+):
+    """PR #105 blocker 5438014001 (success/success overlap): two real
+    workers resume candidate-scoped lanes of ONE workflow through the
+    production path. Lane B runs an earlier control stage (the
+    candidate-scoped T24 catch-up finalize) whose commit is deliberately
+    held until lane A has already advanced deep into the later T-2
+    region. A sibling's in-flight earlier-stage begin/complete must
+    never regress or pollute the shared workflow control state, and
+    both lanes' stage attempts/artifacts stay valid."""
+    from test_operations import NOW as OPS_NOW
+    from test_operations import _write_research
+
+    db_path, workflow_id, base_actions, candidates = _production_base(
+        tmp_path, both_researched=False
+    )
+    t2_moment = OPS_NOW + timedelta(hours=2)
+    # Lane B's late T24 research exists on disk (shared runs dir) but is
+    # NOT covered by the batch finalize -> B's lane performs the
+    # candidate-scoped T24 catch-up finalize (an earlier-rank stage).
+    _write_research(base_actions, "m002")
+
+    errors: list[BaseException] = []
+    snapshots: list[str] = []
+    a_prepare_done = threading.Event()
+    a_ladder_done = threading.Event()
+
+    def lane_a() -> None:
+        actions = _HookLaneActions(tmp_path / "runs", candidates)
+        storage = None
+        try:
+            storage, _, service = _lane_worker(db_path, actions)
+            first = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m001"
+            )
+            assert first.required_action == "research_t2"
+            a_prepare_done.set()
+            _write_research(actions, "m001", phase="T2")
+            second = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m001"
+            )
+            assert second.required_action == "approve_trade"
+            a_ladder_done.set()
+        except BaseException as exc:
+            errors.append(exc)
+        finally:
+            if storage is not None:
+                storage.close()
+
+    def lane_b() -> None:
+        def hook() -> None:
+            # Runs INSIDE the finalize_t24 action: begin_stage(T24_FINALIZED)
+            # has already committed. Snapshot the shared control stage now,
+            # then hold this earlier-stage commit until A's ladder is done.
+            row = service.operations.conn.execute(
+                "SELECT stage FROM workflow_runs WHERE id = ?",
+                (workflow_id,),
+            ).fetchone()
+            snapshots.append(str(row["stage"]))
+            assert a_ladder_done.wait(timeout=30)
+
+        actions = _HookLaneActions(
+            tmp_path / "runs", candidates, finalize_t24_hook=hook
+        )
+        # Keep the catch-up plan artifact away from the base plan file.
+        actions.finalize_t24_calls = 10
+        storage = None
+        try:
+            storage, _, service = _lane_worker(db_path, actions)
+            assert a_prepare_done.wait(timeout=30)
+            first = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m002"
+            )
+            assert first.required_action == "research_t2"
+            _write_research(actions, "m002", phase="T2")
+            second = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m002"
+            )
+            assert second.required_action == "approve_trade"
+        except BaseException as exc:
+            errors.append(exc)
+        finally:
+            if storage is not None:
+                storage.close()
+
+    threads = [threading.Thread(target=lane_a), threading.Thread(target=lane_b)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=60)
+    assert not any(thread.is_alive() for thread in threads)
+    assert errors == []
+
+    # The shared control-flow authority never regressed out of the T-2
+    # region once a lane had reached it (the pre-fix code wrote
+    # 't24_finalized' from the sibling's in-flight earlier-stage begin).
+    assert snapshots, "lane B never reached its catch-up finalize"
+    for stage in snapshots:
+        assert _stage_rank(stage) >= _T2_REGION_MIN_RANK, stage
+
+    audit = Storage.open(db_path)
+    try:
+        run = OperationsStorage(audit).load_workflow(workflow_id)
+        assert run.stage.value == "awaiting_trade_approval"
+        assert run.status.value in ("active", "waiting")
+        assert run.consecutive_failures == 0
+        assert run.last_error is None
+        rows = audit.conn.execute(
+            "SELECT stage, candidate_key, status FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND status = 'completed' AND stage IN "
+            "('awaiting_t2_research', 't2_finalized', 'preflight_ready') "
+            "ORDER BY id",
+            (workflow_id,),
+        ).fetchall()
+        by_candidate: dict[str, set[str]] = {}
+        for row in rows:
+            by_candidate.setdefault(str(row["candidate_key"]), set()).add(
+                str(row["stage"])
+            )
+        assert by_candidate["m001"] == {
+            "awaiting_t2_research",
+            "t2_finalized",
+            "preflight_ready",
+        }
+        assert by_candidate["m002"] == {
+            "awaiting_t2_research",
+            "t2_finalized",
+            "preflight_ready",
+        }
+        catchup = audit.conn.execute(
+            "SELECT candidate_key, status FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND stage = 't24_finalized' "
+            "AND candidate_key = 'm002'",
+            (workflow_id,),
+        ).fetchall()
+        assert catchup and catchup[0]["status"] == "completed"
+    finally:
+        audit.close()
+
+
+def _failure_success_overlap(tmp_path, *, fail_first: bool) -> None:
+    """Shared body for both failure/success commit orders.
+
+    Lane A hits a real retryable ConnectionError inside its
+    candidate-scoped finalize_t2; lane B completes its own full T-2
+    ladder. Whichever order the two stage transactions commit in, B's
+    success must not silently clear A's durable failure/retry
+    obligation, and A must retain retry authority (its next occurrence
+    genuinely re-attempts and completes the failed stage)."""
+    from test_operations import NOW as OPS_NOW
+    from test_operations import _write_research
+
+    db_path, workflow_id, base_actions, candidates = _production_base(
+        tmp_path, both_researched=True
+    )
+    t2_moment = OPS_NOW + timedelta(hours=2)
+    errors: list[BaseException] = []
+    a_failed = threading.Event()
+    b_ladder_done = threading.Event()
+
+    def lane_a(failing: bool, fail_wait: threading.Event | None) -> None:
+        actions = _HookLaneActions(
+            tmp_path / "runs",
+            candidates,
+            failing_finalize=frozenset({"m001"}) if failing else frozenset(),
+            fail_hook=(
+                (lambda: fail_wait is None or fail_wait.wait(timeout=30))
+                if failing
+                else None
+            ),
+        )
+        storage = None
+        try:
+            storage, _, service = _lane_worker(db_path, actions)
+            first = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m001"
+            )
+            assert first.required_action == "research_t2"
+            _write_research(actions, "m001", phase="T2")
+            second = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m001"
+            )
+            if failing:
+                assert second.required_action == "investigate"
+                a_failed.set()
+            else:
+                assert second.required_action == "approve_trade"
+                assert actions.finalize_t2_calls["m001"] == 2
+        except BaseException as exc:
+            errors.append(exc)
+        finally:
+            if storage is not None:
+                storage.close()
+
+    def lane_b(wait_for: threading.Event | None) -> None:
+        actions = _HookLaneActions(tmp_path / "runs", candidates)
+        storage = None
+        try:
+            storage, _, service = _lane_worker(db_path, actions)
+            first = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m002"
+            )
+            assert first.required_action == "research_t2"
+            _write_research(actions, "m002", phase="T2")
+            if wait_for is not None:
+                assert wait_for.wait(timeout=30)
+            second = service.resume(
+                workflow_id, now=t2_moment, candidate_key="m002"
+            )
+            assert second.required_action == "approve_trade"
+            b_ladder_done.set()
+        except BaseException as exc:
+            errors.append(exc)
+        finally:
+            if storage is not None:
+                storage.close()
+
+    if fail_first:
+        # A's retryable failure commits first; B's full-ladder success
+        # completes strictly afterwards.
+        threads = [
+            threading.Thread(target=lane_a, args=(True, None)),
+            threading.Thread(target=lane_b, args=(a_failed,)),
+        ]
+    else:
+        # Reverse commit order: B's success lands first, then A fails.
+        threads = [
+            threading.Thread(target=lane_b, args=(None,)),
+            threading.Thread(target=lane_a, args=(True, b_ladder_done)),
+        ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=60)
+    assert not any(thread.is_alive() for thread in threads)
+    assert errors == []
+
+    # --- invariant: B's success did not clear A's failure obligation ---
+    audit = Storage.open(db_path)
+    try:
+        operations = OperationsStorage(audit)
+        run = operations.load_workflow(workflow_id)
+        assert run.consecutive_failures >= 1, (
+            "sibling success silently cleared the failed candidate's "
+            "consecutive_failures"
+        )
+        assert run.last_error is not None
+        assert "ConnectionError" in str(run.last_error)
+        failed = audit.conn.execute(
+            "SELECT candidate_key, status, error FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND status = 'failed'",
+            (workflow_id,),
+        ).fetchall()
+        assert failed and failed[0]["candidate_key"] == "m001"
+        assert failed[0]["error"] is not None
+    finally:
+        audit.close()
+
+    # --- A retains retry authority: a later occurrence genuinely
+    # re-attempts the failed stage and completes it. ---
+    lane_a(False, None)
+    assert b_ladder_done.wait(timeout=30)
+
+    audit = Storage.open(db_path)
+    try:
+        run = OperationsStorage(audit).load_workflow(workflow_id)
+        assert run.consecutive_failures == 0
+        assert run.last_error is None
+        assert run.stage.value == "awaiting_trade_approval"
+        completed = audit.conn.execute(
+            "SELECT candidate_key, stage FROM workflow_stage_attempts "
+            "WHERE workflow_id = ? AND status = 'completed' AND stage IN "
+            "('t2_finalized', 'preflight_ready')",
+            (workflow_id,),
+        ).fetchall()
+        per_candidate = {str(row["candidate_key"]) for row in completed}
+        assert per_candidate == {"m001", "m002"}
+    finally:
+        audit.close()
+
+
+def test_issue102_production_path_failure_then_success_keeps_retry_obligation(
+    tmp_path,
+):
+    """Failure/success overlap, A-fails-first commit order."""
+    _failure_success_overlap(tmp_path, fail_first=True)
+
+
+def test_issue102_production_path_success_then_failure_keeps_retry_obligation(
+    tmp_path,
+):
+    """Failure/success overlap, reverse commit order: B's success
+    commits first, A's retryable failure lands afterwards and must be
+    durably recorded (not masked by the earlier sibling success)."""
+    _failure_success_overlap(tmp_path, fail_first=False)
