@@ -290,7 +290,19 @@ def run_dual_judge_offline(
             if isinstance(item, dict) and item.get("evidence_id")
         )
     else:
-        valid_evidence_ids = frozenset()  # empty set, not None
+        # Issue #100 B: fail closed BEFORE model execution — no judge spawn
+        # when retained blind evidence is zero. Enforced in deterministic
+        # Python, not only in daily-review.md prose.
+        return DualJudgeResult(
+            case_id=case_id,
+            decisions=(),
+            silver=[],
+            review=[],
+            errors=(
+                "UNJUDGEABLE: zero retained pre-cutoff evidence after blind "
+                "filtering; refusing to spawn judges on an empty blind packet",
+            ),
+        )
 
     for raw, external_judge_id in (
         (judge_a_output, judge_a_id),
