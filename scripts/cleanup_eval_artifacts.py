@@ -40,6 +40,67 @@ PERMANENT_FILES = {
 }
 
 
+def envelope_referenced_paths(base: Path) -> set[Path]:
+    """Issue #104: collect artifact paths referenced by live envelopes.
+
+    Scans ``runs/*/*.envelope.json`` and returns the resolved paths the
+    envelopes hand out (``output_path``). Deleting a referenced
+    artifact while its envelope survives would create an
+    envelope→artifact dangling reference, breaking provenance replay
+    (issue #104 Kimi acceptance 5). Malformed envelope JSON is treated
+    conservatively: the envelope file itself has no references, but the
+    run's staging directory is protected wholesale so a corrupt
+    envelope can never orphan its siblings.
+    """
+    referenced: set[Path] = set()
+    runs_dir = base / "runs"
+    if not runs_dir.is_dir():
+        return referenced
+    for envelope_path in runs_dir.glob("*/*.envelope.json"):
+        try:
+            envelope = json.loads(envelope_path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            referenced.add(envelope_path.parent.resolve())
+            continue
+        if not isinstance(envelope, dict):
+            referenced.add(envelope_path.parent.resolve())
+            continue
+        for key in ("output_path", "forbidden_path"):
+            value = envelope.get(key)
+            if isinstance(value, str) and value.strip():
+                referenced.add(Path(value).resolve())
+    return referenced
+
+
+def apply_envelope_reference_protection(
+    stale: list[Path], base: Path
+) -> set[Path]:
+    """Issue #104: stale files referenced by a live envelope survive.
+
+    Returns the subset of *stale* that must be KEPT because an envelope
+    in ``runs/`` still references it (no dangling references — issue
+    #104 Kimi acceptance 5).
+    """
+    referenced = envelope_referenced_paths(base)
+    if not referenced:
+        return set()
+    kept: set[Path] = set()
+    for path in stale:
+        try:
+            resolved = path.resolve()
+        except OSError:
+            kept.add(path)
+            continue
+        if resolved in referenced:
+            kept.add(path)
+            continue
+        # A referenced directory (corrupt-envelope fallback) protects
+        # every stale file inside it.
+        if any(ref in resolved.parents for ref in referenced):
+            kept.add(path)
+    return kept
+
+
 def find_stale_files(
     root: Path, retention_days: int, now: datetime, base: Path
 ) -> list[Path]:
@@ -385,6 +446,8 @@ def main() -> int:
 
     # Protect files referenced by unresolved items
     protected = check_protection(all_stale, protected_ids, args.cwd, trace_workflow_map=trace_workflow_map)
+    # Issue #104: never create envelope→artifact dangling references
+    protected |= apply_envelope_reference_protection(all_stale, args.cwd)
     if protected:
         print(f"\n  Protected (unresolved reference): {len(protected)}")
         for path in sorted(protected):

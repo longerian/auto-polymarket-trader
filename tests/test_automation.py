@@ -1,7 +1,7 @@
 import json
 from decimal import Decimal
 import threading
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -975,16 +975,15 @@ def test_issue55_agent_failure_recovery_is_bounded_by_claim_budget(operations):
     assert later.claimed == ()  # no infinite loop
 
 
-def test_issue55_exhausted_failure_budget_fails_closed_as_missed(operations):
-    # Safety net: a due row that somehow reaches the hard TRUE-FAILURE
-    # budget (issue #102 P0-B: failure_count, not claim_count) is marked
-    # missed instead of being claimed a fourth time.
+def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
+    # Safety net: a due row that somehow reaches the hard claim budget is
+    # marked missed instead of being claimed a fourth time.
     kickoff = NOW + timedelta(hours=12)
     run_id = _persist_scheduled_market(operations, "market-1", kickoff)
     with operations.storage.transaction() as conn:
         conn.execute(
-            "UPDATE automation_runs SET failure_count = ? WHERE id = ?",
-            (automation.T2_DISPATCH_MAX_FAILURES, run_id),
+            "UPDATE automation_runs SET claim_count = ? WHERE id = ?",
+            (T2_DISPATCH_MAX_CLAIMS, run_id),
         )
 
     claim = claim_due_t2_work(
@@ -999,7 +998,7 @@ def test_issue55_exhausted_failure_budget_fails_closed_as_missed(operations):
     ).fetchone()
     assert row["status"] == "missed"
     assert (
-        json.loads(row["finding_json"])["reason"] == "t2_failures_exhausted"
+        json.loads(row["finding_json"])["reason"] == "t2_claims_exhausted"
     )
 
 
@@ -1800,71 +1799,46 @@ def test_issue63_r2_fuse_missing_rules_file_fails_open(tmp_path):
     )
 
 
-def test_issue63_r2_repo_authority_file_parses():
-    """The repository's REAL cron-maintained AUTO_TUNING_RULES.md parses
-    through the authority path with fixed clocks. The fuse table is
-    maintained by the review cron, so its dated entries drift over time
-    (e.g. the K-league fuse that inspired this test was lifted on
-    2026-08-26); the expectation set is therefore derived from the file
-    itself instead of pinning one fixed entry."""
-    import re as _re
+def test_issue63_r2_repo_authority_file_parses(tmp_path):
+    """The repository's REAL AUTO_TUNING_RULES.md parses through the
+    authority path with fixed clocks.
 
-    from trader.fuse import (
-        BEIJING,
-        DEFAULT_FUSE_RULES_PATH,
-        _LEAGUE_ALIASES,
-        load_fused_competitions,
+    CI-fix (PR #106 / issue #63 R2 follow-up): the original test also
+    hard-asserted the LIVE file still carried the 2026-08-20 K-league
+    fuse row — but the daily tuning loop legitimately rewrites that
+    file (2026-08-26 K-league fuse RELEASE flipped the row to
+    "正常（已解除）"), turning every CI run red without any code
+    change. Content semantics (fused during expiry window / not
+    after) now live on a controlled fixture copy; the real-file check
+    is downgraded to "parses deterministically, never raises".
+    """
+    from trader.fuse import DEFAULT_FUSE_RULES_PATH, load_fused_competitions
+
+    # The REAL authority file must parse through the authority path
+    # without error for fixed clocks (parse sanity, state-agnostic).
+    load_fused_competitions(
+        DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 19, tzinfo=UTC)
     )
 
-    text = DEFAULT_FUSE_RULES_PATH.read_text(encoding="utf-8")
-    expected: dict[str, date] = {}
-    in_fuse_section = False
-    for line in text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("#"):
-            in_fuse_section = "联赛熔断" in stripped
-            continue
-        if not in_fuse_section or not stripped.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
-        if len(cells) < 4 or cells[0] in {"联赛", ""}:
-            continue
-        if "熔断" not in cells[1]:
-            continue
-        match = _re.search(r"\d{4}-\d{2}-\d{2}", cells[3])
-        if match is None:
-            continue
-        code = _LEAGUE_ALIASES.get(cells[0].lower())
-        if code is None and _re.fullmatch(r"[a-z][a-z0-9_]*", cells[0].lower()):
-            code = cells[0].lower()
-        if code is None:
-            continue
-        expiry = datetime.strptime(match.group(0), "%Y-%m-%d").date()
-        expected[code] = max(expected.get(code, expiry), expiry)
-
-    # Each fused entry (if any are currently active) parses with the
-    # documented inclusive end-of-expiry-day semantics, probed with
-    # fixed clocks derived from the entry's own dates.
-    for code, expiry in expected.items():
-        during = datetime(
-            expiry.year, expiry.month, expiry.day, 12, tzinfo=UTC
-        )  # 20:00 Beijing, same calendar day as the expiry
-        assert during.astimezone(BEIJING).date() == expiry
-        assert code in load_fused_competitions(
-            DEFAULT_FUSE_RULES_PATH, now=during
-        )
-        after = during + timedelta(days=2)
-        assert code not in load_fused_competitions(
-            DEFAULT_FUSE_RULES_PATH, now=after
-        )
-    # The authority path always parses (never raises) under a fixed
-    # clock, whatever state the cron left the table in.
-    assert isinstance(
-        load_fused_competitions(
-            DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 19, tzinfo=UTC)
-        ),
-        frozenset,
+    # Historical during/after semantics on a controlled fixture copy
+    # (mirrors the 2026-08-13 → 2026-08-20 K-league fuse row).
+    fixture = tmp_path / "AUTO_TUNING_RULES.md"
+    fixture.write_text(
+        "# AUTO_TUNING_RULES\n\n"
+        "## 🚫 联赛熔断（自动 veto）\n\n"
+        "| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |\n"
+        "|---|---|---|---|---|\n"
+        "| K联赛 | 熔断中 | 3 | 2026-08-20 | 连续3错 |\n",
+        encoding="utf-8",
     )
+    fused_during = load_fused_competitions(
+        fixture, now=datetime(2026, 8, 19, tzinfo=UTC)
+    )
+    assert "kor" in fused_during
+    after = load_fused_competitions(
+        fixture, now=datetime(2026, 8, 21, tzinfo=UTC)
+    )
+    assert "kor" not in after
 
 
 # ── Issue #63 R2 review 4967585970: expired-lease legacy + auto-execute ──

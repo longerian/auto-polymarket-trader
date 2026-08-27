@@ -11,6 +11,7 @@ from types import SimpleNamespace
 from typing import Any, Self
 
 from trader.config import StrategyDefinitionConfig
+from trader.evolution import EvolutionEvent
 from trader.migrations import apply_migrations
 from trader.models import (
     FootballMarket,
@@ -663,6 +664,36 @@ class Storage:
                     json.dumps(_json_ready(payload)),
                 ),
             )
+
+    def record_evolution_event(
+        self, event: EvolutionEvent, created_at: datetime
+    ) -> None:
+        """Issue #104: persist one evolution proposal/decision row.
+
+        Append-only lineage ledger. Rejected proposals are REQUIRED to
+        be persisted too (negative results are first-class); the
+        :class:`trader.evolution.EvolutionEvent` constructor enforces a
+        ``rejection_reason`` for ``accepted=False`` so the DB can never
+        hold an unexplained rejection.
+        """
+        with self.transaction() as conn:
+            conn.execute(
+                """
+                INSERT INTO evolution_events(
+                    parent_revision, child_revision, mutation_description,
+                    proposer_trace_id, fitness_before, fitness_after,
+                    accepted, rejection_reason, created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    *event.to_row().values(),
+                    _normalize_timestamp(created_at),
+                ),
+            )
+
+    def evolution_event_count(self) -> int:
+        """Row count of the evolution lineage ledger (tests/diagnostics)."""
+        return int(self.scalar("SELECT COUNT(*) FROM evolution_events"))
 
     def unresolved_markets(
         self, market_id: str | None = None
