@@ -459,8 +459,9 @@ class TestReconciliation:
         stored = json.loads(state.read_text())
         assert stored["hist-1_v1"]["case_hash"] is None
 
-    def test_missing_judge_files_blocks_backfill(self, tmp_path):
-        """Both judge outputs are a required part of the proof."""
+    def test_missing_judge_files_marks_not_durably_adjudicated(self, tmp_path):
+        """§4: completed+missing-hash is a rejudge candidate; durability
+        evidence is recorded (both judge files required for durable=True)."""
         from reconcile_adjudication import reconcile
 
         db = _make_db(tmp_path, [_row("nj-1")])
@@ -472,36 +473,21 @@ class TestReconciliation:
             "nj-1_v1": {"completed": True, "all_succeeded": True, "case_hash": None}
         }), encoding="utf-8")
         result = reconcile(db, bench, state, template_version="1")
-        assert result["counts"]["hash_backfill_eligible"] == 0
+        eligible = result["detail"]["hash_backfill_eligible"]
+        assert len(eligible) == 1
+        assert eligible[0]["recommended_remediation"] == "rejudge"
+        assert eligible[0]["durably_adjudicated"] is False
 
-    def test_apply_backfill_idempotent_and_digest_bound(self, tmp_path):
-        from reconcile_adjudication import apply_backfill, plan_digest
+    def test_apply_backfill_refuses_removed_write_path(self, tmp_path):
+        """#100 final resolution plan §1: --apply write path is REMOVED;
+        reconciliation is strictly read-only, rejudge is the remediation."""
+        from reconcile_adjudication import apply_backfill
+        with pytest.raises(SystemExit, match="READ-ONLY"):
+            apply_backfill(tmp_path / "state.json", [])
 
-        state = tmp_path / "state.json"
-        state.write_text(json.dumps({
-            "a_v1": {"completed": True, "all_succeeded": True, "case_hash": None},
-            "b_v1": {"completed": True, "all_succeeded": True, "case_hash": "sha256:existing"},
-        }), encoding="utf-8")
-        plan = [
-            {"state_key": "a_v1", "current_hash": "sha256:aaa"},
-            {"state_key": "b_v1", "current_hash": "sha256:bbb"},
-        ]
-        # digest mismatch → refuse
-        with pytest.raises(SystemExit, match="digest mismatch"):
-            apply_backfill(state, plan, expected_digest="sha256:wrong")
-        applied = apply_backfill(state, plan, expected_digest=plan_digest(plan))
-        assert applied == 1
-        stored = json.loads(state.read_text())
-        assert stored["a_v1"]["case_hash"] == "sha256:aaa"
-        assert stored["a_v1"]["hash_backfilled"] is True
-        assert stored["b_v1"]["case_hash"] == "sha256:existing"  # reviewed value wins
-        # drift: plan entry absent from state → refuse
-        state2 = tmp_path / "s2.json"
-        state2.write_text(json.dumps({}), encoding="utf-8")
-        with pytest.raises(SystemExit, match="drift"):
-            apply_backfill(state2, plan, expected_digest=plan_digest(plan))
-
-    def test_judge_files_without_durable_result_stay_pending(self, tmp_path):
+    def test_judge_files_without_durable_result_flags_rejudge(self, tmp_path):
+        """§4: judge files alone are not durable proof → rejudge candidate
+        with durably_adjudicated=False."""
         from reconcile_adjudication import reconcile
 
         db = _make_db(tmp_path, [_row("jd-1")])
@@ -513,9 +499,10 @@ class TestReconciliation:
             "jd-1_v1": {"completed": True, "all_succeeded": True, "case_hash": None}
         }), encoding="utf-8")
         result = reconcile(db, bench, state, template_version="1")
-        assert result["counts"]["hash_backfill_eligible"] == 0
-        pending_ids = [p["case_id"] for p in result["detail"]["pending"]]
-        assert "jd-1" in pending_ids
+        eligible = result["detail"]["hash_backfill_eligible"]
+        assert len(eligible) == 1
+        assert eligible[0]["recommended_remediation"] == "rejudge"
+        assert eligible[0]["durably_adjudicated"] is False
 
 
 # ---------------------------------------------------------------------------
@@ -667,47 +654,94 @@ class TestFinalSafetyClosure:
         _atomic_write_state(dest, payload.replace("k1", "k2"))
         assert json.loads(dest.read_text()) == {"k2": {"completed": True}}
 
-    def test_apply_validates_completed_at_apply_time(self, tmp_path):
-        """Plan digest binds to plan itself; state drift to non-completed
-        must block apply (no hash ever written to an in-progress entry)."""
-        from reconcile_adjudication import apply_backfill, plan_digest
-        state = tmp_path / "state.json"
-        state.write_text(json.dumps({
-            "ok_v1": {"completed": True, "all_succeeded": True, "case_hash": None},
-            "drifted_v1": {"completed": False, "all_succeeded": True, "case_hash": None},
-        }), encoding="utf-8")
-        plan = [
-            {"state_key": "ok_v1", "current_hash": "sha256:ok"},
-            {"state_key": "drifted_v1", "current_hash": "sha256:bad"},
-        ]
-        with pytest.raises(SystemExit, match="no longer a completed"):
-            apply_backfill(state, plan, expected_digest=plan_digest(plan))
-        # verify no mutation
-        stored = json.loads(state.read_text())
-        assert stored["ok_v1"].get("case_hash") is None
-
-    def test_production_guard_without_flag_refuses(self, tmp_path):
-        """Applying to production state requires explicit operator flag."""
+    def test_main_has_no_apply_flag(self, tmp_path):
+        """#100 final resolution plan §1: CLI exposes no write path at all."""
         from reconcile_adjudication import main
-        state = tmp_path / "data" / "research-bench" / "adjudication-state.json"
-        state.parent.mkdir(parents=True)
-        state.write_text("{}", encoding="utf-8")
-        plan = tmp_path / "plan.json"
-        plan.write_text(json.dumps({"detail": {"hash_backfill_eligible": []}}))
-        out = tmp_path / "out.json"
-        # tmp_path plays "repo root" so the data/ heuristic sees production
+        with pytest.raises(SystemExit) as exc_info:
+            main(["--help"])
+        # argparse exits 0 for --help; --apply must not be a known flag
         import reconcile_adjudication as ra
-        original_root = ra.PROJECT_ROOT
-        ra.PROJECT_ROOT = tmp_path
-        try:
-            # no flag → refuse
-            with pytest.raises(SystemExit, match="refusing --apply against production"):
-                main([
-                    "--db", str(tmp_path / "data" / "trader.db"),
-                    "--state", str(state),
-                    "--apply",
-                    "--expected-plan", str(plan),
-                    "--output", str(out),
-                ])
-        finally:
-            ra.PROJECT_ROOT = original_root
+        import inspect
+        src = inspect.getsource(ra.main)
+        assert '"--apply"' not in src
+        assert '"--expected-plan"' not in src
+
+
+class TestEvolutionSupervisionInvariant:
+    """Final resolution plan §5: only durably adjudicated cases may provide
+    supervision/labels to evolution — PENDING/UNJUDGEABLE/partial runs must
+    never be treated as Silver/ground-truth labels.
+
+    Code-path proof (repo audit 2026-08-27):
+    - The ONLY writer of silver/ artifacts is trader.dual_judge.persist_adjudication,
+      invoked exclusively from run_dual_judge_offline after BOTH judge outputs
+      exist AND Python-side validation (schema/no-hindsight/evidence grounding)
+      passes; partial/error runs produce silver=[] and review-only output.
+    - Evolution consumption paths audited:
+      * trader/evolution_evidence.py::_collect_research_bench — reads silver/
+        ONLY (durable artifacts); research_runs raw rows are never mapped to labels.
+      * scripts/run_evolution_review.py — consumes evolution_evidence output;
+        silver_items only; watermark-gated, no direct research_runs reads.
+      * trader/promotion_executor.py — fingerprints silver content hashes only.
+    - This regression locks the writer boundary: no silver file can be
+      produced for a case whose dual-judge run had errors or empty decisions.
+    """
+
+    def test_no_silver_written_for_partial_or_failed_run(self, tmp_path):
+        from trader.dual_judge import persist_adjudication, DualJudgeResult, JudgeOutput
+
+        case = "partial-1"
+        result = DualJudgeResult(
+            case_id=case,
+            decisions=(JudgeOutput(case, "judge-a", "CLEAR", 0.9, (), "OK", "{}"),),
+            silver=[],  # partial run → no silver
+            review=[{"case_id": case, "reason": "judge_b_missing"}],
+            errors=("judge-b failed",),
+        )
+        silver_path, review_path = persist_adjudication(
+            case, result, output_dir=tmp_path, template_version="1"
+        )
+        # partial/failed run: NO silver file is written at all (None) —
+        # no supervision label exists for this case; review IS recorded
+        assert silver_path is None
+        assert review_path is not None
+
+    def test_discovery_pending_entries_are_not_labels(self, tmp_path):
+        """Pending entries (status=PENDING) carry research evidence but are
+        not silver labels; the evolution evidence collector only reads the
+        durable silver/ directory, never the pending queue file."""
+        import trader.evolution_evidence as ev
+
+        entry = self._pending_entry_for_nested_row(tmp_path)
+        assert entry["status"] == "PENDING"
+        # evolution path: _collect_research_bench consumes pending queue
+        # ONLY as count + whole-file watermark hash — per-item label fields
+        # (label/decision) are never extracted from the queue
+        import inspect
+        src = inspect.getsource(ev._collect_research_bench)
+        assert "pending_judge_cases" in src      # count only
+        assert "pending_content_hash" in src     # fingerprint only
+        # no per-item consumption of queue entries as labels:
+        assert "pending_items" not in src
+        assert 'pending[].get("label")' not in src
+
+    @staticmethod
+    def _pending_entry_for_nested_row(tmp_path):
+        assessment = {
+            "researched_at": "2026-08-21T00:25:00Z",
+            "ranking": ["home", "draw", "away"],
+            "evidence": [
+                {"claim": "Home strong", "source_url": "https://e.com",
+                 "source_name": "E", "published_at": "2026-08-20T00:00:00Z",
+                 "supports": "home"},
+            ],
+        }
+        db = _make_db(tmp_path, [("m024y", "mkt", "T2",
+                                  "2026-08-21T00:24:00Z",
+                                  json.dumps(assessment))])
+        state = tmp_path / "state.json"
+        state.write_text("{}", encoding="utf-8")
+        pending = discover_pending_judge_cases(
+            db, tmp_path / "j", template_version="1", completion_state_path=state
+        )
+        return pending[0]

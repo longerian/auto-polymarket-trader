@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Historical adjudication reconciliation for issue #100.
 
-Read-only by default. Classifies every research_runs row against the
-adjudication state and judge artifacts, and proposes a bounded, idempotent
-hash-backfill plan for historical completions that predate the case_hash
-contract. **Never executes** unless ``--apply`` is passed (apply is
-explicitly forbidden in production until reviewed).
+Strictly READ-ONLY (#100 final resolution plan §1): classifies every
+research_runs row against the adjudication state and judge artifacts and
+reports a plan for review. The historical ``--apply`` write path has been
+removed — rare completed-but-hashless cases are remediated by rejudge
+through the normal Dual-Judge contract, not by state mutation.
 
 Classification per case (key ``{case_id}_v{template_version}``):
 - ``already_complete``       state completed + hash matches current  → nothing
-- ``hash_backfill_eligible`` state completed + hash missing + BOTH judge
-                             outputs exist + durable final adjudication
-                             artifact (silver/ or review/ with terminal
-                             resolution) + matching template version/identity
+- ``hash_backfill_eligible`` (informational only; write path removed)
+                             state completed + hash missing — per final
+                             resolution plan §4 these are REJUDGE candidates
+                             through the normal Dual-Judge contract
 - ``rejudge``                current hash differs from stored hash
 - ``pending``                no completion state → normal discovery path
 - ``unjudgeable_*``          per judge_materialization reason codes
@@ -160,20 +160,17 @@ def reconcile(
                          "current_hash": current_hash}
                     )
             else:
-                # completed + missing hash → backfill only if durably proven
-                if (
-                    entry.get("all_succeeded") is True
-                    and _durably_adjudicated(case_id, bench_dir, template_version)
-                ):
-                    report["hash_backfill_eligible"].append(
-                        {"case_id": case_id, "current_hash": current_hash,
-                         "state_key": key}
-                    )
-                else:
-                    report["pending"].append(
-                        {"case_id": case_id, "note": "completed missing hash, "
-                         "final adjudication not durably proven"}
-                    )
+                # completed + missing hash → final resolution plan §4:
+                # REJUDGE through the normal Dual-Judge contract (durable
+                # artifacts recorded as informational evidence only)
+                report["hash_backfill_eligible"].append(
+                    {"case_id": case_id, "current_hash": current_hash,
+                     "state_key": key,
+                     "recommended_remediation": "rejudge",
+                     "durably_adjudicated": _durably_adjudicated(
+                         case_id, bench_dir, template_version
+                     )}
+                )
         else:
             report["pending"].append({"case_id": case_id})
 
@@ -216,61 +213,19 @@ def plan_digest(plan: list[dict]) -> str:
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def apply_backfill(
-    state_path: Path,
-    plan: list[dict],
-    *,
-    expected_digest: str | None = None,
-    max_mutations: int = MAX_APPLY_BACKFILL,
-) -> int:
-    """P1-2 (#100 review): reviewed-plan-bound, bounded, idempotent backfill.
+def apply_backfill(*args, **kwargs):  # pragma: no cover
+    """REMOVED per #100 final resolution plan §1.
 
-    - ``expected_digest`` must match :func:`plan_digest` of the reviewed plan
-      (the dry-run artifact's ``proposed_plan_digest``); mismatch → refuse.
-    - hard bound ``max_mutations`` (default 50) on mutations per invocation.
-    - only touches entries listed in the reviewed plan; entries that already
-      carry a non-null hash are idempotent no-ops (reviewed value wins).
-    - refuses plan entries absent from current state (drift → stop).
+    Historical completed-but-hashless cases are remediated by REJUDGE
+    through the normal Dual-Judge contract, not by a privileged
+    state-mutation tool. A future migration (if justified by audit) needs
+    its own reviewed migration contract in a separate maintenance issue.
     """
-    if expected_digest is not None and expected_digest != plan_digest(plan):
-        raise SystemExit(
-            "ERROR: plan digest mismatch — state changed since the reviewed "
-            "dry-run; regenerate the plan and have it re-reviewed"
-        )
-    if len(plan) > max_mutations:
-        raise SystemExit(
-            f"ERROR: plan size {len(plan)} exceeds hard apply bound "
-            f"{max_mutations}; split into reviewed batches"
-        )
-    state = json.loads(state_path.read_text(encoding="utf-8"))
-    applied = 0
-    for item in plan:
-        key = item["state_key"]
-        entry = state.get(key)
-        if not isinstance(entry, dict):
-            raise SystemExit(
-                f"ERROR: plan entry {key!r} absent from current state — "
-                "drift detected, refusing to apply"
-            )
-        # final-safety revalidation: entry must still be a completed,
-        # all-succeeded adjudication at APPLY time (digest binds the plan,
-        # not the mutable state — reset entries must never receive a hash)
-        if entry.get("completed") is not True or entry.get("all_succeeded") is not True:
-            raise SystemExit(
-                f"ERROR: plan entry {key!r} is no longer a completed/"
-                "all_succeeded adjudication in current state — drift "
-                "detected, refusing to apply"
-            )
-        if entry.get("case_hash"):
-            continue  # already backfilled / reviewed value wins
-        entry["case_hash"] = item["current_hash"]
-        entry["hash_backfilled"] = True
-        applied += 1
-    _atomic_write_state(
-        state_path,
-        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
+    raise SystemExit(
+        "ERROR: reconcile_adjudication --apply has been removed per the "
+        "#100 final resolution plan; reconciliation is READ-ONLY. Rejudge "
+        "historical cases through the normal Dual-Judge path instead."
     )
-    return applied
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -285,48 +240,10 @@ def main(argv: list[str] | None = None) -> int:
         default=PROJECT_ROOT / "data/research-bench/adjudication-state.json",
     )
     parser.add_argument("--output", type=Path, default=None)
-    parser.add_argument(
-        "--apply", action="store_true",
-        help="Execute the hash backfill from a REVIEWED plan artifact "
-             "(requires --expected-plan; default is dry-run)",
-    )
-    parser.add_argument(
-        "--allow-production-apply", action="store_true",
-        help="Operator authorization for applying against production state "
-             "(required in addition to --apply + --expected-plan)",
-    )
-    parser.add_argument(
-        "--expected-plan", type=Path, default=None,
-        help="Path to the reviewed dry-run artifact binding apply to the "
-             "exact reviewed plan (digest-validated)",
-    )
     args = parser.parse_args(argv)
 
-    # safety guard BEFORE any work: production apply authorization
-    if args.apply and _is_production_path(args.state) and not args.allow_production_apply:
-        raise SystemExit(
-            "ERROR: refusing --apply against production state "
-            f"({args.state}); pass --allow-production-apply ONLY after "
-            "the reviewed plan has been explicitly approved (issue #45 "
-            "operator-authorization convention)"
-        )
-
+    # #100 final resolution plan §1: strictly read-only — no apply path.
     result = reconcile(args.db, args.bench_dir, args.state)
-
-    # P1-2: reconcile() already emits proposed_plan_digest; apply MUST
-    # consume the reviewed artifact, never the fresh value.
-    if args.apply:
-        if not args.expected_plan:
-            raise SystemExit(
-                "ERROR: --apply requires --expected-plan PATH pointing to "
-                "the reviewed dry-run artifact (reviewed-plan contract)"
-            )
-        reviewed = json.loads(Path(args.expected_plan).read_text(encoding="utf-8"))
-        plan = reviewed["detail"]["hash_backfill_eligible"]
-        applied = apply_backfill(
-            args.state, plan, expected_digest=reviewed.get("proposed_plan_digest")
-        )
-        result["applied"] = applied
 
     out = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:
