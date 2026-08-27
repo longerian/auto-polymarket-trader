@@ -22,6 +22,7 @@ before claim_count > 0 within the same slot).
 import json
 import threading
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 import pytest
 
@@ -29,6 +30,7 @@ import trader.automation as automation
 from trader.automation import (
     T2_DISPATCH_MAX_FAILURES,
     T2_WORKER_CONCURRENCY,
+    TICK_BUDGET_SECONDS,
     claim_due_t2_work,
     dispatch_due_t2_work,
     requeue_budget_deferred_t2_occurrence,
@@ -646,10 +648,16 @@ def test_issue102_capacity_slots_follow_heavy_start_contract(operations):
 
 
 def test_issue102_full_scenario_five_same_slot_two_lanes_served(tmp_path):
-    """Acceptance 5: the #102 production shape — 5 same-slot candidates
-    (two needing an extra heavy leg), concurrency=2 lanes, cooperative
-    budget defers — every candidate gets served before the canonical
-    cutoff; no single row hoards claims while siblings stay at 0."""
+    """Acceptance 5 (PR #105 blocker 3 rewrite): deterministic tick
+    simulation of the #102 production shape — 5 same-slot candidates
+    (two owing the full T-24 catch-up ladder = 2 heavy steps each,
+    three owing research_t2 = 1 heavy step), a fixed scheduler every
+    15 minutes from the T-2 due moment, TWO lanes per tick each claiming
+    at most one candidate, each lane completing at most ONE heavy step
+    per tick. A research_t24 step that completes leaves the durable row
+    still owing research_t2 and cooperatively yields to the next tick.
+    Every candidate must finish before the canonical cutoff
+    (kickoff - 60s) with a sane claim spread (no 3/0 starvation)."""
     db_path = tmp_path / "scenario.db"
     storage = Storage.open(db_path)
     storage.initialize()
@@ -663,48 +671,42 @@ def test_issue102_full_scenario_five_same_slot_two_lanes_served(tmp_path):
     for market in set(run_ids) - heavy_markets:
         _set_required_action(operations, run_ids[market], "research_t2")
     due = kickoff - timedelta(hours=2)
+    cutoff = automation.t2_usable_until(kickoff)  # canonical cutoff
 
-    served: list[str] = []
+    served: dict[str, int] = {market: 0 for market in run_ids}
     completed: set[str] = set()
-    deferred: set[str] = set()
-    moment = due
-    while (
-        len(completed) < len(run_ids)
-        and moment < kickoff - timedelta(minutes=2)
-    ):
-        claim = claim_due_t2_work(operations, now=moment)
-        if claim.claimed:
+    missed: list[str] = []
+    tick = due
+    while tick < cutoff and len(completed) < len(run_ids):
+        for _lane in range(T2_WORKER_CONCURRENCY):
+            claim = claim_due_t2_work(operations, now=tick)
+            missed.extend(claim.missed)
+            if not claim.claimed:
+                continue  # nothing claimable for this lane this tick
             job = claim.claimed[0]
-            served.append(job.market_id)
-            # Simulate the worker's durable outcome. The first two heavy
-            # candidates defer once (budget), then complete on their
-            # next service; everything else completes immediately.
+            served[job.market_id] += 1
             finding = json.loads(str(_row(operations, job.run_id)["finding_json"]))
-            heavy = finding.get("required_action") in {"research_t24", "research_t2"}
-            if heavy and job.market_id not in deferred and len(deferred) < 2:
-                _defer(operations, job, moment + timedelta(seconds=30))
-                deferred.add(job.market_id)
+            action = str(finding.get("required_action") or "")
+            assert action in {"research_t24", "research_t2"}
+            if action == "research_t24":
+                # One heavy step completes: the durable row still owes
+                # research_t2 — record that and cooperatively yield the
+                # lane back to the scheduler until the next tick.
+                _set_required_action(
+                    operations, job.run_id, "research_t2"
+                )
+                _defer(operations, job, tick + timedelta(seconds=5))
             else:
-                _complete(operations, job.run_id, moment)
+                # research_t2: the single heavy step plus finalize fit
+                # in this tick — terminal completion.
+                _complete(operations, job.run_id, tick)
                 completed.add(job.market_id)
-        moment += timedelta(seconds=30)
+        tick += timedelta(seconds=TICK_BUDGET_SECONDS)
 
-    # Every candidate was served (the two deferred ones twice) and all
-    # five reached a terminal completed outcome before the cutoff.
+    # No candidate fail-closed during the window.
+    assert missed == []
+    # Every candidate completed before the canonical cutoff.
     assert set(completed) == set(run_ids)
-    assert set(deferred) <= set(served)
-    assert len(served) == len(run_ids) + len(deferred)  # no double claims
-    # Fairness invariant from #102's incident: no row claim_count=3 with
-    # siblings at 0 — claims are spread across the cohort.
-    counts = {
-        str(row["id"]): int(row["claim_count"])
-        for row in storage.conn.execute(
-            "SELECT id, claim_count FROM automation_runs"
-        ).fetchall()
-    }
-    assert max(counts.values()) <= 2
-    assert sum(1 for value in counts.values() if value == 0) <= 1
-    # Every row ends healthy (completed), none missed/exhausted.
     statuses = {
         str(row["status"])
         for row in storage.conn.execute(
@@ -712,4 +714,404 @@ def test_issue102_full_scenario_five_same_slot_two_lanes_served(tmp_path):
         ).fetchall()
     }
     assert statuses == {"completed"}
+    # Claim distribution: the two 2-heavy-step candidates needed exactly
+    # two claims each; the others one — no 3/0 starvation, every
+    # candidate served at least once.
+    counts = {
+        str(row["id"]): int(row["claim_count"])
+        for row in storage.conn.execute(
+            "SELECT id, claim_count FROM automation_runs"
+        ).fetchall()
+    }
+    assert min(counts.values()) >= 1
+    assert max(counts.values()) <= 2
+    assert sum(counts.values()) == sum(served.values()) == 7
+    assert all(
+        counts[run_ids[market]] == 2 for market in heavy_markets
+    )
+    assert all(
+        counts[run_ids[market]] == 1
+        for market in set(run_ids) - heavy_markets
+    )
+    # No failure budget was ever consumed (defers are cooperative).
+    assert all(
+        int(row["failure_count"]) == 0
+        for row in storage.conn.execute(
+            "SELECT failure_count FROM automation_runs"
+        ).fetchall()
+    )
+    storage.close()
+
+
+# --------------------------------------- PR #105 blocker 4: real dual-worker
+
+
+class _WorkerPublic:
+    """Thread-local minimal public-data stub for the real daily path."""
+
+    def __init__(self, market):
+        self.market = market
+
+    def scan(self, codes, *, starts_after, starts_before):
+        return [self.market]
+
+    def refresh_market(self, market_id, *, event_id, league):
+        assert market_id == self.market.market_id
+        return self.market
+
+
+def _worker_market(market_id: str, kickoff):
+    from trader.models import FootballMarket, Outcome, OutcomeQuote
+
+    def _quote(outcome, yes_bid, yes_ask):
+        bid = Decimal(yes_bid)
+        ask = Decimal(yes_ask)
+        return OutcomeQuote(
+            outcome=outcome,
+            token_id=f"yes-{outcome.value}",
+            no_token_id=f"no-{outcome.value}",
+            best_bid=bid,
+            best_ask=ask,
+            no_bid=Decimal("1") - ask,
+            no_ask=Decimal("1") - bid,
+            min_order_size=Decimal("1"),
+            tick_size=Decimal("0.01"),
+        )
+
+    return FootballMarket(
+        market_id=market_id,
+        event_id=f"event-{market_id}",
+        question=f"{market_id} winner?",
+        competition="epl",
+        home_team=f"Home {market_id}",
+        away_team=f"Away {market_id}",
+        kickoff_at=kickoff,
+        rules="Regulation time including stoppage; extra time does not count.",
+        rules_verified=True,
+        quotes=tuple(
+            _quote(outcome, bid, ask)
+            for outcome, bid, ask in (
+                (Outcome.HOME, "0.50", "0.52"),
+                (Outcome.DRAW, "0.28", "0.30"),
+                (Outcome.AWAY, "0.19", "0.21"),
+            )
+        ),
+    )
+
+
+def _worker_research(path, market_id: str) -> None:
+    path.write_text(
+        json.dumps(
+            {
+                "market_id": market_id,
+                "researched_at": NOW.isoformat().replace("+00:00", "Z"),
+                "ranking": ["home", "draw", "away"],
+                "confidence": "high",
+                "market_consistency": "aligned",
+                "evidence": [
+                    {
+                        "claim": f"{market_id}: home side is stronger.",
+                        "source_url": "https://example.com/team-news",
+                        "source_name": "Example Team News",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                        "supports": "home",
+                        "reliability_note": "Independent test fixture.",
+                    },
+                    {
+                        "claim": f"{market_id}: away side is fatigued.",
+                        "source_url": "https://example.org/schedule",
+                        "source_name": "Example Schedule",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                        "supports": "home",
+                        "reliability_note": "Second independent test fixture.",
+                    },
+                ],
+                "veto_reasons": [],
+                "limitations": [],
+                "contrary_case": "Away transitions remain the main threat.",
+                "summary": "Home or draw is preferred.",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+
+def _worker_preflight(strategy_id, now):
+    from trader.execution import StrategyPreflightReport
+    from trader.models import ExecutionMode, OrderDraft, StrategyMode
+
+    mode = StrategyMode(strategy_id.rsplit("-", 1)[-1])
+    return StrategyPreflightReport(
+        ready=True,
+        strategy_id=strategy_id,
+        mode=mode.value,
+        covered_outcomes=("home", "draw"),
+        execution_mode=ExecutionMode.MANUAL.value,
+        geo_blocked=False,
+        account_config_matches=True,
+        cash=Decimal("100"),
+        equity=Decimal("100"),
+        collateral_allowance=Decimal("100"),
+        open_orders=0,
+        positions=0,
+        limit_price=Decimal("0.80"),
+        current_ask=Decimal("0.80"),
+        tick_size=Decimal("0.01"),
+        min_order_size=Decimal("1"),
+        minimum_required_cost=Decimal("0.80"),
+        risk_budget=Decimal("1"),
+        target_size=Decimal("1.25"),
+        principal=Decimal("1.00"),
+        worst_case_fee=Decimal("0"),
+        maximum_cost=Decimal("1.00"),
+        fee_rate=Decimal("0"),
+        fee_exponent=0,
+        share_shortfall=Decimal("0"),
+        budget_shortfall=Decimal("0"),
+        max_loss=Decimal("1.00"),
+        profit_if_hit=Decimal("0.25"),
+        blockers=(),
+        draft=OrderDraft(
+            strategy_id=strategy_id,
+            token_id="selected-token",
+            side="BUY",
+            price=Decimal("0.80"),
+            size=Decimal("1"),
+            max_loss=Decimal("0.80"),
+            expires_at=now + timedelta(hours=1),
+        ),
+    )
+
+
+def _worker_config():
+    from trader.config import AppConfig
+
+    return AppConfig.model_validate(
+        {
+            "risk": {},
+            "trading": {"strategy_mode": "conservative"},
+            "competitions": {"codes": ["epl"]},
+        }
+    )
+
+
+def test_issue102_real_same_workflow_dual_worker_t2_ladder_no_crosstalk(tmp_path):
+    """PR #105 blocker 4: two INDEPENDENT workers (threads, each with its
+    own sqlite connection) drive the REAL candidate-scoped T-2 ladder
+    (prepare_t2 -> research artifact -> finalize_t2) for two candidates
+    of the SAME daily workflow simultaneously. Each worker actually
+    produces and consumes artifacts; the durable rows, research files,
+    and finalize plans must stay candidate-scoped with no
+    StorageConflictError, no path overwrites, and no stage crosstalk."""
+    from trader.daily import finalize_t2_run, prepare_daily_run, prepare_t2_run
+
+    db_path = tmp_path / "dual.db"
+    runs_dir = tmp_path / "runs"
+    kickoff = NOW + timedelta(hours=2)
+    markets = {
+        "m001": _worker_market("market-1", kickoff),
+        "m002": _worker_market("market-2", kickoff),
+    }
+
+    # The shared daily workflow (base scan) is prepared once, before the
+    # two T-2 lanes start.
+    lead = Storage.open(db_path)
+    lead.initialize(_worker_config().strategies)
+
+    class _BothPublic:
+        def scan(self, codes, *, starts_after, starts_before):
+            return [markets["m001"], markets["m002"]]
+
+        def refresh_market(self, market_id, *, event_id, league):
+            return next(
+                market
+                for market in (markets["m001"], markets["m002"])
+                if market.market_id == market_id
+            )
+
+    prepared = prepare_daily_run(
+        lead, _BothPublic(), ("epl",), runs_dir, 48, NOW - timedelta(hours=22)
+    )
+    lead.close()
+    prepare_moment = NOW + timedelta(minutes=30)
+    finalize_moment = NOW + timedelta(minutes=45)
+
+    results: dict[str, object] = {}
+    errors: list[BaseException] = []
+    barrier = threading.Barrier(2)
+
+    def worker(candidate_key: str, market_id: str) -> None:
+        worker_storage = None
+        try:
+            worker_storage = Storage.open(db_path)
+            public = _WorkerPublic(markets[candidate_key])
+            barrier.wait(timeout=10)
+            t2 = prepare_t2_run(
+                worker_storage,
+                public,
+                runs_dir,
+                prepared.run_id,
+                2,
+                prepare_moment,
+                candidate_key=candidate_key,
+            )
+            _worker_research(t2.research_dir / f"{candidate_key}.json", market_id)
+            plan = finalize_t2_run(
+                worker_storage,
+                _worker_config(),
+                runs_dir,
+                prepared.run_id,
+                finalize_moment,
+                _worker_preflight,
+                candidate_key=candidate_key,
+            )
+            results[candidate_key] = (t2, plan)
+        except BaseException as exc:  # surfaced via parent assertion
+            errors.append(exc)
+        finally:
+            if worker_storage is not None:
+                worker_storage.close()
+
+    threads = [
+        threading.Thread(target=worker, args=(key, markets[key].market_id))
+        for key in ("m001", "m002")
+    ]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join(timeout=60)
+    assert not any(thread.is_alive() for thread in threads)
+    assert errors == []
+
+    first, second = results["m001"], results["m002"]
+    # Distinct candidate-scoped research runs and finalize plans — no
+    # path overlap, no clobbered artifacts.
+    assert first[0].research_dir != second[0].research_dir
+    assert first[0].candidates_json != second[0].candidates_json
+    assert first[1].plan_json != second[1].plan_json
+    for key, market_id in (("m001", "market-1"), ("m002", "market-2")):
+        t2, plan = results[key]
+        research = json.loads(
+            (t2.research_dir / f"{key}.json").read_text(encoding="utf-8")
+        )
+        assert research["market_id"] == market_id  # content not overwritten
+        manifest = json.loads(
+            t2.candidates_json.read_text(encoding="utf-8")
+        )
+        assert [item["candidate_key"] for item in manifest["candidates"]] == [key]
+        plan_payload = json.loads(plan.plan_json.read_text(encoding="utf-8"))
+        assert [item["candidate_key"] for item in plan_payload["candidates"]] == [
+            key
+        ]
+        assert (t2.run_dir / "prepared-manifest.sha256").is_file()
+    # Both workers durably recorded their own T2 research lineage.
+    audit = Storage.open(db_path)
+    rows = audit.conn.execute(
+        "SELECT market_id FROM research_runs WHERE phase = 'T2' "
+        "ORDER BY market_id"
+    ).fetchall()
+    assert [str(row["market_id"]) for row in rows] == ["market-1", "market-2"]
+    audit.close()
+
+
+def test_issue102_dual_worker_claim_ownership_and_stale_token_isolation(tmp_path):
+    """PR #105 blocker 4 (dispatcher level): two workers over one SQLite
+    authority — A's cooperative defer/crash never changes B's claim
+    ownership or next action, and a stale A claim token can neither
+    validate nor mutate B's row or a newer owner's durable row."""
+    db_path = tmp_path / "ownership.db"
+    storage = Storage.open(db_path)
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    operations.create_workflow("wf-1", WorkflowSource.AUTOMATION, NOW)
+    kickoff = NOW + timedelta(hours=6)
+    run_a = _persist(operations, "market-a", kickoff)
+    run_b = _persist(operations, "market-b", kickoff)
+    due = kickoff - timedelta(hours=2)
+
+    lane_a = OperationsStorage(Storage.open(db_path))
+    lane_b = OperationsStorage(Storage.open(db_path))
+    try:
+        claim_a = claim_due_t2_work(lane_a, now=due)
+        claim_b = claim_due_t2_work(lane_b, now=due + timedelta(seconds=1))
+        assert len(claim_a.claimed) == 1 and len(claim_b.claimed) == 1
+        job_a, job_b = claim_a.claimed[0], claim_b.claimed[0]
+        assert {job_a.market_id, job_b.market_id} == {"market-a", "market-b"}
+
+        # Lane A cooperatively defers (budget): lane B's live claim is
+        # untouched — same ownership, same next action.
+        _defer(lane_a, job_a, due + timedelta(seconds=2))
+        row_b = _row(lane_b, job_b.run_id)
+        assert row_b["status"] == "running"
+        assert row_b["claimed_at"] == automation._utc_stamp(job_b.claimed_at)
+        assert row_b["lease_expires_at"] is not None
+
+        # Next tick: a NEW owner claims lane A's requeued candidate.
+        reclaim = claim_due_t2_work(
+            lane_b, now=due + timedelta(seconds=3)
+        )
+        assert len(reclaim.claimed) == 1
+        new_job = reclaim.claimed[0]
+        assert new_job.market_id == job_a.market_id
+        assert new_job.claimed_at != job_a.claimed_at  # newer owner
+
+        # Stale lane-A token: fails ownership validation against BOTH
+        # the other worker's row and the new owner's row...
+        stale_token = (
+            f"{job_a.run_id}:{automation._utc_stamp(job_a.claimed_at)}"
+        )
+        assert (
+            automation.validate_t2_claim_token(
+                operations,
+                workflow_id="wf-1",
+                market_id=job_b.market_id,
+                claim_token=stale_token,
+            )
+            is False
+        )
+        assert (
+            automation.validate_t2_claim_token(
+                operations,
+                workflow_id="wf-1",
+                market_id=job_a.market_id,
+                claim_token=stale_token,
+            )
+            is False
+        )
+        # ...and the budget-defer CAS cannot release either durable row.
+        assert (
+            requeue_budget_deferred_t2_occurrence(
+                operations,
+                workflow_id="wf-1",
+                market_id=job_b.market_id,
+                now=due + timedelta(seconds=4),
+                run_id=job_b.run_id,
+                claimed_at=automation._utc_stamp(job_a.claimed_at),
+            )
+            is None
+        )
+        assert (
+            requeue_budget_deferred_t2_occurrence(
+                operations,
+                workflow_id="wf-1",
+                market_id=job_a.market_id,
+                now=due + timedelta(seconds=5),
+                run_id=job_a.run_id,
+                claimed_at=automation._utc_stamp(job_a.claimed_at),
+            )
+            is None
+        )
+        row_b_after = _row(lane_b, job_b.run_id)
+        assert row_b_after["status"] == "running"
+        assert row_b_after["claimed_at"] == automation._utc_stamp(
+            job_b.claimed_at
+        )
+        row_new = _row(lane_b, new_job.run_id)
+        assert row_new["status"] == "running"
+        assert row_new["claimed_at"] == automation._utc_stamp(
+            new_job.claimed_at
+        )
+    finally:
+        lane_a.storage.close()
+        lane_b.storage.close()
     storage.close()
