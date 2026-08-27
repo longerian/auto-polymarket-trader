@@ -618,10 +618,20 @@ class DailyOperationsService:
                     ),
                     automation_directives=(),
                 )
+            # PR #105 (blocker 5438014001): this is the ONE place a
+            # candidate-scoped resume deliberately reopens the shared
+            # control state from the approval gate — the waiting lineage
+            # is stale, so the gate itself is no longer authoritative.
+            # The explicit rewind to the T-2 window keeps the reopen
+            # semantics that previously fell out of complete_stage's
+            # unconditional stage write, while storage-level stage
+            # transitions stay non-regressing under concurrent lanes
+            # (a sibling's late earlier-stage commit can no longer roll
+            # a legitimate approval/executing gate back).
             self._update_run(
                 run.id,
                 status=WorkflowStatus.ACTIVE,
-                stage=run.stage,
+                stage=WorkflowStage.AWAITING_T2_WINDOW,
                 pending_action=None,
                 now=now,
             )
@@ -2352,7 +2362,12 @@ class DailyOperationsService:
         candidate_key: str | None = None,
         extra_output: Mapping[str, Any] | None = None,
     ) -> tuple[StageAttempt | None, AdvanceResult]:
-        attempt = self.operations.begin_stage(run.id, stage, fingerprint, now)
+        # PR #105 (blocker 5438014001): attribute the attempt to its
+        # candidate lane so the storage layer's concurrent-lane guards
+        # can distinguish sibling evidence from this lane's own.
+        attempt = self.operations.begin_stage(
+            run.id, stage, fingerprint, now, candidate_key=candidate_key
+        )
         if attempt.status == "completed":
             return attempt, self._result(
                 self.operations.load_workflow(run.id),

@@ -3124,7 +3124,7 @@ def test_issue55_retry_later_failure_requeues_durable_row_for_later_tick(tmp_pat
     def durable_row():
         return storage.conn.execute(
             "SELECT status, claimed_at, lease_expires_at, claim_count, "
-            "finding_json FROM automation_runs WHERE id = ?",
+            "failure_count, finding_json FROM automation_runs WHERE id = ?",
             (run_id,),
         ).fetchone()
 
@@ -3135,11 +3135,13 @@ def test_issue55_retry_later_failure_requeues_durable_row_for_later_tick(tmp_pat
     assert int(row["claim_count"]) == 1  # bounded claim accounting preserved
     assert json.loads(row["finding_json"])["retry_later"] is True
 
-    # 3. Keep failing across occurrences until the retry-later failure is
-    #    exhausted (the 3-failure threshold is crossed and the per-
-    #    invocation recovery budget is consumed, returning control to the
-    #    scheduler). Every record keeps the row retryable scheduled work.
-    for _ in range(2):
+    # 3. Keep failing across occurrences (issue #102 P0-B: every
+    # retry-later requeue now increments the durable failure_count —
+    # the true-failure budget; claim_count stays audit-only). Two
+    # failing occurrences leave the row retryable scheduled work with
+    # failure_count = 2 < T2_DISPATCH_MAX_FAILURES; a third would fail
+    # closed as t2_failures_exhausted (bounded recovery).
+    for _ in range(1):
         service.resume(
             created.workflow_id,
             now=scheduled_for + timedelta(minutes=15),
@@ -3147,7 +3149,7 @@ def test_issue55_retry_later_failure_requeues_durable_row_for_later_tick(tmp_pat
             background=True,
         )
     exhausted = operations.load_workflow(created.workflow_id)
-    assert exhausted.consecutive_failures >= 3  # exhaustion threshold
+    assert exhausted.consecutive_failures >= 2  # workflow-level failures
     assert exhausted.last_error is not None
     assert exhausted.last_error.startswith("PublicDataUnavailable")
     assert exhausted.status in (
@@ -3157,6 +3159,7 @@ def test_issue55_retry_later_failure_requeues_durable_row_for_later_tick(tmp_pat
     row = durable_row()
     assert row["status"] == "scheduled"
     assert int(row["claim_count"]) == 1
+    assert int(row["failure_count"]) == 2  # #102: true failures counted
     # No terminal T-2 blocker: the durable scheduler still owns the retry.
     assert (
         storage.conn.execute(

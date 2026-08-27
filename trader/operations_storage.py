@@ -19,6 +19,70 @@ from trader.operations_models import (
 from trader.storage import Storage
 
 
+# PR #105 (review blocker 5438014001): control-flow progress rank of
+# every workflow stage over the shared workflow_runs.stage column.
+#
+# workflow_runs.stage is the control-flow authority _resume() dispatches
+# on, so with concurrent candidate lanes of ONE workflow it must never
+# REGRESS below a rank some lane has already legitimately reached. The
+# candidate-scoped T-2 ladder intentionally loops inside one rank-7
+# region (awaiting_t2_window -> prepare/finalize/preflight -> back to
+# awaiting_t2_window): every stage in that region dispatches to the same
+# handler (_advance_t2), which re-derives each candidate's true position
+# from its own stage-attempt evidence, so intra-region churn is safe
+# while inter-region regression (e.g. an in-flight candidate-scoped
+# T24 catch-up finalize writing 't24_finalized' over a lane already in
+# the T-2 region, or a straggler clobbering the approval gate) is not.
+_STAGE_PROGRESS_RANK: dict[WorkflowStage, int] = {
+    WorkflowStage.CREATED: 1,
+    WorkflowStage.SYNCING: 2,
+    WorkflowStage.HEALTH_CHECKED: 3,
+    WorkflowStage.SCANNED: 4,
+    WorkflowStage.AWAITING_T24_RESEARCH: 5,
+    WorkflowStage.T24_FINALIZED: 6,
+    WorkflowStage.AWAITING_T2_WINDOW: 7,
+    WorkflowStage.AWAITING_T2_RESEARCH: 7,
+    WorkflowStage.T2_FINALIZED: 7,
+    WorkflowStage.PREFLIGHT_READY: 7,
+    WorkflowStage.AWAITING_TRADE_APPROVAL: 8,
+    WorkflowStage.EXECUTING: 9,
+    WorkflowStage.MONITORING: 9,
+    WorkflowStage.REPORTING: 9,
+    WorkflowStage.COMPLETED: 10,
+}
+
+
+def _progress_rank(value: str) -> int:
+    try:
+        return _STAGE_PROGRESS_RANK[WorkflowStage(value)]
+    except ValueError:
+        # Unknown/legacy stage value: never block the write (old behavior).
+        return 0
+
+
+# PR #105 (blocker 5438014001): a candidate lane whose MOST RECENT
+# attempt failed still owes a durable retry; its failure evidence
+# (consecutive_failures / last_error / FAILED authority) must survive a
+# sibling lane's success. A later COMPLETED attempt of the same
+# candidate closes its own failure (single-lane #49 semantics stay
+# intact); a later running attempt keeps it open (a retry in flight has
+# not recovered anything yet).
+_SIBLING_OPEN_FAILURE_SQL = """
+SELECT 1 FROM workflow_stage_attempts AS a
+WHERE a.workflow_id = ?
+  AND a.status = 'failed'
+  AND a.candidate_key IS NOT ?
+  AND NOT EXISTS (
+    SELECT 1 FROM workflow_stage_attempts AS b
+    WHERE b.workflow_id = a.workflow_id
+      AND b.candidate_key IS a.candidate_key
+      AND b.id > a.id
+      AND b.status = 'completed'
+  )
+LIMIT 1
+"""
+
+
 class OperationsStorage:
     def __init__(self, storage: Storage):
         self.storage = storage
@@ -164,7 +228,17 @@ class OperationsStorage:
         stage: WorkflowStage,
         input_fingerprint: str,
         started_at: datetime,
+        candidate_key: str | None = None,
     ) -> StageAttempt:
+        """Open one stage attempt and take the workflow to ACTIVE.
+
+        PR #105 (blocker 5438014001): ``candidate_key`` attributes the
+        attempt to one T-2 lane (NULL = base/workflow-wide work), and the
+        shared ``workflow_runs.stage`` control column is only moved when
+        the new stage does not REGRESS the control-flow progress rank a
+        sibling lane already reached — a straggler earlier-stage begin
+        must never repoint the control authority at an earlier handler.
+        """
         timestamp = _normalize_timestamp(started_at)
         with self.storage.transaction() as conn:
             existing = conn.execute(
@@ -178,7 +252,7 @@ class OperationsStorage:
             if existing is not None and existing["status"] == "completed":
                 return _stage_attempt(existing)
             workflow = conn.execute(
-                "SELECT 1 FROM workflow_runs WHERE id = ?", (workflow_id,)
+                "SELECT stage FROM workflow_runs WHERE id = ?", (workflow_id,)
             ).fetchone()
             if workflow is None:
                 raise LookupError(f"workflow {workflow_id!r} does not exist")
@@ -194,8 +268,8 @@ class OperationsStorage:
                 """
                 INSERT INTO workflow_stage_attempts(
                     workflow_id, stage, attempt, input_fingerprint, status,
-                    started_at, completed_at, output_json, error
-                ) VALUES (?, ?, ?, ?, 'running', ?, NULL, NULL, NULL)
+                    started_at, completed_at, output_json, error, candidate_key
+                ) VALUES (?, ?, ?, ?, 'running', ?, NULL, NULL, NULL, ?)
                 """,
                 (
                     workflow_id,
@@ -203,21 +277,36 @@ class OperationsStorage:
                     int(latest["attempt"]) + 1,
                     input_fingerprint,
                     timestamp,
+                    candidate_key,
                 ),
             )
-            conn.execute(
-                """
-                UPDATE workflow_runs
-                SET status = ?, stage = ?, updated_at = ?
-                WHERE id = ?
-                """,
-                (
-                    WorkflowStatus.ACTIVE.value,
-                    stage.value,
-                    timestamp,
-                    workflow_id,
-                ),
-            )
+            if _progress_rank(stage.value) >= _progress_rank(
+                str(workflow["stage"])
+            ):
+                conn.execute(
+                    """
+                    UPDATE workflow_runs
+                    SET status = ?, stage = ?, updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (
+                        WorkflowStatus.ACTIVE.value,
+                        stage.value,
+                        timestamp,
+                        workflow_id,
+                    ),
+                )
+            else:
+                # Non-regressing control write: keep the sibling-advanced
+                # control stage; only the ACTIVE liveness flag moves.
+                conn.execute(
+                    """
+                    UPDATE workflow_runs
+                    SET status = ?, updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (WorkflowStatus.ACTIVE.value, timestamp, workflow_id),
+                )
             attempt_id = int(cursor.lastrowid)
         return self._load_stage_attempt(attempt_id)
 
@@ -228,6 +317,24 @@ class OperationsStorage:
         next_stage: WorkflowStage,
         completed_at: datetime,
     ) -> StageAttempt:
+        """Complete one running stage attempt.
+
+        PR #105 (blocker 5438014001) — aggregate-aware transition, all
+        inside the same BEGIN IMMEDIATE transaction:
+
+        * the shared ``workflow_runs.stage`` control column only moves
+          when ``next_stage`` does not regress the progress rank a
+          sibling lane already reached (an earlier-stage lane that
+          commits late must not roll the control authority back);
+        * ``consecutive_failures``/``last_error`` are only cleared when
+          NO other candidate lane of this workflow has an open
+          (most-recent-attempt) failure — a sibling's success must not
+          silently zero a failed lane's durable retry obligation. A
+          lane's own success still clears its own failure exactly as
+          before (#49 single-lane semantics are unchanged);
+        * a workflow left FAILED by a sibling's open failure stays
+          FAILED instead of being flipped back to ACTIVE.
+        """
         timestamp = _normalize_timestamp(completed_at)
         output_json = _canonical_json(output)
         with self.storage.transaction() as conn:
@@ -248,21 +355,41 @@ class OperationsStorage:
                 """,
                 (timestamp, output_json, attempt_id),
             )
+            workflow = conn.execute(
+                "SELECT status, stage FROM workflow_runs WHERE id = ?",
+                (attempt["workflow_id"],),
+            ).fetchone()
+            sibling_open_failure = (
+                conn.execute(
+                    _SIBLING_OPEN_FAILURE_SQL,
+                    (attempt["workflow_id"], attempt["candidate_key"]),
+                ).fetchone()
+                is not None
+            )
+            if next_stage is WorkflowStage.COMPLETED:
+                status = WorkflowStatus.COMPLETED
+            elif (
+                sibling_open_failure
+                and workflow["status"] == WorkflowStatus.FAILED.value
+            ):
+                status = WorkflowStatus.FAILED
+            else:
+                status = WorkflowStatus.ACTIVE
+            assignments = ["status = ?", "updated_at = ?"]
+            parameters: list[object] = [status.value, timestamp]
+            if (
+                _progress_rank(next_stage.value)
+                >= _progress_rank(str(workflow["stage"]))
+            ):
+                assignments.append("stage = ?")
+                parameters.append(next_stage.value)
+            if not sibling_open_failure:
+                assignments.append("consecutive_failures = 0")
+                assignments.append("last_error = NULL")
             conn.execute(
-                """
-                UPDATE workflow_runs
-                SET status = ?, stage = ?, consecutive_failures = 0,
-                    last_error = NULL, updated_at = ?
-                WHERE id = ?
-                """,
-                (
-                    WorkflowStatus.COMPLETED.value
-                    if next_stage is WorkflowStage.COMPLETED
-                    else WorkflowStatus.ACTIVE.value,
-                    next_stage.value,
-                    timestamp,
-                    attempt["workflow_id"],
-                ),
+                f"UPDATE workflow_runs SET {', '.join(assignments)} "
+                "WHERE id = ?",
+                (*parameters, attempt["workflow_id"]),
             )
         return self._load_stage_attempt(attempt_id)
 
@@ -830,6 +957,7 @@ def _stage_attempt(row: sqlite3.Row) -> StageAttempt:
         ),
         output=(None if row["output_json"] is None else json.loads(row["output_json"])),
         error=row["error"],
+        candidate_key=row["candidate_key"],
     )
 
 

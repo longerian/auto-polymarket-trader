@@ -50,6 +50,7 @@ def apply_migrations(
         _create_operations_tables(conn)
         _record_migration(conn, OPERATIONS_LAYER_MIGRATION)
         _add_missing_automation_columns(conn)
+        _add_missing_workflow_attempt_candidate_column(conn)
         _create_external_fills_table(conn)
         _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
         _create_token_reconciliation_tables(conn)
@@ -211,6 +212,7 @@ def _create_operations_tables(conn: sqlite3.Connection) -> None:
           completed_at TEXT,
           output_json TEXT,
           error TEXT,
+          candidate_key TEXT,
           UNIQUE(workflow_id, stage, attempt)
         );
         CREATE TABLE IF NOT EXISTS automation_runs (
@@ -347,6 +349,29 @@ def _add_missing_network_retry_columns(conn: sqlite3.Connection) -> None:
     )
 
 
+def _add_missing_workflow_attempt_candidate_column(
+    conn: sqlite3.Connection,
+) -> None:
+    """PR #105 (blocker 5438014001): candidate attribution on attempts.
+
+    Existing databases gain ``workflow_stage_attempts.candidate_key``
+    idempotently (NULL = base/workflow-wide work, exactly how freshly
+    created rows store it). The storage layer's concurrent-lane guards
+    (progress-rank stage writes + sibling-open-failure-aware
+    completion) read this column; legacy NULL rows simply behave as
+    base work, which preserves the pre-#105 single-lane semantics.
+    """
+    existing = {
+        row[1] for row in conn.execute("PRAGMA table_info(workflow_stage_attempts)")
+    }
+    if not existing:
+        return
+    if "candidate_key" not in existing:
+        conn.execute(
+            "ALTER TABLE workflow_stage_attempts ADD COLUMN candidate_key TEXT"
+        )
+
+
 def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:
     """Issue #55: durable dispatcher claim/lease columns on automation_runs.
 
@@ -364,6 +389,22 @@ def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:
         ("lease_expires_at", "TEXT"),
         (
             "claim_count",
+            "INTEGER NOT NULL DEFAULT 0",
+        ),
+        (
+            # Issue #102 P0-B (PR #105 blocker 1): durable true-failure
+            # accounting, separate from the audit-only claim_count.
+            # Legacy rows (created before this column existed) start at
+            # failure_count = 0 and are NEVER backfilled from
+            # claim_count: claim_count mixes lease acquisitions with
+            # cooperative budget-deferred yields, so deriving "true
+            # failures" from it would terminally strand non-terminal
+            # legacy rows (the pre-#102 misclassification this column
+            # exists to fix). No durable true-failure evidence exists
+            # for legacy rows, so nothing is backfilled; already-terminal
+            # history rows keep their terminal status for audit and hold
+            # no live scheduling authority.
+            "failure_count",
             "INTEGER NOT NULL DEFAULT 0",
         ),
     ):

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from hashlib import sha256
-from typing import Literal
+from typing import Literal, cast
 from zoneinfo import ZoneInfo
 
 from trader.daily import (
@@ -105,6 +105,33 @@ _T2_KICKOFF_OFFSET = timedelta(hours=2)
 _T2_USABLE_WINDOW_MARGIN = timedelta(seconds=60)
 T2_DISPATCH_LEASE_MINUTES = T2_RUNNING_TIMEOUT_MINUTES  # 60
 T2_DISPATCH_MAX_CLAIMS = 3
+# Issue #102 P0-B: true-failure exhaustion budget, SEPARATE from the
+# audit-only claim_count. Cooperative yields (budget_deferred,
+# checkpoint-capacity defer, session stop + durable requeue) never
+# increment failure_count; only real retry obligations do — expired
+# lease / worker-crash recovery and retryable execution failures.
+# Terminal exhaustion (missed t2_failures_exhausted) is judged on
+# THIS counter, so legitimate budget defers can no longer starve a
+# candidate into t2_claims_exhausted (the #102 root cause P0-3).
+T2_DISPATCH_MAX_FAILURES = 3
+# Issue #102 P0-D: production runs TWO fixed dispatcher lanes over the
+# same SQLite authority (safe concurrent CAS lookahead, batch stays 1
+# per lane). Lane registration is an operator-side fixed cron step —
+# see openclaw/cron/cron-manifest.yaml and docs/automation.md.
+T2_WORKER_CONCURRENCY = 2
+# Issue #102 P0-C: bounded claim lookahead. Two concurrent lanes may
+# both SELECT the same head row; the loser's CAS returns rowcount=0 and
+# must fall through to the NEXT eligible row instead of idling the
+# whole tick (head-of-line starvation). Lookahead bounds the scan;
+# a lane still claims at most batch_size (production: 1) rows.
+T2_CLAIM_LOOKAHEAD = 10
+# Issue #102 P1-B: conservative heavy-step estimates per durable
+# required_action for the cohort capacity view.
+T2_CAPACITY_HEAVY_STEPS = {"research_t24": 2, "research_t2": 1}
+T2_CAPACITY_PRESSURE_RATIO = 0.8
+# Diagnostic codes emitted while the cohort window is still remediable.
+T2_CAPACITY_PRESSURE_CODE = "t2_capacity_pressure"
+T2_CAPACITY_OVERLOAD_CODE = "t2_capacity_overload"
 # Production contract (issue #55, R3): the fixed recurring dispatcher claims
 # exactly ONE candidate per tick. The Agent worker consumes claimed jobs
 # sequentially and has no per-job start/ack mechanism, so a lease must protect
@@ -160,6 +187,7 @@ class T2DispatchJob:
     claim_count: int
     lease_expires_at: datetime
     claimed_at: datetime | None = None
+    failure_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -189,6 +217,7 @@ class T2DispatchResult:
     missed: tuple[str, ...]
     reconciled: tuple[str, ...]
     session_action: str = "stop"
+    capacity: list[dict[str, object]] | None = None
 
 
 class BackgroundPolicy:
@@ -519,7 +548,17 @@ def claim_due_t2_work(
     lease: timedelta | None = None,
     no_trade_competitions: frozenset[str] = frozenset(),
 ) -> T2DispatchClaim:
-    """Claim due T-2 work ordered by scheduled_for (earliest kickoff first).
+    """Claim due T-2 work ordered fairly across a same-slot cohort.
+
+    Issue #102 P0-A: rows are ordered ``scheduled_for ASC, claim_count
+    ASC, id ASC`` — within the same deadline slot, candidates never
+    attempted (claim_count = 0) are handed out before a requeued
+    retrying sibling, so one unlucky candidate cannot starve its
+    same-slot siblings (head-of-line blocking). Issue #102 P0-C: the
+    claim scans a bounded lookahead (``T2_CLAIM_LOOKAHEAD``) and CASes
+    rows one at a time, so a concurrent lane winning the head row only
+    pushes this lane to the next untouched sibling — never a wasted
+    empty tick.
 
     Production semantics: the default ``batch_size`` is 1 — one dispatcher
     tick leases only the earliest due candidate, the worker processes it to
@@ -586,18 +625,18 @@ def claim_due_t2_work(
         rows = conn.execute(
             f"""
             SELECT id, workflow_id, scope_key, scheduled_for, claim_count,
-                   finding_json
+                   failure_count, finding_json
             FROM automation_runs
             WHERE kind = 't2' AND status = 'scheduled'
               AND scheduled_for <= ?
               {fused_filter}
-            ORDER BY scheduled_for ASC, id ASC
+            ORDER BY scheduled_for ASC, claim_count ASC, id ASC
             LIMIT ?
             """,
             (
                 _utc_stamp(now),
                 *sorted(no_trade_competitions),
-                batch_size,
+                max(T2_CLAIM_LOOKAHEAD, batch_size),
             ),
         ).fetchall()
         for row in rows:
@@ -610,6 +649,7 @@ def claim_due_t2_work(
             scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
             kickoff = scheduled_for + _T2_KICKOFF_OFFSET
             claim_count = int(row["claim_count"] or 0)
+            failure_count = int(row["failure_count"] or 0)
             if now >= t2_usable_until(kickoff):
                 _mark_t2_missed(
                     operations,
@@ -623,7 +663,13 @@ def claim_due_t2_work(
                 )
                 missed.append(run_id)
                 continue
-            if claim_count >= T2_DISPATCH_MAX_CLAIMS:
+            if failure_count >= T2_DISPATCH_MAX_FAILURES:
+                # Issue #102 P0-B: terminal exhaustion is judged on the
+                # true-failure counter, never on claim_count — a candidate
+                # that legitimately deferred for budget reasons many times
+                # stays claimable. (Legacy diagnostic name
+                # ``t2_claims_exhausted`` is retired; this is the exhaustion
+                # reason the #102 capacity diagnostics build on.)
                 _mark_t2_missed(
                     operations,
                     conn,
@@ -632,7 +678,7 @@ def claim_due_t2_work(
                     scheduled_for=scheduled_for,
                     finding=_finding(str(row["finding_json"])),
                     now=now,
-                    reason="t2_claims_exhausted",
+                    reason="t2_failures_exhausted",
                 )
                 missed.append(run_id)
                 continue
@@ -651,7 +697,11 @@ def claim_due_t2_work(
                 ),
             ).rowcount
             if updated != 1:
-                # Another tick won this row between SELECT and UPDATE.
+                # Issue #102 P0-C: another concurrent lane won this row
+                # between SELECT and CAS. Do NOT idle the tick — fall
+                # through to the next lookahead row (bounded above by
+                # T2_CLAIM_LOOKAHEAD) instead of returning empty-handed
+                # while untouched siblings stay scheduled.
                 continue
             finding = _finding(str(row["finding_json"]))
             prompt = str(finding.get("prompt") or "")
@@ -678,9 +728,243 @@ def claim_due_t2_work(
                     ),
                     claim_count=claim_count + 1,
                     lease_expires_at=lease_expires_at,
+                    failure_count=failure_count,
                 )
             )
+            if len(claimed) >= batch_size:
+                break
     return T2DispatchClaim(claimed=tuple(claimed), missed=tuple(missed))
+
+
+def t2_capacity_view(
+    operations: OperationsStorage,
+    *,
+    now: datetime,
+    worker_concurrency: int = T2_WORKER_CONCURRENCY,
+) -> list[dict[str, object]]:
+    """Issue #102 P1-B (PR #105 blocker 2): per-cohort capacity views.
+
+    Estimated BEFORE kickoff (while the window is still remediable),
+    from durable required_action only — never from kickoff-time
+    ``window_passed`` outcomes. Heavy-step estimates are conservative:
+    ``research_t24`` counts 2 heavy steps (T-24 catch-up ladder),
+    ``research_t2`` counts 1, everything else (light/finalize) 0.
+
+    PR #105 blocker 2 contracts:
+
+    - Each canonical cohort is the set of rows sharing one
+      ``scheduled_for`` deadline (the canonical cutoff); different
+      same-day deadlines are NEVER merged into one cohort, and each
+      returned view carries its own ``cohort_scheduled_for`` scope.
+    - Demand counts BOTH still-``scheduled`` rows AND live ``running``
+      rows claimed by another lane: a claimed-but-still-executing
+      candidate's remaining heavy demand must not vanish from the
+      view.
+    - ``remaining_dispatch_slots_per_worker`` follows the #63
+      heavy-start contract: one heavy research step needs
+      ``HEAVY_RESEARCH_MIN_SECONDS`` plus the finalize reserve
+      (720 + 120 = 840s) of remaining window; every further
+      ``TICK_BUDGET_SECONDS`` (900s) buys one more heavy-start slot,
+      and the CURRENT tick's startable slot is included, i.e.
+      ``0 if remaining < 840 else 1 + floor((remaining - 840) / 900)``.
+    """
+
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    rows = operations.conn.execute(
+        """
+        SELECT scheduled_for, status, failure_count, finding_json
+        FROM automation_runs
+        WHERE kind = 't2' AND status IN ('scheduled', 'running')
+        ORDER BY scheduled_for ASC, claim_count ASC, id ASC
+        """
+    ).fetchall()
+    cohorts: dict[str, dict[str, object]] = {}
+    for row in rows:
+        scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
+        kickoff = scheduled_for + _T2_KICKOFF_OFFSET
+        if now < scheduled_for or now >= t2_usable_until(kickoff):
+            continue
+        if int(row["failure_count"] or 0) >= T2_DISPATCH_MAX_FAILURES:
+            continue
+        finding = _finding(str(row["finding_json"]))
+        action = str(finding.get("required_action") or "")
+        key = _utc_stamp(scheduled_for)
+        cohort = cohorts.get(key)
+        if cohort is None:
+            cohort = {
+                "scheduled_for": scheduled_for,
+                "scheduled": 0,
+                "running": 0,
+                "required": 0,
+            }
+            cohorts[key] = cohort
+        if str(row["status"]) == "running":
+            cohort["running"] = int(cohort["running"]) + 1
+        else:
+            cohort["scheduled"] = int(cohort["scheduled"]) + 1
+        cohort["required"] = (
+            int(cohort["required"]) + T2_CAPACITY_HEAVY_STEPS.get(action, 0)
+        )
+
+    # One heavy-start slot needs the full #63 heavy budget (research
+    # floor + finalize reserve) of remaining window; each further tick
+    # budget (900s) buys one more, and the current tick's startable
+    # slot is included (the 1 + floor(...) shape).
+    heavy_start_floor = (
+        HEAVY_RESEARCH_MIN_SECONDS + HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS
+    )
+    views: list[dict[str, object]] = []
+    for key in sorted(cohorts):
+        cohort = cohorts[key]
+        scheduled_for = cast(datetime, cohort["scheduled_for"])
+        remaining_window_seconds = max(
+            0.0,
+            (
+                t2_usable_until(scheduled_for + _T2_KICKOFF_OFFSET) - now
+            ).total_seconds(),
+        )
+        if remaining_window_seconds < heavy_start_floor:
+            slots_per_worker = 0
+        else:
+            slots_per_worker = 1 + int(
+                (remaining_window_seconds - heavy_start_floor)
+                // TICK_BUDGET_SECONDS
+            )
+        required = int(cohort["required"])
+        capacity_slots = slots_per_worker * worker_concurrency
+        utilization = (
+            round(required / capacity_slots, 4) if capacity_slots > 0 else None
+        )
+        severity: str | None = None
+        if capacity_slots > 0 and required / capacity_slots >= T2_CAPACITY_PRESSURE_RATIO:
+            severity = T2_CAPACITY_PRESSURE_CODE
+        if capacity_slots == 0 or required > capacity_slots:
+            if required > 0:
+                severity = T2_CAPACITY_OVERLOAD_CODE
+        views.append(
+            {
+                "due_cohort_size": int(cohort["scheduled"])
+                + int(cohort["running"]),
+                "scheduled_cohort_size": int(cohort["scheduled"]),
+                "running_cohort_size": int(cohort["running"]),
+                "cohort_scheduled_for": key,
+                "remaining_window_seconds": int(remaining_window_seconds),
+                "remaining_dispatch_slots_per_worker": slots_per_worker,
+                "worker_concurrency": worker_concurrency,
+                "estimated_remaining_heavy_steps": required,
+                "capacity_slots": capacity_slots,
+                "utilization": utilization,
+                "severity": severity,
+            }
+        )
+    return views
+
+
+def _refresh_capacity_diagnostics(
+    operations: OperationsStorage,
+    conn: sqlite3.Connection,
+    *,
+    views: list[dict[str, object]],
+    now: datetime,
+) -> None:
+    """Keep the #102 capacity diagnostics in lockstep with the views.
+
+    PR #105 blocker 2: diagnostics are strictly per-cohort — each view
+    with a severity upserts under its OWN ``cohort_scheduled_for``
+    scope, and stale open capacity diagnostics are resolved only for
+    scopes that no longer carry a severity (other cohorts' diagnostics
+    are never touched).
+    """
+
+    codes = (T2_CAPACITY_PRESSURE_CODE, T2_CAPACITY_OVERLOAD_CODE)
+    scoped: dict[str, dict[str, object]] = {}
+    for view in views:
+        severity = view.get("severity")
+        if severity is None:
+            continue
+        scope_id = str(view.get("cohort_scheduled_for") or "none")
+        scoped[scope_id] = view
+        evidence = {
+            "capacity": view,
+            "produced_while_window_remained": True,
+            "remaining_window_seconds": view.get("remaining_window_seconds"),
+        }
+        recommendation = (
+            "Cohort heavy-research demand is close to or above the fixed "
+            "dispatcher capacity (2 lanes x 1 candidate per 15-minute tick). "
+            "Prioritize unattempted siblings (fairness order), keep budget "
+            "defers cooperative, and consider manual t2-dispatch ticks while "
+            "the window is still open."
+        )
+        for code in codes:
+            if code == severity:
+                operations.upsert_diagnostic_in_transaction(
+                    conn,
+                    code=code,
+                    severity=(
+                        DiagnosticSeverity.WARNING
+                        if code == T2_CAPACITY_PRESSURE_CODE
+                        else DiagnosticSeverity.CRITICAL
+                    ),
+                    scope_type="automation_cohort",
+                    scope_id=scope_id,
+                    approval_required=False,
+                    evidence=evidence,
+                    recommendation=recommendation,
+                    now=now,
+                )
+            else:
+                _resolve_capacity_diagnostic(
+                    operations, conn, code=code, scope_id=scope_id, now=now
+                )
+    for code in codes:
+        for row in conn.execute(
+            "SELECT id, scope_id FROM diagnostics "
+            "WHERE code = ? AND status = 'open'",
+            (code,),
+        ).fetchall():
+            if str(row["scope_id"]) in scoped:
+                continue
+            operations.resolve_diagnostic_in_transaction(
+                conn,
+                int(row["id"]),
+                evidence={
+                    "code": code,
+                    "scope_id": str(row["scope_id"]),
+                    "resolved_reason": "capacity_pressure_cleared",
+                },
+                now=now,
+            )
+
+
+def _resolve_capacity_diagnostic(
+    operations: OperationsStorage,
+    conn: sqlite3.Connection,
+    *,
+    code: str,
+    scope_id: str | None,
+    now: datetime,
+) -> None:
+    query = (
+        "SELECT id FROM diagnostics WHERE code = ? AND status = 'open'"
+    )
+    params: list[object] = [code]
+    if scope_id is not None:
+        query += " AND scope_type = 'automation_cohort' AND scope_id = ?"
+        params.append(scope_id)
+    for row in conn.execute(query, params).fetchall():
+        operations.resolve_diagnostic_in_transaction(
+            conn,
+            int(row["id"]),
+            evidence={
+                "code": code,
+                "scope_id": scope_id,
+                "resolved_reason": "capacity_pressure_cleared",
+            },
+            now=now,
+        )
 
 
 def dispatch_due_t2_work(
@@ -709,6 +993,17 @@ def dispatch_due_t2_work(
     reconciled = reconcile_t2_occurrences(
         operations, now=now, no_trade_competitions=no_trade_competitions
     )
+    # Issue #102 P1-B: cohort capacity pressure is evaluated at tick
+    # START (pre-claim, over the full due cohort) on EVERY tick — while
+    # the window is still remediable, never only after the fact via
+    # window_passed outcomes.
+    with operations.storage.transaction() as conn:
+        capacity = t2_capacity_view(
+            operations, now=now, worker_concurrency=T2_WORKER_CONCURRENCY
+        )
+        _refresh_capacity_diagnostics(
+            operations, conn, views=capacity, now=now
+        )
     claim = claim_due_t2_work(
         operations,
         now=now,
@@ -721,6 +1016,7 @@ def dispatch_due_t2_work(
         missed=claim.missed,
         reconciled=reconciled,
         session_action="continue" if claim.claimed else "stop",
+        capacity=capacity,
     )
 
 
@@ -835,7 +1131,7 @@ def inspect_t2_dispatch_state(
         """
         SELECT id, workflow_id, scope_key, scheduled_for, started_at,
                completed_at, status, claimed_at, lease_expires_at,
-               claim_count, finding_json
+               claim_count, failure_count, finding_json
         FROM automation_runs
         WHERE kind = 't2'
         ORDER BY scheduled_for ASC, id ASC
@@ -857,7 +1153,7 @@ def inspect_t2_dispatch_state(
             status == "scheduled"
             and now >= scheduled_for
             and now < t2_usable_until(kickoff)
-            and int(row["claim_count"] or 0) < T2_DISPATCH_MAX_CLAIMS
+            and int(row["failure_count"] or 0) < T2_DISPATCH_MAX_FAILURES
         )
         jobs.append(
             {
@@ -868,6 +1164,7 @@ def inspect_t2_dispatch_state(
                 "kickoff": _utc_stamp(kickoff),
                 "status": status,
                 "claim_count": int(row["claim_count"] or 0),
+                "failure_count": int(row["failure_count"] or 0),
                 "claimed_at": row["claimed_at"],
                 "lease_expires_at": (
                     None
@@ -879,6 +1176,7 @@ def inspect_t2_dispatch_state(
                 ),
                 "due_now": due,
                 "max_claims": T2_DISPATCH_MAX_CLAIMS,
+                "max_failures": T2_DISPATCH_MAX_FAILURES,
             }
         )
     return {
@@ -1484,7 +1782,9 @@ def requeue_retryable_t2_occurrence(
             UPDATE automation_runs
             SET status = 'scheduled', started_at = NULL,
                 completed_at = NULL, claimed_at = NULL,
-                lease_expires_at = NULL, finding_json = ?
+                lease_expires_at = NULL,
+                failure_count = COALESCE(failure_count, 0) + 1,
+                finding_json = ?
             WHERE id = ?
             """,
             (_canonical_finding({**preserved, **finding}), run_id),
@@ -1593,6 +1893,7 @@ def reconcile_t2_occurrences(
                 continue
 
             claim_count = int(row["claim_count"] or 0)
+            failure_count = int(row["failure_count"] or 0)
             overdue = False
             reason = "t2_window_passed"
             if premature_completion or row["status"] == "scheduled":
@@ -1612,7 +1913,11 @@ def reconcile_t2_occurrences(
                     if now < _parse_timestamp(str(lease_expires_at)):
                         # Active dispatcher claim: never overdue mid-lease.
                         continue
-                    if claim_count < T2_DISPATCH_MAX_CLAIMS:
+                    if failure_count < T2_DISPATCH_MAX_FAILURES:
+                        # Issue #102 P0-B: an expired lease means the owning
+                        # worker died — a TRUE failure, so the re-arm also
+                        # increments failure_count (bounded recovery is
+                        # judged on failure_count now, not claim_count).
                         # R2 review 4967585970 P1-2: ownership is no longer
                         # live (lease expired), so BEFORE re-arming this
                         # legacy running row back to claimable scheduled,
@@ -1641,7 +1946,8 @@ def reconcile_t2_occurrences(
                             UPDATE automation_runs
                             SET status = 'scheduled', started_at = NULL,
                                 completed_at = NULL, claimed_at = NULL,
-                                lease_expires_at = NULL
+                                lease_expires_at = NULL,
+                                failure_count = failure_count + 1
                             WHERE id = ? AND status = 'running'
                             """,
                             (row["id"],),
@@ -1649,7 +1955,7 @@ def reconcile_t2_occurrences(
                         repaired.append(str(row["id"]))
                         continue
                     overdue = True
-                    reason = "t2_claims_exhausted"
+                    reason = "t2_failures_exhausted"
                 else:
                     started_at = (
                         scheduled_for

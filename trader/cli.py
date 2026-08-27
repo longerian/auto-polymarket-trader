@@ -1290,6 +1290,9 @@ class CodexTraderApp:
             "missed": list(result.missed),
             "reconciled": list(result.reconciled),
             "batch_size": batch_size,
+            # Issue #102 P1-B: machine-readable cohort capacity view
+            # (evaluated while the window is still remediable).
+            "capacity": result.capacity,
             # Issue #55 R4: state-driven loop signal for the dispatcher
             # Agent - "continue" iff this tick handed out claimable
             # work; "stop" ends the session (nothing further to do).

@@ -138,6 +138,7 @@ CREATE TABLE IF NOT EXISTS workflow_stage_attempts (
   completed_at TEXT,
   output_json TEXT,
   error TEXT,
+  candidate_key TEXT,
   UNIQUE(workflow_id, stage, attempt)
 );
 CREATE TABLE IF NOT EXISTS automation_runs (
@@ -153,6 +154,7 @@ CREATE TABLE IF NOT EXISTS automation_runs (
   claimed_at TEXT,
   lease_expires_at TEXT,
   claim_count INTEGER NOT NULL DEFAULT 0,
+  failure_count INTEGER NOT NULL DEFAULT 0,
   UNIQUE(kind, workflow_id, scope_key, scheduled_for)
 );
 CREATE TABLE IF NOT EXISTS network_retries (

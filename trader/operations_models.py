@@ -109,6 +109,11 @@ class StageAttempt(_UTCDateTimes):
     completed_at: datetime | None
     output: dict[str, object] | None
     error: str | None
+    # PR #105 (blocker 5438014001): durable candidate attribution for
+    # stage attempts. NULL means base/workflow-wide work. The storage
+    # layer uses it to keep concurrent candidate lanes of one workflow
+    # from erasing each other's shared control/failure state.
+    candidate_key: str | None = None
 
 
 @dataclass(frozen=True)

@@ -701,6 +701,7 @@ from trader.automation import (  # noqa: E402
     T2_DISPATCH_DEFAULT_BATCH,
     T2_DISPATCH_LEASE_MINUTES,
     T2_DISPATCH_MAX_CLAIMS,
+    T2_DISPATCH_MAX_FAILURES,
     T2_SESSION_CONTINUE_STATUSES,
     automation_run_id,
     claim_due_t2_work,
@@ -980,10 +981,13 @@ def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
     # marked missed instead of being claimed a fourth time.
     kickoff = NOW + timedelta(hours=12)
     run_id = _persist_scheduled_market(operations, "market-1", kickoff)
+    # #102 P0-B: exhaustion is keyed on durable failure_count (true
+    # failures), not claim_count (audit). Seed both to mirror a task
+    # that exhausted its true-failure budget.
     with operations.storage.transaction() as conn:
         conn.execute(
-            "UPDATE automation_runs SET claim_count = ? WHERE id = ?",
-            (T2_DISPATCH_MAX_CLAIMS, run_id),
+            "UPDATE automation_runs SET claim_count = ?, failure_count = ? WHERE id = ?",
+            (T2_DISPATCH_MAX_CLAIMS, T2_DISPATCH_MAX_FAILURES, run_id),
         )
 
     claim = claim_due_t2_work(
@@ -997,9 +1001,7 @@ def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
         (run_id,),
     ).fetchone()
     assert row["status"] == "missed"
-    assert (
-        json.loads(row["finding_json"])["reason"] == "t2_claims_exhausted"
-    )
+    assert json.loads(row["finding_json"])["reason"] == "t2_failures_exhausted"
 
 
 def test_issue55_late_first_tick_still_claims_inside_usable_window(operations):
