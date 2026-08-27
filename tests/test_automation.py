@@ -1799,17 +1799,44 @@ def test_issue63_r2_fuse_missing_rules_file_fails_open(tmp_path):
     )
 
 
-def test_issue63_r2_repo_authority_file_parses():
-    """The repository's REAL AUTO_TUNING_RULES.md (K联赛 熔断至
-    2026-08-20) parses through the authority path with fixed clocks."""
+def test_issue63_r2_repo_authority_file_parses(tmp_path):
+    """The repository's REAL AUTO_TUNING_RULES.md parses through the
+    authority path with fixed clocks.
+
+    CI-fix (PR #106 / issue #63 R2 follow-up): the original test also
+    hard-asserted the LIVE file still carried the 2026-08-20 K-league
+    fuse row — but the daily tuning loop legitimately rewrites that
+    file (2026-08-26 K-league fuse RELEASE flipped the row to
+    "正常（已解除）"), turning every CI run red without any code
+    change. Content semantics (fused during expiry window / not
+    after) now live on a controlled fixture copy; the real-file check
+    is downgraded to "parses deterministically, never raises".
+    """
     from trader.fuse import DEFAULT_FUSE_RULES_PATH, load_fused_competitions
 
-    fused_during = load_fused_competitions(
+    # The REAL authority file must parse through the authority path
+    # without error for fixed clocks (parse sanity, state-agnostic).
+    load_fused_competitions(
         DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 19, tzinfo=UTC)
+    )
+
+    # Historical during/after semantics on a controlled fixture copy
+    # (mirrors the 2026-08-13 → 2026-08-20 K-league fuse row).
+    fixture = tmp_path / "AUTO_TUNING_RULES.md"
+    fixture.write_text(
+        "# AUTO_TUNING_RULES\n\n"
+        "## 🚫 联赛熔断（自动 veto）\n\n"
+        "| 联赛 | 状态 | 连续错误 | 熔断到期 | 触发原因 |\n"
+        "|---|---|---|---|---|\n"
+        "| K联赛 | 熔断中 | 3 | 2026-08-20 | 连续3错 |\n",
+        encoding="utf-8",
+    )
+    fused_during = load_fused_competitions(
+        fixture, now=datetime(2026, 8, 19, tzinfo=UTC)
     )
     assert "kor" in fused_during
     after = load_fused_competitions(
-        DEFAULT_FUSE_RULES_PATH, now=datetime(2026, 8, 21, tzinfo=UTC)
+        fixture, now=datetime(2026, 8, 21, tzinfo=UTC)
     )
     assert "kor" not in after
 

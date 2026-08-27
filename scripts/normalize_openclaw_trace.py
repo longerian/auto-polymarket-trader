@@ -11,6 +11,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from trader.openclaw_trace import load_jsonl, normalize_openclaw_events  # noqa: E402
+from trader.provenance import annotate_eval_trace  # noqa: E402
 
 
 def main() -> int:
@@ -32,6 +33,14 @@ def main() -> int:
     if result is None:
         print(f"SKIP: {args.trace} is still active (no run_ended event)", file=sys.stderr)
         return 0
+    # Issue #104 R1 (Kimi review): every NEWLY normalized trace gets an
+    # evaluator provenance block (evaluator_revision / rubric_version /
+    # judge_prompt_hash) at the production write path, so acceptance 2
+    # (incremental eval-trace provenance coverage) is wired, not a
+    # library-only feature. Fail-closed: capture failures persist as
+    # explicit ``unavailable:*`` markers and the run is later excluded
+    # from the bench pool instead of silently passing.
+    result = annotate_eval_trace(result)
     rendered = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

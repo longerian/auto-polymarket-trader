@@ -290,7 +290,7 @@ def test_initialize_backfills_legacy_strategy_version_metadata(
     )
     assert row["code_revision"] == "legacy-import"
     assert row["created_at"] == "2026-07-12T02:00:00Z"
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 4
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 5
 
 
 def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> None:
@@ -299,7 +299,7 @@ def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> 
     db.initialize()
     db.initialize()
 
-    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 4
+    assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 5
     assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 1
 
 
@@ -634,6 +634,7 @@ def test_initialize_creates_exact_tables_and_indexes(tmp_path: Path) -> None:
         "account_activities",
         "token_reconciliations",
         "network_retries",
+        "evolution_events",
     }
     assert {
         "idx_snapshots_market_time",
