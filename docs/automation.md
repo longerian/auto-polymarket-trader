@@ -354,18 +354,27 @@ registering/updating both gateway jobs is an operator-side deployment step,
 exactly like the #55 dispatcher registration.
 
 Issue #102 P1-B — cohort capacity diagnostics: every dispatcher tick
-computes a machine-readable capacity view (returned as `capacity` in the
-`t2-dispatch --now --json` output) with fields `due_cohort_size`,
-`cohort_scheduled_for`, `remaining_window_seconds`,
-`remaining_dispatch_slots_per_worker`, `worker_concurrency`,
-`estimated_remaining_heavy_steps` (conservative: `research_t24` → 2 heavy
-steps, `research_t2` → 1, light/finalize → 0), `capacity_slots`,
-`utilization`, `severity`. When `required/capacity ≥ 0.8` a
-`t2_capacity_pressure` **warning** diagnostic opens; when
-`required > capacity` a `t2_capacity_overload` **critical** diagnostic
-opens — both produced at tick start, while the window is still remediable
-(never only after the fact as `window_passed` outcomes). The diagnostics
-resolve automatically once the pressure clears.
+computes machine-readable per-cohort capacity views (returned as
+`capacity` in the `t2-dispatch --now --json` output — one entry per
+canonical cohort, i.e. per distinct `scheduled_for` deadline; different
+same-day deadlines are never merged). Each view has fields
+`due_cohort_size` (scheduled + live running rows — a candidate claimed
+by another lane keeps its remaining heavy demand in the view),
+`scheduled_cohort_size`, `running_cohort_size`, `cohort_scheduled_for`,
+`remaining_window_seconds`, `remaining_dispatch_slots_per_worker`,
+`worker_concurrency`, `estimated_remaining_heavy_steps` (conservative:
+`research_t24` → 2 heavy steps, `research_t2` → 1, light/finalize → 0),
+`capacity_slots`, `utilization`, `severity`. `remaining_dispatch_slots_per_worker`
+follows the #63 heavy-start contract: a heavy start needs 720s research
+floor + 120s finalize reserve (840s) of remaining window, and each further
+900s tick budget buys one more slot — `0 if remaining < 840 else
+1 + floor((remaining - 840) / 900)`, including the current tick's startable
+slot. When `required/capacity ≥ 0.8` a `t2_capacity_pressure` **warning**
+diagnostic opens; when `required > capacity` a `t2_capacity_overload`
+**critical** diagnostic opens — both produced at tick start, while the
+window is still remediable (never only after the fact as `window_passed`
+outcomes), each scoped to its own cohort's `cohort_scheduled_for`. The
+diagnostics resolve automatically once the pressure clears.
 
 Prompt (consume due work only; never create scheduling state):
 

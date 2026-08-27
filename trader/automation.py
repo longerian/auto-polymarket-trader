@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from hashlib import sha256
-from typing import Literal
+from typing import Literal, cast
 from zoneinfo import ZoneInfo
 
 from trader.daily import (
@@ -217,7 +217,7 @@ class T2DispatchResult:
     missed: tuple[str, ...]
     reconciled: tuple[str, ...]
     session_action: str = "stop"
-    capacity: dict[str, object] | None = None
+    capacity: list[dict[str, object]] | None = None
 
 
 class BackgroundPolicy:
@@ -741,14 +741,32 @@ def t2_capacity_view(
     *,
     now: datetime,
     worker_concurrency: int = T2_WORKER_CONCURRENCY,
-) -> dict[str, object]:
-    """Issue #102 P1-B: machine-readable cohort capacity view.
+) -> list[dict[str, object]]:
+    """Issue #102 P1-B (PR #105 blocker 2): per-cohort capacity views.
 
     Estimated BEFORE kickoff (while the window is still remediable),
     from durable required_action only — never from kickoff-time
     ``window_passed`` outcomes. Heavy-step estimates are conservative:
     ``research_t24`` counts 2 heavy steps (T-24 catch-up ladder),
     ``research_t2`` counts 1, everything else (light/finalize) 0.
+
+    PR #105 blocker 2 contracts:
+
+    - Each canonical cohort is the set of rows sharing one
+      ``scheduled_for`` deadline (the canonical cutoff); different
+      same-day deadlines are NEVER merged into one cohort, and each
+      returned view carries its own ``cohort_scheduled_for`` scope.
+    - Demand counts BOTH still-``scheduled`` rows AND live ``running``
+      rows claimed by another lane: a claimed-but-still-executing
+      candidate's remaining heavy demand must not vanish from the
+      view.
+    - ``remaining_dispatch_slots_per_worker`` follows the #63
+      heavy-start contract: one heavy research step needs
+      ``HEAVY_RESEARCH_MIN_SECONDS`` plus the finalize reserve
+      (720 + 120 = 840s) of remaining window; every further
+      ``TICK_BUDGET_SECONDS`` (900s) buys one more heavy-start slot,
+      and the CURRENT tick's startable slot is included, i.e.
+      ``0 if remaining < 840 else 1 + floor((remaining - 840) / 900)``.
     """
 
     if now.tzinfo is None or now.utcoffset() is None:
@@ -756,14 +774,13 @@ def t2_capacity_view(
     now = now.astimezone(UTC)
     rows = operations.conn.execute(
         """
-        SELECT scheduled_for, failure_count, finding_json
+        SELECT scheduled_for, status, failure_count, finding_json
         FROM automation_runs
-        WHERE kind = 't2' AND status = 'scheduled'
+        WHERE kind = 't2' AND status IN ('scheduled', 'running')
         ORDER BY scheduled_for ASC, claim_count ASC, id ASC
         """
     ).fetchall()
-    cohort: list[tuple[datetime, str]] = []
-    required = 0
+    cohorts: dict[str, dict[str, object]] = {}
     for row in rows:
         scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
         kickoff = scheduled_for + _T2_KICKOFF_OFFSET
@@ -773,61 +790,102 @@ def t2_capacity_view(
             continue
         finding = _finding(str(row["finding_json"]))
         action = str(finding.get("required_action") or "")
-        required += T2_CAPACITY_HEAVY_STEPS.get(action, 0)
-        cohort.append((scheduled_for, action))
-    remaining_window_seconds = 0.0
-    cohort_scheduled_for: str | None = None
-    if cohort:
-        earliest = min(item[0] for item in cohort)
-        cohort_scheduled_for = _utc_stamp(earliest)
+        key = _utc_stamp(scheduled_for)
+        cohort = cohorts.get(key)
+        if cohort is None:
+            cohort = {
+                "scheduled_for": scheduled_for,
+                "scheduled": 0,
+                "running": 0,
+                "required": 0,
+            }
+            cohorts[key] = cohort
+        if str(row["status"]) == "running":
+            cohort["running"] = int(cohort["running"]) + 1
+        else:
+            cohort["scheduled"] = int(cohort["scheduled"]) + 1
+        cohort["required"] = (
+            int(cohort["required"]) + T2_CAPACITY_HEAVY_STEPS.get(action, 0)
+        )
+
+    # One heavy-start slot needs the full #63 heavy budget (research
+    # floor + finalize reserve) of remaining window; each further tick
+    # budget (900s) buys one more, and the current tick's startable
+    # slot is included (the 1 + floor(...) shape).
+    heavy_start_floor = (
+        HEAVY_RESEARCH_MIN_SECONDS + HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS
+    )
+    views: list[dict[str, object]] = []
+    for key in sorted(cohorts):
+        cohort = cohorts[key]
+        scheduled_for = cast(datetime, cohort["scheduled_for"])
         remaining_window_seconds = max(
             0.0,
             (
-                t2_usable_until(earliest + _T2_KICKOFF_OFFSET) - now
+                t2_usable_until(scheduled_for + _T2_KICKOFF_OFFSET) - now
             ).total_seconds(),
         )
-    slots_per_worker = int(remaining_window_seconds // TICK_BUDGET_SECONDS)
-    capacity_slots = slots_per_worker * worker_concurrency
-    utilization = (
-        round(required / capacity_slots, 4) if capacity_slots > 0 else None
-    )
-    severity: str | None = None
-    if capacity_slots > 0 and required / capacity_slots >= T2_CAPACITY_PRESSURE_RATIO:
-        severity = T2_CAPACITY_PRESSURE_CODE
-    if capacity_slots == 0 or required > capacity_slots:
-        if required > 0:
-            severity = T2_CAPACITY_OVERLOAD_CODE
-    return {
-        "due_cohort_size": len(cohort),
-        "cohort_scheduled_for": cohort_scheduled_for,
-        "remaining_window_seconds": int(remaining_window_seconds),
-        "remaining_dispatch_slots_per_worker": slots_per_worker,
-        "worker_concurrency": worker_concurrency,
-        "estimated_remaining_heavy_steps": required,
-        "capacity_slots": capacity_slots,
-        "utilization": utilization,
-        "severity": severity,
-    }
+        if remaining_window_seconds < heavy_start_floor:
+            slots_per_worker = 0
+        else:
+            slots_per_worker = 1 + int(
+                (remaining_window_seconds - heavy_start_floor)
+                // TICK_BUDGET_SECONDS
+            )
+        required = int(cohort["required"])
+        capacity_slots = slots_per_worker * worker_concurrency
+        utilization = (
+            round(required / capacity_slots, 4) if capacity_slots > 0 else None
+        )
+        severity: str | None = None
+        if capacity_slots > 0 and required / capacity_slots >= T2_CAPACITY_PRESSURE_RATIO:
+            severity = T2_CAPACITY_PRESSURE_CODE
+        if capacity_slots == 0 or required > capacity_slots:
+            if required > 0:
+                severity = T2_CAPACITY_OVERLOAD_CODE
+        views.append(
+            {
+                "due_cohort_size": int(cohort["scheduled"])
+                + int(cohort["running"]),
+                "scheduled_cohort_size": int(cohort["scheduled"]),
+                "running_cohort_size": int(cohort["running"]),
+                "cohort_scheduled_for": key,
+                "remaining_window_seconds": int(remaining_window_seconds),
+                "remaining_dispatch_slots_per_worker": slots_per_worker,
+                "worker_concurrency": worker_concurrency,
+                "estimated_remaining_heavy_steps": required,
+                "capacity_slots": capacity_slots,
+                "utilization": utilization,
+                "severity": severity,
+            }
+        )
+    return views
 
 
 def _refresh_capacity_diagnostics(
     operations: OperationsStorage,
     conn: sqlite3.Connection,
     *,
-    view: dict[str, object],
+    views: list[dict[str, object]],
     now: datetime,
 ) -> None:
-    """Keep the #102 capacity diagnostics in lockstep with the view.
+    """Keep the #102 capacity diagnostics in lockstep with the views.
 
-    Upserts pressure/overload while the window is still remediable;
-    resolves stale open capacity diagnostics for cohorts that are no
-    longer under pressure (or no longer due).
+    PR #105 blocker 2: diagnostics are strictly per-cohort — each view
+    with a severity upserts under its OWN ``cohort_scheduled_for``
+    scope, and stale open capacity diagnostics are resolved only for
+    scopes that no longer carry a severity (other cohorts' diagnostics
+    are never touched).
     """
 
-    severity = view.get("severity")
-    scope_id = str(view.get("cohort_scheduled_for") or "none")
     codes = (T2_CAPACITY_PRESSURE_CODE, T2_CAPACITY_OVERLOAD_CODE)
-    if severity is not None:
+    scoped: dict[str, dict[str, object]] = {}
+    for view in views:
+        severity = view.get("severity")
+        if severity is None:
+            continue
+        scope_id = str(view.get("cohort_scheduled_for") or "none")
+        scoped[scope_id] = view
         evidence = {
             "capacity": view,
             "produced_while_window_remained": True,
@@ -861,11 +919,24 @@ def _refresh_capacity_diagnostics(
                 _resolve_capacity_diagnostic(
                     operations, conn, code=code, scope_id=scope_id, now=now
                 )
-        return
     for code in codes:
-        _resolve_capacity_diagnostic(
-            operations, conn, code=code, scope_id=None, now=now
-        )
+        for row in conn.execute(
+            "SELECT id, scope_id FROM diagnostics "
+            "WHERE code = ? AND status = 'open'",
+            (code,),
+        ).fetchall():
+            if str(row["scope_id"]) in scoped:
+                continue
+            operations.resolve_diagnostic_in_transaction(
+                conn,
+                int(row["id"]),
+                evidence={
+                    "code": code,
+                    "scope_id": str(row["scope_id"]),
+                    "resolved_reason": "capacity_pressure_cleared",
+                },
+                now=now,
+            )
 
 
 def _resolve_capacity_diagnostic(
@@ -931,7 +1002,7 @@ def dispatch_due_t2_work(
             operations, now=now, worker_concurrency=T2_WORKER_CONCURRENCY
         )
         _refresh_capacity_diagnostics(
-            operations, conn, view=capacity, now=now
+            operations, conn, views=capacity, now=now
         )
     claim = claim_due_t2_work(
         operations,

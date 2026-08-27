@@ -468,7 +468,9 @@ def test_issue102_capacity_view_fields_and_overload_diagnostic(operations):
     # Late in the window: ~17 minutes of usable window left -> 1 slot
     # per worker x 2 lanes = 2 capacity slots < 7 required heavy steps.
     now = kickoff - timedelta(minutes=18)
-    view = t2_capacity_view(operations, now=now)
+    views = t2_capacity_view(operations, now=now)
+    assert len(views) == 1  # one cohort, one deadline
+    view = views[0]
     assert view["due_cohort_size"] == 5
     assert view["worker_concurrency"] == T2_WORKER_CONCURRENCY
     assert view["estimated_remaining_heavy_steps"] == 7
@@ -478,7 +480,7 @@ def test_issue102_capacity_view_fields_and_overload_diagnostic(operations):
 
     result = dispatch_due_t2_work(operations, now=now)
     # The view is computed at tick start (pre-claim): the full cohort.
-    assert result.capacity == view
+    assert result.capacity == views
     open_diagnostic = operations.conn.execute(
         "SELECT code, severity FROM diagnostics WHERE status = 'open' "
         "AND code IN ('t2_capacity_pressure', 't2_capacity_overload')"
@@ -497,7 +499,9 @@ def test_issue102_capacity_pressure_warning_threshold(operations):
     # 3 dispatch slots per worker x 2 lanes = 6 capacity -> 5/6 =
     # 0.8333 >= 0.8 (and required <= capacity): warning, not critical.
     now = kickoff - timedelta(minutes=46)
-    view = t2_capacity_view(operations, now=now)
+    views = t2_capacity_view(operations, now=now)
+    assert len(views) == 1
+    view = views[0]
     assert view["remaining_window_seconds"] == 2700
     assert view["remaining_dispatch_slots_per_worker"] == 3
     assert view["capacity_slots"] == 6
@@ -559,6 +563,86 @@ def test_issue102_capacity_cleared_resolves_open_diagnostic(operations):
         ).fetchone()[0]
         == 0
     )
+
+
+def test_issue102_capacity_view_cohorts_are_per_deadline(operations):
+    """PR #105 blocker 2: two different same-day kickoff cohorts that
+    are due at the same moment are NEVER merged — each deadline is its
+    own cohort with its own scope and demand."""
+    kickoff_a = NOW + timedelta(hours=1)
+    kickoff_b = kickoff_a + timedelta(minutes=30)
+    run_a = _persist(operations, "market-a", kickoff_a)
+    run_b = _persist(operations, "market-b", kickoff_b)
+    _set_required_action(operations, run_a, "research_t24")
+    _set_required_action(operations, run_b, "research_t2")
+    now = NOW  # both cohorts are due and inside their usable windows
+    views = t2_capacity_view(operations, now=now)
+    assert len(views) == 2
+    assert (
+        views[0]["cohort_scheduled_for"] != views[1]["cohort_scheduled_for"]
+    )
+    assert views[0]["cohort_scheduled_for"] == automation._utc_stamp(
+        kickoff_a - timedelta(hours=2)
+    )
+    # Each view covers ONLY its own cohort's demand (diagnostic scope
+    # follows the same per-cohort id).
+    assert views[0]["due_cohort_size"] == 1
+    assert views[0]["estimated_remaining_heavy_steps"] == 2
+    assert views[1]["due_cohort_size"] == 1
+    assert views[1]["estimated_remaining_heavy_steps"] == 1
+
+
+def test_issue102_capacity_view_keeps_other_lane_running_demand(operations):
+    """PR #105 blocker 2: a candidate claimed by lane A (running, still
+    executing) keeps its remaining heavy demand in lane B's view."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist(operations, "market-a", kickoff)
+    _set_required_action(operations, run_id, "research_t24")
+    due = kickoff - timedelta(hours=2)
+    before = t2_capacity_view(operations, now=due)
+    assert before[0]["estimated_remaining_heavy_steps"] == 2
+
+    claim = claim_due_t2_work(operations, now=due)
+    assert len(claim.claimed) == 1
+    after = t2_capacity_view(operations, now=due + timedelta(seconds=1))
+    assert len(after) == 1
+    assert after[0]["running_cohort_size"] == 1
+    assert after[0]["scheduled_cohort_size"] == 0
+    assert after[0]["due_cohort_size"] == 1
+    assert after[0]["estimated_remaining_heavy_steps"] == 2  # not vanished
+
+
+def test_issue102_capacity_slots_follow_heavy_start_contract(operations):
+    """PR #105 blocker 2: slots_per_worker follows the #63 heavy-start
+    contract — 0 if remaining < 840 (720 heavy + 120 reserve), else
+    1 + floor((remaining - 840) / 900), including the current tick's
+    startable slot."""
+    kickoff = NOW + timedelta(hours=6)
+    run_id = _persist(operations, "market-a", kickoff)
+    _set_required_action(operations, run_id, "research_t2")
+    usable_until = kickoff - timedelta(seconds=60)
+
+    # 7140s remaining (the full 2h window minus the 60s cutoff):
+    # 1 current-tick slot + 7 further 900s slots = 8 per worker.
+    view = t2_capacity_view(
+        operations, now=usable_until - timedelta(seconds=7140)
+    )[0]
+    assert view["remaining_window_seconds"] == 7140
+    assert view["remaining_dispatch_slots_per_worker"] == 8
+
+    # 840..899s remaining: exactly one startable heavy slot.
+    for remaining in (840, 899):
+        view = t2_capacity_view(
+            operations, now=usable_until - timedelta(seconds=remaining)
+        )[0]
+        assert view["remaining_window_seconds"] == remaining
+        assert view["remaining_dispatch_slots_per_worker"] == 1
+
+    # Below the heavy-start floor: no heavy slot can start at all.
+    view = t2_capacity_view(
+        operations, now=usable_until - timedelta(seconds=839)
+    )[0]
+    assert view["remaining_dispatch_slots_per_worker"] == 0
 
 
 def test_issue102_full_scenario_five_same_slot_two_lanes_served(tmp_path):
