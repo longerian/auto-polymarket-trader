@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T220051Z-m007-t24-acf468e9fe6f",
+  "label": "VETO",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Venue-only ranking, research prices coin-flip, home side 5 non-wins; no edge."
+}

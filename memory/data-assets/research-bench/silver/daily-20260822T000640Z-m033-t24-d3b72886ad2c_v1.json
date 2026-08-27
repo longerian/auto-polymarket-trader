@@ -1,0 +1,13 @@
+[
+  {
+    "case_id": "daily-20260822T000640Z-m033-t24-d3b72886ad2c",
+    "tier": "silver",
+    "label": "VETO",
+    "confidence": 0.75,
+    "material_evidence_ids": [],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

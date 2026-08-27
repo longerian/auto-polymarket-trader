@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260815T120805Z-m001-t2-5212e005c18a",
+  "label": "CLEAR",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "CBF+Globo corroborate away edge; desperation generic; CLEAR."
+}

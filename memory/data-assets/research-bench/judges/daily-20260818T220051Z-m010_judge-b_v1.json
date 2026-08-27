@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T220051Z-m010",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Strong XI/form grounding; CL-qual exit contrary, single-site injury names, draw risk at 0.81; WATCH."
+}

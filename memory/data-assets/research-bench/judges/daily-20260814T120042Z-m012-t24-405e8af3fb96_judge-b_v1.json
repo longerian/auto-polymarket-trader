@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m012-t24-405e8af3fb96",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-trivela",
+    "evidence-1-trivela",
+    "evidence-2-trivela",
+    "evidence-3-lessons-learned-db"
+  ],
+  "reasoning": "Duplicate; identical judgment."
+}

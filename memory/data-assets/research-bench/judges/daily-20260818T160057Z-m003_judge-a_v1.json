@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260818T160057Z-m003",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Strong asymmetric form evidence; contraries soft and weighed; CLEAR."
+}

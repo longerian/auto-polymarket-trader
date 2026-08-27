@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m005-t24-dd8e1376e179",
+  "label": "WATCH",
+  "confidence": 0.45,
+  "cited_evidence_ids": [
+    "evidence-0-o-gol-ogol-com-br",
+    "evidence-1-jornal-aurora",
+    "evidence-2-flashscore-brasil",
+    "evidence-3-jornal-aurora"
+  ],
+  "reasoning": "Duplicate Athletico-PR; identical judgment."
+}

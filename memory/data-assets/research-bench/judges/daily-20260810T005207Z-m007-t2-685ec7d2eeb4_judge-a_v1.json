@@ -1,0 +1,14 @@
+{
+  "case_id": "daily-20260810T005207Z-m007-t2-685ec7d2eeb4",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0-dailysports",
+    "evidence-1-livescore",
+    "evidence-2-soccernews",
+    "evidence-3-paddy-power-news",
+    "evidence-4-sportytrader",
+    "evidence-5-fk-crvena-zvezda-official"
+  ],
+  "reasoning": "Six fresh T-2 sources; availability asymmetry strongest signal; contrary outweighed; CLEAR good confidence."
+}

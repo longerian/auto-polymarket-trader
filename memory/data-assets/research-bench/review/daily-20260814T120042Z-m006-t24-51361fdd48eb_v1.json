@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "daily-20260814T120042Z-m006-t24-51361fdd48eb",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.55,
+    "material_evidence_ids": []
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "WATCH",
+    "confidence": 0.55,
+    "material_evidence_ids": []
+   }
+  ],
+  "reason": "low_confidence",
+  "human_decision": {
+   "label": "WATCH",
+   "decided_by": "longerian (delegated to AI with match-result hindsight, authorized 2026-08-27)",
+   "match": " (market 3291140, run 20260814T120042Z)",
+   "actual_outcome": "draw",
+   "reason": "研究首选 away，实果 draw 未命中",
+   "entered_review_via": "low_confidence",
+   "decided_at": "2026-08-27T08:42:06.184806+00:00"
+  }
+ }
+]

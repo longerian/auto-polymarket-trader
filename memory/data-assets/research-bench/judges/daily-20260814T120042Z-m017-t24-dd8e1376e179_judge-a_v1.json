@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260814T120042Z-m017-t24-dd8e1376e179",
+  "label": "VETO",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-ap-news",
+    "evidence-1-squawka",
+    "evidence-2-betfair-predictions"
+  ],
+  "reasoning": "Directly conflicting signals at LOW confidence: RSL streak neutralized by 6 absences; H2H favors Minnesota; no reliable edge direction — no-trade."
+}

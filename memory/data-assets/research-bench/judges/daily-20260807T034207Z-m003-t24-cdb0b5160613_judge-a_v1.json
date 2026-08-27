@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260807T034207Z-m003-t24-cdb0b5160613",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "cited_evidence_ids": [
+    "evidence-0-aiscore",
+    "evidence-1-7m-sport",
+    "evidence-2-tikitaka",
+    "evidence-4-betbrain"
+  ],
+  "reasoning": "Strong convergent evidence of quality gap; contraries justify not higher but gap large and multi-source."
+}

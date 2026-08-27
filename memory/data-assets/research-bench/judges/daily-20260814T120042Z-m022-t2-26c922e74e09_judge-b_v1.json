@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260814T120042Z-m022-t2-26c922e74e09",
+  "label": "WATCH",
+  "confidence": 0.45,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "reasoning": "Conflicting statistical signals, no XIs; WATCH."
+}

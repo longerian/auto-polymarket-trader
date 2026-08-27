@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260821T000241Z-m017-t24-6bb97a42e961",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Class edge at 0.68 despite outs; opponent attack+defense absences; single result not material."
+}

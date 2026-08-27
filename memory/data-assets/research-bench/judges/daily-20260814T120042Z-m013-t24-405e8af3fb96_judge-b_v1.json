@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m013-t24-405e8af3fb96",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0-docsports",
+    "evidence-1-squawka",
+    "evidence-2-oursports-central-la-galaxy-weekly",
+    "evidence-3-soccerpunter"
+  ],
+  "reasoning": "Duplicate; same hard no-trade."
+}

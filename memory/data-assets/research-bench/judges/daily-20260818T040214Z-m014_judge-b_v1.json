@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T040214Z-m014",
+  "label": "VETO",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Mixed signals, market 0.45 no edge, research itself says not suitable to bet; hard no-trade."
+}

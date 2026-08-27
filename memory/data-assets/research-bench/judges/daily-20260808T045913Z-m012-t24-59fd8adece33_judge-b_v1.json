@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260808T045913Z-m012-t24-59fd8adece33",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-onefootball",
+    "evidence-1-sports-mole"
+  ],
+  "reasoning": "Home context supports but Bahia missing creators significant; 0.49 borderline at LOW; materially contrary but not hard veto."
+}

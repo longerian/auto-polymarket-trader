@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260808T045913Z-m012-t24-7c288287c5cb",
+  "label": "WATCH",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0-sportytrader",
+    "evidence-1-bet365-not-cias-br",
+    "evidence-2-netflu",
+    "evidence-3-netvasco",
+    "evidence-4-bet365-not-cias-br",
+    "evidence-5-netflu",
+    "evidence-6-bet365-not-cias-br-netflu",
+    "evidence-7-bet365-not-cias-br",
+    "evidence-8-sportytrader",
+    "evidence-9-od-a-ig"
+  ],
+  "reasoning": "Broad research, strong home lean, but material current contrary (depleted Bahia vs full Vasco); WATCH executed well."
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "daily-20260822T000640Z-m032-t2-beeca316ccc3",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "reasoning": "Evidence cuts against pick: slight H2H, relegation zone both, 0.43 no edge."
+}

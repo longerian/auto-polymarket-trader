@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260816T102012Z-m002-t2-b51f449c3dac",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Tier-1 Lance!/ge.globo with local agreement; Inter recoveries vs Remo missing 4 + long trip; CLEAR."
+}

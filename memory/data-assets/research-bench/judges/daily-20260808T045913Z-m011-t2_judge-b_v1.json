@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260808T045913Z-m011-t2",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-lance",
+    "evidence-1-ge-globo",
+    "evidence-2-uol-esporte",
+    "evidence-3-di-rio-celeste",
+    "evidence-4-sports-mole"
+  ],
+  "reasoning": "Rich lineup layer but concrete contrary (weak home record 4W/11, Libertadores rotation risk, Mirassol improving) and one source leans draw; rotation and conversion concerns material but cutoff-uncertain; WATCH."
+}

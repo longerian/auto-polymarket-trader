@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260808T045913Z-m011",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "cited_evidence_ids": [
+    "evidence-0-betfair-apostas-br",
+    "evidence-1-betfair-apostas-br",
+    "evidence-2-cassio-zirpoli-blog",
+    "evidence-3-lance",
+    "evidence-4-betfair-apostas-br",
+    "evidence-5-betfair-apostas-br-lance",
+    "evidence-6-betfair-apostas-br",
+    "evidence-8-lance"
+  ],
+  "reasoning": "Strong convergent home-first case; standings gap, form, absences asymmetry; contraries support draw-second which artifact ranks; home absences cap confidence."
+}

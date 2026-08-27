@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260823T000409Z-m007-t24-4fa33fd6db18",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Duplicate of Juve T-24; grounded on merits; opener variance."
+}

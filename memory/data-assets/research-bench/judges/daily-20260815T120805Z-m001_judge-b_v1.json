@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260815T120805Z-m001",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-betfair-brasil",
+    "evidence-1-ge-globo-globo"
+  ],
+  "reasoning": "Away favorite confirmed but resilience unquantified; WATCH."
+}

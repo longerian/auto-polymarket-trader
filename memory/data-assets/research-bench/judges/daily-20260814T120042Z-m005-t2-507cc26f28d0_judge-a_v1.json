@@ -1,0 +1,14 @@
+{
+  "case_id": "daily-20260814T120042Z-m005-t2-507cc26f28d0",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-uol-esporte-ag-ncia-preview",
+    "evidence-1-ig-esporte-jogo-a-jogo",
+    "evidence-2-ge-globo-globo-esporte-pr",
+    "evidence-3-ge-globo-escala-es",
+    "evidence-4-athletico-paranaense",
+    "evidence-5-futebol-interior"
+  ],
+  "reasoning": "T-2 fuller but sub-threshold price with absences; WATCH."
+}

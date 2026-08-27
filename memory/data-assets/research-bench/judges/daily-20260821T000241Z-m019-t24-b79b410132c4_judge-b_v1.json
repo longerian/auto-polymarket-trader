@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260821T000241Z-m019-t24-b79b410132c4",
+  "label": "VETO",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "No verified team news at 0.63 vs in-form opponent; thin evidence no-trade."
+}

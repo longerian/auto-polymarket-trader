@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m018-t24-dd8e1376e179",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-squawka-match-preview",
+    "evidence-1-squawka-match-preview",
+    "evidence-2-fotmob",
+    "evidence-3-usa-today"
+  ],
+  "reasoning": "Strong attacking form but no model cross-check, derby variance, 2 defensive absences; WATCH."
+}

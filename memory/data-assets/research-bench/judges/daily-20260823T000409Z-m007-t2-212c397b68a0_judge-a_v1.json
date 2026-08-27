@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260823T000409Z-m007-t2-212c397b68a0",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Official squad list + converging day-of lineups + no contrary."
+}

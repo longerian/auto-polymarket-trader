@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "daily-20260808T045913Z-m011-t24-7c288287c5cb",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "CLEAR",
+    "confidence": 0.7,
+    "material_evidence_ids": []
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.7,
+    "material_evidence_ids": []
+   }
+  ],
+  "reason": "low_confidence",
+  "human_decision": {
+   "label": "CLEAR",
+   "decided_by": "longerian (delegated to AI with match-result hindsight, authorized 2026-08-27)",
+   "match": "Cruzeiro vs Mirassol (Brasileirão A, 2026-08-09)",
+   "actual_outcome": "home",
+   "reason": "研究 home，实果 home 命中",
+   "entered_review_via": "双 CLEAR 0.7 < 0.75",
+   "decided_at": "2026-08-27T08:38:12.046875+00:00"
+  }
+ }
+]

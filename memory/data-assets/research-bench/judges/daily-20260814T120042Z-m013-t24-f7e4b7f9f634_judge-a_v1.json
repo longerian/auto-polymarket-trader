@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m013-t24-f7e4b7f9f634",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0-docsports",
+    "evidence-1-squawka",
+    "evidence-2-oursports-central-la-galaxy-weekly",
+    "evidence-3-soccerpunter"
+  ],
+  "reasoning": "xG anchor vs unscouted opponent; WATCH."
+}

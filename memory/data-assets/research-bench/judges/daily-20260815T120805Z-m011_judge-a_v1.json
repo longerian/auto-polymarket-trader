@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260815T120805Z-m011",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-lance",
+    "evidence-1-muita-informa-o",
+    "evidence-2-betfair-brasil"
+  ],
+  "reasoning": "Split evidence, shallow single-layer, toss-up gap; WATCH."
+}

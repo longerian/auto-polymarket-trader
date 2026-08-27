@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T040214Z-m008-t24-9d741f337acd",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Duplicate of SKC-STL case; identical merits; WATCH."
+}

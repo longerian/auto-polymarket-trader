@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260821T000241Z-m014-t24-b79b410132c4",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Quality gap vs Napoli churn + wide odds spread indicating price disagreement."
+}
