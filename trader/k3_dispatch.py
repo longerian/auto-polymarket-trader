@@ -71,8 +71,8 @@ from trader.delegation import (
 )
 from trader.provenance import (
     REPO_ROOT,
+    file_sha256,
     git_head_revision,
-    sha256_hex,
 )
 
 #: Dispatch phase identifier pinned by the Phase 1 contract.
@@ -107,15 +107,28 @@ _ENVELOPE_HEADER = (
 )
 
 #: Issue #104: identity of the versioned prompt template the envelope
-#: header renders against. The content lives in git; envelopes record
-#: only references (template id + revision + sha256 of the header).
+#: renders against. R1 (Kimi review): the hash covers the CONTENT of
+#: this git-tracked file — the template id and the hashed entity are
+#: the same object, so a future reader can open the file by id and
+#: verify the hash. The in-code ``_ENVELOPE_HEADER`` is a fixed
+#: dispatch preamble, NOT the versioned prompt template; it is
+#: intentionally not hashed into ``prompt_hash``.
 PROMPT_TEMPLATE_ID = "openclaw/prompts/specialist-delegation.md"
+PROMPT_TEMPLATE_PATH = REPO_ROOT / PROMPT_TEMPLATE_ID
 
-#: Deterministic prompt fingerprint captured on every envelope (issue
-#: #104 Kimi acceptance 1). Computed at import time from the frozen
-#: header constant so every envelope in a process carries the same
-#: value, and a header edit changes the hash (regression-locked).
-ENVELOPE_PROMPT_HASH = sha256_hex(_ENVELOPE_HEADER)
+
+def prompt_template_hash(
+    path: Path | None = None,
+) -> str:
+    """sha256 of the git-tracked prompt template file (fail-closed).
+
+    Kimi R1: hash the actual ``specialist-delegation.md`` content —
+    aligning with the eval-side rubric file-hash convention — instead
+    of hashing the in-code header constant. A missing file records an
+    explicit ``unavailable:`` marker (the envelope still dispatches;
+    the sample is simply non-replayable).
+    """
+    return file_sha256(path or PROMPT_TEMPLATE_PATH)
 
 
 @dataclass(frozen=True)
@@ -209,12 +222,15 @@ def research_envelope_provenance(
         "issue": 104,
         "prompt_template_id": PROMPT_TEMPLATE_ID,
         "prompt_revision": revision,
-        "prompt_hash": ENVELOPE_PROMPT_HASH,
+        "prompt_hash": prompt_template_hash(),
         "model_params": {
             "model_ref": model_ref,
             "reasoning_effort": "medium",
-            "temperature": None,
-            "top_p": None,
+            # R1 (Kimi review): the specialist delegation surface exposes
+            # NO sampling knobs — provider defaults are used. Record that
+            # explicitly so backtests can distinguish "provider default"
+            # from "not captured" (null would be ambiguous).
+            "sampling_params": "provider-default",
         },
         "config_revision": revision,
         "harness_revision": revision,

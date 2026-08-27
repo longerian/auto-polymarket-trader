@@ -12,11 +12,11 @@ import json
 from pathlib import Path
 
 from trader.k3_dispatch import (
-    ENVELOPE_PROMPT_HASH,
     PROMPT_TEMPLATE_ID,
     T24_DELEGATION_PHASE,
     build_t24_envelope,
     empty_context_manifest,
+    prompt_template_hash,
     research_envelope_provenance,
 )
 from trader.provenance import (
@@ -85,9 +85,16 @@ def test_envelope_contains_full_provenance_block(tmp_path: Path) -> None:
     assert provenance["prompt_revision"] == _SHA
     assert provenance["config_revision"] == _SHA
     assert provenance["harness_revision"] == _SHA
-    # prompt_hash is the sha256 of the frozen envelope header text
-    assert provenance["prompt_hash"] == ENVELOPE_PROMPT_HASH
+    # R1 (Kimi review): prompt_hash now covers the CONTENT of the
+    # git-tracked template file named by PROMPT_TEMPLATE_ID (not the
+    # in-code header constant), so id → file → hash round-trips.
+    assert provenance["prompt_hash"] == prompt_template_hash()
     assert len(provenance["prompt_hash"]) == 64
+    # model_params records provider-default sampling explicitly (no
+    # null ambiguity between "default" and "not captured").
+    assert (
+        provenance["model_params"]["sampling_params"] == "provider-default"
+    )
     assert provenance["model_params"]["model_ref"].startswith("kimi")
     assert provenance["model_params"]["reasoning_effort"] == "medium"
     assert "issue" in provenance and provenance["issue"] == 104
@@ -157,11 +164,28 @@ def test_envelope_provenance_deterministic_for_same_git_head() -> None:
     assert a == b
 
 
-def test_prompt_hash_tracks_header_content() -> None:
-    from trader import k3_dispatch
+def test_prompt_hash_covers_named_template_file() -> None:
+    """R1 (Kimi review): id → file → hash must round-trip.
 
-    assert k3_dispatch._ENVELOPE_HEADER.strip()
-    assert ENVELOPE_PROMPT_HASH == sha256_hex(k3_dispatch._ENVELOPE_HEADER)
+    ``prompt_hash`` is the sha256 of the git-tracked file named by
+    ``PROMPT_TEMPLATE_ID`` (aligning with the eval-side rubric hash
+    convention); the in-code ``_ENVELOPE_HEADER`` is a fixed preamble
+    and is intentionally NOT the hashed entity.
+    """
+    from trader import k3_dispatch
+    from trader.provenance import sha256_hex
+
+    template = (
+        k3_dispatch.PROMPT_TEMPLATE_PATH
+    )
+    assert template.is_file(), f"missing template file: {template}"
+    assert (
+        prompt_template_hash()
+        == sha256_hex(template.read_text(encoding="utf-8"))
+    )
+    # a missing file records an explicit fail-closed marker
+    missing = prompt_template_hash(Path("/nonexistent/delegation.md"))
+    assert missing.startswith(UNAVAILABLE_PREFIX)
 
 
 def test_real_git_revision_available_in_worktree() -> None:
@@ -217,3 +241,72 @@ def test_select_bench_eligible_runs_never_raises() -> None:
     eligible, incomplete = select_bench_eligible_runs(["r"], {"r": [None, 5]})
     assert eligible == []
     assert incomplete == ["r"]
+
+
+# --- R1 (Kimi review): wiring + DB invariant regressions ------------------
+
+
+def test_normalize_script_annotates_traces(tmp_path, monkeypatch) -> None:
+    """The normalize CLI is the production write path: output must carry
+    an evaluator provenance block (acceptance 2 wiring, not library-only)."""
+    import subprocess
+    import sys
+
+    trace_file = tmp_path / "run.jsonl"
+    events = [
+        {"event": "run_started", "ts": "2026-08-27T10:00:00Z"},
+        {"event": "run_ended", "ts": "2026-08-27T10:01:00Z", "ok": True},
+    ]
+    trace_file.write_text(
+        "\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8"
+    )
+    out_file = tmp_path / "normalized" / "run.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "scripts/normalize_openclaw_trace.py",
+            str(trace_file),
+            "--output",
+            str(out_file),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(Path(__file__).resolve().parents[1]),
+    )
+    assert proc.returncode == 0, proc.stderr
+    payload = json.loads(out_file.read_text(encoding="utf-8"))
+    assert eval_trace_provenance_complete(payload)
+
+
+def test_bench_pool_subcommand_splits_runs(tmp_path) -> None:
+    """run_research_bench bench-pool is the production eligibility gate."""
+    import subprocess
+    import sys
+
+    repo = Path(__file__).resolve().parents[1]
+    complete = annotate_eval_trace({"case_id": "run-ok"})
+    (tmp_path / "run-ok.json").write_text(
+        json.dumps(complete), encoding="utf-8"
+    )
+    (tmp_path / "run-bad.json").write_text(
+        json.dumps({"case_id": "run-bad"}), encoding="utf-8"
+    )
+    out = tmp_path / "report.json"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            "scripts/run_research_bench.py",
+            "bench-pool",
+            "--traces-dir",
+            str(tmp_path),
+            "--output",
+            str(out),
+        ],
+        capture_output=True,
+        text=True,
+        cwd=str(repo),
+    )
+    assert proc.returncode == 0, proc.stderr
+    report = json.loads(out.read_text(encoding="utf-8"))
+    assert report["eligible"] == ["run-ok"]
+    assert report["incomplete"] == ["run-bad"]

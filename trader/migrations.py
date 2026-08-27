@@ -302,7 +302,10 @@ def _create_evolution_events_table(conn: sqlite3.Connection) -> None:
           fitness_after REAL,
           accepted INTEGER NOT NULL CHECK(accepted IN (0,1)),
           rejection_reason TEXT,
-          created_at TEXT NOT NULL
+          created_at TEXT NOT NULL,
+          -- R1 (Kimi review): mirror the schema.sql DB-level invariant
+          -- so raw SQL writes cannot persist unexplained rejections.
+          CHECK (accepted = 1 OR rejection_reason IS NOT NULL)
         )
         """
     )

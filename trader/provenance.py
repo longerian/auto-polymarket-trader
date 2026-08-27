@@ -81,10 +81,15 @@ def git_head_revision(
     return revision
 
 
-def _file_sha256(path: Path) -> str:
+def file_sha256(path: Path) -> str:
+    """sha256 of a git-tracked file, or an explicit unavailable marker."""
     if not path.is_file():
         return _unavailable(f"missing-file:{path.name}")
     return sha256_hex(path.read_text(encoding="utf-8"))
+
+
+#: Backwards-compatible private alias (pre-R1 name).
+_file_sha256 = file_sha256
 
 
 def evaluator_provenance_block(
@@ -100,12 +105,20 @@ def evaluator_provenance_block(
     template files. Content stays in git; only hashes travel.
     """
     root = Path(repo_root) if repo_root is not None else REPO_ROOT
+    # R1 (Kimi review): derive from the module-level constants so the
+    # rubric/prompt paths cannot drift between definition and use.
+    rubric_path = (
+        EVAL_RUBRIC_PATH if repo_root is None else root / "evals/research/judge-rubric.md"
+    )
+    judge_path = (
+        EVAL_JUDGE_PROMPT_PATH
+        if repo_root is None
+        else root / "evals/research/judge-prompt-template.md"
+    )
     return {
         "evaluator_revision": git_head_revision(root, runner=runner),
-        "rubric_version": _file_sha256(root / "evals/research/judge-rubric.md"),
-        "judge_prompt_hash": _file_sha256(
-            root / "evals/research/judge-prompt-template.md"
-        ),
+        "rubric_version": file_sha256(rubric_path),
+        "judge_prompt_hash": file_sha256(judge_path),
     }
 
 

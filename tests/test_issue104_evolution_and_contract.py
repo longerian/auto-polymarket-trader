@@ -233,3 +233,48 @@ def test_new_versions_may_coexist() -> None:
     finally:
         del RESEARCH_ASSESSMENT_CONTRACTS[2]
     assert 2 not in RESEARCH_ASSESSMENT_CONTRACTS
+
+
+def test_evolution_events_db_rejects_reasonless_rejection(tmp_path) -> None:
+    """R1 (Kimi review): DB-level CHECK — a raw SQL write bypassing the
+    EvolutionEvent dataclass cannot persist accepted=0 without a reason."""
+    import sqlite3
+
+    from trader.migrations import apply_migrations
+
+    db = tmp_path / "evolution.db"
+    conn = sqlite3.connect(db)
+    schema = (
+        Path(__file__).resolve().parents[1] / "trader" / "schema.sql"
+    ).read_text(encoding="utf-8")
+    conn.executescript(schema)
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(
+            """
+            INSERT INTO evolution_events(
+                parent_revision, child_revision, mutation_description,
+                accepted, created_at
+            ) VALUES ('rev-a', 'rev-b', 'mutation', 0, '2026-08-27T00:00:00Z')
+            """
+        )
+    # accepted=1 without reason is fine; accepted=0 WITH reason is fine
+    conn.execute(
+        """
+        INSERT INTO evolution_events(
+            parent_revision, child_revision, mutation_description,
+            accepted, created_at
+        ) VALUES ('rev-a', 'rev-c', 'mutation', 1, '2026-08-27T00:00:00Z')
+        """
+    )
+    conn.execute(
+        """
+        INSERT INTO evolution_events(
+            parent_revision, child_revision, mutation_description,
+            accepted, rejection_reason, created_at
+        ) VALUES (
+            'rev-a', 'rev-d', 'mutation', 0, 'low fitness',
+            '2026-08-27T00:00:00Z'
+        )
+        """
+    )
+    conn.close()

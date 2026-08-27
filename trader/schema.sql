@@ -273,7 +273,11 @@ CREATE TABLE IF NOT EXISTS evolution_events (
   fitness_after REAL,
   accepted INTEGER NOT NULL CHECK(accepted IN (0,1)),
   rejection_reason TEXT,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  -- R1 (Kimi review): DB-level invariant — a rejected event MUST carry
+  -- a reason, so a raw SQL write bypassing EvolutionEvent cannot
+  -- persist an unexplained rejection.
+  CHECK (accepted = 1 OR rejection_reason IS NOT NULL)
 );
 CREATE INDEX IF NOT EXISTS idx_evolution_events_child
   ON evolution_events(child_revision);

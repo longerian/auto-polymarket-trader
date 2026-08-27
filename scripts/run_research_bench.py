@@ -21,6 +21,9 @@ from trader.research_bench import (  # noqa: E402
     make_blind_packet,
     parse_judges,
 )
+from trader.provenance import (  # noqa: E402
+    eval_trace_provenance_complete,
+)
 
 
 def main() -> int:
@@ -52,6 +55,25 @@ def main() -> int:
     dual.add_argument("--silver-output", type=Path, default=Path("data/research-bench/silver/"))
     dual.add_argument("--review-output", type=Path, default=Path("data/research-bench/review/"))
 
+    # Issue #104 R1 (Kimi review): production entry point for the
+    # bench-pool eligibility gate. Given the normalized-traces dir
+    # (data/eval-traces/normalized/*.json), split run ids into
+    # eligible / incomplete — incomplete runs are excluded from the
+    # research-bench usable sample pool (non-blocking, report only).
+    pool = sub.add_parser(
+        "bench-pool",
+        help="Split runs into bench-eligible / incomplete by eval-trace provenance.",
+    )
+    pool.add_argument(
+        "--traces-dir",
+        required=True,
+        type=Path,
+        help="Directory of normalized trace JSON files (one per run).",
+    )
+    pool.add_argument(
+        "--output", type=Path, help="Optional JSON report destination."
+    )
+
     args = parser.parse_args()
     if args.command == "adjudicate":
         silver, review = adjudicate_silver(
@@ -69,6 +91,38 @@ def main() -> int:
         payload = make_blind_packet(load_json(args.case))
         _write(args.output, payload)
         print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "bench-pool":
+        from trader.provenance import select_bench_eligible_runs
+
+        traces_by_run: dict[str, list[dict]] = {}
+        for trace_path in sorted(args.traces_dir.glob("*.json")):
+            payload = load_json(trace_path)
+            if isinstance(payload, dict):
+                traces_by_run.setdefault(trace_path.stem, []).append(payload)
+        eligible, incomplete = select_bench_eligible_runs(
+            list(traces_by_run), traces_by_run
+        )
+        report = {
+            "eligible": eligible,
+            "incomplete": incomplete,
+            "counts": {
+                "eligible": len(eligible),
+                "incomplete": len(incomplete),
+            },
+            "gate": eval_trace_provenance_complete.__name__,
+            "contract": (
+                "issue #104 acceptance 2: incomplete runs are excluded "
+                "from the research-bench usable sample pool; the gate "
+                "never blocks the producing run"
+            ),
+        }
+        rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+        if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(rendered, encoding="utf-8")
+        print(rendered, end="")
         return 0
 
     if args.command == "dual-judge":
