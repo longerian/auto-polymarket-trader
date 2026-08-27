@@ -325,11 +325,18 @@ def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:
             "INTEGER NOT NULL DEFAULT 0",
         ),
         (
-            # Issue #102 P0-B: durable true-failure accounting, separate
-            # from the audit-only claim_count. Legacy rows (created before
-            # this column existed) are backfilled failure_count =
-            # claim_count once, preserving the pre-#102 bounded-recovery
-            # semantics (an already-exhausted legacy row stays exhausted).
+            # Issue #102 P0-B (PR #105 blocker 1): durable true-failure
+            # accounting, separate from the audit-only claim_count.
+            # Legacy rows (created before this column existed) start at
+            # failure_count = 0 and are NEVER backfilled from
+            # claim_count: claim_count mixes lease acquisitions with
+            # cooperative budget-deferred yields, so deriving "true
+            # failures" from it would terminally strand non-terminal
+            # legacy rows (the pre-#102 misclassification this column
+            # exists to fix). No durable true-failure evidence exists
+            # for legacy rows, so nothing is backfilled; already-terminal
+            # history rows keep their terminal status for audit and hold
+            # no live scheduling authority.
             "failure_count",
             "INTEGER NOT NULL DEFAULT 0",
         ),
@@ -338,11 +345,6 @@ def _add_missing_automation_columns(conn: sqlite3.Connection) -> None:
             conn.execute(
                 f"ALTER TABLE automation_runs ADD COLUMN {name} {declaration}"
             )
-            if name == "failure_count":
-                conn.execute(
-                    "UPDATE automation_runs SET failure_count = claim_count "
-                    "WHERE failure_count = 0 AND claim_count > 0"
-                )
 
 
 def _register_definitions(

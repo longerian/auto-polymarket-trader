@@ -159,6 +159,90 @@ def test_issue102_budget_defer_never_exhausts_failure_budget(operations):
     assert int(row["failure_count"]) == 0
 
 
+# ------------------------------------------------- migration (P0-B)
+
+
+def test_issue102_legacy_claim_count_never_backfilled_as_failures(tmp_path):
+    """PR #105 blocker 1: a legacy database upgrading to the #102
+    failure_count schema must NOT derive true failures from
+    claim_count — claim_count mixes lease acquisitions with
+    cooperative budget-deferred yields. A non-terminal legacy row
+    (claim_count = 3, still scheduled, last outcome budget_deferred)
+    upgrades to failure_count = 0 and stays claimable; terminal
+    history keeps its status for audit only."""
+    db_path = tmp_path / "legacy.db"
+    storage = Storage.open(db_path)
+    storage.initialize()
+    kickoff = NOW + timedelta(hours=6)
+    scheduled_for = kickoff - timedelta(hours=2)
+    with storage.transaction() as conn:
+        conn.execute(
+            "INSERT INTO workflow_runs(id, source, status, stage, "
+            "created_at, updated_at) VALUES ('wf-1', 'automation', "
+            "'active', 'awaiting_t2_research', ?, ?)",
+            (
+                automation._utc_stamp(NOW),
+                automation._utc_stamp(NOW),
+            ),
+        )
+        legacy_finding = json.dumps(
+            {
+                "required_action": "research_t2",
+                "reason": "budget_deferred",
+                "kickoff": automation._utc_stamp(kickoff),
+            },
+            sort_keys=True,
+        )
+        conn.execute(
+            "INSERT INTO automation_runs(id, kind, workflow_id, scope_key, "
+            "scheduled_for, status, finding_json, claim_count) VALUES "
+            "('legacy-live', 't2', 'wf-1', 'market-a', ?, 'scheduled', ?, 3)",
+            (automation._utc_stamp(scheduled_for), legacy_finding),
+        )
+        conn.execute(
+            "INSERT INTO automation_runs(id, kind, workflow_id, scope_key, "
+            "scheduled_for, status, finding_json, claim_count) VALUES "
+            "('legacy-terminal', 't2', 'wf-1', 'market-b', ?, 'completed', ?, 2)",
+            (
+                automation._utc_stamp(scheduled_for),
+                json.dumps({"required_action": "none"}, sort_keys=True),
+            ),
+        )
+        # Forge the pre-#102 shape: the failure_count column does not
+        # exist yet (claim_count was the only durable counter).
+        conn.execute("ALTER TABLE automation_runs DROP COLUMN failure_count")
+    # Upgrade path: migrations re-add failure_count with NO claim_count
+    # backfill.
+    storage.initialize()
+    live = storage.conn.execute(
+        "SELECT status, claim_count, failure_count FROM automation_runs "
+        "WHERE id = 'legacy-live'"
+    ).fetchone()
+    assert live["status"] == "scheduled"
+    assert int(live["claim_count"]) == 3  # audit preserved
+    assert int(live["failure_count"]) == 0  # never backfilled
+    terminal = storage.conn.execute(
+        "SELECT status, claim_count, failure_count FROM automation_runs "
+        "WHERE id = 'legacy-terminal'"
+    ).fetchone()
+    assert terminal["status"] == "completed"  # audit-only history intact
+    assert int(terminal["claim_count"]) == 2
+    assert int(terminal["failure_count"]) == 0
+    storage.close()
+
+    # The upgraded non-terminal legacy row is still claimable: the
+    # claim hands it out instead of terminalizing it exhausted.
+    verify = Storage.open(db_path)
+    verify.initialize()
+    operations = OperationsStorage(verify)
+    claim = claim_due_t2_work(
+        operations, now=scheduled_for + timedelta(minutes=1)
+    )
+    assert [job.run_id for job in claim.claimed] == ["legacy-live"]
+    assert claim.missed == ()
+    verify.close()
+
+
 # ---------------------------------------------------------------- P0-C
 
 
