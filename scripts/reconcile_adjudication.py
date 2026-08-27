@@ -20,7 +20,9 @@ Classification per case (key ``{case_id}_v{template_version}``):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -184,9 +186,28 @@ def reconcile(
     }
 
 
-import hashlib
-
 MAX_APPLY_BACKFILL = 50
+
+
+def _is_production_path(path: Path) -> bool:
+    """Heuristic: paths under the repo's live data/ directory are production."""
+    try:
+        path.resolve().relative_to((PROJECT_ROOT / "data").resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _atomic_write_state(state_path: Path, payload: str) -> None:
+    """Crash-safe state write: temp file + os.replace.
+
+    A torn write here would produce a CORRUPT state file, which under the
+    P0-2 contract permanently fail-closes all discovery — atomicity is a
+    safety property, not a nicety.
+    """
+    tmp = state_path.with_suffix(state_path.suffix + ".tmp")
+    tmp.write_text(payload, encoding="utf-8")
+    os.replace(tmp, state_path)
 
 
 def plan_digest(plan: list[dict]) -> str:
@@ -231,18 +252,28 @@ def apply_backfill(
                 f"ERROR: plan entry {key!r} absent from current state — "
                 "drift detected, refusing to apply"
             )
+        # final-safety revalidation: entry must still be a completed,
+        # all-succeeded adjudication at APPLY time (digest binds the plan,
+        # not the mutable state — reset entries must never receive a hash)
+        if entry.get("completed") is not True or entry.get("all_succeeded") is not True:
+            raise SystemExit(
+                f"ERROR: plan entry {key!r} is no longer a completed/"
+                "all_succeeded adjudication in current state — drift "
+                "detected, refusing to apply"
+            )
         if entry.get("case_hash"):
             continue  # already backfilled / reviewed value wins
         entry["case_hash"] = item["current_hash"]
         entry["hash_backfilled"] = True
         applied += 1
-    state_path.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    _atomic_write_state(
+        state_path,
+        json.dumps(state, ensure_ascii=False, indent=2) + "\n",
     )
     return applied
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=PROJECT_ROOT / "data/trader.db")
     parser.add_argument(
@@ -260,19 +291,30 @@ def main() -> int:
              "(requires --expected-plan; default is dry-run)",
     )
     parser.add_argument(
+        "--allow-production-apply", action="store_true",
+        help="Operator authorization for applying against production state "
+             "(required in addition to --apply + --expected-plan)",
+    )
+    parser.add_argument(
         "--expected-plan", type=Path, default=None,
         help="Path to the reviewed dry-run artifact binding apply to the "
              "exact reviewed plan (digest-validated)",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+
+    # safety guard BEFORE any work: production apply authorization
+    if args.apply and _is_production_path(args.state) and not args.allow_production_apply:
+        raise SystemExit(
+            "ERROR: refusing --apply against production state "
+            f"({args.state}); pass --allow-production-apply ONLY after "
+            "the reviewed plan has been explicitly approved (issue #45 "
+            "operator-authorization convention)"
+        )
 
     result = reconcile(args.db, args.bench_dir, args.state)
 
-    # P1-2: dry-run emits a concrete, reviewable plan artifact with a
-    # deterministic digest; apply MUST consume that reviewed artifact.
-    result["proposed_plan_digest"] = plan_digest(
-        result["detail"]["hash_backfill_eligible"]
-    )
+    # P1-2: reconcile() already emits proposed_plan_digest; apply MUST
+    # consume the reviewed artifact, never the fresh value.
     if args.apply:
         if not args.expected_plan:
             raise SystemExit(

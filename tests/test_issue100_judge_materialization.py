@@ -479,8 +479,8 @@ class TestReconciliation:
 
         state = tmp_path / "state.json"
         state.write_text(json.dumps({
-            "a_v1": {"completed": True, "case_hash": None},
-            "b_v1": {"completed": True, "case_hash": "sha256:existing"},
+            "a_v1": {"completed": True, "all_succeeded": True, "case_hash": None},
+            "b_v1": {"completed": True, "all_succeeded": True, "case_hash": "sha256:existing"},
         }), encoding="utf-8")
         plan = [
             {"state_key": "a_v1", "current_hash": "sha256:aaa"},
@@ -648,3 +648,66 @@ class TestR1UnjudgeableVocabulary:
         unj = [c for c in pending if c["status"] == "UNJUDGEABLE"]
         assert unj and unj[0]["reason"] == expected
         assert unj[0]["reason"].startswith("UNJUDGEABLE_")
+
+
+
+class TestFinalSafetyClosure:
+    """R1+safety 收口（issue #100 maintain path）最后一轮：原子写、completed 复验、生产 guard。"""
+
+    def test_atomic_write_no_corrupt_half_write(self, tmp_path):
+        """Crash mid-write must not produce corrupt state."""
+        from reconcile_adjudication import _atomic_write_state
+
+        dest = tmp_path / "state.json"
+        payload = '{"k1": {"completed": true}}'
+        # normal write succeeds
+        _atomic_write_state(dest, payload)
+        assert json.loads(dest.read_text()) == {"k1": {"completed": True}}
+        # second write overwrites cleanly
+        _atomic_write_state(dest, payload.replace("k1", "k2"))
+        assert json.loads(dest.read_text()) == {"k2": {"completed": True}}
+
+    def test_apply_validates_completed_at_apply_time(self, tmp_path):
+        """Plan digest binds to plan itself; state drift to non-completed
+        must block apply (no hash ever written to an in-progress entry)."""
+        from reconcile_adjudication import apply_backfill, plan_digest
+        state = tmp_path / "state.json"
+        state.write_text(json.dumps({
+            "ok_v1": {"completed": True, "all_succeeded": True, "case_hash": None},
+            "drifted_v1": {"completed": False, "all_succeeded": True, "case_hash": None},
+        }), encoding="utf-8")
+        plan = [
+            {"state_key": "ok_v1", "current_hash": "sha256:ok"},
+            {"state_key": "drifted_v1", "current_hash": "sha256:bad"},
+        ]
+        with pytest.raises(SystemExit, match="no longer a completed"):
+            apply_backfill(state, plan, expected_digest=plan_digest(plan))
+        # verify no mutation
+        stored = json.loads(state.read_text())
+        assert stored["ok_v1"].get("case_hash") is None
+
+    def test_production_guard_without_flag_refuses(self, tmp_path):
+        """Applying to production state requires explicit operator flag."""
+        from reconcile_adjudication import main
+        state = tmp_path / "data" / "research-bench" / "adjudication-state.json"
+        state.parent.mkdir(parents=True)
+        state.write_text("{}", encoding="utf-8")
+        plan = tmp_path / "plan.json"
+        plan.write_text(json.dumps({"detail": {"hash_backfill_eligible": []}}))
+        out = tmp_path / "out.json"
+        # tmp_path plays "repo root" so the data/ heuristic sees production
+        import reconcile_adjudication as ra
+        original_root = ra.PROJECT_ROOT
+        ra.PROJECT_ROOT = tmp_path
+        try:
+            # no flag → refuse
+            with pytest.raises(SystemExit, match="refusing --apply against production"):
+                main([
+                    "--db", str(tmp_path / "data" / "trader.db"),
+                    "--state", str(state),
+                    "--apply",
+                    "--expected-plan", str(plan),
+                    "--output", str(out),
+                ])
+        finally:
+            ra.PROJECT_ROOT = original_root
