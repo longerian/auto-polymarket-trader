@@ -137,10 +137,14 @@ def main() -> int:
             for item in rb_items
             if isinstance(item, dict)
         ) if isinstance(rb_items, list) else []
+        # #100 final acceptance P1: trigger material is DURABLE
+        # supervision only — silver_count + silver content signatures.
+        # pending_judge_cases and unresolved review_count are diagnostic
+        # counts (kept in collect_evidence output) and must NOT influence
+        # the trigger: normal <=20 backlog drain changes those counts even
+        # when the durable Silver supervision set is identical.
         rb_status = {
             "silver_count": rb_data.get("silver_count", 0),
-            "review_count": rb_data.get("review_count", 0),
-            "pending_judge_cases": rb_data.get("pending_judge_cases", 0),
             "content_signatures": rb_content_sigs,
         }
         researchbench_fingerprint = artifact_fingerprint("researchbench", rb_status)

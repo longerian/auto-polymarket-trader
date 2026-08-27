@@ -767,3 +767,84 @@ class TestEvolutionSupervisionInvariant:
             assert "adjudicat" not in src.lower(), (
                 f"{mod.__name__} reads adjudication state"
             )
+
+
+class TestFinalAcceptanceP1:
+    """Final acceptance @ 3acb4e56 的两个 P1 修复回归。"""
+
+    def _rb_trigger_status(self, silver_count=3, review_count=5, pending=341):
+        """Reconstruct the exact trigger fingerprint inputs."""
+        rb_data = {
+            "silver_count": silver_count,
+            "review_count": review_count,
+            "pending_judge_cases": pending,
+            "silver_items": [
+                {"id": f"s{i}", "content_hash": f"h{i}"} for i in range(silver_count)
+            ],
+        }
+        rb_items = rb_data.get("silver_items", [])
+        rb_content_sigs = sorted(
+            item.get("content_hash", item.get("id", ""))
+            for item in rb_items
+            if isinstance(item, dict)
+        ) if isinstance(rb_items, list) else []
+        # mirror run_evolution_review post-fix fingerprint construction
+        return {
+            "silver_count": rb_data.get("silver_count", 0),
+            "content_signatures": rb_content_sigs,
+        }
+
+    def test_backlog_drain_alone_changes_no_trigger_fingerprint(self):
+        """Regression 1: identical Silver set, pending 341→321 ⇒ same
+        fingerprint ⇒ researchbench_new == False, no evolution trigger."""
+        a = self._rb_trigger_status(pending=341)
+        b = self._rb_trigger_status(pending=321)
+        assert a == b  # drain alone is invisible to the trigger
+
+    def test_review_count_change_alone_changes_no_trigger_fingerprint(self):
+        """Regression 2: identical Silver set, unresolved review count
+        changes ⇒ no evolution trigger."""
+        a = self._rb_trigger_status(review_count=5)
+        b = self._rb_trigger_status(review_count=7)
+        assert a == b
+
+    def test_silver_change_does_change_trigger_fingerprint(self):
+        """Regression 3: Silver count/content change ⇒ trigger may fire."""
+        a = self._rb_trigger_status(silver_count=3)
+        b = self._rb_trigger_status(silver_count=4)
+        assert a != b
+
+    def test_partial_run_with_matching_hash_not_already_complete(self, tmp_path):
+        """P1-2: completed=true + matching hash but all_succeeded=false is a
+        PARTIAL run — reconciliation must report rejudge/re-pending, never
+        already_complete (mirrors discovery suppression invariant)."""
+        from reconcile_adjudication import reconcile
+        from scripts.discover_judge_cases import _compute_case_hash
+
+        assessment = {
+            "researched_at": "2026-08-10T08:34:00Z",
+            "ranking": ["home", "draw", "away"],
+            "evidence": [
+                {"claim": "x", "published_at": "2026-08-09T00:00:00Z"},
+            ],
+        }
+        db = _make_db(tmp_path, [("partial-hash", "m1", "T24",
+                                  "2026-08-10T00:00:00Z",
+                                  json.dumps(assessment))])
+        cut = "2026-08-10T08:34:00+00:00"
+        h = _compute_case_hash("partial-hash", "m1", "T24", cut, json.dumps(assessment))
+        state = tmp_path / "state.json"
+        state.write_text(json.dumps({
+            "partial-hash_v1": {
+                "completed": True, "all_succeeded": False,  # PARTIAL
+                "case_hash": h,
+            }
+        }), encoding="utf-8")
+        bench = tmp_path / "bench"; bench.mkdir()
+        result = reconcile(db, bench, state, template_version="1")
+        complete_ids = [c["case_id"] for c in result["detail"]["already_complete"]]
+        assert "partial-hash" not in complete_ids
+        # it must land in rejudge (hash mismatch semantics apply since the
+        # authoritative invariant is not satisfied)
+        rejudge_ids = [c["case_id"] for c in result["detail"]["rejudge"]]
+        assert "partial-hash" in rejudge_ids

@@ -152,7 +152,13 @@ def reconcile(
         if entry and entry.get("completed") is True:
             stored = _normalize_case_hash(entry.get("case_hash"))
             if stored is not None:
-                if stored == _normalize_case_hash(current_hash):
+                if (
+                    stored == _normalize_case_hash(current_hash)
+                    # #100 final acceptance P1: mirror the discovery
+                    # suppression invariant exactly — a matching hash with
+                    # all_succeeded=false is a PARTIAL run, never complete
+                    and entry.get("all_succeeded") is True
+                ):
                     report["already_complete"].append({"case_id": case_id})
                 else:
                     report["rejudge"].append(
