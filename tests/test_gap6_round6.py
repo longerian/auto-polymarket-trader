@@ -70,7 +70,8 @@ class TestGap1JudgeDiscovery:
         assert pending[0]["status"] == "PENDING"
         assert pending[0]["cutoff_at"] is not None
         assert "case_hash" in pending[0]
-        assert "research" in pending[0]
+        # issue #100: canonical materialized case — evidence at TOP level
+        assert pending[0].get("evidence")
 
     def test_discover_skips_already_judged_cases(self, tmp_path: Path):
         """Idempotency: case with existing judge output is skipped (fallback

@@ -40,33 +40,41 @@ def _durably_adjudicated(
     case_id: str,
     bench_dir: Path,
     template_version: str,
+    required_judge_ids: tuple[str, ...] = ("judge-a", "judge-b"),
 ) -> bool:
-    """Final adjudication is durably proven by a persisted silver/review file.
+    """P1-1 (#100 review): parse the REAL persistence contract.
 
-    Judge-file existence alone is NOT proof of completion; a terminal
-    adjudication artifact (silver label or review entry with a recorded
-    resolution in adjudication state) is required.
+    ``persist_adjudication()`` writes ``silver/<case>_vN.json`` and
+    ``review/<case>_vN.json`` as JSON **lists** (``result.silver`` /
+    ``result.review``), each item carrying ``case_id``.  A durable final
+    adjudication additionally requires BOTH deterministic judge output
+    files (judge-file existence alone is insufficient, but it is a
+    required part of the proof) plus matching template version.
     """
-    for sub in ("silver", "review"):
-        d = bench_dir / sub
-        if not d.exists():
-            continue
-        for f in d.glob(f"{case_id}*.json"):
-            try:
-                payload = json.loads(f.read_text(encoding="utf-8"))
-            except (json.JSONDecodeError, OSError):
-                continue
-            if not isinstance(payload, dict):
-                continue
-            if sub == "silver" and payload.get("case_id") == case_id:
-                return True
-            if sub == "review":
-                # review file must carry a terminal resolution marker
-                if payload.get("case_id") == case_id and payload.get(
-                    "resolution"
-                ) in ("human_adjudicated", "silver_promoted", "resolved"):
-                    return True
-    return False
+    # Both judge outputs must exist with the exact deterministic names
+    judges = bench_dir / "judges"
+    for judge_id in required_judge_ids:
+        if not (judges / f"{case_id}_{judge_id}_v{template_version}.json").exists():
+            return False
+
+    def _entry_matches(path: Path) -> bool:
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return False
+        items = payload if isinstance(payload, list) else [payload]
+        return any(
+            isinstance(item, dict) and item.get("case_id") == case_id
+            for item in items
+        )
+
+    silver_ok = _entry_matches(
+        bench_dir / "silver" / f"{case_id}_v{template_version}.json"
+    )
+    review_ok = _entry_matches(
+        bench_dir / "review" / f"{case_id}_v{template_version}.json"
+    )
+    return silver_ok or review_ok
 
 
 def reconcile(
@@ -172,22 +180,57 @@ def reconcile(
         "total_rows": len(rows),
         "counts": {k: len(v) for k, v in report.items()},
         "detail": report,
+        "proposed_plan_digest": plan_digest(report["hash_backfill_eligible"]),
     }
 
 
-def apply_backfill(state_path: Path, plan: list[dict]) -> int:
-    """Idempotent, bounded backfill: write current case_hash into state.
+import hashlib
 
-    Only touches entries listed in the reviewed plan; refuses when an entry
-    already has a non-null hash (idempotent no-op).
+MAX_APPLY_BACKFILL = 50
+
+
+def plan_digest(plan: list[dict]) -> str:
+    """Deterministic digest binding apply to the exact reviewed plan."""
+    canonical = json.dumps(plan, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def apply_backfill(
+    state_path: Path,
+    plan: list[dict],
+    *,
+    expected_digest: str | None = None,
+    max_mutations: int = MAX_APPLY_BACKFILL,
+) -> int:
+    """P1-2 (#100 review): reviewed-plan-bound, bounded, idempotent backfill.
+
+    - ``expected_digest`` must match :func:`plan_digest` of the reviewed plan
+      (the dry-run artifact's ``proposed_plan_digest``); mismatch → refuse.
+    - hard bound ``max_mutations`` (default 50) on mutations per invocation.
+    - only touches entries listed in the reviewed plan; entries that already
+      carry a non-null hash are idempotent no-ops (reviewed value wins).
+    - refuses plan entries absent from current state (drift → stop).
     """
+    if expected_digest is not None and expected_digest != plan_digest(plan):
+        raise SystemExit(
+            "ERROR: plan digest mismatch — state changed since the reviewed "
+            "dry-run; regenerate the plan and have it re-reviewed"
+        )
+    if len(plan) > max_mutations:
+        raise SystemExit(
+            f"ERROR: plan size {len(plan)} exceeds hard apply bound "
+            f"{max_mutations}; split into reviewed batches"
+        )
     state = json.loads(state_path.read_text(encoding="utf-8"))
     applied = 0
     for item in plan:
         key = item["state_key"]
         entry = state.get(key)
         if not isinstance(entry, dict):
-            continue
+            raise SystemExit(
+                f"ERROR: plan entry {key!r} absent from current state — "
+                "drift detected, refusing to apply"
+            )
         if entry.get("case_hash"):
             continue  # already backfilled / reviewed value wins
         entry["case_hash"] = item["current_hash"]
@@ -213,16 +256,34 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument(
         "--apply", action="store_true",
-        help="Execute the proposed hash backfill (FORBIDDEN in production "
-             "before review; default is dry-run)",
+        help="Execute the hash backfill from a REVIEWED plan artifact "
+             "(requires --expected-plan; default is dry-run)",
+    )
+    parser.add_argument(
+        "--expected-plan", type=Path, default=None,
+        help="Path to the reviewed dry-run artifact binding apply to the "
+             "exact reviewed plan (digest-validated)",
     )
     args = parser.parse_args()
 
     result = reconcile(args.db, args.bench_dir, args.state)
 
+    # P1-2: dry-run emits a concrete, reviewable plan artifact with a
+    # deterministic digest; apply MUST consume that reviewed artifact.
+    result["proposed_plan_digest"] = plan_digest(
+        result["detail"]["hash_backfill_eligible"]
+    )
     if args.apply:
-        plan = result["detail"]["hash_backfill_eligible"]
-        applied = apply_backfill(args.state, plan)
+        if not args.expected_plan:
+            raise SystemExit(
+                "ERROR: --apply requires --expected-plan PATH pointing to "
+                "the reviewed dry-run artifact (reviewed-plan contract)"
+            )
+        reviewed = json.loads(Path(args.expected_plan).read_text(encoding="utf-8"))
+        plan = reviewed["detail"]["hash_backfill_eligible"]
+        applied = apply_backfill(
+            args.state, plan, expected_digest=reviewed.get("proposed_plan_digest")
+        )
         result["applied"] = applied
 
     out = json.dumps(result, ensure_ascii=False, indent=2)

@@ -187,7 +187,8 @@ class TestGap2StructuredAdapterAndInvalidCutoff:
         assert case["case_hash"] is not None
         assert case["case_hash"].startswith("sha256:")
         assert case["template_version"] == "1"
-        assert isinstance(case["research"], dict)
+        # issue #100: canonical materialized case — evidence at TOP level
+        assert isinstance(case.get("evidence"), list) and case["evidence"]
 
     def test_invalid_cutoff_produces_unjudgeable(self, tmp_path: Path):
         """cutoff_at = 'not-a-date' must produce UNJUDGEABLE."""
@@ -203,7 +204,7 @@ class TestGap2StructuredAdapterAndInvalidCutoff:
         )
         assert len(pending) == 1
         assert pending[0]["status"] == "UNJUDGEABLE"
-        assert pending[0]["reason"] == "invalid_cutoff"
+        assert pending[0]["reason"] == "UNJUDGEABLE_INVALID_CUTOFF"
         assert pending[0]["cutoff_at"] is None
 
     def test_missing_cutoff_produces_unjudgeable(self, tmp_path: Path):
@@ -220,7 +221,7 @@ class TestGap2StructuredAdapterAndInvalidCutoff:
         )
         assert len(pending) == 1
         assert pending[0]["status"] == "UNJUDGEABLE"
-        assert pending[0]["reason"] == "missing_cutoff"
+        assert pending[0]["reason"] == "UNJUDGEABLE_MISSING_CUTOFF"
 
     def test_no_assessment_json_still_structured(self, tmp_path: Path):
         """Empty assessment → UNJUDGEABLE but still structured."""

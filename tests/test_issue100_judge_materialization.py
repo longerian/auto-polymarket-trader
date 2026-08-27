@@ -406,22 +406,45 @@ class TestPersistenceInvariant:
 
 
 class TestReconciliation:
+    """P1-1/P1-2 (#100 review): artifacts generated in the REAL persist
+    contract — silver/review are JSON lists, both judge files required."""
+
+    @staticmethod
+    def _persist_real(bench: Path, case_id: str, *, silver=None, review=None,
+                      template_version="1", with_judges=True):
+        from trader.dual_judge import persist_adjudication, DualJudgeResult, JudgeOutput
+        result = DualJudgeResult(
+            case_id=case_id,
+            decisions=(
+                JudgeOutput(case_id, "judge-a", "CLEAR", 0.9, (), "OK", "{}"),
+                JudgeOutput(case_id, "judge-b", "CLEAR", 0.85, (), "OK", "{}"),
+            ),
+            silver=silver or ([{"case_id": case_id, "label": "CLEAR"}] if silver != [] else []),
+            review=review or [],
+            errors=(),
+        )
+        persist_adjudication(case_id, result, output_dir=bench,
+                             template_version=template_version)
+        if with_judges:
+            judges = bench / "judges"
+            judges.mkdir(parents=True, exist_ok=True)
+            for j in ("judge-a", "judge-b"):
+                (judges / f"{case_id}_{j}_v{template_version}.json").write_text(
+                    json.dumps({"case_id": case_id}), encoding="utf-8"
+                )
+        return bench
+
     def _bench(self, tmp_path, case_id, resolution=None):
         bench = tmp_path / "bench"
-        review = bench / "review"
-        review.mkdir(parents=True)
-        if resolution:
-            (review / f"{case_id}.json").write_text(
-                json.dumps({"case_id": case_id, "resolution": resolution}),
-                encoding="utf-8",
-            )
+        bench.mkdir(parents=True)
         return bench
 
     def test_dry_run_no_state_mutation(self, tmp_path):
         from reconcile_adjudication import reconcile
 
         db = _make_db(tmp_path, [_row("hist-1")])
-        bench = self._bench(tmp_path, "hist-1", resolution="human_adjudicated")
+        bench = self._persist_real(tmp_path / "bench", "hist-1",
+                                   silver=[{"case_id": "hist-1", "label": "CLEAR"}])
         state = tmp_path / "state.json"
         state.write_text(json.dumps({
             "hist-1_v1": {
@@ -431,12 +454,28 @@ class TestReconciliation:
         }), encoding="utf-8")
         result = reconcile(db, bench, state, template_version="1")
         assert result["counts"]["hash_backfill_eligible"] == 1
+        assert result["proposed_plan_digest"]
         # dry-run: state untouched
         stored = json.loads(state.read_text())
         assert stored["hist-1_v1"]["case_hash"] is None
 
-    def test_apply_backfill_idempotent(self, tmp_path):
-        from reconcile_adjudication import apply_backfill
+    def test_missing_judge_files_blocks_backfill(self, tmp_path):
+        """Both judge outputs are a required part of the proof."""
+        from reconcile_adjudication import reconcile
+
+        db = _make_db(tmp_path, [_row("nj-1")])
+        bench = self._persist_real(tmp_path / "bench", "nj-1",
+                                   silver=[{"case_id": "nj-1", "label": "CLEAR"}],
+                                   with_judges=False)
+        state = tmp_path / "state.json"
+        state.write_text(json.dumps({
+            "nj-1_v1": {"completed": True, "all_succeeded": True, "case_hash": None}
+        }), encoding="utf-8")
+        result = reconcile(db, bench, state, template_version="1")
+        assert result["counts"]["hash_backfill_eligible"] == 0
+
+    def test_apply_backfill_idempotent_and_digest_bound(self, tmp_path):
+        from reconcile_adjudication import apply_backfill, plan_digest
 
         state = tmp_path / "state.json"
         state.write_text(json.dumps({
@@ -447,18 +486,28 @@ class TestReconciliation:
             {"state_key": "a_v1", "current_hash": "sha256:aaa"},
             {"state_key": "b_v1", "current_hash": "sha256:bbb"},
         ]
-        applied = apply_backfill(state, plan)
+        # digest mismatch → refuse
+        with pytest.raises(SystemExit, match="digest mismatch"):
+            apply_backfill(state, plan, expected_digest="sha256:wrong")
+        applied = apply_backfill(state, plan, expected_digest=plan_digest(plan))
         assert applied == 1
         stored = json.loads(state.read_text())
         assert stored["a_v1"]["case_hash"] == "sha256:aaa"
         assert stored["a_v1"]["hash_backfilled"] is True
         assert stored["b_v1"]["case_hash"] == "sha256:existing"  # reviewed value wins
+        # drift: plan entry absent from state → refuse
+        state2 = tmp_path / "s2.json"
+        state2.write_text(json.dumps({}), encoding="utf-8")
+        with pytest.raises(SystemExit, match="drift"):
+            apply_backfill(state2, plan, expected_digest=plan_digest(plan))
 
     def test_judge_files_without_durable_result_stay_pending(self, tmp_path):
         from reconcile_adjudication import reconcile
 
         db = _make_db(tmp_path, [_row("jd-1")])
-        bench = self._bench(tmp_path, "jd-1", resolution=None)  # no durable result
+        # judge files exist but NO persisted silver/review → not durable
+        bench = self._persist_real(tmp_path / "bench", "jd-1",
+                                   silver=[], review=[], with_judges=True)
         state = tmp_path / "state.json"
         state.write_text(json.dumps({
             "jd-1_v1": {"completed": True, "all_succeeded": True, "case_hash": None}
@@ -467,3 +516,135 @@ class TestReconciliation:
         assert result["counts"]["hash_backfill_eligible"] == 0
         pending_ids = [p["case_id"] for p in result["detail"]["pending"]]
         assert "jd-1" in pending_ids
+
+
+# ---------------------------------------------------------------------------
+# R1 review regressions (ChatGPT review of PR #103)
+# ---------------------------------------------------------------------------
+
+
+class TestR1HandoffE2E:
+    """P0-1: discovery output is the canonical materialized case; the exact
+    production blind-packet path preserves evidence and zero-retention
+    entries can never reach spawn."""
+
+    def _pending_entry_for_nested_row(self, tmp_path):
+        assessment = {
+            "researched_at": "2026-08-21T00:25:00Z",
+            "ranking": ["home", "draw", "away"],
+            "evidence": [
+                {"claim": "Home strong", "source_url": "https://e.com",
+                 "source_name": "E", "published_at": "2026-08-20T00:00:00Z",
+                 "supports": "home"},
+            ],
+        }
+        db = _make_db(tmp_path, [("m024x", "mkt", "T2",
+                                  "2026-08-21T00:24:00Z",
+                                  json.dumps(assessment))])
+        state = tmp_path / "state.json"
+        state.write_text("{}", encoding="utf-8")
+        pending = discover_pending_judge_cases(
+            db, tmp_path / "j", template_version="1", completion_state_path=state
+        )
+        return pending[0]
+
+    def test_e2e_discovery_output_feeds_blind_packet_with_evidence(self, tmp_path):
+        from trader.research_bench import make_blind_packet
+
+        entry = self._pending_entry_for_nested_row(tmp_path)
+        # hand the EXACT discovery entry (whole dict) to the production helper
+        blind = make_blind_packet(entry, cutoff_at=entry["cutoff_at"])
+        retained = blind.get("evidence") or []
+        assert len(retained) == 1  # evidence preserved end-to-end
+
+    def test_e2e_zero_retained_evidence_entry_is_unjudgeable_not_ready(self, tmp_path):
+        # post-cutoff-only evidence: READY check happens AFTER filtering, so
+        # discovery must classify UNJUDGEABLE and the entry never enters queue
+        assessment = {
+            "researched_at": "2026-08-21T00:25:00Z",
+            "ranking": ["home", "draw", "away"],
+            "evidence": [
+                {"claim": "future", "published_at": "2026-08-22T00:00:00Z"},
+            ],
+        }
+        db = _make_db(tmp_path, [("post-x", "mkt", "T2",
+                                  "2026-08-21T00:24:00Z",
+                                  json.dumps(assessment))])
+        state = tmp_path / "state.json"
+        state.write_text("{}", encoding="utf-8")
+        pending = discover_pending_judge_cases(
+            db, tmp_path / "j", template_version="1", completion_state_path=state
+        )
+        statuses = {c["case_id"]: c.get("status") for c in pending}
+        assert statuses["post-x"] == "UNJUDGEABLE"
+        assert statuses.get("post-x") != "PENDING"  # never reaches spawn
+
+
+class TestR1BootstrapCorrupt:
+    """P0-2: bootstrap mode covers MISSING state only; corrupt always raises."""
+
+    def test_bootstrap_with_corrupt_state_still_fails_closed(self, tmp_path):
+        db = _make_db(tmp_path, [_row()])
+        p = tmp_path / "state.json"
+        p.write_text("{corrupt json", encoding="utf-8")
+        with pytest.raises(AdjudicationStateError, match="corrupt"):
+            discover_pending_judge_cases(
+                db, tmp_path / "j", template_version="1",
+                completion_state_path=p,
+                fail_closed_on_state_error=False,  # bootstrap mode
+            )
+
+    def test_bootstrap_with_wrong_top_level_type_fails_closed(self, tmp_path):
+        db = _make_db(tmp_path, [_row()])
+        p = tmp_path / "state.json"
+        p.write_text(json.dumps([1, 2, 3]), encoding="utf-8")
+        with pytest.raises(AdjudicationStateError, match="unexpected top-level"):
+            discover_pending_judge_cases(
+                db, tmp_path / "j", template_version="1",
+                completion_state_path=p,
+                fail_closed_on_state_error=False,
+            )
+
+
+class TestR1HardBatchClamp:
+    """P1-3: <=20 hard cap regardless of CLI value; negative never disables."""
+
+    @pytest.mark.parametrize("requested", [21, 100, 5000, -1, -100])
+    def test_out_of_range_max_batch_clamped(self, tmp_path, requested):
+        rows = [_row(f"c-{i:02d}") for i in range(30)]
+        db = _make_db(tmp_path, rows)
+        state = tmp_path / "state.json"
+        state.write_text("{}", encoding="utf-8")
+        pending = discover_pending_judge_cases(
+            db, tmp_path / "j", template_version="1",
+            completion_state_path=state, max_batch=requested,
+        )
+        ready = [c for c in pending if c["status"] == "PENDING"]
+        if requested <= 0:
+            assert ready == []  # negative/0 → nothing queued (never disables)
+        else:
+            assert len(ready) == 20  # clamped to hard cap
+
+
+class TestR1UnjudgeableVocabulary:
+    """P2: single stable reason vocabulary — no legacy invalid_cutoff /
+    missing_cutoff strings from ad-hoc branches."""
+
+    @pytest.mark.parametrize("assessment,expected", [
+        ({"evidence": [{"claim": "x", "published_at": "2026-08-20T00:00:00Z"}],
+          "ranking": ["home", "draw", "away"]}, "UNJUDGEABLE_MISSING_CUTOFF"),
+        ({"researched_at": "not-a-date",
+          "evidence": [{"claim": "x", "published_at": "2026-08-20T00:00:00Z"}]},
+         "UNJUDGEABLE_INVALID_CUTOFF"),
+    ])
+    def test_stable_reason_codes(self, tmp_path, assessment, expected):
+        db = _make_db(tmp_path, [("voc-1", "m", "T24", "2026-08-21T00:00:00Z",
+                                  json.dumps(assessment))])
+        state = tmp_path / "state.json"
+        state.write_text("{}", encoding="utf-8")
+        pending = discover_pending_judge_cases(
+            db, tmp_path / "j", template_version="1", completion_state_path=state
+        )
+        unj = [c for c in pending if c["status"] == "UNJUDGEABLE"]
+        assert unj and unj[0]["reason"] == expected
+        assert unj[0]["reason"].startswith("UNJUDGEABLE_")

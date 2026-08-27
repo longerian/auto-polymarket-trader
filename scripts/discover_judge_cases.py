@@ -149,31 +149,33 @@ def discover_pending_judge_cases(
     use_completion_state = completion_state_path is not None
     if use_completion_state and completion_state_path:
         if completion_state_path.exists():
+            # P0-2 (#100 review): CORRUPT state ALWAYS fails closed — the
+            # bootstrap escape hatch applies to a MISSING fresh-install
+            # state only and must never mask a corrupted one.
             try:
                 raw_state = json.loads(completion_state_path.read_text(encoding="utf-8"))
             except (json.JSONDecodeError, OSError) as exc:
-                if fail_closed_on_state_error:
-                    # Issue #100 E: corrupt state must fail closed, not
-                    # silently re-discover the whole history.
-                    raise AdjudicationStateError(
-                        f"adjudication-state.json is corrupt: {exc}; "
-                        "refusing to overwrite pending-judge-cases.json "
-                        "with a mass rediscovery"
-                    ) from exc
+                raise AdjudicationStateError(
+                    f"adjudication-state.json is corrupt: {exc}; "
+                    "refusing to overwrite pending-judge-cases.json "
+                    "with a mass rediscovery (bootstrap mode does NOT "
+                    "apply to corrupt state)"
+                ) from exc
+            if isinstance(raw_state, dict):
+                for key, val in raw_state.items():
+                    if isinstance(val, dict):
+                        completed_state[key] = val
             else:
-                if isinstance(raw_state, dict):
-                    for key, val in raw_state.items():
-                        if isinstance(val, dict):
-                            completed_state[key] = val
-                elif fail_closed_on_state_error:
-                    raise AdjudicationStateError(
-                        "adjudication-state.json has unexpected top-level "
-                        f"type {type(raw_state).__name__}; refusing mass "
-                        "rediscovery"
-                    )
+                raise AdjudicationStateError(
+                    "adjudication-state.json has unexpected top-level "
+                    f"type {type(raw_state).__name__}; refusing mass "
+                    "rediscovery (bootstrap mode does NOT apply to "
+                    "corrupt state)"
+                )
         elif fail_closed_on_state_error:
             # Issue #100 E: missing state in production mode → fail closed.
-            # Explicit bootstrap is provided via --bootstrap-state CLI flag.
+            # Explicit bootstrap is provided via --bootstrap-state CLI flag
+            # (MISSING file only; corrupt always raises above).
             raise AdjudicationStateError(
                 f"adjudication state not found at {completion_state_path}; "
                 "normal production discovery refuses to run without it "
@@ -203,11 +205,17 @@ def discover_pending_judge_cases(
         except json.JSONDecodeError:
             assessment = {}
 
-        # Try to extract/validate cutoff
-        try:
-            cutoff_at = _parse_cutoff(assessment)
-        except ValueError:
-            # Invalid cutoff → UNJUDGEABLE
+        # Issue #100 P2: ALL classification routes through the single
+        # materialization classifier (stable UNJUDGEABLE_* vocabulary);
+        # no ad-hoc early branches with divergent reason codes.
+        classification = classify_case({
+            "case_id": case_id,
+            "market_id": market_id,
+            "phase": phase,
+            "cutoff_at": assessment.get("cutoff_at") or assessment.get("researched_at"),
+            "research": assessment,
+        })
+        if classification["status"] != STATUS_READY:
             pending.append({
                 "case_id": case_id,
                 "market_id": market_id,
@@ -216,25 +224,11 @@ def discover_pending_judge_cases(
                 "case_hash": None,
                 "template_version": template_version,
                 "status": STATUS_UNJUDGEABLE,
-                "reason": "invalid_cutoff",
+                "reason": classification["reason"],
                 "research": assessment,
             })
             continue
-
-        if cutoff_at is None:
-            # Missing cutoff → UNJUDGEABLE
-            pending.append({
-                "case_id": case_id,
-                "market_id": market_id,
-                "phase": phase,
-                "cutoff_at": None,
-                "case_hash": None,
-                "template_version": template_version,
-                "status": STATUS_UNJUDGEABLE,
-                "reason": "missing_cutoff",
-                "research": assessment,
-            })
-            continue
+        cutoff_at = classification["cutoff_at"]
 
         case_hash = _compute_case_hash(
             case_id, market_id, phase, cutoff_at, assessment_raw
@@ -270,31 +264,14 @@ def discover_pending_judge_cases(
             if all_present:
                 continue
 
-        # Issue #100 A: deterministic eligibility classification AFTER
-        # blind/cutoff filtering.  Only READY cases may enter the queue;
-        # unjudgeable ones are reported separately with stable reason codes.
-        classification = classify_case({
-            "case_id": case_id,
-            "market_id": market_id,
-            "phase": phase,
-            "cutoff_at": cutoff_at,
-            "research": assessment,
-        })
-        if classification["status"] != STATUS_READY:
-            pending.append({
-                "case_id": case_id,
-                "market_id": market_id,
-                "phase": phase,
-                "cutoff_at": cutoff_at,
-                "case_hash": None,
-                "template_version": template_version,
-                "status": STATUS_UNJUDGEABLE,
-                "reason": classification["reason"],
-                "research": assessment,
-            })
-            continue
-
-        pending.append({
+        # P0-1 (#100 review): exactly ONE handoff representation — the
+        # queue carries the CANONICAL MATERIALIZED case (flattened,
+        # top-level evidence) so the existing blind-packet helpers can
+        # never see the nested discovery shape again.
+        # canonical materialized case fields merged at TOP level so the
+        # existing blind-packet helpers read evidence directly off the entry
+        entry = dict(classification["case"])  # evidence/ranking/researched_at...
+        entry.update({
             "case_id": case_id,
             "market_id": market_id,
             "phase": phase,
@@ -303,19 +280,24 @@ def discover_pending_judge_cases(
             "case_hash": case_hash,
             "template_version": template_version,
             "status": STATUS_PENDING,
-            "research": assessment,
         })
+        pending.append(entry)
 
     # Issue #100 G: deterministic hard batch limit. Rows are already in
     # stable created_at order; only the first max_batch READY cases enter
     # this occurrence's queue (unjudgeable entries are reported, not judged).
-    if max_batch is not None and max_batch >= 0:
-        ready = [c for c in pending if c.get("status") == STATUS_PENDING]
-        overflow = ready[max_batch:]
-        for c in overflow:
-            c["status"] = "DEFERRED_BATCH_LIMIT"
-        pending = [c for c in pending if c.get("status") != "DEFERRED_BATCH_LIMIT"]
-        # keep unjudgeable + bounded ready list
+    # P1-3 (#100 review): hard per-occurrence cap <=20 — clamp out-of-range
+    # values instead of honoring them (negative disables nothing, >20 drains
+    # nothing larger). Manual larger drains must be a separate maintenance path.
+    if max_batch is None or max_batch > MAX_BATCH_DEFAULT:
+        max_batch = MAX_BATCH_DEFAULT
+    if max_batch < 0:
+        max_batch = 0
+    ready = [c for c in pending if c.get("status") == STATUS_PENDING]
+    overflow = ready[max_batch:]
+    for c in overflow:
+        c["status"] = "DEFERRED_BATCH_LIMIT"
+    pending = [c for c in pending if c.get("status") != "DEFERRED_BATCH_LIMIT"]
     return pending
 
 
@@ -406,18 +388,19 @@ def main() -> int:
     else:
         print(output)
 
-    if unjudgeable:
-        report_path = (
-            args.output.parent / "unjudgeable-cases.json"
-            if args.output
-            else PROJECT_ROOT / "data/research-bench/unjudgeable-cases.json"
-        )
-        report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text(
-            json.dumps(unjudgeable, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        print(f"Recorded {len(unjudgeable)} UNJUDGEABLE cases → {report_path}")
+    # P2 (#100 review): always write the report deterministically, even when
+    # empty — otherwise a stale prior report can survive a later clean run.
+    report_path = (
+        args.output.parent / "unjudgeable-cases.json"
+        if args.output
+        else PROJECT_ROOT / "data/research-bench/unjudgeable-cases.json"
+    )
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(
+        json.dumps(unjudgeable, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"Recorded {len(unjudgeable)} UNJUDGEABLE cases → {report_path}")
 
     return 0
 

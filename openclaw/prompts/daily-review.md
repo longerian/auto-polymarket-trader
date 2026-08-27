@@ -231,7 +231,8 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      python scripts/discover_judge_cases.py --db data/trader.db --output data/research-bench/pending-judge-cases.json
    - **幂等检查**：文件名使用确定性格式 `{case_id}_{judge_id}_v{template_version}.json`，同 case+version 二次运行覆盖而非创建副本
    - 对 pending list 中的每个 case，执行 Dual-Judge 流程：
-     a. prepare blind packet（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs，cutoff_at 从 DB assessment_json 的 researched_at 提取）
+     a. prepare blind packet：**直接使用 pending entry 本身作为 case**（issue #100 后 discovery 输出已携带 canonical materialized case 形状：evidence 在 entry 顶层、cutoff_at 已归一化，不再嵌套在 research 字段下），将整个 entry 传给 `make_blind_packet`/`format_blind_packet_for_prompt`（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs）。**禁止**从 `entry["research"]` 重新提取或自行拼装 case——pending entry 是唯一 handoff 表示。
+     a2. **零保留 evidence 门控（fail-closed）**：若 blind packet 过滤后 evidence 为空（0 条 pre-cutoff evidence 存活），该 case 为 UNJUDGEABLE——**不得 spawn judge**，记录 reason 后跳过（discovery 侧已分类，此处为执行侧兜底，Python `run_dual_judge_offline` 同样强制）
      b. OpenClaw spawn 两个 isolated judge subagent，使用 dedicated judge agent（`agentId: "polymarket-judge-a"` / `agentId: "polymarket-judge-b"`，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter），每个收到相同的 blind packet
      c. 收集两个 judge 的 JSON output
      d. Python validate（schema/no-hindsight/evidence ID grounding，空 evidence 用空 set 禁止任意 ID）+ adjudicate（agreement + confidence → Silver or human-review）
