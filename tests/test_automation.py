@@ -975,15 +975,16 @@ def test_issue55_agent_failure_recovery_is_bounded_by_claim_budget(operations):
     assert later.claimed == ()  # no infinite loop
 
 
-def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
-    # Safety net: a due row that somehow reaches the hard claim budget is
-    # marked missed instead of being claimed a fourth time.
+def test_issue55_exhausted_failure_budget_fails_closed_as_missed(operations):
+    # Safety net: a due row that somehow reaches the hard TRUE-FAILURE
+    # budget (issue #102 P0-B: failure_count, not claim_count) is marked
+    # missed instead of being claimed a fourth time.
     kickoff = NOW + timedelta(hours=12)
     run_id = _persist_scheduled_market(operations, "market-1", kickoff)
     with operations.storage.transaction() as conn:
         conn.execute(
-            "UPDATE automation_runs SET claim_count = ? WHERE id = ?",
-            (T2_DISPATCH_MAX_CLAIMS, run_id),
+            "UPDATE automation_runs SET failure_count = ? WHERE id = ?",
+            (automation.T2_DISPATCH_MAX_FAILURES, run_id),
         )
 
     claim = claim_due_t2_work(
@@ -998,7 +999,7 @@ def test_issue55_exhausted_claim_budget_fails_closed_as_missed(operations):
     ).fetchone()
     assert row["status"] == "missed"
     assert (
-        json.loads(row["finding_json"])["reason"] == "t2_claims_exhausted"
+        json.loads(row["finding_json"])["reason"] == "t2_failures_exhausted"
     )
 
 
