@@ -66,8 +66,13 @@ from trader.delegation import (
     discard_staged_research,
     parse_ledger,
     promote_valid_research,
+    quarantine_invalid_research,
     research_staging_path,
     utc_now_iso,
+)
+from trader.research_contract import (
+    RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION,
+    research_assessment_json_schema,
 )
 from trader.provenance import (
     REPO_ROOT,
@@ -313,10 +318,20 @@ def build_t24_envelope(
             "envelope output_path is the single write authority"
         ),
         "output_contract": (
-            "research JSON per trader.research.load_research: ranking, "
-            "confidence, market_consistency, veto_reasons, limitations, "
-            "evidence[], non-empty contrary_case, summary"
+            "research JSON per trader.research.load_research: a single "
+            "JSON object that validates against output_json_schema below "
+            "(exact enum strings; ranking is an array of the three "
+            "distinct outcome strings ordered most to least likely; "
+            "researched_at is an ISO-8601 UTC timestamp)"
         ),
+        # Issue #108: machine-checkable schema carried in-band so the
+        # producer can self-validate before writing. Projection is
+        # derived from the Pydantic ResearchAssessment model (single
+        # source of truth) and locked by contract test.
+        "output_json_schema_version": (
+            RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION
+        ),
+        "output_json_schema": research_assessment_json_schema(),
         "authority_boundary": (
             "specialist has zero trading/config/scheduler authority"
         ),
@@ -890,11 +905,23 @@ def delegate_t24_candidate(
             terminal_status = DelegationStatus.COMPLETED_INVALID
             error_class = "staging_artifact_missing"
             break
-        # 5+6. deterministic validate → atomic promote (or discard).
+        # 5+6. deterministic validate → atomic promote (or quarantine).
         try:
             promote_valid_research(staging, final_path, candidate.market_id)
-        except Exception:
-            discard_staged_research(staging)
+        except Exception as exc:
+            # Issue #108: the specialist DID produce output; a schema
+            # failure is producer-contract evidence, not garbage.
+            # Preserve the original bytes + provenance sidecar in the
+            # non-authoritative quarantine instead of unlinking.
+            _validation_errors = (str(exc)[:2000],)
+            quarantine_invalid_research(
+                staging,
+                task_id=task_id,
+                effective_model=effective or "",
+                error_class="schema_invalid",
+                validation_errors=_validation_errors,
+                schema_version=RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION,
+            )
             # R2 P1-3: preserve the #77 decide_fallback contract —
             # invalid artifact → exactly ONE deadline-gated GLM
             # semantic retry, else fail-closed pending.

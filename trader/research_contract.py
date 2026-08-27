@@ -19,10 +19,18 @@ Contract rules:
 
 from __future__ import annotations
 
+import json
+from functools import lru_cache
 from typing import Any
 
 #: Contract schema version of the current research assessment shape.
 RESEARCH_ASSESSMENT_CONTRACT_VERSION = 1
+
+#: Version of the machine-readable JSON Schema projection carried by
+#: delegation envelopes (issue #108: producer/validator single source
+#: of truth). Bump ONLY when the projection semantics change (never
+#: silently — the contract test locks the exact serialized form).
+RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION = 1
 
 #: Required top-level fields of the research assessment payload.
 #: Negative-result fields are flagged so contract tests can lock them
@@ -120,3 +128,66 @@ def validate_research_assessment_payload(
                         f"evidence[{index}] missing field: {field_name}"
                     )
     return tuple(errors)
+
+
+@lru_cache(maxsize=1)
+def research_assessment_json_schema() -> dict[str, Any]:
+    """Machine-readable JSON Schema projection of ``ResearchAssessment``.
+
+    Issue #108: the delegation envelope's ``output_contract`` prose
+    ("ranking, confidence, ...") let every specialist guess the payload
+    shape — both kimi/k3 and glm-5.2 produced plausible-but-invalid
+    artifacts (dict ranking, numeric confidence, missing
+    ``researched_at``) which the dispatcher then deleted on validation
+    failure. The Pydantic model ``trader.models.ResearchAssessment``
+    is the single source of truth; this projection is what the ENVELOPE
+    carries (so the producer can self-check) and what the contract test
+    locks (so schema drift fails CI, mirroring the #104 field lock).
+
+    Projection rules (versioned by
+    ``RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION``):
+    - generated from ``ResearchAssessment.model_json_schema()`` (never
+      hand-written), so the model remains authoritative;
+    - tuples project to JSON arrays (``ranking``: exactly three enum
+      values — the model validator enforces uniqueness at parse time);
+    - datetimes project to ``format: date-time`` strings;
+    - ``additionalProperties`` stays permissive to preserve forward
+      compatibility with extra provenance fields specialists may add.
+    """
+    from trader.models import ResearchAssessment
+
+    schema = ResearchAssessment.model_json_schema()
+
+    def _inline(node: Any) -> Any:
+        """Resolve $ref -> $defs inline so the projection is self-contained."""
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith("#/$defs/"):
+                name = ref.split("/", 3)[2]
+                return _inline(schema["$defs"][name])
+            return {k: _inline(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [_inline(x) for x in node]
+        return node
+
+    schema = _inline(schema)
+    schema.pop("$defs", None)
+    schema.pop("title", None)
+    schema["json_schema_projection_version"] = (
+        RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION
+    )
+    schema["description"] = (
+        "Research assessment payload contract (issue #108). The output "
+        "artifact MUST be a single JSON object validating against this "
+        "schema. Enum values are exact strings; ranking is an array of "
+        "the three distinct outcome strings ordered most→least likely; "
+        "researched_at is an ISO-8601 UTC timestamp."
+    )
+    return schema
+
+
+def research_assessment_json_schema_json() -> str:
+    """Deterministic serialized form (stable key order for hash locks)."""
+    return json.dumps(
+        research_assessment_json_schema(), sort_keys=True, indent=2
+    )

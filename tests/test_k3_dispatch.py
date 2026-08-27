@@ -71,7 +71,10 @@ def _valid_research_payload(market_id: str) -> dict[str, object]:
 def _candidate(market_id: str = "market-1", key: str = "epl-a-b"):
     from trader.daily import DailyCandidate
 
-    kickoff = datetime(2026, 8, 27, 12, 0, tzinfo=UTC)
+    # Issue #108: kickoff must stay FAR in the future — the semantic
+    # retry gate checks deadline sufficiency against wall clock, so a
+    # hardcoded 2026-08-27 kickoff expired (test time bomb).
+    kickoff = datetime(2027, 8, 27, 12, 0, tzinfo=UTC)
     return DailyCandidate(
         candidate_key=key,
         market_id=market_id,

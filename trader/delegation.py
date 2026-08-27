@@ -503,6 +503,70 @@ def discard_staged_research(staging_path: str | Path) -> None:
     Path(staging_path).unlink(missing_ok=True)
 
 
+#: Issue #108: quarantine directory for schema-invalid staged artifacts.
+#: Non-authoritative: ``scan_batch_view`` never looks inside, but the
+#: original producer output is preserved for root-causing and
+#: regression fixtures (issue #104 data-completeness principle).
+INVALID_QUARANTINE_DIRNAME = ".invalid"
+
+
+def quarantine_invalid_research(
+    staging_path: str | Path,
+    *,
+    task_id: str,
+    effective_model: str,
+    error_class: str,
+    validation_errors: tuple[str, ...] | list[str] = (),
+    schema_version: int | None = None,
+) -> Path | None:
+    """Move a schema-invalid staged artifact aside, NEVER delete it.
+
+    Issue #108 root-cause evidence chain: the specialist DID write the
+    artifact, the dispatcher's validation rejected it (schema mismatch),
+    and the old ``discard_staged_research`` unlink destroyed the
+    evidence — root-causing then depended on session logs surviving.
+    This quarantine keeps the original bytes plus a provenance sidecar
+    in ``research/.staging/.invalid/`` (non-authoritative, invisible to
+    the scan loop) so every validation failure is auditable and usable
+    as a regression fixture.
+
+    Returns the quarantine destination path, or ``None`` when there was
+    no staged file (a genuinely missing artifact is NOT a quarantine
+    case — that stays ``staging_artifact_missing``).
+    """
+    staging = Path(staging_path)
+    if not staging.is_file():
+        return None
+    quarantine_dir = staging.parent / INVALID_QUARANTINE_DIRNAME
+    quarantine_dir.mkdir(parents=True, exist_ok=True)
+    # unique per quarantine event: two dispatch rounds can fail within
+    # the same wall-clock second (initial + semantic retry) and must
+    # never overwrite each other's evidence (#108 regression caught
+    # by test_issue108_dispatch_invalid_payload_quarantines_both_rounds)
+    import time
+
+    stamp = f"{utc_now_iso().replace(':', '')}.{time.time_ns() % 1_000_000_000:09d}"
+    destination = quarantine_dir / f"{staging.stem}.{stamp}.json"
+    staging.replace(destination)
+    provenance = {
+        "quarantined_at": utc_now_iso(),
+        "task_id": task_id,
+        "effective_model": effective_model or None,
+        "error_class": error_class,
+        "validation_errors": list(validation_errors),
+        "output_json_schema_version": schema_version,
+        "original_staging_path": str(staging),
+        "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+        "issue": 108,
+    }
+    sidecar = quarantine_dir / f"{destination.stem}.provenance.json"
+    sidecar.write_text(
+        json.dumps(provenance, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return destination
+
+
 def append_delegation_record(
     record: DelegationRecord, ledger_path: str | Path
 ) -> Path:
