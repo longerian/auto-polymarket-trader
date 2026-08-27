@@ -292,18 +292,23 @@ same fields derived from the durable `automation_runs` row state — see
 |---|---|
 | persist → `scheduled` | scan prepares candidates; idempotent `INSERT OR IGNORE` keyed by (kind, workflow, market, scheduled_for); persisted when the usable window is open — future T-2 moments **and** already-due candidates first discovered after their T-2 moment (immediately claimable); only past kickoff − 60s is omitted (#53 `expired_no_trade` owns those). Issue #63 P1-1: candidates whose league is fused are **never persisted** — no row, no claim budget, no research burn; persisted rows carry their `competition` in the durable finding. The fuse set is derived live from the SINGLE authority — the review-cron-maintained AUTO_TUNING_RULES.md fuse table (`trader/fuse.py`, with 熔断到期 expiry semantics: fused through the end of the expiry day Beijing; auto-unfused after; future fuse edits observed on the next invocation) — never a static config mirror |
 | fused after persist (#63 P1-1) | a league that fused AFTER the row was persisted is short-circuited terminally by reconcile **before any claim** — but ONLY for unowned `scheduled` rows: a `running` row under a live unexpired lease belongs to its worker and is never stolen (#55 ownership unchanged); an expired-lease running row re-arms via the existing #55 logic and the NEXT tick fuse-skips it. Legacy pre-#63 rows (no `competition` field) are classified via the workflow's scanned candidates manifest and backfilled in the same transaction; unclassifiable rows stay claimable (no silent veto). Terminal skip: `completed` + reason `league_no_trade_skip`, no claim consumed, no research run, no zombie row (idempotent). The claim query additionally filters fused rows in SQL so they never occupy a batch slot |
-| `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; **production claims one candidate per tick** (`T2_DISPATCH_DEFAULT_BATCH = 1`, earliest kickoff first — the worker completes it fully, then re-invokes the tick for the next due sibling; explicit larger `--batch-size` is a diagnostics/manual opt-in only) |
-| lease expiry, claims left | reconcile re-arms the row to `scheduled` (bounded recovery by a later tick) |
-| lease expiry, claims exhausted (3) | row fails closed as `missed` + `t2_recheck_missing` blocker diagnostic |
+| `scheduled` → `running` | dispatcher tick claims a due row (now ≥ scheduled_for, now < kickoff − 60s) via atomic `UPDATE … WHERE status='scheduled'`; sets `claimed_at`, `lease_expires_at = now + 60 min`, `claim_count += 1`; **production claims one candidate per tick per lane** (`T2_DISPATCH_DEFAULT_BATCH = 1`). Issue #102 P0-A: claim order is `scheduled_for ASC, claim_count ASC, id ASC` — within one deadline slot, never-attempted siblings are served before a requeued retrying candidate (no head-of-line starvation). Issue #102 P0-C: the claim scans a bounded lookahead (`T2_CLAIM_LOOKAHEAD = 10`) and CASes rows one at a time, so a concurrent lane winning the head row only pushes this lane to the next untouched sibling, never a wasted empty tick. Explicit larger `--batch-size` is a diagnostics/manual opt-in only |
+| lease expiry, failures left | reconcile re-arms the row to `scheduled` **and increments `failure_count`** (issue #102 P0-B: an expired lease / dead worker is a TRUE failure; bounded recovery by a later tick) |
+| lease expiry, failures exhausted (3) | row fails closed as `missed` + `t2_recheck_missing` blocker diagnostic, reason `t2_failures_exhausted` |
+| budget defer (cooperative) | issue #102 P0-B: `budget_deferred` requeue releases the lease and preserves `claim_count` **without touching `failure_count`** — legitimate budget defers can never exhaust a candidate (the #102 root cause). The same holds for checkpoint-capacity yields and cooperative session stops |
 | never claimed in time | `scheduled` stays claimable for its **whole usable T-2 window** (until kickoff − 60s, aligned with #53 `expired_no_trade` terminality) → only past that real cutoff `missed` + blocker. The old flat 30-minute grace is retired: dispatcher lateness alone never terminally consumes still-usable work |
-| retry-later workflow failure | a claimed occurrence whose workflow hits a #49 transient/retry-later failure (real `_is_retry_later_failure` classification) is re-queued to `scheduled` with the lease released and `claim_count` preserved — a later tick reclaims it (bounded by the claim budget). Deterministic/integrity failures stay terminal `failed` |
+| retry-later workflow failure | a claimed occurrence whose workflow hits a #49 transient/retry-later failure (real `_is_retry_later_failure` classification) is re-queued to `scheduled` with the lease released, `claim_count` preserved (audit) and `failure_count += 1` (issue #102 P0-B: a real retry obligation) — a later tick reclaims it, bounded by the failure budget. Deterministic/integrity failures stay terminal `failed` |
 | kickoff passed unexecuted | `missed` (window passed) → diagnostic resolves as `expired_without_execution` after `scheduled_for + 2 h` (existing semantics) |
 | occurrence result | the running T-2 occurrence updates the same durable row (`completed`/`failed`/`missed`) exactly as before |
 | session loop decision | R4: the processing outputs expose `session_action`/`continue_dispatch` derived from the durable row status (`completed`/`running` → continue; retry-later `scheduled`, `failed`, `missed` → stop the dispatcher session) — see the consumption contract below |
 
 Constants: `T2_USABLE_WINDOW_SECONDS = 60` (kickoff − 60s usable cutoff,
 issue #53 alignment), `T2_RUNNING_TIMEOUT_MINUTES = 60` (the claim lease
-equals the running timeout), `T2_DISPATCH_MAX_CLAIMS = 3`,
+equals the running timeout), `T2_DISPATCH_MAX_CLAIMS = 3` (audit-only since issue #102 P0-B),
+`T2_DISPATCH_MAX_FAILURES = 3` (the TRUE-failure exhaustion budget:
+expired-lease/worker-crash recoveries and retry-later requeues increment
+`failure_count`; cooperative budget defers never do), `T2_CLAIM_LOOKAHEAD = 10`,
+`T2_WORKER_CONCURRENCY = 2` (production lanes, see below),
 `T2_DISPATCH_DEFAULT_BATCH = 1` (production: the dispatcher claims **one
 candidate at a time** — the Agent worker consumes claimed jobs sequentially
 with no per-job start/ack mechanism, so a lease must protect only work
@@ -311,7 +316,7 @@ actually started; pre-claiming siblings would strand them leased-but-
 never-worked until the kickoff−60s cutoff if the worker dies mid-job. An
 explicit larger `--batch-size` stays available as a diagnostics/manual
 opt-in and is never the production default). Recovery is bounded by the
-claim budget — there is no infinite reclaim loop.
+failure budget — there is no infinite reclaim loop.
 `T2_SCHEDULE_GRACE_MINUTES = 30` remains exported only as the retired
 historical constant. `T2_SESSION_CONTINUE_STATUSES = {completed, running}`
 lists the durable outcomes that keep a dispatcher session looping (R4 —
@@ -320,12 +325,13 @@ see the consumption contract below).
 ## Operator setup (post-merge, once)
 
 The gateway dispatcher job is **not** created by this repository or by any
-isolated session. After merging, the operator registers **one fixed recurring
-OpenClaw cron job** with this exact spec (also mirrored in
-`openclaw/prompts/t2-dispatch.md`):
+isolated session. After merging, the operator registers **TWO fixed recurring
+OpenClaw cron jobs** (issue #102 P0-D: two dispatcher lanes,
+`T2_WORKER_CONCURRENCY = 2`) with this exact spec (also mirrored in
+`openclaw/cron/cron-manifest.yaml` and `openclaw/prompts/t2-dispatch.md`):
 
 ```yaml
-name: "Polymarket T-2 dispatcher"
+name: "Polymarket T-2 dispatcher (lane A)"   # ... and lane B
 schedule:
   kind: cron
   expr: "*/15 * * * *"     # every 15 minutes
@@ -334,6 +340,32 @@ sessionTarget: isolated     # correct and intentional: the tick is stateless
 timeoutSeconds: 900
 prompt_file: prompts/t2-dispatch.md
 ```
+
+Lane safety (no new scheduler service, no dynamic one-shots): shared SQLite
+is the single scheduling authority; each lane claims exactly ONE candidate
+per tick via the BEGIN IMMEDIATE claim transaction with a bounded CAS
+lookahead (`T2_CLAIM_LOOKAHEAD`), so two lanes can never double-claim one
+candidate and a lost head-row race only moves the lane to the next
+untouched sibling. Each lane's claim token (`run_id:claimed_at`) is
+independent; a dead lane only affects the candidate it already claimed
+(expired-lease recovery increments that row's `failure_count`, bounded by
+`T2_DISPATCH_MAX_FAILURES`). No repository code registers the lanes —
+registering/updating both gateway jobs is an operator-side deployment step,
+exactly like the #55 dispatcher registration.
+
+Issue #102 P1-B — cohort capacity diagnostics: every dispatcher tick
+computes a machine-readable capacity view (returned as `capacity` in the
+`t2-dispatch --now --json` output) with fields `due_cohort_size`,
+`cohort_scheduled_for`, `remaining_window_seconds`,
+`remaining_dispatch_slots_per_worker`, `worker_concurrency`,
+`estimated_remaining_heavy_steps` (conservative: `research_t24` → 2 heavy
+steps, `research_t2` → 1, light/finalize → 0), `capacity_slots`,
+`utilization`, `severity`. When `required/capacity ≥ 0.8` a
+`t2_capacity_pressure` **warning** diagnostic opens; when
+`required > capacity` a `t2_capacity_overload` **critical** diagnostic
+opens — both produced at tick start, while the window is still remediable
+(never only after the fact as `window_passed` outcomes). The diagnostics
+resolve automatically once the pressure clears.
 
 Prompt (consume due work only; never create scheduling state):
 
