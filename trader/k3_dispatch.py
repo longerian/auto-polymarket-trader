@@ -70,10 +70,8 @@ from trader.delegation import (
     research_staging_path,
     utc_now_iso,
 )
-from trader.research_contract import (
-    RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION,
-    research_assessment_json_schema,
-)
+from trader.research import ResearchError
+from trader.research_contract import research_schema_descriptor
 from trader.provenance import (
     REPO_ROOT,
     file_sha256,
@@ -292,6 +290,8 @@ def build_t24_envelope(
     manifest = empty_context_manifest()
     if context_manifest:
         manifest.update(context_manifest)
+    # Issue #108: machine-readable producer contract descriptor.
+    descriptor = research_schema_descriptor()
     envelope = {
         "task_id": task_id,
         "phase": T24_DELEGATION_PHASE,
@@ -318,20 +318,19 @@ def build_t24_envelope(
             "envelope output_path is the single write authority"
         ),
         "output_contract": (
-            "research JSON per trader.research.load_research: a single "
-            "JSON object that validates against output_json_schema below "
-            "(exact enum strings; ranking is an array of the three "
-            "distinct outcome strings ordered most to least likely; "
-            "researched_at is an ISO-8601 UTC timestamp)"
+            "research JSON per trader.research.load_research: ranking, "
+            "confidence, market_consistency, veto_reasons, limitations, "
+            "evidence[], non-empty contrary_case, summary"
         ),
-        # Issue #108: machine-checkable schema carried in-band so the
-        # producer can self-validate before writing. Projection is
-        # derived from the Pydantic ResearchAssessment model (single
-        # source of truth) and locked by contract test.
-        "output_json_schema_version": (
-            RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION
-        ),
-        "output_json_schema": research_assessment_json_schema(),
+        # Issue #108: machine-readable producer contract (normative).
+        # Additive per triage: output_contract stays as human-readable
+        # prose for compatibility; output_schema* fields are the
+        # authority. Derived from the Pydantic ResearchAssessment model
+        # (single source of truth) — never hand-written.
+        "output_schema_id": descriptor["schema_id"],
+        "output_schema_version": descriptor["schema_version"],
+        "output_schema_hash": descriptor["schema_hash"],
+        "output_schema": descriptor["json_schema"],
         "authority_boundary": (
             "specialist has zero trading/config/scheduler authority"
         ),
@@ -828,6 +827,7 @@ def delegate_t24_candidate(
     terminal_status: DelegationStatus | None = None
     validation_result: str | None = None
     output_artifact: str | None = None
+    quarantine_artifact: str | None = None
     error_class: str | None = None
     effective = outcome.effective_model
     fallback_used = outcome.fallback_used
@@ -906,21 +906,25 @@ def delegate_t24_candidate(
             error_class = "staging_artifact_missing"
             break
         # 5+6. deterministic validate → atomic promote (or quarantine).
+        # Issue #108 (triage §5): error_class must not change factual
+        # semantics — semantic-invalid / I/O / internal are different
+        # buckets and only the FIRST consumes the GLM semantic retry.
         try:
             promote_valid_research(staging, final_path, candidate.market_id)
-        except Exception as exc:
-            # Issue #108: the specialist DID produce output; a schema
-            # failure is producer-contract evidence, not garbage.
-            # Preserve the original bytes + provenance sidecar in the
-            # non-authoritative quarantine instead of unlinking.
-            _validation_errors = (str(exc)[:2000],)
-            quarantine_invalid_research(
+        except ResearchError as exc:
+            # deterministic research validation failure: producer wrote
+            # output that violates the contract — quarantine the exact
+            # bytes with provenance (never unlink), then the single
+            # #77 GLM semantic retry decision applies.
+            quarantine_artifact = quarantine_invalid_research(
                 staging,
                 task_id=task_id,
+                attempt=2 if semantic_retry_used else 1,
                 effective_model=effective or "",
                 error_class="schema_invalid",
-                validation_errors=_validation_errors,
-                schema_version=RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION,
+                validation_errors=(str(exc)[:2000],),
+                schema_version=research_schema_descriptor()["schema_version"],
+                schema_hash=research_schema_descriptor()["schema_hash"],
             )
             # R2 P1-3: preserve the #77 decide_fallback contract —
             # invalid artifact → exactly ONE deadline-gated GLM
@@ -1046,6 +1050,21 @@ def delegate_t24_candidate(
                 # effective stays TRUTHFUL (the actual non-GLM model)
                 break
             continue
+        except OSError:
+            # Issue #108 (triage §5): I/O failure (read/rename/permission/
+            # disk) is NOT a semantic model failure — the staged
+            # artifact stays in place for reconciliation, the GLM
+            # semantic retry is NOT consumed, fail closed pending.
+            terminal_status = DelegationStatus.COMPLETED_INVALID
+            error_class = "artifact_promotion_io_error"
+            break
+        except Exception:
+            # unexpected internal exception: fail closed, keep the
+            # evidence exactly where it is, never masquerade as a
+            # schema failure, never consume the semantic retry.
+            terminal_status = DelegationStatus.COMPLETED_INVALID
+            error_class = "dispatcher_internal_error"
+            break
         else:
             terminal_status = DelegationStatus.COMPLETED_VALID
             validation_result = "valid"
@@ -1101,6 +1120,9 @@ def delegate_t24_candidate(
             outcome.fallback_reason if fallback_reason is None else fallback_reason
         ),
         output_artifact=output_artifact,
+        quarantine_artifact=(
+            str(quarantine_artifact) if quarantine_artifact else None
+        ),
         validation_result=validation_result,
         error_class=error_class,
         finished_at=utc_now_iso(),
@@ -1273,6 +1295,10 @@ def reconcile_terminal_accounting(
     status = DelegationStatus.FAILED_PROVIDER
     validation_result: str | None = None
     output_artifact: str | None = None
+    # Issue #108: reconcile accounting rows never name a quarantine
+    # destination (quarantine happens in the live dispatch loop; this
+    # pointer stays None here).
+    quarantine_artifact: str | None = None
     error_class: str | None = "reconciled_no_artifact"
     fallback_reason: FallbackReason | None = None
 
@@ -1464,6 +1490,9 @@ def reconcile_terminal_accounting(
         fallback_layer=fallback_layer,
         fallback_reason=fallback_reason,
         output_artifact=output_artifact,
+        quarantine_artifact=(
+            str(quarantine_artifact) if quarantine_artifact else None
+        ),
         validation_result=validation_result,
         error_class=error_class,
         finished_at=utc_now_iso(),

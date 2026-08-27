@@ -1,0 +1,86 @@
+{
+  "subject_id": "m013",
+  "market_id": "3608394",
+  "question": "RSC Anderlecht vs. Qairat FK",
+  "competition": "uel",
+  "kickoff_utc": "2026-08-27T18:30:00+00:00",
+  "phase": "t24_research",
+  "task_id": "20260826T000342Z-t24-m013",
+  "workflow_id": "wf-20260826T000342Z-31a08da0d72e",
+  "parent_run_id": "20260826T000342Z",
+  "model_ref": "kimi/k3",
+  "generated_at_utc": "2026-08-27T12:17:00+00:00",
+  "provenance": {
+    "config_revision": "fabb7876fba846f018bcd96caa378149cf31e853",
+    "harness_revision": "fabb7876fba846f018bcd96caa378149cf31e853",
+    "issue": 104,
+    "model_params": {
+      "model_ref": "kimi/k3",
+      "reasoning_effort": "medium",
+      "sampling_params": "provider-default"
+    },
+    "prompt_hash": "20c2a78bf17c237d797350574389de22b03df937c9f648200feb38c862d1b1e9",
+    "prompt_revision": "fabb7876fba846f018bcd96caa378149cf31e853",
+    "prompt_template_id": "openclaw/prompts/specialist-delegation.md"
+  },
+  "ranking": {
+    "home_win": 0.64,
+    "draw": 0.21,
+    "away_win": 0.15
+  },
+  "confidence": 0.72,
+  "market_consistency": "consistent",
+  "veto_reasons": [],
+  "limitations": [
+    "Anderlecht holds a 3-0 first-leg cushion, so rotation or reduced intensity is possible; 90-minute 1X2 probability is slightly lower than a must-win scenario would imply.",
+    "Confirmed starting XIs are not yet published at research time (~2h before kickoff); lineups are informed projections from first-leg patterns.",
+    "Kairat's domestic league (Kazakhstan Premier League) form data is thin in accessible sources; assessment leans on their European qualifying results.",
+    "Bookmaker odds referenced from preview/odds articles (home shortened from ~1.57 to ~1.33-1.5 range across the day) rather than a live odds feed; small drift possible by kickoff."
+  ],
+  "evidence": [
+    {
+      "claim": "Anderlecht won the first leg 3-0 in Almaty (Oksanen own goal 2', Ambros 24', Sikan), needing only to avoid a 4+ goal defeat at home to advance to the UEL league phase.",
+      "source": "sportsmole.co.uk / thestatszone.com match previews (2026-08-24..27)",
+      "weight": "high",
+      "direction": "home_win"
+    },
+    {
+      "claim": "Bookmaker odds have shortened on Anderlecht through matchday: home win now ~1.33-1.5 (from ~1.57 earlier), draw ~4.5-4.6, away ~6.5-8.9; aggregated tip distribution runs 65% home / 21% draw / 14% away.",
+      "source": "ratingbet.com odds tracker (2026-08-27); footballwhispers.com 27/08/2026",
+      "weight": "high",
+      "direction": "home_win"
+    },
+    {
+      "claim": "Anderlecht form: DWWWL all competitions, WWWW in Europa League qualifying under Vitor Bruno; no fresh injury concerns reported for the return leg.",
+      "source": "sportsmole.co.uk preview team news (2026-08-27)",
+      "weight": "medium",
+      "direction": "home_win"
+    },
+    {
+      "claim": "Kairat were eliminated from UCL qualifying by Levski Sofia (0-2 aggregate) then lost 0-3 at home to Anderlecht — three consecutive European defeats without scoring; all-competitions form LWWLLW.",
+      "source": "ESPN Kairat Almaty 2026 results; sportsmole.co.uk form guide",
+      "weight": "high",
+      "direction": "home_win"
+    },
+    {
+      "claim": "Kairat must score at least three unanswered goals to force extra time, forcing an open, attacking approach that plays into Anderlecht's counterattack; they also face long-haul travel from Almaty to Brussels.",
+      "source": "sportsmole.co.uk preview (tie context); ratingbet.com preview",
+      "weight": "medium",
+      "direction": "home_win"
+    },
+    {
+      "claim": "Kairat's absentee list has grown: Shirobokov suspended (first-leg red card) plus João Paulo, Jorginho, Bekbolat, Tuyakbaev and Baybek all injured — significant depletion for a must-attack away game.",
+      "source": "toffeeweb.com/ng Anderlecht vs Kairat predictions 27/08/2026 (absentees list); ratingbet.com",
+      "weight": "medium",
+      "direction": "home_win"
+    },
+    {
+      "claim": "Anderlecht's domestic Belgian Pro League start has been mixed (mid-table after early rounds), indicating they are not invincible, though European form has been markedly stronger.",
+      "source": "BBC Sport Beveren vs Anderlecht page; Wikipedia 2026-27 Belgian Pro League",
+      "weight": "low",
+      "direction": "draw"
+    }
+  ],
+  "contrary_case": "The strongest case against a home win: with a 3-0 aggregate cushion, Anderlecht may rotate starters and manage the game conservatively, prioritizing avoidance of a collapse over winning the leg — a low-tempo approach raises draw probability. Kairat, with nothing to lose, will commit numbers forward from kickoff; an early away goal could make the tie nervy and open the match. Anderlecht's domestic form has been ordinary (mid-table start, one recent league loss), and Kairat showed resilience earlier in qualifying (penalty-shootout win over Omonia, 4-1 aggregate over Sutjeska). If Anderlecht's second string underperforms, a draw or narrow Kairat win on the night (while still losing the tie) is a live outcome.",
+  "summary": "Second leg of the UEL play-off at Lotto Park with Anderlecht leading 3-0 from Almaty. Matchday evidence strengthens the home-win case: odds shortened to ~1.33-1.5, tip consensus 65% home, Anderlecht report no fresh injuries while Kairat miss Shirobokov (suspended) plus five injured players. Kairat must chase at least three goals after three straight goalless European defeats, with long-haul travel on top. Ranking: home_win 0.64 > draw 0.21 > away_win 0.15, confidence 0.72, consistent with market pricing. Main tempering factor is potential Anderlecht rotation given the aggregate cushion, which slightly elevates draw risk relative to a must-win scenario. No vetoes."
+}

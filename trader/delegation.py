@@ -210,6 +210,10 @@ class DelegationRecord(BaseModel):
     fallback_layer: FallbackLayer = FallbackLayer.NONE
     fallback_reason: FallbackReason | None = None
     output_artifact: str | None = None
+    # Issue #108: durable pointer to the quarantined invalid artifact
+    # (diagnostic evidence), kept SEPARATE from output_artifact (which
+    # only ever names a promoted, authoritative output).
+    quarantine_artifact: str | None = None
     validation_result: str | None = None
     error_class: str | None = None
     resume_decision: str | None = None
@@ -503,10 +507,11 @@ def discard_staged_research(staging_path: str | Path) -> None:
     Path(staging_path).unlink(missing_ok=True)
 
 
-#: Issue #108: quarantine directory for schema-invalid staged artifacts.
-#: Non-authoritative: ``scan_batch_view`` never looks inside, but the
-#: original producer output is preserved for root-causing and
-#: regression fixtures (issue #104 data-completeness principle).
+#: Issue #108: quarantine root for invalid staged artifacts. Layout
+#: (per triage): ``.staging/.invalid/<task_id>/attempt-N.json`` plus
+#: ``attempt-N.meta.json`` — non-authoritative, invisible to the scan
+#: loop, per-attempt files never overwrite each other, exact producer
+#: bytes preserved via atomic rename.
 INVALID_QUARANTINE_DIRNAME = ".invalid"
 
 
@@ -514,54 +519,53 @@ def quarantine_invalid_research(
     staging_path: str | Path,
     *,
     task_id: str,
+    attempt: int,
     effective_model: str,
     error_class: str,
     validation_errors: tuple[str, ...] | list[str] = (),
     schema_version: int | None = None,
+    schema_hash: str | None = None,
 ) -> Path | None:
-    """Move a schema-invalid staged artifact aside, NEVER delete it.
+    """Move an invalid staged artifact aside, NEVER delete it.
 
     Issue #108 root-cause evidence chain: the specialist DID write the
-    artifact, the dispatcher's validation rejected it (schema mismatch),
-    and the old ``discard_staged_research`` unlink destroyed the
-    evidence — root-causing then depended on session logs surviving.
-    This quarantine keeps the original bytes plus a provenance sidecar
-    in ``research/.staging/.invalid/`` (non-authoritative, invisible to
-    the scan loop) so every validation failure is auditable and usable
-    as a regression fixture.
+    artifact, the dispatcher's validation rejected it, and the old
+    ``discard_staged_research`` unlink destroyed the evidence. This
+    quarantine keeps the original bytes plus a meta sidecar (producer
+    identity, error class, validation errors, content hash) under
+    ``research/.staging/.invalid/<task_id>/attempt-<N>.json`` so every
+    failure is auditable and reusable as a regression fixture
+    (#104 data-completeness principles).
 
-    Returns the quarantine destination path, or ``None`` when there was
-    no staged file (a genuinely missing artifact is NOT a quarantine
-    case — that stays ``staging_artifact_missing``).
+    Returns the artifact destination path (ledger ``quarantine_artifact``
+    pointer), or ``None`` when there was no staged file — a genuinely
+    missing artifact is ``staging_artifact_missing``, NOT a quarantine
+    case.
     """
     staging = Path(staging_path)
     if not staging.is_file():
         return None
-    quarantine_dir = staging.parent / INVALID_QUARANTINE_DIRNAME
-    quarantine_dir.mkdir(parents=True, exist_ok=True)
-    # unique per quarantine event: two dispatch rounds can fail within
-    # the same wall-clock second (initial + semantic retry) and must
-    # never overwrite each other's evidence (#108 regression caught
-    # by test_issue108_dispatch_invalid_payload_quarantines_both_rounds)
-    import time
-
-    stamp = f"{utc_now_iso().replace(':', '')}.{time.time_ns() % 1_000_000_000:09d}"
-    destination = quarantine_dir / f"{staging.stem}.{stamp}.json"
+    task_dir = staging.parent / INVALID_QUARANTINE_DIRNAME / task_id
+    task_dir.mkdir(parents=True, exist_ok=True)
+    destination = task_dir / f"attempt-{attempt}.json"
+    # atomic rename; same-attempt re-quarantine replaces byte-identically
     staging.replace(destination)
-    provenance = {
+    meta = {
         "quarantined_at": utc_now_iso(),
         "task_id": task_id,
+        "attempt": attempt,
         "effective_model": effective_model or None,
         "error_class": error_class,
         "validation_errors": list(validation_errors),
-        "output_json_schema_version": schema_version,
+        "schema_version": schema_version,
+        "schema_hash": schema_hash,
         "original_staging_path": str(staging),
         "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
         "issue": 108,
     }
-    sidecar = quarantine_dir / f"{destination.stem}.provenance.json"
+    sidecar = task_dir / f"attempt-{attempt}.meta.json"
     sidecar.write_text(
-        json.dumps(provenance, indent=2, sort_keys=True) + "\n",
+        json.dumps(meta, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     return destination

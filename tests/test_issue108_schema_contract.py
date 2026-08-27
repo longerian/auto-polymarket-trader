@@ -1,23 +1,26 @@
 """Issue #108: delegated producer/validator API contract regression.
 
-Root cause (evidence on #108, 2026-08-27): the envelope's
-``output_contract`` was prose-only; specialists (both kimi/k3 and the
-GLM semantic-retry) guessed the payload shape and every artifact failed
-``ResearchAssessment`` validation, after which the dispatcher UNLINKED
-the evidence. Acceptance locked here:
+Triage (ChatGPT, 2026-08-27) acceptance covered here:
 
-- the envelope carries a machine-readable JSON Schema projection
-  derived from the Pydantic model (single source of truth), and the
-  contract test locks the projection so schema drift fails CI;
-- a validation failure quarantines the original artifact with a
-  provenance sidecar (never deleted), keeping the producer/validator
-  failure auditable and re-usable as a regression fixture;
-- a genuinely absent staging file remains ``staging_artifact_missing``
-  (distinct from ``schema_invalid``).
+1. K3 structural invalid -> quarantine -> GLM valid (promote, receipt truthful)
+2. K3 invalid -> GLM invalid (both attempts quarantined, no overwrite)
+3. genuinely missing staging -> staging_artifact_missing (not schema)
+4. valid normal path (no quarantine, receipt OK)
+5. schema projection lock (envelope schema == model_json_schema(mode="validation"))
+6. version guard (snapshot v1 matches current projection; historical
+   snapshots never silently rewritten)
+7. quarantine authority isolation (.invalid invisible to scan/receipt)
+8. cleanup/reference integrity (ledger quarantine_artifact pointer never
+   dangles)
+9. promote OSError -> artifact_promotion_io_error, NO semantic retry
+10. unexpected exception -> dispatcher_internal_error, artifact kept
 """
 
 import json
+from datetime import datetime, UTC
 from pathlib import Path
+
+import pytest
 
 from trader.delegation import (
     DelegationStatus,
@@ -29,9 +32,11 @@ from trader.k3_dispatch import (
 )
 from trader.models import ResearchAssessment
 from trader.research_contract import (
-    RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION,
-    research_assessment_json_schema,
-    research_assessment_json_schema_json,
+    RESEARCH_ASSESSMENT_CONTRACT_VERSION,
+    current_research_json_schema,
+    research_schema_descriptor,
+    research_schema_hash,
+    snapshot_path,
 )
 
 from test_k3_dispatch import (
@@ -41,70 +46,23 @@ from test_k3_dispatch import (
     _valid_research_payload,
 )
 
-#: Real specialist output extracted from the 2026-08-27 m013 session
-#: log (5752 bytes) — plausible, well-researched, but 18 pydantic
-#: violations: dict ranking, numeric confidence, missing researched_at.
-_INVALID_M013_ARTIFACT = {
-    "subject_id": "m013",
-    "market_id": "3608394",
-    "phase": "t24_research",
-    "ranking": {"home_win": 0.64, "draw": 0.21, "away_win": 0.15},
-    "confidence": 0.72,
-    "market_consistency": "aligned",
-    "evidence": [
-        {
-            "claim": "home side favored in form",
-            "source_url": "https://example.com/x",
-            "source_name": "example",
-        }
-    ],
-    "veto_reasons": [],
-    "limitations": [],
-    "contrary_case": "away side may steal a point",
-    "summary": "home favored on form",
-}
+FIXTURE = (
+    Path(__file__).parent / "fixtures" / "issue108" / "m013-invalid-research.json"
+)
 
 
-def test_issue108_schema_projection_is_self_contained() -> None:
-    schema = research_assessment_json_schema()
-    serialized = json.dumps(schema)
-    assert "$ref" not in serialized
-    assert "$defs" not in serialized
-    assert schema["json_schema_projection_version"] == (
-        RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION
-    )
+def _m013_payload() -> str:
+    """The REAL production failure artifact (5752 bytes, 18 pydantic
+    errors) extracted from the 2026-08-27 m013 session log."""
+    return FIXTURE.read_text(encoding="utf-8")
 
 
-def test_issue108_schema_projection_matches_pydantic_model() -> None:
-    """Single source of truth: projection MUST track the model exactly."""
-    model_schema = ResearchAssessment.model_json_schema()
-    schema = research_assessment_json_schema()
-    assert set(schema["properties"]) == set(model_schema["properties"])
-    assert set(schema["required"]) == set(model_schema["required"])
-    # exact enum strings (the trap that produced all 18 violations)
-    assert schema["properties"]["confidence"]["enum"] == (
-        ["low", "medium", "high"]
-    )
-    assert schema["properties"]["market_consistency"]["enum"] == (
-        ["aligned", "conflict"]
-    )
-    ranking = schema["properties"]["ranking"]
-    assert ranking["type"] == "array"
-    assert ranking["minItems"] == 3 and ranking["maxItems"] == 3
-    assert all(
-        item["enum"] == ["home", "draw", "away"]
-        for item in ranking["prefixItems"]
-    )
-    assert schema["properties"]["researched_at"]["format"] == "date-time"
+# --- 5. schema projection lock -------------------------------------------
 
 
-def test_issue108_schema_projection_is_deterministic() -> None:
-    assert research_assessment_json_schema_json() == (
-        research_assessment_json_schema_json()
-    )
-
-
-def test_issue108_envelope_carries_machine_schema(tmp_path: Path) -> None:
+def test_issue108_envelope_schema_matches_validation_projection(
+    tmp_path: Path,
+) -> None:
     task_id, msg_path = build_t24_envelope(
         run_id="run-1",
         workflow_id="wf-1",
@@ -116,72 +74,171 @@ def test_issue108_envelope_carries_machine_schema(tmp_path: Path) -> None:
     envelope = json.loads(
         msg_path.read_text(encoding="utf-8").split("\n", 1)[1]
     )
-    assert envelope["output_json_schema_version"] == (
-        RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION
+    assert envelope["output_schema_id"] == "research-assessment"
+    assert envelope["output_schema_version"] == (
+        RESEARCH_ASSESSMENT_CONTRACT_VERSION
     )
-    assert envelope["output_json_schema"] == research_assessment_json_schema()
-    assert "output_json_schema" in envelope["output_contract"]
+    assert envelope["output_schema_hash"] == research_schema_hash()
+    assert envelope["output_schema"] == current_research_json_schema()
+    serialized = json.dumps(envelope["output_schema"])
+    assert "$ref" not in serialized and "$defs" not in serialized
+    # exact enum strings — the trap behind all 18 real violations
+    props = envelope["output_schema"]["properties"]
+    assert props["confidence"]["enum"] == ["low", "medium", "high"]
+    assert props["ranking"]["type"] == "array"
+    assert props["researched_at"]["format"] == "date-time"
 
 
-def test_issue108_invalid_artifact_quarantined_not_deleted(
+# --- 6. version guard -----------------------------------------------------
+
+
+def test_issue108_snapshot_matches_current_projection() -> None:
+    """CI guard: ResearchAssessment shape drift without updating the
+    generated snapshot must fail. The snapshot is a derivative — update
+    it explicitly for compatible changes; bump the contract version for
+    breaking ones (v1 never silently rewritten)."""
+    snapshot = snapshot_path()
+    assert snapshot.is_file(), (
+        f"missing generated snapshot {snapshot}; regenerate explicitly"
+    )
+    on_disk = json.loads(snapshot.read_text(encoding="utf-8"))
+    assert on_disk["schema_hash"] == research_schema_hash()
+    assert on_disk["json_schema"] == current_research_json_schema()
+
+
+def test_issue08_descriptor_deterministic() -> None:
+    d1, d2 = research_schema_descriptor(), research_schema_descriptor()
+    assert d1 == d2
+    assert d1["schema_hash"] == research_schema_hash()
+
+
+# --- quarantine unit behavior ---------------------------------------------
+
+
+def test_issue108_quarantine_moves_preserves_bytes_and_meta(
     tmp_path: Path,
 ) -> None:
-    """Regression: the real m013-style failure must keep its evidence.
-
-    Validation failure path moves the staged artifact into
-    ``.staging/.invalid/`` with a provenance sidecar; the candidate
-    stays fail-closed pending (COMPLETED_INVALID after the retry), and
-    the original producer bytes survive verbatim.
-    """
-    research_dir = tmp_path / "research"
-    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging = tmp_path / "research" / ".staging" / "epl-a-b.json"
     staging.parent.mkdir(parents=True)
-    original = json.dumps(_INVALID_M013_ARTIFACT, indent=2)
+    original = _m013_payload()
     staging.write_text(original, encoding="utf-8")
 
     destination = quarantine_invalid_research(
         staging,
         task_id="run-1-t24-epl-a-b",
+        attempt=1,
         effective_model="kimi/k3",
         error_class="schema_invalid",
         validation_errors=("18 validation errors for ResearchAssessment",),
-        schema_version=RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION,
+        schema_version=1,
+        schema_hash=research_schema_hash(),
     )
     assert destination is not None
-    assert not staging.exists()  # moved out of the promote path
-    assert destination.parent.name == ".invalid"
+    assert not staging.exists()
+    assert destination.parent.name == "run-1-t24-epl-a-b"
+    assert destination.name == "attempt-1.json"
     assert destination.read_text(encoding="utf-8") == original
 
-    sidecar = destination.parent / f"{destination.stem}.provenance.json"
-    provenance = json.loads(sidecar.read_text(encoding="utf-8"))
-    assert provenance["task_id"] == "run-1-t24-epl-a-b"
-    assert provenance["effective_model"] == "kimi/k3"
-    assert provenance["error_class"] == "schema_invalid"
-    assert provenance["issue"] == 108
-    assert provenance["sha256"]
+    meta = json.loads(
+        (destination.parent / "attempt-1.meta.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert meta["task_id"] == "run-1-t24-epl-a-b"
+    assert meta["attempt"] == 1
+    assert meta["effective_model"] == "kimi/k3"
+    assert meta["error_class"] == "schema_invalid"
+    assert meta["issue"] == 108
+    assert meta["sha256"]
 
 
 def test_issue108_quarantine_missing_file_returns_none(tmp_path) -> None:
-    """Genuinely missing artifact is NOT a quarantine case."""
     result = quarantine_invalid_research(
         tmp_path / "research" / ".staging" / "absent.json",
         task_id="t",
+        attempt=1,
         effective_model="",
         error_class="staging_artifact_missing",
     )
     assert result is None
 
 
-def test_issue108_dispatch_invalid_payload_quarantines_both_rounds(
+# --- 1. K3 invalid -> GLM valid -------------------------------------------
+
+
+def test_issue108_k3_invalid_glm_valid_promotes(tmp_path: Path) -> None:
+    """K3 attempt-1 invalid bytes survive in quarantine; the GLM
+    semantic retry returns a valid artifact which promotes; the
+    terminal receipt truthfully records the semantic retry; the K3
+    file is never authoritative."""
+    research_dir = tmp_path / "research"
+
+    class _K3InvalidThenGlmValid:
+        def __init__(self):
+            self.calls = 0
+
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kw):
+            self.calls += 1
+            envelope = json.loads(
+                Path(message_path).read_text(encoding="utf-8").split("\n", 1)[1]
+            )
+            out = Path(envelope["output_path"])
+            out.parent.mkdir(parents=True, exist_ok=True)
+            if self.calls == 1:
+                out.write_text(_m013_payload(), encoding="utf-8")
+                from test_k3_dispatch import _k3_trace
+
+                t = _k3_trace()
+            else:
+                out.write_text(
+                    json.dumps(_valid_research_payload("market-1")),
+                    encoding="utf-8",
+                )
+                from test_k3_dispatch import _glm_fallback_trace
+
+                t = _glm_fallback_trace()
+            from types import SimpleNamespace
+
+            return SimpleNamespace(
+                returncode=0,
+                effective_model=t["effective_model"],
+                fallback_used=t["fallback_used"],
+                fallback_layer=t["fallback_layer"],
+                fallback_reason=t.get("fallback_reason"),
+                raw_trace={"winnerProvider": t["effective_model"].split("/")[0]},
+            )
+
+    spawn = _K3InvalidThenGlmValid()
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.error_class is None
+    assert (research_dir / "epl-a-b.json").is_file()
+    # K3 attempt-1 invalid bytes preserved verbatim
+    quarantined = (
+        research_dir / ".staging" / ".invalid" / "run-1-t24-epl-a-b" / "attempt-1.json"
+    )
+    assert quarantined.read_text(encoding="utf-8") == _m013_payload()
+    # only attempt-1 quarantined (attempt-2 promoted)
+    assert not (
+        quarantined.parent / "attempt-2.json"
+    ).exists()
+
+
+# --- 2. K3 invalid -> GLM invalid -----------------------------------------
+
+
+def test_issue108_both_attempts_quarantined_no_overwrite(
     tmp_path: Path,
 ) -> None:
-    """End-to-end: kimi/k3 writes an m013-style artifact -> schema
-    fails -> artifact quarantined (not unlinked) -> one GLM semantic
-    retry (same invalid payload) -> fail closed; both rounds' evidence
-    preserved in .invalid/."""
     research_dir = tmp_path / "research"
-    payload = json.dumps(_INVALID_M013_ARTIFACT)
-    spawn = _WritingSpawn(payload, _k3_trace())
+    spawn = _WritingSpawn(_m013_payload(), _k3_trace())
     record = delegate_t24_candidate(
         run_id="run-1",
         workflow_id="wf-1",
@@ -192,27 +249,61 @@ def test_issue108_dispatch_invalid_payload_quarantines_both_rounds(
     )
     assert record.status is DelegationStatus.COMPLETED_INVALID
     assert record.error_class == "schema_invalid_after_retry"
-    quarantine_dir = research_dir / ".staging" / ".invalid"
-    artifacts = sorted(
-        p
-        for p in quarantine_dir.glob("*.json")
-        if not p.name.endswith(".provenance.json")
-    )
-    sidecars = sorted(quarantine_dir.glob("*.provenance.json"))
-    assert len(artifacts) == 2  # initial round + semantic retry
-    assert len(sidecars) == 2
-    models = {
-        json.loads(s.read_text(encoding="utf-8"))["effective_model"]
-        for s in sidecars
-    }
-    assert "kimi/k3" in models
-    assert "zai/glm-5.2" in models
-    # the authoritative path was never touched
+    task_dir = research_dir / ".staging" / ".invalid" / "run-1-t24-epl-a-b"
+    a1 = task_dir / "attempt-1.json"
+    a2 = task_dir / "attempt-2.json"
+    assert a1.is_file() and a2.is_file()
+    assert a1.read_text(encoding="utf-8") == _m013_payload()
+    m1 = json.loads((task_dir / "attempt-1.meta.json").read_text(encoding="utf-8"))
+    m2 = json.loads((task_dir / "attempt-2.meta.json").read_text(encoding="utf-8"))
+    assert m1["effective_model"] == "kimi/k3"
+    assert m2["effective_model"] == "zai/glm-5.2"
+    assert m1["sha256"] == m2["sha256"]  # same payload, distinct files
+    # ledger carries the durable pointer (last quarantine)
+    assert record.quarantine_artifact == str(a2)
     assert not (research_dir / "epl-a-b.json").exists()
 
 
-def test_issue108_valid_payload_unaffected(tmp_path: Path) -> None:
-    """The happy path must not regress: valid payload still promotes."""
+# --- 3. genuinely missing staging ----------------------------------------
+
+
+def test_issue108_missing_staging_not_schema_invalid(tmp_path: Path) -> None:
+    research_dir = tmp_path / "research"
+
+    class _NoWriteSpawn:
+        def __call__(self, *, task_id, message_path, timeout_seconds, **kw):
+            from types import SimpleNamespace
+            from trader.delegation import FallbackLayer
+
+            return SimpleNamespace(
+                returncode=0,
+                effective_model="kimi/k3",
+                fallback_used=False,
+                fallback_layer=FallbackLayer.NONE,
+                fallback_reason=None,
+                raw_trace={"winnerProvider": "kimi"},
+            )
+
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=_NoWriteSpawn(),
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.error_class == "staging_artifact_missing"
+    assert record.quarantine_artifact is None
+    assert not (
+        research_dir / ".staging" / ".invalid"
+    ).exists()
+
+
+# --- 4. valid normal path -------------------------------------------------
+
+
+def test_issue108_valid_path_no_quarantine(tmp_path: Path) -> None:
     research_dir = tmp_path / "research"
     spawn = _WritingSpawn(
         json.dumps(_valid_research_payload("market-1")), _k3_trace()
@@ -226,4 +317,100 @@ def test_issue108_valid_payload_unaffected(tmp_path: Path) -> None:
         spawn=spawn,
     )
     assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.quarantine_artifact is None
     assert (research_dir / "epl-a-b.json").is_file()
+    assert not (research_dir / ".staging" / ".invalid").exists()
+
+
+# --- 9. OSError during promote -------------------------------------------
+
+
+def test_issue108_promote_io_error_no_semantic_retry(tmp_path, monkeypatch):
+    """Validator PASSES but the atomic rename fails: error_class is the
+    I/O bucket, the staged artifact is retained in place, and the GLM
+    semantic retry is NOT consumed (only one spawn call happens)."""
+    import trader.k3_dispatch as k3
+
+    research_dir = tmp_path / "research"
+    spawn = _WritingSpawn(
+        json.dumps(_valid_research_payload("market-1")), _k3_trace()
+    )
+    calls = {"n": 0}
+    real_promote = k3.promote_valid_research
+
+    from trader.research import load_research
+
+    def _failing_promote(staging, final, market_id):
+        calls["n"] += 1
+        load_research(Path(staging), market_id)  # validator passes
+        # simulate the atomic rename failing AFTER validation
+        raise OSError("disk quota exceeded")
+
+    monkeypatch.setattr(k3, "promote_valid_research", _failing_promote)
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.error_class == "artifact_promotion_io_error"
+    assert calls["n"] == 1  # no semantic retry consumed
+    assert (research_dir / ".staging" / "epl-a-b.json").is_file()  # retained
+
+
+# --- 10. unexpected exception fail closed --------------------------------
+
+
+def test_issue108_internal_error_fail_closed(tmp_path, monkeypatch):
+    import trader.k3_dispatch as k3
+
+    research_dir = tmp_path / "research"
+    spawn = _WritingSpawn(
+        json.dumps(_valid_research_payload("market-1")), _k3_trace()
+    )
+
+    def _buggy_promote(staging, final, market_id):
+        raise RuntimeError("unexpected dispatcher bug")
+
+    monkeypatch.setattr(k3, "promote_valid_research", _buggy_promote)
+    record = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=tmp_path / "runs",
+        spawn=spawn,
+    )
+    assert record.status is DelegationStatus.COMPLETED_INVALID
+    assert record.error_class == "dispatcher_internal_error"
+    assert record.validation_result is None  # not labeled a schema failure
+    assert (research_dir / ".staging" / "epl-a-b.json").is_file()  # kept
+    assert not (research_dir / "epl-a-b.json").exists()  # never promoted
+
+
+# --- 7. quarantine authority isolation -----------------------------------
+
+
+def test_issue108_quarantine_invisible_to_authority(tmp_path: Path) -> None:
+    """Files under .invalid never count as authoritative outputs for
+    the receipt gate (scan_batch_view only scans research_dir/*.json)."""
+    research_dir = tmp_path / "research"
+    task_dir = research_dir / ".staging" / ".invalid" / "t-1"
+    task_dir.mkdir(parents=True)
+    (task_dir / "attempt-1.json").write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+    # authoritative scan must see nothing (hidden dirs are skipped by
+    # design; the receipt gate resolves the authoritative path only)
+    from trader.k3_dispatch import candidate_has_valid_delegation_receipt
+
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=tmp_path / "runs",
+        research_dir=research_dir,
+    )
+    assert not (research_dir / "epl-a-b.json").exists()

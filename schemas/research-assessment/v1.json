@@ -1,0 +1,180 @@
+{
+  "json_schema": {
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Published At"
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "title": "Evidence",
+        "type": "array"
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_consistency": {
+        "enum": [
+          "aligned",
+          "conflict"
+        ],
+        "title": "MarketConsistency",
+        "type": "string"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "ranking": {
+        "maxItems": 3,
+        "minItems": 3,
+        "prefixItems": [
+          {
+            "enum": [
+              "home",
+              "draw",
+              "away"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          {
+            "enum": [
+              "home",
+              "draw",
+              "away"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          {
+            "enum": [
+              "home",
+              "draw",
+              "away"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          }
+        ],
+        "title": "Ranking",
+        "type": "array"
+      },
+      "researched_at": {
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string"
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "ranking",
+      "confidence",
+      "market_consistency",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "schema_hash": "sha256:6e5f6b24fe90bd0102dda332b164625315940a94e670e4e6abbaa3a430f4d086",
+  "schema_id": "research-assessment",
+  "schema_version": 1
+}

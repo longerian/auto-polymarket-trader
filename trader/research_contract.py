@@ -130,36 +130,36 @@ def validate_research_assessment_payload(
     return tuple(errors)
 
 
+# ---------------------------------------------------------------------------
+# Issue #108: machine-readable producer contract (delegated producer/
+# validator API). SSOT = ResearchAssessment Pydantic model; everything
+# below is a GENERATED PROJECTION — never hand-written, never a second
+# authority. Runtime validation stays on ResearchAssessment.model_validate
+# (no jsonschema validator drift).
+# ---------------------------------------------------------------------------
+
+#: Stable identifier of the research assessment producer contract.
+RESEARCH_SCHEMA_ID = "research-assessment"
+
+
+def _canonical_json(payload: Any) -> str:
+    """Canonical serialization for hashing (sorted keys, no whitespace)."""
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
 @lru_cache(maxsize=1)
-def research_assessment_json_schema() -> dict[str, Any]:
-    """Machine-readable JSON Schema projection of ``ResearchAssessment``.
+def current_research_json_schema() -> dict[str, Any]:
+    """CURRENT schema projection derived from ``ResearchAssessment``.
 
-    Issue #108: the delegation envelope's ``output_contract`` prose
-    ("ranking, confidence, ...") let every specialist guess the payload
-    shape — both kimi/k3 and glm-5.2 produced plausible-but-invalid
-    artifacts (dict ranking, numeric confidence, missing
-    ``researched_at``) which the dispatcher then deleted on validation
-    failure. The Pydantic model ``trader.models.ResearchAssessment``
-    is the single source of truth; this projection is what the ENVELOPE
-    carries (so the producer can self-check) and what the contract test
-    locks (so schema drift fails CI, mirroring the #104 field lock).
-
-    Projection rules (versioned by
-    ``RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION``):
-    - generated from ``ResearchAssessment.model_json_schema()`` (never
-      hand-written), so the model remains authoritative;
-    - tuples project to JSON arrays (``ranking``: exactly three enum
-      values — the model validator enforces uniqueness at parse time);
-    - datetimes project to ``format: date-time`` strings;
-    - ``additionalProperties`` stays permissive to preserve forward
-      compatibility with extra provenance fields specialists may add.
+    Uses ``mode="validation"`` (the validator's view of the model: no
+    serialization-only conveniences) and is kept self-contained ($defs
+    inlined) so envelope consumers never chase remote definitions.
     """
     from trader.models import ResearchAssessment
 
-    schema = ResearchAssessment.model_json_schema()
+    schema = ResearchAssessment.model_json_schema(mode="validation")
 
     def _inline(node: Any) -> Any:
-        """Resolve $ref -> $defs inline so the projection is self-contained."""
         if isinstance(node, dict):
             ref = node.get("$ref")
             if isinstance(ref, str) and ref.startswith("#/$defs/"):
@@ -173,21 +173,40 @@ def research_assessment_json_schema() -> dict[str, Any]:
     schema = _inline(schema)
     schema.pop("$defs", None)
     schema.pop("title", None)
-    schema["json_schema_projection_version"] = (
-        RESEARCH_ASSESSMENT_JSON_SCHEMA_VERSION
-    )
-    schema["description"] = (
-        "Research assessment payload contract (issue #108). The output "
-        "artifact MUST be a single JSON object validating against this "
-        "schema. Enum values are exact strings; ranking is an array of "
-        "the three distinct outcome strings ordered most→least likely; "
-        "researched_at is an ISO-8601 UTC timestamp."
-    )
     return schema
 
 
-def research_assessment_json_schema_json() -> str:
-    """Deterministic serialized form (stable key order for hash locks)."""
-    return json.dumps(
-        research_assessment_json_schema(), sort_keys=True, indent=2
+def research_schema_hash(
+    schema: dict[str, Any] | None = None,
+) -> str:
+    """Stable sha256 over the canonical serialization of the schema."""
+    import hashlib
+
+    payload = current_research_json_schema() if schema is None else schema
+    return "sha256:" + hashlib.sha256(
+        _canonical_json(payload).encode("utf-8")
+    ).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def research_schema_descriptor() -> dict[str, Any]:
+    """Envelope-facing descriptor: id + version + hash + full schema."""
+    return {
+        "schema_id": RESEARCH_SCHEMA_ID,
+        "schema_version": RESEARCH_ASSESSMENT_CONTRACT_VERSION,
+        "schema_hash": research_schema_hash(),
+        "json_schema": current_research_json_schema(),
+    }
+
+
+#: Generated snapshot location (derivative artifact, never hand-edited).
+RESEARCH_SCHEMA_SNAPSHOT_DIR = "schemas/research-assessment"
+
+
+def snapshot_path(schema_version: int = RESEARCH_ASSESSMENT_CONTRACT_VERSION) -> Path:
+    """Repo-relative snapshot path for a schema version."""
+    from trader.provenance import REPO_ROOT
+
+    return (
+        REPO_ROOT / RESEARCH_SCHEMA_SNAPSHOT_DIR / f"v{schema_version}.json"
     )
