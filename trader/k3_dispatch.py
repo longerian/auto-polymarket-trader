@@ -69,6 +69,11 @@ from trader.delegation import (
     research_staging_path,
     utc_now_iso,
 )
+from trader.provenance import (
+    REPO_ROOT,
+    git_head_revision,
+    sha256_hex,
+)
 
 #: Dispatch phase identifier pinned by the Phase 1 contract.
 #: R2 P1-4: explicit non-countable identity for reconciled outputs
@@ -100,6 +105,17 @@ _ENVELOPE_HEADER = (
     "Do not touch any other file, do not spawn subagents, do not run "
     "trading or configuration commands.\n"
 )
+
+#: Issue #104: identity of the versioned prompt template the envelope
+#: header renders against. The content lives in git; envelopes record
+#: only references (template id + revision + sha256 of the header).
+PROMPT_TEMPLATE_ID = "openclaw/prompts/specialist-delegation.md"
+
+#: Deterministic prompt fingerprint captured on every envelope (issue
+#: #104 Kimi acceptance 1). Computed at import time from the frozen
+#: header constant so every envelope in a process carries the same
+#: value, and a header edit changes the hash (regression-locked).
+ENVELOPE_PROMPT_HASH = sha256_hex(_ENVELOPE_HEADER)
 
 
 @dataclass(frozen=True)
@@ -166,6 +182,64 @@ def _reconcile_spawn_intent(task_id: str, records) -> tuple[bool, int]:
     return retry_intent, (2 if retry_intent else 1)
 
 
+def _default_git_head() -> str:
+    """Real git HEAD revision for this checkout (fail-closed marker)."""
+    return git_head_revision(REPO_ROOT)
+
+
+def research_envelope_provenance(
+    *,
+    model_ref: str,
+    git_head: Callable[[], str] | None = None,
+) -> dict:
+    """Issue #104 provenance block for one research envelope.
+
+    Kimi acceptance 1: every new research run envelope records the
+    prompt template identity (id + revision + sha256), the effective
+    model params, and the config/harness git revisions. ``prompt_revision``,
+    ``config_revision`` and ``harness_revision`` all resolve to the
+    repo git HEAD because the prompt, the config and the harness code
+    are versioned by the same git checkout. Fail-closed: a git failure
+    is persisted as an explicit ``unavailable:*`` marker (the envelope
+    still dispatches — provenance gaps must not block the run, they
+    only make the sample non-replayable).
+    """
+    revision = (git_head or _default_git_head)()
+    return {
+        "issue": 104,
+        "prompt_template_id": PROMPT_TEMPLATE_ID,
+        "prompt_revision": revision,
+        "prompt_hash": ENVELOPE_PROMPT_HASH,
+        "model_params": {
+            "model_ref": model_ref,
+            "reasoning_effort": "medium",
+            "temperature": None,
+            "top_p": None,
+        },
+        "config_revision": revision,
+        "harness_revision": revision,
+    }
+
+
+def empty_context_manifest() -> dict:
+    """Issue #104 context manifest skeleton (references only).
+
+    The T-24 specialist runs with a fixed, session-scoped tool set and
+    no per-run parent-side memory injection, so the default manifest is
+    empty lists — the shape is the contract. Callers with richer
+    context pass their own manifest; content is never copied, only
+    ids/queries/tool names are recorded so git can recover the rest.
+    """
+    return {
+        "memory_entry_ids": [],
+        "retrieval_queries": [],
+        "tools": [],
+        "note": (
+            "references only; content is recoverable from git/repo state"
+        ),
+    }
+
+
 def build_t24_envelope(
     *,
     run_id: str,
@@ -175,6 +249,8 @@ def build_t24_envelope(
     time_budget_seconds: int,
     now: datetime | None = None,
     model_ref: str = K3_MODEL_REF,
+    git_head: Callable[[], str] | None = None,
+    context_manifest: dict | None = None,
 ) -> tuple[str, Path]:
     """Deterministically render the Phase 1 envelope for one candidate.
 
@@ -192,6 +268,9 @@ def build_t24_envelope(
         (Path(research_dir) / f"{candidate.candidate_key}.json").resolve()
     )
     deadline = candidate.kickoff_utc.timestamp() - 60
+    manifest = empty_context_manifest()
+    if context_manifest:
+        manifest.update(context_manifest)
     envelope = {
         "task_id": task_id,
         "phase": T24_DELEGATION_PHASE,
@@ -225,6 +304,15 @@ def build_t24_envelope(
         "authority_boundary": (
             "specialist has zero trading/config/scheduler authority"
         ),
+        # Issue #104: full provenance snapshot so future harness
+        # evolution can distinguish "strategy was bad" from "prompt /
+        # params / config were different" (Kimi acceptance 1).
+        "provenance": research_envelope_provenance(
+            model_ref=model_ref, git_head=git_head
+        ),
+        # Issue #104: decision-time context references (ids/queries /
+        # tool names only — never content copies).
+        "context_manifest": manifest,
     }
     lines = [_ENVELOPE_HEADER, json.dumps(envelope, indent=2, sort_keys=True)]
     msg_path = staging.parent / f"{candidate.candidate_key}.envelope.json"

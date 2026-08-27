@@ -46,7 +46,7 @@ def test_operations_schema_migration_is_additive_and_idempotent(tmp_path):
         "diagnostic_events",
         "execution_approvals",
     } <= tables
-    assert storage.scalar("SELECT MAX(version) FROM schema_migrations") == 4
+    assert storage.scalar("SELECT MAX(version) FROM schema_migrations") == 5
 
 
 def test_workflow_stage_values_are_stable():

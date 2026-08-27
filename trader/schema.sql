@@ -263,3 +263,17 @@ CREATE INDEX IF NOT EXISTS idx_token_reconciliations_latest
 CREATE INDEX IF NOT EXISTS idx_strategy_results_market ON strategy_results(market_id);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_one_live_strategy_definition
   ON strategy_definitions(strategy_key) WHERE lifecycle = 'live';
+CREATE TABLE IF NOT EXISTS evolution_events (
+  id INTEGER PRIMARY KEY,
+  parent_revision TEXT NOT NULL,
+  child_revision TEXT NOT NULL,
+  mutation_description TEXT NOT NULL,
+  proposer_trace_id TEXT,
+  fitness_before REAL,
+  fitness_after REAL,
+  accepted INTEGER NOT NULL CHECK(accepted IN (0,1)),
+  rejection_reason TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_evolution_events_child
+  ON evolution_events(child_revision);

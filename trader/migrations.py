@@ -9,11 +9,12 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-CURRENT_SCHEMA_VERSION = 4
+CURRENT_SCHEMA_VERSION = 5
 STRATEGY_VERSIONING_MIGRATION = (1, "strategy-versioning")
 OPERATIONS_LAYER_MIGRATION = (2, "operations-layer")
 EXTERNAL_FILLS_MIGRATION = (3, "external-fills")
 TOKEN_RECONCILIATION_MIGRATION = (4, "token-cash-reconciliation")
+EVOLUTION_EVENTS_MIGRATION = (5, "evolution-events")
 
 STRATEGY_COLUMNS = {
     "strategy_definition_id": (
@@ -53,6 +54,8 @@ def apply_migrations(
         _record_migration(conn, EXTERNAL_FILLS_MIGRATION)
         _create_token_reconciliation_tables(conn)
         _record_migration(conn, TOKEN_RECONCILIATION_MIGRATION)
+        _create_evolution_events_table(conn)
+        _record_migration(conn, EVOLUTION_EVENTS_MIGRATION)
         _add_missing_network_retry_columns(conn)
         conn.commit()
     except BaseException:
@@ -273,6 +276,42 @@ def _create_operations_tables(conn: sqlite3.Connection) -> None:
     for statement in statements.split(";"):
         if statement.strip():
             conn.execute(statement)
+
+
+def _create_evolution_events_table(conn: sqlite3.Connection) -> None:
+    """Issue #104: variant lineage + evolution decision ledger.
+
+    DGM-style harness evolution needs to answer "where did this variant
+    come from, what changed, and why was it accepted or rejected".
+    ``config_revision`` equality alone cannot. REJECTED proposals must
+    also be persisted (negative results are first-class archive entries,
+    per the DGM archive requirement) — ``accepted=0`` with a
+    ``rejection_reason`` is a valid, expected row. Additive
+    (CREATE IF NOT EXISTS); no production writes happen from this
+    change, only the schema + storage writer exist.
+    """
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS evolution_events (
+          id INTEGER PRIMARY KEY,
+          parent_revision TEXT NOT NULL,
+          child_revision TEXT NOT NULL,
+          mutation_description TEXT NOT NULL,
+          proposer_trace_id TEXT,
+          fitness_before REAL,
+          fitness_after REAL,
+          accepted INTEGER NOT NULL CHECK(accepted IN (0,1)),
+          rejection_reason TEXT,
+          created_at TEXT NOT NULL
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE INDEX IF NOT EXISTS idx_evolution_events_child
+        ON evolution_events(child_revision)
+        """
+    )
 
 
 def _add_missing_network_retry_columns(conn: sqlite3.Connection) -> None:
