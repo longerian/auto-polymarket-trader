@@ -45,6 +45,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import uuid
 from dataclasses import dataclass
 from datetime import datetime, UTC
 from pathlib import Path
@@ -156,6 +157,31 @@ def k3_t24_enabled(config) -> bool:
 def t24_task_id(run_id: str, candidate_key: str) -> str:
     """Envelope task id: ``<RUN_ID>-t24-<candidate-key>`` (§1)."""
     return f"{run_id}-t24-{candidate_key}"
+
+
+def new_dispatch_id() -> str:
+    """Issue #112 P0-A: unique id for ONE physical dispatch occurrence.
+
+    ``delegate_t24_candidate()`` generates one dispatch-id per
+    occurrence and persists it BEFORE any spawn, so every producer
+    invocation gets a fresh OpenClaw session identity even though the
+    ledger task_id stays stable across occurrences."""
+    return uuid.uuid4().hex
+
+
+def t24_session_key(task_id: str, dispatch_id: str, attempt: int = 1) -> str:
+    """Issue #112 P0-A: attempt-scoped OpenClaw session identity.
+
+    The stable ledger ``task_id`` is NOT a safe session identity —
+    OpenClaw sessions are stateful (``modelOverrideSource=auto``
+    fallback selection persists as session state), so a later
+    occurrence on the same session can start directly on the fallback
+    model with ``fallbackUsed=false``. Every physical producer
+    invocation therefore spawns under
+    ``agent:polymarket-specialist:<task_id>:<dispatch-id>:a<attempt>``
+    — fresh per occurrence AND per attempt. This is a local
+    k3_dispatch fix, not a generic session framework."""
+    return f"agent:{SPECIALIST_AGENT_ID}:{task_id}:{dispatch_id}:a{attempt}"
 
 
 def _sidecar_path(
@@ -271,12 +297,17 @@ def build_t24_envelope(
     model_ref: str = K3_MODEL_REF,
     git_head: Callable[[], str] | None = None,
     context_manifest: dict | None = None,
+    attempt: int = 1,
 ) -> tuple[str, Path]:
     """Deterministically render the Phase 1 envelope for one candidate.
 
     Returns ``(task_id, message_path)`` where the message file is the
     exact payload handed to the specialist spawn (idempotent rewrite,
     parent does not compose it by hand).
+    Issue #112 P0-C: the message file is ATTEMPT-SCOPED
+    (``<candidate>.envelope.attempt-<n>.json``) so the K3 round and
+    the GLM semantic retry round never overwrite each other's exact
+    producer payload — schema-parity audits (#90) can replay both.
     """
     task_id = t24_task_id(run_id, candidate.candidate_key)
     # #99 P0-2: hand the specialist an ABSOLUTE resolved staging path so
@@ -352,7 +383,10 @@ def build_t24_envelope(
         "context_manifest": manifest,
     }
     lines = [_ENVELOPE_HEADER, json.dumps(envelope, indent=2, sort_keys=True)]
-    msg_path = staging.parent / f"{candidate.candidate_key}.envelope.json"
+    msg_path = (
+        staging.parent
+        / f"{candidate.candidate_key}.envelope.attempt-{max(1, attempt)}.json"
+    )
     msg_path.parent.mkdir(parents=True, exist_ok=True)
     msg_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return task_id, msg_path
@@ -390,6 +424,8 @@ def spawn_specialist(
     cli_argv: list[str] | None = None,
     runner=subprocess.run,
     model_override: str | None = None,
+    dispatch_id: str | None = None,
+    attempt: int = 1,
 ) -> SpawnOutcome:
     """Invoke the deployed OpenClaw CLI deterministically.
 
@@ -404,19 +440,28 @@ def spawn_specialist(
     retry must be enforced at the runner boundary so the specialist
     profile's K3 primary can never win the retry round.
 
+    Issue #112 P0-A: when ``dispatch_id`` is supplied the session key
+    is attempt-scoped
+    (``agent:polymarket-specialist:<task_id>:<dispatch-id>:a<n>``);
+    the bare-task_id shape is only kept for legacy direct calls.
+
     ``cli_argv``/``runner`` are injection points for tests only. A
     ``TimeoutExpired`` is mapped to a deterministic timeout outcome
     (terminal TIMED_OUT accounting happens in the caller), never an
     unhandled escape (R1 P1-6).
     """
     argv = cli_argv or ["openclaw"]
+    if dispatch_id:
+        session_key = t24_session_key(task_id, dispatch_id, attempt)
+    else:
+        session_key = f"agent:{SPECIALIST_AGENT_ID}:{task_id}"
     cmd = [
         *argv,
         "agent",
         "--agent",
         SPECIALIST_AGENT_ID,
         "--session-key",
-        f"agent:{SPECIALIST_AGENT_ID}:{task_id}",
+        session_key,
         "--message-file",
         str(message_path),
         "--json",
@@ -546,8 +591,20 @@ def _persist_pre_spawn_provenance(
     authoritative_absent: bool,
     authoritative_stat: dict | None,
     attempt: int = 1,
+    dispatch_id: str | None = None,
+    requested_model: str | None = None,
+    message_path: str | Path | None = None,
+    session_key: str | None = None,
 ) -> None:
     """R2 P0-3b: durable, attempt-scoped pre-spawn provenance.
+
+    Issue #112 P0-A/P0-C additions: the dispatch-id (persisted BEFORE
+    spawn so every physical invocation is durably identified), the
+    requested model, the attempt-scoped message file identity
+    (path + sha256), the actual OpenClaw session key, and the
+    producer-contract schema descriptor (id/version/hash). All
+    additive fields — the crash/restart provenance gate semantics
+    are unchanged.
 
     Written to the same delegation-attempts sidecar authority BEFORE
     each dispatch round (attempt 1 = K3, attempt 2 = enforced-GLM
@@ -562,7 +619,24 @@ def _persist_pre_spawn_provenance(
     sidecar.parent.mkdir(parents=True, exist_ok=True)
     payload: dict[str, object] = {
         "pre_spawn_authoritative_absent": bool(authoritative_absent),
+        "attempt": attempt,
     }
+    if dispatch_id:
+        payload["dispatch_id"] = dispatch_id
+    if requested_model:
+        payload["requested_model"] = requested_model
+    if message_path is not None:
+        payload["message_path"] = str(message_path)
+        payload["message_sha256"] = file_sha256(Path(message_path))
+    if session_key:
+        payload["session_key"] = session_key
+    # Issue #112 P0-C: machine-readable producer contract identity so
+    # K3/GLM schema parity (#90) is auditable per attempt without
+    # relying on an overwritten latest envelope.
+    descriptor = research_schema_descriptor()
+    payload["output_schema_id"] = descriptor["schema_id"]
+    payload["output_schema_version"] = descriptor["schema_version"]
+    payload["output_schema_hash"] = descriptor["schema_hash"]
     if authoritative_stat is not None:
         payload["pre_spawn_authoritative_stat"] = authoritative_stat
     sidecar.write_text(
@@ -686,6 +760,7 @@ def _spawn_wrapped(
     *,
     model_override: str | None = None,
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> SpawnOutcome:
     """Invoke the spawn and persist its identity sidecar immediately.
 
@@ -701,6 +776,8 @@ def _spawn_wrapped(
             message_path=message_path,
             timeout_seconds=timeout_seconds,
             model_override=model_override,
+            attempt=attempt,
+            dispatch_id=dispatch_id,
         )
     except subprocess.TimeoutExpired:
         outcome = SpawnOutcome(
@@ -743,6 +820,12 @@ def delegate_t24_candidate(
     """
     now = now or datetime.now(UTC)
     task_id = t24_task_id(run_id, candidate.candidate_key)
+    # Issue #112 P0-A: one dispatch-id per physical occurrence,
+    # persisted BEFORE any spawn — the OpenClaw session identity is
+    # derived from (task_id, dispatch-id, attempt), so no later
+    # occurrence and no retry round can ever reuse a prior stateful
+    # session. The ledger task_id stays stable for durable history.
+    dispatch_id = new_dispatch_id()
     ledger = default_ledger_path(runs_dir, run_id)
     staging = research_staging_path(research_dir, candidate.candidate_key).resolve()
     # R2 P0-1: ONLY the path handed to the model is resolved absolute.
@@ -803,6 +886,10 @@ def delegate_t24_candidate(
         authoritative_absent=not authoritative_preexisting,
         authoritative_stat=pre_stat,
         attempt=1,
+        dispatch_id=dispatch_id,
+        requested_model=K3_MODEL_REF,
+        message_path=message_path,
+        session_key=t24_session_key(task_id, dispatch_id, 1),
     )
 
     # 3. deterministic dispatch (call-time resolution keeps the
@@ -811,7 +898,8 @@ def delegate_t24_candidate(
         spawn = spawn_specialist
     deadline_ts = candidate.kickoff_utc.timestamp() - 60
     outcome = _spawn_wrapped(
-        spawn, task_id, message_path, time_budget_seconds
+        spawn, task_id, message_path, time_budget_seconds,
+        attempt=1, dispatch_id=dispatch_id,
     )
     # 4. durable spawn identity BEFORE the promote crash window
     #    (R1 P1-4, kept for every dispatch round). R2 P0-3b: merged
@@ -869,6 +957,45 @@ def delegate_t24_candidate(
                 quarantine_unauthorized_artifact(
                     research_dir, candidate.candidate_key
                 )
+            break
+        if (
+            not semantic_retry_used
+            and outcome.effective_model == GLM_FALLBACK_MODEL_REF
+            and not outcome.fallback_used
+        ):
+            # Issue #112 P0-B: attempt-1 requested K3 but executed GLM
+            # with NO fallback proof. This is the exact production
+            # canary defect: a stateful session started directly on the
+            # fallback model, so the turn itself reports
+            # fallbackUsed=false. The K3 attempt is NOT proven — fail
+            # closed on route integrity: never count as K3, never
+            # silently promote, never fabricate native_provider. This
+            # is NOT a schema failure: the semantic-retry budget is
+            # NOT consumed. Staged bytes (even schema-valid ones) are
+            # quarantined as high-value negative evidence with the
+            # truthful attempt=1 identity and the ACTUAL effective
+            # model (GLM).
+            if staging.is_file():
+                _q = quarantine_invalid_research(
+                    staging,
+                    task_id=task_id,
+                    attempt=1,
+                    effective_model=outcome.effective_model,
+                    error_class="spawn_model_route_mismatch",
+                )
+                if _q is not None:
+                    quarantine_artifact = _q
+                    quarantine_artifacts.append(str(_q))
+            if final_path.is_file() and not authoritative_preexisting:
+                quarantine_unauthorized_artifact(
+                    research_dir, candidate.candidate_key
+                )
+            terminal_status = DelegationStatus.FAILED_PROVIDER
+            error_class = "spawn_model_route_mismatch"
+            # effective/fallback_used stay TRUTHFUL: GLM executed,
+            # fallback NOT proven (fallback_layer=none is the honest
+            # record here — it must never be rewritten to
+            # native_provider).
             break
         # #99 P0-3: defensive recovery for an authoritative miswrite —
         # ONLY when the authoritative file did NOT exist before this
@@ -1015,6 +1142,7 @@ def delegate_t24_candidate(
                 time_budget_seconds=time_budget_seconds,
                 now=now,
                 model_ref=GLM_FALLBACK_MODEL_REF,
+                attempt=2,
             )
             # R2 P0-3b: attempt-2 pre-spawn provenance — snapshot taken
             # at the retry dispatch boundary.
@@ -1032,6 +1160,10 @@ def delegate_t24_candidate(
                 authoritative_absent=not final_path.is_file(),
                 authoritative_stat=pre_stat2,
                 attempt=2,
+                dispatch_id=dispatch_id,
+                requested_model=GLM_FALLBACK_MODEL_REF,
+                message_path=message_path,
+                session_key=t24_session_key(task_id, dispatch_id, 2),
             )
             # R3 P0-2: the retry round is GLM-ENFORCED at the runner
             # boundary (--model is an execution control, not message
@@ -1044,6 +1176,7 @@ def delegate_t24_candidate(
                 time_budget_seconds,
                 model_override=GLM_FALLBACK_MODEL_REF,
                 attempt=2,
+                dispatch_id=dispatch_id,
             )
             _merge_execution_identity(
                 runs_dir=runs_dir,

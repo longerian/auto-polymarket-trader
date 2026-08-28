@@ -1463,7 +1463,7 @@ def test_issue99_r2_relative_runs_dir_receipt_contract(tmp_path, monkeypatch):
     )
     # envelope (model-facing) got the ABSOLUTE path
     envelope = json.loads(
-        (research_dir / ".staging" / "epl-a-b.envelope.json")
+        (research_dir / ".staging" / "epl-a-b.envelope.attempt-1.json")
         .read_text(encoding="utf-8")
         .split("\n", 1)[1]
     )
