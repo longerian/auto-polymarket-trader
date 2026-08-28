@@ -19,10 +19,13 @@ Contract rules:
 
 from __future__ import annotations
 
+import json
+from functools import lru_cache
 from typing import Any
 
 #: Contract schema version of the current research assessment shape.
 RESEARCH_ASSESSMENT_CONTRACT_VERSION = 1
+
 
 #: Required top-level fields of the research assessment payload.
 #: Negative-result fields are flagged so contract tests can lock them
@@ -120,3 +123,118 @@ def validate_research_assessment_payload(
                         f"evidence[{index}] missing field: {field_name}"
                     )
     return tuple(errors)
+
+
+# ---------------------------------------------------------------------------
+# Issue #108: machine-readable producer contract (delegated producer/
+# validator API). SSOT = ResearchAssessment Pydantic model; the JSON
+# Schema below is a RUNTIME ACCEPTANCE PROJECTION: Pydantic-generated
+# plus the model's explicit validator constraints that are expressible
+# as schema metadata (``evidence`` non-empty lives on the Pydantic
+# field itself; ``ranking`` uniqueness comes from
+# ``ResearchAssessment.require_complete_unique_ranking`` and is
+# projected here as ``uniqueItems`` — never hand-written, never a
+# second authority). Runtime validation stays on
+# ResearchAssessment.model_validate (no jsonschema validator drift).
+# ---------------------------------------------------------------------------
+
+#: Stable identifier of the research assessment producer contract.
+RESEARCH_SCHEMA_ID = "research-assessment"
+
+
+def _canonical_json(payload: Any) -> str:
+    """Canonical serialization for hashing (sorted keys, no whitespace)."""
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+@lru_cache(maxsize=1)
+def current_research_json_schema() -> dict[str, Any]:
+    """CURRENT schema projection derived from ``ResearchAssessment``.
+
+    Uses ``mode="validation"`` (the validator's view of the model: no
+    serialization-only conveniences) and is kept self-contained ($defs
+    inlined) so envelope consumers never chase remote definitions.
+    """
+    from trader.models import ResearchAssessment
+
+    schema = ResearchAssessment.model_json_schema(mode="validation")
+
+    def _inline(node: Any) -> Any:
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith("#/$defs/"):
+                name = ref.split("/", 3)[2]
+                return _inline(schema["$defs"][name])
+            return {k: _inline(v) for k, v in node.items()}
+        if isinstance(node, list):
+            return [_inline(x) for x in node]
+        return node
+
+    schema = _inline(schema)
+    schema.pop("$defs", None)
+    schema.pop("title", None)
+    # R1 P0-1: project the FULL runtime acceptance surface of
+    # load_research() / the model validator, so a payload satisfying
+    # this schema cannot be rejected by the deterministic validator on
+    # these constraints:
+    # - require_complete_unique_ranking(): exactly three UNIQUE
+    #   outcomes -> uniqueItems (the authoritative constraint is the
+    #   ResearchAssessment.require_complete_unique_ranking runtime
+    #   validator — co-located metadata here, kept in sync with it)
+    # - evidence non-empty is enforced at runtime by load_research()
+    #   (ResearchError, not a pydantic ValidationError) — projected
+    #   here as minItems; deliberately kept OUT of the Pydantic field
+    #   so the error class stays truthful (semantic vs structural).
+    # - load_research(): task-bound exact market_id is NOT projectable
+    #   into the versioned schema; it is carried per-envelope in
+    #   output_constraints.expected_market_id (#108 R1 P0-1).
+    #   => this is a Pydantic + explicit validator constraints
+    #   "runtime acceptance projection", not a purely generated schema.
+    schema["properties"]["ranking"]["uniqueItems"] = True
+    schema["properties"]["evidence"]["minItems"] = 1
+    return schema
+
+
+def research_schema_hash(
+    schema: dict[str, Any] | None = None,
+) -> str:
+    """Stable sha256 over the canonical serialization of the schema."""
+    import hashlib
+
+    payload = current_research_json_schema() if schema is None else schema
+    return "sha256:" + hashlib.sha256(
+        _canonical_json(payload).encode("utf-8")
+    ).hexdigest()
+
+
+@lru_cache(maxsize=1)
+def research_schema_descriptor() -> dict[str, Any]:
+    """Envelope-facing descriptor: id + version + hash + full schema."""
+    return {
+        "schema_id": RESEARCH_SCHEMA_ID,
+        "schema_version": RESEARCH_ASSESSMENT_CONTRACT_VERSION,
+        "schema_hash": research_schema_hash(),
+        "json_schema": current_research_json_schema(),
+    }
+
+
+#: Generated snapshot location (derivative artifact, never hand-edited).
+RESEARCH_SCHEMA_SNAPSHOT_DIR = "schemas/research-assessment"
+
+
+def snapshot_path(schema_version: int = RESEARCH_ASSESSMENT_CONTRACT_VERSION) -> Path:
+    """Repo-relative snapshot path for a schema version."""
+    from trader.provenance import REPO_ROOT
+
+    return (
+        REPO_ROOT / RESEARCH_SCHEMA_SNAPSHOT_DIR / f"v{schema_version}.json"
+    )
+
+
+#: R1 P1: immutable version -> expected canonical hash registry. Each
+#: retained snapshot file must match its registered hash FOREVER —
+#: editing a historical snapshot silently fails CI even after newer
+#: versions exist. Add-only, exactly like the contract registry.
+RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
+    1: "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
+}

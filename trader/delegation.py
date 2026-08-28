@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import os
 import hashlib
+import logging
 import re
 from datetime import date
 from datetime import UTC, datetime
@@ -54,6 +55,8 @@ SPECIALIST_AGENT_ID = "polymarket-specialist"
 K3_CONTEXT_LIMIT_TOKENS = 262144
 
 LEDGER_FILE_NAME = "delegations.jsonl"
+
+logger = logging.getLogger(__name__)
 
 
 class DelegationStatus(StrEnum):
@@ -210,6 +213,15 @@ class DelegationRecord(BaseModel):
     fallback_layer: FallbackLayer = FallbackLayer.NONE
     fallback_reason: FallbackReason | None = None
     output_artifact: str | None = None
+    # Issue #108: durable pointer to the LAST quarantined invalid
+    # artifact (diagnostic evidence), kept SEPARATE from
+    # output_artifact (which only ever names a promoted authoritative
+    # output).
+    quarantine_artifact: str | None = None
+    # R1 P0-4: EVERY quarantined attempt of this task must be durably
+    # reachable from accounting (no orphaned negative samples a
+    # cleanup pass cannot distinguish from garbage).
+    quarantine_artifacts: list[str] = []
     validation_result: str | None = None
     error_class: str | None = None
     resume_decision: str | None = None
@@ -501,6 +513,221 @@ def discard_staged_research(staging_path: str | Path) -> None:
     ``scan_batch_view`` still sees it as unfinished.
     """
     Path(staging_path).unlink(missing_ok=True)
+
+
+#: Issue #108: quarantine root for invalid staged artifacts. Layout
+#: (per triage): ``.staging/.invalid/<task_id>/attempt-N.json`` plus
+#: ``attempt-N.meta.json`` — non-authoritative, invisible to the scan
+#: loop, per-attempt files never overwrite each other, exact producer
+#: bytes preserved via atomic rename.
+INVALID_QUARANTINE_DIRNAME = ".invalid"
+
+
+#: R5 P0-3: append-only quarantine event log. One JSON line per
+#: quarantine, written BEFORE any terminal ledger row exists, so a
+#: crash between the quarantine move and the terminal record append
+#: still leaves a durable accounting reference on disk.
+QUARANTINE_EVENTS_FILENAME = "quarantine-events.jsonl"
+
+
+def _append_quarantine_event(
+    quarantine_root: Path, event: dict[str, object]
+) -> None:
+    """Crash-durable append-only record of one quarantine (R5 P0-3)."""
+    events = quarantine_root / QUARANTINE_EVENTS_FILENAME
+    with events.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event, sort_keys=True) + "\n")
+
+
+def _backfill_missing_quarantine_sidecar(artifact: Path, task_id: str) -> None:
+    """R3-review P0-1: an artifact renamed into the task-id quarantine
+    namespace whose sidecar write never landed (hard kill between the
+    rename and the metadata write) must never stay a metadata-less
+    orphan — backfill a minimal sidecar with the provable facts."""
+    sidecar = artifact.with_suffix(".meta.json")
+    if sidecar.is_file():
+        return
+    attempt = 1
+    match = re.match(r"attempt-(\d+)", artifact.name)
+    if match:
+        attempt = int(match.group(1))
+    try:
+        sidecar.write_text(
+            json.dumps(
+                {
+                    "quarantined_at": utc_now_iso(),
+                    "task_id": task_id,
+                    "attempt": attempt,
+                    "effective_model": None,
+                    "error_class": "recovered_quarantine_missing_metadata",
+                    "validation_errors": [],
+                    "schema_version": None,
+                    "schema_hash": None,
+                    "original_staging_path": None,
+                    "sha256": hashlib.sha256(artifact.read_bytes()).hexdigest(),
+                    "issue": 108,
+                    "backfilled": True,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+    except OSError:
+        # fail-closed: artifact retention itself is the invariant; a
+        # failed backfill must not break reference discovery
+        logger.warning(
+            "quarantine sidecar backfill failed for %s", artifact
+        )
+
+
+def collect_quarantine_artifacts(
+    staging_path: str | Path, task_id: str
+) -> list[str]:
+    """Durable on-disk quarantine references for one task.
+
+    R3-review P0-1: the task-id quarantine directory itself is durable
+    truth — ``quarantine_invalid_research`` renames the artifact into
+    ``.staging/.invalid/<task_id>/attempt-*.json`` BEFORE any sidecar
+    or event write, so a hard kill in that window still leaves the
+    bytes reachable from this namespace. Discovery therefore scans
+    the task directory (sidecars excluded) AND merges the append-only
+    quarantine event log, deduped, order-stable. A sidecar missing
+    after the rename gets a minimal backfill — never an orphan.
+    """
+    quarantine_root = (
+        Path(staging_path).parent / INVALID_QUARANTINE_DIRNAME
+    )
+    refs: list[str] = []
+    task_dir = quarantine_root / task_id
+    if task_dir.is_dir():
+        try:
+            entries = sorted(task_dir.iterdir())
+        except OSError:
+            entries = []
+        for entry in entries:
+            if not entry.is_file() or entry.name.endswith(".meta.json"):
+                continue
+            _backfill_missing_quarantine_sidecar(entry, task_id)
+            if str(entry) not in refs:
+                refs.append(str(entry))
+    events = quarantine_root / QUARANTINE_EVENTS_FILENAME
+    try:
+        lines = events.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return refs
+    for line in lines:
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(event, dict) or event.get("task_id") != task_id:
+            continue
+        artifact = event.get("artifact")
+        if (
+            isinstance(artifact, str)
+            and artifact not in refs
+            and Path(artifact).is_file()
+        ):
+            refs.append(artifact)
+    return refs
+
+
+def quarantine_invalid_research(
+    staging_path: str | Path,
+    *,
+    task_id: str,
+    attempt: int,
+    effective_model: str,
+    error_class: str,
+    validation_errors: tuple[str, ...] | list[str] = (),
+    schema_version: int | None = None,
+    schema_hash: str | None = None,
+) -> Path | None:
+    """Move an invalid staged artifact aside, NEVER delete it.
+
+    Issue #108 root-cause evidence chain: the specialist DID write the
+    artifact, the dispatcher's validation rejected it, and the old
+    ``discard_staged_research`` unlink destroyed the evidence. This
+    quarantine keeps the original bytes plus a meta sidecar (producer
+    identity, error class, validation errors, content hash) under
+    ``research/.staging/.invalid/<task_id>/attempt-<N>.json`` so every
+    failure is auditable and reusable as a regression fixture
+    (#104 data-completeness principles).
+
+    Returns the artifact destination path (ledger ``quarantine_artifact``
+    pointer), or ``None`` when there was no staged file — a genuinely
+    missing artifact is ``staging_artifact_missing``, NOT a quarantine
+    case.
+    """
+    staging = Path(staging_path)
+    if not staging.is_file():
+        return None
+    task_dir = staging.parent / INVALID_QUARANTINE_DIRNAME / task_id
+    task_dir.mkdir(parents=True, exist_ok=True)
+    # R1 P0-3: append-only — the same task_id CAN recur across scans
+    # (m013 was delegated five times), and two model runs are not
+    # byte-identical, so a fixed attempt-N path would overwrite earlier
+    # evidence. First occurrence keeps attempt-N.json; collisions get a
+    # deterministic next round suffix (r2, r3, ...).
+    destination = task_dir / f"attempt-{attempt}.json"
+    round_no = 2
+    while destination.exists():
+        destination = task_dir / f"attempt-{attempt}.r{round_no}.json"
+        round_no += 1
+    staging.replace(destination)
+    meta = {
+        "quarantined_at": utc_now_iso(),
+        "task_id": task_id,
+        "attempt": attempt,
+        "effective_model": effective_model or None,
+        "error_class": error_class,
+        "validation_errors": list(validation_errors),
+        "schema_version": schema_version,
+        "schema_hash": schema_hash,
+        "original_staging_path": str(staging),
+        "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+        "issue": 108,
+    }
+    # R5 P0-2: the sidecar name is derived from the SELECTED
+    # destination stem so a second occurrence (.r2) gets its own
+    # paired metadata — a fixed attempt-N.meta.json would overwrite
+    # the first occurrence's provenance while its bytes survive.
+    # R3-review P0-1: the artifact is ALREADY moved at this point — a
+    # sidecar/event persistence failure must fail closed (never
+    # propagate as an unhandled exception out of the caller's
+    # ``except ResearchError`` handler): the bytes stay quarantined,
+    # the task-id namespace keeps the reference discoverable, and
+    # collect_quarantine_artifacts() backfills the missing sidecar.
+    try:
+        sidecar = destination.with_suffix(".meta.json")
+        sidecar.write_text(
+            json.dumps(meta, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        # R5 P0-3: crash-durable reference — must be on disk BEFORE any
+        # terminal ledger row can exist, covering the crash window
+        # between the quarantine move and the terminal record append.
+        _append_quarantine_event(
+            staging.parent / INVALID_QUARANTINE_DIRNAME,
+            {
+                "quarantined_at": meta["quarantined_at"],
+                "task_id": task_id,
+                "attempt": attempt,
+                "effective_model": effective_model or None,
+                "error_class": error_class,
+                "artifact": str(destination),
+                "sha256": meta["sha256"],
+            },
+        )
+    except OSError:
+        logger.warning(
+            "quarantine metadata/event persistence failed for %s "
+            "(artifact retained in task namespace)",
+            destination,
+        )
+    return destination
 
 
 def append_delegation_record(

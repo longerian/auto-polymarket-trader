@@ -36,9 +36,15 @@
 | `time_budget` | 本次 task 时间预算（秒）；超时即 TIMED_OUT |
 | `allowed_tools` | 见 §3（web search / fetch / read + 指定 output artifact 写入） |
 | `forbidden_actions` | 见 §3 禁令清单（显式随信封下发） |
-| `output_contract` | 输出 schema（T-24 = research JSON 契约：完整 ranking、
-| | confidence、market_consistency、veto_reasons、limitations、
-| | evidence[]、非空 contrary_case、summary） |
+| `output_contract` | 人类可读输出描述（兼容保留；不再承担字段权威） |
+| `output_schema_id` / `output_schema_version` / `output_schema_hash` | 机器可读契约标识（#108）：由 Pydantic `ResearchAssessment`
+| | 自动生成的 JSON Schema projection 的 id/版本/哈希 |
+| `output_schema` | **normative 机器可读契约**（#108）：产出物必须是能通过此
+| | JSON Schema 校验的单个 JSON 对象；prompt 内不重复手抄字段文档 |
+| `output_constraints` | **normative 字段**（#108 R1）：任务级输出约束，目前携带
+| | `expected_market_id`（exact market_id binding——staged artifact 的
+| | `market_id` 必须精确等于该值，否则 quarantine）。schema 本体（版本化、
+| | 跨任务复用）无法携带 task-bound 值，故由本字段随信封下发 |
 | `output_path` | 唯一允许写入的产物路径（**staging**）：
 | | `runs/<RUN_ID>/research/.staging/<candidate-key>.json`（绝不直写权威
 | | research 路径；由 orchestrator 验证后原子 promote，见 §4） |
