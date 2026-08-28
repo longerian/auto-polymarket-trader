@@ -127,10 +127,15 @@ def validate_research_assessment_payload(
 
 # ---------------------------------------------------------------------------
 # Issue #108: machine-readable producer contract (delegated producer/
-# validator API). SSOT = ResearchAssessment Pydantic model; everything
-# below is a GENERATED PROJECTION — never hand-written, never a second
-# authority. Runtime validation stays on ResearchAssessment.model_validate
-# (no jsonschema validator drift).
+# validator API). SSOT = ResearchAssessment Pydantic model; the JSON
+# Schema below is a RUNTIME ACCEPTANCE PROJECTION: Pydantic-generated
+# plus the model's explicit validator constraints that are expressible
+# as schema metadata (``evidence`` non-empty lives on the Pydantic
+# field itself; ``ranking`` uniqueness comes from
+# ``ResearchAssessment.require_complete_unique_ranking`` and is
+# projected here as ``uniqueItems`` — never hand-written, never a
+# second authority). Runtime validation stays on
+# ResearchAssessment.model_validate (no jsonschema validator drift).
 # ---------------------------------------------------------------------------
 
 #: Stable identifier of the research assessment producer contract.
@@ -173,11 +178,18 @@ def current_research_json_schema() -> dict[str, Any]:
     # this schema cannot be rejected by the deterministic validator on
     # these constraints:
     # - require_complete_unique_ranking(): exactly three UNIQUE
-    #   outcomes -> uniqueItems (runtime validator still authoritative)
-    # - load_research(): at least one evidence source -> minItems
+    #   outcomes -> uniqueItems (the authoritative constraint is the
+    #   ResearchAssessment.require_complete_unique_ranking runtime
+    #   validator — co-located metadata here, kept in sync with it)
+    # - evidence non-empty is enforced at runtime by load_research()
+    #   (ResearchError, not a pydantic ValidationError) — projected
+    #   here as minItems; deliberately kept OUT of the Pydantic field
+    #   so the error class stays truthful (semantic vs structural).
     # - load_research(): task-bound exact market_id is NOT projectable
     #   into the versioned schema; it is carried per-envelope in
     #   output_constraints.expected_market_id (#108 R1 P0-1).
+    #   => this is a Pydantic + explicit validator constraints
+    #   "runtime acceptance projection", not a purely generated schema.
     schema["properties"]["ranking"]["uniqueItems"] = True
     schema["properties"]["evidence"]["minItems"] = 1
     return schema

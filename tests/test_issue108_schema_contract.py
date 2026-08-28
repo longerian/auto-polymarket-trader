@@ -703,3 +703,209 @@ def test_issue108_r1_snapshot_registry_immutable() -> None:
         ) == RESEARCH_SNAPSHOT_HASHES[version]
     current = RESEARCH_SNAPSHOT_HASHES[RESEARCH_ASSESSMENT_CONTRACT_VERSION]
     assert current == research_schema_hash()
+
+
+# --- R5 (ChatGPT R2 review 5046732233) crash/provenance regressions ------
+
+
+def _retry_spawned_row(task_id: str, started_at: str):
+    from trader.delegation import FallbackReason, FallbackLayer
+    from test_k3_dispatch import _spawned_row
+
+    return _spawned_row(
+        task_id,
+        started_at,
+        effective_model="zai/glm-4.6",
+        fallback_used=True,
+        fallback_layer=FallbackLayer.SEMANTIC_RETRY,
+        fallback_reason=FallbackReason.INVALID_ARTIFACT,
+        validation_result="invalid",
+    )
+
+
+def test_issue108_r5_untrusted_identity_with_staging_no_crash(
+    tmp_path,
+) -> None:
+    """R5 P0-1 regression: identity PRESENT but untrusted (retry round
+    executed by non-GLM model) + staging exists. The old code passed
+    `effective or ""` in the early-return branch where `effective` was
+    never assigned -> UnboundLocalError. Reconcile must quarantine +
+    record a terminal failure, never raise."""
+    from trader.delegation import append_delegation_record, default_ledger_path
+    from trader.k3_dispatch import (
+        _merge_execution_identity,
+        reconcile_terminal_accounting,
+        t24_task_id,
+    )
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    ledger = default_ledger_path(runs_dir, "run-1")
+    append_delegation_record(
+        _retry_spawned_row(task_id, "2026-08-25T00:00:00+00:00"), ledger
+    )
+    # attempt-2 identity sidecar exists but records a K3 (non-GLM)
+    # trace: retry round routing violation -> untrusted identity
+    _merge_execution_identity(
+        runs_dir=runs_dir, run_id="run-1", task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0, effective_model="kimi/k3", fallback_used=False,
+            fallback_layer="none", fallback_reason=None, raw_trace={},
+        ),
+        attempt=2,
+    )
+    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record is not None
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "semantic_retry_model_violation"
+    assert not staging.exists()
+    assert record.quarantine_artifacts  # quarantined, durably referenced
+    assert all(Path(p).is_file() for p in record.quarantine_artifacts)
+
+
+def test_issue108_r5_quarantine_sidecars_append_only_paired(
+    tmp_path: Path,
+) -> None:
+    """R5 P0-2 regression: a second occurrence must keep BOTH artifacts
+    AND BOTH paired sidecars (old code overwrote attempt-N.meta.json);
+    each sidecar's sha256 must match its paired artifact bytes."""
+    import hashlib
+
+    staging = tmp_path / "research" / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    first = json.dumps({"occurrence": 1})
+    second = json.dumps({"occurrence": 2})
+    staging.write_text(first, encoding="utf-8")
+    q1 = quarantine_invalid_research(
+        staging, task_id="t-1", attempt=1, effective_model="kimi/k3",
+        error_class="schema_invalid",
+    )
+    staging.write_text(second, encoding="utf-8")
+    q2 = quarantine_invalid_research(
+        staging, task_id="t-1", attempt=1, effective_model="kimi/k3",
+        error_class="schema_invalid",
+    )
+    task_dir = q1.parent
+    expected = {
+        "attempt-1.json",
+        "attempt-1.meta.json",
+        "attempt-1.r2.json",
+        "attempt-1.r2.meta.json",
+    }
+    assert {p.name for p in task_dir.iterdir() if p.is_file()} == expected
+    for artifact in (q1, q2):
+        sidecar = artifact.with_suffix(".meta.json")
+        meta = json.loads(sidecar.read_text(encoding="utf-8"))
+        assert meta["sha256"] == hashlib.sha256(
+            artifact.read_bytes()
+        ).hexdigest()
+
+
+def test_issue108_r5_quarantine_reference_survives_parent_crash(
+    tmp_path,
+) -> None:
+    """R5 P0-3 crash regression: K3 invalid artifact quarantined, then
+    the parent dies BEFORE any terminal ledger row. reconcile must
+    re-project the durable quarantine event log into the terminal row's
+    accounting references."""
+    from trader.delegation import append_delegation_record, default_ledger_path
+    from trader.k3_dispatch import reconcile_terminal_accounting, t24_task_id
+    from test_k3_dispatch import _spawned_row
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    # simulate the live dispatch loop up to (and including) the
+    # quarantine move, then a hard kill — no terminal row is written
+    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+    quarantined = quarantine_invalid_research(
+        staging, task_id=task_id, attempt=1, effective_model="kimi/k3",
+        error_class="schema_invalid",
+    )
+    assert quarantined is not None and quarantined.is_file()
+    # only the durable SPAWNED row survives the crash
+    append_delegation_record(
+        _spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+        default_ledger_path(runs_dir, "run-1"),
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record is not None
+    assert str(quarantined) in record.quarantine_artifacts
+    assert record.quarantine_artifact == str(quarantined)
+
+
+def test_issue108_r5_reconcile_quarantine_carries_parsed_attempt(
+    tmp_path,
+) -> None:
+    """R5 P0-4 regression: durable semantic-retry SPAWNED row + trusted
+    attempt-2 GLM identity + invalid staging. Reconcile must name and
+    account the quarantine as attempt=2 / effective model GLM (the
+    in-flight artifact's provenance), not a hardcoded attempt 1."""
+    from trader.delegation import (
+        GLM_FALLBACK_MODEL_REF,
+        append_delegation_record,
+        default_ledger_path,
+    )
+    from trader.k3_dispatch import (
+        _merge_execution_identity,
+        reconcile_terminal_accounting,
+        t24_task_id,
+    )
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    append_delegation_record(
+        _retry_spawned_row(task_id, "2026-08-25T00:00:00+00:00"),
+        default_ledger_path(runs_dir, "run-1"),
+    )
+    _merge_execution_identity(
+        runs_dir=runs_dir, run_id="run-1", task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0, effective_model=GLM_FALLBACK_MODEL_REF,
+            fallback_used=True, fallback_layer="semantic_retry",
+            fallback_reason=None, raw_trace={},
+        ),
+        attempt=2,
+    )
+    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.error_class == "reconciled_schema_invalid"
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+    quarantine_dir = research_dir / ".staging" / ".invalid" / task_id
+    assert (quarantine_dir / "attempt-2.json").is_file()
+    meta = json.loads(
+        (quarantine_dir / "attempt-2.meta.json").read_text(encoding="utf-8")
+    )
+    assert meta["attempt"] == 2
+    assert meta["effective_model"] == GLM_FALLBACK_MODEL_REF
+    assert str(quarantine_dir / "attempt-2.json") in record.quarantine_artifacts

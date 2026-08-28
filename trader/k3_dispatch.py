@@ -61,6 +61,7 @@ from trader.delegation import (
     GLM_FALLBACK_MODEL_REF,
     SPECIALIST_AGENT_ID,
     append_delegation_record,
+    collect_quarantine_artifacts,
     decide_fallback,
     default_ledger_path,
     discard_staged_research,
@@ -1245,6 +1246,7 @@ def _reconcile_validate_promote(
     market_id: str,
     task_id: str,
     effective_model: str,
+    attempt: int = 1,
     quarantine_artifacts: list[str],
 ) -> tuple[bool, str, str | None]:
     """R1 P0-2: typed validate->promote used by BOTH reconcile sites.
@@ -1266,7 +1268,7 @@ def _reconcile_validate_promote(
         q = quarantine_invalid_research(
             staging,
             task_id=task_id,
-            attempt=1,
+            attempt=attempt,
             effective_model=effective_model,
             error_class="reconciled_schema_invalid",
             validation_errors=(str(exc)[:2000],),
@@ -1367,6 +1369,18 @@ def reconcile_terminal_accounting(
     error_class: str | None = "reconciled_no_artifact"
     fallback_reason: FallbackReason | None = None
 
+    def _merge_durable_quarantine_refs() -> None:
+        """R5 P0-3: re-project crash-durable quarantine events into the
+        terminal row. A process death between a quarantine move and the
+        terminal ledger append leaves the event log as the only durable
+        accounting reference; reconcile must rebuild it here."""
+        nonlocal quarantine_artifact
+        for ref in collect_quarantine_artifacts(staging, task_id):
+            if ref not in quarantine_artifacts:
+                quarantine_artifacts.append(ref)
+        if quarantine_artifact is None and quarantine_artifacts:
+            quarantine_artifact = quarantine_artifacts[-1]
+
     has_output = final_path.is_file() or staging.is_file()
     if identity is None and has_output:
         # R2 P1-4: output exists but the durable execution identity is
@@ -1383,7 +1397,7 @@ def reconcile_terminal_accounting(
             _q = quarantine_invalid_research(
                 staging,
                 task_id=task_id,
-                attempt=1,
+                attempt=attempt,
                 effective_model=UNKNOWN_IDENTITY_MODEL_REF,
                 error_class="reconciled_identity_unknown",
             )
@@ -1393,6 +1407,7 @@ def reconcile_terminal_accounting(
         status = DelegationStatus.FAILED_PROVIDER
         error_class = "reconciled_identity_unknown"
         fallback_reason = FallbackReason.PROVIDER
+        _merge_durable_quarantine_refs()
         record = DelegationRecord(
             task_id=task_id,
             phase=T24_DELEGATION_PHASE,
@@ -1425,12 +1440,20 @@ def reconcile_terminal_accounting(
         if final_path.is_file():
             quarantine_unauthorized_artifact(research_dir, candidate.candidate_key)
         elif staging.is_file():
-            # R1 P0-2: quarantine instead of unlink
+            # R1 P0-2: quarantine instead of unlink. R5 P0-1: the
+            # untrusted-identity early return runs BEFORE `effective`
+            # is assigned below — use the identity sidecar's own value
+            # when present, else the explicit unknown marker (never an
+            # unbound name).
             _q = quarantine_invalid_research(
                 staging,
                 task_id=task_id,
-                attempt=1,
-                effective_model=effective or "",
+                attempt=attempt,
+                effective_model=(
+                    str(identity.get("effective_model") or "")
+                    if identity is not None
+                    else UNKNOWN_IDENTITY_MODEL_REF
+                ),
                 error_class="reconciled_identity_untrusted",
             )
             if _q is not None:
@@ -1443,6 +1466,7 @@ def reconcile_terminal_accounting(
             else "reconciled_identity_untrusted"
         )
         fallback_reason = FallbackReason.PROVIDER
+        _merge_durable_quarantine_refs()
         record = DelegationRecord(
             task_id=task_id,
             phase=T24_DELEGATION_PHASE,
@@ -1456,6 +1480,10 @@ def reconcile_terminal_accounting(
             fallback_layer=FallbackLayer.NONE,
             fallback_reason=fallback_reason,
             output_artifact=None,
+            quarantine_artifact=(
+                str(quarantine_artifact) if quarantine_artifact else None
+            ),
+            quarantine_artifacts=list(quarantine_artifacts),
             validation_result=None,
             error_class=error_class,
             finished_at=utc_now_iso(),
@@ -1516,6 +1544,7 @@ def reconcile_terminal_accounting(
                 market_id=candidate.market_id,
                 task_id=task_id,
                 effective_model=effective,
+                attempt=attempt,
                 quarantine_artifacts=quarantine_artifacts,
             )
             if q is not None:
@@ -1553,7 +1582,7 @@ def reconcile_terminal_accounting(
         _q = quarantine_invalid_research(
             staging,
             task_id=task_id,
-            attempt=1,
+            attempt=attempt,
             effective_model=effective or "",
             error_class="reconciled_auth_conflict",
         )
@@ -1573,6 +1602,7 @@ def reconcile_terminal_accounting(
             market_id=candidate.market_id,
             task_id=task_id,
             effective_model=effective,
+            attempt=attempt,
             quarantine_artifacts=quarantine_artifacts,
         )
         if q is not None:
@@ -1599,6 +1629,7 @@ def reconcile_terminal_accounting(
             if spawned.fallback_reason is not None
             else FallbackReason.PROVIDER
         )
+    _merge_durable_quarantine_refs()
 
     record = DelegationRecord(
         task_id=task_id,

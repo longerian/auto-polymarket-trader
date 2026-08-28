@@ -520,6 +520,63 @@ def discard_staged_research(staging_path: str | Path) -> None:
 INVALID_QUARANTINE_DIRNAME = ".invalid"
 
 
+#: R5 P0-3: append-only quarantine event log. One JSON line per
+#: quarantine, written BEFORE any terminal ledger row exists, so a
+#: crash between the quarantine move and the terminal record append
+#: still leaves a durable accounting reference on disk.
+QUARANTINE_EVENTS_FILENAME = "quarantine-events.jsonl"
+
+
+def _append_quarantine_event(
+    quarantine_root: Path, event: dict[str, object]
+) -> None:
+    """Crash-durable append-only record of one quarantine (R5 P0-3)."""
+    events = quarantine_root / QUARANTINE_EVENTS_FILENAME
+    with events.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(event, sort_keys=True) + "\n")
+
+
+def collect_quarantine_artifacts(
+    staging_path: str | Path, task_id: str
+) -> list[str]:
+    """Durable on-disk quarantine references for one task (R5 P0-3).
+
+    ``quarantine_invalid_research`` appends an event immediately after
+    the artifact move; if the process dies before the terminal ledger
+    row lands, this log is the only durable accounting reference and
+    ``reconcile_terminal_accounting`` re-projects it into the terminal
+    row. Returns artifact paths that still exist on disk, deduped and
+    order-stable; pruned/moved artifacts are skipped.
+    """
+    events = (
+        Path(staging_path).parent
+        / INVALID_QUARANTINE_DIRNAME
+        / QUARANTINE_EVENTS_FILENAME
+    )
+    if not events.is_file():
+        return []
+    refs: list[str] = []
+    try:
+        lines = events.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    for line in lines:
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(event, dict) or event.get("task_id") != task_id:
+            continue
+        artifact = event.get("artifact")
+        if (
+            isinstance(artifact, str)
+            and artifact not in refs
+            and Path(artifact).is_file()
+        ):
+            refs.append(artifact)
+    return refs
+
+
 def quarantine_invalid_research(
     staging_path: str | Path,
     *,
@@ -576,10 +633,29 @@ def quarantine_invalid_research(
         "sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
         "issue": 108,
     }
-    sidecar = task_dir / f"attempt-{attempt}.meta.json"
+    # R5 P0-2: the sidecar name is derived from the SELECTED
+    # destination stem so a second occurrence (.r2) gets its own
+    # paired metadata — a fixed attempt-N.meta.json would overwrite
+    # the first occurrence's provenance while its bytes survive.
+    sidecar = destination.with_suffix(".meta.json")
     sidecar.write_text(
         json.dumps(meta, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
+    )
+    # R5 P0-3: crash-durable reference — must be on disk BEFORE any
+    # terminal ledger row can exist, covering the crash window
+    # between the quarantine move and the terminal record append.
+    _append_quarantine_event(
+        staging.parent / INVALID_QUARANTINE_DIRNAME,
+        {
+            "quarantined_at": meta["quarantined_at"],
+            "task_id": task_id,
+            "attempt": attempt,
+            "effective_model": effective_model or None,
+            "error_class": error_class,
+            "artifact": str(destination),
+            "sha256": meta["sha256"],
+        },
     )
     return destination
 
