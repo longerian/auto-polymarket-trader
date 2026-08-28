@@ -935,6 +935,40 @@ class CodexTraderApp:
                     "requested_model": record.requested_model,
                     "effective_model": record.effective_model,
                     "fallback_used": record.fallback_used,
+                    "fallback_layer": (
+                        record.fallback_layer.value
+                        if record.fallback_layer is not None
+                        else None
+                    ),
+                    "fallback_reason": (
+                        record.fallback_reason.value
+                        if record.fallback_reason is not None
+                        else None
+                    ),
+                    # Issue #112 R3 (triage Decision 1): proven-route
+                    # classification for canary acceptance. A delegated
+                    # occurrence is operationally acceptable when its
+                    # producer route is a K3 primary success OR a proven
+                    # native provider fallback (quota etc.); the
+                    # K3-effective cohort (#90) is measured separately
+                    # from the operational delegation sample.
+                    "route_proven": (
+                        "k3_primary"
+                        if (
+                            record.status.value == "completed_valid"
+                            and record.effective_model == "kimi/k3"
+                            and not record.fallback_used
+                        )
+                        else "native_fallback"
+                        if (
+                            record.status.value == "completed_valid"
+                            and record.fallback_used
+                            and record.fallback_layer is not None
+                            and record.fallback_layer.value
+                            == "native_provider"
+                        )
+                        else "unproven"
+                    ),
                     "validation_result": record.validation_result,
                     # #99 machine-readable recovery provenance (NOT a
                     # terminal status): ANY-ATTEMPT task-level semantics
