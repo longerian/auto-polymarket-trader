@@ -164,6 +164,10 @@ _OPAQUE_EXEMPT_FIELDS = frozenset(
         "requested_model",
         "effective_model",
         "output_artifact",
+        # Issue #112 R2 P0-2: dispatch ids are uuid4-hex occurrence
+        # identifiers (32 hex chars), not credentials — the opaque-token
+        # heuristic must not reject durable occurrence identity.
+        "dispatch_id",
     }
 )
 
@@ -206,6 +210,14 @@ class DelegationRecord(BaseModel):
     subject_id: str = Field(min_length=1)
     run_id: str | None = None
     workflow_id: str | None = None
+    # Issue #112 R2 P0-2: durable occurrence/attempt identity. The
+    # ledger task_id is stable across occurrences, so SPAWNED intent
+    # and terminal rows now carry the physical dispatch occurrence id
+    # and the attempt number — reconcile can select the CURRENT
+    # dangling occurrence's sidecar instead of task-scoped history.
+    # Additive optional fields: pre-R2 rows simply read as None.
+    dispatch_id: str | None = None
+    attempt: int | None = None
     requested_model: str = Field(min_length=1)
     effective_model: str = Field(min_length=1)
     status: DelegationStatus
