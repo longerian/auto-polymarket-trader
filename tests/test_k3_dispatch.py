@@ -791,6 +791,26 @@ def test_delegate_semantic_retry_model_violation_fails_closed(tmp_path: Path) ->
         runs_dir=tmp_path / "runs",
         research_dir=tmp_path / "research",
     )
+    # R3-review P0-2: the wrong-model retry artifact is high-value
+    # negative evidence — quarantined (attempt=2, truthful effective
+    # model), NEVER deleted, and durably pointed at from the record
+    from trader.k3_dispatch import t24_task_id as _t24_task_id
+
+    task_id = _t24_task_id("run-1", "epl-a-b")
+    q2 = (
+        tmp_path / "research" / ".staging" / ".invalid" / task_id
+        / "attempt-2.json"
+    )
+    assert q2.is_file()
+    q2_meta = json.loads(
+        q2.with_suffix(".meta.json").read_text(encoding="utf-8")
+    )
+    assert q2_meta["error_class"] == "semantic_retry_model_violation"
+    assert q2_meta["effective_model"] == K3_MODEL_REF
+    assert q2_meta["attempt"] == 2
+    assert record.quarantine_artifact == str(q2)
+    assert str(q2) in record.quarantine_artifacts
+
 
 
 def test_semantic_retry_in_flight_spawned_row_is_dangling(tmp_path: Path) -> None:

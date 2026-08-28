@@ -1063,8 +1063,20 @@ def delegate_t24_candidate(
                 outcome.effective_model
                 and outcome.effective_model != GLM_FALLBACK_MODEL_REF
             ):
+                # R3-review P0-2: a wrong-model retry artifact is
+                # high-value negative evidence — quarantine it
+                # (attempt=2, truthful effective model), NEVER unlink.
                 if staging.is_file():
-                    discard_staged_research(staging)
+                    _q = quarantine_invalid_research(
+                        staging,
+                        task_id=task_id,
+                        attempt=2,
+                        effective_model=outcome.effective_model,
+                        error_class="semantic_retry_model_violation",
+                    )
+                    if _q is not None:
+                        quarantine_artifact = _q
+                        quarantine_artifacts.append(str(_q))
                 terminal_status = DelegationStatus.FAILED_PROVIDER
                 error_class = "semantic_retry_model_violation"
                 # effective stays TRUTHFUL (the actual non-GLM model)
@@ -1121,8 +1133,20 @@ def delegate_t24_candidate(
             validation_result = None
             output_artifact = None
             error_class = "semantic_retry_model_violation"
+            # R3-review P0-2: defense-in-depth terminal guard — same
+            # quarantine-not-unlink rule for any staged bytes on this
+            # routing-violation path.
             if staging.is_file():
-                discard_staged_research(staging)
+                _q = quarantine_invalid_research(
+                    staging,
+                    task_id=task_id,
+                    attempt=2,
+                    effective_model=retry_effective,
+                    error_class="semantic_retry_model_violation",
+                )
+                if _q is not None:
+                    quarantine_artifact = _q
+                    quarantine_artifacts.append(str(_q))
     record = DelegationRecord(
         task_id=task_id,
         phase=T24_DELEGATION_PHASE,

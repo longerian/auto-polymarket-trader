@@ -854,6 +854,96 @@ def test_issue108_r5_quarantine_reference_survives_parent_crash(
     assert record.quarantine_artifact == str(quarantined)
 
 
+def test_issue108_r6_quarantine_reference_survives_crash_between_move_and_event(
+    tmp_path,
+) -> None:
+    """R3-review P0-1 crash regression: a hard kill between the
+    staging.replace(destination) rename and the meta sidecar /
+    _append_quarantine_event writes leaves NO event-log reference — the
+    artifact is on disk but nothing durable points at it. The task-id
+    quarantine namespace itself must be durable truth: reconcile must
+    re-discover the moved artifact from the directory and record it in
+    the terminal row's accounting references."""
+    from trader.delegation import (
+        INVALID_QUARANTINE_DIRNAME,
+        append_delegation_record,
+        collect_quarantine_artifacts,
+        default_ledger_path,
+    )
+    from trader.k3_dispatch import reconcile_terminal_accounting, t24_task_id
+    from test_k3_dispatch import _spawned_row
+
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    staging = research_dir / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+    # crash simulation: ONLY the artifact rename happened — no meta
+    # sidecar, no quarantine-events.jsonl line
+    task_dir = staging.parent / INVALID_QUARANTINE_DIRNAME / task_id
+    task_dir.mkdir(parents=True)
+    destination = task_dir / "attempt-1.json"
+    staging.replace(destination)
+    # the task-id namespace alone must make the artifact discoverable
+    assert collect_quarantine_artifacts(staging, task_id) == [str(destination)]
+    # only the durable SPAWNED row survives the crash
+    append_delegation_record(
+        _spawned_row(task_id, "2026-08-28T00:00:00+00:00"),
+        default_ledger_path(runs_dir, "run-1"),
+    )
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record is not None
+    assert str(destination) in record.quarantine_artifacts
+    assert record.quarantine_artifact == str(destination)
+    assert destination.is_file()
+    # the orphaned artifact got a backfilled minimal sidecar — never
+    # a metadata-less orphan
+    sidecar = destination.with_suffix(".meta.json")
+    assert sidecar.is_file()
+    meta = json.loads(sidecar.read_text(encoding="utf-8"))
+    assert meta["task_id"] == task_id
+    assert meta["error_class"] == "recovered_quarantine_missing_metadata"
+
+
+def test_issue108_r6_quarantine_event_write_failure_fails_closed(
+    tmp_path, monkeypatch
+) -> None:
+    """R3-review P0-1: after the artifact is ALREADY moved, a
+    sidecar/event persistence failure must fail closed — the function
+    must NOT raise (the live dispatch loop calls it inside an
+    ``except ResearchError`` handler where an escaping exception would
+    launder the real error class), the bytes stay quarantined, and the
+    task-dir namespace keeps the reference discoverable."""
+    import trader.delegation as delegation_mod
+
+    staging = tmp_path / "research" / ".staging" / "epl-a-b.json"
+    staging.parent.mkdir(parents=True)
+    staging.write_text(_m013_payload(), encoding="utf-8")
+
+    def _boom(root, event):
+        raise OSError("simulated disk failure")
+
+    monkeypatch.setattr(delegation_mod, "_append_quarantine_event", _boom)
+    destination = quarantine_invalid_research(
+        staging, task_id="t-1", attempt=1, effective_model="kimi/k3",
+        error_class="schema_invalid",
+    )
+    assert destination is not None and destination.is_file()
+    assert not staging.exists()
+    # durable reference still discoverable from the task-id namespace
+    assert delegation_mod.collect_quarantine_artifacts(staging, "t-1") == [
+        str(destination)
+    ]
+
+
 def test_issue108_r5_reconcile_quarantine_carries_parsed_attempt(
     tmp_path,
 ) -> None:

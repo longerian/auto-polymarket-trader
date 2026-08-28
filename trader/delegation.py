@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import os
 import hashlib
+import logging
 import re
 from datetime import date
 from datetime import UTC, datetime
@@ -54,6 +55,8 @@ SPECIALIST_AGENT_ID = "polymarket-specialist"
 K3_CONTEXT_LIMIT_TOKENS = 262144
 
 LEDGER_FILE_NAME = "delegations.jsonl"
+
+logger = logging.getLogger(__name__)
 
 
 class DelegationStatus(StrEnum):
@@ -536,30 +539,84 @@ def _append_quarantine_event(
         fh.write(json.dumps(event, sort_keys=True) + "\n")
 
 
+def _backfill_missing_quarantine_sidecar(artifact: Path, task_id: str) -> None:
+    """R3-review P0-1: an artifact renamed into the task-id quarantine
+    namespace whose sidecar write never landed (hard kill between the
+    rename and the metadata write) must never stay a metadata-less
+    orphan — backfill a minimal sidecar with the provable facts."""
+    sidecar = artifact.with_suffix(".meta.json")
+    if sidecar.is_file():
+        return
+    attempt = 1
+    match = re.match(r"attempt-(\d+)", artifact.name)
+    if match:
+        attempt = int(match.group(1))
+    try:
+        sidecar.write_text(
+            json.dumps(
+                {
+                    "quarantined_at": utc_now_iso(),
+                    "task_id": task_id,
+                    "attempt": attempt,
+                    "effective_model": None,
+                    "error_class": "recovered_quarantine_missing_metadata",
+                    "validation_errors": [],
+                    "schema_version": None,
+                    "schema_hash": None,
+                    "original_staging_path": None,
+                    "sha256": hashlib.sha256(artifact.read_bytes()).hexdigest(),
+                    "issue": 108,
+                    "backfilled": True,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+    except OSError:
+        # fail-closed: artifact retention itself is the invariant; a
+        # failed backfill must not break reference discovery
+        logger.warning(
+            "quarantine sidecar backfill failed for %s", artifact
+        )
+
+
 def collect_quarantine_artifacts(
     staging_path: str | Path, task_id: str
 ) -> list[str]:
-    """Durable on-disk quarantine references for one task (R5 P0-3).
+    """Durable on-disk quarantine references for one task.
 
-    ``quarantine_invalid_research`` appends an event immediately after
-    the artifact move; if the process dies before the terminal ledger
-    row lands, this log is the only durable accounting reference and
-    ``reconcile_terminal_accounting`` re-projects it into the terminal
-    row. Returns artifact paths that still exist on disk, deduped and
-    order-stable; pruned/moved artifacts are skipped.
+    R3-review P0-1: the task-id quarantine directory itself is durable
+    truth — ``quarantine_invalid_research`` renames the artifact into
+    ``.staging/.invalid/<task_id>/attempt-*.json`` BEFORE any sidecar
+    or event write, so a hard kill in that window still leaves the
+    bytes reachable from this namespace. Discovery therefore scans
+    the task directory (sidecars excluded) AND merges the append-only
+    quarantine event log, deduped, order-stable. A sidecar missing
+    after the rename gets a minimal backfill — never an orphan.
     """
-    events = (
-        Path(staging_path).parent
-        / INVALID_QUARANTINE_DIRNAME
-        / QUARANTINE_EVENTS_FILENAME
+    quarantine_root = (
+        Path(staging_path).parent / INVALID_QUARANTINE_DIRNAME
     )
-    if not events.is_file():
-        return []
     refs: list[str] = []
+    task_dir = quarantine_root / task_id
+    if task_dir.is_dir():
+        try:
+            entries = sorted(task_dir.iterdir())
+        except OSError:
+            entries = []
+        for entry in entries:
+            if not entry.is_file() or entry.name.endswith(".meta.json"):
+                continue
+            _backfill_missing_quarantine_sidecar(entry, task_id)
+            if str(entry) not in refs:
+                refs.append(str(entry))
+    events = quarantine_root / QUARANTINE_EVENTS_FILENAME
     try:
         lines = events.read_text(encoding="utf-8").splitlines()
     except OSError:
-        return []
+        return refs
     for line in lines:
         try:
             event = json.loads(line)
@@ -637,26 +694,39 @@ def quarantine_invalid_research(
     # destination stem so a second occurrence (.r2) gets its own
     # paired metadata — a fixed attempt-N.meta.json would overwrite
     # the first occurrence's provenance while its bytes survive.
-    sidecar = destination.with_suffix(".meta.json")
-    sidecar.write_text(
-        json.dumps(meta, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    # R5 P0-3: crash-durable reference — must be on disk BEFORE any
-    # terminal ledger row can exist, covering the crash window
-    # between the quarantine move and the terminal record append.
-    _append_quarantine_event(
-        staging.parent / INVALID_QUARANTINE_DIRNAME,
-        {
-            "quarantined_at": meta["quarantined_at"],
-            "task_id": task_id,
-            "attempt": attempt,
-            "effective_model": effective_model or None,
-            "error_class": error_class,
-            "artifact": str(destination),
-            "sha256": meta["sha256"],
-        },
-    )
+    # R3-review P0-1: the artifact is ALREADY moved at this point — a
+    # sidecar/event persistence failure must fail closed (never
+    # propagate as an unhandled exception out of the caller's
+    # ``except ResearchError`` handler): the bytes stay quarantined,
+    # the task-id namespace keeps the reference discoverable, and
+    # collect_quarantine_artifacts() backfills the missing sidecar.
+    try:
+        sidecar = destination.with_suffix(".meta.json")
+        sidecar.write_text(
+            json.dumps(meta, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        # R5 P0-3: crash-durable reference — must be on disk BEFORE any
+        # terminal ledger row can exist, covering the crash window
+        # between the quarantine move and the terminal record append.
+        _append_quarantine_event(
+            staging.parent / INVALID_QUARANTINE_DIRNAME,
+            {
+                "quarantined_at": meta["quarantined_at"],
+                "task_id": task_id,
+                "attempt": attempt,
+                "effective_model": effective_model or None,
+                "error_class": error_class,
+                "artifact": str(destination),
+                "sha256": meta["sha256"],
+            },
+        )
+    except OSError:
+        logger.warning(
+            "quarantine metadata/event persistence failed for %s "
+            "(artifact retained in task namespace)",
+            destination,
+        )
     return destination
 
 
