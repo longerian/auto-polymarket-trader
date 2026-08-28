@@ -74,6 +74,10 @@ from trader.delegation import (
 )
 from trader.research import ResearchError
 from trader.research_contract import research_schema_descriptor
+from trader.k3_route_proof import (
+    NativeFallbackProof,
+    prove_native_fallback,
+)
 from trader.provenance import (
     REPO_ROOT,
     file_sha256,
@@ -701,6 +705,57 @@ def _persist_pre_spawn_provenance(
     )
 
 
+def _normalize_native_fallback_outcome(
+    outcome: SpawnOutcome,
+    *,
+    task_id: str,
+    dispatch_id: str | None,
+    attempt: int,
+    sessions_root: str | Path | None = None,
+) -> tuple[SpawnOutcome, dict | None]:
+    """Issue #112 R3 (triage comment 5452419542, Option B): when the
+    top-level result is ``effective=zai/glm-5.2, fallbackUsed=false``
+    (mid-session native failover invisible to the trace flag), prove
+    the ordered same-session K3→structured-error→GLM chain from the
+    exact dispatch/attempt session's routing metadata and normalize
+    the outcome to the TRUTHFUL native fallback identity.
+
+    Proof failure (missing/malformed/ambiguous/cross-session/
+    unbound, or no dispatch-id binding) returns the outcome unchanged
+    — the caller's existing ``spawn_model_route_mismatch`` fail-closed
+    guard then applies. Only attempt-1 K3-request rounds are
+    normalizable (the enforced-GLM semantic retry round is attempt 2
+    and never needs it). Only bounded routing metadata/proof hash is
+    returned (never model message content)."""
+    if (
+        dispatch_id is None
+        or attempt != 1
+        or outcome.returncode != 0
+        or outcome.effective_model != GLM_FALLBACK_MODEL_REF
+        or outcome.fallback_used
+    ):
+        return outcome, None
+    session_key = t24_session_key(task_id, dispatch_id, attempt)
+    proof: NativeFallbackProof | None = prove_native_fallback(
+        task_id=task_id,
+        dispatch_id=dispatch_id,
+        attempt=attempt,
+        session_key=session_key,
+        sessions_root=sessions_root,
+    )
+    if proof is None:
+        return outcome, None
+    normalized = SpawnOutcome(
+        returncode=outcome.returncode,
+        effective_model=GLM_FALLBACK_MODEL_REF,
+        fallback_used=True,
+        fallback_layer=FallbackLayer.NATIVE_PROVIDER,
+        fallback_reason=proof.fallback_reason,
+        raw_trace=getattr(outcome, "raw_trace", None),
+    )
+    return normalized, proof.to_sidecar_dict()
+
+
 def _merge_execution_identity(
     *,
     runs_dir: str | Path,
@@ -709,12 +764,19 @@ def _merge_execution_identity(
     outcome: "SpawnOutcome",
     attempt: int = 1,
     dispatch_id: str | None = None,
+    route_proof: dict | None = None,
 ) -> None:
     """R2 P0-3b: merge the execution identity INTO the attempt sidecar
     that already holds the pre-spawn provenance — never overwrite/drop
     the provenance fields. Missing sidecar (unexpected) falls back to
     writing identity-only content, which reconcile treats as
-    provenance-unknown (fail closed)."""
+    provenance-unknown (fail closed).
+
+    Issue #112 R3: ``route_proof`` (when a proven native provider
+    fallback was normalized from session routing evidence) is
+    persisted as a BOUNDED proof block — provider/model ids, mapped
+    fallback reason, session binding, and a proof hash only; never
+    model message content (triage regression 8)."""
     sidecar = _sidecar_path(
         runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
     )
@@ -739,6 +801,10 @@ def _merge_execution_identity(
             "fallback_layer": layer.value,
         }
     )
+    if outcome.fallback_reason is not None:
+        payload["fallback_reason"] = outcome.fallback_reason.value
+    if route_proof is not None:
+        payload["native_fallback_proof"] = route_proof
     sidecar.parent.mkdir(parents=True, exist_ok=True)
     sidecar.write_text(
         json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
@@ -908,6 +974,7 @@ def delegate_t24_candidate(
     now: datetime | None = None,
     spawn: Callable[..., SpawnOutcome] | None = None,
     marker: Callable[[str, str], None] | None = None,
+    sessions_root: str | Path | None = None,
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1010,6 +1077,23 @@ def delegate_t24_candidate(
         spawn, task_id, message_path, time_budget_seconds,
         attempt=1, dispatch_id=dispatch_id,
     )
+    # Issue #112 R3: a proven mid-session K3→GLM native provider
+    # fallback (quota/rate-limit/auth/provider/timeout inside the
+    # SAME dispatch-scoped session) is normalized to the truthful
+    # native-fallback identity BEFORE the sidecar merge and BEFORE
+    # the P0-B route guard — so the durable sidecar identity (which
+    # crash/restart reconciliation consumes) is the SAME normalized
+    # identity, and the promoted artifact flows through the ordinary
+    # validation/promote path without consuming the Layer-B semantic
+    # retry budget. Unprovable chains keep the raw outcome and the
+    # existing fail-closed route-mismatch behavior.
+    outcome, route_proof = _normalize_native_fallback_outcome(
+        outcome,
+        task_id=task_id,
+        dispatch_id=dispatch_id,
+        attempt=1,
+        sessions_root=sessions_root,
+    )
     # 4. durable spawn identity BEFORE the promote crash window
     #    (R1 P1-4, kept for every dispatch round). R2 P0-3b: merged
     #    INTO the attempt sidecar so pre-spawn provenance survives.
@@ -1020,6 +1104,7 @@ def delegate_t24_candidate(
         outcome=outcome,
         attempt=1,
         dispatch_id=dispatch_id,
+        route_proof=route_proof,
     )
     # R2 P1-3: the #77 amendment §4 fallback state machine runs the
     # SAME deterministic lifecycle for the one GLM semantic retry —
@@ -1074,17 +1159,12 @@ def delegate_t24_candidate(
             and not outcome.fallback_used
         ):
             # Issue #112 P0-B: attempt-1 requested K3 but executed GLM
-            # with NO fallback proof. This is the exact production
-            # canary defect: a stateful session started directly on the
-            # fallback model, so the turn itself reports
-            # fallbackUsed=false. The K3 attempt is NOT proven — fail
-            # closed on route integrity: never count as K3, never
-            # silently promote, never fabricate native_provider. This
-            # is NOT a schema failure: the semantic-retry budget is
-            # NOT consumed. Staged bytes (even schema-valid ones) are
-            # quarantined as high-value negative evidence with the
-            # truthful attempt=1 identity and the ACTUAL effective
-            # model (GLM).
+            # with NO fallback proof. Issue #112 R3 narrows this guard:
+            # a PROVEN mid-session K3→GLM native fallback (session
+            # routing evidence chain, normalized above) already set
+            # fallback_used=true and never reaches this branch. Only
+            # genuinely unprovable GLM-without-K3-proof routes fail
+            # closed here.
             if staging.is_file():
                 _q = quarantine_invalid_research(
                     staging,
@@ -1568,6 +1648,7 @@ def reconcile_terminal_accounting(
     runs_dir: str | Path,
     now: datetime | None = None,
     marker: Callable[[str, str], None] | None = None,
+    sessions_root: str | Path | None = None,
 ) -> DelegationRecord | None:
     """Idempotently repair a crash between promote and terminal record.
 
@@ -1639,6 +1720,50 @@ def reconcile_terminal_accounting(
         == GLM_FALLBACK_MODEL_REF
         and not bool(identity.get("fallback_used"))
     )
+    if route_mismatch:
+        # Issue #112 R3 (triage regression 7): reconciliation must
+        # consume the SAME normalized durable identity as the live
+        # dispatch loop — never reinterpret the raw
+        # ``fallbackUsed=false`` trace on its own. A sidecar that
+        # still records GLM-without-fallback-proof can only exist
+        # when the live normalization failed (crash before the
+        # normalized merge, or an older build); re-derive the SAME
+        # proof from the same durable session evidence. Proven → the
+        # sidecar is rewritten with the normalized identity + bounded
+        # proof block and the route is trusted exactly as the live
+        # path would have trusted it. Unproven → fail closed below.
+        rederived, reproof = _normalize_native_fallback_outcome(
+            SpawnOutcome(
+                returncode=int(identity.get("returncode") or 0),
+                effective_model=GLM_FALLBACK_MODEL_REF,
+                fallback_used=False,
+                fallback_layer=FallbackLayer.NONE,
+                fallback_reason=None,
+                raw_trace=None,
+            ),
+            task_id=task_id,
+            dispatch_id=occurrence_dispatch_id,
+            attempt=attempt,
+            sessions_root=sessions_root,
+        )
+        if reproof is not None:
+            _merge_execution_identity(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                outcome=rederived,
+                attempt=attempt,
+                dispatch_id=occurrence_dispatch_id,
+                route_proof=reproof,
+            )
+            identity = _load_spawn_identity(
+                runs_dir, run_id, task_id, attempt=attempt,
+                dispatch_id=occurrence_dispatch_id,
+            )
+            route_mismatch = (
+                identity is None
+                or not bool(identity.get("fallback_used"))
+            )
     identity_trusted = (
         identity is not None
         and str(identity.get("effective_model") or "")
@@ -1810,6 +1935,15 @@ def reconcile_terminal_accounting(
         fallback_layer = FallbackLayer(
             identity.get("fallback_layer") or FallbackLayer.NONE.value
         )
+        # Issue #112 R3 parity: the normalized durable identity carries
+        # the mapped native-fallback reason (e.g. quota) — consume it
+        # verbatim instead of leaving it blank on the recovered row.
+        raw_reason = identity.get("fallback_reason")
+        if raw_reason:
+            try:
+                fallback_reason = FallbackReason(raw_reason)
+            except ValueError:
+                fallback_reason = None
         if semantic_retry_intent:
             # R4 P0: reconcile the durable retry intent TOGETHER with
             # the actual execution identity. An explicit --model GLM
