@@ -75,7 +75,8 @@ def _glm_no_fallback_trace():
 
 def _session_events(
     *,
-    session_id: str = "b67a1257-199a-410a-9890-2b3519d76ef0",
+    session_id: str = "sess-fixture-uuid-1",
+    error_json: str | None = None,
     k3_start: bool = True,
     k3_error: bool = True,
     glm_switch: bool = True,
@@ -104,7 +105,7 @@ def _session_events(
                     "provider": "kimi",
                     "model": "k3",
                     "stopReason": "error",
-                    "errorMessage": _QUOTA_ERROR_JSON,
+                    "errorMessage": error_json or _QUOTA_ERROR_JSON,
                 },
             }
         )
@@ -164,12 +165,14 @@ class _SessionEvidenceSpawn:
         sessions_root: Path,
         traces: list[dict] | None = None,
         key_suffix: str = "",
+        index_session_id: str | None = None,
     ):
         self.events = events
         self.payloads = list(payloads)
         self.sessions_root = sessions_root
         self.traces = list(traces or [])
         self.key_suffix = key_suffix
+        self.index_session_id = index_session_id
         self.calls: list[dict] = []
 
     def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
@@ -184,8 +187,20 @@ class _SessionEvidenceSpawn:
         idx = len(self.calls) - 1
         attempt = int(kwargs.get("attempt") or 1)
         dispatch_id = kwargs.get("dispatch_id")
-        session_id = "sess-fixture-uuid-1"
-        session_file = self.sessions_root / f"{session_id}.jsonl"
+        # the session FILE id is the id inside the event stream itself
+        # (type=session event); the INDEXED id defaults to the same id so
+        # the fixture is internally consistent (R4 P0-1), and can be
+        # deliberately mismatched via ``index_session_id`` for the
+        # index↔file binding regression.
+        file_session_id = next(
+            (
+                str(e.get("id"))
+                for e in self.events
+                if e.get("type") == "session" and e.get("id")
+            ),
+            "sess-fixture-uuid-1",
+        )
+        session_file = self.sessions_root / f"{file_session_id}.jsonl"
         session_file.parent.mkdir(parents=True, exist_ok=True)
         with session_file.open("w", encoding="utf-8") as fh:
             for event in self.events:
@@ -193,12 +208,13 @@ class _SessionEvidenceSpawn:
         session_key = t24_session_key(task_id, dispatch_id, attempt)
         if self.key_suffix:
             session_key = session_key + self.key_suffix
+        indexed_session_id = self.index_session_id or file_session_id
         index = self.sessions_root / "sessions.json"
         index.write_text(
             json.dumps(
                 {
                     session_key: {
-                        "sessionId": session_id,
+                        "sessionId": indexed_session_id,
                         "sessionFile": str(session_file),
                     }
                 }
@@ -695,3 +711,116 @@ def test_r3_reg8_no_message_content_in_ledger_or_sidecar(tmp_path):
         '"native_fallback_proof"' in p.read_text(encoding="utf-8")
         for p in sidecar_files
     )
+
+
+# --- 9. R4 P0-1: index sessionId ↔ file session id binding ------------------
+
+
+_TIMEOUT_ERROR_JSON = json.dumps(
+    {"error": {"type": "timeout_error", "message": "upstream request timed out"}}
+)
+
+
+def test_r4_reg9a_index_session_id_mismatch_fails_closed(tmp_path):
+    """Exact dispatch key exists, index sessionId=A points at a file whose
+    in-file session id=B (with an otherwise PERFECT K3→quota→GLM chain):
+    a stale/inconsistent index must never prove the route — the outcome
+    stays spawn_model_route_mismatch and nothing is promoted."""
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    sessions_root = tmp_path / "sessions"
+    spawn = _SessionEvidenceSpawn(
+        events=_session_events(),
+        payloads=[json.dumps(_valid_research_payload("market-1"))],
+        sessions_root=sessions_root,
+        traces=[_glm_no_fallback_trace()],
+        index_session_id="sess-stale-index-uuid",
+    )
+    record = _delegate(
+        tmp_path,
+        spawn,
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+        sessions_root=sessions_root,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "spawn_model_route_mismatch"
+    assert record.fallback_used is False
+    assert not (research_dir / "epl-a-b.json").is_file()
+
+
+def test_r4_reg9b_conflicting_session_ids_in_file_fails_closed(tmp_path):
+    """Multiple conflicting type=session ids inside the resolved stream
+    are ambiguous evidence → fail closed (no promote)."""
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    sessions_root = tmp_path / "sessions"
+    events = _session_events()
+    events.append({"type": "session", "version": "3", "id": "sess-other-uuid"})
+    spawn = _SessionEvidenceSpawn(
+        events=events,
+        payloads=[json.dumps(_valid_research_payload("market-1"))],
+        sessions_root=sessions_root,
+        traces=[_glm_no_fallback_trace()],
+    )
+    record = _delegate(
+        tmp_path,
+        spawn,
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+        sessions_root=sessions_root,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "spawn_model_route_mismatch"
+    assert record.fallback_used is False
+
+
+def test_r4_reg9c_matching_index_and_file_ids_prove_route(tmp_path):
+    """Consistent index sessionId == in-file session id (with an explicit
+    sessionFile) proves the route — positive control for the binding."""
+    runs_dir = tmp_path / "runs"
+    sessions_root = tmp_path / "sessions"
+    spawn = _SessionEvidenceSpawn(
+        events=_session_events(),
+        payloads=[json.dumps(_valid_research_payload("market-1"))],
+        sessions_root=sessions_root,
+        traces=[_glm_no_fallback_trace()],
+    )
+    record = _delegate(
+        tmp_path, spawn, runs_dir=runs_dir, sessions_root=sessions_root
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+
+
+# --- 10. R4 P1: proven K3 timeout→GLM must not be re-classified TIMED_OUT --
+
+
+def test_r4_reg10_proven_k3_timeout_glm_completes_valid(tmp_path):
+    """K3 starts → K3 structured timeout error → sanctioned GLM switch →
+    final valid GLM artifact, top-level trace GLM + fallbackUsed=false.
+    After normalization the terminal status must be COMPLETED_VALID with
+    native_provider/timeout identity — NOT whole-spawn TIMED_OUT."""
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    sessions_root = tmp_path / "sessions"
+    spawn = _SessionEvidenceSpawn(
+        events=_session_events(error_json=_TIMEOUT_ERROR_JSON),
+        payloads=[json.dumps(_valid_research_payload("market-1"))],
+        sessions_root=sessions_root,
+        traces=[_glm_no_fallback_trace()],
+    )
+    record = _delegate(
+        tmp_path,
+        spawn,
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+        sessions_root=sessions_root,
+    )
+    assert record.status is DelegationStatus.COMPLETED_VALID
+    assert record.error_class is None
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+    assert record.fallback_used is True
+    assert record.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+    assert record.fallback_reason is FallbackReason.TIMEOUT
+    assert (research_dir / "epl-a-b.json").is_file()

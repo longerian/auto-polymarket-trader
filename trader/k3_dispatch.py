@@ -1124,9 +1124,25 @@ def delegate_t24_candidate(
     fallback_used = outcome.fallback_used
 
     while True:
+        # R4 P1: distinguish WHOLE-SPAWN timeout (rc==124, or TIMEOUT
+        # without a proven native fallback) from a PROVEN provider-leg
+        # timeout — a normalized fallback_used=true + native_provider +
+        # timeout + rc=0 + effective=GLM outcome is a SUCCESSFUL GLM
+        # result that must flow through ordinary validation/promote,
+        # never be reclassified as whole-spawn TIMED_OUT.
+        _proven_native_timeout = (
+            outcome.returncode == 0
+            and outcome.fallback_used
+            and outcome.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+            and outcome.fallback_reason is FallbackReason.TIMEOUT
+            and outcome.effective_model == GLM_FALLBACK_MODEL_REF
+        )
         if (
             outcome.returncode == 124
-            or outcome.fallback_reason is FallbackReason.TIMEOUT
+            or (
+                outcome.fallback_reason is FallbackReason.TIMEOUT
+                and not _proven_native_timeout
+            )
         ):
             terminal_status = DelegationStatus.TIMED_OUT
             error_class = "spawn_timeout"

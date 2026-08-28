@@ -147,13 +147,16 @@ def classify_provider_error(*, error_type: str = "", error_text: str = "") -> Fa
 
 def resolve_session_file(
     session_key: str, sessions_root: str | Path | None = None
-) -> Path | None:
+) -> tuple[Path, str] | None:
     """Resolve the exact session event-stream file for a session key.
 
     Uses the OpenClaw session index (``sessions.json``); the indexed
-    entry must carry BOTH a sessionId and a sessionFile, and the file
-    must exist. Any mismatch / missing index / missing file → None
-    (fail closed: unbound or ambiguous evidence never proves a route).
+    entry must carry BOTH a sessionId and a sessionFile (or at least a
+    sessionId the file is derived from), and the file must exist.
+    Returns ``(path, indexed_session_id)`` so the caller can require the
+    session stream's in-file ``type=session`` id to MATCH the indexed id
+    (R4 P0-1: a stale/inconsistent index must fail closed). Any
+    mismatch / missing index / missing file → None.
     """
     root = Path(sessions_root) if sessions_root else DEFAULT_SESSIONS_ROOT
     index = root / SESSIONS_INDEX_NAME
@@ -169,14 +172,48 @@ def resolve_session_file(
     if not isinstance(entry, dict):
         return None
     session_id = str(entry.get("sessionId") or "")
+    if not session_id:
+        # R4 P0-1: an indexed entry without a sessionId cannot bind the
+        # exact dispatch key to an unambiguous session → fail closed.
+        return None
     session_file = entry.get("sessionFile")
     if session_file:
         path = Path(str(session_file))
-    elif session_id:
-        path = root / f"{session_id}.jsonl"
     else:
+        path = root / f"{session_id}.jsonl"
+    if not path.is_file():
         return None
-    return path if path.is_file() else None
+    return path, session_id
+
+
+_ROUTING_EVENT_KEYS = frozenset(
+    {"type", "id", "provider", "modelId", "customType", "data", "message"}
+)
+_ROUTING_MESSAGE_KEYS = frozenset(
+    {"role", "provider", "model", "stopReason", "errorMessage"}
+)
+
+
+def _project_routing_fields(event: dict) -> dict:
+    """Project ONLY routing-relevant fields out of a parsed event
+    (R4 non-blocking: message content is never materialized — only
+    role/provider/model/stopReason/errorMessage routing metadata)."""
+    projected = {
+        key: event.get(key) for key in _ROUTING_EVENT_KEYS if key in event
+    }
+    message = projected.get("message")
+    if isinstance(message, dict):
+        projected["message"] = {
+            key: message.get(key)
+            for key in _ROUTING_MESSAGE_KEYS
+            if key in message
+        }
+    data = projected.get("data")
+    if isinstance(data, dict):
+        projected["data"] = {
+            key: data.get(key) for key in ("provider", "modelId") if key in data
+        }
+    return projected
 
 
 def _iter_events(session_file: Path):
@@ -192,7 +229,7 @@ def _iter_events(session_file: Path):
                 except json.JSONDecodeError:
                     continue
                 if isinstance(event, dict):
-                    yield event
+                    yield _project_routing_fields(event)
     except OSError:
         return
 
@@ -233,6 +270,7 @@ def prove_native_fallback_chain(
     session_file: Path,
     *,
     session_key: str,
+    expected_session_id: str = "",
 ) -> NativeFallbackProof | None:
     """Prove the ordered same-session K3→error→GLM fallback chain.
 
@@ -266,13 +304,13 @@ def prove_native_fallback_chain(
     error_type = ""
     switch_seen = False
     last_assistant: dict | None = None
-    session_id = ""
+    session_ids: set[str] = set()
 
     for event in events:
         if event.get("type") == "session":
             sid = str(event.get("id") or "")
             if sid:
-                session_id = sid
+                session_ids.add(sid)
 
         identity = _event_model_identity(event)
         if identity is not None and identity not in SANCTIONED_ROUTE_MODELS:
@@ -349,7 +387,15 @@ def prove_native_fallback_chain(
     if str(last_assistant.get("stopReason") or "") == "error":
         # the GLM leg itself ended in error → not a produced artifact
         return None
-    if not session_id:
+    if len(session_ids) != 1:
+        # zero or MULTIPLE conflicting type=session ids → ambiguous
+        # session identity → fail closed (R4 P0-1)
+        return None
+    session_id = next(iter(session_ids))
+    if expected_session_id and session_id != expected_session_id:
+        # the indexed sessionId does NOT match the session id inside the
+        # resolved file → stale/inconsistent index binding → fail
+        # closed (R4 P0-1: exact binding is index↔file, not file alone)
         return None
     return NativeFallbackProof(
         fallback_reason=error_reason,
@@ -385,7 +431,12 @@ def prove_native_fallback(
     carry a session event whose id matches the indexed sessionId.
     """
     del task_id, dispatch_id, attempt  # binding is via session_key
-    session_file = resolve_session_file(session_key, sessions_root)
-    if session_file is None:
+    resolved = resolve_session_file(session_key, sessions_root)
+    if resolved is None:
         return None
-    return prove_native_fallback_chain(session_file, session_key=session_key)
+    session_file, indexed_session_id = resolved
+    return prove_native_fallback_chain(
+        session_file,
+        session_key=session_key,
+        expected_session_id=indexed_session_id,
+    )
