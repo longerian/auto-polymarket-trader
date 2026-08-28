@@ -1154,8 +1154,15 @@ def test_r4_delegate_retry_round_writes_attempt2_sidecar(
     )
     assert record.status is DelegationStatus.COMPLETED_VALID
     assert record.fallback_layer is FallbackLayer.SEMANTIC_RETRY
-    attempt1 = _sidecar_path(runs_dir, "run-1", task_id, attempt=1)
-    attempt2 = _sidecar_path(runs_dir, "run-1", task_id, attempt=2)
+    # #112 R2 P0-2: sidecars are dispatch-scoped — resolve via the
+    # terminal record's durable occurrence identity
+    dispatch = record.dispatch_id
+    attempt1 = _sidecar_path(
+        runs_dir, "run-1", task_id, attempt=1, dispatch_id=dispatch
+    )
+    attempt2 = _sidecar_path(
+        runs_dir, "run-1", task_id, attempt=2, dispatch_id=dispatch
+    )
     assert attempt1.is_file() and attempt2.is_file()
     assert attempt1 != attempt2
     first = json.loads(attempt1.read_text(encoding="utf-8"))
@@ -1462,10 +1469,13 @@ def test_issue99_r2_relative_runs_dir_receipt_contract(tmp_path, monkeypatch):
         research_dir=research_dir,
     )
     # envelope (model-facing) got the ABSOLUTE path
+    # #112 R2 P0-2: the envelope file is dispatch-scoped
+    envelope_files = list((research_dir / ".staging").glob(
+        "epl-a-b.envelope.*.attempt-1.json"
+    ))
+    assert len(envelope_files) == 1
     envelope = json.loads(
-        (research_dir / ".staging" / "epl-a-b.envelope.attempt-1.json")
-        .read_text(encoding="utf-8")
-        .split("\n", 1)[1]
+        envelope_files[0].read_text(encoding="utf-8").split("\n", 1)[1]
     )
     assert Path(envelope["output_path"]).is_absolute()
 

@@ -31,17 +31,26 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from trader.delegation import (
+    DelegationRecord,
     DelegationStatus,
     FallbackLayer,
+    append_delegation_record,
     default_ledger_path,
     parse_ledger,
+    research_staging_path,
 )
 from trader.k3_dispatch import (
     GLM_FALLBACK_MODEL_REF,
     K3_MODEL_REF,
     SPAWN_SIDECAR_DIRNAME,
+    T24_DELEGATION_PHASE,
+    _merge_execution_identity,
+    _persist_pre_spawn_provenance,
+    _sidecar_path,
     candidate_has_valid_delegation_receipt,
     delegate_t24_candidate,
+    new_dispatch_id,
+    reconcile_terminal_accounting,
     spawn_specialist,
     t24_session_key,
     t24_task_id,
@@ -240,6 +249,332 @@ def test_issue112_regression3_normal_k3_stays_valid(tmp_path):
     )
 
 
+def _scoped_sidecar(runs_dir, run_id, task_id, dispatch_id, attempt):
+    """Dispatch-scoped attempt sidecar path (R2 P0-2)."""
+    return _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
+    )
+
+
+def _legacy_sidecar(runs_dir, run_id, task_id, attempt):
+    """Pre-#112-R2 legacy task+attempt sidecar path."""
+    return _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+
+
+def _k3_outcome():
+    return SimpleNamespace(
+        returncode=0,
+        effective_model=K3_MODEL_REF,
+        fallback_used=False,
+        fallback_layer=FallbackLayer.NONE,
+        fallback_reason=None,
+        raw_trace={},
+    )
+
+
+def _write_valid_staging(research_dir, candidate_key="epl-a-b"):
+    staging = research_staging_path(research_dir, candidate_key)
+    staging.parent.mkdir(parents=True, exist_ok=True)
+    staging.write_text(
+        json.dumps(_valid_research_payload("market-1")), encoding="utf-8"
+    )
+    return staging
+
+
+def _append_spawned_row(
+    runs_dir, run_id, task_id, *, attempt, dispatch_id, retry=False
+):
+    record = DelegationRecord(
+        task_id=task_id,
+        phase=T24_DELEGATION_PHASE,
+        subject_id="epl-a-b",
+        run_id=run_id,
+        workflow_id="wf-1",
+        requested_model=K3_MODEL_REF,
+        effective_model=(
+            GLM_FALLBACK_MODEL_REF if retry else K3_MODEL_REF
+        ),
+        status=DelegationStatus.SPAWNED,
+        fallback_used=retry,
+        fallback_layer=(
+            FallbackLayer.SEMANTIC_RETRY if retry else FallbackLayer.NONE
+        ),
+        dispatch_id=dispatch_id,
+        attempt=attempt,
+        started_at="2026-08-28T04:00:00+00:00",
+    )
+    append_delegation_record(
+        record, default_ledger_path(runs_dir, run_id)
+    )
+    return record
+
+
+# --- R2 P0-1: reconcile must apply the attempt-1 route matrix -------
+
+
+def test_issue112_r2_p01_reconcile_route_mismatch_never_promotes(tmp_path):
+    """ChatGPT R2 P0-1: crash AFTER the attempt-1 execution identity
+    (requested=K3, effective=GLM, fallback_used=false) and a valid
+    staged artifact are durable, but BEFORE the synchronous terminal
+    row: reconcile_terminal_accounting() must apply the SAME route
+    matrix as the live dispatch loop — quarantine the bytes, terminal
+    FAILED_PROVIDER with the truthful spawn_model_route_mismatch
+    class, no authoritative output, no valid receipt, and the
+    semantic-retry budget stays untouched (no #112 resurrection via
+    the crash window)."""
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    dispatch_id = new_dispatch_id()
+    _append_spawned_row(
+        runs_dir, "run-1", task_id, attempt=1, dispatch_id=dispatch_id
+    )
+    _persist_pre_spawn_provenance(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        authoritative_absent=True,
+        authoritative_stat=None,
+        attempt=1,
+        dispatch_id=dispatch_id,
+        requested_model=K3_MODEL_REF,
+    )
+    _merge_execution_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        outcome=SimpleNamespace(
+            returncode=0,
+            effective_model=GLM_FALLBACK_MODEL_REF,
+            fallback_used=False,
+            fallback_layer=FallbackLayer.NONE,
+            fallback_reason=None,
+            raw_trace={},
+        ),
+        attempt=1,
+        dispatch_id=dispatch_id,
+    )
+    _write_valid_staging(research_dir)
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "spawn_model_route_mismatch"
+    # truthful accounting: GLM executed, fallback NOT proven
+    assert record.effective_model == GLM_FALLBACK_MODEL_REF
+    assert record.fallback_used is False
+    assert record.fallback_layer is FallbackLayer.NONE
+    # never promoted, no receipt
+    assert record.output_artifact is None
+    assert not (research_dir / "epl-a-b.json").is_file()
+    assert not candidate_has_valid_delegation_receipt(
+        run_id="run-1",
+        candidate_key="epl-a-b",
+        runs_dir=runs_dir,
+        research_dir=research_dir,
+    )
+    # valid staged bytes quarantined as negative evidence, never unlinked
+    assert record.quarantine_artifacts
+    assert all(Path(p).is_file() for p in record.quarantine_artifacts)
+    # route mismatch is not a schema failure: retry budget untouched
+    rows = parse_ledger(default_ledger_path(runs_dir, "run-1"))
+    assert not any(
+        r.fallback_layer is FallbackLayer.SEMANTIC_RETRY for r in rows
+    )
+
+
+# --- R2 P0-2: occurrence-scoped durable identity ---------------------
+
+
+def _leave_legacy_attempt2_history(runs_dir, run_id, task_id):
+    """Simulate a pre-R2 occurrence that ran the GLM semantic retry
+    under the OLD naming: legacy attempt-2 sidecar with a GLM identity
+    plus durable semantic-retry ledger rows."""
+    sidecar = _legacy_sidecar(runs_dir, run_id, task_id, 2)
+    sidecar.parent.mkdir(parents=True, exist_ok=True)
+    sidecar.write_text(
+        json.dumps(
+            {
+                "task_id": task_id,
+                "returncode": 0,
+                "effective_model": GLM_FALLBACK_MODEL_REF,
+                "fallback_used": True,
+                "fallback_layer": FallbackLayer.NATIVE_PROVIDER.value,
+                "pre_spawn_authoritative_absent": True,
+                "attempt": 2,
+            }
+        ),
+        encoding="utf-8",
+    )
+    _append_spawned_row(
+        runs_dir,
+        run_id,
+        task_id,
+        attempt=2,
+        dispatch_id=new_dispatch_id(),
+        retry=True,
+    )
+
+
+def test_issue112_r2_p02_stale_retry_history_never_reconciles_new_occurrence(
+    tmp_path,
+):
+    """ChatGPT R2 P0-2: SAME runs_dir + SAME stable task + SAME
+    research lineage. Occurrence A leaves semantic-retry history (GLM
+    attempt-2 sidecar + retry SPAWNED rows). Occurrence B starts a
+    FRESH K3 attempt-1 and crashes after its identity + valid staging
+    are durable. Reconciling B must use B/a1 identity (K3, B's
+    dispatch-id/session-key) — never A's stale GLM attempt-2 identity
+    — and both occurrences' provenance must survive (no overwrite)."""
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+
+    # occurrence A: full lifecycle, K3 attempt-1 invalid → GLM retry
+    spawn_a = _RecordingSpawn(
+        [_k3_trace(), _glm_fallback_trace()],
+        [_INVALID_RESEARCH, json.dumps(_valid_research_payload("market-1"))],
+    )
+    record_a = delegate_t24_candidate(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+        spawn=spawn_a,
+    )
+    assert record_a.status is DelegationStatus.COMPLETED_VALID
+    dispatch_a = spawn_a.calls[0]["dispatch_id"]
+    # pre-R2-format history: legacy attempt-2 sidecar + retry SPAWNED
+    # rows (what the #112 production lineage actually looks like)
+    _leave_legacy_attempt2_history(runs_dir, "run-1", task_id)
+    # candidate returns to pending for the re-dispatch
+    (research_dir / "epl-a-b.json").unlink()
+
+    # occurrence B: fresh K3 attempt-1, crash AFTER durable execution
+    # identity + valid staging, BEFORE the terminal row
+    dispatch_b = new_dispatch_id()
+    _append_spawned_row(
+        runs_dir, "run-1", task_id, attempt=1, dispatch_id=dispatch_b
+    )
+    session_b = t24_session_key(task_id, dispatch_b, 1)
+    _persist_pre_spawn_provenance(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        authoritative_absent=True,
+        authoritative_stat=None,
+        attempt=1,
+        dispatch_id=dispatch_b,
+        requested_model=K3_MODEL_REF,
+        session_key=session_b,
+    )
+    _merge_execution_identity(
+        runs_dir=runs_dir,
+        run_id="run-1",
+        task_id=task_id,
+        outcome=_k3_outcome(),
+        attempt=1,
+        dispatch_id=dispatch_b,
+    )
+    _write_valid_staging(research_dir)
+
+    record_b = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    # reconciled with B/a1 identity: K3 clean attempt, promoted as such
+    assert record_b.status is DelegationStatus.COMPLETED_VALID
+    assert record_b.effective_model == K3_MODEL_REF
+    assert record_b.fallback_used is False
+    assert record_b.fallback_layer is FallbackLayer.NONE
+    assert record_b.dispatch_id == dispatch_b
+    assert (research_dir / "epl-a-b.json").is_file()
+    # recovery used the CURRENT occurrence's session key
+    b_sidecar = json.loads(
+        _scoped_sidecar(runs_dir, "run-1", task_id, dispatch_b, 1)
+        .read_text(encoding="utf-8")
+    )
+    assert b_sidecar["session_key"] == session_b
+    # both occurrences' provenance auditable, never overwritten
+    a1 = _scoped_sidecar(runs_dir, "run-1", task_id, dispatch_a, 1)
+    a2 = _scoped_sidecar(runs_dir, "run-1", task_id, dispatch_a, 2)
+    legacy_a2 = _legacy_sidecar(runs_dir, "run-1", task_id, 2)
+    b1 = _scoped_sidecar(runs_dir, "run-1", task_id, dispatch_b, 1)
+    assert a1.is_file() and a2.is_file() and legacy_a2.is_file() and b1.is_file()
+    payloads = {
+        p: json.loads(p.read_text(encoding="utf-8"))
+        for p in (a1, a2, legacy_a2, b1)
+    }
+    assert payloads[a1]["effective_model"] == K3_MODEL_REF
+    assert (
+        payloads[a2]["effective_model"] == GLM_FALLBACK_MODEL_REF
+    )
+    assert payloads[b1]["effective_model"] == K3_MODEL_REF
+    assert payloads[b1]["session_key"] != payloads[a2].get(
+        "session_key", ""
+    )
+
+
+def test_issue112_r2_p02_hardkill_before_provenance_fails_closed(tmp_path):
+    """ChatGPT R2 P0-2 hard-kill window: the new SPAWNED intent row
+    (dispatch B) is durable but the process dies BEFORE
+    _persist_pre_spawn_provenance() writes B's scoped sidecar, while
+    the previous occurrence's legacy sidecars still exist. Reconcile
+    must NOT resurrect the stale occurrence identity — identity is
+    unknown for B → fail closed (quarantine + FAILED_PROVIDER), never
+    promote, never read A's sidecar."""
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
+    task_id = t24_task_id("run-1", "epl-a-b")
+    _leave_legacy_attempt2_history(runs_dir, "run-1", task_id)
+    # also seed the legacy attempt-1 sidecar (stale K3 identity of A)
+    legacy_a1 = _legacy_sidecar(runs_dir, "run-1", task_id, 1)
+    legacy_a1.parent.mkdir(parents=True, exist_ok=True)
+    legacy_a1.write_text(
+        json.dumps(
+            {
+                "task_id": task_id,
+                "returncode": 0,
+                "effective_model": K3_MODEL_REF,
+                "fallback_used": False,
+                "fallback_layer": FallbackLayer.NONE.value,
+                "pre_spawn_authoritative_absent": True,
+                "attempt": 1,
+            }
+        ),
+        encoding="utf-8",
+    )
+    # occurrence B SPAWNED row durable, killed BEFORE provenance write
+    dispatch_b = new_dispatch_id()
+    _append_spawned_row(
+        runs_dir, "run-1", task_id, attempt=1, dispatch_id=dispatch_b
+    )
+    _write_valid_staging(research_dir)
+
+    record = reconcile_terminal_accounting(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=_candidate(),
+        research_dir=research_dir,
+        runs_dir=runs_dir,
+    )
+    assert record.status is DelegationStatus.FAILED_PROVIDER
+    assert record.error_class == "reconciled_identity_unknown"
+    assert record.output_artifact is None
+    assert not (research_dir / "epl-a-b.json").is_file()
+    assert record.quarantine_artifacts
+    assert all(Path(p).is_file() for p in record.quarantine_artifacts)
+
+
 # --- 4. session isolation across occurrences ------------------------------
 
 
@@ -248,12 +583,17 @@ def test_issue112_regression4_same_task_occurrences_get_distinct_sessions(
 ):
     """The stable ledger task_id stays identical, but two physical
     occurrences of delegate_t24_candidate() for that same task must
-    spawn with distinct OpenClaw session identities."""
+    spawn with distinct OpenClaw session identities. R2 strengthening:
+    both occurrences now share ONE real lineage (same runs_dir +
+    research_dir + run_id) so the sidecar/provenance overwrite hazard
+    is exercised — each occurrence's attempt-1 sidecar must survive
+    the later occurrence (dispatch-scoped, never overwritten)."""
     task_id = t24_task_id("run-1", "epl-a-b")
+    runs_dir = tmp_path / "runs"
+    research_dir = tmp_path / "research"
     seen_sessions = []
+    dispatch_ids = []
     for occurrence in range(2):
-        # fresh state per occurrence (a later batch re-dispatches)
-        base = tmp_path / f"occ{occurrence}"
         spawn = _RecordingSpawn(
             [_k3_trace()], [json.dumps(_valid_research_payload("market-1"))]
         )
@@ -261,8 +601,8 @@ def test_issue112_regression4_same_task_occurrences_get_distinct_sessions(
             run_id="run-1",
             workflow_id="wf-1",
             candidate=_candidate(),
-            research_dir=base / "research",
-            runs_dir=base / "runs",
+            research_dir=research_dir,
+            runs_dir=runs_dir,
             spawn=spawn,
         )
         call = spawn.calls[0]
@@ -272,12 +612,27 @@ def test_issue112_regression4_same_task_occurrences_get_distinct_sessions(
         seen_sessions.append(
             t24_session_key(task_id, call["dispatch_id"], call["attempt"])
         )
+        dispatch_ids.append(call["dispatch_id"])
+        # candidate returns to pending between occurrences
+        (research_dir / "epl-a-b.json").unlink()
     assert seen_sessions[0] != seen_sessions[1]
+    assert dispatch_ids[0] != dispatch_ids[1]
     # session keys are attempt-scoped, not the bare stable task id
     for key in seen_sessions:
         assert key.startswith("agent:polymarket-specialist:")
         assert key != f"agent:polymarket-specialist:{task_id}"
         assert ":a1" in key
+    # shared lineage: BOTH occurrences' attempt-1 provenance survives
+    sidecars = [
+        _scoped_sidecar(runs_dir, "run-1", task_id, d, 1)
+        for d in dispatch_ids
+    ]
+    assert all(s.is_file() for s in sidecars)
+    payloads = [
+        json.loads(s.read_text(encoding="utf-8")) for s in sidecars
+    ]
+    assert payloads[0]["dispatch_id"] != payloads[1]["dispatch_id"]
+    assert payloads[0]["session_key"] != payloads[1]["session_key"]
 
 
 def test_issue112_spawn_specialist_cli_uses_attempt_scoped_session_key(tmp_path):
@@ -385,8 +740,11 @@ def test_issue112_regression6_per_attempt_schema_provenance_survives(tmp_path):
 
     descriptor = research_schema_descriptor()
     provenance = {}
+    dispatch_id = spawn.calls[0]["dispatch_id"]
     for attempt, requested in ((1, K3_MODEL_REF), (2, GLM_FALLBACK_MODEL_REF)):
-        sidecar = _sidecar(runs_dir, "run-1", task_id, attempt)
+        sidecar = _scoped_sidecar(
+            runs_dir, "run-1", task_id, dispatch_id, attempt
+        )
         assert sidecar.is_file(), f"attempt {attempt} sidecar missing"
         payload = json.loads(sidecar.read_text(encoding="utf-8"))
         assert payload["requested_model"] == requested

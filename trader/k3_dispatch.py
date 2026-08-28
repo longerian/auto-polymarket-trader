@@ -190,39 +190,75 @@ def _sidecar_path(
     task_id: str,
     *,
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> Path:
-    """Attempt-scoped sidecar path (R4 P0).
+    """Attempt-scoped sidecar path (R4 P0; #112 R2 P0-2 dispatch-scoped).
 
     Every dispatch round writes its own sidecar — the initial K3
     round is ``attempt=1`` and the GLM semantic retry is
     ``attempt=2``. The old single ``<task_id>.json`` sidecar aliased
     both rounds into one file, leaving a crash window where a stale
     K3 identity could validate/promote a GLM retry artifact.
+
+    Issue #112 R2 P0-2: when the physical occurrence is durably
+    identified (dispatch_id from the ledger SPAWNED row), the sidecar
+    is DISPATCH-SCOPED —
+    ``<task_id>.<dispatch_id>.attempt<n>.json`` — so a later
+    occurrence of the SAME stable task can never overwrite the
+    previous occurrence's provenance, and reconcile can select the
+    current dangling occurrence's identity by its durable dispatch
+    id. The legacy task+attempt shape is kept only for rows/sidecars
+    written before the dispatch-id existed.
     """
-    suffix = "" if attempt <= 1 else f".attempt{attempt}"
+    if dispatch_id:
+        name = f"{task_id}.{dispatch_id}.attempt{max(1, attempt)}.json"
+    else:
+        suffix = "" if attempt <= 1 else f".attempt{attempt}"
+        name = f"{task_id}{suffix}.json"
     return (
         Path(runs_dir)
         / run_id
         / SPAWN_SIDECAR_DIRNAME
-        / f"{task_id}{suffix}.json"
+        / name
     )
 
 
-def _reconcile_spawn_intent(task_id: str, records) -> tuple[bool, int]:
-    """Durable dispatch intent for one task (R4 P0).
+def _reconcile_spawn_intent(
+    task_id: str, records
+) -> tuple[bool, int, str | None]:
+    """Derive the CURRENT dangling occurrence's attempt identity.
 
-    A SPAWNED row with ``fallback_layer=semantic_retry`` proves a
-    semantic-retry dispatch round exists, regardless of sidecar
-    state. Returns ``(semantic_retry_intent, retry_attempt)`` where
-    retry_attempt is 2 when a retry round was dispatched.
+    Issue #112 R2 P0-2: the durable SPAWNED row now carries the
+    physical occurrence identity (``dispatch_id`` + ``attempt``), so
+    the current dangling round is read DIRECTLY from that row. The
+    legacy fallback (rows without an attempt field) keeps the old
+    heuristic — a semantic-retry SPAWNED row anywhere in the task's
+    history proves a retry round was dispatched — but for NEW rows
+    the cross-occurrence ``any(...)`` scan is forbidden: a prior
+    occurrence's retry history must never relabel a fresh attempt-1
+    crash as a semantic-retry round. Returns
+    ``(semantic_retry_intent, attempt, dispatch_id)``.
     """
+    spawned = records[-1] if records else None
+    attempt = getattr(spawned, "attempt", None) if spawned else None
+    dispatch_id = getattr(spawned, "dispatch_id", None) if spawned else None
+    if attempt is not None:
+        retry_intent = bool(
+            attempt >= 2
+            or (
+                spawned.fallback_layer  # type: ignore[union-attr]
+                is FallbackLayer.SEMANTIC_RETRY
+            )
+        )
+        return retry_intent, int(attempt), dispatch_id
+    # legacy rows (pre-dispatch-id ledger history)
     retry_intent = any(
         r.task_id == task_id
         and r.status is DelegationStatus.SPAWNED
         and r.fallback_layer is FallbackLayer.SEMANTIC_RETRY
         for r in records
     )
-    return retry_intent, (2 if retry_intent else 1)
+    return retry_intent, (2 if retry_intent else 1), None
 
 
 def _default_git_head() -> str:
@@ -298,6 +334,7 @@ def build_t24_envelope(
     git_head: Callable[[], str] | None = None,
     context_manifest: dict | None = None,
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> tuple[str, Path]:
     """Deterministically render the Phase 1 envelope for one candidate.
 
@@ -383,10 +420,19 @@ def build_t24_envelope(
         "context_manifest": manifest,
     }
     lines = [_ENVELOPE_HEADER, json.dumps(envelope, indent=2, sort_keys=True)]
-    msg_path = (
-        staging.parent
-        / f"{candidate.candidate_key}.envelope.attempt-{max(1, attempt)}.json"
-    )
+    # Issue #112 R2 P0-2: the exact producer payload is DISPATCH-scoped
+    # — the same stable task's later occurrence never overwrites the
+    # previous occurrence's a1/a2 envelope (provenance stays auditable).
+    if dispatch_id:
+        envelope_name = (
+            f"{candidate.candidate_key}.envelope.{dispatch_id}"
+            f".attempt-{max(1, attempt)}.json"
+        )
+    else:
+        envelope_name = (
+            f"{candidate.candidate_key}.envelope.attempt-{max(1, attempt)}.json"
+        )
+    msg_path = staging.parent / envelope_name
     msg_path.parent.mkdir(parents=True, exist_ok=True)
     msg_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return task_id, msg_path
@@ -536,6 +582,7 @@ def _persist_spawn_identity(
     task_id: str,
     outcome: SpawnOutcome,
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> None:
     """Durably record the actual spawn execution identity (R1 P1-4).
 
@@ -544,7 +591,7 @@ def _persist_spawn_identity(
     never be mistaken for the identity of a GLM retry artifact.
     """
     sidecar = _sidecar_path(
-        runs_dir, run_id, task_id, attempt=attempt
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
     )
     sidecar.parent.mkdir(parents=True, exist_ok=True)
     layer = outcome.fallback_layer
@@ -570,9 +617,17 @@ def _load_spawn_identity(
     task_id: str,
     *,
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> dict | None:
+    # Issue #112 R2 P0-2: when the occurrence is durably identified
+    # (dispatch_id from the dangling SPAWNED row), ONLY that
+    # occurrence's dispatch-scoped sidecar is a valid identity source.
+    # A missing scoped sidecar (hard kill between the SPAWNED ledger
+    # append and _persist_pre_spawn_provenance) must fail closed as
+    # identity-unknown — NEVER fall back to the legacy task+attempt
+    # path, which may hold a PRIOR occurrence's stale identity.
     sidecar = _sidecar_path(
-        runs_dir, run_id, task_id, attempt=attempt
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
     )
     if not sidecar.is_file():
         return None
@@ -615,7 +670,9 @@ def _persist_pre_spawn_provenance(
     ``reconcile_terminal_accounting`` inferring COMPLETED_VALID from
     ``final_path + trusted identity`` alone.
     """
-    sidecar = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    sidecar = _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
+    )
     sidecar.parent.mkdir(parents=True, exist_ok=True)
     payload: dict[str, object] = {
         "pre_spawn_authoritative_absent": bool(authoritative_absent),
@@ -651,13 +708,16 @@ def _merge_execution_identity(
     task_id: str,
     outcome: "SpawnOutcome",
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> None:
     """R2 P0-3b: merge the execution identity INTO the attempt sidecar
     that already holds the pre-spawn provenance — never overwrite/drop
     the provenance fields. Missing sidecar (unexpected) falls back to
     writing identity-only content, which reconcile treats as
     provenance-unknown (fail closed)."""
-    sidecar = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    sidecar = _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
+    )
     payload: dict[str, object] = {}
     if sidecar.is_file():
         try:
@@ -691,13 +751,16 @@ def _mark_attempt_recovery(
     run_id: str,
     task_id: str,
     attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> None:
     """R2 observability: flag that the terminal artifact for this
     attempt arrived via defensive authoritative-miswrite recovery
     instead of the normal staging path. Machine-readable provenance
     (NOT a new terminal status) so canaries can assert
     ``artifact_recovery_used == 0`` before #90 resumes."""
-    sidecar = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    sidecar = _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
+    )
     payload: dict[str, object] = {}
     if sidecar.is_file():
         try:
@@ -723,11 +786,45 @@ def attempt_recovery_used(
 ) -> bool:
     """True when the attempt sidecar flags artifact recovery (#99
     machine-readable recovery provenance, consumed by k3-dispatch
-    output and canary acceptance)."""
-    identity = _load_spawn_identity(
-        runs_dir, run_id, task_id, attempt=attempt
-    )
-    return bool(identity and identity.get("artifact_recovery_used"))
+    output and canary acceptance). Dispatch-scoped sidecars of any
+    occurrence are included (#112 R2 P0-2)."""
+    for sidecar in _iter_attempt_sidecars(
+        runs_dir, run_id, task_id, attempt
+    ):
+        try:
+            payload = json.loads(sidecar.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        if isinstance(payload, dict) and payload.get(
+            "artifact_recovery_used"
+        ):
+            return True
+    return False
+
+
+def _iter_attempt_sidecars(
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    attempt: int,
+) -> list[Path]:
+    """Existing sidecar files for one (task, attempt) — dispatch-scoped
+    (#112 R2 P0-2: one file per physical occurrence) plus the legacy
+    task+attempt path. Aggregated read used by the canary-facing
+    recovery flags, which must observe any occurrence's attempt."""
+    attempt = max(1, attempt)
+    sidecar_dir = Path(runs_dir) / run_id / SPAWN_SIDECAR_DIRNAME
+    found: list[Path] = []
+    if sidecar_dir.is_dir():
+        found.extend(
+            sorted(
+                sidecar_dir.glob(f"{task_id}.*.attempt{attempt}.json")
+            )
+        )
+    legacy = _sidecar_path(runs_dir, run_id, task_id, attempt=attempt)
+    if legacy.is_file() and legacy not in found:
+        found.append(legacy)
+    return found
 
 
 def task_recovery_used(
@@ -744,12 +841,21 @@ def task_recovery_used(
     authoritative miswrite recovery followed by a clean attempt-2
     staging success still counts as recovery-used for rollout
     acceptance."""
-    return any(
-        attempt_recovery_used(
-            runs_dir=runs_dir, run_id=run_id, task_id=task_id, attempt=a
-        )
-        for a in (1, 2)
-    )
+    for attempt in (1, 2):
+        for sidecar in _iter_attempt_sidecars(
+            runs_dir, run_id, task_id, attempt
+        ):
+            try:
+                payload = json.loads(
+                    sidecar.read_text(encoding="utf-8")
+                )
+            except (json.JSONDecodeError, OSError):
+                continue
+            if isinstance(payload, dict) and payload.get(
+                "artifact_recovery_used"
+            ):
+                return True
+    return False
 
 
 def _spawn_wrapped(
@@ -850,6 +956,7 @@ def delegate_t24_candidate(
         research_dir=research_dir,
         time_budget_seconds=time_budget_seconds,
         now=now,
+        dispatch_id=dispatch_id,
     )
 
     # 1. durable intent BEFORE dispatch (#96: no silent spawn skip).
@@ -863,6 +970,8 @@ def delegate_t24_candidate(
             requested_model=K3_MODEL_REF,
             effective_model=K3_MODEL_REF,
             status=DelegationStatus.SPAWNED,
+            dispatch_id=dispatch_id,
+            attempt=1,
             started_at=utc_now_iso(),
         ),
         ledger,
@@ -910,6 +1019,7 @@ def delegate_t24_candidate(
         task_id=task_id,
         outcome=outcome,
         attempt=1,
+        dispatch_id=dispatch_id,
     )
     # R2 P1-3: the #77 amendment §4 fallback state machine runs the
     # SAME deterministic lifecycle for the one GLM semantic retry —
@@ -1035,6 +1145,7 @@ def delegate_t24_candidate(
                 run_id=run_id,
                 task_id=task_id,
                 attempt=2 if semantic_retry_used else 1,
+                dispatch_id=dispatch_id,
             )
         if not staging.is_file():
             terminal_status = DelegationStatus.COMPLETED_INVALID
@@ -1128,6 +1239,8 @@ def delegate_t24_candidate(
                     validation_result="invalid",
                     error_class="schema_invalid_semantic_retry",
                     started_at=utc_now_iso(),
+                    dispatch_id=dispatch_id,
+                    attempt=2,
                 ),
                 ledger,
             )
@@ -1143,6 +1256,7 @@ def delegate_t24_candidate(
                 now=now,
                 model_ref=GLM_FALLBACK_MODEL_REF,
                 attempt=2,
+                dispatch_id=dispatch_id,
             )
             # R2 P0-3b: attempt-2 pre-spawn provenance — snapshot taken
             # at the retry dispatch boundary.
@@ -1184,6 +1298,7 @@ def delegate_t24_candidate(
                 task_id=task_id,
                 outcome=outcome,
                 attempt=2,
+                dispatch_id=dispatch_id,
             )
             effective = outcome.effective_model or GLM_FALLBACK_MODEL_REF
             fallback_used = True
@@ -1286,6 +1401,8 @@ def delegate_t24_candidate(
         subject_id=candidate.candidate_key,
         run_id=run_id,
         workflow_id=workflow_id,
+        dispatch_id=dispatch_id,
+        attempt=2 if semantic_retry_used else 1,
         requested_model=K3_MODEL_REF,
         effective_model=effective or K3_MODEL_REF,
         status=terminal_status,
@@ -1494,17 +1611,39 @@ def reconcile_terminal_accounting(
     # sidecar is no longer a valid identity source when a retry was
     # dispatched, and an attempt-scoped missing/untrustworthy
     # identity fails closed — never a K3 success.
-    semantic_retry_intent, attempt = _reconcile_spawn_intent(
-        task_id, records
+    # Issue #112 R2 P0-2: the CURRENT dangling occurrence's identity
+    # (attempt + dispatch id) comes from the latest SPAWNED row —
+    # never from cross-occurrence task history. The dispatch-scoped
+    # sidecar is then the ONLY identity source; a missing scoped
+    # sidecar fails closed as identity-unknown (a prior occurrence's
+    # legacy sidecar must never be resurrected for this occurrence).
+    semantic_retry_intent, attempt, occurrence_dispatch_id = (
+        _reconcile_spawn_intent(task_id, records)
     )
     identity = _load_spawn_identity(
-        runs_dir, run_id, task_id, attempt=attempt
+        runs_dir, run_id, task_id, attempt=attempt,
+        dispatch_id=occurrence_dispatch_id,
     )
     retry_violation = False
+    # Issue #112 R2 P0-1: reconciliation applies the SAME attempt-1
+    # route matrix as the synchronous dispatch loop BEFORE any
+    # validation/promote. A dangling attempt-1 occurrence whose
+    # durable sidecar records GLM execution with NO fallback proof
+    # (the exact #112 canary defect) must be quarantined + failed
+    # closed with the truthful spawn_model_route_mismatch class — it
+    # must never be laundered into COMPLETED_VALID / reconciled_promoted.
+    route_mismatch = (
+        not semantic_retry_intent
+        and identity is not None
+        and str(identity.get("effective_model") or "")
+        == GLM_FALLBACK_MODEL_REF
+        and not bool(identity.get("fallback_used"))
+    )
     identity_trusted = (
         identity is not None
         and str(identity.get("effective_model") or "")
         in (K3_MODEL_REF, GLM_FALLBACK_MODEL_REF)
+        and not route_mismatch
     )
     if semantic_retry_intent and identity_trusted:
         effective_model = str(identity["effective_model"])
@@ -1571,6 +1710,8 @@ def reconcile_terminal_accounting(
             subject_id=candidate.candidate_key,
             run_id=run_id,
             workflow_id=workflow_id,
+            dispatch_id=occurrence_dispatch_id,
+            attempt=attempt,
             requested_model=K3_MODEL_REF,
             effective_model=UNKNOWN_IDENTITY_MODEL_REF,
             status=status,
@@ -1611,14 +1752,20 @@ def reconcile_terminal_accounting(
                     if identity is not None
                     else UNKNOWN_IDENTITY_MODEL_REF
                 ),
-                error_class="reconciled_identity_untrusted",
+                error_class=(
+                    "spawn_model_route_mismatch"
+                    if route_mismatch
+                    else "reconciled_identity_untrusted"
+                ),
             )
             if _q is not None:
                 quarantine_artifacts.append(str(_q))
                 quarantine_artifact = _q
         status = DelegationStatus.FAILED_PROVIDER
         error_class = (
-            "semantic_retry_model_violation"
+            "spawn_model_route_mismatch"
+            if route_mismatch
+            else "semantic_retry_model_violation"
             if retry_violation
             else "reconciled_identity_untrusted"
         )
@@ -1630,8 +1777,17 @@ def reconcile_terminal_accounting(
             subject_id=candidate.candidate_key,
             run_id=run_id,
             workflow_id=workflow_id,
+            dispatch_id=occurrence_dispatch_id,
+            attempt=attempt,
             requested_model=K3_MODEL_REF,
-            effective_model=UNKNOWN_IDENTITY_MODEL_REF,
+            # truthful identity on the route-mismatch path: GLM
+            # executed, fallback NOT proven (never the unknown marker
+            # and never a fabricated K3 identity)
+            effective_model=(
+                GLM_FALLBACK_MODEL_REF
+                if route_mismatch
+                else UNKNOWN_IDENTITY_MODEL_REF
+            ),
             status=status,
             fallback_used=False,
             fallback_layer=FallbackLayer.NONE,
@@ -1689,6 +1845,7 @@ def reconcile_terminal_accounting(
                 run_id=run_id,
                 task_id=task_id,
                 attempt=attempt,
+                dispatch_id=occurrence_dispatch_id,
             )
             # deterministic recovery: route the file back through the
             # SAME staging validation/promote path — never accept it
@@ -1794,6 +1951,8 @@ def reconcile_terminal_accounting(
         subject_id=candidate.candidate_key,
         run_id=run_id,
         workflow_id=workflow_id,
+        dispatch_id=occurrence_dispatch_id,
+        attempt=attempt,
         requested_model=K3_MODEL_REF,
         effective_model=effective,
         status=status,
