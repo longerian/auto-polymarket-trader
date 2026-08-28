@@ -166,6 +166,9 @@ class _SessionEvidenceSpawn:
         traces: list[dict] | None = None,
         key_suffix: str = "",
         index_session_id: str | None = None,
+        index_key_transform=None,
+        index_case_twin: bool = False,
+        dead_case_variant: bool = False,
     ):
         self.events = events
         self.payloads = list(payloads)
@@ -173,6 +176,9 @@ class _SessionEvidenceSpawn:
         self.traces = list(traces or [])
         self.key_suffix = key_suffix
         self.index_session_id = index_session_id
+        self.index_key_transform = index_key_transform
+        self.index_case_twin = index_case_twin
+        self.dead_case_variant = dead_case_variant
         self.calls: list[dict] = []
 
     def __call__(self, *, task_id, message_path, timeout_seconds, **kwargs):
@@ -209,18 +215,28 @@ class _SessionEvidenceSpawn:
         if self.key_suffix:
             session_key = session_key + self.key_suffix
         indexed_session_id = self.index_session_id or file_session_id
-        index = self.sessions_root / "sessions.json"
-        index.write_text(
-            json.dumps(
-                {
-                    session_key: {
-                        "sessionId": indexed_session_id,
-                        "sessionFile": str(session_file),
-                    }
-                }
-            ),
-            encoding="utf-8",
+        index_key = (
+            self.index_key_transform(session_key)
+            if self.index_key_transform
+            else session_key
         )
+        index_payload = {
+            index_key: {
+                "sessionId": indexed_session_id,
+                "sessionFile": str(session_file),
+            }
+        }
+        if self.index_case_twin and index_key.upper() != index_key:
+            # a SECOND index key differing only by case → ambiguous
+            index_payload[index_key.upper()] = index_payload[index_key]
+        if self.dead_case_variant and index_key.lower() != index_key:
+            # a case-fold twin pointing at a non-existent session file
+            index_payload[index_key.lower()] = {
+                "sessionId": "sess-dead",
+                "sessionFile": str(self.sessions_root / "sess-dead.jsonl"),
+            }
+        index = self.sessions_root / "sessions.json"
+        index.write_text(json.dumps(index_payload), encoding="utf-8")
         payload = self.payloads[min(idx, len(self.payloads) - 1)]
         if payload is not None:
             envelope = json.loads(
