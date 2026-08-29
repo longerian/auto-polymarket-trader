@@ -465,11 +465,15 @@ def finalize_daily_run(
     # CHECKPOINTED (``frozen-snapshots.json``) BEFORE the v1 pass so a
     # crash at ANY later stage recovers the SAME identities by id —
     # exactly-once across the whole finalize flow.
-    frozen_snapshots: dict[str, tuple[int, datetime, FootballMarket] | None] = {}
+    frozen_context: _FrozenDecisionContext | None = None
     if v2_enabled:
-        frozen_snapshots = _resolve_frozen_snapshots(
-            storage, run_dir, manifest
+        frozen_context = _resolve_frozen_snapshots(
+            storage, run_dir, manifest, config=config, now=now
         )
+        _verify_frozen_config_revision(frozen_context, config)
+    frozen_snapshots = (
+        frozen_context.snapshots if frozen_context is not None else {}
+    )
     decisions = tuple(
         _finalize_candidate(
             storage=storage,
@@ -503,6 +507,10 @@ def finalize_daily_run(
         # using the SAVED market snapshot from storage — the daily
         # finalize is the production entrypoint; results are
         # persisted next to the plan as ``v2-decisions.json``.
+        # R8 (P0-1): the pass runs under the ORIGINALLY frozen
+        # decision context (decision_ts + reference equity) even on
+        # the first attempt — the checkpoint is the single source of
+        # truth for the immutable A/B decision context.
         _atomic_write(
             run_dir / "v2-decisions.json",
             json.dumps(
@@ -512,7 +520,21 @@ def finalize_daily_run(
                     runs_dir=Path(runs_dir),
                     run_dir=run_dir,
                     manifest=manifest,
-                    now=now,
+                    now=(
+                        frozen_context.decision_ts
+                        if frozen_context is not None
+                        and frozen_context.decision_ts is not None
+                        else now
+                    ),
+                    equity=(
+                        frozen_context.equity
+                        if frozen_context is not None
+                        else None
+                    ),
+                    _equity_frozen=(
+                        frozen_context is not None
+                        and frozen_context.equity_known
+                    ),
                     frozen_snapshots=frozen_snapshots,
                 ),
                 indent=2,
@@ -544,62 +566,182 @@ def _research_lineage_id(research_path: Path) -> str:
 
 
 def _resolve_frozen_snapshots(
-    storage, run_dir: Path, manifest: "DailyManifest"
-) -> dict[str, tuple[int, datetime, FootballMarket] | None]:
-    """R7 (PR #118, finalize crash recovery): resolve the frozen
-    snapshot identity per candidate ONCE and CHECKPOINT it on disk
-    before the v1 pass runs.
+    storage,
+    run_dir: Path,
+    manifest: "DailyManifest",
+    *,
+    config: Any = None,
+    now: datetime | None = None,
+) -> "_FrozenDecisionContext":
+    """R7 + R8-P0-1 (PR #118, finalize crash recovery): resolve the
+    frozen snapshot identity per candidate ONCE and CHECKPOINT the
+    COMPLETE immutable decision context on disk before the v1 pass
+    runs: decision_ts + frozen snapshot ids + reference equity +
+    strategy_v2 config revision.
 
     If a checkpoint already exists (an earlier attempt crashed at any
-    stage), the identities are recovered BY ID — a newer snapshot
-    written in between can never fork the books or shift the lineage.
+    stage), the identities are recovered BY ID and the ORIGINAL
+    decision_ts/equity/config revision are reused — a newer snapshot,
+    a changed account equity, or a delayed retry time can never fork
+    the books or shift the lineage; a drifted config revision fails
+    closed (see ``_verify_frozen_config_revision``), never silently
+    recomputed.
     """
     checkpoint = run_dir / "frozen-snapshots.json"
     if checkpoint.is_file():
         data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and "snapshots" in data:
+            # R8 P0-1 checkpoint: the full immutable decision context
+            decision_ts = (
+                datetime.fromisoformat(data["decision_ts"])
+                if data.get("decision_ts")
+                else None
+            )
+            equity = (
+                Decimal(str(data["equity"]))
+                if data.get("equity") is not None
+                else None
+            )
+            config_revision = data.get("config_revision")
+            entries = data["snapshots"]
+            equity_known = True
+        else:
+            # legacy R7 checkpoint: snapshot ids only — the decision
+            # context was not frozen; callers fall back conservatively
+            decision_ts = None
+            equity = None
+            config_revision = None
+            entries = data
+            equity_known = False
         frozen: dict[str, tuple[int, datetime, FootballMarket] | None] = {}
         for candidate in manifest.candidates:
-            entry = data.get(candidate.candidate_key)
+            entry = entries.get(candidate.candidate_key)
             frozen[candidate.candidate_key] = (
                 None
                 if entry is None
                 else storage.market_snapshot_by_id(int(entry["snapshot_id"]))
             )
-        return frozen
+        return _FrozenDecisionContext(
+            decision_ts=decision_ts,
+            equity=equity,
+            equity_known=equity_known,
+            config_revision=config_revision,
+            snapshots=frozen,
+        )
+    account = storage.latest_account_snapshot()
+    equity = (
+        Decimal(str(account["equity"]))
+        if account is not None and account["equity"] is not None
+        else None
+    )
+    config_revision = None
+    if config is not None and getattr(config, "strategy_v2", None) is not None:
+        from trader.config import strategy_v2_config_revision
+
+        config_revision = strategy_v2_config_revision(config.strategy_v2)
     frozen = {}
-    payload: dict[str, dict | None] = {}
+    payload: dict[str, Any] = {
+        "decision_ts": now.isoformat() if now is not None else None,
+        "equity": None if equity is None else str(equity),
+        "config_revision": config_revision,
+        "snapshots": {},
+    }
     for candidate in manifest.candidates:
         try:
             snapshot = storage.latest_market_snapshot(candidate.market_id)
-            payload[candidate.candidate_key] = {"snapshot_id": snapshot[0]}
+            payload["snapshots"][candidate.candidate_key] = {
+                "snapshot_id": snapshot[0]
+            }
         except LookupError:
             snapshot = None
-            payload[candidate.candidate_key] = None
+            payload["snapshots"][candidate.candidate_key] = None
         frozen[candidate.candidate_key] = snapshot
     _atomic_write(checkpoint, json.dumps(payload, sort_keys=True) + "\n")
-    return frozen
+    return _FrozenDecisionContext(
+        decision_ts=now,
+        equity=equity,
+        equity_known=True,
+        config_revision=config_revision,
+        snapshots=frozen,
+    )
+
+
+def _verify_frozen_config_revision(
+    context: "_FrozenDecisionContext", config: Any
+) -> None:
+    """R8 (PR #118, P0-1): fail closed when the decision-affecting
+    strategy_v2 configuration drifted between the frozen decision
+    context and this attempt — a silent recomputation would produce a
+    DIFFERENT A/B decision under a new revision."""
+    if context.config_revision is None:
+        return
+    from trader.config import strategy_v2_config_revision
+
+    current = strategy_v2_config_revision(config.strategy_v2)
+    if current != context.config_revision:
+        raise ValueError(
+            "strategy_v2 config revision drifted since the frozen "
+            f"decision context (checkpoint={context.config_revision[:12]}, "
+            f"current={current[:12]}): fail-closed — recovery refused; "
+            "re-freeze requires a fresh finalize run (R8 P0-1)"
+        )
+
+
+@dataclass(frozen=True)
+class _FrozenDecisionContext:
+    """R8 (PR #118, P0-1): the COMPLETE immutable decision context
+    checkpointed before the v1 pass — recovery of a partially-written
+    v2 pass reuses exactly these values, never retry-now / re-latest."""
+
+    decision_ts: datetime | None
+    equity: Decimal | None
+    equity_known: bool
+    config_revision: str | None
+    snapshots: dict[str, tuple[int, datetime, FootballMarket] | None]
 
 
 def _recover_v2_pass(
     storage, config, runs_dir: Path, run_dir: Path, now: datetime, v2_enabled: bool
 ) -> None:
-    """R7 (PR #118 P0-1, finalize crash recovery): an existing plan is
-    NOT the completion marker of a dual-paper finalize.
+    """R7 + R8-P0-1 (PR #118, finalize crash recovery): an existing
+    plan is NOT the completion marker of a dual-paper finalize.
 
     When the v2 generation is enabled and the v2 artifact is missing
-    (a hard crash between the plan write and the v2 pass, or inside
-    it), the v2 pass is re-run from the SAME frozen research + the
-    ORIGINALLY frozen snapshot identities recovered from the
-    ``frozen-snapshots.json`` checkpoint — never a re-resolved
-    "latest". Every write below is insert-or-verify idempotent, so
-    the retry lands exactly-once.
+    (a hard crash between the plan write and the v2 pass, or INSIDE
+    it — after Forecast/Counterfactual/order/executed writes), the v2
+    pass is re-run from the SAME frozen research + the ORIGINALLY
+    frozen decision context (snapshot identities BY ID + the ORIGINAL
+    decision_ts + reference equity + config revision) recovered from
+    the ``frozen-snapshots.json`` checkpoint — never a re-resolved
+    "latest", never retry-now, never a re-read equity. Every write
+    below is insert-or-verify idempotent under the SAME decision_ts,
+    so the retry lands exactly-once.
     """
     if not v2_enabled or (run_dir / "v2-decisions.json").is_file():
         return
     manifest = DailyManifest.model_validate_json(
         (run_dir / "candidates.json").read_text(encoding="utf-8")
     )
-    frozen = _resolve_frozen_snapshots(storage, run_dir, manifest)
+    context = _resolve_frozen_snapshots(
+        storage, run_dir, manifest, config=config
+    )
+    _verify_frozen_config_revision(context, config)
+    decision_ts = context.decision_ts
+    if decision_ts is None:
+        # legacy R7 checkpoint (decision context not frozen): the
+        # persisted plan's created_at is the original finalize clock
+        plan = DailyStrategyPlan.model_validate_json(
+            (run_dir / "strategy-plan.json").read_text(encoding="utf-8")
+        )
+        decision_ts = plan.created_at
+    equity = context.equity
+    if not context.equity_known:
+        account = storage.latest_account_snapshot()
+        equity = (
+            Decimal(str(account["equity"]))
+            if account is not None and account["equity"] is not None
+            else None
+        )
     _atomic_write(
         run_dir / "v2-decisions.json",
         json.dumps(
@@ -609,8 +751,10 @@ def _recover_v2_pass(
                 runs_dir=runs_dir,
                 run_dir=run_dir,
                 manifest=manifest,
-                now=now,
-                frozen_snapshots=frozen,
+                now=decision_ts,
+                equity=equity,
+                _equity_frozen=context.equity_known,
+                frozen_snapshots=context.snapshots,
             ),
             indent=2,
             sort_keys=True,
@@ -827,8 +971,10 @@ def _run_v2_decisions(
     run_dir: Path,
     manifest: "DailyManifest",
     now: datetime,
+    equity: Decimal | None = None,
     frozen_snapshots: dict[str, tuple[int, datetime, FootballMarket] | None]
     | None = None,
+    _equity_frozen: bool = False,
 ) -> list[dict[str, Any]]:
     """R2 (PR #118 P0-2) + R4: run the REAL v2 challenger pipeline from
     the daily finalize entrypoint for every candidate whose frozen
@@ -848,12 +994,16 @@ def _run_v2_decisions(
     from trader.research_v2 import load_research_v2
 
     results: list[dict[str, Any]] = []
-    account = storage.latest_account_snapshot()
-    equity = (
-        Decimal(str(account["equity"]))
-        if account is not None and account["equity"] is not None
-        else None
-    )
+    if not _equity_frozen:
+        # legacy direct-call path: equity not supplied by a frozen
+        # checkpoint — read the latest snapshot (finalize paths always
+        # pass the FROZEN reference equity, R8 P0-1)
+        account = storage.latest_account_snapshot()
+        equity = (
+            Decimal(str(account["equity"]))
+            if account is not None and account["equity"] is not None
+            else None
+        )
     for candidate in manifest.candidates:
         research_path = run_dir / "research" / f"{candidate.candidate_key}.json"
         entry: dict[str, Any] = {
