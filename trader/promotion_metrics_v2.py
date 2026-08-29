@@ -358,10 +358,14 @@ def head_to_head_report(
     SAME forward cohort with the SAME metrics.
 
     - PAIRING: baseline and challenger samples pair by
-      ``(market_id, market_snapshot_id)`` — with the R5 frozen-snapshot
-      contract this identifies exactly one shared research+snapshot
-      cohort (ONE finalize resolves ONE snapshot and threads it into
-      both books). Un-paired rows are reported as diagnostics only.
+      ``(market_id, market_snapshot_id, research_lineage_id)`` — the
+      R8 (PR #118 P1-1) contract: both books' canonical orders carry
+      the SAME frozen research artifact hash, so the triple identifies
+      exactly one shared research+snapshot cohort (ONE finalize
+      resolves ONE snapshot and threads both into the books). Rows
+      whose order payload lacks ``research_lineage_id`` (historical
+      dirty rows) NEVER pair — they land in unpaired diagnostics
+      only.
     - BASELINE strictly ``football_1x2_bounded_loss`` v1.1.1 (older
       legacy/1.0 rows are dirty history for this question); the
       CHALLENGER is strictly the registered EDGE_SIZED_V2 generation.
@@ -388,6 +392,9 @@ def head_to_head_report(
                sr.decision_return_per_share, sr.execution_status,
                sr.executed_cost, sr.realized_pnl,
                s.market_snapshot_id AS market_snapshot_id,
+               (SELECT json_extract(o.payload_json, '$.research_lineage_id')
+                  FROM orders o WHERE o.strategy_id = s.id
+                  ORDER BY o.id LIMIT 1) AS research_lineage_id,
                json_extract(s.payload_json, '$.generation') AS generation,
                sd.strategy_key AS definition_key,
                sd.version AS definition_version
@@ -409,15 +416,27 @@ def head_to_head_report(
         row for row in row_dicts if row["generation"] == generation
     ]
 
-    def _cohort(row: dict) -> tuple[str, Any]:
-        return (row["market_id"], row["market_snapshot_id"])
+    def _cohort(row: dict) -> tuple[str, Any] | None:
+        # R8 (P1-1): rows without a persisted research lineage can
+        # never pair — dirty history stays in unpaired diagnostics
+        if row["research_lineage_id"] is None:
+            return None
+        return (
+            row["market_id"],
+            row["market_snapshot_id"],
+            row["research_lineage_id"],
+        )
 
     baseline_by_cohort: dict[tuple, list[dict]] = {}
     for row in baseline_rows:
-        baseline_by_cohort.setdefault(_cohort(row), []).append(row)
+        key = _cohort(row)
+        if key is not None:
+            baseline_by_cohort.setdefault(key, []).append(row)
     challenger_by_cohort: dict[tuple, list[dict]] = {}
     for row in challenger_rows:
-        challenger_by_cohort.setdefault(_cohort(row), []).append(row)
+        key = _cohort(row)
+        if key is not None:
+            challenger_by_cohort.setdefault(key, []).append(row)
     paired = sorted(
         set(baseline_by_cohort) & set(challenger_by_cohort)
     )
@@ -468,11 +487,16 @@ def head_to_head_report(
             now or _dt.now(UTC)
         ).isoformat(),
         "pairing": {
-            "key": ["market_id", "market_snapshot_id"],
+            "key": [
+                "market_id",
+                "market_snapshot_id",
+                "research_lineage_id",
+            ],
             "paired_cohorts": len(paired),
             "baseline_unpaired": len(baseline_rows) - len(paired_baseline),
-            "challenger_unpaired": len(challenger_rows)
-            - len(paired_challenger),
+            "challenger_unpaired": (
+                len(challenger_rows) - len(paired_challenger)
+            ),
             "baseline_definition": f"{baseline_key}/{baseline_version}",
             "challenger_generation": generation,
         },

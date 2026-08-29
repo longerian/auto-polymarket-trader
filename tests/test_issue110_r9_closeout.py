@@ -444,3 +444,151 @@ def test_p0_2_v1_baseline_paper_context_immune_to_live_environment(
         "platform fee is unavailable",
     ):
         assert fragment in blockers, blockers
+
+
+# ---------------------------------------------------------------------------
+# P1-1: head-to-head pairing key includes research_lineage_id
+# ---------------------------------------------------------------------------
+
+
+def test_p1_1_head_to_head_pairs_only_same_research_lineage(
+    tmp_path, monkeypatch
+):
+    """Same (market_id, market_snapshot_id) but a DIFFERENT frozen
+    research artifact hash must NOT be mis-paired; lineage-less dirty
+    rows stay unpaired diagnostics only."""
+    from test_issue110_r5_review import _settled_pair
+    from trader.ledgers import LedgerStore as _LedgerStore
+    from trader.promotion_metrics_v2 import head_to_head_report
+
+    storage, ledgers_path = _settled_pair(tmp_path, monkeypatch)
+    conn = storage.conn
+
+    # the REAL v1 baseline strategy/order of the settled pair
+    real_v1 = conn.execute(
+        """
+        SELECT s.id AS sid, s.payload_json AS spayload, s.research_id,
+               s.market_id, s.mode, s.valid_until,
+               s.strategy_definition_id, s.market_snapshot_id,
+               s.decision_phase,
+               (SELECT payload_json FROM orders
+                 WHERE strategy_id = s.id ORDER BY id LIMIT 1)
+                   AS opayload
+        FROM strategies s
+        WHERE json_extract(s.payload_json, '$.generation') IS NULL
+          AND EXISTS(SELECT 1 FROM strategy_results sr
+                     WHERE sr.strategy_id = s.id)
+        """
+    ).fetchone()
+    assert real_v1 is not None and real_v1["opayload"] is not None
+
+    # an IMPOSTOR v1.1.1 row: SAME market + SAME snapshot id, but a
+    # DIFFERENT research lineage (a re-finalize with edited research)
+    impostor_order = json.loads(real_v1["opayload"])
+    impostor_order["research_lineage_id"] = "deadbeefdeadbeef"
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json, strategy_definition_id,
+            market_snapshot_id, decision_phase, created_at
+        ) VALUES ('impostor-s', ?, 'm1', 'conservative', 0, 'candidate',
+                  ?, ?, ?, ?, 'T24', ?)
+        """,
+        (
+            real_v1["research_id"],
+            real_v1["valid_until"],
+            real_v1["spayload"],
+            real_v1["strategy_definition_id"],
+            real_v1["market_snapshot_id"],
+            NOW.isoformat(),
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategy_results(
+            strategy_id, market_id, resolved_at, winning_outcome,
+            decision_hit, decision_return_per_share, execution_status,
+            executed_shares, executed_cost, fee_amount, payout,
+            realized_pnl, payload_json
+        ) VALUES ('impostor-s','m1',?,'home',1,'0.5','executed','10','5',
+                  '0','10','5','{}')
+        """,
+        (NOW.isoformat(),),
+    )
+    conn.execute(
+        """
+        INSERT INTO orders(
+            idempotency_key, strategy_id, status, remote_order_id,
+            created_at, updated_at, payload_json
+        ) VALUES ('paper-impostor', 'impostor-s', 'PAPER',
+                  'paper-impostor-r', ?, ?, ?)
+        """,
+        (
+            NOW.isoformat(),
+            NOW.isoformat(),
+            json.dumps(impostor_order, sort_keys=True, separators=(",", ":")),
+        ),
+    )
+    # a LINEAGE-LESS dirty row (pre-R7 history): same market+snapshot
+    dirty_order = dict(impostor_order)
+    dirty_order.pop("research_lineage_id")
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json, strategy_definition_id,
+            market_snapshot_id, decision_phase, created_at
+        ) VALUES ('dirty-s', ?, 'm1', 'conservative', 0, 'candidate',
+                  ?, ?, ?, ?, 'T24', ?)
+        """,
+        (
+            real_v1["research_id"],
+            real_v1["valid_until"],
+            real_v1["spayload"],
+            real_v1["strategy_definition_id"],
+            real_v1["market_snapshot_id"],
+            NOW.isoformat(),
+        ),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategy_results(
+            strategy_id, market_id, resolved_at, winning_outcome,
+            decision_hit, decision_return_per_share, execution_status,
+            executed_shares, executed_cost, fee_amount, payout,
+            realized_pnl, payload_json
+        ) VALUES ('dirty-s','m1',?,'home',1,'0.5','executed','10','5',
+                  '0','10','5','{}')
+        """,
+        (NOW.isoformat(),),
+    )
+    conn.execute(
+        """
+        INSERT INTO orders(
+            idempotency_key, strategy_id, status, remote_order_id,
+            created_at, updated_at, payload_json
+        ) VALUES ('paper-dirty', 'dirty-s', 'PAPER',
+                  'paper-dirty-r', ?, ?, ?)
+        """,
+        (
+            NOW.isoformat(),
+            NOW.isoformat(),
+            json.dumps(dirty_order, sort_keys=True, separators=(",", ":")),
+        ),
+    )
+    conn.commit()
+
+    report = head_to_head_report(storage, _LedgerStore(ledgers_path))
+    # exactly ONE paired cohort: the TRUE lineage triple; the impostor
+    # (different research hash, same snapshot) and the lineage-less
+    # dirty row are unpaired diagnostics, never mis-paired metrics
+    assert report["pairing"]["key"] == [
+        "market_id",
+        "market_snapshot_id",
+        "research_lineage_id",
+    ]
+    assert report["pairing"]["paired_cohorts"] == 1
+    assert report["v1_paper"]["n"] == 1
+    assert report["v2_paper"]["n"] == 1
+    assert report["pairing"]["baseline_unpaired"] == 2
