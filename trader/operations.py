@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel
 
+from trader.diag_log import log_operation_failure
 from trader.automation import (
     automation_run_id,
     base_scheduled_for,
@@ -2401,6 +2402,10 @@ class DailyOperationsService:
                 required_action="none",
             )
         except Exception as exc:
+            # Diagnostic logging: the sanitized durable message masks the
+            # real cause by contract (#35/#80); full traceback goes to the
+            # local logs/operation-failures.log for root-cause triage.
+            log_operation_failure(exc, run.id)
             error = _safe_operation_error(exc)
             self.operations.fail_stage(attempt.id, error, now)
             failed = self.operations.load_workflow(run.id)

@@ -7,6 +7,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
+from trader.diag_log import log_operation_failure
 from trader.execution import (
     ExecutionRejected,
     SafeOperatorError,
@@ -371,4 +372,5 @@ def _safe_failure_reason(exc: Exception) -> str:
         reason = safe_rejection_reason(exc)
         if reason is not None:
             return f"ExecutionRejected: {reason}"
+    log_operation_failure(exc)
     return f"{type(exc).__name__}: operation failed"

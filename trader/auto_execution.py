@@ -6,6 +6,7 @@ from typing import Any
 
 from trader.approvals import ApprovalService, ApprovalSnapshot
 from trader.config import AppConfig
+from trader.diag_log import log_operation_failure
 from trader.execution import ExecutionRejected, safe_rejection_reason
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
@@ -207,6 +208,7 @@ def _safe_rejection_reason(exc: Exception) -> str:
     reason = safe_rejection_reason(exc)
     if reason is not None:
         return reason
+    log_operation_failure(exc)
     return f"{type(exc).__name__}: operation failed"
 
 

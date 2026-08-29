@@ -3,6 +3,7 @@ import dataclasses
 import hmac
 import json
 import sys
+import traceback
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -2377,6 +2378,10 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
         return 2
     except Exception as exc:  # pragma: no cover - final safety net for operators
         print(f"{type(exc).__name__}: operation failed", file=sys.stderr)
+        traceback.print_tb(exc.__traceback__, file=sys.stderr)
+        from trader.diag_log import log_operation_failure
+
+        log_operation_failure(exc)
         return 1
     if isinstance(result, dict) and args.command in {
         "daily-run",
