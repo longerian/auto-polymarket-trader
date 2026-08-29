@@ -107,8 +107,9 @@ class TestWholeRunBudgetGuardUnit:
         [
             (1800.0, True),
             (1200.0, True),
-            (240.0, True),   # boundary: exactly 240 still starts
-            (239.999, False),
+            (360.0, True),   # unified boundary: grace+finalize+floor
+            (359.999, False),
+            (240.0, False),  # R2: 240 alone no longer fits a spawn
             (120.0, False),
             (0.0, False),
             (-5.0, False),
@@ -184,7 +185,8 @@ class TestWholeRunBudgetGuardCLI:
         assert view is not None and len(view.remaining_keys) > 0
 
     def test_remaining_at_boundary_starts(self, tmp_path, capsys, monkeypatch):
-        """remaining == 240s exactly -> delegation still starts."""
+        """remaining == 360s (unified floor) -> delegation still
+        starts, spawn timeout clamped to the floor 60s."""
         from trader.cli import main
         import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import (
@@ -196,7 +198,7 @@ class TestWholeRunBudgetGuardCLI:
         stub = _ModuleSpawn({})
         monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
-        anchor = _anchor_from(now, elapsed=1560)  # remaining = 240s
+        anchor = _anchor_from(now, elapsed=1440)  # remaining = 360s
         assert (
             main(
                 [
@@ -317,12 +319,12 @@ class TestClampSpawnTimeout:
     def test_clamp_to_remaining(self):
         from trader.k3_dispatch import clamp_spawn_timeout
 
-        # remaining 600 -> allowed window 540 < requested 600
+        # remaining 600 -> allowed window 600-60(grace)-240(finalize)=300
         assert (
             clamp_spawn_timeout(
                 requested_timeout_seconds=600, remaining=600.0
             )
-            == 540
+            == 300
         )
 
     def test_requested_below_remaining_kept(self):
@@ -338,10 +340,10 @@ class TestClampSpawnTimeout:
     def test_refuse_when_window_below_floor(self):
         from trader.k3_dispatch import clamp_spawn_timeout
 
-        # remaining 110 -> allowed 50 < MIN floor 60 -> refuse
+        # remaining 350 -> allowed 350-300=50 < MIN floor 60 -> refuse
         assert (
             clamp_spawn_timeout(
-                requested_timeout_seconds=600, remaining=110.0
+                requested_timeout_seconds=600, remaining=350.0
             )
             is None
         )
@@ -359,13 +361,24 @@ class TestClampSpawnTimeout:
     def test_boundary_window_exactly_floor(self):
         from trader.k3_dispatch import clamp_spawn_timeout
 
-        # remaining 120 -> allowed exactly 60 == floor -> allowed
+        # remaining 360 -> allowed exactly 60 == floor -> allowed
         assert (
             clamp_spawn_timeout(
-                requested_timeout_seconds=600, remaining=120.0
+                requested_timeout_seconds=600, remaining=360.0
             )
             == 60
         )
+
+    def test_finalize_reserve_is_240(self):
+        from trader.k3_dispatch import (
+            FINALIZE_RESERVE_SECONDS,
+            SPAWN_GRACE_SECONDS,
+        )
+
+        # R2 blocker 1: 60s subprocess grace + 240s finalize/report
+        # reserve are BOTH subtracted from the spawn window.
+        assert SPAWN_GRACE_SECONDS == 60
+        assert FINALIZE_RESERVE_SECONDS == 240
 
 
 class _TimeoutRecordingSpawn:
@@ -421,7 +434,8 @@ class TestSpawnTimeoutClampedAtRealSpawn:
         stub = _TimeoutRecordingSpawn()
         monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
-        # elapsed 1200 -> remaining 600 -> clamped spawn timeout 540
+        # elapsed 1200 -> remaining 600 -> clamped spawn timeout
+        # min(600, 600-60-240) = 300
         anchor = _anchor_from(now, elapsed=1200)
         assert (
             main(
@@ -438,8 +452,9 @@ class TestSpawnTimeoutClampedAtRealSpawn:
         assert out["budget_guard"]["stopped_reason"] is None
         assert stub.calls, "dispatch must have spawned"
         for _task_id, timeout in stub.calls:
-            assert timeout == 540, (
-                "spawn timeout must be clamped to remaining-60, got "
+            assert timeout == 300, (
+                "spawn timeout must be clamped to "
+                "remaining-60(grace)-240(finalize), got "
                 f"{timeout}"
             )
 
@@ -623,9 +638,22 @@ class TestMidBatchBudgetStopResume:
         assert b_key in view.remaining_keys
         assert a_key in view.completed_keys
 
+        # R2 blocker 2: run the REAL production daily-run/finalize
+        # entry point after the budget stop — it must complete cleanly
+        # and B must still be pending afterwards (durable checkpoint,
+        # nothing lost by the finalize path).
+        monkeypatch.setattr(app, "_wall_clock", lambda: now)
+        assert (
+            main(["daily-run", "--source", "automation", "--json"], app=app)
+            == 0
+        )
+        capsys.readouterr()
+        view_after_finalize = service.scan_batch_view(wf, now=now)
+        assert b_key in view_after_finalize.remaining_keys
+        assert a_key in view_after_finalize.completed_keys
+
         # Occurrence 2: fresh anchor, frozen clock again -> ONLY B (and
         # any later sibling) resumes; A is never re-spawned.
-        monkeypatch.setattr(app, "_wall_clock", lambda: now)
         anchor2 = _anchor_from(now, elapsed=0)
         assert (
             main(

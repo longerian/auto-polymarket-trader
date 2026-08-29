@@ -98,9 +98,6 @@ T24_DELEGATION_PHASE = "t24_research"
 #: so the run ends via the normal checkpoint/finalize path instead of
 #: being killed mid-delegation by the cron timeout.
 DEFAULT_WHOLE_RUN_BUDGET_SECONDS = 1800
-#: Minimum remaining seconds required to start a NEW delegation
-#: (issue acceptance: remaining < 240s -> stop starting new ones).
-MIN_NEW_DELEGATION_REMAINING_SECONDS = 240
 #: Issue #116 R1: floor for a budget-clamped per-attempt spawn
 #: timeout. Below this the attempt cannot run meaningfully and the
 #: caller must REFUSE to spawn (fail-closed; candidate stays pending
@@ -112,6 +109,23 @@ MIN_SPAWN_TIMEOUT_SECONDS = 60
 #: task whose allowed execution time can exceed the cron remaining
 #: budget).
 SPAWN_GRACE_SECONDS = 60
+#: Issue #116 R2 blocker 1: the whole-run budget must also cover the
+#: NON-delegation tail of the run (validation/promote, checkpoint,
+#: reconcile, report aggregation, delivery). A fixed 240s
+#: finalize/report reserve is subtracted from the spawn window for
+#: EVERY real spawn (attempt-1 and the semantic retry alike).
+FINALIZE_RESERVE_SECONDS = 240
+#: Minimum remaining seconds required to start a NEW delegation.
+#: Issue acceptance set 240s; R2 review (5056470633) added the fixed
+#: 240s finalize/report reserve on top of the 60s subprocess grace, so
+#: the SINGLE shared floor for a spawn to be worth starting is
+#: grace + finalize + MIN_SPAWN_TIMEOUT (60+240+60 = 360). Below it
+#: the loop stops starting new delegations (and the delegate-level
+#: clamp refuses independently — defense in depth).
+MIN_NEW_DELEGATION_REMAINING_SECONDS = (
+    SPAWN_GRACE_SECONDS + FINALIZE_RESERVE_SECONDS + MIN_SPAWN_TIMEOUT_SECONDS
+)
+
 
 #: Directory (inside the run dir) holding per-task spawn identity
 #: sidecars, persisted after the spawn returns but BEFORE promote so a
@@ -217,12 +231,14 @@ def clamp_spawn_timeout(
     requested_timeout_seconds: int,
     remaining: float | None,
 ) -> int | None:
-    """Issue #116 R1 blocker 2: clamp the ACTUAL spawn timeout to the
-    whole-run remaining budget (never start a task whose allowed
-    execution time exceeds the cron remaining budget).
+    """Issue #116 R1 blocker 2 + R2 blocker 1: clamp the ACTUAL spawn
+    timeout to the whole-run remaining budget (never start a task
+    whose allowed execution time exceeds the cron remaining budget).
 
     Reserves :data:`SPAWN_GRACE_SECONDS` (the spawn runner's
-    subprocess kill margin) so ``timeout + grace <= remaining``.
+    subprocess kill margin) PLUS :data:`FINALIZE_RESERVE_SECONDS`
+    (the run's non-delegation tail: validation/promote, checkpoint,
+    reconcile, report) so ``timeout + grace + finalize <= remaining``.
     Returns ``None`` when the clamped window falls below
     :data:`MIN_SPAWN_TIMEOUT_SECONDS` — the caller must REFUSE to
     spawn and keep the candidate pending (fail-closed). Budget
@@ -230,7 +246,9 @@ def clamp_spawn_timeout(
     """
     if remaining is None:
         return None
-    allowed = int(remaining) - SPAWN_GRACE_SECONDS
+    allowed = (
+        int(remaining) - SPAWN_GRACE_SECONDS - FINALIZE_RESERVE_SECONDS
+    )
     if allowed < MIN_SPAWN_TIMEOUT_SECONDS:
         return None
     return min(int(requested_timeout_seconds), allowed)
@@ -1085,14 +1103,15 @@ def delegate_t24_candidate(
     # pre-#116 behavior — the anchor-missing fail-closed gate lives in
     # the CLI dispatch loop.
     if budget_probe is not None:
+        remaining_1 = budget_probe()  # sample ONCE per boundary (R2)
         spawn_timeout_1 = clamp_spawn_timeout(
             requested_timeout_seconds=time_budget_seconds,
-            remaining=budget_probe(),
+            remaining=remaining_1,
         )
         if spawn_timeout_1 is None:
             error_class = (
                 "budget_unavailable_fail_closed"
-                if budget_probe() is None
+                if remaining_1 is None
                 else "spawn_budget_insufficient"
             )
             return DelegationRecord(
@@ -1440,9 +1459,10 @@ def delegate_t24_candidate(
             # occurrence: fail closed pending (terminal row below), the
             # next occurrence re-attempts from the durable checkpoint.
             if budget_probe is not None:
+                remaining_2 = budget_probe()  # sample ONCE (R2)
                 spawn_timeout_2 = clamp_spawn_timeout(
                     requested_timeout_seconds=time_budget_seconds,
-                    remaining=budget_probe(),
+                    remaining=remaining_2,
                 )
                 if spawn_timeout_2 is None:
                     terminal_status = DelegationStatus.COMPLETED_INVALID
