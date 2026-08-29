@@ -1480,7 +1480,8 @@ class Storage:
             )
             if cursor.rowcount == 0:
                 existing = conn.execute(
-                    "SELECT strategy_id, status, payload_json"
+                    "SELECT strategy_id, status, payload_json,"
+                    " remote_order_id"
                     " FROM orders WHERE idempotency_key = ?",
                     (order_key,),
                 ).fetchone()
@@ -1494,36 +1495,61 @@ class Storage:
                         f"orders.idempotency_key={order_key!r} already "
                         "exists with different content (v2 commitment)"
                     )
-            # R5 (PR #118 P0-1): land the CONFIRMED canonical paper
-            # fill (order_fills SSOT) — the same settlement surface the
-            # v1 paper path uses — so both books settle with real net
-            # P&L from the same fill/fee rules.
+                # R7 (PR #118, item 4): fill-layer exactly-once. The
+                # retry REUSES the persisted remote order identity —
+                # a NEW decision_ts must never mint a second remote
+                # order id (and with it a second remote_trade_id that
+                # could double the fill and the P&L).
+                remote_order_id = existing["remote_order_id"]
+            # R7 (PR #118, item 4): insert-or-verify the CONFIRMED
+            # canonical paper fill — exactly one deterministic fill
+            # per order; drifted price/size/fee fails closed.
             order_row = conn.execute(
                 "SELECT id FROM orders WHERE idempotency_key = ?",
                 (order_key,),
             ).fetchone()
-            conn.execute(
+            fill_trade_id = f"{remote_order_id}:fill:0"
+            prior_fill = conn.execute(
                 """
-                INSERT INTO order_fills(
-                    remote_trade_id, order_id, status, matched_at, token_id,
-                    side, price, size, liquidity_role, fee_rate,
-                    fee_amount, updated_at, payload_json
-                ) VALUES (?, ?, 'confirmed', ?, ?, 'BUY', ?, ?, 'taker',
-                          NULL, ?, ?, ?)
-                ON CONFLICT(remote_trade_id, order_id) DO NOTHING
+                SELECT price, size, fee_amount FROM order_fills
+                WHERE order_id = ? AND remote_trade_id = ?
                 """,
-                (
-                    f"{remote_order_id}:fill:0",
-                    int(order_row["id"]),
-                    _normalize_timestamp(decision_ts),
-                    token_id,
-                    str(fill_price),
-                    str(size),
-                    str(fee if fee is not None else "0"),
-                    _normalize_timestamp(decision_ts),
-                    order_payload,
-                ),
-            )
+                (int(order_row["id"]), fill_trade_id),
+            ).fetchone()
+            if prior_fill is not None and (
+                Decimal(str(prior_fill["price"])) != Decimal(str(fill_price))
+                or Decimal(str(prior_fill["size"])) != size
+                or Decimal(str(prior_fill["fee_amount"] or "0"))
+                != Decimal(str(fee if fee is not None else "0"))
+            ):
+                raise StorageConflictError(
+                    f"order_fills for order {order_row['id']} conflict "
+                    "with the deterministic paper fill (v2 commitment "
+                    "exactly-once retry)"
+                )
+            if prior_fill is None:
+                conn.execute(
+                    """
+                    INSERT INTO order_fills(
+                        remote_trade_id, order_id, status, matched_at, token_id,
+                        side, price, size, liquidity_role, fee_rate,
+                        fee_amount, updated_at, payload_json
+                    ) VALUES (?, ?, 'confirmed', ?, ?, 'BUY', ?, ?, 'taker',
+                              NULL, ?, ?, ?)
+                    ON CONFLICT(remote_trade_id, order_id) DO NOTHING
+                    """,
+                    (
+                        fill_trade_id,
+                        int(order_row["id"]),
+                        _normalize_timestamp(decision_ts),
+                        token_id,
+                        str(fill_price),
+                        str(size),
+                        str(fee if fee is not None else "0"),
+                        _normalize_timestamp(decision_ts),
+                        order_payload,
+                    ),
+                )
 
     def resolve_v2_commitments(
         self, market_id: str, *, winning_outcome: str, resolved_at: datetime
