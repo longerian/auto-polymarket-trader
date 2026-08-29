@@ -17,6 +17,7 @@ from trader.models import (
     FootballMarket,
     MarketResolution,
     OrderDraft,
+    Outcome,
     ResearchAssessment,
     StrategyCandidate,
 )
@@ -1283,11 +1284,33 @@ class Storage:
             },
             sort_keys=True,
         )
+        # R5 (PR #118 P0-1): the v2 paper order carries the CANONICAL
+        # paper identity (issue #92): status PAPER, ``paper-`` remote
+        # id, ``paper_trading`` payload flag — the same SSOT the v1
+        # paper path uses — plus the registered generation and the
+        # deterministic fill/fee the shared adapter computes.
+        from trader.paper_execution import (
+            PAPER_FILL_RULE,
+            paper_fill_quote,
+        )
+
+        token_id, canonical_fill_price = paper_fill_quote(
+            market, Outcome(outcome)
+        )
+        if fill_price is None:
+            fill_price = canonical_fill_price
+        remote_order_id = (
+            f"paper-{strategy_id}-{int(decision_ts.timestamp())}"
+        )
         order_payload = json.dumps(
             {
                 "generation": generation,
                 "lineage_key": lineage_key,
+                "paper_trading": True,
                 "execution": "paper",
+                "fill_rule": PAPER_FILL_RULE,
+                "fee_model": "platform_fee",
+                "token_id": token_id,
                 "outcome": outcome,
                 "size": str(size),
                 "max_loss": str(max_loss),
@@ -1367,14 +1390,15 @@ class Storage:
             cursor = conn.execute(
                 """
                 INSERT INTO orders(
-                    idempotency_key, strategy_id, status, created_at,
-                    updated_at, payload_json
-                ) VALUES (?, ?, 'matched', ?, ?, ?)
+                    idempotency_key, strategy_id, status, remote_order_id,
+                    created_at, updated_at, payload_json
+                ) VALUES (?, ?, 'PAPER', ?, ?, ?, ?)
                 ON CONFLICT(idempotency_key) DO NOTHING
                 """,
                 (
                     order_key,
                     strategy_id,
+                    remote_order_id,
                     _normalize_timestamp(decision_ts),
                     _normalize_timestamp(decision_ts),
                     order_payload,
@@ -1389,13 +1413,43 @@ class Storage:
                 if (
                     existing is None
                     or existing["strategy_id"] != strategy_id
-                    or existing["status"] != "matched"
+                    or existing["status"] != "PAPER"
                     or existing["payload_json"] != order_payload
                 ):
                     raise StorageConflictError(
                         f"orders.idempotency_key={order_key!r} already "
                         "exists with different content (v2 commitment)"
                     )
+            # R5 (PR #118 P0-1): land the CONFIRMED canonical paper
+            # fill (order_fills SSOT) — the same settlement surface the
+            # v1 paper path uses — so both books settle with real net
+            # P&L from the same fill/fee rules.
+            order_row = conn.execute(
+                "SELECT id FROM orders WHERE idempotency_key = ?",
+                (order_key,),
+            ).fetchone()
+            conn.execute(
+                """
+                INSERT INTO order_fills(
+                    remote_trade_id, order_id, status, matched_at, token_id,
+                    side, price, size, liquidity_role, fee_rate,
+                    fee_amount, updated_at, payload_json
+                ) VALUES (?, ?, 'confirmed', ?, ?, 'BUY', ?, ?, 'taker',
+                          NULL, ?, ?, ?)
+                ON CONFLICT(remote_trade_id, order_id) DO NOTHING
+                """,
+                (
+                    f"{remote_order_id}:fill:0",
+                    int(order_row["id"]),
+                    _normalize_timestamp(decision_ts),
+                    token_id,
+                    str(fill_price),
+                    str(size),
+                    str(fee if fee is not None else "0"),
+                    _normalize_timestamp(decision_ts),
+                    order_payload,
+                ),
+            )
 
     def resolve_v2_commitments(
         self, market_id: str, *, winning_outcome: str, resolved_at: datetime

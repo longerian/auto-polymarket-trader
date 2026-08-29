@@ -1010,6 +1010,7 @@ def _finalize_candidate(
         )
     comparisons = []
     saved_strategy_ids = []
+    conservative_strategy = None
     definitions = tuple(
         definition
         for definition in config.strategies
@@ -1050,6 +1051,11 @@ def _finalize_candidate(
                     ),
                 )
                 saved_strategy_ids.append(strategy_id)
+                if (
+                    definition.lifecycle is StrategyLifecycle.LIVE
+                    and mode is StrategyMode.CONSERVATIVE
+                ):
+                    conservative_strategy = strategy
                 lifecycle_blocker = (
                     None
                     if definition.lifecycle is StrategyLifecycle.LIVE
@@ -1127,6 +1133,50 @@ def _finalize_candidate(
             recommended_strategy_id=None,
         )
     if conservative.ready:
+        # R5 (PR #118 P0-1): the A/B rollout is FORCED paper-only. The
+        # v1.1.1 baseline lands a canonical paper order + confirmed
+        # paper fill through the SAME deterministic adapter as the v2
+        # challenger (same best-ask taker fill rule, same shared
+        # platform-fee model) — never dependent on the global
+        # trading.paper_trading flag, and never a decision-only
+        # "recommend" row in the dual-paper run.
+        if v2_enabled and conservative_strategy is not None:
+            from trader.models import Outcome as _Outcome
+            from trader.paper_execution import record_paper_order_and_fill
+
+            _baseline = conservative_strategy
+            try:
+                _outcome = _Outcome(_baseline.covered_outcomes[0].value)
+                _size = (
+                    _baseline.estimated_max_loss / _baseline.limit_price
+                ).quantize(Decimal("0.01"))
+                record_paper_order_and_fill(
+                    storage,
+                    config=config,
+                    strategy_id=conservative.strategy_id,
+                    market=market,
+                    outcome=_outcome,
+                    size=_size,
+                    limit_price=_baseline.limit_price,
+                    max_loss=_baseline.estimated_max_loss,
+                    decision_ts=now,
+                    payload_extra={"ab_rollout": "v1.1.1-baseline"},
+                )
+            except Exception as exc:  # noqa: BLE001 — fail closed
+                return DailyCandidateDecision(
+                    candidate_key=candidate.candidate_key,
+                    market_id=candidate.market_id,
+                    match=match,
+                    research_status="accepted",
+                    research=research,
+                    decision="no_trade",
+                    blockers=(
+                        "v1 paper execution failed: "
+                        f"{type(exc).__name__}",
+                    ),
+                    strategies=comparison_tuple,
+                    recommended_strategy_id=None,
+                )
         return DailyCandidateDecision(
             candidate_key=candidate.candidate_key,
             market_id=candidate.market_id,

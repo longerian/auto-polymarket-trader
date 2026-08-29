@@ -293,3 +293,152 @@ def test_finalize_freezes_one_snapshot_identity(tmp_path, monkeypatch) -> None:
     assert all(
         row["market_snapshot_id"] == frozen_id for row in v2_strategy
     )
+
+
+# ---------------------------------------------------------------------------
+# P0-1: true dual Paper execution (canonical paper order + fill on BOTH
+# sides, forced paper-only in the A/B rollout)
+# ---------------------------------------------------------------------------
+
+
+def _finalize_prepared(tmp_path, storage, prepared, monkeypatch, at=NOW):
+    from trader.daily import finalize_daily_run
+
+    ledgers_path = tmp_path / "ledgers.sqlite3"
+    monkeypatch.setattr("trader.daily.DEFAULT_LEDGERS_PATH", ledgers_path)
+    result = finalize_daily_run(
+        storage=storage,
+        config=_config(),
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=at,
+        preflight_strategy=_preflight_ok,
+    )
+    return result, ledgers_path
+
+
+def test_dual_paper_both_sides_have_canonical_paper_order_and_fill(
+    tmp_path, monkeypatch
+) -> None:
+    from trader.fees import PlatformFeeDescriptor, platform_fee
+    from trader.paper_execution import paper_fill_quote
+    from trader.strategy_versions import ImplementationGeneration
+
+    config = _config()
+    # the A/B rollout must NOT depend on the global paper flag
+    assert config.trading.paper_trading is False
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    result, _ = _finalize_prepared(tmp_path, storage, prepared, monkeypatch)
+    assert result.plan.candidates[0].decision == "recommend"
+
+    gen = ImplementationGeneration.EDGE_SIZED_V2.value
+    orders = storage.conn.execute(
+        "SELECT o.id, o.idempotency_key, o.status, o.remote_order_id,"
+        " o.payload_json FROM orders o"
+    ).fetchall()
+    assert orders, "finalize must land paper orders"
+    by_key = {}
+    for row in orders:
+        payload = json.loads(row["payload_json"])
+        by_key[row["idempotency_key"]] = (row, payload)
+
+    # BOTH sides carry canonical paper identity: status PAPER,
+    # paper- remote id, paper_trading payload flag
+    v2_rows = [
+        (row, payload)
+        for row, payload in by_key.values()
+        if payload.get("generation") == gen
+    ]
+    v1_rows = [
+        (row, payload)
+        for row, payload in by_key.values()
+        if payload.get("generation") != gen
+    ]
+    assert len(v2_rows) == 1, "v2 challenger must land a paper order"
+    assert len(v1_rows) == 1, "v1.1.1 baseline must land a paper order"
+    for row, payload in (*v1_rows, *v2_rows):
+        assert row["status"] == "PAPER"
+        assert row["remote_order_id"].startswith("paper-")
+        assert payload["paper_trading"] is True
+        assert payload["max_loss"]
+
+    # BOTH sides have a CONFIRMED canonical fill at the frozen best ask
+    # with the SHARED platform-fee model
+    market = _market("m1")
+    descriptor = PlatformFeeDescriptor(
+        rate=config.strategy_v2.paper_fee_rate,
+        exponent=config.strategy_v2.paper_fee_exponent,
+        taker_only=config.strategy_v2.paper_fee_taker_only,
+    )
+    for row, payload in (*v1_rows, *v2_rows):
+        fills = storage.conn.execute(
+            "SELECT * FROM order_fills WHERE order_id = ? AND status ="
+            " 'confirmed'",
+            (row["id"],),
+        ).fetchall()
+        assert len(fills) == 1
+        fill = fills[0]
+        assert Decimal(fill["side"] == "BUY" and fill["price"]) == (
+            Decimal("0.52")
+        )
+        assert fill["liquidity_role"] == "taker"
+        expected_fee = platform_fee(
+            descriptor,
+            price=Decimal(fill["price"]),
+            shares=Decimal(fill["size"]),
+            liquidity_role="taker",
+        )
+        assert Decimal(fill["fee_amount"]) == expected_fee
+
+    # retry adds nothing (deterministic idempotency)
+    _finalize_prepared(tmp_path, storage, prepared, monkeypatch, NOW + timedelta(minutes=5))
+    count = storage.conn.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+    fill_count = storage.conn.execute(
+        "SELECT COUNT(*) FROM order_fills"
+    ).fetchone()[0]
+    assert count == 2
+    assert fill_count == 2
+
+
+def test_dual_paper_settlement_gives_both_sides_real_net_pnl(
+    tmp_path, monkeypatch
+) -> None:
+    from trader.pipeline_v2 import StrategyV2SettlementHook
+    from trader.settlement import SettlementService
+    from trader.strategy_versions import ImplementationGeneration
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    _finalize_prepared(tmp_path, storage, prepared, monkeypatch)
+    ledgers = LedgerStore(tmp_path / "ledgers.sqlite3")
+
+    SettlementService(storage, _FakePublic([_market("m1")])).settle(
+        NOW + timedelta(hours=6),
+        "m1",
+        strategy_v2_settlement=StrategyV2SettlementHook(
+            _config(), ledgers, storage=storage
+        ),
+    )
+    results = storage.conn.execute(
+        """
+        SELECT sr.strategy_id, sr.execution_status, sr.realized_pnl,
+               sr.executed_cost, sr.fee_amount,
+               json_extract(s.payload_json, '$.generation') AS generation
+        FROM strategy_results sr JOIN strategies s ON s.id = sr.strategy_id
+        WHERE sr.market_id = 'm1'
+        """
+    ).fetchall()
+    gen = ImplementationGeneration.EDGE_SIZED_V2.value
+    by_gen = {row["generation"]: row for row in results}
+    assert set(by_gen) == {None, gen}
+    for row in results:
+        # both books settled with REAL net paper P&L (fill + fee), not
+        # a decision-only not_executed row
+        assert row["realized_pnl"] is not None
+        assert Decimal(row["fee_amount"]) is not None
+        assert Decimal(row["executed_cost"]) > 0
+    # home wins: BUY home at 0.52 → positive net P&L on both books
+    assert Decimal(by_gen[None]["realized_pnl"]) > 0
+    assert Decimal(by_gen[gen]["realized_pnl"]) > 0
