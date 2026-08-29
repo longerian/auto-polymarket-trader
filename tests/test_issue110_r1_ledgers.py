@@ -37,6 +37,7 @@ def _freeze_args(**overrides):
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-42:m-001",
         p_raw={"home": "0.5", "draw": "0.3", "away": "0.2"},
         p_calibrated={"home": "0.5", "draw": "0.3", "away": "0.2"},
@@ -105,11 +106,12 @@ def test_replay_same_join_is_idempotent_no_duplicate_rows(store) -> None:
     assert len(store.forecast_records()) == 1
 
 
-def test_shadow_ledger_lineage_idempotency(store) -> None:
+def test_counterfactual_ledger_lineage_idempotency(store) -> None:
     args = dict(
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-42:m-001:away",
         outcome="away",
         q_mid={"home": "0.52", "draw": "0.30", "away": "0.18"},
@@ -123,10 +125,10 @@ def test_shadow_ledger_lineage_idempotency(store) -> None:
         counterfactual_size=Decimal("10"),
         counterfactual_stake=Decimal("2.02"),
     )
-    first = store.record_shadow(**args)
-    again = store.record_shadow(**args)
+    first = store.record_counterfactual(**args)
+    again = store.record_counterfactual(**args)
     assert first == again
-    assert len(store.shadow_records()) == 1
+    assert len(store.counterfactual_records()) == 1
 
 
 def test_executed_ledger_lineage_idempotency(store) -> None:
@@ -134,6 +136,7 @@ def test_executed_ledger_lineage_idempotency(store) -> None:
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-42:m-001:away:order-1",
         outcome="away",
         planned_entry_cost=Decimal("0.2020"),
@@ -156,11 +159,12 @@ def test_lineage_key_unique_constraint_is_schema_level(store) -> None:
     assert re.search(r"lineage_key\s+TEXT\s+NOT\s+NULL\s+UNIQUE", sql), sql
 
 
-def test_settle_shadow_does_not_duplicate_or_touch_prices(store) -> None:
-    sid = store.record_shadow(
+def test_settle_counterfactual_does_not_duplicate_or_touch_prices(store) -> None:
+    sid = store.record_counterfactual(
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-42:m-001:away",
         outcome="away",
         q_mid={"home": "0.52", "draw": "0.30", "away": "0.18"},
@@ -174,7 +178,7 @@ def test_settle_shadow_does_not_duplicate_or_touch_prices(store) -> None:
         counterfactual_size=Decimal("10"),
         counterfactual_stake=Decimal("2.02"),
     )
-    store.settle_shadow(shadow_id=sid, winning_outcome="away")
-    record = store.shadow_records(id=sid)[0]
+    store.settle_counterfactual(counterfactual_id=sid, winning_outcome="away")
+    record = store.counterfactual_records(id=sid)[0]
     assert record["settled_pnl"] == str(Decimal("10") - Decimal("2.02"))
     assert record["q_mid"] == {"home": "0.52", "draw": "0.30", "away": "0.18"}

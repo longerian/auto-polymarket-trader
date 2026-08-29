@@ -51,7 +51,12 @@ RESEARCH_V2 = {
             "claim": "home side has full squad",
             "source_url": "https://example.com/news",
             "source_name": "Example",
-        }
+        },
+        {
+            "claim": "away key defender suspended",
+            "source_url": "https://other.example.com/news",
+            "source_name": "Other Example",
+        },
     ],
     "veto_reasons": [],
     "limitations": [],
@@ -215,7 +220,8 @@ def test_p0_3_sequential_v2_decisions_accumulate_to_caps(tmp_path) -> None:
     assert first.max_loss is not None and first.max_loss > 0
     # the canonical commitment the risk authority reads really landed
     rows = storage.conn.execute(
-        "SELECT id FROM orders WHERE idempotency_key LIKE 'v2:%'"
+        "SELECT id FROM orders WHERE json_extract("
+        "payload_json, '$.generation') = 'edge_sized_v2'"
     ).fetchall()
     assert len(rows) == 1
 
@@ -262,6 +268,26 @@ def _prepare_v2_run(tmp_path, storage):
     )
     (result.research_dir / "m001.json").write_text(
         json.dumps(RESEARCH_V2), encoding="utf-8"
+    )
+    # R4: truthful provenance requires a valid delegation receipt
+    (tmp_path / "runs" / result.run_id / "delegations.jsonl").write_text(
+        json.dumps(
+            {
+                "task_id": f"{result.run_id}-t24-m001",
+                "phase": "t24_research",
+                "subject_id": "m001",
+                "run_id": result.run_id,
+                "dispatch_id": "dispatch-1",
+                "attempt": 1,
+                "requested_model": "kimi/k3",
+                "effective_model": "kimi/k3",
+                "status": "completed_valid",
+                "validation_result": "valid",
+                "output_artifact": str(result.research_dir / "m001.json"),
+            }
+        )
+        + "\n",
+        encoding="utf-8",
     )
     storage.sync_remote_state(
         [], [], [], NOW, account={"cash": "500", "position_value": "0",
@@ -311,21 +337,28 @@ def test_p0_2_daily_finalize_runs_real_v2_pipeline(tmp_path, monkeypatch) -> Non
         ),
     )
 
-    # the v2 artifact is routed to the v2 pipeline, not parsed as v1
+    # R4 dual-paper: the SAME frozen research + exact snapshot feed
+    # BOTH the v1.1.1 Paper baseline decision and the v2 challenger
     decision = result.plan.candidates[0]
-    assert decision.research_status == "v2_artifact"
-    assert decision.decision == "v2_pipeline"
+    assert decision.research_status == "accepted"
+    assert decision.decision in {"recommend", "no_trade"}
+    assert len(decision.strategies) >= 1  # v1 baseline really built
 
     v2_path = result.run_dir / "v2-decisions.json"
     assert v2_path.is_file()
     v2 = json.loads(v2_path.read_text(encoding="utf-8"))
     assert v2[0]["status"] == "paper_order"
     assert v2[0]["selected_outcome"] == "home"
+    # truthful provenance from the receipt lineage
+    assert v2[0]["provenance"]["model"] == "kimi/k3"
+    assert v2[0]["provenance"]["requested_model"] == "kimi/k3"
 
     # the canonical v2 commitment landed in the SAME trader.db the
-    # risk authority reads (single SSOT, P0-3)
+    # generation-scoped risk authority reads (single SSOT, P0-3),
+    # identified by the REGISTERED generation (R4)
     rows = storage.conn.execute(
-        "SELECT id FROM orders WHERE idempotency_key LIKE 'v2:%'"
+        "SELECT id FROM orders WHERE json_extract("
+        "payload_json, '$.generation') = 'edge_sized_v2'"
     ).fetchall()
     assert len(rows) == 1
 
@@ -364,11 +397,13 @@ def test_p0_2_disabled_finalize_never_touches_v2(tmp_path, monkeypatch) -> None:
             ready=True, blockers=()
         ),
     )
-    # v1 semantics on a v2 artifact: v1 parse fails closed, and the v2
-    # pipeline is never invoked (no v2-decisions.json, no commitment)
+    # v1 semantics on a v2 artifact with the generation disabled: the
+    # v1 parse fails closed and the v2 pipeline is never invoked (no
+    # v2-decisions.json, no commitment)
     assert not (result.run_dir / "v2-decisions.json").is_file()
     rows = storage.conn.execute(
-        "SELECT id FROM orders WHERE idempotency_key LIKE 'v2:%'"
+        "SELECT id FROM orders WHERE json_extract("
+        "payload_json, '$.generation') = 'edge_sized_v2'"
     ).fetchall()
     assert rows == []
 
@@ -388,8 +423,10 @@ def test_p0_2_settlement_service_invokes_v2_hook(tmp_path) -> None:
     # the REAL resolution path released the v2 commitment: a paper
     # strategy_result row exists and the forecast ledger is settled
     results = storage.conn.execute(
-        "SELECT winning_outcome FROM strategy_results"
-        " WHERE strategy_id LIKE 'v2:%'"
+        "SELECT winning_outcome FROM strategy_results sr"
+        " JOIN strategies ON strategies.id = sr.strategy_id"
+        " WHERE json_extract(strategies.payload_json, '$.generation')"
+        " = 'edge_sized_v2'"
     ).fetchall()
     assert [r["winning_outcome"] for r in results] == ["home"]
     record = ledgers.forecast_records(market_id="m1")[0]
@@ -414,6 +451,7 @@ def _forecast_kwargs(**overrides):
         market_id="m1",
         decision_ts=NOW,
         snapshot_ts=SNAPSHOT_TS,
+        snapshot_id=None,
         lineage_key="line-1",
         p_raw={"home": "0.6", "draw": "0.25", "away": "0.15"},
         p_calibrated={"home": "0.6", "draw": "0.25", "away": "0.15"},
@@ -465,6 +503,7 @@ def test_p0_4_executed_drifted_size_fails_closed(tmp_path) -> None:
         market_id="m1",
         decision_ts=NOW,
         snapshot_ts=SNAPSHOT_TS,
+        snapshot_id=None,
         lineage_key="exec-1",
         outcome="home",
         planned_entry_cost=Decimal("0.42"),
@@ -477,6 +516,7 @@ def test_p0_4_executed_drifted_size_fails_closed(tmp_path) -> None:
         market_id="m1",
         decision_ts=NOW,
         snapshot_ts=SNAPSHOT_TS,
+        snapshot_id=None,
         lineage_key="exec-1",
         outcome="home",
         planned_entry_cost=Decimal("0.42"),
@@ -491,6 +531,7 @@ def test_p0_4_executed_drifted_size_fails_closed(tmp_path) -> None:
             market_id="m1",
             decision_ts=NOW,
             snapshot_ts=SNAPSHOT_TS,
+            snapshot_id=None,
             lineage_key="exec-1",
             outcome="home",
             planned_entry_cost=Decimal("0.42"),

@@ -11,7 +11,7 @@ enabled):
       -> Market Join (strict snapshot_ts <= decision_ts, P0-3)
       -> freeze forecast ledger row: q_mid/bid/ask/spread +
          selected_outcome at JOIN time (P0-4), lineage-idempotent
-      -> shadow ledger rows for every priceable outcome
+      -> counterfactual ledger rows for every priceable outcome
       -> calibration (identity-v0) + conservative blend p_trade
       -> edge engine: net_edge = p_trade - entry_cost, best positive
       -> fractional-Kelly sizing (net_edge <= 0 -> no order)
@@ -30,6 +30,7 @@ abstraction layers — this is wiring, not architecture.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -44,6 +45,7 @@ from trader.edge_engine import (
     join_market_snapshot,
     select_outcome,
 )
+from trader.fees import PlatformFeeDescriptor, platform_fee
 from trader.ledgers import LedgerStore
 from trader.models import FootballMarket, Outcome
 from trader.research_v2 import (
@@ -53,6 +55,7 @@ from trader.research_v2 import (
 )
 from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
 from trader.sizing_v2 import SizingConfigV2, size_order_v2
+from trader.strategy_versions import ImplementationGeneration
 
 _CALIBRATOR = IdentityCalibrator()
 
@@ -104,6 +107,7 @@ def run_v2_decision(
     decision_ts: datetime,
     snapshot_ts: datetime,
     equity: Decimal,
+    snapshot_id: int | None = None,
     min_size: Decimal = Decimal("5"),
     tick_size: Decimal = Decimal("0.01"),
 ) -> V2Decision:
@@ -195,11 +199,14 @@ def run_v2_decision(
         selected = research.derived_ranking()[0]
 
     # 5. freeze forecast ledger row at join time (P0-4): q/bid/ask/
-    # spread/selected_outcome are immutable from here on.
+    # spread/selected_outcome are immutable from here on. R4: the
+    # provenance payload carries the EXACT persisted snapshot row id
+    # (snapshot identity: quotes + ts + id from ONE row).
     forecast_id = ledgers.record_forecast(
         market_id=market.market_id,
         decision_ts=decision_ts,
         snapshot_ts=join.snapshot_ts,
+        snapshot_id=snapshot_id,
         lineage_key=f"{research_run_id}:{market.market_id}",
         p_raw=_as_str(p_raw),
         p_calibrated=_as_str(p_cal),
@@ -212,7 +219,10 @@ def run_v2_decision(
         selected_outcome=selected.value,
     )
 
-    # 6. shadow ledger: every priceable outcome, counterfactual sizing
+    # 6. counterfactual ledger: every priceable outcome (the full
+    #    H/D/A opportunity layer — kept regardless of what either
+    #    paper book decides, so min_edge/Kelly/blend-λ can be
+    #    replayed without selection bias)
     sizing_config = SizingConfigV2(
         kelly_discount=v2.kelly_discount,
         min_net_edge=v2.min_net_edge,
@@ -227,10 +237,11 @@ def run_v2_decision(
             min_size=min_size,
             tick_size=tick_size,
         )
-        ledgers.record_shadow(
+        ledgers.record_counterfactual(
             market_id=market.market_id,
             decision_ts=decision_ts,
             snapshot_ts=join.snapshot_ts,
+            snapshot_id=snapshot_id,
             lineage_key=f"{research_run_id}:{market.market_id}:{record.outcome.value}",
             outcome=record.outcome.value,
             q_mid=_as_str(join.q_mid),
@@ -280,7 +291,10 @@ def run_v2_decision(
             decision_ts=decision_ts,
         )
 
-    # 9. risk v2 hard gate (fail-closed, pre-submit authority)
+    # 9. risk v2 hard gate (fail-closed, pre-submit authority).
+    #    R4: the evaluation is GENERATION-SCOPED — only EDGE_SIZED_V2
+    #    commitments consume the v2 challenger book, so the v1/v2
+    #    head-to-head can never depend on execution order.
     caps = RiskCapsV2(
         per_market_cap_usd=v2.per_market_cap_usd,
         daily_originated_cap_usd=v2.daily_originated_cap_usd,
@@ -292,6 +306,7 @@ def run_v2_decision(
         proposed_max_loss=sized.max_loss,
         day=decision_ts.date(),
         caps=caps,
+        generation=ImplementationGeneration.EDGE_SIZED_V2.value,
     )
     if not risk_decision.ok:
         return V2Decision(
@@ -306,27 +321,32 @@ def run_v2_decision(
             decision_ts=decision_ts,
         )
 
-    # 10. paper fill into the executed ledger (paper ONLY — this
-    # pipeline never submits a live order; the fill price is the
-    # executable best ask observed at decision time).
-    executed_id = ledgers.record_executed(
-        market_id=market.market_id,
-        decision_ts=decision_ts,
-        snapshot_ts=join.snapshot_ts,
-        lineage_key=f"{research_run_id}:{market.market_id}:{selected.value}",
-        outcome=selected.value,
-        planned_entry_cost=best.entry_cost,
-        net_edge=best.net_edge,
-        size=sized.size,
-        fill_price=best.best_ask,
-        fee=_ZERO,
+    # 10. v2 paper execution — SAME-CALIBER semantics as the v1
+    # paper path (R4): the fill is the executable best ask observed
+    # at decision time and the fee is computed by the SHARED
+    # platform-fee model (``trader.fees.platform_fee``) from the
+    # config-declared descriptor — never a hand-assumed fee=0. The
+    # paper fill is projected into the executed ledger ONLY AFTER the
+    # canonical commitment lands: an authority write failure must
+    # never leave an "executed" analysis row without its order.
+    fill_price = best.best_ask
+    paper_fee = platform_fee(
+        PlatformFeeDescriptor(
+            rate=v2.paper_fee_rate,
+            exponent=v2.paper_fee_exponent,
+            taker_only=v2.paper_fee_taker_only,
+        ),
+        price=fill_price,
+        shares=sized.size,
+        liquidity_role="taker",
     )
     # R2 (PR #118 P0-3): single risk SSOT — the paper execution ALSO
-    # lands a canonical strategy/order/risk commitment (with v2
-    # generation/lineage) in trader.db, which is exactly what the
-    # risk_v2 authority reads. Without this, consecutive v2 orders
-    # would be invisible to each other and the caps could be pierced.
-    # The ledgers.db rows stay as an analysis projection.
+    # lands a canonical strategy/order/risk commitment (with the
+    # REGISTERED EDGE_SIZED_V2 generation) in trader.db, which is
+    # exactly what the generation-scoped risk_v2 authority reads.
+    # Without this, consecutive v2 orders would be invisible to each
+    # other and the caps could be pierced. The ledgers.db rows stay
+    # as an analysis projection.
     storage.record_v2_paper_commitment(
         market=market,
         research_payload_json=research.model_dump_json(),
@@ -340,6 +360,21 @@ def run_v2_decision(
         entry_cost=best.entry_cost,
         net_edge=best.net_edge,
         max_loss=sized.max_loss,
+        fill_price=fill_price,
+        fee=paper_fee,
+    )
+    executed_id = ledgers.record_executed(
+        market_id=market.market_id,
+        decision_ts=decision_ts,
+        snapshot_ts=join.snapshot_ts,
+        snapshot_id=snapshot_id,
+        lineage_key=f"{research_run_id}:{market.market_id}:{selected.value}",
+        outcome=selected.value,
+        planned_entry_cost=best.entry_cost,
+        net_edge=best.net_edge,
+        size=sized.size,
+        fill_price=fill_price,
+        fee=paper_fee,
     )
     return V2Decision(
         market_id=market.market_id,
@@ -365,23 +400,26 @@ def settle_v2_market(
     """
     settled = {
         "forecast": ledgers.unsettled_forecast_ids(market_id),
-        "shadow": ledgers.unsettled_shadow_ids(market_id),
+        "counterfactual": ledgers.unsettled_counterfactual_ids(market_id),
         "executed": ledgers.unsettled_executed_ids(market_id),
     }
     for forecast_id in settled["forecast"]:
         ledgers.settle_forecast(
             forecast_id=forecast_id, winning_outcome=winning_outcome
         )
-    for shadow_id in settled["shadow"]:
-        ledgers.settle_shadow(
-            shadow_id=shadow_id, winning_outcome=winning_outcome
+    for counterfactual_id in settled["counterfactual"]:
+        ledgers.settle_counterfactual(
+            counterfactual_id=counterfactual_id,
+            winning_outcome=winning_outcome,
         )
     for executed_id in settled["executed"]:
         row = ledgers.executed_records(id=executed_id)[0]
         hit = row["outcome"] == winning_outcome
         size = Decimal(row["size"])
-        cost = Decimal(row["fill_price"] or row["planned_entry_cost"]) * size
-        pnl = (size - cost) if hit else -cost
+        fill = Decimal(row["fill_price"] or row["planned_entry_cost"])
+        fee = Decimal(row["fee"] or "0")
+        cost = fill * size
+        pnl = (size - cost - fee) if hit else -(cost + fee)
         ledgers.settle_executed(
             executed_id=executed_id,
             winning_outcome=winning_outcome,
@@ -410,10 +448,25 @@ class StrategyV2SettlementHook:
             self.ledgers, market_id=market_id, winning_outcome=winning_outcome
         )
         if self.storage is not None:
-            # release the v2 paper exposure from the UNRESOLVED cap;
-            # the daily-originated budget is never released (#110 §8.2)
+            # release the v2 paper exposure from the generation's
+            # UNRESOLVED book; the daily-originated budget is never
+            # released (#110 §8.2)
             self.storage.resolve_v2_commitments(
                 market_id,
                 winning_outcome=winning_outcome,
                 resolved_at=datetime.now(UTC),
             )
+        # R4 (PR #118 P1-3): regenerate the v1-vs-v2 head-to-head
+        # report from the REAL forward data after every resolution —
+        # the promotion loop reads this artifact, not unit tests.
+        if self.storage is not None:
+            from trader.promotion_metrics_v2 import head_to_head_report
+
+            report = head_to_head_report(self.storage, self.ledgers)
+            path = self.ledgers.path.with_name("head-to-head.json")
+            tmp = path.with_suffix(".json.tmp")
+            tmp.write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+            tmp.replace(path)

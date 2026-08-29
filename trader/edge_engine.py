@@ -234,7 +234,7 @@ def select_outcome(
     """Risk-adjusted best positive net edge among H/D/A, else None.
 
     Positive net edge is the only selection signal: no ranking[0]
-    preference, no forced exploration orders (shadow ledger already
+    preference, no forced exploration orders (counterfactual ledger already
     buys the data).
     """
     eligible = [r for r in records if r.net_edge > ZERO and r.net_edge >= min_net_edge]

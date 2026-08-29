@@ -536,6 +536,32 @@ class Storage:
             raise LookupError(f"market {market_id} has no snapshots")
         return _parse_timestamp(row["captured_at"])
 
+    def latest_market_snapshot(
+        self, market_id: str
+    ) -> tuple[int, datetime, FootballMarket]:
+        """R4 (PR #118 P1-1): the EXACT latest persisted snapshot row.
+
+        Returns ``(snapshot_id, captured_at, FootballMarket)`` — the
+        quote values, the timestamp AND the durable row identity come
+        from the SAME persisted market snapshot. Rebuilding a market
+        from manifest quotes and relabeling it with this timestamp (a
+        quote-from-A / ts-from-B splice) is structurally impossible
+        through this API.
+        """
+        row = self.conn.execute(
+            """
+            SELECT id, captured_at, payload_json FROM market_snapshots
+            WHERE market_id = ?
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """,
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id} has no snapshots")
+        market = FootballMarket.model_validate_json(row["payload_json"])
+        return int(row["id"]), _parse_timestamp(row["captured_at"]), market
+
     def has_active_submission(self, strategy_id: str) -> bool:
         placeholders = ",".join("?" for _ in UNRESOLVED_SUBMISSION_STATUSES)
         row = self.conn.execute(
@@ -1132,8 +1158,10 @@ class Storage:
     # The v2 paper pipeline MUST land its risk commitment in the SAME
     # canonical orders JOIN strategies tables the risk authority
     # (trader.risk_v2) reads — a single risk SSOT. The strategy-v2
-    # ledgers.db stays as an analysis projection only. Rows carry the
-    # v2 generation/lineage marker (id prefix ``v2:``).
+    # ledgers.db stays as an analysis projection only. R4: rows carry
+    # the REGISTERED ImplementationGeneration (EDGE_SIZED_V2) in their
+    # payload; deterministic ids use the generation-scoped prefix
+    # (no magic ``v2:`` prefix).
     # ------------------------------------------------------------------
 
     def record_v2_paper_commitment(
@@ -1151,6 +1179,8 @@ class Storage:
         entry_cost: Decimal,
         net_edge: Decimal,
         max_loss: Decimal,
+        fill_price: Decimal | None = None,
+        fee: Decimal | None = None,
     ) -> None:
         """Insert-or-verify the canonical v2 paper risk commitment.
 
@@ -1158,17 +1188,44 @@ class Storage:
         decision used), a v2 research_runs row, a strategies row and a
         paper ``matched`` order whose payload carries ``max_loss`` —
         exactly the surface ``risk_v2.daily_originated_risk`` /
-        ``per_market_originated_risk`` / ``risk_totals`` read. Same
-        deterministic ids must reproduce the same content or the
-        retry fails closed (issue #80 R1 contract).
+        ``per_market_originated_risk`` (generation-scoped, R4) read.
+        R4: identity comes from the REGISTERED ImplementationGeneration
+        (EDGE_SIZED_V2) — never a ``v2:`` string prefix or a magic
+        integer. Same deterministic ids must reproduce the same
+        content or the retry fails closed (issue #80 R1 contract).
         """
-        snapshot_id = self.save_market_snapshot(market, captured_at=snapshot_ts)
-        research_id = f"v2:{research_run_id}:{market_id}"
-        strategy_id = f"v2:{lineage_key}"
-        order_key = f"v2:{lineage_key}"
+        from trader.strategy_versions import (
+            EDGE_SIZED_V2_ID_PREFIX,
+            ImplementationGeneration,
+        )
+
+        generation = ImplementationGeneration.EDGE_SIZED_V2.value
+        # R4 exact snapshot identity: reuse the EXACT persisted snapshot
+        # row the decision read (same market/captured_at/payload) —
+        # never insert a duplicate row that would fork the identity.
+        payload_json = market.model_copy(
+            update={"kickoff_at": _utc_datetime(market.kickoff_at)}
+        ).model_dump_json()
+        existing = self.conn.execute(
+            """
+            SELECT id FROM market_snapshots
+            WHERE market_id = ? AND captured_at = ? AND payload_json = ?
+            ORDER BY id LIMIT 1
+            """,
+            (market_id, _normalize_timestamp(snapshot_ts), payload_json),
+        ).fetchone()
+        if existing is not None:
+            snapshot_id = int(existing["id"])
+        else:
+            snapshot_id = self.save_market_snapshot(
+                market, captured_at=snapshot_ts
+            )
+        research_id = f"{EDGE_SIZED_V2_ID_PREFIX}{research_run_id}:{market_id}"
+        strategy_id = f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}"
+        order_key = f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}"
         strategy_payload = json.dumps(
             {
-                "generation": 2,
+                "generation": generation,
                 "lineage_key": lineage_key,
                 "market_id": market_id,
                 "outcome": outcome,
@@ -1181,12 +1238,16 @@ class Storage:
         )
         order_payload = json.dumps(
             {
-                "generation": 2,
+                "generation": generation,
                 "lineage_key": lineage_key,
                 "execution": "paper",
                 "outcome": outcome,
                 "size": str(size),
                 "max_loss": str(max_loss),
+                "fill_price": (
+                    None if fill_price is None else str(fill_price)
+                ),
+                "fee": None if fee is None else str(fee),
             },
             sort_keys=True,
         )
@@ -1292,32 +1353,45 @@ class Storage:
     def resolve_v2_commitments(
         self, market_id: str, *, winning_outcome: str, resolved_at: datetime
     ) -> int:
-        """Write strategy_results for the market's v2 commitments.
+        """Write strategy_results for the market's v2 paper commitments.
 
-        Resolution releases the v2 paper exposure from the UNRESOLVED
-        portfolio cap (risk_totals); the DAILY-ORIGINATED budget is
-        deliberately never released (it is keyed on orders.created_at,
-        which settlement cannot touch — issue #110 §8.2 semantics).
+        Resolution releases the v2 paper exposure from the generation's
+        UNRESOLVED book; the DAILY-ORIGINATED budget is deliberately
+        never released (it is keyed on orders.created_at, which
+        settlement cannot touch — issue #110 §8.2 semantics).
+        R4: selection is by REGISTERED generation (payload SSOT), not a
+        string id prefix; P&L nets the modeled fill price and fee
+        (same-caliber paper semantics).
         Idempotent per strategy_id.
         """
+        from trader.strategy_versions import ImplementationGeneration
+
         rows = self.conn.execute(
             """
             SELECT s.id, s.payload_json, o.payload_json AS order_payload
             FROM strategies s
             LEFT JOIN strategy_results r ON r.strategy_id = s.id
             JOIN orders o ON o.strategy_id = s.id
-            WHERE s.market_id = ? AND s.id LIKE 'v2:%' AND r.strategy_id IS NULL
+            WHERE s.market_id = ?
+              AND json_extract(s.payload_json, '$.generation') = ?
+              AND r.strategy_id IS NULL
             """,
-            (market_id,),
+            (market_id, ImplementationGeneration.EDGE_SIZED_V2.value),
         ).fetchall()
         written = 0
         for row in rows:
             payload = json.loads(row["payload_json"])
+            order_payload = json.loads(row["order_payload"])
             outcome = payload.get("outcome")
             hit = outcome == winning_outcome
             size = Decimal(str(payload.get("size", "0")))
-            entry_cost = Decimal(str(payload.get("entry_cost", "0")))
-            pnl = (size - entry_cost * size) if hit else -(entry_cost * size)
+            fill_price = Decimal(
+                str(order_payload.get("fill_price")
+                    or payload.get("entry_cost", "0"))
+            )
+            fee = Decimal(str(order_payload.get("fee") or "0"))
+            cost = fill_price * size
+            pnl = (size - cost - fee) if hit else -(cost + fee)
             with self.transaction() as conn:
                 conn.execute(
                     """
@@ -1336,16 +1410,22 @@ class Storage:
                         winning_outcome,
                         int(hit),
                         str(
-                            (Decimal("1") - entry_cost)
+                            (Decimal("1") - fill_price - fee / size
+                             if size > 0 else Decimal("0"))
                             if hit
-                            else -entry_cost
+                            else -fill_price
                         ),
                         str(size),
-                        str(entry_cost * size),
+                        str(cost),
                         str(size if hit else Decimal("0")),
                         str(pnl),
                         json.dumps(
-                            {"generation": 2, "not_cash_pnl": True},
+                            {
+                                "generation": (
+                                    ImplementationGeneration.EDGE_SIZED_V2.value
+                                ),
+                                "not_cash_pnl": True,
+                            },
                             sort_keys=True,
                         ),
                     ),
@@ -1354,6 +1434,8 @@ class Storage:
         return written
 
     def risk_totals(self, day: date) -> tuple[Decimal, Decimal]:
+        from trader.strategy_versions import ImplementationGeneration
+
         strategy_rows = self.conn.execute(
             """
             SELECT strategies.id, strategies.payload_json
@@ -1364,8 +1446,16 @@ class Storage:
               AND EXISTS(
                 SELECT 1 FROM orders WHERE orders.strategy_id = strategies.id
               )
+              -- R4 (PR #118): v2-generation PAPER strategies are not
+              -- live portfolio exposure — the v1 legacy authority must
+              -- stay isolated from the v2 challenger book (A/B).
+              AND COALESCE(
+                    json_extract(strategies.payload_json, '$.generation'),
+                    ''
+                  ) != ?
             ORDER BY strategies.id
             """,
+            (ImplementationGeneration.EDGE_SIZED_V2.value,),
         ).fetchall()
         daily_risk = Decimal(0)
         unresolved_risk = Decimal(0)

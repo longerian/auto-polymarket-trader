@@ -167,7 +167,7 @@ def test_auto_policy_routes_aggregate_budget_overage_to_manual_review() -> None:
     assert len(decision.reasons) == 2
 
 
-def test_auto_policy_fails_closed_on_halt_stale_or_order_count() -> None:
+def test_auto_policy_fails_closed_on_halt_or_stale_count_demoted() -> None:
     halted = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(), FakeOperations(halted=True), NOW
     )
@@ -178,16 +178,16 @@ def test_auto_policy_fails_closed_on_halt_stale_or_order_count() -> None:
         FakeOperations(),
         NOW,
     )
-    # R1 (PR #118 P0-1): the legacy count gate is RESTORED — order
-    # counts reject at the conservative max_orders_per_day again until
-    # the daily-originated-risk authority has proven itself.
-    exhausted = evaluate_auto_policy(
+    # R4 (#110 acceptance 7): the count gate is DEMOTED — order counts
+    # at the old conservative max no longer reject; economic
+    # eligibility is amount-based only (breaker handles runaway).
+    counted = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(orders=3), FakeOperations(), NOW
     )
 
     assert halted.status is AutoDecisionStatus.HALTED
     assert stale.status is AutoDecisionStatus.REJECTED
-    assert exhausted.status is AutoDecisionStatus.REJECTED
+    assert counted.status is AutoDecisionStatus.ELIGIBLE
 
 
 def test_auto_execution_service_submits_eligible_snapshot_and_audits() -> None:

@@ -31,7 +31,7 @@ from datetime import datetime
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated, Self
+from typing import TYPE_CHECKING, Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -76,6 +76,9 @@ RUNTIME_ONLY_CONSTRAINTS: dict[str, dict[str, str]] = {
         "message_tag": "[x-runtime-constraints:sum]",
     },
 }
+
+if TYPE_CHECKING:
+    from trader.models import FootballMarket, ResearchAssessment
 
 ONE = Decimal("1")
 ZERO = Decimal("0")
@@ -208,6 +211,64 @@ def load_research_v2(
     if not assessment.evidence:
         raise ResearchV2Error("research requires at least one evidence source")
     return assessment
+
+
+def market_midpoint_ranking(
+    market: FootballMarket,
+) -> tuple[Outcome, Outcome, Outcome]:
+    """Deterministic market ranking from quote midpoints.
+
+    R4 (PR #118): the deterministic Market Join projection used to
+    derive v1-compatible legacy fields. Ties resolve with the same
+    stable tie-break as ``ForecastProbabilities.descending``
+    (home > draw > away).
+    """
+    def _mid(quote) -> Decimal:
+        if quote.best_bid is not None and quote.best_ask is not None:
+            return (quote.best_bid + quote.best_ask) / Decimal("2")
+        if quote.best_ask is not None:
+            return quote.best_ask
+        if quote.best_bid is not None:
+            return quote.best_bid
+        return Decimal("0")
+
+    order = {Outcome.HOME: 0, Outcome.DRAW: 1, Outcome.AWAY: 2}
+    ranked = sorted(
+        (quote for quote in market.quotes),
+        key=lambda quote: (-_mid(quote), order[quote.outcome]),
+    )
+    return tuple(quote.outcome for quote in ranked)  # type: ignore[return-value]
+
+
+def derive_v1_research(
+    assessment: ResearchAssessmentV2, market: FootballMarket
+) -> ResearchAssessment:
+    """R4 (PR #118): deterministic v1-compatible ResearchAssessment.
+
+    The v1.1.1 Paper baseline consumes the SAME frozen market-blind
+    Research v2 + the SAME exact market snapshot — after Market Join
+    the legacy fields (``ranking`` / ``market_consistency``) are
+    DERIVED deterministically. A second research/model call for the
+    baseline is structurally impossible through this path.
+    """
+    from trader.models import ResearchAssessment
+
+    ranking = assessment.derived_ranking()
+    market_ranking = market_midpoint_ranking(market)
+    return ResearchAssessment(
+        market_id=assessment.market_id,
+        researched_at=assessment.researched_at,
+        ranking=ranking,
+        confidence=assessment.confidence,
+        market_consistency=v1_compatible_market_consistency(
+            ranking, market_ranking
+        ),
+        evidence=assessment.evidence,
+        veto_reasons=assessment.veto_reasons,
+        limitations=assessment.limitations,
+        contrary_case=assessment.contrary_case,
+        summary=assessment.summary,
+    )
 
 
 def v1_compatible_market_consistency(

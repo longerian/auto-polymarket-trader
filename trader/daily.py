@@ -483,6 +483,7 @@ def finalize_daily_run(
                 _run_v2_decisions(
                     storage=storage,
                     config=config,
+                    runs_dir=Path(runs_dir),
                     run_dir=run_dir,
                     manifest=manifest,
                     now=now,
@@ -631,29 +632,88 @@ def finalize_t2_run(
     )
 
 
+def _v2_effective_provenance(
+    runs_dir: Path,
+    run_id: str,
+    candidate_key: str,
+    *,
+    snapshot_id: int | None,
+) -> Any:
+    """R4 (PR #118 P0-3): TRUTHFUL research provenance from lineage.
+
+    Threads the real delegation receipt (``runs/<id>/delegations.jsonl``)
+    into the forecast provenance: ``model`` is the EFFECTIVE producer
+    (a K3→GLM fallback is recorded as GLM — never relabeled K3),
+    ``prompt_hash`` is the real versioned prompt template hash, and
+    ``config_revision`` is the real repo git revision. Schema
+    hash/version never stand in for any of these. Returns None when
+    no fully-valid receipt exists — the caller fails closed (no
+    sample without truthful provenance).
+    """
+    from trader.calibration import ForecastProvenance
+    from trader.delegation import (
+        DelegationStatus,
+        default_ledger_path,
+        parse_ledger,
+    )
+    from trader.k3_dispatch import (
+        T24_DELEGATION_PHASE,
+        prompt_template_hash,
+        t24_task_id,
+    )
+    from trader.provenance import REPO_ROOT, git_head_revision
+
+    ledger = default_ledger_path(runs_dir, run_id)
+    if not ledger.is_file():
+        return None
+    task_id = t24_task_id(run_id, candidate_key)
+    for record in parse_ledger(ledger):
+        if (
+            record.task_id == task_id
+            and record.phase == T24_DELEGATION_PHASE
+            and record.status is DelegationStatus.COMPLETED_VALID
+            and record.validation_result == "valid"
+        ):
+            return ForecastProvenance(
+                model=record.effective_model,
+                prompt_hash=prompt_template_hash(),
+                config_revision=git_head_revision(REPO_ROOT),
+                research_schema_version=2,
+                calibration_version="identity-v0",
+                requested_model=record.requested_model,
+                dispatch_id=record.dispatch_id,
+                attempt=record.attempt,
+                fallback_used=record.fallback_used,
+                market_snapshot_id=snapshot_id,
+            )
+    return None
+
+
 def _run_v2_decisions(
     *,
     storage,
     config,
+    runs_dir: Path,
     run_dir: Path,
     manifest: "DailyManifest",
     now: datetime,
 ) -> list[dict[str, Any]]:
-    """R2 (PR #118 P0-2): run the REAL v2 pipeline from the daily
-    finalize entrypoint for every candidate whose frozen T-24 research
-    artifact carries the v2 market-blind contract.
+    """R2 (PR #118 P0-2) + R4: run the REAL v2 challenger pipeline from
+    the daily finalize entrypoint for every candidate whose frozen
+    T-24 research artifact carries the v2 market-blind contract.
 
-    For each such candidate the SAME frozen research file produced by
-    the T-24 delegation is joined against the SAVED market snapshot
-    from storage (``latest_snapshot_at``), and ``run_v2_decision``
-    (the full chain: join → ledgers → edge → sizing → risk v2 →
-    paper execution + canonical commitment) runs with paper-only
-    authority. Failures fail closed per candidate (recorded with the
-    error class); they never affect the v1 plan above.
+    R4 dual-paper contract: the SAME frozen research file and the SAME
+    EXACT persisted market snapshot (``latest_market_snapshot`` —
+    quotes + timestamp + durable row id from ONE row) that feed the
+    v1.1.1 Paper baseline also feed this v2 Paper challenger. The
+    provenance is the truthful delegation lineage (effective model
+    incl. K3→GLM fallback, real prompt hash, real git revision);
+    without a valid receipt the candidate fails closed. Failures fail
+    closed per candidate (recorded with the error class); they never
+    affect the v1 plan.
     """
-    from trader.calibration import ForecastProvenance
     from trader.pipeline_v2 import V2PipelineError, run_v2_decision
-    from trader.research_v2 import load_research_v2, research_v2_schema_descriptor
+    from trader.research_v2 import load_research_v2
 
     results: list[dict[str, Any]] = []
     account = storage.latest_account_snapshot()
@@ -676,7 +736,14 @@ def _run_v2_decisions(
             entry["reason"] = f"not-a-v2-artifact: {type(exc).__name__}"
             continue
         try:
-            snapshot_ts = storage.latest_snapshot_at(candidate.market_id)
+            # R4 exact snapshot identity: the market (quotes) AND the
+            # recorded snapshot_ts/snapshot_id come from the SAME
+            # persisted row — never manifest quotes + a latest ts.
+            (
+                snapshot_id,
+                snapshot_ts,
+                market,
+            ) = storage.latest_market_snapshot(candidate.market_id)
         except LookupError:
             entry["status"] = "skipped"
             entry["reason"] = "no-saved-market-snapshot"
@@ -685,29 +752,44 @@ def _run_v2_decisions(
             entry["status"] = "skipped"
             entry["reason"] = "equity-unavailable"
             continue
-        descriptor = research_v2_schema_descriptor()
+        provenance = _v2_effective_provenance(
+            runs_dir,
+            manifest.run_id,
+            candidate.candidate_key,
+            snapshot_id=snapshot_id,
+        )
+        if provenance is None:
+            # no truthful lineage -> no sample (fail-closed, R4 P0-3)
+            entry["status"] = "skipped"
+            entry["reason"] = (
+                "no-valid-delegation-receipt: truthful provenance "
+                "(effective model / prompt hash / config revision) "
+                "unavailable"
+            )
+            continue
         try:
             decision = run_v2_decision(
                 config=config,
                 storage=storage,
                 ledgers=LedgerStore(DEFAULT_LEDGERS_PATH),
-                market=_market_from_candidate(candidate),
+                market=market,
                 research_artifact=research,
                 research_run_id=run_dir.name if run_dir.name else "run",
-                provenance=ForecastProvenance(
-                    model="k3-t24-delegation-v2",
-                    prompt_hash=descriptor["schema_hash"],
-                    config_revision=str(descriptor["schema_version"]),
-                    research_schema_version=int(descriptor["schema_version"]),
-                    calibration_version="identity-v0",
-                ),
+                provenance=provenance,
                 decision_ts=now,
                 snapshot_ts=snapshot_ts,
+                snapshot_id=snapshot_id,
                 equity=equity,
             )
         except V2PipelineError as exc:
             entry["status"] = "pipeline_error"
             entry["reason"] = str(exc)
+            continue
+        except Exception as exc:  # noqa: BLE001 — fail closed per candidate
+            # an internal failure (e.g. risk authority unavailable)
+            # must never silently pass: no sample without full lineage
+            entry["status"] = "internal_error"
+            entry["reason"] = f"{type(exc).__name__}: {exc}"
             continue
         entry.update(
             {
@@ -727,6 +809,8 @@ def _run_v2_decisions(
                     if decision.max_loss is not None
                     else None
                 ),
+                "snapshot_id": snapshot_id,
+                "provenance": provenance.to_payload(),
             }
         )
     return results
@@ -762,10 +846,18 @@ def _finalize_candidate(
             recommended_strategy_id=None,
         )
 
-    # R2 (PR #118 P0-2): a v2 (market-blind) T-24 artifact is NOT a
-    # v1 ResearchAssessment — when the v2 generation is enabled it is
-    # routed to the v2 pipeline pass (see ``_run_v2_decisions``), so
-    # the v1 finalize must never try to parse/persist it as v1.
+    # R4 (PR #118, R3 P0-1): a v2 (market-blind) T-24 artifact IS the
+    # shared frozen input of the DUAL-PAPER A/B run. When the v2
+    # generation is enabled, the v1.1.1 Paper BASELINE decision is
+    # produced from the SAME research artifact + the SAME exact
+    # persisted market snapshot: the legacy fields (ranking /
+    # market_consistency) are DERIVED deterministically after Market
+    # Join (``derive_v1_research``) — a second research/model call for
+    # the baseline is structurally impossible here. The v2 challenger
+    # decision is produced by ``_run_v2_decisions`` from the same
+    # inputs (see ``v2-decisions.json``).
+    research: ResearchAssessment | None = None
+    market = _market_from_candidate(candidate)
     if v2_enabled:
         try:
             payload = json.loads(
@@ -777,31 +869,48 @@ def _finalize_candidate(
             "forecast_probabilities" in payload
             or payload.get("schema_version") == 2
         ):
-            return DailyCandidateDecision(
-                candidate_key=candidate.candidate_key,
-                market_id=candidate.market_id,
-                match=match,
-                research_status="v2_artifact",
-                research=None,
-                decision="v2_pipeline",
-                blockers=(
-                    "v2 market-blind research routed to the strategy_v2 "
-                    "pipeline (see v2-decisions.json)",
-                ),
-                strategies=(),
-                recommended_strategy_id=None,
+            from trader.research_v2 import (
+                ResearchV2Error,
+                derive_v1_research,
+                load_research_v2,
             )
 
-    try:
-        research = ResearchAssessment.model_validate_json(
-            research_path.read_text(encoding="utf-8")
-        )
-    except (OSError, ValueError) as exc:
-        return _invalid_research_decision(
-            candidate,
-            match,
-            f"research invalid: {type(exc).__name__}",
-        )
+            try:
+                research_v2 = load_research_v2(
+                    research_path, candidate.market_id
+                )
+            except (OSError, ValueError, ResearchV2Error) as exc:
+                return _invalid_research_decision(
+                    candidate,
+                    match,
+                    f"v2 research invalid: {type(exc).__name__}",
+                )
+            try:
+                # exact snapshot identity: baseline and challenger
+                # restore the market from the SAME persisted snapshot
+                # row (quotes + timestamp + id together)
+                _, _, market = storage.latest_market_snapshot(
+                    candidate.market_id
+                )
+            except LookupError:
+                return _invalid_research_decision(
+                    candidate,
+                    match,
+                    "no saved market snapshot for the dual-paper join",
+                )
+            research = derive_v1_research(research_v2, market)
+
+    if research is None:
+        try:
+            research = ResearchAssessment.model_validate_json(
+                research_path.read_text(encoding="utf-8")
+            )
+        except (OSError, ValueError) as exc:
+            return _invalid_research_decision(
+                candidate,
+                match,
+                f"research invalid: {type(exc).__name__}",
+            )
     if research.market_id != candidate.market_id:
         return _invalid_research_decision(
             candidate,
@@ -810,7 +919,6 @@ def _finalize_candidate(
             research,
         )
 
-    market = _market_from_candidate(candidate)
     active_definition = next(
         (
             definition

@@ -28,7 +28,17 @@ UnitFraction = Decimal
 
 
 class ForecastProvenance(BaseModel):
-    """Complete forecast provenance (issue #110 §3.1)."""
+    """Complete forecast provenance (issue #110 §3.1).
+
+    R4 (PR #118 P0-3): provenance must be TRUTHFUL. ``model`` is the
+    EFFECTIVE producer (a K3→GLM fallback is recorded as GLM, never
+    relabeled K3); ``prompt_hash`` is the real versioned prompt
+    template hash; ``config_revision`` is the real repo/git revision —
+    schema hash/version must never stand in for any of these. The
+    optional dispatch-lineage and snapshot-identity fields thread the
+    durable receipt + exact persisted market snapshot so every sample
+    is replayable.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
@@ -37,6 +47,16 @@ class ForecastProvenance(BaseModel):
     config_revision: NonEmptyString
     research_schema_version: int = Field(ge=1)
     calibration_version: NonEmptyString
+    # requested (routed) model vs effective producer — a GLM fallback
+    # keeps requested_model=kimi/k3 while model=zai/glm-5.2
+    requested_model: str | None = None
+    # durable delegation lineage (runs/<id>/delegations.jsonl)
+    dispatch_id: str | None = None
+    attempt: int | None = None
+    fallback_used: bool = False
+    # EXACT persisted market snapshot row the quotes came from (R4
+    # snapshot identity: quotes + ts + id from ONE row)
+    market_snapshot_id: int | None = None
 
     def to_payload(self) -> dict:
         return self.model_dump()

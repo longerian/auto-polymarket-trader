@@ -1,10 +1,14 @@
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
 from trader.models import StrategyCandidate
-from trader.strategy_versions import decode_strategy_candidate
+from trader.strategy_versions import (
+    ImplementationGeneration,
+    decode_strategy_candidate,
+)
 
 
 @dataclass(frozen=True)
@@ -46,13 +50,24 @@ class SettlementService:
                 continue
             self.storage.save_market_resolution(resolution)
             resolved_count += 1
-            if strategy_v2_settlement is not None:
-                strategy_v2_settlement.on_market_resolved(
-                    resolution.market_id, resolution.winning_outcome.value
-                )
             for stored in self.storage.strategies_for_market(
                 resolution.market_id
             ):
+                # R4 (PR #118): EDGE_SIZED_V2 commitments are settled by
+                # the strategy_v2 settlement hook (ledgers + canonical
+                # generation results), never by the v1 result machinery
+                # (their payload is not a v1 StrategyCandidate).
+                try:
+                    generation = json.loads(stored["payload_json"]).get(
+                        "generation"
+                    )
+                except (TypeError, ValueError):
+                    generation = None
+                if (
+                    generation
+                    == ImplementationGeneration.EDGE_SIZED_V2.value
+                ):
+                    continue
                 try:
                     candidate = decode_strategy_candidate(
                         stored["payload_json"],
@@ -80,6 +95,13 @@ class SettlementService:
                 )
                 self.storage.save_strategy_result(result)
                 result_count += 1
+            # R4: the v2 settlement hook runs AFTER the v1 paper results
+            # exist so the regenerated head-to-head report sees BOTH
+            # books over the same resolution.
+            if strategy_v2_settlement is not None:
+                strategy_v2_settlement.on_market_resolved(
+                    resolution.market_id, resolution.winning_outcome.value
+                )
         return SettlementSummary(
             markets_checked=len(markets),
             markets_resolved=resolved_count,

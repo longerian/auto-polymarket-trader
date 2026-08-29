@@ -1,24 +1,24 @@
-"""R1 review (PR #118) regression: risk-authority ordering (P0-1).
+"""R1→R4 (PR #118) regression: risk-authority ordering + A/B isolation.
 
-The relaxed order-count breaker (paper 200 / live 50) shipped WITHOUT
-the cumulative daily-originated-risk authority being wired into the
-real pre-submit path — the wrong order. Until the P0 risk semantics
-are the actual authority:
+R4 final state (#110 acceptance 7):
 
-- the legacy conservative ``max_orders_per_day`` count gate is
-  RESTORED as an eligibility gate (v1.1.1 behavior unchanged);
-- the operational runaway breaker stays but with TIGHTENED
-  thresholds, and tripping it must open a durable diagnostic;
-- ``evaluate_risk_v2`` (cumulative daily-originated risk, per-market
-  aggregate, unresolved caps) is wired into
-  ``evaluate_auto_policy()`` as a hard fail-closed pre-submit gate;
-  settlement never releases same-day originated budget.
+- the order-count gate is DEMOTED: amount-based budgets (legacy v1
+  limits + the cumulative daily-originated / per-market / unresolved
+  risk authorities) are the economic gate; the breaker is a HIGH
+  operational runaway threshold (paper 200 / live 50, counterfactual
+  unlimited) that opens a durable diagnostic when tripped;
+- ``evaluate_risk_v2`` is the v2 paper pipeline's own GENERATION-
+  SCOPED pre-submit authority (generation=EDGE_SIZED_V2): v1 and v2
+  simulated books never consume each other's budgets, and the v1
+  auto path carries no v2-scoped reasons;
+- settlement never releases same-day originated budget.
 """
 
 from __future__ import annotations
 
 import json
 from datetime import UTC, date, datetime
+import pytest
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -26,6 +26,7 @@ from trader.auto_execution import (
     AutoDecisionStatus,
     evaluate_auto_policy,
 )
+from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
 from trader.config import (
     AutoTradingConfig,
     AppConfig,
@@ -116,13 +117,27 @@ def _order_row(order_id, *, market_id="market-1", created=NOW.date().isoformat()
     }
 
 
-def test_daily_originated_risk_over_budget_rejects_order() -> None:
-    # 6 committed orders * $8 = $48 originated today; daily cap is $40
-    rows = [_order_row(i, max_loss="8") for i in range(1, 7)]
-    decision = evaluate_auto_policy(
-        _config(), _snapshot(), FakeStorage(rows=rows), FakeOperations(), NOW
+def _caps() -> RiskCapsV2:
+    return RiskCapsV2(
+        per_market_cap_usd=Decimal("16"),
+        daily_originated_cap_usd=Decimal("40"),
+        unresolved_cap_usd=Decimal("62"),
     )
-    assert decision.status is AutoDecisionStatus.REJECTED
+
+
+def test_daily_originated_risk_over_budget_rejects_order() -> None:
+    # R4: the v2 authority is generation-scoped and exercised directly
+    # (the v1 auto path is decoupled). 6 committed orders * $8 = $48
+    # originated today; daily cap is $40
+    rows = [_order_row(i, max_loss="8") for i in range(1, 7)]
+    decision = evaluate_risk_v2(
+        FakeStorage(rows=rows),
+        market_id="market-1",
+        proposed_max_loss=Decimal("7"),
+        day=NOW.date(),
+        caps=_caps(),
+    )
+    assert decision.ok is False
     assert any("daily originated" in r for r in decision.reasons)
 
 
@@ -131,11 +146,14 @@ def test_settlement_does_not_release_same_day_originated_budget() -> None:
     # daily-originated authority still counts them: risk_v2 queries the
     # orders table directly, ignoring resolution state.
     rows = [_order_row(i, max_loss="8") for i in range(1, 7)]
-    storage = FakeStorage(rows=rows)
-    decision = evaluate_auto_policy(
-        _config(), _snapshot(), storage, FakeOperations(), NOW
+    decision = evaluate_risk_v2(
+        FakeStorage(rows=rows),
+        market_id="market-1",
+        proposed_max_loss=Decimal("7"),
+        day=NOW.date(),
+        caps=_caps(),
     )
-    assert decision.status is AutoDecisionStatus.REJECTED
+    assert decision.ok is False
     assert any("daily originated" in r for r in decision.reasons)
 
 
@@ -143,10 +161,14 @@ def test_per_market_aggregate_cap_rejects() -> None:
     # one earlier order on market-1 ($16, the full per-market cap)
     # + proposed $7 must exceed the aggregate cap
     rows = [_order_row(1, max_loss="16")]
-    decision = evaluate_auto_policy(
-        _config(), _snapshot(), FakeStorage(rows=rows), FakeOperations(), NOW
+    decision = evaluate_risk_v2(
+        FakeStorage(rows=rows),
+        market_id="market-1",
+        proposed_max_loss=Decimal("7"),
+        day=NOW.date(),
+        caps=_caps(),
     )
-    assert decision.status is AutoDecisionStatus.REJECTED
+    assert decision.ok is False
     assert any("per-market" in r for r in decision.reasons)
 
 
@@ -173,31 +195,35 @@ def test_risk_v2_authority_failure_fails_closed() -> None:
         def auto_order_count(self, _day):
             return 0
 
-    decision = evaluate_auto_policy(
-        _config(),
-        _snapshot(),
-        BrokenStorage(),
-        FakeOperations(),
-        NOW,
-    )
-    assert decision.status is AutoDecisionStatus.REJECTED
-    assert any("fail-closed" in r for r in decision.reasons)
+    # R4: an unavailable authority must never silently pass — the
+    # risk evaluation raises instead of returning ok (the v2 pipeline
+    # catches per candidate and fails closed).
+    with pytest.raises(RuntimeError):
+        evaluate_risk_v2(
+            BrokenStorage(),
+            market_id="market-1",
+            proposed_max_loss=Decimal("7"),
+            day=NOW.date(),
+            caps=_caps(),
+        )
 
 
-def test_legacy_count_gate_is_restored_as_eligibility_gate() -> None:
-    # max_orders_per_day default = 3; three orders today must reject
+def test_count_gate_demoted_is_not_an_eligibility_gate() -> None:
+    # R4 (#110 acceptance 7): order count at the old conservative
+    # max (3) no longer rejects — economic eligibility is amount-based
     decision = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(orders=3), FakeOperations(), NOW
     )
-    assert decision.status is AutoDecisionStatus.REJECTED
-    assert any("order count" in r for r in decision.reasons)
+    assert decision.status is AutoDecisionStatus.ELIGIBLE
+    assert not any("order count" in r for r in decision.reasons)
 
 
-def test_breaker_thresholds_are_tightened_not_relaxed() -> None:
-    # "fix risk semantics first, relax counts later": until risk v2
-    # is proven, paper/live breaker thresholds must stay conservative.
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["paper"] <= 50
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["live"] <= 20
+def test_breaker_thresholds_are_high_operational_runaway_limits() -> None:
+    # R4: with the cumulative risk authorities real and
+    # regression-covered, the breaker is a HIGH runaway threshold.
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["counterfactual"] is None
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["paper"] == 200
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["live"] == 50
 
 
 def test_tripped_breaker_opens_durable_diagnostic() -> None:

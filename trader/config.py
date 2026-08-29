@@ -59,6 +59,14 @@ class AutoTradingConfig(BaseModel):
     daily_cap_usd: PositiveDecimal = Decimal("24")
     unresolved_fraction: UnitFraction = Decimal("0.03")
     unresolved_cap_usd: PositiveDecimal = Decimal("24")
+    # R4 (#110 acceptance 7): demoted — order count is NO LONGER a
+    # normal economic eligibility gate. The amount-based budgets above
+    # (daily/unresolved/hard limits, plus the cumulative
+    # daily-originated-risk authority) are the economic gate; a count
+    # far above them is an operational anomaly handled by the order
+    # circuit breaker (trader.risk_v2). The field is retained as the
+    # conservative lower bound the breaker reads until operators
+    # remove it from config.toml.
     max_orders_per_day: PositiveInt = 3
     max_preflight_age_seconds: PositiveInt = 120
 
@@ -221,6 +229,17 @@ class StrategyV2Config(BaseModel):
     per_market_cap_usd: PositiveDecimal = Decimal("16")
     daily_originated_cap_usd: PositiveDecimal = Decimal("40")
     unresolved_cap_usd: PositiveDecimal = Decimal("62")
+    # R4: same-caliber paper execution semantics for the v2 paper
+    # challenger. The paper fill fee is computed by the SHARED
+    # platform-fee model (``trader.fees.platform_fee``) from these
+    # declared descriptor parameters — exactly the surface the v1
+    # fee reconstruction uses — never a hand-assumed ``fee=0``.
+    # Defaults mirror the live taker schedule (currently zero-rate,
+    # p*(1-p)^3 shape): a zero fee is a MODELED outcome of the
+    # descriptor, not an assumption.
+    paper_fee_rate: Decimal = Field(default=Decimal("0"), ge=0)
+    paper_fee_exponent: int = Field(default=3, ge=0)
+    paper_fee_taker_only: bool = True
 
 
 class AppConfig(BaseModel):

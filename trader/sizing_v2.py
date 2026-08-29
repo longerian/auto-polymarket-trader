@@ -3,7 +3,7 @@
 Rules (issue #110 §七):
 
 - ``net_edge = p_trade - entry_cost <= 0`` → size = 0. No forced
-  exploration bets: the shadow ledger already buys the data.
+  exploration bets: the counterfactual ledger already buys the data.
 - ``kelly_fraction = (p_trade - entry_cost) / (1 - entry_cost)``
   (YES share, payout 1), then ``sized_fraction = kelly_fraction *
   kelly_discount`` — raw LLM probabilities can never reach a full

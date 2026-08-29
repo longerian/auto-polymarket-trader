@@ -16,11 +16,25 @@ the P0 fix is a true CUMULATIVE daily-originated-risk authority:
   (delegates to the existing risk_totals authority — fail-closed).
 - ``evaluate_risk_v2`` combines the three caps fail-closed.
 - ``check_order_circuit_breaker``: order count demoted from economic
-  eligibility gate to operational runaway kill switch — shadow has no
-  count limit, paper 200/day, live 50/day; a tripped breaker is an
-  operational anomaly (scheduler/duplicate-submit/strategy explosion)
-  that must open diagnostics and fail-closed, NOT a strategy
-  parameter and NOT part of promotion/tuning.
+  eligibility gate to operational runaway kill switch — the
+  counterfactual ledger has no count limit, paper 200/day, live
+  50/day; a tripped breaker is an operational anomaly
+  (scheduler/duplicate-submit/strategy explosion) that must open
+  diagnostics and fail-closed, NOT a strategy parameter and NOT part
+  of promotion/tuning. R4 (#110 acceptance 7): with the cumulative
+  daily-originated / per-market / unresolved authority real and
+  regression-covered, the count gate is fully demoted — the economic
+  eligibility decision is amount-based only.
+
+R4 (PR #118): every risk book is GENERATION-AWARE. The A/B paper
+experiment (v1.1.1 baseline vs EDGE_SIZED_V2 challenger) keeps one
+isolated simulated risk book per implementation generation: a v2
+paper commitment never consumes the v1 budget and vice versa, so the
+head-to-head result cannot depend on execution order. The unresolved
+portfolio cap inside each generation's book stays real for that
+generation; the v1 legacy authority (``Storage.risk_totals``)
+excludes v2-generation paper strategies entirely — paper exposure is
+not live portfolio exposure.
 
 Initial live risk totals are NOT enlarged by this module (issue
 §8.5): caps are set by config, defaults stay conservative.
@@ -40,14 +54,14 @@ ZERO = Decimal("0")
 
 
 #: Operational circuit breaker thresholds by trading mode (issue §8.4).
-#: R1 (PR #118 P0-1): until the cumulative daily-originated-risk
-#: authority is proven in production, the relaxed thresholds
-#: (paper 200 / live 50) are WITHDRAWN and the breaker stays at
-#: tightened conservative levels. NOT an alpha parameter.
+#: R4 (#110 acceptance 7): the count gate is DEMOTED — with the
+#: cumulative daily-originated-risk / per-market / unresolved
+#: authorities real and regression-covered, these are HIGH runaway
+#: thresholds, not economic limits. NOT an alpha parameter.
 ORDER_CIRCUIT_BREAKER_LIMITS: dict[str, int | None] = {
-    "shadow": None,
-    "paper": 50,
-    "live": 20,
+    "counterfactual": None,
+    "paper": 200,
+    "live": 50,
 }
 
 
@@ -73,50 +87,101 @@ def _order_max_loss(row: Any) -> Decimal:
     return Decimal(str(value)) if value is not None else ZERO
 
 
-def _order_rows(storage: Any, *, where: str, params: tuple) -> list[Any]:
+def _order_rows(
+    storage: Any,
+    *,
+    where: str,
+    params: tuple,
+    generation: str | None = None,
+) -> list[Any]:
+    """Canonical orders JOIN strategies, optionally generation-scoped.
+
+    R4: the A/B risk books are per implementation generation. With
+    ``generation`` set, only orders whose payload carries that exact
+    generation count (isolated book); ``None`` keeps the historical
+    all-orders semantics for legacy callers.
+    """
     sql = (
         "SELECT orders.id, orders.created_at, orders.payload_json, "
         "strategies.market_id AS market_id "
         "FROM orders JOIN strategies ON strategies.id = orders.strategy_id "
         f"WHERE {where}"
     )
+    if generation is not None:
+        sql += (
+            " AND json_extract(orders.payload_json, '$.generation') = ?"
+        )
+        params = (*params, generation)
     return storage.conn.execute(sql, params).fetchall()
 
 
-def daily_originated_risk(storage: Any, day: date) -> Decimal:
+def daily_originated_risk(
+    storage: Any, day: date, *, generation: str | None = None
+) -> Decimal:
     """Cumulative risk committed by orders ORIGINATED on *day*.
 
     Settlement state is deliberately ignored: once a commitment is
     made on its origination day it consumes that day's budget forever
-    (the §8.2 P0 semantics fix).
+    (the §8.2 P0 semantics fix). R4: ``generation`` scopes the book.
     """
     total = ZERO
     for row in _order_rows(
         storage,
         where="substr(orders.created_at, 1, 10) = ?",
         params=(day.isoformat(),),
+        generation=generation,
     ):
         total += _order_max_loss(row)
     return total
 
 
-def per_market_originated_risk(storage: Any, market_id: str) -> Decimal:
+def per_market_originated_risk(
+    storage: Any, market_id: str, *, generation: str | None = None
+) -> Decimal:
     """Aggregate worst-case max loss across ALL orders on one market.
 
     Same-market strategies are NOT independent (issue §8.3-1): the cap
-    applies to the aggregate, not per order.
+    applies to the aggregate, not per order. R4: ``generation`` scopes
+    the book (A/B isolation).
     """
     total = ZERO
     for row in _order_rows(
-        storage, where="strategies.market_id = ?", params=(market_id,)
+        storage,
+        where="strategies.market_id = ?",
+        params=(market_id,),
+        generation=generation,
     ):
         total += _order_max_loss(row)
     return total
 
 
-def unresolved_risk(storage: Any, day: date) -> Decimal:
-    """Current unresolved portfolio exposure (existing authority)."""
-    return storage.risk_totals(day)[1]
+def unresolved_risk(
+    storage: Any, day: date, *, generation: str | None = None
+) -> Decimal:
+    """Current unresolved portfolio exposure.
+
+    ``generation=None`` delegates to the legacy authority
+    (``Storage.risk_totals``), which excludes v2-generation paper
+    strategies (paper is not live portfolio exposure, R4). With
+    ``generation`` set, the unresolved exposure of that generation's
+    own book is aggregated from the canonical tables directly — the
+    real safety cap for that book.
+    """
+    if generation is None:
+        return storage.risk_totals(day)[1]
+    total = ZERO
+    rows = storage.conn.execute(
+        "SELECT orders.payload_json AS payload_json "
+        "FROM orders JOIN strategies ON strategies.id = orders.strategy_id "
+        "LEFT JOIN strategy_results"
+        "  ON strategy_results.strategy_id = strategies.id "
+        "WHERE json_extract(orders.payload_json, '$.generation') = ? "
+        "AND strategy_results.strategy_id IS NULL",
+        (generation,),
+    ).fetchall()
+    for row in rows:
+        total += _order_max_loss(row)
+    return total
 
 
 def evaluate_risk_v2(
@@ -126,24 +191,33 @@ def evaluate_risk_v2(
     proposed_max_loss: Decimal,
     day: date,
     caps: RiskCapsV2,
+    generation: str | None = None,
 ) -> RiskDecisionV2:
-    """Fail-closed combined check of the v2 risk caps."""
+    """Fail-closed combined check of the v2 risk caps.
+
+    R4: pass ``generation=EDGE_SIZED_V2`` to evaluate the ISOLATED v2
+    paper book (v1/v2 budgets never consume each other).
+    """
     reasons: list[str] = []
-    market_used = per_market_originated_risk(storage, market_id)
+    market_used = per_market_originated_risk(
+        storage, market_id, generation=generation
+    )
     if market_used + proposed_max_loss > caps.per_market_cap_usd:
         reasons.append(
             f"per-market aggregate max loss would exceed cap: "
             f"{market_used} + {proposed_max_loss} > "
             f"{caps.per_market_cap_usd}"
         )
-    daily_used = daily_originated_risk(storage, day)
+    daily_used = daily_originated_risk(
+        storage, day, generation=generation
+    )
     if daily_used + proposed_max_loss > caps.daily_originated_cap_usd:
         reasons.append(
             f"daily originated risk budget would be exceeded: "
             f"{daily_used} + {proposed_max_loss} > "
             f"{caps.daily_originated_cap_usd}"
         )
-    unresolved_used = unresolved_risk(storage, day)
+    unresolved_used = unresolved_risk(storage, day, generation=generation)
     if unresolved_used + proposed_max_loss > caps.unresolved_cap_usd:
         reasons.append(
             f"unresolved portfolio risk budget would be exceeded: "

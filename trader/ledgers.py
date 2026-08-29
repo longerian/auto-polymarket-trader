@@ -1,6 +1,6 @@
-"""Issue #110 Phase B: Forecast / Shadow / Executed ledgers.
+"""Issue #110: Forecast / Counterfactual / paper-execution ledgers.
 
-Three append-only ledgers (issue #110 §六):
+The strategy-v2 evaluation stack (issue #110 §六, R4 semantics):
 
 - Forecast ledger — EVERY valid research forecast becomes a sample
   (p_raw / p_calibrated / provenance). R1 (PR #118 P0-4): the
@@ -10,14 +10,24 @@ Three append-only ledgers (issue #110 §六):
   the winning outcome and score fields; it can never inject or modify
   a market quote, so decision-time provenance of every benchmark used
   by Brier Skill / market-relative metrics is structural, not
-  customary.
-- Shadow ledger — every priceable candidate outcome at decision time
-  (q_mid / bid / ask / entry cost / edges / counterfactual sizing and
-  P&L). Solves decision→execution sample censoring without forcing
-  economically meaningless exploration orders.
-- Executed ledger — only candidates that truly passed the v2
-  executable-edge + risk gates: planned vs actual fill, slippage,
-  fee, realized P&L and edge realization.
+  customary. R4: ``snapshot_id`` ties the frozen quotes to the exact
+  persisted market snapshot row (identity, not a splice).
+- Counterfactual ledger (R4 rename of "Shadow ledger") — every
+  priceable candidate outcome at decision time (q_mid / bid / ask /
+  entry cost / edges / counterfactual sizing and P&L). It is NOT a
+  third execution strategy and never places orders: it is the full
+  H/D/A opportunity data layer that keeps every outcome the papers
+  did NOT choose, so min_edge / Kelly / blend-lambda can be replayed
+  later without paper-only selection bias.
+- Executed ledger — the v2 PAPER execution record (same-caliber
+  fill/slippage/fee semantics as the v1 paper path): planned vs
+  modeled fill, fee, realized P&L and edge realization.
+
+Ledger-stack semantics (R4): the evaluation bookkeeping has four
+layers — Forecast (100% of forecasts), Counterfactual (100% of H/D/A
+opportunities), v1 Paper (baseline, in trader.db), v2 Paper
+(challenger: canonical commitments in trader.db + this executed
+ledger projection).
 
 R1 (PR #118 P0-4) lineage/idempotency: every row carries a stable
 ``lineage_key`` (e.g. research_run_id + market [+ outcome]) with a
@@ -57,6 +67,7 @@ CREATE TABLE IF NOT EXISTS forecast_ledger (
     market_id TEXT NOT NULL,
     decision_ts TEXT NOT NULL,
     snapshot_ts TEXT NOT NULL,
+    snapshot_id INTEGER,
     p_raw TEXT NOT NULL,
     p_calibrated TEXT NOT NULL,
     calibration_version TEXT NOT NULL,
@@ -73,12 +84,13 @@ CREATE TABLE IF NOT EXISTS forecast_ledger (
     market_log_loss TEXT,
     settled_at TEXT
 );
-CREATE TABLE IF NOT EXISTS shadow_ledger (
+CREATE TABLE IF NOT EXISTS counterfactual_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     lineage_key TEXT NOT NULL UNIQUE,
     market_id TEXT NOT NULL,
     decision_ts TEXT NOT NULL,
     snapshot_ts TEXT NOT NULL,
+    snapshot_id INTEGER,
     outcome TEXT NOT NULL,
     q_mid TEXT NOT NULL,
     best_bid TEXT NOT NULL,
@@ -99,6 +111,7 @@ CREATE TABLE IF NOT EXISTS executed_ledger (
     market_id TEXT NOT NULL,
     decision_ts TEXT NOT NULL,
     snapshot_ts TEXT NOT NULL,
+    snapshot_id INTEGER,
     outcome TEXT NOT NULL,
     planned_entry_cost TEXT NOT NULL,
     net_edge TEXT NOT NULL,
@@ -225,6 +238,7 @@ class LedgerStore:
         market_id: str,
         decision_ts: datetime,
         snapshot_ts: datetime,
+        snapshot_id: int | None,
         lineage_key: str,
         p_raw: Mapping[str, Any],
         p_calibrated: Mapping[str, Any],
@@ -249,6 +263,7 @@ class LedgerStore:
                 "market_id": market_id,
                 "decision_ts": decision_ts.isoformat(),
                 "snapshot_ts": snapshot_ts.isoformat(),
+                "snapshot_id": snapshot_id,
                 "p_raw": _probs(p_raw),
                 "p_calibrated": _probs(p_calibrated),
                 "calibration_version": calibration_version,
@@ -267,15 +282,17 @@ class LedgerStore:
             """
             INSERT INTO forecast_ledger
               (lineage_key, market_id, decision_ts, snapshot_ts,
+               snapshot_id,
                p_raw, p_calibrated, calibration_version, provenance,
                q_mid, best_bid, best_ask, spread, selected_outcome)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 lineage_key,
                 market_id,
                 decision_ts.isoformat(),
                 snapshot_ts.isoformat(),
+                snapshot_id,
                 json.dumps(_probs(p_raw)),
                 json.dumps(_probs(p_calibrated)),
                 calibration_version,
@@ -340,14 +357,15 @@ class LedgerStore:
     def forecast_records(self, **filters: Any) -> list[dict[str, Any]]:
         return self._records("forecast_ledger", filters)
 
-    # -- Shadow ledger --------------------------------------------------------
+    # -- Counterfactual ledger ------------------------------------------------
 
-    def record_shadow(
+    def record_counterfactual(
         self,
         *,
         market_id: str,
         decision_ts: datetime,
         snapshot_ts: datetime,
+        snapshot_id: int | None,
         lineage_key: str,
         outcome: str,
         q_mid: Mapping[str, Any],
@@ -362,12 +380,13 @@ class LedgerStore:
         counterfactual_stake: Any,
     ) -> int:
         row_id = _verify_immutable(
-            "shadow_ledger",
+            "counterfactual_ledger",
             lineage_key,
             {
                 "market_id": market_id,
                 "decision_ts": decision_ts.isoformat(),
                 "snapshot_ts": snapshot_ts.isoformat(),
+                "snapshot_id": snapshot_id,
                 "outcome": outcome,
                 "q_mid": _probs(q_mid),
                 "best_bid": _probs(best_bid),
@@ -386,18 +405,20 @@ class LedgerStore:
             return row_id
         cur = self.conn.execute(
             """
-            INSERT INTO shadow_ledger
-              (lineage_key, market_id, decision_ts, snapshot_ts, outcome,
+            INSERT INTO counterfactual_ledger
+              (lineage_key, market_id, decision_ts, snapshot_ts,
+               snapshot_id, outcome,
                q_mid, best_bid, best_ask, entry_cost, p_raw, p_trade,
                forecast_edge, net_edge, counterfactual_size,
                counterfactual_stake)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 lineage_key,
                 market_id,
                 decision_ts.isoformat(),
                 snapshot_ts.isoformat(),
+                snapshot_id,
                 outcome,
                 json.dumps(_probs(q_mid)),
                 json.dumps(_probs(best_bid)),
@@ -414,18 +435,21 @@ class LedgerStore:
         self.conn.commit()
         return int(cur.lastrowid)
 
-    def settle_shadow(self, *, shadow_id: int, winning_outcome: str) -> None:
+    def settle_counterfactual(
+        self, *, counterfactual_id: int, winning_outcome: str
+    ) -> None:
         row = self.conn.execute(
-            "SELECT settled_pnl, counterfactual_size, counterfactual_stake,"
-            " outcome FROM shadow_ledger WHERE id = ?",
-            (shadow_id,),
+            "SELECT settled_pnl, counterfactual_size,"
+            " counterfactual_stake, outcome"
+            " FROM counterfactual_ledger WHERE id = ?",
+            (counterfactual_id,),
         ).fetchone()
         if row is None:
-            raise ValueError(f"unknown shadow_id={shadow_id}")
+            raise ValueError(f"unknown counterfactual_id={counterfactual_id}")
         if row["settled_pnl"] is not None:
             raise ValueError(
-                f"shadow {shadow_id} already settled; double settlement "
-                "fail-closed"
+                f"counterfactual {counterfactual_id} already "
+                "settled; double settlement fail-closed"
             )
         size = _as_dec(row["counterfactual_size"])
         stake = _as_dec(row["counterfactual_stake"])
@@ -436,18 +460,18 @@ class LedgerStore:
         else:
             pnl = -stake
         self.conn.execute(
-            "UPDATE shadow_ledger SET settled_pnl = ?, settled_at = ? "
+            "UPDATE counterfactual_ledger SET settled_pnl = ?, settled_at = ? "
             "WHERE id = ?",
-            (str(pnl), datetime.now(UTC).isoformat(), shadow_id),
+            (str(pnl), datetime.now(UTC).isoformat(), counterfactual_id),
         )
         self.conn.commit()
 
-    def shadow_records(self, **filters: Any) -> list[dict[str, Any]]:
-        return self._records("shadow_ledger", filters)
+    def counterfactual_records(self, **filters: Any) -> list[dict[str, Any]]:
+        return self._records("counterfactual_ledger", filters)
 
-    def unsettled_shadow_ids(self, market_id: str) -> list[int]:
+    def unsettled_counterfactual_ids(self, market_id: str) -> list[int]:
         rows = self.conn.execute(
-            "SELECT id FROM shadow_ledger WHERE market_id = ? "
+            "SELECT id FROM counterfactual_ledger WHERE market_id = ? "
             "AND settled_pnl IS NULL ORDER BY id",
             (market_id,),
         ).fetchall()
@@ -461,6 +485,7 @@ class LedgerStore:
         market_id: str,
         decision_ts: datetime,
         snapshot_ts: datetime,
+        snapshot_id: int | None,
         lineage_key: str,
         outcome: str,
         planned_entry_cost: Any,
@@ -476,6 +501,7 @@ class LedgerStore:
                 "market_id": market_id,
                 "decision_ts": decision_ts.isoformat(),
                 "snapshot_ts": snapshot_ts.isoformat(),
+                "snapshot_id": snapshot_id,
                 "outcome": outcome,
                 "planned_entry_cost": planned_entry_cost,
                 "net_edge": net_edge,
@@ -493,16 +519,18 @@ class LedgerStore:
         cur = self.conn.execute(
             """
             INSERT INTO executed_ledger
-              (lineage_key, market_id, decision_ts, snapshot_ts, outcome,
+              (lineage_key, market_id, decision_ts, snapshot_ts,
+               snapshot_id, outcome,
                planned_entry_cost, net_edge, size, fill_price, fee,
                slippage, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 lineage_key,
                 market_id,
                 decision_ts.isoformat(),
                 snapshot_ts.isoformat(),
+                snapshot_id,
                 outcome,
                 str(_as_dec(planned_entry_cost)),
                 str(_as_dec(net_edge)),
@@ -575,7 +603,7 @@ class LedgerStore:
     ) -> list[dict[str, Any]]:
         if table not in {
             "forecast_ledger",
-            "shadow_ledger",
+            "counterfactual_ledger",
             "executed_ledger",
         }:
             raise ValueError(f"unknown ledger table {table}")

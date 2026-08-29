@@ -6,7 +6,7 @@ when ``config.strategy_v2.enabled`` is on (default OFF):
     research artifact on disk (fail-closed load)
       -> Market Join (fixed look-ahead-fail-closed join)
       -> forecast ledger freeze (q fields at join time, idempotent)
-      -> shadow ledger rows for every priceable outcome
+      -> counterfactual ledger rows for every priceable outcome
       -> calibration + blend + edge engine + fractional Kelly
       -> risk v2 hard gate (daily-originated risk is never released)
       -> PAPER fill in the executed ledger (never live)
@@ -204,10 +204,12 @@ def test_full_pipeline_paper_order_from_disk_artifact(tmp_path) -> None:
     assert forecast[0]["selected_outcome"] == "home"
     assert forecast[0]["calibration_version"] == "identity-v0"
 
-    shadow = ledgers.shadow_records(market_id="m-001")
-    assert sorted(r["outcome"] for r in shadow) == ["away", "draw", "home"]
+    counterfactual = ledgers.counterfactual_records(market_id="m-001")
+    assert sorted(r["outcome"] for r in counterfactual) == [
+        "away", "draw", "home",
+    ]
     # only the tradeable positive-edge outcome has a counterfactual size
-    sized = [r for r in shadow if Decimal(r["counterfactual_size"]) > 0]
+    sized = [r for r in counterfactual if Decimal(r["counterfactual_size"]) > 0]
     assert [r["outcome"] for r in sized] == ["home"]
 
     executed = ledgers.executed_records(market_id="m-001")
@@ -224,7 +226,7 @@ def test_pipeline_is_lineage_idempotent(tmp_path) -> None:
     assert second.forecast_id == first.forecast_id
     assert second.executed_id == first.executed_id
     assert len(ledgers.forecast_records()) == 1
-    assert len(ledgers.shadow_records()) == 3
+    assert len(ledgers.counterfactual_records()) == 3
     assert len(ledgers.executed_records()) == 1
 
 
@@ -237,7 +239,7 @@ def test_no_edge_keeps_data_but_no_order(tmp_path) -> None:
     assert decision.status == "no_edge"
     ledgers = LedgerStore(tmp_path / "ledgers.sqlite3")
     assert len(ledgers.forecast_records()) == 1  # pre-registered anyway
-    assert len(ledgers.shadow_records()) == 3
+    assert len(ledgers.counterfactual_records()) == 3
     assert ledgers.executed_records() == []
 
 
@@ -287,7 +289,7 @@ def test_settlement_backfills_outcomes_only_q_stays_frozen(tmp_path) -> None:
         ledgers, market_id="m-001", winning_outcome="draw"
     )
     assert len(settled["forecast"]) == 1
-    assert len(settled["shadow"]) == 3
+    assert len(settled["counterfactual"]) == 3
     assert len(settled["executed"]) == 1
 
     after = ledgers.forecast_records()[0]
@@ -307,7 +309,8 @@ def test_settlement_backfills_outcomes_only_q_stays_frozen(tmp_path) -> None:
     second_pass = settle_v2_market(
         ledgers, market_id="m-001", winning_outcome="draw"
     )
-    assert second_pass == {"forecast": [], "shadow": [], "executed": []}
+    assert second_pass == {"forecast": [], "counterfactual": [],
+                           "executed": []}
     with pytest.raises(ValueError):
         ledgers.settle_forecast(forecast_id=settled["forecast"][0], winning_outcome="draw")
 

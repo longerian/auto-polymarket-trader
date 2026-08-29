@@ -46,6 +46,12 @@ def test_forecast_provenance_is_complete_and_explicit() -> None:
         "config_revision": "fcb3f3b",
         "research_schema_version": 2,
         "calibration_version": "identity-v0",
+        # R4 dispatch-lineage / snapshot-identity fields (optional)
+        "requested_model": None,
+        "dispatch_id": None,
+        "attempt": None,
+        "fallback_used": False,
+        "market_snapshot_id": None,
     }
 
 

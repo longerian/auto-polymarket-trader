@@ -33,6 +33,7 @@ def test_forecast_ledger_records_every_valid_research(tmp_path: Path) -> None:
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-1:m-001",
         p_raw={"home": "0.5", "draw": "0.3", "away": "0.2"},
         p_calibrated={"home": "0.5", "draw": "0.3", "away": "0.2"},
@@ -68,6 +69,7 @@ def test_forecast_settlement_computes_brier_logloss_and_q_benchmark(
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-2:m-001",
         p_raw={"home": "0.6", "draw": "0.3", "away": "0.1"},
         p_calibrated={"home": "0.6", "draw": "0.3", "away": "0.1"},
@@ -110,6 +112,7 @@ def test_forecast_settlement_is_idempotent_and_fail_closed(
         market_id="m-001",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-3:m-001",
         p_raw={"home": "0.6", "draw": "0.3", "away": "0.1"},
         p_calibrated={"home": "0.6", "draw": "0.3", "away": "0.1"},
@@ -132,17 +135,18 @@ def test_forecast_settlement_is_idempotent_and_fail_closed(
 # --- Shadow ledger -----------------------------------------------------------
 
 
-def test_shadow_ledger_records_counterfactual_for_every_outcome(
+def test_counterfactual_ledger_records_counterfactual_for_every_outcome(
     tmp_path: Path,
 ) -> None:
     store = _store(tmp_path)
     ids = []
     for outcome, ask in (("home", "0.52"), ("draw", "0.31"), ("away", "0.20")):
         ids.append(
-            store.record_shadow(
+            store.record_counterfactual(
                 market_id="m-001",
                 decision_ts=TS,
                 snapshot_ts=TS,
+                snapshot_id=None,
                 lineage_key=f"run-4:m-001:{outcome}",
                 outcome=outcome,
                 q_mid={"home": "0.5155", "draw": "0.2990", "away": "0.1856"},
@@ -158,18 +162,19 @@ def test_shadow_ledger_records_counterfactual_for_every_outcome(
             )
         )
     assert all(i > 0 for i in ids)
-    rows = store.shadow_records(market_id="m-001")
+    rows = store.counterfactual_records(market_id="m-001")
     assert len(rows) == 3
     assert {r["outcome"] for r in rows} == {"home", "draw", "away"}
     assert all(r["settled_pnl"] is None for r in rows)
 
 
-def test_shadow_settlement_computes_counterfactual_pnl(tmp_path: Path) -> None:
+def test_counterfactual_settlement_computes_counterfactual_pnl(tmp_path: Path) -> None:
     store = _store(tmp_path)
-    sid = store.record_shadow(
+    sid = store.record_counterfactual(
         market_id="m-002",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-5:m-002:home",
         outcome="home",
         q_mid={"home": "0.5", "draw": "0.3", "away": "0.2"},
@@ -183,16 +188,17 @@ def test_shadow_settlement_computes_counterfactual_pnl(tmp_path: Path) -> None:
         counterfactual_size="100",
         counterfactual_stake="52.52",
     )
-    store.settle_shadow(shadow_id=sid, winning_outcome="home")
-    row = store.shadow_records(market_id="m-002")[0]
+    store.settle_counterfactual(counterfactual_id=sid, winning_outcome="home")
+    row = store.counterfactual_records(market_id="m-002")[0]
     # win: payout 100 - stake 52.52
     assert Decimal(row["settled_pnl"]) == pytest.approx(
         Decimal("47.48"), abs=Decimal("0.000001")
     )
-    store.record_shadow(  # losing counterfactual
+    store.record_counterfactual(  # losing counterfactual
         market_id="m-003",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-6:m-003:away",
         outcome="away",
         q_mid={"home": "0.5", "draw": "0.3", "away": "0.2"},
@@ -206,9 +212,9 @@ def test_shadow_settlement_computes_counterfactual_pnl(tmp_path: Path) -> None:
         counterfactual_size="50",
         counterfactual_stake="10.10",
     )
-    rows = store.shadow_records(market_id="m-003")
-    store.settle_shadow(shadow_id=rows[0]["id"], winning_outcome="home")
-    assert Decimal(store.shadow_records(market_id="m-003")[0]["settled_pnl"]) == (
+    rows = store.counterfactual_records(market_id="m-003")
+    store.settle_counterfactual(counterfactual_id=rows[0]["id"], winning_outcome="home")
+    assert Decimal(store.counterfactual_records(market_id="m-003")[0]["settled_pnl"]) == (
         Decimal("-10.10")
     )
 
@@ -224,6 +230,7 @@ def test_executed_ledger_records_fill_slippage_fee_pnl_and_edge_realization(
         market_id="m-004",
         decision_ts=TS,
         snapshot_ts=TS,
+        snapshot_id=None,
         lineage_key="run-7:m-004:home",
         outcome="home",
         planned_entry_cost="0.5252",
@@ -256,6 +263,7 @@ def test_ledgers_are_append_only_no_delete_api(tmp_path: Path) -> None:
         market_id="m-005",
         decision_ts=TS2,
         snapshot_ts=TS2,
+        snapshot_id=None,
         lineage_key="run-8:m-005",
         p_raw={"home": "0.4", "draw": "0.3", "away": "0.3"},
         q_mid={"home": "0.4", "draw": "0.3", "away": "0.3"},

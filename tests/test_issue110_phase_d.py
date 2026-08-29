@@ -10,7 +10,7 @@ Acceptance (issue #110 §八, §十二-7/8/9):
   strategies/orders aggregate).
 - Unresolved portfolio risk cap stays fail-closed.
 - ``max_orders_per_day`` is no longer a normal eligibility gate; a
-  high operational order circuit breaker (shadow: unlimited, paper
+  high operational order circuit breaker (counterfactual: unlimited, paper
   ~200/day, live ~50/day) fail-closes on runaway loops and opens
   diagnostics. Initial live risk budget is NOT enlarged.
 """
@@ -258,29 +258,30 @@ def test_caps_must_be_positive() -> None:
 
 
 def test_circuit_breaker_limits_by_mode() -> None:
-    # R1 (PR #118 P0-1): thresholds tightened — counts may only be
-    # relaxed again after the daily-originated-risk authority proves
-    # itself in production.
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["shadow"] is None
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["paper"] == 50
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["live"] == 20
+    # R4 (#110 acceptance 7): the count gate is demoted — these are
+    # HIGH operational runaway thresholds, not economic limits.
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["counterfactual"] is None
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["paper"] == 200
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["live"] == 50
 
 
-def test_shadow_mode_has_no_order_count_limit() -> None:
-    ok, reason = check_order_circuit_breaker("shadow", orders_today=10_000)
+def test_counterfactual_mode_has_no_order_count_limit() -> None:
+    ok, reason = check_order_circuit_breaker(
+        "counterfactual", orders_today=10_000
+    )
     assert ok is True and reason is None
 
 
 def test_paper_breaker_only_fires_on_runaway_counts() -> None:
-    ok, reason = check_order_circuit_breaker("paper", orders_today=49)
+    ok, reason = check_order_circuit_breaker("paper", orders_today=199)
     assert ok is True and reason is None
-    ok, reason = check_order_circuit_breaker("paper", orders_today=50)
+    ok, reason = check_order_circuit_breaker("paper", orders_today=200)
     assert ok is False and reason is not None
     assert "diagnostic" in reason
 
 
-def test_live_breaker_fires_above_20_and_opens_diagnostics() -> None:
-    ok, reason = check_order_circuit_breaker("live", orders_today=20)
+def test_live_breaker_fires_above_50_and_opens_diagnostics() -> None:
+    ok, reason = check_order_circuit_breaker("live", orders_today=50)
     assert ok is False
     assert "diagnostic" in reason
 
@@ -291,10 +292,10 @@ def test_unknown_mode_fails_closed() -> None:
     assert reason
 
 
-# --- R1 (PR #118 P0-1): count gate restored until risk authority proves itself
+# --- R4 (#110 acceptance 7): count gate demoted to operational breaker
 
 
-def test_auto_policy_count_gate_restored_pending_risk_authority() -> None:
+def test_auto_policy_count_gate_demoted_not_economic() -> None:
     from test_auto_execution import (
         NOW,
         FakeOperations,
@@ -305,9 +306,8 @@ def test_auto_policy_count_gate_restored_pending_risk_authority() -> None:
 
     from trader.auto_execution import evaluate_auto_policy
 
-    # R1 (PR #118 P0-1): with the daily-originated-risk authority now
-    # wired into the pre-submit path, the conservative count gate is
-    # restored; relaxing it again requires explicit evidence.
+    # R4: counts at the old conservative max (3) no longer reject —
+    # economic eligibility is amount-based only.
     decision = evaluate_auto_policy(
         _config(),
         _snapshot(),
@@ -315,8 +315,8 @@ def test_auto_policy_count_gate_restored_pending_risk_authority() -> None:
         FakeOperations(),
         NOW,
     )
-    assert decision.status.value == "rejected"
-    assert "automatic daily order count is exhausted" in decision.reasons
+    assert decision.status.value == "eligible"
+    assert "automatic daily order count is exhausted" not in decision.reasons
 
 
 def test_auto_policy_breaker_opens_durable_diagnostic() -> None:
@@ -330,8 +330,8 @@ def test_auto_policy_breaker_opens_durable_diagnostic() -> None:
 
     from trader.auto_execution import evaluate_auto_policy
 
-    # R1 (PR #118 P0-1): a tripped breaker must actually open a durable
-    # diagnostic (not just return a reason string).
+    # a tripped breaker must actually open a durable diagnostic
+    # (not just return a reason string).
     operations = FakeOperations()
     evaluate_auto_policy(
         _config(),
