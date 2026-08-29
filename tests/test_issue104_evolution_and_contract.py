@@ -223,16 +223,26 @@ def test_unknown_schema_version_fails_closed() -> None:
 
 
 def test_new_versions_may_coexist() -> None:
-    """Adding v2 alongside v1 is allowed (no deletion/mutation of v1)."""
+    """Adding a new version alongside v1 is allowed (add-only registry).
+
+    Issue #110 note: version 2 now REALLY exists (market-blind v2
+    contract), so this pattern demonstration uses a scratch version id
+    that will never be registered for real.
+    """
+    scratch = 900
     try:
-        RESEARCH_ASSESSMENT_CONTRACTS[2] = dict(contract_for(1))
-        assert set(contract_for(2)["top_level"]) == set(
+        RESEARCH_ASSESSMENT_CONTRACTS[scratch] = dict(contract_for(1))
+        assert set(contract_for(scratch)["top_level"]) == set(
             contract_for(1)["top_level"]
         )
-        assert contract_for(1) is not contract_for(2)
+        assert contract_for(1) is not contract_for(scratch)
+        # the real v2 (issue #110) coexists with v1 untouched
+        assert 2 in RESEARCH_ASSESSMENT_CONTRACTS
+        assert "forecast_probabilities" in contract_for(2)["top_level"]
+        assert "market_consistency" in contract_for(1)["top_level"]
     finally:
-        del RESEARCH_ASSESSMENT_CONTRACTS[2]
-    assert 2 not in RESEARCH_ASSESSMENT_CONTRACTS
+        del RESEARCH_ASSESSMENT_CONTRACTS[scratch]
+    assert scratch not in RESEARCH_ASSESSMENT_CONTRACTS
 
 
 def test_evolution_events_db_rejects_reasonless_rejection(tmp_path) -> None:

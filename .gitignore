@@ -4,6 +4,13 @@
 !.env.example
 
 # Runtime data and generated reports
+# Issue #110 hardening C5: runtime DBs NEVER enter Git (any depth,
+# any engine suffix) — data/strategy-v2/ledgers.db etc. are runtime state
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
 data/*.db
 data/*.db-*
 reports/*

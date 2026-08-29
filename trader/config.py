@@ -1,7 +1,7 @@
 import tomllib
 from decimal import Decimal
 from pathlib import Path
-from typing import Annotated, Self
+from typing import Annotated, Any, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -59,6 +59,20 @@ class AutoTradingConfig(BaseModel):
     daily_cap_usd: PositiveDecimal = Decimal("24")
     unresolved_fraction: UnitFraction = Decimal("0.03")
     unresolved_cap_usd: PositiveDecimal = Decimal("24")
+    # R5 (PR #118 P0-3): per-market AGGREGATE worst-case loss cap
+    # (#110 §8.3-1 — same-market strategies are not independent).
+    # Defaults mirror the hard per-trade limits (conservative,
+    # additive fail-closed: never looser than the existing budgets).
+    per_market_fraction: UnitFraction = Decimal("0.02")
+    per_market_cap_usd: PositiveDecimal = Decimal("16")
+    # R4 (#110 acceptance 7): demoted — order count is NO LONGER a
+    # normal economic eligibility gate. The amount-based budgets above
+    # (daily/unresolved/hard limits, plus the cumulative
+    # daily-originated-risk authority) are the economic gate; a count
+    # far above them is an operational anomaly handled by the order
+    # circuit breaker (trader.risk_v2). The field is retained as the
+    # conservative lower bound the breaker reads until operators
+    # remove it from config.toml.
     max_orders_per_day: PositiveInt = 3
     max_preflight_age_seconds: PositiveInt = 120
 
@@ -187,6 +201,127 @@ def _default_strategy_definitions() -> tuple[StrategyDefinitionConfig, ...]:
     )
 
 
+class StrategyV2Config(BaseModel):
+    """Issue #110 strategy-v2 deterministic knobs (config-driven).
+
+    Not model-decided / promotion-tuned: conservative v2 defaults
+    until calibration + market-relative-skill evidence justifies
+    review (issue §8.5: initial live risk NOT enlarged).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    # R1 (PR #118 P0-2): v2 runs as a dual-track counterfactual/paper
+    # pipeline NEXT TO the unchanged v1.1.1 paper baseline. Default OFF: enabling it
+    # is an explicit operator decision; it never auto-goes-live.
+    enabled: bool = False
+    research_folder: str = "research-v2"
+    # Phase A: research contract
+    research_contract_version: int = Field(default=2, ge=2)
+    # Phase C: conservative blend p_trade = lambda*p_cal + (1-lambda)*q_mid
+    blend_lambda: UnitFraction = Decimal("0.25")
+    # Phase C: fractional Kelly sizing
+    kelly_discount: UnitFraction = Decimal("0.25")
+    min_net_edge: UnitFraction = Decimal("0.02")
+    max_loss_fraction: UnitFraction = Decimal("0.01")
+    # Phase B: market join
+    fee_slippage_buffer: UnitFraction = Decimal("0.01")
+    max_market_snapshot_age_seconds: PositiveInt = 3600
+    # Phase D: risk v2 caps (USD) — deliberately conservative, and
+    # never looser than the legacy v1.1.1 automatic limits so the v2
+    # authority is additive fail-closed, not a relaxation
+    # (per-market >= hard_trade_cap_usd, daily >= daily_cap_usd,
+    # unresolved >= unresolved_cap_usd).
+    per_market_cap_usd: PositiveDecimal = Decimal("16")
+    daily_originated_cap_usd: PositiveDecimal = Decimal("40")
+    unresolved_cap_usd: PositiveDecimal = Decimal("62")
+    # R4: same-caliber paper execution semantics for the v2 paper
+    # challenger. The paper fill fee is computed by the SHARED
+    # platform-fee model (``trader.fees.platform_fee``) from these
+    # declared descriptor parameters — exactly the surface the v1
+    # fee reconstruction uses — never a hand-assumed ``fee=0``.
+    # Defaults mirror the live taker schedule (currently zero-rate,
+    # p*(1-p)^3 shape): a zero fee is a MODELED outcome of the
+    # descriptor, not an assumption.
+    paper_fee_rate: Decimal = Field(default=Decimal("0"), ge=0)
+    paper_fee_exponent: int = Field(default=3, ge=0)
+    paper_fee_taker_only: bool = True
+
+
+def strategy_v2_config_revision(v2_config: StrategyV2Config) -> str:
+    """R5 (PR #118 P1-4): canonical identity of the DECISION-AFFECTING
+    v2 configuration.
+
+    A deterministic sha256 over the sorted canonical serialization of
+    every ``strategy_v2`` knob (blend λ, Kelly discount, min edge,
+    fee/slippage buffer, risk caps, paper fee descriptor, snapshot
+    age, enabled flag...). This is the ``config_revision`` provenance
+    field: the same git code revision with different knobs is a
+    DIFFERENT decision identity (fitness attribution needs it). The
+    repo code revision is recorded separately (``code_revision``).
+    """
+    import hashlib
+    import json as _json
+
+    payload = {
+        str(key): str(value)
+        for key, value in sorted(v2_config.model_dump().items())
+    }
+    digest = hashlib.sha256(
+        _json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+    ).hexdigest()
+    return f"sha256:{digest}"
+
+
+def ab_decision_config_revision(config: "AppConfig") -> str:
+    """R9 (PR #118 P0-1): canonical identity of ALL decision-affecting
+    configuration of the dual-paper finalize — not just ``strategy_v2``.
+
+    The v1.1.1 Paper baseline is sized by ``config.risk`` and the ACTIVE
+    v1 strategy definition/parameters, so those are part of the same
+    immutable A/B decision identity: a drift of ANY of them between the
+    frozen decision context (``frozen-snapshots.json``) and a retry fails
+    closed (see ``trader.daily._verify_frozen_config_revision``) instead
+    of silently recomputing a different A/B decision."""
+    import hashlib
+    import json as _json
+
+    v2 = getattr(config, "strategy_v2", None)
+    payload: dict[str, Any] = {
+        "strategy_v2": (
+            strategy_v2_config_revision(v2) if v2 is not None else None
+        )
+    }
+    risk = getattr(config, "risk", None)
+    if risk is not None:
+        payload["risk"] = {
+            str(key): str(value)
+            for key, value in sorted(risk.model_dump().items())
+        }
+    active_key = getattr(
+        getattr(config, "trading", None), "active_strategy_key", None
+    )
+    definitions = []
+    for definition in getattr(config, "strategies", ()) or ():
+        if active_key is not None and definition.key != active_key:
+            continue
+        definitions.append(
+            {
+                str(key): str(value)
+                for key, value in sorted(definition.model_dump().items())
+            }
+        )
+    payload["active_v1_definitions"] = definitions
+    digest = hashlib.sha256(
+        _json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+    ).hexdigest()
+    return f"sha256:{digest}"
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -194,6 +329,7 @@ class AppConfig(BaseModel):
     trading: TradingConfig
     auto_trading: AutoTradingConfig = Field(default_factory=AutoTradingConfig)
     k3_specialists: K3SpecialistsConfig = Field(default_factory=K3SpecialistsConfig)
+    strategy_v2: StrategyV2Config = Field(default_factory=StrategyV2Config)
     competitions: CompetitionConfig
     strategies: tuple[StrategyDefinitionConfig, ...] = Field(
         default_factory=_default_strategy_definitions,

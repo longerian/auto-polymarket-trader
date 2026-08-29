@@ -300,7 +300,9 @@ def test_initialize_strategy_version_migration_is_idempotent(tmp_path: Path) -> 
     db.initialize()
 
     assert db.scalar("SELECT COUNT(*) FROM schema_migrations") == 5
-    assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 1
+    # R5 (PR #118 P1-1): the EDGE_SIZED_V2 paper challenger definition
+    # is always registered alongside the declared definitions
+    assert db.scalar("SELECT COUNT(*) FROM strategy_definitions") == 2
 
 
 def test_initialize_rejects_database_from_newer_schema(tmp_path: Path) -> None:
@@ -351,6 +353,8 @@ def test_initialize_registers_live_and_shadow_definitions(tmp_path: Path) -> Non
     assert [(row["version"], row["lifecycle"]) for row in rows] == [
         ("1.0.0", "live"),
         ("1.1.0", "shadow"),
+        # R5 (PR #118 P1-1): the always-registered v2 paper challenger
+        ("2.0.0", "paper"),
     ]
 
 

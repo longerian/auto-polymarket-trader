@@ -260,6 +260,73 @@ def paper_payload_flag(tracked: dict[str, Any]) -> bool | None:
     return None
 
 
+def reject_ab_rollout_cash_execution(storage: Any, strategy_id: str) -> None:
+    """Issue #110 terminal hardening C1/C2 — fail-closed guard.
+
+    The A/B rollout generations (v1.1.1 dual-paper baseline and the
+    EDGE_SIZED_V2 challenger) are PAPER-ONLY by construction. Any
+    attempt to push them through the cash/remote execution path is
+    rejected here, BEFORE preflight, BEFORE the paper-intercept, and
+    BEFORE any remote client is touched — regardless of the global
+    ``trading.paper_trading`` flag.
+
+    Discriminators (payload SSOT, no id-prefix magic for v1):
+    - strategy payload ``generation`` == the REGISTERED EDGE_SIZED_V2
+      generation (v2 challenger commitments), or
+    - the strategy already carries a canonical A/B paper order
+      (``ab_rollout`` marker / ``paper-`` remote id) — the v1.1.1
+      baseline books.
+    """
+    from trader.strategy_versions import ImplementationGeneration
+
+    conn = getattr(storage, "conn", None)
+    if conn is None:
+        # storage without a DB surface (test fakes) cannot carry an
+        # A/B paper book — nothing to reject here.
+        return
+    strategy_row = conn.execute(
+        "SELECT payload_json FROM strategies WHERE id = ?",
+        (strategy_id,),
+    ).fetchone()
+    if strategy_row is not None and strategy_row["payload_json"]:
+        try:
+            payload = json.loads(strategy_row["payload_json"])
+        except (TypeError, ValueError):
+            payload = None
+        if (
+            isinstance(payload, dict)
+            and payload.get("generation")
+            == ImplementationGeneration.EDGE_SIZED_V2.value
+        ):
+            raise ExecutionRejected(
+                f"strategy {strategy_id} belongs to the EDGE_SIZED_V2 "
+                "paper-only A/B rollout: cash/remote execution is "
+                "structurally rejected (issue #110 hardening)"
+            )
+    order_row = conn.execute(
+        """
+        SELECT 1 FROM orders
+        WHERE strategy_id = ?
+          AND (json_extract(payload_json, '$.ab_rollout') IS NOT NULL
+               OR json_extract(payload_json, '$.generation') IS NOT NULL)
+        LIMIT 1
+        """,
+        (strategy_id,),
+    ).fetchone()
+    if order_row is not None:
+        raise ExecutionRejected(
+            f"strategy {strategy_id} already carries a canonical "
+            "paper order from the A/B rollout: cash/remote execution "
+            "is structurally rejected (issue #110 hardening)"
+        )
+
+
+#: R9 (PR #118, P0-1): sentinel for "the frozen reference equity was
+#: not bound" — the paper baseline preflight REQUIRES the checkpoint
+#: binding; the finalize always provides it.
+_EQUITY_NOT_BOUND = object()
+
+
 class ExecutionService:
     def __init__(self, config: Any, storage: Any, public: Any, live: Any):
         self.config = config
@@ -275,6 +342,10 @@ class ExecutionService:
         *,
         preflight_guard: Callable[[StrategyPreflightReport], None] | None = None,
     ):
+        # Issue #110 hardening C1/C2: the A/B rollout generations are
+        # paper-only by construction — fail closed before ANY branch
+        # (manual/paper/remote) can touch them.
+        reject_ab_rollout_cash_execution(self.storage, strategy_id)
         if self._manual_mode and not approved:
             raise ExecutionRejected("manual mode requires explicit approval")
         preflight = self.preflight_strategy(strategy_id, now)
@@ -768,11 +839,144 @@ class ExecutionService:
         )
 
     def preflight_strategy(
-        self, strategy_id: str, now: datetime
+        self, strategy_id: str, now: datetime, *, market: Any = None
     ) -> StrategyPreflightReport:
-        strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
+        """Issue #110 hardening C3: when a FROZEN market snapshot is
+        supplied (the A/B eligibility binding from the daily finalize),
+        it is used verbatim — no live ``public.refresh_market`` read can
+        influence the eligibility judgment.
+
+        R8 (PR #118 P0-2): this is the REAL live preflight path —
+        unchanged. The paper-only A/B baseline context lives in
+        ``paper_baseline_preflight_strategy``."""
         account = self.preflight_live(now)
-        blockers = list(account.blockers)
+
+        def _live_fee(token_id: str):
+            try:
+                descriptor = self.live.platform_fee_descriptor(token_id)
+            except (PlatformFeeUnavailable, FeeDescriptorError, AttributeError):
+                return None
+            return descriptor, getattr(descriptor, "source", None)
+
+        def _live_market(strategy):
+            return self.public.refresh_market(
+                strategy.market_id,
+                event_id=strategy.event_id,
+                league=strategy.league,
+            )
+
+        return self._preflight_core(
+            strategy_id,
+            now,
+            market=market,
+            account_blockers=tuple(account.blockers),
+            base_budget=account.next_trade_budget,
+            fee_factory=_live_fee,
+            resolve_market=_live_market,
+            account=account,
+        )
+
+    def paper_baseline_preflight_strategy(
+        self,
+        strategy_id: str,
+        now: datetime,
+        *,
+        market: Any = None,
+        frozen_equity: Any = _EQUITY_NOT_BOUND,
+    ) -> StrategyPreflightReport:
+        """R8 (PR #118 P0-2) + R9 (PR #118 P0-1): the PAPER-ONLY
+        eligibility/sizing context of the v1.1.1 A/B baseline.
+
+        Reuses the v1.1.1 strategy rules (same strategy/market blockers,
+        same sizing math — see ``_preflight_core``) but evaluates them
+        against the paper context ONLY: market = the FROZEN snapshot
+        bound by the dual-paper finalize, capital = the persisted paper
+        reference capital, fee = the SAME shared paper fee model as the
+        v2 challenger, risk = the V1_PAPER_BASELINE paper book (the
+        finalize-level ``evaluate_risk_v2`` generation gate). Geo /
+        remote account state / collateral allowance / live risk
+        capacity / live gateway fee descriptor can NEVER decide whether
+        the baseline Paper is produced — the real live preflight path
+        (``preflight_strategy``) is unchanged.
+
+        R9 (P0-1): the reference capital is EXPLICITLY the frozen
+        checkpoint equity bound by the dual-paper finalize — never a
+        retry-time ``latest_account_snapshot()`` read — so a crash/retry
+        of a partially-written v1 pass re-sizes byte-identically.
+        """
+        if market is None:
+            raise ValueError(
+                "paper baseline preflight requires the frozen market "
+                "snapshot binding (R8 P0-2)"
+            )
+        if frozen_equity is _EQUITY_NOT_BOUND:
+            raise ValueError(
+                "paper baseline preflight requires the frozen reference "
+                "equity binding of the decision context checkpoint "
+                "(R9 P0-1)"
+            )
+        from trader.paper_execution import paper_fee_descriptor
+
+        equity = (
+            None
+            if frozen_equity is None
+            else Decimal(str(frozen_equity))
+        )
+        risk_config = getattr(self.config, "risk", None)
+        base_budget = None
+        if equity is not None and risk_config is not None:
+            # the v1.1.1 capital rule in the paper context: the paper
+            # reference capital bounds the stake — no live cash /
+            # allowance / live risk capacity term
+            base_budget = min(
+                equity * risk_config.per_match_fraction,
+                risk_config.per_match_cap_usd,
+            )
+
+        def _paper_fee(token_id: str):
+            descriptor = paper_fee_descriptor(self.config)
+            return descriptor, "paper_fee_model"
+
+        paper_account = SimpleNamespace(
+            execution_mode=self.config.trading.mode.value,
+            geo_blocked=False,
+            account_config_matches=True,
+            cash=None,
+            equity=equity,
+            collateral_allowance=None,
+            open_orders=0,
+            positions=0,
+        )
+        return self._preflight_core(
+            strategy_id,
+            now,
+            market=market,
+            account_blockers=(),
+            base_budget=base_budget,
+            fee_factory=_paper_fee,
+            resolve_market=None,
+            account=paper_account,
+        )
+
+    def _preflight_core(
+        self,
+        strategy_id: str,
+        now: datetime,
+        *,
+        market: Any,
+        account_blockers: tuple[str, ...],
+        base_budget: Decimal | None,
+        fee_factory: Callable[[str], tuple[Any, str | None] | None],
+        resolve_market: Callable[[Any], Any] | None,
+        account: Any,
+    ) -> StrategyPreflightReport:
+        """The shared v1.1.1 eligibility/sizing core (strategy rules +
+        market/quote checks + fee-aware sizing). Parameterized by the
+        execution context: live blockers/budget/fee descriptor
+        (``preflight_strategy``) or the paper-only A/B baseline context
+        (``paper_baseline_preflight_strategy``)."""
+        strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
+        blockers = list(account_blockers)
 
         if strategy.status != "ready":
             blockers.append("strategy is not ready")
@@ -794,12 +998,11 @@ class ExecutionService:
         if not strategy.rules_verified:
             blockers.append("90-minute rules not verified")
 
-        market = self.public.refresh_market(
-            strategy.market_id,
-            event_id=strategy.event_id,
-            league=strategy.league,
-        )
-        if getattr(market, "closed", False):
+        if market is None and resolve_market is not None:
+            market = resolve_market(strategy)
+        if market is None:
+            blockers.append("market is unavailable")
+        elif getattr(market, "closed", False):
             blockers.append("market is not open")
 
         quote = None
@@ -835,16 +1038,14 @@ class ExecutionService:
         if not Decimal("0") < risk_budget_multiplier <= Decimal("1"):
             blockers.append("strategy risk budget multiplier is invalid")
         risk_budget = (
-            account.next_trade_budget * risk_budget_multiplier
-            if account.next_trade_budget is not None
+            base_budget * risk_budget_multiplier
+            if base_budget is not None
             else None
         )
-        fee_descriptor = None
-        try:
-            fee_descriptor = self.live.platform_fee_descriptor(
-                base_draft.token_id
-            )
-        except (PlatformFeeUnavailable, FeeDescriptorError, AttributeError):
+        fee_pair = fee_factory(base_draft.token_id)
+        fee_descriptor = fee_pair[0] if fee_pair is not None else None
+        fee_source = fee_pair[1] if fee_pair is not None else None
+        if fee_descriptor is None:
             blockers.append("authoritative platform fee is unavailable")
 
         target_size = None
@@ -856,7 +1057,6 @@ class ExecutionService:
         fee_exponent = (
             fee_descriptor.exponent if fee_descriptor is not None else None
         )
-        fee_source = fee_descriptor.source if fee_descriptor is not None else None
         share_shortfall = None
         budget_shortfall = None
         max_loss = None

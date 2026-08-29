@@ -49,6 +49,25 @@ class ImplementationGeneration(StrEnum):
     BOUNDED_LOSS_V1_0 = "bounded_loss_v1_0"
     MARKET_CONSENSUS_V1_1 = "bounded_loss_market_consensus_v1_1"
     LEGACY_COVERAGE = "legacy_coverage"
+    # R7 (PR #118, item 2): the v1.1.1 A/B paper BASELINE owns an
+    # ISOLATED paper risk book — same shape as the EDGE_SIZED_V2
+    # generation-scoped book below (a v1 paper order never consumes
+    # the v2 challenger budget, the real portfolio, or vice versa).
+    V1_PAPER_BASELINE = "v1_1_1_paper_baseline"
+    # R4 (PR #118): the strategy-v2 challenger (edge-sized, calibrated
+    # blend + fractional Kelly + risk-v2 caps) has a REGISTERED
+    # implementation generation. Version identity comes from this
+    # SSOT — never from a ``v2:`` string prefix or a magic integer in
+    # commitment payloads.
+    EDGE_SIZED_V2 = "edge_sized_v2"
+
+
+#: R4: canonical identity of the strategy-v2 paper challenger.
+EDGE_SIZED_V2_STRATEGY_KEY = "football_1x2_edge_sized"
+EDGE_SIZED_V2_VERSION = "2.0.0"
+#: Deterministic id prefix for canonical v2 commitments (generation
+#: SSOT; replaces the retired ``v2:`` magic prefix).
+EDGE_SIZED_V2_ID_PREFIX = "edge-sized-v2:"
 
 
 def _implementation_generation_for(
@@ -146,6 +165,26 @@ LEGACY_STRATEGY_DEFINITION = StrategyDefinitionConfig(
 # application config loading. Keep their historical default stable; production
 # startup always passes the explicit definitions from config.toml.
 DEFAULT_STRATEGY_DEFINITIONS = (LEGACY_STRATEGY_DEFINITION,)
+
+#: R4 (PR #118): the registered v2 challenger definition — a PAPER
+#: challenger that never competes for the live key. The v1.1.1 LIVE
+#: definition stays the baseline; promotion to live is an explicit
+#: operator decision gated on head-to-head evidence (#110 §九).
+EDGE_SIZED_V2_DEFINITION = StrategyDefinitionConfig(
+    key=EDGE_SIZED_V2_STRATEGY_KEY,
+    version=EDGE_SIZED_V2_VERSION,
+    lifecycle=StrategyLifecycle.PAPER,
+    payload_schema_version=PAYLOAD_SCHEMA_VERSION,
+    parameters={
+        # deterministic knobs mirror config.strategy_v2 defaults; the
+        # live source of truth for a run is config.strategy_v2
+        "blend_lambda": "0.25",
+        "kelly_discount": "0.25",
+        "min_net_edge": "0.02",
+        "max_loss_fraction": "0.01",
+    },
+    implementation_generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+)
 
 
 def canonical_parameters(values: Mapping[str, object]) -> str:
@@ -335,6 +374,18 @@ def _code_revision_for_generation(
         return LEGACY_CODE_REVISION
     if gen is ImplementationGeneration.BOUNDED_LOSS_V1_0:
         return BOUNDED_LOSS_V1_0_CODE_REVISION
+    if gen is ImplementationGeneration.EDGE_SIZED_V2:
+        # content hash of the v2 engine: research/join → edge → sizing
+        # → risk → pipeline wiring
+        return _content_revision(
+            (
+                Path(__file__).with_name("edge_engine.py"),
+                Path(__file__).with_name("sizing_v2.py"),
+                Path(__file__).with_name("risk_v2.py"),
+                Path(__file__).with_name("pipeline_v2.py"),
+                Path(__file__).with_name("calibration.py"),
+            )
+        )
     # MARKET_CONSENSUS_V1_1 — content hash of the engine files
     paths = (
         Path(__file__).with_name("bounded_loss_strategy.py"),

@@ -17,6 +17,7 @@ from trader.models import (
     FootballMarket,
     MarketResolution,
     OrderDraft,
+    Outcome,
     ResearchAssessment,
     StrategyCandidate,
 )
@@ -270,6 +271,7 @@ class Storage:
         *,
         definition: StrategyDefinitionConfig | None = None,
         code_revision: str | None = None,
+        market_snapshot_id: int | None = None,
     ) -> None:
         if definition is None:
             definition = (
@@ -309,16 +311,41 @@ class Storage:
                 or registered["parameters_json"] != parameters_json
             ):
                 raise ValueError("strategy definition does not match registry")
-            snapshot = conn.execute(
-                """
-                SELECT id FROM market_snapshots
-                WHERE market_id = ?
-                ORDER BY captured_at DESC, id DESC LIMIT 1
-                """,
-                (candidate.market_id,),
-            ).fetchone()
-            if snapshot is None:
-                raise LookupError("strategy requires a saved market snapshot")
+            # R5 (PR #118 P0-4): the caller may pass the FROZEN
+            # snapshot id resolved once at finalize start. When given,
+            # it is VERIFIED (same market) and used verbatim — the
+            # strategy can never be silently bound to a "latest"
+            # snapshot it did not actually use. Only when omitted does
+            # this fall back to the historical latest-row resolution.
+            if market_snapshot_id is not None:
+                snapshot = conn.execute(
+                    """
+                    SELECT id, market_id FROM market_snapshots
+                    WHERE id = ?
+                    """,
+                    (market_snapshot_id,),
+                ).fetchone()
+                if snapshot is None or snapshot["market_id"] != (
+                    candidate.market_id
+                ):
+                    raise ValueError(
+                        "frozen market snapshot "
+                        f"{market_snapshot_id} does not exist for market "
+                        f"{candidate.market_id}"
+                    )
+            else:
+                snapshot = conn.execute(
+                    """
+                    SELECT id FROM market_snapshots
+                    WHERE market_id = ?
+                    ORDER BY captured_at DESC, id DESC LIMIT 1
+                    """,
+                    (candidate.market_id,),
+                ).fetchone()
+                if snapshot is None:
+                    raise LookupError(
+                        "strategy requires a saved market snapshot"
+                    )
             # Issue #80: same idempotency rationale as save_research above.
             cursor = conn.execute(
                 """
@@ -365,7 +392,8 @@ class Storage:
                            valid_until, payload_json,
                            strategy_definition_id, decision_phase,
                            payload_schema_version, definition_lifecycle,
-                           parameters_json, code_revision
+                           parameters_json, code_revision,
+                           market_snapshot_id
                     FROM strategies WHERE id = ?
                     """,
                     (strategy_id,),
@@ -396,6 +424,24 @@ class Storage:
                     raise StorageConflictError(
                         f"strategies.id={strategy_id!r} already exists "
                         f"with different content ({', '.join(mismatched)})"
+                    )
+                # R7 (PR #118, item 5 / P1-1): an EXPLICITLY passed
+                # frozen snapshot id is immutable lineage — a same-id
+                # retry binding a DIFFERENT frozen snapshot must fail
+                # closed instead of silently reusing the old row.
+                # (The legacy latest-resolution path keeps its
+                # historical re-binding semantics.)
+                if (
+                    market_snapshot_id is not None
+                    and existing is not None
+                    and existing["market_snapshot_id"] != market_snapshot_id
+                ):
+                    raise StorageConflictError(
+                        f"strategies.id={strategy_id!r} already exists "
+                        f"bound to frozen snapshot "
+                        f"{existing['market_snapshot_id']} (retry passed "
+                        f"{market_snapshot_id}): frozen snapshot identity "
+                        "is immutable lineage"
                     )
 
     def update_order(
@@ -535,6 +581,55 @@ class Storage:
         if row is None:
             raise LookupError(f"market {market_id} has no snapshots")
         return _parse_timestamp(row["captured_at"])
+
+    def latest_market_snapshot(
+        self, market_id: str
+    ) -> tuple[int, datetime, FootballMarket]:
+        """R4 (PR #118 P1-1): the EXACT latest persisted snapshot row.
+
+        Returns ``(snapshot_id, captured_at, FootballMarket)`` — the
+        quote values, the timestamp AND the durable row identity come
+        from the SAME persisted market snapshot. Rebuilding a market
+        from manifest quotes and relabeling it with this timestamp (a
+        quote-from-A / ts-from-B splice) is structurally impossible
+        through this API.
+        """
+        row = self.conn.execute(
+            """
+            SELECT id, captured_at, payload_json FROM market_snapshots
+            WHERE market_id = ?
+            ORDER BY captured_at DESC, id DESC
+            LIMIT 1
+            """,
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id} has no snapshots")
+        market = FootballMarket.model_validate_json(row["payload_json"])
+        return int(row["id"]), _parse_timestamp(row["captured_at"]), market
+
+    def market_snapshot_by_id(
+        self, snapshot_id: int
+    ) -> tuple[int, datetime, FootballMarket]:
+        """R7 (PR #118, finalize crash recovery): the EXACT persisted
+        snapshot row by durable id.
+
+        Mirrors ``latest_market_snapshot`` but resolves by identity —
+        the recovery path for a crashed dual-paper finalize reloads
+        the ORIGINALLY frozen snapshot (quotes + timestamp + id from
+        ONE row) instead of re-resolving "latest".
+        """
+        row = self.conn.execute(
+            """
+            SELECT id, captured_at, payload_json FROM market_snapshots
+            WHERE id = ?
+            """,
+            (snapshot_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market snapshot {snapshot_id} not found")
+        market = FootballMarket.model_validate_json(row["payload_json"])
+        return int(row["id"]), _parse_timestamp(row["captured_at"]), market
 
     def has_active_submission(self, strategy_id: str) -> bool:
         placeholders = ",".join("?" for _ in UNRESOLVED_SUBMISSION_STATUSES)
@@ -768,6 +863,20 @@ class Storage:
             (strategy_id,),
         ).fetchall()
         return tuple(dict(row) for row in rows)
+
+    def strategy_has_paper_order(self, strategy_id: str) -> bool:
+        """Issue #110 hardening C1: canonical paper-order detection
+        (issue #92 ``paper-`` remote-id identity) for settlement
+        scoping — a paper book settles into the PAPER scope, never a
+        real-cash 'executed'/'fee_incomplete' status."""
+        from trader.execution import PAPER_ORDER_ID_PREFIX
+
+        row = self.conn.execute(
+            "SELECT 1 FROM orders WHERE strategy_id = ?"
+            " AND remote_order_id LIKE ? LIMIT 1",
+            (strategy_id, PAPER_ORDER_ID_PREFIX + "%"),
+        ).fetchone()
+        return row is not None
 
     def save_strategy_result(self, result: dict[str, Any]) -> None:
         values = {
@@ -1127,7 +1236,454 @@ class Storage:
         account = payload.get("account")
         return account if isinstance(account, dict) else None
 
+    # ------------------------------------------------------------------
+    # Issue #110 R2 (PR #118 P0-3): canonical v2 paper commitments.
+    # The v2 paper pipeline MUST land its risk commitment in the SAME
+    # canonical orders JOIN strategies tables the risk authority
+    # (trader.risk_v2) reads — a single risk SSOT. The strategy-v2
+    # ledgers.db stays as an analysis projection only. R4: rows carry
+    # the REGISTERED ImplementationGeneration (EDGE_SIZED_V2) in their
+    # payload; deterministic ids use the generation-scoped prefix
+    # (no magic ``v2:`` prefix).
+    # ------------------------------------------------------------------
+
+    def record_v2_paper_commitment(
+        self,
+        *,
+        market: Any,
+        research_payload_json: str,
+        market_id: str,
+        research_run_id: str,
+        lineage_key: str,
+        decision_ts: datetime,
+        snapshot_ts: datetime,
+        outcome: str,
+        size: Decimal,
+        entry_cost: Decimal,
+        net_edge: Decimal,
+        max_loss: Decimal,
+        fill_price: Decimal | None = None,
+        fee: Decimal | None = None,
+        snapshot_id: int | None = None,
+        research_lineage_id: str | None = None,
+    ) -> None:
+        """Insert-or-verify the canonical v2 paper risk commitment.
+
+        Writes markets/market_snapshots (the saved market snapshot the
+        decision used), a v2 research_runs row, a strategies row and a
+        paper ``matched`` order whose payload carries ``max_loss`` —
+        exactly the surface ``risk_v2.daily_originated_risk`` /
+        ``per_market_originated_risk`` (generation-scoped, R4) read.
+        R4: identity comes from the REGISTERED ImplementationGeneration
+        (EDGE_SIZED_V2) — never a ``v2:`` string prefix or a magic
+        integer. Same deterministic ids must reproduce the same
+        content or the retry fails closed (issue #80 R1 contract).
+        """
+        from trader.strategy_versions import (
+            EDGE_SIZED_V2_ID_PREFIX,
+            ImplementationGeneration,
+        )
+
+        generation = ImplementationGeneration.EDGE_SIZED_V2.value
+        payload_json = market.model_copy(
+            update={"kickoff_at": _utc_datetime(market.kickoff_at)}
+        ).model_dump_json()
+        # R5 (PR #118 P0-4): the caller passes the FROZEN snapshot id
+        # resolved once at finalize start. It is VERIFIED (same
+        # market + captured_at) and used verbatim — never inserted
+        # again, never re-resolved as "latest". The fallback
+        # (id not given) keeps the historical find-or-insert by exact
+        # content for non-finalize callers.
+        if snapshot_id is not None:
+            row = self.conn.execute(
+                """
+                SELECT id, market_id, captured_at FROM market_snapshots
+                WHERE id = ?
+                """,
+                (snapshot_id,),
+            ).fetchone()
+            if row is None or row["market_id"] != market_id or (
+                row["captured_at"] != _normalize_timestamp(snapshot_ts)
+            ):
+                raise ValueError(
+                    f"frozen market snapshot {snapshot_id} does not "
+                    f"match market {market_id} at "
+                    f"{_normalize_timestamp(snapshot_ts)}"
+                )
+        else:
+            existing = self.conn.execute(
+                """
+                SELECT id FROM market_snapshots
+                WHERE market_id = ? AND captured_at = ? AND payload_json = ?
+                ORDER BY id LIMIT 1
+                """,
+                (market_id, _normalize_timestamp(snapshot_ts), payload_json),
+            ).fetchone()
+            if existing is not None:
+                snapshot_id = int(existing["id"])
+            else:
+                snapshot_id = self.save_market_snapshot(
+                    market, captured_at=snapshot_ts
+                )
+        research_id = f"{EDGE_SIZED_V2_ID_PREFIX}{research_run_id}:{market_id}"
+        strategy_id = f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}"
+        order_key = f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}"
+        strategy_payload = json.dumps(
+            {
+                "generation": generation,
+                "lineage_key": lineage_key,
+                "market_id": market_id,
+                "outcome": outcome,
+                "size": str(size),
+                "entry_cost": str(entry_cost),
+                "net_edge": str(net_edge),
+                "max_loss": str(max_loss),
+                # R7 (item 5): shared research lineage + frozen
+                # snapshot identity (reverse-lookup from any record).
+                "research_lineage_id": research_lineage_id,
+                "market_snapshot_id": snapshot_id,
+            },
+            sort_keys=True,
+        )
+        # R5 (PR #118 P0-1): the v2 paper order carries the CANONICAL
+        # paper identity (issue #92): status PAPER, ``paper-`` remote
+        # id, ``paper_trading`` payload flag — the same SSOT the v1
+        # paper path uses — plus the registered generation and the
+        # deterministic fill/fee the shared adapter computes.
+        from trader.paper_execution import (
+            PAPER_FILL_RULE,
+            paper_fill_quote,
+        )
+
+        token_id, canonical_fill_price = paper_fill_quote(
+            market, Outcome(outcome)
+        )
+        if fill_price is None:
+            fill_price = canonical_fill_price
+        remote_order_id = (
+            f"paper-{strategy_id}-{int(decision_ts.timestamp())}"
+        )
+        order_payload = json.dumps(
+            {
+                "generation": generation,
+                "lineage_key": lineage_key,
+                "paper_trading": True,
+                "execution": "paper",
+                "fill_rule": PAPER_FILL_RULE,
+                "fee_model": "platform_fee",
+                "token_id": token_id,
+                "outcome": outcome,
+                "size": str(size),
+                "max_loss": str(max_loss),
+                "fill_price": (
+                    None if fill_price is None else str(fill_price)
+                ),
+                "fee": None if fee is None else str(fee),
+                # R7 (item 5): shared research lineage + frozen
+                # snapshot identity (reverse-lookup from any record).
+                "research_lineage_id": research_lineage_id,
+                "market_snapshot_id": snapshot_id,
+            },
+            sort_keys=True,
+        )
+        # R5 (PR #118 P1-1): bind the REGISTERED canonical strategy
+        # definition identity (registry row, lifecycle, code revision,
+        # parameters, payload schema version) — the same identity
+        # contract save_strategy enforces; strategies.mode keeps its
+        # historical risk-mode semantics (paper is lifecycle/execution,
+        # carried by the definition lifecycle + payload).
+        from trader.strategy_versions import EDGE_SIZED_V2_DEFINITION
+
+        registered = self.conn.execute(
+            """
+            SELECT id, lifecycle, payload_schema_version, parameters_json,
+                   code_revision
+            FROM strategy_definitions
+            WHERE strategy_key = ? AND version = ?
+            """,
+            (
+                EDGE_SIZED_V2_DEFINITION.key,
+                EDGE_SIZED_V2_DEFINITION.version,
+            ),
+        ).fetchone()
+        if registered is None:
+            raise LookupError(
+                "EDGE_SIZED_V2 strategy definition is not registered"
+            )
+        with self.transaction() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO research_runs(
+                    id, market_id, phase, created_at, assessment_json
+                ) VALUES (?, ?, 'T24', ?, ?)
+                ON CONFLICT(id) DO NOTHING
+                """,
+                (
+                    research_id,
+                    market_id,
+                    _normalize_timestamp(decision_ts),
+                    research_payload_json,
+                ),
+            )
+            if cursor.rowcount == 0:
+                existing = conn.execute(
+                    "SELECT market_id, phase, assessment_json"
+                    " FROM research_runs WHERE id = ?",
+                    (research_id,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["market_id"] != market_id
+                    or existing["phase"] != "T24"
+                    or existing["assessment_json"] != research_payload_json
+                ):
+                    raise StorageConflictError(
+                        f"research_runs.id={research_id!r} already exists "
+                        "with different content (v2 commitment)"
+                    )
+            cursor = conn.execute(
+                """
+                INSERT INTO strategies(
+                    id, research_id, market_id, mode, is_baseline, status,
+                    valid_until, payload_json, strategy_definition_id,
+                    market_snapshot_id, decision_phase,
+                    payload_schema_version, definition_lifecycle,
+                    parameters_json, code_revision, created_at
+                ) VALUES (?, ?, ?, 'conservative', 0, 'candidate', ?, ?, ?,
+                          ?, 'T24', ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO NOTHING
+                """,
+                (
+                    strategy_id,
+                    research_id,
+                    market_id,
+                    _normalize_timestamp(market.kickoff_at),
+                    strategy_payload,
+                    registered["id"],
+                    snapshot_id,
+                    int(registered["payload_schema_version"]),
+                    registered["lifecycle"],
+                    registered["parameters_json"],
+                    registered["code_revision"],
+                    _normalize_timestamp(decision_ts),
+                ),
+            )
+            if cursor.rowcount == 0:
+                existing = conn.execute(
+                    """
+                    SELECT market_id, mode, payload_json,
+                           strategy_definition_id
+                    FROM strategies WHERE id = ?
+                    """,
+                    (strategy_id,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["market_id"] != market_id
+                    or existing["mode"] != "conservative"
+                    or existing["payload_json"] != strategy_payload
+                    or existing["strategy_definition_id"]
+                    != registered["id"]
+                ):
+                    raise StorageConflictError(
+                        f"strategies.id={strategy_id!r} already exists "
+                        "with different content (v2 commitment)"
+                    )
+            cursor = conn.execute(
+                """
+                INSERT INTO orders(
+                    idempotency_key, strategy_id, status, remote_order_id,
+                    created_at, updated_at, payload_json
+                ) VALUES (?, ?, 'PAPER', ?, ?, ?, ?)
+                ON CONFLICT(idempotency_key) DO NOTHING
+                """,
+                (
+                    order_key,
+                    strategy_id,
+                    remote_order_id,
+                    _normalize_timestamp(decision_ts),
+                    _normalize_timestamp(decision_ts),
+                    order_payload,
+                ),
+            )
+            if cursor.rowcount == 0:
+                existing = conn.execute(
+                    "SELECT strategy_id, status, payload_json,"
+                    " remote_order_id"
+                    " FROM orders WHERE idempotency_key = ?",
+                    (order_key,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["strategy_id"] != strategy_id
+                    or existing["status"] != "PAPER"
+                    or existing["payload_json"] != order_payload
+                ):
+                    raise StorageConflictError(
+                        f"orders.idempotency_key={order_key!r} already "
+                        "exists with different content (v2 commitment)"
+                    )
+                # R7 (PR #118, item 4): fill-layer exactly-once. The
+                # retry REUSES the persisted remote order identity —
+                # a NEW decision_ts must never mint a second remote
+                # order id (and with it a second remote_trade_id that
+                # could double the fill and the P&L).
+                remote_order_id = existing["remote_order_id"]
+            # R7 (PR #118, item 4): insert-or-verify the CONFIRMED
+            # canonical paper fill — exactly one deterministic fill
+            # per order; drifted price/size/fee fails closed.
+            order_row = conn.execute(
+                "SELECT id FROM orders WHERE idempotency_key = ?",
+                (order_key,),
+            ).fetchone()
+            fill_trade_id = f"{remote_order_id}:fill:0"
+            prior_fill = conn.execute(
+                """
+                SELECT price, size, fee_amount FROM order_fills
+                WHERE order_id = ? AND remote_trade_id = ?
+                """,
+                (int(order_row["id"]), fill_trade_id),
+            ).fetchone()
+            if prior_fill is not None and (
+                Decimal(str(prior_fill["price"])) != Decimal(str(fill_price))
+                or Decimal(str(prior_fill["size"])) != size
+                or Decimal(str(prior_fill["fee_amount"] or "0"))
+                != Decimal(str(fee if fee is not None else "0"))
+            ):
+                raise StorageConflictError(
+                    f"order_fills for order {order_row['id']} conflict "
+                    "with the deterministic paper fill (v2 commitment "
+                    "exactly-once retry)"
+                )
+            if prior_fill is None:
+                conn.execute(
+                    """
+                    INSERT INTO order_fills(
+                        remote_trade_id, order_id, status, matched_at, token_id,
+                        side, price, size, liquidity_role, fee_rate,
+                        fee_amount, updated_at, payload_json
+                    ) VALUES (?, ?, 'confirmed', ?, ?, 'BUY', ?, ?, 'taker',
+                              NULL, ?, ?, ?)
+                    ON CONFLICT(remote_trade_id, order_id) DO NOTHING
+                    """,
+                    (
+                        fill_trade_id,
+                        int(order_row["id"]),
+                        _normalize_timestamp(decision_ts),
+                        token_id,
+                        str(fill_price),
+                        str(size),
+                        str(fee if fee is not None else "0"),
+                        _normalize_timestamp(decision_ts),
+                        order_payload,
+                    ),
+                )
+
+    def resolve_v2_commitments(
+        self, market_id: str, *, winning_outcome: str, resolved_at: datetime
+    ) -> int:
+        """Write strategy_results for the market's v2 paper commitments.
+
+        Resolution releases the v2 paper exposure from the generation's
+        UNRESOLVED book; the DAILY-ORIGINATED budget is deliberately
+        never released (it is keyed on orders.created_at, which
+        settlement cannot touch — issue #110 §8.2 semantics).
+        R4: selection is by REGISTERED generation (payload SSOT), not a
+        string id prefix; P&L nets the modeled fill price and fee
+        (same-caliber paper semantics).
+        Idempotent per strategy_id.
+        """
+        from trader.strategy_versions import ImplementationGeneration
+
+        rows = self.conn.execute(
+            """
+            SELECT s.id, s.payload_json, o.payload_json AS order_payload,
+                   o.id AS order_id
+            FROM strategies s
+            LEFT JOIN strategy_results r ON r.strategy_id = s.id
+            JOIN orders o ON o.strategy_id = s.id
+            WHERE s.market_id = ?
+              AND json_extract(s.payload_json, '$.generation') = ?
+              AND r.strategy_id IS NULL
+            """,
+            (market_id, ImplementationGeneration.EDGE_SIZED_V2.value),
+        ).fetchall()
+        written = 0
+        for row in rows:
+            payload = json.loads(row["payload_json"])
+            order_payload = json.loads(row["order_payload"])
+            outcome = payload.get("outcome")
+            hit = outcome == winning_outcome
+            size = Decimal(str(payload.get("size", "0")))
+            # R5 (PR #118 P1-2): the canonical CONFIRMED paper fill is
+            # the SSOT for price/size/fee (order_fills) — the same
+            # surface the v1 paper settlement reads — with the order
+            # payload as a compatibility fallback.
+            fill_row = self.conn.execute(
+                """
+                SELECT price, size, fee_amount FROM order_fills
+                WHERE order_id = ? AND status = 'confirmed'
+                ORDER BY id LIMIT 1
+                """,
+                (row["order_id"],),
+            ).fetchone()
+            if fill_row is not None:
+                fill_price = Decimal(str(fill_row["price"]))
+                size = Decimal(str(fill_row["size"]))
+                fee = Decimal(str(fill_row["fee_amount"] or "0"))
+            else:
+                fill_price = Decimal(
+                    str(order_payload.get("fill_price")
+                        or payload.get("entry_cost", "0"))
+                )
+                fee = Decimal(str(order_payload.get("fee") or "0"))
+            cost = fill_price * size
+            pnl = (size - cost - fee) if hit else -(cost + fee)
+            with self.transaction() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO strategy_results(
+                        strategy_id, market_id, resolved_at, winning_outcome,
+                        decision_hit, decision_return_per_share,
+                        execution_status, executed_shares, executed_cost,
+                        fee_amount, payout, realized_pnl, payload_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, 'paper_settled', ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(strategy_id) DO NOTHING
+                    """,
+                    (
+                        row["id"],
+                        market_id,
+                        _normalize_timestamp(resolved_at),
+                        winning_outcome,
+                        int(hit),
+                        str(
+                            (Decimal("1") - fill_price - fee / size
+                             if size > 0 else Decimal("0"))
+                            if hit
+                            else -fill_price
+                        ),
+                        str(size),
+                        str(cost),
+                        str(fee),
+                        str(size if hit else Decimal("0")),
+                        str(pnl),
+                        json.dumps(
+                            {
+                                "generation": (
+                                    ImplementationGeneration.EDGE_SIZED_V2.value
+                                ),
+                                "not_cash_pnl": True,
+                            },
+                            sort_keys=True,
+                        ),
+                    ),
+                )
+            written += 1
+        return written
+
     def risk_totals(self, day: date) -> tuple[Decimal, Decimal]:
+        from trader.strategy_versions import ImplementationGeneration
+
         strategy_rows = self.conn.execute(
             """
             SELECT strategies.id, strategies.payload_json
@@ -1138,8 +1694,30 @@ class Storage:
               AND EXISTS(
                 SELECT 1 FROM orders WHERE orders.strategy_id = strategies.id
               )
+              -- R4 (PR #118): v2-generation PAPER strategies are not
+              -- live portfolio exposure — the v1 legacy authority must
+              -- stay isolated from the v2 challenger book (A/B).
+              -- R7 (item 2): the v1.1.1 A/B paper baseline is likewise
+              -- paper, never real cash exposure — a strategy whose
+              -- orders are paper (issue #92 identity / payload flag)
+              -- is excluded from the live risk authority.
+              AND COALESCE(
+                    json_extract(strategies.payload_json, '$.generation'),
+                    ''
+                  ) != ?
+              AND NOT EXISTS(
+                    SELECT 1 FROM orders WHERE orders.strategy_id = strategies.id
+                    AND (
+                      orders.remote_order_id LIKE 'paper-%'
+                      OR COALESCE(
+                           json_extract(orders.payload_json,
+                                        '$.paper_trading'), 0
+                         ) = 1
+                    )
+                  )
             ORDER BY strategies.id
             """,
+            (ImplementationGeneration.EDGE_SIZED_V2.value,),
         ).fetchall()
         daily_risk = Decimal(0)
         unresolved_risk = Decimal(0)

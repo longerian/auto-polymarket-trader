@@ -67,6 +67,30 @@ RESEARCH_ASSESSMENT_CONTRACTS: dict[int, dict[str, Any]] = {
 }
 
 
+#: Issue #110 Phase A: v2 contract (add-only; v1 above is immutable).
+#: The v2 research payload replaces model-authored ``ranking`` /
+#: ``market_consistency`` with a full market-blind probability
+#: distribution; ranking is derived deterministically by the
+#: validator (see trader.research_v2.derived_ranking).
+_CONTRACT_V2_TOP_LEVEL: dict[str, str] = {
+    "market_id": "non-empty string",
+    "researched_at": "ISO timestamp",
+    "forecast_probabilities": "home/draw/away in [0,1], sum=1 within tolerance",
+    "confidence": "enum",
+    "evidence": "list of evidence objects",
+    "veto_reasons": "list of strings (NEGATIVE RESULT)",
+    "limitations": "list of strings (NEGATIVE RESULT)",
+    "contrary_case": "non-empty string (NEGATIVE RESULT)",
+    "summary": "non-empty string",
+}
+
+RESEARCH_ASSESSMENT_CONTRACTS[2] = {
+    "top_level": _CONTRACT_V2_TOP_LEVEL,
+    "evidence_item": _CONTRACT_V1_EVIDENCE_ITEM,
+    "negative_result_fields": NEGATIVE_RESULT_FIELDS,
+}
+
+
 def contract_for(schema_version: int) -> dict[str, Any]:
     """Return the registered contract for *schema_version* (fail-closed)."""
     try:
@@ -144,7 +168,9 @@ RESEARCH_SCHEMA_ID = "research-assessment"
 
 def _canonical_json(payload: Any) -> str:
     """Canonical serialization for hashing (sorted keys, no whitespace)."""
-    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
 
 
 @lru_cache(maxsize=1)
@@ -238,3 +264,14 @@ def snapshot_path(schema_version: int = RESEARCH_ASSESSMENT_CONTRACT_VERSION) ->
 RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
     1: "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
 }
+#: Issue #110 Phase A: v2 snapshot hash. R1 (PR #118 P1) declared the
+#: runtime-only constraints inside the schema; R2 (PR #118 P1-3)
+#: REMOVED the tie fail-closed runtime constraint (tied probability
+#: distributions are legitimate forecasts; ranking uses a stable
+#: deterministic tie-break and never gates sample acceptance). v2
+#: still has not shipped, so revising its own unshipped snapshot (not
+#: editing any historical v1 artifact) keeps the registry add-only
+#: from a production standpoint. Immutable from merge onward.
+RESEARCH_SNAPSHOT_HASHES[2] = (
+    "sha256:fae49c5eb565a1ee9120efb562dbd3ba3d365cd9f3589e8f49b2930580e3db85"
+)

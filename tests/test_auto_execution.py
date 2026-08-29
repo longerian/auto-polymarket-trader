@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+import json
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -21,11 +22,52 @@ class FakeStorage:
         daily: Decimal = Decimal("0"),
         unresolved: Decimal = Decimal("0"),
         orders: int = 0,
+        # R5 (PR #118 P0-3): rows the cumulative daily-originated /
+        # per-market authorities read through storage.conn. Each row is
+        # a payload dict with "max_loss" (plus optional "generation").
+        originated: tuple[dict, ...] = (),
     ):
         self.daily = daily
         self.unresolved = unresolved
         self.orders = orders
+        self.originated = [
+            {"payload_json": json.dumps(row), "created_at": "2026-07-12T00:00:00+00:00",
+             "market_id": row.get("market_id", "m-001")}
+            for row in originated
+        ]
         self.audits = []
+        # R1 (PR #118 P0-1): the risk v2 pre-submit authority reads the
+        # orders table through storage.conn; the R5 cumulative
+        # authorities (daily-originated / per-market) read the
+        # originated rows below.
+        self.conn = SimpleNamespace(execute=self._execute)
+
+    def _execute(self, sql, params=()):
+        sql_l = sql.lower()
+        rows = []
+        if "substr(orders.created_at" in sql_l:
+            rows = self.originated
+        elif "strategies.market_id = ?" in sql_l and params:
+            market = params[0]
+            rows = [
+                r for r in self.originated if r["market_id"] == market
+            ]
+        exclusion = sql_l.find("!= ?")
+        return SimpleNamespace(
+            fetchall=lambda: self._scoped(rows, exclusion, params),
+            fetchone=lambda: None,
+        )
+
+    @staticmethod
+    def _scoped(rows, exclusion, params):
+        if exclusion < 0:
+            return list(rows)
+        excluded = params[-1] if params else None
+        return [
+            r
+            for r in rows
+            if json.loads(r["payload_json"]).get("generation") != excluded
+        ]
 
     def risk_totals(self, _day):
         return self.daily, self.unresolved
@@ -148,19 +190,26 @@ def test_auto_policy_rejects_trade_above_two_percent() -> None:
 
 
 def test_auto_policy_routes_aggregate_budget_overage_to_manual_review() -> None:
+    # R5 (PR #118 P0-3): the daily authority is the cumulative
+    # daily-ORIGINATED book (a settled same-day order still counts).
     decision = evaluate_auto_policy(
         _config(),
         _snapshot(max_loss="7"),
-        FakeStorage(daily=Decimal("20"), unresolved=Decimal("20")),
+        FakeStorage(
+            daily=Decimal("20"),  # legacy unresolved-day reading
+            unresolved=Decimal("20"),
+            originated=({"max_loss": "20"},),
+        ),
         FakeOperations(),
         NOW,
     )
 
     assert decision.status is AutoDecisionStatus.MANUAL_REVIEW
     assert len(decision.reasons) == 2
+    assert decision.daily_used == Decimal("20")
 
 
-def test_auto_policy_fails_closed_on_halt_stale_or_order_count() -> None:
+def test_auto_policy_fails_closed_on_halt_or_stale_count_demoted() -> None:
     halted = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(), FakeOperations(halted=True), NOW
     )
@@ -171,13 +220,16 @@ def test_auto_policy_fails_closed_on_halt_stale_or_order_count() -> None:
         FakeOperations(),
         NOW,
     )
-    exhausted = evaluate_auto_policy(
+    # R4 (#110 acceptance 7): the count gate is DEMOTED — order counts
+    # at the old conservative max no longer reject; economic
+    # eligibility is amount-based only (breaker handles runaway).
+    counted = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(orders=3), FakeOperations(), NOW
     )
 
     assert halted.status is AutoDecisionStatus.HALTED
     assert stale.status is AutoDecisionStatus.REJECTED
-    assert exhausted.status is AutoDecisionStatus.REJECTED
+    assert counted.status is AutoDecisionStatus.ELIGIBLE
 
 
 def test_auto_execution_service_submits_eligible_snapshot_and_audits() -> None:
@@ -229,7 +281,9 @@ def test_issue94_presubmit_execution_rejected_does_not_halt_globally() -> None:
 
     storage = FakeStorage()
     operations = FakeOperations()
-    approval = FakeApproval(_snapshot(), error=ExecutionRejected("approval snapshot changed"))
+    approval = FakeApproval(
+        _snapshot(), error=ExecutionRejected("approval snapshot changed")
+    )
     service = AutoExecutionService(
         _config(), storage, operations, approval  # type: ignore[arg-type]
     )

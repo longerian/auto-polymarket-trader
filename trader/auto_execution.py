@@ -9,6 +9,7 @@ from trader.config import AppConfig
 from trader.execution import ExecutionRejected, safe_rejection_reason
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
+from trader.risk_v2 import check_order_circuit_breaker
 
 
 class AutoDecisionStatus(StrEnum):
@@ -32,6 +33,9 @@ class AutoPolicyDecision:
     unresolved_used: Decimal
     unresolved_limit: Decimal
     orders_today: int
+    # R5 (PR #118 P0-3): per-market aggregate authority (#110 §8.3-1)
+    market_used: Decimal = Decimal("0")
+    per_market_limit: Decimal = Decimal("0")
 
     @property
     def eligible(self) -> bool:
@@ -233,7 +237,31 @@ def evaluate_auto_policy(
         equity * policy.unresolved_fraction,
         policy.unresolved_cap_usd,
     )
-    daily_used, unresolved_used = storage.risk_totals(now.date())
+    per_market_limit = min(
+        equity * policy.per_market_fraction, policy.per_market_cap_usd
+    )
+    # R5 (PR #118 P0-3): the v1/auto daily authority is the CUMULATIVE
+    # daily-ORIGINATED book (#110 §8.2): a settled same-day match no
+    # longer releases capacity — with the order-count gate demoted,
+    # the unresolved-only ``risk_totals`` reading would re-open the
+    # same-day recycling hole. The v2 experimental PAPER book is
+    # excluded (real portfolio/global safety stays enforced via the
+    # unresolved authority below).
+    from trader.risk_v2 import (
+        daily_originated_risk,
+        per_market_originated_risk,
+    )
+    from trader.strategy_versions import ImplementationGeneration
+
+    daily_used = daily_originated_risk(
+        storage, now.date(),
+        exclude_generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+    )
+    market_used = per_market_originated_risk(
+        storage, snapshot.market_id,
+        exclude_generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+    )
+    _, unresolved_used = storage.risk_totals(now.date())
     orders_today = storage.auto_order_count(now.date())
 
     common = {
@@ -243,6 +271,8 @@ def evaluate_auto_policy(
         "hard_limit": hard_limit,
         "daily_used": daily_used,
         "daily_limit": daily_limit,
+        "market_used": market_used,
+        "per_market_limit": per_market_limit,
         "unresolved_used": unresolved_used,
         "unresolved_limit": unresolved_limit,
         "orders_today": orders_today,
@@ -277,8 +307,48 @@ def evaluate_auto_policy(
         rejected.append("automatic preflight is stale")
     if now >= snapshot.expires_at:
         rejected.append("automatic order has expired")
-    if orders_today >= policy.max_orders_per_day:
-        rejected.append("automatic daily order count is exhausted")
+    # R4 (#110 acceptance 7, PR #118): the order-count gate is DEMOTED
+    # — the amount-based budgets (hard limit, daily fraction,
+    # unresolved fraction) plus the cumulative daily-originated /
+    # per-market / unresolved risk authorities are the economic
+    # eligibility gate. Order counts far above them can only mean an
+    # operational anomaly, handled by the circuit breaker below (high
+    # runaway thresholds: counterfactual unlimited, paper 200/day,
+    # live 50/day). A tripped breaker opens a durable diagnostic and
+    # fails closed.
+    breaker_mode = "paper" if config.trading.paper_trading else "live"
+    breaker_ok, breaker_reason = check_order_circuit_breaker(
+        breaker_mode, orders_today=orders_today
+    )
+    if not breaker_ok:
+        rejected.append(
+            f"operational order circuit breaker: {breaker_reason}"
+        )
+        operations.upsert_diagnostic(
+            code="order_circuit_breaker",
+            severity=DiagnosticSeverity.CRITICAL,
+            scope_type="system",
+            scope_id="auto-trading",
+            approval_required=True,
+            evidence={
+                "orders_today": orders_today,
+                "mode": breaker_mode,
+                "reason": breaker_reason,
+            },
+            recommendation=(
+                "Investigate the runaway order source (scheduler "
+                "duplicate runs / duplicate submissions / strategy "
+                "explosion) before re-enabling automatic trading."
+            ),
+            now=now,
+        )
+    # R4 (PR #118, R3 P0-2): the v1 live auto path is NOT coupled to
+    # the v2 paper risk book. The A/B experiment keeps one isolated
+    # simulated book per implementation generation (see risk_v2): v2
+    # paper commitments never consume the v1 budget and never add
+    # v2-scoped rejection reasons to a v1 decision. The v2 paper
+    # pipeline applies its own generation-scoped authority
+    # (evaluate_risk_v2 with generation=EDGE_SIZED_V2).
     if rejected:
         return AutoPolicyDecision(
             AutoDecisionStatus.REJECTED,
@@ -291,6 +361,10 @@ def evaluate_auto_policy(
         review.append("trade exceeds the unattended 1% loss limit")
     if daily_used + max_loss > daily_limit:
         review.append("automatic daily loss budget would be exceeded")
+    if market_used + max_loss > per_market_limit:
+        review.append(
+            "per-market aggregate max loss budget would be exceeded"
+        )
     if unresolved_used + max_loss > unresolved_limit:
         review.append("automatic unresolved-risk budget would be exceeded")
     if review:

@@ -523,6 +523,29 @@ def promote_valid_research(
     return assessment
 
 
+def promote_valid_research_v2(
+    staging_path: str | Path,
+    authoritative_path: str | Path,
+    expected_market_id: str,
+):
+    """Issue #110 R2 (PR #118 P0-2): v2 twin of promote_valid_research.
+
+    Same deterministic validate-then-atomic-promote contract, but the
+    validation authority is ``trader.research_v2.load_research_v2``
+    (market-blind v2 schema) instead of the v1 ResearchAssessment —
+    used when the T-24 delegation dispatches the v2 envelope
+    (``config.strategy_v2.enabled``). Raises ``ResearchV2Error`` on
+    semantic invalidity with identical fail-closed semantics.
+    """
+    from trader.research_v2 import load_research_v2
+
+    assessment = load_research_v2(Path(staging_path), expected_market_id)
+    final = Path(authoritative_path)
+    final.parent.mkdir(parents=True, exist_ok=True)
+    os.replace(staging_path, final)
+    return assessment
+
+
 def discard_staged_research(staging_path: str | Path) -> None:
     """Deterministically remove a staged artifact (fail-closed pending).
 

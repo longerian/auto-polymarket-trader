@@ -1,10 +1,14 @@
+import json
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
 from trader.models import StrategyCandidate
-from trader.strategy_versions import decode_strategy_candidate
+from trader.strategy_versions import (
+    ImplementationGeneration,
+    decode_strategy_candidate,
+)
 
 
 @dataclass(frozen=True)
@@ -20,8 +24,19 @@ class SettlementService:
         self.public = public
 
     def settle(
-        self, now: datetime, market_id: str | None = None
+        self,
+        now: datetime,
+        market_id: str | None = None,
+        strategy_v2_settlement: Any = None,
     ) -> SettlementSummary:
+        """Settle resolved markets.
+
+        R2 (PR #118 P0-2): when ``strategy_v2_settlement`` is passed
+        (production passes ``StrategyV2SettlementHook`` only when
+        ``config.strategy_v2.enabled``), the REAL resolution path also
+        invokes the v2 settlement hook after the canonical resolution
+        is saved. Default ``None`` keeps the v1.1.1 path unchanged.
+        """
         markets = self.storage.unresolved_markets(market_id)
         resolved_count = 0
         result_count = 0
@@ -38,12 +53,27 @@ class SettlementService:
             for stored in self.storage.strategies_for_market(
                 resolution.market_id
             ):
+                # R4 (PR #118): EDGE_SIZED_V2 commitments are settled by
+                # the strategy_v2 settlement hook (ledgers + canonical
+                # generation results), never by the v1 result machinery
+                # (their payload is not a v1 StrategyCandidate).
+                try:
+                    generation = json.loads(stored["payload_json"]).get(
+                        "generation"
+                    )
+                except (TypeError, ValueError):
+                    generation = None
+                if (
+                    generation
+                    == ImplementationGeneration.EDGE_SIZED_V2.value
+                ):
+                    continue
                 try:
                     candidate = decode_strategy_candidate(
                         stored["payload_json"],
                         int(stored["payload_schema_version"]),
                     )
-                except ValueError as exc:
+                except (TypeError, ValueError) as exc:
                     self.storage.record_audit(
                         "strategy_payload_blocked",
                         {
@@ -56,15 +86,34 @@ class SettlementService:
                         now,
                     )
                     continue
+                fills = self.storage.confirmed_fills_for_strategy(
+                    stored["id"]
+                )
+                # Issue #110 hardening C1: a strategy whose orders are
+                # canonical PAPER orders (issue #92 ``paper-`` identity)
+                # must settle into the PAPER scope — never an
+                # 'executed'/'fee_incomplete' (real-cash) status that
+                # would leak the A/B paper book into SCOPE_CASH.
+                paper_only = self.storage.strategy_has_paper_order(
+                    stored["id"]
+                )
                 result = _calculate_strategy_result(
                     strategy_id=stored["id"],
                     research_phase=stored["phase"],
                     candidate=candidate,
                     resolution=resolution,
-                    fills=self.storage.confirmed_fills_for_strategy(stored["id"]),
+                    fills=fills,
+                    paper_only=paper_only,
                 )
                 self.storage.save_strategy_result(result)
                 result_count += 1
+            # R4: the v2 settlement hook runs AFTER the v1 paper results
+            # exist so the regenerated head-to-head report sees BOTH
+            # books over the same resolution.
+            if strategy_v2_settlement is not None:
+                strategy_v2_settlement.on_market_resolved(
+                    resolution.market_id, resolution.winning_outcome.value
+                )
         return SettlementSummary(
             markets_checked=len(markets),
             markets_resolved=resolved_count,
@@ -79,6 +128,7 @@ def _calculate_strategy_result(
     candidate: StrategyCandidate,
     resolution: Any,
     fills: tuple[dict[str, Any], ...],
+    paper_only: bool = False,
 ) -> dict[str, Any]:
     hit = resolution.winning_outcome in candidate.covered_outcomes
     decision_return = (
@@ -128,7 +178,9 @@ def _calculate_strategy_result(
     if remaining < 0:
         return {
             **base,
-            "execution_status": "fee_incomplete",
+            "execution_status": (
+                "paper_settled" if paper_only else "fee_incomplete"
+            ),
             "executed_shares": None,
             "executed_cost": None,
             "fee_amount": None,
@@ -144,7 +196,9 @@ def _calculate_strategy_result(
     if not exact_fees:
         return {
             **base,
-            "execution_status": "fee_incomplete",
+            "execution_status": (
+                "paper_settled" if paper_only else "fee_incomplete"
+            ),
             "executed_shares": remaining,
             "executed_cost": buy_cost,
             "fee_amount": None,
@@ -164,7 +218,9 @@ def _calculate_strategy_result(
     settlement_payout = remaining if hit else Decimal("0")
     return {
         **base,
-        "execution_status": "executed",
+        "execution_status": (
+            "paper_settled" if paper_only else "executed"
+        ),
         "executed_shares": remaining,
         "executed_cost": buy_cost,
         "fee_amount": fee_amount,

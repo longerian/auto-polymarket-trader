@@ -21,6 +21,7 @@ from trader.models import (
 )
 from trader.research_guidance import competition_research_guidance
 from trader.risk import strategy_expiry
+from trader.ledgers import DEFAULT_LEDGERS_PATH, LedgerStore
 from trader.strategy_versions import (
     STRATEGY_KEY,
     build_versioned_candidate,
@@ -381,6 +382,13 @@ def finalize_daily_run(
     )
     if manifest.run_id != run_id:
         raise ValueError("daily manifest run ID does not match directory")
+    # R2 (PR #118 P0-2) / R7 (finalize crash recovery): the dual-paper
+    # generation flag is resolved BEFORE any fast path can return —
+    # an existing plan alone is NOT the completion marker when the
+    # v2 pass has not landed its artifact yet.
+    v2_enabled = bool(
+        getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
+    )
 
     input_fingerprint = _t24_input_fingerprint(daily_run_dir, manifest)
     run_dir = daily_run_dir
@@ -405,6 +413,9 @@ def finalize_daily_run(
         ):
             if recorded_fingerprint is None:
                 _atomic_write(fingerprint_path, input_fingerprint + "\n")
+            _recover_v2_pass(
+                storage, config, Path(runs_dir), run_dir, now, v2_enabled
+            )
             return DailyFinalizeResult(
                 run_id=run_id,
                 run_dir=run_dir,
@@ -420,6 +431,9 @@ def finalize_daily_run(
         if plan_json.exists() and plan_markdown.exists():
             plan = DailyStrategyPlan.model_validate_json(
                 plan_json.read_text(encoding="utf-8")
+            )
+            _recover_v2_pass(
+                storage, config, Path(runs_dir), run_dir, now, v2_enabled
             )
             return DailyFinalizeResult(
                 run_id=run_id,
@@ -438,6 +452,50 @@ def finalize_daily_run(
         )
         strategy_infix = f"-t24-{input_fingerprint[:12]}"
 
+    # R2 (PR #118 P0-2): with the v2 generation enabled, a T-24
+    # research artifact produced under the v2 (market-blind) contract
+    # is routed to the v2 pipeline instead of the v1 strategy plan.
+    # R5 (PR #118 P0-4): snapshot identity is resolved ONCE per
+    # candidate at finalize start and the SAME frozen
+    # (snapshot_id, captured_at, market) object is threaded into the
+    # v1 derive+persist AND the v2 pipeline. No path below may
+    # re-resolve "latest" — a concurrent/mid-run snapshot write can
+    # never fork the two books onto different prices.
+    # R7 (PR #118, finalize crash recovery): the frozen identities are
+    # CHECKPOINTED (``frozen-snapshots.json``) BEFORE the v1 pass so a
+    # crash at ANY later stage recovers the SAME identities by id —
+    # exactly-once across the whole finalize flow.
+    frozen_context: _FrozenDecisionContext | None = None
+    if v2_enabled:
+        frozen_context = _resolve_frozen_snapshots(
+            storage, run_dir, manifest, config=config, now=now
+        )
+        _verify_frozen_config_revision(frozen_context, config)
+    frozen_snapshots = (
+        frozen_context.snapshots if frozen_context is not None else {}
+    )
+    # R9 (PR #118 P0-1): the WHOLE dual-paper finalize consumes the
+    # SAME frozen decision context — the v1 pass too. A crash INSIDE
+    # the v1 pass (e.g. v1 paper order landed, plan not yet written)
+    # recovers with the ORIGINALLY frozen decision_ts, so the v1
+    # born-expired judgment, save_research time, paper preflight,
+    # risk/breaker day, paper order decision_ts and the plan itself
+    # are byte-identical to the first attempt — never retry-now.
+    decision_now = now
+    if (
+        frozen_context is not None
+        and frozen_context.decision_ts is not None
+    ):
+        decision_now = frozen_context.decision_ts
+    # R9 (PR #118 P0-1): the v1 paper preflight's reference equity is
+    # explicitly the CHECKPOINT value — the retry-time
+    # latest_account_snapshot() can never re-size the baseline. The
+    # sentinel keeps legacy (non-frozen) direct callers unbound.
+    frozen_equity = (
+        frozen_context.equity
+        if (frozen_context is not None and frozen_context.equity_known)
+        else _EQUITY_UNBOUND
+    )
     decisions = tuple(
         _finalize_candidate(
             storage=storage,
@@ -445,30 +503,297 @@ def finalize_daily_run(
             run_id=run_id,
             run_dir=run_dir,
             candidate=candidate,
-            now=now,
+            now=decision_now,
             preflight_strategy=preflight_strategy,
             global_blocker=global_blocker,
             phase="T24",
             research_folder="research",
             strategy_infix=strategy_infix,
+            v2_enabled=v2_enabled,
+            frozen_snapshot=frozen_snapshots.get(candidate.candidate_key),
+            frozen_equity=frozen_equity,
         )
         for candidate in manifest.candidates
     )
     plan = DailyStrategyPlan(
         run_id=run_id,
-        created_at=now.astimezone(UTC),
+        created_at=decision_now.astimezone(UTC),
         preferred_mode=StrategyMode.CONSERVATIVE,
         candidates=decisions,
     )
     _atomic_write(plan_json, plan.model_dump_json(indent=2) + "\n")
     _atomic_write(plan_markdown, _strategy_plan_markdown(plan))
     _atomic_write(fingerprint_path, input_fingerprint + "\n")
+    if v2_enabled and not (run_dir / "v2-decisions.json").is_file():
+        # R2 (PR #118 P0-2): the v2 pass runs the REAL v2 pipeline
+        # (run_v2_decision) over the SAME frozen research artifacts
+        # using the SAVED market snapshot from storage — the daily
+        # finalize is the production entrypoint; results are
+        # persisted next to the plan as ``v2-decisions.json``.
+        # R8 (P0-1): the pass runs under the ORIGINALLY frozen
+        # decision context (decision_ts + reference equity) even on
+        # the first attempt — the checkpoint is the single source of
+        # truth for the immutable A/B decision context.
+        _atomic_write(
+            run_dir / "v2-decisions.json",
+            json.dumps(
+                _run_v2_decisions(
+                    storage=storage,
+                    config=config,
+                    runs_dir=Path(runs_dir),
+                    run_dir=run_dir,
+                    manifest=manifest,
+                    now=(
+                        frozen_context.decision_ts
+                        if frozen_context is not None
+                        and frozen_context.decision_ts is not None
+                        else now
+                    ),
+                    equity=(
+                        frozen_context.equity
+                        if frozen_context is not None
+                        else None
+                    ),
+                    _equity_frozen=(
+                        frozen_context is not None
+                        and frozen_context.equity_known
+                    ),
+                    frozen_snapshots=frozen_snapshots,
+                ),
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+        )
     return DailyFinalizeResult(
         run_id=run_id,
         run_dir=run_dir,
         plan_json=plan_json,
         plan_markdown=plan_markdown,
         plan=plan,
+    )
+
+
+def _research_lineage_id(research_path: Path) -> str:
+    """R7 (PR #118, item 5): the SHARED research lineage identity of a
+    dual-paper cohort — a content hash of the ONE frozen research
+    artifact file both books derive from. Both the v1.1.1 paper
+    baseline and the EDGE_SIZED_V2 challenger persist it in their
+    canonical records, so head-to-head pairing / replay can
+    reverse-lookup the full lineage chain from ANY paper order."""
+    import hashlib
+
+    return hashlib.sha256(
+        Path(research_path).read_bytes()
+    ).hexdigest()[:16]
+
+
+def _resolve_frozen_snapshots(
+    storage,
+    run_dir: Path,
+    manifest: "DailyManifest",
+    *,
+    config: Any = None,
+    now: datetime | None = None,
+) -> "_FrozenDecisionContext":
+    """R7 + R8-P0-1 (PR #118, finalize crash recovery): resolve the
+    frozen snapshot identity per candidate ONCE and CHECKPOINT the
+    COMPLETE immutable decision context on disk before the v1 pass
+    runs: decision_ts + frozen snapshot ids + reference equity +
+    strategy_v2 config revision.
+
+    If a checkpoint already exists (an earlier attempt crashed at any
+    stage), the identities are recovered BY ID and the ORIGINAL
+    decision_ts/equity/config revision are reused — a newer snapshot,
+    a changed account equity, or a delayed retry time can never fork
+    the books or shift the lineage; a drifted config revision fails
+    closed (see ``_verify_frozen_config_revision``), never silently
+    recomputed.
+    """
+    checkpoint = run_dir / "frozen-snapshots.json"
+    if checkpoint.is_file():
+        data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and "snapshots" in data:
+            # R8 P0-1 checkpoint: the full immutable decision context
+            decision_ts = (
+                datetime.fromisoformat(data["decision_ts"])
+                if data.get("decision_ts")
+                else None
+            )
+            equity = (
+                Decimal(str(data["equity"]))
+                if data.get("equity") is not None
+                else None
+            )
+            config_revision = data.get("config_revision")
+            entries = data["snapshots"]
+            equity_known = True
+        else:
+            # legacy R7 checkpoint: snapshot ids only — the decision
+            # context was not frozen; callers fall back conservatively
+            decision_ts = None
+            equity = None
+            config_revision = None
+            entries = data
+            equity_known = False
+        frozen: dict[str, tuple[int, datetime, FootballMarket] | None] = {}
+        for candidate in manifest.candidates:
+            entry = entries.get(candidate.candidate_key)
+            frozen[candidate.candidate_key] = (
+                None
+                if entry is None
+                else storage.market_snapshot_by_id(int(entry["snapshot_id"]))
+            )
+        return _FrozenDecisionContext(
+            decision_ts=decision_ts,
+            equity=equity,
+            equity_known=equity_known,
+            config_revision=config_revision,
+            snapshots=frozen,
+        )
+    account = storage.latest_account_snapshot()
+    equity = (
+        Decimal(str(account["equity"]))
+        if account is not None and account["equity"] is not None
+        else None
+    )
+    config_revision = None
+    if config is not None and getattr(config, "strategy_v2", None) is not None:
+        from trader.config import ab_decision_config_revision
+
+        # R9 (PR #118 P0-1): the frozen revision covers ALL
+        # decision-affecting config of the dual-paper finalize —
+        # strategy_v2 AND config.risk AND the active v1 strategy
+        # definition/parameters (the v1 baseline's sizing identity).
+        config_revision = ab_decision_config_revision(config)
+    frozen = {}
+    payload: dict[str, Any] = {
+        "decision_ts": now.isoformat() if now is not None else None,
+        "equity": None if equity is None else str(equity),
+        "config_revision": config_revision,
+        "snapshots": {},
+    }
+    for candidate in manifest.candidates:
+        try:
+            snapshot = storage.latest_market_snapshot(candidate.market_id)
+            payload["snapshots"][candidate.candidate_key] = {
+                "snapshot_id": snapshot[0]
+            }
+        except LookupError:
+            snapshot = None
+            payload["snapshots"][candidate.candidate_key] = None
+        frozen[candidate.candidate_key] = snapshot
+    _atomic_write(checkpoint, json.dumps(payload, sort_keys=True) + "\n")
+    return _FrozenDecisionContext(
+        decision_ts=now,
+        equity=equity,
+        equity_known=True,
+        config_revision=config_revision,
+        snapshots=frozen,
+    )
+
+
+def _verify_frozen_config_revision(
+    context: "_FrozenDecisionContext", config: Any
+) -> None:
+    """R8 (PR #118, P0-1) + R9: fail closed when the decision-affecting
+    configuration drifted between the frozen decision context and this
+    attempt — a silent recomputation would produce a DIFFERENT A/B
+    decision under a new revision. R9 broadens the identity beyond
+    strategy_v2 to config.risk + the active v1 definition/parameters."""
+    if context.config_revision is None:
+        return
+    from trader.config import ab_decision_config_revision
+
+    current = ab_decision_config_revision(config)
+    if current != context.config_revision:
+        raise ValueError(
+            "strategy_v2 config revision drifted since the frozen "
+            f"decision context (checkpoint={context.config_revision[:12]}, "
+            f"current={current[:12]}): fail-closed — recovery refused; "
+            "re-freeze requires a fresh finalize run (R8 P0-1 / R9 P0-1)"
+        )
+
+
+#: R9 (PR #118, P0-1): sentinel for "the reference equity is not bound
+#: to a frozen checkpoint" — legacy direct callers only; every v2-enabled
+#: finalize binds the checkpoint equity explicitly.
+_EQUITY_UNBOUND = object()
+
+
+@dataclass(frozen=True)
+class _FrozenDecisionContext:
+    """R8 (PR #118, P0-1): the COMPLETE immutable decision context
+    checkpointed before the v1 pass — recovery of a partially-written
+    v2 pass reuses exactly these values, never retry-now / re-latest."""
+
+    decision_ts: datetime | None
+    equity: Decimal | None
+    equity_known: bool
+    config_revision: str | None
+    snapshots: dict[str, tuple[int, datetime, FootballMarket] | None]
+
+
+def _recover_v2_pass(
+    storage, config, runs_dir: Path, run_dir: Path, now: datetime, v2_enabled: bool
+) -> None:
+    """R7 + R8-P0-1 (PR #118, finalize crash recovery): an existing
+    plan is NOT the completion marker of a dual-paper finalize.
+
+    When the v2 generation is enabled and the v2 artifact is missing
+    (a hard crash between the plan write and the v2 pass, or INSIDE
+    it — after Forecast/Counterfactual/order/executed writes), the v2
+    pass is re-run from the SAME frozen research + the ORIGINALLY
+    frozen decision context (snapshot identities BY ID + the ORIGINAL
+    decision_ts + reference equity + config revision) recovered from
+    the ``frozen-snapshots.json`` checkpoint — never a re-resolved
+    "latest", never retry-now, never a re-read equity. Every write
+    below is insert-or-verify idempotent under the SAME decision_ts,
+    so the retry lands exactly-once.
+    """
+    if not v2_enabled or (run_dir / "v2-decisions.json").is_file():
+        return
+    manifest = DailyManifest.model_validate_json(
+        (run_dir / "candidates.json").read_text(encoding="utf-8")
+    )
+    context = _resolve_frozen_snapshots(
+        storage, run_dir, manifest, config=config
+    )
+    _verify_frozen_config_revision(context, config)
+    decision_ts = context.decision_ts
+    if decision_ts is None:
+        # legacy R7 checkpoint (decision context not frozen): the
+        # persisted plan's created_at is the original finalize clock
+        plan = DailyStrategyPlan.model_validate_json(
+            (run_dir / "strategy-plan.json").read_text(encoding="utf-8")
+        )
+        decision_ts = plan.created_at
+    equity = context.equity
+    if not context.equity_known:
+        account = storage.latest_account_snapshot()
+        equity = (
+            Decimal(str(account["equity"]))
+            if account is not None and account["equity"] is not None
+            else None
+        )
+    _atomic_write(
+        run_dir / "v2-decisions.json",
+        json.dumps(
+            _run_v2_decisions(
+                storage=storage,
+                config=config,
+                runs_dir=runs_dir,
+                run_dir=run_dir,
+                manifest=manifest,
+                now=decision_ts,
+                equity=equity,
+                _equity_frozen=context.equity_known,
+                frozen_snapshots=context.snapshots,
+            ),
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
     )
 
 
@@ -602,6 +927,215 @@ def finalize_t2_run(
     )
 
 
+def _v2_effective_provenance(
+    runs_dir: Path,
+    run_id: str,
+    candidate_key: str,
+    *,
+    snapshot_id: int | None,
+    config: Any = None,
+) -> Any:
+    """R4 (PR #118 P0-3): TRUTHFUL research provenance from lineage.
+
+    Threads the real delegation receipt (``runs/<id>/delegations.jsonl``)
+    into the forecast provenance: ``model`` is the EFFECTIVE producer
+    (a K3→GLM fallback is recorded as GLM — never relabeled K3),
+    ``prompt_hash`` is the real versioned prompt template hash, and
+    ``config_revision`` is the real repo git revision. Schema
+    hash/version never stand in for any of these. Returns None when
+    no fully-valid receipt exists — the caller fails closed (no
+    sample without truthful provenance).
+    """
+    from trader.calibration import ForecastProvenance
+    from trader.delegation import (
+        DelegationStatus,
+        default_ledger_path,
+        parse_ledger,
+    )
+    from trader.k3_dispatch import (
+        T24_DELEGATION_PHASE,
+        prompt_template_hash,
+        t24_task_id,
+    )
+    from trader.provenance import REPO_ROOT, git_head_revision
+
+    ledger = default_ledger_path(runs_dir, run_id)
+    if not ledger.is_file():
+        return None
+    task_id = t24_task_id(run_id, candidate_key)
+    for record in parse_ledger(ledger):
+        if (
+            record.task_id == task_id
+            and record.phase == T24_DELEGATION_PHASE
+            and record.status is DelegationStatus.COMPLETED_VALID
+            and record.validation_result == "valid"
+        ):
+            # R5 (PR #118 P1-4): config identity is the canonical
+            # hash of the decision-affecting strategy_v2 config; the
+            # repo code revision is recorded as its own field.
+            if config is not None:
+                from trader.config import strategy_v2_config_revision
+
+                config_revision = strategy_v2_config_revision(
+                    config.strategy_v2
+                )
+            else:  # pragma: no cover — legacy direct calls
+                config_revision = git_head_revision(REPO_ROOT)
+            return ForecastProvenance(
+                model=record.effective_model,
+                prompt_hash=prompt_template_hash(),
+                config_revision=config_revision,
+                research_schema_version=2,
+                calibration_version="identity-v0",
+                requested_model=record.requested_model,
+                dispatch_id=record.dispatch_id,
+                attempt=record.attempt,
+                fallback_used=record.fallback_used,
+                market_snapshot_id=snapshot_id,
+                code_revision=git_head_revision(REPO_ROOT),
+            )
+    return None
+
+
+def _run_v2_decisions(
+    *,
+    storage,
+    config,
+    runs_dir: Path,
+    run_dir: Path,
+    manifest: "DailyManifest",
+    now: datetime,
+    equity: Decimal | None = None,
+    frozen_snapshots: dict[str, tuple[int, datetime, FootballMarket] | None]
+    | None = None,
+    _equity_frozen: bool = False,
+) -> list[dict[str, Any]]:
+    """R2 (PR #118 P0-2) + R4: run the REAL v2 challenger pipeline from
+    the daily finalize entrypoint for every candidate whose frozen
+    T-24 research artifact carries the v2 market-blind contract.
+
+    R4 dual-paper contract: the SAME frozen research file and the SAME
+    EXACT persisted market snapshot (``latest_market_snapshot`` —
+    quotes + timestamp + durable row id from ONE row) that feed the
+    v1.1.1 Paper baseline also feed this v2 Paper challenger. The
+    provenance is the truthful delegation lineage (effective model
+    incl. K3→GLM fallback, real prompt hash, real git revision);
+    without a valid receipt the candidate fails closed. Failures fail
+    closed per candidate (recorded with the error class); they never
+    affect the v1 plan.
+    """
+    from trader.pipeline_v2 import V2PipelineError, run_v2_decision
+    from trader.research_v2 import load_research_v2
+
+    results: list[dict[str, Any]] = []
+    if not _equity_frozen:
+        # legacy direct-call path: equity not supplied by a frozen
+        # checkpoint — read the latest snapshot (finalize paths always
+        # pass the FROZEN reference equity, R8 P0-1)
+        account = storage.latest_account_snapshot()
+        equity = (
+            Decimal(str(account["equity"]))
+            if account is not None and account["equity"] is not None
+            else None
+        )
+    for candidate in manifest.candidates:
+        research_path = run_dir / "research" / f"{candidate.candidate_key}.json"
+        entry: dict[str, Any] = {
+            "candidate_key": candidate.candidate_key,
+            "market_id": candidate.market_id,
+        }
+        results.append(entry)
+        try:
+            research = load_research_v2(research_path, candidate.market_id)
+        except Exception as exc:  # noqa: BLE001 — not a v2 artifact / invalid
+            entry["status"] = "skipped"
+            entry["reason"] = f"not-a-v2-artifact: {type(exc).__name__}"
+            continue
+        try:
+            # R5 (PR #118 P0-4): the market (quotes) AND the recorded
+            # snapshot_ts/snapshot_id come from the SAME persisted row
+            # — the snapshot FROZEN once at finalize start and shared
+            # with the v1 baseline. Never re-resolved here.
+            frozen = (frozen_snapshots or {}).get(candidate.candidate_key)
+            if frozen is None:
+                raise LookupError("frozen snapshot unavailable")
+            snapshot_id, snapshot_ts, market = frozen
+        except LookupError:
+            entry["status"] = "skipped"
+            entry["reason"] = "no-saved-market-snapshot"
+            continue
+        if equity is None:
+            entry["status"] = "skipped"
+            entry["reason"] = "equity-unavailable"
+            continue
+        provenance = _v2_effective_provenance(
+            runs_dir,
+            manifest.run_id,
+            candidate.candidate_key,
+            snapshot_id=snapshot_id,
+            config=config,
+        )
+        if provenance is None:
+            # no truthful lineage -> no sample (fail-closed, R4 P0-3)
+            entry["status"] = "skipped"
+            entry["reason"] = (
+                "no-valid-delegation-receipt: truthful provenance "
+                "(effective model / prompt hash / config revision) "
+                "unavailable"
+            )
+            continue
+        try:
+            decision = run_v2_decision(
+                config=config,
+                storage=storage,
+                ledgers=LedgerStore(DEFAULT_LEDGERS_PATH),
+                market=market,
+                research_artifact=research,
+                research_run_id=run_dir.name if run_dir.name else "run",
+                # R7 (item 5): the SAME frozen research artifact hash
+                # the v1 baseline persists — one shared lineage id.
+                research_lineage_id=_research_lineage_id(research_path),
+                provenance=provenance,
+                decision_ts=now,
+                snapshot_ts=snapshot_ts,
+                snapshot_id=snapshot_id,
+                equity=equity,
+            )
+        except V2PipelineError as exc:
+            entry["status"] = "pipeline_error"
+            entry["reason"] = str(exc)
+            continue
+        except Exception as exc:  # noqa: BLE001 — fail closed per candidate
+            # an internal failure (e.g. risk authority unavailable)
+            # must never silently pass: no sample without full lineage
+            entry["status"] = "internal_error"
+            entry["reason"] = f"{type(exc).__name__}: {exc}"
+            continue
+        entry.update(
+            {
+                "status": decision.status,
+                "selected_outcome": decision.selected_outcome,
+                "reasons": list(decision.reasons),
+                "net_edge": (
+                    str(decision.net_edge)
+                    if decision.net_edge is not None
+                    else None
+                ),
+                "size": (
+                    str(decision.size) if decision.size is not None else None
+                ),
+                "max_loss": (
+                    str(decision.max_loss)
+                    if decision.max_loss is not None
+                    else None
+                ),
+                "snapshot_id": snapshot_id,
+                "provenance": provenance.to_payload(),
+            }
+        )
+    return results
+
+
 def _finalize_candidate(
     *,
     storage,
@@ -615,6 +1149,9 @@ def _finalize_candidate(
     phase: str,
     research_folder: str,
     strategy_infix: str,
+    v2_enabled: bool = False,
+    frozen_snapshot: tuple[int, datetime, FootballMarket] | None = None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
 ) -> DailyCandidateDecision:
     match = f"{candidate.home_team} vs {candidate.away_team}"
     research_path = run_dir / research_folder / f"{candidate.candidate_key}.json"
@@ -631,16 +1168,70 @@ def _finalize_candidate(
             recommended_strategy_id=None,
         )
 
-    try:
-        research = ResearchAssessment.model_validate_json(
-            research_path.read_text(encoding="utf-8")
-        )
-    except (OSError, ValueError) as exc:
-        return _invalid_research_decision(
-            candidate,
-            match,
-            f"research invalid: {type(exc).__name__}",
-        )
+    # R4 (PR #118, R3 P0-1): a v2 (market-blind) T-24 artifact IS the
+    # shared frozen input of the DUAL-PAPER A/B run. When the v2
+    # generation is enabled, the v1.1.1 Paper BASELINE decision is
+    # produced from the SAME research artifact + the SAME exact
+    # persisted market snapshot: the legacy fields (ranking /
+    # market_consistency) are DERIVED deterministically after Market
+    # Join (``derive_v1_research``) — a second research/model call for
+    # the baseline is structurally impossible here. The v2 challenger
+    # decision is produced by ``_run_v2_decisions`` from the same
+    # inputs (see ``v2-decisions.json``).
+    research: ResearchAssessment | None = None
+    market = _market_from_candidate(candidate)
+    if v2_enabled:
+        try:
+            payload = json.loads(
+                research_path.read_text(encoding="utf-8")
+            )
+        except (OSError, ValueError):
+            payload = None
+        if isinstance(payload, dict) and (
+            "forecast_probabilities" in payload
+            or payload.get("schema_version") == 2
+        ):
+            from trader.research_v2 import (
+                ResearchV2Error,
+                derive_v1_research,
+                load_research_v2,
+            )
+
+            try:
+                research_v2 = load_research_v2(
+                    research_path, candidate.market_id
+                )
+            except (OSError, ValueError, ResearchV2Error) as exc:
+                return _invalid_research_decision(
+                    candidate,
+                    match,
+                    f"v2 research invalid: {type(exc).__name__}",
+                )
+            # R5 (PR #118 P0-4): the baseline restores the market from
+            # the SAME frozen persisted snapshot row (quotes +
+            # timestamp + id together) resolved ONCE at finalize start
+            # and shared with the v2 challenger — never a re-resolved
+            # "latest".
+            if frozen_snapshot is None:
+                return _invalid_research_decision(
+                    candidate,
+                    match,
+                    "no saved market snapshot for the dual-paper join",
+                )
+            _, _, market = frozen_snapshot
+            research = derive_v1_research(research_v2, market)
+
+    if research is None:
+        try:
+            research = ResearchAssessment.model_validate_json(
+                research_path.read_text(encoding="utf-8")
+            )
+        except (OSError, ValueError) as exc:
+            return _invalid_research_decision(
+                candidate,
+                match,
+                f"research invalid: {type(exc).__name__}",
+            )
     if research.market_id != candidate.market_id:
         return _invalid_research_decision(
             candidate,
@@ -649,7 +1240,6 @@ def _finalize_candidate(
             research,
         )
 
-    market = _market_from_candidate(candidate)
     active_definition = next(
         (
             definition
@@ -722,6 +1312,7 @@ def _finalize_candidate(
         )
     comparisons = []
     saved_strategy_ids = []
+    conservative_strategy = None
     definitions = tuple(
         definition
         for definition in config.strategies
@@ -757,8 +1348,16 @@ def _finalize_candidate(
                     code_revision=strategy_code_revision(
                         definition,
                     ),
+                    market_snapshot_id=(
+                        frozen_snapshot[0] if frozen_snapshot else None
+                    ),
                 )
                 saved_strategy_ids.append(strategy_id)
+                if (
+                    definition.lifecycle is StrategyLifecycle.LIVE
+                    and mode is StrategyMode.CONSERVATIVE
+                ):
+                    conservative_strategy = strategy
                 lifecycle_blocker = (
                     None
                     if definition.lifecycle is StrategyLifecycle.LIVE
@@ -774,6 +1373,14 @@ def _finalize_candidate(
                         now=now,
                         preflight_strategy=preflight_strategy,
                         global_blocker=candidate_blocker or lifecycle_blocker,
+                        frozen_market=(
+                            frozen_snapshot[2]
+                            if (v2_enabled and frozen_snapshot is not None)
+                            else None
+                        ),
+                        frozen_equity=(
+                            frozen_equity if v2_enabled else _EQUITY_UNBOUND
+                        ),
                     )
                 )
             except Exception as exc:
@@ -836,6 +1443,206 @@ def _finalize_candidate(
             recommended_strategy_id=None,
         )
     if conservative.ready:
+        # R5 (PR #118 P0-1): the A/B rollout is FORCED paper-only. The
+        # v1.1.1 baseline lands a canonical paper order + confirmed
+        # paper fill through the SAME deterministic adapter as the v2
+        # challenger (same best-ask taker fill rule, same shared
+        # platform-fee model) — never dependent on the global
+        # trading.paper_trading flag, and never a decision-only
+        # "recommend" row in the dual-paper run.
+        if v2_enabled and conservative_strategy is not None:
+            from trader.models import Outcome as _Outcome
+            from trader.paper_execution import (
+                existing_paper_order,
+                paper_fill_quote,
+                paper_order_idempotency_key,
+                record_paper_order_and_fill,
+                verify_paper_order_recovery,
+            )
+            from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
+            from trader.strategy_versions import ImplementationGeneration
+
+            _baseline = conservative_strategy
+            try:
+                _outcome = _Outcome(_baseline.covered_outcomes[0].value)
+                # R7 (PR #118, item 3): the paper order's stake/risk is
+                # the REAL frozen preflight sizing — the exact
+                # target_size / max_loss / limit_price the production
+                # eligibility preflight computed for this decision —
+                # never a recomputation from the strategy candidate
+                # (candidate estimates and preflight sizing may
+                # legitimately diverge).
+                if (
+                    conservative.target_size is None
+                    or conservative.max_loss is None
+                    or conservative.limit_price is None
+                ):
+                    raise ValueError(
+                        "preflight sizing unavailable: target_size/"
+                        "max_loss/limit_price missing from the frozen "
+                        "eligibility report"
+                    )
+                _size = conservative.target_size
+                _max_loss = conservative.max_loss
+                # R10 (final review blocker): recovery-first retry.
+                # If the deterministic paper commitment for THIS
+                # lineage is ALREADY on the books (order landed, plan
+                # write crashed), the retry is a RECOVERY: verify the
+                # immutable content, then land the idempotent write
+                # below WITHOUT re-running the risk/count gates —
+                # the existing commitment already consumed them, and
+                # re-evaluating would count the SAME max_loss/order
+                # against itself (wrong cap block near the amount
+                # cap / breaker trip at the 200/day high-water
+                # mark). Content drift fails closed; only a DISTINCT
+                # new commitment walks the gates.
+                _existing_paper = existing_paper_order(
+                    storage,
+                    idempotency_key=paper_order_idempotency_key(
+                        conservative.strategy_id
+                    ),
+                )
+                if _existing_paper is not None:
+                    _recovery_token_id, _ = paper_fill_quote(
+                        market, _outcome
+                    )
+                    verify_paper_order_recovery(
+                        _existing_paper,
+                        strategy_id=conservative.strategy_id,
+                        outcome=_outcome.value,
+                        token_id=_recovery_token_id,
+                        size=_size,
+                        limit_price=conservative.limit_price,
+                        max_loss=_max_loss,
+                    )
+                else:
+                    # R7 (PR #118, item 2): the v1.1.1 baseline paper book
+                    # is an ISOLATED generation-scoped risk book (same
+                    # shape as the v2 challenger book): only V1_PAPER_BASELINE
+                    # commitments consume it — never the v2 experiment
+                    # budget and never the real portfolio authority.
+                    _v2cfg = config.strategy_v2
+                    _risk = evaluate_risk_v2(
+                        storage,
+                        market_id=candidate.market_id,
+                        proposed_max_loss=_max_loss,
+                        day=now.date(),
+                        caps=RiskCapsV2(
+                            per_market_cap_usd=_v2cfg.per_market_cap_usd,
+                            daily_originated_cap_usd=(
+                                _v2cfg.daily_originated_cap_usd
+                            ),
+                            unresolved_cap_usd=_v2cfg.unresolved_cap_usd,
+                        ),
+                        generation=(
+                            ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                    )
+                    if not _risk.ok:
+                        return DailyCandidateDecision(
+                            candidate_key=candidate.candidate_key,
+                            market_id=candidate.market_id,
+                            match=match,
+                            research_status="accepted",
+                            research=research,
+                            decision="no_trade",
+                            blockers=(
+                                "v1 paper risk book blocked",
+                                *_risk.reasons,
+                            ),
+                            strategies=comparison_tuple,
+                            recommended_strategy_id=None,
+                        )
+                    # R8 (PR #118, P1-2): the SAME generation-scoped
+                    # operational runaway breaker as the v2 book (#110
+                    # acceptance 7): order count is NOT an economic gate —
+                    # it detects duplicate submissions / scheduler loops
+                    # — and it fails CLOSED with a durable diagnostic.
+                    from trader.risk_v2 import (
+                        check_order_circuit_breaker,
+                        generation_order_count,
+                    )
+
+                    _orders_today = generation_order_count(
+                        storage,
+                        now.date(),
+                        generation=(
+                            ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                    )
+                    _breaker_ok, _breaker_reason = check_order_circuit_breaker(
+                        "paper", orders_today=_orders_today
+                    )
+                    if not _breaker_ok:
+                        try:
+                            storage.record_audit(
+                                "order_circuit_breaker",
+                                {
+                                    "book": "v1_1_1_paper_baseline",
+                                    "orders_today": _orders_today,
+                                    "reason": _breaker_reason,
+                                },
+                                now,
+                            )
+                        except Exception:  # noqa: BLE001 — diagnostic
+                            pass
+                        return DailyCandidateDecision(
+                            candidate_key=candidate.candidate_key,
+                            market_id=candidate.market_id,
+                            match=match,
+                            research_status="accepted",
+                            research=research,
+                            decision="no_trade",
+                            blockers=(
+                                "v1 paper book operational circuit breaker "
+                                "fail-closed",
+                                _breaker_reason or "",
+                            ),
+                            strategies=comparison_tuple,
+                            recommended_strategy_id=None,
+                        )
+
+                record_paper_order_and_fill(
+                    storage,
+                    config=config,
+                    strategy_id=conservative.strategy_id,
+                    market=market,
+                    outcome=_outcome,
+                    size=_size,
+                    limit_price=conservative.limit_price,
+                    max_loss=_max_loss,
+                    decision_ts=now,
+                    payload_extra={
+                        "ab_rollout": "v1.1.1-baseline",
+                        "generation": (
+                            ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                        # R7 (item 5): reverse-lookup lineage — the
+                        # SAME frozen research artifact hash + frozen
+                        # snapshot id the v2 challenger persists.
+                        "research_lineage_id": _research_lineage_id(
+                            research_path
+                        ),
+                        "market_snapshot_id": (
+                            frozen_snapshot[0] if frozen_snapshot else None
+                        ),
+                    },
+                )
+            except Exception as exc:  # noqa: BLE001 — fail closed
+                return DailyCandidateDecision(
+                    candidate_key=candidate.candidate_key,
+                    market_id=candidate.market_id,
+                    match=match,
+                    research_status="accepted",
+                    research=research,
+                    decision="no_trade",
+                    blockers=(
+                        "v1 paper execution failed: "
+                        f"{type(exc).__name__}",
+                    ),
+                    strategies=comparison_tuple,
+                    recommended_strategy_id=None,
+                )
         return DailyCandidateDecision(
             candidate_key=candidate.candidate_key,
             market_id=candidate.market_id,
@@ -890,6 +1697,42 @@ def _research_blockers(
     return research_blockers_for_definition(definition, market, research)
 
 
+def _eligibility_preflight(
+    preflight: Callable[[str, datetime], Any],
+    strategy_id: str,
+    now: datetime,
+    *,
+    frozen_market: FootballMarket | None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
+) -> Any:
+    """Issue #110 hardening C3 + R9 (PR #118 P0-1): A/B eligibility
+    judgments consume ONLY the decision context frozen at finalize
+    start.
+
+    When a frozen market is bound, callables that support the
+    frozen-market binding (``ExecutionService.preflight_strategy`` /
+    ``paper_baseline_preflight_strategy``) receive it so no live
+    ``public.refresh_market`` read can influence eligibility. R9 adds
+    the frozen reference equity binding: the paper baseline context is
+    sized by the CHECKPOINT equity, never a retry-time
+    ``latest_account_snapshot``. Legacy two-argument callables are
+    invoked unchanged."""
+    try:
+        import inspect
+
+        parameters = inspect.signature(preflight).parameters
+    except (TypeError, ValueError):
+        return preflight(strategy_id, now)
+    kwargs: dict[str, Any] = {}
+    if "market" in parameters and frozen_market is not None:
+        kwargs["market"] = frozen_market
+    if "frozen_equity" in parameters and frozen_equity is not _EQUITY_UNBOUND:
+        kwargs["frozen_equity"] = frozen_equity
+    if kwargs:
+        return preflight(strategy_id, now, **kwargs)
+    return preflight(strategy_id, now)
+
+
 def _preflight_comparison(
     *,
     strategy_id: str,
@@ -900,6 +1743,8 @@ def _preflight_comparison(
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None,
+    frozen_market: FootballMarket | None = None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
 ) -> DailyStrategyComparison:
     if global_blocker is not None:
         return _static_comparison(
@@ -916,7 +1761,13 @@ def _preflight_comparison(
     last_exc: Exception | None = None
     for _attempt in range(3):
         try:
-            report = preflight_strategy(strategy_id, now)
+            report = _eligibility_preflight(
+                preflight_strategy,
+                strategy_id,
+                now,
+                frozen_market=frozen_market,
+                frozen_equity=frozen_equity,
+            )
             break
         except Exception as exc:
             last_exc = exc

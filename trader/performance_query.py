@@ -98,8 +98,21 @@ def _execution_ids_sql(market_clause: str) -> str:
     """Real-cash attribution ONLY (issue #92 R2 review 5014229899):
     paper_settled must never leak into this shared scope — promotion
     gate / evolution evidence / reporting treat SCOPE_CASH as real
-    execution evidence. Paper attribution lives in SCOPE_PAPER."""
-    return _FINAL_IDS_SQL + """
+    execution evidence. Paper attribution lives in SCOPE_PAPER.
+
+    Issue #110 terminal hardening: canonical paper orders (the
+    ``paper-`` remote-id prefix, issue #92 identity) carry CONFIRMED
+    order_fills too — the fill-based union structurally excludes them
+    so the A/B dual-paper books can never enter SCOPE_CASH. The final
+    lineage leg keeps REAL production decisions (incl. not_executed)
+    but excludes ``paper_settled`` finals — a paper-only final book
+    stays in SCOPE_PAPER."""
+    return """
+SELECT ranked.strategy_id
+FROM ranked
+JOIN strategy_results ON strategy_results.strategy_id = ranked.strategy_id
+WHERE ranked.final_rank = 1
+  AND strategy_results.execution_status <> 'paper_settled'
 UNION
 SELECT DISTINCT strategies.id AS strategy_id
 FROM strategies
@@ -107,6 +120,8 @@ JOIN orders ON orders.strategy_id = strategies.id
 JOIN order_fills ON order_fills.order_id = orders.id
 WHERE order_fills.status = 'confirmed'
   AND strategies.is_baseline = 0
+  AND orders.remote_order_id IS NOT NULL
+  AND orders.remote_order_id NOT LIKE 'paper-%'
   """ + market_clause + """
 UNION
 SELECT strategy_results.strategy_id

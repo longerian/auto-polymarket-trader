@@ -212,14 +212,33 @@ class CodexTraderApp:
 
     def daily_finalize(self, *, run_id: str) -> str:
         global_blocker = None
+        v2_enabled = bool(
+            getattr(self.config, "strategy_v2", None)
+            and self.config.strategy_v2.enabled
+        )
         try:
-            service = ExecutionService(
-                self.config,
-                self.storage,
-                self.public,
-                self.live,
-            )
-            preflight = service.preflight_strategy
+            if v2_enabled:
+                # R9 (PR #118 P0-2): the dual-paper finalize's paper
+                # baseline path never dereferences/builds the live
+                # gateway — ExecutionService holds a paper-safe None;
+                # missing/failed live credentials can never decide
+                # whether the baseline Paper is produced.
+                service = ExecutionService(
+                    self.config, self.storage, self.public, None
+                )
+                # R8 (PR #118 P0-2): the dual-paper A/B baseline is a
+                # PAPER-ONLY eligibility/sizing context — geo / remote
+                # account / collateral / live risk / live fee can never
+                # decide whether the baseline Paper is produced
+                preflight = service.paper_baseline_preflight_strategy
+            else:
+                service = ExecutionService(
+                    self.config,
+                    self.storage,
+                    self.public,
+                    self.live,
+                )
+                preflight = service.preflight_strategy
         except Exception as exc:
             global_blocker = f"live preflight unavailable: {type(exc).__name__}"
 
@@ -232,7 +251,7 @@ class CodexTraderApp:
             config=self.config,
             runs_dir=self.runs_dir,
             run_id=run_id,
-            now=datetime.now(UTC),
+            now=self._wall_clock(),
             preflight_strategy=preflight,
             global_blocker=global_blocker,
         )
@@ -721,6 +740,9 @@ class CodexTraderApp:
                 runs_dir=self.runs_dir,
                 now=now,
                 marker=marker,
+                research_contract=(
+                    "v2" if self.config.strategy_v2.enabled else "v1"
+                ),
             )
             if record is not None:
                 reconciled.append(
@@ -973,6 +995,12 @@ class CodexTraderApp:
                 now=now,
                 marker=_marker,
                 budget_probe=_budget_probe,
+                # R2 (PR #118 P0-2): with the v2 generation enabled the
+                # T-24 delegation dispatches the market-blind v2
+                # envelope; default OFF keeps the v1 envelope.
+                research_contract=(
+                    "v2" if self.config.strategy_v2.enabled else "v1"
+                ),
             )
             results.append(
                 {
@@ -1862,9 +1890,26 @@ class CodexTraderApp:
         cash_reconciliation = CashReconciliationService(self.storage).reconcile(now)
         return _format_sync_summary(summary, cash_reconciliation)
 
+    def _strategy_v2_settlement_hook(self) -> Any | None:
+        # R2 (PR #118 P0-2): the REAL resolution path invokes the v2
+        # settlement hook ONLY when the v2 generation is enabled;
+        # default OFF keeps the v1.1.1 settlement byte-for-byte.
+        if not self.config.strategy_v2.enabled:
+            return None
+        from trader.ledgers import DEFAULT_LEDGERS_PATH, LedgerStore
+        from trader.pipeline_v2 import StrategyV2SettlementHook
+
+        return StrategyV2SettlementHook(
+            self.config,
+            LedgerStore(DEFAULT_LEDGERS_PATH),
+            storage=self.storage,
+        )
+
     def settle(self, *, market_id: str | None) -> str:
         now = datetime.now(UTC)
-        summary = SettlementService(self.storage, self.public).settle(now, market_id)
+        summary = SettlementService(self.storage, self.public).settle(
+            now, market_id, strategy_v2_settlement=self._strategy_v2_settlement_hook()
+        )
         cash_reconciliation = CashReconciliationService(self.storage).reconcile(now)
         return (
             f"settled checked={summary.markets_checked} "
@@ -2098,7 +2143,11 @@ class _CodexWorkflowActions:
         try:
             settlement: Any = SettlementService(
                 self.app.storage, self.app.public
-            ).settle(now, None)
+            ).settle(
+                now,
+                None,
+                strategy_v2_settlement=self.app._strategy_v2_settlement_hook(),
+            )
         except _BACKGROUND_READ_ERRORS as exc:
             if not self.background_hardened:
                 raise
@@ -2143,13 +2192,28 @@ class _CodexWorkflowActions:
         )
 
     def finalize_t24(self, run_id: str, now: datetime):
+        if bool(
+            getattr(self.app.config, "strategy_v2", None)
+            and self.app.config.strategy_v2.enabled
+        ):
+            # R8 (PR #118 P0-2): paper-only A/B baseline context.
+            # R9 (PR #118 P0-2): the paper baseline path never
+            # dereferences/builds the live gateway — a live_builder
+            # that fails (missing credentials) cannot block the
+            # dual-paper finalize.
+            service = ExecutionService(
+                self.app.config, self.app.storage, self.app.public, None
+            )
+            preflight = service.paper_baseline_preflight_strategy
+        else:
+            preflight = self._execution().preflight_strategy
         return finalize_daily_run(
             storage=self.app.storage,
             config=self.app.config,
             runs_dir=self.app.runs_dir,
             run_id=run_id,
             now=now,
-            preflight_strategy=self._execution().preflight_strategy,
+            preflight_strategy=preflight,
         )
 
     def prepare_t2(

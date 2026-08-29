@@ -68,12 +68,18 @@ from trader.delegation import (
     discard_staged_research,
     parse_ledger,
     promote_valid_research,
+    promote_valid_research_v2,
     quarantine_invalid_research,
     research_staging_path,
     utc_now_iso,
 )
 from trader.research import ResearchError
 from trader.research_contract import research_schema_descriptor
+from trader.research_v2 import (
+    ResearchV2Error,
+    research_v2_schema_descriptor,
+)
+from trader.market_blind import build_t24_envelope_v2
 from trader.k3_route_proof import (
     NativeFallbackProof,
     prove_native_fallback,
@@ -1072,6 +1078,7 @@ def delegate_t24_candidate(
     marker: Callable[[str, str], None] | None = None,
     sessions_root: str | Path | None = None,
     budget_probe: Callable[[], float | None] | None = None,
+    research_contract: str = "v1",
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1089,6 +1096,16 @@ def delegate_t24_candidate(
        :func:`reconcile_terminal_accounting`)
     """
     now = now or datetime.now(UTC)
+    if research_contract not in ("v1", "v2"):
+        raise ValueError(
+            f"unknown research_contract {research_contract!r} (v1|v2)"
+        )
+    # R2 (PR #118 P0-2): the T-24 delegation dispatches the market-
+    # blind v2 envelope (schema descriptor + market_blind_contract)
+    # when the v2 strategy generation is enabled; the artifact still
+    # promotes to the SAME authoritative research path so the scan/
+    # receipt/lineage machinery sees an identical layout.
+    contract_is_v2 = research_contract == "v2"
     task_id = t24_task_id(run_id, candidate.candidate_key)
     # Issue #116 R1 blocker 2: the whole-run deadline constrains EVERY
     # real spawn, not just the candidate outer loop. Re-check right
@@ -1151,17 +1168,28 @@ def delegate_t24_candidate(
     # the same provenance gate.
     authoritative_preexisting = final_path.is_file()
 
-    _, message_path = build_t24_envelope(
-        run_id=run_id,
-        workflow_id=workflow_id,
-        candidate=candidate,
-        research_dir=research_dir,
-        # R1 blocker 2: the envelope is truthful about the ACTUAL
-        # budget-clamped execution window, not the nominal request.
-        time_budget_seconds=spawn_timeout_1,
-        now=now,
-        dispatch_id=dispatch_id,
-    )
+    if contract_is_v2:
+        _, message_path = build_t24_envelope_v2(
+            run_id=run_id,
+            workflow_id=workflow_id,
+            candidate=candidate,
+            research_dir=research_dir,
+            time_budget_seconds=spawn_timeout_1,
+            now=now,
+            dispatch_id=dispatch_id,
+        )
+    else:
+        _, message_path = build_t24_envelope(
+            run_id=run_id,
+            workflow_id=workflow_id,
+            candidate=candidate,
+            research_dir=research_dir,
+            # R1 blocker 2: the envelope is truthful about the ACTUAL
+            # budget-clamped execution window, not the nominal request.
+            time_budget_seconds=spawn_timeout_1,
+            now=now,
+            dispatch_id=dispatch_id,
+        )
 
     # 1. durable intent BEFORE dispatch (#96: no silent spawn skip).
     append_delegation_record(
@@ -1389,8 +1417,11 @@ def delegate_t24_candidate(
         # semantics — semantic-invalid / I/O / internal are different
         # buckets and only the FIRST consumes the GLM semantic retry.
         try:
-            promote_valid_research(staging, final_path, candidate.market_id)
-        except ResearchError as exc:
+            if contract_is_v2:
+                promote_valid_research_v2(staging, final_path, candidate.market_id)
+            else:
+                promote_valid_research(staging, final_path, candidate.market_id)
+        except (ResearchError, ResearchV2Error) as exc:
             if isinstance(exc.__cause__, OSError):
                 # R1 P0-5: read-side I/O failure (load_research wraps
                 # OSError into ResearchError WITH cause preserved) —
@@ -1404,6 +1435,11 @@ def delegate_t24_candidate(
             # output that violates the contract — quarantine the exact
             # bytes with provenance (never unlink), then the single
             # #77 GLM semantic retry decision applies.
+            _descriptor = (
+                research_v2_schema_descriptor()
+                if contract_is_v2
+                else research_schema_descriptor()
+            )
             _q = quarantine_invalid_research(
                 staging,
                 task_id=task_id,
@@ -1411,8 +1447,8 @@ def delegate_t24_candidate(
                 effective_model=effective or "",
                 error_class="schema_invalid",
                 validation_errors=(str(exc)[:2000],),
-                schema_version=research_schema_descriptor()["schema_version"],
-                schema_hash=research_schema_descriptor()["schema_hash"],
+                schema_version=_descriptor["schema_version"],
+                schema_hash=_descriptor["schema_hash"],
             )
             quarantine_artifact = _q
             if _q is not None:
@@ -1507,6 +1543,15 @@ def delegate_t24_candidate(
                 time_budget_seconds=spawn_timeout_2,
                 now=now,
                 model_ref=GLM_FALLBACK_MODEL_REF,
+                attempt=2,
+                dispatch_id=dispatch_id,
+            ) if not contract_is_v2 else build_t24_envelope_v2(
+                run_id=run_id,
+                workflow_id=workflow_id,
+                candidate=candidate,
+                research_dir=research_dir,
+                time_budget_seconds=spawn_timeout_2,
+                now=now,
                 attempt=2,
                 dispatch_id=dispatch_id,
             )
@@ -1774,6 +1819,7 @@ def _reconcile_validate_promote(
     effective_model: str,
     attempt: int = 1,
     quarantine_artifacts: list[str],
+    research_contract: str = "v1",
 ) -> tuple[bool, str, str | None]:
     """R1 P0-2: typed validate->promote used by BOTH reconcile sites.
 
@@ -1786,11 +1832,20 @@ def _reconcile_validate_promote(
     - OSError (read or rename)     -> reconciled artifact_io_error, file kept
     - unexpected                   -> reconciled_internal_error, file kept
     """
+    contract_is_v2 = research_contract == "v2"
     try:
-        promote_valid_research(staging, final_path, market_id)
-    except ResearchError as exc:
+        if contract_is_v2:
+            promote_valid_research_v2(staging, final_path, market_id)
+        else:
+            promote_valid_research(staging, final_path, market_id)
+    except (ResearchError, ResearchV2Error) as exc:
         if isinstance(exc.__cause__, OSError):
             return False, "reconciled_artifact_read_io_error", None
+        _descriptor = (
+            research_v2_schema_descriptor()
+            if contract_is_v2
+            else research_schema_descriptor()
+        )
         q = quarantine_invalid_research(
             staging,
             task_id=task_id,
@@ -1798,8 +1853,8 @@ def _reconcile_validate_promote(
             effective_model=effective_model,
             error_class="reconciled_schema_invalid",
             validation_errors=(str(exc)[:2000],),
-            schema_version=research_schema_descriptor()["schema_version"],
-            schema_hash=research_schema_descriptor()["schema_hash"],
+            schema_version=_descriptor["schema_version"],
+            schema_hash=_descriptor["schema_hash"],
         )
         if q is not None:
             quarantine_artifacts.append(str(q))
@@ -1821,6 +1876,7 @@ def reconcile_terminal_accounting(
     now: datetime | None = None,
     marker: Callable[[str, str], None] | None = None,
     sessions_root: str | Path | None = None,
+    research_contract: str = "v1",
 ) -> DelegationRecord | None:
     """Idempotently repair a crash between promote and terminal record.
 
@@ -2166,6 +2222,7 @@ def reconcile_terminal_accounting(
                 effective_model=effective,
                 attempt=attempt,
                 quarantine_artifacts=quarantine_artifacts,
+                research_contract=research_contract,
             )
             if q is not None:
                 quarantine_artifact = q
@@ -2224,6 +2281,7 @@ def reconcile_terminal_accounting(
             effective_model=effective,
             attempt=attempt,
             quarantine_artifacts=quarantine_artifacts,
+            research_contract=research_contract,
         )
         if q is not None:
             quarantine_artifact = q
