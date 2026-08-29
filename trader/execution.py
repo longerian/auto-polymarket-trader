@@ -833,8 +833,12 @@ class ExecutionService:
         )
 
     def preflight_strategy(
-        self, strategy_id: str, now: datetime
+        self, strategy_id: str, now: datetime, *, market: Any = None
     ) -> StrategyPreflightReport:
+        """Issue #110 hardening C3: when a FROZEN market snapshot is
+        supplied (the A/B eligibility binding from the daily finalize),
+        it is used verbatim — no live ``public.refresh_market`` read can
+        influence the eligibility judgment."""
         strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
         account = self.preflight_live(now)
         blockers = list(account.blockers)
@@ -859,11 +863,12 @@ class ExecutionService:
         if not strategy.rules_verified:
             blockers.append("90-minute rules not verified")
 
-        market = self.public.refresh_market(
-            strategy.market_id,
-            event_id=strategy.event_id,
-            league=strategy.league,
-        )
+        if market is None:
+            market = self.public.refresh_market(
+                strategy.market_id,
+                event_id=strategy.event_id,
+                league=strategy.league,
+            )
         if getattr(market, "closed", False):
             blockers.append("market is not open")
 

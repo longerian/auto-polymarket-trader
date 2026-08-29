@@ -1085,6 +1085,11 @@ def _finalize_candidate(
                         now=now,
                         preflight_strategy=preflight_strategy,
                         global_blocker=candidate_blocker or lifecycle_blocker,
+                        frozen_market=(
+                            frozen_snapshot[2]
+                            if (v2_enabled and frozen_snapshot is not None)
+                            else None
+                        ),
                     )
                 )
             except Exception as exc:
@@ -1245,6 +1250,34 @@ def _research_blockers(
     return research_blockers_for_definition(definition, market, research)
 
 
+def _eligibility_preflight(
+    preflight: Callable[[str, datetime], Any],
+    strategy_id: str,
+    now: datetime,
+    *,
+    frozen_market: FootballMarket | None,
+) -> Any:
+    """Issue #110 hardening C3: A/B eligibility judgments consume ONLY
+    the snapshot frozen at finalize start.
+
+    When a frozen market is bound, callables that support the
+    frozen-market binding (``ExecutionService.preflight_strategy``)
+    receive it so no live ``public.refresh_market`` read can influence
+    eligibility; legacy two-argument callables are invoked unchanged.
+    """
+    if frozen_market is None:
+        return preflight(strategy_id, now)
+    try:
+        import inspect
+
+        parameters = inspect.signature(preflight).parameters
+    except (TypeError, ValueError):
+        return preflight(strategy_id, now)
+    if "market" in parameters:
+        return preflight(strategy_id, now, market=frozen_market)
+    return preflight(strategy_id, now)
+
+
 def _preflight_comparison(
     *,
     strategy_id: str,
@@ -1255,6 +1288,7 @@ def _preflight_comparison(
     now: datetime,
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None,
+    frozen_market: FootballMarket | None = None,
 ) -> DailyStrategyComparison:
     if global_blocker is not None:
         return _static_comparison(
@@ -1271,7 +1305,12 @@ def _preflight_comparison(
     last_exc: Exception | None = None
     for _attempt in range(3):
         try:
-            report = preflight_strategy(strategy_id, now)
+            report = _eligibility_preflight(
+                preflight_strategy,
+                strategy_id,
+                now,
+                frozen_market=frozen_market,
+            )
             break
         except Exception as exc:
             last_exc = exc

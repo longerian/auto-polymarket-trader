@@ -388,11 +388,22 @@ def test_c3_eligibility_immutable_to_mid_run_market_updates(
     def preflight(strategy_id, now, *, market=None):
         seen_markets.append(market)
         if market is None:
-            return SimpleNamespace(ready=False, blockers=("no frozen market",))
+            blocked = _preflight_ok(strategy_id, now)
+            return SimpleNamespace(
+                **{
+                    k: getattr(blocked, k)
+                    for k in vars(blocked)
+                },
+                ready=False,
+                blockers=("no frozen market",),
+            )
         asks = {q.outcome: q.best_ask for q in market.quotes}
         if asks[Outcome.HOME] != Decimal("0.52"):
+            ok = _preflight_ok(strategy_id, now)
             return SimpleNamespace(
-                ready=False, blockers=("live/latest data leaked into eligibility",)
+                **{k: getattr(ok, k) for k in vars(ok)},
+                ready=False,
+                blockers=("live/latest data leaked into eligibility",),
             )
         return _preflight_ok(strategy_id, now)
 
