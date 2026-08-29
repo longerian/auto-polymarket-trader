@@ -86,12 +86,24 @@ class SettlementService:
                         now,
                     )
                     continue
+                fills = self.storage.confirmed_fills_for_strategy(
+                    stored["id"]
+                )
+                # Issue #110 hardening C1: a strategy whose orders are
+                # canonical PAPER orders (issue #92 ``paper-`` identity)
+                # must settle into the PAPER scope — never an
+                # 'executed'/'fee_incomplete' (real-cash) status that
+                # would leak the A/B paper book into SCOPE_CASH.
+                paper_only = self.storage.strategy_has_paper_order(
+                    stored["id"]
+                )
                 result = _calculate_strategy_result(
                     strategy_id=stored["id"],
                     research_phase=stored["phase"],
                     candidate=candidate,
                     resolution=resolution,
-                    fills=self.storage.confirmed_fills_for_strategy(stored["id"]),
+                    fills=fills,
+                    paper_only=paper_only,
                 )
                 self.storage.save_strategy_result(result)
                 result_count += 1
@@ -116,6 +128,7 @@ def _calculate_strategy_result(
     candidate: StrategyCandidate,
     resolution: Any,
     fills: tuple[dict[str, Any], ...],
+    paper_only: bool = False,
 ) -> dict[str, Any]:
     hit = resolution.winning_outcome in candidate.covered_outcomes
     decision_return = (
@@ -165,7 +178,9 @@ def _calculate_strategy_result(
     if remaining < 0:
         return {
             **base,
-            "execution_status": "fee_incomplete",
+            "execution_status": (
+                "paper_settled" if paper_only else "fee_incomplete"
+            ),
             "executed_shares": None,
             "executed_cost": None,
             "fee_amount": None,
@@ -181,7 +196,9 @@ def _calculate_strategy_result(
     if not exact_fees:
         return {
             **base,
-            "execution_status": "fee_incomplete",
+            "execution_status": (
+                "paper_settled" if paper_only else "fee_incomplete"
+            ),
             "executed_shares": remaining,
             "executed_cost": buy_cost,
             "fee_amount": None,
@@ -201,7 +218,9 @@ def _calculate_strategy_result(
     settlement_payout = remaining if hit else Decimal("0")
     return {
         **base,
-        "execution_status": "executed",
+        "execution_status": (
+            "paper_settled" if paper_only else "executed"
+        ),
         "executed_shares": remaining,
         "executed_cost": buy_cost,
         "fee_amount": fee_amount,

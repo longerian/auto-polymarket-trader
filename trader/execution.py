@@ -260,6 +260,67 @@ def paper_payload_flag(tracked: dict[str, Any]) -> bool | None:
     return None
 
 
+def reject_ab_rollout_cash_execution(storage: Any, strategy_id: str) -> None:
+    """Issue #110 terminal hardening C1/C2 — fail-closed guard.
+
+    The A/B rollout generations (v1.1.1 dual-paper baseline and the
+    EDGE_SIZED_V2 challenger) are PAPER-ONLY by construction. Any
+    attempt to push them through the cash/remote execution path is
+    rejected here, BEFORE preflight, BEFORE the paper-intercept, and
+    BEFORE any remote client is touched — regardless of the global
+    ``trading.paper_trading`` flag.
+
+    Discriminators (payload SSOT, no id-prefix magic for v1):
+    - strategy payload ``generation`` == the REGISTERED EDGE_SIZED_V2
+      generation (v2 challenger commitments), or
+    - the strategy already carries a canonical A/B paper order
+      (``ab_rollout`` marker / ``paper-`` remote id) — the v1.1.1
+      baseline books.
+    """
+    from trader.strategy_versions import ImplementationGeneration
+
+    conn = getattr(storage, "conn", None)
+    if conn is None:
+        # storage without a DB surface (test fakes) cannot carry an
+        # A/B paper book — nothing to reject here.
+        return
+    strategy_row = conn.execute(
+        "SELECT payload_json FROM strategies WHERE id = ?",
+        (strategy_id,),
+    ).fetchone()
+    if strategy_row is not None and strategy_row["payload_json"]:
+        try:
+            payload = json.loads(strategy_row["payload_json"])
+        except (TypeError, ValueError):
+            payload = None
+        if (
+            isinstance(payload, dict)
+            and payload.get("generation")
+            == ImplementationGeneration.EDGE_SIZED_V2.value
+        ):
+            raise ExecutionRejected(
+                f"strategy {strategy_id} belongs to the EDGE_SIZED_V2 "
+                "paper-only A/B rollout: cash/remote execution is "
+                "structurally rejected (issue #110 hardening)"
+            )
+    order_row = conn.execute(
+        """
+        SELECT 1 FROM orders
+        WHERE strategy_id = ?
+          AND (json_extract(payload_json, '$.ab_rollout') IS NOT NULL
+               OR json_extract(payload_json, '$.generation') IS NOT NULL)
+        LIMIT 1
+        """,
+        (strategy_id,),
+    ).fetchone()
+    if order_row is not None:
+        raise ExecutionRejected(
+            f"strategy {strategy_id} already carries a canonical "
+            "paper order from the A/B rollout: cash/remote execution "
+            "is structurally rejected (issue #110 hardening)"
+        )
+
+
 class ExecutionService:
     def __init__(self, config: Any, storage: Any, public: Any, live: Any):
         self.config = config
@@ -275,6 +336,10 @@ class ExecutionService:
         *,
         preflight_guard: Callable[[StrategyPreflightReport], None] | None = None,
     ):
+        # Issue #110 hardening C1/C2: the A/B rollout generations are
+        # paper-only by construction — fail closed before ANY branch
+        # (manual/paper/remote) can touch them.
+        reject_ab_rollout_cash_execution(self.storage, strategy_id)
         if self._manual_mode and not approved:
             raise ExecutionRejected("manual mode requires explicit approval")
         preflight = self.preflight_strategy(strategy_id, now)

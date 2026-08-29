@@ -822,6 +822,20 @@ class Storage:
         ).fetchall()
         return tuple(dict(row) for row in rows)
 
+    def strategy_has_paper_order(self, strategy_id: str) -> bool:
+        """Issue #110 hardening C1: canonical paper-order detection
+        (issue #92 ``paper-`` remote-id identity) for settlement
+        scoping — a paper book settles into the PAPER scope, never a
+        real-cash 'executed'/'fee_incomplete' status."""
+        from trader.execution import PAPER_ORDER_ID_PREFIX
+
+        row = self.conn.execute(
+            "SELECT 1 FROM orders WHERE strategy_id = ?"
+            " AND remote_order_id LIKE ? LIMIT 1",
+            (strategy_id, PAPER_ORDER_ID_PREFIX + "%"),
+        ).fetchone()
+        return row is not None
+
     def save_strategy_result(self, result: dict[str, Any]) -> None:
         values = {
             key: None if value is None else str(value)
