@@ -212,23 +212,32 @@ class CodexTraderApp:
 
     def daily_finalize(self, *, run_id: str) -> str:
         global_blocker = None
+        v2_enabled = bool(
+            getattr(self.config, "strategy_v2", None)
+            and self.config.strategy_v2.enabled
+        )
         try:
-            service = ExecutionService(
-                self.config,
-                self.storage,
-                self.public,
-                self.live,
-            )
-            if bool(
-                getattr(self.config, "strategy_v2", None)
-                and self.config.strategy_v2.enabled
-            ):
+            if v2_enabled:
+                # R9 (PR #118 P0-2): the dual-paper finalize's paper
+                # baseline path never dereferences/builds the live
+                # gateway — ExecutionService holds a paper-safe None;
+                # missing/failed live credentials can never decide
+                # whether the baseline Paper is produced.
+                service = ExecutionService(
+                    self.config, self.storage, self.public, None
+                )
                 # R8 (PR #118 P0-2): the dual-paper A/B baseline is a
                 # PAPER-ONLY eligibility/sizing context — geo / remote
                 # account / collateral / live risk / live fee can never
                 # decide whether the baseline Paper is produced
                 preflight = service.paper_baseline_preflight_strategy
             else:
+                service = ExecutionService(
+                    self.config,
+                    self.storage,
+                    self.public,
+                    self.live,
+                )
                 preflight = service.preflight_strategy
         except Exception as exc:
             global_blocker = f"live preflight unavailable: {type(exc).__name__}"
@@ -242,7 +251,7 @@ class CodexTraderApp:
             config=self.config,
             runs_dir=self.runs_dir,
             run_id=run_id,
-            now=datetime.now(UTC),
+            now=self._wall_clock(),
             preflight_strategy=preflight,
             global_blocker=global_blocker,
         )
@@ -2183,15 +2192,21 @@ class _CodexWorkflowActions:
         )
 
     def finalize_t24(self, run_id: str, now: datetime):
-        service = self._execution()
         if bool(
             getattr(self.app.config, "strategy_v2", None)
             and self.app.config.strategy_v2.enabled
         ):
-            # R8 (PR #118 P0-2): paper-only A/B baseline context
+            # R8 (PR #118 P0-2): paper-only A/B baseline context.
+            # R9 (PR #118 P0-2): the paper baseline path never
+            # dereferences/builds the live gateway — a live_builder
+            # that fails (missing credentials) cannot block the
+            # dual-paper finalize.
+            service = ExecutionService(
+                self.app.config, self.app.storage, self.app.public, None
+            )
             preflight = service.paper_baseline_preflight_strategy
         else:
-            preflight = service.preflight_strategy
+            preflight = self._execution().preflight_strategy
         return finalize_daily_run(
             storage=self.app.storage,
             config=self.app.config,
