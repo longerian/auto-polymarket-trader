@@ -529,6 +529,20 @@ def finalize_daily_run(
     )
 
 
+def _research_lineage_id(research_path: Path) -> str:
+    """R7 (PR #118, item 5): the SHARED research lineage identity of a
+    dual-paper cohort — a content hash of the ONE frozen research
+    artifact file both books derive from. Both the v1.1.1 paper
+    baseline and the EDGE_SIZED_V2 challenger persist it in their
+    canonical records, so head-to-head pairing / replay can
+    reverse-lookup the full lineage chain from ANY paper order."""
+    import hashlib
+
+    return hashlib.sha256(
+        Path(research_path).read_bytes()
+    ).hexdigest()[:16]
+
+
 def _resolve_frozen_snapshots(
     storage, run_dir: Path, manifest: "DailyManifest"
 ) -> dict[str, tuple[int, datetime, FootballMarket] | None]:
@@ -894,6 +908,9 @@ def _run_v2_decisions(
                 market=market,
                 research_artifact=research,
                 research_run_id=run_dir.name if run_dir.name else "run",
+                # R7 (item 5): the SAME frozen research artifact hash
+                # the v1 baseline persists — one shared lineage id.
+                research_lineage_id=_research_lineage_id(research_path),
                 provenance=provenance,
                 decision_ts=now,
                 snapshot_ts=snapshot_ts,
@@ -1324,6 +1341,15 @@ def _finalize_candidate(
                         "ab_rollout": "v1.1.1-baseline",
                         "generation": (
                             ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                        # R7 (item 5): reverse-lookup lineage — the
+                        # SAME frozen research artifact hash + frozen
+                        # snapshot id the v2 challenger persists.
+                        "research_lineage_id": _research_lineage_id(
+                            research_path
+                        ),
+                        "market_snapshot_id": (
+                            frozen_snapshot[0] if frozen_snapshot else None
                         ),
                     },
                 )

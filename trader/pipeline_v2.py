@@ -108,6 +108,7 @@ def run_v2_decision(
     snapshot_ts: datetime,
     equity: Decimal,
     snapshot_id: int | None = None,
+    research_lineage_id: str | None = None,
     min_size: Decimal = Decimal("5"),
     tick_size: Decimal = Decimal("0.01"),
 ) -> V2Decision:
@@ -399,6 +400,7 @@ def run_v2_decision(
         fill_price=fill_price,
         fee=paper_fee,
         snapshot_id=snapshot_id,
+        research_lineage_id=research_lineage_id,
     )
     executed_id = ledgers.record_executed(
         market_id=market.market_id,

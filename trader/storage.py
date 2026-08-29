@@ -392,7 +392,8 @@ class Storage:
                            valid_until, payload_json,
                            strategy_definition_id, decision_phase,
                            payload_schema_version, definition_lifecycle,
-                           parameters_json, code_revision
+                           parameters_json, code_revision,
+                           market_snapshot_id
                     FROM strategies WHERE id = ?
                     """,
                     (strategy_id,),
@@ -423,6 +424,24 @@ class Storage:
                     raise StorageConflictError(
                         f"strategies.id={strategy_id!r} already exists "
                         f"with different content ({', '.join(mismatched)})"
+                    )
+                # R7 (PR #118, item 5 / P1-1): an EXPLICITLY passed
+                # frozen snapshot id is immutable lineage — a same-id
+                # retry binding a DIFFERENT frozen snapshot must fail
+                # closed instead of silently reusing the old row.
+                # (The legacy latest-resolution path keeps its
+                # historical re-binding semantics.)
+                if (
+                    market_snapshot_id is not None
+                    and existing is not None
+                    and existing["market_snapshot_id"] != market_snapshot_id
+                ):
+                    raise StorageConflictError(
+                        f"strategies.id={strategy_id!r} already exists "
+                        f"bound to frozen snapshot "
+                        f"{existing['market_snapshot_id']} (retry passed "
+                        f"{market_snapshot_id}): frozen snapshot identity "
+                        "is immutable lineage"
                     )
 
     def update_order(
@@ -1246,6 +1265,7 @@ class Storage:
         fill_price: Decimal | None = None,
         fee: Decimal | None = None,
         snapshot_id: int | None = None,
+        research_lineage_id: str | None = None,
     ) -> None:
         """Insert-or-verify the canonical v2 paper risk commitment.
 
@@ -1318,6 +1338,10 @@ class Storage:
                 "entry_cost": str(entry_cost),
                 "net_edge": str(net_edge),
                 "max_loss": str(max_loss),
+                # R7 (item 5): shared research lineage + frozen
+                # snapshot identity (reverse-lookup from any record).
+                "research_lineage_id": research_lineage_id,
+                "market_snapshot_id": snapshot_id,
             },
             sort_keys=True,
         )
@@ -1355,6 +1379,10 @@ class Storage:
                     None if fill_price is None else str(fill_price)
                 ),
                 "fee": None if fee is None else str(fee),
+                # R7 (item 5): shared research lineage + frozen
+                # snapshot identity (reverse-lookup from any record).
+                "research_lineage_id": research_lineage_id,
+                "market_snapshot_id": snapshot_id,
             },
             sort_keys=True,
         )
