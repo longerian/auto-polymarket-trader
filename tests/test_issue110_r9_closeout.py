@@ -213,11 +213,14 @@ def test_partial_v2_crash_retry_is_exactly_once_and_frozen_in_time(
     assert checkpoint["decision_ts"] == NOW.isoformat()
     assert Decimal(checkpoint["equity"]) == Decimal("500")
     assert checkpoint["config_revision"], "config revision must be frozen"
-    from trader.config import strategy_v2_config_revision
+    from trader.config import ab_decision_config_revision
 
+    # R9 (PR #118 P0-1): the frozen revision covers ALL decision-
+    # affecting config — strategy_v2 AND config.risk AND the active v1
+    # definition/parameters
     assert (
         checkpoint["config_revision"]
-        == strategy_v2_config_revision(_fresh_config().strategy_v2)
+        == ab_decision_config_revision(_fresh_config())
     )
 
     # ---- delayed retry: account equity CHANGED and the retry time is
@@ -419,7 +422,12 @@ def test_p0_2_v1_baseline_paper_context_immune_to_live_environment(
     # the paper-only report itself: ready, paper fee source, paper
     # capital budget (min(1000*1%, 8) = 8 -> budget 8*0.5 = 4)
     paper_report = service.paper_baseline_preflight_strategy(
-        decision.recommended_strategy_id, NOW, market=frozen[2]
+        decision.recommended_strategy_id,
+        NOW,
+        market=frozen[2],
+        # R9 (PR #118 P0-1): the paper reference capital is the frozen
+        # checkpoint equity binding, never a latest_account_snapshot()
+        frozen_equity=Decimal("1000"),
     )
     assert paper_report.ready, list(paper_report.blockers)
     assert paper_report.fee_source == "paper_fee_model"

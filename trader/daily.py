@@ -474,6 +474,28 @@ def finalize_daily_run(
     frozen_snapshots = (
         frozen_context.snapshots if frozen_context is not None else {}
     )
+    # R9 (PR #118 P0-1): the WHOLE dual-paper finalize consumes the
+    # SAME frozen decision context — the v1 pass too. A crash INSIDE
+    # the v1 pass (e.g. v1 paper order landed, plan not yet written)
+    # recovers with the ORIGINALLY frozen decision_ts, so the v1
+    # born-expired judgment, save_research time, paper preflight,
+    # risk/breaker day, paper order decision_ts and the plan itself
+    # are byte-identical to the first attempt — never retry-now.
+    decision_now = now
+    if (
+        frozen_context is not None
+        and frozen_context.decision_ts is not None
+    ):
+        decision_now = frozen_context.decision_ts
+    # R9 (PR #118 P0-1): the v1 paper preflight's reference equity is
+    # explicitly the CHECKPOINT value — the retry-time
+    # latest_account_snapshot() can never re-size the baseline. The
+    # sentinel keeps legacy (non-frozen) direct callers unbound.
+    frozen_equity = (
+        frozen_context.equity
+        if (frozen_context is not None and frozen_context.equity_known)
+        else _EQUITY_UNBOUND
+    )
     decisions = tuple(
         _finalize_candidate(
             storage=storage,
@@ -481,7 +503,7 @@ def finalize_daily_run(
             run_id=run_id,
             run_dir=run_dir,
             candidate=candidate,
-            now=now,
+            now=decision_now,
             preflight_strategy=preflight_strategy,
             global_blocker=global_blocker,
             phase="T24",
@@ -489,12 +511,13 @@ def finalize_daily_run(
             strategy_infix=strategy_infix,
             v2_enabled=v2_enabled,
             frozen_snapshot=frozen_snapshots.get(candidate.candidate_key),
+            frozen_equity=frozen_equity,
         )
         for candidate in manifest.candidates
     )
     plan = DailyStrategyPlan(
         run_id=run_id,
-        created_at=now.astimezone(UTC),
+        created_at=decision_now.astimezone(UTC),
         preferred_mode=StrategyMode.CONSERVATIVE,
         candidates=decisions,
     )
@@ -636,9 +659,13 @@ def _resolve_frozen_snapshots(
     )
     config_revision = None
     if config is not None and getattr(config, "strategy_v2", None) is not None:
-        from trader.config import strategy_v2_config_revision
+        from trader.config import ab_decision_config_revision
 
-        config_revision = strategy_v2_config_revision(config.strategy_v2)
+        # R9 (PR #118 P0-1): the frozen revision covers ALL
+        # decision-affecting config of the dual-paper finalize —
+        # strategy_v2 AND config.risk AND the active v1 strategy
+        # definition/parameters (the v1 baseline's sizing identity).
+        config_revision = ab_decision_config_revision(config)
     frozen = {}
     payload: dict[str, Any] = {
         "decision_ts": now.isoformat() if now is not None else None,
@@ -669,22 +696,29 @@ def _resolve_frozen_snapshots(
 def _verify_frozen_config_revision(
     context: "_FrozenDecisionContext", config: Any
 ) -> None:
-    """R8 (PR #118, P0-1): fail closed when the decision-affecting
-    strategy_v2 configuration drifted between the frozen decision
-    context and this attempt — a silent recomputation would produce a
-    DIFFERENT A/B decision under a new revision."""
+    """R8 (PR #118, P0-1) + R9: fail closed when the decision-affecting
+    configuration drifted between the frozen decision context and this
+    attempt — a silent recomputation would produce a DIFFERENT A/B
+    decision under a new revision. R9 broadens the identity beyond
+    strategy_v2 to config.risk + the active v1 definition/parameters."""
     if context.config_revision is None:
         return
-    from trader.config import strategy_v2_config_revision
+    from trader.config import ab_decision_config_revision
 
-    current = strategy_v2_config_revision(config.strategy_v2)
+    current = ab_decision_config_revision(config)
     if current != context.config_revision:
         raise ValueError(
             "strategy_v2 config revision drifted since the frozen "
             f"decision context (checkpoint={context.config_revision[:12]}, "
             f"current={current[:12]}): fail-closed — recovery refused; "
-            "re-freeze requires a fresh finalize run (R8 P0-1)"
+            "re-freeze requires a fresh finalize run (R8 P0-1 / R9 P0-1)"
         )
+
+
+#: R9 (PR #118, P0-1): sentinel for "the reference equity is not bound
+#: to a frozen checkpoint" — legacy direct callers only; every v2-enabled
+#: finalize binds the checkpoint equity explicitly.
+_EQUITY_UNBOUND = object()
 
 
 @dataclass(frozen=True)
@@ -1117,6 +1151,7 @@ def _finalize_candidate(
     strategy_infix: str,
     v2_enabled: bool = False,
     frozen_snapshot: tuple[int, datetime, FootballMarket] | None = None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
 ) -> DailyCandidateDecision:
     match = f"{candidate.home_team} vs {candidate.away_team}"
     research_path = run_dir / research_folder / f"{candidate.candidate_key}.json"
@@ -1342,6 +1377,9 @@ def _finalize_candidate(
                             frozen_snapshot[2]
                             if (v2_enabled and frozen_snapshot is not None)
                             else None
+                        ),
+                        frozen_equity=(
+                            frozen_equity if v2_enabled else _EQUITY_UNBOUND
                         ),
                     )
                 )
@@ -1626,25 +1664,33 @@ def _eligibility_preflight(
     now: datetime,
     *,
     frozen_market: FootballMarket | None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
 ) -> Any:
-    """Issue #110 hardening C3: A/B eligibility judgments consume ONLY
-    the snapshot frozen at finalize start.
+    """Issue #110 hardening C3 + R9 (PR #118 P0-1): A/B eligibility
+    judgments consume ONLY the decision context frozen at finalize
+    start.
 
     When a frozen market is bound, callables that support the
-    frozen-market binding (``ExecutionService.preflight_strategy``)
-    receive it so no live ``public.refresh_market`` read can influence
-    eligibility; legacy two-argument callables are invoked unchanged.
-    """
-    if frozen_market is None:
-        return preflight(strategy_id, now)
+    frozen-market binding (``ExecutionService.preflight_strategy`` /
+    ``paper_baseline_preflight_strategy``) receive it so no live
+    ``public.refresh_market`` read can influence eligibility. R9 adds
+    the frozen reference equity binding: the paper baseline context is
+    sized by the CHECKPOINT equity, never a retry-time
+    ``latest_account_snapshot``. Legacy two-argument callables are
+    invoked unchanged."""
     try:
         import inspect
 
         parameters = inspect.signature(preflight).parameters
     except (TypeError, ValueError):
         return preflight(strategy_id, now)
-    if "market" in parameters:
-        return preflight(strategy_id, now, market=frozen_market)
+    kwargs: dict[str, Any] = {}
+    if "market" in parameters and frozen_market is not None:
+        kwargs["market"] = frozen_market
+    if "frozen_equity" in parameters and frozen_equity is not _EQUITY_UNBOUND:
+        kwargs["frozen_equity"] = frozen_equity
+    if kwargs:
+        return preflight(strategy_id, now, **kwargs)
     return preflight(strategy_id, now)
 
 
@@ -1659,6 +1705,7 @@ def _preflight_comparison(
     preflight_strategy: Callable[[str, datetime], Any],
     global_blocker: str | None,
     frozen_market: FootballMarket | None = None,
+    frozen_equity: Any = _EQUITY_UNBOUND,
 ) -> DailyStrategyComparison:
     if global_blocker is not None:
         return _static_comparison(
@@ -1680,6 +1727,7 @@ def _preflight_comparison(
                 strategy_id,
                 now,
                 frozen_market=frozen_market,
+                frozen_equity=frozen_equity,
             )
             break
         except Exception as exc:

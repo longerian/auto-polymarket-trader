@@ -1,7 +1,7 @@
 import tomllib
 from decimal import Decimal
 from pathlib import Path
-from typing import Annotated, Self
+from typing import Annotated, Any, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -267,6 +267,53 @@ def strategy_v2_config_revision(v2_config: StrategyV2Config) -> str:
         str(key): str(value)
         for key, value in sorted(v2_config.model_dump().items())
     }
+    digest = hashlib.sha256(
+        _json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+    ).hexdigest()
+    return f"sha256:{digest}"
+
+
+def ab_decision_config_revision(config: "AppConfig") -> str:
+    """R9 (PR #118 P0-1): canonical identity of ALL decision-affecting
+    configuration of the dual-paper finalize — not just ``strategy_v2``.
+
+    The v1.1.1 Paper baseline is sized by ``config.risk`` and the ACTIVE
+    v1 strategy definition/parameters, so those are part of the same
+    immutable A/B decision identity: a drift of ANY of them between the
+    frozen decision context (``frozen-snapshots.json``) and a retry fails
+    closed (see ``trader.daily._verify_frozen_config_revision``) instead
+    of silently recomputing a different A/B decision."""
+    import hashlib
+    import json as _json
+
+    v2 = getattr(config, "strategy_v2", None)
+    payload: dict[str, Any] = {
+        "strategy_v2": (
+            strategy_v2_config_revision(v2) if v2 is not None else None
+        )
+    }
+    risk = getattr(config, "risk", None)
+    if risk is not None:
+        payload["risk"] = {
+            str(key): str(value)
+            for key, value in sorted(risk.model_dump().items())
+        }
+    active_key = getattr(
+        getattr(config, "trading", None), "active_strategy_key", None
+    )
+    definitions = []
+    for definition in getattr(config, "strategies", ()) or ():
+        if active_key is not None and definition.key != active_key:
+            continue
+        definitions.append(
+            {
+                str(key): str(value)
+                for key, value in sorted(definition.model_dump().items())
+            }
+        )
+    payload["active_v1_definitions"] = definitions
     digest = hashlib.sha256(
         _json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
             "utf-8"

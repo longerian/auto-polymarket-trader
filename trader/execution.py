@@ -321,6 +321,12 @@ def reject_ab_rollout_cash_execution(storage: Any, strategy_id: str) -> None:
         )
 
 
+#: R9 (PR #118, P0-1): sentinel for "the frozen reference equity was
+#: not bound" — the paper baseline preflight REQUIRES the checkpoint
+#: binding; the finalize always provides it.
+_EQUITY_NOT_BOUND = object()
+
+
 class ExecutionService:
     def __init__(self, config: Any, storage: Any, public: Any, live: Any):
         self.config = config
@@ -871,10 +877,15 @@ class ExecutionService:
         )
 
     def paper_baseline_preflight_strategy(
-        self, strategy_id: str, now: datetime, *, market: Any = None
+        self,
+        strategy_id: str,
+        now: datetime,
+        *,
+        market: Any = None,
+        frozen_equity: Any = _EQUITY_NOT_BOUND,
     ) -> StrategyPreflightReport:
-        """R8 (PR #118 P0-2): the PAPER-ONLY eligibility/sizing context
-        of the v1.1.1 A/B baseline.
+        """R8 (PR #118 P0-2) + R9 (PR #118 P0-1): the PAPER-ONLY
+        eligibility/sizing context of the v1.1.1 A/B baseline.
 
         Reuses the v1.1.1 strategy rules (same strategy/market blockers,
         same sizing math — see ``_preflight_core``) but evaluates them
@@ -887,20 +898,30 @@ class ExecutionService:
         capacity / live gateway fee descriptor can NEVER decide whether
         the baseline Paper is produced — the real live preflight path
         (``preflight_strategy``) is unchanged.
+
+        R9 (P0-1): the reference capital is EXPLICITLY the frozen
+        checkpoint equity bound by the dual-paper finalize — never a
+        retry-time ``latest_account_snapshot()`` read — so a crash/retry
+        of a partially-written v1 pass re-sizes byte-identically.
         """
         if market is None:
             raise ValueError(
                 "paper baseline preflight requires the frozen market "
                 "snapshot binding (R8 P0-2)"
             )
+        if frozen_equity is _EQUITY_NOT_BOUND:
+            raise ValueError(
+                "paper baseline preflight requires the frozen reference "
+                "equity binding of the decision context checkpoint "
+                "(R9 P0-1)"
+            )
         from trader.paper_execution import paper_fee_descriptor
 
-        latest = getattr(self.storage, "latest_account_snapshot", None)
-        equity = None
-        if latest is not None:
-            row = latest()
-            if row is not None and row["equity"] is not None:
-                equity = Decimal(str(row["equity"]))
+        equity = (
+            None
+            if frozen_equity is None
+            else Decimal(str(frozen_equity))
+        )
         risk_config = getattr(self.config, "risk", None)
         base_budget = None
         if equity is not None and risk_config is not None:
