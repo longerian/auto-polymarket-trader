@@ -805,6 +805,8 @@ class CodexTraderApp:
         *,
         workflow_id: str | None,
         budget_seconds: int,
+        run_started_at_epoch: float | None = None,
+        whole_run_budget_seconds: int | None = None,
     ) -> dict[str, Any]:
         """Issue #96: deterministically run the k3-on T-24 delegation
         batch for one workflow. This is the structural replacement for
@@ -823,6 +825,8 @@ class CodexTraderApp:
             k3_t24_enabled,
             quarantine_unauthorized_artifact,
             reconcile_terminal_accounting,
+            whole_run_budget_remaining,
+            budget_allows_new_delegation,
         )
 
         if not k3_t24_enabled(self.config):
@@ -910,7 +914,38 @@ class CodexTraderApp:
             )
 
         results: list[dict[str, Any]] = []
+        budget_guard: dict[str, Any] = {
+            "run_started_at_epoch": run_started_at_epoch,
+            "whole_run_budget_seconds": (
+                whole_run_budget_seconds
+                if whole_run_budget_seconds is not None
+                else 1800
+            ),
+            "stopped_reason": None,
+            "stopped_at_candidate": None,
+            "remaining_seconds_at_stop": None,
+        }
         for key in view.batch_keys:
+            # Issue #116: whole-run budget guard — checked BEFORE each
+            # NEW T-24 delegation. remaining < 240s (or estimation
+            # unavailable -> fail closed) stops starting new
+            # delegations; already-checkpointed candidates stay durable
+            # and the remaining set resumes on the next occurrence
+            # (existing checkpoint/resume infrastructure, #62/#54).
+            remaining = whole_run_budget_remaining(
+                run_started_at_epoch=run_started_at_epoch,
+                now_epoch=self._wall_clock().timestamp(),
+                whole_run_budget_seconds=whole_run_budget_seconds,
+            )
+            if not budget_allows_new_delegation(remaining):
+                budget_guard["stopped_reason"] = (
+                    "budget_unavailable_fail_closed"
+                    if remaining is None
+                    else "remaining_below_threshold"
+                )
+                budget_guard["stopped_at_candidate"] = key
+                budget_guard["remaining_seconds_at_stop"] = remaining
+                break
             candidate = by_key.get(key)
             if candidate is None:
                 raise LookupError(
@@ -986,6 +1021,7 @@ class CodexTraderApp:
             "workflow_id": wf,
             "manifest_run_id": run_id,
             "batch_keys": list(view.batch_keys),
+            "budget_guard": budget_guard,
             "quarantined": quarantined,
             "reconciled": reconciled,
             "marker_repaired": marker_repaired,
@@ -2547,6 +2583,25 @@ def _build_parser() -> argparse.ArgumentParser:
         default=600,
         help="per-candidate specialist time budget in seconds (default 600)",
     )
+    k3_dispatch_parser.add_argument(
+        "--run-started-at-epoch",
+        type=float,
+        default=None,
+        help=(
+            "Issue #116 whole-run budget anchor: epoch seconds recorded "
+            "at cron-session start; remaining < 240s stops NEW "
+            "delegations (fail-closed when omitted)"
+        ),
+    )
+    k3_dispatch_parser.add_argument(
+        "--whole-run-budget-seconds",
+        type=int,
+        default=1800,
+        help=(
+            "Issue #116 whole-run budget in seconds (default 1800, in "
+            "lockstep with the production scan cron timeoutSeconds)"
+        ),
+    )
     k3_dispatch_parser.add_argument("--json", action="store_true")
 
     diagnostics = subcommands.add_parser(
@@ -2726,6 +2781,8 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.k3_dispatch(
             workflow_id=args.workflow,
             budget_seconds=args.budget_seconds,
+            run_started_at_epoch=args.run_started_at_epoch,
+            whole_run_budget_seconds=args.whole_run_budget_seconds,
         )
     if args.command == "scan-note":
         return app.scan_note(

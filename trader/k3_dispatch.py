@@ -90,6 +90,18 @@ from trader.provenance import (
 UNKNOWN_IDENTITY_MODEL_REF = "unknown/unrecoverable"
 T24_DELEGATION_PHASE = "t24_research"
 
+#: Issue #116: whole-run budget guard defaults. The production scan
+#: cron timeoutSeconds is raised 900 -> 1800 (see
+#: openclaw/cron/cron-manifest.yaml); this guard makes the runner
+#: itself stop starting NEW T-24 delegations when the remaining
+#: whole-run execution budget cannot safely fit one more delegation,
+#: so the run ends via the normal checkpoint/finalize path instead of
+#: being killed mid-delegation by the cron timeout.
+DEFAULT_WHOLE_RUN_BUDGET_SECONDS = 1800
+#: Minimum remaining seconds required to start a NEW delegation
+#: (issue acceptance: remaining < 240s -> stop starting new ones).
+MIN_NEW_DELEGATION_REMAINING_SECONDS = 240
+
 #: Directory (inside the run dir) holding per-task spawn identity
 #: sidecars, persisted after the spawn returns but BEFORE promote so a
 #: crash between promote and terminal accounting can still recover the
@@ -156,6 +168,37 @@ def k3_t24_enabled(config) -> bool:
     """True when T-24 research must be routed to the specialist."""
     k3 = getattr(config, "k3_specialists", None)
     return bool(k3 is not None and k3.enabled and k3.t24_research)
+
+
+def whole_run_budget_remaining(
+    *,
+    run_started_at_epoch: float | None,
+    now_epoch: float,
+    whole_run_budget_seconds: int | None = None,
+) -> float | None:
+    """Issue #116: remaining whole-run budget in seconds, or ``None``.
+
+    ``None`` means the budget estimation is UNAVAILABLE (missing
+    anchor); callers must treat that fail-closed — do NOT start any
+    new delegation. The anchor is the epoch recorded at run start
+    (cron session step 0) and the budget defaults to the production
+    scan cron ``timeoutSeconds`` (1800, kept in lockstep with the
+    manifest).
+    """
+    if run_started_at_epoch is None:
+        return None
+    budget = (
+        whole_run_budget_seconds
+        if whole_run_budget_seconds is not None
+        else DEFAULT_WHOLE_RUN_BUDGET_SECONDS
+    )
+    return float(budget) - (float(now_epoch) - float(run_started_at_epoch))
+
+
+def budget_allows_new_delegation(remaining: float | None) -> bool:
+    """Issue #116 fail-safe gate: start a NEW delegation only when the
+    remaining budget is known AND >= the 240s floor."""
+    return remaining is not None and remaining >= MIN_NEW_DELEGATION_REMAINING_SECONDS
 
 
 def t24_task_id(run_id: str, candidate_key: str) -> str:
