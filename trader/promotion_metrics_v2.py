@@ -292,7 +292,57 @@ def promotion_report_v2(
 _ = Iterable
 
 
-# ── R4 (PR #118): v1 vs v2 head-to-head over REAL forward data ───────────
+# ── R4/R5 (PR #118): v1 vs v2 head-to-head over REAL forward data ────────
+
+#: Baseline is EXACTLY the live v1.1.1 bounded-loss definition — older
+#: generations/versions (legacy coverage, v1.0.x) are historical dirty
+#: data for the A/B promotion question and never enter the report.
+HEAD_TO_HEAD_BASELINE = ("football_1x2_bounded_loss", "1.1.1")
+
+
+def _paper_trading_metrics(rows: Sequence[dict]) -> dict:
+    """ONE metric caliber for both paper books.
+
+    Paper net P&L / ROI on staked cost / max drawdown (ordered by
+    resolution time) / execution-status distribution. Rows without a
+    realized P&L (not executed / fee-incomplete) count toward ``n``
+    and the status distribution but never toward P&L — a decision-only
+    sample can never masquerade as an executed trade.
+    """
+    statuses: dict[str, int] = {}
+    for row in rows:
+        statuses[row["execution_status"]] = (
+            statuses.get(row["execution_status"], 0) + 1
+        )
+    settled = [
+        row for row in rows if row.get("realized_pnl") is not None
+    ]
+    net = sum((Decimal(str(row["realized_pnl"])) for row in settled), ZERO)
+    stake = sum(
+        (Decimal(str(row["executed_cost"] or "0")) for row in settled),
+        ZERO,
+    )
+    ordered = sorted(
+        settled, key=lambda row: str(row["resolved_at"] or "")
+    )
+    running = ZERO
+    peak = ZERO
+    drawdown = ZERO
+    for row in ordered:
+        running += Decimal(str(row["realized_pnl"]))
+        peak = max(peak, running)
+        drawdown = max(drawdown, peak - running)
+    hits = sum(1 for row in rows if row.get("decision_hit"))
+    n = len(rows)
+    return {
+        "n": n,
+        "hits": hits,
+        "hit_rate": str(_dec(Decimal(hits) / Decimal(n))) if n else None,
+        "net_pnl": str(_dec(net, "0.01")),
+        "roi": str(_dec(net / stake)) if stake > ZERO else None,
+        "max_drawdown": str(_dec(drawdown, "0.01")),
+        "execution_statuses": statuses,
+    }
 
 
 def head_to_head_report(
@@ -304,72 +354,79 @@ def head_to_head_report(
 ) -> dict:
     """v1.1.1 Paper baseline vs EDGE_SIZED_V2 Paper challenger report.
 
-    R4 (PR #118 P1-3): this is the REAL forward caller surface — the
-    settlement hook regenerates it from real settled data after every
-    resolution, so the promotion loop ("challenger beats baseline
-    before any promotion") reads durable artifacts, not unit tests.
+    R5 (PR #118 P0-2): a promotion-grade head-to-head must compare the
+    SAME forward cohort with the SAME metrics.
 
-    - v1 side: the canonical FINAL production-decision projection
-      (trader.performance_query), i.e. the same SSOT statistics the
-      v1 paper evaluation uses, excluding v2-generation rows.
-    - v2 side: the v2 paper book — canonical v2 strategy_results
-      (generation SSOT) plus the executed-ledger trading quality and
-      the forecast-ledger skill report.
+    - PAIRING: baseline and challenger samples pair by
+      ``(market_id, market_snapshot_id)`` — with the R5 frozen-snapshot
+      contract this identifies exactly one shared research+snapshot
+      cohort (ONE finalize resolves ONE snapshot and threads it into
+      both books). Un-paired rows are reported as diagnostics only.
+    - BASELINE strictly ``football_1x2_bounded_loss`` v1.1.1 (older
+      legacy/1.0 rows are dirty history for this question); the
+      CHALLENGER is strictly the registered EDGE_SIZED_V2 generation.
+    - METRICS: both sides report the same paper caliber — net paper
+      P&L / ROI / max drawdown / execution statuses
+      (``_paper_trading_metrics``). The v1 decision-only accuracy is
+      listed SEPARATELY (``v1_decision_only``) and is never compared
+      against v2 P&L.
     - counterfactual layer: coverage + net P&L of the full H/D/A
-      opportunity book (all outcomes, not just chosen ones).
+      opportunity book.
     """
     import json as _json
     from datetime import UTC
     from datetime import datetime as _dt
 
-    from trader.performance_query import SCOPE_FINAL, canonical_result_rows
     from trader.strategy_versions import ImplementationGeneration
 
     generation = ImplementationGeneration.EDGE_SIZED_V2.value
-    v1_rows: list[dict] = []
-    for row in canonical_result_rows(storage.conn, scope=SCOPE_FINAL):
-        try:
-            payload = _json.loads(row.get("payload_json") or "{}")
-        except (TypeError, ValueError):
-            payload = {}
-        if payload.get("generation") != generation:
-            v1_rows.append(row)
-    v1_n = len(v1_rows)
-    v1_hits = sum(1 for row in v1_rows if row.get("decision_hit"))
-    v1_cum = sum(
-        (
-            Decimal(str(row["decision_return_per_share"]))
-            for row in v1_rows
-            if row.get("decision_return_per_share") is not None
-        ),
-        ZERO,
-    )
-
-    v2_result_rows = storage.conn.execute(
+    baseline_key, baseline_version = HEAD_TO_HEAD_BASELINE
+    rows = storage.conn.execute(
         """
-        SELECT sr.decision_hit, sr.realized_pnl, sr.executed_cost
+        SELECT sr.strategy_id, sr.market_id, sr.resolved_at,
+               sr.winning_outcome, sr.decision_hit,
+               sr.decision_return_per_share, sr.execution_status,
+               sr.executed_cost, sr.realized_pnl,
+               s.market_snapshot_id AS market_snapshot_id,
+               json_extract(s.payload_json, '$.generation') AS generation,
+               sd.strategy_key AS definition_key,
+               sd.version AS definition_version
         FROM strategy_results sr
-        JOIN strategies ON strategies.id = sr.strategy_id
-        WHERE json_extract(strategies.payload_json, '$.generation') = ?
-        """,
-        (generation,),
+        JOIN strategies s ON s.id = sr.strategy_id
+        LEFT JOIN strategy_definitions sd
+          ON sd.id = s.strategy_definition_id
+        """
     ).fetchall()
-    v2_n = len(v2_result_rows)
-    v2_hits = sum(1 for row in v2_result_rows if row["decision_hit"])
-    v2_pnl = sum(
-        (
-            Decimal(str(row["realized_pnl"] or "0"))
-            for row in v2_result_rows
-        ),
-        ZERO,
+    row_dicts = [dict(row) for row in rows]
+    baseline_rows = [
+        row
+        for row in row_dicts
+        if row["definition_key"] == baseline_key
+        and row["definition_version"] == baseline_version
+        and row["generation"] is None
+    ]
+    challenger_rows = [
+        row for row in row_dicts if row["generation"] == generation
+    ]
+
+    def _cohort(row: dict) -> tuple[str, Any]:
+        return (row["market_id"], row["market_snapshot_id"])
+
+    baseline_by_cohort: dict[tuple, list[dict]] = {}
+    for row in baseline_rows:
+        baseline_by_cohort.setdefault(_cohort(row), []).append(row)
+    challenger_by_cohort: dict[tuple, list[dict]] = {}
+    for row in challenger_rows:
+        challenger_by_cohort.setdefault(_cohort(row), []).append(row)
+    paired = sorted(
+        set(baseline_by_cohort) & set(challenger_by_cohort)
     )
-    v2_stake = sum(
-        (
-            Decimal(str(row["executed_cost"] or "0"))
-            for row in v2_result_rows
-        ),
-        ZERO,
-    )
+    paired_baseline = [
+        row for key in paired for row in baseline_by_cohort[key]
+    ]
+    paired_challenger = [
+        row for key in paired for row in challenger_by_cohort[key]
+    ]
 
     settled_forecasts = [
         row
@@ -410,23 +467,40 @@ def head_to_head_report(
         "generated_at": (
             now or _dt.now(UTC)
         ).isoformat(),
-        "v1_paper": {
-            "n": v1_n,
-            "hits": v1_hits,
-            "hit_rate": (
-                str(_dec(Decimal(v1_hits) / Decimal(v1_n))) if v1_n else None
-            ),
-            "decision_cumulative_return": str(_dec(v1_cum)),
+        "pairing": {
+            "key": ["market_id", "market_snapshot_id"],
+            "paired_cohorts": len(paired),
+            "baseline_unpaired": len(baseline_rows) - len(paired_baseline),
+            "challenger_unpaired": len(challenger_rows)
+            - len(paired_challenger),
+            "baseline_definition": f"{baseline_key}/{baseline_version}",
+            "challenger_generation": generation,
         },
-        "v2_paper": {
-            "n": v2_n,
-            "hits": v2_hits,
+        "v1_paper": _paper_trading_metrics(paired_baseline),
+        "v2_paper": _paper_trading_metrics(paired_challenger),
+        # decision-only accuracy: listed separately — NEVER compared
+        # against the challenger's P&L caliber
+        "v1_decision_only": {
+            "n": len(paired_baseline),
             "hit_rate": (
-                str(_dec(Decimal(v2_hits) / Decimal(v2_n))) if v2_n else None
+                str(
+                    _dec(
+                        Decimal(
+                            sum(
+                                1
+                                for row in paired_baseline
+                                if row.get("decision_hit")
+                            )
+                        )
+                        / Decimal(len(paired_baseline))
+                    )
+                )
+                if paired_baseline
+                else None
             ),
-            "net_pnl": str(_dec(v2_pnl, "0.01")),
-            "roi": (
-                str(_dec(v2_pnl / v2_stake)) if v2_stake > ZERO else None
+            "note": (
+                "decision-only accuracy; never compared against v2 "
+                "paper P&L (different caliber)"
             ),
         },
         "counterfactual": {

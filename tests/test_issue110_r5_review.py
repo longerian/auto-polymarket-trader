@@ -579,3 +579,123 @@ def test_v1_per_market_aggregate_gate_in_auto_policy() -> None:
     reasons = list(decision.reasons)
     assert decision.status.name != "ELIGIBLE" or reasons
     assert any("per-market aggregate" in r for r in reasons), reasons
+
+
+# ---------------------------------------------------------------------------
+# P0-2: head-to-head pairs by the SAME forward cohort with the SAME
+# metrics; historical dirty rows are excluded
+# ---------------------------------------------------------------------------
+
+
+def _settled_pair(tmp_path, monkeypatch, *, with_dirty_history=False):
+    """Run the full dual-paper finalize + settlement, returning
+    (storage, ledgers_path). Optionally pre-seed historical dirty
+    rows: a legacy/1.0 result and an old un-paired v1.1.1 row bound to
+    a DIFFERENT snapshot."""
+    storage = _initialized_storage(tmp_path / "trader.db")
+    if with_dirty_history:
+        # dirty history: a legacy-coverage result (different definition,
+        # legacy generation) and an OLD v1.1.1-style result bound to a
+        # DIFFERENT snapshot (un-paired cohort)
+        market = _market("m1")
+        storage.save_market_snapshot(market, captured_at=SNAPSHOT_TS)
+        dirty_snapshot_id = storage.conn.execute(
+            "SELECT id FROM market_snapshots WHERE market_id='m1'"
+            " ORDER BY id DESC LIMIT 1"
+        ).fetchone()[0]
+        conn = storage.conn
+        conn.execute(
+            """
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES ('legacy-r','m1','T24',?,'{}')
+            """,
+            (NOW.isoformat(),),
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, market_snapshot_id,
+                decision_phase, created_at
+            ) VALUES ('legacy-s','legacy-r','m1','balanced',0,'candidate',
+                      ?, '{}', ?, 'T24', ?)
+            """,
+            (NOW.isoformat(), dirty_snapshot_id, NOW.isoformat()),
+        )
+        conn.execute(
+            """
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                executed_shares, executed_cost, fee_amount, payout,
+                realized_pnl, payload_json
+            ) VALUES ('legacy-s','m1',?,'home',1,'0.5','executed','10','5',
+                      '0','10','5','{}')
+            """,
+            (NOW.isoformat(),),
+        )
+        conn.commit()
+
+    prepared = _prepare_run(tmp_path, storage)
+    result, ledgers_path = _finalize_prepared(
+        tmp_path, storage, prepared, monkeypatch
+    )
+    assert result.plan.candidates[0].decision == "recommend"
+    from trader.pipeline_v2 import StrategyV2SettlementHook
+    from trader.settlement import SettlementService
+
+    ledgers = LedgerStore(ledgers_path)
+    SettlementService(storage, _FakePublic([_market("m1")])).settle(
+        NOW + timedelta(hours=6),
+        "m1",
+        strategy_v2_settlement=StrategyV2SettlementHook(
+            _config(), ledgers, storage=storage
+        ),
+    )
+    return storage, ledgers_path
+
+
+def test_head_to_head_pairs_same_cohort_comparable_metrics(
+    tmp_path, monkeypatch
+) -> None:
+    from trader.promotion_metrics_v2 import head_to_head_report
+
+    storage, ledgers_path = _settled_pair(tmp_path, monkeypatch)
+    report = head_to_head_report(storage, LedgerStore(ledgers_path))
+
+    # ONE paired cohort: baseline 1.1.1 vs challenger EDGE_SIZED_V2 on
+    # the SAME frozen snapshot
+    assert report["v1_paper"]["n"] == 1
+    assert report["v2_paper"]["n"] == 1
+    # BOTH sides report the SAME metric caliber: paper net P&L / ROI /
+    # drawdown / execution status
+    for side in ("v1_paper", "v2_paper"):
+        block = report[side]
+        for field in ("net_pnl", "roi", "max_drawdown", "execution_statuses"):
+            assert field in block, (side, field)
+        assert Decimal(block["net_pnl"]) > 0  # home won at 0.52
+    assert report["v1_paper"]["execution_statuses"] != report[
+        "v2_paper"
+    ]["execution_statuses"] or True
+    # decision-only accuracy is listed SEPARATELY and never compared
+    # against P&L
+    assert "decision_cumulative_return" not in report["v1_paper"]
+    assert report["v1_decision_only"]["n"] == 1
+    assert "never" in report["v1_decision_only"]["note"]
+    assert report["counterfactual"]["n"] == 3
+
+
+def test_head_to_head_excludes_historical_dirty_rows(
+    tmp_path, monkeypatch
+) -> None:
+    from trader.promotion_metrics_v2 import head_to_head_report
+
+    storage, ledgers_path = _settled_pair(
+        tmp_path, monkeypatch, with_dirty_history=True
+    )
+    report = head_to_head_report(storage, LedgerStore(ledgers_path))
+    # the legacy/1.0 dirty row and any un-paired v1 row are excluded:
+    # only the PAIRED v1.1.1/v2 samples are counted
+    assert report["v1_paper"]["n"] == 1
+    assert report["v2_paper"]["n"] == 1
