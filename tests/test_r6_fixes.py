@@ -56,7 +56,7 @@ def _make_fixture_db(db_path: Path) -> None:
         CREATE TABLE IF NOT EXISTS orders (
           id TEXT PRIMARY KEY, market_id TEXT, strategy_id TEXT,
           status TEXT, side TEXT, price TEXT, shares TEXT,
-          created_at TEXT);
+          created_at TEXT, remote_order_id TEXT);
         CREATE TABLE IF NOT EXISTS order_fills (
           id TEXT PRIMARY KEY, order_id TEXT, status TEXT,
           price TEXT, shares TEXT, fee TEXT, created_at TEXT);

@@ -104,11 +104,16 @@ def _execution_ids_sql(market_clause: str) -> str:
     ``paper-`` remote-id prefix, issue #92 identity) carry CONFIRMED
     order_fills too — the fill-based union structurally excludes them
     so the A/B dual-paper books can never enter SCOPE_CASH. The final
-    lineage leg is NOT cash evidence by itself: a final strategy only
-    enters this scope through real cash evidence (a confirmed non-paper
-    fill or an executed/fee_incomplete result) — a paper_settled final
-    strategy stays in SCOPE_PAPER only."""
+    lineage leg keeps REAL production decisions (incl. not_executed)
+    but excludes ``paper_settled`` finals — a paper-only final book
+    stays in SCOPE_PAPER."""
     return """
+SELECT ranked.strategy_id
+FROM ranked
+JOIN strategy_results ON strategy_results.strategy_id = ranked.strategy_id
+WHERE ranked.final_rank = 1
+  AND strategy_results.execution_status <> 'paper_settled'
+UNION
 SELECT DISTINCT strategies.id AS strategy_id
 FROM strategies
 JOIN orders ON orders.strategy_id = strategies.id
