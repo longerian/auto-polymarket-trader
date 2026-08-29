@@ -172,6 +172,7 @@ def test_casefold_reg4_session_id_mismatch_still_fails_closed(tmp_path):
     record = _delegate(
         tmp_path,
         spawn,
+        run_id=_run_id(),
         runs_dir=tmp_path / "runs",
         sessions_root=sessions_root,
     )

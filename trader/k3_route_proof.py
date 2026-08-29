@@ -149,7 +149,7 @@ def classify_provider_error(*, error_type: str = "", error_text: str = "") -> Fa
 
 def resolve_session_file(
     session_key: str, sessions_root: str | Path | None = None
-) -> tuple[Path, str] | None:
+) -> tuple[Path, str, str] | None:
     """Resolve the exact session event-stream file for a session key.
 
     Uses the OpenClaw session index (``sessions.json``); the indexed
