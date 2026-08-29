@@ -48,3 +48,4 @@ data/evolution/lifecycle.lock
 
 # PR #74: hindsight-gap runtime checkpoint state (never committed)
 data/hindsight-gaps/
+memory/db/
