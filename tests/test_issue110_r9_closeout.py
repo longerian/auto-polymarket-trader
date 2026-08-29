@@ -28,12 +28,16 @@ from pathlib import Path
 
 import pytest
 
+from types import SimpleNamespace
+
+from trader.models import Outcome
+
 from test_issue110_r7_crashcloseout import (
     NOW,
     _config,
     _finalize,
     _initialized_storage,
-    _prepare_run,
+    _prepare_run, _FakePublic,
 )
 
 RETRY_AT = NOW + timedelta(minutes=40)  # far past the 120s freshness window
@@ -280,3 +284,163 @@ def test_config_revision_drift_fails_closed(tmp_path, monkeypatch):
     )
     assert v2[0]["status"] == "paper_order"
     assert len(_durable_state(storage, ledgers_path)["orders"]) == 2
+
+
+# ---------------------------------------------------------------------------
+# P0-2: paper-only eligibility/sizing context for the v1 A/B baseline
+# ---------------------------------------------------------------------------
+
+
+class _GeoBlockedPublic(_FakePublic):
+    def check_geoblock(self):
+        return SimpleNamespace(blocked=True, country="XX", region="XX")
+
+
+class _HostileLiveGateway:
+    """A live execution environment that is unavailable on EVERY axis:
+    geo blocked, zero cash / collateral allowance, account config
+    mismatch, live risk exhausted, live fee endpoint down."""
+
+    def account_state(self):
+        return {
+            "cash": Decimal("0"),
+            "position_value": Decimal("0"),
+            "equity": Decimal("500"),
+            "open_risk": Decimal("0"),
+            "collateral_allowance": Decimal("0"),
+            "balance_matches_configured_order": False,
+            "positions": [],
+        }
+
+    def open_orders(self):
+        return []
+
+    def trades(self):
+        return []
+
+    def positions(self):
+        return []
+
+    def platform_fee_descriptor(self, token_id):
+        from trader.polymarket_live import PlatformFeeUnavailable
+
+        raise PlatformFeeUnavailable("live fee endpoint down")
+
+
+def _market_with_min(market_id: str = "m1"):
+    from trader.models import OutcomeQuote
+
+    def quote(outcome, bid, ask):
+        return OutcomeQuote(
+            outcome=outcome,
+            token_id=f"tok-{outcome.value}",
+            best_bid=Decimal(bid),
+            best_ask=Decimal(ask),
+            min_order_size=Decimal("5"),
+            tick_size=Decimal("0.01"),
+        )
+
+    from trader.models import FootballMarket
+
+    return FootballMarket(
+        market_id=market_id,
+        event_id=f"event-{market_id}",
+        question="Who wins?",
+        competition="epl",
+        home_team="Home",
+        away_team="Away",
+        kickoff_at=NOW + timedelta(hours=5),
+        rules="90 minutes",
+        rules_verified=True,
+        quotes=(
+            quote(Outcome.HOME, "0.48", "0.52"),
+            quote(Outcome.DRAW, "0.26", "0.30"),
+            quote(Outcome.AWAY, "0.16", "0.20"),
+        ),
+    )
+
+
+def test_p0_2_v1_baseline_paper_context_immune_to_live_environment(
+    tmp_path, monkeypatch
+):
+    from trader.execution import ExecutionService
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    market = _market_with_min()
+    prepared = _prepare_run(tmp_path, storage, market=market)
+    frozen = storage.latest_market_snapshot("m1")
+    # paper reference capital: min(1000*1%, 8) = 8 -> budget 8*0.5 = 4
+    storage.sync_remote_state(
+        [], [], [], NOW,
+        account={"cash": "1000", "position_value": "0", "equity": "1000"},
+    )
+
+    service = ExecutionService(
+        _config(), storage, _GeoBlockedPublic([market]), _HostileLiveGateway()
+    )
+    # live risk capacity fully exhausted
+    monkeypatch.setattr(
+        storage, "daily_remaining", Decimal("0"), raising=False
+    )
+    monkeypatch.setattr(
+        storage, "open_remaining", Decimal("0"), raising=False
+    )
+
+    # the production dual-paper wiring: paper-only baseline context
+    result, ledgers_path = _finalize(
+        tmp_path,
+        storage,
+        prepared,
+        monkeypatch,
+        preflight=service.paper_baseline_preflight_strategy,
+    )
+    decision = result.plan.candidates[0]
+    assert decision.decision == "recommend", list(decision.blockers)
+
+    conn = storage.conn
+    v1_paper = conn.execute(
+        "SELECT payload_json FROM orders WHERE"
+        " json_extract(payload_json, '$.ab_rollout') IS NOT NULL"
+    ).fetchall()
+    v2_paper = conn.execute(
+        "SELECT payload_json FROM orders WHERE"
+        " json_extract(payload_json, '$.generation') = 'edge_sized_v2'"
+    ).fetchall()
+    assert len(v1_paper) == 1 and len(v2_paper) == 1, (
+        "the hostile LIVE environment must not stop either paper book"
+    )
+
+    # the v1 paper sizing came from the PAPER context: paper reference
+    # capital (equity 500) + the shared paper fee model
+    v1_payload = json.loads(v1_paper[0]["payload_json"])
+    assert Decimal(v1_payload["fee"]) >= 0
+    assert Decimal(v1_payload["size"]) > 0
+
+    # the paper-only report itself: ready, paper fee source, paper
+    # capital budget (min(1000*1%, 8) = 8 -> budget 8*0.5 = 4)
+    paper_report = service.paper_baseline_preflight_strategy(
+        decision.recommended_strategy_id, NOW, market=frozen[2]
+    )
+    assert paper_report.ready, list(paper_report.blockers)
+    assert paper_report.fee_source == "paper_fee_model"
+    assert paper_report.risk_budget == Decimal("4")
+    assert paper_report.geo_blocked is False
+
+    # counterfactual: the REAL live preflight under the same hostile
+    # environment IS blocked (geo / collateral / live risk / live fee)
+    # — the environment difference is real but must not leak into the
+    # A/B paper judgment (the live sync below overwrites the persisted
+    # account with the hostile gateway state, so the paper checks run
+    # FIRST)
+    live_report = service.preflight_strategy(
+        decision.recommended_strategy_id, NOW, market=frozen[2]
+    )
+    assert not live_report.ready
+    blockers = " | ".join(live_report.blockers)
+    for fragment in (
+        "geographic restriction",
+        "collateral",
+        "daily risk capacity",
+        "platform fee is unavailable",
+    ):
+        assert fragment in blockers, blockers

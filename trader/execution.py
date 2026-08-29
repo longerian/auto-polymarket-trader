@@ -838,10 +838,124 @@ class ExecutionService:
         """Issue #110 hardening C3: when a FROZEN market snapshot is
         supplied (the A/B eligibility binding from the daily finalize),
         it is used verbatim — no live ``public.refresh_market`` read can
-        influence the eligibility judgment."""
-        strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
+        influence the eligibility judgment.
+
+        R8 (PR #118 P0-2): this is the REAL live preflight path —
+        unchanged. The paper-only A/B baseline context lives in
+        ``paper_baseline_preflight_strategy``."""
         account = self.preflight_live(now)
-        blockers = list(account.blockers)
+
+        def _live_fee(token_id: str):
+            try:
+                descriptor = self.live.platform_fee_descriptor(token_id)
+            except (PlatformFeeUnavailable, FeeDescriptorError, AttributeError):
+                return None
+            return descriptor, getattr(descriptor, "source", None)
+
+        def _live_market(strategy):
+            return self.public.refresh_market(
+                strategy.market_id,
+                event_id=strategy.event_id,
+                league=strategy.league,
+            )
+
+        return self._preflight_core(
+            strategy_id,
+            now,
+            market=market,
+            account_blockers=tuple(account.blockers),
+            base_budget=account.next_trade_budget,
+            fee_factory=_live_fee,
+            resolve_market=_live_market,
+            account=account,
+        )
+
+    def paper_baseline_preflight_strategy(
+        self, strategy_id: str, now: datetime, *, market: Any = None
+    ) -> StrategyPreflightReport:
+        """R8 (PR #118 P0-2): the PAPER-ONLY eligibility/sizing context
+        of the v1.1.1 A/B baseline.
+
+        Reuses the v1.1.1 strategy rules (same strategy/market blockers,
+        same sizing math — see ``_preflight_core``) but evaluates them
+        against the paper context ONLY: market = the FROZEN snapshot
+        bound by the dual-paper finalize, capital = the persisted paper
+        reference capital, fee = the SAME shared paper fee model as the
+        v2 challenger, risk = the V1_PAPER_BASELINE paper book (the
+        finalize-level ``evaluate_risk_v2`` generation gate). Geo /
+        remote account state / collateral allowance / live risk
+        capacity / live gateway fee descriptor can NEVER decide whether
+        the baseline Paper is produced — the real live preflight path
+        (``preflight_strategy``) is unchanged.
+        """
+        if market is None:
+            raise ValueError(
+                "paper baseline preflight requires the frozen market "
+                "snapshot binding (R8 P0-2)"
+            )
+        from trader.paper_execution import paper_fee_descriptor
+
+        latest = getattr(self.storage, "latest_account_snapshot", None)
+        equity = None
+        if latest is not None:
+            row = latest()
+            if row is not None and row["equity"] is not None:
+                equity = Decimal(str(row["equity"]))
+        risk_config = getattr(self.config, "risk", None)
+        base_budget = None
+        if equity is not None and risk_config is not None:
+            # the v1.1.1 capital rule in the paper context: the paper
+            # reference capital bounds the stake — no live cash /
+            # allowance / live risk capacity term
+            base_budget = min(
+                equity * risk_config.per_match_fraction,
+                risk_config.per_match_cap_usd,
+            )
+
+        def _paper_fee(token_id: str):
+            descriptor = paper_fee_descriptor(self.config)
+            return descriptor, "paper_fee_model"
+
+        paper_account = SimpleNamespace(
+            execution_mode=self.config.trading.mode.value,
+            geo_blocked=False,
+            account_config_matches=True,
+            cash=None,
+            equity=equity,
+            collateral_allowance=None,
+            open_orders=0,
+            positions=0,
+        )
+        return self._preflight_core(
+            strategy_id,
+            now,
+            market=market,
+            account_blockers=(),
+            base_budget=base_budget,
+            fee_factory=_paper_fee,
+            resolve_market=None,
+            account=paper_account,
+        )
+
+    def _preflight_core(
+        self,
+        strategy_id: str,
+        now: datetime,
+        *,
+        market: Any,
+        account_blockers: tuple[str, ...],
+        base_budget: Decimal | None,
+        fee_factory: Callable[[str], tuple[Any, str | None] | None],
+        resolve_market: Callable[[Any], Any] | None,
+        account: Any,
+    ) -> StrategyPreflightReport:
+        """The shared v1.1.1 eligibility/sizing core (strategy rules +
+        market/quote checks + fee-aware sizing). Parameterized by the
+        execution context: live blockers/budget/fee descriptor
+        (``preflight_strategy``) or the paper-only A/B baseline context
+        (``paper_baseline_preflight_strategy``)."""
+        strategy, base_draft = self.storage.load_executable_strategy(strategy_id)
+        blockers = list(account_blockers)
 
         if strategy.status != "ready":
             blockers.append("strategy is not ready")
@@ -863,13 +977,11 @@ class ExecutionService:
         if not strategy.rules_verified:
             blockers.append("90-minute rules not verified")
 
+        if market is None and resolve_market is not None:
+            market = resolve_market(strategy)
         if market is None:
-            market = self.public.refresh_market(
-                strategy.market_id,
-                event_id=strategy.event_id,
-                league=strategy.league,
-            )
-        if getattr(market, "closed", False):
+            blockers.append("market is unavailable")
+        elif getattr(market, "closed", False):
             blockers.append("market is not open")
 
         quote = None
@@ -905,16 +1017,14 @@ class ExecutionService:
         if not Decimal("0") < risk_budget_multiplier <= Decimal("1"):
             blockers.append("strategy risk budget multiplier is invalid")
         risk_budget = (
-            account.next_trade_budget * risk_budget_multiplier
-            if account.next_trade_budget is not None
+            base_budget * risk_budget_multiplier
+            if base_budget is not None
             else None
         )
-        fee_descriptor = None
-        try:
-            fee_descriptor = self.live.platform_fee_descriptor(
-                base_draft.token_id
-            )
-        except (PlatformFeeUnavailable, FeeDescriptorError, AttributeError):
+        fee_pair = fee_factory(base_draft.token_id)
+        fee_descriptor = fee_pair[0] if fee_pair is not None else None
+        fee_source = fee_pair[1] if fee_pair is not None else None
+        if fee_descriptor is None:
             blockers.append("authoritative platform fee is unavailable")
 
         target_size = None
@@ -926,7 +1036,6 @@ class ExecutionService:
         fee_exponent = (
             fee_descriptor.exponent if fee_descriptor is not None else None
         )
-        fee_source = fee_descriptor.source if fee_descriptor is not None else None
         share_shortfall = None
         budget_shortfall = None
         max_loss = None

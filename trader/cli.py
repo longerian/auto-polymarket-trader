@@ -219,7 +219,17 @@ class CodexTraderApp:
                 self.public,
                 self.live,
             )
-            preflight = service.preflight_strategy
+            if bool(
+                getattr(self.config, "strategy_v2", None)
+                and self.config.strategy_v2.enabled
+            ):
+                # R8 (PR #118 P0-2): the dual-paper A/B baseline is a
+                # PAPER-ONLY eligibility/sizing context — geo / remote
+                # account / collateral / live risk / live fee can never
+                # decide whether the baseline Paper is produced
+                preflight = service.paper_baseline_preflight_strategy
+            else:
+                preflight = service.preflight_strategy
         except Exception as exc:
             global_blocker = f"live preflight unavailable: {type(exc).__name__}"
 
@@ -2173,13 +2183,22 @@ class _CodexWorkflowActions:
         )
 
     def finalize_t24(self, run_id: str, now: datetime):
+        service = self._execution()
+        if bool(
+            getattr(self.app.config, "strategy_v2", None)
+            and self.app.config.strategy_v2.enabled
+        ):
+            # R8 (PR #118 P0-2): paper-only A/B baseline context
+            preflight = service.paper_baseline_preflight_strategy
+        else:
+            preflight = service.preflight_strategy
         return finalize_daily_run(
             storage=self.app.storage,
             config=self.app.config,
             runs_dir=self.app.runs_dir,
             run_id=run_id,
             now=now,
-            preflight_strategy=self._execution().preflight_strategy,
+            preflight_strategy=preflight,
         )
 
     def prepare_t2(
