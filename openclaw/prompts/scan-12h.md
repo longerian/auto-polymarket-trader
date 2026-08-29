@@ -13,11 +13,12 @@
 - 所有时间必须用北京时间（Asia/Shanghai）
 
 ## 完整流程（Issue #54：bounded batch + durable checkpoint/resume）
+0. **Issue #116 锚点（必须、最先做）**：`run_started_at_epoch=$(date +%s)`
+    在任何其他步骤（含 health/db-backup）之前记录，并在本次 run 内记住；
+    生产 cron timeout 为 1800s，k3-dispatch 的 whole-run budget guard
+    以此锚点 clamp 每一次真实 spawn 的超时并判断剩余预算——
+    剩余 < 240s 不再启动新委派/重试（fail-closed：不传锚点同样不启动）。
 1. health + db-backup
-1a. **Issue #116 锚点（必须）**：`run_started_at_epoch=$(date +%s)`
-    并在本次 run 内记住该值；生产 cron timeout 已提升至 1800s，
-    k3-dispatch 的 whole-run budget guard 以此锚点判断剩余预算——
-    剩余 < 240s 不再启动新委派（fail-closed：不传锚点同样不启动）。
 2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md（均在
    ~/.openclaw/workspace/memory/polymarket/patterns/ 下的 workspace 权威副本）
    + missing-signals.md 必查项清单（同目录）+ 检查熔断。⚠️ 不要用裸相对

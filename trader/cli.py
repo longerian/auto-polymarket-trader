@@ -914,6 +914,18 @@ class CodexTraderApp:
             )
 
         results: list[dict[str, Any]] = []
+
+        def _budget_probe() -> float | None:
+            """Issue #116 R1: live whole-run remaining-budget probe —
+            consumed right before EVERY real spawn inside the delegate
+            lifecycle (attempt-1 and the semantic retry), so clamping
+            always sees post-previous-candidate truth."""
+            return whole_run_budget_remaining(
+                run_started_at_epoch=run_started_at_epoch,
+                now_epoch=self._wall_clock().timestamp(),
+                whole_run_budget_seconds=whole_run_budget_seconds,
+            )
+
         budget_guard: dict[str, Any] = {
             "run_started_at_epoch": run_started_at_epoch,
             "whole_run_budget_seconds": (
@@ -960,6 +972,7 @@ class CodexTraderApp:
                 time_budget_seconds=budget_seconds,
                 now=now,
                 marker=_marker,
+                budget_probe=_budget_probe,
             )
             results.append(
                 {

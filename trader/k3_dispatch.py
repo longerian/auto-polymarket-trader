@@ -101,6 +101,17 @@ DEFAULT_WHOLE_RUN_BUDGET_SECONDS = 1800
 #: Minimum remaining seconds required to start a NEW delegation
 #: (issue acceptance: remaining < 240s -> stop starting new ones).
 MIN_NEW_DELEGATION_REMAINING_SECONDS = 240
+#: Issue #116 R1: floor for a budget-clamped per-attempt spawn
+#: timeout. Below this the attempt cannot run meaningfully and the
+#: caller must REFUSE to spawn (fail-closed; candidate stays pending
+#: for the next occurrence).
+MIN_SPAWN_TIMEOUT_SECONDS = 60
+#: The spawn runner (spawn_specialist) allows ``timeout + 60s`` of
+#: subprocess grace before SIGKILL, so the budget-clamped execution
+#: window must reserve the same margin (R1 blocker 2: never start a
+#: task whose allowed execution time can exceed the cron remaining
+#: budget).
+SPAWN_GRACE_SECONDS = 60
 
 #: Directory (inside the run dir) holding per-task spawn identity
 #: sidecars, persisted after the spawn returns but BEFORE promote so a
@@ -199,6 +210,30 @@ def budget_allows_new_delegation(remaining: float | None) -> bool:
     """Issue #116 fail-safe gate: start a NEW delegation only when the
     remaining budget is known AND >= the 240s floor."""
     return remaining is not None and remaining >= MIN_NEW_DELEGATION_REMAINING_SECONDS
+
+
+def clamp_spawn_timeout(
+    *,
+    requested_timeout_seconds: int,
+    remaining: float | None,
+) -> int | None:
+    """Issue #116 R1 blocker 2: clamp the ACTUAL spawn timeout to the
+    whole-run remaining budget (never start a task whose allowed
+    execution time exceeds the cron remaining budget).
+
+    Reserves :data:`SPAWN_GRACE_SECONDS` (the spawn runner's
+    subprocess kill margin) so ``timeout + grace <= remaining``.
+    Returns ``None`` when the clamped window falls below
+    :data:`MIN_SPAWN_TIMEOUT_SECONDS` — the caller must REFUSE to
+    spawn and keep the candidate pending (fail-closed). Budget
+    estimation unavailable (``remaining is None``) also refuses.
+    """
+    if remaining is None:
+        return None
+    allowed = int(remaining) - SPAWN_GRACE_SECONDS
+    if allowed < MIN_SPAWN_TIMEOUT_SECONDS:
+        return None
+    return min(int(requested_timeout_seconds), allowed)
 
 
 def t24_task_id(run_id: str, candidate_key: str) -> str:
@@ -1018,6 +1053,7 @@ def delegate_t24_candidate(
     spawn: Callable[..., SpawnOutcome] | None = None,
     marker: Callable[[str, str], None] | None = None,
     sessions_root: str | Path | None = None,
+    budget_probe: Callable[[], float | None] | None = None,
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1036,6 +1072,43 @@ def delegate_t24_candidate(
     """
     now = now or datetime.now(UTC)
     task_id = t24_task_id(run_id, candidate.candidate_key)
+    # Issue #116 R1 blocker 2: the whole-run deadline constrains EVERY
+    # real spawn, not just the candidate outer loop. Re-check right
+    # here — the loop's pre-candidate check is stale once a previous
+    # candidate's spawn consumed time — and CLAMP the actual spawn
+    # timeout so the allowed execution window (timeout + subprocess
+    # grace) can never exceed the cron remaining budget. When a probe
+    # is configured (production CLI always configures one),
+    # insufficient or unavailable budget REFUSES to spawn: no ledger
+    # row, no marker, candidate stays pending for the next occurrence.
+    # ``budget_probe=None`` (component-level unit default) keeps the
+    # pre-#116 behavior — the anchor-missing fail-closed gate lives in
+    # the CLI dispatch loop.
+    if budget_probe is not None:
+        spawn_timeout_1 = clamp_spawn_timeout(
+            requested_timeout_seconds=time_budget_seconds,
+            remaining=budget_probe(),
+        )
+        if spawn_timeout_1 is None:
+            error_class = (
+                "budget_unavailable_fail_closed"
+                if budget_probe() is None
+                else "spawn_budget_insufficient"
+            )
+            return DelegationRecord(
+                task_id=task_id,
+                phase=T24_DELEGATION_PHASE,
+                subject_id=candidate.candidate_key,
+                run_id=run_id,
+                workflow_id=workflow_id,
+                requested_model=K3_MODEL_REF,
+                effective_model=K3_MODEL_REF,
+                status=DelegationStatus.DEFERRED_BUDGET,
+                error_class=error_class,
+                started_at=utc_now_iso(),
+            )
+    else:
+        spawn_timeout_1 = time_budget_seconds
     # Issue #112 P0-A: one dispatch-id per physical occurrence,
     # persisted BEFORE any spawn — the OpenClaw session identity is
     # derived from (task_id, dispatch-id, attempt), so no later
@@ -1064,7 +1137,9 @@ def delegate_t24_candidate(
         workflow_id=workflow_id,
         candidate=candidate,
         research_dir=research_dir,
-        time_budget_seconds=time_budget_seconds,
+        # R1 blocker 2: the envelope is truthful about the ACTUAL
+        # budget-clamped execution window, not the nominal request.
+        time_budget_seconds=spawn_timeout_1,
         now=now,
         dispatch_id=dispatch_id,
     )
@@ -1117,7 +1192,7 @@ def delegate_t24_candidate(
         spawn = spawn_specialist
     deadline_ts = candidate.kickoff_utc.timestamp() - 60
     outcome = _spawn_wrapped(
-        spawn, task_id, message_path, time_budget_seconds,
+        spawn, task_id, message_path, spawn_timeout_1,
         attempt=1, dispatch_id=dispatch_id,
     )
     # Issue #112 R3: a proven mid-session K3→GLM native provider
@@ -1358,6 +1433,24 @@ def delegate_t24_candidate(
                 validation_result = "invalid"
                 error_class = "schema_invalid_retry_already_used"
                 break
+            # Issue #116 R1 blocker 2: re-check the whole-run budget
+            # right BEFORE the retry spawn — attempt-1's execution time
+            # has already been charged against it. Insufficient (or
+            # unavailable) remaining budget means NO retry this
+            # occurrence: fail closed pending (terminal row below), the
+            # next occurrence re-attempts from the durable checkpoint.
+            if budget_probe is not None:
+                spawn_timeout_2 = clamp_spawn_timeout(
+                    requested_timeout_seconds=time_budget_seconds,
+                    remaining=budget_probe(),
+                )
+                if spawn_timeout_2 is None:
+                    terminal_status = DelegationStatus.COMPLETED_INVALID
+                    validation_result = "invalid"
+                    error_class = "schema_invalid_retry_budget_exhausted"
+                    break
+            else:
+                spawn_timeout_2 = time_budget_seconds
             # R3 P1-3: the retry is durable IN-FLIGHT work — a SPAWNED
             # retry row keeps the task dangling (reconcilable by the
             # receipt gate) until its terminal accounting lands. It is
@@ -1391,7 +1484,7 @@ def delegate_t24_candidate(
                 workflow_id=workflow_id,
                 candidate=candidate,
                 research_dir=research_dir,
-                time_budget_seconds=time_budget_seconds,
+                time_budget_seconds=spawn_timeout_2,
                 now=now,
                 model_ref=GLM_FALLBACK_MODEL_REF,
                 attempt=2,
@@ -1426,7 +1519,7 @@ def delegate_t24_candidate(
                 spawn,
                 task_id,
                 message_path,
-                time_budget_seconds,
+                spawn_timeout_2,
                 model_override=GLM_FALLBACK_MODEL_REF,
                 attempt=2,
                 dispatch_id=dispatch_id,

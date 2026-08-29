@@ -73,6 +73,12 @@ class DelegationStatus(StrEnum):
     FAILED_PROVIDER = "failed_provider"
     TIMED_OUT = "timed_out"
     CANCELLED_DEADLINE = "cancelled_deadline"
+    # Issue #116 R1: the whole-run budget guard REFUSED to start this
+    # attempt (remaining budget cannot safely fit one more spawn).
+    # NOT in-flight work, never dangling: no spawn was dispatched, no
+    # terminal accounting is owed — the candidate simply stays pending
+    # and the next occurrence resumes it via checkpoint/resume.
+    DEFERRED_BUDGET = "deferred_budget"
 
 
 class FallbackLayer(StrEnum):
