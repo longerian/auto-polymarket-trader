@@ -81,6 +81,71 @@ def paper_order_idempotency_key(strategy_id: str) -> str:
     return f"paper-fill:{strategy_id}"
 
 
+def existing_paper_order(
+    storage: Any, *, idempotency_key: str
+) -> Any:
+    """The persisted canonical paper order for a deterministic key.
+
+    R10 (final review blocker): recovery-first retry. Before a retry
+    of the SAME deterministic lineage re-runs the risk/count gates,
+    the caller asks whether the immutable commitment is ALREADY on
+    the books — an existing row means the retry is a RECOVERY of a
+    crashed-but-committed order, not a new risk commitment.
+    """
+    return storage.conn.execute(
+        "SELECT id, strategy_id, status, remote_order_id, payload_json"
+        " FROM orders WHERE idempotency_key = ?",
+        (idempotency_key,),
+    ).fetchone()
+
+
+def verify_paper_order_recovery(
+    row: Any,
+    *,
+    strategy_id: str,
+    outcome: str,
+    token_id: str,
+    size: Decimal,
+    limit_price: Decimal,
+    max_loss: Decimal,
+) -> None:
+    """Fail-closed content verification of an existing paper order.
+
+    A retry that reuses a lineage whose immutable content DRIFTED
+    (different outcome/token/size/limit/max-loss) must fail closed —
+    it is NOT a recovery, it is a conflicting distinct commitment
+    trying to reuse an existing identity (issue #80 R1 contract).
+    """
+    from trader.storage import StorageConflictError
+
+    if (
+        row["strategy_id"] != strategy_id
+        or row["status"] != "PAPER"
+        or not str(row["remote_order_id"] or "").startswith("paper-")
+    ):
+        raise StorageConflictError(
+            f"orders.idempotency_key reuse: existing row for strategy "
+            f"{strategy_id!r} is not the same canonical paper order "
+            "(recovery verify failed)"
+        )
+    payload = json.loads(row["payload_json"])
+    expected = {
+        "outcome": outcome,
+        "token_id": token_id,
+        "side": "BUY",
+        "size": str(size),
+        "limit_price": str(limit_price),
+        "max_loss": str(max_loss),
+    }
+    for field, value in expected.items():
+        if str(payload.get(field)) != value:
+            raise StorageConflictError(
+                f"orders payload field {field!r} drifted for strategy "
+                f"{strategy_id!r}: existing {payload.get(field)!r} != "
+                f"retried {value!r} (recovery verify failed)"
+            )
+
+
 def paper_order_payload(
     *,
     strategy_id: str,

@@ -1452,7 +1452,13 @@ def _finalize_candidate(
         # "recommend" row in the dual-paper run.
         if v2_enabled and conservative_strategy is not None:
             from trader.models import Outcome as _Outcome
-            from trader.paper_execution import record_paper_order_and_fill
+            from trader.paper_execution import (
+                existing_paper_order,
+                paper_fill_quote,
+                paper_order_idempotency_key,
+                record_paper_order_and_fill,
+                verify_paper_order_recovery,
+            )
             from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
             from trader.strategy_versions import ImplementationGeneration
 
@@ -1478,91 +1484,124 @@ def _finalize_candidate(
                     )
                 _size = conservative.target_size
                 _max_loss = conservative.max_loss
-                # R7 (PR #118, item 2): the v1.1.1 baseline paper book
-                # is an ISOLATED generation-scoped risk book (same
-                # shape as the v2 challenger book): only V1_PAPER_BASELINE
-                # commitments consume it — never the v2 experiment
-                # budget and never the real portfolio authority.
-                _v2cfg = config.strategy_v2
-                _risk = evaluate_risk_v2(
+                # R10 (final review blocker): recovery-first retry.
+                # If the deterministic paper commitment for THIS
+                # lineage is ALREADY on the books (order landed, plan
+                # write crashed), the retry is a RECOVERY: verify the
+                # immutable content, then land the idempotent write
+                # below WITHOUT re-running the risk/count gates —
+                # the existing commitment already consumed them, and
+                # re-evaluating would count the SAME max_loss/order
+                # against itself (wrong cap block near the amount
+                # cap / breaker trip at the 200/day high-water
+                # mark). Content drift fails closed; only a DISTINCT
+                # new commitment walks the gates.
+                _existing_paper = existing_paper_order(
                     storage,
-                    market_id=candidate.market_id,
-                    proposed_max_loss=_max_loss,
-                    day=now.date(),
-                    caps=RiskCapsV2(
-                        per_market_cap_usd=_v2cfg.per_market_cap_usd,
-                        daily_originated_cap_usd=(
-                            _v2cfg.daily_originated_cap_usd
-                        ),
-                        unresolved_cap_usd=_v2cfg.unresolved_cap_usd,
-                    ),
-                    generation=(
-                        ImplementationGeneration.V1_PAPER_BASELINE.value
+                    idempotency_key=paper_order_idempotency_key(
+                        conservative.strategy_id
                     ),
                 )
-                if not _risk.ok:
-                    return DailyCandidateDecision(
-                        candidate_key=candidate.candidate_key,
-                        market_id=candidate.market_id,
-                        match=match,
-                        research_status="accepted",
-                        research=research,
-                        decision="no_trade",
-                        blockers=(
-                            "v1 paper risk book blocked",
-                            *_risk.reasons,
-                        ),
-                        strategies=comparison_tuple,
-                        recommended_strategy_id=None,
+                if _existing_paper is not None:
+                    _recovery_token_id, _ = paper_fill_quote(
+                        market, _outcome
                     )
-                # R8 (PR #118, P1-2): the SAME generation-scoped
-                # operational runaway breaker as the v2 book (#110
-                # acceptance 7): order count is NOT an economic gate —
-                # it detects duplicate submissions / scheduler loops
-                # — and it fails CLOSED with a durable diagnostic.
-                from trader.risk_v2 import (
-                    check_order_circuit_breaker,
-                    generation_order_count,
-                )
-
-                _orders_today = generation_order_count(
-                    storage,
-                    now.date(),
-                    generation=(
-                        ImplementationGeneration.V1_PAPER_BASELINE.value
-                    ),
-                )
-                _breaker_ok, _breaker_reason = check_order_circuit_breaker(
-                    "paper", orders_today=_orders_today
-                )
-                if not _breaker_ok:
-                    try:
-                        storage.record_audit(
-                            "order_circuit_breaker",
-                            {
-                                "book": "v1_1_1_paper_baseline",
-                                "orders_today": _orders_today,
-                                "reason": _breaker_reason,
-                            },
-                            now,
+                    verify_paper_order_recovery(
+                        _existing_paper,
+                        strategy_id=conservative.strategy_id,
+                        outcome=_outcome.value,
+                        token_id=_recovery_token_id,
+                        size=_size,
+                        limit_price=conservative.limit_price,
+                        max_loss=_max_loss,
+                    )
+                else:
+                    # R7 (PR #118, item 2): the v1.1.1 baseline paper book
+                    # is an ISOLATED generation-scoped risk book (same
+                    # shape as the v2 challenger book): only V1_PAPER_BASELINE
+                    # commitments consume it — never the v2 experiment
+                    # budget and never the real portfolio authority.
+                    _v2cfg = config.strategy_v2
+                    _risk = evaluate_risk_v2(
+                        storage,
+                        market_id=candidate.market_id,
+                        proposed_max_loss=_max_loss,
+                        day=now.date(),
+                        caps=RiskCapsV2(
+                            per_market_cap_usd=_v2cfg.per_market_cap_usd,
+                            daily_originated_cap_usd=(
+                                _v2cfg.daily_originated_cap_usd
+                            ),
+                            unresolved_cap_usd=_v2cfg.unresolved_cap_usd,
+                        ),
+                        generation=(
+                            ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                    )
+                    if not _risk.ok:
+                        return DailyCandidateDecision(
+                            candidate_key=candidate.candidate_key,
+                            market_id=candidate.market_id,
+                            match=match,
+                            research_status="accepted",
+                            research=research,
+                            decision="no_trade",
+                            blockers=(
+                                "v1 paper risk book blocked",
+                                *_risk.reasons,
+                            ),
+                            strategies=comparison_tuple,
+                            recommended_strategy_id=None,
                         )
-                    except Exception:  # noqa: BLE001 — diagnostic
-                        pass
-                    return DailyCandidateDecision(
-                        candidate_key=candidate.candidate_key,
-                        market_id=candidate.market_id,
-                        match=match,
-                        research_status="accepted",
-                        research=research,
-                        decision="no_trade",
-                        blockers=(
-                            "v1 paper book operational circuit breaker "
-                            "fail-closed",
-                            _breaker_reason or "",
-                        ),
-                        strategies=comparison_tuple,
-                        recommended_strategy_id=None,
+                    # R8 (PR #118, P1-2): the SAME generation-scoped
+                    # operational runaway breaker as the v2 book (#110
+                    # acceptance 7): order count is NOT an economic gate —
+                    # it detects duplicate submissions / scheduler loops
+                    # — and it fails CLOSED with a durable diagnostic.
+                    from trader.risk_v2 import (
+                        check_order_circuit_breaker,
+                        generation_order_count,
                     )
+
+                    _orders_today = generation_order_count(
+                        storage,
+                        now.date(),
+                        generation=(
+                            ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                    )
+                    _breaker_ok, _breaker_reason = check_order_circuit_breaker(
+                        "paper", orders_today=_orders_today
+                    )
+                    if not _breaker_ok:
+                        try:
+                            storage.record_audit(
+                                "order_circuit_breaker",
+                                {
+                                    "book": "v1_1_1_paper_baseline",
+                                    "orders_today": _orders_today,
+                                    "reason": _breaker_reason,
+                                },
+                                now,
+                            )
+                        except Exception:  # noqa: BLE001 — diagnostic
+                            pass
+                        return DailyCandidateDecision(
+                            candidate_key=candidate.candidate_key,
+                            market_id=candidate.market_id,
+                            match=match,
+                            research_status="accepted",
+                            research=research,
+                            decision="no_trade",
+                            blockers=(
+                                "v1 paper book operational circuit breaker "
+                                "fail-closed",
+                                _breaker_reason or "",
+                            ),
+                            strategies=comparison_tuple,
+                            recommended_strategy_id=None,
+                        )
+
                 record_paper_order_and_fill(
                     storage,
                     config=config,

@@ -292,71 +292,102 @@ def run_v2_decision(
             decision_ts=decision_ts,
         )
 
-    # R5 (PR #118 P1-3): the generation-scoped operational breaker
-    # REALLY guards the v2 paper book — order count is not an economic
-    # gate (risk_v2 below owns that), it is the runaway kill switch:
-    # duplicate submissions / scheduler loops / strategy explosion
-    # fail CLOSED with a durable diagnostic.
-    from trader.risk_v2 import (
-        check_order_circuit_breaker,
-        generation_order_count,
-    )
+    # R10 (final review blocker): recovery-first retry. A retry of
+    # the SAME deterministic lineage whose canonical commitment is
+    # ALREADY on the books (commitment landed, Executed projection
+    # crashed) must NOT re-run the risk/count gates against itself —
+    # the existing commitment already consumed them, and re-evaluating
+    # would double-count the max_loss (amount-cap false block) and
+    # trip the 200/day breaker at the high-water mark. Existence +
+    # canonical paper identity are verified here; the FULL immutable
+    # content verification (and fail-closed drift rejection) stays in
+    # record_v2_paper_commitment. Only a DISTINCT new lineage walks
+    # the gates below.
+    from trader.paper_execution import existing_paper_order
+    from trader.strategy_versions import EDGE_SIZED_V2_ID_PREFIX
 
-    orders_today = generation_order_count(
+    lineage_key = f"{research_run_id}:{market.market_id}:{selected.value}"
+    _existing_order = existing_paper_order(
         storage,
-        decision_ts.date(),
-        generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+        idempotency_key=f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}",
     )
-    breaker_ok, breaker_reason = check_order_circuit_breaker(
-        "paper", orders_today=orders_today
-    )
-    if not breaker_ok:
-        try:
-            storage.record_audit(
-                "order_circuit_breaker",
-                {
-                    "book": "edge_sized_v2_paper",
-                    "orders_today": orders_today,
-                    "reason": breaker_reason,
-                },
-                decision_ts,
-            )
-        except Exception:  # noqa: BLE001 — diagnostic best-effort
-            pass
+    if _existing_order is not None and (
+        _existing_order["status"] != "PAPER"
+        or not str(_existing_order["remote_order_id"] or "").startswith(
+            "paper-"
+        )
+    ):
         raise V2PipelineError(
-            "v2 paper book operational circuit breaker fail-closed: "
-            f"{breaker_reason}"
+            f"existing order for v2 lineage {lineage_key!r} is not a "
+            "canonical paper commitment (recovery verify failed)"
+        )
+    _commitment_recovery = _existing_order is not None
+    if not _commitment_recovery:
+        # R5 (PR #118 P1-3): the generation-scoped operational breaker
+        # REALLY guards the v2 paper book — order count is not an economic
+        # gate (risk_v2 below owns that), it is the runaway kill switch:
+        # duplicate submissions / scheduler loops / strategy explosion
+        # fail CLOSED with a durable diagnostic.
+        from trader.risk_v2 import (
+            check_order_circuit_breaker,
+            generation_order_count,
         )
 
-    # 9. risk v2 hard gate (fail-closed, pre-submit authority).
-    #    R4: the evaluation is GENERATION-SCOPED — only EDGE_SIZED_V2
-    #    commitments consume the v2 challenger book, so the v1/v2
-    #    head-to-head can never depend on execution order.
-    caps = RiskCapsV2(
-        per_market_cap_usd=v2.per_market_cap_usd,
-        daily_originated_cap_usd=v2.daily_originated_cap_usd,
-        unresolved_cap_usd=v2.unresolved_cap_usd,
-    )
-    risk_decision = evaluate_risk_v2(
-        storage,
-        market_id=market.market_id,
-        proposed_max_loss=sized.max_loss,
-        day=decision_ts.date(),
-        caps=caps,
-        generation=ImplementationGeneration.EDGE_SIZED_V2.value,
-    )
-    if not risk_decision.ok:
-        return V2Decision(
-            market_id=market.market_id,
-            status="risk_blocked",
-            selected_outcome=selected.value,
-            reasons=risk_decision.reasons,
-            net_edge=best.net_edge,
-            size=sized.size,
-            max_loss=sized.max_loss,
-            forecast_id=forecast_id,
-            decision_ts=decision_ts,
+        orders_today = generation_order_count(
+            storage,
+            decision_ts.date(),
+            generation=ImplementationGeneration.EDGE_SIZED_V2.value,
         )
+        breaker_ok, breaker_reason = check_order_circuit_breaker(
+            "paper", orders_today=orders_today
+        )
+        if not breaker_ok:
+            try:
+                storage.record_audit(
+                    "order_circuit_breaker",
+                    {
+                        "book": "edge_sized_v2_paper",
+                        "orders_today": orders_today,
+                        "reason": breaker_reason,
+                    },
+                    decision_ts,
+                )
+            except Exception:  # noqa: BLE001 — diagnostic best-effort
+                pass
+            raise V2PipelineError(
+                "v2 paper book operational circuit breaker fail-closed: "
+                f"{breaker_reason}"
+            )
+
+        # 9. risk v2 hard gate (fail-closed, pre-submit authority).
+        #    R4: the evaluation is GENERATION-SCOPED — only EDGE_SIZED_V2
+        #    commitments consume the v2 challenger book, so the v1/v2
+        #    head-to-head can never depend on execution order.
+        caps = RiskCapsV2(
+            per_market_cap_usd=v2.per_market_cap_usd,
+            daily_originated_cap_usd=v2.daily_originated_cap_usd,
+            unresolved_cap_usd=v2.unresolved_cap_usd,
+        )
+        risk_decision = evaluate_risk_v2(
+            storage,
+            market_id=market.market_id,
+            proposed_max_loss=sized.max_loss,
+            day=decision_ts.date(),
+            caps=caps,
+            generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+        )
+        if not risk_decision.ok:
+            return V2Decision(
+                market_id=market.market_id,
+                status="risk_blocked",
+                selected_outcome=selected.value,
+                reasons=risk_decision.reasons,
+                net_edge=best.net_edge,
+                size=sized.size,
+                max_loss=sized.max_loss,
+                forecast_id=forecast_id,
+                decision_ts=decision_ts,
+            )
 
     # 10. v2 paper execution — SAME-CALIBER semantics as the v1
     # paper path (R4): the fill is the executable best ask observed
@@ -389,7 +420,7 @@ def run_v2_decision(
         research_payload_json=research.model_dump_json(),
         market_id=market.market_id,
         research_run_id=research_run_id,
-        lineage_key=f"{research_run_id}:{market.market_id}:{selected.value}",
+        lineage_key=lineage_key,
         decision_ts=decision_ts,
         snapshot_ts=join.snapshot_ts,
         outcome=selected.value,
@@ -407,7 +438,7 @@ def run_v2_decision(
         decision_ts=decision_ts,
         snapshot_ts=join.snapshot_ts,
         snapshot_id=snapshot_id,
-        lineage_key=f"{research_run_id}:{market.market_id}:{selected.value}",
+        lineage_key=lineage_key,
         outcome=selected.value,
         planned_entry_cost=best.entry_cost,
         net_edge=best.net_edge,

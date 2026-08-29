@@ -196,7 +196,8 @@ def test_p0_1_v1_baseline_untouched_when_v2_disabled() -> None:
 # ---------------------------------------------------------------------------
 
 
-def _run_v2(tmp_path, storage, *, market, research=None, config=None):
+def _run_v2(tmp_path, storage, *, market, research=None, config=None,
+            research_run_id="run-1"):
     return run_v2_decision(
         config=config or _config(
             per_market_cap_usd=6, daily_originated_cap_usd=6,
@@ -207,7 +208,7 @@ def _run_v2(tmp_path, storage, *, market, research=None, config=None):
         market=market,
         research_artifact=research
         or dict(RESEARCH_V2, market_id=market.market_id),
-        research_run_id="run-1",
+        research_run_id=research_run_id,
         provenance=PROVENANCE,
         decision_ts=NOW,
         snapshot_ts=SNAPSHOT_TS,
@@ -235,9 +236,14 @@ def test_p0_3_sequential_v2_decisions_accumulate_to_caps(tmp_path) -> None:
     ).fetchall()
     assert len(rows) == 1
 
-    # 2nd decision, SAME market: the 1st is now visible through the
-    # canonical orders JOIN strategies SSOT -> per-market cap blocks.
-    second = _run_v2(tmp_path, storage, market=_market("m1"))
+    # 2nd decision, SAME market, DISTINCT lineage (a different research
+    # run): the 1st is now visible through the canonical orders JOIN
+    # strategies SSOT -> per-market cap blocks. (R10: a same-lineage
+    # re-run is an idempotent RECOVERY, never a new risk commitment —
+    # covered by test_issue110_r10_recovery.)
+    second = _run_v2(
+        tmp_path, storage, market=_market("m1"), research_run_id="run-2"
+    )
     assert second.status == "risk_blocked"
     assert any("per-market" in r for r in second.reasons)
 

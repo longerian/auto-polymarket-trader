@@ -72,6 +72,9 @@ class FakeOrdersConn:
 
     def execute(self, sql, params=()):
         rows = self._rows
+        # R10 recovery-first lookup: no existing paper commitment
+        if "idempotency_key = ?" in sql:
+            rows = []
         if "substr(orders.created_at, 1, 10) = ?" in sql:
             rows = [r for r in rows if r["created_at"][:10] == params[0]]
         if "strategies.market_id = ?" in sql:
