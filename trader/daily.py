@@ -445,6 +445,21 @@ def finalize_daily_run(
     v2_enabled = bool(
         getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
     )
+    # R5 (PR #118 P0-4): snapshot identity is resolved ONCE per
+    # candidate at finalize start and the SAME frozen
+    # (snapshot_id, captured_at, market) object is threaded into the
+    # v1 derive+persist AND the v2 pipeline. No path below may
+    # re-resolve "latest" — a concurrent/mid-run snapshot write can
+    # never fork the two books onto different prices.
+    frozen_snapshots: dict[str, tuple[int, datetime, FootballMarket] | None] = {}
+    if v2_enabled:
+        for candidate in manifest.candidates:
+            try:
+                frozen_snapshots[candidate.candidate_key] = (
+                    storage.latest_market_snapshot(candidate.market_id)
+                )
+            except LookupError:
+                frozen_snapshots[candidate.candidate_key] = None
     decisions = tuple(
         _finalize_candidate(
             storage=storage,
@@ -459,6 +474,7 @@ def finalize_daily_run(
             research_folder="research",
             strategy_infix=strategy_infix,
             v2_enabled=v2_enabled,
+            frozen_snapshot=frozen_snapshots.get(candidate.candidate_key),
         )
         for candidate in manifest.candidates
     )
@@ -487,6 +503,7 @@ def finalize_daily_run(
                     run_dir=run_dir,
                     manifest=manifest,
                     now=now,
+                    frozen_snapshots=frozen_snapshots,
                 ),
                 indent=2,
                 sort_keys=True,
@@ -697,6 +714,8 @@ def _run_v2_decisions(
     run_dir: Path,
     manifest: "DailyManifest",
     now: datetime,
+    frozen_snapshots: dict[str, tuple[int, datetime, FootballMarket] | None]
+    | None = None,
 ) -> list[dict[str, Any]]:
     """R2 (PR #118 P0-2) + R4: run the REAL v2 challenger pipeline from
     the daily finalize entrypoint for every candidate whose frozen
@@ -736,14 +755,14 @@ def _run_v2_decisions(
             entry["reason"] = f"not-a-v2-artifact: {type(exc).__name__}"
             continue
         try:
-            # R4 exact snapshot identity: the market (quotes) AND the
-            # recorded snapshot_ts/snapshot_id come from the SAME
-            # persisted row — never manifest quotes + a latest ts.
-            (
-                snapshot_id,
-                snapshot_ts,
-                market,
-            ) = storage.latest_market_snapshot(candidate.market_id)
+            # R5 (PR #118 P0-4): the market (quotes) AND the recorded
+            # snapshot_ts/snapshot_id come from the SAME persisted row
+            # — the snapshot FROZEN once at finalize start and shared
+            # with the v1 baseline. Never re-resolved here.
+            frozen = (frozen_snapshots or {}).get(candidate.candidate_key)
+            if frozen is None:
+                raise LookupError("frozen snapshot unavailable")
+            snapshot_id, snapshot_ts, market = frozen
         except LookupError:
             entry["status"] = "skipped"
             entry["reason"] = "no-saved-market-snapshot"
@@ -830,6 +849,7 @@ def _finalize_candidate(
     research_folder: str,
     strategy_infix: str,
     v2_enabled: bool = False,
+    frozen_snapshot: tuple[int, datetime, FootballMarket] | None = None,
 ) -> DailyCandidateDecision:
     match = f"{candidate.home_team} vs {candidate.away_team}"
     research_path = run_dir / research_folder / f"{candidate.candidate_key}.json"
@@ -885,19 +905,18 @@ def _finalize_candidate(
                     match,
                     f"v2 research invalid: {type(exc).__name__}",
                 )
-            try:
-                # exact snapshot identity: baseline and challenger
-                # restore the market from the SAME persisted snapshot
-                # row (quotes + timestamp + id together)
-                _, _, market = storage.latest_market_snapshot(
-                    candidate.market_id
-                )
-            except LookupError:
+            # R5 (PR #118 P0-4): the baseline restores the market from
+            # the SAME frozen persisted snapshot row (quotes +
+            # timestamp + id together) resolved ONCE at finalize start
+            # and shared with the v2 challenger — never a re-resolved
+            # "latest".
+            if frozen_snapshot is None:
                 return _invalid_research_decision(
                     candidate,
                     match,
                     "no saved market snapshot for the dual-paper join",
                 )
+            _, _, market = frozen_snapshot
             research = derive_v1_research(research_v2, market)
 
     if research is None:
@@ -1025,6 +1044,9 @@ def _finalize_candidate(
                     definition=definition,
                     code_revision=strategy_code_revision(
                         definition,
+                    ),
+                    market_snapshot_id=(
+                        frozen_snapshot[0] if frozen_snapshot else None
                     ),
                 )
                 saved_strategy_ids.append(strategy_id)

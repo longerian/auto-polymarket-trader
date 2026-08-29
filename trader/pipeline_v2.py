@@ -362,6 +362,7 @@ def run_v2_decision(
         max_loss=sized.max_loss,
         fill_price=fill_price,
         fee=paper_fee,
+        snapshot_id=snapshot_id,
     )
     executed_id = ledgers.record_executed(
         market_id=market.market_id,

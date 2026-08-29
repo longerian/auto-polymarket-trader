@@ -270,6 +270,7 @@ class Storage:
         *,
         definition: StrategyDefinitionConfig | None = None,
         code_revision: str | None = None,
+        market_snapshot_id: int | None = None,
     ) -> None:
         if definition is None:
             definition = (
@@ -309,16 +310,41 @@ class Storage:
                 or registered["parameters_json"] != parameters_json
             ):
                 raise ValueError("strategy definition does not match registry")
-            snapshot = conn.execute(
-                """
-                SELECT id FROM market_snapshots
-                WHERE market_id = ?
-                ORDER BY captured_at DESC, id DESC LIMIT 1
-                """,
-                (candidate.market_id,),
-            ).fetchone()
-            if snapshot is None:
-                raise LookupError("strategy requires a saved market snapshot")
+            # R5 (PR #118 P0-4): the caller may pass the FROZEN
+            # snapshot id resolved once at finalize start. When given,
+            # it is VERIFIED (same market) and used verbatim — the
+            # strategy can never be silently bound to a "latest"
+            # snapshot it did not actually use. Only when omitted does
+            # this fall back to the historical latest-row resolution.
+            if market_snapshot_id is not None:
+                snapshot = conn.execute(
+                    """
+                    SELECT id, market_id FROM market_snapshots
+                    WHERE id = ?
+                    """,
+                    (market_snapshot_id,),
+                ).fetchone()
+                if snapshot is None or snapshot["market_id"] != (
+                    candidate.market_id
+                ):
+                    raise ValueError(
+                        "frozen market snapshot "
+                        f"{market_snapshot_id} does not exist for market "
+                        f"{candidate.market_id}"
+                    )
+            else:
+                snapshot = conn.execute(
+                    """
+                    SELECT id FROM market_snapshots
+                    WHERE market_id = ?
+                    ORDER BY captured_at DESC, id DESC LIMIT 1
+                    """,
+                    (candidate.market_id,),
+                ).fetchone()
+                if snapshot is None:
+                    raise LookupError(
+                        "strategy requires a saved market snapshot"
+                    )
             # Issue #80: same idempotency rationale as save_research above.
             cursor = conn.execute(
                 """
@@ -1181,6 +1207,7 @@ class Storage:
         max_loss: Decimal,
         fill_price: Decimal | None = None,
         fee: Decimal | None = None,
+        snapshot_id: int | None = None,
     ) -> None:
         """Insert-or-verify the canonical v2 paper risk commitment.
 
@@ -1200,26 +1227,46 @@ class Storage:
         )
 
         generation = ImplementationGeneration.EDGE_SIZED_V2.value
-        # R4 exact snapshot identity: reuse the EXACT persisted snapshot
-        # row the decision read (same market/captured_at/payload) —
-        # never insert a duplicate row that would fork the identity.
         payload_json = market.model_copy(
             update={"kickoff_at": _utc_datetime(market.kickoff_at)}
         ).model_dump_json()
-        existing = self.conn.execute(
-            """
-            SELECT id FROM market_snapshots
-            WHERE market_id = ? AND captured_at = ? AND payload_json = ?
-            ORDER BY id LIMIT 1
-            """,
-            (market_id, _normalize_timestamp(snapshot_ts), payload_json),
-        ).fetchone()
-        if existing is not None:
-            snapshot_id = int(existing["id"])
+        # R5 (PR #118 P0-4): the caller passes the FROZEN snapshot id
+        # resolved once at finalize start. It is VERIFIED (same
+        # market + captured_at) and used verbatim — never inserted
+        # again, never re-resolved as "latest". The fallback
+        # (id not given) keeps the historical find-or-insert by exact
+        # content for non-finalize callers.
+        if snapshot_id is not None:
+            row = self.conn.execute(
+                """
+                SELECT id, market_id, captured_at FROM market_snapshots
+                WHERE id = ?
+                """,
+                (snapshot_id,),
+            ).fetchone()
+            if row is None or row["market_id"] != market_id or (
+                row["captured_at"] != _normalize_timestamp(snapshot_ts)
+            ):
+                raise ValueError(
+                    f"frozen market snapshot {snapshot_id} does not "
+                    f"match market {market_id} at "
+                    f"{_normalize_timestamp(snapshot_ts)}"
+                )
         else:
-            snapshot_id = self.save_market_snapshot(
-                market, captured_at=snapshot_ts
-            )
+            existing = self.conn.execute(
+                """
+                SELECT id FROM market_snapshots
+                WHERE market_id = ? AND captured_at = ? AND payload_json = ?
+                ORDER BY id LIMIT 1
+                """,
+                (market_id, _normalize_timestamp(snapshot_ts), payload_json),
+            ).fetchone()
+            if existing is not None:
+                snapshot_id = int(existing["id"])
+            else:
+                snapshot_id = self.save_market_snapshot(
+                    market, captured_at=snapshot_ts
+                )
         research_id = f"{EDGE_SIZED_V2_ID_PREFIX}{research_run_id}:{market_id}"
         strategy_id = f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}"
         order_key = f"{EDGE_SIZED_V2_ID_PREFIX}{lineage_key}"
