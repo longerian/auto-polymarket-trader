@@ -84,13 +84,18 @@ class FakeOrdersConn:
 
 class FakeStorage:
     """Only the surface ``evaluate_risk_v2`` touches (same double the
-    risk-ordering suite uses)."""
+    risk-ordering suite uses). R2: plus a no-op canonical-commitment
+    sink (the SSOT regression suite uses the real Storage)."""
 
     def __init__(self, *, rows=()):
         self.conn = FakeOrdersConn(list(rows))
+        self.commitments: list[dict] = []
 
     def risk_totals(self, _day):
         return (Decimal("0"), Decimal("0"))
+
+    def record_v2_paper_commitment(self, **kwargs):
+        self.commitments.append(kwargs)
 
 
 def _market(*, home_bid="0.38", home_ask="0.42", draw_bid="0.27",
@@ -129,12 +134,14 @@ def _config(**v2_overrides) -> AppConfig:
     )
     from trader.models import ExecutionMode
 
+    overrides = {"enabled": True}
+    overrides.update(v2_overrides)
     return AppConfig(
         risk=RiskConfig(),
         trading={"mode": ExecutionMode.AUTO, "strategy_mode": "conservative"},
         auto_trading=AutoTradingConfig(enabled=True),
         competitions=CompetitionConfig(codes=("mex",)),
-        strategy_v2=StrategyV2Config(**v2_overrides),
+        strategy_v2=StrategyV2Config(**overrides),
     )
 
 
@@ -165,15 +172,28 @@ def test_v2_disabled_by_default_keeps_v111_baseline() -> None:
     # Blocker 2 scope guard: v2 is a dual-track pipeline NEXT TO the
     # unchanged v1.1.1 baseline; the flag defaults OFF.
     assert StrategyV2Config().enabled is False
-    assert _config().strategy_v2.enabled is False
+    assert _config().strategy_v2.enabled is True  # pipeline tests opt in
+
+
+def test_r2_v2_disabled_pipeline_fails_closed(tmp_path) -> None:
+    # R2 (PR #118 P0-1): enabled=False must NEVER produce a v2 paper
+    # order — the pipeline entry point itself fails closed.
+    with pytest.raises(V2PipelineError, match="disabled"):
+        _run(tmp_path, config=_config(enabled=False))
 
 
 def test_full_pipeline_paper_order_from_disk_artifact(tmp_path) -> None:
-    decision = _run(tmp_path, artifact=_artifact(tmp_path))
+    storage = FakeStorage()
+    decision = _run(tmp_path, artifact=_artifact(tmp_path), storage=storage)
     assert decision.status == "paper_order"
     assert decision.selected_outcome == "home"
     assert decision.net_edge is not None and decision.net_edge > 0
     assert decision.max_loss is not None and decision.max_loss > 0
+    # R2 (PR #118 P0-3): the paper execution also lands a canonical
+    # v2 risk commitment (single risk SSOT — see the SSOT regression
+    # suite which runs this against the REAL Storage).
+    assert len(storage.commitments) == 1
+    assert storage.commitments[0]["max_loss"] == decision.max_loss
 
     ledgers = LedgerStore(tmp_path / "ledgers.sqlite3")
     forecast = ledgers.forecast_records(market_id="m-001")
@@ -298,7 +318,7 @@ def test_settlement_hook_respects_default_off_flag(tmp_path) -> None:
     # default: enabled=False -> hook is a no-op even after resolution
     # (use the REAL ledgers db so a bug would be visible)
     hook2 = StrategyV2SettlementHook(
-        _config(),
+        _config(enabled=False),
         LedgerStore(tmp_path / "ledgers.sqlite3"),
     )
     hook2.on_market_resolved("m-001", "home")

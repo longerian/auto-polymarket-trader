@@ -86,8 +86,8 @@ def _passes_projection(payload: dict) -> tuple[bool, str | None]:
     total = values["home"] + values["draw"] + values["away"]
     if abs(total - Decimal(1)) > tolerance:
         return False, "sum≈1 (declared x-runtime-constraints.sum)"
-    if declared["ties"]["policy"] == "fail-closed" and len(set(values.values())) != 3:
-        return False, "tie fail-closed (declared x-runtime-constraints.ties)"
+    # R2 (PR #118 P1-3): ties are NOT a runtime constraint anymore —
+    # tied distributions are valid samples; nothing else to check.
     # enums declared in the schema (confidence, top-level types)
     for key, node in schema["properties"].items():
         if "enum" in node and payload.get(key) not in node["enum"]:
@@ -134,7 +134,10 @@ def test_schema_declares_runtime_only_constraints_from_same_source() -> None:
     fp = _schema()["properties"]["forecast_probabilities"]
     assert fp["x-runtime-constraints"] == RUNTIME_ONLY_CONSTRAINTS
     assert RUNTIME_ONLY_CONSTRAINTS["sum"]["tolerance"] == "0.001"
-    assert RUNTIME_ONLY_CONSTRAINTS["ties"]["policy"] == "fail-closed"
+    # R2 (PR #118 P1-3): the tie fail-closed runtime constraint is
+    # REMOVED — ties are valid samples, ranking is deterministic.
+    assert "ties" not in RUNTIME_ONLY_CONSTRAINTS
+    assert "ties" not in fp["x-runtime-constraints"]
     assert "x-runtime-constraints" in fp["description"]
 
 
@@ -143,14 +146,15 @@ def test_validator_rejection_messages_carry_same_source_tags() -> None:
         ResearchAssessmentV2.model_validate(
             _mutate(forecast_probabilities__home="0.6")
         )
-    with pytest.raises(ValidationError, match=r"x-runtime-constraints:ties"):
-        ResearchAssessmentV2.model_validate(
-            _mutate(
-                forecast_probabilities__home="0.5",
-                forecast_probabilities__draw="0.5",
-                forecast_probabilities__away="0",
-            )
+    # R2 (PR #118 P1-3): tied distributions no longer raise at all
+    tied = ResearchAssessmentV2.model_validate(
+        _mutate(
+            forecast_probabilities__home="0.5",
+            forecast_probabilities__draw="0.5",
+            forecast_probabilities__away="0",
         )
+    )
+    assert tied.derived_ranking()[0] is not None
 
 
 @pytest.mark.parametrize("name,payload", CORPUS, ids=[n for n, _ in CORPUS])

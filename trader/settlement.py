@@ -20,8 +20,19 @@ class SettlementService:
         self.public = public
 
     def settle(
-        self, now: datetime, market_id: str | None = None
+        self,
+        now: datetime,
+        market_id: str | None = None,
+        strategy_v2_settlement: Any = None,
     ) -> SettlementSummary:
+        """Settle resolved markets.
+
+        R2 (PR #118 P0-2): when ``strategy_v2_settlement`` is passed
+        (production passes ``StrategyV2SettlementHook`` only when
+        ``config.strategy_v2.enabled``), the REAL resolution path also
+        invokes the v2 settlement hook after the canonical resolution
+        is saved. Default ``None`` keeps the v1.1.1 path unchanged.
+        """
         markets = self.storage.unresolved_markets(market_id)
         resolved_count = 0
         result_count = 0
@@ -35,6 +46,10 @@ class SettlementService:
                 continue
             self.storage.save_market_resolution(resolution)
             resolved_count += 1
+            if strategy_v2_settlement is not None:
+                strategy_v2_settlement.on_market_resolved(
+                    resolution.market_id, resolution.winning_outcome.value
+                )
             for stored in self.storage.strategies_for_market(
                 resolution.market_id
             ):
@@ -43,7 +58,7 @@ class SettlementService:
                         stored["payload_json"],
                         int(stored["payload_schema_version"]),
                     )
-                except ValueError as exc:
+                except (TypeError, ValueError) as exc:
                     self.storage.record_audit(
                         "strategy_payload_blocked",
                         {

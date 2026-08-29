@@ -1127,6 +1127,232 @@ class Storage:
         account = payload.get("account")
         return account if isinstance(account, dict) else None
 
+    # ------------------------------------------------------------------
+    # Issue #110 R2 (PR #118 P0-3): canonical v2 paper commitments.
+    # The v2 paper pipeline MUST land its risk commitment in the SAME
+    # canonical orders JOIN strategies tables the risk authority
+    # (trader.risk_v2) reads — a single risk SSOT. The strategy-v2
+    # ledgers.db stays as an analysis projection only. Rows carry the
+    # v2 generation/lineage marker (id prefix ``v2:``).
+    # ------------------------------------------------------------------
+
+    def record_v2_paper_commitment(
+        self,
+        *,
+        market: Any,
+        research_payload_json: str,
+        market_id: str,
+        research_run_id: str,
+        lineage_key: str,
+        decision_ts: datetime,
+        snapshot_ts: datetime,
+        outcome: str,
+        size: Decimal,
+        entry_cost: Decimal,
+        net_edge: Decimal,
+        max_loss: Decimal,
+    ) -> None:
+        """Insert-or-verify the canonical v2 paper risk commitment.
+
+        Writes markets/market_snapshots (the saved market snapshot the
+        decision used), a v2 research_runs row, a strategies row and a
+        paper ``matched`` order whose payload carries ``max_loss`` —
+        exactly the surface ``risk_v2.daily_originated_risk`` /
+        ``per_market_originated_risk`` / ``risk_totals`` read. Same
+        deterministic ids must reproduce the same content or the
+        retry fails closed (issue #80 R1 contract).
+        """
+        snapshot_id = self.save_market_snapshot(market, captured_at=snapshot_ts)
+        research_id = f"v2:{research_run_id}:{market_id}"
+        strategy_id = f"v2:{lineage_key}"
+        order_key = f"v2:{lineage_key}"
+        strategy_payload = json.dumps(
+            {
+                "generation": 2,
+                "lineage_key": lineage_key,
+                "market_id": market_id,
+                "outcome": outcome,
+                "size": str(size),
+                "entry_cost": str(entry_cost),
+                "net_edge": str(net_edge),
+                "max_loss": str(max_loss),
+            },
+            sort_keys=True,
+        )
+        order_payload = json.dumps(
+            {
+                "generation": 2,
+                "lineage_key": lineage_key,
+                "execution": "paper",
+                "outcome": outcome,
+                "size": str(size),
+                "max_loss": str(max_loss),
+            },
+            sort_keys=True,
+        )
+        with self.transaction() as conn:
+            cursor = conn.execute(
+                """
+                INSERT INTO research_runs(
+                    id, market_id, phase, created_at, assessment_json
+                ) VALUES (?, ?, 'T24', ?, ?)
+                ON CONFLICT(id) DO NOTHING
+                """,
+                (
+                    research_id,
+                    market_id,
+                    _normalize_timestamp(decision_ts),
+                    research_payload_json,
+                ),
+            )
+            if cursor.rowcount == 0:
+                existing = conn.execute(
+                    "SELECT market_id, phase, assessment_json"
+                    " FROM research_runs WHERE id = ?",
+                    (research_id,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["market_id"] != market_id
+                    or existing["phase"] != "T24"
+                    or existing["assessment_json"] != research_payload_json
+                ):
+                    raise StorageConflictError(
+                        f"research_runs.id={research_id!r} already exists "
+                        "with different content (v2 commitment)"
+                    )
+            cursor = conn.execute(
+                """
+                INSERT INTO strategies(
+                    id, research_id, market_id, mode, is_baseline, status,
+                    valid_until, payload_json, market_snapshot_id,
+                    decision_phase, created_at
+                ) VALUES (?, ?, ?, 'paper', 0, 'candidate', ?, ?, ?, 'T24', ?)
+                ON CONFLICT(id) DO NOTHING
+                """,
+                (
+                    strategy_id,
+                    research_id,
+                    market_id,
+                    _normalize_timestamp(market.kickoff_at),
+                    strategy_payload,
+                    snapshot_id,
+                    _normalize_timestamp(decision_ts),
+                ),
+            )
+            if cursor.rowcount == 0:
+                existing = conn.execute(
+                    "SELECT market_id, mode, payload_json"
+                    " FROM strategies WHERE id = ?",
+                    (strategy_id,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["market_id"] != market_id
+                    or existing["mode"] != "paper"
+                    or existing["payload_json"] != strategy_payload
+                ):
+                    raise StorageConflictError(
+                        f"strategies.id={strategy_id!r} already exists "
+                        "with different content (v2 commitment)"
+                    )
+            cursor = conn.execute(
+                """
+                INSERT INTO orders(
+                    idempotency_key, strategy_id, status, created_at,
+                    updated_at, payload_json
+                ) VALUES (?, ?, 'matched', ?, ?, ?)
+                ON CONFLICT(idempotency_key) DO NOTHING
+                """,
+                (
+                    order_key,
+                    strategy_id,
+                    _normalize_timestamp(decision_ts),
+                    _normalize_timestamp(decision_ts),
+                    order_payload,
+                ),
+            )
+            if cursor.rowcount == 0:
+                existing = conn.execute(
+                    "SELECT strategy_id, status, payload_json"
+                    " FROM orders WHERE idempotency_key = ?",
+                    (order_key,),
+                ).fetchone()
+                if (
+                    existing is None
+                    or existing["strategy_id"] != strategy_id
+                    or existing["status"] != "matched"
+                    or existing["payload_json"] != order_payload
+                ):
+                    raise StorageConflictError(
+                        f"orders.idempotency_key={order_key!r} already "
+                        "exists with different content (v2 commitment)"
+                    )
+
+    def resolve_v2_commitments(
+        self, market_id: str, *, winning_outcome: str, resolved_at: datetime
+    ) -> int:
+        """Write strategy_results for the market's v2 commitments.
+
+        Resolution releases the v2 paper exposure from the UNRESOLVED
+        portfolio cap (risk_totals); the DAILY-ORIGINATED budget is
+        deliberately never released (it is keyed on orders.created_at,
+        which settlement cannot touch — issue #110 §8.2 semantics).
+        Idempotent per strategy_id.
+        """
+        rows = self.conn.execute(
+            """
+            SELECT s.id, s.payload_json, o.payload_json AS order_payload
+            FROM strategies s
+            LEFT JOIN strategy_results r ON r.strategy_id = s.id
+            JOIN orders o ON o.strategy_id = s.id
+            WHERE s.market_id = ? AND s.id LIKE 'v2:%' AND r.strategy_id IS NULL
+            """,
+            (market_id,),
+        ).fetchall()
+        written = 0
+        for row in rows:
+            payload = json.loads(row["payload_json"])
+            outcome = payload.get("outcome")
+            hit = outcome == winning_outcome
+            size = Decimal(str(payload.get("size", "0")))
+            entry_cost = Decimal(str(payload.get("entry_cost", "0")))
+            pnl = (size - entry_cost * size) if hit else -(entry_cost * size)
+            with self.transaction() as conn:
+                conn.execute(
+                    """
+                    INSERT INTO strategy_results(
+                        strategy_id, market_id, resolved_at, winning_outcome,
+                        decision_hit, decision_return_per_share,
+                        execution_status, executed_shares, executed_cost,
+                        fee_amount, payout, realized_pnl, payload_json
+                    ) VALUES (?, ?, ?, ?, ?, ?, 'paper', ?, ?, '0', ?, ?, ?)
+                    ON CONFLICT(strategy_id) DO NOTHING
+                    """,
+                    (
+                        row["id"],
+                        market_id,
+                        _normalize_timestamp(resolved_at),
+                        winning_outcome,
+                        int(hit),
+                        str(
+                            (Decimal("1") - entry_cost)
+                            if hit
+                            else -entry_cost
+                        ),
+                        str(size),
+                        str(entry_cost * size),
+                        str(size if hit else Decimal("0")),
+                        str(pnl),
+                        json.dumps(
+                            {"generation": 2, "not_cash_pnl": True},
+                            sort_keys=True,
+                        ),
+                    ),
+                )
+            written += 1
+        return written
+
     def risk_totals(self, day: date) -> tuple[Decimal, Decimal]:
         strategy_rows = self.conn.execute(
             """

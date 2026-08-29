@@ -264,12 +264,14 @@ def snapshot_path(schema_version: int = RESEARCH_ASSESSMENT_CONTRACT_VERSION) ->
 RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
     1: "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
 }
-#: Issue #110 Phase A: v2 snapshot hash. R1 (PR #118 P1) revised the
-#: v2 projection pre-merge to declare the runtime-only constraints
-#: (sum≈1 tolerance / tie fail-closed) inside the schema itself — v2
-#: had not shipped yet, so revising its own unshipped snapshot (not
+#: Issue #110 Phase A: v2 snapshot hash. R1 (PR #118 P1) declared the
+#: runtime-only constraints inside the schema; R2 (PR #118 P1-3)
+#: REMOVED the tie fail-closed runtime constraint (tied probability
+#: distributions are legitimate forecasts; ranking uses a stable
+#: deterministic tie-break and never gates sample acceptance). v2
+#: still has not shipped, so revising its own unshipped snapshot (not
 #: editing any historical v1 artifact) keeps the registry add-only
 #: from a production standpoint. Immutable from merge onward.
 RESEARCH_SNAPSHOT_HASHES[2] = (
-    "sha256:3fb72ffbc26649acdd84f08c1cf70064ea13588c95aab17b70a10addad6cd85e"
+    "sha256:fae49c5eb565a1ee9120efb562dbd3ba3d365cd9f3589e8f49b2930580e3db85"
 )

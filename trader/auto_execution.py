@@ -320,31 +320,36 @@ def evaluate_auto_policy(
             ),
             now=now,
         )
-    # R1 (PR #118 P0-1): the v2 risk authority (cumulative
-    # daily-originated risk that settlement never releases, per-market
-    # aggregate max loss, unresolved portfolio cap) is a HARD
-    # fail-closed pre-submit gate on the SAME pre-submit path as the
-    # legacy limits — not a parallel skeleton.
-    try:
-        risk_caps = RiskCapsV2(
-            per_market_cap_usd=config.strategy_v2.per_market_cap_usd,
-            daily_originated_cap_usd=config.strategy_v2.daily_originated_cap_usd,
-            unresolved_cap_usd=config.strategy_v2.unresolved_cap_usd,
-        )
-        risk_decision = evaluate_risk_v2(
-            storage,
-            market_id=snapshot.market_id,
-            proposed_max_loss=max_loss,
-            day=now.date(),
-            caps=risk_caps,
-        )
-    except Exception as exc:  # noqa: BLE001 — authority unavailable
-        rejected.append(
-            f"risk v2 pre-submit authority unavailable: fail-closed "
-            f"({type(exc).__name__})"
-        )
-    else:
-        rejected.extend(risk_decision.reasons)
+    # R1 (PR #118 P0-1) + R2 (PR #118 P0-1): the v2 risk authority
+    # (cumulative daily-originated risk that settlement never
+    # releases, per-market aggregate max loss, unresolved portfolio
+    # cap) is a HARD fail-closed pre-submit gate on the SAME
+    # pre-submit path as the legacy limits — but ONLY when the v2
+    # strategy generation is explicitly ENABLED. With
+    # ``strategy_v2.enabled=False`` (the default) the v1.1.1 path is
+    # exact-compatible: evaluate_risk_v2 is not even invoked, so no
+    # v2 reason can appear in any v1 decision.
+    if config.strategy_v2.enabled:
+        try:
+            risk_caps = RiskCapsV2(
+                per_market_cap_usd=config.strategy_v2.per_market_cap_usd,
+                daily_originated_cap_usd=config.strategy_v2.daily_originated_cap_usd,
+                unresolved_cap_usd=config.strategy_v2.unresolved_cap_usd,
+            )
+            risk_decision = evaluate_risk_v2(
+                storage,
+                market_id=snapshot.market_id,
+                proposed_max_loss=max_loss,
+                day=now.date(),
+                caps=risk_caps,
+            )
+        except Exception as exc:  # noqa: BLE001 — authority unavailable
+            rejected.append(
+                f"risk v2 pre-submit authority unavailable: fail-closed "
+                f"({type(exc).__name__})"
+            )
+        else:
+            rejected.extend(risk_decision.reasons)
     if rejected:
         return AutoPolicyDecision(
             AutoDecisionStatus.REJECTED,

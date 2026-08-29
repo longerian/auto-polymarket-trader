@@ -721,6 +721,9 @@ class CodexTraderApp:
                 runs_dir=self.runs_dir,
                 now=now,
                 marker=marker,
+                research_contract=(
+                    "v2" if self.config.strategy_v2.enabled else "v1"
+                ),
             )
             if record is not None:
                 reconciled.append(
@@ -973,6 +976,12 @@ class CodexTraderApp:
                 now=now,
                 marker=_marker,
                 budget_probe=_budget_probe,
+                # R2 (PR #118 P0-2): with the v2 generation enabled the
+                # T-24 delegation dispatches the market-blind v2
+                # envelope; default OFF keeps the v1 envelope.
+                research_contract=(
+                    "v2" if self.config.strategy_v2.enabled else "v1"
+                ),
             )
             results.append(
                 {
@@ -1862,9 +1871,26 @@ class CodexTraderApp:
         cash_reconciliation = CashReconciliationService(self.storage).reconcile(now)
         return _format_sync_summary(summary, cash_reconciliation)
 
+    def _strategy_v2_settlement_hook(self) -> Any | None:
+        # R2 (PR #118 P0-2): the REAL resolution path invokes the v2
+        # settlement hook ONLY when the v2 generation is enabled;
+        # default OFF keeps the v1.1.1 settlement byte-for-byte.
+        if not self.config.strategy_v2.enabled:
+            return None
+        from trader.ledgers import DEFAULT_LEDGERS_PATH, LedgerStore
+        from trader.pipeline_v2 import StrategyV2SettlementHook
+
+        return StrategyV2SettlementHook(
+            self.config,
+            LedgerStore(DEFAULT_LEDGERS_PATH),
+            storage=self.storage,
+        )
+
     def settle(self, *, market_id: str | None) -> str:
         now = datetime.now(UTC)
-        summary = SettlementService(self.storage, self.public).settle(now, market_id)
+        summary = SettlementService(self.storage, self.public).settle(
+            now, market_id, strategy_v2_settlement=self._strategy_v2_settlement_hook()
+        )
         cash_reconciliation = CashReconciliationService(self.storage).reconcile(now)
         return (
             f"settled checked={summary.markets_checked} "
@@ -2098,7 +2124,11 @@ class _CodexWorkflowActions:
         try:
             settlement: Any = SettlementService(
                 self.app.storage, self.app.public
-            ).settle(now, None)
+            ).settle(
+                now,
+                None,
+                strategy_v2_settlement=self.app._strategy_v2_settlement_hook(),
+            )
         except _BACKGROUND_READ_ERRORS as exc:
             if not self.background_hardened:
                 raise

@@ -31,7 +31,7 @@ abstraction layers — this is wiring, not architecture.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -110,6 +110,17 @@ def run_v2_decision(
     """Run the full v2 decision chain for one market (paper only)."""
     v2 = config.strategy_v2
 
+    # R2 (PR #118 P0-1): the pipeline has authority ONLY when the v2
+    # strategy generation is explicitly enabled. Default OFF means
+    # this entry point is never used — a disabled call fails closed
+    # instead of producing a paper_order.
+    if not v2.enabled:
+        raise V2PipelineError(
+            "strategy_v2 is disabled: the v2 decision pipeline has no "
+            "authority when config.strategy_v2.enabled is False "
+            "(R2 P0-1, fail-closed)"
+        )
+
     # 1. market-blind research artifact (fail-closed)
     if isinstance(research_artifact, Path):
         research = load_research_v2(research_artifact, market.market_id)
@@ -128,17 +139,22 @@ def run_v2_decision(
             f"research market_id mismatch: {research.market_id}"
         )
 
-    # 2. Market Join — strict snapshot_ts <= decision_ts (P0-3)
+    # 2. Market Join — strict snapshot_ts <= decision_ts (P0-3).
+    #    R2 (PR #118 P1-2): the config-driven fee/slippage buffer is
+    #    threaded through the WHOLE chain — the same EdgeConfig is
+    #    used by the join freshness gate AND compute_edge_records so
+    #    a non-default buffer can never silently fall back to 0.01.
+    edge_config = EdgeConfig(
+        max_snapshot_age_seconds=v2.max_market_snapshot_age_seconds,
+        fee_slippage_buffer=v2.fee_slippage_buffer,
+    )
     try:
         join = join_market_snapshot(
             research,
             market,
             decision_ts=decision_ts,
             snapshot_ts=snapshot_ts,
-            config=EdgeConfig(
-                max_snapshot_age_seconds=v2.max_market_snapshot_age_seconds,
-                fee_slippage_buffer=v2.fee_slippage_buffer,
-            ),
+            config=edge_config,
         )
     except MarketJoinError as exc:
         raise V2PipelineError(f"market join fail-closed: {exc}") from exc
@@ -158,7 +174,7 @@ def run_v2_decision(
         for outcome in Outcome
     }
 
-    # 4. edge engine over ALL of H/D/A
+    # 4. edge engine over ALL of H/D/A (same config-driven buffer)
     records = compute_edge_records(
         research=research,
         join=join,
@@ -166,6 +182,7 @@ def run_v2_decision(
         p_calibrated=p_cal,
         p_trade=p_trade,
         calibration_version=_CALIBRATOR.version,
+        config=edge_config,
     )
 
     # selection is pre-registered at decision time (P0-5): the
@@ -304,6 +321,26 @@ def run_v2_decision(
         fill_price=best.best_ask,
         fee=_ZERO,
     )
+    # R2 (PR #118 P0-3): single risk SSOT — the paper execution ALSO
+    # lands a canonical strategy/order/risk commitment (with v2
+    # generation/lineage) in trader.db, which is exactly what the
+    # risk_v2 authority reads. Without this, consecutive v2 orders
+    # would be invisible to each other and the caps could be pierced.
+    # The ledgers.db rows stay as an analysis projection.
+    storage.record_v2_paper_commitment(
+        market=market,
+        research_payload_json=research.model_dump_json(),
+        market_id=market.market_id,
+        research_run_id=research_run_id,
+        lineage_key=f"{research_run_id}:{market.market_id}:{selected.value}",
+        decision_ts=decision_ts,
+        snapshot_ts=join.snapshot_ts,
+        outcome=selected.value,
+        size=sized.size,
+        entry_cost=best.entry_cost,
+        net_edge=best.net_edge,
+        max_loss=sized.max_loss,
+    )
     return V2Decision(
         market_id=market.market_id,
         status="paper_order",
@@ -354,16 +391,17 @@ def settle_v2_market(
 
 
 class StrategyV2SettlementHook:
-    """Bridge the v1 SettlementService to the v2 ledgers.
+    """Bridge the v1 SettlementService to the v2 ledgers + commitments.
 
     Wired in ``SettlementService.settle(..., strategy_v2_settlement=...)``
     — invoked only when ``config.strategy_v2.enabled``; default None
     keeps the v1.1.1 settlement path byte-for-byte unchanged.
     """
 
-    def __init__(self, config: Any, ledgers: LedgerStore) -> None:
+    def __init__(self, config: Any, ledgers: LedgerStore, storage: Any = None) -> None:
         self.config = config
         self.ledgers = ledgers
+        self.storage = storage
 
     def on_market_resolved(self, market_id: str, winning_outcome: str) -> None:
         if not self.config.strategy_v2.enabled:
@@ -371,3 +409,11 @@ class StrategyV2SettlementHook:
         settle_v2_market(
             self.ledgers, market_id=market_id, winning_outcome=winning_outcome
         )
+        if self.storage is not None:
+            # release the v2 paper exposure from the UNRESOLVED cap;
+            # the daily-originated budget is never released (#110 §8.2)
+            self.storage.resolve_v2_commitments(
+                market_id,
+                winning_outcome=winning_outcome,
+                resolved_at=datetime.now(UTC),
+            )

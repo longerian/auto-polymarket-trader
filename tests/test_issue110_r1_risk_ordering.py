@@ -26,7 +26,13 @@ from trader.auto_execution import (
     AutoDecisionStatus,
     evaluate_auto_policy,
 )
-from trader.config import AutoTradingConfig, AppConfig, CompetitionConfig, RiskConfig
+from trader.config import (
+    AutoTradingConfig,
+    AppConfig,
+    CompetitionConfig,
+    RiskConfig,
+    StrategyV2Config,
+)
 from trader.models import ExecutionMode
 from trader.risk_v2 import ORDER_CIRCUIT_BREAKER_LIMITS
 
@@ -81,11 +87,16 @@ class FakeOperations:
 
 
 def _config():
+    # R2 (PR #118 P0-1): these tests exercise the v2 risk authority
+    # itself, so they explicitly opt in to the v2 generation. The
+    # DEFAULT (enabled=False) keeps the v1.1.1 path v2-free — see
+    # test_v1_baseline_untouched_when_v2_disabled below.
     return AppConfig(
         risk=RiskConfig(),
         trading={"mode": ExecutionMode.AUTO, "strategy_mode": "conservative"},
         auto_trading=AutoTradingConfig(enabled=True),
         competitions=CompetitionConfig(codes=("mex",)),
+        strategy_v2=StrategyV2Config(enabled=True),
     )
 
 

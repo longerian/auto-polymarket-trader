@@ -51,31 +51,29 @@ from trader.research_contract import (
 #: §2.1 "总和 = 1（允许明确的小数容差）").
 PROBABILITY_SUM_TOLERANCE = Decimal("0.001")
 
-#: R1 (PR #118 P1): runtime-only constraints that plain JSON Schema
-#: cannot express. They are declared HERE (single source) and emitted
-#: into both the JSON Schema projection (as ``x-runtime-constraints``
-#: + description, see ``current_research_v2_json_schema``) AND the
-#: validator rejection messages (``[x-runtime-constraints:sum]`` /
-#: ``[x-runtime-constraints:ties]`` tags) so the schema document and
-#: the runtime validator can never drift apart silently.
+#: R1 (PR #118 P1) + R2 (PR #118 P1-3): runtime-only constraints
+#: that plain JSON Schema cannot express. They are declared HERE
+#: (single source) and emitted into the JSON Schema projection (as
+#: ``x-runtime-constraints`` + description, see
+#: ``current_research_v2_json_schema``) AND the validator rejection
+#: messages (``[x-runtime-constraints:sum]`` tags) so the schema
+#: document and the runtime validator can never drift apart
+#: silently.
+#:
+#: R2 (PR #118 P1-3): the tie fail-closed constraint is REMOVED.
+#: Ties in a probability distribution are a legitimate forecast
+#: (0.50/0.25/0.25 must not censor the whole research sample);
+#: ``derived_ranking`` now resolves ties with a deterministic stable
+#: tie-break (home > draw > away) for display/selection-attribution
+#: only, and the trading layer never derives an order from ranking
+#: alone — no positive net edge means size = 0. There is therefore no
+#: runtime-only tie constraint left to declare.
 RUNTIME_ONLY_CONSTRAINTS: dict[str, dict[str, str]] = {
     "sum": {
         "constraint": "home + draw + away == 1",
         "tolerance": str(PROBABILITY_SUM_TOLERANCE),
         "enforced_by": "ForecastProbabilities.require_sum_near_one",
         "message_tag": "[x-runtime-constraints:sum]",
-    },
-    "ties": {
-        "constraint": (
-            "home/draw/away must be pairwise distinct: any tie makes "
-            "the derived ranking ambiguous"
-        ),
-        "policy": "fail-closed",
-        "enforced_by": (
-            "ResearchAssessmentV2.require_unambiguous_ranking / "
-            "derived_ranking"
-        ),
-        "message_tag": "[x-runtime-constraints:ties]",
     },
 }
 
@@ -122,12 +120,18 @@ class ForecastProbabilities(BaseModel):
         }[outcome]
 
     def descending(self) -> list[tuple[Outcome, Decimal]]:
+        # R2 (PR #118 P1-3): deterministic STABLE tie handling — equal
+        # probabilities keep the fixed home > draw > away order. Ties
+        # are legitimate forecasts, not schema-invalid payloads.
+        order = {Outcome.HOME: 0, Outcome.DRAW: 1, Outcome.AWAY: 2}
         pairs = [
             (Outcome.HOME, self.home),
             (Outcome.DRAW, self.draw),
             (Outcome.AWAY, self.away),
         ]
-        return sorted(pairs, key=lambda item: item[1], reverse=True)
+        return sorted(
+            pairs, key=lambda item: (-item[1], order[item[0]])
+        )
 
 
 class ResearchAssessmentV2(BaseModel):
@@ -152,24 +156,17 @@ class ResearchAssessmentV2(BaseModel):
     def derived_ranking(self) -> tuple[Outcome, Outcome, Outcome]:
         """Deterministic ranking from the probability distribution.
 
-        Ties between the two most likely outcomes are AMBIGUOUS and
-        fail-closed (no arbitrary stable-order preference may silently
-        manufacture a trading signal).
+        R2 (PR #118 P1-3): ties NO LONGER fail-closed — that policy
+        censored legitimate forecast samples (0.50/0.25/0.25), against
+        the #110 goal of keeping every forecast sample. Ties resolve
+        by the deterministic stable tie-break in
+        ``ForecastProbabilities.descending`` (home > draw > away).
+        Ranking is a display/attribution projection only; the trading
+        layer acts on net edge, and no edge means no order (size=0),
+        so a tie can never silently manufacture a trade.
         """
         ordered = self.forecast_probabilities.descending()
-        if ordered[0][1] == ordered[1][1] or ordered[1][1] == ordered[2][1]:
-            raise ValueError(
-                "[x-runtime-constraints:ties] forecast_probabilities "
-                "contain ties: ranking is ambiguous and fail-closed "
-                "(declared in the v2 JSON Schema as "
-                "x-runtime-constraints.ties — same source)"
-            )
         return (ordered[0][0], ordered[1][0], ordered[2][0])
-
-    @model_validator(mode="after")
-    def require_unambiguous_ranking(self) -> Self:
-        self.derived_ranking()
-        return self
 
 
 class ResearchV2Error(ValueError):
@@ -272,15 +269,16 @@ def current_research_v2_json_schema() -> dict:
     # alignment lock).
     fp = schema["properties"]["forecast_probabilities"]
     sum_c = RUNTIME_ONLY_CONSTRAINTS["sum"]
-    ties_c = RUNTIME_ONLY_CONSTRAINTS["ties"]
     fp["x-runtime-constraints"] = dict(RUNTIME_ONLY_CONSTRAINTS)
     fp["description"] = (
-        f"Market-blind 1X2 distribution. RUNTIME-ONLY constraints "
+        f"Market-blind 1X2 distribution. RUNTIME-ONLY constraint "
         f"(not expressible in plain JSON Schema, enforced fail-closed "
         f"by the runtime validator with the same constants): "
         f"{sum_c['constraint']} within tolerance "
-        f"{sum_c['tolerance']}; {ties_c['constraint']} "
-        f"(policy: {ties_c['policy']}). See x-runtime-constraints."
+        f"{sum_c['tolerance']}. Tied probabilities are VALID; ranking "
+        f"is derived deterministically with a stable tie-break "
+        f"(home > draw > away) and never gates sample acceptance. "
+        f"See x-runtime-constraints."
     )
     return schema
 

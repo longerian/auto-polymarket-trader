@@ -21,6 +21,7 @@ from trader.models import (
 )
 from trader.research_guidance import competition_research_guidance
 from trader.risk import strategy_expiry
+from trader.ledgers import DEFAULT_LEDGERS_PATH, LedgerStore
 from trader.strategy_versions import (
     STRATEGY_KEY,
     build_versioned_candidate,
@@ -438,6 +439,12 @@ def finalize_daily_run(
         )
         strategy_infix = f"-t24-{input_fingerprint[:12]}"
 
+    # R2 (PR #118 P0-2): with the v2 generation enabled, a T-24
+    # research artifact produced under the v2 (market-blind) contract
+    # is routed to the v2 pipeline instead of the v1 strategy plan.
+    v2_enabled = bool(
+        getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
+    )
     decisions = tuple(
         _finalize_candidate(
             storage=storage,
@@ -451,6 +458,7 @@ def finalize_daily_run(
             phase="T24",
             research_folder="research",
             strategy_infix=strategy_infix,
+            v2_enabled=v2_enabled,
         )
         for candidate in manifest.candidates
     )
@@ -463,6 +471,27 @@ def finalize_daily_run(
     _atomic_write(plan_json, plan.model_dump_json(indent=2) + "\n")
     _atomic_write(plan_markdown, _strategy_plan_markdown(plan))
     _atomic_write(fingerprint_path, input_fingerprint + "\n")
+    if v2_enabled and not (run_dir / "v2-decisions.json").is_file():
+        # R2 (PR #118 P0-2): the v2 pass runs the REAL v2 pipeline
+        # (run_v2_decision) over the SAME frozen research artifacts
+        # using the SAVED market snapshot from storage — the daily
+        # finalize is the production entrypoint; results are
+        # persisted next to the plan as ``v2-decisions.json``.
+        _atomic_write(
+            run_dir / "v2-decisions.json",
+            json.dumps(
+                _run_v2_decisions(
+                    storage=storage,
+                    config=config,
+                    run_dir=run_dir,
+                    manifest=manifest,
+                    now=now,
+                ),
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+        )
     return DailyFinalizeResult(
         run_id=run_id,
         run_dir=run_dir,
@@ -602,6 +631,107 @@ def finalize_t2_run(
     )
 
 
+def _run_v2_decisions(
+    *,
+    storage,
+    config,
+    run_dir: Path,
+    manifest: "DailyManifest",
+    now: datetime,
+) -> list[dict[str, Any]]:
+    """R2 (PR #118 P0-2): run the REAL v2 pipeline from the daily
+    finalize entrypoint for every candidate whose frozen T-24 research
+    artifact carries the v2 market-blind contract.
+
+    For each such candidate the SAME frozen research file produced by
+    the T-24 delegation is joined against the SAVED market snapshot
+    from storage (``latest_snapshot_at``), and ``run_v2_decision``
+    (the full chain: join → ledgers → edge → sizing → risk v2 →
+    paper execution + canonical commitment) runs with paper-only
+    authority. Failures fail closed per candidate (recorded with the
+    error class); they never affect the v1 plan above.
+    """
+    from trader.calibration import ForecastProvenance
+    from trader.pipeline_v2 import V2PipelineError, run_v2_decision
+    from trader.research_v2 import load_research_v2, research_v2_schema_descriptor
+
+    results: list[dict[str, Any]] = []
+    account = storage.latest_account_snapshot()
+    equity = (
+        Decimal(str(account["equity"]))
+        if account is not None and account["equity"] is not None
+        else None
+    )
+    for candidate in manifest.candidates:
+        research_path = run_dir / "research" / f"{candidate.candidate_key}.json"
+        entry: dict[str, Any] = {
+            "candidate_key": candidate.candidate_key,
+            "market_id": candidate.market_id,
+        }
+        results.append(entry)
+        try:
+            research = load_research_v2(research_path, candidate.market_id)
+        except Exception as exc:  # noqa: BLE001 — not a v2 artifact / invalid
+            entry["status"] = "skipped"
+            entry["reason"] = f"not-a-v2-artifact: {type(exc).__name__}"
+            continue
+        try:
+            snapshot_ts = storage.latest_snapshot_at(candidate.market_id)
+        except LookupError:
+            entry["status"] = "skipped"
+            entry["reason"] = "no-saved-market-snapshot"
+            continue
+        if equity is None:
+            entry["status"] = "skipped"
+            entry["reason"] = "equity-unavailable"
+            continue
+        descriptor = research_v2_schema_descriptor()
+        try:
+            decision = run_v2_decision(
+                config=config,
+                storage=storage,
+                ledgers=LedgerStore(DEFAULT_LEDGERS_PATH),
+                market=_market_from_candidate(candidate),
+                research_artifact=research,
+                research_run_id=run_dir.name if run_dir.name else "run",
+                provenance=ForecastProvenance(
+                    model="k3-t24-delegation-v2",
+                    prompt_hash=descriptor["schema_hash"],
+                    config_revision=str(descriptor["schema_version"]),
+                    research_schema_version=int(descriptor["schema_version"]),
+                    calibration_version="identity-v0",
+                ),
+                decision_ts=now,
+                snapshot_ts=snapshot_ts,
+                equity=equity,
+            )
+        except V2PipelineError as exc:
+            entry["status"] = "pipeline_error"
+            entry["reason"] = str(exc)
+            continue
+        entry.update(
+            {
+                "status": decision.status,
+                "selected_outcome": decision.selected_outcome,
+                "reasons": list(decision.reasons),
+                "net_edge": (
+                    str(decision.net_edge)
+                    if decision.net_edge is not None
+                    else None
+                ),
+                "size": (
+                    str(decision.size) if decision.size is not None else None
+                ),
+                "max_loss": (
+                    str(decision.max_loss)
+                    if decision.max_loss is not None
+                    else None
+                ),
+            }
+        )
+    return results
+
+
 def _finalize_candidate(
     *,
     storage,
@@ -615,6 +745,7 @@ def _finalize_candidate(
     phase: str,
     research_folder: str,
     strategy_infix: str,
+    v2_enabled: bool = False,
 ) -> DailyCandidateDecision:
     match = f"{candidate.home_team} vs {candidate.away_team}"
     research_path = run_dir / research_folder / f"{candidate.candidate_key}.json"
@@ -630,6 +761,36 @@ def _finalize_candidate(
             strategies=(),
             recommended_strategy_id=None,
         )
+
+    # R2 (PR #118 P0-2): a v2 (market-blind) T-24 artifact is NOT a
+    # v1 ResearchAssessment — when the v2 generation is enabled it is
+    # routed to the v2 pipeline pass (see ``_run_v2_decisions``), so
+    # the v1 finalize must never try to parse/persist it as v1.
+    if v2_enabled:
+        try:
+            payload = json.loads(
+                research_path.read_text(encoding="utf-8")
+            )
+        except (OSError, ValueError):
+            payload = None
+        if isinstance(payload, dict) and (
+            "forecast_probabilities" in payload
+            or payload.get("schema_version") == 2
+        ):
+            return DailyCandidateDecision(
+                candidate_key=candidate.candidate_key,
+                market_id=candidate.market_id,
+                match=match,
+                research_status="v2_artifact",
+                research=None,
+                decision="v2_pipeline",
+                blockers=(
+                    "v2 market-blind research routed to the strategy_v2 "
+                    "pipeline (see v2-decisions.json)",
+                ),
+                strategies=(),
+                recommended_strategy_id=None,
+            )
 
     try:
         research = ResearchAssessment.model_validate_json(

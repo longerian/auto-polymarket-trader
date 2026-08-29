@@ -42,6 +42,7 @@ from pathlib import Path
 from typing import Any
 
 from trader.provenance import REPO_ROOT
+from trader.storage import StorageConflictError  # noqa: F401 — re-export
 
 DEFAULT_LEDGERS_PATH = REPO_ROOT / "data" / "strategy-v2" / "ledgers.db"
 
@@ -121,6 +122,77 @@ def _probs(mapping: Mapping[str, Any]) -> dict[str, str]:
     return {k: str(_as_dec(v)) for k, v in mapping.items()}
 
 
+def _verify_immutable(
+    table: str,
+    lineage_key: str,
+    expected: Mapping[str, Any],
+    conn: sqlite3.Connection,
+) -> int:
+    """R2 (PR #118 P0-4): insert-or-verify on lineage_key collisions.
+
+    Same lineage_key MUST carry the same immutable semantics. Every
+    semantic field is compared field-by-field (Decimals numerically,
+    JSON mappings after Decimal normalization, provenance by
+    canonical key-sorted JSON); ANY divergence fails closed with
+    ``StorageConflictError`` instead of silently returning the old
+    id — aligned with the canonical trader.db insert-or-verify
+    contract (issue #80 R1).
+    """
+    row = conn.execute(
+        f"SELECT * FROM {table} WHERE lineage_key = ?", (lineage_key,)
+    ).fetchone()
+    if row is None:
+        return 0
+    json_fields = {
+        "p_raw", "p_calibrated", "provenance", "q_mid", "best_bid",
+        "best_ask", "spread", "p_trade",
+    }
+    for column, value in expected.items():
+        stored = row[column]
+        if column in json_fields:
+            if column == "provenance":
+                same = stored == json.dumps(dict(value), sort_keys=True)
+            else:
+                try:
+                    stored_map = json.loads(stored) if stored else None
+                except (TypeError, json.JSONDecodeError):
+                    stored_map = None
+                same = (
+                    isinstance(stored_map, dict)
+                    and set(stored_map) == set(value)
+                    and all(
+                        _as_dec(stored_map[k]) == _as_dec(value[k])
+                        for k in value
+                    )
+                )
+        elif isinstance(value, Decimal) or column in {
+            "entry_cost", "forecast_edge", "net_edge",
+            "counterfactual_size", "counterfactual_stake",
+            "planned_entry_cost", "size", "fill_price", "fee",
+        }:
+            try:
+                same = (
+                    (stored is None and value is None)
+                    or (
+                        stored is not None
+                        and value is not None
+                        and _as_dec(stored) == _as_dec(value)
+                    )
+                )
+            except Exception:  # noqa: BLE001 — non-numeric drift
+                same = False
+        else:
+            same = stored == value
+        if not same:
+            raise StorageConflictError(
+                f"{table}.lineage_key={lineage_key!r} already exists "
+                f"with different content (field {column!r}: stored="
+                f"{stored!r} retry={value!r}) — same lineage must carry "
+                "the same immutable semantics (R2 P0-4, fail-closed)"
+            )
+    return int(row["id"])
+
+
 def _brier(probs: Mapping[str, Any], winning: str) -> Decimal:
     total = _ZERO
     for outcome in OUTCOMES:
@@ -170,12 +242,27 @@ class LedgerStore:
         time arguments — the market benchmark must already be frozen
         when the row is written, never injected at settlement.
         """
-        row = self.conn.execute(
-            "SELECT id FROM forecast_ledger WHERE lineage_key = ?",
-            (lineage_key,),
-        ).fetchone()
-        if row is not None:
-            return int(row["id"])
+        row_id = _verify_immutable(
+            "forecast_ledger",
+            lineage_key,
+            {
+                "market_id": market_id,
+                "decision_ts": decision_ts.isoformat(),
+                "snapshot_ts": snapshot_ts.isoformat(),
+                "p_raw": _probs(p_raw),
+                "p_calibrated": _probs(p_calibrated),
+                "calibration_version": calibration_version,
+                "provenance": dict(provenance),
+                "q_mid": _probs(q_mid),
+                "best_bid": _probs(best_bid),
+                "best_ask": _probs(best_ask),
+                "spread": _probs(spread),
+                "selected_outcome": selected_outcome,
+            },
+            self.conn,
+        )
+        if row_id:
+            return row_id
         cur = self.conn.execute(
             """
             INSERT INTO forecast_ledger
@@ -274,12 +361,29 @@ class LedgerStore:
         counterfactual_size: Any,
         counterfactual_stake: Any,
     ) -> int:
-        row = self.conn.execute(
-            "SELECT id FROM shadow_ledger WHERE lineage_key = ?",
-            (lineage_key,),
-        ).fetchone()
-        if row is not None:
-            return int(row["id"])
+        row_id = _verify_immutable(
+            "shadow_ledger",
+            lineage_key,
+            {
+                "market_id": market_id,
+                "decision_ts": decision_ts.isoformat(),
+                "snapshot_ts": snapshot_ts.isoformat(),
+                "outcome": outcome,
+                "q_mid": _probs(q_mid),
+                "best_bid": _probs(best_bid),
+                "best_ask": _probs(best_ask),
+                "entry_cost": entry_cost,
+                "p_raw": _probs(p_raw),
+                "p_trade": _probs(p_trade),
+                "forecast_edge": forecast_edge,
+                "net_edge": net_edge,
+                "counterfactual_size": counterfactual_size,
+                "counterfactual_stake": counterfactual_stake,
+            },
+            self.conn,
+        )
+        if row_id:
+            return row_id
         cur = self.conn.execute(
             """
             INSERT INTO shadow_ledger
@@ -365,12 +469,24 @@ class LedgerStore:
         fill_price: Any | None = None,
         fee: Any | None = None,
     ) -> int:
-        row = self.conn.execute(
-            "SELECT id FROM executed_ledger WHERE lineage_key = ?",
-            (lineage_key,),
-        ).fetchone()
-        if row is not None:
-            return int(row["id"])
+        row_id = _verify_immutable(
+            "executed_ledger",
+            lineage_key,
+            {
+                "market_id": market_id,
+                "decision_ts": decision_ts.isoformat(),
+                "snapshot_ts": snapshot_ts.isoformat(),
+                "outcome": outcome,
+                "planned_entry_cost": planned_entry_cost,
+                "net_edge": net_edge,
+                "size": size,
+                "fill_price": fill_price,
+                "fee": fee,
+            },
+            self.conn,
+        )
+        if row_id:
+            return row_id
         slippage = None
         if fill_price is not None:
             slippage = str(_as_dec(fill_price) - _as_dec(planned_entry_cost))

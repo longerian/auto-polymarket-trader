@@ -234,15 +234,21 @@ def promotion_report_v2(
     """
     skill = brier_skill_report(forecast_samples)
     trading = trading_quality_report(trading_records)
-    hits = sum(
-        1
-        for s in forecast_samples
-        if s.p[s.selected_outcome] == max(s.p.values())
+    # R2 (PR #118 P1-1): two clearly-named accuracy rates, never the
+    # old ambiguous "is the selected outcome the AI top pick"
+    # pseudo-hit-rate.
+    n = len(forecast_samples)
+    # top-1 FORECAST accuracy: does the model's most likely outcome
+    # (deterministic stable tie-break) match the realized outcome?
+    top1_hits = sum(1 for s in forecast_samples if _top(s.p) == s.outcome)
+    # SELECTED trade hit rate: did the decision-time pre-registered
+    # selection (frozen before the result) win?
+    selected_hits = sum(
+        1 for s in forecast_samples if s.selected_outcome == s.outcome
     )
-    hit_rate = (
-        _dec(Decimal(hits) / Decimal(len(forecast_samples)))
-        if forecast_samples
-        else None
+    top1_rate = _dec(Decimal(top1_hits) / Decimal(n)) if n else None
+    selected_rate = (
+        _dec(Decimal(selected_hits) / Decimal(n)) if n else None
     )
     return {
         "forecast_quality": {
@@ -261,8 +267,18 @@ def promotion_report_v2(
             "sufficient": len(forecast_samples) >= min_samples,
             "min_samples": min_samples,
         },
-        # AUXILIARY observation only (issue §9.4: 60% 胜率降为辅助)
-        "hit_rate": {"rate": str(hit_rate) if hit_rate is not None else None},
+        # AUXILIARY observations only (issue §9.4: 60% 胜率降为辅助),
+        # with the two definitions clearly separated (R2 P1-1)
+        "top1_forecast_accuracy": {
+            "rate": str(top1_rate) if top1_rate is not None else None,
+            "n": n,
+            "definition": "_top(p) == outcome",
+        },
+        "selected_trade_hit_rate": {
+            "rate": str(selected_rate) if selected_rate is not None else None,
+            "n": n,
+            "definition": "selected_outcome == outcome",
+        },
     }
 
 

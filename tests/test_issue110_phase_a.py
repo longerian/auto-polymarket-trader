@@ -147,13 +147,30 @@ def test_v2_derived_ranking_is_deterministic_from_probabilities() -> None:
     )
 
 
-def test_v2_ties_in_ranking_are_rejected_as_ambiguous() -> None:
-    with pytest.raises(ValidationError):
-        ResearchAssessmentV2.model_validate(
-            _payload(
-                forecast_probabilities={"home": "0.4", "draw": "0.4", "away": "0.2"}
-            )
+def test_v2_ties_are_valid_and_rank_stably() -> None:
+    # R2 (PR #118 P1-3): tied probabilities are a legitimate forecast
+    # (0.50/0.25/0.25) — the sample is NEVER censored. Ranking uses a
+    # deterministic stable tie-break (home > draw > away).
+    assessment = ResearchAssessmentV2.model_validate(
+        _payload(
+            forecast_probabilities={"home": "0.4", "draw": "0.4", "away": "0.2"}
         )
+    )
+    assert assessment.derived_ranking() == (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
+    bottom_tie = ResearchAssessmentV2.model_validate(
+        _payload(
+            forecast_probabilities={"home": "0.6", "draw": "0.2", "away": "0.2"}
+        )
+    )
+    assert bottom_tie.derived_ranking() == (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
+    all_tie = ResearchAssessmentV2.model_validate(
+        _payload(
+            forecast_probabilities={
+                "home": "0.333333", "draw": "0.333333", "away": "0.333334"
+            }
+        )
+    )
+    assert all_tie.derived_ranking() == (Outcome.AWAY, Outcome.HOME, Outcome.DRAW)
 
 
 def test_v2_has_no_market_consistency_field() -> None:

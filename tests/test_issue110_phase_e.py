@@ -175,14 +175,49 @@ def test_promotion_report_hits_all_required_dimensions() -> None:
         "market_relative_skill",
         "trading_quality",
         "maturity",
-        "hit_rate",
+        "top1_forecast_accuracy",
+        "selected_trade_hit_rate",
     ):
         assert key in report
-    # 60% hit-rate is AUXILIARY, not a gate
-    assert "gate" not in report["hit_rate"] or report["hit_rate"]["gate"] is None
+    # 60% hit-rate is AUXILIARY, not a gate; R2 (PR #118 P1-1): the
+    # ambiguous "hit_rate" key is GONE — two clearly-defined rates
+    assert "hit_rate" not in report
+    for key in ("top1_forecast_accuracy", "selected_trade_hit_rate"):
+        assert "gate" not in report[key] or report[key]["gate"] is None
     # sample threshold only marks statistical maturity
     assert report["maturity"]["samples"] == 2
     assert report["maturity"]["sufficient"] is True
+
+
+def test_r2_hit_rates_use_correct_definitions() -> None:
+    # R2 (PR #118 P1-1): top-1 forecast accuracy is _top(p)==outcome;
+    # selected trade hit rate is selected_outcome==outcome. Fixture:
+    # p_top=home; sample 1 selected home and home won (both hit);
+    # sample 2 selected home but draw won (top-1 miss AND trade miss).
+    samples = [
+        _sample(),
+        _sample(market_id="m-2", outcome="draw"),
+    ]
+    report = promotion_report_v2(samples, [])
+    assert report["top1_forecast_accuracy"]["rate"] == "0.500000"
+    assert report["selected_trade_hit_rate"]["rate"] == "0.500000"
+
+    # divergence case: model top is home, the PRE-REGISTERED selection
+    # is away (best net edge), home wins -> top-1 hit, trade miss.
+    diverged = ForecastSample(
+        market_id="m-3",
+        selected_outcome="away",
+        outcome="home",
+        p_home=Decimal("0.6"),
+        p_draw=Decimal("0.3"),
+        p_away=Decimal("0.1"),
+        q_home=Decimal("0.5"),
+        q_draw=Decimal("0.3"),
+        q_away=Decimal("0.2"),
+    )
+    report = promotion_report_v2([diverged], [])
+    assert report["top1_forecast_accuracy"]["rate"] == "1.000000"
+    assert report["selected_trade_hit_rate"]["rate"] == "0.000000"
 
 
 def test_promotion_report_flags_insufficient_maturity_without_failing_skill() -> None:
