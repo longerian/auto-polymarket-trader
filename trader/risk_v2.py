@@ -123,6 +123,8 @@ def _order_rows(
         sql += (
             " AND COALESCE(json_extract(orders.payload_json,"
             " '$.generation'), '') != ?"
+            " AND COALESCE(json_extract(orders.payload_json,"
+            " '$.paper_trading'), 0) = 0"
         )
         params = (*params, exclude_generation)
     return storage.conn.execute(sql, params).fetchall()

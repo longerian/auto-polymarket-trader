@@ -1643,10 +1643,24 @@ class Storage:
               -- R4 (PR #118): v2-generation PAPER strategies are not
               -- live portfolio exposure — the v1 legacy authority must
               -- stay isolated from the v2 challenger book (A/B).
+              -- R7 (item 2): the v1.1.1 A/B paper baseline is likewise
+              -- paper, never real cash exposure — a strategy whose
+              -- orders are paper (issue #92 identity / payload flag)
+              -- is excluded from the live risk authority.
               AND COALESCE(
                     json_extract(strategies.payload_json, '$.generation'),
                     ''
                   ) != ?
+              AND NOT EXISTS(
+                    SELECT 1 FROM orders WHERE orders.strategy_id = strategies.id
+                    AND (
+                      orders.remote_order_id LIKE 'paper-%'
+                      OR COALESCE(
+                           json_extract(orders.payload_json,
+                                        '$.paper_trading'), 0
+                         ) = 1
+                    )
+                  )
             ORDER BY strategies.id
             """,
             (ImplementationGeneration.EDGE_SIZED_V2.value,),

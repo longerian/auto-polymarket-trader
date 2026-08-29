@@ -49,6 +49,11 @@ class ImplementationGeneration(StrEnum):
     BOUNDED_LOSS_V1_0 = "bounded_loss_v1_0"
     MARKET_CONSENSUS_V1_1 = "bounded_loss_market_consensus_v1_1"
     LEGACY_COVERAGE = "legacy_coverage"
+    # R7 (PR #118, item 2): the v1.1.1 A/B paper BASELINE owns an
+    # ISOLATED paper risk book — same shape as the EDGE_SIZED_V2
+    # generation-scoped book below (a v1 paper order never consumes
+    # the v2 challenger budget, the real portfolio, or vice versa).
+    V1_PAPER_BASELINE = "v1_1_1_paper_baseline"
     # R4 (PR #118): the strategy-v2 challenger (edge-sized, calibrated
     # blend + fractional Kelly + risk-v2 caps) has a REGISTERED
     # implementation generation. Version identity comes from this

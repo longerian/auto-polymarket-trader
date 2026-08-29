@@ -1248,13 +1248,68 @@ def _finalize_candidate(
         if v2_enabled and conservative_strategy is not None:
             from trader.models import Outcome as _Outcome
             from trader.paper_execution import record_paper_order_and_fill
+            from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
+            from trader.strategy_versions import ImplementationGeneration
 
             _baseline = conservative_strategy
             try:
                 _outcome = _Outcome(_baseline.covered_outcomes[0].value)
-                _size = (
-                    _baseline.estimated_max_loss / _baseline.limit_price
-                ).quantize(Decimal("0.01"))
+                # R7 (PR #118, item 3): the paper order's stake/risk is
+                # the REAL frozen preflight sizing — the exact
+                # target_size / max_loss / limit_price the production
+                # eligibility preflight computed for this decision —
+                # never a recomputation from the strategy candidate
+                # (candidate estimates and preflight sizing may
+                # legitimately diverge).
+                if (
+                    conservative.target_size is None
+                    or conservative.max_loss is None
+                    or conservative.limit_price is None
+                ):
+                    raise ValueError(
+                        "preflight sizing unavailable: target_size/"
+                        "max_loss/limit_price missing from the frozen "
+                        "eligibility report"
+                    )
+                _size = conservative.target_size
+                _max_loss = conservative.max_loss
+                # R7 (PR #118, item 2): the v1.1.1 baseline paper book
+                # is an ISOLATED generation-scoped risk book (same
+                # shape as the v2 challenger book): only V1_PAPER_BASELINE
+                # commitments consume it — never the v2 experiment
+                # budget and never the real portfolio authority.
+                _v2cfg = config.strategy_v2
+                _risk = evaluate_risk_v2(
+                    storage,
+                    market_id=candidate.market_id,
+                    proposed_max_loss=_max_loss,
+                    day=now.date(),
+                    caps=RiskCapsV2(
+                        per_market_cap_usd=_v2cfg.per_market_cap_usd,
+                        daily_originated_cap_usd=(
+                            _v2cfg.daily_originated_cap_usd
+                        ),
+                        unresolved_cap_usd=_v2cfg.unresolved_cap_usd,
+                    ),
+                    generation=(
+                        ImplementationGeneration.V1_PAPER_BASELINE.value
+                    ),
+                )
+                if not _risk.ok:
+                    return DailyCandidateDecision(
+                        candidate_key=candidate.candidate_key,
+                        market_id=candidate.market_id,
+                        match=match,
+                        research_status="accepted",
+                        research=research,
+                        decision="no_trade",
+                        blockers=(
+                            "v1 paper risk book blocked",
+                            *_risk.reasons,
+                        ),
+                        strategies=comparison_tuple,
+                        recommended_strategy_id=None,
+                    )
                 record_paper_order_and_fill(
                     storage,
                     config=config,
@@ -1262,10 +1317,15 @@ def _finalize_candidate(
                     market=market,
                     outcome=_outcome,
                     size=_size,
-                    limit_price=_baseline.limit_price,
-                    max_loss=_baseline.estimated_max_loss,
+                    limit_price=conservative.limit_price,
+                    max_loss=_max_loss,
                     decision_ts=now,
-                    payload_extra={"ab_rollout": "v1.1.1-baseline"},
+                    payload_extra={
+                        "ab_rollout": "v1.1.1-baseline",
+                        "generation": (
+                            ImplementationGeneration.V1_PAPER_BASELINE.value
+                        ),
+                    },
                 )
             except Exception as exc:  # noqa: BLE001 — fail closed
                 return DailyCandidateDecision(

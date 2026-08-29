@@ -444,7 +444,7 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     # small equity keeps the v2 Kelly stake <= 1% * 100 = 1.00
     storage.sync_remote_state(
         [], [], [], NOW,
-        account={"cash": "100", "position_value": "0", "equity": "100"},
+        account={"cash": "300", "position_value": "0", "equity": "300"},
     )
     result, ledgers_path = _finalize(tmp_path, storage, prepared, monkeypatch)
     assert result.plan.candidates[0].decision == "recommend"
@@ -527,7 +527,7 @@ def test_v1_v2_paper_risk_books_are_isolated(tmp_path, monkeypatch):
     )
     storage_b.sync_remote_state(
         [], [], [], NOW,
-        account={"cash": "100", "position_value": "0", "equity": "100"},
+        account={"cash": "300", "position_value": "0", "equity": "300"},
     )
     small_preflight = lambda sid, n: _preflight_report(  # noqa: E731
         sid, n, target_size="2", max_loss="0.40"
