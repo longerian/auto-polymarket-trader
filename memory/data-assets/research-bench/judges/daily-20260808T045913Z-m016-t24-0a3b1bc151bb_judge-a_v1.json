@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260808T045913Z-m016-t24-0a3b1bc151bb",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-footystats",
+    "evidence-1-footystats",
+    "evidence-2-footystats-h2h",
+    "evidence-3-betfair-brasil",
+    "evidence-4-sofascore"
+  ],
+  "reasoning": "Statistical case strong and multi-sourced, but concrete rotation risk from Libertadores in 3 days plus own injuries make it a soft limitation; WATCH."
+}

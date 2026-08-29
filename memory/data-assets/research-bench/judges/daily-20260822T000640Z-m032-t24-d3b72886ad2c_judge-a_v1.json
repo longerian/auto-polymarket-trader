@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260822T000640Z-m032-t24-d3b72886ad2c",
+  "label": "VETO",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Near coin-flip model; squad-name lean; no edge."
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260808T045913Z-m009-t24-a503197a452e",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-um-dois",
+    "evidence-1-net-vasco",
+    "evidence-2-betfair",
+    "evidence-3-lance",
+    "evidence-4-lance",
+    "evidence-5-ig-esporte",
+    "evidence-6-wincomparator",
+    "evidence-7-um-dois-esportes-estat-sticas"
+  ],
+  "reasoning": "Home lean supported but gap-quality mixed; model-vs-market disagreement; WATCH."
+}

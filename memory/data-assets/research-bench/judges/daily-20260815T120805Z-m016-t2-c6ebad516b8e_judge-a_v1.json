@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260815T120805Z-m016-t2-c6ebad516b8e",
+  "label": "VETO",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Cited evidence directly contradicts the away pick: Cruz Azul missing three starters while Tijuana unbeaten full-strength; every fact points against recommended side."
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260817T040141Z-m002",
+  "label": "VETO",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Research itself flags primary sources inaccessible; only prediction-site aggregators; thin single-tier evidence base is hard no-trade."
+}

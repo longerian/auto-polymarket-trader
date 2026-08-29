@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260818T220051Z-m005",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "66% two-leg model implies no single-match edge vs 0.66 market; no beat verification; WATCH."
+}

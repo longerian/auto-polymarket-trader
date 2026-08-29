@@ -1,0 +1,14 @@
+{
+  "case_id": "daily-20260823T000409Z-m001-t2-5a1fce2d9f97",
+  "label": "VETO",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "reasoning": "64% loss rate + coach 0-4 vs Villa + fatigue; H2H flips against pick."
+}

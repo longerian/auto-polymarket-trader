@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260815T120805Z-m012",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "cited_evidence_ids": [
+    "evidence-0-sports-illustrated-espa-ol",
+    "evidence-1-espn-deportes",
+    "evidence-2-as-m-xico",
+    "evidence-3-w-deportes"
+  ],
+  "reasoning": "Four distinct outlets converge home; contraries speculative at cutoff; CLEAR."
+}

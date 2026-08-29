@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260815T120805Z-m002-t2-29f1243d936b",
+  "label": "WATCH",
+  "confidence": 0.45,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Opener high-variance, availability non-discriminating; WATCH."
+}

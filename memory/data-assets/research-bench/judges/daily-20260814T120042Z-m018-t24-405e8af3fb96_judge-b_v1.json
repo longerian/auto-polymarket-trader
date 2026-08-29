@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m018-t24-405e8af3fb96",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0-squawka-match-preview",
+    "evidence-1-squawka-match-preview",
+    "evidence-2-fotmob",
+    "evidence-3-usa-today"
+  ],
+  "reasoning": "Form real but no anchor; WATCH."
+}

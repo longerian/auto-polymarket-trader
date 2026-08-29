@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260814T120042Z-m017-t2-4f31a0706347",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Well-grounded but RSL more availability problems than visitor at thin edge; WATCH."
+}

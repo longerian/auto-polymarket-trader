@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260822T000640Z-m033-t24-030aa7a67914",
+  "label": "VETO",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Parity matchup at 1.67; evidence describes parity not edge."
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260817T040141Z-m002",
+  "label": "WATCH",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Research flags sourcing failure (only aggregators); signal leans against home pick but is sourcing-level not hard contrary; WATCH."
+}

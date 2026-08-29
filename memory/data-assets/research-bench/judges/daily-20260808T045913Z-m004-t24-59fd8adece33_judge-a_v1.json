@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260808T045913Z-m004-t24-59fd8adece33",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-fotmob",
+    "evidence-1-matchstat"
+  ],
+  "reasoning": "H2H strongly favors home from two sources but no current form/injuries/lineups (Tavily failure); grounded but incomplete; soft limitation."
+}

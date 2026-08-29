@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260815T120805Z-m008",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "cited_evidence_ids": [
+    "evidence-0-lance",
+    "evidence-1-vavel-brasil",
+    "evidence-2-muita-informa-o"
+  ],
+  "reasoning": "Three sources converge away: full XI, Pedro 19g, Mirassol distress; limitation is value not correctness; CLEAR."
+}

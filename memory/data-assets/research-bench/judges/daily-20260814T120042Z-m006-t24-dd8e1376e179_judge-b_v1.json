@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260814T120042Z-m006-t24-dd8e1376e179",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-squawka-signal-ai-predictor",
+    "evidence-2-wikipedia-spanish",
+    "evidence-3-squawka-match-preview"
+  ],
+  "reasoning": "Four sources align away but model 39% vs market 0.62-0.66 material divergence; calibration and coverage gaps; WATCH."
+}

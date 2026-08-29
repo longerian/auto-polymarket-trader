@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260808T045913Z-m013-t24-59fd8adece33",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+    "evidence-0-tnt-sports",
+    "evidence-1-onefootball",
+    "evidence-2-365scores",
+    "evidence-3-telecomasia"
+  ],
+  "reasoning": "Four independent sources converge: league-leading table, strong form, Inter poor form + absences, prediction consensus; contraries noted but don't overturn."
+}

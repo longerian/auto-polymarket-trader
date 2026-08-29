@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260810T005207Z-m007-t24-be0348e29da4",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "cited_evidence_ids": [
+    "evidence-0-sports-mole",
+    "evidence-1-bbc-sport",
+    "evidence-2-paddy-power"
+  ],
+  "reasoning": "Fortress venue, one-goal deficit only, bookmaker consensus -1; contrary noted but home need just one goal in famous atmosphere; multi-sourced cutoff-valid."
+}

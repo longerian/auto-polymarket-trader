@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260808T045913Z-m001-t24-0a3b1bc151bb",
+  "label": "WATCH",
+  "confidence": 0.45,
+  "cited_evidence_ids": [
+    "evidence-0-wincomparator",
+    "evidence-1-smoance"
+  ],
+  "reasoning": "Only two sources, minimal support; home-first plausible but evidentiary depth too thin."
+}

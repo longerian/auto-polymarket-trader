@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260808T045913Z-m012-t24-59fd8adece33",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0-onefootball",
+    "evidence-1-sports-mole"
+  ],
+  "reasoning": "Research itself flagged LOW confidence: 2 sources, 0.49 borderline, Bahia missing key creators; motivation edge exists but absences material."
+}

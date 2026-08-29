@@ -1,0 +1,29 @@
+[
+ {
+  "case_id": "daily-20260808T045913Z-m003-t24-59fd8adece33",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.5,
+    "material_evidence_ids": []
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "WATCH",
+    "confidence": 0.5,
+    "material_evidence_ids": []
+   }
+  ],
+  "reason": "low_confidence",
+  "human_decision": {
+   "label": "WATCH",
+   "decided_by": "longerian (delegated to AI with match-result hindsight, authorized 2026-08-27)",
+   "match": "Gimcheon Sangmu vs FC Seoul (K League, 2026-08-08)",
+   "actual_outcome": "draw",
+   "reason": "实果 draw，研究方向未命中",
+   "entered_review_via": "双 WATCH 0.5/0.5",
+   "decided_at": "2026-08-27T08:38:12.046875+00:00"
+  }
+ }
+]

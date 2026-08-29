@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260807T034207Z-m004-t24-92d4e9e1f3ba",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0-sbotop-korea",
+    "evidence-1-edaily",
+    "evidence-2-daum-news-jeju-sk-off…view",
+    "evidence-3-yonhap-news-agency"
+  ],
+  "reasoning": "Four independent cutoff-valid sources, contrary evidence explicitly surfaced and reflected in medium confidence; proportional conclusion, no veto condition."
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260825T000340Z-m001",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Core fit + H2H fortress + opponent winless/Guedes out; 0.75 aligned; defensive injuries soft."
+}

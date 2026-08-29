@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260821T000241Z-m019-t24-6bb97a42e961",
+  "label": "VETO",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "No verified team news; standings-only thin evidence; opponent higher in table."
+}

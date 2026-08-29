@@ -1,0 +1,12 @@
+{
+  "case_id": "daily-20260823T000409Z-m013-t24-4fa33fd6db18",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "reasoning": "Duplicate of Elche-Barça T-24; mirrored: published XIs full-strength; grounded."
+}

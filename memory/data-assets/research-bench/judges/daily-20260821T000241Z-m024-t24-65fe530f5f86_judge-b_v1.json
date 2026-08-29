@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260821T000241Z-m024-t24-65fe530f5f86",
+  "label": "CLEAR",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Duplicate; grounded."
+}

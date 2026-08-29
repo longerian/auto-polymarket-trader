@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260823T000409Z-m016-t24-c2e44ee69b87",
+  "label": "WATCH",
+  "confidence": 0.5,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Long H2H real but rebuild uncertainty; low conviction, thin depth."
+}

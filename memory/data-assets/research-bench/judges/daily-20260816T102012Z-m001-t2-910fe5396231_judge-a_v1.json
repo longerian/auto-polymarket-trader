@@ -1,0 +1,13 @@
+{
+  "case_id": "daily-20260816T102012Z-m001-t2-910fe5396231",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "reasoning": "Coach-confirmed absences + wire cross-confirm + near-full XI + model/market alignment; CLEAR."
+}

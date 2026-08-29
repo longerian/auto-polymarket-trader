@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260808T045913Z-m012",
+  "label": "WATCH",
+  "confidence": 0.58,
+  "cited_evidence_ids": [
+    "evidence-0-sportytrader",
+    "evidence-1-bet365-not-cias-br",
+    "evidence-2-netflu",
+    "evidence-3-netvasco",
+    "evidence-4-bet365-not-cias-br",
+    "evidence-6-bet365-not-cias-br-netflu",
+    "evidence-7-bet365-not-cias-br",
+    "evidence-8-sportytrader",
+    "evidence-9-od-a-ig"
+  ],
+  "reasoning": "Home-first plausible but material tension: Bahia absences vs full-strength Vasco with attacking upside and 4 straight draws; WATCH."
+}

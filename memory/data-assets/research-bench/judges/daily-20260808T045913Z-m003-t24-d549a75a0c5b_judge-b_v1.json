@@ -1,0 +1,10 @@
+{
+  "case_id": "daily-20260808T045913Z-m003-t24-d549a75a0c5b",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "cited_evidence_ids": [
+    "evidence-0-apwin",
+    "evidence-1-chosun"
+  ],
+  "reasoning": "Identical duplicate attempt, no incremental corroboration; draw-heavy counter-signal; WATCH."
+}

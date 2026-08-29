@@ -1,0 +1,14 @@
+{
+  "case_id": "daily-20260820T040251Z-m002-t24-072f7ff31ea3",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "reasoning": "45-game unbeaten + Wright out confirmed + demonstrated patched-defense win; 0.84 consistent."
+}

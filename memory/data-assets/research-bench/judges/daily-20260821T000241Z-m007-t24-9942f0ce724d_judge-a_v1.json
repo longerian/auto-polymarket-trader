@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260821T000241Z-m007-t24-9942f0ce724d",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "reasoning": "Duplicate of Inter-Monza; identical merits."
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260815T120805Z-m015",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "cited_evidence_ids": [
+    "evidence-0-transfermarkt",
+    "evidence-1-sports-illustrated",
+    "evidence-2-squawka-signal-ai"
+  ],
+  "reasoning": "Well-supported away (51% odds, Müller, unbeaten at Lumen, model 48v27) but Cascadia derby variance + revenge motive; WATCH."
+}

@@ -1,0 +1,11 @@
+{
+  "case_id": "daily-20260810T005207Z-m002-t24-be0348e29da4",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+    "evidence-0-yahoo-sports",
+    "evidence-1-goaliqai",
+    "evidence-2-sports-mole"
+  ],
+  "reasoning": "Strong home case: 11 unbeaten home, league leader, fortress atmosphere, model 64% vs market 59% positive EV; contrary noted but dominated."
+}
