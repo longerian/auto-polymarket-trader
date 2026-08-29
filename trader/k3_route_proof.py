@@ -103,6 +103,7 @@ class NativeFallbackProof:
     session_file_sha256: str
     error_event_id: str
     error_type: str
+    matched_index_key: str = ""
 
     def to_sidecar_dict(self) -> dict:
         """Bounded sidecar projection (no content, no secrets)."""
@@ -112,6 +113,7 @@ class NativeFallbackProof:
             "fallback_reason": self.fallback_reason.value,
             "session_id": self.session_id,
             "session_key": self.session_key,
+            "matched_index_key": self.matched_index_key or self.session_key,
             "session_file_sha256": self.session_file_sha256,
             "error_event_id": self.error_event_id,
             "error_type": self.error_type,
@@ -147,16 +149,28 @@ def classify_provider_error(*, error_type: str = "", error_text: str = "") -> Fa
 
 def resolve_session_file(
     session_key: str, sessions_root: str | Path | None = None
-) -> tuple[Path, str] | None:
+) -> tuple[Path, str, str] | None:
     """Resolve the exact session event-stream file for a session key.
 
     Uses the OpenClaw session index (``sessions.json``); the indexed
     entry must carry BOTH a sessionId and a sessionFile (or at least a
     sessionId the file is derived from), and the file must exist.
-    Returns ``(path, indexed_session_id)`` so the caller can require the
-    session stream's in-file ``type=session`` id to MATCH the indexed id
-    (R4 P0-1: a stale/inconsistent index must fail closed). Any
-    mismatch / missing index / missing file → None.
+    Returns ``(path, indexed_session_id, matched_index_key)`` so the
+    caller can require the session stream's in-file ``type=session`` id
+    to MATCH the indexed id (R4 P0-1: a stale/inconsistent index must
+    fail closed). Any mismatch / missing index / missing file → None.
+
+    Issue #112 (triage comment 5454420399): the runner requests the
+    dispatch-scoped key with the run/task id's original case (``...
+    20260828T144244Z-t24-...:a1``) while the OpenClaw session index
+    stores the same key's task segment lowercased. On an EXACT miss,
+    a deterministic case-fold lookup is performed at this boundary
+    ONLY: collect index keys whose ``key.casefold()`` equals
+    ``session_key.casefold()`` and accept if and only if EXACTLY ONE
+    matches (never a lowercased dict — silent-collision overwrite is
+    forbidden; zero or multiple matches fail closed). The session id
+    itself is NEVER case-folded: the indexed sessionId must still
+    exactly equal the in-file session id.
     """
     root = Path(sessions_root) if sessions_root else DEFAULT_SESSIONS_ROOT
     index = root / SESSIONS_INDEX_NAME
@@ -169,8 +183,20 @@ def resolve_session_file(
     if not isinstance(payload, dict):
         return None
     entry = payload.get(session_key)
+    matched_index_key = session_key
     if not isinstance(entry, dict):
-        return None
+        # exact miss → deterministic case-fold fallback (issue #112):
+        # accept only a UNIQUE case-fold match; 0 or >1 → fail closed.
+        folded = session_key.casefold()
+        candidates = [
+            key for key in payload if isinstance(key, str) and key.casefold() == folded
+        ]
+        if len(candidates) != 1:
+            return None
+        matched_index_key = candidates[0]
+        entry = payload[matched_index_key]
+        if not isinstance(entry, dict):
+            return None
     session_id = str(entry.get("sessionId") or "")
     if not session_id:
         # R4 P0-1: an indexed entry without a sessionId cannot bind the
@@ -183,7 +209,7 @@ def resolve_session_file(
         path = root / f"{session_id}.jsonl"
     if not path.is_file():
         return None
-    return path, session_id
+    return path, session_id, matched_index_key
 
 
 _ROUTING_EVENT_KEYS = frozenset(
@@ -271,6 +297,7 @@ def prove_native_fallback_chain(
     *,
     session_key: str,
     expected_session_id: str = "",
+    matched_index_key: str = "",
 ) -> NativeFallbackProof | None:
     """Prove the ordered same-session K3→error→GLM fallback chain.
 
@@ -401,6 +428,7 @@ def prove_native_fallback_chain(
         fallback_reason=error_reason,
         session_id=session_id,
         session_key=session_key,
+        matched_index_key=matched_index_key,
         session_file_sha256=file_sha256(session_file),
         error_event_id=error_event_id,
         error_type=error_type,
@@ -434,9 +462,10 @@ def prove_native_fallback(
     resolved = resolve_session_file(session_key, sessions_root)
     if resolved is None:
         return None
-    session_file, indexed_session_id = resolved
+    session_file, indexed_session_id, matched_index_key = resolved
     return prove_native_fallback_chain(
         session_file,
         session_key=session_key,
         expected_session_id=indexed_session_id,
+        matched_index_key=matched_index_key,
     )
