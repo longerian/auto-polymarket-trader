@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+import json
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -21,18 +22,52 @@ class FakeStorage:
         daily: Decimal = Decimal("0"),
         unresolved: Decimal = Decimal("0"),
         orders: int = 0,
+        # R5 (PR #118 P0-3): rows the cumulative daily-originated /
+        # per-market authorities read through storage.conn. Each row is
+        # a payload dict with "max_loss" (plus optional "generation").
+        originated: tuple[dict, ...] = (),
     ):
         self.daily = daily
         self.unresolved = unresolved
         self.orders = orders
+        self.originated = [
+            {"payload_json": json.dumps(row), "created_at": "2026-07-12T00:00:00+00:00",
+             "market_id": row.get("market_id", "m-001")}
+            for row in originated
+        ]
         self.audits = []
         # R1 (PR #118 P0-1): the risk v2 pre-submit authority reads the
-        # orders table through storage.conn; empty by default.
-        self.conn = SimpleNamespace(
-            execute=lambda *_args, **_kw: SimpleNamespace(
-                fetchall=lambda: [], fetchone=lambda: None
-            )
+        # orders table through storage.conn; the R5 cumulative
+        # authorities (daily-originated / per-market) read the
+        # originated rows below.
+        self.conn = SimpleNamespace(execute=self._execute)
+
+    def _execute(self, sql, params=()):
+        sql_l = sql.lower()
+        rows = []
+        if "substr(orders.created_at" in sql_l:
+            rows = self.originated
+        elif "strategies.market_id = ?" in sql_l and params:
+            market = params[0]
+            rows = [
+                r for r in self.originated if r["market_id"] == market
+            ]
+        exclusion = sql_l.find("!= ?")
+        return SimpleNamespace(
+            fetchall=lambda: self._scoped(rows, exclusion, params),
+            fetchone=lambda: None,
         )
+
+    @staticmethod
+    def _scoped(rows, exclusion, params):
+        if exclusion < 0:
+            return list(rows)
+        excluded = params[-1] if params else None
+        return [
+            r
+            for r in rows
+            if json.loads(r["payload_json"]).get("generation") != excluded
+        ]
 
     def risk_totals(self, _day):
         return self.daily, self.unresolved
@@ -155,16 +190,23 @@ def test_auto_policy_rejects_trade_above_two_percent() -> None:
 
 
 def test_auto_policy_routes_aggregate_budget_overage_to_manual_review() -> None:
+    # R5 (PR #118 P0-3): the daily authority is the cumulative
+    # daily-ORIGINATED book (a settled same-day order still counts).
     decision = evaluate_auto_policy(
         _config(),
         _snapshot(max_loss="7"),
-        FakeStorage(daily=Decimal("20"), unresolved=Decimal("20")),
+        FakeStorage(
+            daily=Decimal("20"),  # legacy unresolved-day reading
+            unresolved=Decimal("20"),
+            originated=({"max_loss": "20"},),
+        ),
         FakeOperations(),
         NOW,
     )
 
     assert decision.status is AutoDecisionStatus.MANUAL_REVIEW
     assert len(decision.reasons) == 2
+    assert decision.daily_used == Decimal("20")
 
 
 def test_auto_policy_fails_closed_on_halt_or_stale_count_demoted() -> None:

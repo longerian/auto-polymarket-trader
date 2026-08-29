@@ -131,19 +131,29 @@ def test_p0_1_v1_baseline_untouched_when_v2_disabled() -> None:
     from test_auto_execution import FakeOperations, NOW as V1_NOW
     from test_auto_execution import FakeStorage as V1FakeStorage
 
-    class V2AuthorityWouldFail(V1FakeStorage):
+    class V2ScopeWatcher(V1FakeStorage):
+        """R5 (PR #118 P0-3): the v1 cumulative authorities now read
+        storage.conn by design (daily-originated / per-market books).
+        What must NOT happen is a v2-SCOPED read (generation =
+        EDGE_SIZED_V2) leaking into a v1 decision — this watcher fails
+        the test if a v2-scoped query ever runs."""
+
         def __init__(self):
             self.daily = Decimal("0")
             self.unresolved = Decimal("0")
             self.orders = 0
             self.audits = []
-            # the v2 authority reads storage.conn; if it EVER runs it
-            # raises — the test asserts it must not run at all.
-            self._conn = None
+            self.originated = []
+            self.conn = SimpleNamespace(execute=self._execute)
 
-        @property
-        def conn(self):
-            raise RuntimeError("v2 authority must never be reached")
+        @staticmethod
+        def _execute(sql, params=()):
+            sql_l = sql.lower()
+            if "json_extract(orders.payload_json, '$.generation') = ?" in sql_l:
+                raise RuntimeError("v2 authority must never be reached")
+            return SimpleNamespace(
+                fetchall=lambda: [], fetchone=lambda: None
+            )
 
         def risk_totals(self, _day):
             return Decimal("0"), Decimal("0")
@@ -158,7 +168,7 @@ def test_p0_1_v1_baseline_untouched_when_v2_disabled() -> None:
     decision = evaluate_auto_policy(
         config,
         _snapshot(),
-        V2AuthorityWouldFail(),
+        V2ScopeWatcher(),
         FakeOperations(),
         V1_NOW,
     )

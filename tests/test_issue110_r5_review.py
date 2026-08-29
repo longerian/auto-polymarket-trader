@@ -442,3 +442,140 @@ def test_dual_paper_settlement_gives_both_sides_real_net_pnl(
     # home wins: BUY home at 0.52 → positive net P&L on both books
     assert Decimal(by_gen[None]["realized_pnl"]) > 0
     assert Decimal(by_gen[gen]["realized_pnl"]) > 0
+
+
+# ---------------------------------------------------------------------------
+# P0-3: v1/auto daily risk is cumulative daily-ORIGINATED — settlement
+# never releases same-day capacity
+# ---------------------------------------------------------------------------
+
+
+def _v1_paper_commitment(storage, *, market_id="m1", max_loss="4",
+                         outcome=Outcome.HOME, at=NOW):
+    from trader.paper_execution import record_paper_order_and_fill
+
+    market = _market(market_id)
+    storage.save_market_snapshot(market, captured_at=at - timedelta(minutes=5))
+    strategy_id = f"daily-runX-{market_id}-1_1_1-conservative"
+    from trader.research_v2 import derive_v1_research
+    from trader.research_v2 import load_research_v2_payload
+
+    research = derive_v1_research(
+        load_research_v2_payload(dict(RESEARCH_V2, market_id=market_id)),
+        market,
+    )
+    storage.save_research(f"daily-runX-{market_id}", "T24", research, at)
+    from trader.models import StrategyMode
+    from trader.strategy_versions import build_versioned_candidate
+
+    config = _config()
+    definition = next(
+        d
+        for d in config.strategies
+        if d.key == config.trading.active_strategy_key
+        and d.lifecycle.value == "live"
+    )
+    candidate = build_versioned_candidate(
+        definition, market, research, StrategyMode.CONSERVATIVE
+    )
+    storage.save_strategy(
+        strategy_id,
+        f"daily-runX-{market_id}",
+        candidate,
+        market.kickoff_at,
+        definition=definition,
+    )
+    size = (candidate.estimated_max_loss / candidate.limit_price).quantize(
+        Decimal("0.01")
+    )
+    record_paper_order_and_fill(
+        storage,
+        config=config,
+        strategy_id=strategy_id,
+        market=market,
+        outcome=outcome,
+        size=size,
+        limit_price=candidate.limit_price,
+        max_loss=Decimal(max_loss),
+        decision_ts=at,
+    )
+    return strategy_id
+
+
+def test_v1_daily_originated_budget_not_recycled_after_settlement(
+    tmp_path,
+) -> None:
+    """Sequential regression (#110 §8.2): v1 order #1 settles the same
+    day; v1 order #2 on ANOTHER market must still see order #1's
+    max_loss consuming the daily-originated budget (unresolved-only
+    reading would recycle it)."""
+    from trader.risk_v2 import daily_originated_risk
+    from trader.settlement import SettlementService
+    from trader.strategy_versions import ImplementationGeneration
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    sid1 = _v1_paper_commitment(storage, market_id="m1")
+
+    assert daily_originated_risk(
+        storage, NOW.date(),
+        exclude_generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+    ) == Decimal("4")
+
+    # market m1 resolves → the v1 paper order settles (result row)
+    SettlementService(storage, _FakePublic([_market("m1")])).settle(
+        NOW + timedelta(hours=6), "m1"
+    )
+    result = storage.conn.execute(
+        "SELECT execution_status, realized_pnl FROM strategy_results"
+        " WHERE strategy_id = ?",
+        (sid1,),
+    ).fetchone()
+    assert result is not None and result["realized_pnl"] is not None
+
+    # the unresolved-only reading now says "0" (the old hole)...
+    assert storage.risk_totals(NOW.date())[0] == Decimal("0")
+    # ...but the cumulative daily-originated authority KEEPS the budget
+    # consumed — order #2 cannot recycle order #1's capacity.
+    assert daily_originated_risk(
+        storage, NOW.date(),
+        exclude_generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+    ) == Decimal("4")
+
+    # and the v1 auto policy surfaces the SAME cumulative number
+    from test_auto_execution import FakeOperations, _snapshot
+    from trader.auto_execution import evaluate_auto_policy
+    from test_auto_execution import _config as _v1_config
+
+    decision = evaluate_auto_policy(
+        _v1_config(),
+        _snapshot(),
+        storage,
+        FakeOperations(),
+        NOW,
+    )
+    assert decision.daily_used == Decimal("4")
+
+
+def test_v1_per_market_aggregate_gate_in_auto_policy() -> None:
+    from test_auto_execution import FakeOperations, _snapshot
+    from test_auto_execution import _config as _v1_config
+    from trader.auto_execution import evaluate_auto_policy
+
+    storage = _initialized_storage()
+    _v1_paper_commitment(storage, market_id="market-1", max_loss="8")
+    # a second same-market order trips the per-market AGGREGATE gate
+    snapshot = _snapshot(max_loss="9")
+    snapshot = snapshot.model_copy(
+        update={"preflight_at": NOW, "expires_at": NOW + timedelta(hours=1)}
+    )
+    decision = evaluate_auto_policy(
+        _v1_config(),
+        snapshot,
+        storage,
+        FakeOperations(),
+        NOW,
+    )
+    assert decision.market_used == Decimal("8")
+    reasons = list(decision.reasons)
+    assert decision.status.name != "ELIGIBLE" or reasons
+    assert any("per-market aggregate" in r for r in reasons), reasons

@@ -93,6 +93,7 @@ def _order_rows(
     where: str,
     params: tuple,
     generation: str | None = None,
+    exclude_generation: str | None = None,
 ) -> list[Any]:
     """Canonical orders JOIN strategies, optionally generation-scoped.
 
@@ -100,6 +101,12 @@ def _order_rows(
     ``generation`` set, only orders whose payload carries that exact
     generation count (isolated book); ``None`` keeps the historical
     all-orders semantics for legacy callers.
+
+    R5 (PR #118 P0-3): ``exclude_generation`` selects the COMPLEMENT —
+    the v1 live book (everything EXCEPT the experimental v2 paper
+    commitments). Used by the v1/auto authority so paper A/B exposure
+    never consumes the real portfolio budget while the real caps stay
+    fully enforced.
     """
     sql = (
         "SELECT orders.id, orders.created_at, orders.payload_json, "
@@ -112,17 +119,28 @@ def _order_rows(
             " AND json_extract(orders.payload_json, '$.generation') = ?"
         )
         params = (*params, generation)
+    elif exclude_generation is not None:
+        sql += (
+            " AND COALESCE(json_extract(orders.payload_json,"
+            " '$.generation'), '') != ?"
+        )
+        params = (*params, exclude_generation)
     return storage.conn.execute(sql, params).fetchall()
 
 
 def daily_originated_risk(
-    storage: Any, day: date, *, generation: str | None = None
+    storage: Any,
+    day: date,
+    *,
+    generation: str | None = None,
+    exclude_generation: str | None = None,
 ) -> Decimal:
     """Cumulative risk committed by orders ORIGINATED on *day*.
 
     Settlement state is deliberately ignored: once a commitment is
     made on its origination day it consumes that day's budget forever
-    (the §8.2 P0 semantics fix). R4: ``generation`` scopes the book.
+    (the §8.2 P0 semantics fix). R4: ``generation`` scopes the book;
+    R5: ``exclude_generation`` selects the v1 live book.
     """
     total = ZERO
     for row in _order_rows(
@@ -130,13 +148,18 @@ def daily_originated_risk(
         where="substr(orders.created_at, 1, 10) = ?",
         params=(day.isoformat(),),
         generation=generation,
+        exclude_generation=exclude_generation,
     ):
         total += _order_max_loss(row)
     return total
 
 
 def per_market_originated_risk(
-    storage: Any, market_id: str, *, generation: str | None = None
+    storage: Any,
+    market_id: str,
+    *,
+    generation: str | None = None,
+    exclude_generation: str | None = None,
 ) -> Decimal:
     """Aggregate worst-case max loss across ALL orders on one market.
 
@@ -150,6 +173,7 @@ def per_market_originated_risk(
         where="strategies.market_id = ?",
         params=(market_id,),
         generation=generation,
+        exclude_generation=exclude_generation,
     ):
         total += _order_max_loss(row)
     return total

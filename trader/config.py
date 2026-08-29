@@ -59,6 +59,12 @@ class AutoTradingConfig(BaseModel):
     daily_cap_usd: PositiveDecimal = Decimal("24")
     unresolved_fraction: UnitFraction = Decimal("0.03")
     unresolved_cap_usd: PositiveDecimal = Decimal("24")
+    # R5 (PR #118 P0-3): per-market AGGREGATE worst-case loss cap
+    # (#110 §8.3-1 — same-market strategies are not independent).
+    # Defaults mirror the hard per-trade limits (conservative,
+    # additive fail-closed: never looser than the existing budgets).
+    per_market_fraction: UnitFraction = Decimal("0.02")
+    per_market_cap_usd: PositiveDecimal = Decimal("16")
     # R4 (#110 acceptance 7): demoted — order count is NO LONGER a
     # normal economic eligibility gate. The amount-based budgets above
     # (daily/unresolved/hard limits, plus the cumulative
