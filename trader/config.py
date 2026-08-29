@@ -248,6 +248,33 @@ class StrategyV2Config(BaseModel):
     paper_fee_taker_only: bool = True
 
 
+def strategy_v2_config_revision(v2_config: StrategyV2Config) -> str:
+    """R5 (PR #118 P1-4): canonical identity of the DECISION-AFFECTING
+    v2 configuration.
+
+    A deterministic sha256 over the sorted canonical serialization of
+    every ``strategy_v2`` knob (blend λ, Kelly discount, min edge,
+    fee/slippage buffer, risk caps, paper fee descriptor, snapshot
+    age, enabled flag...). This is the ``config_revision`` provenance
+    field: the same git code revision with different knobs is a
+    DIFFERENT decision identity (fitness attribution needs it). The
+    repo code revision is recorded separately (``code_revision``).
+    """
+    import hashlib
+    import json as _json
+
+    payload = {
+        str(key): str(value)
+        for key, value in sorted(v2_config.model_dump().items())
+    }
+    digest = hashlib.sha256(
+        _json.dumps(payload, sort_keys=True, separators=(",", ":")).encode(
+            "utf-8"
+        )
+    ).hexdigest()
+    return f"sha256:{digest}"
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

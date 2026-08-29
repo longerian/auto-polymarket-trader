@@ -291,6 +291,42 @@ def run_v2_decision(
             decision_ts=decision_ts,
         )
 
+    # R5 (PR #118 P1-3): the generation-scoped operational breaker
+    # REALLY guards the v2 paper book — order count is not an economic
+    # gate (risk_v2 below owns that), it is the runaway kill switch:
+    # duplicate submissions / scheduler loops / strategy explosion
+    # fail CLOSED with a durable diagnostic.
+    from trader.risk_v2 import (
+        check_order_circuit_breaker,
+        generation_order_count,
+    )
+
+    orders_today = generation_order_count(
+        storage,
+        decision_ts.date(),
+        generation=ImplementationGeneration.EDGE_SIZED_V2.value,
+    )
+    breaker_ok, breaker_reason = check_order_circuit_breaker(
+        "paper", orders_today=orders_today
+    )
+    if not breaker_ok:
+        try:
+            storage.record_audit(
+                "order_circuit_breaker",
+                {
+                    "book": "edge_sized_v2_paper",
+                    "orders_today": orders_today,
+                    "reason": breaker_reason,
+                },
+                decision_ts,
+            )
+        except Exception:  # noqa: BLE001 — diagnostic best-effort
+            pass
+        raise V2PipelineError(
+            "v2 paper book operational circuit breaker fail-closed: "
+            f"{breaker_reason}"
+        )
+
     # 9. risk v2 hard gate (fail-closed, pre-submit authority).
     #    R4: the evaluation is GENERATION-SCOPED — only EDGE_SIZED_V2
     #    commitments consume the v2 challenger book, so the v1/v2

@@ -655,6 +655,7 @@ def _v2_effective_provenance(
     candidate_key: str,
     *,
     snapshot_id: int | None,
+    config: Any = None,
 ) -> Any:
     """R4 (PR #118 P0-3): TRUTHFUL research provenance from lineage.
 
@@ -691,10 +692,21 @@ def _v2_effective_provenance(
             and record.status is DelegationStatus.COMPLETED_VALID
             and record.validation_result == "valid"
         ):
+            # R5 (PR #118 P1-4): config identity is the canonical
+            # hash of the decision-affecting strategy_v2 config; the
+            # repo code revision is recorded as its own field.
+            if config is not None:
+                from trader.config import strategy_v2_config_revision
+
+                config_revision = strategy_v2_config_revision(
+                    config.strategy_v2
+                )
+            else:  # pragma: no cover — legacy direct calls
+                config_revision = git_head_revision(REPO_ROOT)
             return ForecastProvenance(
                 model=record.effective_model,
                 prompt_hash=prompt_template_hash(),
-                config_revision=git_head_revision(REPO_ROOT),
+                config_revision=config_revision,
                 research_schema_version=2,
                 calibration_version="identity-v0",
                 requested_model=record.requested_model,
@@ -702,6 +714,7 @@ def _v2_effective_provenance(
                 attempt=record.attempt,
                 fallback_used=record.fallback_used,
                 market_snapshot_id=snapshot_id,
+                code_revision=git_head_revision(REPO_ROOT),
             )
     return None
 
@@ -776,6 +789,7 @@ def _run_v2_decisions(
             manifest.run_id,
             candidate.candidate_key,
             snapshot_id=snapshot_id,
+            config=config,
         )
         if provenance is None:
             # no truthful lineage -> no sample (fail-closed, R4 P0-3)

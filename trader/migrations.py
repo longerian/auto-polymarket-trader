@@ -437,6 +437,19 @@ def _register_definitions(
         )
         definitions = (legacy, *definitions)
 
+    # R5 (PR #118 P1-1): the EDGE_SIZED_V2 challenger definition is
+    # ALWAYS registered in the canonical strategy_definitions registry
+    # (paper lifecycle, distinct key — it never competes for the live
+    # key). This is the registry SSOT the v2 canonical commitments bind
+    # to; promotion to live stays an explicit operator decision.
+    from trader.strategy_versions import EDGE_SIZED_V2_DEFINITION
+
+    if (
+        EDGE_SIZED_V2_DEFINITION.key,
+        EDGE_SIZED_V2_DEFINITION.version,
+    ) not in configured:
+        definitions = (*definitions, EDGE_SIZED_V2_DEFINITION)
+
     for definition in definitions:
         revision = strategy_code_revision(definition)
         existing = conn.execute(

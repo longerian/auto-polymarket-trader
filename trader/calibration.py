@@ -57,6 +57,12 @@ class ForecastProvenance(BaseModel):
     # EXACT persisted market snapshot row the quotes came from (R4
     # snapshot identity: quotes + ts + id from ONE row)
     market_snapshot_id: int | None = None
+    # R5 (PR #118 P1-4): the repo CODE revision is kept as its own
+    # field — ``config_revision`` above is the canonical identity of
+    # the decision-affecting configuration (strategy_v2 hash), so the
+    # same git SHA with different knobs never collapses two fitness
+    # identities.
+    code_revision: str | None = None
 
     def to_payload(self) -> dict:
         return self.model_dump()

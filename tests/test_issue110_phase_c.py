@@ -52,6 +52,9 @@ def test_forecast_provenance_is_complete_and_explicit() -> None:
         "attempt": None,
         "fallback_used": False,
         "market_snapshot_id": None,
+        # R5 (PR #118 P1-4): repo code revision kept as its OWN field
+        # (config_revision is the strategy_v2 config hash)
+        "code_revision": None,
     }
 
 

@@ -1321,6 +1321,30 @@ class Storage:
             },
             sort_keys=True,
         )
+        # R5 (PR #118 P1-1): bind the REGISTERED canonical strategy
+        # definition identity (registry row, lifecycle, code revision,
+        # parameters, payload schema version) — the same identity
+        # contract save_strategy enforces; strategies.mode keeps its
+        # historical risk-mode semantics (paper is lifecycle/execution,
+        # carried by the definition lifecycle + payload).
+        from trader.strategy_versions import EDGE_SIZED_V2_DEFINITION
+
+        registered = self.conn.execute(
+            """
+            SELECT id, lifecycle, payload_schema_version, parameters_json,
+                   code_revision
+            FROM strategy_definitions
+            WHERE strategy_key = ? AND version = ?
+            """,
+            (
+                EDGE_SIZED_V2_DEFINITION.key,
+                EDGE_SIZED_V2_DEFINITION.version,
+            ),
+        ).fetchone()
+        if registered is None:
+            raise LookupError(
+                "EDGE_SIZED_V2 strategy definition is not registered"
+            )
         with self.transaction() as conn:
             cursor = conn.execute(
                 """
@@ -1356,9 +1380,12 @@ class Storage:
                 """
                 INSERT INTO strategies(
                     id, research_id, market_id, mode, is_baseline, status,
-                    valid_until, payload_json, market_snapshot_id,
-                    decision_phase, created_at
-                ) VALUES (?, ?, ?, 'paper', 0, 'candidate', ?, ?, ?, 'T24', ?)
+                    valid_until, payload_json, strategy_definition_id,
+                    market_snapshot_id, decision_phase,
+                    payload_schema_version, definition_lifecycle,
+                    parameters_json, code_revision, created_at
+                ) VALUES (?, ?, ?, 'conservative', 0, 'candidate', ?, ?, ?,
+                          ?, 'T24', ?, ?, ?, ?, ?)
                 ON CONFLICT(id) DO NOTHING
                 """,
                 (
@@ -1367,21 +1394,31 @@ class Storage:
                     market_id,
                     _normalize_timestamp(market.kickoff_at),
                     strategy_payload,
+                    registered["id"],
                     snapshot_id,
+                    int(registered["payload_schema_version"]),
+                    registered["lifecycle"],
+                    registered["parameters_json"],
+                    registered["code_revision"],
                     _normalize_timestamp(decision_ts),
                 ),
             )
             if cursor.rowcount == 0:
                 existing = conn.execute(
-                    "SELECT market_id, mode, payload_json"
-                    " FROM strategies WHERE id = ?",
+                    """
+                    SELECT market_id, mode, payload_json,
+                           strategy_definition_id
+                    FROM strategies WHERE id = ?
+                    """,
                     (strategy_id,),
                 ).fetchone()
                 if (
                     existing is None
                     or existing["market_id"] != market_id
-                    or existing["mode"] != "paper"
+                    or existing["mode"] != "conservative"
                     or existing["payload_json"] != strategy_payload
+                    or existing["strategy_definition_id"]
+                    != registered["id"]
                 ):
                     raise StorageConflictError(
                         f"strategies.id={strategy_id!r} already exists "
@@ -1469,7 +1506,8 @@ class Storage:
 
         rows = self.conn.execute(
             """
-            SELECT s.id, s.payload_json, o.payload_json AS order_payload
+            SELECT s.id, s.payload_json, o.payload_json AS order_payload,
+                   o.id AS order_id
             FROM strategies s
             LEFT JOIN strategy_results r ON r.strategy_id = s.id
             JOIN orders o ON o.strategy_id = s.id
@@ -1486,11 +1524,28 @@ class Storage:
             outcome = payload.get("outcome")
             hit = outcome == winning_outcome
             size = Decimal(str(payload.get("size", "0")))
-            fill_price = Decimal(
-                str(order_payload.get("fill_price")
-                    or payload.get("entry_cost", "0"))
-            )
-            fee = Decimal(str(order_payload.get("fee") or "0"))
+            # R5 (PR #118 P1-2): the canonical CONFIRMED paper fill is
+            # the SSOT for price/size/fee (order_fills) — the same
+            # surface the v1 paper settlement reads — with the order
+            # payload as a compatibility fallback.
+            fill_row = self.conn.execute(
+                """
+                SELECT price, size, fee_amount FROM order_fills
+                WHERE order_id = ? AND status = 'confirmed'
+                ORDER BY id LIMIT 1
+                """,
+                (row["order_id"],),
+            ).fetchone()
+            if fill_row is not None:
+                fill_price = Decimal(str(fill_row["price"]))
+                size = Decimal(str(fill_row["size"]))
+                fee = Decimal(str(fill_row["fee_amount"] or "0"))
+            else:
+                fill_price = Decimal(
+                    str(order_payload.get("fill_price")
+                        or payload.get("entry_cost", "0"))
+                )
+                fee = Decimal(str(order_payload.get("fee") or "0"))
             cost = fill_price * size
             pnl = (size - cost - fee) if hit else -(cost + fee)
             with self.transaction() as conn:
@@ -1501,7 +1556,7 @@ class Storage:
                         decision_hit, decision_return_per_share,
                         execution_status, executed_shares, executed_cost,
                         fee_amount, payout, realized_pnl, payload_json
-                    ) VALUES (?, ?, ?, ?, ?, ?, 'paper', ?, ?, '0', ?, ?, ?)
+                    ) VALUES (?, ?, ?, ?, ?, ?, 'paper_settled', ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(strategy_id) DO NOTHING
                     """,
                     (
@@ -1518,6 +1573,7 @@ class Storage:
                         ),
                         str(size),
                         str(cost),
+                        str(fee),
                         str(size if hit else Decimal("0")),
                         str(pnl),
                         json.dumps(

@@ -616,11 +616,17 @@ def test_r4_dual_paper_integration_regression(tmp_path, monkeypatch) -> None:
     assert v2[0]["provenance"]["model"] == "zai/glm-5.2"
     assert v2[0]["provenance"]["requested_model"] == "kimi/k3"
     assert v2[0]["provenance"]["fallback_used"] is True
+    from trader.config import strategy_v2_config_revision
     from trader.k3_dispatch import prompt_template_hash
     from trader.provenance import REPO_ROOT, git_head_revision
 
     assert v2[0]["provenance"]["prompt_hash"] == prompt_template_hash()
-    assert v2[0]["provenance"]["config_revision"] == git_head_revision(
+    # R5 (PR #118 P1-4): config identity is the canonical strategy_v2
+    # config hash; the repo code revision is its OWN field
+    assert v2[0]["provenance"]["config_revision"] == (
+        strategy_v2_config_revision(_config().strategy_v2)
+    )
+    assert v2[0]["provenance"]["code_revision"] == git_head_revision(
         REPO_ROOT
     )
     assert v2[0]["provenance"]["market_snapshot_id"] is not None

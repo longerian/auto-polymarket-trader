@@ -699,3 +699,235 @@ def test_head_to_head_excludes_historical_dirty_rows(
     # only the PAIRED v1.1.1/v2 samples are counted
     assert report["v1_paper"]["n"] == 1
     assert report["v2_paper"]["n"] == 1
+
+
+# ---------------------------------------------------------------------------
+# P1-1/P1-2: v2 canonical strategy identity + canonical result fields
+# ---------------------------------------------------------------------------
+
+
+def test_v2_commitment_binds_registered_definition_identity(
+    tmp_path, monkeypatch
+) -> None:
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    _finalize_prepared(tmp_path, storage, prepared, monkeypatch)
+
+    from trader.strategy_versions import (
+        EDGE_SIZED_V2_DEFINITION,
+        ImplementationGeneration,
+    )
+
+    definition = storage.conn.execute(
+        """
+        SELECT sd.id, sd.strategy_key, sd.version, sd.lifecycle,
+               sd.code_revision, sd.parameters_json
+        FROM strategy_definitions sd
+        WHERE sd.strategy_key = ? AND sd.version = ?
+        """,
+        (
+            EDGE_SIZED_V2_DEFINITION.key,
+            EDGE_SIZED_V2_DEFINITION.version,
+        ),
+    ).fetchone()
+    # P1-1: the challenger definition is REGISTERED in the canonical
+    # strategy_definitions registry
+    assert definition is not None
+    assert definition["lifecycle"] == "paper"
+
+    row = storage.conn.execute(
+        """
+        SELECT s.strategy_definition_id, s.definition_lifecycle,
+               s.code_revision, s.parameters_json, s.mode,
+               s.payload_schema_version
+        FROM strategies s
+        WHERE json_extract(s.payload_json, '$.generation') = ?
+        """,
+        (ImplementationGeneration.EDGE_SIZED_V2.value,),
+    ).fetchone()
+    assert row is not None
+    # the commitment binds the full canonical identity — no bypass of
+    # the save_strategy contract
+    assert row["strategy_definition_id"] == definition["id"]
+    assert row["definition_lifecycle"] == "paper"
+    assert row["code_revision"] == definition["code_revision"]
+    assert row["parameters_json"] == definition["parameters_json"]
+    # strategies.mode keeps its HISTORICAL semantics (risk modes);
+    # paper is a lifecycle/execution concern, not a mode
+    assert row["mode"] in ("conservative", "balanced", "aggressive")
+
+
+def test_v2_result_uses_real_fee_and_canonical_paper_settled_status(
+    tmp_path, monkeypatch
+) -> None:
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    config = _config(paper_fee_rate="0.0025", paper_fee_exponent=3)
+    ledgers_path = tmp_path / "ledgers.sqlite3"
+    monkeypatch.setattr("trader.daily.DEFAULT_LEDGERS_PATH", ledgers_path)
+    from trader.daily import finalize_daily_run
+
+    finalize_daily_run(
+        storage=storage,
+        config=config,
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=_preflight_ok,
+    )
+    from trader.pipeline_v2 import StrategyV2SettlementHook
+    from trader.settlement import SettlementService
+
+    ledgers = LedgerStore(ledgers_path)
+    SettlementService(storage, _FakePublic([_market("m1")])).settle(
+        NOW + timedelta(hours=6),
+        "m1",
+        strategy_v2_settlement=StrategyV2SettlementHook(
+            config, ledgers, storage=storage
+        ),
+    )
+    row = storage.conn.execute(
+        """
+        SELECT sr.execution_status, sr.fee_amount, sr.realized_pnl,
+               sr.executed_shares
+        FROM strategy_results sr JOIN strategies s ON s.id = sr.strategy_id
+        WHERE json_extract(s.payload_json, '$.generation') =
+              'edge_sized_v2'
+        """
+    ).fetchone()
+    assert row is not None
+    # P1-2: canonical paper scope status, real fee (not hardcoded 0)
+    assert row["execution_status"] == "paper_settled"
+    assert Decimal(row["fee_amount"]) > 0
+    size = Decimal(row["executed_shares"])
+    cost = Decimal("0.52") * size
+    assert Decimal(row["realized_pnl"]) == (
+        size - cost - Decimal(row["fee_amount"])
+    )
+
+
+# ---------------------------------------------------------------------------
+# P1-3: v2 operational breaker actually guards the v2 pipeline
+# ---------------------------------------------------------------------------
+
+
+def test_v2_circuit_breaker_fail_closed(tmp_path) -> None:
+    from trader.calibration import ForecastProvenance
+    from trader.pipeline_v2 import V2PipelineError, run_v2_decision
+    from trader.risk_v2 import ORDER_CIRCUIT_BREAKER_LIMITS
+    from trader.strategy_versions import ImplementationGeneration
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    # pre-fill the generation-scoped order book past the paper breaker
+    limit = ORDER_CIRCUIT_BREAKER_LIMITS["paper"]
+    storage.save_market_snapshot(_market("m1"), captured_at=SNAPSHOT_TS)
+    storage.conn.execute(
+        """
+        INSERT INTO research_runs(
+            id, market_id, phase, created_at, assessment_json
+        ) VALUES ('r', 'm1', 'T24', ?, '{}')
+        """,
+        (NOW.isoformat(),),
+    )
+    storage.conn.commit()
+    for i in range(limit):
+        storage.conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, decision_phase, created_at
+            ) VALUES (?, 'r', 'm1', 'conservative', 0, 'candidate',
+                      ?, ?, 'T24', ?)
+            """,
+            (
+                f"edge-sized-v2:run-{i}",
+                NOW.isoformat(),
+                json.dumps(
+                    {
+                        "generation": (
+                            ImplementationGeneration.EDGE_SIZED_V2.value
+                        ),
+                        "max_loss": "1",
+                    }
+                ),
+                NOW.isoformat(),
+            ),
+        )
+        storage.conn.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, status, created_at,
+                updated_at, payload_json
+            ) VALUES (?, ?, 'PAPER', ?, ?, ?)
+            """,
+            (
+                f"edge-sized-v2:run-{i}",
+                f"edge-sized-v2:run-{i}",
+                NOW.isoformat(),
+                NOW.isoformat(),
+                json.dumps(
+                    {
+                        "generation": (
+                            ImplementationGeneration.EDGE_SIZED_V2.value
+                        ),
+                        "max_loss": "1",
+                    }
+                ),
+            ),
+        )
+    storage.conn.commit()
+
+    with pytest.raises(V2PipelineError) as excinfo:
+        run_v2_decision(
+            config=_config(),
+            storage=storage,
+            ledgers=LedgerStore(tmp_path / "l.sqlite3"),
+            market=_market(),
+            research_artifact=dict(RESEARCH_V2),
+            research_run_id="run-breaker",
+            provenance=ForecastProvenance(
+                model="zai/glm-5.2",
+                prompt_hash="sha256:x",
+                config_revision="config:abc",
+                research_schema_version=2,
+                calibration_version="identity-v0",
+            ),
+            decision_ts=NOW,
+            snapshot_ts=SNAPSHOT_TS,
+            equity=Decimal("500"),
+        )
+    assert "circuit breaker" in str(excinfo.value)
+    # durable diagnostic recorded (fail-closed + observable)
+    audits = storage.conn.execute(
+        "SELECT kind FROM audit_events WHERE kind = 'order_circuit_breaker'"
+    ).fetchall()
+    assert len(audits) == 1
+
+
+# ---------------------------------------------------------------------------
+# P1-4: config identity (canonical hash) separate from code revision
+# ---------------------------------------------------------------------------
+
+
+def test_provenance_config_revision_is_config_hash_not_git(tmp_path, monkeypatch) -> None:
+    from trader.config import strategy_v2_config_revision
+
+    config_a = _config()
+    config_b = _config(blend_lambda="0.5")
+    rev_a = strategy_v2_config_revision(config_a.strategy_v2)
+    rev_b = strategy_v2_config_revision(config_b.strategy_v2)
+    assert rev_a.startswith("sha256:")
+    assert rev_a != rev_b, "config changes must change config_revision"
+
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+    result, _ = _finalize_prepared(tmp_path, storage, prepared, monkeypatch)
+    v2 = json.loads(
+        (result.run_dir / "v2-decisions.json").read_text(encoding="utf-8")
+    )
+    provenance = v2[0]["provenance"]
+    assert provenance["config_revision"] == rev_a
+    # the git code revision is kept as its OWN field
+    from trader.provenance import REPO_ROOT, git_head_revision
+
+    assert provenance["code_revision"] == git_head_revision(REPO_ROOT)

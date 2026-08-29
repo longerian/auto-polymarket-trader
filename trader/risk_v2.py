@@ -251,6 +251,26 @@ def evaluate_risk_v2(
     return RiskDecisionV2(ok=not reasons, reasons=tuple(reasons))
 
 
+def generation_order_count(
+    storage: Any, day: date, *, generation: str
+) -> int:
+    """Orders originated on *day* in ONE generation's book (R5 P1-3).
+
+    The operational runaway kill switch for a generation-scoped paper
+    book: the count is NOT an economic gate, it detects duplicate
+    submissions / scheduler loops / strategy explosions inside the
+    generation.
+    """
+    return len(
+        _order_rows(
+            storage,
+            where="substr(orders.created_at, 1, 10) = ?",
+            params=(day.isoformat(),),
+            generation=generation,
+        )
+    )
+
+
 def check_order_circuit_breaker(
     mode: str, *, orders_today: int
 ) -> tuple[bool, str | None]:
