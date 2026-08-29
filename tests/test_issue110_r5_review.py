@@ -452,7 +452,14 @@ def test_dual_paper_settlement_gives_both_sides_real_net_pnl(
 
 def _v1_paper_commitment(storage, *, market_id="m1", max_loss="4",
                          outcome=Outcome.HOME, at=NOW):
-    from trader.paper_execution import record_paper_order_and_fill
+    """R5 P0-3 fixture: a REAL (non-paper) v1 live risk commitment.
+
+    R7 update: the original helper landed the order through the PAPER
+    adapter — under the R7 paper-book isolation contract a paper
+    order must never consume the live book, so the live-authority
+    regression now seeds a genuine matched live order (max_loss in
+    payload, no paper identity)."""
+    from datetime import timezone
 
     market = _market(market_id)
     storage.save_market_snapshot(market, captured_at=at - timedelta(minutes=5))
@@ -485,20 +492,51 @@ def _v1_paper_commitment(storage, *, market_id="m1", max_loss="4",
         market.kickoff_at,
         definition=definition,
     )
-    size = (candidate.estimated_max_loss / candidate.limit_price).quantize(
-        Decimal("0.01")
-    )
-    record_paper_order_and_fill(
-        storage,
-        config=config,
-        strategy_id=strategy_id,
-        market=market,
-        outcome=outcome,
-        size=size,
-        limit_price=candidate.limit_price,
-        max_loss=Decimal(max_loss),
-        decision_ts=at,
-    )
+    ts = at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    conn = storage.conn
+    with storage.transaction() as tx:
+        cursor = tx.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, status, remote_order_id,
+                created_at, updated_at, payload_json
+            ) VALUES (?, ?, 'matched', ?, ?, ?, ?)
+            """,
+            (
+                f"live-{strategy_id}",
+                strategy_id,
+                f"real-{strategy_id}",
+                ts,
+                ts,
+                json.dumps(
+                    {"max_loss": str(max_loss), "outcome": outcome.value},
+                    sort_keys=True,
+                ),
+            ),
+        )
+        order_id = int(cursor.lastrowid)
+        tx.execute(
+            """
+            INSERT INTO order_fills(
+                remote_trade_id, order_id, status, matched_at, token_id,
+                side, price, size, liquidity_role, fee_rate,
+                fee_amount, updated_at, payload_json
+            ) VALUES (?, ?, 'confirmed', ?, ?, 'BUY', ?, ?, 'taker',
+                      NULL, '0', ?, ?)
+            """,
+            (
+                f"real-{strategy_id}:fill:0",
+                order_id,
+                ts,
+                f"tok-{outcome.value}",
+                "0.52",
+                str((Decimal(max_loss) / Decimal("0.52")).quantize(
+                    Decimal("0.01")
+                )),
+                ts,
+                json.dumps({"max_loss": str(max_loss)}, sort_keys=True),
+            ),
+        )
     return strategy_id
 
 
