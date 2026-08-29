@@ -382,6 +382,13 @@ def finalize_daily_run(
     )
     if manifest.run_id != run_id:
         raise ValueError("daily manifest run ID does not match directory")
+    # R2 (PR #118 P0-2) / R7 (finalize crash recovery): the dual-paper
+    # generation flag is resolved BEFORE any fast path can return —
+    # an existing plan alone is NOT the completion marker when the
+    # v2 pass has not landed its artifact yet.
+    v2_enabled = bool(
+        getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
+    )
 
     input_fingerprint = _t24_input_fingerprint(daily_run_dir, manifest)
     run_dir = daily_run_dir
@@ -406,6 +413,9 @@ def finalize_daily_run(
         ):
             if recorded_fingerprint is None:
                 _atomic_write(fingerprint_path, input_fingerprint + "\n")
+            _recover_v2_pass(
+                storage, config, Path(runs_dir), run_dir, now, v2_enabled
+            )
             return DailyFinalizeResult(
                 run_id=run_id,
                 run_dir=run_dir,
@@ -421,6 +431,9 @@ def finalize_daily_run(
         if plan_json.exists() and plan_markdown.exists():
             plan = DailyStrategyPlan.model_validate_json(
                 plan_json.read_text(encoding="utf-8")
+            )
+            _recover_v2_pass(
+                storage, config, Path(runs_dir), run_dir, now, v2_enabled
             )
             return DailyFinalizeResult(
                 run_id=run_id,
@@ -442,24 +455,21 @@ def finalize_daily_run(
     # R2 (PR #118 P0-2): with the v2 generation enabled, a T-24
     # research artifact produced under the v2 (market-blind) contract
     # is routed to the v2 pipeline instead of the v1 strategy plan.
-    v2_enabled = bool(
-        getattr(config, "strategy_v2", None) and config.strategy_v2.enabled
-    )
     # R5 (PR #118 P0-4): snapshot identity is resolved ONCE per
     # candidate at finalize start and the SAME frozen
     # (snapshot_id, captured_at, market) object is threaded into the
     # v1 derive+persist AND the v2 pipeline. No path below may
     # re-resolve "latest" — a concurrent/mid-run snapshot write can
     # never fork the two books onto different prices.
+    # R7 (PR #118, finalize crash recovery): the frozen identities are
+    # CHECKPOINTED (``frozen-snapshots.json``) BEFORE the v1 pass so a
+    # crash at ANY later stage recovers the SAME identities by id —
+    # exactly-once across the whole finalize flow.
     frozen_snapshots: dict[str, tuple[int, datetime, FootballMarket] | None] = {}
     if v2_enabled:
-        for candidate in manifest.candidates:
-            try:
-                frozen_snapshots[candidate.candidate_key] = (
-                    storage.latest_market_snapshot(candidate.market_id)
-                )
-            except LookupError:
-                frozen_snapshots[candidate.candidate_key] = None
+        frozen_snapshots = _resolve_frozen_snapshots(
+            storage, run_dir, manifest
+        )
     decisions = tuple(
         _finalize_candidate(
             storage=storage,
@@ -516,6 +526,82 @@ def finalize_daily_run(
         plan_json=plan_json,
         plan_markdown=plan_markdown,
         plan=plan,
+    )
+
+
+def _resolve_frozen_snapshots(
+    storage, run_dir: Path, manifest: "DailyManifest"
+) -> dict[str, tuple[int, datetime, FootballMarket] | None]:
+    """R7 (PR #118, finalize crash recovery): resolve the frozen
+    snapshot identity per candidate ONCE and CHECKPOINT it on disk
+    before the v1 pass runs.
+
+    If a checkpoint already exists (an earlier attempt crashed at any
+    stage), the identities are recovered BY ID — a newer snapshot
+    written in between can never fork the books or shift the lineage.
+    """
+    checkpoint = run_dir / "frozen-snapshots.json"
+    if checkpoint.is_file():
+        data = json.loads(checkpoint.read_text(encoding="utf-8"))
+        frozen: dict[str, tuple[int, datetime, FootballMarket] | None] = {}
+        for candidate in manifest.candidates:
+            entry = data.get(candidate.candidate_key)
+            frozen[candidate.candidate_key] = (
+                None
+                if entry is None
+                else storage.market_snapshot_by_id(int(entry["snapshot_id"]))
+            )
+        return frozen
+    frozen = {}
+    payload: dict[str, dict | None] = {}
+    for candidate in manifest.candidates:
+        try:
+            snapshot = storage.latest_market_snapshot(candidate.market_id)
+            payload[candidate.candidate_key] = {"snapshot_id": snapshot[0]}
+        except LookupError:
+            snapshot = None
+            payload[candidate.candidate_key] = None
+        frozen[candidate.candidate_key] = snapshot
+    _atomic_write(checkpoint, json.dumps(payload, sort_keys=True) + "\n")
+    return frozen
+
+
+def _recover_v2_pass(
+    storage, config, runs_dir: Path, run_dir: Path, now: datetime, v2_enabled: bool
+) -> None:
+    """R7 (PR #118 P0-1, finalize crash recovery): an existing plan is
+    NOT the completion marker of a dual-paper finalize.
+
+    When the v2 generation is enabled and the v2 artifact is missing
+    (a hard crash between the plan write and the v2 pass, or inside
+    it), the v2 pass is re-run from the SAME frozen research + the
+    ORIGINALLY frozen snapshot identities recovered from the
+    ``frozen-snapshots.json`` checkpoint — never a re-resolved
+    "latest". Every write below is insert-or-verify idempotent, so
+    the retry lands exactly-once.
+    """
+    if not v2_enabled or (run_dir / "v2-decisions.json").is_file():
+        return
+    manifest = DailyManifest.model_validate_json(
+        (run_dir / "candidates.json").read_text(encoding="utf-8")
+    )
+    frozen = _resolve_frozen_snapshots(storage, run_dir, manifest)
+    _atomic_write(
+        run_dir / "v2-decisions.json",
+        json.dumps(
+            _run_v2_decisions(
+                storage=storage,
+                config=config,
+                runs_dir=runs_dir,
+                run_dir=run_dir,
+                manifest=manifest,
+                now=now,
+                frozen_snapshots=frozen,
+            ),
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
     )
 
 

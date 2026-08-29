@@ -589,6 +589,29 @@ class Storage:
         market = FootballMarket.model_validate_json(row["payload_json"])
         return int(row["id"]), _parse_timestamp(row["captured_at"]), market
 
+    def market_snapshot_by_id(
+        self, snapshot_id: int
+    ) -> tuple[int, datetime, FootballMarket]:
+        """R7 (PR #118, finalize crash recovery): the EXACT persisted
+        snapshot row by durable id.
+
+        Mirrors ``latest_market_snapshot`` but resolves by identity —
+        the recovery path for a crashed dual-paper finalize reloads
+        the ORIGINALLY frozen snapshot (quotes + timestamp + id from
+        ONE row) instead of re-resolving "latest".
+        """
+        row = self.conn.execute(
+            """
+            SELECT id, captured_at, payload_json FROM market_snapshots
+            WHERE id = ?
+            """,
+            (snapshot_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market snapshot {snapshot_id} not found")
+        market = FootballMarket.model_validate_json(row["payload_json"])
+        return int(row["id"]), _parse_timestamp(row["captured_at"]), market
+
     def has_active_submission(self, strategy_id: str) -> bool:
         placeholders = ",".join("?" for _ in UNRESOLVED_SUBMISSION_STATUSES)
         row = self.conn.execute(
