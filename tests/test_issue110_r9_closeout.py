@@ -592,3 +592,86 @@ def test_p1_1_head_to_head_pairs_only_same_research_lineage(
     assert report["v1_paper"]["n"] == 1
     assert report["v2_paper"]["n"] == 1
     assert report["pairing"]["baseline_unpaired"] == 2
+
+
+# ---------------------------------------------------------------------------
+# P1-2: V1_PAPER_BASELINE paper 200/day operational circuit breaker
+# ---------------------------------------------------------------------------
+
+
+def test_p1_2_v1_paper_baseline_circuit_breaker_fails_closed(
+    tmp_path, monkeypatch
+):
+    """The v1.1.1 paper book has the SAME generation-scoped 200/day\n    operational runaway breaker as the v2 book: at the high-water mark\n    the baseline Paper fails closed (durable diagnostic + no order),\n    while the v2 book (independent count) is unaffected."""
+    storage = _initialized_storage(tmp_path / "trader.db")
+    prepared = _prepare_run(tmp_path, storage)
+
+    # seed the V1_PAPER_BASELINE book at the 200/day high-water mark
+    conn = storage.conn
+    conn.execute(
+        """
+        INSERT INTO research_runs(
+            id, market_id, phase, created_at, assessment_json
+        ) VALUES ('seed-r', 'm1', 'T24', ?, '{}')
+        """,
+        (NOW.isoformat(),),
+    )
+    conn.execute(
+        """
+        INSERT INTO strategies(
+            id, research_id, market_id, mode, is_baseline, status,
+            valid_until, payload_json, market_snapshot_id,
+            decision_phase, created_at
+        ) VALUES ('seed-s', 'seed-r', 'm1', 'conservative', 0, 'candidate',
+                  ?, '{}', NULL, 'T24', ?)
+        """,
+        (NOW.isoformat(), NOW.isoformat()),
+    )
+    payload = json.dumps(
+        {"paper_trading": True, "generation": "v1_1_1_paper_baseline"},
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    for i in range(200):
+        conn.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, status, remote_order_id,
+                created_at, updated_at, payload_json
+            ) VALUES (?, 'seed-s', 'PAPER', ?, ?, ?, ?)
+            """,
+            (
+                f"seed-{i}",
+                f"paper-seed-{i}",
+                NOW.date().isoformat() + "T00:00:00+00:00",
+                NOW.date().isoformat() + "T00:00:00+00:00",
+                payload,
+            ),
+        )
+    conn.commit()
+
+    result, ledgers_path = _finalize(tmp_path, storage, prepared, monkeypatch)
+    decision = result.plan.candidates[0]
+    assert decision.decision == "no_trade"
+    assert any(
+        "circuit breaker" in blocker for blocker in decision.blockers
+    ), list(decision.blockers)
+
+    # the blocked baseline landed NO new v1 paper order
+    assert storage.conn.execute(
+        "SELECT COUNT(*) FROM orders WHERE"
+        " json_extract(payload_json, '$.ab_rollout') IS NOT NULL"
+    ).fetchone()[0] == 0
+    # a durable operational diagnostic was recorded
+    assert storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events WHERE kind = 'order_circuit_breaker'"
+    ).fetchone()[0] >= 1
+    # the v2 challenger book (independent generation count) still runs
+    v2 = json.loads(
+        (result.run_dir / "v2-decisions.json").read_text(encoding="utf-8")
+    )
+    assert v2[0]["status"] == "paper_order"
+    assert storage.conn.execute(
+        "SELECT COUNT(*) FROM orders WHERE"
+        " json_extract(payload_json, '$.generation') = 'edge_sized_v2'"
+    ).fetchone()[0] == 1

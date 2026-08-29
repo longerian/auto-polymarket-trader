@@ -1477,6 +1477,54 @@ def _finalize_candidate(
                         strategies=comparison_tuple,
                         recommended_strategy_id=None,
                     )
+                # R8 (PR #118, P1-2): the SAME generation-scoped
+                # operational runaway breaker as the v2 book (#110
+                # acceptance 7): order count is NOT an economic gate —
+                # it detects duplicate submissions / scheduler loops
+                # — and it fails CLOSED with a durable diagnostic.
+                from trader.risk_v2 import (
+                    check_order_circuit_breaker,
+                    generation_order_count,
+                )
+
+                _orders_today = generation_order_count(
+                    storage,
+                    now.date(),
+                    generation=(
+                        ImplementationGeneration.V1_PAPER_BASELINE.value
+                    ),
+                )
+                _breaker_ok, _breaker_reason = check_order_circuit_breaker(
+                    "paper", orders_today=_orders_today
+                )
+                if not _breaker_ok:
+                    try:
+                        storage.record_audit(
+                            "order_circuit_breaker",
+                            {
+                                "book": "v1_1_1_paper_baseline",
+                                "orders_today": _orders_today,
+                                "reason": _breaker_reason,
+                            },
+                            now,
+                        )
+                    except Exception:  # noqa: BLE001 — diagnostic
+                        pass
+                    return DailyCandidateDecision(
+                        candidate_key=candidate.candidate_key,
+                        market_id=candidate.market_id,
+                        match=match,
+                        research_status="accepted",
+                        research=research,
+                        decision="no_trade",
+                        blockers=(
+                            "v1 paper book operational circuit breaker "
+                            "fail-closed",
+                            _breaker_reason or "",
+                        ),
+                        strategies=comparison_tuple,
+                        recommended_strategy_id=None,
+                    )
                 record_paper_order_and_fill(
                     storage,
                     config=config,
