@@ -376,17 +376,21 @@ def test_c3_eligibility_immutable_to_mid_run_market_updates(
     frozen_id, frozen_at, frozen_market = storage.latest_market_snapshot("m1")
     assert frozen_market.quotes[0].best_ask == Decimal("0.52")
 
-    # AFTER the freeze: a newer persisted snapshot AND the live public
-    # source both move the home ask to 0.99 (would block eligibility if
-    # any latest/live read were used).
-    storage.save_market_snapshot(
-        _market("m1", home_ask="0.99"), captured_at=NOW + timedelta(minutes=1)
-    )
+    # AFTER the freeze: mid-finalize (inside the eligibility preflight
+    # side effect) a NEWER persisted snapshot moves the home ask to
+    # 0.99 - it must not change the eligibility decision.
+    inserted = {"done": False}
 
     seen_markets: list[FootballMarket] = []
 
     def preflight(strategy_id, now, *, market=None):
         seen_markets.append(market)
+        if not inserted["done"]:
+            inserted["done"] = True
+            storage.save_market_snapshot(
+                _market("m1", home_ask="0.99"),
+                captured_at=NOW + timedelta(minutes=1),
+            )
         if market is None:
             blocked = _preflight_ok(strategy_id, now)
             return SimpleNamespace(
@@ -443,19 +447,49 @@ def test_c3_execution_preflight_strategy_supports_frozen_market_binding() -> Non
 # ---------------------------------------------------------------------------
 
 
-def _paper_call_args(storage, config, strategy_id="s-ab"):
+def _paper_call_args(storage, config, strategy_id="daily-runX-m1-1_1_1-conservative"):
+    """Build a full v1 A/B paper commitment context (strategy row +
+    frozen snapshot) and return record_paper_order_and_fill kwargs."""
+    from trader.models import StrategyMode
+    from trader.research_v2 import derive_v1_research, load_research_v2_payload
+    from trader.strategy_versions import build_versioned_candidate
+
     market = _market("m1")
     storage.save_market_snapshot(market, captured_at=NOW - timedelta(minutes=5))
+    research = derive_v1_research(
+        load_research_v2_payload(dict(RESEARCH_V2)), market
+    )
+    storage.save_research("daily-runX-m1", "T24", research, NOW)
+    definition = next(
+        d
+        for d in config.strategies
+        if d.key == config.trading.active_strategy_key
+        and d.lifecycle.value == "live"
+    )
+    candidate = build_versioned_candidate(
+        definition, market, research, StrategyMode.CONSERVATIVE
+    )
+    storage.save_strategy(
+        strategy_id,
+        "daily-runX-m1",
+        candidate,
+        market.kickoff_at,
+        definition=definition,
+    )
+    size = (candidate.estimated_max_loss / candidate.limit_price).quantize(
+        Decimal("0.01")
+    )
     return dict(
         storage=storage,
         config=config,
         strategy_id=strategy_id,
         market=market,
         outcome=Outcome.HOME,
-        size=Decimal("8"),
-        limit_price=Decimal("0.52"),
-        max_loss=Decimal("4"),
+        size=size,
+        limit_price=candidate.limit_price,
+        max_loss=candidate.estimated_max_loss,
         decision_ts=NOW,
+        payload_extra={"ab_rollout": "v1.1.1-baseline"},
     )
 
 
@@ -472,19 +506,19 @@ def test_c4_crash_during_fill_writes_neither_order_nor_fill(tmp_path) -> None:
     with pytest.raises(Exception):
         record_paper_order_and_fill(**_paper_call_args(storage, _config()))
     orders = storage.conn.execute(
-        "SELECT COUNT(*) FROM orders WHERE strategy_id = 's-ab'"
+        "SELECT COUNT(*) FROM orders WHERE strategy_id = 'daily-runX-m1-1_1_1-conservative'"
     ).fetchone()[0]
     assert orders == 0, "crash must leave NO partial order row behind"
 
     storage.conn.execute("DROP TRIGGER crash_on_fill")
     record_paper_order_and_fill(**_paper_call_args(storage, _config()))
     count = storage.conn.execute(
-        "SELECT COUNT(*) FROM orders WHERE strategy_id = 's-ab'"
+        "SELECT COUNT(*) FROM orders WHERE strategy_id = 'daily-runX-m1-1_1_1-conservative'"
     ).fetchone()[0]
     fills = storage.conn.execute(
         """
         SELECT COUNT(*) FROM order_fills f JOIN orders o ON o.id = f.order_id
-        WHERE o.strategy_id = 's-ab'
+        WHERE o.strategy_id = 'daily-runX-m1-1_1_1-conservative'
         """
     ).fetchone()[0]
     assert count == 1
@@ -493,12 +527,12 @@ def test_c4_crash_during_fill_writes_neither_order_nor_fill(tmp_path) -> None:
     # plain retry: still exactly one order + one fill (no double P&L)
     record_paper_order_and_fill(**_paper_call_args(storage, _config()))
     assert storage.conn.execute(
-        "SELECT COUNT(*) FROM orders WHERE strategy_id = 's-ab'"
+        "SELECT COUNT(*) FROM orders WHERE strategy_id = 'daily-runX-m1-1_1_1-conservative'"
     ).fetchone()[0] == 1
     assert storage.conn.execute(
         """
         SELECT COUNT(*) FROM order_fills f JOIN orders o ON o.id = f.order_id
-        WHERE o.strategy_id = 's-ab'
+        WHERE o.strategy_id = 'daily-runX-m1-1_1_1-conservative'
         """
     ).fetchone()[0] == 1
 
@@ -517,19 +551,20 @@ def test_c4_retry_after_legacy_partial_crash_heals_without_duplicate(
     # simulate the crash: order landed, fill never written
     record_paper_order_and_fill(**args)
     storage.conn.execute("DELETE FROM order_fills")
+    storage.conn.commit()
     orphan = storage.conn.execute(
-        "SELECT COUNT(*) FROM orders WHERE strategy_id = 's-ab'"
+        "SELECT COUNT(*) FROM orders WHERE strategy_id = 'daily-runX-m1-1_1_1-conservative'"
     ).fetchone()[0]
     assert orphan == 1
 
     record_paper_order_and_fill(**args)  # crash retry
     assert storage.conn.execute(
-        "SELECT COUNT(*) FROM orders WHERE strategy_id = 's-ab'"
+        "SELECT COUNT(*) FROM orders WHERE strategy_id = 'daily-runX-m1-1_1_1-conservative'"
     ).fetchone()[0] == 1
     fills = storage.conn.execute(
         """
         SELECT f.status, f.price, f.size FROM order_fills f
-        JOIN orders o ON o.id = f.order_id WHERE o.strategy_id = 's-ab'
+        JOIN orders o ON o.id = f.order_id WHERE o.strategy_id = 'daily-runX-m1-1_1_1-conservative'
         """
     ).fetchall()
     assert len(fills) == 1

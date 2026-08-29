@@ -130,9 +130,14 @@ def record_paper_order_and_fill(
 ) -> PaperExecution:
     """Land the canonical paper order + confirmed paper fill (SSOT).
 
-    Deterministic idempotency: the same strategy re-finalized finds
-    the existing order and returns its identity — a retry never
-    duplicates the order or the fill.
+    Issue #110 hardening C4 — exactly-once across crash/retry:
+    the order row AND the confirmed fill land in ONE storage
+    transaction (a crash mid-write rolls both back), and a retry
+    against an existing order INSERT-OR-VERIFIES the fill (the
+    legacy crash window — order landed, fill missing — is healed
+    without duplicating the order, the fill, or the P&L). The
+    idempotency key stays deterministic per strategy, aligned with
+    the lineage semantics of ``record_v2_paper_commitment``.
     """
     token_id, fill_price = paper_fill_quote(market, outcome)
     descriptor = paper_fee_descriptor(config)
@@ -140,22 +145,6 @@ def record_paper_order_and_fill(
         descriptor, price=fill_price, shares=size, liquidity_role="taker"
     )
     key = paper_order_idempotency_key(strategy_id)
-    existing = storage.conn.execute(
-        "SELECT id, remote_order_id FROM orders WHERE idempotency_key = ?",
-        (key,),
-    ).fetchone()
-    if existing is not None:
-        return PaperExecution(
-            order_id=int(existing["id"]),
-            remote_order_id=existing["remote_order_id"],
-            strategy_id=strategy_id,
-            token_id=token_id,
-            outcome=outcome.value,
-            side="BUY",
-            size=size,
-            fill_price=fill_price,
-            fee=fee,
-        )
     remote_order_id = f"paper-{strategy_id}-{int(decision_ts.timestamp())}"
     payload = paper_order_payload(
         strategy_id=strategy_id,
@@ -170,16 +159,6 @@ def record_paper_order_and_fill(
         extra=payload_extra,
     )
     payload_json = json.dumps(payload, sort_keys=True, separators=(",", ":"))
-    local_id = storage.reserve_submission(
-        key, strategy_id, decision_ts.isoformat()
-    )
-    storage.update_order(
-        local_id,
-        status="PAPER",
-        remote_order_id=remote_order_id,
-        payload_json=payload_json,
-        updated_at=decision_ts,
-    )
     fill = {
         "remote_trade_id": f"{remote_order_id}:fill:0",
         "status": "confirmed",
@@ -193,7 +172,77 @@ def record_paper_order_and_fill(
         "fee_amount": str(fee),
         "raw": dict(payload),
     }
-    storage.upsert_order_fill(local_id, fill, decision_ts)
+    from trader.storage import StorageConflictError, _normalize_timestamp
+
+    with storage.transaction() as conn:
+        existing = conn.execute(
+            "SELECT id, remote_order_id FROM orders"
+            " WHERE idempotency_key = ?",
+            (key,),
+        ).fetchone()
+        if existing is not None:
+            # insert-or-verify: heal a missing fill (crash retry),
+            # never duplicate the order; conflicting content fails
+            # closed like every same-id lineage retry.
+            if not str(existing["remote_order_id"] or "").startswith(
+                "paper-"
+            ):
+                raise StorageConflictError(
+                    f"orders.idempotency_key={key!r} exists with a "
+                    "non-paper remote order id (paper execution retry)"
+                )
+            remote_order_id = existing["remote_order_id"]
+            fill["remote_trade_id"] = f"{remote_order_id}:fill:0"
+            local_id = int(existing["id"])
+            prior_fill = conn.execute(
+                "SELECT price, size, fee_amount FROM order_fills"
+                " WHERE order_id = ? AND remote_trade_id = ?",
+                (local_id, fill["remote_trade_id"]),
+            ).fetchone()
+            if prior_fill is not None and (
+                Decimal(str(prior_fill["price"])) != fill_price
+                or Decimal(str(prior_fill["size"])) != size
+                or Decimal(str(prior_fill["fee_amount"] or "0")) != fee
+            ):
+                raise StorageConflictError(
+                    f"order_fills for order {local_id} conflict with "
+                    "the deterministic paper fill (exactly-once retry)"
+                )
+            if prior_fill is None:
+                storage.upsert_order_fill_in_transaction(
+                    conn, local_id, fill, decision_ts
+                )
+            return PaperExecution(
+                order_id=local_id,
+                remote_order_id=remote_order_id,
+                strategy_id=strategy_id,
+                token_id=token_id,
+                outcome=outcome.value,
+                side="BUY",
+                size=size,
+                fill_price=fill_price,
+                fee=fee,
+            )
+        cursor = conn.execute(
+            """
+            INSERT INTO orders(
+                idempotency_key, strategy_id, status, remote_order_id,
+                created_at, updated_at, payload_json
+            ) VALUES (?, ?, 'PAPER', ?, ?, ?, ?)
+            """,
+            (
+                key,
+                strategy_id,
+                remote_order_id,
+                _normalize_timestamp(decision_ts.isoformat()),
+                _normalize_timestamp(decision_ts.isoformat()),
+                payload_json,
+            ),
+        )
+        local_id = int(cursor.lastrowid)
+        storage.upsert_order_fill_in_transaction(
+            conn, local_id, fill, decision_ts
+        )
     return PaperExecution(
         order_id=local_id,
         remote_order_id=remote_order_id,
