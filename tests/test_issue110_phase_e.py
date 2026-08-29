@@ -32,8 +32,11 @@ def _sample(
     q=Decimal("0.5"),
     outcome="home",
 ) -> ForecastSample:
+    # R1 (PR #118 P0-5): samples carry the decision-time frozen
+    # selected_outcome; default fixture selects home pre-registration.
     return ForecastSample(
         market_id=market_id,
+        selected_outcome="home",
         outcome=outcome,
         p_home=Decimal("0.6") if p is None else p,
         p_draw=Decimal("0.3"),
@@ -56,6 +59,7 @@ def test_brier_report_beats_market_when_p_closer() -> None:
     samples = [
         ForecastSample(
             market_id="m-1",
+            selected_outcome="home",
             outcome="home",
             p_home=Decimal("0.9"),
             p_draw=Decimal("0.05"),
@@ -91,6 +95,7 @@ def test_edge_bucket_alpha_separates_big_edges() -> None:
         # large positive forecast edge, and it wins
         ForecastSample(
             market_id="m-1",
+            selected_outcome="home",
             outcome="home",
             p_home=Decimal("0.8"),
             p_draw=Decimal("0.1"),
@@ -102,6 +107,10 @@ def test_edge_bucket_alpha_separates_big_edges() -> None:
         # near-zero edge sample
         ForecastSample(
             market_id="m-2",
+            # pre-registered: edge engine picked draw (top of a flat
+            # p distribution is a tie, so the selection is recorded
+            # explicitly at decision time rather than derived)
+            selected_outcome="draw",
             outcome="draw",
             p_home=Decimal("0.34"),
             p_draw=Decimal("0.33"),

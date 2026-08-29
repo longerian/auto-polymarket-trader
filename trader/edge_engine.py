@@ -53,9 +53,15 @@ class EdgeConfig(BaseModel):
 
 @dataclass(frozen=True)
 class MarketJoin:
-    """Frozen decision-time market snapshot joined to a research market."""
+    """Frozen decision-time market snapshot joined to a research market.
+
+    R1 (PR #118 P0-3): ``snapshot_ts`` is the REAL quote capture
+    timestamp (never rewritten to ``decision_ts``) and is guaranteed
+    ``<= decision_ts`` — fail-closed against look-ahead.
+    """
 
     market_id: str
+    decision_ts: datetime
     snapshot_ts: datetime
     q_mid: dict[Outcome, Decimal]
     best_bid: dict[Outcome, Decimal]
@@ -77,12 +83,17 @@ def join_market_snapshot(
 ) -> MarketJoin:
     """Join research (frozen) with the decision-time market snapshot.
 
-    ``snapshot_ts`` is when the quote snapshot was captured; the join
-    is only valid when it is fresh relative to ``decision_ts`` (the
-    research freeze / decision timestamp): fail-closed when the
-    snapshot predates the freeze window
-    (``max_snapshot_age_seconds``) or claims to be from the future.
-    Omitting ``snapshot_ts`` (test seam) assumes a same-instant join.
+    R1 (PR #118 P0-3) fail-closed provenance contract:
+
+    - ``snapshot_ts`` (the quote capture time) is REQUIRED — the
+      production path may not bypass the look-ahead check by omitting
+      it.
+    - ANY ``snapshot_ts > decision_ts`` is rejected, no freshness
+      exemption: the freshness window is only a lower bound (a
+      snapshot older than ``max_snapshot_age_seconds`` is unusable;
+      a snapshot from the future is NEVER usable).
+    - The join keeps the REAL ``snapshot_ts`` value; it is never
+      rewritten to ``decision_ts``.
     """
     config = config or EdgeConfig()
     if research.market_id != market.market_id:
@@ -90,18 +101,23 @@ def join_market_snapshot(
             f"market identity mismatch: research={research.market_id} "
             f"market={market.market_id}"
         )
+    if snapshot_ts is None:
+        raise MarketJoinError(
+            "snapshot_ts is required provenance: a join without the "
+            "real quote capture timestamp is fail-closed"
+        )
     limit = timedelta(seconds=config.max_snapshot_age_seconds)
-    if snapshot_ts is not None:
-        age = decision_ts - snapshot_ts
-        if age > limit:
-            raise MarketJoinError(
-                f"market snapshot fails freshness gate: age={age} > {limit}"
-            )
-        if age < -limit:
-            raise MarketJoinError(
-                f"market snapshot timestamp is in the future relative to "
-                f"the decision timestamp: age={age}"
-            )
+    age = decision_ts - snapshot_ts
+    if snapshot_ts > decision_ts:
+        raise MarketJoinError(
+            f"market snapshot is from the future relative to the "
+            f"decision timestamp (look-ahead): snapshot_ts={snapshot_ts} "
+            f"> decision_ts={decision_ts}"
+        )
+    if age > limit:
+        raise MarketJoinError(
+            f"market snapshot fails freshness gate: age={age} > {limit}"
+        )
 
     quotes: dict[Outcome, OutcomeQuote] = {q.outcome: q for q in market.quotes}
     mids: dict[Outcome, Decimal] = {}
@@ -132,7 +148,8 @@ def join_market_snapshot(
     q_mid = {outcome: mids[outcome] / total for outcome in OUTCOMES}
     return MarketJoin(
         market_id=market.market_id,
-        snapshot_ts=decision_ts,
+        decision_ts=decision_ts,
+        snapshot_ts=snapshot_ts,
         q_mid=q_mid,
         best_bid=bids,
         best_ask=asks,
@@ -147,6 +164,7 @@ class EdgeRecord(BaseModel):
 
     market_id: str
     decision_ts: datetime
+    snapshot_ts: datetime
     outcome: Outcome
     p_raw: Decimal
     p_calibrated: Decimal
@@ -185,7 +203,8 @@ def compute_edge_records(
         records.append(
             EdgeRecord(
                 market_id=join.market_id,
-                decision_ts=join.snapshot_ts,
+                decision_ts=join.decision_ts,
+                snapshot_ts=join.snapshot_ts,
                 outcome=outcome,
                 p_raw=p_raw[outcome],
                 p_calibrated=p_cal,

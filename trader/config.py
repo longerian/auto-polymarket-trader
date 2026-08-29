@@ -197,6 +197,11 @@ class StrategyV2Config(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    # R1 (PR #118 P0-2): v2 runs as a dual-track shadow/paper pipeline
+    # NEXT TO the unchanged v1.1.1 baseline. Default OFF: enabling it
+    # is an explicit operator decision; it never auto-goes-live.
+    enabled: bool = False
+    research_folder: str = "research-v2"
     # Phase A: research contract
     research_contract_version: int = Field(default=2, ge=2)
     # Phase C: conservative blend p_trade = lambda*p_cal + (1-lambda)*q_mid
@@ -208,8 +213,12 @@ class StrategyV2Config(BaseModel):
     # Phase B: market join
     fee_slippage_buffer: UnitFraction = Decimal("0.01")
     max_market_snapshot_age_seconds: PositiveInt = 3600
-    # Phase D: risk v2 caps (USD) — deliberately conservative
-    per_market_cap_usd: PositiveDecimal = Decimal("8")
+    # Phase D: risk v2 caps (USD) — deliberately conservative, and
+    # never looser than the legacy v1.1.1 automatic limits so the v2
+    # authority is additive fail-closed, not a relaxation
+    # (per-market >= hard_trade_cap_usd, daily >= daily_cap_usd,
+    # unresolved >= unresolved_cap_usd).
+    per_market_cap_usd: PositiveDecimal = Decimal("16")
     daily_originated_cap_usd: PositiveDecimal = Decimal("40")
     unresolved_cap_usd: PositiveDecimal = Decimal("62")
 

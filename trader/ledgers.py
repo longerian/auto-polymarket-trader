@@ -3,9 +3,14 @@
 Three append-only ledgers (issue #110 §六):
 
 - Forecast ledger — EVERY valid research forecast becomes a sample
-  (p_raw / p_calibrated / provenance), settled later with the final
-  outcome, Brier / Log Loss and the decision-time market q benchmark.
-  "没下单 ≠ 没数据".
+  (p_raw / p_calibrated / provenance). R1 (PR #118 P0-4): the
+  decision-time market benchmark q_mid — plus bid/ask/spread, the real
+  snapshot timestamp and the decision-time ``selected_outcome`` — is
+  FROZEN into the row at Market Join time. Settlement may only write
+  the winning outcome and score fields; it can never inject or modify
+  a market quote, so decision-time provenance of every benchmark used
+  by Brier Skill / market-relative metrics is structural, not
+  customary.
 - Shadow ledger — every priceable candidate outcome at decision time
   (q_mid / bid / ask / entry cost / edges / counterfactual sizing and
   P&L). Solves decision→execution sample censoring without forcing
@@ -13,6 +18,11 @@ Three append-only ledgers (issue #110 §六):
 - Executed ledger — only candidates that truly passed the v2
   executable-edge + risk gates: planned vs actual fill, slippage,
   fee, realized P&L and edge realization.
+
+R1 (PR #118 P0-4) lineage/idempotency: every row carries a stable
+``lineage_key`` (e.g. research_run_id + market [+ outcome]) with a
+UNIQUE constraint; recording is an idempotent upsert, so scheduler
+retries and crash replays can never duplicate samples.
 
 Storage is an isolated SQLite file (default ``data/strategy-v2/
 ledgers.db``) — separate from the v1 ``trader.db`` so v1.1.1
@@ -25,7 +35,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -42,14 +52,20 @@ OUTCOMES = ("home", "draw", "away")
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS forecast_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lineage_key TEXT NOT NULL UNIQUE,
     market_id TEXT NOT NULL,
     decision_ts TEXT NOT NULL,
+    snapshot_ts TEXT NOT NULL,
     p_raw TEXT NOT NULL,
     p_calibrated TEXT NOT NULL,
     calibration_version TEXT NOT NULL,
     provenance TEXT NOT NULL,
+    q_mid TEXT NOT NULL,
+    best_bid TEXT NOT NULL,
+    best_ask TEXT NOT NULL,
+    spread TEXT NOT NULL,
+    selected_outcome TEXT,
     outcome TEXT,
-    q_mid TEXT,
     brier_score TEXT,
     log_loss TEXT,
     market_brier_score TEXT,
@@ -58,8 +74,10 @@ CREATE TABLE IF NOT EXISTS forecast_ledger (
 );
 CREATE TABLE IF NOT EXISTS shadow_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lineage_key TEXT NOT NULL UNIQUE,
     market_id TEXT NOT NULL,
     decision_ts TEXT NOT NULL,
+    snapshot_ts TEXT NOT NULL,
     outcome TEXT NOT NULL,
     q_mid TEXT NOT NULL,
     best_bid TEXT NOT NULL,
@@ -76,8 +94,10 @@ CREATE TABLE IF NOT EXISTS shadow_ledger (
 );
 CREATE TABLE IF NOT EXISTS executed_ledger (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    lineage_key TEXT NOT NULL UNIQUE,
     market_id TEXT NOT NULL,
     decision_ts TEXT NOT NULL,
+    snapshot_ts TEXT NOT NULL,
     outcome TEXT NOT NULL,
     planned_entry_cost TEXT NOT NULL,
     net_edge TEXT NOT NULL,
@@ -115,7 +135,7 @@ def _log_loss(probs: Mapping[str, Any], winning: str) -> Decimal:
 
 
 class LedgerStore:
-    """Append-only store for the three v2 ledgers."""
+    """Append-only, lineage-idempotent store for the three v2 ledgers."""
 
     def __init__(self, path: str | Path = DEFAULT_LEDGERS_PATH) -> None:
         self.path = Path(path)
@@ -132,25 +152,52 @@ class LedgerStore:
         *,
         market_id: str,
         decision_ts: datetime,
+        snapshot_ts: datetime,
+        lineage_key: str,
         p_raw: Mapping[str, Any],
         p_calibrated: Mapping[str, Any],
         calibration_version: str,
         provenance: Mapping[str, Any],
+        q_mid: Mapping[str, Any],
+        best_bid: Mapping[str, Any],
+        best_ask: Mapping[str, Any],
+        spread: Mapping[str, Any],
+        selected_outcome: str | None = None,
     ) -> int:
+        """Freeze one decision-time forecast sample (idempotent upsert).
+
+        R1 (PR #118 P0-4): ``q_mid``/bid/ask/spread are REQUIRED join-
+        time arguments — the market benchmark must already be frozen
+        when the row is written, never injected at settlement.
+        """
+        row = self.conn.execute(
+            "SELECT id FROM forecast_ledger WHERE lineage_key = ?",
+            (lineage_key,),
+        ).fetchone()
+        if row is not None:
+            return int(row["id"])
         cur = self.conn.execute(
             """
             INSERT INTO forecast_ledger
-              (market_id, decision_ts, p_raw, p_calibrated,
-               calibration_version, provenance)
-            VALUES (?, ?, ?, ?, ?, ?)
+              (lineage_key, market_id, decision_ts, snapshot_ts,
+               p_raw, p_calibrated, calibration_version, provenance,
+               q_mid, best_bid, best_ask, spread, selected_outcome)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
+                lineage_key,
                 market_id,
                 decision_ts.isoformat(),
+                snapshot_ts.isoformat(),
                 json.dumps(_probs(p_raw)),
                 json.dumps(_probs(p_calibrated)),
                 calibration_version,
                 json.dumps(dict(provenance), sort_keys=True),
+                json.dumps(_probs(q_mid)),
+                json.dumps(_probs(best_bid)),
+                json.dumps(_probs(best_ask)),
+                json.dumps(_probs(spread)),
+                selected_outcome,
             ),
         )
         self.conn.commit()
@@ -161,10 +208,16 @@ class LedgerStore:
         *,
         forecast_id: int,
         winning_outcome: str,
-        q_mid: Mapping[str, Any],
     ) -> None:
+        """Backfill ONLY the outcome + score fields (idempotent-guarded).
+
+        R1 (PR #118 P0-4): settlement accepts no market data at all.
+        Every q field was frozen at Market Join time and is structurally
+        immutable here.
+        """
         row = self.conn.execute(
-            "SELECT outcome FROM forecast_ledger WHERE id = ?",
+            "SELECT outcome, p_calibrated, q_mid FROM forecast_ledger"
+            " WHERE id = ?",
             (forecast_id,),
         ).fetchone()
         if row is None:
@@ -174,30 +227,19 @@ class LedgerStore:
                 f"forecast {forecast_id} already settled to "
                 f"{row['outcome']}; double settlement fail-closed"
             )
-        p_raw = json.loads(
-            self.conn.execute(
-                "SELECT p_raw FROM forecast_ledger WHERE id = ?",
-                (forecast_id,),
-            ).fetchone()["p_raw"]
-        )
-        p_cal = json.loads(
-            self.conn.execute(
-                "SELECT p_calibrated FROM forecast_ledger WHERE id = ?",
-                (forecast_id,),
-            ).fetchone()["p_calibrated"]
-        )
+        p_cal = json.loads(row["p_calibrated"])
+        q_mid = json.loads(row["q_mid"])
         market_brier = _brier(q_mid, winning_outcome)
         market_ll = _log_loss(q_mid, winning_outcome)
         self.conn.execute(
             """
             UPDATE forecast_ledger SET
-              outcome = ?, q_mid = ?, brier_score = ?, log_loss = ?,
+              outcome = ?, brier_score = ?, log_loss = ?,
               market_brier_score = ?, market_log_loss = ?, settled_at = ?
             WHERE id = ?
             """,
             (
                 winning_outcome,
-                json.dumps(_probs(q_mid)),
                 str(_brier(p_cal, winning_outcome)),
                 str(_log_loss(p_cal, winning_outcome)),
                 str(market_brier),
@@ -206,7 +248,6 @@ class LedgerStore:
                 forecast_id,
             ),
         )
-        _ = p_raw
         self.conn.commit()
 
     def forecast_records(self, **filters: Any) -> list[dict[str, Any]]:
@@ -219,6 +260,8 @@ class LedgerStore:
         *,
         market_id: str,
         decision_ts: datetime,
+        snapshot_ts: datetime,
+        lineage_key: str,
         outcome: str,
         q_mid: Mapping[str, Any],
         best_bid: Mapping[str, Any],
@@ -231,17 +274,26 @@ class LedgerStore:
         counterfactual_size: Any,
         counterfactual_stake: Any,
     ) -> int:
+        row = self.conn.execute(
+            "SELECT id FROM shadow_ledger WHERE lineage_key = ?",
+            (lineage_key,),
+        ).fetchone()
+        if row is not None:
+            return int(row["id"])
         cur = self.conn.execute(
             """
             INSERT INTO shadow_ledger
-              (market_id, decision_ts, outcome, q_mid, best_bid,
-               best_ask, entry_cost, p_raw, p_trade, forecast_edge,
-               net_edge, counterfactual_size, counterfactual_stake)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              (lineage_key, market_id, decision_ts, snapshot_ts, outcome,
+               q_mid, best_bid, best_ask, entry_cost, p_raw, p_trade,
+               forecast_edge, net_edge, counterfactual_size,
+               counterfactual_stake)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
+                lineage_key,
                 market_id,
                 decision_ts.isoformat(),
+                snapshot_ts.isoformat(),
                 outcome,
                 json.dumps(_probs(q_mid)),
                 json.dumps(_probs(best_bid)),
@@ -289,6 +341,14 @@ class LedgerStore:
     def shadow_records(self, **filters: Any) -> list[dict[str, Any]]:
         return self._records("shadow_ledger", filters)
 
+    def unsettled_shadow_ids(self, market_id: str) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT id FROM shadow_ledger WHERE market_id = ? "
+            "AND settled_pnl IS NULL ORDER BY id",
+            (market_id,),
+        ).fetchall()
+        return [int(r["id"]) for r in rows]
+
     # -- Executed ledger ------------------------------------------------------
 
     def record_executed(
@@ -296,6 +356,8 @@ class LedgerStore:
         *,
         market_id: str,
         decision_ts: datetime,
+        snapshot_ts: datetime,
+        lineage_key: str,
         outcome: str,
         planned_entry_cost: Any,
         net_edge: Any,
@@ -303,19 +365,28 @@ class LedgerStore:
         fill_price: Any | None = None,
         fee: Any | None = None,
     ) -> int:
+        row = self.conn.execute(
+            "SELECT id FROM executed_ledger WHERE lineage_key = ?",
+            (lineage_key,),
+        ).fetchone()
+        if row is not None:
+            return int(row["id"])
         slippage = None
         if fill_price is not None:
             slippage = str(_as_dec(fill_price) - _as_dec(planned_entry_cost))
         cur = self.conn.execute(
             """
             INSERT INTO executed_ledger
-              (market_id, decision_ts, outcome, planned_entry_cost,
-               net_edge, size, fill_price, fee, slippage, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              (lineage_key, market_id, decision_ts, snapshot_ts, outcome,
+               planned_entry_cost, net_edge, size, fill_price, fee,
+               slippage, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
+                lineage_key,
                 market_id,
                 decision_ts.isoformat(),
+                snapshot_ts.isoformat(),
                 outcome,
                 str(_as_dec(planned_entry_cost)),
                 str(_as_dec(net_edge)),
@@ -360,13 +431,28 @@ class LedgerStore:
                 executed_id,
             ),
         )
-        _ = winning_outcome
         self.conn.commit()
 
     def executed_records(self, **filters: Any) -> list[dict[str, Any]]:
         return self._records("executed_ledger", filters)
 
+    def unsettled_executed_ids(self, market_id: str) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT id FROM executed_ledger WHERE market_id = ? "
+            "AND realized_pnl IS NULL ORDER BY id",
+            (market_id,),
+        ).fetchall()
+        return [int(r["id"]) for r in rows]
+
     # -- shared -------------------------------------------------------------
+
+    def unsettled_forecast_ids(self, market_id: str) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT id FROM forecast_ledger WHERE market_id = ? "
+            "AND outcome IS NULL ORDER BY id",
+            (market_id,),
+        ).fetchall()
+        return [int(r["id"]) for r in rows]
 
     def _records(
         self, table: str, filters: Mapping[str, Any]
@@ -390,7 +476,7 @@ class LedgerStore:
         out: list[dict[str, Any]] = []
         json_fields = {
             "p_raw", "p_calibrated", "provenance", "q_mid", "best_bid",
-            "best_ask", "p_trade",
+            "best_ask", "spread", "p_trade",
         }
         for row in rows:
             record = dict(row)
@@ -399,6 +485,3 @@ class LedgerStore:
                     record[field] = json.loads(record[field])
             out.append(record)
         return out
-
-
-_ = Iterable

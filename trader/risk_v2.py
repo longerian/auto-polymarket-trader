@@ -40,12 +40,14 @@ ZERO = Decimal("0")
 
 
 #: Operational circuit breaker thresholds by trading mode (issue §8.4).
-#: shadow: unlimited; paper/live: high thresholds a healthy strategy
-#: never touches. NOT an alpha parameter — do not tune/promote on it.
+#: R1 (PR #118 P0-1): until the cumulative daily-originated-risk
+#: authority is proven in production, the relaxed thresholds
+#: (paper 200 / live 50) are WITHDRAWN and the breaker stays at
+#: tightened conservative levels. NOT an alpha parameter.
 ORDER_CIRCUIT_BREAKER_LIMITS: dict[str, int | None] = {
     "shadow": None,
-    "paper": 200,
-    "live": 50,
+    "paper": 50,
+    "live": 20,
 }
 
 

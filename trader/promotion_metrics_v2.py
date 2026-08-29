@@ -39,9 +39,16 @@ _EDGE_BUCKETS: tuple[tuple[str, Decimal], ...] = (
 
 @dataclass(frozen=True)
 class ForecastSample:
-    """One settled v2 forecast: full p and decision-time q + outcome."""
+    """One settled v2 forecast.
+
+    R1 (PR #118 P0-5): ``selected_outcome`` is the DECISION-TIME
+    pre-registered selection (frozen in the forecast ledger at Market
+    Join, before the result is known). Edge-bucket attribution and
+    realized alpha use it — never the ex-post winning outcome.
+    """
 
     market_id: str
+    selected_outcome: str
     outcome: str
     p_home: Decimal
     p_draw: Decimal
@@ -100,6 +107,12 @@ def _top(probs: dict[str, Decimal]) -> str:
     return max(OUTCOMES, key=lambda o: probs[o])
 
 
+def _bucket_label(edge: Decimal) -> str:
+    return next(
+        (name for name, floor in _EDGE_BUCKETS if edge >= floor), "0-0.05"
+    )
+
+
 def brier_skill_report(samples: Sequence[ForecastSample]) -> dict:
     """Forecast quality + market-relative skill + cohorts + buckets."""
     if not samples:
@@ -132,20 +145,34 @@ def brier_skill_report(samples: Sequence[ForecastSample]) -> dict:
             cohorts[key][field] = cohorts[key].get(field, ZERO) + value
     buckets: dict[str, dict] = {}
     for sample in samples:
-        edge = sample.p[sample.outcome] - sample.q[sample.outcome]
-        label = next(
-            (name for name, floor in _EDGE_BUCKETS if edge >= floor), "0-0.05"
-        )
+        # R1 (PR #118 P0-5): pre-registered, decision-time bucket
+        # attribution. The claimed edge is p_calibrated[selected] −
+        # q_mid[selected] where ``selected`` was frozen BEFORE the
+        # result was known — the winning outcome can never influence
+        # bucket membership.
+        selected = sample.selected_outcome
+        edge = sample.p[selected] - sample.q[selected]
+        label = _bucket_label(edge)
         bucket = buckets.setdefault(
-            label, {"n": 0, "realized_alpha": ZERO, "brier_ai": ZERO}
+            label,
+            {"n": 0, "realized_alpha": ZERO, "claimed_edge": ZERO,
+             "brier_ai": ZERO},
         )
         bucket["n"] += 1
-        # realized alpha: outcome probability actually achieved vs market
-        bucket["realized_alpha"] += sample.p[sample.outcome] - sample.q[sample.outcome]
+        bucket["claimed_edge"] += edge
+        # realized alpha: per-stake realized return of the frozen
+        # selection bought at its decision-time price q[selected]
+        # (win -> 1 − q, lose -> −q); mean over the samples IN THIS
+        # bucket (bucket-local denominator, risk-weighted per stake).
+        payoff = ONE if selected == sample.outcome else ZERO
+        bucket["realized_alpha"] += payoff - sample.q[selected]
         bucket["brier_ai"] += _brier(sample.p, sample.outcome)
-    n = len(samples)
     for bucket in buckets.values():
-        bucket["realized_alpha"] = str(_dec(bucket["realized_alpha"] / n))
+        bucket_n = bucket["n"]
+        bucket["realized_alpha"] = str(_dec(bucket["realized_alpha"] / bucket_n))
+        bucket["claimed_edge"] = str(_dec(bucket["claimed_edge"] / bucket_n))
+        bucket["brier_ai"] = str(_dec(bucket["brier_ai"] / bucket_n))
+    n = len(samples)
     return {
         "n": n,
         "brier_ai": str(_dec(brier_ai / n)),
@@ -210,7 +237,7 @@ def promotion_report_v2(
     hits = sum(
         1
         for s in forecast_samples
-        if s.p[s.outcome] == max(s.p.values())
+        if s.p[s.selected_outcome] == max(s.p.values())
     )
     hit_rate = (
         _dec(Decimal(hits) / Decimal(len(forecast_samples)))

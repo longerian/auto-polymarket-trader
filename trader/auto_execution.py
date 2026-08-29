@@ -9,7 +9,11 @@ from trader.config import AppConfig
 from trader.execution import ExecutionRejected, safe_rejection_reason
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
-from trader.risk_v2 import check_order_circuit_breaker
+from trader.risk_v2 import (
+    RiskCapsV2,
+    check_order_circuit_breaker,
+    evaluate_risk_v2,
+)
 
 
 class AutoDecisionStatus(StrEnum):
@@ -278,11 +282,18 @@ def evaluate_auto_policy(
         rejected.append("automatic preflight is stale")
     if now >= snapshot.expires_at:
         rejected.append("automatic order has expired")
-    # Issue #110 Phase D: max_orders_per_day is NO LONGER a normal
-    # eligibility gate. Order count is demoted to a high operational
-    # runaway circuit breaker (paper ~200/day, live ~50/day): tripping
-    # it means a scheduler/duplicate-submit/strategy explosion anomaly,
-    # not a strategy decision — open a diagnostic and fail-closed.
+    # Issue #110 Phase D + R1 (PR #118 P0-1): the order-count gate is
+    # RESTORED as a normal eligibility gate (conservative
+    # ``max_orders_per_day``). The relaxed "fix risk semantics first,
+    # then relax counts" sequencing was shipped in the wrong order:
+    # counts may only be relaxed AFTER the cumulative
+    # daily-originated-risk authority is the real pre-submit gate and
+    # has proven itself. Until then: fail-closed on the count gate too.
+    if orders_today >= policy.max_orders_per_day:
+        rejected.append("automatic daily order count is exhausted")
+    # Operational runaway circuit breaker (tightened thresholds):
+    # tripping it means a scheduler/duplicate-submit/strategy
+    # explosion anomaly — open a durable diagnostic and fail-closed.
     breaker_mode = "paper" if config.trading.paper_trading else "live"
     breaker_ok, breaker_reason = check_order_circuit_breaker(
         breaker_mode, orders_today=orders_today
@@ -291,6 +302,49 @@ def evaluate_auto_policy(
         rejected.append(
             f"operational order circuit breaker: {breaker_reason}"
         )
+        operations.upsert_diagnostic(
+            code="order_circuit_breaker",
+            severity=DiagnosticSeverity.CRITICAL,
+            scope_type="system",
+            scope_id="auto-trading",
+            approval_required=True,
+            evidence={
+                "orders_today": orders_today,
+                "mode": breaker_mode,
+                "reason": breaker_reason,
+            },
+            recommendation=(
+                "Investigate the runaway order source (scheduler "
+                "duplicate runs / duplicate submissions / strategy "
+                "explosion) before re-enabling automatic trading."
+            ),
+            now=now,
+        )
+    # R1 (PR #118 P0-1): the v2 risk authority (cumulative
+    # daily-originated risk that settlement never releases, per-market
+    # aggregate max loss, unresolved portfolio cap) is a HARD
+    # fail-closed pre-submit gate on the SAME pre-submit path as the
+    # legacy limits — not a parallel skeleton.
+    try:
+        risk_caps = RiskCapsV2(
+            per_market_cap_usd=config.strategy_v2.per_market_cap_usd,
+            daily_originated_cap_usd=config.strategy_v2.daily_originated_cap_usd,
+            unresolved_cap_usd=config.strategy_v2.unresolved_cap_usd,
+        )
+        risk_decision = evaluate_risk_v2(
+            storage,
+            market_id=snapshot.market_id,
+            proposed_max_loss=max_loss,
+            day=now.date(),
+            caps=risk_caps,
+        )
+    except Exception as exc:  # noqa: BLE001 — authority unavailable
+        rejected.append(
+            f"risk v2 pre-submit authority unavailable: fail-closed "
+            f"({type(exc).__name__})"
+        )
+    else:
+        rejected.extend(risk_decision.reasons)
     if rejected:
         return AutoPolicyDecision(
             AutoDecisionStatus.REJECTED,

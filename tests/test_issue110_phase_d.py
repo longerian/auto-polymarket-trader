@@ -258,9 +258,12 @@ def test_caps_must_be_positive() -> None:
 
 
 def test_circuit_breaker_limits_by_mode() -> None:
+    # R1 (PR #118 P0-1): thresholds tightened — counts may only be
+    # relaxed again after the daily-originated-risk authority proves
+    # itself in production.
     assert ORDER_CIRCUIT_BREAKER_LIMITS["shadow"] is None
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["paper"] == 200
-    assert ORDER_CIRCUIT_BREAKER_LIMITS["live"] == 50
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["paper"] == 50
+    assert ORDER_CIRCUIT_BREAKER_LIMITS["live"] == 20
 
 
 def test_shadow_mode_has_no_order_count_limit() -> None:
@@ -269,15 +272,15 @@ def test_shadow_mode_has_no_order_count_limit() -> None:
 
 
 def test_paper_breaker_only_fires_on_runaway_counts() -> None:
-    ok, reason = check_order_circuit_breaker("paper", orders_today=199)
+    ok, reason = check_order_circuit_breaker("paper", orders_today=49)
     assert ok is True and reason is None
-    ok, reason = check_order_circuit_breaker("paper", orders_today=200)
+    ok, reason = check_order_circuit_breaker("paper", orders_today=50)
     assert ok is False and reason is not None
     assert "diagnostic" in reason
 
 
-def test_live_breaker_fires_above_50_and_opens_diagnostics() -> None:
-    ok, reason = check_order_circuit_breaker("live", orders_today=50)
+def test_live_breaker_fires_above_20_and_opens_diagnostics() -> None:
+    ok, reason = check_order_circuit_breaker("live", orders_today=20)
     assert ok is False
     assert "diagnostic" in reason
 
@@ -288,10 +291,10 @@ def test_unknown_mode_fails_closed() -> None:
     assert reason
 
 
-# --- auto policy no longer uses max_orders_per_day as eligibility gate ------------
+# --- R1 (PR #118 P0-1): count gate restored until risk authority proves itself
 
 
-def test_auto_policy_no_longer_rejects_on_order_count() -> None:
+def test_auto_policy_count_gate_restored_pending_risk_authority() -> None:
     from test_auto_execution import (
         NOW,
         FakeOperations,
@@ -302,8 +305,9 @@ def test_auto_policy_no_longer_rejects_on_order_count() -> None:
 
     from trader.auto_execution import evaluate_auto_policy
 
-    # 3 auto orders "today" exceeds the legacy max_orders_per_day=3,
-    # but v2 no longer treats order count as an eligibility gate.
+    # R1 (PR #118 P0-1): with the daily-originated-risk authority now
+    # wired into the pre-submit path, the conservative count gate is
+    # restored; relaxing it again requires explicit evidence.
     decision = evaluate_auto_policy(
         _config(),
         _snapshot(),
@@ -311,11 +315,11 @@ def test_auto_policy_no_longer_rejects_on_order_count() -> None:
         FakeOperations(),
         NOW,
     )
-    assert decision.status.value != "rejected"
-    assert "automatic daily order count is exhausted" not in decision.reasons
+    assert decision.status.value == "rejected"
+    assert "automatic daily order count is exhausted" in decision.reasons
 
 
-def test_auto_policy_breaker_fires_only_on_runaway_counts() -> None:
+def test_auto_policy_breaker_opens_durable_diagnostic() -> None:
     from test_auto_execution import (
         NOW,
         FakeOperations,
@@ -326,21 +330,17 @@ def test_auto_policy_breaker_fires_only_on_runaway_counts() -> None:
 
     from trader.auto_execution import evaluate_auto_policy
 
-    # paper trading config -> breaker at 200/day; 199 stays eligible
-    decision = evaluate_auto_policy(
+    # R1 (PR #118 P0-1): a tripped breaker must actually open a durable
+    # diagnostic (not just return a reason string).
+    operations = FakeOperations()
+    evaluate_auto_policy(
         _config(),
         _snapshot(),
-        FakeStorage(orders=199),
-        FakeOperations(),
+        FakeStorage(orders=999),
+        operations,
         NOW,
     )
-    assert "automatic daily order count is exhausted" not in decision.reasons
-    decision = evaluate_auto_policy(
-        _config(),
-        _snapshot(),
-        FakeStorage(orders=200),
-        FakeOperations(),
-        NOW,
-    )
-    assert decision.status.value == "rejected"
-    assert any("circuit breaker" in r for r in decision.reasons)
+    assert operations.diagnostics
+    assert operations.diagnostics[0]["code"] == "order_circuit_breaker"
+
+

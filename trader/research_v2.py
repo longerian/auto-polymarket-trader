@@ -51,6 +51,34 @@ from trader.research_contract import (
 #: §2.1 "总和 = 1（允许明确的小数容差）").
 PROBABILITY_SUM_TOLERANCE = Decimal("0.001")
 
+#: R1 (PR #118 P1): runtime-only constraints that plain JSON Schema
+#: cannot express. They are declared HERE (single source) and emitted
+#: into both the JSON Schema projection (as ``x-runtime-constraints``
+#: + description, see ``current_research_v2_json_schema``) AND the
+#: validator rejection messages (``[x-runtime-constraints:sum]`` /
+#: ``[x-runtime-constraints:ties]`` tags) so the schema document and
+#: the runtime validator can never drift apart silently.
+RUNTIME_ONLY_CONSTRAINTS: dict[str, dict[str, str]] = {
+    "sum": {
+        "constraint": "home + draw + away == 1",
+        "tolerance": str(PROBABILITY_SUM_TOLERANCE),
+        "enforced_by": "ForecastProbabilities.require_sum_near_one",
+        "message_tag": "[x-runtime-constraints:sum]",
+    },
+    "ties": {
+        "constraint": (
+            "home/draw/away must be pairwise distinct: any tie makes "
+            "the derived ranking ambiguous"
+        ),
+        "policy": "fail-closed",
+        "enforced_by": (
+            "ResearchAssessmentV2.require_unambiguous_ranking / "
+            "derived_ranking"
+        ),
+        "message_tag": "[x-runtime-constraints:ties]",
+    },
+}
+
 ONE = Decimal("1")
 ZERO = Decimal("0")
 
@@ -79,8 +107,10 @@ class ForecastProbabilities(BaseModel):
         total = self.home + self.draw + self.away
         if abs(total - ONE) > PROBABILITY_SUM_TOLERANCE:
             raise ValueError(
-                f"forecast_probabilities must sum to 1 within "
-                f"{PROBABILITY_SUM_TOLERANCE}, got {total}"
+                f"[x-runtime-constraints:sum] forecast_probabilities "
+                f"must sum to 1 within {PROBABILITY_SUM_TOLERANCE}, "
+                f"got {total} (declared in the v2 JSON Schema as "
+                "x-runtime-constraints.sum — same source)"
             )
         return self
 
@@ -129,7 +159,10 @@ class ResearchAssessmentV2(BaseModel):
         ordered = self.forecast_probabilities.descending()
         if ordered[0][1] == ordered[1][1] or ordered[1][1] == ordered[2][1]:
             raise ValueError(
-                "forecast_probabilities contain ties: ranking is ambiguous"
+                "[x-runtime-constraints:ties] forecast_probabilities "
+                "contain ties: ranking is ambiguous and fail-closed "
+                "(declared in the v2 JSON Schema as "
+                "x-runtime-constraints.ties — same source)"
             )
         return (ordered[0][0], ordered[1][0], ordered[2][0])
 
@@ -141,6 +174,24 @@ class ResearchAssessmentV2(BaseModel):
 
 class ResearchV2Error(ValueError):
     pass
+
+
+def load_research_v2_payload(payload: dict) -> ResearchAssessmentV2:
+    """Validate an in-memory v2 research payload (fail-closed).
+
+    Same acceptance surface as ``load_research_v2`` minus the disk
+    read and the task-bound market_id check (the caller keeps that
+    responsibility via the pipeline market-mismatch guard).
+    """
+    from pydantic import ValidationError
+
+    try:
+        assessment = ResearchAssessmentV2.model_validate(payload)
+    except ValidationError as exc:
+        raise ResearchV2Error(str(exc)) from exc
+    if not assessment.evidence:
+        raise ResearchV2Error("research requires at least one evidence source")
+    return assessment
 
 
 def load_research_v2(
@@ -208,6 +259,29 @@ def current_research_v2_json_schema() -> dict:
     schema.pop("$defs", None)
     schema.pop("title", None)
     schema["properties"]["evidence"]["minItems"] = 1
+    # R1 (PR #118 P1): declare the runtime-only constraints (sum≈1,
+    # tie fail-closed) inside the schema itself, sourced from the
+    # SAME constants the runtime validator uses. Plain JSON Schema
+    # cannot express sibling arithmetic or distinctness-by-value on
+    # Decimals, so these stay enforced by the Pydantic validators —
+    # but the schema document now states them (machine-readable
+    # ``x-runtime-constraints`` + human-readable description), and
+    # the validator rejection messages carry the matching tags, so
+    # the two authorities are aligned by construction (see
+    # tests/test_issue110_r1_schema_alignment.py for the two-way
+    # alignment lock).
+    fp = schema["properties"]["forecast_probabilities"]
+    sum_c = RUNTIME_ONLY_CONSTRAINTS["sum"]
+    ties_c = RUNTIME_ONLY_CONSTRAINTS["ties"]
+    fp["x-runtime-constraints"] = dict(RUNTIME_ONLY_CONSTRAINTS)
+    fp["description"] = (
+        f"Market-blind 1X2 distribution. RUNTIME-ONLY constraints "
+        f"(not expressible in plain JSON Schema, enforced fail-closed "
+        f"by the runtime validator with the same constants): "
+        f"{sum_c['constraint']} within tolerance "
+        f"{sum_c['tolerance']}; {ties_c['constraint']} "
+        f"(policy: {ties_c['policy']}). See x-runtime-constraints."
+    )
     return schema
 
 

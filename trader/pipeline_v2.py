@@ -1,0 +1,373 @@
+"""Issue #110 R1 (PR #118 P0-2): the REAL strategy-v2 forward pipeline.
+
+Before this module the v2 components (ResearchV2 / Market Join / edge
+engine / calibration / sizing / ledgers / risk_v2) were a skeleton
+with no production caller. This module is the end-to-end caller used
+by the daily finalize path when ``config.strategy_v2.enabled`` is on
+(default OFF — v1.1.1 behavior is unchanged unless explicitly
+enabled):
+
+    market-blind v2 research artifact (fail-closed load)
+      -> Market Join (strict snapshot_ts <= decision_ts, P0-3)
+      -> freeze forecast ledger row: q_mid/bid/ask/spread +
+         selected_outcome at JOIN time (P0-4), lineage-idempotent
+      -> shadow ledger rows for every priceable outcome
+      -> calibration (identity-v0) + conservative blend p_trade
+      -> edge engine: net_edge = p_trade - entry_cost, best positive
+      -> fractional-Kelly sizing (net_edge <= 0 -> no order)
+      -> risk_v2 hard gate (cumulative daily-originated risk,
+         per-market aggregate, unresolved cap)
+      -> paper fill recorded in the executed ledger (paper only;
+         this pipeline can NEVER submit a live order)
+
+Settlement (``settle_v2_market``) backfills ONLY outcomes/scores via
+the ledger settlement functions — q fields are structurally frozen at
+join time (P0-4).
+
+Scope guards: no scheduler/cron changes, no live execution, no new
+abstraction layers — this is wiring, not architecture.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+from trader.calibration import ForecastProvenance, IdentityCalibrator, blend_p_trade
+from trader.edge_engine import (
+    EdgeConfig,
+    MarketJoinError,
+    compute_edge_records,
+    join_market_snapshot,
+    select_outcome,
+)
+from trader.ledgers import LedgerStore
+from trader.models import FootballMarket, Outcome
+from trader.research_v2 import (
+    ResearchAssessmentV2,
+    load_research_v2,
+    load_research_v2_payload,
+)
+from trader.risk_v2 import RiskCapsV2, evaluate_risk_v2
+from trader.sizing_v2 import SizingConfigV2, size_order_v2
+
+_CALIBRATOR = IdentityCalibrator()
+
+_ZERO = Decimal("0")
+
+
+@dataclass(frozen=True)
+class V2Decision:
+    """Outcome of one v2 pipeline run for one market."""
+
+    market_id: str
+    status: str  # "paper_order" | "no_edge" | "risk_blocked" | "size_zero"
+    selected_outcome: str | None
+    reasons: tuple[str, ...]
+    net_edge: Decimal | None = None
+    size: Decimal | None = None
+    max_loss: Decimal | None = None
+    forecast_id: int | None = None
+    executed_id: int | None = None
+    decision_ts: datetime | None = None
+
+
+class V2PipelineError(Exception):
+    """Fail-closed v2 pipeline violation (research/join/authority)."""
+
+
+def _probs_decimal(research: ResearchAssessmentV2) -> dict[Outcome, Decimal]:
+    fp = research.forecast_probabilities
+    return {
+        Outcome.HOME: fp.home,
+        Outcome.DRAW: fp.draw,
+        Outcome.AWAY: fp.away,
+    }
+
+
+def _as_str(mapping: dict[Outcome, Decimal]) -> dict[str, Decimal]:
+    return {outcome.value: value for outcome, value in mapping.items()}
+
+
+def run_v2_decision(
+    *,
+    config: Any,
+    storage: Any,
+    ledgers: LedgerStore,
+    market: FootballMarket,
+    research_artifact: Path | ResearchAssessmentV2,
+    research_run_id: str,
+    provenance: ForecastProvenance,
+    decision_ts: datetime,
+    snapshot_ts: datetime,
+    equity: Decimal,
+    min_size: Decimal = Decimal("5"),
+    tick_size: Decimal = Decimal("0.01"),
+) -> V2Decision:
+    """Run the full v2 decision chain for one market (paper only)."""
+    v2 = config.strategy_v2
+
+    # 1. market-blind research artifact (fail-closed)
+    if isinstance(research_artifact, Path):
+        research = load_research_v2(research_artifact, market.market_id)
+    elif isinstance(research_artifact, ResearchAssessmentV2):
+        research = research_artifact
+    elif isinstance(research_artifact, dict):
+        # raw payload: same fail-closed validation as the on-disk path
+        research = load_research_v2_payload(research_artifact)
+    else:
+        raise V2PipelineError(
+            "research_artifact must be a path, dict payload, or "
+            "ResearchAssessmentV2"
+        )
+    if research.market_id != market.market_id:
+        raise V2PipelineError(
+            f"research market_id mismatch: {research.market_id}"
+        )
+
+    # 2. Market Join — strict snapshot_ts <= decision_ts (P0-3)
+    try:
+        join = join_market_snapshot(
+            research,
+            market,
+            decision_ts=decision_ts,
+            snapshot_ts=snapshot_ts,
+            config=EdgeConfig(
+                max_snapshot_age_seconds=v2.max_market_snapshot_age_seconds,
+                fee_slippage_buffer=v2.fee_slippage_buffer,
+            ),
+        )
+    except MarketJoinError as exc:
+        raise V2PipelineError(f"market join fail-closed: {exc}") from exc
+
+    # 3. calibration (identity-v0) + conservative blend
+    p_raw = _probs_decimal(research)
+    p_cal = {
+        outcome: _CALIBRATOR.calibrate({o.value: p_raw[o] for o in Outcome})[
+            outcome.value
+        ]
+        for outcome in Outcome
+    }
+    p_trade = {
+        outcome: blend_p_trade(
+            p_cal[outcome], join.q_mid[outcome], v2.blend_lambda
+        )
+        for outcome in Outcome
+    }
+
+    # 4. edge engine over ALL of H/D/A
+    records = compute_edge_records(
+        research=research,
+        join=join,
+        p_raw=p_raw,
+        p_calibrated=p_cal,
+        p_trade=p_trade,
+        calibration_version=_CALIBRATOR.version,
+    )
+
+    # selection is pre-registered at decision time (P0-5): the
+    # best-positive-net-edge outcome, or ranking[0] when none is
+    # tradeable — frozen into the forecast ledger BEFORE any result.
+    best = select_outcome(records, min_net_edge=v2.min_net_edge)
+    if best is not None:
+        selected = best.outcome
+    else:
+        selected = research.derived_ranking()[0]
+
+    # 5. freeze forecast ledger row at join time (P0-4): q/bid/ask/
+    # spread/selected_outcome are immutable from here on.
+    forecast_id = ledgers.record_forecast(
+        market_id=market.market_id,
+        decision_ts=decision_ts,
+        snapshot_ts=join.snapshot_ts,
+        lineage_key=f"{research_run_id}:{market.market_id}",
+        p_raw=_as_str(p_raw),
+        p_calibrated=_as_str(p_cal),
+        calibration_version=_CALIBRATOR.version,
+        provenance=provenance.to_payload(),
+        q_mid=_as_str(join.q_mid),
+        best_bid=_as_str(join.best_bid),
+        best_ask=_as_str(join.best_ask),
+        spread=_as_str(join.spread),
+        selected_outcome=selected.value,
+    )
+
+    # 6. shadow ledger: every priceable outcome, counterfactual sizing
+    sizing_config = SizingConfigV2(
+        kelly_discount=v2.kelly_discount,
+        min_net_edge=v2.min_net_edge,
+        max_loss_fraction=v2.max_loss_fraction,
+    )
+    for record in records:
+        counterfactual = size_order_v2(
+            p_trade=record.p_trade,
+            entry_cost=record.entry_cost,
+            equity=equity,
+            config=sizing_config,
+            min_size=min_size,
+            tick_size=tick_size,
+        )
+        ledgers.record_shadow(
+            market_id=market.market_id,
+            decision_ts=decision_ts,
+            snapshot_ts=join.snapshot_ts,
+            lineage_key=f"{research_run_id}:{market.market_id}:{record.outcome.value}",
+            outcome=record.outcome.value,
+            q_mid=_as_str(join.q_mid),
+            best_bid=_as_str(join.best_bid),
+            best_ask=_as_str(join.best_ask),
+            entry_cost=record.entry_cost,
+            p_raw=_as_str(p_raw),
+            p_trade=_as_str(p_trade),
+            forecast_edge=record.forecast_edge,
+            net_edge=record.net_edge,
+            counterfactual_size=(
+                counterfactual.size if counterfactual else _ZERO
+            ),
+            counterfactual_stake=(
+                counterfactual.max_loss if counterfactual else _ZERO
+            ),
+        )
+
+    # 7. executable gate: no positive net edge -> no order, data kept
+    if best is None:
+        return V2Decision(
+            market_id=market.market_id,
+            status="no_edge",
+            selected_outcome=selected.value,
+            reasons=("no outcome has positive net edge",),
+            forecast_id=forecast_id,
+            decision_ts=decision_ts,
+        )
+
+    # 8. fractional-Kelly sizing
+    sized = size_order_v2(
+        p_trade=best.p_trade,
+        entry_cost=best.entry_cost,
+        equity=equity,
+        config=sizing_config,
+        min_size=min_size,
+        tick_size=tick_size,
+    )
+    if sized is None:
+        return V2Decision(
+            market_id=market.market_id,
+            status="size_zero",
+            selected_outcome=selected.value,
+            reasons=("sizing produced no valid order (edge/minimums)",),
+            net_edge=best.net_edge,
+            forecast_id=forecast_id,
+            decision_ts=decision_ts,
+        )
+
+    # 9. risk v2 hard gate (fail-closed, pre-submit authority)
+    caps = RiskCapsV2(
+        per_market_cap_usd=v2.per_market_cap_usd,
+        daily_originated_cap_usd=v2.daily_originated_cap_usd,
+        unresolved_cap_usd=v2.unresolved_cap_usd,
+    )
+    risk_decision = evaluate_risk_v2(
+        storage,
+        market_id=market.market_id,
+        proposed_max_loss=sized.max_loss,
+        day=decision_ts.date(),
+        caps=caps,
+    )
+    if not risk_decision.ok:
+        return V2Decision(
+            market_id=market.market_id,
+            status="risk_blocked",
+            selected_outcome=selected.value,
+            reasons=risk_decision.reasons,
+            net_edge=best.net_edge,
+            size=sized.size,
+            max_loss=sized.max_loss,
+            forecast_id=forecast_id,
+            decision_ts=decision_ts,
+        )
+
+    # 10. paper fill into the executed ledger (paper ONLY — this
+    # pipeline never submits a live order; the fill price is the
+    # executable best ask observed at decision time).
+    executed_id = ledgers.record_executed(
+        market_id=market.market_id,
+        decision_ts=decision_ts,
+        snapshot_ts=join.snapshot_ts,
+        lineage_key=f"{research_run_id}:{market.market_id}:{selected.value}",
+        outcome=selected.value,
+        planned_entry_cost=best.entry_cost,
+        net_edge=best.net_edge,
+        size=sized.size,
+        fill_price=best.best_ask,
+        fee=_ZERO,
+    )
+    return V2Decision(
+        market_id=market.market_id,
+        status="paper_order",
+        selected_outcome=selected.value,
+        reasons=(),
+        net_edge=best.net_edge,
+        size=sized.size,
+        max_loss=sized.max_loss,
+        forecast_id=forecast_id,
+        executed_id=executed_id,
+        decision_ts=decision_ts,
+    )
+
+
+def settle_v2_market(
+    ledgers: LedgerStore, *, market_id: str, winning_outcome: str
+) -> dict[str, list[int]]:
+    """Settle every unsettled v2 ledger row for a resolved market.
+
+    Settlement writes ONLY outcome/score/P&L fields: the frozen
+    decision-time q fields can never change here (P0-4).
+    """
+    settled = {
+        "forecast": ledgers.unsettled_forecast_ids(market_id),
+        "shadow": ledgers.unsettled_shadow_ids(market_id),
+        "executed": ledgers.unsettled_executed_ids(market_id),
+    }
+    for forecast_id in settled["forecast"]:
+        ledgers.settle_forecast(
+            forecast_id=forecast_id, winning_outcome=winning_outcome
+        )
+    for shadow_id in settled["shadow"]:
+        ledgers.settle_shadow(
+            shadow_id=shadow_id, winning_outcome=winning_outcome
+        )
+    for executed_id in settled["executed"]:
+        row = ledgers.executed_records(id=executed_id)[0]
+        hit = row["outcome"] == winning_outcome
+        size = Decimal(row["size"])
+        cost = Decimal(row["fill_price"] or row["planned_entry_cost"]) * size
+        pnl = (size - cost) if hit else -cost
+        ledgers.settle_executed(
+            executed_id=executed_id,
+            winning_outcome=winning_outcome,
+            realized_pnl=pnl,
+        )
+    return settled
+
+
+class StrategyV2SettlementHook:
+    """Bridge the v1 SettlementService to the v2 ledgers.
+
+    Wired in ``SettlementService.settle(..., strategy_v2_settlement=...)``
+    — invoked only when ``config.strategy_v2.enabled``; default None
+    keeps the v1.1.1 settlement path byte-for-byte unchanged.
+    """
+
+    def __init__(self, config: Any, ledgers: LedgerStore) -> None:
+        self.config = config
+        self.ledgers = ledgers
+
+    def on_market_resolved(self, market_id: str, winning_outcome: str) -> None:
+        if not self.config.strategy_v2.enabled:
+            return
+        settle_v2_market(
+            self.ledgers, market_id=market_id, winning_outcome=winning_outcome
+        )

@@ -26,6 +26,13 @@ class FakeStorage:
         self.unresolved = unresolved
         self.orders = orders
         self.audits = []
+        # R1 (PR #118 P0-1): the risk v2 pre-submit authority reads the
+        # orders table through storage.conn; empty by default.
+        self.conn = SimpleNamespace(
+            execute=lambda *_args, **_kw: SimpleNamespace(
+                fetchall=lambda: [], fetchone=lambda: None
+            )
+        )
 
     def risk_totals(self, _day):
         return self.daily, self.unresolved
@@ -160,7 +167,7 @@ def test_auto_policy_routes_aggregate_budget_overage_to_manual_review() -> None:
     assert len(decision.reasons) == 2
 
 
-def test_auto_policy_fails_closed_on_halt_stale_or_runaway_order_count() -> None:
+def test_auto_policy_fails_closed_on_halt_stale_or_order_count() -> None:
     halted = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(), FakeOperations(halted=True), NOW
     )
@@ -171,21 +178,16 @@ def test_auto_policy_fails_closed_on_halt_stale_or_runaway_order_count() -> None
         FakeOperations(),
         NOW,
     )
-    # Issue #110 Phase D: max_orders_per_day is no longer a normal
-    # eligibility gate — 3 orders/day stays eligible; only the high
-    # operational circuit breaker (paper 200/day) rejects.
-    normal = evaluate_auto_policy(
+    # R1 (PR #118 P0-1): the legacy count gate is RESTORED — order
+    # counts reject at the conservative max_orders_per_day again until
+    # the daily-originated-risk authority has proven itself.
+    exhausted = evaluate_auto_policy(
         _config(), _snapshot(), FakeStorage(orders=3), FakeOperations(), NOW
-    )
-    runaway = evaluate_auto_policy(
-        _config(), _snapshot(), FakeStorage(orders=200), FakeOperations(), NOW
     )
 
     assert halted.status is AutoDecisionStatus.HALTED
     assert stale.status is AutoDecisionStatus.REJECTED
-    assert normal.status is AutoDecisionStatus.ELIGIBLE
-    assert runaway.status is AutoDecisionStatus.REJECTED
-    assert any("circuit breaker" in r for r in runaway.reasons)
+    assert exhausted.status is AutoDecisionStatus.REJECTED
 
 
 def test_auto_execution_service_submits_eligible_snapshot_and_audits() -> None:

@@ -3,6 +3,85 @@
     "additionalProperties": false,
     "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 §2.2). Ranking is derived, never model-authored.",
     "properties": {
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Market-blind 1X2 distribution. RUNTIME-ONLY constraints (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001; home/draw/away must be pairwise distinct: any tie makes the derived ranking ambiguous (policy: fail-closed). See x-runtime-constraints.",
+        "properties": {
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object",
+        "x-runtime-constraints": {
+          "sum": {
+            "constraint": "home + draw + away == 1",
+            "tolerance": "0.001",
+            "enforced_by": "ForecastProbabilities.require_sum_near_one",
+            "message_tag": "[x-runtime-constraints:sum]"
+          },
+          "ties": {
+            "constraint": "home/draw/away must be pairwise distinct: any tie makes the derived ranking ambiguous",
+            "policy": "fail-closed",
+            "enforced_by": "ResearchAssessmentV2.require_unambiguous_ranking / derived_ranking",
+            "message_tag": "[x-runtime-constraints:ties]"
+          }
+        }
+      },
       "confidence": {
         "enum": [
           "low",
@@ -12,11 +91,6 @@
         "title": "Confidence",
         "type": "string"
       },
-      "contrary_case": {
-        "minLength": 1,
-        "title": "Contrary Case",
-        "type": "string"
-      },
       "evidence": {
         "default": [],
         "items": {
@@ -24,6 +98,16 @@
             "claim": {
               "minLength": 1,
               "title": "Claim",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
               "type": "string"
             },
             "published_at": {
@@ -38,28 +122,6 @@
               ],
               "default": null,
               "title": "Published At"
-            },
-            "reliability_note": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Reliability Note"
-            },
-            "source_name": {
-              "minLength": 1,
-              "title": "Source Name",
-              "type": "string"
-            },
-            "source_url": {
-              "minLength": 1,
-              "title": "Source Url",
-              "type": "string"
             },
             "supports": {
               "anyOf": [
@@ -77,6 +139,18 @@
                 }
               ],
               "default": null
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
             }
           },
           "required": [
@@ -87,64 +161,17 @@
           "title": "Evidence",
           "type": "object"
         },
-        "minItems": 1,
         "title": "Evidence",
-        "type": "array"
+        "type": "array",
+        "minItems": 1
       },
-      "forecast_probabilities": {
-        "additionalProperties": false,
-        "description": "Full 1X2 probability distribution (market-blind ``p_raw``).",
-        "properties": {
-          "away": {
-            "anyOf": [
-              {
-                "maximum": 1.0,
-                "minimum": 0.0,
-                "type": "number"
-              },
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              }
-            ],
-            "title": "Away"
-          },
-          "draw": {
-            "anyOf": [
-              {
-                "maximum": 1.0,
-                "minimum": 0.0,
-                "type": "number"
-              },
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              }
-            ],
-            "title": "Draw"
-          },
-          "home": {
-            "anyOf": [
-              {
-                "maximum": 1.0,
-                "minimum": 0.0,
-                "type": "number"
-              },
-              {
-                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
-                "type": "string"
-              }
-            ],
-            "title": "Home"
-          }
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
         },
-        "required": [
-          "home",
-          "draw",
-          "away"
-        ],
-        "title": "ForecastProbabilities",
-        "type": "object"
+        "title": "Veto Reasons",
+        "type": "array"
       },
       "limitations": {
         "default": [],
@@ -154,28 +181,15 @@
         "title": "Limitations",
         "type": "array"
       },
-      "market_id": {
+      "contrary_case": {
         "minLength": 1,
-        "title": "Market Id",
-        "type": "string"
-      },
-      "researched_at": {
-        "format": "date-time",
-        "title": "Researched At",
+        "title": "Contrary Case",
         "type": "string"
       },
       "summary": {
         "minLength": 1,
         "title": "Summary",
         "type": "string"
-      },
-      "veto_reasons": {
-        "default": [],
-        "items": {
-          "type": "string"
-        },
-        "title": "Veto Reasons",
-        "type": "array"
       }
     },
     "required": [
@@ -188,5 +202,5 @@
     ],
     "type": "object"
   },
-  "schema_hash": "sha256:1041a24cd1d777437bfea6ef78124b9aa976814a1af12fc0080448855a51e43d"
+  "schema_hash": "sha256:3fb72ffbc26649acdd84f08c1cf70064ea13588c95aab17b70a10addad6cd85e"
 }
