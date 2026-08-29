@@ -125,7 +125,7 @@
     channel: discord
     to: "1535132427918385212"  # #polymarket
   deleteAfterRun: false
-  timeoutSeconds: 900  # 与 gateway 实际部署一致（历史遗留 600，未回退）
+  timeoutSeconds: 1800  # Issue #116: 15-min timeout kills mid-delegation → raise to 30 min (900→1800), plus whole-run budget guard
   prompt_file: prompts/scan-12h.md
   # ⚠️ Issue #54：复用 gateway cron 自带 failureAlert 能力（不要另造告警系统）。
   # 8/14 事故：4 次超时后静默放弃 → 11.5h 覆盖空档；改为连续 2 次失败即告警，

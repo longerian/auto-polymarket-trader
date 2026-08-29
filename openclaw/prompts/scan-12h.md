@@ -13,6 +13,11 @@
 - 所有时间必须用北京时间（Asia/Shanghai）
 
 ## 完整流程（Issue #54：bounded batch + durable checkpoint/resume）
+0. **Issue #116 锚点（必须、最先做）**：`run_started_at_epoch=$(date +%s)`
+    在任何其他步骤（含 health/db-backup）之前记录，并在本次 run 内记住；
+    生产 cron timeout 为 1800s，k3-dispatch 的 whole-run budget guard
+    以此锚点 clamp 每一次真实 spawn 的超时并判断剩余预算——
+    剩余 < 240s 不再启动新委派/重试（fail-closed：不传锚点同样不启动）。
 1. health + db-backup
 2. 读取 AUTO_TUNING_RULES.md + lessons-learned.md（均在
    ~/.openclaw/workspace/memory/polymarket/patterns/ 下的 workspace 权威副本）
@@ -55,8 +60,10 @@
      - 输出 `k3-on` → T-24 研究委派**不再由本 session 手工编排**
        （issue #96：prompt 遵循被证明不可靠——部分 run 漏 spawn、
        ledger 零写入）。改为执行确定性批量调度命令：
-       `python trader.py k3-dispatch --workflow <workflow-id> --json`
-       （省略 `--workflow` 时自动选择 canonical unfinished base）。
+       `python trader.py k3-dispatch --workflow <workflow-id> --run-started-at-epoch $run_started_at_epoch --json`
+       （省略 `--workflow` 时自动选择 canonical unfinished base；
+       `--run-started-at-epoch` 为 Issue #116 whole-run budget guard 锚点，必传——
+       缺失时 fail-closed 不启动任何新委派）。
        该命令对 `scan_batch.batch_keys` 中每个候选：确定性构建
        Phase 1 信封 → 先落 `SPAWNED` delegation ledger 行（
        `runs/<RUN_ID>/delegations.jsonl`）→ 经 OpenClaw CLI 确定性

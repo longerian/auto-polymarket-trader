@@ -264,7 +264,7 @@ def test_k3_on_cli_dispatch_end_to_end(tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
     assert (
-        main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+        main(["k3-dispatch", "--workflow", wf, "--run-started-at-epoch", str(now.timestamp()), "--json"], app=app) == 0
     )
     out = json.loads(capsys.readouterr().out)
     assert out["command"] == "k3-dispatch"
@@ -305,7 +305,7 @@ def test_k3_on_cli_quarantines_parent_direct_research(tmp_path, capsys, monkeypa
 
     stub = _ModuleSpawn({})
     monkeypatch.setattr(k3mod, "spawn_specialist", stub)
-    assert main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+    assert main(["k3-dispatch", "--workflow", wf, "--run-started-at-epoch", str(now.timestamp()), "--json"], app=app) == 0
     out = json.loads(capsys.readouterr().out)
     assert any(
         q["candidate_key"] == "m001" and q["reason"] == "no_valid_k3_delegation_receipt"
@@ -393,7 +393,7 @@ def test_k3_dispatch_reconciles_already_promoted_crash(tmp_path, capsys, monkeyp
 
     stub = _ModuleSpawn({})
     monkeypatch.setattr(k3mod, "spawn_specialist", stub)
-    assert main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+    assert main(["k3-dispatch", "--workflow", wf, "--run-started-at-epoch", str(now.timestamp()), "--json"], app=app) == 0
     out = json.loads(capsys.readouterr().out)
     rec = next(r for r in out["reconciled"] if r["candidate_key"] == "m001")
     assert rec["status"] == "completed_valid"
@@ -637,7 +637,7 @@ def test_r4_marker_repaired_for_terminal_receipt_without_marker(
 
     stub = _ModuleSpawn({})
     monkeypatch.setattr(k3mod, "spawn_specialist", stub)
-    assert main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+    assert main(["k3-dispatch", "--workflow", wf, "--run-started-at-epoch", str(now.timestamp()), "--json"], app=app) == 0
     out = json.loads(capsys.readouterr().out)
     assert any(
         r["candidate_key"] == "m001" for r in out.get("marker_repaired", [])
@@ -655,7 +655,7 @@ def test_r4_marker_repaired_for_terminal_receipt_without_marker(
     assert m001[-1]["stage"] == "completed"
 
     # idempotent: a second k3-dispatch repairs nothing new
-    assert main(["k3-dispatch", "--workflow", wf, "--json"], app=app) == 0
+    assert main(["k3-dispatch", "--workflow", wf, "--run-started-at-epoch", str(now.timestamp()), "--json"], app=app) == 0
     out2 = json.loads(capsys.readouterr().out)
     assert not any(
         r["candidate_key"] == "m001" for r in out2.get("marker_repaired", [])
