@@ -1,0 +1,174 @@
+"""Issue #110 Phase D: risk v2.
+
+Why (issue #110 §8.2): ``Storage.risk_totals(day)`` only counts
+UNRESOLVED strategies, so the legacy "daily_risk" was really "risk
+active today AND still unresolved" — settled matches silently
+released same-day capacity, letting the system re-commit beyond the
+daily budget within one day. Before order-count gates are removed,
+the P0 fix is a true CUMULATIVE daily-originated-risk authority:
+
+- ``daily_originated_risk(day)``: every risk commitment whose order
+  originated on *day* counts FOREVER (settlement never releases it).
+- ``per_market_originated_risk(market_id)``: aggregate worst-case max
+  loss across ALL strategies/orders on one market (per-market cap,
+  not per-order).
+- ``unresolved_risk(day)``: unchanged unresolved portfolio exposure
+  (delegates to the existing risk_totals authority — fail-closed).
+- ``evaluate_risk_v2`` combines the three caps fail-closed.
+- ``check_order_circuit_breaker``: order count demoted from economic
+  eligibility gate to operational runaway kill switch — shadow has no
+  count limit, paper 200/day, live 50/day; a tripped breaker is an
+  operational anomaly (scheduler/duplicate-submit/strategy explosion)
+  that must open diagnostics and fail-closed, NOT a strategy
+  parameter and NOT part of promotion/tuning.
+
+Initial live risk totals are NOT enlarged by this module (issue
+§8.5): caps are set by config, defaults stay conservative.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, Field
+
+ZERO = Decimal("0")
+
+
+#: Operational circuit breaker thresholds by trading mode (issue §8.4).
+#: shadow: unlimited; paper/live: high thresholds a healthy strategy
+#: never touches. NOT an alpha parameter — do not tune/promote on it.
+ORDER_CIRCUIT_BREAKER_LIMITS: dict[str, int | None] = {
+    "shadow": None,
+    "paper": 200,
+    "live": 50,
+}
+
+
+class RiskCapsV2(BaseModel):
+    """Amount-based risk budget hierarchy (all USD, all positive)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    per_market_cap_usd: Decimal = Field(gt=0)
+    daily_originated_cap_usd: Decimal = Field(gt=0)
+    unresolved_cap_usd: Decimal = Field(gt=0)
+
+
+@dataclass(frozen=True)
+class RiskDecisionV2:
+    ok: bool
+    reasons: tuple[str, ...]
+
+
+def _order_max_loss(row: Any) -> Decimal:
+    payload = json.loads(row["payload_json"])
+    value = payload.get("max_loss")
+    return Decimal(str(value)) if value is not None else ZERO
+
+
+def _order_rows(storage: Any, *, where: str, params: tuple) -> list[Any]:
+    sql = (
+        "SELECT orders.id, orders.created_at, orders.payload_json, "
+        "strategies.market_id AS market_id "
+        "FROM orders JOIN strategies ON strategies.id = orders.strategy_id "
+        f"WHERE {where}"
+    )
+    return storage.conn.execute(sql, params).fetchall()
+
+
+def daily_originated_risk(storage: Any, day: date) -> Decimal:
+    """Cumulative risk committed by orders ORIGINATED on *day*.
+
+    Settlement state is deliberately ignored: once a commitment is
+    made on its origination day it consumes that day's budget forever
+    (the §8.2 P0 semantics fix).
+    """
+    total = ZERO
+    for row in _order_rows(
+        storage,
+        where="substr(orders.created_at, 1, 10) = ?",
+        params=(day.isoformat(),),
+    ):
+        total += _order_max_loss(row)
+    return total
+
+
+def per_market_originated_risk(storage: Any, market_id: str) -> Decimal:
+    """Aggregate worst-case max loss across ALL orders on one market.
+
+    Same-market strategies are NOT independent (issue §8.3-1): the cap
+    applies to the aggregate, not per order.
+    """
+    total = ZERO
+    for row in _order_rows(
+        storage, where="strategies.market_id = ?", params=(market_id,)
+    ):
+        total += _order_max_loss(row)
+    return total
+
+
+def unresolved_risk(storage: Any, day: date) -> Decimal:
+    """Current unresolved portfolio exposure (existing authority)."""
+    return storage.risk_totals(day)[1]
+
+
+def evaluate_risk_v2(
+    storage: Any,
+    *,
+    market_id: str,
+    proposed_max_loss: Decimal,
+    day: date,
+    caps: RiskCapsV2,
+) -> RiskDecisionV2:
+    """Fail-closed combined check of the v2 risk caps."""
+    reasons: list[str] = []
+    market_used = per_market_originated_risk(storage, market_id)
+    if market_used + proposed_max_loss > caps.per_market_cap_usd:
+        reasons.append(
+            f"per-market aggregate max loss would exceed cap: "
+            f"{market_used} + {proposed_max_loss} > "
+            f"{caps.per_market_cap_usd}"
+        )
+    daily_used = daily_originated_risk(storage, day)
+    if daily_used + proposed_max_loss > caps.daily_originated_cap_usd:
+        reasons.append(
+            f"daily originated risk budget would be exceeded: "
+            f"{daily_used} + {proposed_max_loss} > "
+            f"{caps.daily_originated_cap_usd}"
+        )
+    unresolved_used = unresolved_risk(storage, day)
+    if unresolved_used + proposed_max_loss > caps.unresolved_cap_usd:
+        reasons.append(
+            f"unresolved portfolio risk budget would be exceeded: "
+            f"{unresolved_used} + {proposed_max_loss} > "
+            f"{caps.unresolved_cap_usd}"
+        )
+    return RiskDecisionV2(ok=not reasons, reasons=tuple(reasons))
+
+
+def check_order_circuit_breaker(
+    mode: str, *, orders_today: int
+) -> tuple[bool, str | None]:
+    """Operational runaway kill switch (NOT an eligibility gate).
+
+    Returns ``(ok, reason)``. Failing this is an operational anomaly:
+    open a diagnostic (code ``order_circuit_breaker``) and fail-closed.
+    """
+    limit = ORDER_CIRCUIT_BREAKER_LIMITS.get(mode)
+    if limit is None and mode not in ORDER_CIRCUIT_BREAKER_LIMITS:
+        return False, f"unknown trading mode '{mode}': circuit breaker fail-closed"
+    if limit is None:
+        return True, None
+    if orders_today >= limit:
+        return False, (
+            f"order circuit breaker tripped for mode={mode}: "
+            f"{orders_today} orders today >= {limit} — treat as a "
+            "runaway loop (scheduler/duplicate submission/strategy "
+            "explosion): open a diagnostic and fail-closed"
+        )
+    return True, None

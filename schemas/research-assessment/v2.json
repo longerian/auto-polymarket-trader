@@ -1,0 +1,192 @@
+{
+  "json_schema": {
+    "additionalProperties": false,
+    "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 §2.2). Ranking is derived, never model-authored.",
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Published At"
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Full 1X2 probability distribution (market-blind ``p_raw``).",
+        "properties": {
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object"
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string"
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "forecast_probabilities",
+      "confidence",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "schema_hash": "sha256:1041a24cd1d777437bfea6ef78124b9aa976814a1af12fc0080448855a51e43d"
+}

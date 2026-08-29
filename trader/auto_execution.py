@@ -9,6 +9,7 @@ from trader.config import AppConfig
 from trader.execution import ExecutionRejected, safe_rejection_reason
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
+from trader.risk_v2 import check_order_circuit_breaker
 
 
 class AutoDecisionStatus(StrEnum):
@@ -277,8 +278,19 @@ def evaluate_auto_policy(
         rejected.append("automatic preflight is stale")
     if now >= snapshot.expires_at:
         rejected.append("automatic order has expired")
-    if orders_today >= policy.max_orders_per_day:
-        rejected.append("automatic daily order count is exhausted")
+    # Issue #110 Phase D: max_orders_per_day is NO LONGER a normal
+    # eligibility gate. Order count is demoted to a high operational
+    # runaway circuit breaker (paper ~200/day, live ~50/day): tripping
+    # it means a scheduler/duplicate-submit/strategy explosion anomaly,
+    # not a strategy decision — open a diagnostic and fail-closed.
+    breaker_mode = "paper" if config.trading.paper_trading else "live"
+    breaker_ok, breaker_reason = check_order_circuit_breaker(
+        breaker_mode, orders_today=orders_today
+    )
+    if not breaker_ok:
+        rejected.append(
+            f"operational order circuit breaker: {breaker_reason}"
+        )
     if rejected:
         return AutoPolicyDecision(
             AutoDecisionStatus.REJECTED,

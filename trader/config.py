@@ -187,6 +187,33 @@ def _default_strategy_definitions() -> tuple[StrategyDefinitionConfig, ...]:
     )
 
 
+class StrategyV2Config(BaseModel):
+    """Issue #110 strategy-v2 deterministic knobs (config-driven).
+
+    Not model-decided / promotion-tuned: conservative v2 defaults
+    until calibration + market-relative-skill evidence justifies
+    review (issue §8.5: initial live risk NOT enlarged).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    # Phase A: research contract
+    research_contract_version: int = Field(default=2, ge=2)
+    # Phase C: conservative blend p_trade = lambda*p_cal + (1-lambda)*q_mid
+    blend_lambda: UnitFraction = Decimal("0.25")
+    # Phase C: fractional Kelly sizing
+    kelly_discount: UnitFraction = Decimal("0.25")
+    min_net_edge: UnitFraction = Decimal("0.02")
+    max_loss_fraction: UnitFraction = Decimal("0.01")
+    # Phase B: market join
+    fee_slippage_buffer: UnitFraction = Decimal("0.01")
+    max_market_snapshot_age_seconds: PositiveInt = 3600
+    # Phase D: risk v2 caps (USD) — deliberately conservative
+    per_market_cap_usd: PositiveDecimal = Decimal("8")
+    daily_originated_cap_usd: PositiveDecimal = Decimal("40")
+    unresolved_cap_usd: PositiveDecimal = Decimal("62")
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -194,6 +221,7 @@ class AppConfig(BaseModel):
     trading: TradingConfig
     auto_trading: AutoTradingConfig = Field(default_factory=AutoTradingConfig)
     k3_specialists: K3SpecialistsConfig = Field(default_factory=K3SpecialistsConfig)
+    strategy_v2: StrategyV2Config = Field(default_factory=StrategyV2Config)
     competitions: CompetitionConfig
     strategies: tuple[StrategyDefinitionConfig, ...] = Field(
         default_factory=_default_strategy_definitions,

@@ -67,6 +67,30 @@ RESEARCH_ASSESSMENT_CONTRACTS: dict[int, dict[str, Any]] = {
 }
 
 
+#: Issue #110 Phase A: v2 contract (add-only; v1 above is immutable).
+#: The v2 research payload replaces model-authored ``ranking`` /
+#: ``market_consistency`` with a full market-blind probability
+#: distribution; ranking is derived deterministically by the
+#: validator (see trader.research_v2.derived_ranking).
+_CONTRACT_V2_TOP_LEVEL: dict[str, str] = {
+    "market_id": "non-empty string",
+    "researched_at": "ISO timestamp",
+    "forecast_probabilities": "home/draw/away in [0,1], sum=1 within tolerance",
+    "confidence": "enum",
+    "evidence": "list of evidence objects",
+    "veto_reasons": "list of strings (NEGATIVE RESULT)",
+    "limitations": "list of strings (NEGATIVE RESULT)",
+    "contrary_case": "non-empty string (NEGATIVE RESULT)",
+    "summary": "non-empty string",
+}
+
+RESEARCH_ASSESSMENT_CONTRACTS[2] = {
+    "top_level": _CONTRACT_V2_TOP_LEVEL,
+    "evidence_item": _CONTRACT_V1_EVIDENCE_ITEM,
+    "negative_result_fields": NEGATIVE_RESULT_FIELDS,
+}
+
+
 def contract_for(schema_version: int) -> dict[str, Any]:
     """Return the registered contract for *schema_version* (fail-closed)."""
     try:
@@ -144,7 +168,9 @@ RESEARCH_SCHEMA_ID = "research-assessment"
 
 def _canonical_json(payload: Any) -> str:
     """Canonical serialization for hashing (sorted keys, no whitespace)."""
-    return json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(
+        payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    )
 
 
 @lru_cache(maxsize=1)
@@ -238,3 +264,7 @@ def snapshot_path(schema_version: int = RESEARCH_ASSESSMENT_CONTRACT_VERSION) ->
 RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
     1: "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
 }
+#: Issue #110 Phase A: v2 snapshot hash (add-only, immutable forever).
+RESEARCH_SNAPSHOT_HASHES[2] = (
+    "sha256:1041a24cd1d777437bfea6ef78124b9aa976814a1af12fc0080448855a51e43d"
+)
