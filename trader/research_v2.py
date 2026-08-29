@@ -7,7 +7,8 @@ whole strategy-v2 loop is built on:
   to 1 within an explicit small tolerance (issue §2.1).
 - ``ranking`` is NOT a second model-authored truth any more: the v2
   validator derives it deterministically from the probabilities
-  (``derived_ranking``), and ambiguous ties fail-closed.
+  (``derived_ranking``), with a deterministic stable tie-break
+  (home > draw > away) — ties never censor a forecast sample.
 - Negative-result assets from #104 survive unchanged
   (evidence / veto_reasons / limitations / contrary_case / summary).
 - ``market_consistency`` is NOT part of the v2 research payload — the
@@ -318,7 +319,7 @@ def current_research_v2_json_schema() -> dict:
     schema.pop("title", None)
     schema["properties"]["evidence"]["minItems"] = 1
     # R1 (PR #118 P1): declare the runtime-only constraints (sum≈1,
-    # tie fail-closed) inside the schema itself, sourced from the
+    # deterministic tie-break) inside the schema itself, sourced from the
     # SAME constants the runtime validator uses. Plain JSON Schema
     # cannot express sibling arithmetic or distinctness-by-value on
     # Decimals, so these stay enforced by the Pydantic validators —

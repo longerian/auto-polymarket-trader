@@ -1,11 +1,12 @@
-"""Issue #110 Phase B: Forecast / Shadow / Executed ledgers.
+"""Issue #110 Phase B: Forecast / Counterfactual / Executed ledgers.
 
 Acceptance (issue #110 §六): every valid research forecast enters the
 Forecast ledger (p_raw/p_calibrated/outcome/Brier/LogLoss/q
-benchmark); every priceable candidate enters the Shadow ledger with
-counterfactual sizing and P&L; only really gated trades enter the
-Executed ledger (fill/slippage/fee/realized P&L/edge realization).
-Ledgers are append-only and settle updates never delete rows.
+benchmark); every priceable candidate enters the Counterfactual
+ledger with counterfactual sizing and P&L; only really gated trades
+enter the Executed ledger (fill/slippage/fee/realized P&L/edge
+realization). Ledgers are append-only and settle updates never
+delete rows.
 """
 
 from datetime import UTC, datetime
@@ -132,7 +133,7 @@ def test_forecast_settlement_is_idempotent_and_fail_closed(
     assert store.forecast_records()[0]["outcome"] == "home"
 
 
-# --- Shadow ledger -----------------------------------------------------------
+# --- Counterfactual ledger -----------------------------------------------------------
 
 
 def test_counterfactual_ledger_records_counterfactual_for_every_outcome(

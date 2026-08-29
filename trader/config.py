@@ -211,8 +211,8 @@ class StrategyV2Config(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    # R1 (PR #118 P0-2): v2 runs as a dual-track shadow/paper pipeline
-    # NEXT TO the unchanged v1.1.1 baseline. Default OFF: enabling it
+    # R1 (PR #118 P0-2): v2 runs as a dual-track counterfactual/paper
+    # pipeline NEXT TO the unchanged v1.1.1 paper baseline. Default OFF: enabling it
     # is an explicit operator decision; it never auto-goes-live.
     enabled: bool = False
     research_folder: str = "research-v2"
