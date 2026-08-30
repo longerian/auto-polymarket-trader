@@ -470,7 +470,6 @@ class OperationsStorage:
     ) -> DiagnosticRecord:
         self._require_transaction(conn)
         timestamp = _normalize_timestamp(now)
-        evidence_json = _canonical_json(evidence)
         existing = conn.execute(
             """
             SELECT * FROM diagnostics
@@ -478,6 +477,36 @@ class OperationsStorage:
             """,
             (code, scope_type, scope_id),
         ).fetchone()
+        # Issue #127 review P1-4: ``auto_reconcilable`` is a MONOTONIC
+        # conservative latch on an OPEN incident. A generic/unclassified
+        # halt (evidence without the marker) must never be "upgraded" to
+        # auto-resolvable by a repeated tiered occurrence upserting the
+        # same (code, scope_type, scope_id) row — repeated upserts replace
+        # evidence_json, so the merge here is the only durable defense.
+        # Only a NEW incident (no existing row, or one already resolved —
+        # the next genuinely new open) may carry auto_reconcilable=True.
+        if (
+            evidence.get("auto_reconcilable") is True
+            and existing is not None
+            and str(existing["status"]) == "open"
+        ):
+            try:
+                prior_evidence = json.loads(existing["evidence_json"] or "{}")
+            except (TypeError, ValueError):
+                prior_evidence = {}
+            if not isinstance(prior_evidence, dict):
+                prior_evidence = {}
+            if prior_evidence.get("auto_reconcilable") is not True:
+                evidence = {
+                    **evidence,
+                    "auto_reconcilable": False,
+                    "auto_reconcilable_downgraded": (
+                        "open incident already carries a non-auto-reconcilable "
+                        "(generic/manual) occurrence; the marker is monotonic "
+                        "fail-closed until this incident is manually resolved"
+                    ),
+                }
+        evidence_json = _canonical_json(evidence)
         if existing is None:
             cursor = conn.execute(
                 """

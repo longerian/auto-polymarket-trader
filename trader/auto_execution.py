@@ -457,8 +457,10 @@ def _auto_halt_is_open(operations: Any) -> bool:
     Issue #127 review P1-2: fail closed on BOTH authorities —
     1. an open system-scope ``auto_execution_halted`` diagnostic; or
     2. durable account-unknown residue: any non-paper order still in
-       ``unknown_remote`` or any open order-scope
-       ``remote_order_detail_unavailable`` diagnostic.
+       ``unknown_remote``, any open order-scope
+       ``remote_order_detail_unavailable`` diagnostic, or any non-paper
+       ``pending_submit`` order whose prepared remote order id is known
+       (review P1-3: the remote side effect may already be confirmed).
 
     (2) is the underlying safety authority: ``mark_remote_unknown``
     persists the unknown obligation BEFORE the exception propagates up
@@ -487,6 +489,23 @@ def _auto_halt_is_open(operations: Any) -> bool:
         """
     ).fetchone()
     if unknown_residue_row is not None:
+        return True
+    # Issue #127 review P1-3: a durable non-paper pending_submit row with
+    # a known prepared remote order id closes the gate as well — the
+    # crash window between a remote-CONFIRMED POST and the local
+    # submitted-ledger write leaves exactly this residue (with or without
+    # the system halt upsert having landed). It clears once sync/reconcile
+    # moves the order to an authoritative terminal/live state.
+    pending_submit_row = conn.execute(
+        """
+        SELECT 1 FROM orders
+        WHERE status = 'pending_submit'
+          AND remote_order_id IS NOT NULL
+          AND remote_order_id NOT LIKE 'paper-%'
+        LIMIT 1
+        """
+    ).fetchone()
+    if pending_submit_row is not None:
         return True
     open_remote_detail_row = conn.execute(
         """

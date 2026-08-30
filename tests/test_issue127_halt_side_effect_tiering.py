@@ -1144,3 +1144,192 @@ def test_i127_p1_auto_unhalt_recheck_is_transactional_marker_and_aggregate(
     report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=10))
     assert report["resolved"] is True
     assert not _halt_open(live_storage)
+
+
+# ── R2 review P1-3: pending_submit residue is an account-trust obligation ──
+
+
+def test_i127_p1_pending_submit_residue_blocks_policy_without_system_halt(
+    live_storage,
+):
+    """Crash-window regression (R2 P1-3): reserve_and_prepare_submission
+    committed a live pending_submit row with a known prepared remote order
+    id; post_prepared_gtd confirmed the remote side effect; the local
+    mark_order_submitted write failed (or the process crashed before the
+    halt upsert). The durable pending_submit row ALONE must fail-close the
+    policy — no system halt row required."""
+    from trader.auto_execution import AutoDecisionStatus
+
+    _seed_live_order(live_storage, 9, "remote-9")
+    with live_storage.transaction() as conn:
+        # the durable residue of the crash: still pending_submit, remote
+        # order id already bound, NO unknown_remote, NO system halt
+        conn.execute("UPDATE orders SET status = 'pending_submit' WHERE id = 9")
+    assert not _halt_open(live_storage)
+
+    operations = OperationsStorage(live_storage)
+    decision = evaluate_auto_policy(
+        _config(), _snapshot(), live_storage, operations, NOW
+    )
+    assert decision.status is AutoDecisionStatus.HALTED
+    assert decision.reasons == (
+        "automatic trading is halted by an open diagnostic",
+    )
+
+
+def test_i127_p1_pending_submit_blocks_auto_unhalt_until_authoritative(
+    live_storage,
+):
+    """The same residue is an aggregate obligation: a marker halt cannot
+    auto-unhalt while the pending_submit order is unproven; only once
+    sync/reconcile moves it to an authoritative terminal/live state does
+    the gate release."""
+    _seed_live_order(live_storage, 9, "remote-9")
+    with live_storage.transaction() as conn:
+        conn.execute("UPDATE orders SET status = 'pending_submit' WHERE id = 9")
+    operations = OperationsStorage(live_storage)
+    diagnostics = DiagnosticService(operations)
+    _open_halt(operations, auto_reconcilable=True)
+
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=5))
+    assert report["resolved"] is False
+    assert report["halt_open"] is True
+    assert report["pending_submit_orders"] == 1
+    assert report["aggregate_obligations"] >= 1
+    assert _halt_open(live_storage)
+
+    # sync/reconcile writes the authoritative terminal state for the order
+    with live_storage.transaction() as conn:
+        conn.execute("UPDATE orders SET status = 'submitted' WHERE id = 9")
+
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=10))
+    assert report["resolved"] is True
+    assert not _halt_open(live_storage)
+
+
+def test_i127_p1_paper_pending_submit_is_not_account_trust_residue(
+    live_storage,
+):
+    """Paper orders have no remote side effect: a paper pending_submit row
+    never gates the account (fail-closed scope is non-paper only)."""
+    from trader.auto_execution import AutoDecisionStatus
+
+    _seed_live_order(live_storage, 9, "paper-x")
+    with live_storage.transaction() as conn:
+        conn.execute("UPDATE orders SET status = 'pending_submit' WHERE id = 9")
+
+    operations = OperationsStorage(live_storage)
+    decision = evaluate_auto_policy(
+        _config(), _snapshot(), live_storage, operations, NOW
+    )
+    assert decision.status is AutoDecisionStatus.ELIGIBLE
+    obligations = DiagnosticService(
+        operations
+    ).account_unknown_obligations()
+    assert obligations["pending_submit_orders"] == 0
+
+
+# ── R2 review P1-4: auto_reconcilable is a monotonic fail-closed latch ─────
+
+
+def test_i127_p1_generic_halt_not_upgraded_by_repeated_tiered_halt(
+    live_storage,
+):
+    """Dual-lane regression (R2 P1-4): candidate A's generic failure opened
+    the system halt WITHOUT the auto_reconcilable marker; candidate B's
+    in-flight RemoteSubmissionUnknown repeated-upserts the same open halt
+    row carrying auto_reconcilable=true. The marker merge must stay
+    conservative: the OPEN incident is downgraded to non-auto-reconcilable
+    and a fully clean reconciliation still cannot auto-unhalt it."""
+    operations = OperationsStorage(live_storage)
+    diagnostics = DiagnosticService(operations)
+    _open_halt(operations, auto_reconcilable=False)  # generic/manual
+
+    # candidate B's tiered occurrence — the exact upsert shape
+    # AutoExecutionService performs for RemoteSubmissionUnknown
+    operations.upsert_diagnostic(
+        code="auto_execution_halted",
+        severity=DiagnosticSeverity.CRITICAL,
+        scope_type="system",
+        scope_id="auto-trading",
+        approval_required=True,
+        evidence={
+            "workflow_id": "wf-b",
+            "strategy_id": "strategy-b",
+            "error_type": "RemoteSubmissionUnknown",
+            "failure_class": "remote_submission_unknown",
+            "auto_reconcilable": True,
+        },
+        recommendation="Inspect the unknown order state.",
+        now=NOW,
+    )
+
+    evidence = json.loads(
+        live_storage.conn.execute(
+            "SELECT evidence_json FROM diagnostics "
+            "WHERE code = 'auto_execution_halted' AND status = 'open'"
+        ).fetchone()[0]
+    )
+    assert evidence["auto_reconcilable"] is not True
+
+    # obligations fully clean — the halt STILL must not auto-resolve
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=5))
+    assert report["resolved"] is False
+    assert report["halt_open"] is True
+    assert report["auto_reconcilable"] is False
+    assert _halt_open(live_storage)
+
+
+def test_i127_p1_latch_resets_only_after_manual_resolve(live_storage):
+    """The latch is per-incident: once a human resolves the mixed
+    incident, the NEXT genuinely new tiered occurrence may open a fresh
+    auto-reconcilable halt (bounded recovery is not permanently dead)."""
+    operations = OperationsStorage(live_storage)
+    diagnostics = DiagnosticService(operations)
+    _open_halt(operations, auto_reconcilable=False)
+    # repeated tiered occurrence is downgraded
+    operations.upsert_diagnostic(
+        code="auto_execution_halted",
+        severity=DiagnosticSeverity.CRITICAL,
+        scope_type="system",
+        scope_id="auto-trading",
+        approval_required=True,
+        evidence={"workflow_id": "wf-b", "auto_reconcilable": True},
+        recommendation="Inspect the unknown order state.",
+        now=NOW,
+    )
+    row = live_storage.conn.execute(
+        "SELECT id, evidence_json FROM diagnostics "
+        "WHERE code = 'auto_execution_halted' AND status = 'open'"
+    ).fetchone()
+    assert json.loads(row["evidence_json"])["auto_reconcilable"] is False
+
+    # a human resolves the mixed incident
+    operations.resolve_diagnostic(
+        int(row["id"]), evidence={"manual_resolve": True}, now=NOW
+    )
+
+    # a NEW tiered incident opens fresh — marker allowed again
+    operations.upsert_diagnostic(
+        code="auto_execution_halted",
+        severity=DiagnosticSeverity.CRITICAL,
+        scope_type="system",
+        scope_id="auto-trading",
+        approval_required=True,
+        evidence={
+            "workflow_id": "wf-c",
+            "error_type": "RemoteSubmissionUnknown",
+            "auto_reconcilable": True,
+        },
+        recommendation="Inspect the unknown order state.",
+        now=NOW + timedelta(minutes=5),
+    )
+    evidence = json.loads(
+        live_storage.conn.execute(
+            "SELECT evidence_json FROM diagnostics "
+            "WHERE code = 'auto_execution_halted' AND status = 'open'"
+        ).fetchone()[0]
+    )
+    assert evidence["auto_reconcilable"] is True
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=10))
+    assert report["resolved"] is True

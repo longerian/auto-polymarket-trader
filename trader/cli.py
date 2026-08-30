@@ -18,6 +18,8 @@ from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
     validate_t2_claim_token,
+    automation_run_id,
+    finalize_auto_execute_t2_tail,
     HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
     HEAVY_RESEARCH_MIN_SECONDS,
     HEAVY_RESEARCH_REQUIRED_ACTIONS,
@@ -44,7 +46,14 @@ from trader.daily import (
     prepare_t2_run,
 )
 from trader.dashboard_server import serve_dashboard
-from trader.execution import ExecutionRejected, ExecutionService, SafeOperatorError
+from trader.execution import (
+    ExecutionRejected,
+    ExecutionService,
+    PreSubmissionFailure,
+    RemoteConfirmedLocalFailure,
+    RemoteSubmissionUnknown,
+    SafeOperatorError,
+)
 from trader.models import (
     ExecutionMode,
     FootballMarket,
@@ -1345,12 +1354,104 @@ class CodexTraderApp:
             operations_storage,
             approval,
         )
-        result = automatic.execute(
-            workflow_id,
-            strategy_id,
-            preflight_at=preflight_at,
-            now=datetime.now(UTC),
-        )
+        # Issue #127 review P0-3: daily-auto-execute owns the durable T-2
+        # occurrence's TAIL. daily-run leaves the auto-enabled approval
+        # gate as a non-terminal ``running`` row; this lane terminalizes
+        # it on the exact occurrence (claim-stamp CAS via
+        # finalize_auto_execute_t2_tail):
+        #   * success                    -> completed
+        #   * deterministic rejection    -> failed (terminal, no halt)
+        #   * PreSubmissionFailure       -> retryable requeue (scheduled,
+        #     #55 backoff/failure_count; next dispatcher tick reclaims)
+        #   * RemoteSubmissionUnknown /
+        #     RemoteConfirmedLocalFailure -> failed (fail closed; the
+        #       Account Trust Gate is already open)
+        try:
+            result = automatic.execute(
+                workflow_id,
+                strategy_id,
+                preflight_at=preflight_at,
+                now=self._wall_clock(),
+            )
+        except PreSubmissionFailure as exc:
+            tail_directive = _t2_tail_directive(
+                service, workflow_id, candidate_key
+            )
+            if tail_directive is not None:
+                finalize_auto_execute_t2_tail(
+                    operations_storage,
+                    run_id=automation_run_id(tail_directive),
+                    directive=tail_directive,
+                    outcome="requeue_retryable",
+                    finding={
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": "approve_trade",
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "blockers": ["auto-execute pre-submission failure"],
+                        "auto_execute_pre_submit_retry": True,
+                        "retry_later": True,
+                        "claim_released": True,
+                        "last_error": type(exc).__name__,
+                    },
+                    now=self._wall_clock(),
+                )
+            raise
+        except ExecutionRejected:
+            tail_directive = _t2_tail_directive(
+                service, workflow_id, candidate_key
+            )
+            if tail_directive is not None:
+                finalize_auto_execute_t2_tail(
+                    operations_storage,
+                    run_id=automation_run_id(tail_directive),
+                    directive=tail_directive,
+                    outcome="failed",
+                    finding={
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": "approve_trade",
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "blockers": ["auto-execute deterministic rejection"],
+                        "auto_execute_terminal": "execution_rejected",
+                    },
+                    now=self._wall_clock(),
+                )
+            raise
+        except (
+            RemoteSubmissionUnknown,
+            RemoteConfirmedLocalFailure,
+        ):
+            # Fail closed: the system halt is already open (the exception
+            # propagates after AutoExecutionService's upsert). The durable
+            # occurrence must NOT be silently retried while the Account
+            # Trust Gate is unresolved.
+            tail_directive = _t2_tail_directive(
+                service, workflow_id, candidate_key
+            )
+            if tail_directive is not None:
+                finalize_auto_execute_t2_tail(
+                    operations_storage,
+                    run_id=automation_run_id(tail_directive),
+                    directive=tail_directive,
+                    outcome="failed",
+                    finding={
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": "approve_trade",
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "blockers": ["auto-execute remote side-effect failure"],
+                        "auto_execute_terminal": "account_trust_gate_fail_closed",
+                    },
+                    now=self._wall_clock(),
+                )
+            raise
         decision = result.decision
         payload: dict[str, Any] = {
             "workflow_id": workflow_id,
@@ -1411,6 +1512,30 @@ class CodexTraderApp:
                 payload["blockers"] = [
                     "automatic post-submit synchronization failed"
                 ]
+        # Issue #127 review P0-3: a clean remote submission terminalizes
+        # the durable T-2 tail as completed (claim-stamp CAS; a skip /
+        # manual-review outcome leaves the non-terminal row to its owners).
+        if result.remote_order_id is not None:
+            tail_directive = _t2_tail_directive(service, workflow_id, candidate_key)
+            if tail_directive is not None:
+                finalize_auto_execute_t2_tail(
+                    operations_storage,
+                    run_id=automation_run_id(tail_directive),
+                    directive=tail_directive,
+                    outcome="completed",
+                    finding={
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": "none",
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "auto_execute_terminal": "submitted",
+                        "remote_order_id": result.remote_order_id,
+                        "remote_status": result.remote_status,
+                    },
+                    now=self._wall_clock(),
+                )
         # Issue #63 P1-2 (R2 review 4967585970): the candidate-scoped
         # terminal contract now applies here too. A clean
         # submitted-and-synchronized execution is a TERMINAL outcome for
@@ -3075,6 +3200,20 @@ def _operations_envelope(command: str, value: dict[str, Any]) -> dict[str, Any]:
     }
     envelope.update(payload)
     return envelope
+
+
+def _t2_tail_directive(service, workflow_id: str, candidate_key: str):
+    """Issue #127 review P0-3: best-effort T-2 directive for the
+    auto-execute tail. Returns ``None`` when the operations service
+    cannot resolve one (manual / non-T-2 flow, missing T-24 prep) —
+    without a durable T-2 occurrence there is no tail row to finalize."""
+    builder = getattr(service, "_t2_directive", None)
+    if builder is None:
+        return None
+    try:
+        return builder(workflow_id, candidate_key)
+    except LookupError:
+        return None
 
 
 def _validated_approval_context(

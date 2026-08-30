@@ -1705,6 +1705,27 @@ def requeue_retryable_t2_occurrence(
     finding: dict[str, object],
     now: datetime,
 ) -> str:
+    with operations.storage.transaction() as conn:
+        return _requeue_retryable_t2_in_transaction(
+            conn,
+            operations,
+            run_id=run_id,
+            directive=directive,
+            finding=finding,
+            now=now,
+        )
+
+
+def _requeue_retryable_t2_in_transaction(
+    conn: sqlite3.Connection,
+    operations: OperationsStorage,
+    *,
+    run_id: str,
+    directive: AutomationDirective,
+    finding: dict[str, object],
+    now: datetime,
+    expected_claimed_at: str | None = None,
+) -> str | None:
     """Re-queue one durable T-2 row whose occurrence ended retryable.
 
     Issue #55 R2 (review blocker 1): a T-2 occurrence whose workflow hit
@@ -1727,77 +1748,160 @@ def requeue_retryable_t2_occurrence(
     if directive.kind is not AutomationKind.T2 or directive.market_id is None:
         raise ValueError("retryable requeue requires a T-2 directive")
     now = now.astimezone(UTC)
-    with operations.storage.transaction() as conn:
-        # Issue #35: persist the durable retry-not-before gate keyed by the
-        # exact automation run id. The fixed t2-dispatcher consults this
-        # gate atomically inside its claim transaction; the next claim is
-        # only possible once the cross-occurrence backoff window elapses.
-        from trader.net_recovery import persist_retry_later
+    # Issue #35: persist the durable retry-not-before gate keyed by the
+    # exact automation run id. The fixed t2-dispatcher consults this
+    # gate atomically inside its claim transaction; the next claim is
+    # only possible once the cross-occurrence backoff window elapses.
+    from trader.net_recovery import persist_retry_later
 
-        persist_retry_later(
+    persist_retry_later(
+        conn,
+        failure_domain="polymarket_proxy",
+        retry_kind="t2_candidate",
+        scope_key=run_id,
+        retry_reason=str(finding.get("last_error", "transient_network_failure")),
+        now=now,
+        workflow_id=directive.workflow_id,
+        # T-2 pacing authority is #55's fixed 15-min dispatcher cadence
+        # plus its own bounded recovery threshold; the gate only enforces
+        # a minimal same-tick hot-loop spacing (5m), never the growing
+        # 15/30/60m cross-occurrence backoff which would starve the
+        # pre-existing reclaim contract (test_issue55_... regression).
+        always_min_backoff=True,
+        payload={
+            # Issue #35 R3 (P0-3): the REAL kickoff (scheduled_for + 2h
+            # via the shared helper), never the T-2 moment itself —
+            # deadline-aware consumers apply kickoff − 60s.
+            "kickoff": t2_directive_kickoff(directive).isoformat().replace(
+                "+00:00", "Z"
+            ),
+            "run_id": run_id,
+        },
+    )
+    row = conn.execute(
+        "SELECT id, status, claimed_at, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    if row is None:
+        # The occurrence ran without a prior durable row (e.g. a manual
+        # candidate-scoped run): create fresh retryable scheduled work.
+        return record_automation_result_in_transaction(
+            operations,
             conn,
-            failure_domain="polymarket_proxy",
-            retry_kind="t2_candidate",
-            scope_key=run_id,
-            retry_reason=str(finding.get("last_error", "transient_network_failure")),
+            run_id=run_id,
+            directive=directive,
+            status="scheduled",
+            finding=finding,
             now=now,
-            workflow_id=directive.workflow_id,
-            # T-2 pacing authority is #55's fixed 15-min dispatcher cadence
-            # plus its own bounded recovery threshold; the gate only enforces
-            # a minimal same-tick hot-loop spacing (5m), never the growing
-            # 15/30/60m cross-occurrence backoff which would starve the
-            # pre-existing reclaim contract (test_issue55_... regression).
-            always_min_backoff=True,
-            payload={
-                # Issue #35 R3 (P0-3): the REAL kickoff (scheduled_for + 2h
-                # via the shared helper), never the T-2 moment itself —
-                # deadline-aware consumers apply kickoff − 60s.
-                "kickoff": t2_directive_kickoff(directive).isoformat().replace(
-                    "+00:00", "Z"
-                ),
-                "run_id": run_id,
-            },
         )
+    if str(row["status"]) == "missed":
+        # Reconciliation already failed this occurrence closed (e.g.
+        # the claim lease expired past the usable window); the
+        # fail-closed decision of the durable authority stands.
+        return str(row["id"])
+    if (
+        expected_claimed_at is not None
+        and str(row["claimed_at"] or "") != expected_claimed_at
+    ):
+        # Issue #127 review P0-3: claim-ownership CAS — the caller
+        # measured this row under a specific claim stamp; a different
+        # stamp means a newer dispatcher tick owns the row now. Never
+        # release or mutate the newer owner's lease.
+        return None
+    existing = _finding(str(row["finding_json"]))
+    preserved = {
+        key: existing[key]
+        for key in ("kickoff", "prompt", "rrule", "source")
+        if key in existing and key not in finding
+    }
+    conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'scheduled', started_at = NULL,
+            completed_at = NULL, claimed_at = NULL,
+            lease_expires_at = NULL,
+            failure_count = COALESCE(failure_count, 0) + 1,
+            finding_json = ?
+        WHERE id = ?
+        """,
+        (_canonical_finding({**preserved, **finding}), run_id),
+    )
+    return str(row["id"])
+
+
+def finalize_auto_execute_t2_tail(
+    operations: OperationsStorage,
+    *,
+    run_id: str,
+    directive: AutomationDirective,
+    outcome: Literal["completed", "failed", "requeue_retryable"],
+    finding: dict[str, object],
+    now: datetime,
+) -> str | None:
+    """Issue #127 review P0-3: terminal authority for the auto-execute tail.
+
+    With auto-execute enabled, the durable T-2 row stays non-terminal
+    ``running`` when daily-run reaches the approval gate (see
+    DailyOperationsService._record_background_occurrence); THIS helper is
+    the tail's single terminal writer, called by daily-auto-execute on the
+    exact occurrence:
+
+    * ``completed``  — the remote submission succeeded (terminal);
+    * ``failed``     — a deterministic rejection or a fail-closed
+      remote-unknown / remote-confirmed-local-incomplete outcome (the
+      Account Trust Gate is already open; the row must NOT be retried
+      silently);
+    * ``requeue_retryable`` — a PreSubmissionFailure: the remote side
+      effect is provably zero, so the row returns to ``scheduled`` via the
+      existing #55 retryable-requeue authority (retry-not-before gate +
+      failure_count/backoff, claim lease released) and the next dispatcher
+      tick can reclaim it.
+
+    Ownership CAS: inside ONE BEGIN IMMEDIATE transaction the row is
+    re-read and the update only fires while it is still the ``running``
+    occurrence this lane measured (same claim stamp). A stale worker or a
+    newer dispatcher tick owning the row makes the finalize a no-op
+    (returns ``None``) — never overwrite another lane's tail.
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    if directive.kind is not AutomationKind.T2 or directive.market_id is None:
+        raise ValueError("auto-execute tail finalization requires a T-2 directive")
+    now = now.astimezone(UTC)
+    with operations.storage.transaction() as conn:
         row = conn.execute(
-            "SELECT id, status, finding_json FROM automation_runs WHERE id = ?",
+            "SELECT id, status, claimed_at FROM automation_runs WHERE id = ?",
             (run_id,),
         ).fetchone()
-        if row is None:
-            # The occurrence ran without a prior durable row (e.g. a manual
-            # candidate-scoped run): create fresh retryable scheduled work.
-            return record_automation_result_in_transaction(
-                operations,
+        if row is not None and str(row["status"]) != "running":
+            # CAS miss: another lane (stale worker replay, a newer
+            # dispatcher reclaim, or an already-terminal row) owns the
+            # tail now — never overwrite it.
+            return None
+        expected_claimed_at = (
+            None if row is None or row["claimed_at"] is None
+            else str(row["claimed_at"])
+        )
+        if outcome == "requeue_retryable":
+            return _requeue_retryable_t2_in_transaction(
                 conn,
+                operations,
                 run_id=run_id,
                 directive=directive,
-                status="scheduled",
                 finding=finding,
                 now=now,
+                expected_claimed_at=expected_claimed_at,
             )
-        if str(row["status"]) == "missed":
-            # Reconciliation already failed this occurrence closed (e.g.
-            # the claim lease expired past the usable window); the
-            # fail-closed decision of the durable authority stands.
-            return str(row["id"])
-        existing = _finding(str(row["finding_json"]))
-        preserved = {
-            key: existing[key]
-            for key in ("kickoff", "prompt", "rrule", "source")
-            if key in existing and key not in finding
-        }
-        conn.execute(
-            """
-            UPDATE automation_runs
-            SET status = 'scheduled', started_at = NULL,
-                completed_at = NULL, claimed_at = NULL,
-                lease_expires_at = NULL,
-                failure_count = COALESCE(failure_count, 0) + 1,
-                finding_json = ?
-            WHERE id = ?
-            """,
-            (_canonical_finding({**preserved, **finding}), run_id),
+        record_automation_result_in_transaction(
+            operations,
+            conn,
+            run_id=run_id,
+            directive=directive,
+            status=outcome,
+            finding=finding,
+            now=now,
         )
-        return str(row["id"])
+        return run_id
 
 
 def reconcile_t2_occurrences(
