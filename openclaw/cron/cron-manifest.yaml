@@ -182,6 +182,13 @@
     为权威）；二次同步失败仅留痕不升级。收尾（调优落盘/二次同步）的
     最终状态只记入最终投递消息的执行状态汇总；第 7 步写盘并备份后，
     日报文件（reviews/）本次 run 内不再回写。
+    Channel contract（Issue #98）：daily-review announce 只投 #polymarket
+    (discord:1535132427918385212)，Dual-Judge 在日报中最多一行聚合状态；
+    Dual-Judge 人类可读结果（agreement/Silver 单行、human-review @owner、
+    eval 错误摘要）只在 prompt step 5b/5c 内经显式 message send 投 #evolve
+    (discord:1536535757907566652)，delivery 只消费 validate/adjudicate 后
+    的 normalized fields，禁止 raw judge JSON / rationale / evidence dump
+    进入任何频道。重建本 cron 时不得漂移该双通道路由契约。
     大标题：# 📊 每日复盘
 
 # ============================================================
