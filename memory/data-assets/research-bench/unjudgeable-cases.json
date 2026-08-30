@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "case_id": "daily-20260828T144244Z-m025",
+    "market_id": "3621942",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m027",
+    "market_id": "3618949",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260829T000519Z-m001",
+    "market_id": "3656636",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260829T000519Z-m002",
+    "market_id": "3653990",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260829T000519Z-m004",
+    "market_id": "3654043",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260829T000519Z-m001-t24-b2673dd53c48",
+    "market_id": "3656636",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260829T000519Z-m002-t24-b2673dd53c48",
+    "market_id": "3653990",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260829T000519Z-m004-t24-b2673dd53c48",
+    "market_id": "3654043",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m022-t24-47ae7827b44b",
+    "market_id": "3625681",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m023-t24-47ae7827b44b",
+    "market_id": "3621986",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m025-t24-47ae7827b44b",
+    "market_id": "3621942",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m027-t24-47ae7827b44b",
+    "market_id": "3618949",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  }
+]

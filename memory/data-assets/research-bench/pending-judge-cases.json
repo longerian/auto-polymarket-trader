@@ -1,1 +1,817 @@
-[]
+[
+  {
+    "market_id": "3622035",
+    "researched_at": "2026-08-28T17:42:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Bookmakers price Borussia Dortmund as heavy home favorite at ~1.27-1.30 (approx. 70% implied), with draw at 5.3-5.75 (~17-18%) and Hamburger SV at 8.0-9.0 (~11%)",
+        "source_url": "https://www.toffeeweb.com/borussia-dortmund-vs-hamburger-sv-predictions-picks-odds-29-08-2026",
+        "source_name": "Toffeeweb / GoonersGuide odds comparison",
+        "published_at": "2026-08-27T21:36:00Z",
+        "supports": "home",
+        "reliability_note": "Odds aggregator snapshot across multiple books; consistent across Betfred, Bet365, Cloudbet, Smarkets"
+      },
+      {
+        "claim": "Pinnacle price ~1.32 on Dortmund; analysis projects Dortmund win with BTTS, citing shot volume, passing dominance, and home advantage at Signal Iduna Park",
+        "source_url": "https://tips.gg/article/borussia-dortmund-vs-hamburger-sv-29-08-2026",
+        "source_name": "tips.gg match analysis",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Independent tipster analysis using recent form data"
+      },
+      {
+        "claim": "Dortmund finished 2nd in the 2025-26 Bundesliga under Niko Kovac; Hamburg finished 13th in their return season and are winless in their last seven meetings with BVB (six defeats in that stretch)",
+        "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-hamburger-sv-prediction-team-news-lineups_603796.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Professional preview outlet with editorial review"
+      },
+      {
+        "claim": "DraftKings prices BVB -330 (~71% no-vig), draw +425 (~17.6%), HSV +700 (~11.5%); HSV added Sebastiaan Bornauw on loan Aug 19, Gronbaek returning from knee injury",
+        "source_url": "https://www.rotowire.com/betting/soccer/game/borussia-dortmund-vs-hamburger-sv-odds-2026-08-29-2653180",
+        "source_name": "RotoWire",
+        "published_at": "2026-08-27T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "US sportsbook with injury/team-news feed"
+      },
+      {
+        "claim": "Hamburger SV opened 2026-27 with a 3-0 DFB-Pokal first-round win at SC Verl, and the last head-to-head meeting between these sides ended in a draw",
+        "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-hamburger-sv-prediction-team-news-lineups_603796.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": "Factual results from professional preview; supports a modest away/draw case"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Bundesliga season opener for Dortmund (gameweek 1), so no league-form sample for BVB this season; assessment leans on 2025-26 baseline and bookmaker consensus",
+      "Polymarket live prices not directly queried; consistency inferred from bookmaker odds (Bet365, Betfred, Pinnacle, DraftKings) rather than prediction-market order books",
+      "Late team news (e.g., Bensebaini doubtful for Saturday) may shift lineups and probabilities before kickoff"
+    ],
+    "contrary_case": "Hamburg arrive with momentum from a 3-0 DFB-Pokal win at SC Verl and strengthened their squad late in the window (Bornauw loan, Gronbaek nearing full fitness). Their away form last season was respectable (socccervital last-5 away: 3W-1D-1L), and the most recent head-to-head meeting ended in a draw at similar odds — Dortmund are also season-opener-rusty with Bensebaini doubtful and have shown defensive fragility (7 goals conceded in last 5). At ~11% implied, an HSV win is the credible tail; a draw (~17-18%) is the realistic non-home outcome.",
+    "summary": "Dortmund are a strong home favorite for this Bundesliga opener at Signal Iduna Park: books converge on ~1.27-1.32 (roughly 70% implied home win), draw ~17-18%, HSV away win ~11%. Underlying fundamentals support the price — BVB finished 2nd in 2025-26 while Hamburg finished 13th, and HSV are winless in the last seven H2H meetings. Ranking: home > draw > away; market consistency aligned; no vetoes. Confidence medium rather than high because this is a season opener with a thin current-season sample, BVB carry defensive wobbles and a Bensebaini injury doubt, and Hamburg showed positive cup form and strengthening late-window moves.",
+    "id": "daily-20260828T144244Z-m017",
+    "case_id": "daily-20260828T144244Z-m017",
+    "cutoff_at": "2026-08-28T17:42:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-28T17:43:53.049067Z",
+    "case_hash": "sha256:6ccf43df0e893fc3",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3593361",
+    "researched_at": "2026-08-28T17:55:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "high",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "米兰今夏由阿莫林执教，首轮客场 2-1 击败都灵（Cissé、Rabiot 进球），此番主场首秀；阵容无停赛，伤病名单上的 Bondo、Tomori、Fofana、Gimenez、Leao、Ricci 均非计划主力，预计 3-4-2-1（Maignan; Gila, De Winter, Pavlovic; Chukwueze, Modric/Jashari, Musah, Estupinan; Loftus-Cheek/Rabiot, Cisse; Ramos）",
+        "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-venezia/2638138?match=2638122",
+        "source_name": "La Gazzetta dello Sport（官方_probabili formazioni，更新至 2026-08-28 05:19）",
+        "published_at": "2026-08-28T05:19:00Z",
+        "supports": "home",
+        "reliability_note": "意大利权威体育日报的官方概率阵容页，含停赛/伤停/出战概率明细，本地语言一手来源"
+      },
+      {
+        "claim": "Tuttosport 刊出双方大名单与首发：米兰无停赛、无伤停（Indisponibili: /），Leao 未入选大名单但 Pulisic、Rabiot、Modric 均在替补可用；威尼斯缺 Sverko、Adorante、Duncan、Moreno",
+        "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/08/28-150845352/milan-venezia_formazioni_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a",
+        "source_name": "Tuttosport",
+        "published_at": "2026-08-28T15:08:45Z",
+        "supports": "home",
+        "reliability_note": "意大利主流体育报赛前数小时发布的官方大名单级信息，T-2 窗口内最新鲜的本地来源"
+      },
+      {
+        "claim": "威尼斯为升班马（Serie B 冠军升级），首轮主场 0-2 负于莱切，近 3 分丢 2 球未进球；对米兰历史交锋 4胜6平18负，对单一对手失利最多之一；近 4 次交锋米兰全胜，上次交手米兰 2-0",
+        "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/milan-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23331601/story.shtml",
+        "source_name": "Eurosport Italia（引用 Opta 统计）",
+        "published_at": "2026-08-28T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Opta 官方统计 sourced 的主流媒体，历史交锋与状态数据可靠"
+      },
+      {
+        "claim": "独立统计模型（含主客场/阵容调整）给出米兰胜约 42%、平 27%、威尼斯胜 31%，最可能比分米兰 1-0；与 Polymarket 主胜 0.65-0.70 定价方向一致但模型更保守",
+        "source_url": "https://www.sportsmole.co.uk/football/serie-a/ac-milan-vs-venezia_game_255929.html",
+        "source_name": "Sports Mole Match Guide（数据模型）",
+        "published_at": "2026-08-28T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "独立统计模型作对照，显示市场定价偏强但方向一致；用于防止高估"
+      },
+      {
+        "claim": "Sports Mole 赛前预览预测米兰 3-1 胜，确认米兰无新停赛、预计沿用阿莫林 3-4-2-1；威尼斯预计沿用首轮 0-2 负莱切的同一套首发（Stroppa 3-5-2，Adams-Yeboah 锋线）",
+        "source_url": "https://www.sportsmole.co.uk/football/ac-milan/preview/ac-milan-vs-venezia-prediction-team-news-lineups_603731.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-08-27T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "英文主流赛前预览，与意大利本地来源交叉验证阵容方向"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "独立统计模型（约 42% 主胜）显著低于市场 65-70% 定价，主胜 margin 可能被市场高估，但方向一致",
+      "阿莫林可能轮换（Jashari/Modric、Loftus-Cheek/Rabiot 等位置存在 ballottaggio），首发存在少量不确定性，但不影响整体实力差",
+      "天气未发现异常报道（8月底米兰、圣西罗室内级球场无天气风险信号），无重大旅途因素（威尼斯-米兰为常规短途客场）"
+    ],
+    "contrary_case": "阿莫林上任首月仍在调试阵容，米兰季前赛整体战绩平平（近 6 场各项赛事 W W L D D L）；威尼斯上赛季以 Serie B 冠军身份升级、组织性强，统计模型给其约 31% 不败外胜率；若米兰轮换过多且久攻不下，平局（市场约 20%）是次优选项的现实威胁",
+    "summary": "阿莫林的米兰首轮客胜都灵、阵容齐整（无停赛，核心伤员均非主力计划），主场圣西罗首秀对升班马威尼斯；威尼斯首轮负莱切且缺 4 名轮换球员，历史交锋对米兰 18 负。本地（Gazzetta/Tuttosport）与英文（Sports Mole/Eurosport-Opta）来源一致指向主胜，与市场 0.65-0.70 主胜定价方向一致；排名 home > draw > away，高置信。",
+    "id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+    "case_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+    "cutoff_at": "2026-08-28T17:55:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-08-28T17:49:20.905730Z",
+    "case_hash": "sha256:ab9bd27064b66dd4",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3653999",
+    "researched_at": "2026-08-29T00:10:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Books and models price Augsburg as a moderate home favorite: wincomparator's model gives Augsburg ~41.5% to win, with Over 2.5 goals at ~70%",
+        "source_url": "https://www.wincomparator.com/predictions/augsburg-schalke-04-8595825",
+        "source_name": "Wincomparator",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Aggregated model-based prediction site; indicative rather than authoritative"
+      },
+      {
+        "claim": "Polymarket prices FC Augsburg (YES) at ~45.5% implied probability, with the market quiet and low-conviction",
+        "source_url": "https://www.lines.com/prediction-markets/sports/bun-aug-s04-2026-08-30",
+        "source_name": "Lines.com Prediction Markets",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Prediction-market aggregator; low liquidity (~$4K volume) limits signal strength"
+      },
+      {
+        "claim": "Tip consensus ~44% home / 26% draw / 30% away; hosts favored but 'both teams to score' is the popular angle given Schalke's attacking quality on return to the top flight",
+        "source_url": "https://ratingbet.com/predictions/augsburg-vs-schalke-prediction-team-news-lineups-expert-analysis",
+        "source_name": "Ratingbet",
+        "published_at": "2026-08-28T12:23:00Z",
+        "supports": "home",
+        "reliability_note": "Tipster aggregation; small sample (35 tips)"
+      },
+      {
+        "claim": "Schalke return to the Bundesliga as 2025-26 2. Bundesliga champions under Miron Muslić, arriving with injury concerns from pre-season; Augsburg enter with a fully fit squad",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Schalke_04_season",
+        "source_name": "Lines.com / Wikipedia",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Prediction-market analysis page; corroborated by Wikipedia 2026-27 Schalke season page showing promoted status"
+      },
+      {
+        "claim": "Schalke's DFB-Pokal first-round win (5-2 aggregate record per Wikipedia, 1W/5GF/2GA) shows attacking capability but 'made hard work' of the tie; Augsburg won their cup tie 2-0 at Energie Cottbus but struggled to create",
+        "source_url": "https://www.goonersguide.com/football-pick-59823-Augsburg-vs-Schalke-04.htm",
+        "source_name": "Wikipedia (2026-27 FC Schalke 04 season) / GoonersGuide",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": "Official competition records via Wikipedia/Soccerway"
+      },
+      {
+        "claim": "Augsburg are unbeaten in 11 of their last 12 home games in all competitions but have conceded at least one goal in 10 straight Bundesliga matches",
+        "source_url": "https://www.forebet.com/en/football/matches/augsburg-schalke-04-2523300",
+        "source_name": "Forebet",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": "Statistical streak data from Forebet; historic H2H stretches back years and has limited predictive weight"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Matchday 1 of the Bundesliga season: zero 2026-27 league-match sample for either side; form signals come from DFB-Pokal, pre-season and 2025-26 data",
+      "Polymarket market volume is thin (~$4K lifetime), so implied probabilities may be noisy",
+      "Schalke's promoted-side pricing in 2. Bundesliga (1.47 scored / 0.91 conceded per match) may not translate to top-flight opposition"
+    ],
+    "contrary_case": "The case for Schalke or a draw: Augsburg have kept zero clean sheets in their last 10 Bundesliga matches and struggled to create chances even in a 2-0 cup win over second-tier Cottbus (after a 4-0 league loss at Leipzig in mid-August). Schalke dominated the 2. Bundesliga last season (1.47 scored vs 0.91 conceded per match) under Muslić, have a settled veteran squad (24 of 30 players retained, second-oldest in the league) plus experienced top-flight additions (Džeko, Katić, Karius), and showed real attacking quality in their cup tie. A newly promoted champion on the upswing against a leaky, transitional Augsburg side makes the away win (~30% by tip consensus) and the draw (~26%) credible alternatives — indeed the 'No' side (draw or Schalke) is currently priced above 50% on Polymarket.",
+    "summary": "Bundesliga Matchday 1 at WWK Arena: established mid-table Augsburg host newly promoted Schalke 04 (2025-26 2. Bundesliga champions under Miron Muslić). Market and models converge on Augsburg as a moderate home favorite (~41-46% implied home win vs ~54.5% for draw-or-away combined on Polymarket), backed by Augsburg's strong home record (unbeaten in 11 of last 12 at home), a fully fit squad, and Bundesliga continuity. Schalke's counterweights — a dominant promotion season, veteran depth (Džeko, Kuriçay, Karius), and cup-winning attacking form — are tempered by top-flight step-up uncertainty and pre-season injuries. BTTS/Over 2.5 angles are popular, consistent with an open game. Assessment: home > draw > away with medium confidence, aligned with market pricing; the edge over the market is thin, so this is a low-conviction favorite rather than a value spot.",
+    "id": "daily-20260829T000519Z-m003",
+    "case_id": "daily-20260829T000519Z-m003",
+    "cutoff_at": "2026-08-29T00:10:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T00:11:49.766939Z",
+    "case_hash": "sha256:5887a91dbc37ceea",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3649707",
+    "researched_at": "2026-08-29T00:12:00Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Bookmakers price Inter as heavy away favorite at ~1.44, with draw ~4.5 and Cagliari ~7.0, implying roughly 65-70% Inter win / 20-24% draw / 12-16% home win",
+        "source_url": "https://www.toffeeweb.com/int/cagliari-vs-inter-predictions-picks-odds-30-08-2026",
+        "source_name": "ToffeeWeb odds aggregation",
+        "published_at": "2026-08-28T23:39:00Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Statistical model projects Inter 60% win, draw 24%, Cagliari 16%, with projected xG Cagliari 0.76 vs Inter 1.72",
+        "source_url": "https://www.youtube.com/watch?v=fliNbWfkDuA",
+        "source_name": "TacticalLogic AI xG analysis",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Inter opened the Serie A season with a 4-1 win over Monza; Cagliari won 1-0 at Parma, both sides entering matchweek 2 with wins",
+        "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-inter-milan-prediction-team-news-lineups_603916.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": null,
+        "reliability_note": null
+      },
+      {
+        "claim": "Cagliari are without key forwards Sebastiano Esposito (departing to Sassuolo), Yael Trepy and Riyad Idrissi (cruciate ligament), weakening their attack",
+        "source_url": "https://sports.yahoo.com/articles/serie-preview-cagliari-vs-inter-110000989.html",
+        "source_name": "Yahoo Sports / Football Italia preview",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Inter have fitness/availability concerns of their own: Spence, Spinacce and Akinsanmiro out, Mkhitaryan suspended, forcing rotation in the wide/right channel",
+        "source_url": "https://starting11.com/fixtures/cagliari-vs-inter",
+        "source_name": "Starting11 injury & suspension tracker",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": null
+      },
+      {
+        "claim": "Cagliari have won four consecutive games across all competitions dating to last season under Pisacane, including an opening away win, giving a credible upset/draw tail at home in the Sardegna Arena",
+        "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-inter-milan-prediction-team-news-lineups_603916.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Season is only 1 round old (Serie A matchweek 2), so form samples are nearly uninformative",
+      "No access to live Polymarket orderbook prices; consistency judged against bookmaker odds reported by secondary aggregators",
+      "Inter lineup (Thuram vs Esposito in attack) not confirmed until official team sheet ~1h before kickoff"
+    ],
+    "contrary_case": "Cagliari are unbeaten in four across all competitions under Pisacane, opened the season with an away win at Parma, and host Inter at the Sardegna Arena in the August heat with a passionate home crowd. Inter carry meaningful absences (Spence, Akinsanmiro, Spinacce injured, Mkhitaryan suspended) and may rotate before a congested early-season schedule; champions have historically dropped points in Sardinia trips (e.g., past draws at Cagliari). With Cagliari likely sitting deep and Inter missing wide outlets, a low-scoring draw (~24% per models) or a smash-and-grab home win (~13-16% at 7.0) is a live tail, though not the base case.",
+    "summary": "Serie A matchweek 2 at the Unipol Domus/Sardegna Arena. Inter Milan are deserved heavy favorites (~1.44, implied ~65-70%) after a 4-1 opening win over Monza, facing a Cagliari side that won 1-0 at Parma but loses top forward Sebastiano Esposito (Sassuolo move) plus Trepy and Idrissi to injury. xG models (0.76 vs 1.72) and bookmaker consensus converge on an Inter-controlled away win as the base case, with a draw (~20-24%) the credible secondary outcome. Inter's own rotation needs (Mkhitaryan suspended, Spence/Akinsanmiro/Spinacce out) and Cagliari's four-game win streak keep a modest home tail alive. Ranking: away > draw > home, medium confidence (thin one-round season sample), market consistency aligned with books, no vetoes.",
+    "id": "daily-20260829T000519Z-m008",
+    "case_id": "daily-20260829T000519Z-m008",
+    "cutoff_at": "2026-08-29T00:12:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T00:11:49.766939Z",
+    "case_hash": "sha256:fbb601f08ee46093",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3649722",
+    "researched_at": "2026-08-29T00:10:30Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Sportsbooks price Lazio as clear home favorite: moneyline -105 to -120, draw ~+200, Genoa ~+340, implying roughly 50-55% Lazio win, ~24-28% draw, ~22% Genoa",
+        "source_url": "https://www.espn.com/soccer/odds/_/gameId/401874742",
+        "source_name": "ESPN Odds / RG.org Serie A odds board",
+        "published_at": "2026-08-28T05:41:27Z",
+        "supports": "home",
+        "reliability_note": "Aggregate of sportsbook odds; standard market pricing, subject to movement before kickoff"
+      },
+      {
+        "claim": "Prediction market consensus: Lazio 48%, Tie 31%, Genoa 22%, matching bookmaker-implied ordering",
+        "source_url": "https://kalshi.com/markets/kxserieagame/serie-a-game/kxserieagame-26aug30lazgen",
+        "source_name": "Kalshi",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Live prediction market prices; cross-market corroboration for Polymarket consistency check"
+      },
+      {
+        "claim": "Lazio won its 2026-27 opener 1-0 (matchday-1 standings: Lazio 1W, GD +1) while Genoa lost 0-2 at home to Napoli (1L, GD -2) and has not scored this season",
+        "source_url": "https://en.as.com/resultados/futbol/italia/jornada",
+        "source_name": "AS (Diario AS) / ESPN",
+        "published_at": "2026-08-24T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official matchday results via AS/Opta match center and ESPN standings"
+      },
+      {
+        "claim": "Head-to-head strongly favors Lazio: six consecutive wins vs Genoa, including 3-2 in Serie A 2025/26; historical ledger 38 wins Lazio vs 9 Genoa",
+        "source_url": "https://en.legaseriea.it/serie-a/news/lazio-vs-genoa-gattuso-welcomes-de-rossi",
+        "source_name": "Lega Serie A (official site)",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Official league statistics published by Serie A; H2H is informative but not deterministic"
+      },
+      {
+        "claim": "Genoa attack is depleted: forwards Elias Havel (groin), Lorenzo Venturino (knee) and Joi Nuredini (ACL) listed out for this match",
+        "source_url": "https://www.squawka.com/en/news/lazio-vs-genoa-predictions-betting-tips-30-08-26",
+        "source_name": "Squawka match preview",
+        "published_at": "2026-08-28T05:41:27Z",
+        "supports": "home",
+        "reliability_note": "Injury aggregation from betting preview; club confirmation not independently verified"
+      },
+      {
+        "claim": "Statistical models give Lazio a 61.6% win probability with a lean toward Under 2.5 goals (55%) and BTTS No (60%), a low-scoring home-win script",
+        "source_url": "https://www.wincomparator.com/predictions/lazio-genoa-8522107",
+        "source_name": "Wincomparator",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Automated stats model on last-6-match form; small sample, methodology not fully disclosed"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "2026-27 Serie A season is only one matchday old; season form sample is minimal",
+      "No access to confirmed official lineups or late injury news at research time",
+      "Discrepancy in third-party reports of Lazio's opener opponent (Parma per rg.org vs Bologna per AS/ESPN matchday listings); both sources agree Lazio won its opener 1-0"
+    ],
+    "contrary_case": "The home-favorite price is only around pick'em-to-modest-favorite (-105/-120), meaning books see this closer than the narrative suggests: Lazio needed a single goal to win at Bologna and Genoa's 0-2 loss came against title-favorite Napoli, so it overstates the gap. Genoa under new coach De Rossi facing Gattuso's Lazio is a classic new-manager-bounce spot, Lazio's January H2H win was a tight 3-2, and a scrappy low-scoring draw (Under 2.5 leaned at -177 on BetRivers) is a fully live outcome at ~25-31% implied. An away +2-goal-cover or smash-and-grab Genoa result at ~22% is cheap for a side that outshot opponents in stretches last season.",
+    "summary": "SS Lazio hosts Genoa CFC at Stadio Olimpico on 2026-08-30 18:45 UTC (Serie A matchday 2). Lazio is a moderate home favorite: books price -105 to -120 ML (implied ~50-55%) with Kalshi consensus at 48/31/22, and the ranking home > draw > away is consistent across all surveyed markets. Supporting factors: Lazio opened the season with a 1-0 away win, Genoa lost 0-2 at home to Napoli and has yet to score, Lazio holds a six-match H2H win streak (38-9 all-time), and Genoa travels without three injured attackers (Havel, Venturino, Nuredini). The edge is not overwhelming — the price is closer to pick'em than a typical home-favorite line, the season sample is one matchday, and a low-scoring draw is credible. Medium confidence, market consistency aligned, no vetoes.",
+    "id": "daily-20260829T000519Z-m009",
+    "case_id": "daily-20260829T000519Z-m009",
+    "cutoff_at": "2026-08-29T00:10:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T00:11:49.766939Z",
+    "case_hash": "sha256:78ddc4d34d114f7a",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3653999",
+    "researched_at": "2026-08-29T00:10:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Books and models price Augsburg as a moderate home favorite: wincomparator's model gives Augsburg ~41.5% to win, with Over 2.5 goals at ~70%",
+        "source_url": "https://www.wincomparator.com/predictions/augsburg-schalke-04-8595825",
+        "source_name": "Wincomparator",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Aggregated model-based prediction site; indicative rather than authoritative"
+      },
+      {
+        "claim": "Polymarket prices FC Augsburg (YES) at ~45.5% implied probability, with the market quiet and low-conviction",
+        "source_url": "https://www.lines.com/prediction-markets/sports/bun-aug-s04-2026-08-30",
+        "source_name": "Lines.com Prediction Markets",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Prediction-market aggregator; low liquidity (~$4K volume) limits signal strength"
+      },
+      {
+        "claim": "Tip consensus ~44% home / 26% draw / 30% away; hosts favored but 'both teams to score' is the popular angle given Schalke's attacking quality on return to the top flight",
+        "source_url": "https://ratingbet.com/predictions/augsburg-vs-schalke-prediction-team-news-lineups-expert-analysis",
+        "source_name": "Ratingbet",
+        "published_at": "2026-08-28T12:23:00Z",
+        "supports": "home",
+        "reliability_note": "Tipster aggregation; small sample (35 tips)"
+      },
+      {
+        "claim": "Schalke return to the Bundesliga as 2025-26 2. Bundesliga champions under Miron Muslić, arriving with injury concerns from pre-season; Augsburg enter with a fully fit squad",
+        "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Schalke_04_season",
+        "source_name": "Lines.com / Wikipedia",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Prediction-market analysis page; corroborated by Wikipedia 2026-27 Schalke season page showing promoted status"
+      },
+      {
+        "claim": "Schalke's DFB-Pokal first-round win (5-2 aggregate record per Wikipedia, 1W/5GF/2GA) shows attacking capability but 'made hard work' of the tie; Augsburg won their cup tie 2-0 at Energie Cottbus but struggled to create",
+        "source_url": "https://www.goonersguide.com/football-pick-59823-Augsburg-vs-Schalke-04.htm",
+        "source_name": "Wikipedia (2026-27 FC Schalke 04 season) / GoonersGuide",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": "Official competition records via Wikipedia/Soccerway"
+      },
+      {
+        "claim": "Augsburg are unbeaten in 11 of their last 12 home games in all competitions but have conceded at least one goal in 10 straight Bundesliga matches",
+        "source_url": "https://www.forebet.com/en/football/matches/augsburg-schalke-04-2523300",
+        "source_name": "Forebet",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": "Statistical streak data from Forebet; historic H2H stretches back years and has limited predictive weight"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Matchday 1 of the Bundesliga season: zero 2026-27 league-match sample for either side; form signals come from DFB-Pokal, pre-season and 2025-26 data",
+      "Polymarket market volume is thin (~$4K lifetime), so implied probabilities may be noisy",
+      "Schalke's promoted-side pricing in 2. Bundesliga (1.47 scored / 0.91 conceded per match) may not translate to top-flight opposition"
+    ],
+    "contrary_case": "The case for Schalke or a draw: Augsburg have kept zero clean sheets in their last 10 Bundesliga matches and struggled to create chances even in a 2-0 cup win over second-tier Cottbus (after a 4-0 league loss at Leipzig in mid-August). Schalke dominated the 2. Bundesliga last season (1.47 scored vs 0.91 conceded per match) under Muslić, have a settled veteran squad (24 of 30 players retained, second-oldest in the league) plus experienced top-flight additions (Džeko, Katić, Karius), and showed real attacking quality in their cup tie. A newly promoted champion on the upswing against a leaky, transitional Augsburg side makes the away win (~30% by tip consensus) and the draw (~26%) credible alternatives — indeed the 'No' side (draw or Schalke) is currently priced above 50% on Polymarket.",
+    "summary": "Bundesliga Matchday 1 at WWK Arena: established mid-table Augsburg host newly promoted Schalke 04 (2025-26 2. Bundesliga champions under Miron Muslić). Market and models converge on Augsburg as a moderate home favorite (~41-46% implied home win vs ~54.5% for draw-or-away combined on Polymarket), backed by Augsburg's strong home record (unbeaten in 11 of last 12 at home), a fully fit squad, and Bundesliga continuity. Schalke's counterweights — a dominant promotion season, veteran depth (Džeko, Kuriçay, Karius), and cup-winning attacking form — are tempered by top-flight step-up uncertainty and pre-season injuries. BTTS/Over 2.5 angles are popular, consistent with an open game. Assessment: home > draw > away with medium confidence, aligned with market pricing; the edge over the market is thin, so this is a low-conviction favorite rather than a value spot.",
+    "id": "daily-20260829T000519Z-m003-t24-b2673dd53c48",
+    "case_id": "daily-20260829T000519Z-m003-t24-b2673dd53c48",
+    "cutoff_at": "2026-08-29T00:10:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T03:26:28.818479Z",
+    "case_hash": "sha256:6010500fb7613f8d",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3649707",
+    "researched_at": "2026-08-29T00:12:00Z",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Bookmakers price Inter as heavy away favorite at ~1.44, with draw ~4.5 and Cagliari ~7.0, implying roughly 65-70% Inter win / 20-24% draw / 12-16% home win",
+        "source_url": "https://www.toffeeweb.com/int/cagliari-vs-inter-predictions-picks-odds-30-08-2026",
+        "source_name": "ToffeeWeb odds aggregation",
+        "published_at": "2026-08-28T23:39:00Z",
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Statistical model projects Inter 60% win, draw 24%, Cagliari 16%, with projected xG Cagliari 0.76 vs Inter 1.72",
+        "source_url": "https://www.youtube.com/watch?v=fliNbWfkDuA",
+        "source_name": "TacticalLogic AI xG analysis",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Inter opened the Serie A season with a 4-1 win over Monza; Cagliari won 1-0 at Parma, both sides entering matchweek 2 with wins",
+        "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-inter-milan-prediction-team-news-lineups_603916.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": null,
+        "reliability_note": null
+      },
+      {
+        "claim": "Cagliari are without key forwards Sebastiano Esposito (departing to Sassuolo), Yael Trepy and Riyad Idrissi (cruciate ligament), weakening their attack",
+        "source_url": "https://sports.yahoo.com/articles/serie-preview-cagliari-vs-inter-110000989.html",
+        "source_name": "Yahoo Sports / Football Italia preview",
+        "published_at": null,
+        "supports": "away",
+        "reliability_note": null
+      },
+      {
+        "claim": "Inter have fitness/availability concerns of their own: Spence, Spinacce and Akinsanmiro out, Mkhitaryan suspended, forcing rotation in the wide/right channel",
+        "source_url": "https://starting11.com/fixtures/cagliari-vs-inter",
+        "source_name": "Starting11 injury & suspension tracker",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": null
+      },
+      {
+        "claim": "Cagliari have won four consecutive games across all competitions dating to last season under Pisacane, including an opening away win, giving a credible upset/draw tail at home in the Sardegna Arena",
+        "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-inter-milan-prediction-team-news-lineups_603916.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Season is only 1 round old (Serie A matchweek 2), so form samples are nearly uninformative",
+      "No access to live Polymarket orderbook prices; consistency judged against bookmaker odds reported by secondary aggregators",
+      "Inter lineup (Thuram vs Esposito in attack) not confirmed until official team sheet ~1h before kickoff"
+    ],
+    "contrary_case": "Cagliari are unbeaten in four across all competitions under Pisacane, opened the season with an away win at Parma, and host Inter at the Sardegna Arena in the August heat with a passionate home crowd. Inter carry meaningful absences (Spence, Akinsanmiro, Spinacce injured, Mkhitaryan suspended) and may rotate before a congested early-season schedule; champions have historically dropped points in Sardinia trips (e.g., past draws at Cagliari). With Cagliari likely sitting deep and Inter missing wide outlets, a low-scoring draw (~24% per models) or a smash-and-grab home win (~13-16% at 7.0) is a live tail, though not the base case.",
+    "summary": "Serie A matchweek 2 at the Unipol Domus/Sardegna Arena. Inter Milan are deserved heavy favorites (~1.44, implied ~65-70%) after a 4-1 opening win over Monza, facing a Cagliari side that won 1-0 at Parma but loses top forward Sebastiano Esposito (Sassuolo move) plus Trepy and Idrissi to injury. xG models (0.76 vs 1.72) and bookmaker consensus converge on an Inter-controlled away win as the base case, with a draw (~20-24%) the credible secondary outcome. Inter's own rotation needs (Mkhitaryan suspended, Spence/Akinsanmiro/Spinacce out) and Cagliari's four-game win streak keep a modest home tail alive. Ranking: away > draw > home, medium confidence (thin one-round season sample), market consistency aligned with books, no vetoes.",
+    "id": "daily-20260829T000519Z-m008-t24-b2673dd53c48",
+    "case_id": "daily-20260829T000519Z-m008-t24-b2673dd53c48",
+    "cutoff_at": "2026-08-29T00:12:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T03:26:28.818479Z",
+    "case_hash": "sha256:00bc660a9413c45d",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3649722",
+    "researched_at": "2026-08-29T00:10:30Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Sportsbooks price Lazio as clear home favorite: moneyline -105 to -120, draw ~+200, Genoa ~+340, implying roughly 50-55% Lazio win, ~24-28% draw, ~22% Genoa",
+        "source_url": "https://www.espn.com/soccer/odds/_/gameId/401874742",
+        "source_name": "ESPN Odds / RG.org Serie A odds board",
+        "published_at": "2026-08-28T05:41:27Z",
+        "supports": "home",
+        "reliability_note": "Aggregate of sportsbook odds; standard market pricing, subject to movement before kickoff"
+      },
+      {
+        "claim": "Prediction market consensus: Lazio 48%, Tie 31%, Genoa 22%, matching bookmaker-implied ordering",
+        "source_url": "https://kalshi.com/markets/kxserieagame/serie-a-game/kxserieagame-26aug30lazgen",
+        "source_name": "Kalshi",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Live prediction market prices; cross-market corroboration for Polymarket consistency check"
+      },
+      {
+        "claim": "Lazio won its 2026-27 opener 1-0 (matchday-1 standings: Lazio 1W, GD +1) while Genoa lost 0-2 at home to Napoli (1L, GD -2) and has not scored this season",
+        "source_url": "https://en.as.com/resultados/futbol/italia/jornada",
+        "source_name": "AS (Diario AS) / ESPN",
+        "published_at": "2026-08-24T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Official matchday results via AS/Opta match center and ESPN standings"
+      },
+      {
+        "claim": "Head-to-head strongly favors Lazio: six consecutive wins vs Genoa, including 3-2 in Serie A 2025/26; historical ledger 38 wins Lazio vs 9 Genoa",
+        "source_url": "https://en.legaseriea.it/serie-a/news/lazio-vs-genoa-gattuso-welcomes-de-rossi",
+        "source_name": "Lega Serie A (official site)",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Official league statistics published by Serie A; H2H is informative but not deterministic"
+      },
+      {
+        "claim": "Genoa attack is depleted: forwards Elias Havel (groin), Lorenzo Venturino (knee) and Joi Nuredini (ACL) listed out for this match",
+        "source_url": "https://www.squawka.com/en/news/lazio-vs-genoa-predictions-betting-tips-30-08-26",
+        "source_name": "Squawka match preview",
+        "published_at": "2026-08-28T05:41:27Z",
+        "supports": "home",
+        "reliability_note": "Injury aggregation from betting preview; club confirmation not independently verified"
+      },
+      {
+        "claim": "Statistical models give Lazio a 61.6% win probability with a lean toward Under 2.5 goals (55%) and BTTS No (60%), a low-scoring home-win script",
+        "source_url": "https://www.wincomparator.com/predictions/lazio-genoa-8522107",
+        "source_name": "Wincomparator",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Automated stats model on last-6-match form; small sample, methodology not fully disclosed"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "2026-27 Serie A season is only one matchday old; season form sample is minimal",
+      "No access to confirmed official lineups or late injury news at research time",
+      "Discrepancy in third-party reports of Lazio's opener opponent (Parma per rg.org vs Bologna per AS/ESPN matchday listings); both sources agree Lazio won its opener 1-0"
+    ],
+    "contrary_case": "The home-favorite price is only around pick'em-to-modest-favorite (-105/-120), meaning books see this closer than the narrative suggests: Lazio needed a single goal to win at Bologna and Genoa's 0-2 loss came against title-favorite Napoli, so it overstates the gap. Genoa under new coach De Rossi facing Gattuso's Lazio is a classic new-manager-bounce spot, Lazio's January H2H win was a tight 3-2, and a scrappy low-scoring draw (Under 2.5 leaned at -177 on BetRivers) is a fully live outcome at ~25-31% implied. An away +2-goal-cover or smash-and-grab Genoa result at ~22% is cheap for a side that outshot opponents in stretches last season.",
+    "summary": "SS Lazio hosts Genoa CFC at Stadio Olimpico on 2026-08-30 18:45 UTC (Serie A matchday 2). Lazio is a moderate home favorite: books price -105 to -120 ML (implied ~50-55%) with Kalshi consensus at 48/31/22, and the ranking home > draw > away is consistent across all surveyed markets. Supporting factors: Lazio opened the season with a 1-0 away win, Genoa lost 0-2 at home to Napoli and has yet to score, Lazio holds a six-match H2H win streak (38-9 all-time), and Genoa travels without three injured attackers (Havel, Venturino, Nuredini). The edge is not overwhelming — the price is closer to pick'em than a typical home-favorite line, the season sample is one matchday, and a low-scoring draw is credible. Medium confidence, market consistency aligned, no vetoes.",
+    "id": "daily-20260829T000519Z-m009-t24-b2673dd53c48",
+    "case_id": "daily-20260829T000519Z-m009-t24-b2673dd53c48",
+    "cutoff_at": "2026-08-29T00:10:30+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T03:26:28.818479Z",
+    "case_hash": "sha256:0e363a7dbebea60d",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3622035",
+    "researched_at": "2026-08-28T17:42:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Bookmakers price Borussia Dortmund as heavy home favorite at ~1.27-1.30 (approx. 70% implied), with draw at 5.3-5.75 (~17-18%) and Hamburger SV at 8.0-9.0 (~11%)",
+        "source_url": "https://www.toffeeweb.com/borussia-dortmund-vs-hamburger-sv-predictions-picks-odds-29-08-2026",
+        "source_name": "Toffeeweb / GoonersGuide odds comparison",
+        "published_at": "2026-08-27T21:36:00Z",
+        "supports": "home",
+        "reliability_note": "Odds aggregator snapshot across multiple books; consistent across Betfred, Bet365, Cloudbet, Smarkets"
+      },
+      {
+        "claim": "Pinnacle price ~1.32 on Dortmund; analysis projects Dortmund win with BTTS, citing shot volume, passing dominance, and home advantage at Signal Iduna Park",
+        "source_url": "https://tips.gg/article/borussia-dortmund-vs-hamburger-sv-29-08-2026",
+        "source_name": "tips.gg match analysis",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Independent tipster analysis using recent form data"
+      },
+      {
+        "claim": "Dortmund finished 2nd in the 2025-26 Bundesliga under Niko Kovac; Hamburg finished 13th in their return season and are winless in their last seven meetings with BVB (six defeats in that stretch)",
+        "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-hamburger-sv-prediction-team-news-lineups_603796.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": "Professional preview outlet with editorial review"
+      },
+      {
+        "claim": "DraftKings prices BVB -330 (~71% no-vig), draw +425 (~17.6%), HSV +700 (~11.5%); HSV added Sebastiaan Bornauw on loan Aug 19, Gronbaek returning from knee injury",
+        "source_url": "https://www.rotowire.com/betting/soccer/game/borussia-dortmund-vs-hamburger-sv-odds-2026-08-29-2653180",
+        "source_name": "RotoWire",
+        "published_at": "2026-08-27T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "US sportsbook with injury/team-news feed"
+      },
+      {
+        "claim": "Hamburger SV opened 2026-27 with a 3-0 DFB-Pokal first-round win at SC Verl, and the last head-to-head meeting between these sides ended in a draw",
+        "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-hamburger-sv-prediction-team-news-lineups_603796.html",
+        "source_name": "Sports Mole preview",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": "Factual results from professional preview; supports a modest away/draw case"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Bundesliga season opener for Dortmund (gameweek 1), so no league-form sample for BVB this season; assessment leans on 2025-26 baseline and bookmaker consensus",
+      "Polymarket live prices not directly queried; consistency inferred from bookmaker odds (Bet365, Betfred, Pinnacle, DraftKings) rather than prediction-market order books",
+      "Late team news (e.g., Bensebaini doubtful for Saturday) may shift lineups and probabilities before kickoff"
+    ],
+    "contrary_case": "Hamburg arrive with momentum from a 3-0 DFB-Pokal win at SC Verl and strengthened their squad late in the window (Bornauw loan, Gronbaek nearing full fitness). Their away form last season was respectable (socccervital last-5 away: 3W-1D-1L), and the most recent head-to-head meeting ended in a draw at similar odds — Dortmund are also season-opener-rusty with Bensebaini doubtful and have shown defensive fragility (7 goals conceded in last 5). At ~11% implied, an HSV win is the credible tail; a draw (~17-18%) is the realistic non-home outcome.",
+    "summary": "Dortmund are a strong home favorite for this Bundesliga opener at Signal Iduna Park: books converge on ~1.27-1.32 (roughly 70% implied home win), draw ~17-18%, HSV away win ~11%. Underlying fundamentals support the price — BVB finished 2nd in 2025-26 while Hamburg finished 13th, and HSV are winless in the last seven H2H meetings. Ranking: home > draw > away; market consistency aligned; no vetoes. Confidence medium rather than high because this is a season opener with a thin current-season sample, BVB carry defensive wobbles and a Bensebaini injury doubt, and Hamburg showed positive cup form and strengthening late-window moves.",
+    "id": "daily-20260828T144244Z-m017-t24-47ae7827b44b",
+    "case_id": "daily-20260828T144244Z-m017-t24-47ae7827b44b",
+    "cutoff_at": "2026-08-28T17:42:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T12:15:30.132308Z",
+    "case_hash": "sha256:971a2dba1b27b5dd",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3618935",
+    "researched_at": "2026-08-29T12:05:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Bookmakers price Fiorentina as clear home favorite at ~1.57-1.68, draw ~3.90-4.30, Frosinone ~5.00-5.47 across all listed books, implying roughly 59% home win probability vs ~18% away",
+        "source_url": "https://www.mightytips.com/football-predictions/fiorentina-vs-frosinone-prediction-29-08-2026",
+        "source_name": "MightyTips odds aggregation",
+        "published_at": "2026-08-29T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Aggregated bookmaker odds; market-level signal, not an independent forecast"
+      },
+      {
+        "claim": "Independent odds comparison shows consistent pricing (Vave/MegaPari/Stake/Betfury ~1.61-1.68 home, 4.00-4.25 draw, 5.20-5.42 away) with no book disagreeing on the favorite",
+        "source_url": "https://tips.gg/matches/football/29-08-2026/fiorentina-vs-frosinone/05-30/odds",
+        "source_name": "tips.gg odds comparison",
+        "published_at": "2026-08-29T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Cross-book consistency check; reliable for consensus direction"
+      },
+      {
+        "claim": "Fiorentina were crushed 4-0 by Roma on opening day (Malen hat-trick), while Frosinone lost only 0-1 to Juventus with a resolute defensive display (Bremer 22' goal, held Juve to one goal despite five shots on target faced)",
+        "source_url": "https://www.sportskeeda.com/football/fiorentina-vs-frosinone-prediction-betting-tips-29th-august-2026",
+        "source_name": "Sportskeeda match preview",
+        "published_at": "2026-08-28T00:00:00Z",
+        "supports": "away",
+        "reliability_note": "Mainstream sports media; consistent with other match reports"
+      },
+      {
+        "claim": "Frosinone are among the strongest relegation candidates for 2026-27: Opta supercomputer projects 40.7% relegation probability, FanDuel relegation odds -340 (heaviest favorite to drop), promoted after two seasons in Serie B with coach Alvini whose prior top-flight stint ended winless",
+        "source_url": "https://theanalyst.com/articles/serie-a-predictions-2026-27-opta-supercomputer",
+        "source_name": "Opta Analyst / rg.org season previews",
+        "published_at": "2026-08-01T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Opta model-based projections; credible quantitative baseline for season-long strength"
+      },
+      {
+        "claim": "Head-to-head context: Frosinone have troubled Fiorentina historically but not when playing away from home, tilting the balance toward the hosts; pundit prediction Fiorentina 2-0",
+        "source_url": "https://www.sportskeeda.com/football/fiorentina-vs-frosinone-prediction-betting-tips-29th-august-2026",
+        "source_name": "Sportskeeda H2H and key numbers",
+        "published_at": "2026-08-28T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Narrative punditry; directional only"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Only one round of 2026-27 Serie A played; both teams' current form has a thin competitive sample (Fiorentina 0-4 loss at Roma, Frosinone 0-1 home loss vs Juventus)",
+      "Fiorentina under new manager Fabio Grosso in early transition; lineup cohesion uncertain after heavy opening defeat",
+      "No access to confirmed injury/lineup sheet close to kickoff; reported XI is projected, not official"
+    ],
+    "contrary_case": "Fiorentina arrive in crisis: a 4-0 opening-day humiliation at Roma under a new manager (Grosso) signals a side still searching for identity, with projected absences including Gudmundsson, and pre-season was mixed (losses/draws vs QPR, Watford, Deportivo). Frosinone, meanwhile, showed a compact, disciplined defensive block against Juventus and were unlucky to lose 1-0. A rebuilt-but-shaken Viola facing a deep defensive low block at the Franchi is a classic draw-or-upset script: if Fiorentina's confidence is fragile and Frosinone park the bus, a 1-1 stalemate or even a smash-and-grab away result is entirely plausible.",
+    "summary": "Fiorentina host promoted Frosinone in their 2026-27 home opener as clear favorites (~1.57-1.68 across books, implied ~59% vs ~18% away). The structural gap is large: Frosinone are among the heaviest relegation favorites of the season (Opta 40.7% relegation) and have never survived a Serie A campaign, while Fiorentina are a mid-to-upper table side. However, Fiorentina's form is alarming — a 4-0 thrashing at Roma on opening day under new boss Grosso — whereas Frosinone defended resolutely in a narrow 0-1 loss to Juventus. Ranking: home > draw > away. Confidence medium: the class gap points home, but early-season volatility, Fiorentina's confidence crisis, and Frosinone's demonstrated low-block resilience keep the draw a live secondary outcome (~23-25%). No vetoes; research direction is aligned with market consensus.",
+    "id": "daily-20260828T144244Z-m020-t24-47ae7827b44b",
+    "case_id": "daily-20260828T144244Z-m020-t24-47ae7827b44b",
+    "cutoff_at": "2026-08-29T12:05:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T12:15:30.132308Z",
+    "case_hash": "sha256:93e97f4074289a98",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3622004",
+    "researched_at": "2026-08-29T12:08:00Z",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Prediction market prices Lorient ~52c, Tie ~27c, Troyes ~22c, making Lorient a moderate home favorite",
+        "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/lorient-vs-troyes-aug-29-2026",
+        "source_name": "Robinhood Prediction Markets",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Tipsters predict Lorient to win at 4/5 (1.80), with predicted score 2-1, citing Lorient's strong record in this fixture plus home advantage",
+        "source_url": "https://footballwhispers.com/blog/lorient-vs-troyes-prediction-29-08-2026",
+        "source_name": "Football Whispers",
+        "published_at": "2026-08-27T00:00:00Z",
+        "supports": "home",
+        "reliability_note": "Commercial tipping site; moderate reliability"
+      },
+      {
+        "claim": "Both sides opened the 2026-27 Ligue 1 season with 0-0 draws; Lorient drew at Nice while Troyes drew at home to Paris FC, both sitting on 1 point",
+        "source_url": "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-troyes-prediction-team-news-lineups_603891.html",
+        "source_name": "Sports Mole",
+        "published_at": "2026-08-28T00:00:00Z",
+        "supports": null,
+        "reliability_note": null
+      },
+      {
+        "claim": "Troyes are newly promoted and without Ismael Boura (hamstring, out since March) and Fatah (hamstring); Lorient near fully fit with only Mohamed Bamba a minor doubt",
+        "source_url": "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-troyes-prediction-team-news-lineups_603891.html",
+        "source_name": "Sports Mole",
+        "published_at": null,
+        "supports": "home",
+        "reliability_note": null
+      },
+      {
+        "claim": "Statistical models expect a low-scoring game (under 2.5 goals; predicted score 1-1), and Lorient won just 1 of their last 6 H2H league meetings vs Troyes",
+        "source_url": "https://www.forebet.com/en/football/matches/lorient-troyes-2495938",
+        "source_name": "Forebet",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": null
+      },
+      {
+        "claim": "Lorient lost their last 2 of 3 home games going back to last season (including 5/17 vs Le Havre), showing shaky home form despite market favoritism",
+        "source_url": "https://www.espn.com/soccer/odds/_/gameId/401876482",
+        "source_name": "ESPN",
+        "published_at": null,
+        "supports": "draw",
+        "reliability_note": null
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "Only one round of 2026-27 Ligue 1 played; current-season form sample is minimal",
+      "Troyes squad quality from Ligue 2 promotion season is hard to benchmark against top-flight opponents",
+      "No access to sharp bookmaker odds movement or confirmed lineups at research time"
+    ],
+    "contrary_case": "The case against a Lorient win: Lorient have won just 1 of their last 6 league head-to-heads against Troyes (winless in 5 of 6), lost 2 of their last 3 home matches to close last season, and lost both top scorers Pagis and Dieng (10 league goals each) over the summer. Troyes, though newly promoted, opened with a clean-sheet draw vs Paris FC and arrive near fully fit. Statistical models point to a tight, low-scoring affair (under 2.5 goals, 1-1 most-likely scoreline), which elevates draw probability toward the ~27-30% range; the market's 52c on Lorient may underprice the draw against a defensive newcomer playing cautiously away from home.",
+    "summary": "Ligue 1 round 2 at Stade du Moustoir: both teams enter on 0-0 opening draws. Lorient are a moderate home favorite (~52c market, ~1.80 books) on home advantage, a solid defensive setup under new management, and near-full fitness, facing newly promoted Troyes missing Boura and Fatah. However, H2H history favors neither side strongly (Lorient 1 win in last 6), models expect a low-scoring game, and Lorient's summer attacking losses plus shaky late-season home form temper the edge. Ranking home > draw > away with medium confidence, consistent with market pricing; no vetoes.",
+    "id": "daily-20260828T144244Z-m024-t24-47ae7827b44b",
+    "case_id": "daily-20260828T144244Z-m024-t24-47ae7827b44b",
+    "cutoff_at": "2026-08-29T12:08:00+00:00",
+    "phase": "T24",
+    "created_at": "2026-08-29T12:15:30.132308Z",
+    "case_hash": "sha256:7edf8730fc5232b8",
+    "template_version": "1",
+    "status": "PENDING"
+  }
+]

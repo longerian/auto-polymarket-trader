@@ -1,0 +1,206 @@
+[
+ {
+  "case_id": "daily-20260828T144244Z-m017",
+  "market_id": "3622035",
+  "researched_at": "2026-08-28T17:42:00Z",
+  "ranking": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+   {
+    "evidence_id": "ev01",
+    "claim": "Bookmakers price Borussia Dortmund as heavy home favorite at ~1.27-1.30 (approx. 70% implied), with draw at 5.3-5.75 (~17-18%) and Hamburger SV at 8.0-9.0 (~11%)",
+    "source_url": "https://www.toffeeweb.com/borussia-dortmund-vs-hamburger-sv-predictions-picks-odds-29-08-2026",
+    "source_name": "Toffeeweb / GoonersGuide odds comparison",
+    "published_at": "2026-08-27T21:36:00Z",
+    "supports": "home",
+    "reliability_note": "Odds aggregator snapshot across multiple books; consistent across Betfred, Bet365, Cloudbet, Smarkets"
+   },
+   {
+    "evidence_id": "ev02",
+    "claim": "Pinnacle price ~1.32 on Dortmund; analysis projects Dortmund win with BTTS, citing shot volume, passing dominance, and home advantage at Signal Iduna Park",
+    "source_url": "https://tips.gg/article/borussia-dortmund-vs-hamburger-sv-29-08-2026",
+    "source_name": "tips.gg match analysis",
+    "published_at": null,
+    "supports": "home",
+    "reliability_note": "Independent tipster analysis using recent form data"
+   },
+   {
+    "evidence_id": "ev03",
+    "claim": "Dortmund finished 2nd in the 2025-26 Bundesliga under Niko Kovac; Hamburg finished 13th in their return season and are winless in their last seven meetings with BVB (six defeats in that stretch)",
+    "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-hamburger-sv-prediction-team-news-lineups_603796.html",
+    "source_name": "Sports Mole preview",
+    "published_at": null,
+    "supports": "home",
+    "reliability_note": "Professional preview outlet with editorial review"
+   },
+   {
+    "evidence_id": "ev04",
+    "claim": "DraftKings prices BVB -330 (~71% no-vig), draw +425 (~17.6%), HSV +700 (~11.5%); HSV added Sebastiaan Bornauw on loan Aug 19, Gronbaek returning from knee injury",
+    "source_url": "https://www.rotowire.com/betting/soccer/game/borussia-dortmund-vs-hamburger-sv-odds-2026-08-29-2653180",
+    "source_name": "RotoWire",
+    "published_at": "2026-08-27T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "US sportsbook with injury/team-news feed"
+   },
+   {
+    "evidence_id": "ev05",
+    "claim": "Hamburger SV opened 2026-27 with a 3-0 DFB-Pokal first-round win at SC Verl, and the last head-to-head meeting between these sides ended in a draw",
+    "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-hamburger-sv-prediction-team-news-lineups_603796.html",
+    "source_name": "Sports Mole preview",
+    "published_at": null,
+    "supports": "draw",
+    "reliability_note": "Factual results from professional preview; supports a modest away/draw case"
+   }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+   "Bundesliga season opener for Dortmund (gameweek 1), so no league-form sample for BVB this season; assessment leans on 2025-26 baseline and bookmaker consensus",
+   "Polymarket live prices not directly queried; consistency inferred from bookmaker odds (Bet365, Betfred, Pinnacle, DraftKings) rather than prediction-market order books",
+   "Late team news (e.g., Bensebaini doubtful for Saturday) may shift lineups and probabilities before kickoff"
+  ]
+ },
+ {
+  "case_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+  "market_id": "3593361",
+  "researched_at": "2026-08-28T17:55:00Z",
+  "ranking": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+   {
+    "evidence_id": "ev01",
+    "claim": "米兰今夏由阿莫林执教，首轮客场 2-1 击败都灵（Cissé、Rabiot 进球），此番主场首秀；阵容无停赛，伤病名单上的 Bondo、Tomori、Fofana、Gimenez、Leao、Ricci 均非计划主力，预计 3-4-2-1（Maignan; Gila, De Winter, Pavlovic; Chukwueze, Modric/Jashari, Musah, Estupinan; Loftus-Cheek/Rabiot, Cisse; Ramos）",
+    "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-venezia/2638138?match=2638122",
+    "source_name": "La Gazzetta dello Sport（官方_probabili formazioni，更新至 2026-08-28 05:19）",
+    "published_at": "2026-08-28T05:19:00Z",
+    "supports": "home",
+    "reliability_note": "意大利权威体育日报的官方概率阵容页，含停赛/伤停/出战概率明细，本地语言一手来源"
+   },
+   {
+    "evidence_id": "ev02",
+    "claim": "Tuttosport 刊出双方大名单与首发：米兰无停赛、无伤停（Indisponibili: /），Leao 未入选大名单但 Pulisic、Rabiot、Modric 均在替补可用；威尼斯缺 Sverko、Adorante、Duncan、Moreno",
+    "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/08/28-150845352/milan-venezia_formazioni_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a",
+    "source_name": "Tuttosport",
+    "published_at": "2026-08-28T15:08:45Z",
+    "supports": "home",
+    "reliability_note": "意大利主流体育报赛前数小时发布的官方大名单级信息，T-2 窗口内最新鲜的本地来源"
+   },
+   {
+    "evidence_id": "ev03",
+    "claim": "威尼斯为升班马（Serie B 冠军升级），首轮主场 0-2 负于莱切，近 3 分丢 2 球未进球；对米兰历史交锋 4胜6平18负，对单一对手失利最多之一；近 4 次交锋米兰全胜，上次交手米兰 2-0",
+    "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/milan-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23331601/story.shtml",
+    "source_name": "Eurosport Italia（引用 Opta 统计）",
+    "published_at": "2026-08-28T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "Opta 官方统计 sourced 的主流媒体，历史交锋与状态数据可靠"
+   },
+   {
+    "evidence_id": "ev04",
+    "claim": "独立统计模型（含主客场/阵容调整）给出米兰胜约 42%、平 27%、威尼斯胜 31%，最可能比分米兰 1-0；与 Polymarket 主胜 0.65-0.70 定价方向一致但模型更保守",
+    "source_url": "https://www.sportsmole.co.uk/football/serie-a/ac-milan-vs-venezia_game_255929.html",
+    "source_name": "Sports Mole Match Guide（数据模型）",
+    "published_at": "2026-08-28T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "独立统计模型作对照，显示市场定价偏强但方向一致；用于防止高估"
+   },
+   {
+    "evidence_id": "ev05",
+    "claim": "Sports Mole 赛前预览预测米兰 3-1 胜，确认米兰无新停赛、预计沿用阿莫林 3-4-2-1；威尼斯预计沿用首轮 0-2 负莱切的同一套首发（Stroppa 3-5-2，Adams-Yeboah 锋线）",
+    "source_url": "https://www.sportsmole.co.uk/football/ac-milan/preview/ac-milan-vs-venezia-prediction-team-news-lineups_603731.html",
+    "source_name": "Sports Mole",
+    "published_at": "2026-08-27T00:00:00Z",
+    "supports": "home",
+    "reliability_note": "英文主流赛前预览，与意大利本地来源交叉验证阵容方向"
+   }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+   "独立统计模型（约 42% 主胜）显著低于市场 65-70% 定价，主胜 margin 可能被市场高估，但方向一致",
+   "阿莫林可能轮换（Jashari/Modric、Loftus-Cheek/Rabiot 等位置存在 ballottaggio），首发存在少量不确定性，但不影响整体实力差",
+   "天气未发现异常报道（8月底米兰、圣西罗室内级球场无天气风险信号），无重大旅途因素（威尼斯-米兰为常规短途客场）"
+  ]
+ },
+ {
+  "case_id": "daily-20260829T000519Z-m003",
+  "market_id": "3653999",
+  "researched_at": "2026-08-29T00:10:00Z",
+  "ranking": [
+   "home",
+   "draw",
+   "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+   {
+    "evidence_id": "ev01",
+    "claim": "Books and models price Augsburg as a moderate home favorite: wincomparator's model gives Augsburg ~41.5% to win, with Over 2.5 goals at ~70%",
+    "source_url": "https://www.wincomparator.com/predictions/augsburg-schalke-04-8595825",
+    "source_name": "Wincomparator",
+    "published_at": null,
+    "supports": "home",
+    "reliability_note": "Aggregated model-based prediction site; indicative rather than authoritative"
+   },
+   {
+    "evidence_id": "ev02",
+    "claim": "Polymarket prices FC Augsburg (YES) at ~45.5% implied probability, with the market quiet and low-conviction",
+    "source_url": "https://www.lines.com/prediction-markets/sports/bun-aug-s04-2026-08-30",
+    "source_name": "Lines.com Prediction Markets",
+    "published_at": null,
+    "supports": "home",
+    "reliability_note": "Prediction-market aggregator; low liquidity (~$4K volume) limits signal strength"
+   },
+   {
+    "evidence_id": "ev03",
+    "claim": "Tip consensus ~44% home / 26% draw / 30% away; hosts favored but 'both teams to score' is the popular angle given Schalke's attacking quality on return to the top flight",
+    "source_url": "https://ratingbet.com/predictions/augsburg-vs-schalke-prediction-team-news-lineups-expert-analysis",
+    "source_name": "Ratingbet",
+    "published_at": "2026-08-28T12:23:00Z",
+    "supports": "home",
+    "reliability_note": "Tipster aggregation; small sample (35 tips)"
+   },
+   {
+    "evidence_id": "ev04",
+    "claim": "Schalke return to the Bundesliga as 2025-26 2. Bundesliga champions under Miron Muslić, arriving with injury concerns from pre-season; Augsburg enter with a fully fit squad",
+    "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Schalke_04_season",
+    "source_name": "Lines.com / Wikipedia",
+    "published_at": null,
+    "supports": "home",
+    "reliability_note": "Prediction-market analysis page; corroborated by Wikipedia 2026-27 Schalke season page showing promoted status"
+   },
+   {
+    "evidence_id": "ev05",
+    "claim": "Schalke's DFB-Pokal first-round win (5-2 aggregate record per Wikipedia, 1W/5GF/2GA) shows attacking capability but 'made hard work' of the tie; Augsburg won their cup tie 2-0 at Energie Cottbus but struggled to create",
+    "source_url": "https://www.goonersguide.com/football-pick-59823-Augsburg-vs-Schalke-04.htm",
+    "source_name": "Wikipedia (2026-27 FC Schalke 04 season) / GoonersGuide",
+    "published_at": null,
+    "supports": "away",
+    "reliability_note": "Official competition records via Wikipedia/Soccerway"
+   },
+   {
+    "evidence_id": "ev06",
+    "claim": "Augsburg are unbeaten in 11 of their last 12 home games in all competitions but have conceded at least one goal in 10 straight Bundesliga matches",
+    "source_url": "https://www.forebet.com/en/football/matches/augsburg-schalke-04-2523300",
+    "source_name": "Forebet",
+    "published_at": null,
+    "supports": "draw",
+    "reliability_note": "Statistical streak data from Forebet; historic H2H stretches back years and has limited predictive weight"
+   }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+   "Matchday 1 of the Bundesliga season: zero 2026-27 league-match sample for either side; form signals come from DFB-Pokal, pre-season and 2025-26 data",
+   "Polymarket market volume is thin (~$4K lifetime), so implied probabilities may be noisy",
+   "Schalke's promoted-side pricing in 2. Bundesliga (1.47 scored / 0.91 conceded per match) may not translate to top-flight opposition"
+  ]
+ }
+]
