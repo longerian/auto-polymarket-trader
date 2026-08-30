@@ -118,6 +118,13 @@ class AdvanceResult:
     automation_directives: tuple[AutomationDirective, ...] = ()
     preflight: Mapping[str, Any] | None = None
     approval_context: Mapping[str, Any] | None = None
+    # Issue #120: explicit current-occurrence retry-later signal. True
+    # ONLY when THIS occurrence's _perform() caught a new exception the
+    # #49 classifier judged retry-later (including a real exhausted
+    # _persist_retry_later_failure). A historical workflow_runs.last_error
+    # alone NEVER sets this — it is diagnostic history, not a control
+    # signal for the durable T-2 requeue decision.
+    current_retry_later: bool = False
 
 
 class _LineageState(Enum):
@@ -329,6 +336,11 @@ class DailyOperationsService:
         # persisted BLOCKED state so control always returns to the
         # scheduler after a bounded number of action invocations.
         self._recovery_budget = 1
+        # Issue #120: occurrence-local retry-later signal, reset at every
+        # resume() entry together with the recovery budget. It flips to
+        # True only inside _perform()'s exception handler when the NEW
+        # exception is classified retry-later by the #49 classifier.
+        self._occurrence_retry_later = False
         self._handlers = {
             WorkflowStage.CREATED: self._sync,
             WorkflowStage.SYNCING: self._sync,
@@ -532,6 +544,10 @@ class DailyOperationsService:
         # all funnel through here) so one occurrence allows at most one
         # in-process auto recovery.
         self._recovery_budget = 1
+        # Issue #120: reset the occurrence-local retry-later signal so
+        # a historical persisted last_error from a previous occurrence
+        # can never leak into this occurrence's control decisions.
+        self._occurrence_retry_later = False
         run = self.operations.load_workflow(workflow_id)
         if run.status is WorkflowStatus.BLOCKED:
             if not self._recover_for_distinct_future_candidate(
@@ -1489,20 +1505,25 @@ class DailyOperationsService:
             result.status is WorkflowStatus.FAILED
             or result.required_action == "investigate"
             or bool(result.blockers)
+            or result.current_retry_later
         ):
             # Issue #55 R2 (review blocker 1): classify the failure with
             # the real #49 classifier before mapping it to durable state.
-            # A retry-later workflow failure (transient public-data /
-            # network trouble on a workflow that is still FAILED or
-            # ACTIVE, i.e. retryable by a later occurrence) must keep the
-            # durable row as retryable scheduled work instead of going
-            # terminal ``failed`` and vanishing from dispatcher
-            # eligibility. Deterministic / integrity failures (BLOCKED,
-            # or a ``last_error`` outside the retry-later class) stay
-            # terminal exactly as before.
+            # Issue #120: the requeue DECISION now consumes only the
+            # explicit current-occurrence signal on the result —
+            # result.current_retry_later is set exclusively by this
+            # occurrence's _perform() catching a NEW retry-later-classed
+            # exception. The durable row's last_error is still read
+            # below, but only as retry-reason text / diagnostic
+            # evidence — a stale persisted last_error with no new
+            # failure this tick can no longer masquerade as a fresh
+            # transient failure and requeue/stop forever. Deterministic
+            # / integrity failures (BLOCKED, a last_error outside the
+            # retry-later class) stay terminal exactly as before.
             workflow_run = self.operations.load_workflow(result.workflow_id)
             retry_later_failure = (
                 directive.kind is AutomationKind.T2
+                and result.current_retry_later
                 and workflow_run.status
                 in (WorkflowStatus.ACTIVE, WorkflowStatus.FAILED)
                 and self._is_retry_later_failure(workflow_run)
@@ -2404,6 +2425,13 @@ class DailyOperationsService:
             error = _safe_operation_error(exc)
             self.operations.fail_stage(attempt.id, error, now)
             failed = self.operations.load_workflow(run.id)
+            # Issue #120: this occurrence just caught a NEW exception.
+            # Record the explicit occurrence-local retry-later signal
+            # (the #49 classifier applied to the fresh error) so
+            # _record_background_occurrence() never has to infer "this
+            # tick failed again" from a historical last_error.
+            if self._is_retry_later_failure(failed):
+                self._occurrence_retry_later = True
             if failed.consecutive_failures >= 3:
                 if (
                     self._recovery_budget > 0
@@ -2535,6 +2563,11 @@ class DailyOperationsService:
         transition and retry row persistence must be atomic in a single
         BEGIN IMMEDIATE transaction to avoid leaving a durably FAILED
         workflow with no recovery row after a crash."""
+        # Issue #120: this is a REAL exhausted retry-later failure from
+        # this occurrence — the explicit current-occurrence signal must
+        # be true so the background layer requeues from real failure
+        # evidence, never from stale persisted diagnostics.
+        self._occurrence_retry_later = True
         self.operations.upsert_diagnostic(
             code="workflow_stage_repeated_failure",
             severity=DiagnosticSeverity.WARNING,
@@ -3093,7 +3126,24 @@ class DailyOperationsService:
         if required_action is None:
             required_action = _required_action(run)
         if blockers is None:
-            blockers = () if run.last_error is None else (run.last_error,)
+            # Issue #120: blockers describe the CURRENT result only. A
+            # historical workflow_runs.last_error is diagnostic history
+            # (#49 keeps it deliberately), never an automatic blocker
+            # for healthy handoffs (research_t24 / research_t2 / wait_t2
+            # / approve_trade / normal "none"). Only an investigate
+            # action or a persisted FAILED/BLOCKED terminal state still
+            # surfaces last_error when the caller passed none — and the
+            # DB row itself is never wiped here.
+            surface_history = (
+                required_action == "investigate"
+                or run.status
+                in (WorkflowStatus.BLOCKED, WorkflowStatus.FAILED)
+            )
+            blockers = (
+                ()
+                if not surface_history or run.last_error is None
+                else (run.last_error,)
+            )
         if artifacts is None:
             artifacts = self._artifacts(run.id, candidate_key)
         if automation_directives is None:
@@ -3146,6 +3196,7 @@ class DailyOperationsService:
             automation_directives=automation_directives,
             preflight=preflight,
             approval_context=approval_context,
+            current_retry_later=self._occurrence_retry_later,
         )
 
     def _approval_context(
