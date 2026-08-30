@@ -129,8 +129,9 @@ python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --ru
 
 which routes through the SAME `delegate_t24_candidate()` envelope →
 specialist staging → schema/provenance validation → atomic promote lifecycle
-as the batch dispatch (issue #121). After a successful promote, rerun the same
-command so `finalize_t24` covers its digest, then continue the ladder below.
+as the batch dispatch (issue #121). After a successful promote, rerun the
+**original candidate-scoped daily-run command from this directive (NOT
+k3-dispatch)** so `finalize_t24` covers its digest, then continue the ladder below.
 If the producer fails, times out, or reports an insufficient budget, leave the
 candidate pending for the next occurrence (retryable durable checkpoint),
 report the blocker, and never fabricate research success. The durable row

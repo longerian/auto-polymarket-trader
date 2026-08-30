@@ -962,7 +962,16 @@ class CodexTraderApp:
                     f"candidate {candidate_key!r} not in the prepared "
                     f"T24 manifest of workflow {wf}"
                 )
-            if candidate_key not in view.batch_keys:
+            # Issue #121 R1 P0 (review 5059860755): decide by REAL
+            # checkpoint state, never by batch membership —
+            # ``view.batch_keys`` is only the bounded unfinished
+            # occurrence batch (first SCAN_RESEARCH_BATCH_LIMIT of
+            # ``remaining_keys``), so a deferred candidate can still
+            # miss the T-24 batch and be in ``remaining_keys`` but NOT
+            # in ``batch_keys``. Treating "not in batch_keys" as
+            # already_completed never converges for the 9th/10th
+            # still-missing candidate (the exact #121 incident).
+            if candidate_key in view.completed_keys:
                 # already completed (receipt + artifact): no-op, never
                 # re-research a checkpointed candidate.
                 return {
@@ -989,6 +998,38 @@ class CodexTraderApp:
                     "results": [],
                     "remote_writes_allowed": False,
                 }
+            if candidate_key in view.malformed_keys:
+                # fail closed: a malformed prior artifact means
+                # investigate, never silently re-research it.
+                raise ValueError(
+                    f"candidate {candidate_key!r} has malformed prior "
+                    "T-24 research — fail closed (investigate the "
+                    "artifact; single-candidate dispatch never re-does "
+                    "a malformed candidate)"
+                )
+            if candidate_key in view.window_closed_keys:
+                # fail closed: past the kickoff-relative usable window
+                # (kickoff − 60s), the expired semantics apply — no spawn.
+                raise ValueError(
+                    f"candidate {candidate_key!r} T-24 usable window is "
+                    "closed (kickoff − 60s passed) — expired semantics, "
+                    "no single-candidate dispatch"
+                )
+            if candidate_key not in view.remaining_keys:
+                raise LookupError(
+                    f"candidate {candidate_key!r} is not in an "
+                    "unfinished T-24 state of workflow "
+                    f"{wf} — refusing to dispatch"
+                )
+            # Sanctioned catch-up override (#121): the candidate is in
+            # ``remaining_keys`` with its usable window still open, so
+            # single-candidate dispatch is allowed EVEN IF it is not in
+            # the current bounded ``batch_keys`` (e.g. the 9th/10th
+            # still-missing candidate). The base batch limit and the
+            # batch dispatch's ``view.batch_keys`` semantics are
+            # unchanged; this single key still goes through the same
+            # manifest binding, usable window, budget, and
+            # receipt/provenance/schema guards below.
             batch_keys = [candidate_key]
         else:
             batch_keys = list(view.batch_keys)

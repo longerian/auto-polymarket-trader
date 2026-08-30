@@ -386,3 +386,182 @@ def test_prompt_and_reference_carry_sanctioned_producer_contract():
     assert "把该候选的 T-24 研究写入" not in t2_prompt
     assert "write\nits `research/<candidate>.json`" not in ref
     assert "write its `research/<candidate>.json`" not in ref
+
+
+def _i121_overflow_env(tmp_path):
+    """9 unfinished candidates — the exact >8 backlog shape of the
+    incident. The 8 siblings (m001..m008) kick off 2026-08-25 23:00..
+    23:50 UTC (deadline tier 0: cutoff before the next fixed base grid
+    point 2026-08-26 00:00 UTC) so they fill the entire bounded batch
+    (SCAN_RESEARCH_BATCH_LIMIT=8); the target m009 kicks off 00:30 UTC
+    (tier 1) and is in remaining_keys but NEVER in batch_keys while
+    all 9 stay unfinished."""
+    candidates = [
+        (f"m{i:03d}", f"market-{i}", NOW + timedelta(hours=11, minutes=i * 10))
+        for i in range(1, 9)
+    ]
+    candidates.append(("m009", "market-9", NOW + timedelta(hours=12, minutes=30)))
+    app = CodexTraderApp(
+        config_path=_k3_trader_config(tmp_path, enabled=True),
+        db_path=tmp_path / "trader.db",
+        runs_dir=tmp_path / "runs",
+        wall_clock=lambda: NOW,
+    )
+    actions = HardenedFakeActions(tmp_path / "runs", candidates=tuple(candidates))
+    service = DailyOperationsService(
+        OperationsStorage(app.storage), actions, horizon_hours=48
+    )
+    app._operations_builder = lambda app, hours: service
+    cap = _Cap()
+    with contextlib.redirect_stdout(cap._buf):
+        assert (
+            main(["daily-run", "--source", "automation", "--json"], app=app) == 0
+        )
+    wf = json.loads(cap.readouterr().out)["workflow_id"]
+    return app, actions, service, wf
+
+
+def test_candidate_beyond_batch_limit_catches_up_end_to_end(
+    tmp_path, monkeypatch
+):
+    """Issue #121 R1 P0 regression (review 5059860755): with MORE than
+    SCAN_RESEARCH_BATCH_LIMIT unfinished candidates, the target is in
+    remaining_keys but NOT in batch_keys and NOT in completed_keys —
+    the old code returned already_completed=true and never converged.
+    The state-based decision must dispatch the 9th candidate through
+    the sanctioned producer, and the candidate-scoped daily-run must
+    advance from research_t24 to research_t2 after the promote."""
+    from trader.daily import SCAN_RESEARCH_BATCH_LIMIT
+
+    assert SCAN_RESEARCH_BATCH_LIMIT == 8
+    app, actions, service, wf = _i121_overflow_env(tmp_path)
+    stub = _ModuleSpawn({})
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+    research_dir = actions.run_dir / "research"
+
+    # The incident pre-state: 9 unfinished, target outside the batch.
+    view = service.scan_batch_view(wf, now=NOW)
+    assert view is not None
+    assert len(view.remaining_keys) == 9
+    assert len(view.batch_keys) == 8
+    assert "m009" in view.remaining_keys
+    assert "m009" not in view.batch_keys
+    assert "m009" not in view.completed_keys
+
+    # The T-2 dispatcher claims the whole due cohort; m009's job is the
+    # catch-up target (scheduled 22:30 UTC = kickoff − 2h).
+    t_claim = NOW + timedelta(hours=10, minutes=31)
+    tick = dispatch_due_t2_work(
+        service.operations, now=t_claim, batch_size=9
+    )
+    job = next(j for j in tick.claimed if j.market_id == "market-9")
+    row = service.operations.conn.execute(
+        "SELECT claimed_at FROM automation_runs WHERE id = ?", (job.run_id,)
+    ).fetchone()
+    token = f"{job.run_id}:{row['claimed_at']}"
+
+    # The scoped T-2 tick demands the missing T-24 research.
+    scoped = _scoped_run(
+        app, wf=wf, token=token, at=t_claim + timedelta(seconds=60), market="market-9"
+    )
+    assert scoped["required_action"] == "research_t24"
+
+    # Single-candidate sanctioned dispatch: m009 is NOT in batch_keys,
+    # yet the state-based decision spawns → staging → validate → promote.
+    out = _k3_dispatch(
+        app, wf=wf, candidate_key="m009", at=t_claim + timedelta(seconds=120)
+    )
+    assert out["command"] == "k3-dispatch"
+    assert "already_completed" not in out or out.get("already_completed") is not True
+    assert out["batch_keys"] == ["m009"]
+    assert len(stub.calls) == 1, "the out-of-batch target spawned exactly once"
+    assert [r["candidate_key"] for r in out["results"]] == ["m009"]
+    assert out["results"][0]["status"] == "completed_valid"
+    assert out["results"][0]["effective_model"] == "kimi/k3"
+    assert (research_dir / "m009.json").is_file()
+    violations = research_dir / ".routing-violations"
+    assert not violations.exists() or not list(violations.glob("m009-*.json"))
+    # siblings were untouched by the single-candidate dispatch
+    for i in range(1, 9):
+        assert not (research_dir / f"m{i:03d}.json").exists()
+
+    # Rerun the ORIGINAL candidate-scoped daily-run: research_t24 is
+    # satisfied and the ladder advances to research_t2.
+    rerun = _scoped_run(
+        app, wf=wf, token=token, at=t_claim + timedelta(seconds=180), market="market-9"
+    )
+    assert rerun["required_action"] == "research_t2"
+
+
+def test_window_closed_candidate_fails_closed_no_spawn(tmp_path, monkeypatch):
+    """A target past its kickoff-relative usable window (kickoff − 60s)
+    is in window_closed_keys: fail closed, no spawn, no re-do."""
+    app, actions, service, wf, t2_due, token = _i121_env(tmp_path)
+    stub = _ModuleSpawn({})
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+    # m001 kicks off NOW+7h; dispatch after kickoff − 60s has passed.
+    expired = NOW + timedelta(hours=7, minutes=5)
+    app._wall_clock = lambda: expired
+    cap = _Cap()
+    with contextlib.redirect_stdout(cap._buf):
+        rc = main(
+            [
+                "k3-dispatch",
+                "--workflow",
+                wf,
+                "--candidate-key",
+                "m001",
+                "--json",
+            ],
+            app=app,
+        )
+    assert rc != 0
+    assert not stub.calls, "expired candidates never spawn"
+    assert not (actions.run_dir / "research" / "m001.json").is_file()
+
+
+def test_finalize_rerun_wording_names_daily_run_not_k3_dispatch():
+    """Issue #121 R1 P1 (review 5059860755): the generated directive
+    must say the post-promote rerun is the ORIGINAL candidate-scoped
+    daily-run command (NOT k3-dispatch) — finalize_t24 only advances
+    via that command. Guards against the ambiguous 'rerun the same
+    command' wording regressing."""
+    from trader.automation import build_t2_directive
+
+    directive = build_t2_directive(
+        "wf-1", "market-1", datetime(2026, 8, 30, 19, 0, tzinfo=UTC)
+    )
+    prompt = directive.prompt
+    assert "finalize_t24 covers" in prompt
+    assert (
+        "rerun the original candidate-scoped daily-run command "
+        "from this directive (NOT k3-dispatch)"
+        in " ".join(prompt.split())
+    )
+    assert "rerun the same command so finalize_t24" not in " ".join(prompt.split())
+
+
+def test_mirrors_carry_explicit_daily_run_rerun_wording():
+    """Prompt contract regression: every execution prompt/skill/doc
+    mirror of the #121 catch-up branch names the daily-run rerun
+    explicitly instead of the ambiguous 'same command'."""
+    from conftest import PROJECT_ROOT
+
+    ref = (
+        PROJECT_ROOT
+        / ".agents"
+        / "skills"
+        / "run-polymarket-daily"
+        / "references"
+        / "automation.md"
+    ).read_text(encoding="utf-8")
+    docs = (PROJECT_ROOT / "docs" / "automation.md").read_text(encoding="utf-8")
+    t2_prompt = (
+        PROJECT_ROOT / "openclaw" / "prompts" / "t2-dispatch.md"
+    ).read_text(encoding="utf-8")
+    for text in (ref, docs):
+        flat = " ".join(text.split())
+        assert "NOT k3-dispatch" in flat
+        assert "rerun the same command so `finalize_t24`" not in flat
+    assert "不是 k3-dispatch" in t2_prompt
+    assert "重跑同一 daily-run 命令" not in t2_prompt

@@ -456,8 +456,9 @@ python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --ru
 It binds workflow/manifest-run + candidate_key and routes through the SAME
 `delegate_t24_candidate()` envelope → specialist staging → validation →
 atomic promote lifecycle as the batch dispatch — no second write channel.
-After a successful promote the session reruns the same candidate-scoped
-`daily-run` command so `finalize_t24` covers the digest and the ladder
+After a successful promote the session reruns the original candidate-scoped
+`daily-run` command from the claimed directive (NOT k3-dispatch) so
+`finalize_t24` covers the digest and the ladder
 continues. On producer failure, timeout, or insufficient budget the
 candidate stays pending for the next occurrence (durable checkpoint); the
 session reports the blocker and never fabricates research success. This is

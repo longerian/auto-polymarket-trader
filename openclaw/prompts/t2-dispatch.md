@@ -38,7 +38,8 @@
      `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json`
      （envelope → specialist staging → schema/provenance 校验 →
      原子 promote，与 batch dispatch 同一 delegate_t24_candidate
-     生命周期）。promote 成功后重跑同一 daily-run 命令让 finalize_t24
+     生命周期）。promote 成功后重跑本 directive 原始的 candidate-scoped
+     daily-run 命令（不是 k3-dispatch）让 finalize_t24
      覆盖其 digest，然后继续正常 T-2 阶梯。producer 失败 / 超时 /
      预算不足（含 budget_guard stopped）：保持候选 pending 留待下一
      occurrence 重试，报告 blocker，绝不伪造 research 成功，也绝不
