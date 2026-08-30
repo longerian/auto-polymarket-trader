@@ -300,7 +300,10 @@ def test_production_agreement_silver_via_composer():
 
 def test_composer_zero_noise_and_aggregate_still_available():
     bundle = compose_delivery([], pending_review=0)
+    # truly nothing to report (0 case + 0 error + no pending review) stays silent
     assert bundle["send_evolve"] is False
+    bundle_pending = compose_delivery([], pending_review=1)
+    assert bundle_pending["send_evolve"] is True
     assert bundle["evolve_silver_lines"] == []
     assert bundle["evolve_review_lines"] == []
     assert "processed=0" in bundle["polymarket_aggregate"]
@@ -324,6 +327,17 @@ def test_composer_error_lines_are_short_pipeline_status():
         "⚠️ m002：eval pipeline error（保留 retry）"
     ]
     assert SECRET not in "".join(bundle["evolve_error_lines"])
+    # R2-P0: error-only occurrence must still deliver its #evolve summary —
+    # the zero-noise gate must not swallow partial/validation/UNJUDGEABLE.
+    assert bundle["send_evolve"] is True
+    # aggregate counts the attempted case in `processed`
+    assert bundle["polymarket_aggregate"] == (
+        "Dual-Judge：processed=1 / Silver=0 / human-review=0 / errors=1；详情已路由 #evolve"
+    )
+    # error lines carry no raw model response (short pipeline status only)
+    for line in bundle["evolve_error_lines"]:
+        assert_delivery_clean(line)
+    assert "UNJUDGEABLE" not in "".join(bundle["evolve_error_lines"])
 
 
 # ---------------------------------------------------------------------------

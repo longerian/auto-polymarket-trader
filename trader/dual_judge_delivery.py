@@ -317,6 +317,9 @@ def compose_delivery(
     error_lines: list[str] = []
     total_silver = 0
     total_review = 0
+    # ``processed`` counts every case this run actually attempted
+    # (silver + review + error-only occurrences) — an error-only case is
+    # still processed, so aggregate reflects e.g. processed=1 / errors=1.
     processed = 0
     error_count = 0
 
@@ -327,15 +330,18 @@ def compose_delivery(
             r = dict(result)
         decisions = _normalize_decisions(r.get("decisions", []))
         case_id = str(r.get("case_id", "?"))
+        case_attempted = bool(
+            r.get("silver") or r.get("review") or r.get("errors")
+        )
+        if case_attempted:
+            processed += 1
         for silver_item in r.get("silver", []):
             total_silver += 1
-            processed += 1
             silver_lines.append(
                 render_silver_line(silver_item, decisions, meta.get(case_id))
             )
         for review_item in r.get("review", []):
             total_review += 1
-            processed += 1
             review_lines.append(
                 render_review_line(review_item, decisions, meta.get(case_id))
             )
@@ -347,6 +353,12 @@ def compose_delivery(
     if review_lines:
         review_lines = [f"🧑⚖️ 待人工裁决 {OWNER_MENTION}"] + review_lines
 
+    # send_evolve is based on any actual evolve delivery obligation —
+    # error-only occurrences (partial / validation error / UNJUDGEABLE)
+    # must still deliver their short summaries, not be swallowed by the
+    # zero-noise gate (R2 review 5060076832 P0).
+    send_evolve = bool(silver_lines or review_lines or error_lines or pending_review)
+
     aggregate = render_polymarket_aggregate(
         processed=processed,
         silver=total_silver,
@@ -354,12 +366,21 @@ def compose_delivery(
         errors=error_count,
     )
 
-    return {
+    bundle = {
         "polymarket_aggregate": aggregate,
         "evolve_silver_lines": silver_lines,
         "evolve_review_lines": review_lines,
         "evolve_error_lines": error_lines,
-        "send_evolve": should_send_evolve_notification(
-            processed, pending_review=pending_review
-        ),
+        "send_evolve": send_evolve,
     }
+    # Delivery-boundary contract: every string in the bundle passes the
+    # clean assertion before the bundle is returned — enforced here, not
+    # just documented.
+    for line in (
+        [bundle["polymarket_aggregate"]]
+        + bundle["evolve_silver_lines"]
+        + bundle["evolve_review_lines"]
+        + bundle["evolve_error_lines"]
+    ):
+        assert_delivery_clean(line)
+    return bundle
