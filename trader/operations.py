@@ -337,9 +337,12 @@ class DailyOperationsService:
         # scheduler after a bounded number of action invocations.
         self._recovery_budget = 1
         # Issue #120: occurrence-local retry-later signal, reset at every
-        # resume() entry together with the recovery budget. It flips to
-        # True only inside _perform()'s exception handler when the NEW
-        # exception is classified retry-later by the #49 classifier.
+        # resume() entry together with the recovery budget. On every
+        # exception caught by _perform() it is ASSIGNED that fresh
+        # exception's #49 classification (retry-later → True,
+        # deterministic → False); a successful same-stage bounded retry
+        # clears it, and a real exhausted _persist_retry_later_failure
+        # keeps it True.
         self._occurrence_retry_later = False
         self._handlers = {
             WorkflowStage.CREATED: self._sync,
@@ -1521,12 +1524,18 @@ class DailyOperationsService:
             # / integrity failures (BLOCKED, a last_error outside the
             # retry-later class) stay terminal exactly as before.
             workflow_run = self.operations.load_workflow(result.workflow_id)
+            # Issue #120 (review P0): the requeue DECISION consumes ONLY
+            # the explicit current-occurrence signal on the result —
+            # never a reclassification of workflow_runs.last_error.
+            # Post-#105 sibling candidate lanes share this workflow row,
+            # so reclassifying from workflow-level last_error could leak
+            # another lane's historical error into this candidate's
+            # outcome. last_error below is retry-reason text only.
             retry_later_failure = (
                 directive.kind is AutomationKind.T2
                 and result.current_retry_later
                 and workflow_run.status
                 in (WorkflowStatus.ACTIVE, WorkflowStatus.FAILED)
-                and self._is_retry_later_failure(workflow_run)
             )
             automation_status = "scheduled" if retry_later_failure else "failed"
         elif (
@@ -2408,6 +2417,14 @@ class DailyOperationsService:
             completed = self.operations.complete_stage(
                 attempt.id, output, next_stage, now
             )
+            # Issue #120 (review P0): a retry-later exception caught
+            # earlier in this same occurrence was RESOLVED by this
+            # successful bounded retry — complete_stage cleared the
+            # lane's last_error and failure counter, so the occurrence
+            # retry-later obligation is discharged too. A recovered
+            # transient must not survive as a terminal signal into
+            # _record_background_occurrence().
+            self._occurrence_retry_later = False
             # Issue #49 R3: when this successful completion is the later
             # occurrence that recovers a previously persisted retry-later
             # failure, also resolve the open repeated-failure diagnostic
@@ -2425,13 +2442,16 @@ class DailyOperationsService:
             error = _safe_operation_error(exc)
             self.operations.fail_stage(attempt.id, error, now)
             failed = self.operations.load_workflow(run.id)
-            # Issue #120: this occurrence just caught a NEW exception.
-            # Record the explicit occurrence-local retry-later signal
-            # (the #49 classifier applied to the fresh error) so
-            # _record_background_occurrence() never has to infer "this
-            # tick failed again" from a historical last_error.
-            if self._is_retry_later_failure(failed):
-                self._occurrence_retry_later = True
+            # Issue #120 (review P0): model the signal as the CURRENT
+            # unresolved failure outcome of this occurrence — assign the
+            # #49 classification of THIS fresh exception, don't just
+            # OR-in True. A retry-later exception sets True; a
+            # deterministic exception sets False (fail-closed path); a
+            # later successful bounded retry of the same stage clears
+            # it in the success branch above.
+            self._occurrence_retry_later = self._is_retry_later_failure(
+                failed
+            )
             if failed.consecutive_failures >= 3:
                 if (
                     self._recovery_budget > 0

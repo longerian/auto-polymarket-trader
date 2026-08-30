@@ -30,6 +30,7 @@ from trader.polymarket_public import DeterministicPublicDataError, PublicDataUna
 
 from test_issue121_t24_catchup import _i121_env, _k3_dispatch, _scoped_run
 from test_k3_dispatch_cli_e2e import _ModuleSpawn  # noqa: F401
+from test_operations import HardenedFakeActions
 
 NOW = datetime(2026, 8, 25, 12, tzinfo=UTC)
 
@@ -281,6 +282,66 @@ def test_reg5_bounded_in_process_retry_for_persistent_transient(tmp_path, monkey
     assert calls["n"] == 2
     workflow = _workflow_row(service, wf)
     assert workflow["status"] == "failed"
+
+
+# ── REG-7 (review P0): a transient recovered by the SAME occurrence's
+# bounded #49 retry must not survive as a terminal retry-later signal ─
+
+
+def test_reg7_recovered_transient_not_terminalized(tmp_path, monkeypatch):
+    """ChatGPT R1 P0 (review 5059978567): first stage action raises a
+    transient (consecutive_failures 2 → 3 → one budgeted in-process
+    recovery), the SECOND attempt SUCCEEDS. complete_stage clears the
+    lane's error/counter, so the occurrence-local retry-later signal
+    must reset to False — the durable T-2 row must NOT be failed or
+    requeued scheduled-retry; the normal ladder continues."""
+    app, actions, service, wf, t2_due, token = _i121_env(tmp_path)
+    stub = _ModuleSpawn({})
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+    # T-24 research already sanctioned-promoted so this tick truly
+    # executes a _perform() stage (finalize_t24) instead of the no-IO
+    # research_t24 handoff.
+    _k3_dispatch(app, wf=wf, candidate_key="m001", at=t2_due + timedelta(seconds=20))
+    # One transient away from the 3-failure recovery trigger.
+    _poison_workflow(service, wf, consecutive=2)
+
+    calls = {"n": 0}
+
+    def fail_once_then_succeed(run_id, now):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise PublicDataUnavailable("operation failed")
+        return HardenedFakeActions.finalize_t24(actions, run_id, now)
+
+    monkeypatch.setattr(actions, "finalize_t24", fail_once_then_succeed)
+    out = _scoped_run(app, wf=wf, token=token, at=t2_due + timedelta(seconds=30))
+
+    # The transient triggered exactly one budgeted in-process retry
+    # that then SUCCEEDED.
+    assert calls["n"] == 2
+    # The recovered transient is NOT an unresolved occurrence failure.
+    assert out["current_retry_later"] is False
+    # The normal ladder continues past finalize_t24.
+    assert out["required_action"] == "research_t2"
+
+    # Durable T-2 row: still the claimed RUNNING ladder — not failed,
+    # not requeued as scheduled retry.
+    row = _t2_row(service, wf)
+    assert str(row["status"]) == "running"
+    assert int(row["failure_count"]) == 0
+    finding = json.loads(str(row["finding_json"]))
+    assert finding.get("retry_later") is not True
+    assert finding.get("claim_released") is not True
+    action, reason = t2_occurrence_outcome(
+        service.operations, workflow_id=wf, market_id="market-1"
+    )
+    assert (action, reason) == ("continue", "candidate_ladder_in_progress")
+
+    # #49/#105 recovery semantics preserved: complete_stage cleared the
+    # current lane's last_error and failure counter.
+    workflow = _workflow_row(service, wf)
+    assert workflow["last_error"] is None
+    assert workflow["consecutive_failures"] == 0
 
 
 # ── REG-6: healthy handoff adds no new failure observability rows ──
