@@ -309,7 +309,8 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
         status != 'resolved' 的条目
    - **扩容判据（三条任一命中才建议扩容，否则结论写“双 lane 充足”）：**
      * 单 slot 任务数 > 8
-     * not_drained slot age > 90 分钟
+     * slot 服务时间 > 90 分钟（统一口径：drained slot 取
+       drain duration > 90min，或 not_drained slot age > 90min）
      * 当日新增未 resolved 的 t2_capacity critical 诊断
    - 结果写入报告「🚦 T-2 容量监控」小节（slot 峰值/排空最大值或
      not_drained 明细/全状态分布/是否触发扩容判据）；本步只读不写 DB，
