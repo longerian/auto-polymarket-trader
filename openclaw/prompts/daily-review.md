@@ -282,6 +282,39 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
      - 这会导致 previous_status 被覆盖，READY→HOLD/REJECT 回归检测失效
    - 将 evolution review 结果写入当日报告的「🧬 进化复盘」部分
    - **安全边界**：不修改 config.toml、不自动 promote、不弱化阈值、不绕过 .enabled sentinel
+6b. T-2 双 lane 容量监控（2026-08-30 新增，确定性 SQL，DB 是唯一事实源）：
+   - 用 python + sqlite3 对 data/trader.db 执行聚合（禁止 AI 估算数字）。
+     **时间窗口必须确定性转换**：先用 `ZoneInfo('Asia/Shanghai')` 计算本地
+     当日 `[00:00, 次日00:00)`，转换为 UTC 后缀 `Z` 的两个时刻，作为 SQL
+     `[start, end)` 参数过滤 `scheduled_for`；禁止对原始 UTC 字符串直接
+     截取日期/小时当日界。展示 slot 时间时再转回北京时间。
+   - 聚合指标（统计窗口内的 automation_runs(kind='t2')，按
+     scheduled_for 前 16 字符分桶）：
+     1. **同 slot 峰值**：各 bucket 任务数最大值
+     2. **状态分布**：COUNT by status，必须覆盖全部状态
+        `scheduled/running/completed/failed/missed`（running 正是容量
+        判断需要看到的状态，不得遗漏）
+     3. **排空指标区分 drained / not_drained**：
+        - drained slot（bucket 内全部任务均已到达终态
+          completed/failed/missed）：drain duration =
+          MAX(最后一次终态时间) - MIN(scheduled_for)，报最大值
+        - not_drained slot（仍有 scheduled/running）：不计算 drain
+          duration，改报 age（now - MIN(scheduled_for)，未到点
+          slot 记 0）与 outstanding 任务数；**age > 90 分钟即命中容量告警**，
+          此时报告不得写“双 lane 充足”
+     4. **当日新增容量类诊断**：diagnostics 表中 code IN
+        ('t2_capacity_pressure','t2_capacity_overload') 且
+        `first_seen_at` 落在当日 [start,end) 窗口（新增口径，不是
+        last_seen_at 更新口径）、`severity='critical'`、
+        status != 'resolved' 的条目
+   - **扩容判据（三条任一命中才建议扩容，否则结论写“双 lane 充足”）：**
+     * 单 slot 任务数 > 8
+     * slot 服务时间 > 90 分钟（统一口径：drained slot 取
+       drain duration > 90min，或 not_drained slot age > 90min）
+     * 当日新增未 resolved 的 t2_capacity critical 诊断
+   - 结果写入报告「🚦 T-2 容量监控」小节（slot 峰值/排空最大值或
+     not_drained 明细/全状态分布/是否触发扩容判据）；本步只读不写 DB，
+     失败不中止 run
 7. 聚合报告（核心产出，先于调优落盘固化）：生成
    ~/.openclaw/workspace/memory/polymarket/reviews/YYYY-MM-DD_daily.md
    （此 write 即该文件本次 run 的唯一一次写入：写入后不得再次写入或改写，
@@ -318,5 +351,6 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 ### 🧪 Agent Production Eval
 ### 🎚️ 策略调优
 ### 🧬 进化复盘
+### 🚦 T-2 容量监控（双 lane 利用率与扩容判据）
 ### 📈 胜率追踪（DB 聚合数据）
 ### 经验教训
