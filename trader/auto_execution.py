@@ -7,7 +7,13 @@ from typing import Any
 from trader.approvals import ApprovalService, ApprovalSnapshot
 from trader.config import AppConfig
 from trader.diag_log import log_operation_failure
-from trader.execution import ExecutionRejected, safe_rejection_reason
+from trader.execution import (
+    ExecutionRejected,
+    PreSubmissionFailure,
+    RemoteConfirmedLocalFailure,
+    RemoteSubmissionUnknown,
+    safe_rejection_reason,
+)
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
 from trader.risk_v2 import check_order_circuit_breaker
@@ -125,7 +131,63 @@ class AutoExecutionService:
                 reason=_safe_rejection_reason(exc),
             )
             raise
+        except PreSubmissionFailure as exc:
+            # Issue #127 P0: the failure is PROVEN pre-POST by the
+            # side-effect boundary owner (ExecutionService) — the remote
+            # submission call was never attempted, so the remote side
+            # effect is zero. Candidate/workflow scoped only: do NOT open
+            # the system-wide auto_execution_halted gate; the existing T-2
+            # candidate/workflow durable retry authority owns the retry.
+            # Guarded by the #127 side-effect tiering suite.
+            self._audit(
+                "auto_execution_failed",
+                workflow_id,
+                strategy_id,
+                decision,
+                now,
+                error_type=type(exc).__name__,
+                failure_class=exc.failure_class,
+            )
+            raise
+        except (
+            RemoteSubmissionUnknown,
+            RemoteConfirmedLocalFailure,
+        ) as exc:
+            # Issue #127 P0: failures at/after the POST side-effect boundary
+            # carry an unprovable-zero remote/account obligation and MUST
+            # open the system-wide Account Trust Gate (auto_execution_halted).
+            self.operations.upsert_diagnostic(
+                code="auto_execution_halted",
+                severity=DiagnosticSeverity.CRITICAL,
+                scope_type="system",
+                scope_id="auto-trading",
+                approval_required=True,
+                evidence={
+                    "workflow_id": workflow_id,
+                    "strategy_id": strategy_id,
+                    "error_type": type(exc).__name__,
+                    "failure_class": exc.failure_class,
+                },
+                recommendation=(
+                    "Inspect the failed or unknown order state and explicitly "
+                    "resolve the halt before another automatic attempt."
+                ),
+                now=now,
+            )
+            self._audit(
+                "auto_execution_failed",
+                workflow_id,
+                strategy_id,
+                decision,
+                now,
+                error_type=type(exc).__name__,
+                failure_class=exc.failure_class,
+            )
+            raise
         except Exception as exc:
+            # Issue #127 P0: fail-closed default for anything the boundary
+            # owner did not classify — the remote side effect cannot be
+            # proven zero, so the gate opens (unchanged #112/#114 posture).
             self.operations.upsert_diagnostic(
                 code="auto_execution_halted",
                 severity=DiagnosticSeverity.CRITICAL,

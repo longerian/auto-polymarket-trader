@@ -6,7 +6,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from trader.execution import ExecutionRejected, ExecutionService
+from trader.execution import (
+    ExecutionRejected,
+    ExecutionService,
+    PreSubmissionFailure,
+    RemoteSubmissionUnknown,
+)
 from trader.fees import PlatformFeeDescriptor
 from trader.models import (
     Confidence,
@@ -1662,7 +1667,9 @@ def test_restart_recovery_blocks_duplicate_until_authoritative_cancelled_evidenc
         config, initial, FakePublic(), interrupted
     )
 
-    with pytest.raises(RuntimeError, match="connection dropped"):
+    # Issue #127: POST-boundary ambiguity is now the structured
+    # RemoteSubmissionUnknown class (still a RuntimeError).
+    with pytest.raises(RemoteSubmissionUnknown):
         interrupted_service.execute("strategy-1", approved=True, now=NOW)
 
     submitted = initial.conn.execute("SELECT * FROM orders").fetchone()
@@ -1805,7 +1812,9 @@ def test_definite_prepare_error_does_not_reserve_submission(tmp_path) -> None:
         gateway,
     )
 
-    with pytest.raises(ValueError, match="invalid order before submission"):
+    # Issue #127: a definite pre-POST prepare error is classified
+    # PreSubmissionFailure (remote side effect proven zero).
+    with pytest.raises(PreSubmissionFailure):
         service.execute("strategy-1", approved=True, now=NOW)
 
     assert db.scalar("SELECT COUNT(*) FROM orders") == 0

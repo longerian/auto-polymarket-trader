@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from trader.diag_log import log_operation_failure
 from trader.execution import (
     ExecutionRejected,
+    RemoteConfirmedLocalFailure,
     SafeOperatorError,
     StrategyPreflightReport,
     safe_rejection_reason,
@@ -221,6 +222,10 @@ class ApprovalService:
             raise
 
         self._prepared.pop(key, None)
+        # ── Issue #127 P0: remote submission is CONFIRMED at this point;
+        # a failure of the approval consume / local-order finalization is
+        # an account-level unknown obligation (remote-confirmed-local-
+        # incomplete), never a retryable pre-submit condition.
         try:
             local_order_id = self.execution.storage.local_order_id_for_remote_order(
                 str(remote.order_id)
@@ -232,7 +237,9 @@ class ApprovalService:
                 f"{_safe_failure_reason(exc)}"
             )
             self.operations.invalidate_approval(approval_id, reason, now)
-            raise
+            raise RemoteConfirmedLocalFailure(
+                "remote submission confirmed but approval finalization failed"
+            ) from exc
         return remote
 
     def _build_snapshot(
