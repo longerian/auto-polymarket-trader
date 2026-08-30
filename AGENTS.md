@@ -220,3 +220,13 @@ not clean.
 
 Use `python trader.py cancel-all` to request cancellation of open remote orders,
 then run `python trader.py sync` and inspect the report.
+
+## Live runtime DB is untouchable during tests and development (issue #119)
+
+Never move, rename, delete, or replace `data/` or `data/trader.db` to
+"isolated" a test run. Tests must isolate via `tmp_path` or the
+`AUTO_POLYMARKET_DB_PATH` environment override (the pytest conftest autouse
+fixture already sets it per-test, and subprocesses inherit it). A fail-closed
+guard in `Storage.open` refuses the live DB in test mode. When developing in a
+live checkout, prefer a separate git worktree for the full test suite; never
+relocate the live `data/` directory.
