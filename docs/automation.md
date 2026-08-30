@@ -439,6 +439,32 @@ cutoff has passed does the row fail closed as `missed` with a
 `t2_recheck_missing` blocker; the diagnostic tells the operator to run the
 T-2 recheck manually before kickoff.
 
+## T-24 catch-up goes through the sanctioned K3 producer (issue #121)
+
+When a claimed candidate's T-2 tick returns `required_action=research_t24`,
+the dispatcher session must NOT research the candidate itself and must NOT
+write `research/<candidate>.json` directly — direct authoritative writes
+are quarantined into `.routing-violations/` by the #112/#114 routing
+validator, with no dispatcher session-id whitelist and no relaxed
+schema/route/model-fallback provenance checks. The single sanctioned
+catch-up channel is the deterministic single-candidate producer:
+
+```text
+python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json
+```
+
+It binds workflow/manifest-run + candidate_key and routes through the SAME
+`delegate_t24_candidate()` envelope → specialist staging → validation →
+atomic promote lifecycle as the batch dispatch — no second write channel.
+After a successful promote the session reruns the original candidate-scoped
+`daily-run` command from the claimed directive (NOT k3-dispatch) so
+`finalize_t24` covers the digest and the ladder
+continues. On producer failure, timeout, or insufficient budget the
+candidate stays pending for the next occurrence (durable checkpoint); the
+session reports the blocker and never fabricates research success. This is
+a code-path guarantee, not a prompt-level promise: the producer is the only
+path that can promote a T-24 artifact.
+
 ## The dispatcher consumption contract (issue #55 R4)
 
 The R3 one-at-a-time contract keeps a claimed job's lease protecting only
