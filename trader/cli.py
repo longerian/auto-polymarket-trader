@@ -140,7 +140,7 @@ class CodexTraderApp:
         self,
         *,
         config_path: str | Path = "config.toml",
-        db_path: str | Path = "data/trader.db",
+        db_path: str | Path | None = None,
         reports_dir: str | Path = "reports",
         runs_dir: str | Path = "runs",
         public: Any | None = None,
@@ -150,10 +150,13 @@ class CodexTraderApp:
         wall_clock: Callable[[], datetime] | None = None,
     ):
         self.config = load_config(config_path)
-        self.storage = Storage.open(Path(db_path))
+        from .dbpaths import resolve_db_path
+
+        resolved_db_path = resolve_db_path(db_path)
+        self.storage = Storage.open(Path(resolved_db_path))
         self.storage.initialize(self.config.strategies)
         self.config_path = Path(config_path)
-        self.db_path = Path(db_path)
+        self.db_path = Path(resolved_db_path)
         self.reports_dir = Path(reports_dir)
         self.runs_dir = Path(runs_dir)
         self._public: Any | None = public
@@ -2338,7 +2341,10 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
 
     if args.command == "dashboard":
         try:
-            serve_dashboard(Path(args.db), host=args.host, port=args.port)
+            from .dbpaths import resolve_db_path
+
+            db_path = args.db if args.db is not None else resolve_db_path(None)
+            serve_dashboard(Path(db_path), host=args.host, port=args.port)
         except (ValueError, LookupError):
             print("dashboard_start_rejected: request rejected", file=sys.stderr)
             return 2
@@ -2434,7 +2440,7 @@ def _build_parser() -> argparse.ArgumentParser:
     dashboard = subcommands.add_parser(
         "dashboard", help="serve the local read-only operations dashboard"
     )
-    dashboard.add_argument("--db", default="data/trader.db")
+    dashboard.add_argument("--db", default=None)
     dashboard.add_argument("--host", default="127.0.0.1")
     dashboard.add_argument("--port", type=int, default=8765)
 
