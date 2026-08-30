@@ -292,6 +292,20 @@ class BoundaryStorage:
         self.submitted.add(strategy_id)
         return 1
 
+    def reserve_and_prepare_submission(
+        self, key, strategy_id, remote_order_id, draft, created_at
+    ):
+        # mirrors the real atomic Storage surface (issue #127 P0-2):
+        # the reserve and the prepared write commit together or not at
+        # all — a prepared failure leaves NO durable submission record.
+        if self.reserve_error is not None:
+            raise self.reserve_error
+        if self.prepared_error is not None:
+            raise self.prepared_error
+        self.submitted.add(strategy_id)
+        self.prepared_calls.append(1)
+        return 1
+
     def has_active_submission(self, strategy_id):
         return strategy_id in self.submitted
 
@@ -595,14 +609,27 @@ def live_storage(tmp_path: Path) -> Storage:
         db.close()
 
 
-def _open_halt(operations: OperationsStorage, *, workflow: str = "wf-1") -> None:
+def _open_halt(
+    operations: OperationsStorage,
+    *,
+    workflow: str = "wf-1",
+    auto_reconcilable: bool = True,
+) -> None:
+    evidence = {
+        "workflow_id": workflow,
+        "error_type": "RemoteSubmissionUnknown",
+    }
+    if auto_reconcilable:
+        # the durable marker AutoExecutionService writes for the #127
+        # auto-reconcilable failure classes (review P1-1)
+        evidence["auto_reconcilable"] = True
     operations.upsert_diagnostic(
         code="auto_execution_halted",
         severity=DiagnosticSeverity.CRITICAL,
         scope_type="system",
         scope_id="auto-trading",
         approval_required=True,
-        evidence={"workflow_id": workflow, "error_type": "RemoteSubmissionUnknown"},
+        evidence=evidence,
         recommendation="Inspect the unknown order state.",
         now=NOW,
     )
@@ -816,3 +843,304 @@ def test_i127_p1_try_auto_unhalt_skips_when_obligations_remain(live_storage):
     assert report["halt_open"] is True
     assert report["unknown_remote_orders"] == 1
     assert _halt_open(live_storage)
+
+
+# ── R1 review P0-1: ApprovalService.claim_approval classification gap ──────
+
+
+def test_i127_p0_claim_failure_is_presubmission_at_approval_boundary():
+    """claim_approval happens strictly before ExecutionService.execute /
+    post_prepared_gtd — a DB/network failure there is PROVEN pre-submit.
+    The boundary owner must classify it PreSubmissionFailure so it can
+    never fall into the generic halt branch."""
+    import trader.approvals as approvals_module
+
+    class ClaimFailOperations(_MiniOperations):
+        def claim_approval(self, workflow_id, strategy_id, fingerprint, phrase, now):
+            raise sqlite3.OperationalError("database is locked")
+
+    class NoExecuteMini:
+        config = SimpleNamespace(trading=SimpleNamespace(mode=ExecutionMode.AUTO))
+
+        def execute(self, strategy_id, *, approved, now, preflight_guard=None):
+            raise AssertionError("execute must never run after a claim failure")
+
+    operations = ClaimFailOperations()
+    service = ApprovalService(NoExecuteMini(), operations)
+    shown = SimpleNamespace(fingerprint="fp", preflight_at=NOW)
+    service._prepared[("wf-1", "strategy-1")] = shown
+
+    with pytest.raises(PreSubmissionFailure) as caught:
+        service.execute_automatic("wf-1", "strategy-1", "fp", NOW)
+
+    # safe cause chain preserved
+    assert isinstance(caught.value.__cause__, sqlite3.OperationalError)
+    # claim-phase ExecutionRejected keeps the #94 semantics (re-raised as-is)
+    class ClaimRejectOperations(ClaimFailOperations):
+        def claim_approval(self, workflow_id, strategy_id, fingerprint, phrase, now):
+            raise ExecutionRejected("approval state invalid")
+
+    service2 = ApprovalService(NoExecuteMini(), ClaimRejectOperations())
+    service2._prepared[("wf-1", "strategy-1")] = shown
+    with pytest.raises(ExecutionRejected):
+        service2.execute_automatic("wf-1", "strategy-1", "fp", NOW)
+    assert approvals_module.PreSubmissionFailure is PreSubmissionFailure
+
+
+def test_i127_p0_claim_failure_does_not_open_system_halt():
+    """Upper-layer regression: the classified claim failure reaches
+    AutoExecutionService as PreSubmissionFailure — no system halt opens
+    and an unrelated candidate still enters the policy (not HALTED)."""
+    from trader.auto_execution import AutoDecisionStatus
+
+    storage = FakeStorage()
+    operations = FakeOperations()
+    approval = FakeApproval(
+        _snapshot(), error=PreSubmissionFailure("approval claim failed")
+    )
+    service = AutoExecutionService(_config(), storage, operations, approval)
+
+    with pytest.raises(PreSubmissionFailure):
+        service.execute("wf-1", "strategy-1", preflight_at=NOW, now=NOW)
+
+    assert operations.diagnostics == []  # no system auto_execution_halted
+    decision = evaluate_auto_policy(
+        _config(), _snapshot(), FakeStorage(), FakeOperations(halted=False), NOW
+    )
+    assert decision.status is AutoDecisionStatus.ELIGIBLE
+
+
+# ── R1 review P0-2: reserve/prepared atomicity + retry-safe residue ────────
+
+
+def test_i127_p0_prepared_failure_leaves_no_residue_retry_posts_once():
+    """Boundary regression: a prepared-persistence failure after a
+    successful reserve is PreSubmissionFailure (no POST), the retry is
+    not blocked by durable residue, and the remote POST happens exactly
+    once across both attempts."""
+    service, storage, gateway = _boundary_service()
+    storage.prepared_error = RuntimeError("prepared persistence failed")
+
+    with pytest.raises(PreSubmissionFailure):
+        service.execute("s1", approved=False, now=NOW)
+    assert gateway.post_count == 0
+
+    # retry: the failure left no durable pending_submit residue
+    # (atomic transaction), so the candidate is not "already submitted"
+    storage.prepared_error = None
+    remote = service.execute("s1", approved=False, now=NOW)
+
+    assert gateway.post_count == 1  # remote POST at most once
+    assert remote.order_id == "order-123"
+    assert storage.prepared_calls == [1]
+
+
+def test_i127_p0_real_storage_reserve_prepare_is_atomic(live_storage, monkeypatch):
+    """REAL Storage regression (review P0-2): the prepared write failing
+    after the reserve INSERT rolled back leaves ZERO durable residue —
+    no pending_submit row, has_active_submission() stays false, the SAME
+    idempotency key can be re-reserved by the next legitimate retry."""
+    import trader.storage as storage_module
+
+    calls = {"n": 0}
+    original = storage_module._prepared_order_payload
+
+    def flaky_prepared_payload(remote_order_id, draft):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("prepared persistence write failed")
+        return original(remote_order_id, draft)
+
+    monkeypatch.setattr(
+        storage_module, "_prepared_order_payload", flaky_prepared_payload
+    )
+
+    # seed the FK chain for strategy-7 (reuse the P1 seeder.s market / research / strategy rows), then drop its own order row so the
+    # unknown_remote seed cannot pollute the has_active_submission assert
+    _seed_live_order(live_storage, 7, "remote-7")
+    with live_storage.transaction() as conn:
+        conn.execute("DELETE FROM orders WHERE id = 7")
+
+    draft = OrderDraft(
+        strategy_id="strategy-7",
+        token_id="token-1",
+        side="BUY",
+        price=Decimal("0.80"),
+        size=Decimal("6.25"),
+        max_loss=Decimal("5"),
+        expires_at=NOW + timedelta(minutes=30),
+    )
+
+    with pytest.raises(RuntimeError, match="prepared persistence"):
+        live_storage.reserve_and_prepare_submission(
+            "key-atomic", "strategy-7", "remote-x", draft, NOW.isoformat()
+        )
+
+    residue = live_storage.conn.execute(
+        "SELECT COUNT(*) FROM orders "
+        "WHERE strategy_id = 'strategy-7' "
+        "AND idempotency_key = 'key-atomic'"
+    ).fetchone()[0]
+    assert residue == 0  # no half-reserved durable row
+    assert not live_storage.has_active_submission("strategy-7")
+
+    # the next legitimate retry re-reserves the SAME idempotency key
+    local_id = live_storage.reserve_and_prepare_submission(
+        "key-atomic", "strategy-7", "remote-x", draft, NOW.isoformat()
+    )
+    row = live_storage.conn.execute(
+        "SELECT status, remote_order_id, payload_json FROM orders WHERE id = ?",
+        (local_id,),
+    ).fetchone()
+    assert row["status"] == "pending_submit"
+    assert row["remote_order_id"] == "remote-x"
+    assert json.loads(row["payload_json"])["prepared_order_id"] == "remote-x"
+    assert live_storage.conn.execute(
+        "SELECT COUNT(*) FROM orders "
+        "WHERE idempotency_key = 'key-atomic'"
+    ).fetchone()[0] == 1  # exactly one durable row across both attempts
+
+
+# ── R1 review P1-1: generic halt must stay manual fail-closed ──────────────
+
+
+def test_i127_p1_generic_halt_never_auto_resolves_on_clean_sync(live_storage):
+    """A halt opened by the generic fail-closed branch (no
+    auto_reconcilable marker — e.g. RuntimeError("unclassified")) must
+    survive a perfectly clean bounded reconciliation pass: only the
+    #127 auto-reconcilable failure classes may auto-unhalt."""
+    operations = OperationsStorage(live_storage)
+    diagnostics = DiagnosticService(operations)
+    _open_halt(operations, auto_reconcilable=False)  # generic/unclassified
+    assert _halt_open(live_storage)
+
+    gateway = SyncGateway({})  # clean sync: nothing to reconcile
+    service = _sync_service(live_storage, gateway)
+
+    summary = service.sync(NOW + timedelta(minutes=5))
+
+    assert summary.incomplete_orders == 0
+    assert summary.attribution_errors == 0
+    assert _halt_open(live_storage)  # still manual fail-closed
+
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=10))
+    assert report["resolved"] is False
+    assert report["halt_open"] is True
+    assert report["auto_reconcilable"] is False
+    assert _halt_open(live_storage)
+    resolved_audits = live_storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events "
+        "WHERE kind = 'auto_execution_halt_auto_resolved'"
+    ).fetchone()[0]
+    assert resolved_audits == 0
+
+
+def test_i127_p1_tiered_halt_marker_resolves_clean_sync(live_storage):
+    """Counterpart: the same clean sync DOES resolve a halt carrying the
+    durable auto_reconcilable marker (the #127 failure classes)."""
+    operations = OperationsStorage(live_storage)
+    _open_halt(operations, auto_reconcilable=True)
+    assert _halt_open(live_storage)
+
+    service = _sync_service(live_storage, SyncGateway({}))
+    service.sync(NOW + timedelta(minutes=5))
+
+    assert not _halt_open(live_storage)
+
+
+# ── R1 review P1-2: durable unknown residue is the safety authority ────────
+
+
+def test_i127_p1_unknown_residue_blocks_policy_without_system_halt(
+    live_storage,
+):
+    """Crash window regression: mark_remote_unknown made the unknown
+    obligation durable, but the process died BEFORE the AutoExecutionService
+    system-halt upsert ran. The residue itself must fail-close the policy:
+    no unrelated candidate can be ELIGIBLE regardless of the system
+    diagnostic write ordering."""
+    from trader.auto_execution import AutoDecisionStatus
+
+    _seed_live_order(live_storage, 1, "remote-1")
+    operations = OperationsStorage(live_storage)
+    DiagnosticService(operations).mark_remote_unknown(
+        local_order_id=1, remote_order_id="remote-1", error="timeout", now=NOW
+    )
+
+    # crash BEFORE the system-halt upsert: no auto_execution_halted row
+    assert not _halt_open(live_storage)
+
+    decision = evaluate_auto_policy(
+        _config(), _snapshot(), live_storage, operations, NOW
+    )
+
+    assert decision.status is AutoDecisionStatus.HALTED
+    assert decision.reasons == (
+        "automatic trading is halted by an open diagnostic",
+    )
+
+
+def test_i127_p1_open_order_unknown_diagnostic_blocks_policy(live_storage):
+    """Same fail-closed authority via the open order-scope
+    remote_order_detail_unavailable diagnostic alone."""
+    from trader.auto_execution import AutoDecisionStatus
+
+    _seed_live_order(live_storage, 1, "remote-1")
+    operations = OperationsStorage(live_storage)
+    DiagnosticService(operations).mark_remote_unknown(
+        local_order_id=1, remote_order_id="remote-1", error="timeout", now=NOW
+    )
+    # reconcile the order status away from unknown_remote but leave the
+    # open remote-detail diagnostic: the diagnostic residue still blocks
+    live_storage.conn.execute(
+        "UPDATE orders SET status = 'live' WHERE id = 1"
+    )
+
+    decision = evaluate_auto_policy(
+        _config(), _snapshot(), live_storage, operations, NOW
+    )
+    assert decision.status is AutoDecisionStatus.HALTED
+
+
+def test_i127_p1_clean_book_keeps_policy_eligible(live_storage):
+    """No residue, no halt -> the residue checks do not over-block."""
+    from trader.auto_execution import AutoDecisionStatus
+
+    operations = OperationsStorage(live_storage)
+    decision = evaluate_auto_policy(
+        _config(), _snapshot(), live_storage, operations, NOW
+    )
+    assert decision.status is AutoDecisionStatus.ELIGIBLE
+
+
+def test_i127_p1_auto_unhalt_recheck_is_transactional_marker_and_aggregate(
+    live_storage,
+):
+    """The in-transaction authority: a marker halt with a live unknown
+    obligation cannot resolve (aggregate > 0 re-checked inside the
+    resolve transaction); once reconciliation clears the obligation the
+    same durable authority resolves the halt."""
+    _seed_live_order(live_storage, 1, "remote-1")
+    operations = OperationsStorage(live_storage)
+    diagnostics = DiagnosticService(operations)
+    diagnostics.mark_remote_unknown(
+        local_order_id=1, remote_order_id="remote-1", error="timeout", now=NOW
+    )
+    _open_halt(operations, auto_reconcilable=True)
+
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=5))
+    assert report["resolved"] is False
+    assert report["halt_open"] is True
+    assert report["aggregate_obligations"] == 2  # order + open diagnostic
+
+    # reconciliation proves the order cancelled and repairs local state
+    with live_storage.transaction() as conn:
+        conn.execute("UPDATE orders SET status = 'cancelled' WHERE id = 1")
+        conn.execute(
+            "UPDATE diagnostics SET status = 'resolved' "
+            "WHERE code = 'remote_order_detail_unavailable'"
+        )
+
+    report = diagnostics.try_auto_unhalt(now=NOW + timedelta(minutes=10))
+    assert report["resolved"] is True
+    assert not _halt_open(live_storage)

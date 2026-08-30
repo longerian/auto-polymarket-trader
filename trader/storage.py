@@ -160,6 +160,69 @@ class Storage:
             raise
         return int(cursor.lastrowid)
 
+    def reserve_and_prepare_submission(
+        self,
+        key: str,
+        strategy_id: str,
+        remote_order_id: str,
+        draft: OrderDraft,
+        created_at: str,
+    ) -> int:
+        """Issue #127 P0-2: atomic pre-POST local persistence.
+
+        The reserve INSERT and the prepared-order persistence happen in
+        ONE transaction. A failure of the prepared write (or a crash at
+        any point between them) rolls back the pending_submit row too,
+        so no durable half-reserved row can survive to block a later
+        retry via ``has_active_submission`` / the idempotency-key
+        uniqueness — the retry can re-reserve the same key and the
+        remote POST is attempted at most once per successful commit.
+        """
+        normalized_created_at = _normalize_timestamp(created_at)
+        try:
+            with self.transaction() as conn:
+                cursor = conn.execute(
+                    """
+                    INSERT INTO orders(
+                        idempotency_key, strategy_id, status, created_at,
+                        updated_at, payload_json
+                    ) VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        key,
+                        strategy_id,
+                        "pending_submit",
+                        normalized_created_at,
+                        normalized_created_at,
+                        "{}",
+                    ),
+                )
+                # built INSIDE the transaction: a payload failure rolls
+                # the reserve INSERT back with everything else
+                payload_json = _prepared_order_payload(remote_order_id, draft)
+                conn.execute(
+                    """
+                    UPDATE orders
+                    SET status = 'pending_submit', remote_order_id = ?,
+                        payload_json = ?, updated_at = ?
+                    WHERE id = ?
+                    """,
+                    (
+                        remote_order_id,
+                        payload_json,
+                        normalized_created_at,
+                        int(cursor.lastrowid),
+                    ),
+                )
+        except sqlite3.IntegrityError as exc:
+            existing = self.conn.execute(
+                "SELECT 1 FROM orders WHERE idempotency_key = ?", (key,)
+            ).fetchone()
+            if existing is not None:
+                raise DuplicateSubmission(key) from exc
+            raise
+        return int(cursor.lastrowid)
+
     def save_market_snapshot(
         self, market: FootballMarket, captured_at: datetime
     ) -> int:
@@ -481,25 +544,11 @@ class Storage:
         draft: OrderDraft,
         updated_at: str,
     ) -> None:
-        payload = {
-            "prepared_order_id": remote_order_id,
-            "token_id": draft.token_id,
-            "side": draft.side,
-            "price": str(draft.price),
-            "size": str(draft.size),
-            "max_loss": str(draft.max_loss),
-            "expires_at": (
-                _normalize_timestamp(draft.expires_at)
-                if draft.expires_at is not None
-                else None
-            ),
-            "execution_mode": draft.execution_mode.value,
-        }
         self.update_order(
             local_id,
             status="pending_submit",
             remote_order_id=remote_order_id,
-            payload_json=json.dumps(payload, sort_keys=True, separators=(",", ":")),
+            payload_json=_prepared_order_payload(remote_order_id, draft),
             updated_at=_parse_timestamp(updated_at),
         )
 
@@ -1822,6 +1871,30 @@ def _normalize_timestamp(value: datetime | str) -> str:
     else:
         parsed = value
     return _utc_datetime(parsed).isoformat().replace("+00:00", "Z")
+
+
+def _prepared_order_payload(remote_order_id: str, draft: OrderDraft) -> str:
+    """Canonical prepared-order payload JSON (issue #127 P0-2).
+
+    Module-level so the atomic ``reserve_and_prepare_submission``
+    transaction and the legacy ``mark_order_prepared`` share one
+    serialization authority.
+    """
+    payload = {
+        "prepared_order_id": remote_order_id,
+        "token_id": draft.token_id,
+        "side": draft.side,
+        "price": str(draft.price),
+        "size": str(draft.size),
+        "max_loss": str(draft.max_loss),
+        "expires_at": (
+            _normalize_timestamp(draft.expires_at)
+            if draft.expires_at is not None
+            else None
+        ),
+        "execution_mode": draft.execution_mode.value,
+    }
+    return json.dumps(payload, sort_keys=True, separators=(",", ":"))
 
 
 def _optional_text(value: Any) -> str | None:

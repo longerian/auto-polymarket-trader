@@ -472,15 +472,34 @@ class ExecutionService:
         # remote side effect can exist.
         try:
             prepared = self.live.prepare_gtd(draft)
-            local_id = self.storage.reserve_submission(
-                idempotency_key(draft), strategy_id, now.isoformat()
+            # Issue #127 P0-2: reserve + prepared persistence is ONE atomic
+            # local transaction on real Storage — a prepared-write failure
+            # rolls the pending_submit row back too, so no durable half-
+            # reserved row survives to deadlock the next T-2 retry
+            # (has_active_submission / idempotency-key uniqueness).
+            # Legacy two-step storages (paper path / test fakes without
+            # the atomic surface) keep the previous behavior.
+            reserve_and_prepare = getattr(
+                self.storage, "reserve_and_prepare_submission", None
             )
-            self.storage.mark_order_prepared(
-                local_id,
-                prepared.order_id,
-                draft,
-                now.isoformat(),
-            )
+            if reserve_and_prepare is not None:
+                local_id = reserve_and_prepare(
+                    idempotency_key(draft),
+                    strategy_id,
+                    prepared.order_id,
+                    draft,
+                    now.isoformat(),
+                )
+            else:
+                local_id = self.storage.reserve_submission(
+                    idempotency_key(draft), strategy_id, now.isoformat()
+                )
+                self.storage.mark_order_prepared(
+                    local_id,
+                    prepared.order_id,
+                    draft,
+                    now.isoformat(),
+                )
         except ExecutionRejected:
             raise
         except Exception as exc:

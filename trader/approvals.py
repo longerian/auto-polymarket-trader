@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from trader.diag_log import log_operation_failure
 from trader.execution import (
     ExecutionRejected,
+    PreSubmissionFailure,
     RemoteConfirmedLocalFailure,
     SafeOperatorError,
     StrategyPreflightReport,
@@ -194,9 +195,23 @@ class ApprovalService:
             approval_id = self.operations.claim_approval(
                 workflow_id, strategy_id, fingerprint, phrase, now
             )
-        except Exception:
+        except ExecutionRejected:
             self._prepared.pop(key, None)
             raise
+        except Exception as exc:
+            # Issue #127 P0-1: the claim happens strictly BEFORE
+            # ExecutionService.execute() — before any order row is
+            # created and before post_prepared_gtd can be attempted —
+            # so a DB/network failure here is PROVEN pre-submit (remote
+            # side effect = 0 by construction). The boundary owner
+            # (ApprovalService) classifies it PreSubmissionFailure so
+            # AutoExecutionService never mistakes it for a remote
+            # side-effect failure and opens the system auto halt.
+            self._prepared.pop(key, None)
+            raise PreSubmissionFailure(
+                "pre-submission failure: approval claim failed before "
+                "any execution attempt"
+            ) from exc
 
         def guard(preflight: StrategyPreflightReport) -> None:
             current = self._snapshot_from_preflight(

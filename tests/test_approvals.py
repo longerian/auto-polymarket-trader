@@ -9,6 +9,7 @@ from pydantic import ValidationError
 from trader.approvals import ApprovalService, ApprovalSnapshot, approval_fingerprint
 from trader.execution import (
     ExecutionRejected,
+    PreSubmissionFailure,
     RemoteConfirmedLocalFailure,
     StrategyPreflightReport,
 )
@@ -548,7 +549,10 @@ def test_existing_terminal_fingerprint_cannot_post_again(
     )
     fake_operations.approvals[approval_id]["status"] = terminal_status
 
-    with pytest.raises(ValueError, match=f"already {terminal_status}"):
+    # Issue #127 P0-1: claim-phase failures are now classified by the
+    # boundary owner as PreSubmissionFailure (proven pre-POST, no system
+    # halt); the underlying duplicate-approval cause chain is preserved.
+    with pytest.raises(PreSubmissionFailure) as caught:
         approval_service.approve_and_execute(
             "wf-1",
             "strategy-1",
@@ -556,6 +560,9 @@ def test_existing_terminal_fingerprint_cannot_post_again(
             "批准当前策略",
             NOW + timedelta(seconds=5),
         )
+
+    assert isinstance(caught.value.__cause__, ValueError)
+    assert f"already {terminal_status}" in str(caught.value.__cause__)
 
     assert fake_execution.post_count == 0
 
