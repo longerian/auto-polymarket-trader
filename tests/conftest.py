@@ -35,3 +35,17 @@ def mock_fresh_eval(monkeypatch):
         "trader.promotion_executor._run_fresh_canonical_evaluation",
         lambda *a, **kw: _fixture_report,
     )
+
+
+# --- issue #119: hard test isolation from the live runtime DB ---------------
+#
+# Every test gets a per-test DB override via AUTO_POLYMARKET_DB_PATH pointing
+# at tmp_path/data/trader.db. Subprocesses launched by tests inherit it
+# through os.environ. Explicit db_path=... arguments still win; a second
+# fail-closed guard in Storage.open refuses the live repo DB in test mode.
+
+@pytest.fixture(autouse=True)
+def _isolated_db_path(tmp_path, monkeypatch):
+    env_db = tmp_path / "data" / "trader.db"
+    monkeypatch.setenv("AUTO_POLYMARKET_DB_PATH", str(env_db))
+    yield env_db

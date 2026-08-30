@@ -81,7 +81,13 @@ def test_dashboard_command_uses_loopback_defaults(monkeypatch) -> None:
     )
 
     assert cli.main(["dashboard"], app=None) == 0
-    assert calls == [(Path("data/trader.db"), "127.0.0.1", 8765)]
+    # issue #119: under pytest the DB default resolves through the
+    # AUTO_POLYMARKET_DB_PATH override, never the live data/trader.db.
+    import os
+
+    assert calls == [
+        (Path(os.environ["AUTO_POLYMARKET_DB_PATH"]), "127.0.0.1", 8765)
+    ]
 
 
 def test_sync_summary_displays_reconciliation_health() -> None:

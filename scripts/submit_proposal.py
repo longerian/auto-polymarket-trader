@@ -28,6 +28,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trader.config import StrategyLifecycle, load_config  # noqa: E402
+from trader.dbpaths import resolve_db_path  # noqa: E402
 from trader.evidence_watermark import (  # noqa: E402
     record_artifact_seen,
     record_proposal,
@@ -115,7 +116,7 @@ def _authoritative_league_samples(
 def submit_proposal(
     proposal_path: Path,
     config_path: str | Path = "config.toml",
-    db_path: str | Path = "data/trader.db",
+    db_path: str | Path | None = None,
     *,
     dry_run: bool = False,
     receipts_dir: Path | None = None,
@@ -132,6 +133,10 @@ def submit_proposal(
         shadow_version (str or None)
         experiment_id (str or None)
     """
+    # Issue #119: never default to the live runtime DB; the canonical
+    # resolver honors AUTO_POLYMARKET_DB_PATH (pytest tmp override).
+    db_path = resolve_db_path(db_path)
+
     # ── Activation-safety default-off guard (P0-5) ───────────────────
     if not _is_evolution_enabled():
         return {
@@ -353,7 +358,7 @@ def main() -> int:
     )
     parser.add_argument("--proposal", required=True, type=Path)
     parser.add_argument("--config", default="config.toml")
-    parser.add_argument("--db", default="data/trader.db", type=Path)
+    parser.add_argument("--db", default=None, type=Path)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--receipts-dir", type=Path, default=None)
     parser.add_argument("--lock-dir", type=Path, default=None)

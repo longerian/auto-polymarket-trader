@@ -102,6 +102,9 @@ def reconcile(
 
     import sqlite3
 
+    from trader.dbpaths import guard_live_db
+
+    guard_live_db(db_path)
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     rows = conn.execute(
@@ -236,7 +239,7 @@ def apply_backfill(*args, **kwargs):  # pragma: no cover
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--db", type=Path, default=PROJECT_ROOT / "data/trader.db")
+    parser.add_argument("--db", type=Path, default=None)
     parser.add_argument(
         "--bench-dir", type=Path,
         default=PROJECT_ROOT / "data/research-bench",
@@ -249,7 +252,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     # #100 final resolution plan §1: strictly read-only — no apply path.
-    result = reconcile(args.db, args.bench_dir, args.state)
+    import os
+
+    from trader.dbpaths import DB_PATH_ENV
+
+    env_db = os.environ.get(DB_PATH_ENV)
+    db_path = args.db or (Path(env_db) if env_db else PROJECT_ROOT / "data/trader.db")
+    result = reconcile(db_path, args.bench_dir, args.state)
 
     out = json.dumps(result, ensure_ascii=False, indent=2)
     if args.output:

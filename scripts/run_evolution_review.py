@@ -33,6 +33,7 @@ from trader.evidence_watermark import (  # noqa: E402
     DEFAULT_WATERMARK_PATH,
 )
 from trader.delegation import persist_evolution_snapshot  # noqa: E402
+from trader.dbpaths import resolve_db_path  # noqa: E402
 from trader.evolution_evidence import collect_evidence  # noqa: E402
 from trader.proposal_budget import MIN_RESOLVED_SAMPLES  # noqa: E402
 
@@ -57,7 +58,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Collect structured evidence for evolution review."
     )
-    parser.add_argument("--db", default="data/trader.db", type=Path)
+    parser.add_argument("--db", default=None, type=Path)
     parser.add_argument("--config", default="config.toml")
     parser.add_argument("--output", type=Path)
     parser.add_argument(
@@ -85,7 +86,7 @@ def main() -> int:
         print(rendered, end="")
         return 0
 
-    evidence = collect_evidence(args.db, args.config)
+    evidence = collect_evidence(resolve_db_path(args.db), args.config)
 
     # Add evolution review metadata with watermark-based trigger check
     resolved = evidence.get("resolved_sample_count", 0)

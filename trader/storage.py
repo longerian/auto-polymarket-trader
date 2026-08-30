@@ -79,6 +79,9 @@ class Storage:
 
     @classmethod
     def open(cls, path: Path) -> "Storage":
+        from .dbpaths import guard_live_db
+
+        guard_live_db(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(path)
         conn.execute("PRAGMA foreign_keys = ON")

@@ -124,7 +124,10 @@ def _collect_strategy_performance(
     config: AppConfig,
 ) -> list[dict[str, Any]]:
     """Collect per-strategy/version performance from the DB."""
+    from .dbpaths import guard_live_db
+
     db = Path(db_path)
+    guard_live_db(db)  # before exists() so a missing live path still fails closed
     if not db.exists():
         return []
 
@@ -443,7 +446,10 @@ def _count_resolved_samples(
     per (market, phase, definition, mode, is_baseline)) so fingerprint
     siblings cannot push the evidence watermark past its threshold.
     """
+    from .dbpaths import guard_live_db
+
     db = Path(db_path)
+    guard_live_db(db)  # before exists() so a missing live path still fails closed
     if not db.exists():
         return 0
 
