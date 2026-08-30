@@ -832,6 +832,7 @@ class CodexTraderApp:
         budget_seconds: int,
         run_started_at_epoch: float | None = None,
         whole_run_budget_seconds: int | None = None,
+        candidate_key: str | None = None,
     ) -> dict[str, Any]:
         """Issue #96: deterministically run the k3-on T-24 delegation
         batch for one workflow. This is the structural replacement for
@@ -839,7 +840,20 @@ class CodexTraderApp:
         cron session invokes this command instead of researching the
         candidates itself; every batch_keys candidate goes through a
         polymarket-specialist spawn with durable ledger accounting.
-        k3-off workflows are refused (legacy prompt path unchanged)."""
+        k3-off workflows are refused (legacy prompt path unchanged).
+
+        Issue #121: ``candidate_key`` narrows the dispatch to exactly
+        ONE manifest candidate — the sanctioned single-candidate
+        catch-up producer for the T-2 dispatcher's
+        ``required_action=research_t24`` branch. The dispatcher session
+        must never write ``research/<candidate>.json`` directly (such
+        writes are quarantined by the #112/#114 routing validator); it
+        calls this entry instead, which routes through the SAME
+        ``delegate_t24_candidate()`` envelope/staging/validate/promote
+        lifecycle as the batch path — no duplicated producer logic.
+        Producer failure/timeout/budget leaves the candidate pending
+        for the next occurrence; a candidate that is already completed
+        is a no-op."""
 
         from trader.k3_dispatch import (
             T24_DELEGATION_PHASE,
@@ -938,6 +952,88 @@ class CodexTraderApp:
                 f"workflow {wf} has no prepared T24 manifest"
             )
 
+        # Issue #121: single-candidate catch-up mode — the sanctioned
+        # producer entry for the T-2 dispatcher's research_t24 branch.
+        # Binds (workflow, manifest run) + candidate_key exactly like
+        # the batch path; unknown keys fail closed.
+        if candidate_key is not None:
+            if candidate_key not in by_key:
+                raise LookupError(
+                    f"candidate {candidate_key!r} not in the prepared "
+                    f"T24 manifest of workflow {wf}"
+                )
+            # Issue #121 R1 P0 (review 5059860755): decide by REAL
+            # checkpoint state, never by batch membership —
+            # ``view.batch_keys`` is only the bounded unfinished
+            # occurrence batch (first SCAN_RESEARCH_BATCH_LIMIT of
+            # ``remaining_keys``), so a deferred candidate can still
+            # miss the T-24 batch and be in ``remaining_keys`` but NOT
+            # in ``batch_keys``. Treating "not in batch_keys" as
+            # already_completed never converges for the 9th/10th
+            # still-missing candidate (the exact #121 incident).
+            if candidate_key in view.completed_keys:
+                # already completed (receipt + artifact): no-op, never
+                # re-research a checkpointed candidate.
+                return {
+                    "command": "k3-dispatch",
+                    "workflow_id": wf,
+                    "manifest_run_id": run_id,
+                    "candidate_key": candidate_key,
+                    "batch_keys": [candidate_key],
+                    "already_completed": True,
+                    "budget_guard": {
+                        "run_started_at_epoch": run_started_at_epoch,
+                        "whole_run_budget_seconds": (
+                            whole_run_budget_seconds
+                            if whole_run_budget_seconds is not None
+                            else 1800
+                        ),
+                        "stopped_reason": None,
+                        "stopped_at_candidate": None,
+                        "remaining_seconds_at_stop": None,
+                    },
+                    "quarantined": quarantined,
+                    "reconciled": reconciled,
+                    "marker_repaired": marker_repaired,
+                    "results": [],
+                    "remote_writes_allowed": False,
+                }
+            if candidate_key in view.malformed_keys:
+                # fail closed: a malformed prior artifact means
+                # investigate, never silently re-research it.
+                raise ValueError(
+                    f"candidate {candidate_key!r} has malformed prior "
+                    "T-24 research — fail closed (investigate the "
+                    "artifact; single-candidate dispatch never re-does "
+                    "a malformed candidate)"
+                )
+            if candidate_key in view.window_closed_keys:
+                # fail closed: past the kickoff-relative usable window
+                # (kickoff − 60s), the expired semantics apply — no spawn.
+                raise ValueError(
+                    f"candidate {candidate_key!r} T-24 usable window is "
+                    "closed (kickoff − 60s passed) — expired semantics, "
+                    "no single-candidate dispatch"
+                )
+            if candidate_key not in view.remaining_keys:
+                raise LookupError(
+                    f"candidate {candidate_key!r} is not in an "
+                    "unfinished T-24 state of workflow "
+                    f"{wf} — refusing to dispatch"
+                )
+            # Sanctioned catch-up override (#121): the candidate is in
+            # ``remaining_keys`` with its usable window still open, so
+            # single-candidate dispatch is allowed EVEN IF it is not in
+            # the current bounded ``batch_keys`` (e.g. the 9th/10th
+            # still-missing candidate). The base batch limit and the
+            # batch dispatch's ``view.batch_keys`` semantics are
+            # unchanged; this single key still goes through the same
+            # manifest binding, usable window, budget, and
+            # receipt/provenance/schema guards below.
+            batch_keys = [candidate_key]
+        else:
+            batch_keys = list(view.batch_keys)
+
         results: list[dict[str, Any]] = []
 
         def _budget_probe() -> float | None:
@@ -962,7 +1058,7 @@ class CodexTraderApp:
             "stopped_at_candidate": None,
             "remaining_seconds_at_stop": None,
         }
-        for key in view.batch_keys:
+        for key in batch_keys:
             # Issue #116: whole-run budget guard — checked BEFORE each
             # NEW T-24 delegation. remaining < 240s (or estimation
             # unavailable -> fail closed) stops starting new
@@ -1064,7 +1160,8 @@ class CodexTraderApp:
             "command": "k3-dispatch",
             "workflow_id": wf,
             "manifest_run_id": run_id,
-            "batch_keys": list(view.batch_keys),
+            "candidate_key": candidate_key,
+            "batch_keys": batch_keys,
             "budget_guard": budget_guard,
             "quarantined": quarantined,
             "reconciled": reconciled,
@@ -2685,6 +2782,17 @@ def _build_parser() -> argparse.ArgumentParser:
             "lockstep with the production scan cron timeoutSeconds)"
         ),
     )
+    k3_dispatch_parser.add_argument(
+        "--candidate-key",
+        default=None,
+        help=(
+            "issue #121: single-candidate catch-up mode — dispatch ONLY "
+            "this manifest candidate through the sanctioned "
+            "envelope/staging/validate/promote producer (the T-2 "
+            "dispatcher research_t24 path); never a direct authoritative "
+            "write"
+        ),
+    )
     k3_dispatch_parser.add_argument("--json", action="store_true")
 
     diagnostics = subcommands.add_parser(
@@ -2866,6 +2974,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             budget_seconds=args.budget_seconds,
             run_started_at_epoch=args.run_started_at_epoch,
             whole_run_budget_seconds=args.whole_run_budget_seconds,
+            candidate_key=args.candidate_key,
         )
     if args.command == "scan-note":
         return app.scan_note(
