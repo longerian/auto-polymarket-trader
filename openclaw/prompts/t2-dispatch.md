@@ -28,14 +28,23 @@
    - 预算自检仅适用于 research 分支；auto-execute 终态仍按 session_action stop 契约执行
    - 使用任务返回的 prompt 与 command（只读的 candidate-scoped daily-run 循环；
      command 自带 --claim-token，逐字使用，绝不自行截断/改写/省略该参数）
-   - **T-24 追补分支（Issue #54 R3）**：若某次输出 required_action ==
-     research_t24，说明该候选的 T-24 研究缺失（被有界 base batch 延迟，
-     T-2 窗口先于下一个 base 槽位开启）：把该候选的 T-24 研究写入该
-     workflow 已有的 research/<candidate>.json checkpoint（research_dir 见
-     输出 artifacts，可用 python trader.py scan-progress --json 复核），
-     重跑同一命令让 finalize_t24 覆盖其 digest，然后继续正常 T-2 阶梯。
-     此时 durable 行为 running（非终态），同一 session 内不得再次调用
-     t2-dispatch
+   - **T-24 追补分支（Issue #54 R3；#121 起改走 sanctioned producer）**：
+     若某次输出 required_action == research_t24，说明该候选的 T-24
+     研究缺失（被有界 base batch 延迟，T-2 窗口先于下一个 base
+     槽位开启）：**绝不自行把 T-24 研究直接写入
+     research/<candidate>.json**（直接 authoritative 写入会被
+     #112/#114 routing validator quarantine 到 .routing-violations/）。
+     唯一合法通道是单候选 sanctioned producer：
+     `python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json`
+     （envelope → specialist staging → schema/provenance 校验 →
+     原子 promote，与 batch dispatch 同一 delegate_t24_candidate
+     生命周期）。promote 成功后重跑同一 daily-run 命令让 finalize_t24
+     覆盖其 digest，然后继续正常 T-2 阶梯。producer 失败 / 超时 /
+     预算不足（含 budget_guard stopped）：保持候选 pending 留待下一
+     occurrence 重试，报告 blocker，绝不伪造 research 成功，也绝不
+     改走直接写文件。此时 durable 行为 running（非终态），同一
+     session 内不得再次调用 t2-dispatch（producer 成功路径除外：
+     promote 后继续同一 session 的 daily-run 循环）
    - 完成 T-2 research source ladder，写 research JSON，rerun 同一命令直到
      approve_trade / 终态 no_trade / blocker
    - **K3 selective escalation（issue #77 Phase 4 §7.2，default-off）**：

@@ -117,13 +117,26 @@ recheck is recorded.
 The dispatcher occurrence must drive the returned state machine to a terminal
 read-only decision. After the first command, if `required_action` is
 `research_t24`, this candidate's T-24 research is missing (it was deferred by a
-bounded base batch whose T-2 window opened before the next base slot): write
-its `research/<candidate>.json` into the workflow's existing T-24 research
-directory (`artifacts.research_dir`; verify via `scan-progress`), rerun the same
-command so `finalize_t24` covers its digest, and only then continue the ladder
-below — the durable row stays non-terminal `running`, so the same dispatcher
-session keeps working the same claimed row and must not re-invoke
-`t2-dispatch`. If `required_action` is `research_t2`, read the returned scoped
+bounded base batch whose T-2 window opened before the next base slot): the
+dispatcher session must NEVER write `research/<candidate>.json` directly —
+direct authoritative writes are quarantined into `.routing-violations/` by the
+#112/#114 routing validator. The only sanctioned channel is the
+single-candidate catch-up producer:
+
+```text
+python trader.py k3-dispatch --workflow <workflow-id> --candidate-key <key> --run-started-at-epoch <epoch> --json
+```
+
+which routes through the SAME `delegate_t24_candidate()` envelope →
+specialist staging → schema/provenance validation → atomic promote lifecycle
+as the batch dispatch (issue #121). After a successful promote, rerun the same
+command so `finalize_t24` covers its digest, then continue the ladder below.
+If the producer fails, times out, or reports an insufficient budget, leave the
+candidate pending for the next occurrence (retryable durable checkpoint),
+report the blocker, and never fabricate research success. The durable row
+stays non-terminal `running`, so the same dispatcher session keeps working the
+same claimed row and must not re-invoke `t2-dispatch`. If `required_action` is
+`research_t2`, read the returned scoped
 candidate, research brief, and template; complete the candidate's local-language
 source ladder; write the exact research JSON; and rerun the same command. Do not stop merely because preparation created a
 template. Continue until the result is `approve_trade`, a terminal
