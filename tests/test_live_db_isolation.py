@@ -97,18 +97,88 @@ def test_guard_noop_in_production_mode(monkeypatch):
     guard_live_db(Path("data/trader.db"))
 
 
-def test_cli_subprocess_inherits_tmp_db_override(tmp_path):
-    # A pytest-launched subprocess running the real CLI entrypoint must
-    # inherit AUTO_POLYMARKET_DB_PATH and never touch the live DB.
+PROPOSAL_JSON = {
+    "proposal_schema_version": 1,
+    "proposal_id": "i119-isolation-probe",
+    "strategy_key": "football_1x2_bounded_loss",
+    "base_version": "1.1.1",
+    "hypothesis": "probe hypothesis for db isolation regression",
+    "falsification": "probe falsification",
+    "changes": {"minimum_top_probability": "0.38"},
+    "evidence": {"resolved_sample_count": 42, "references": []},
+    "created_at": "2026-08-30T00:00:00Z",
+    "source": "test",
+}
+
+
+def _enable_evolution_sentinel(sp, tmp_path):
+    sentinel = tmp_path / "data" / "evolution" / ".enabled"
+    sentinel.parent.mkdir(parents=True, exist_ok=True)
+    sentinel.touch()
+    sp.ENABLED_SENTINEL = sentinel
+
+
+def test_submit_proposal_real_path_defaults_to_tmp_db(tmp_path, monkeypatch):
+    """The exact #119 incident path: tests/test_submit_proposal.py ->
+    scripts.submit_proposal.submit_proposal() with NO explicit db_path.
+    It must resolve the conftest env override (tmp DB), never the live DB."""
+    import scripts.submit_proposal as sp
+
+    _enable_evolution_sentinel(sp, tmp_path)
+    proposal = tmp_path / "proposal.json"
+    import json
+
+    proposal.write_text(json.dumps(PROPOSAL_JSON))
+
+    captured: dict[str, str] = {}
+
+    def _capture(db_path, config_path, strategy_key):
+        captured["db"] = str(Path(db_path).resolve())
+        return 0
+
+    monkeypatch.setattr(sp, "_authoritative_resolved_count", _capture)
+    sp.submit_proposal(proposal, dry_run=True)
+    assert Path(captured["db"]) == Path(os.environ[DB_PATH_ENV]).resolve()
+    assert captured["db"] != live_db_path()
+
+
+def test_submit_proposal_real_path_refuses_explicit_live_db(tmp_path, monkeypatch):
+    """Same real path, but an explicit live db_path must fail closed."""
+    import scripts.submit_proposal as sp
+
+    _enable_evolution_sentinel(sp, tmp_path)
+    proposal = tmp_path / "proposal.json"
+    import json
+
+    proposal.write_text(json.dumps(PROPOSAL_JSON))
+    with pytest.raises(LiveDatabaseAccessError):
+        sp.submit_proposal(proposal, db_path="data/trader.db", dry_run=True)
+
+
+def test_real_entrypoint_subprocess_consumes_env_override(tmp_path):
+    """A pytest-launched subprocess running the REAL submit_proposal
+    entrypoint (no explicit --db) must resolve the inherited env override."""
+    import json
+
+    proposal = tmp_path / "proposal.json"
+    proposal.write_text(json.dumps(PROPOSAL_JSON))
     script = (
-        "import sys; sys.path.insert(0, '.'); "
-        "from trader.storage import Storage; from pathlib import Path; "
-        "import os; s = Storage.open(Path(os.environ['"
-        + DB_PATH_ENV
-        + "'])); s.close()"
+        "import sys, os, json\n"
+        "sys.path.insert(0, '.')\n"
+        "from pathlib import Path\n"
+        "import scripts.submit_proposal as sp\n"
+        "sp.ENABLED_SENTINEL = Path(sys.argv[1]) / 'data/evolution/.enabled'\n"
+        "sp.ENABLED_SENTINEL.parent.mkdir(parents=True, exist_ok=True)\n"
+        "sp.ENABLED_SENTINEL.touch()\n"
+        "captured = {}\n"
+        "sp._authoritative_resolved_count = (\n"
+        "    lambda db, cfg, k: (captured.__setitem__('db', str(db)), 0)[1]\n"
+        ")\n"
+        "sp.submit_proposal(Path(sys.argv[2]), dry_run=True)\n"
+        "print('DBCAP=' + captured.get('db', 'MISSING'))\n"
     )
     result = subprocess.run(
-        [sys.executable, "-c", script],
+        [sys.executable, "-c", script, str(tmp_path), str(proposal)],
         cwd=Path(__file__).resolve().parents[1],
         env=os.environ.copy(),
         capture_output=True,
@@ -116,4 +186,8 @@ def test_cli_subprocess_inherits_tmp_db_override(tmp_path):
         timeout=120,
     )
     assert result.returncode == 0, result.stderr
-    assert Path(os.environ[DB_PATH_ENV]).exists()
+    line = [ln for ln in result.stdout.splitlines() if ln.startswith("DBCAP=")]
+    assert line, result.stdout + result.stderr
+    assert Path(line[0][len("DBCAP="):]).resolve() == Path(
+        os.environ[DB_PATH_ENV]
+    ).resolve()

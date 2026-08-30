@@ -182,6 +182,9 @@ def discover_pending_judge_cases(
                 "(use --bootstrap-state for a fresh install)"
             )
 
+    from trader.dbpaths import guard_live_db
+
+    guard_live_db(db_path)
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     try:
@@ -308,7 +311,7 @@ def main() -> int:
     parser.add_argument(
         "--db",
         type=Path,
-        default=Path("data/trader.db"),
+        default=None,
         help="Path to trader.db (default: data/trader.db)",
     )
     parser.add_argument(
@@ -349,8 +352,11 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if not args.db.exists():
-        print(f"ERROR: DB not found: {args.db}", file=sys.stderr)
+    from trader.dbpaths import resolve_db_path
+
+    db_path = resolve_db_path(args.db)
+    if not db_path.exists():
+        print(f"ERROR: DB not found: {db_path}", file=sys.stderr)
         return 1
 
     # Default completion state path
@@ -360,7 +366,7 @@ def main() -> int:
 
     try:
         discovered = discover_pending_judge_cases(
-            args.db, args.judges_dir,
+            db_path, args.judges_dir,
             template_version=args.template_version,
             completion_state_path=completion_state,
             fail_closed_on_state_error=not args.bootstrap_state,
