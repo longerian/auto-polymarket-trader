@@ -376,12 +376,17 @@ def build_t2_directive(
         "never approve or execute it."
     )
     auto_tail = (
-        "If an exact approval snapshot is produced, run only `python trader.py "
+        "If an exact approval snapshot is produced, run only the exact "
+        "`auto_execute_command` emitted in the candidate-scoped daily-run "
+        "output payload (it carries the ORIGINAL `--claim-token` handed to "
+        "this worker at t2-dispatch claim time; never drop or re-derive the "
+        "token). If that payload field is absent, run `python trader.py "
         f"daily-auto-execute --workflow {workflow_id} --market {market_id} "
-        "--json`. Never call execute or daily-approve from automation. The "
-        "dedicated command must return eligible and an order id before this "
-        "task may report an automatic submission. For manual_review, display "
-        "the exact snapshot and request `批准当前策略`; for disabled, rejected, "
+        "--json` only for a flow without a durable T-2 occurrence. Never "
+        "call execute or daily-approve from automation. The dedicated "
+        "command must return eligible and an order id before this task may "
+        "report an automatic submission. For manual_review, display the "
+        "exact snapshot and request `批准当前策略`; for disabled, rejected, "
         "halted, or any error, perform no remote mutation and report the reason."
     )
     execution_boundary = (
@@ -1748,10 +1753,41 @@ def _requeue_retryable_t2_in_transaction(
     if directive.kind is not AutomationKind.T2 or directive.market_id is None:
         raise ValueError("retryable requeue requires a T-2 directive")
     now = now.astimezone(UTC)
+    # Issue #127 R3 review P0-4: ownership CAS and missed check run
+    # BEFORE any retry-gate side effect (network_retries write). A stale
+    # worker whose CAS misses must leave the newer owner's row completely
+    # untouched — no lease release, no retry-not-before gate.
+    row = conn.execute(
+        "SELECT id, status, claimed_at, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    if row is None:
+        # The occurrence ran without a prior durable row (e.g. a manual
+        # candidate-scoped run): create fresh retryable scheduled work.
+        return record_automation_result_in_transaction(
+            operations,
+            conn,
+            run_id=run_id,
+            directive=directive,
+            status="scheduled",
+            finding=finding,
+            now=now,
+        )
+    if str(row["status"]) == "missed":
+        # Reconciliation already failed this occurrence closed (e.g.
+        # the claim lease expired past the usable window); the
+        # fail-closed decision of the durable authority stands.
+        return str(row["id"])
+    if (
+        expected_claimed_at is not None
+        and str(row["claimed_at"] or "") != expected_claimed_at
+    ):
+        return None
     # Issue #35: persist the durable retry-not-before gate keyed by the
-    # exact automation run id. The fixed t2-dispatcher consults this
-    # gate atomically inside its claim transaction; the next claim is
-    # only possible once the cross-occurrence backoff window elapses.
+    # exact automation run id — only AFTER the ownership CAS succeeded.
+    # The fixed t2-dispatcher consults this gate atomically inside its
+    # claim transaction; the next claim is only possible once the
+    # cross-occurrence backoff window elapses.
     from trader.net_recovery import persist_retry_later
 
     persist_retry_later(
@@ -1778,36 +1814,6 @@ def _requeue_retryable_t2_in_transaction(
             "run_id": run_id,
         },
     )
-    row = conn.execute(
-        "SELECT id, status, claimed_at, finding_json FROM automation_runs WHERE id = ?",
-        (run_id,),
-    ).fetchone()
-    if row is None:
-        # The occurrence ran without a prior durable row (e.g. a manual
-        # candidate-scoped run): create fresh retryable scheduled work.
-        return record_automation_result_in_transaction(
-            operations,
-            conn,
-            run_id=run_id,
-            directive=directive,
-            status="scheduled",
-            finding=finding,
-            now=now,
-        )
-    if str(row["status"]) == "missed":
-        # Reconciliation already failed this occurrence closed (e.g.
-        # the claim lease expired past the usable window); the
-        # fail-closed decision of the durable authority stands.
-        return str(row["id"])
-    if (
-        expected_claimed_at is not None
-        and str(row["claimed_at"] or "") != expected_claimed_at
-    ):
-        # Issue #127 review P0-3: claim-ownership CAS — the caller
-        # measured this row under a specific claim stamp; a different
-        # stamp means a newer dispatcher tick owns the row now. Never
-        # release or mutate the newer owner's lease.
-        return None
     existing = _finding(str(row["finding_json"]))
     preserved = {
         key: existing[key]
@@ -1837,8 +1843,10 @@ def finalize_auto_execute_t2_tail(
     outcome: Literal["completed", "failed", "requeue_retryable"],
     finding: dict[str, object],
     now: datetime,
+    expected_claimed_at: str | None = None,
 ) -> str | None:
-    """Issue #127 review P0-3: terminal authority for the auto-execute tail.
+    """Issue #127 review P0-3 / R3 review P0-4: terminal authority for the
+    auto-execute tail.
 
     With auto-execute enabled, the durable T-2 row stays non-terminal
     ``running`` when daily-run reaches the approval gate (see
@@ -1857,11 +1865,17 @@ def finalize_auto_execute_t2_tail(
       failure_count/backoff, claim lease released) and the next dispatcher
       tick can reclaim it.
 
-    Ownership CAS: inside ONE BEGIN IMMEDIATE transaction the row is
-    re-read and the update only fires while it is still the ``running``
-    occurrence this lane measured (same claim stamp). A stale worker or a
-    newer dispatcher tick owning the row makes the finalize a no-op
-    (returns ``None``) — never overwrite another lane's tail.
+    Ownership CAS (R3 review P0-4): ``expected_claimed_at`` is the claim
+    stamp from the caller's ORIGINAL t2-dispatch claim token — never a
+    stamp re-read from the live row inside this helper. Inside ONE
+    BEGIN IMMEDIATE transaction the row is re-read and the update only
+    fires while it is still the ``running`` occurrence carrying exactly
+    that claim stamp (``WHERE id = ? AND status = 'running' AND
+    claimed_at = ?`` semantics). A stale worker presenting an old token,
+    a newer dispatcher tick that reclaimed the row, or an already-
+    terminal row makes the finalize a no-op (returns ``None``) — never
+    adopt the current stamp, never overwrite another lane's tail, never
+    leave retry-gate side effects.
     """
     if now.tzinfo is None or now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
@@ -1873,15 +1887,23 @@ def finalize_auto_execute_t2_tail(
             "SELECT id, status, claimed_at FROM automation_runs WHERE id = ?",
             (run_id,),
         ).fetchone()
-        if row is not None and str(row["status"]) != "running":
+        if row is None:
+            return None
+        if str(row["status"]) != "running":
             # CAS miss: another lane (stale worker replay, a newer
             # dispatcher reclaim, or an already-terminal row) owns the
             # tail now — never overwrite it.
             return None
-        expected_claimed_at = (
-            None if row is None or row["claimed_at"] is None
-            else str(row["claimed_at"])
-        )
+        if expected_claimed_at is None:
+            # R3 review P0-4: without the caller's original claim stamp
+            # there is nothing to fence against a newer owner — refuse
+            # to adopt the live row's current stamp as our own.
+            return None
+        if str(row["claimed_at"] or "") != expected_claimed_at:
+            # CAS miss: the live running row belongs to a NEWER claim
+            # (a newer dispatcher tick reclaimed it after this worker's
+            # lease expired) — this stale worker must not finalize it.
+            return None
         if outcome == "requeue_retryable":
             return _requeue_retryable_t2_in_transaction(
                 conn,
