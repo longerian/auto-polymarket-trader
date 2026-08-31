@@ -1588,7 +1588,9 @@ def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
     app.config.auto_trading.enabled = True
 
     payload = app.daily_auto_execute(
-        workflow_id=created.workflow_id, market_id="market-1"
+        workflow_id=created.workflow_id,
+        market_id="market-1",
+        claim_token=None,  # resume-ladder flow: unclaimed row (NULL stamp)
     )
 
     # The early candidate reached the AutoExecutionService path instead of
@@ -1714,7 +1716,9 @@ def test_daily_auto_execute_reaches_execution_despite_mutated_sibling_research(
     app.config.auto_trading.enabled = True
 
     payload = app.daily_auto_execute(
-        workflow_id=created.workflow_id, market_id="market-1"
+        workflow_id=created.workflow_id,
+        market_id="market-1",
+        claim_token=None,  # resume-ladder flow: unclaimed row (NULL stamp)
     )
 
     # m001 still reached the AutoExecutionService path despite m002's
@@ -2050,3 +2054,17 @@ def test_issue57_r3_daily_run_base_occurrence_continues_past_zombie(tmp_path):
     # The base occurrence surfaced fresh research work for the live
     # candidate instead of ending on the cleaned-up history row.
     storage.close()
+
+
+def _i127_claim_token(storage, service, workflow_id, candidate_key):
+    """Issue #127 R3 P0-4 helper: the original T-2 claim token
+    (run_id:claimed_at) for a durable running occurrence."""
+    from trader.automation import automation_run_id
+
+    directive = service._t2_directive(workflow_id, candidate_key)
+    run_id = automation_run_id(directive)
+    row = storage.conn.execute(
+        "SELECT claimed_at FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    assert row is not None and row["claimed_at"] is not None
+    return f"{run_id}:{row['claimed_at']}"

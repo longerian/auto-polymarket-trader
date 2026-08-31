@@ -1583,6 +1583,30 @@ def validate_t2_claim_token(
     return False
 
 
+def t2_tail_allows_tokenless_finalize(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+) -> bool:
+    """Issue #127 R3 review P0-4 scope guard: fencing only applies to
+    claim-owned occurrences. A running row whose ``claimed_at`` is NULL
+    was armed by the resume ladder itself (manual/legacy flow that never
+    went through a dispatcher claim) — there is no claim stamp, hence no
+    newer-owner race to fence. Such rows admit a tokenless tail; a row
+    WITH a live stamp never does."""
+    row = operations.conn.execute(
+        """
+        SELECT status, claimed_at FROM automation_runs
+        WHERE workflow_id = ? AND scope_key = ? AND status = 'running'
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    if row is None:
+        return True
+    return row["claimed_at"] is None
+
+
 def t2_tick_budget(
     operations: OperationsStorage,
     *,
@@ -1721,6 +1745,44 @@ def requeue_retryable_t2_occurrence(
         )
 
 
+def _persist_t2_retry_gate(
+    conn: sqlite3.Connection,
+    *,
+    directive: AutomationDirective,
+    run_id: str,
+    finding: dict[str, object],
+    now: datetime,
+) -> None:
+    """Issue #35 gate arm shared by both requeue shapes (durable row and
+    rowless manual occurrence). Keyed by the exact automation run id;
+    T-2 pacing authority is #55's fixed 15-min dispatcher cadence plus
+    its own bounded recovery threshold — the gate only enforces a
+    minimal same-tick hot-loop spacing (5m), never the growing
+    15/30/60m cross-occurrence backoff which would starve the
+    pre-existing reclaim contract (test_issue55_... regression)."""
+    from trader.net_recovery import persist_retry_later
+
+    persist_retry_later(
+        conn,
+        failure_domain="polymarket_proxy",
+        retry_kind="t2_candidate",
+        scope_key=run_id,
+        retry_reason=str(finding.get("last_error", "transient_network_failure")),
+        now=now,
+        workflow_id=directive.workflow_id,
+        always_min_backoff=True,
+        payload={
+            # Issue #35 R3 (P0-3): the REAL kickoff (scheduled_for + 2h
+            # via the shared helper), never the T-2 moment itself —
+            # deadline-aware consumers apply kickoff − 60s.
+            "kickoff": t2_directive_kickoff(directive).isoformat().replace(
+                "+00:00", "Z"
+            ),
+            "run_id": run_id,
+        },
+    )
+
+
 def _requeue_retryable_t2_in_transaction(
     conn: sqlite3.Connection,
     operations: OperationsStorage,
@@ -1763,7 +1825,10 @@ def _requeue_retryable_t2_in_transaction(
     ).fetchone()
     if row is None:
         # The occurrence ran without a prior durable row (e.g. a manual
-        # candidate-scoped run): create fresh retryable scheduled work.
+        # candidate-scoped run): arm the durable retry-not-before gate
+        # FIRST (issue #35 contract: requeue always arms the gate keyed
+        # by the run id), then create fresh retryable scheduled work.
+        _persist_t2_retry_gate(conn, directive=directive, run_id=run_id, finding=finding, now=now)
         return record_automation_result_in_transaction(
             operations,
             conn,
@@ -1788,32 +1853,7 @@ def _requeue_retryable_t2_in_transaction(
     # The fixed t2-dispatcher consults this gate atomically inside its
     # claim transaction; the next claim is only possible once the
     # cross-occurrence backoff window elapses.
-    from trader.net_recovery import persist_retry_later
-
-    persist_retry_later(
-        conn,
-        failure_domain="polymarket_proxy",
-        retry_kind="t2_candidate",
-        scope_key=run_id,
-        retry_reason=str(finding.get("last_error", "transient_network_failure")),
-        now=now,
-        workflow_id=directive.workflow_id,
-        # T-2 pacing authority is #55's fixed 15-min dispatcher cadence
-        # plus its own bounded recovery threshold; the gate only enforces
-        # a minimal same-tick hot-loop spacing (5m), never the growing
-        # 15/30/60m cross-occurrence backoff which would starve the
-        # pre-existing reclaim contract (test_issue55_... regression).
-        always_min_backoff=True,
-        payload={
-            # Issue #35 R3 (P0-3): the REAL kickoff (scheduled_for + 2h
-            # via the shared helper), never the T-2 moment itself —
-            # deadline-aware consumers apply kickoff − 60s.
-            "kickoff": t2_directive_kickoff(directive).isoformat().replace(
-                "+00:00", "Z"
-            ),
-            "run_id": run_id,
-        },
-    )
+    _persist_t2_retry_gate(conn, directive=directive, run_id=run_id, finding=finding, now=now)
     existing = _finding(str(row["finding_json"]))
     preserved = {
         key: existing[key]
@@ -1897,9 +1937,13 @@ def finalize_auto_execute_t2_tail(
         if expected_claimed_at is None:
             # R3 review P0-4: without the caller's original claim stamp
             # there is nothing to fence against a newer owner — refuse
-            # to adopt the live row's current stamp as our own.
-            return None
-        if str(row["claimed_at"] or "") != expected_claimed_at:
+            # to adopt the live row's current stamp as our own. EXCEPT
+            # the unclaimed-legacy shape: a running row that was armed
+            # by the resume ladder itself (never dispatcher-claimed)
+            # carries no stamp, hence no newer-owner race to fence.
+            if str(row["claimed_at"] or "") != "":
+                return None
+        elif str(row["claimed_at"] or "") != expected_claimed_at:
             # CAS miss: the live running row belongs to a NEWER claim
             # (a newer dispatcher tick reclaimed it after this worker's
             # lease expired) — this stale worker must not finalize it.

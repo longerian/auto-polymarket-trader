@@ -18,6 +18,7 @@ from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
     validate_t2_claim_token,
+    t2_tail_allows_tokenless_finalize,
     automation_run_id,
     finalize_auto_execute_t2_tail,
     HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
@@ -1347,11 +1348,22 @@ class CodexTraderApp:
         # newer dispatcher tick reclaimed the row stops with
         # claim_ownership_lost and performs zero remote mutation.
         tail_directive = _t2_tail_directive(service, workflow_id, candidate_key)
-        if tail_directive is not None and not validate_t2_claim_token(
-            operations_storage,
-            workflow_id=workflow_id,
-            market_id=market_id,
-            claim_token=claim_token,
+        tokenless_tail_allowed = (
+            claim_token is None
+            and t2_tail_allows_tokenless_finalize(
+                operations_storage,
+                workflow_id=workflow_id,
+                market_id=market_id,
+            )
+        )
+        if tail_directive is not None and not (
+            tokenless_tail_allowed
+            or validate_t2_claim_token(
+                operations_storage,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                claim_token=claim_token,
+            )
         ):
             return {
                 "workflow_id": workflow_id,
