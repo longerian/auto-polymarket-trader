@@ -2098,6 +2098,17 @@ def reconcile_t2_occurrences(
         for row in rows:
             scheduled_for = _parse_timestamp(str(row["scheduled_for"]))
             finding = _finding(str(row["finding_json"]))
+            # Issue #130: a candidate that finalized no_trade inside its
+            # window terminalized its own row (completed + explicit
+            # terminal_no_trade reason). Reconcile must never re-arm or
+            # miss-mark that correct fail-closed decision — belt and
+            # suspenders on top of the terminal required_action="none"
+            # finding the recorder writes.
+            if (
+                row["status"] == "completed"
+                and str(finding.get("reason") or "") == "terminal_no_trade"
+            ):
+                continue
             # Issue #63 P1-1: a league that fused AFTER this durable row
             # was persisted short-circuits terminally here — completed
             # with an explicit league_no_trade_skip reason, BEFORE any

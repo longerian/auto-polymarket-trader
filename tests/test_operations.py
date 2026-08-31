@@ -792,7 +792,10 @@ def test_latest_recommendation_supersedes_older_no_trade(tmp_path):
         now=NOW + timedelta(hours=2),
         candidate_key="m001",
     )
-    assert no_trade.required_action == "wait_t2"
+    # #132 R2: the no_trade candidate's own resume returns its
+    # candidate-scoped terminal action, never the workflow wait view.
+    assert no_trade.required_action == "none"
+    assert no_trade.candidate_terminal_no_trade is True
 
     actions.recommend_t2 = True
     t24_research.write_text(
@@ -859,7 +862,10 @@ def test_scoped_resume_reopens_waiting_approval_for_new_t24_lineage(tmp_path):
         candidate_key="m002",
     )
     persisted_waiting = operations.load_workflow(created.workflow_id)
-    assert waiting.required_action == "approve_trade"
+    # #132 R2: the no_trade candidate's own view is its terminal
+    # decision; the workflow row keeps the sibling-driven gate.
+    assert waiting.required_action == "none"
+    assert waiting.candidate_terminal_no_trade is True
     assert persisted_waiting.status is WorkflowStatus.WAITING
     assert persisted_waiting.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
 
@@ -921,7 +927,10 @@ def _waiting_approval_workflow(tmp_path):
         candidate_key="m002",
     )
     assert waiting.status is WorkflowStatus.WAITING
-    assert waiting.required_action == "approve_trade"
+    # #132 R2: the no_trade sibling's own view is its terminal decision
+    # (none + explicit signal), never the sibling-driven approve_trade.
+    assert waiting.required_action == "none"
+    assert waiting.candidate_terminal_no_trade is True
     current = service.status(created.workflow_id, candidate_key="m001")
     assert current.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
     assert current.required_action == "approve_trade"
@@ -1020,11 +1029,12 @@ def test_blocked_preflight_never_becomes_approval_after_other_candidate_finishes
         candidate_key="m002",
     )
 
-    assert final.required_action == "investigate"
-    assert final.status is not WorkflowStatus.WAITING
+    assert final.required_action == "none"
+    # #132 R2 (review P0-1): B does NOT inherit the sibling-driven
+    # workflow-level investigate — it returns its own terminal decision.
+    assert final.candidate_terminal_no_trade is True
+    assert "risk controls blocked preflight" not in " ".join(final.blockers)
     assert final.preflight is None
-    assert "risk controls blocked preflight" in final.blockers
-    assert "plan_json" not in final.artifacts
     persisted = service.status(created.workflow_id, candidate_key="m001")
     assert persisted.required_action == "investigate"
     assert persisted.preflight is None
@@ -1533,7 +1543,9 @@ def test_issue47_no_trade_candidate_does_not_block_ready_candidate(tmp_path):
     first_done = service.resume(
         created.workflow_id, now=early, candidate_key="m001"
     )
-    assert first_done.required_action == "wait_t2"
+    # #132 R2: the no_trade candidate's own view is terminal (none).
+    assert first_done.required_action == "none"
+    assert first_done.candidate_terminal_no_trade is True
 
     late = NOW + timedelta(hours=6)
     actions.recommend_t2 = True
@@ -2380,7 +2392,9 @@ def test_issue53_expired_candidate_is_terminal_and_batch_completes(tmp_path):
     first_done = service.resume(
         created.workflow_id, now=early, candidate_key="m001"
     )
-    assert first_done.required_action == "wait_t2"  # m002 not terminal yet
+    # #132 R2: the no_trade candidate's own view is terminal (none).
+    assert first_done.required_action == "none"
+    assert first_done.candidate_terminal_no_trade is True
 
     # m002 never got research; past its window (kickoff − 60s) it must be
     # terminally expired_no_trade and complete the batch via report.
@@ -2481,7 +2495,9 @@ def test_issue53_batch_report_waits_for_all_candidates_terminal(tmp_path):
 
     # m001 is terminal (no recommendation) but m002's window has not
     # opened yet: the batch must keep waiting, no report, not completed.
-    assert first_done.required_action == "wait_t2"
+    # #132 R2: the no_trade candidate's own view is terminal (none).
+    assert first_done.required_action == "none"
+    assert first_done.candidate_terminal_no_trade is True
     assert actions.report_calls == 0
     persisted = operations.load_workflow(created.workflow_id)
     assert persisted.status is WorkflowStatus.ACTIVE
@@ -2574,7 +2590,9 @@ def test_issue53_base_resume_completes_batch_after_candidate_expires_unresearche
     first_done = service.resume(
         created.workflow_id, now=early, candidate_key="m001"
     )
-    assert first_done.required_action == "wait_t2"
+    # #132 R2: the no_trade candidate's own view is terminal (none).
+    assert first_done.required_action == "none"
+    assert first_done.candidate_terminal_no_trade is True
 
     # 1. B's one-shot fires at kickoff − 2h while its T24 research is
     #    still missing: it asks for research and runs nothing for B.
@@ -2714,7 +2732,10 @@ def _issue53_approval_state(tmp_path):
     _write_research(actions, "m002", phase="T2")
     actions.recommend_t2 = False  # B finalizes with no recommendation
     terminal = service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
-    assert terminal.required_action == "approve_trade"
+    # #132 R2: B's own view is its terminal decision; the shared row
+    # keeps the sibling-driven approval gate for A.
+    assert terminal.required_action == "none"
+    assert terminal.candidate_terminal_no_trade is True
     persisted = operations.load_workflow(created.workflow_id)
     assert persisted.status is WorkflowStatus.WAITING
     assert persisted.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
