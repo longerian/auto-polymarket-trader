@@ -1,5 +1,15 @@
 [
   {
+    "case_id": "daily-20260828T000518Z-m011",
+    "market_id": "3621998",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
     "case_id": "daily-20260828T144244Z-m025",
     "market_id": "3621942",
     "phase": "T24",
@@ -112,6 +122,86 @@
   {
     "case_id": "daily-20260828T144244Z-m027-t24-47ae7827b44b",
     "market_id": "3618949",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m023-t24-d651210adef2",
+    "market_id": "3621986",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m025-t24-d651210adef2",
+    "market_id": "3621942",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m027-t24-d651210adef2",
+    "market_id": "3618949",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m028-t24-d651210adef2",
+    "market_id": "3625697",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260828T144244Z-m029-t24-e8e177364cfa",
+    "market_id": "3653961",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260830T000603Z-m002",
+    "market_id": "3691276",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260830T000603Z-m003",
+    "market_id": "3684977",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260830T000603Z-m005",
+    "market_id": "3691284",
     "phase": "T24",
     "cutoff_at": null,
     "case_hash": null,

@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-08-30T13:10:00Z",
+  "note": "recreated after 8/28 DB reset (old state lost with reset)",
+  "analyzed": [
+    {"market_id": "3621992", "match": "Tottenham vs Newcastle", "date": "2026-08-29", "class": "execution_of_known_risk"},
+    {"market_id": "3621986", "match": "Auxerre vs Angers", "date": "2026-08-29", "class": "execution_of_known_risk"},
+    {"market_id": "3622004", "match": "Lorient vs Troyes", "date": "2026-08-29", "class": "execution_of_known_risk"}
+  ],
+  "pending": [
+    {"market_id": "3621917", "match": "Liverpool vs Nottingham Forest", "date": "2026-08-29", "reason": "pred home, result draw"},
+    {"market_id": "3621975", "match": "Elversberg vs Leverkusen", "date": "2026-08-29", "reason": "pred away, result home"},
+    {"market_id": "3618935", "match": "Fiorentina vs Frosinone", "date": "2026-08-29", "reason": "pred home, result away"},
+    {"market_id": "3621942", "match": "Lyon vs Le Havre", "date": "2026-08-29", "reason": "pred home, result draw"}
+  ]
+}
