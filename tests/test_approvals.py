@@ -7,7 +7,12 @@ import pytest
 from pydantic import ValidationError
 
 from trader.approvals import ApprovalService, ApprovalSnapshot, approval_fingerprint
-from trader.execution import ExecutionRejected, StrategyPreflightReport
+from trader.execution import (
+    ExecutionRejected,
+    PreSubmissionFailure,
+    RemoteConfirmedLocalFailure,
+    StrategyPreflightReport,
+)
 from trader.models import OrderDraft
 from trader.polymarket_live import RemoteOrder
 
@@ -449,7 +454,9 @@ def test_submitted_snapshot_cannot_be_replayed_when_local_lookup_fails(
     shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
     fake_execution.storage.lookup_error = LookupError("local order missing")
 
-    with pytest.raises(LookupError, match="local order missing"):
+    with pytest.raises(
+        RemoteConfirmedLocalFailure, match="approval finalization failed"
+    ):
         approval_service.approve_and_execute(
             "wf-1",
             "strategy-1",
@@ -480,7 +487,9 @@ def test_remote_success_then_consume_failure_is_terminal(
     shown = approval_service.prepare_snapshot("wf-1", "strategy-1", NOW)
     fake_operations.consume_error = RuntimeError("consume failed")
 
-    with pytest.raises(RuntimeError, match="consume failed"):
+    with pytest.raises(
+        RemoteConfirmedLocalFailure, match="approval finalization failed"
+    ):
         approval_service.approve_and_execute(
             "wf-1",
             "strategy-1",
@@ -540,7 +549,10 @@ def test_existing_terminal_fingerprint_cannot_post_again(
     )
     fake_operations.approvals[approval_id]["status"] = terminal_status
 
-    with pytest.raises(ValueError, match=f"already {terminal_status}"):
+    # Issue #127 P0-1: claim-phase failures are now classified by the
+    # boundary owner as PreSubmissionFailure (proven pre-POST, no system
+    # halt); the underlying duplicate-approval cause chain is preserved.
+    with pytest.raises(PreSubmissionFailure) as caught:
         approval_service.approve_and_execute(
             "wf-1",
             "strategy-1",
@@ -548,6 +560,9 @@ def test_existing_terminal_fingerprint_cannot_post_again(
             "批准当前策略",
             NOW + timedelta(seconds=5),
         )
+
+    assert isinstance(caught.value.__cause__, ValueError)
+    assert f"already {terminal_status}" in str(caught.value.__cause__)
 
     assert fake_execution.post_count == 0
 

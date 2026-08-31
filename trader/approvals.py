@@ -10,6 +10,8 @@ from pydantic import BaseModel, ConfigDict, field_validator
 from trader.diag_log import log_operation_failure
 from trader.execution import (
     ExecutionRejected,
+    PreSubmissionFailure,
+    RemoteConfirmedLocalFailure,
     SafeOperatorError,
     StrategyPreflightReport,
     safe_rejection_reason,
@@ -193,9 +195,23 @@ class ApprovalService:
             approval_id = self.operations.claim_approval(
                 workflow_id, strategy_id, fingerprint, phrase, now
             )
-        except Exception:
+        except ExecutionRejected:
             self._prepared.pop(key, None)
             raise
+        except Exception as exc:
+            # Issue #127 P0-1: the claim happens strictly BEFORE
+            # ExecutionService.execute() — before any order row is
+            # created and before post_prepared_gtd can be attempted —
+            # so a DB/network failure here is PROVEN pre-submit (remote
+            # side effect = 0 by construction). The boundary owner
+            # (ApprovalService) classifies it PreSubmissionFailure so
+            # AutoExecutionService never mistakes it for a remote
+            # side-effect failure and opens the system auto halt.
+            self._prepared.pop(key, None)
+            raise PreSubmissionFailure(
+                "pre-submission failure: approval claim failed before "
+                "any execution attempt"
+            ) from exc
 
         def guard(preflight: StrategyPreflightReport) -> None:
             current = self._snapshot_from_preflight(
@@ -221,6 +237,10 @@ class ApprovalService:
             raise
 
         self._prepared.pop(key, None)
+        # ── Issue #127 P0: remote submission is CONFIRMED at this point;
+        # a failure of the approval consume / local-order finalization is
+        # an account-level unknown obligation (remote-confirmed-local-
+        # incomplete), never a retryable pre-submit condition.
         try:
             local_order_id = self.execution.storage.local_order_id_for_remote_order(
                 str(remote.order_id)
@@ -232,7 +252,9 @@ class ApprovalService:
                 f"{_safe_failure_reason(exc)}"
             )
             self.operations.invalidate_approval(approval_id, reason, now)
-            raise
+            raise RemoteConfirmedLocalFailure(
+                "remote submission confirmed but approval finalization failed"
+            ) from exc
         return remote
 
     def _build_snapshot(

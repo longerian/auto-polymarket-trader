@@ -15,6 +15,10 @@ from trader.operations_storage import OperationsStorage
 from trader.reconciliation import attribute_trade
 
 REMOTE_DETAIL_CODE = "remote_order_detail_unavailable"
+
+# Issue #127 P1: the system-scope Account Trust Gate code opened by
+# AutoExecutionService on remote-side-effect failures.
+AUTO_HALT_CODE = "auto_execution_halted"
 REMOTE_DETAIL_RECOMMENDATION = (
     "Synchronize again; do not resubmit while remote state is unknown."
 )
@@ -184,6 +188,186 @@ class DiagnosticService:
                     _diagnostic_state_json(current),
                 ),
             )
+
+    def account_unknown_obligations(self) -> dict[str, int]:
+        """Issue #127 P1: count every account-level unknown obligation.
+
+        An obligation exists when the remote side effect of an order is
+        unproven: an order still in ``unknown_remote`` (paper orders are
+        excluded — they have no remote side effect) or an open order-scope
+        ``remote_order_detail_unavailable`` diagnostic. This is the SAME
+        authority mark_remote_unknown() writes; no second reconciliation
+        bookkeeping is introduced.
+        """
+        return _account_unknown_obligations(self.operations.conn)
+
+    def try_auto_unhalt(
+        self, *, now: datetime, source: str = "sync"
+    ) -> dict[str, object]:
+        """Issue #127 P1: bounded-reconciliation auto-unhalt of the gate.
+
+        The caller (ExecutionService.sync) is the bounded reconciliation
+        pass covering prepared remote_order_id lookups, remote open orders,
+        trades/fills, positions and cash/collateral/account state. It must
+        call this only when the pass completed without incomplete lookups
+        or attribution errors (fail closed on any remote unavailability).
+
+        Resolve rules (all required, review P1-1/P1-2):
+          1. the open system halt is explicitly marked ``auto_reconcilable``
+             (the durable #127 failure classes remote_submission_unknown /
+             remote_confirmed_local_failure). Generic/unclassified
+             fail-closed halts NEVER auto-resolve — manual only.
+          2. every unknown order was authoritatively classified by remote
+             state and the local ledger repaired (the obligations below are
+             the residue of unclassified orders);
+          3. aggregate account-level unknown obligations are ZERO — one
+             successful per-order reconcile never releases the gate alone.
+
+        Durable atomic authority (review P1-2): the aggregate-obligation
+        read AND the diagnostic resolution happen inside ONE BEGIN
+        IMMEDIATE transaction — a concurrent in-flight execution that
+        adds an unknown obligation cannot slip between the read and the
+        resolve; it either commits its obligation first (aggregate > 0,
+        gate stays open) or finds the gate already resolved but its own
+        post-boundary failure re-opens it.
+
+        Resolution is durable: the diagnostic resolution event plus an
+        audit record; nothing is silently deleted.
+        """
+        storage = self.operations.storage
+        # Issue #127 review (non-blocker): the audit record is written in
+        # the SAME transaction as the diagnostic resolve — a crash between
+        # the two can no longer leave a resolved diagnostic without its
+        # durable auto-resolve audit trail.
+        with storage.transaction() as conn:
+            halt_row = conn.execute(
+                """
+                SELECT id, evidence_json FROM diagnostics
+                WHERE code = ? AND scope_type = 'system' AND status = 'open'
+                LIMIT 1
+                """,
+                (AUTO_HALT_CODE,),
+            ).fetchone()
+            if halt_row is None:
+                result: dict[str, object] = {
+                    "halt_open": False,
+                    "resolved": False,
+                }
+            else:
+                result = self._try_auto_unhalt_in_transaction(
+                    conn, halt_row, now=now, source=source
+                )
+            if result.get("resolved"):
+                conn.execute(
+                    """
+                    INSERT INTO audit_events(created_at, kind, payload_json)
+                    VALUES (?, ?, ?)
+                    """,
+                    (
+                        _normalize_timestamp(now),
+                        "auto_execution_halt_auto_resolved",
+                        json.dumps(
+                            _json_ready(
+                                {
+                                    "auto_unhalt": True,
+                                    "source": source,
+                                    "aggregate_obligations": 0,
+                                    **{
+                                        key: value
+                                        for key, value in result.items()
+                                        if key not in {"halt_open", "resolved"}
+                                    },
+                                    "proof": (
+                                        "bounded reconciliation completed against "
+                                        "authoritative remote order/trade/account "
+                                        "state and every account-level unknown "
+                                        "obligation is zero"
+                                    ),
+                                }
+                            )
+                        ),
+                    ),
+                )
+            elif result.get("halt_open") and result.get("audit_incomplete"):
+                conn.execute(
+                    """
+                    INSERT INTO audit_events(created_at, kind, payload_json)
+                    VALUES (?, ?, ?)
+                    """,
+                    (
+                        _normalize_timestamp(now),
+                        "auto_execution_halt_reconcile_incomplete",
+                        json.dumps(
+                            _json_ready(
+                                {
+                                    "source": source,
+                                    **{
+                                        key: value
+                                        for key, value in result.items()
+                                        if key
+                                        not in {
+                                            "halt_open",
+                                            "resolved",
+                                            "audit_incomplete",
+                                            "auto_reconcilable",
+                                        }
+                                    },
+                                }
+                            )
+                        ),
+                    ),
+                )
+        return result
+
+    def _try_auto_unhalt_in_transaction(
+        self,
+        conn: sqlite3.Connection,
+        halt_row: Any,
+        *,
+        now: datetime,
+        source: str,
+    ) -> dict[str, object]:
+        """In-transaction resolve decision for one open system halt."""
+        try:
+            halt_evidence = json.loads(halt_row["evidence_json"] or "{}")
+        except (TypeError, ValueError):
+            halt_evidence = {}
+        if not isinstance(halt_evidence, dict):
+            halt_evidence = {}
+        # P1-1: only halts explicitly opened by the #127 auto-reconcilable
+        # failure classes may be auto-resolved; everything else (generic /
+        # unclassified / manual) stays fail-closed for a human.
+        if halt_evidence.get("auto_reconcilable") is not True:
+            return {
+                "halt_open": True,
+                "resolved": False,
+                "auto_reconcilable": False,
+            }
+        obligations = _account_unknown_obligations(conn)
+        aggregate = sum(obligations.values())
+        if aggregate > 0:
+            return {
+                "halt_open": True,
+                "resolved": False,
+                "audit_incomplete": True,
+                **obligations,
+                "aggregate_obligations": aggregate,
+            }
+        evidence = {
+            "auto_unhalt": True,
+            "source": source,
+            "aggregate_obligations": 0,
+            **obligations,
+            "proof": (
+                "bounded reconciliation completed against authoritative "
+                "remote order/trade/account state and every account-level "
+                "unknown obligation is zero"
+            ),
+        }
+        self.operations.resolve_diagnostic_in_transaction(
+            conn, int(halt_row["id"]), evidence=evidence, now=now
+        )
+        return {"halt_open": False, "resolved": True, **obligations}
 
     def repair_derived_state(
         self,
@@ -420,6 +604,59 @@ class DiagnosticService:
             occurrence_count=int(row["occurrence_count"]),
             resolved_at=None,
         )
+
+
+def _account_unknown_obligations(conn: Any) -> dict[str, int]:
+    """Count account-level unknown obligations on the given connection.
+
+    Shared by the public ``account_unknown_obligations`` read and the
+    in-transaction auto-unhalt re-check (issue #127 review P1-2): both
+    must read the SAME authority.
+    """
+    unknown_orders = int(
+        conn.execute(
+            """
+            SELECT COUNT(*) FROM orders
+            WHERE status = 'unknown_remote'
+              AND (remote_order_id IS NULL
+                   OR remote_order_id NOT LIKE 'paper-%')
+            """
+        ).fetchone()[0]
+    )
+    open_remote_detail = int(
+        conn.execute(
+            """
+            SELECT COUNT(*) FROM diagnostics
+            WHERE code = ? AND scope_type = 'order' AND status = 'open'
+            """,
+            (REMOTE_DETAIL_CODE,),
+        ).fetchone()[0]
+    )
+    # Issue #127 review P1-3: a durable non-paper ``pending_submit`` row
+    # whose prepared remote order id is known is an account-trust
+    # obligation too. It covers (a) an in-flight submission at the POST
+    # boundary, (b) a remote-CONFIRMED submission whose local
+    # submitted-ledger write failed (RemoteConfirmedLocalFailure before
+    # the halt upsert), and (c) a crash anywhere around the side-effect
+    # boundary — in all three the durable DB holds a row whose remote
+    # outcome is unproven. The obligation clears automatically once
+    # sync/reconcile moves the order to an authoritative terminal/live
+    # state (status leaves ``pending_submit``).
+    pending_submit_orders = int(
+        conn.execute(
+            """
+            SELECT COUNT(*) FROM orders
+            WHERE status = 'pending_submit'
+              AND remote_order_id IS NOT NULL
+              AND remote_order_id NOT LIKE 'paper-%'
+            """
+        ).fetchone()[0]
+    )
+    return {
+        "unknown_remote_orders": unknown_orders,
+        "open_remote_order_diagnostics": open_remote_detail,
+        "pending_submit_orders": pending_submit_orders,
+    }
 
 
 def _diagnostic_remote_trade_ids(evidence: dict[str, object]) -> set[str]:

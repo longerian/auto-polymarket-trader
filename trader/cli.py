@@ -8,7 +8,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from pydantic import BaseModel
@@ -18,6 +18,9 @@ from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
     validate_t2_claim_token,
+    t2_tail_allows_tokenless_finalize,
+    automation_run_id,
+    finalize_auto_execute_t2_tail,
     HEAVY_RESEARCH_FINALIZE_RESERVE_SECONDS,
     HEAVY_RESEARCH_MIN_SECONDS,
     HEAVY_RESEARCH_REQUIRED_ACTIONS,
@@ -44,7 +47,14 @@ from trader.daily import (
     prepare_t2_run,
 )
 from trader.dashboard_server import serve_dashboard
-from trader.execution import ExecutionRejected, ExecutionService, SafeOperatorError
+from trader.execution import (
+    ExecutionRejected,
+    ExecutionService,
+    PreSubmissionFailure,
+    RemoteConfirmedLocalFailure,
+    RemoteSubmissionUnknown,
+    SafeOperatorError,
+)
 from trader.models import (
     ExecutionMode,
     FootballMarket,
@@ -57,7 +67,11 @@ from trader.operations import (
     WorkflowStatus,
     is_retry_later_error,
 )
-from trader.operations_models import DiagnosticSeverity, WorkflowSource
+from trader.operations_models import (
+    DiagnosticSeverity,
+    NON_TERMINAL_T2_REQUIRED_ACTIONS,
+    WorkflowSource,
+)
 from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import (
     CredentialInitializationError,
@@ -481,6 +495,22 @@ class CodexTraderApp:
             now=now,
             remote_writes_allowed=remote_writes_allowed,
         )
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and workflow_id is not None
+            and market_id is not None
+            and claim_token is not None
+            and result.required_action == "approve_trade"
+        ):
+            # Issue #127 R3 review P0-4: the exact auto-execute command
+            # handed to the Agent carries the ORIGINAL t2-dispatch claim
+            # token of THIS worker — the tail never re-derives ownership
+            # from the live row.
+            payload["auto_execute_command"] = (
+                "python trader.py daily-auto-execute "
+                f"--workflow {workflow_id} --market {market_id} "
+                f"--claim-token {claim_token} --json"
+            )
         if workflow_source is WorkflowSource.AUTOMATION and market_id is None:
             # Issue #54: the base occurrence payload carries the
             # machine-readable scan_batch progress block (completed /
@@ -1291,11 +1321,103 @@ class CodexTraderApp:
         *,
         workflow_id: str,
         market_id: str,
+        claim_token: str | None = None,
     ) -> dict[str, Any]:
+        service = self._operations_builder(self, 48)
+        candidate_key = service.candidate_key_for_market(workflow_id, market_id)
+        operations_storage = OperationsStorage(self.storage)
+        # Issue #127 R3 review P0-4: the auto-execute tail inherits the
+        # ORIGINAL T-2 claim token from the candidate command. When a
+        # durable T-2 occurrence exists for this workflow/market, the
+        # token is validated HERE — before any service mutation, before
+        # AutoExecutionService.execute(), and therefore before any
+        # remote write. A stale worker replaying its old token after a
+        # newer dispatcher tick reclaimed the row stops with
+        # claim_ownership_lost and performs zero remote mutation.
+        tail_directive = _t2_tail_directive(service, workflow_id, candidate_key)
+        tokenless_tail_allowed = (
+            claim_token is None
+            and t2_tail_allows_tokenless_finalize(
+                operations_storage,
+                workflow_id=workflow_id,
+                market_id=market_id,
+            )
+        )
+        if tail_directive is not None and not (
+            tokenless_tail_allowed
+            or validate_t2_claim_token(
+                operations_storage,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                claim_token=claim_token,
+            )
+        ):
+            return {
+                "workflow_id": workflow_id,
+                "market_id": market_id,
+                "candidate_key": candidate_key,
+                "status": "no_action",
+                "required_action": "none",
+                "blockers": ["claim ownership lost before auto execution"],
+                "remote_writes_allowed": False,
+                "session_action": "stop",
+                "continue_dispatch": False,
+                "session_reason": "claim_ownership_lost",
+            }
+        # R3 review P0-4: the finalize CAS binds against the claim stamp
+        # carried by THIS worker's original token — never a stamp
+        # re-read from the live row.
+        expected_claimed_at = None
+        if claim_token and ":" in claim_token:
+            expected_claimed_at = claim_token.split(":", 1)[1]
+
+        def _finalize_tail(
+            outcome: Literal[
+                "completed",
+                "failed",
+                "requeue_retryable",
+                "requeue_cooperative",
+            ],
+            finding: dict[str, Any],
+        ) -> str | None:
+            # R3 review P0-5: single tail finalizer — every exit path of
+            # daily-auto-execute funnels through here so the durable row
+            # always ends in a deterministic state (never "session stop
+            # while the row is still running").
+            if tail_directive is None:
+                return None
+            return finalize_auto_execute_t2_tail(
+                operations_storage,
+                run_id=automation_run_id(tail_directive),
+                directive=tail_directive,
+                outcome=outcome,
+                finding=finding,
+                now=self._wall_clock(),
+                expected_claimed_at=expected_claimed_at,
+            )
+
+        # Issue #127 R4 review P0-7: the config-disabled exit now runs
+        # INSIDE the tail-owner scope. If THIS call owns the exact T-2
+        # tail, config-disabled is an explicit no-submit policy terminal
+        # (failed) — the running row must never survive on lease-timeout
+        # reconcile alone.
         if (
             self.config.trading.mode is not ExecutionMode.AUTO
             or not self.config.auto_trading.enabled
         ):
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "none",
+                    "blockers": ["automatic trading is disabled"],
+                    "auto_execute_terminal": "no_submit_policy",
+                    "auto_decision_status": AutoDecisionStatus.DISABLED.value,
+                    "config_disabled": True,
+                },
+            )
             return {
                 "workflow_id": workflow_id,
                 "market_id": market_id,
@@ -1309,48 +1431,222 @@ class CodexTraderApp:
                 "continue_dispatch": False,
                 "session_reason": "auto_trading_disabled",
             }
-        service = self._operations_builder(self, 48)
-        candidate_key = service.candidate_key_for_market(workflow_id, market_id)
-        workflow = service.status(
-            workflow_id, candidate_key=candidate_key, now=self._wall_clock()
-        )
-        if workflow.required_action != "approve_trade":
-            return {
-                "workflow_id": workflow_id,
-                "market_id": market_id,
-                "candidate_key": candidate_key,
-                "status": "no_action",
-                "required_action": workflow.required_action,
-                "blockers": list(workflow.blockers),
-                "remote_writes_allowed": False,
-                # Issue #55 R4: dispatcher loop signal - not at the
-                # approval gate is not a successful approval-auto
-                # decision; conservatively stop the session.
-                "session_action": "stop",
-                "continue_dispatch": False,
-                "session_reason": "not_at_approval_gate",
-            }
-        context = _validated_approval_context(workflow)
-        if context is None:
-            raise SafeOperatorError(
-                "auto_snapshot_unavailable",
-                "automatic execution snapshot is unavailable",
+
+        # R4 review P0-7: every pre-execute exit below (not-at-gate,
+        # snapshot-missing, any pre-execute validation exception) runs
+        # inside the tail-owner scope — a call that owns the exact T-2
+        # tail always leaves a deterministic durable state.
+        try:
+            workflow = service.status(
+                workflow_id, candidate_key=candidate_key, now=self._wall_clock()
             )
+            if workflow.required_action != "approve_trade":
+                # R5 review P0-8: map the off-gate state semantically —
+                # never a blanket completed. A non-terminal required
+                # action (research_t2 / research_t24 / wait_t2 /
+                # investigate) hands the SAME owned occurrence back to
+                # the dispatcher authority via cooperative requeue
+                # (claim-stamp fenced, lease released, failure_count
+                # preserved, no retry gate); only a genuinely terminal
+                # `none` may become completed; anything else is an
+                # explicit fail-closed terminal with evidence.
+                if workflow.required_action in NON_TERMINAL_T2_REQUIRED_ACTIONS:
+                    _finalize_tail(
+                        "requeue_cooperative",
+                        {
+                            "workflow_id": workflow_id,
+                            "candidate_key": candidate_key,
+                            "market_id": market_id,
+                            "required_action": workflow.required_action,
+                            "persisted_workflow_status": workflow.status.value,
+                            "workflow_stage": workflow.stage.value,
+                            "auto_execute_terminal": "cooperative_requeue",
+                        },
+                    )
+                elif workflow.required_action == "none":
+                    _finalize_tail(
+                        "completed",
+                        {
+                            "workflow_id": workflow_id,
+                            "candidate_key": candidate_key,
+                            "market_id": market_id,
+                            "required_action": "none",
+                            "persisted_workflow_status": workflow.status.value,
+                            "workflow_stage": workflow.stage.value,
+                            "auto_execute_terminal": "not_at_approval_gate",
+                        },
+                    )
+                else:
+                    _finalize_tail(
+                        "failed",
+                        {
+                            "workflow_id": workflow_id,
+                            "candidate_key": candidate_key,
+                            "market_id": market_id,
+                            "required_action": workflow.required_action,
+                            "persisted_workflow_status": workflow.status.value,
+                            "workflow_stage": workflow.stage.value,
+                            "blockers": list(workflow.blockers),
+                            "auto_execute_terminal": "not_at_approval_gate_fail_closed",
+                        },
+                    )
+                return {
+                    "workflow_id": workflow_id,
+                    "market_id": market_id,
+                    "candidate_key": candidate_key,
+                    "status": "no_action",
+                    "required_action": workflow.required_action,
+                    "blockers": list(workflow.blockers),
+                    "remote_writes_allowed": False,
+                    # Issue #55 R4: dispatcher loop signal - not at the
+                    # approval gate is not a successful approval-auto
+                    # decision; conservatively stop the session.
+                    "session_action": "stop",
+                    "continue_dispatch": False,
+                    "session_reason": "not_at_approval_gate",
+                }
+            context = _validated_approval_context(workflow)
+            if context is None:
+                raise SafeOperatorError(
+                    "auto_snapshot_unavailable",
+                    "automatic execution snapshot is unavailable",
+                )
+        except SafeOperatorError:
+            # R4 review P0-7: snapshot missing is a deterministic
+            # fail-closed terminal — never a running-tail zombie.
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "blockers": ["automatic execution snapshot is unavailable"],
+                    "auto_execute_terminal": "auto_snapshot_unavailable",
+                },
+            )
+            raise
+        except Exception as exc:
+            # R4 review P0-7: any other pre-execute validation failure
+            # is likewise fail-closed terminal for the owned tail.
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "blockers": ["auto-execute pre-execute validation failure"],
+                    "auto_execute_terminal": "pre_execute_fail_closed",
+                    "last_error": type(exc).__name__,
+                },
+            )
+            raise
         strategy_id, preflight_at = context
         approval = self._approval_service()
-        operations_storage = OperationsStorage(self.storage)
         automatic = AutoExecutionService(
             self.config,
             self.storage,
             operations_storage,
             approval,
         )
-        result = automatic.execute(
-            workflow_id,
-            strategy_id,
-            preflight_at=preflight_at,
-            now=datetime.now(UTC),
-        )
+        # Issue #127 review P0-3: daily-auto-execute owns the durable T-2
+        # occurrence's TAIL. daily-run leaves the auto-enabled approval
+        # gate as a non-terminal ``running`` row; this lane terminalizes
+        # it on the exact occurrence (claim-stamp CAS via
+        # finalize_auto_execute_t2_tail):
+        #   * success                    -> completed
+        #   * deterministic rejection    -> failed (terminal, no halt)
+        #   * PreSubmissionFailure       -> retryable requeue (scheduled,
+        #     #55 backoff/failure_count; next dispatcher tick reclaims)
+        #   * RemoteSubmissionUnknown /
+        #     RemoteConfirmedLocalFailure -> failed (fail closed; the
+        #       Account Trust Gate is already open)
+        try:
+            result = automatic.execute(
+                workflow_id,
+                strategy_id,
+                preflight_at=preflight_at,
+                now=self._wall_clock(),
+            )
+        except PreSubmissionFailure as exc:
+            _finalize_tail(
+                "requeue_retryable",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "persisted_workflow_status": workflow.status.value,
+                    "workflow_stage": workflow.stage.value,
+                    "blockers": ["auto-execute pre-submission failure"],
+                    "auto_execute_pre_submit_retry": True,
+                    "retry_later": True,
+                    "claim_released": True,
+                    "last_error": type(exc).__name__,
+                },
+            )
+            raise
+        except ExecutionRejected:
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "persisted_workflow_status": workflow.status.value,
+                    "workflow_stage": workflow.stage.value,
+                    "blockers": ["auto-execute deterministic rejection"],
+                    "auto_execute_terminal": "execution_rejected",
+                },
+            )
+            raise
+        except (
+            RemoteSubmissionUnknown,
+            RemoteConfirmedLocalFailure,
+        ):
+            # Fail closed: the system halt is already open (the exception
+            # propagates after AutoExecutionService's upsert). The durable
+            # occurrence must NOT be silently retried while the Account
+            # Trust Gate is unresolved.
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "persisted_workflow_status": workflow.status.value,
+                    "workflow_stage": workflow.stage.value,
+                    "blockers": ["auto-execute remote side-effect failure"],
+                    "auto_execute_terminal": "account_trust_gate_fail_closed",
+                },
+            )
+            raise
+        except Exception as exc:
+            # Issue #127 R3 review P0-5: the tail's outcome table is
+            # TOTAL — an unclassified exception must also leave a
+            # deterministic durable state instead of stranding a
+            # `running` lease zombie for lease-timeout reconcile.
+            # Fail closed terminally; AutoExecutionService's own
+            # fail-closed rules already opened the manual
+            # auto_execution_halted gate for remote-unknown shapes.
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "persisted_workflow_status": workflow.status.value,
+                    "workflow_stage": workflow.stage.value,
+                    "blockers": ["auto-execute unclassified failure"],
+                    "auto_execute_terminal": "unclassified_fail_closed",
+                    "last_error": type(exc).__name__,
+                },
+            )
+            raise
         decision = result.decision
         payload: dict[str, Any] = {
             "workflow_id": workflow_id,
@@ -1411,6 +1707,65 @@ class CodexTraderApp:
                 payload["blockers"] = [
                     "automatic post-submit synchronization failed"
                 ]
+        # Issue #127 review P0-3 / R3 review P0-5: the tail outcome
+        # table is TOTAL. Every return of daily-auto-execute leaves the
+        # durable T-2 row in a deterministic state:
+        #   * clean remote submission           -> completed
+        #   * manual_review policy outcome      -> completed (the auto
+        #     lane is done; the exact snapshot is displayed for the
+        #     human `批准当前策略` lane, which never touches this row)
+        #   * disabled / rejected / halted      -> failed (explicit
+        #     no-submit policy terminal; no silent retry)
+        #   * typed failures                    -> see the except blocks
+        #     above (requeue_retryable / failed fail-closed)
+        if result.remote_order_id is not None:
+            _finalize_tail(
+                "completed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "none",
+                    "persisted_workflow_status": workflow.status.value,
+                    "workflow_stage": workflow.stage.value,
+                    "auto_execute_terminal": "submitted",
+                    "remote_order_id": result.remote_order_id,
+                    "remote_status": result.remote_status,
+                },
+            )
+        elif tail_directive is not None:
+            decision_status = decision.status
+            if decision_status is AutoDecisionStatus.MANUAL_REVIEW:
+                _finalize_tail(
+                    "completed",
+                    {
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": "approve_trade",
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "auto_execute_terminal": "manual_review",
+                        "approval_fingerprint": result.snapshot.fingerprint,
+                    },
+                )
+            else:
+                # DISABLED / REJECTED / HALTED — explicit no-submit
+                # policy terminal; never a retryable zombie.
+                _finalize_tail(
+                    "failed",
+                    {
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": "none",
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "blockers": list(decision.reasons),
+                        "auto_execute_terminal": "no_submit_policy",
+                        "auto_decision_status": decision.status.value,
+                    },
+                )
         # Issue #63 P1-2 (R2 review 4967585970): the candidate-scoped
         # terminal contract now applies here too. A clean
         # submitted-and-synchronized execution is a TERMINAL outcome for
@@ -2624,6 +2979,14 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     daily_auto_execute.add_argument("--workflow", required=True)
     daily_auto_execute.add_argument("--market", required=True)
+    daily_auto_execute.add_argument(
+        "--claim-token",
+        help=(
+            "ownership token (run_id:claimed_at) inherited from the original "
+            "t2-dispatch claim via the candidate daily-run command; required "
+            "whenever a durable T-2 occurrence owns this tail"
+        ),
+    )
     daily_auto_execute.add_argument("--json", action="store_true")
 
     t2_dispatch = subcommands.add_parser(
@@ -2944,6 +3307,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.daily_auto_execute(
             workflow_id=args.workflow,
             market_id=args.market,
+            claim_token=getattr(args, "claim_token", None),
         )
     if args.command == "t2-dispatch":
         if args.inspect == args.now:
@@ -3075,6 +3439,20 @@ def _operations_envelope(command: str, value: dict[str, Any]) -> dict[str, Any]:
     }
     envelope.update(payload)
     return envelope
+
+
+def _t2_tail_directive(service, workflow_id: str, candidate_key: str):
+    """Issue #127 review P0-3: best-effort T-2 directive for the
+    auto-execute tail. Returns ``None`` when the operations service
+    cannot resolve one (manual / non-T-2 flow, missing T-24 prep) —
+    without a durable T-2 occurrence there is no tail row to finalize."""
+    builder = getattr(service, "_t2_directive", None)
+    if builder is None:
+        return None
+    try:
+        return builder(workflow_id, candidate_key)
+    except LookupError:
+        return None
 
 
 def _validated_approval_context(

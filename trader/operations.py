@@ -1547,6 +1547,23 @@ class DailyOperationsService:
             automation_status = "scheduled"
         elif (
             directive.kind is AutomationKind.T2
+            and result.required_action == "approve_trade"
+            and self.auto_execute
+        ):
+            # Issue #127 review P0-3: with auto-execute enabled, reaching
+            # the approval gate is NOT a terminal outcome for the durable
+            # T-2 row — the remote attempt (daily-auto-execute) has not
+            # happened yet. The row stays non-terminal ``running`` (claim
+            # lease/ownership unchanged) and the auto-execute tail owns
+            # the terminal transition: success/deterministic terminal ->
+            # completed/failed; PreSubmissionFailure -> the existing
+            # retryable requeue (backoff + failure_count); remote-unknown /
+            # remote-confirmed-local-incomplete -> fail closed with the
+            # Account Trust Gate. Terminalizing here would strand the row
+            # as completed before the attempt, silently losing the trade.
+            automation_status = "running"
+        elif (
+            directive.kind is AutomationKind.T2
             and result.required_action in ("research_t2", "research_t24")
         ):
             # Issue #54 R3 (review 4945041512, blocker 1): a candidate

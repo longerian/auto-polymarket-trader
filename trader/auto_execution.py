@@ -7,7 +7,13 @@ from typing import Any
 from trader.approvals import ApprovalService, ApprovalSnapshot
 from trader.config import AppConfig
 from trader.diag_log import log_operation_failure
-from trader.execution import ExecutionRejected, safe_rejection_reason
+from trader.execution import (
+    ExecutionRejected,
+    PreSubmissionFailure,
+    RemoteConfirmedLocalFailure,
+    RemoteSubmissionUnknown,
+    safe_rejection_reason,
+)
 from trader.models import ExecutionMode
 from trader.operations_models import DiagnosticSeverity
 from trader.risk_v2 import check_order_circuit_breaker
@@ -125,7 +131,70 @@ class AutoExecutionService:
                 reason=_safe_rejection_reason(exc),
             )
             raise
+        except PreSubmissionFailure as exc:
+            # Issue #127 P0: the failure is PROVEN pre-POST by the
+            # side-effect boundary owner (ExecutionService) — the remote
+            # submission call was never attempted, so the remote side
+            # effect is zero. Candidate/workflow scoped only: do NOT open
+            # the system-wide auto_execution_halted gate; the existing T-2
+            # candidate/workflow durable retry authority owns the retry.
+            # Guarded by the #127 side-effect tiering suite.
+            self._audit(
+                "auto_execution_failed",
+                workflow_id,
+                strategy_id,
+                decision,
+                now,
+                error_type=type(exc).__name__,
+                failure_class=exc.failure_class,
+            )
+            raise
+        except (
+            RemoteSubmissionUnknown,
+            RemoteConfirmedLocalFailure,
+        ) as exc:
+            # Issue #127 P0: failures at/after the POST side-effect boundary
+            # carry an unprovable-zero remote/account obligation and MUST
+            # open the system-wide Account Trust Gate (auto_execution_halted).
+            # P1 (review P1-1): these are exactly the #127 failure classes
+            # whose unknown obligations a completed bounded reconciliation
+            # pass can prove to zero — the durable ``auto_reconcilable``
+            # marker is the ONLY signal try_auto_unhalt() trusts.
+            # Generic/unclassified halts never carry it and stay manual
+            # fail-closed (#112/#114 posture unchanged).
+            self.operations.upsert_diagnostic(
+                code="auto_execution_halted",
+                severity=DiagnosticSeverity.CRITICAL,
+                scope_type="system",
+                scope_id="auto-trading",
+                approval_required=True,
+                evidence={
+                    "workflow_id": workflow_id,
+                    "strategy_id": strategy_id,
+                    "error_type": type(exc).__name__,
+                    "failure_class": exc.failure_class,
+                    "auto_reconcilable": True,
+                },
+                recommendation=(
+                    "Inspect the failed or unknown order state and explicitly "
+                    "resolve the halt before another automatic attempt."
+                ),
+                now=now,
+            )
+            self._audit(
+                "auto_execution_failed",
+                workflow_id,
+                strategy_id,
+                decision,
+                now,
+                error_type=type(exc).__name__,
+                failure_class=exc.failure_class,
+            )
+            raise
         except Exception as exc:
+            # Issue #127 P0: fail-closed default for anything the boundary
+            # owner did not classify — the remote side effect cannot be
+            # proven zero, so the gate opens (unchanged #112/#114 posture).
             self.operations.upsert_diagnostic(
                 code="auto_execution_halted",
                 severity=DiagnosticSeverity.CRITICAL,
@@ -383,11 +452,67 @@ def evaluate_auto_policy(
 
 
 def _auto_halt_is_open(operations: Any) -> bool:
-    row = operations.conn.execute(
+    """The Account Trust Gate read for auto-policy eligibility.
+
+    Issue #127 review P1-2: fail closed on BOTH authorities —
+    1. an open system-scope ``auto_execution_halted`` diagnostic; or
+    2. durable account-unknown residue: any non-paper order still in
+       ``unknown_remote``, any open order-scope
+       ``remote_order_detail_unavailable`` diagnostic, or any non-paper
+       ``pending_submit`` order whose prepared remote order id is known
+       (review P1-3: the remote side effect may already be confirmed).
+
+    (2) is the underlying safety authority: ``mark_remote_unknown``
+    persists the unknown obligation BEFORE the exception propagates up
+    to the AutoExecutionService system-halt upsert, so a crash in that
+    window leaves residue without the system diagnostic — this read
+    still blocks new submissions (fail closed regardless of write
+    ordering).
+    """
+    conn = operations.conn
+    halt_row = conn.execute(
         """
         SELECT 1 FROM diagnostics
         WHERE code = 'auto_execution_halted' AND status = 'open'
         LIMIT 1
         """
     ).fetchone()
-    return row is not None
+    if halt_row is not None:
+        return True
+    unknown_residue_row = conn.execute(
+        """
+        SELECT 1 FROM orders
+        WHERE status = 'unknown_remote'
+          AND (remote_order_id IS NULL
+               OR remote_order_id NOT LIKE 'paper-%')
+        LIMIT 1
+        """
+    ).fetchone()
+    if unknown_residue_row is not None:
+        return True
+    # Issue #127 review P1-3: a durable non-paper pending_submit row with
+    # a known prepared remote order id closes the gate as well — the
+    # crash window between a remote-CONFIRMED POST and the local
+    # submitted-ledger write leaves exactly this residue (with or without
+    # the system halt upsert having landed). It clears once sync/reconcile
+    # moves the order to an authoritative terminal/live state.
+    pending_submit_row = conn.execute(
+        """
+        SELECT 1 FROM orders
+        WHERE status = 'pending_submit'
+          AND remote_order_id IS NOT NULL
+          AND remote_order_id NOT LIKE 'paper-%'
+        LIMIT 1
+        """
+    ).fetchone()
+    if pending_submit_row is not None:
+        return True
+    open_remote_detail_row = conn.execute(
+        """
+        SELECT 1 FROM diagnostics
+        WHERE code = 'remote_order_detail_unavailable'
+          AND scope_type = 'order' AND status = 'open'
+        LIMIT 1
+        """
+    ).fetchone()
+    return open_remote_detail_row is not None

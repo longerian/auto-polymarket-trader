@@ -296,8 +296,10 @@ class FakeOperationsCliApp(FakeCliApp):
             "remote_writes_allowed": True,
         }
 
-    def daily_auto_execute(self, *, workflow_id, market_id):
-        self.calls.append(("daily-auto-execute", workflow_id, market_id))
+    def daily_auto_execute(self, *, workflow_id, market_id, claim_token=None):
+        self.calls.append(
+            ("daily-auto-execute", workflow_id, market_id, claim_token)
+        )
         self.live.post_count += 1
         return {
             "workflow_id": workflow_id,
@@ -841,7 +843,7 @@ def test_daily_auto_execute_passes_exact_scope_and_preserves_write_result(capsys
     assert payload["command"] == "daily-auto-execute"
     assert payload["remote_order_id"] == "remote-auto-1"
     assert payload["remote_writes_allowed"] is True
-    assert app.calls == [("daily-auto-execute", "wf-1", "market-1")]
+    assert app.calls == [("daily-auto-execute", "wf-1", "market-1", None)]
     assert app.live.post_count == 1
 
 

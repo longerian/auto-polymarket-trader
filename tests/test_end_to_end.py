@@ -1534,6 +1534,14 @@ def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
         created.workflow_id, now=early, candidate_key="m001"
     )
     assert finalized.required_action == "approve_trade"
+    # Issue #127 R4 (P0-6): a scheduled durable occurrence is NOT a
+    # tokenless authority — the production path claims it via the
+    # dispatcher before the auto tail runs. Claim it and carry the real
+    # token into daily-auto-execute.
+    from trader.automation import dispatch_due_t2_work
+
+    tick = dispatch_due_t2_work(operations, now=early)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
     # m002 (kickoff NOW+8h) has not reached T-2; the batch stage must not
     # block the early candidate.
     run = operations.load_workflow(created.workflow_id)
@@ -1588,7 +1596,9 @@ def test_daily_auto_execute_reaches_execution_for_early_ready_candidate(
     app.config.auto_trading.enabled = True
 
     payload = app.daily_auto_execute(
-        workflow_id=created.workflow_id, market_id="market-1"
+        workflow_id=created.workflow_id,
+        market_id="market-1",
+        claim_token=_i127_claim_token(storage, service, created.workflow_id, "m001"),
     )
 
     # The early candidate reached the AutoExecutionService path instead of
@@ -1646,6 +1656,14 @@ def test_daily_auto_execute_reaches_execution_despite_mutated_sibling_research(
         created.workflow_id, now=early, candidate_key="m001"
     )
     assert finalized.required_action == "approve_trade"
+    # Issue #127 R4 (P0-6): a scheduled durable occurrence is NOT a
+    # tokenless authority — the production path claims it via the
+    # dispatcher before the auto tail runs. Claim it and carry the real
+    # token into daily-auto-execute.
+    from trader.automation import dispatch_due_t2_work
+
+    tick = dispatch_due_t2_work(operations, now=early)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
     b_fire = OPS_NOW + timedelta(hours=3)
     service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
     ops_write_research(actions, "m002", phase="T2")
@@ -1714,7 +1732,9 @@ def test_daily_auto_execute_reaches_execution_despite_mutated_sibling_research(
     app.config.auto_trading.enabled = True
 
     payload = app.daily_auto_execute(
-        workflow_id=created.workflow_id, market_id="market-1"
+        workflow_id=created.workflow_id,
+        market_id="market-1",
+        claim_token=_i127_claim_token(storage, service, created.workflow_id, "m001"),
     )
 
     # m001 still reached the AutoExecutionService path despite m002's
@@ -1764,6 +1784,14 @@ def _issue53_manual_approval_state(tmp_path):
         created.workflow_id, now=early, candidate_key="m001"
     )
     assert finalized.required_action == "approve_trade"
+    # Issue #127 R4 (P0-6): a scheduled durable occurrence is NOT a
+    # tokenless authority — the production path claims it via the
+    # dispatcher before the auto tail runs. Claim it and carry the real
+    # token into daily-auto-execute.
+    from trader.automation import dispatch_due_t2_work
+
+    tick = dispatch_due_t2_work(operations, now=early)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
     b_fire = OPS_NOW + timedelta(hours=3)
     service.resume(created.workflow_id, now=b_fire, candidate_key="m002")
     ops_write_research(actions, "m002", phase="T2")
@@ -2050,3 +2078,17 @@ def test_issue57_r3_daily_run_base_occurrence_continues_past_zombie(tmp_path):
     # The base occurrence surfaced fresh research work for the live
     # candidate instead of ending on the cleaned-up history row.
     storage.close()
+
+
+def _i127_claim_token(storage, service, workflow_id, candidate_key):
+    """Issue #127 R3 P0-4 helper: the original T-2 claim token
+    (run_id:claimed_at) for a durable running occurrence."""
+    from trader.automation import automation_run_id
+
+    directive = service._t2_directive(workflow_id, candidate_key)
+    run_id = automation_run_id(directive)
+    row = storage.conn.execute(
+        "SELECT claimed_at FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    assert row is not None and row["claimed_at"] is not None
+    return f"{run_id}:{row['claimed_at']}"

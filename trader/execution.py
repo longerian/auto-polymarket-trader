@@ -133,6 +133,62 @@ class SafeOperatorError(ExecutionRejected):
         super().__init__(public_message)
 
 
+# ── Issue #127 P0: execution side-effect failure classification ──────────────
+#
+# Core invariant: ONLY failures that cannot be proven to have zero remote
+# side effect may open the system-scope ``auto_execution_halted`` gate.
+# The exception TYPE is not a reliable boundary — the authority is the
+# execution phase / persisted state at the side-effect boundary
+# (``post_prepared_gtd``). These classes are raised by the layer that owns
+# the boundary (ExecutionService.execute / ApprovalService finalization);
+# AutoExecutionService only consumes the semantics and must never guess
+# them from a generic exception class whitelist.
+
+
+class AutoHaltSideEffectFailure(RuntimeError):
+    """Base class for the #127 side-effect-tiered execution failures."""
+
+    failure_class = "side_effect_unclassified"
+
+
+class PreSubmissionFailure(AutoHaltSideEffectFailure):
+    """Non-deterministic failure PROVEN strictly before ``post_prepared_gtd``.
+
+    Covers preflight data fetches, ``prepare_gtd`` (local signature
+    preparation) and the local reserve/prepared persistence. The remote
+    submission call was never attempted, so the remote side effect is zero
+    by construction. Candidate/workflow scoped; must NOT open the global
+    auto-execution halt; retries belong to the existing T-2 durable retry
+    authority.
+    """
+
+    failure_class = "pre_submission"
+
+
+class RemoteSubmissionUnknown(AutoHaltSideEffectFailure):
+    """``post_prepared_gtd`` was attempted with no trusted remote result.
+
+    The remote order outcome is unknown (transport ambiguity / timeout /
+    provider error after the POST boundary). Live trading MUST open the
+    system-scope halt (Account Trust Gate) and the order enters the
+    unknown_remote reconciliation authority.
+    """
+
+    failure_class = "remote_submission_unknown"
+
+
+class RemoteConfirmedLocalFailure(AutoHaltSideEffectFailure):
+    """Remote submission confirmed but a local authority write failed.
+
+    ``mark_order_submitted``, the approval consume/finalization or another
+    local ledger write failed after the remote order was confirmed.
+    Account-level unknown obligation: MUST open the system-scope halt and
+    reconcile.
+    """
+
+    failure_class = "remote_confirmed_local_failure"
+
+
 @dataclass(frozen=True)
 class SyncSummary:
     open_orders: int
@@ -348,12 +404,25 @@ class ExecutionService:
         reject_ab_rollout_cash_execution(self.storage, strategy_id)
         if self._manual_mode and not approved:
             raise ExecutionRejected("manual mode requires explicit approval")
-        preflight = self.preflight_strategy(strategy_id, now)
-        if not preflight.ready or preflight.draft is None:
-            raise ExecutionRejected("; ".join(preflight.blockers))
-        draft = preflight.draft
-        if preflight_guard is not None:
-            preflight_guard(preflight)
+        # ── Issue #127 P0: pre-submission phase ───────────────────────────
+        # Preflight (including remote market/fee reads) happens strictly
+        # before the POST boundary. Deterministic business rejections stay
+        # ExecutionRejected (#94 invariant); any other non-deterministic
+        # failure here is classified PreSubmissionFailure because the remote
+        # submission call was never attempted (remote side effect = 0).
+        try:
+            preflight = self.preflight_strategy(strategy_id, now)
+            if not preflight.ready or preflight.draft is None:
+                raise ExecutionRejected("; ".join(preflight.blockers))
+            draft = preflight.draft
+            if preflight_guard is not None:
+                preflight_guard(preflight)
+        except ExecutionRejected:
+            raise
+        except Exception as exc:
+            raise PreSubmissionFailure(
+                "pre-submission failure: post_prepared_gtd was not attempted"
+            ) from exc
 
         # ── paper-trading intercept ──────────────────────────────
         paper_cfg = getattr(getattr(self, 'config', None), 'trading', None)
@@ -397,16 +466,49 @@ class ExecutionService:
             )
         # ── end paper-trading intercept ───────────────────────────
 
-        prepared = self.live.prepare_gtd(draft)
-        local_id = self.storage.reserve_submission(
-            idempotency_key(draft), strategy_id, now.isoformat()
-        )
-        self.storage.mark_order_prepared(
-            local_id,
-            prepared.order_id,
-            draft,
-            now.isoformat(),
-        )
+        # ── Issue #127 P0: prepare + local persistence, still strictly
+        # pre-POST. ``prepare_gtd`` only builds the signed payload locally;
+        # reserve/prepared persistence failures also happen before any
+        # remote side effect can exist.
+        try:
+            prepared = self.live.prepare_gtd(draft)
+            # Issue #127 P0-2: reserve + prepared persistence is ONE atomic
+            # local transaction on real Storage — a prepared-write failure
+            # rolls the pending_submit row back too, so no durable half-
+            # reserved row survives to deadlock the next T-2 retry
+            # (has_active_submission / idempotency-key uniqueness).
+            # Legacy two-step storages (paper path / test fakes without
+            # the atomic surface) keep the previous behavior.
+            reserve_and_prepare = getattr(
+                self.storage, "reserve_and_prepare_submission", None
+            )
+            if reserve_and_prepare is not None:
+                local_id = reserve_and_prepare(
+                    idempotency_key(draft),
+                    strategy_id,
+                    prepared.order_id,
+                    draft,
+                    now.isoformat(),
+                )
+            else:
+                local_id = self.storage.reserve_submission(
+                    idempotency_key(draft), strategy_id, now.isoformat()
+                )
+                self.storage.mark_order_prepared(
+                    local_id,
+                    prepared.order_id,
+                    draft,
+                    now.isoformat(),
+                )
+        except ExecutionRejected:
+            raise
+        except Exception as exc:
+            raise PreSubmissionFailure(
+                "pre-submission failure: post_prepared_gtd was not attempted"
+            ) from exc
+        # ── POST side-effect boundary (#127): from here on the remote
+        # outcome can no longer be assumed zero; the phase boundary (not
+        # the provider exception type) decides the failure class.
         try:
             remote = self.live.post_prepared_gtd(prepared)
         except Exception as exc:
@@ -425,8 +527,21 @@ class ExecutionService:
                     self._sanitize(exc),
                     now.isoformat(),
                 )
-            raise
-        self.storage.mark_order_submitted(local_id, remote, now.isoformat())
+            raise RemoteSubmissionUnknown(
+                "remote submission outcome is unknown: "
+                "post_prepared_gtd was attempted without a trusted result"
+            ) from exc
+        # ── Issue #127 P0: remote submission CONFIRMED; a failure of the
+        # local submitted-ledger write is an account-level unknown
+        # obligation (remote-confirmed-local-incomplete), never a
+        # retryable pre-submit condition.
+        try:
+            self.storage.mark_order_submitted(local_id, remote, now.isoformat())
+        except Exception as exc:
+            raise RemoteConfirmedLocalFailure(
+                "remote submission confirmed but the local submitted-order "
+                "ledger update failed"
+            ) from exc
         return remote
 
     def sync(self, now: datetime) -> SyncSummary:
@@ -445,7 +560,7 @@ class ExecutionService:
             self.storage.sync_remote_state(
                 open_orders, trades, positions, now, account=account
             )
-        return SyncSummary(
+        summary = SyncSummary(
             len(open_orders),
             len(trades),
             len(positions),
@@ -464,6 +579,19 @@ class ExecutionService:
             attribution_errors,
             external_fills,
         )
+        # ── Issue #127 P1: Account Trust Gate auto-unhalt ─────────────────
+        # sync() is the bounded reconciliation pass: it proved the remote
+        # open orders / trades / account state for every tracked order in
+        # this pass (no incomplete lookups, no fill attribution errors).
+        # Only then may the system-scope auto_execution_halted gate be
+        # auto-resolved, and only if every account-level unknown obligation
+        # is zero (see DiagnosticService.try_auto_unhalt). Any exception
+        # above already failed closed with the halt untouched.
+        if summary.incomplete_orders == 0 and summary.attribution_errors == 0:
+            diagnostics = self._diagnostic_service()
+            if diagnostics is not None:
+                diagnostics.try_auto_unhalt(now=now, source="sync")
+        return summary
 
     def _reconcile_project_orders(
         self, trades: list[dict[str, Any]], now: datetime
