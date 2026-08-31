@@ -569,6 +569,39 @@ class DailyOperationsService:
             ):
                 return self._result(run, candidate_key=candidate_key)
             run = self.operations.load_workflow(workflow_id)
+        if (
+            candidate_key is not None
+            and self._candidate_finalize_is_no_trade(workflow_id, candidate_key)
+        ):
+            # Issue #132 R2 (review P0-1): every candidate-scoped read of
+            # a candidate whose current evidence chain finalized no_trade
+            # returns THAT candidate's terminal action (none + explicit
+            # candidate_terminal_no_trade signal) — never the
+            # workflow-level advertisement a sibling left on the shared
+            # row (approve_trade from a READY/recommended sibling, or
+            # investigate from a preflight-blocked one). Workflow-level
+            # maintenance stays with the occurrence paths; the view here
+            # is purely candidate-scoped.
+            return replace(
+                self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="none",
+                    automation_directives=(
+                        ()
+                        if run.status is WorkflowStatus.COMPLETED
+                        else (self._t2_directive(workflow_id, candidate_key),)
+                    ),
+                ),
+                candidate_terminal_no_trade=True,
+                blockers=(
+                    (
+                        f"candidate {candidate_key} T-2 review "
+                        "finalized no_trade; the candidate is terminal "
+                        "for this workflow"
+                    ),
+                ),
+            )
         if run.status is WorkflowStatus.COMPLETED:
             return self._result(run, candidate_key=candidate_key)
         if run.status is WorkflowStatus.WAITING:
@@ -722,7 +755,13 @@ class DailyOperationsService:
                     blockers=(f"unsupported workflow stage: {run.stage.value}",),
                 )
             outcome = handler(run, now, candidate_key)
-            if outcome.required_action != "none":
+            if (
+                outcome.required_action != "none"
+                # Issue #132 R2 (P0-1): a candidate-terminal no_trade view
+                # IS the terminal answer for that candidate — it must
+                # exit the advance loop, not re-run the handler.
+                or outcome.candidate_terminal_no_trade
+            ):
                 return outcome
             run = self.operations.load_workflow(workflow_id)
         return self._result(run, candidate_key=candidate_key)
@@ -1717,6 +1756,34 @@ class DailyOperationsService:
     ) -> AdvanceResult:
         run = self.operations.load_workflow(workflow_id)
         if (
+            candidate_key is not None
+            and self._candidate_finalize_is_no_trade(workflow_id, candidate_key)
+        ):
+            # Issue #132 R2 (review P0-1): candidate-scoped status reads
+            # mirror _resume() — a candidate whose current evidence
+            # chain finalized no_trade reports its own terminal action,
+            # never the sibling-driven workflow-level advertisement.
+            return replace(
+                self._result(
+                    run,
+                    candidate_key=candidate_key,
+                    required_action="none",
+                    automation_directives=(
+                        ()
+                        if run.status is WorkflowStatus.COMPLETED
+                        else (self._t2_directive(workflow_id, candidate_key),)
+                    ),
+                ),
+                candidate_terminal_no_trade=True,
+                blockers=(
+                    (
+                        f"candidate {candidate_key} T-2 review "
+                        "finalized no_trade; the candidate is terminal "
+                        "for this workflow"
+                    ),
+                ),
+            )
+        if (
             run.status is WorkflowStatus.WAITING
             and run.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
         ):
@@ -2394,10 +2461,106 @@ class DailyOperationsService:
             workflow_id, WorkflowStage.SCANNED, "prepare_t24"
         )
         manifest = _load_manifest(Path(str(prepared.output["candidates_json"])))
-        if self._all_candidates_terminal(
+        all_terminal = self._all_candidates_terminal(
             workflow_id, manifest, now=now
-        ):
-            if self._has_recommended_candidate(workflow_id, manifest):
+        )
+        has_recommended = self._has_recommended_candidate(
+            workflow_id, manifest
+        )
+        if candidate_terminal_no_trade:
+            # Issue #132 R2 (review P0-1): the workflow-level aggregate
+            # checks below would let sibling state decide THIS
+            # candidate's return view — a READY/recommended sibling
+            # advertising approve_trade, or a preflight-blocked sibling
+            # advertising investigate. The candidate's own terminal
+            # no_trade decision must win the view instead: run the
+            # workflow-level maintenance (advertisement rollback /
+            # fail-closed investigate persistence / batch report), but
+            # always return the candidate-scoped terminal action.
+            run_row = self.operations.load_workflow(workflow_id)
+            if all_terminal and has_recommended:
+                # Workflow-level maintenance: the READY/recommended
+                # sibling keeps the shared approval gate advertised —
+                # but only on the workflow row, never in THIS
+                # candidate's return view.
+                self._update_run(
+                    workflow_id,
+                    status=WorkflowStatus.WAITING,
+                    stage=WorkflowStage.AWAITING_TRADE_APPROVAL,
+                    pending_action="approve_trade",
+                    now=now,
+                )
+            elif all_terminal and not has_recommended:
+                preflight_blockers = self._preflight_blockers(
+                    workflow_id, manifest
+                )
+                if preflight_blockers:
+                    error = "; ".join(preflight_blockers)
+                    timestamp = now.astimezone(UTC).isoformat().replace(
+                        "+00:00", "Z"
+                    )
+                    with self.operations.storage.transaction() as conn:
+                        conn.execute(
+                            "UPDATE workflow_runs SET status = ?, stage = ?, "
+                            "pending_action = 'investigate', last_error = ?, "
+                            "updated_at = ? WHERE id = ?",
+                            (
+                                WorkflowStatus.FAILED.value,
+                                WorkflowStage.AWAITING_TRADE_APPROVAL.value,
+                                error,
+                                timestamp,
+                                workflow_id,
+                            ),
+                        )
+                else:
+                    self._report_and_complete(run_row, now, candidate_key)
+            elif (
+                run_row.status is WorkflowStatus.WAITING
+                and run_row.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
+                and not has_recommended
+            ):
+                # Issue #132: the workflow-level approve_trade
+                # advertisement must not survive a candidate's own
+                # no_trade finalize when no other candidate justifies
+                # the approval gate. If the shared row still sits at
+                # AWAITING_TRADE_APPROVAL with a pending approve_trade
+                # and no current-lineage recommended candidate exists,
+                # roll the stale advertisement back to the T-2 wait
+                # state (siblings still open keep it accurate).
+                self._update_run(
+                    workflow_id,
+                    status=WorkflowStatus.ACTIVE,
+                    stage=WorkflowStage.AWAITING_T2_WINDOW,
+                    pending_action="wait_t2",
+                    now=now,
+                )
+            final_row = self.operations.load_workflow(workflow_id)
+            # Issue #130/#132 R2: the candidate-scoped view is the
+            # candidate's own terminal decision — required_action none
+            # plus the explicit candidate_terminal_no_trade signal —
+            # never the sibling-driven workflow advertisement.
+            return replace(
+                self._result(
+                    final_row,
+                    candidate_key=candidate_key,
+                    required_action="none",
+                    automation_directives=(
+                        ()
+                        if final_row.status is WorkflowStatus.COMPLETED
+                        else directives
+                    ),
+                ),
+                candidate_terminal_no_trade=True,
+                blockers=(
+                    (
+                        f"candidate {candidate_key} T-2 review "
+                        "finalized no_trade; the candidate is terminal "
+                        "for this workflow"
+                    ),
+                ),
+            )
+        if all_terminal:
+            if has_recommended:
                 self._update_run(
                     workflow_id,
                     status=WorkflowStatus.WAITING,
@@ -2442,50 +2605,6 @@ class DailyOperationsService:
                 )
             return self._report_and_complete(
                 self.operations.load_workflow(workflow_id), now, candidate_key
-            )
-        if candidate_terminal_no_trade:
-            # Issue #132: the workflow-level approve_trade advertisement
-            # must not survive a candidate's own no_trade finalize when
-            # no other candidate justifies the approval gate. If the
-            # shared row still sits at AWAITING_TRADE_APPROVAL with a
-            # pending approve_trade and no current-lineage recommended
-            # candidate exists, roll the stale advertisement back to the
-            # T-2 wait state (siblings still open keep it accurate).
-            run_row = self.operations.load_workflow(workflow_id)
-            if (
-                run_row.status is WorkflowStatus.WAITING
-                and run_row.stage is WorkflowStage.AWAITING_TRADE_APPROVAL
-                and not self._has_recommended_candidate(workflow_id, manifest)
-            ):
-                self._update_run(
-                    workflow_id,
-                    status=WorkflowStatus.ACTIVE,
-                    stage=WorkflowStage.AWAITING_T2_WINDOW,
-                    pending_action="wait_t2",
-                    now=now,
-                )
-            # Issue #130 (sub-problem 2): distinguish the two wait_t2
-            # semantics in the dispatcher report — "window not open
-            # yet" versus "review completed, no_trade maintained,
-            # waiting for the window/siblings to close". The explicit
-            # blocker text plus the candidate_terminal_no_trade signal
-            # make the durable outcome and the human-facing message
-            # agree.
-            return replace(
-                self._result(
-                    self.operations.load_workflow(workflow_id),
-                    candidate_key=candidate_key,
-                    required_action="wait_t2",
-                    blockers=(
-                        (
-                            f"candidate {candidate_key} T-2 review "
-                            "finalized no_trade; maintaining no_trade "
-                            "until the T-2 window closes"
-                        ),
-                    ),
-                    automation_directives=directives,
-                ),
-                candidate_terminal_no_trade=True,
             )
         return self._result(
             self.operations.load_workflow(workflow_id),
