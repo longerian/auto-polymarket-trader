@@ -1883,12 +1883,78 @@ def _requeue_retryable_t2_in_transaction(
     return str(row["id"])
 
 
+def _cooperative_requeue_t2_in_transaction(
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    directive: AutomationDirective,
+    finding: dict[str, object],
+    now: datetime,
+    expected_claimed_at: str | None = None,
+) -> str | None:
+    """Issue #127 R5 review P0-8: cooperative tail requeue.
+
+    The owned ``running`` occurrence returns to ``scheduled`` WITHOUT
+    consuming the transient-network retry path: no ``network_retries``
+    gate is armed and ``failure_count`` is preserved (a workflow that
+    merely sits at a non-terminal required action like ``research_t2``
+    must not eat the #55 failure/backoff budget). The claim lease is
+    released (``claimed_at`` / ``lease_expires_at`` cleared) so the
+    next fixed dispatcher tick can reclaim and continue the work — the
+    obligation stays with the T-2 durable authority directly, never
+    deferred to premature-completion reconciliation repair.
+    """
+    if directive.kind is not AutomationKind.T2 or directive.market_id is None:
+        raise ValueError("cooperative requeue requires a T-2 directive")
+    row = conn.execute(
+        "SELECT id, status, claimed_at, finding_json FROM automation_runs "
+        "WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    if row is None:
+        return None
+    if str(row["status"]) != "running":
+        # CAS miss / already-terminal: another lane owns the tail.
+        return None
+    if expected_claimed_at is None:
+        if str(row["claimed_at"] or "") != "":
+            return None
+    elif str(row["claimed_at"] or "") != expected_claimed_at:
+        return None
+    existing = _finding(str(row["finding_json"]))
+    preserved = {
+        key: existing[key]
+        for key in ("kickoff", "prompt", "rrule", "source")
+        if key in existing and key not in finding
+    }
+    conn.execute(
+        """
+        UPDATE automation_runs
+        SET status = 'scheduled', started_at = NULL,
+            completed_at = NULL, claimed_at = NULL,
+            lease_expires_at = NULL,
+            failure_count = COALESCE(failure_count, 0),
+            finding_json = ?
+        WHERE id = ?
+        """,
+        (
+            _canonical_finding(
+                {**preserved, **finding, "cooperative_requeue": True}
+            ),
+            run_id,
+        ),
+    )
+    return str(row["id"])
+
+
 def finalize_auto_execute_t2_tail(
     operations: OperationsStorage,
     *,
     run_id: str,
     directive: AutomationDirective,
-    outcome: Literal["completed", "failed", "requeue_retryable"],
+    outcome: Literal[
+        "completed", "failed", "requeue_retryable", "requeue_cooperative"
+    ],
     finding: dict[str, object],
     now: datetime,
     expected_claimed_at: str | None = None,
@@ -1960,6 +2026,18 @@ def finalize_auto_execute_t2_tail(
             return _requeue_retryable_t2_in_transaction(
                 conn,
                 operations,
+                run_id=run_id,
+                directive=directive,
+                finding=finding,
+                now=now,
+                expected_claimed_at=expected_claimed_at,
+            )
+        if outcome == "requeue_cooperative":
+            # R5 review P0-8: non-terminal required action — hand the
+            # occurrence back to the dispatcher authority without
+            # touching the failure budget or the retry gate.
+            return _cooperative_requeue_t2_in_transaction(
+                conn,
                 run_id=run_id,
                 directive=directive,
                 finding=finding,

@@ -3278,16 +3278,23 @@ def test_i127_r4_p07_config_disabled_finalizes_owned_tail(tmp_path, monkeypatch)
 def test_i127_r4_p07_not_at_approval_gate_finalizes_owned_tail(
     tmp_path, monkeypatch
 ):
-    """R4 review P0-7: a claimed running tail whose workflow has moved
-    off the approval gate gets a deterministic terminal (completed /
-    not_at_approval_gate) — never a running zombie."""
+    """R4 review P0-7 + R5 review P0-8: a claimed running tail whose
+    workflow has moved off the approval gate to a NON-TERMINAL action
+    (research_t2) gets a cooperative requeue — running -> scheduled,
+    lease released, failure_count preserved, no retry gate, zero remote
+    mutation — and the next dispatcher tick reclaims it without needing
+    the premature_completion repair path."""
     from types import SimpleNamespace
+
+    from trader.automation import dispatch_due_t2_work, reconcile_t2_occurrences
 
     harness = _i127_r3_drive_to_approval(tmp_path, monkeypatch)
     storage = harness["storage"]
     service = harness["service"]
+    operations = harness["operations"]
     app = harness["app"]
     run_id = harness["run_id"]
+    scheduled_for = harness["scheduled_for"]
 
     def fake_status(*_args, **_kwargs):
         return SimpleNamespace(
@@ -3298,6 +3305,10 @@ def test_i127_r4_p07_not_at_approval_gate_finalizes_owned_tail(
         )
 
     monkeypatch.setattr(service, "status", fake_status)
+    retries_before = storage.conn.execute(
+        "SELECT COUNT(*) AS n FROM network_retries WHERE scope_key = ?",
+        (run_id,),
+    ).fetchone()["n"]
     payload = app.daily_auto_execute(
         workflow_id=harness["workflow_id"],
         market_id="market-1",
@@ -3305,13 +3316,42 @@ def test_i127_r4_p07_not_at_approval_gate_finalizes_owned_tail(
     )
     assert payload["session_reason"] == "not_at_approval_gate"
     assert payload["remote_writes_allowed"] is False
+    assert payload["session_action"] == "stop"
     row = storage.conn.execute(
-        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        "SELECT status, claimed_at, lease_expires_at, failure_count, "
+        "finding_json FROM automation_runs WHERE id = ?",
         (run_id,),
     ).fetchone()
-    assert row["status"] == "completed"
+    # R5 P0-8: cooperative requeue — non-terminal reclaimable state,
+    # NOT completed/failed, no lease, budget untouched, no retry gate.
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+    assert row["lease_expires_at"] is None
+    assert int(row["failure_count"]) == 0
     finding = json.loads(row["finding_json"])
-    assert finding.get("auto_execute_terminal") == "not_at_approval_gate"
+    assert finding.get("auto_execute_terminal") == "cooperative_requeue"
+    assert finding.get("cooperative_requeue") is True
+    retries_after = storage.conn.execute(
+        "SELECT COUNT(*) AS n FROM network_retries WHERE scope_key = ?",
+        (run_id,),
+    ).fetchone()["n"]
+    assert retries_after == retries_before
+
+    # The normal flow needs NO premature_completion repair: reconcile
+    # at the same instant finds nothing to re-arm.
+    repaired = reconcile_t2_occurrences(operations, now=scheduled_for)
+    assert run_id not in repaired
+
+    # The next dispatcher tick reclaims the SAME occurrence.
+    later = scheduled_for + timedelta(minutes=90)
+    tick = dispatch_due_t2_work(operations, now=later)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    reclaimed = storage.conn.execute(
+        "SELECT status, claimed_at FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert reclaimed["status"] == "running"
+    assert reclaimed["claimed_at"] is not None
     storage.close()
 
 

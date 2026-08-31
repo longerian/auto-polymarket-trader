@@ -67,7 +67,11 @@ from trader.operations import (
     WorkflowStatus,
     is_retry_later_error,
 )
-from trader.operations_models import DiagnosticSeverity, WorkflowSource
+from trader.operations_models import (
+    DiagnosticSeverity,
+    NON_TERMINAL_T2_REQUIRED_ACTIONS,
+    WorkflowSource,
+)
 from trader.operations_storage import OperationsStorage
 from trader.polymarket_live import (
     CredentialInitializationError,
@@ -1368,7 +1372,12 @@ class CodexTraderApp:
             expected_claimed_at = claim_token.split(":", 1)[1]
 
         def _finalize_tail(
-            outcome: Literal["completed", "failed", "requeue_retryable"],
+            outcome: Literal[
+                "completed",
+                "failed",
+                "requeue_retryable",
+                "requeue_cooperative",
+            ],
             finding: dict[str, Any],
         ) -> str | None:
             # R3 review P0-5: single tail finalizer — every exit path of
@@ -1432,18 +1441,55 @@ class CodexTraderApp:
                 workflow_id, candidate_key=candidate_key, now=self._wall_clock()
             )
             if workflow.required_action != "approve_trade":
-                _finalize_tail(
-                    "completed",
-                    {
-                        "workflow_id": workflow_id,
-                        "candidate_key": candidate_key,
-                        "market_id": market_id,
-                        "required_action": workflow.required_action,
-                        "persisted_workflow_status": workflow.status.value,
-                        "workflow_stage": workflow.stage.value,
-                        "auto_execute_terminal": "not_at_approval_gate",
-                    },
-                )
+                # R5 review P0-8: map the off-gate state semantically —
+                # never a blanket completed. A non-terminal required
+                # action (research_t2 / research_t24 / wait_t2 /
+                # investigate) hands the SAME owned occurrence back to
+                # the dispatcher authority via cooperative requeue
+                # (claim-stamp fenced, lease released, failure_count
+                # preserved, no retry gate); only a genuinely terminal
+                # `none` may become completed; anything else is an
+                # explicit fail-closed terminal with evidence.
+                if workflow.required_action in NON_TERMINAL_T2_REQUIRED_ACTIONS:
+                    _finalize_tail(
+                        "requeue_cooperative",
+                        {
+                            "workflow_id": workflow_id,
+                            "candidate_key": candidate_key,
+                            "market_id": market_id,
+                            "required_action": workflow.required_action,
+                            "persisted_workflow_status": workflow.status.value,
+                            "workflow_stage": workflow.stage.value,
+                            "auto_execute_terminal": "cooperative_requeue",
+                        },
+                    )
+                elif workflow.required_action == "none":
+                    _finalize_tail(
+                        "completed",
+                        {
+                            "workflow_id": workflow_id,
+                            "candidate_key": candidate_key,
+                            "market_id": market_id,
+                            "required_action": "none",
+                            "persisted_workflow_status": workflow.status.value,
+                            "workflow_stage": workflow.stage.value,
+                            "auto_execute_terminal": "not_at_approval_gate",
+                        },
+                    )
+                else:
+                    _finalize_tail(
+                        "failed",
+                        {
+                            "workflow_id": workflow_id,
+                            "candidate_key": candidate_key,
+                            "market_id": market_id,
+                            "required_action": workflow.required_action,
+                            "persisted_workflow_status": workflow.status.value,
+                            "workflow_stage": workflow.stage.value,
+                            "blockers": list(workflow.blockers),
+                            "auto_execute_terminal": "not_at_approval_gate_fail_closed",
+                        },
+                    )
                 return {
                     "workflow_id": workflow_id,
                     "market_id": market_id,
