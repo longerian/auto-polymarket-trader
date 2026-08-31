@@ -2845,6 +2845,7 @@ def _i127_r3_drive_to_approval(tmp_path, monkeypatch, auto_execute=True):
         "storage": storage,
         "operations": operations,
         "service": service,
+        "actions": actions,
         "app": app,
         "workflow_id": workflow_id,
         "run_id": run_id,
@@ -3098,4 +3099,245 @@ def test_i127_r3_p05_unclassified_exception_never_leaves_running_zombie(
     assert row["status"] == "failed"
     finding = json.loads(row["finding_json"])
     assert finding.get("auto_execute_terminal") == "unclassified_fail_closed"
+    storage.close()
+
+
+def test_i127_r4_p06_scheduled_row_rejects_tokenless_remote_execute(
+    tmp_path, monkeypatch
+):
+    """R4 review P0-6: a requeued ``scheduled`` durable occurrence is NOT
+    a tokenless authority. After claim A fails pre-submission and the row
+    requeues, a tokenless daily-auto-execute (stale prompt / manual
+    misfire / automation that dropped the token) must perform ZERO
+    remote mutation, leave the scheduled row untouched, and only the
+    next dispatcher claim B + B's own token may execute."""
+    from types import SimpleNamespace
+
+    import trader.cli as cli
+    from trader.auto_execution import (
+        AutoDecisionStatus,
+        AutoExecutionResult,
+        AutoPolicyDecision,
+    )
+    from trader.automation import dispatch_due_t2_work
+    from trader.execution import PreSubmissionFailure
+    from test_operations import _write_research
+
+    harness = _i127_r3_drive_to_approval(tmp_path, monkeypatch)
+    storage = harness["storage"]
+    operations = harness["operations"]
+    service = harness["service"]
+    actions = harness["actions"]
+    app = harness["app"]
+    workflow_id = harness["workflow_id"]
+    run_id = harness["run_id"]
+    token_a = harness["claim_token"]
+    candidate_key = harness["candidate_key"]
+    scheduled_for = harness["scheduled_for"]
+
+    class FailingAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            raise PreSubmissionFailure("requeue trigger")
+
+    monkeypatch.setattr(cli, "AutoExecutionService", FailingAutoExecutionService)
+    with pytest.raises(PreSubmissionFailure):
+        app.daily_auto_execute(
+            workflow_id=workflow_id, market_id="market-1", claim_token=token_a
+        )
+    row = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    assert row["status"] == "scheduled"
+
+    # P0-6 core: tokenless call against the scheduled occurrence is
+    # rejected BEFORE any service mutation / remote write.
+    execute_calls = []
+
+    class CountingAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            execute_calls.append(workflow_id)
+            raise AssertionError("tokenless scheduled row must never reach execute()")
+
+    monkeypatch.setattr(cli, "AutoExecutionService", CountingAutoExecutionService)
+    retries_before = storage.conn.execute(
+        "SELECT COUNT(*) AS n FROM network_retries WHERE scope_key = ?",
+        (run_id,),
+    ).fetchone()["n"]
+    payload = app.daily_auto_execute(
+        workflow_id=workflow_id, market_id="market-1", claim_token=None
+    )
+    assert payload["session_reason"] == "claim_ownership_lost"
+    assert payload["remote_writes_allowed"] is False
+    assert execute_calls == []
+    after = storage.conn.execute(
+        "SELECT status, claimed_at FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert after["status"] == "scheduled"
+    assert after["claimed_at"] is None
+    retries_after = storage.conn.execute(
+        "SELECT COUNT(*) AS n FROM network_retries WHERE scope_key = ?",
+        (run_id,),
+    ).fetchone()["n"]
+    assert retries_after == retries_before
+
+    # The dispatcher claim B + B's own token still executes to completion.
+    decision = AutoPolicyDecision(
+        status=AutoDecisionStatus.ELIGIBLE,
+        reasons=(),
+        max_loss=Decimal("1"),
+        max_loss_fraction=Decimal("0.01"),
+        automatic_limit=Decimal("1"),
+        hard_limit=Decimal("2"),
+        daily_used=Decimal("0"),
+        daily_limit=Decimal("3"),
+        unresolved_used=Decimal("0"),
+        unresolved_limit=Decimal("3"),
+        orders_today=0,
+    )
+
+    class SucceedingAutoExecutionService:
+        def __init__(self, *_args):
+            pass
+
+        def execute(self, workflow_id, strategy_id, *, preflight_at, now):
+            execute_calls.append(workflow_id)
+            return AutoExecutionResult(
+                decision=decision,
+                snapshot=SimpleNamespace(
+                    fingerprint="f" * 64, value={"fingerprint": "f" * 64}
+                ),
+                remote_order_id="remote-b",
+                remote_status="live",
+            )
+
+    monkeypatch.setattr(app, "sync", lambda: "synced open_orders=0")
+    monkeypatch.setattr(cli, "AutoExecutionService", SucceedingAutoExecutionService)
+    later = scheduled_for + timedelta(minutes=90)
+    tick = dispatch_due_t2_work(operations, now=later)
+    assert [job.market_id for job in tick.claimed] == ["market-1"]
+    b_stamp = storage.conn.execute(
+        "SELECT claimed_at FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()["claimed_at"]
+    for _ in range(5):
+        gated = service.resume(
+            workflow_id, now=later, candidate_key=candidate_key, background=True
+        )
+        if gated.required_action != "research_t2":
+            break
+        _write_research(actions, candidate_key, phase="T2")
+    assert gated.required_action == "approve_trade"
+    payload = app.daily_auto_execute(
+        workflow_id=workflow_id,
+        market_id="market-1",
+        claim_token=f"{run_id}:{b_stamp}",
+    )
+    assert payload["remote_order_id"] == "remote-b"
+    assert execute_calls == [workflow_id]
+    row = storage.conn.execute(
+        "SELECT status FROM automation_runs WHERE id = ?", (run_id,)
+    ).fetchone()
+    assert row["status"] == "completed"
+    storage.close()
+
+
+def test_i127_r4_p07_config_disabled_finalizes_owned_tail(tmp_path, monkeypatch):
+    """R4 review P0-7: the config-disabled exit runs inside the
+    tail-owner scope — an owned running tail is terminalized failed
+    (no_submit_policy), never left running for lease-timeout reconcile."""
+    harness = _i127_r3_drive_to_approval(tmp_path, monkeypatch)
+    storage = harness["storage"]
+    app = harness["app"]
+    run_id = harness["run_id"]
+
+    app.config.auto_trading.enabled = False
+    payload = app.daily_auto_execute(
+        workflow_id=harness["workflow_id"],
+        market_id="market-1",
+        claim_token=harness["claim_token"],
+    )
+    assert payload["session_reason"] == "auto_trading_disabled"
+    assert payload["remote_writes_allowed"] is False
+    row = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "failed"
+    finding = json.loads(row["finding_json"])
+    assert finding.get("auto_execute_terminal") == "no_submit_policy"
+    assert finding.get("config_disabled") is True
+    storage.close()
+
+
+def test_i127_r4_p07_not_at_approval_gate_finalizes_owned_tail(
+    tmp_path, monkeypatch
+):
+    """R4 review P0-7: a claimed running tail whose workflow has moved
+    off the approval gate gets a deterministic terminal (completed /
+    not_at_approval_gate) — never a running zombie."""
+    from types import SimpleNamespace
+
+    harness = _i127_r3_drive_to_approval(tmp_path, monkeypatch)
+    storage = harness["storage"]
+    service = harness["service"]
+    app = harness["app"]
+    run_id = harness["run_id"]
+
+    def fake_status(*_args, **_kwargs):
+        return SimpleNamespace(
+            required_action="research_t2",
+            blockers=["moved on"],
+            status=SimpleNamespace(value="running"),
+            stage=SimpleNamespace(value="t2_research"),
+        )
+
+    monkeypatch.setattr(service, "status", fake_status)
+    payload = app.daily_auto_execute(
+        workflow_id=harness["workflow_id"],
+        market_id="market-1",
+        claim_token=harness["claim_token"],
+    )
+    assert payload["session_reason"] == "not_at_approval_gate"
+    assert payload["remote_writes_allowed"] is False
+    row = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "completed"
+    finding = json.loads(row["finding_json"])
+    assert finding.get("auto_execute_terminal") == "not_at_approval_gate"
+    storage.close()
+
+
+def test_i127_r4_p07_snapshot_missing_finalizes_owned_tail(tmp_path, monkeypatch):
+    """R4 review P0-7: an unavailable approval snapshot is a
+    deterministic fail-closed terminal for the owned running tail."""
+    import trader.cli as cli
+    from trader.execution import SafeOperatorError
+
+    harness = _i127_r3_drive_to_approval(tmp_path, monkeypatch)
+    storage = harness["storage"]
+    app = harness["app"]
+    run_id = harness["run_id"]
+
+    monkeypatch.setattr(cli, "_validated_approval_context", lambda _workflow: None)
+    with pytest.raises(SafeOperatorError):
+        app.daily_auto_execute(
+            workflow_id=harness["workflow_id"],
+            market_id="market-1",
+            claim_token=harness["claim_token"],
+        )
+    row = storage.conn.execute(
+        "SELECT status, finding_json FROM automation_runs WHERE id = ?",
+        (run_id,),
+    ).fetchone()
+    assert row["status"] == "failed"
+    finding = json.loads(row["finding_json"])
+    assert finding.get("auto_execute_terminal") == "auto_snapshot_unavailable"
     storage.close()

@@ -1589,22 +1589,30 @@ def t2_tail_allows_tokenless_finalize(
     workflow_id: str,
     market_id: str,
 ) -> bool:
-    """Issue #127 R3 review P0-4 scope guard: fencing only applies to
-    claim-owned occurrences. A running row whose ``claimed_at`` is NULL
-    was armed by the resume ladder itself (manual/legacy flow that never
-    went through a dispatcher claim) — there is no claim stamp, hence no
-    newer-owner race to fence. Such rows admit a tokenless tail; a row
-    WITH a live stamp never does."""
+    """Issue #127 R4 review P0-6: tokenless authority must be judged
+    against the EXACT durable occurrence row, never "is there a running
+    row". Rules:
+
+    * exact row absent — genuinely manual / non-T2 compatibility flow:
+      tokenless allowed;
+    * exact row ``running`` with NULL ``claimed_at`` — the resume-ladder
+      legacy/unclaimed shape (armed without a dispatcher claim, no
+      newer-owner race to fence): tokenless allowed;
+    * anything else — ``scheduled`` (requeued, waiting for the next
+      dispatcher claim), ``running`` WITH a claim stamp, or terminal:
+      tokenless is NOT an execution authority; reject and wait for the
+      dispatcher's claimed worker.
+    """
     row = operations.conn.execute(
         """
         SELECT status, claimed_at FROM automation_runs
-        WHERE workflow_id = ? AND scope_key = ? AND status = 'running'
+        WHERE workflow_id = ? AND scope_key = ?
         """,
         (workflow_id, market_id),
     ).fetchone()
     if row is None:
         return True
-    return row["claimed_at"] is None
+    return str(row["status"]) == "running" and row["claimed_at"] is None
 
 
 def t2_tick_budget(

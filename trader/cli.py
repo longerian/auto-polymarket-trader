@@ -1319,23 +1319,6 @@ class CodexTraderApp:
         market_id: str,
         claim_token: str | None = None,
     ) -> dict[str, Any]:
-        if (
-            self.config.trading.mode is not ExecutionMode.AUTO
-            or not self.config.auto_trading.enabled
-        ):
-            return {
-                "workflow_id": workflow_id,
-                "market_id": market_id,
-                "status": AutoDecisionStatus.DISABLED.value,
-                "required_action": "none",
-                "blockers": ["automatic trading is disabled"],
-                "remote_writes_allowed": False,
-                # Issue #55 R4: dispatcher loop signal - a disabled auto
-                # path is not a clearly successful terminal outcome.
-                "session_action": "stop",
-                "continue_dispatch": False,
-                "session_reason": "auto_trading_disabled",
-            }
         service = self._operations_builder(self, 48)
         candidate_key = service.candidate_key_for_market(workflow_id, market_id)
         operations_storage = OperationsStorage(self.storage)
@@ -1404,31 +1387,115 @@ class CodexTraderApp:
                 expected_claimed_at=expected_claimed_at,
             )
 
-        workflow = service.status(
-            workflow_id, candidate_key=candidate_key, now=self._wall_clock()
-        )
-        if workflow.required_action != "approve_trade":
+        # Issue #127 R4 review P0-7: the config-disabled exit now runs
+        # INSIDE the tail-owner scope. If THIS call owns the exact T-2
+        # tail, config-disabled is an explicit no-submit policy terminal
+        # (failed) — the running row must never survive on lease-timeout
+        # reconcile alone.
+        if (
+            self.config.trading.mode is not ExecutionMode.AUTO
+            or not self.config.auto_trading.enabled
+        ):
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "none",
+                    "blockers": ["automatic trading is disabled"],
+                    "auto_execute_terminal": "no_submit_policy",
+                    "auto_decision_status": AutoDecisionStatus.DISABLED.value,
+                    "config_disabled": True,
+                },
+            )
             return {
                 "workflow_id": workflow_id,
                 "market_id": market_id,
-                "candidate_key": candidate_key,
-                "status": "no_action",
-                "required_action": workflow.required_action,
-                "blockers": list(workflow.blockers),
+                "status": AutoDecisionStatus.DISABLED.value,
+                "required_action": "none",
+                "blockers": ["automatic trading is disabled"],
                 "remote_writes_allowed": False,
-                # Issue #55 R4: dispatcher loop signal - not at the
-                # approval gate is not a successful approval-auto
-                # decision; conservatively stop the session.
+                # Issue #55 R4: dispatcher loop signal - a disabled auto
+                # path is not a clearly successful terminal outcome.
                 "session_action": "stop",
                 "continue_dispatch": False,
-                "session_reason": "not_at_approval_gate",
+                "session_reason": "auto_trading_disabled",
             }
-        context = _validated_approval_context(workflow)
-        if context is None:
-            raise SafeOperatorError(
-                "auto_snapshot_unavailable",
-                "automatic execution snapshot is unavailable",
+
+        # R4 review P0-7: every pre-execute exit below (not-at-gate,
+        # snapshot-missing, any pre-execute validation exception) runs
+        # inside the tail-owner scope — a call that owns the exact T-2
+        # tail always leaves a deterministic durable state.
+        try:
+            workflow = service.status(
+                workflow_id, candidate_key=candidate_key, now=self._wall_clock()
             )
+            if workflow.required_action != "approve_trade":
+                _finalize_tail(
+                    "completed",
+                    {
+                        "workflow_id": workflow_id,
+                        "candidate_key": candidate_key,
+                        "market_id": market_id,
+                        "required_action": workflow.required_action,
+                        "persisted_workflow_status": workflow.status.value,
+                        "workflow_stage": workflow.stage.value,
+                        "auto_execute_terminal": "not_at_approval_gate",
+                    },
+                )
+                return {
+                    "workflow_id": workflow_id,
+                    "market_id": market_id,
+                    "candidate_key": candidate_key,
+                    "status": "no_action",
+                    "required_action": workflow.required_action,
+                    "blockers": list(workflow.blockers),
+                    "remote_writes_allowed": False,
+                    # Issue #55 R4: dispatcher loop signal - not at the
+                    # approval gate is not a successful approval-auto
+                    # decision; conservatively stop the session.
+                    "session_action": "stop",
+                    "continue_dispatch": False,
+                    "session_reason": "not_at_approval_gate",
+                }
+            context = _validated_approval_context(workflow)
+            if context is None:
+                raise SafeOperatorError(
+                    "auto_snapshot_unavailable",
+                    "automatic execution snapshot is unavailable",
+                )
+        except SafeOperatorError:
+            # R4 review P0-7: snapshot missing is a deterministic
+            # fail-closed terminal — never a running-tail zombie.
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "blockers": ["automatic execution snapshot is unavailable"],
+                    "auto_execute_terminal": "auto_snapshot_unavailable",
+                },
+            )
+            raise
+        except Exception as exc:
+            # R4 review P0-7: any other pre-execute validation failure
+            # is likewise fail-closed terminal for the owned tail.
+            _finalize_tail(
+                "failed",
+                {
+                    "workflow_id": workflow_id,
+                    "candidate_key": candidate_key,
+                    "market_id": market_id,
+                    "required_action": "approve_trade",
+                    "blockers": ["auto-execute pre-execute validation failure"],
+                    "auto_execute_terminal": "pre_execute_fail_closed",
+                    "last_error": type(exc).__name__,
+                },
+            )
+            raise
         strategy_id, preflight_at = context
         approval = self._approval_service()
         automatic = AutoExecutionService(
