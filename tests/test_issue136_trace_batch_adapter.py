@@ -17,6 +17,7 @@ against the real repository files, following tests/test_issue52_cron_finalize_ha
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import time
@@ -163,31 +164,48 @@ def test_batch_renormalizes_when_raw_gains_run_ended(tmp_path: Path) -> None:
     raw, normalized = tmp_path / "raw", tmp_path / "normalized"
     raw.mkdir()
     raw_path = raw / "run-done.jsonl"
-    raw_path.write_text(_completed_trace("run-done"), encoding="utf-8")
-    first = _run_batch(raw, normalized)
-    assert first.returncode == 0
-    assert "NORMALIZE: run-done.jsonl" in first.stdout
 
-    # Later the raw trace gains new completion info (e.g. late-arriving
-    # events are appended after the normalized artifact was written).
-    time.sleep(0.05)
-    with raw_path.open("a", encoding="utf-8") as fh:
-        fh.write(
-            json.dumps(
-                {
-                    "type": "tool_call_started",
-                    "run_id": "run-done",
-                    "tool_name": "exec",
-                    "params": {"command": "python trader.py daily-status"},
-                }
-            )
-            + "\n"
-        )
-    second = _run_batch(raw, normalized)
-    assert second.returncode == 0
-    assert "RE-NORMALIZE: run-done.jsonl" in second.stdout
-    data = _load_normalized(normalized, "run-done.json")
-    assert data["facts"]["openclaw"]["success"] is True
+    # True legacy scenario (Issue #136 review blocker 1): the raw trace was
+    # ACTIVE (no run_ended) when a legacy single-trace invocation (without
+    # --skip-if-active) produced a normalized artifact with success=None.
+    raw_path.write_text(_active_trace("run-done"), encoding="utf-8")
+    normalized.mkdir()
+    out_path = normalized / "run-done.json"
+    legacy = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPT),
+            str(raw_path),
+            "--output",
+            str(out_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    stale = _load_normalized(normalized, "run-done.json")
+    assert stale["facts"]["openclaw"]["success"] is None
+
+    # Explicit mtime control (no sleep-based timing): the normalized
+    # artifact is stamped strictly older than the raw trace update below.
+    out_mtime = out_path.stat().st_mtime_ns - 1_000_000_000
+    os.utime(out_path, ns=(out_mtime, out_mtime))
+
+    # Later the raw trace gains run_ended (the run finished after the
+    # legacy normalization pass). Batch must re-normalize and overwrite
+    # the stale success=None artifact.
+    raw_path.write_text(
+        _active_trace("run-done")
+        + json.dumps({"type": "run_ended", "run_id": "run-done", "success": True})
+        + "\n",
+        encoding="utf-8",
+    )
+    result = _run_batch(raw, normalized)
+    assert result.returncode == 0
+    assert "RE-NORMALIZE: run-done.jsonl" in result.stdout
+    fresh = _load_normalized(normalized, "run-done.json")
+    assert fresh["facts"]["openclaw"]["success"] is True
+    assert legacy is not None
 
 
 # --- malformed trace → ERROR status, batch continues, exit 0 --------------
@@ -206,7 +224,62 @@ def test_batch_malformed_trace_best_effort_continues(tmp_path: Path) -> None:
     assert (normalized / "zzz-good.json").exists()
 
 
-# --- single-trace mode stays fully compatible ------------------------------
+# --- per-file I/O failure → ERROR + continue, exit 0 (review blocker 2) ----
+
+
+def test_batch_output_write_failure_does_not_kill_remaining_traces(
+    tmp_path: Path,
+) -> None:
+    """A write-path failure on ONE output (not the normalize step itself)
+    must count as ERROR and never stop the batch: subsequent good traces
+    are still normalized and the process still exits 0 with errors>0."""
+    raw, normalized = tmp_path / "raw", tmp_path / "normalized"
+    raw.mkdir()
+    (raw / "aaa-blocked.jsonl").write_text(
+        _completed_trace("aaa-blocked"), encoding="utf-8"
+    )
+    (raw / "zzz-good.jsonl").write_text(_completed_trace("zzz-good"), encoding="utf-8")
+    normalized.mkdir()
+    # Make the FIRST output path unwritable: a directory where the file
+    # should go → write_text() raises IsADirectoryError inside the per-file
+    # boundary (freshness/stat/mkdir/write are all inside try, blocker 2).
+    blocked = normalized / "aaa-blocked.json"
+    blocked.mkdir()
+    # Explicit mtime control: force raw strictly NEWER than the blocked
+    # output so the batch takes the RE-NORMALIZE branch and actually
+    # attempts the write (instead of SKIP via the freshness check).
+    future_ns = blocked.stat().st_mtime_ns + 10_000_000_000
+    os.utime(raw / "aaa-blocked.jsonl", ns=(future_ns, future_ns))
+    result = _run_batch(raw, normalized)
+    assert result.returncode == 0
+    assert "ERROR: aaa-blocked.jsonl" in result.stderr
+    assert "NORMALIZE: zzz-good.jsonl" in result.stdout
+    assert (normalized / "zzz-good.json").exists()
+    assert "SUMMARY: total=2 normalized=1 skipped=0 errors=1" in result.stdout
+
+
+def test_batch_stat_failure_does_not_kill_remaining_traces(
+    tmp_path: Path,
+) -> None:
+    """Freshness-check stat() failure on ONE output must also stay inside
+    the per-file boundary: ERROR + continue + exit 0."""
+    raw, normalized = tmp_path / "raw", tmp_path / "normalized"
+    raw.mkdir()
+    (raw / "aaa-stat.jsonl").write_text(_completed_trace("aaa-stat"), encoding="utf-8")
+    (raw / "zzz-good.jsonl").write_text(_completed_trace("zzz-good"), encoding="utf-8")
+    normalized.mkdir()
+    # Pre-existing artifact with a dangling sort of existence: a symlink
+    # loop makes both exists() and stat() raise OSError inside the
+    # freshness branch.
+    import os as _os
+
+    loop = normalized / "aaa-stat.json"
+    _os.symlink(loop, loop)
+    result = _run_batch(raw, normalized)
+    assert result.returncode == 0
+    assert "ERROR: aaa-stat.jsonl" in result.stderr
+    assert "NORMALIZE: zzz-good.jsonl" in result.stdout
+    assert "SUMMARY: total=2 normalized=1 skipped=0 errors=1" in result.stdout
 
 
 def test_single_trace_mode_still_works(tmp_path: Path) -> None:

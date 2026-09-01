@@ -75,34 +75,42 @@ def run_batch(raw_dir: Path, normalized_dir: Path, *, skip_if_active: bool) -> i
     errors = 0
     for raw_path in raw_traces:
         out_path = normalized_dir / f"{raw_path.stem}.json"
+        # Per-file error boundary (Issue #136 R1 blocker 2): the ENTIRE
+        # per-file operation — normalize, freshness check, output write —
+        # is best-effort. Any single-file failure (malformed trace, I/O
+        # error on stat/mkdir/write) counts as ERROR and the batch moves
+        # on; one bad file never kills the remaining traces.
         try:
             rendered = _normalize_to_text(
                 raw_path, case_id=None, skip_if_active=skip_if_active
             )
-        except Exception as exc:  # best-effort: one bad trace never kills the batch
-            print(f"ERROR: {raw_path.name}: {type(exc).__name__}: {exc}", file=sys.stderr)
-            errors += 1
-            continue
-        if rendered is None:
-            print(f"SKIP: {raw_path.name} is still active (no run_ended event)")
-            skipped += 1
-            continue
-        if out_path.exists():
-            # Re-normalize only when the raw trace carries new information
-            # (run_ended appended / source updated): raw mtime newer than the
-            # normalized artifact. Otherwise skip — never reprocess unchanged.
-            raw_mtime = raw_path.stat().st_mtime
-            out_mtime = out_path.stat().st_mtime
-            if raw_mtime <= out_mtime:
-                print(f"SKIP: {raw_path.name} already normalized and unchanged")
+            if rendered is None:
+                print(f"SKIP: {raw_path.name} is still active (no run_ended event)")
                 skipped += 1
                 continue
-            print(f"RE-NORMALIZE: {raw_path.name} raw updated since normalization")
-        else:
-            print(f"NORMALIZE: {raw_path.name} -> {out_path.name}")
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(rendered, encoding="utf-8")
-        normalized += 1
+            if out_path.exists():
+                # Re-normalize only when the raw trace carries new information
+                # (run_ended appended / source updated): raw mtime newer than
+                # the normalized artifact. Otherwise skip — never reprocess.
+                raw_mtime = raw_path.stat().st_mtime
+                out_mtime = out_path.stat().st_mtime
+                if raw_mtime <= out_mtime:
+                    print(f"SKIP: {raw_path.name} already normalized and unchanged")
+                    skipped += 1
+                    continue
+                print(f"RE-NORMALIZE: {raw_path.name} raw updated since normalization")
+            else:
+                print(f"NORMALIZE: {raw_path.name} -> {out_path.name}")
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(rendered, encoding="utf-8")
+            normalized += 1
+        except Exception as exc:  # best-effort: one bad trace/file never kills the batch
+            print(
+                f"ERROR: {raw_path.name}: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+            errors += 1
+            continue
     print(
         f"SUMMARY: total={len(raw_traces)} normalized={normalized} "
         f"skipped={skipped} errors={errors}"
