@@ -241,6 +241,16 @@ def promotion_report_v2(
     """
     skill = brier_skill_report(forecast_samples)
     trading = trading_quality_report(trading_records)
+    # Issue #135 Phase 1 (#138 Stage 1): read-only statistical audit
+    # block — point estimates + CI/p-value, deterministic fixed seed.
+    # Purely additive evidence: it never changes a gate decision by
+    # itself, and non-significant results are reported verbatim as
+    # ``insufficient evidence`` — never anything readable as GO.
+    from trader.stat_audit import promotion_statistical_significance
+
+    significance = promotion_statistical_significance(
+        forecast_samples, trading_records
+    )
     # R2 (PR #118 P1-1): two clearly-named accuracy rates, never the
     # old ambiguous "is the selected outcome the AI top pick"
     # pseudo-hit-rate.
@@ -268,6 +278,7 @@ def promotion_report_v2(
             "cohorts": skill["cohorts"],
             "edge_buckets": skill["buckets"],
         },
+        "statistical_significance": significance,
         "trading_quality": trading,
         "maturity": {
             "samples": len(forecast_samples),
@@ -482,6 +493,49 @@ def head_to_head_report(
         for row in ledgers.counterfactual_records()
         if row.get("settled_pnl") is not None
     ]
+    # Issue #135 Phase 1 (#138 Stage 1): paired P&L / ROI significance
+    # between the v1.1.1 baseline and EDGE_SIZED_V2 challenger over the
+    # SAME forward cohorts. Read-only, deterministic fixed seed;
+    # non-significant results surface as ``insufficient evidence``.
+    from trader.stat_audit import paired_trading_significance
+
+    def _cohort_pnl_by_side(rows: list[dict]) -> dict[tuple, list[float]]:
+        by_cohort: dict[tuple, list[float]] = {}
+        for row in rows:
+            key = _cohort(row)
+            if key is None or row.get("realized_pnl") is None:
+                continue
+            by_cohort.setdefault(key, []).append(
+                float(Decimal(str(row["realized_pnl"])))
+            )
+        return by_cohort
+
+    def _cohort_stake_by_side(rows: list[dict]) -> dict[tuple, list[float]]:
+        by_cohort: dict[tuple, list[float]] = {}
+        for row in rows:
+            key = _cohort(row)
+            if key is None or row.get("realized_pnl") is None:
+                continue
+            by_cohort.setdefault(key, []).append(
+                float(Decimal(str(row["executed_cost"] or "0")))
+            )
+        return by_cohort
+
+    base_pnl = _cohort_pnl_by_side(paired_baseline)
+    chal_pnl = _cohort_pnl_by_side(paired_challenger)
+    base_stake = _cohort_stake_by_side(paired_baseline)
+    chal_stake = _cohort_stake_by_side(paired_challenger)
+    common = sorted(set(base_pnl) & set(chal_pnl))
+    base_seq = [sum(base_pnl[k]) for k in common]
+    chal_seq = [sum(chal_pnl[k]) for k in common]
+    base_stake_seq = [sum(base_stake.get(k, [0.0])) for k in common]
+    chal_stake_seq = [sum(chal_stake.get(k, [0.0])) for k in common]
+    paired_significance = paired_trading_significance(
+        base_seq, chal_seq,
+        baseline_stakes=base_stake_seq,
+        challenger_stakes=chal_stake_seq,
+    )
+    paired_significance["paired_cohorts"] = len(common)
     return {
         "generated_at": (
             now or _dt.now(UTC)
@@ -545,4 +599,5 @@ def head_to_head_report(
         "v2_promotion_report": promotion_report_v2(
             samples, trading_records, min_samples=min_samples
         ),
+        "paired_statistical_significance": paired_significance,
     }

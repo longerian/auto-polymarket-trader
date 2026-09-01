@@ -187,3 +187,43 @@ The system never infers PROMOTE from a generic acknowledgment like
 `retire` subcommand. If OpenClaw mediates the UI, it translates the
 explicit choice into the deterministic command; the Python executor
 validates independently.
+
+---
+
+## Statistical Significance Block (Issue #135 Phase 1 / #138 Stage 1)
+
+The v2 promotion report and the paired head-to-head report now carry a
+read-only `statistical_significance` block produced by
+`trader/stat_audit.py` (pure Python + numpy; fixed seed `20260901`;
+deterministic + hermetic — no network, no provider keys, no DB):
+
+- **Paired bootstrap confidence intervals** (percentile, 5000
+  resamples) for per-sample paired differences.
+- **Paired permutation test** (two-sided sign-flip, 10000 draws) for
+  the same differences.
+- **Brier / Log Loss improvement** (market-paired): point estimate +
+  CI + p-value together.
+- **BSS**: ratio bootstrap over the same per-sample components
+  (CI-based decision, no separate p-value).
+- **ROI / net P&L paired difference CI** between the v1.1.1 paper
+  baseline and the EDGE_SIZED_V2 challenger over the same forward
+  cohorts (`paired_statistical_significance` in the head-to-head
+  report).
+- **Max drawdown**: one-sided upper bootstrap CI around the observed
+  path drawdown.
+
+### Semantics contract
+
+Every sub-block shows **point estimate and CI/p-value together**. A
+result that is not significant is reported verbatim as
+`insufficient evidence` (`InsufficientEvidence` in code) and is
+**never** phrased in a way that could be interpreted as GO. The
+block is pure additive evidence for the human review decision — it
+does not change any gate outcome, research input, execution, λ or
+sizing by itself.
+
+### Stage 1 constraints honored
+
+Python-only; no Wolfram/MCP/network dependency anywhere in the audit
+path; randomness is fixed-seed deterministic; tests use hermetic
+synthetic fixtures (`tests/test_i135_phase1_stat_audit.py`).
