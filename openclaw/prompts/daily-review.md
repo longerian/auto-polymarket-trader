@@ -210,16 +210,29 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    禁止 raw ad-hoc COUNT(strategy_results)；更新遵循「记忆文件写入契约」：
    读全文 → 一次整文件重写 workspace 副本）
 5. Continuous Eval（替代旧 run_agent_evals.py）：
+   - **eval sidecar 非致命契约（Issue #136，强制）**：Step 5 / 5a / 5b / 5c
+     均属于 observational eval sidecar / best-effort 收尾链。任一子步骤发生
+     exec error、空输入（含 raw trace 目录为空/不存在）、trajectory FAIL、
+     judge partial/validation error、通知失败等，均只能记录到最终投递消息的
+     「✅ 执行状态汇总」，继续后续步骤；不得中止 daily-review run，
+     不得取消 #polymarket 最终日报投递。Eval FAIL 本身是业务评估结果，
+     不等于 cron failure；tool/runtime 失败不能吞掉已完成的主体复盘产物。
    - python scripts/run_continuous_eval.py --db data/trader.db --limit 20
    - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例
    - 将 PASS/FAIL、pass_rate、失败 workflow 和失败 check 写入当日报告
    - Eval FAIL 只触发调查/记录，不授权重试交易、修改 live 参数、删除失败 case 或降低阈值
-5a. Trace Normalization + Auto-Grading（Continuous Eval 后执行）:
-   - 遍历 data/eval-traces/raw/*.jsonl，对没有对应 normalized 文件的 raw trace 执行：
-     python scripts/normalize_openclaw_trace.py data/eval-traces/raw/<run-id>.jsonl --output data/eval-traces/normalized/<run-id>.json --skip-if-active
-   - 不重复处理已 normalized 的文件
-   - 活跃 trace（无 run_ended 事件）跳过，下次运行再处理
-   - 如果已 normalized 但原始 raw 后来追加了 run_ended，重新 normalize 覆盖旧文件
+5a. Trace Normalization + Auto-Grading（Continuous Eval 后执行；eval sidecar / best-effort 收尾链）:
+   - **只调用确定性 batch CLI，禁止自行遍历**（Issue #136：Agent 不得自行
+     `for ... data/eval-traces/raw/*.jsonl` 逐个判断/normalize；trace discovery
+     与控制流全部由 Python adapter 决定）:
+     python scripts/normalize_openclaw_trace.py --raw-dir data/eval-traces/raw --normalized-dir data/eval-traces/normalized --skip-if-active
+   - Agent 只读取 batch CLI 的 stdout 状态输出（NOOP / NORMALIZE / SKIP /
+     RE-NORMALIZE / ERROR / SUMMARY）并写入「✅ 执行状态汇总」；
+     raw 目录为空或不存在时 CLI 返回确定性 NOOP + exit 0，这是正常状态，
+     不是错误，绝不据此中止或重试
+   - 活跃 trace（无 run_ended 事件）由 CLI 自动 SKIP，下次运行再处理；
+     已 normalized 且 raw 无更新的由 CLI 自动 SKIP；raw 追加 run_ended 后
+     由 CLI 自动 re-normalize 覆盖
    - 注意：当前 smoke.json 为 fixture，不得用 fixture smoke PASS 声称真实 production trajectory PASS
    - 执行 Production Trajectory 自动评分：
      python scripts/run_production_trajectory.py --db data/trader.db

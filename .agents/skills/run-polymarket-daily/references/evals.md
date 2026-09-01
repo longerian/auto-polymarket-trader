@@ -65,15 +65,23 @@ T-24 research, T-2 research, preflight, and `daily-auto-execute` remain governed
 by their existing deterministic workflow. Production eval runs after the fact or
 when diagnosing an anomaly.
 
-After continuous eval, normalize any new raw traces:
+After continuous eval, normalize any new raw traces with the deterministic
+batch adapter (Issue #136). Do **not** hand-roll a `for raw/*.jsonl` shell
+loop in the Agent prompt; discovery and control flow live in Python:
 
 ```bash
 python scripts/normalize_openclaw_trace.py \
-  data/eval-traces/raw/<run-id>.jsonl \
-  --output data/eval-traces/normalized/<run-id>.json
+  --raw-dir data/eval-traces/raw \
+  --normalized-dir data/eval-traces/normalized \
+  --skip-if-active
 ```
 
-Do not reprocess existing normalized files.
+Batch contract: missing/empty raw dir → deterministic NOOP + exit 0; active
+traces (no `run_ended`) → SKIP; unchanged already-normalized traces → SKIP;
+raw traces that later gained `run_ended` / were updated → re-normalized and
+overwritten; a single malformed trace → ERROR status, best-effort continue.
+All outcomes exit 0 so the daily-review run and final report delivery are
+never aborted by the eval sidecar (Steps 5/5a/5b/5c are best-effort).
 
 **Important**: `evals/datasets/smoke.json` is fixture-oriented. Do not claim real
 production trajectory PASS from fixture smoke. Production trajectory profiles
