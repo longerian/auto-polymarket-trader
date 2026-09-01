@@ -1,0 +1,277 @@
+{
+  "schema_hash": "sha256:6a2a992dec38a9f6e17972e5d46d9a9c6e4ed7b6262fbdfdbf95d35c59b3a42b",
+  "json_schema": {
+    "$defs": {
+      "FeatureValue": {
+        "additionalProperties": false,
+        "description": "A single feature: value + explicit availability status.\n\nIf ``status`` is ``unavailable`` or ``fetch_failed``, ``value``\nMUST be null — the honest representation of \"we do not know\".",
+        "properties": {
+          "value": {
+            "default": null,
+            "title": "Value"
+          },
+          "status": {
+            "enum": [
+              "fresh",
+              "stale",
+              "unavailable",
+              "fetch_failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "provenance": {
+            "$ref": "#/$defs/Provenance"
+          },
+          "stale_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Stale Seconds"
+          }
+        },
+        "required": [
+          "status",
+          "provenance"
+        ],
+        "title": "FeatureValue",
+        "type": "object"
+      },
+      "Provenance": {
+        "additionalProperties": false,
+        "description": "Per-fact provenance (issue #126 §五: no naked ``injured=true``).\n\n``observed_at``: instant the fact became knowable to us.\n``fetched_at``: instant we actually fetched it\n(``observed_at <= fetched_at``).\n``provider_updated_at``: provider-side update stamp, if offered.\n``raw_payload_hash``: canonical hash of the raw provider payload\nthe fact was extracted from (audit trail to the frozen raw file).",
+        "properties": {
+          "provider": {
+            "minLength": 1,
+            "title": "Provider",
+            "type": "string"
+          },
+          "provider_entity_id": {
+            "minLength": 1,
+            "title": "Provider Entity Id",
+            "type": "string"
+          },
+          "observed_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T",
+            "title": "Observed At",
+            "type": "string"
+          },
+          "fetched_at": {
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "provider_updated_at": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Provider Updated At"
+          },
+          "source_status": {
+            "enum": [
+              "fresh",
+              "stale",
+              "unavailable",
+              "fetch_failed"
+            ],
+            "title": "Source Status",
+            "type": "string"
+          },
+          "raw_payload_hash": {
+            "description": "sha256:<hex> of the raw provider payload",
+            "minLength": 8,
+            "title": "Raw Payload Hash",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "provider_entity_id",
+          "observed_at",
+          "fetched_at",
+          "source_status",
+          "raw_payload_hash"
+        ],
+        "title": "Provenance",
+        "type": "object"
+      },
+      "TeamFeatures": {
+        "additionalProperties": false,
+        "description": "Fundamental-lane team block (P0/P1 feature scope, #126 §七).",
+        "properties": {
+          "team_id": {
+            "minLength": 1,
+            "title": "Team Id",
+            "type": "string"
+          },
+          "elo": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FeatureValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recent_form": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FeatureValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FeatureValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "availability": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FeatureValue"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "team_id"
+        ],
+        "title": "TeamFeatures",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Frozen pre-decision fundamental context for ONE fixture.",
+    "properties": {
+      "schema_version": {
+        "default": 1,
+        "title": "Schema Version",
+        "type": "integer"
+      },
+      "fixture_id": {
+        "minLength": 1,
+        "title": "Fixture Id",
+        "type": "string"
+      },
+      "competition": {
+        "minLength": 1,
+        "title": "Competition",
+        "type": "string"
+      },
+      "kickoff_at": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T",
+        "title": "Kickoff At",
+        "type": "string"
+      },
+      "as_of": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T",
+        "title": "As Of",
+        "type": "string"
+      },
+      "decision_cutoff_at": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T",
+        "title": "Decision Cutoff At",
+        "type": "string"
+      },
+      "home": {
+        "$ref": "#/$defs/TeamFeatures"
+      },
+      "away": {
+        "$ref": "#/$defs/TeamFeatures"
+      },
+      "weather": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FeatureValue"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "snapshot_hash": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "description": "sha256 over canonical JSON of this payload with snapshot_hash nulled; set by the builder, verified on load",
+        "title": "Snapshot Hash"
+      }
+    },
+    "required": [
+      "fixture_id",
+      "competition",
+      "kickoff_at",
+      "as_of",
+      "decision_cutoff_at",
+      "home",
+      "away"
+    ],
+    "title": "FootballFeatureSnapshotV1",
+    "type": "object",
+    "x-runtime-constraints": {
+      "point_in_time": {
+        "constraint": "provenance.observed_at <= decision_cutoff_at",
+        "enforced_by": "FootballFeatureSnapshotV1._point_in_time_and_provenance",
+        "message": "hindsight facts are forbidden (#126 §六)"
+      },
+      "no_fake_values": {
+        "constraint": "status in (unavailable, fetch_failed) => value == null",
+        "enforced_by": "FeatureValue._null_value_when_unknown",
+        "message": "unknown is a first-class state, never 0/guess (#126 §五)"
+      },
+      "market_blind": {
+        "constraint": "no key from FORBIDDEN_MARKET_KEYS anywhere",
+        "enforced_by": "validate_no_market_leakage",
+        "message": "Fundamental Lane excludes market/odds data (#126 §四)"
+      },
+      "deterministic_hash": {
+        "constraint": "snapshot_hash = sha256(canonical(payload|hash=null))",
+        "enforced_by": "football_snapshot_hash",
+        "message": "snapshot is rebuildable from fixture + cutoff (#138)"
+      }
+    }
+  }
+}
