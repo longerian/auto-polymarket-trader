@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260826T000342Z-m014-t24-5af848764a68",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-playmakerstats",
+    "evidence-1-goal-com",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "三个独立信源交叉验证；推理链完整（状态、伤停不对称、H2H）；contrary_case 主动构建；limitations 诚实披露；无结果泄漏、无单源依赖。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:6e644667-03a7-40cc-99a6-0b1b342bb187",
+    "run_id": "1764ae73-64c7-4973-a162-f67d6a487a0c",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,15 +1,50 @@
 {
-  "updated_at": "2026-09-01T02:45:00Z",
-  "note": "recreated after 8/28 DB reset (old state lost with reset); 2026-09-01 run analyzed 3 backlog markets (batch cap), 1 remains pending",
+  "updated_at": "2026-09-01T13:10:00Z",
+  "note": "2026-09-01 21:00 run drained last pending market (Lyon vs Le Havre); today new resolution 3688206 (Aston Villa vs Arsenal) predicted correctly (away), not an error sample",
   "analyzed": [
-    {"market_id": "3621992", "match": "Tottenham vs Newcastle", "date": "2026-08-29", "class": "execution_of_known_risk"},
-    {"market_id": "3621986", "match": "Auxerre vs Angers", "date": "2026-08-29", "class": "execution_of_known_risk"},
-    {"market_id": "3622004", "match": "Lorient vs Troyes", "date": "2026-08-29", "class": "execution_of_known_risk"},
-    {"market_id": "3621917", "match": "Liverpool vs Nottingham Forest", "date": "2026-08-29", "class": "execution_of_known_risk"},
-    {"market_id": "3621975", "match": "Elversberg vs Leverkusen", "date": "2026-08-29", "class": "match_variance"},
-    {"market_id": "3618935", "match": "Fiorentina vs Frosinone", "date": "2026-08-29", "class": "execution_of_known_risk"}
+    {
+      "market_id": "3621992",
+      "match": "Tottenham vs Newcastle",
+      "date": "2026-08-29",
+      "class": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3621986",
+      "match": "Auxerre vs Angers",
+      "date": "2026-08-29",
+      "class": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3622004",
+      "match": "Lorient vs Troyes",
+      "date": "2026-08-29",
+      "class": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3621917",
+      "match": "Liverpool vs Nottingham Forest",
+      "date": "2026-08-29",
+      "class": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3621975",
+      "match": "Elversberg vs Leverkusen",
+      "date": "2026-08-29",
+      "class": "match_variance"
+    },
+    {
+      "market_id": "3618935",
+      "match": "Fiorentina vs Frosinone",
+      "date": "2026-08-29",
+      "class": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3621942",
+      "match": "Lyon vs Le Havre",
+      "date": "2026-08-29",
+      "class": "execution_of_known_risk",
+      "note": "pred home win, result 1-1 draw. Post-match: xG 1.68-0.66, 57% poss (ESPN). Draw script (CL elimination fatigue + Le Havre low-block draw-prone) was explicitly in pre-match contrary_case; no missing signal."
+    }
   ],
-  "pending": [
-    {"market_id": "3621942", "match": "Lyon vs Le Havre", "date": "2026-08-29", "reason": "pred home, result draw"}
-  ]
+  "pending": []
 }

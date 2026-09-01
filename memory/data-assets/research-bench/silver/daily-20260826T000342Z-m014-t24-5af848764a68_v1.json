@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260826T000342Z-m014-t24-5af848764a68",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.88,
+    "material_evidence_ids": [
+      "evidence-0-yahoo-sports-playmakerstats",
+      "evidence-1-goal-com",
+      "evidence-2-sports-mole",
+      "evidence-3-yahoo-sports"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

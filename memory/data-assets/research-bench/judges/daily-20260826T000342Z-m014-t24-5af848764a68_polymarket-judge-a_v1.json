@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260826T000342Z-m014-t24-5af848764a68",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-yahoo-sports-playmakerstats",
+    "evidence-1-goal-com",
+    "evidence-2-sports-mole",
+    "evidence-3-yahoo-sports"
+  ],
+  "rationale": "证据链完整且交叉验证充分：三个独立来源在伤停信息上相互印证，无单源依赖；核心论据均支持 home 第一；contrary_case 已考虑且未过度声称；结论与市场一致，confidence=high 恰当；局限已如实披露。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:0587b51b-35a9-4b55-8c83-2692f21137d4",
+    "run_id": "c328de73-11db-4c76-a0c0-62a801a620a2",
+    "model": "zai/glm-5.2"
+  }
+}
