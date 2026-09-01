@@ -375,6 +375,20 @@ class FootballWarehouse:
                     ALTER TABLE competitions_v3 RENAME TO competitions;
                     """
                 )
+        if version < 4:
+            # PR #141 review 5493798191 P0-1: flag kickoff precision.
+            # Additive ALTER; pre-existing rows read as 'exact'.
+            cols = {
+                r[1] for r in self.conn.execute(
+                    "PRAGMA table_info(fixtures)"
+                )
+            }
+            if cols and "kickoff_precision" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE fixtures ADD COLUMN kickoff_precision "
+                    "TEXT NOT NULL DEFAULT 'exact' CHECK ("
+                    "kickoff_precision IN ('exact', 'date_only'))"
+                )
         if version < FOOTBALL_WAREHOUSE_SCHEMA_VERSION:
             self.conn.execute(
                 f"PRAGMA user_version = {FOOTBALL_WAREHOUSE_SCHEMA_VERSION}"
@@ -582,6 +596,7 @@ class FootballWarehouse:
         now: str,
         season: str,
         occurrence_key: str,
+        kickoff_precision: str = "exact",
     ) -> None:
         """Insert or reschedule a fixture.
 
@@ -611,6 +626,11 @@ class FootballWarehouse:
                 "occurrence_key is required (fail-closed): a fixture "
                 "without a stable provider-neutral occurrence "
                 "discriminator stays unresolved rather than merged"
+            )
+        if kickoff_precision not in ("exact", "date_only"):
+            raise ValueError(
+                f"kickoff_precision must be 'exact' or 'date_only', "
+                f"got {kickoff_precision!r}"
             )
         kickoff_utc = canonical_utc(kickoff_at)
         observed_utc = canonical_utc(provider_observed_at)
@@ -666,14 +686,19 @@ class FootballWarehouse:
                 canonical_fixture_id, competition_id, kickoff_at,
                 home_team_id, away_team_id, season, occurrence_key,
                 provider, provider_fixture_id,
-                provider_observed_at, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                provider_observed_at, created_at, kickoff_precision
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(canonical_fixture_id) DO UPDATE SET
                 kickoff_at = CASE
                     WHEN excluded.provider_observed_at >=
                          fixtures.provider_observed_at
                     THEN excluded.kickoff_at
                     ELSE fixtures.kickoff_at
+                END,
+                kickoff_precision = CASE
+                    WHEN excluded.kickoff_precision = 'exact'
+                    THEN 'exact'
+                    ELSE fixtures.kickoff_precision
                 END,
                 provider_observed_at =
                     MAX(fixtures.provider_observed_at,
@@ -691,6 +716,7 @@ class FootballWarehouse:
                 provider_fixture_id,
                 observed_utc,
                 now,
+                kickoff_precision,
             ),
         )
         self.conn.commit()
@@ -756,11 +782,26 @@ class FootballWarehouse:
         ).fetchone()
         return None if row is None else row[0]
 
+    def kickoff_precision(self, canonical_fixture_id: str) -> str | None:
+        """Precision flag of the fixture's current kickoff row (v4).
+
+        ``'exact'`` | ``'date_only'`` | ``None`` (unknown fixture).
+        PR #141 review P0-1: archive cutoffs may only be derived from
+        kickoffs whose source carried a precise local time.
+        """
+        row = self.conn.execute(
+            "SELECT kickoff_precision FROM fixtures "
+            "WHERE canonical_fixture_id = ?",
+            (canonical_fixture_id,),
+        ).fetchone()
+        return None if row is None else row[0]
+
     def get_fixture(self, canonical_fixture_id: str) -> dict | None:
         row = self.conn.execute(
             """
             SELECT canonical_fixture_id, competition_id, kickoff_at,
-                   home_team_id, away_team_id, season, occurrence_key
+                   home_team_id, away_team_id, season, occurrence_key,
+                   kickoff_precision
             FROM fixtures WHERE canonical_fixture_id = ?
             """,
             (canonical_fixture_id,),
@@ -775,6 +816,7 @@ class FootballWarehouse:
             "away_team_id": row[4],
             "season": row[5],
             "occurrence_key": row[6],
+            "kickoff_precision": row[7],
         }
 
     # -- point-in-time observations -------------------------------------
@@ -975,6 +1017,26 @@ class FootballWarehouse:
             ),
         )
         self.conn.commit()
+
+    def snapshot_evidence(
+        self, canonical_fixture_id: str, decision_cutoff_at: str
+    ) -> tuple[str, str] | None:
+        """Recorded (snapshot_hash, artifact_path) for an audit key.
+
+        PR #141 review 5493798191 P0-4: lets the archive layer reuse
+        the CANONICAL evidence for an already-audited (fixture,
+        cutoff) across different run_ids instead of writing a second
+        artifact under a new path (which would trip
+        :class:`SnapshotAuditDriftError`).
+        """
+        row = self.conn.execute(
+            """
+            SELECT snapshot_hash, artifact_path FROM snapshots
+            WHERE canonical_fixture_id = ? AND decision_cutoff_at = ?
+            """,
+            (canonical_fixture_id, canonical_utc(decision_cutoff_at)),
+        ).fetchone()
+        return None if row is None else (row[0], row[1])
 
     def snapshot_hash_for(
         self, canonical_fixture_id: str, decision_cutoff_at: str

@@ -4,10 +4,28 @@ Keyless JSON endpoints:
 
 - forward forecast: ``https://api.open-meteo.com/v1/forecast``
   (supports up to 16 days ahead — covers T-24/T-2 forecast capture);
-- point-in-time archived forecasts:
-  ``https://historical-forecast-api.open-meteo.com/v1/forecast``
-  (returns the forecasts that were actually issued for past dates —
-  the honest replay source, no hindsight reanalysis).
+- point-in-time archived forecasts: the **Single Runs API**
+  (``https://single-runs-api.open-meteo.com/v1/forecast``), which
+  returns the complete forecast horizon of ONE historical model run
+  selected by its UTC initialisation time (``&run=...``). This is
+  the honest decision-time replay primitive (PR #141 review
+  5493798191 P0-2).
+
+  The Historical Forecast API
+  (``historical-forecast-api.open-meteo.com``) is deliberately NOT
+  used: it returns a seamless hourly series stitched from the first
+  hours of successive model runs — close to what ACTUALLY happened,
+  not what had been FORECAST at a past decision cutoff. Using it as a
+  "historical forecast" would inject hindsight. It is therefore not
+  reachable from this adapter at all (``build_forecast_url`` refuses
+  ``historical=True``).
+
+PIT guarantees (single run): the response's ``hourly.time[0]`` IS the
+run's initialisation instant (verified live), so the adapter can —
+and does — verify from the payload alone that the selected forecast
+was issued at/before the decision cutoff; the observation value
+stamps ``model_run_issued_at`` so downstream evidence shows exactly
+which run produced it.
 
 Scope decision: this adapter ingests ONE fixture-venue forecast as an
 append-only ``weather`` fixture observation. The kickoff-hour hourly
@@ -31,19 +49,25 @@ from urllib.parse import urlencode
 from trader.football.providers.base import (
     Fetch,
     IngestOutcome,
+    ProviderDataError,
     ProviderFetchError,
     persist_raw_artifact,
     raw_payload_hash,
 )
 from trader.football.snapshot import canonical_json
-from trader.football.timeutil import canonical_utc
+from trader.football.timeutil import canonical_utc, to_utc
 
 PROVIDER = "open-meteo"
 
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
-HISTORICAL_FORECAST_URL = (
-    "https://historical-forecast-api.open-meteo.com/v1/forecast"
-)
+#: Single Runs API (P0-2): one archived model run, selected by its UTC
+#: initialisation time via ``&run=``. This — not the stitched
+#: historical-forecast series — is the decision-time replay primitive.
+SINGLE_RUNS_URL = "https://single-runs-api.open-meteo.com/v1/forecast"
+
+#: Canonical model initialisation hours (UTC) used by the global
+#: models behind the default Open-Meteo blend.
+MODEL_RUN_INIT_HOURS = (0, 6, 12, 18)
 
 _HOURLY_VARIABLES = (
     "temperature_2m",
@@ -81,6 +105,15 @@ def build_forecast_url(
     end_date: str | None = None,
     historical: bool = False,
 ) -> str:
+    if historical:
+        # PR #141 review P0-2: the historical-forecast-api series is
+        # stitched near-actual data, NOT a forecast known at a past
+        # decision cutoff. The PIT primitive is the Single Runs API.
+        raise ValueError(
+            "historical-forecast-api is not a decision-time forecast "
+            "(stitched near-actual series — hindsight); use "
+            "build_pit_forecast_url() (Single Runs API) instead"
+        )
     params = {
         "latitude": latitude,
         "longitude": longitude,
@@ -89,16 +122,66 @@ def build_forecast_url(
         "start_date": start_date,
         "end_date": end_date or start_date,
     }
-    base = HISTORICAL_FORECAST_URL if historical else FORECAST_URL
-    return f"{base}?{urlencode(params)}"
+    return f"{FORECAST_URL}?{urlencode(params)}"
+
+
+def previous_model_run_instant(decision_cutoff_at: str) -> str:
+    """Latest canonical model run init at/before the cutoff (P0-2).
+
+    Global models initialise at 00/06/12/18 UTC; the forecast a
+    decision at ``cutoff`` could legally see is the latest run whose
+    initialisation is ``<= cutoff``.
+    """
+    cutoff = to_utc(canonical_utc(decision_cutoff_at))
+    best = None
+    for hour in MODEL_RUN_INIT_HOURS:
+        candidate = cutoff.replace(hour=hour, minute=0, second=0, microsecond=0)
+        if candidate <= cutoff:
+            best = candidate if best is None or candidate > best else best
+    if best is None:  # before 00:00 of its own day — impossible, but
+        # keep the guarantee airtight rather than guessing.
+        best = cutoff.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
+    return best.strftime("%Y-%m-%dT%H:%M")
+
+
+def build_pit_forecast_url(
+    latitude: float,
+    longitude: float,
+    *,
+    kickoff_at: str,
+    decision_cutoff_at: str,
+) -> tuple[str, str]:
+    """(url, run_init) for the Single Runs PIT forecast (P0-2).
+
+    Anchors the replay at an EXPLICIT decision cutoff: the model run
+    selected is the latest canonical init at/before that cutoff, and
+    the horizon covers the kickoff day. The returned URL's ``run``
+    parameter is the issuance anchor the adapter later verifies
+    against the payload's own ``hourly.time[0]``.
+    """
+    run_init = previous_model_run_instant(decision_cutoff_at)
+    kickoff = to_utc(canonical_utc(kickoff_at))
+    # Horizon from run init must cover kickoff + slack; the API takes
+    # whole forecast_days from the run init.
+    days = int((kickoff - datetime.strptime(run_init, "%Y-%m-%dT%H:%M").replace(tzinfo=UTC)).total_seconds() // 86400) + 2
+    params = {
+        "latitude": latitude,
+        "longitude": longitude,
+        "hourly": ",".join(_HOURLY_VARIABLES),
+        "timezone": "UTC",
+        "run": run_init,
+        "forecast_days": max(1, min(days, 16)),
+    }
+    return f"{SINGLE_RUNS_URL}?{urlencode(params)}", run_init
 
 
 def fetch_forecast_payload(
     url: str, *, fetch: Fetch | None = None
-) -> str:
+) -> "str | bytes":
+    """Fetch one forecast payload as exact raw bytes (P1-1)."""
     do_fetch = fetch or __import__(
-        "trader.football.providers.base", fromlist=["http_fetch_text"]
-    ).http_fetch_text
+        "trader.football.providers.base", fromlist=["http_fetch_bytes"]
+    ).http_fetch_bytes
     return do_fetch(url)
 
 
@@ -117,6 +200,62 @@ def parse_forecast_payload(payload_text: str) -> dict:
     if not isinstance(hourly, dict) or "time" not in hourly:
         raise ProviderFetchError("open-meteo hourly block missing 'time'")
     return payload
+
+
+def run_issued_at(payload: dict) -> str:
+    """Model-run initialisation instant as claimed by the payload.
+
+    For Single Runs responses ``hourly.time[0]`` IS the run init (the
+    horizon starts at initialisation — verified against the live
+    API). A payload whose horizon does not start at the requested
+    ``run`` is NOT a single-run forecast and is rejected by
+    :func:`pit_weather_at_kickoff`.
+    """
+    times = payload["hourly"].get("time") or []
+    if not times:
+        raise ProviderDataError(
+            "open-meteo single-run payload has an empty hourly horizon"
+        )
+    first = datetime.fromisoformat(times[0])
+    if first.tzinfo is None:
+        first = first.replace(tzinfo=UTC)
+    return canonical_utc(first.isoformat())
+
+
+def pit_weather_at_kickoff(
+    payload: dict, kickoff_at: str, *, decision_cutoff_at: str, run_init: str
+) -> dict | None:
+    """Kickoff-hour record from a single run issued <= cutoff (P0-2).
+
+    Fail-closed anti-hindsight guard: the payload's own horizon start
+    must EQUAL the requested run init, and that issuance instant must
+    be ``<= decision_cutoff_at``. A stitched near-actual series (e.g.
+    the historical-forecast-api) does not carry a run anchor at all —
+    any payload that claims issuance after the cutoff, or a different
+    run than requested, is rejected instead of masquerading as a
+    decision-time forecast. Returns None when the honest run's horizon
+    does not cover the kickoff hour (explicit ``unavailable``).
+    """
+    issued = run_issued_at(payload)
+    requested = canonical_utc(
+        datetime.fromisoformat(run_init).replace(tzinfo=UTC).isoformat()
+    )
+    if issued != requested:
+        raise ProviderDataError(
+            f"open-meteo single-run payload horizon starts {issued}, "
+            f"not at the requested run init {requested}; refusing to "
+            "treat a non-single-run series as a decision-time forecast"
+        )
+    if issued > canonical_utc(decision_cutoff_at):
+        raise ProviderDataError(
+            f"selected model run issued {issued} which is AFTER the "
+            f"decision cutoff {decision_cutoff_at}; a forecast cannot "
+            "be issued in the future of the decision (hindsight)"
+        )
+    record = weather_at_kickoff(payload, kickoff_at)
+    if record is not None:
+        record = {"model_run_issued_at": issued, **record}
+    return record
 
 
 def weather_at_kickoff(
@@ -155,7 +294,7 @@ def _observation_value(record: dict | None) -> tuple[dict | None, str]:
 
 def ingest_weather_forecast(
     warehouse,
-    payload_text: str,
+    payload_text: "str | bytes",
     *,
     fixture_id: str,
     kickoff_at: str,
@@ -163,16 +302,31 @@ def ingest_weather_forecast(
     source_url: str,
     now: str | None = None,
     raw_root=None,
+    decision_cutoff_at: str | None = None,
+    run_init: str | None = None,
 ) -> IngestOutcome:
     """Persist one venue forecast as a fixture ``weather`` observation.
 
-    ``observed_at`` = ``fetched_at``: a forecast is knowable exactly
-    when we read it from the provider (for the archived-forecast API
-    this is still honest — we only learned the archived value at fetch
-    time, and PIT replay of pre-cutoff decisions uses observations the
-    system had actually acquired by then).
+    Forward mode (no ``decision_cutoff_at``): ``observed_at`` =
+    ``fetched_at`` — a forecast is knowable exactly when we read it
+    from the provider.
+
+    PIT replay mode (``decision_cutoff_at`` + ``run_init``, P0-2): the
+    payload is verified to be the SINGLE model run initialised at
+    ``run_init <= decision_cutoff_at`` (see
+    :func:`pit_weather_at_kickoff`); ``observed_at`` = the run's
+    issuance instant (when the value became knowable in the world)
+    and the value stamps ``model_run_issued_at``. The Phase A P0-1
+    acquisition boundary still governs replay: the observation is
+    invisible at cutoffs before its ``fetched_at``, so backfilled PIT
+    forecasts cannot leak into historical decisions.
     """
-    payload = parse_forecast_payload(payload_text)
+    text = (
+        payload_text
+        if isinstance(payload_text, str)
+        else payload_text.decode("utf-8", errors="replace")
+    )
+    payload = parse_forecast_payload(text)
     kickoff_utc = canonical_utc(kickoff_at)
     fetch_utc = canonical_utc(fetched_at)
     label = f"{fixture_id}@{kickoff_utc[:10]}"
@@ -189,14 +343,28 @@ def ingest_weather_forecast(
                 name=f"forecast-{fixture_id}-{kickoff_utc[:10]}-{payload_hash[7:15]}.json",
             )
         )
-    value, status = _observation_value(
-        weather_at_kickoff(payload, kickoff_utc)
-    )
+    if decision_cutoff_at is not None:
+        if run_init is None:
+            raise ValueError(
+                "PIT weather ingest requires run_init together with "
+                "decision_cutoff_at (Single Runs anchor)"
+            )
+        record = pit_weather_at_kickoff(
+            payload,
+            kickoff_utc,
+            decision_cutoff_at=decision_cutoff_at,
+            run_init=run_init,
+        )
+        observed_utc = run_issued_at(payload)
+    else:
+        record = weather_at_kickoff(payload, kickoff_utc)
+        observed_utc = fetch_utc
+    value, status = _observation_value(record)
     warehouse.record_observation(
         entity_type="fixture",
         entity_id=fixture_id,
         feature_key="weather",
-        observed_at=fetch_utc,
+        observed_at=observed_utc,
         provider=PROVIDER,
         provider_entity_id=source_url,
         fetched_at=fetch_utc,
@@ -272,13 +440,18 @@ def forecast_date_window(kickoff_at: str) -> tuple[str, str]:
 
 __all__ = [
     "FORECAST_URL",
-    "HISTORICAL_FORECAST_URL",
+    "MODEL_RUN_INIT_HOURS",
+    "SINGLE_RUNS_URL",
     "VENUE_COORDINATES",
     "build_forecast_url",
+    "build_pit_forecast_url",
     "fetch_forecast_payload",
     "forecast_date_window",
     "ingest_weather_forecast",
     "parse_forecast_payload",
+    "pit_weather_at_kickoff",
+    "previous_model_run_instant",
     "record_weather_fetch_failure",
+    "run_issued_at",
     "weather_at_kickoff",
 ]

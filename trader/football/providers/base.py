@@ -25,8 +25,9 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-#: Injectable transport: url -> raw text. Hermetic tests fake this.
-Fetch = Callable[[str], str]
+#: Injectable transport: url -> raw payload (bytes from the real
+#: network boundary, or str from hermetic test fakes).
+Fetch = Callable[[str], "str | bytes"]
 
 #: Default HTTP timeout for keyless free sources (seconds).
 PROVIDER_HTTP_TIMEOUT = 20.0
@@ -45,16 +46,45 @@ class ProviderFetchError(RuntimeError):
     """
 
 
+class ProviderDataError(ProviderFetchError):
+    """A successfully fetched payload failed schema/normalization.
+
+    PR #141 review 5493798191 P0-3: an adapter-scoped fail-closed
+    error for payload content problems (malformed rows, unparsable
+    values) raised AFTER a successful transport fetch. Subclassing
+    :class:`ProviderFetchError` means every existing catch site (the
+    orchestrator's provider isolation, tests) keeps working — a data
+    defect in ONE provider can never escape its boundary and block
+    the remaining providers.
+    """
+
+
 class RawArtifactConflictError(RuntimeError):
     """A raw artifact with the same name but different bytes exists."""
 
 
-def http_fetch_text(url: str, *, timeout: float = PROVIDER_HTTP_TIMEOUT) -> str:
-    """GET a URL and return the response body as text.
+def _decode_response_body(body: bytes) -> str:
+    """Decode raw response bytes for text parsing (PR #141 P1-1).
 
-    The single real-network entry point of the football package.
-    Raises :class:`ProviderFetchError` on connection/transport errors
-    and on any non-2xx status.
+    Hashing/provenance always uses the exact raw BYTES; this decode
+    exists only for CSV/JSON parsing. UTF-8 first, Latin-1 fallback
+    (Football-Data season CSVs historically contain Latin-1 team
+    name bytes), so a non-UTF-8 payload parses instead of exploding.
+    """
+    try:
+        return body.decode("utf-8")
+    except UnicodeDecodeError:
+        return body.decode("latin-1")
+
+
+def http_fetch_bytes(url: str, *, timeout: float = PROVIDER_HTTP_TIMEOUT) -> bytes:
+    """GET a URL and return the response body as exact raw bytes.
+
+    The real-network entry point of the football package (PR #141
+    review P1-1: provenance hashes must cover the bytes we actually
+    received, never a decoded-then-re-encoded approximation).
+    Raises :class:`ProviderFetchError` on transport errors and on any
+    non-2xx status.
     """
     import httpx
 
@@ -68,18 +98,46 @@ def http_fetch_text(url: str, *, timeout: float = PROVIDER_HTTP_TIMEOUT) -> str:
         response.raise_for_status()
     except httpx.HTTPError as exc:
         raise ProviderFetchError(f"GET {url} failed: {exc}") from exc
-    return response.text
+    return response.content
 
 
-def raw_payload_hash(text: str) -> str:
-    """Canonical ``sha256:<hex>`` over the exact raw payload text."""
-    return "sha256:" + hashlib.sha256(text.encode("utf-8")).hexdigest()
+def http_fetch_text(url: str, *, timeout: float = PROVIDER_HTTP_TIMEOUT) -> str:
+    """GET a URL and return the response body as decoded text."""
+    return _decode_response_body(http_fetch_bytes(url, timeout=timeout))
+
+
+def _as_bytes(payload: str | bytes) -> bytes:
+    """Normalize an injectable transport result to exact bytes.
+
+    Hermetic fakes hand us ``str`` (UTF-8 by definition); the real
+    network path hands us the response's exact bytes.
+    """
+    if isinstance(payload, str):
+        return payload.encode("utf-8")
+    return bytes(payload)
+
+
+def payload_text(payload: str | bytes) -> str:
+    """Decode a str|bytes transport payload for parsing (P1-1)."""
+    if isinstance(payload, str):
+        return payload
+    return _decode_response_body(payload)
+
+
+def raw_payload_hash(payload: str | bytes) -> str:
+    """Canonical ``sha256:<hex>`` over the exact raw payload.
+
+    PR #141 review P1-1: when the network boundary returns bytes,
+    those EXACT bytes are hashed (no decode/re-encode round trip);
+    injected ``str`` payloads hash as UTF-8 (their canonical bytes).
+    """
+    return "sha256:" + hashlib.sha256(_as_bytes(payload)).hexdigest()
 
 
 def persist_raw_artifact(
     raw_root: str | Path,
     provider: str,
-    text: str,
+    payload: str | bytes,
     *,
     name: str,
 ) -> Path:
@@ -92,9 +150,9 @@ def persist_raw_artifact(
     same path + different bytes = :class:`RawArtifactConflictError`.
     """
     destination = Path(raw_root) / provider / name
-    payload = text.encode("utf-8")
+    payload_bytes = _as_bytes(payload)
     if destination.exists():
-        if destination.read_bytes() == payload:
+        if destination.read_bytes() == payload_bytes:
             return destination
         raise RawArtifactConflictError(
             f"refusing to overwrite raw artifact {destination} with "
@@ -103,7 +161,7 @@ def persist_raw_artifact(
         )
     destination.parent.mkdir(parents=True, exist_ok=True)
     tmp = destination.parent / f".{destination.name}.tmp"
-    tmp.write_bytes(payload)
+    tmp.write_bytes(payload_bytes)
     tmp.replace(destination)
     return destination
 
@@ -137,9 +195,12 @@ __all__ = [
     "IngestOutcome",
     "PROVIDER_HTTP_TIMEOUT",
     "PROVIDER_USER_AGENT",
+    "ProviderDataError",
     "ProviderFetchError",
     "RawArtifactConflictError",
+    "http_fetch_bytes",
     "http_fetch_text",
+    "payload_text",
     "persist_raw_artifact",
     "raw_payload_hash",
 ]

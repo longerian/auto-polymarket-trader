@@ -69,13 +69,41 @@ def build_and_persist_snapshot(
     candidate_key: str | None = None,
     now: str | None = None,
 ) -> SnapshotArchiveResult:
-    """Deterministic rebuild + immutable artifact + audit append."""
+    """Deterministic rebuild + immutable artifact + audit append.
+
+    PR #141 review 5493798191 P0-4 — cross-run idempotence: when the
+    (fixture, cutoff) audit key already exists, the snapshot is
+    deterministically REBUILT and its hash verified against the
+    recorded hash; on match the ORIGINAL canonical artifact path is
+    returned and NOTHING new is written (no second artifact under a
+    new run_id, no path drift, no duplicate evidence). A hash
+    mismatch is real drift and fails closed.
+    """
     cutoff_utc = canonical_utc(decision_cutoff_at)
-    key = candidate_key or _archive_candidate_key(fixture_id, cutoff_utc)
+    existing = warehouse.snapshot_evidence(fixture_id, cutoff_utc)
     snapshot = build_snapshot_from_warehouse(
         warehouse, fixture_id, decision_cutoff_at
     )
     assert snapshot.snapshot_hash is not None  # finalized by builder
+    if existing is not None:
+        recorded_hash, recorded_path = existing
+        if recorded_hash != snapshot.snapshot_hash:
+            from trader.football.warehouse import SnapshotAuditDriftError
+
+            raise SnapshotAuditDriftError(
+                f"snapshot audit drift for {fixture_id!r} @ {cutoff_utc}: "
+                f"recorded hash {recorded_hash!r} != rebuilt hash "
+                f"{snapshot.snapshot_hash!r}; the warehouse contents "
+                "visible at this cutoff changed under an immutable "
+                "audit key"
+            )
+        return SnapshotArchiveResult(
+            fixture_id=fixture_id,
+            decision_cutoff_at=cutoff_utc,
+            snapshot_hash=recorded_hash,
+            artifact_path=recorded_path,
+        )
+    key = candidate_key or _archive_candidate_key(fixture_id, cutoff_utc)
     path = write_snapshot_artifact(
         snapshot,
         runs_dir=runs_dir,
@@ -136,6 +164,16 @@ def archive_upcoming_fixture_snapshots(
         if kickoff is None:
             report.skipped.append(
                 f"{fixture_id}: no kickoff revision visible at cutoff"
+            )
+            continue
+        if warehouse.kickoff_precision(fixture_id) != "exact":
+            # PR #141 review P0-1: a date-only kickoff is an identity/
+            # attribution anchor, never a precise instant — deriving a
+            # T-24/T-2 cutoff from it would fabricate evidence.
+            report.skipped.append(
+                f"{fixture_id}: kickoff_precision != 'exact' "
+                "(date-only source row); precise T-offset cutoffs are "
+                "unresolved, skipping (no fabricated cutoff)"
             )
             continue
         kickoff_dt = to_utc(kickoff)

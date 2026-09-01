@@ -186,8 +186,9 @@ class TestFootballData:
         assert value["home_goals"] == 2 and value["away_goals"] == 1
         assert value["result"] == "H"
         assert value["hs"] == 15 and value["ast"] == 3
-        # observed at full time (kickoff 15:00 + 2h), fetched at NOW
-        assert obs["observed_at"] == "2025-08-17T17:00:00+00:00"
+        # observed at full time: kickoff 15:00 LOCAL (BST=UTC+1 in
+        # August) -> 14:00Z kickoff (PR #141 P0-1 DST fix) + 2h = 16:00Z
+        assert obs["observed_at"] == "2025-08-17T16:00:00+00:00"
         assert obs["fetched_at"] == "2026-03-14T12:00:00+00:00"
 
     def test_odds_columns_never_persisted(self, wh, tmp_path):
@@ -227,6 +228,7 @@ class TestFootballData:
             ).fetchone()[0] == n
 
     def test_default_kickoff_when_no_time_column(self, wh, tmp_path):
+        """Date-only row: flagged anchor, never a precise kickoff."""
         ingest_football_data_season(
             wh, FD_CSV, division="E0", season_label="2025-26",
             fetched_at=NOW, now=NOW, raw_root=tmp_path / "raw",
@@ -236,7 +238,9 @@ class TestFootballData:
             season="2025-26", occurrence_key="league",
         )
         fixture = wh.get_fixture(fx)
-        assert fixture["kickoff_at"] == "2025-08-17T15:00:00+00:00"
+        # 15:00 local BST anchor -> 14:00Z, explicitly NOT exact
+        assert fixture["kickoff_at"] == "2025-08-17T14:00:00+00:00"
+        assert wh.kickoff_precision(fx) == "date_only"
 
 
 # -- ClubElo ----------------------------------------------------------------
@@ -269,9 +273,9 @@ class TestFootballData:
 
 class TestClubElo:
     def test_url_shapes(self):
-        assert clubelo_url() == "https://api.clubelo.com/"
+        assert clubelo_url() == "http://api.clubelo.com/"
         assert clubelo_url("2026-03-01") == (
-            "https://api.clubelo.com/2026-03-01"
+            "http://api.clubelo.com/2026-03-01"
         )
 
     def test_current_ingest(self, wh, tmp_path):
@@ -419,7 +423,7 @@ class TestOpenMeteo:
 class TestOrchestration:
     def test_provider_failure_isolated(self, wh, tmp_path):
         """FD down, ClubElo up: ClubElo data still lands, FD observable."""
-        fetch = _fetch_ok({"https://api.clubelo.com/": CLUBELO_CSV})
+        fetch = _fetch_ok({"http://api.clubelo.com/": CLUBELO_CSV})
         report = ingest_free_providers(
             wh, fetched_at=NOW, now=NOW,
             divisions=("E0",), season_label="2025-26",
@@ -463,7 +467,7 @@ class TestOrchestration:
         assert obs["value_json"] is None
 
     def test_weather_failure_never_blocks(self, wh, tmp_path):
-        fetch = _fetch_ok({"https://api.clubelo.com/": CLUBELO_CSV})
+        fetch = _fetch_ok({"http://api.clubelo.com/": CLUBELO_CSV})
         report = ingest_free_providers(
             wh, fetched_at=NOW, now=NOW,
             divisions=("E0",), season_label="2025-25",
@@ -480,7 +484,7 @@ class TestOrchestration:
         fetch = _fetch_ok(
             {
                 football_data_csv_url("E0", "2025-26"): FD_CSV,
-                "https://api.clubelo.com/": CLUBELO_CSV,
+                "http://api.clubelo.com/": CLUBELO_CSV,
                 build_forecast_url(
                     51.5, -0.12,
                     start_date="2026-03-14", end_date="2026-03-16",

@@ -8,9 +8,12 @@ Key-free, stable sources only (issue #126 §一: no scrapers):
   #126 Lane A/B separation; the market-leakage validator guards the
   snapshot surface, and this layer refuses to persist them at all).
 - **ClubElo** — current + historical point-in-time Elo ratings via
-  plain CSV (``api.clubelo.com``).
-- **Open-Meteo** — weather forecasts (+ the Historical Forecast API
-  for point-in-time archived forecasts), keyless JSON.
+  plain CSV (``api.clubelo.com`` over plain HTTP — see the clubelo
+  module transport note; no TLS endpoint exists).
+- **Open-Meteo** — weather forecasts: the forward Forecast API for
+  live capture and the Single Runs API for point-in-time archived
+  forecasts anchored at an explicit decision cutoff. The stitched
+  Historical Forecast API is NOT used (hindsight; P0-2), keyless JSON.
 
 Hard rules (this package is contract-constrained by Phase A):
 
@@ -35,8 +38,10 @@ from trader.football.providers.archive import (
 )
 from trader.football.providers.base import (
     IngestOutcome,
+    ProviderDataError,
     ProviderFetchError,
     RawArtifactConflictError,
+    http_fetch_bytes,
     http_fetch_text,
     persist_raw_artifact,
     raw_payload_hash,
@@ -53,8 +58,9 @@ from trader.football.providers.football_data import (
 )
 from trader.football.providers.open_meteo import (
     FORECAST_URL,
-    HISTORICAL_FORECAST_URL,
+    SINGLE_RUNS_URL,
     VENUE_COORDINATES,
+    build_pit_forecast_url,
     ingest_weather_forecast,
     parse_forecast_payload,
     record_weather_fetch_failure,
@@ -69,13 +75,16 @@ __all__ = [
     "FOOTBALL_DATA_DIVISIONS",
     "FORECAST_URL",
     "FreeProviderIngestReport",
-    "HISTORICAL_FORECAST_URL",
     "IngestOutcome",
+    "ProviderDataError",
     "ProviderFetchError",
     "RawArtifactConflictError",
+    "SINGLE_RUNS_URL",
     "VENUE_COORDINATES",
     "archive_upcoming_fixture_snapshots",
     "build_and_persist_snapshot",
+    "build_pit_forecast_url",
+    "http_fetch_bytes",
     "http_fetch_text",
     "ingest_clubelo_ratings",
     "ingest_football_data_season",

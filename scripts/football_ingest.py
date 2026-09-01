@@ -40,6 +40,20 @@ from trader.football.providers.orchestrator import utc_now_iso  # noqa: E402
 from trader.football.warehouse import FootballWarehouse  # noqa: E402
 
 
+def resolve_raw_root(db_path: str | Path, raw_dir: str | None = None) -> str:
+    """Raw artifact root: explicit flag wins, else derived from the DB.
+
+    PR #141 review P1-2: defaulting to a CWD-relative
+    ``data/football/raw`` while ``--db`` points at a tmp/smoke DB
+    polluted the repo's long-lived evidence directory. The default
+    now follows the DB (``<db parent>/raw``) — identical to the old
+    default for the canonical DB location, harmless for tmp DBs.
+    """
+    if raw_dir:
+        return raw_dir
+    return str(Path(db_path).parent / "raw")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -50,8 +64,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--raw-dir",
-        default="data/football/raw",
-        help="raw payload archive root (default: data/football/raw)",
+        default=None,
+        help="raw payload archive root (default: derived from the DB "
+        "path — <db parent>/raw — so a tmp/smoke DB never pollutes "
+        "the repo's long-lived data/football/raw; PR #141 P1-2)",
     )
     parser.add_argument(
         "--season", default="2025-26", help="season label e.g. 2025-26"
@@ -106,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
         "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
     ) or "data/football/football.db"
     warehouse = FootballWarehouse.open(db_path)
+    # PR #141 review P1-2: raw artifacts follow the DB, not the cwd.
+    raw_root = resolve_raw_root(db_path, args.raw_dir)
 
     weather_targets = []
     if args.weather_fixture:
@@ -139,7 +157,7 @@ def main(argv: list[str] | None = None) -> int:
         ),
         clubelo_date=None if args.skip_clubelo else args.clubelo_date,
         weather_targets=weather_targets,
-        raw_root=args.raw_dir,
+        raw_root=raw_root,
     )
     print(report.summary())
 
