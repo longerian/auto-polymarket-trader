@@ -110,11 +110,19 @@ def archive_upcoming_fixture_snapshots(
     """Archive snapshots for every fixture upcoming at ``cutoff_at``.
 
     For each warehouse fixture whose kickoff (as known at the cutoff)
-    lies within ``(cutoff_at, cutoff_at + horizon]``, a snapshot is
-    built + persisted for each T-offset cutoff whose instant has
-    already passed (``<= cutoff_at``) — i.e. a T-24h snapshot is only
-    archived once the fixture is inside 24h. Fixtures with no kickoff
-    visible at the cutoff are skipped explicitly (never fabricated).
+    lies within ``(cutoff_at, cutoff_at + horizon]``:
+
+    - a snapshot is built + persisted for each T-offset cutoff whose
+      instant has both matured (``<= cutoff_at``) AND was plausibly
+      knowable (the kickoff revision must be visible at that cutoff —
+      fixtures first learned after a T-24 instant cannot have an
+      honest T-24 snapshot; they are skipped explicitly, never
+      fabricated);
+    - an acquisition-instant capture snapshot at ``cutoff_at`` itself
+      is always archived, so natural samples accumulate from day one
+      even when historical T-offsets predate our fixture knowledge.
+
+    Nothing feeds production research input_refs (Stage 3 ban).
     """
     cutoff_dt = to_utc(canonical_utc(cutoff_at))
     horizon = cutoff_dt + timedelta(hours=horizon_hours)
@@ -133,15 +141,27 @@ def archive_upcoming_fixture_snapshots(
         kickoff_dt = to_utc(kickoff)
         if not (cutoff_dt < kickoff_dt <= horizon):
             continue
-        for offset in cutoff_offsets_hours:
-            decision_cutoff = kickoff_dt - timedelta(hours=offset)
-            if decision_cutoff > cutoff_dt:
+        cutoffs = {
+            canonical_utc((kickoff_dt - timedelta(hours=offset)).isoformat())
+            for offset in cutoff_offsets_hours
+        }
+        cutoffs.add(canonical_utc(cutoff_at))  # acquisition capture
+        for decision_cutoff in sorted(cutoffs):
+            decision_dt = to_utc(decision_cutoff)
+            if decision_dt > cutoff_dt:
                 continue  # that T-offset has not matured yet
+            if warehouse.kickoff_as_of(fixture_id, decision_cutoff) is None:
+                report.skipped.append(
+                    f"{fixture_id}: kickoff not yet known at "
+                    f"T-cutoff {decision_cutoff}; skipping (no honest "
+                    "snapshot predates our own knowledge)"
+                )
+                continue
             report.written.append(
                 build_and_persist_snapshot(
                     warehouse,
                     fixture_id,
-                    canonical_utc(decision_cutoff.isoformat()),
+                    decision_cutoff,
                     runs_dir=runs_dir,
                     run_id=run_id,
                     now=now_iso,

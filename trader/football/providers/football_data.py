@@ -113,11 +113,14 @@ def parse_football_data_csv(csv_text: str) -> list[dict[str, str]]:
     Only structural validation happens here (required identity columns
     present); every value is passed through untouched — normalization
     happens in :func:`ingest_football_data_season` under the Phase A
-  identity contract. Malformed rows are skipped with strict column
-    requirements enforced up front (fail-closed on header shape).
+    identity contract. The source ships a UTF-8 BOM on season files;
+    it is stripped before parsing. Rows carrying identity but blank
+    scores are UNPLAYED fixtures (kept — they create schedule
+    identity, no result observation); blank/partial rows are skipped.
     """
+    csv_text = csv_text.lstrip("\ufeff")
     reader = csv.DictReader(io.StringIO(csv_text))
-    required = {"Div", "Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"}
+    required = {"Div", "Date", "HomeTeam", "AwayTeam"}
     missing = required - set(reader.fieldnames or [])
     if missing:
         raise ProviderFetchError(
@@ -131,8 +134,10 @@ def parse_football_data_csv(csv_text: str) -> list[dict[str, str]]:
         away = (row.get("AwayTeam") or "").strip()
         fthg = (row.get("FTHG") or "").strip()
         ftag = (row.get("FTAG") or "").strip()
-        if not (div and date and home and away and fthg and ftag):
+        if not (div and date and home and away):
             continue  # blank/partial tail rows are skipped, not faked
+        row["FTHG"] = fthg
+        row["FTAG"] = ftag
         rows.append(row)
     return rows
 
@@ -250,6 +255,10 @@ def ingest_football_data_season(
         outcome.fixtures_written += 1
         outcome.teams_written += 2
 
+        if not (row["FTHG"] and row["FTAG"]):
+            # unplayed fixture: schedule identity only — no result
+            # observation is ever fabricated (#126 §五).
+            continue
         value = {
             "home_goals": int(row["FTHG"]),
             "away_goals": int(row["FTAG"]),

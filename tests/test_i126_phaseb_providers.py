@@ -242,6 +242,31 @@ class TestFootballData:
 # -- ClubElo ----------------------------------------------------------------
 
 
+    def test_bom_and_unplayed_fixtures(self, wh, tmp_path):
+        """BOM stripped; blank-score rows become schedule identity only."""
+        csv_text = "\ufeff" + "\n".join(
+            [
+                "Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR",
+                "E0,02/05/2026,15:00,Arsenal,Chelsea,,",
+                "",
+            ]
+        ) + "\n"
+        outcome = ingest_football_data_season(
+            wh, csv_text, division="E0", season_label="2025-26",
+            fetched_at=NOW, now=NOW, raw_root=tmp_path / "raw",
+        )
+        assert outcome.fixtures_written == 1
+        assert outcome.observations_recorded == 0  # no fabricated result
+        fx = canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea",
+            season="2025-26", occurrence_key="league",
+        )
+        assert wh.get_fixture(fx) is not None
+        assert wh.conn.execute(
+            "SELECT COUNT(*) FROM feature_observations"
+        ).fetchone()[0] == 0
+
+
 class TestClubElo:
     def test_url_shapes(self):
         assert clubelo_url() == "https://api.clubelo.com/"
@@ -551,11 +576,19 @@ class TestSnapshotArchive:
             wh, cutoff_at=fetched, horizon_hours=48.0,
             runs_dir=tmp_path / "runs", run_id="r3", now=fetched,
         )
-        assert [r.fixture_id for r in report.written] == [fx]
-        written = report.written[0]
-        # T-24h cutoff = 2026-03-14T08:00Z (matured; after the fetch)
-        assert written.decision_cutoff_at == "2026-03-14T08:00:00+00:00"
-        loaded = load_football_snapshot(Path(written.artifact_path))
+        assert {r.fixture_id for r in report.written} == {fx}
+        cutoffs = {r.decision_cutoff_at for r in report.written}
+        # T-24h matured (kickoff known since 03-13) + acquisition
+        # capture at the cutoff itself; T-2h not yet matured
+        assert cutoffs == {
+            "2026-03-14T08:00:00+00:00",
+            "2026-03-14T12:00:00+00:00",
+        }
+        loaded = load_football_snapshot(
+            Path(next(r.artifact_path for r in report.written
+                      if r.decision_cutoff_at
+                      == "2026-03-14T08:00:00+00:00"))
+        )
         assert loaded.home.elo is not None  # fetched 06:00 < cutoff 08:00
 
         # once the fixture is inside 2h, the T-2h snapshot appears too
@@ -571,6 +604,7 @@ class TestSnapshotArchive:
         assert cutoffs == {
             "2026-03-14T08:00:00+00:00",
             "2026-03-15T06:00:00+00:00",
+            "2026-03-15T07:00:00+00:00",
         }
 
     def test_past_fixture_not_archived(self, wh, tmp_path):

@@ -54,6 +54,7 @@ from trader.football.providers.football_data import (
 from trader.football.providers.open_meteo import (
     FORECAST_URL,
     HISTORICAL_FORECAST_URL,
+    VENUE_COORDINATES,
     ingest_weather_forecast,
     parse_forecast_payload,
     record_weather_fetch_failure,
@@ -72,6 +73,7 @@ __all__ = [
     "IngestOutcome",
     "ProviderFetchError",
     "RawArtifactConflictError",
+    "VENUE_COORDINATES",
     "archive_upcoming_fixture_snapshots",
     "build_and_persist_snapshot",
     "http_fetch_text",
