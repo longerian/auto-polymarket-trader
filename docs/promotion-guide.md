@@ -208,13 +208,36 @@ deterministic + hermetic — no network, no provider keys, no DB):
 - **ROI / net P&L paired difference CI** between the v1.1.1 paper
   baseline and the EDGE_SIZED_V2 challenger over the same forward
   cohorts (`paired_statistical_significance` in the head-to-head
-  report).
-- **Max drawdown**: one-sided upper bootstrap CI around the observed
-  path drawdown.
+  report). The statistics use the SAME aggregate caliber as the
+  paper books: net P&L difference = total cohort P&L difference;
+  ROI difference = aggregate `sum(pnl)/sum(stake)` per side (never
+  the mean of per-market returns — with unequal stakes the two can
+  differ in magnitude and even in sign). The paired cohort index is
+  the resampling unit; the permutation null swaps the entire
+  `(pnl, stake)` tuple per cohort, never a per-market sign flip.
+  Cohort classification for the evidence: canonical resolved
+  no-trade (`not_executed`) contributes P&L 0 / stake 0 (zero stake
+  simply stays out of the aggregate ROI denominator); executed +
+  settled contributes real `realized_pnl` / `executed_cost`;
+  unresolved / incomplete / operational-failure cohorts are
+  EXCLUDED from the significance evidence and reported explicitly
+  via `excluded_cohorts` / `excluded_reasons` — never faked as zero.
+- **Max drawdown**: `point_estimate` = observed path drawdown plus a
+  one-sided `upper_confidence_bound` (i.i.d. bootstrap upper
+  quantile). This is NOT a two-sided confidence interval — a
+  bootstrap replicate can draw a luckier path with a smaller
+  drawdown, so the observed value is never presented as a
+  confidence lower bound.
 
 ### Semantics contract
 
-Every sub-block shows **point estimate and CI/p-value together**. A
+Every sub-block shows **point estimate and CI/p-value together**.
+For the paired trading block the point estimate is the AGGREGATE
+statistic (total net P&L difference; aggregate ROI difference) on
+exactly the report's caliber — not a per-market mean. For max
+drawdown the block carries `point_estimate` +
+`upper_confidence_bound` (iid bootstrap upper bound), not a fake
+two-sided CI. A
 result that is not significant is reported verbatim as
 `insufficient evidence` (`InsufficientEvidence` in code) and is
 **never** phrased in a way that could be interpreted as GO. The

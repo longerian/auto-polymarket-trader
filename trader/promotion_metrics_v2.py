@@ -388,7 +388,6 @@ def head_to_head_report(
     - counterfactual layer: coverage + net P&L of the full H/D/A
       opportunity book.
     """
-    import json as _json
     from datetime import UTC
     from datetime import datetime as _dt
 
@@ -499,43 +498,71 @@ def head_to_head_report(
     # non-significant results surface as ``insufficient evidence``.
     from trader.stat_audit import paired_trading_significance
 
-    def _cohort_pnl_by_side(rows: list[dict]) -> dict[tuple, list[float]]:
+    # P0-2 (review 5074730772): the paired cohort is the unit — legal
+    # no-trade cohorts must NEVER be silently dropped (that would
+    # bias the head-to-head toward whichever side trades less, e.g.
+    # the edge-gate challenger). Classification per resolved cohort:
+    #   - canonical resolved no-trade (``not_executed`` by strategy)
+    #     ⇒ P&L 0, stake 0 — kept in the net-P&L comparison; a zero
+    #     stake simply never enters the aggregate ROI denominator;
+    #   - executed + settled ⇒ real realized_pnl / executed_cost;
+    #   - unresolved / incomplete / operational failure (fee_incomplete,
+    #     paper_settled, missing pnl on an executed row, …) ⇒ NEVER
+    #     faked as 0: the cohort is EXCLUDED from the significance
+    #     evidence and reported in the diagnostics with a reason.
+    _CANONICAL_NO_TRADE = {"not_executed"}
+
+    def _cohort_side_stats(
+        rows: list[dict],
+    ) -> tuple[dict[tuple, list[float]], dict[str, int]]:
         by_cohort: dict[tuple, list[float]] = {}
+        excluded: dict[str, int] = {}
         for row in rows:
             key = _cohort(row)
-            if key is None or row.get("realized_pnl") is None:
+            if key is None:
                 continue
-            by_cohort.setdefault(key, []).append(
-                float(Decimal(str(row["realized_pnl"])))
-            )
-        return by_cohort
-
-    def _cohort_stake_by_side(rows: list[dict]) -> dict[tuple, list[float]]:
-        by_cohort: dict[tuple, list[float]] = {}
-        for row in rows:
-            key = _cohort(row)
-            if key is None or row.get("realized_pnl") is None:
+            status = str(row.get("execution_status") or "")
+            resolved = row.get("resolved_at") is not None
+            if not resolved:
+                excluded["unresolved"] = excluded.get("unresolved", 0) + 1
                 continue
-            by_cohort.setdefault(key, []).append(
-                float(Decimal(str(row["executed_cost"] or "0")))
-            )
-        return by_cohort
+            if status in _CANONICAL_NO_TRADE:
+                pnl, stake = 0.0, 0.0
+            elif (
+                status == "executed"
+                and row.get("realized_pnl") is not None
+            ):
+                pnl = float(Decimal(str(row["realized_pnl"])))
+                stake = float(Decimal(str(row["executed_cost"] or "0")))
+            else:
+                reason = status or "unknown_execution_status"
+                excluded[reason] = excluded.get(reason, 0) + 1
+                continue
+            agg = by_cohort.setdefault(key, [0.0, 0.0])
+            agg[0] += pnl
+            agg[1] += stake
+        return by_cohort, excluded
 
-    base_pnl = _cohort_pnl_by_side(paired_baseline)
-    chal_pnl = _cohort_pnl_by_side(paired_challenger)
-    base_stake = _cohort_stake_by_side(paired_baseline)
-    chal_stake = _cohort_stake_by_side(paired_challenger)
-    common = sorted(set(base_pnl) & set(chal_pnl))
-    base_seq = [sum(base_pnl[k]) for k in common]
-    chal_seq = [sum(chal_pnl[k]) for k in common]
-    base_stake_seq = [sum(base_stake.get(k, [0.0])) for k in common]
-    chal_stake_seq = [sum(chal_stake.get(k, [0.0])) for k in common]
+    base_side, base_excluded = _cohort_side_stats(paired_baseline)
+    chal_side, chal_excluded = _cohort_side_stats(paired_challenger)
+    excluded_reasons: dict[str, int] = {}
+    for reason in set(base_excluded) | set(chal_excluded):
+        excluded_reasons[reason] = (
+            base_excluded.get(reason, 0) + chal_excluded.get(reason, 0)
+        )
+    common = sorted(set(base_side) & set(chal_side))
+    base_seq = [base_side[k][0] for k in common]
+    chal_seq = [chal_side[k][0] for k in common]
+    base_stake_seq = [base_side[k][1] for k in common]
+    chal_stake_seq = [chal_side[k][1] for k in common]
     paired_significance = paired_trading_significance(
         base_seq, chal_seq,
         baseline_stakes=base_stake_seq,
         challenger_stakes=chal_stake_seq,
     )
     paired_significance["paired_cohorts"] = len(common)
+    paired_significance["excluded_cohorts"] = sum(excluded_reasons.values())
+    paired_significance["excluded_reasons"] = excluded_reasons
     return {
         "generated_at": (
             now or _dt.now(UTC)

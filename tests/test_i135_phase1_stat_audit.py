@@ -148,12 +148,19 @@ def test_max_drawdown_bootstrap_ci_deterministic_and_sane() -> None:
         peak = max(peak, running)
         dd = max(dd, peak - running)
     assert ci["point_estimate"] == pytest.approx(dd)
-    assert ci["ci_low"] <= dd <= ci["ci_high"]
-    assert ci["ci_low"] >= 0.0
+    # P0-3: one-sided upper bound, NOT a two-sided CI — no fake
+    # ci_low = observed "confidence lower bound" is emitted
+    assert "ci_low" not in ci
+    assert "ci_high" not in ci
+    assert ci["upper_confidence_bound"] >= ci["point_estimate"]
+    assert ci["point_estimate"] >= 0.0
+    assert ci["method"] == "iid bootstrap upper bound"
 
 
 def test_max_drawdown_empty() -> None:
-    assert max_drawdown_bootstrap_ci([])["point_estimate"] is None
+    empty = max_drawdown_bootstrap_ci([])
+    assert empty["point_estimate"] is None
+    assert empty["upper_confidence_bound"] is None
 
 
 # --- skill significance (Brier / Log Loss / BSS) --------------------------------
@@ -210,11 +217,33 @@ def test_paired_trading_significance_strong_gain() -> None:
     baseline, challenger = _trading_pair_lists()
     block = paired_trading_significance(baseline, challenger, seed=DEFAULT_SEED)
     pnl = block["net_pnl_difference"]
-    assert pnl["point_estimate"] == pytest.approx(1.0)  # mean diff = +1
+    # P0-1: SAME caliber as the report — the point estimate is the
+    # TOTAL aggregate difference (uniform +1 × 80 cohorts = 80), not
+    # the per-cohort mean (1.0)
+    assert len(baseline) == 80
+    assert pnl["point_estimate"] == pytest.approx(80.0)
     assert pnl["ci_low"] > 0
     assert pnl["p_value"] < 0.05
     assert pnl["verdict"] == "significant"
+    # without stakes the aggregate ROI difference is undefined — it
+    # is NOT proxied by per-market means anymore
     roi = block["roi_difference"]
+    assert roi["significant"] is False
+    assert roi["verdict"] == "insufficient evidence"
+
+
+def test_paired_trading_significance_roi_with_stakes_aggregate() -> None:
+    baseline, challenger = _trading_pair_lists()
+    stakes = [10.0] * len(baseline)
+    block = paired_trading_significance(
+        baseline, challenger,
+        baseline_stakes=stakes, challenger_stakes=stakes,
+        seed=DEFAULT_SEED,
+    )
+    roi = block["roi_difference"]
+    # aggregate caliber: sum diff / sum stake
+    assert roi["point_estimate"] == pytest.approx(80.0 / 800.0)
+    assert roi["ci_low"] > 0
     assert roi["verdict"] == "significant"
 
 
@@ -231,6 +260,14 @@ def test_paired_trading_significance_noise_is_insufficient_evidence() -> None:
 def test_paired_trading_significance_length_mismatch_rejected() -> None:
     with pytest.raises(ValueError):
         paired_trading_significance([1.0, 2.0], [1.0])
+
+
+def test_paired_trading_significance_stake_length_mismatch_rejected() -> None:
+    with pytest.raises(ValueError):
+        paired_trading_significance(
+            [1.0, 2.0], [1.0, 2.0],
+            baseline_stakes=[1.0], challenger_stakes=[1.0, 1.0],
+        )
 
 
 # --- promotion report integration ----------------------------------------------

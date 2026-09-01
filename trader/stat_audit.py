@@ -228,20 +228,25 @@ def max_drawdown_bootstrap_ci(
     seed: int = DEFAULT_SEED,
     alpha: float = DEFAULT_ALPHA,
 ) -> dict[str, Any]:
-    """Bootstrap CI for max drawdown of the ordered P&L path.
+    """Bootstrap upper confidence bound for max drawdown.
 
-    Resamples the settled P&L sequence (i.i.d. bootstrap, same path
-    length) and reports the percentile CI of the resampled max
-    drawdown — replacing the single point estimate with uncertainty.
+    P0-3 (review 5074730772): the observed max drawdown is itself a
+    random-sample statistic — a bootstrap replicate can draw a LUCKIER
+    path with a SMALLER drawdown, so ``[observed, upper quantile]`` is
+    NOT a two-sided confidence interval and the observed value must
+    not be presented as a confidence lower bound. We therefore report
+    ``point_estimate`` (observed path drawdown) plus a one-sided
+    ``upper_confidence_bound`` (bootstrap quantile) with the method/
+    assumption stated explicitly. No ci_low/ci_high keys are emitted.
     """
     if len(pnls) == 0:
         return {
             "point_estimate": None,
-            "ci_low": None,
-            "ci_high": None,
+            "upper_confidence_bound": None,
             "n": 0,
             "n_boot": n_boot,
             "alpha": alpha,
+            "method": "iid bootstrap upper bound",
             "verdict": InsufficientEvidence,
         }
     arr = _to_floats(pnls)
@@ -250,21 +255,22 @@ def max_drawdown_bootstrap_ci(
     idx = rng.integers(0, n, size=(n_boot, n))
     dds = np.array([_max_drawdown(row) for row in arr[idx]])
     point = _max_drawdown(arr)
-    # Drawdown uncertainty is ONE-SIDED by nature: the observed path
-    # gives the floor, and the bootstrap upper quantile answers "how
-    # much worse could resampling luck have made it". The percentile
-    # bootstrap of drawdown is upward-biased, so we report
-    # [observed, upper quantile] instead of a symmetric interval.
-    hi = max(point, float(np.quantile(dds, 1.0 - alpha / 2.0)))
-    lo = point
+    # One-sided upper quantile: "how much worse could i.i.d.
+    # resampling luck have made the drawdown". The observed value is
+    # a point estimate, NOT a confidence lower bound.
+    hi = max(point, float(np.quantile(dds, 1.0 - alpha)))
     return {
         "point_estimate": _round(point),
-        "ci_low": _round(lo),
-        "ci_high": _round(hi),
+        "upper_confidence_bound": _round(hi),
         "n": int(n),
         "n_boot": n_boot,
         "alpha": alpha,
-        "method": "one-sided upper bootstrap",
+        "method": "iid bootstrap upper bound",
+        "assumption": (
+            "i.i.d. resampling of settled P&L; one-sided upper "
+            "quantile around the observed path drawdown — NOT a "
+            "two-sided confidence interval"
+        ),
     }
 
 
@@ -379,6 +385,32 @@ def skill_significance(
 # ── paired trading significance (ROI / net P&L difference) ───────────────
 
 
+def _aggregate_net_diff(
+    base_pnl: np.ndarray, chal_pnl: np.ndarray
+) -> float:
+    """Report-caliber net P&L difference: sum(chal) − sum(base)."""
+    return float(chal_pnl.sum() - base_pnl.sum())
+
+
+def _aggregate_roi_diff(
+    base_pnl: np.ndarray,
+    chal_pnl: np.ndarray,
+    base_stake: np.ndarray,
+    chal_stake: np.ndarray,
+) -> float:
+    """Report-caliber ROI difference: aggregate pnl/stake per side.
+
+    Returns NaN when either side's total stake is zero (no executed
+    capital on that side ⇒ aggregate ROI undefined for the comparison).
+    """
+    bs = float(base_stake.sum())
+    cs = float(chal_stake.sum())
+    with np.errstate(divide="ignore", invalid="ignore"):
+        if bs <= 0.0 or cs <= 0.0:
+            return float("nan")
+    return float(chal_pnl.sum() / cs - base_pnl.sum() / bs)
+
+
 def paired_trading_significance(
     baseline_pnls: Sequence[float],
     challenger_pnls: Sequence[float],
@@ -390,11 +422,29 @@ def paired_trading_significance(
     n_perm: int = DEFAULT_N_PERM,
     alpha: float = DEFAULT_ALPHA,
 ) -> dict[str, Any]:
-    """Paired CI + permutation test for net P&L / ROI differences.
+    """Paired-cohort significance for net P&L / ROI differences.
 
-    ``baseline_pnls[i]`` and ``challenger_pnls[i]`` must refer to the
-    SAME market/cohort (paired head-to-head). Positive difference ⇒
-    challenger better.
+    P0-1 (review 5074730772): the statistics are the SAME AGGREGATE
+    caliber as the head-to-head report (``_paper_trading_metrics``):
+
+    - net P&L difference = sum(challenger_pnl) − sum(baseline_pnl);
+    - ROI difference = sum(chal_pnl)/sum(chal_stake) −
+      sum(base_pnl)/sum(base_stake) (aggregate, NOT mean of
+      per-market returns — with unequal stakes the two can differ
+      in magnitude and even in sign).
+
+    ``baseline_pnls[i]`` / ``challenger_pnls[i]`` (and the matching
+    stakes) must refer to the SAME resolved forward cohort (paired
+    head-to-head); the paired cohort index is the resampling unit.
+    Each bootstrap replicate re-computes BOTH aggregate statistics on
+    the resampled cohort index set, so CIs live on the same scale as
+    the point estimates.
+
+    Permutation null: for each cohort, independently and with
+    probability 1/2 the ENTIRE (pnl, stake) tuple is swapped between
+    baseline and challenger, then the aggregate statistics are
+    recomputed (never a per-market return sign-flip). Positive
+    difference ⇒ challenger better.
     """
     if len(baseline_pnls) != len(challenger_pnls):
         raise ValueError(
@@ -408,50 +458,130 @@ def paired_trading_significance(
         )
         return {
             "n": 0,
-            "method": "paired bootstrap + permutation",
+            "method": "paired-cohort aggregate bootstrap + swap permutation",
             "seed": seed,
             "net_pnl_difference": empty,
-            "roi_difference": empty,
+            "roi_difference": dict(
+                empty, note="no paired cohorts for a ROI comparison"
+            ),
         }
     base = _to_floats(baseline_pnls)
     chal = _to_floats(challenger_pnls)
-    pnl_diffs = chal - base
-    pnl_boot = paired_bootstrap_ci(pnl_diffs, n_boot=n_boot, seed=seed, alpha=alpha)
-    pnl_perm = paired_permutation_test(pnl_diffs, n_perm=n_perm, seed=seed)
-    out: dict[str, Any] = {
-        "n": n,
-        "method": "paired bootstrap + permutation",
-        "seed": seed,
-        "net_pnl_difference": statistical_significance_block(
-            point_estimate=pnl_boot["point_estimate"],
-            ci=(pnl_boot["ci_low"], pnl_boot["ci_high"]),
-            p_value=pnl_perm["p_value"],
-            alpha=alpha,
-        ),
-    }
-
-    # ROI difference: mean per-market return difference, paired
-    if (
+    has_stakes = (
         baseline_stakes is not None
         and challenger_stakes is not None
         and len(baseline_stakes) == n
         and len(challenger_stakes) == n
-    ):
-        bs = _to_floats(baseline_stakes)
-        cs = _to_floats(challenger_stakes)
-        base_ret = np.where(bs > 0, base / np.where(bs == 0, 1, bs), 0.0)
-        chal_ret = np.where(cs > 0, chal / np.where(cs == 0, 1, cs), 0.0)
-        roi_diffs = chal_ret - base_ret
-    else:
-        roi_diffs = pnl_diffs  # degenerate: stakes unknown ⇒ P&L proxy
-    roi_boot = paired_bootstrap_ci(roi_diffs, n_boot=n_boot, seed=seed, alpha=alpha)
-    roi_perm = paired_permutation_test(roi_diffs, n_perm=n_perm, seed=seed)
-    out["roi_difference"] = statistical_significance_block(
-        point_estimate=roi_boot["point_estimate"],
-        ci=(roi_boot["ci_low"], roi_boot["ci_high"]),
-        p_value=roi_perm["p_value"],
-        alpha=alpha,
     )
+    if (
+        baseline_stakes is not None
+        and challenger_stakes is not None
+        and (len(baseline_stakes) != n or len(challenger_stakes) != n)
+    ):
+        raise ValueError(
+            "stake sequences must match the paired pnl length "
+            f"({len(baseline_stakes)}/{len(challenger_stakes)} != {n})"
+        )
+    bs = _to_floats(baseline_stakes) if has_stakes else np.zeros(n)
+    cs = _to_floats(challenger_stakes) if has_stakes else np.zeros(n)
+
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, n, size=(n_boot, n))
+    net_reps = chal[idx].sum(axis=1) - base[idx].sum(axis=1)
+    net_point = _aggregate_net_diff(base, chal)
+    net_lo, net_hi = np.quantile(net_reps, [alpha / 2.0, 1.0 - alpha / 2.0])
+
+    # Permutation: swap the WHOLE (pnl, stake) tuple per cohort.
+    swap_rng = np.random.default_rng(seed + 1)
+    swaps = swap_rng.integers(0, 2, size=(n_perm, n)).astype(bool)
+    perm_net = (
+        np.where(swaps, base, chal).sum(axis=1)
+        - np.where(swaps, chal, base).sum(axis=1)
+    )
+    extreme = int(np.sum(np.abs(perm_net) >= abs(net_point) - 1e-12))
+    net_p = (extreme + 1) / (n_perm + 1)
+
+    out: dict[str, Any] = {
+        "n": n,
+        "method": "paired-cohort aggregate bootstrap + swap permutation",
+        "seed": seed,
+        "net_pnl_difference": statistical_significance_block(
+            point_estimate=net_point,
+            ci=(float(net_lo), float(net_hi)),
+            p_value=net_p,
+            alpha=alpha,
+        ),
+    }
+
+    if not has_stakes:
+        empty = statistical_significance_block(
+            point_estimate=None, ci=None, p_value=None, alpha=alpha
+        )
+        out["roi_difference"] = dict(
+            empty,
+            note=(
+                "stakes not provided — aggregate ROI difference is "
+                "undefined, not proxied by per-market means"
+            ),
+        )
+        return out
+
+    # Aggregate ROI difference per replicate (same caliber as the
+    # report): NaN when a replicate has zero total stake on a side.
+    chal_pnl_rep = chal[idx].sum(axis=1)
+    base_pnl_rep = base[idx].sum(axis=1)
+    chal_stake_rep = cs[idx].sum(axis=1)
+    base_stake_rep = bs[idx].sum(axis=1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        roi_reps = (
+            np.where(chal_stake_rep > 0, chal_pnl_rep / chal_stake_rep, np.nan)
+            - np.where(base_stake_rep > 0, base_pnl_rep / base_stake_rep, np.nan)
+        )
+    roi_point = _aggregate_roi_diff(base, chal, bs, cs)
+    valid = roi_reps[~np.isnan(roi_reps)]
+    if not np.isnan(roi_point) and valid.size > 0:
+        roi_lo, roi_hi = np.quantile(valid, [alpha / 2.0, 1.0 - alpha / 2.0])
+        # Permutation p-value for the aggregate ROI difference:
+        # swap full (pnl, stake) tuples, recompute both sides' ROI.
+        b_pnl_s = np.where(swaps, chal, base)
+        c_pnl_s = np.where(swaps, base, chal)
+        b_stake_s = np.where(swaps, cs, bs)
+        c_stake_s = np.where(swaps, bs, cs)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            perm_roi = (
+                np.where(
+                    c_stake_s.sum(axis=1) > 0,
+                    c_pnl_s.sum(axis=1) / c_stake_s.sum(axis=1),
+                    np.nan,
+                )
+                - np.where(
+                    b_stake_s.sum(axis=1) > 0,
+                    b_pnl_s.sum(axis=1) / b_stake_s.sum(axis=1),
+                    np.nan,
+                )
+            )
+        valid_perm = perm_roi[~np.isnan(perm_roi)]
+        extreme_roi = int(
+            np.sum(np.abs(valid_perm) >= abs(roi_point) - 1e-12)
+        )
+        roi_p = (extreme_roi + 1) / (valid_perm.size + 1) if valid_perm.size else 1.0
+        out["roi_difference"] = statistical_significance_block(
+            point_estimate=roi_point,
+            ci=(float(roi_lo), float(roi_hi)),
+            p_value=roi_p,
+            alpha=alpha,
+        )
+    else:
+        empty = statistical_significance_block(
+            point_estimate=None, ci=None, p_value=None, alpha=alpha
+        )
+        out["roi_difference"] = dict(
+            empty,
+            note=(
+                "zero aggregate stake on at least one side — aggregate "
+                "ROI difference undefined"
+            ),
+        )
     return out
 
 
