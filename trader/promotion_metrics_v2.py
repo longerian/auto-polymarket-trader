@@ -241,6 +241,16 @@ def promotion_report_v2(
     """
     skill = brier_skill_report(forecast_samples)
     trading = trading_quality_report(trading_records)
+    # Issue #135 Phase 1 (#138 Stage 1): read-only statistical audit
+    # block — point estimates + CI/p-value, deterministic fixed seed.
+    # Purely additive evidence: it never changes a gate decision by
+    # itself, and non-significant results are reported verbatim as
+    # ``insufficient evidence`` — never anything readable as GO.
+    from trader.stat_audit import promotion_statistical_significance
+
+    significance = promotion_statistical_significance(
+        forecast_samples, trading_records
+    )
     # R2 (PR #118 P1-1): two clearly-named accuracy rates, never the
     # old ambiguous "is the selected outcome the AI top pick"
     # pseudo-hit-rate.
@@ -268,6 +278,7 @@ def promotion_report_v2(
             "cohorts": skill["cohorts"],
             "edge_buckets": skill["buckets"],
         },
+        "statistical_significance": significance,
         "trading_quality": trading,
         "maturity": {
             "samples": len(forecast_samples),
@@ -377,7 +388,6 @@ def head_to_head_report(
     - counterfactual layer: coverage + net P&L of the full H/D/A
       opportunity book.
     """
-    import json as _json
     from datetime import UTC
     from datetime import datetime as _dt
 
@@ -482,6 +492,108 @@ def head_to_head_report(
         for row in ledgers.counterfactual_records()
         if row.get("settled_pnl") is not None
     ]
+    # Issue #135 Phase 1 (#138 Stage 1): paired P&L / ROI significance
+    # between the v1.1.1 baseline and EDGE_SIZED_V2 challenger over the
+    # SAME forward cohorts. Read-only, deterministic fixed seed;
+    # non-significant results surface as ``insufficient evidence``.
+    from trader.stat_audit import paired_trading_significance
+
+    # P0-2 (review 5074730772): the paired cohort is the unit — legal
+    # no-trade cohorts must NEVER be silently dropped (that would
+    # bias the head-to-head toward whichever side trades less, e.g.
+    # the edge-gate challenger). Classification per resolved cohort:
+    #   - canonical resolved no-trade (``not_executed`` by strategy)
+    #     ⇒ P&L 0, stake 0 — kept in the net-P&L comparison; a zero
+    #     stake simply never enters the aggregate ROI denominator;
+    #   - settled P&L caliber (``executed`` OR complete canonical Paper
+    #     settlement: ``paper_settled`` with realized_pnl + cost) ⇒
+    #     real realized_pnl / executed_cost;
+    #   - unresolved / incomplete / operational failure (fee_incomplete,
+    #     incomplete paper_settled with realized_pnl None, missing
+    #     cost, …) ⇒ NEVER faked as 0: the cohort is EXCLUDED from the
+    #     significance evidence and reported in the diagnostics with
+    #     a reason.
+    # ChatGPT review 5490157551 P0: classify by data completeness +
+    # canonical settlement semantics — the SAME settled-P&L caliber
+    # as ``_paper_trading_metrics`` (realized_pnl present ⇒ settled
+    # P&L), not a second status authority. Canonical Paper trade
+    # settlements carry ``execution_status="paper_settled"`` with
+    # realized_pnl / executed_cost / fee_amount all populated and MUST
+    # enter the paired evidence like any executed row; incomplete
+    # paper_settled rows (realized_pnl None, blocker, missing cost)
+    # are excluded with an explicit reason, never faked as zero.
+    _CANONICAL_NO_TRADE = {"not_executed"}
+
+    def _cohort_side_stats(
+        rows: list[dict],
+    ) -> tuple[dict[tuple, list[float]], dict[str, int], set]:
+        by_cohort: dict[tuple, list[float]] = {}
+        excluded: dict[str, int] = {}
+        excluded_keys: set = set()
+        for row in rows:
+            key = _cohort(row)
+            if key is None:
+                continue
+            status = str(row.get("execution_status") or "")
+            resolved = row.get("resolved_at") is not None
+            if not resolved:
+                excluded["unresolved"] = excluded.get("unresolved", 0) + 1
+                excluded_keys.add(key)
+                continue
+            if status in _CANONICAL_NO_TRADE and row.get("realized_pnl") is None:
+                pnl, stake = 0.0, 0.0
+            elif (
+                row.get("realized_pnl") is not None
+                and row.get("executed_cost") is not None
+            ):
+                # settled P&L caliber: executed OR complete canonical
+                # Paper settlement (paper_settled + realized_pnl/cost)
+                pnl = float(Decimal(str(row["realized_pnl"])))
+                stake = float(Decimal(str(row["executed_cost"])))
+            else:
+                if status in _CANONICAL_NO_TRADE:
+                    reason = "not_executed_missing_settlement"
+                elif row.get("realized_pnl") is None:
+                    reason = status or "missing_realized_pnl"
+                else:
+                    reason = f"{status or 'unknown_execution_status'}_missing_cost"
+                excluded[reason] = excluded.get(reason, 0) + 1
+                excluded_keys.add(key)
+                continue
+            agg = by_cohort.setdefault(key, [0.0, 0.0])
+            agg[0] += pnl
+            agg[1] += stake
+        return by_cohort, excluded, excluded_keys
+
+    base_side, base_excluded, base_excluded_keys = _cohort_side_stats(
+        paired_baseline
+    )
+    chal_side, chal_excluded, chal_excluded_keys = _cohort_side_stats(
+        paired_challenger
+    )
+    excluded_reasons: dict[str, int] = {}
+    for reason in set(base_excluded) | set(chal_excluded):
+        excluded_reasons[reason] = (
+            base_excluded.get(reason, 0) + chal_excluded.get(reason, 0)
+        )
+    common = sorted(set(base_side) & set(chal_side))
+    base_seq = [base_side[k][0] for k in common]
+    chal_seq = [chal_side[k][0] for k in common]
+    base_stake_seq = [base_side[k][1] for k in common]
+    chal_stake_seq = [chal_side[k][1] for k in common]
+    paired_significance = paired_trading_significance(
+        base_seq, chal_seq,
+        baseline_stakes=base_stake_seq,
+        challenger_stakes=chal_stake_seq,
+    )
+    paired_significance["paired_cohorts"] = len(common)
+    # ChatGPT review 5490157551 P1: excluded_reasons counts per
+    # side/status row; excluded_cohorts counts UNIQUE cohort keys so a
+    # cohort invalid on both sides is reported once, not twice.
+    paired_significance["excluded_cohorts"] = len(
+        base_excluded_keys | chal_excluded_keys
+    )
+    paired_significance["excluded_reasons"] = excluded_reasons
     return {
         "generated_at": (
             now or _dt.now(UTC)
@@ -545,4 +657,5 @@ def head_to_head_report(
         "v2_promotion_report": promotion_report_v2(
             samples, trading_records, min_samples=min_samples
         ),
+        "paired_statistical_significance": paired_significance,
     }
