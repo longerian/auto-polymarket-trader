@@ -43,7 +43,11 @@ FOOTBALL_DB_ENV = "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
 
 #: Warehouse schema version (PRAGMA user_version). Bump ONLY with an
 #: explicit migration; never edit v1 semantics in place.
-FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 2
+#: v3 (PR #140 review 5492152952): competitions gain a stable
+#: ``competition_kind`` (league | cup | international); country/tier
+#: become NULLable and are REQUIRED for league kind only — non-league
+#: competitions never carry pseudo country/tier placeholders.
+FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 3
 
 #: Local rolling backup retention (issue #126: trader.db-style local
 #: backups, 14-day window, nothing in Git, nothing off-box).
@@ -78,6 +82,18 @@ class FixtureIdentityDriftError(RuntimeError):
     identity attributes a canonical fixture id was minted from. Once
     persisted, receiving different values for the same id is identity
     drift and fails closed — it is never silently rewritten.
+    """
+
+
+class CompetitionIdentityDriftError(RuntimeError):
+    """Raised when a canonical competition id gets new identity metadata.
+
+    PR #140 review 5492152952: ``competition_kind`` + league
+    country/tier are the static metadata a canonical competition id
+    was minted under. Once persisted, a different kind (league vs cup
+    vs international) or different country/tier is identity drift and
+    fails closed — never silently rewritten. Display ``name`` is not
+    identity and may be refreshed.
     """
 
 
@@ -117,12 +133,26 @@ def guard_live_football_db(path: str | Path) -> Path:
 
 
 _SCHEMA_V1 = """
+-- v3 shape (review 5492152952): competition_kind discriminates the
+-- canonical identity namespaces from trader.football.identity —
+-- league (<country>.<tier>) REQUIRES country+tier; cup /
+-- international (ucl/uel/fifa/...) REQUIRE both to be NULL so no
+-- pseudo "Europe/1" placeholder can masquerade as identity.
 CREATE TABLE IF NOT EXISTS competitions (
     canonical_competition_id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
-    country TEXT NOT NULL,
-    tier INTEGER NOT NULL,
-    created_at TEXT NOT NULL
+    competition_kind TEXT NOT NULL CHECK (
+        competition_kind IN ('league', 'cup', 'international')
+    ),
+    country TEXT,
+    tier INTEGER CHECK (tier IS NULL OR tier >= 1),
+    created_at TEXT NOT NULL,
+    CHECK (
+        (competition_kind = 'league'
+         AND country IS NOT NULL AND tier IS NOT NULL)
+        OR (competition_kind IN ('cup', 'international')
+            AND country IS NULL AND tier IS NULL)
+    )
 );
 
 CREATE TABLE IF NOT EXISTS competition_aliases (
@@ -279,6 +309,72 @@ class FootballWarehouse:
                     "ALTER TABLE fixtures ADD COLUMN occurrence_key TEXT "
                     "NOT NULL DEFAULT ''"
                 )
+        if version < 3:
+            # review 5492152952: rebuild the legacy league-shaped
+            # competitions contract into the kind-aware v3 shape.
+            # SQLite cannot relax column NOT NULL in place, so this is
+            # an additive table rebuild (create + copy + rename); all
+            # other tables are untouched. Kind backfill follows the
+            # canonical id namespaces from trader.football.identity:
+            # '<country>.<tier>' ids are leagues; ucl/uel are club
+            # cups; any other legacy single-slug id defaults
+            # conservatively to 'international'. Legacy non-league
+            # rows carrying pseudo placeholders (e.g. Europe/1) have
+            # the placeholder values NULLED — they were never identity.
+            cols = {
+                r[1] for r in self.conn.execute(
+                    "PRAGMA table_info(competitions)"
+                )
+            }
+            if "competition_kind" not in cols:
+                self.conn.executescript(
+                    """
+                    CREATE TABLE competitions_v3 (
+                        canonical_competition_id TEXT PRIMARY KEY,
+                        name TEXT NOT NULL,
+                        competition_kind TEXT NOT NULL CHECK (
+                            competition_kind IN (
+                                'league', 'cup', 'international'
+                            )
+                        ),
+                        country TEXT,
+                        tier INTEGER CHECK (tier IS NULL OR tier >= 1),
+                        created_at TEXT NOT NULL,
+                        CHECK (
+                            (competition_kind = 'league'
+                             AND country IS NOT NULL
+                             AND tier IS NOT NULL)
+                            OR (competition_kind IN (
+                                    'cup', 'international')
+                                AND country IS NULL AND tier IS NULL)
+                        )
+                    );
+                    INSERT INTO competitions_v3 (
+                        canonical_competition_id, name,
+                        competition_kind, country, tier, created_at
+                    )
+                    SELECT
+                        canonical_competition_id,
+                        name,
+                        CASE
+                            WHEN canonical_competition_id GLOB '*.[0-9]*'
+                                THEN 'league'
+                            WHEN canonical_competition_id IN ('ucl', 'uel')
+                                THEN 'cup'
+                            ELSE 'international'
+                        END,
+                        CASE WHEN canonical_competition_id
+                                     GLOB '*.[0-9]*'
+                             THEN country ELSE NULL END,
+                        CASE WHEN canonical_competition_id
+                                     GLOB '*.[0-9]*'
+                             THEN tier ELSE NULL END,
+                        created_at
+                    FROM competitions;
+                    DROP TABLE competitions;
+                    ALTER TABLE competitions_v3 RENAME TO competitions;
+                    """
+                )
         if version < FOOTBALL_WAREHOUSE_SCHEMA_VERSION:
             self.conn.execute(
                 f"PRAGMA user_version = {FOOTBALL_WAREHOUSE_SCHEMA_VERSION}"
@@ -291,24 +387,97 @@ class FootballWarehouse:
         self,
         canonical_competition_id: str,
         name: str,
-        country: str,
-        tier: int,
         *,
+        kind: str,
+        country: str | None = None,
+        tier: int | None = None,
         now: str,
     ) -> None:
+        """Insert or refresh a competition under the v3 kind contract.
+
+        PR #140 review 5492152952: ``kind`` is a stable identity field
+        (league | cup | international) matching the canonical id
+        namespaces in ``trader.football.identity`` —
+
+        - league: ``country`` and ``tier`` are REQUIRED (tier >= 1);
+        - cup / international: both MUST be None — pseudo values
+          ("Europe", 1) are rejected fail-closed instead of persisting
+          fake semantics into the long-lived warehouse;
+        - on conflict, kind/country/tier drift raises
+          :class:`CompetitionIdentityDriftError` (a canonical id can
+          never silently change from league to cup, or rewrite its
+          country/tier); only the display ``name`` may be refreshed.
+        """
+        if kind not in ("league", "cup", "international"):
+            raise ValueError(
+                f"unknown competition_kind {kind!r}; expected one of "
+                "league / cup / international"
+            )
+        if kind == "league":
+            if country is None or tier is None:
+                raise ValueError(
+                    "league competitions require both country and tier"
+                )
+            if tier < 1:
+                raise ValueError("tier must be >= 1")
+        elif country is not None or tier is not None:
+            raise ValueError(
+                f"{kind} competitions carry no pseudo country/tier "
+                f"(got country={country!r}, tier={tier!r}); leave "
+                "both unset instead of persisting placeholder identity"
+            )
+        existing = self.conn.execute(
+            """
+            SELECT competition_kind, country, tier
+            FROM competitions WHERE canonical_competition_id = ?
+            """,
+            (canonical_competition_id,),
+        ).fetchone()
+        if existing is not None and tuple(existing) != (kind, country, tier):
+            raise CompetitionIdentityDriftError(
+                f"competition {canonical_competition_id!r}: identity "
+                f"metadata recorded as (kind={existing[0]!r}, "
+                f"country={existing[1]!r}, tier={existing[2]!r}); "
+                f"refusing rewrite to (kind={kind!r}, "
+                f"country={country!r}, tier={tier!r})"
+            )
         self.conn.execute(
             """
             INSERT INTO competitions (
-                canonical_competition_id, name, country, tier, created_at
-            ) VALUES (?, ?, ?, ?, ?)
+                canonical_competition_id, name, competition_kind,
+                country, tier, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?)
             ON CONFLICT(canonical_competition_id) DO UPDATE SET
-                name = excluded.name,
-                country = excluded.country,
-                tier = excluded.tier
+                name = excluded.name
             """,
-            (canonical_competition_id, name, country, tier, now),
+            (
+                canonical_competition_id, name, kind,
+                country, tier, now,
+            ),
         )
         self.conn.commit()
+
+    def get_competition(
+        self, canonical_competition_id: str
+    ) -> dict | None:
+        """Read one competition row under the v3 kind contract."""
+        row = self.conn.execute(
+            """
+            SELECT canonical_competition_id, name, competition_kind,
+                   country, tier
+            FROM competitions WHERE canonical_competition_id = ?
+            """,
+            (canonical_competition_id,),
+        ).fetchone()
+        if row is None:
+            return None
+        return {
+            "canonical_competition_id": row[0],
+            "name": row[1],
+            "competition_kind": row[2],
+            "country": row[3],
+            "tier": row[4],
+        }
 
     def upsert_team(
         self, canonical_team_id: str, name: str, country: str, *, now: str
@@ -891,6 +1060,7 @@ __all__ = [
     "FOOTBALL_WAREHOUSE_SCHEMA_VERSION",
     "FootballBackupSummary",
     "FootballWarehouse",
+    "CompetitionIdentityDriftError",
     "FixtureIdentityDriftError",
     "KickoffRevisionDriftError",
     "LiveFootballDatabaseAccessError",

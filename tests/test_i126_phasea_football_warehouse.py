@@ -33,6 +33,7 @@ from trader.football.warehouse import (
     LiveFootballDatabaseAccessError,
     SnapshotAuditDriftError,
     FixtureIdentityDriftError,
+    CompetitionIdentityDriftError,
     backup_football_database,
     default_football_db_path,
     resolve_football_db_path,
@@ -61,7 +62,10 @@ def _wh(tmp_path: Path) -> FootballWarehouse:
 
 def _seeded(tmp_path: Path) -> FootballWarehouse:
     wh = _wh(tmp_path)
-    wh.upsert_competition("eng.1", "Premier League", "England", 1, now=NOW)
+    wh.upsert_competition(
+        "eng.1", "Premier League", kind="league",
+        country="England", tier=1, now=NOW,
+    )
     wh.upsert_team("arsenal", "Arsenal", "England", now=NOW)
     wh.upsert_team("chelsea", "Chelsea", "England", now=NOW)
     wh.alias_team("football-data", "33", "arsenal")
@@ -486,6 +490,226 @@ def test_competition_alias_accessors(tmp_path) -> None:
     wh.close()
 
 
+# --- competition metadata contract (PR #140 review 5492152952) -------------
+
+
+def test_league_competition_metadata_roundtrip(tmp_path) -> None:
+    """Regression 1: EPL persisted/ read as league + England + tier 1."""
+    wh = _wh(tmp_path)
+    wh.upsert_competition(
+        "eng.1", "Premier League", kind="league",
+        country="England", tier=1, now=NOW,
+    )
+    got = wh.get_competition("eng.1")
+    assert got == {
+        "canonical_competition_id": "eng.1",
+        "name": "Premier League",
+        "competition_kind": "league",
+        "country": "England",
+        "tier": 1,
+    }
+    # identical identity metadata re-write is an idempotent NOOP
+    wh.upsert_competition(
+        "eng.1", "Premier League", kind="league",
+        country="England", tier=1, now=NOW,
+    )
+    assert wh.get_competition("eng.1")["tier"] == 1
+    wh.close()
+
+
+def test_non_league_no_pseudo_country_tier(tmp_path) -> None:
+    """Regression 2: UCL/UEL/FIFA never persist placeholder country/tier."""
+    wh = _wh(tmp_path)
+    wh.upsert_competition(
+        "ucl", "UEFA Champions League", kind="cup", now=NOW
+    )
+    wh.upsert_competition(
+        "uel", "UEFA Europa League", kind="cup", now=NOW
+    )
+    wh.upsert_competition(
+        "fifa", "FIFA World Cup", kind="international", now=NOW
+    )
+    for cid, kind in (
+        ("ucl", "cup"), ("uel", "cup"), ("fifa", "international"),
+    ):
+        got = wh.get_competition(cid)
+        assert got["competition_kind"] == kind
+        assert got["country"] is None and got["tier"] is None
+    # raw storage check: NULLs persisted, not "Europe"/1 placeholders
+    row = wh.conn.execute(
+        "SELECT country, tier FROM competitions "
+        "WHERE canonical_competition_id = 'ucl'"
+    ).fetchone()
+    assert row == (None, None)
+    # placeholder values on non-league competitions fail closed
+    with pytest.raises(ValueError, match="pseudo"):
+        wh.upsert_competition(
+            "ucl", "UEFA Champions League",
+            kind="cup", country="Europe", now=NOW,
+        )
+    with pytest.raises(ValueError, match="pseudo"):
+        wh.upsert_competition(
+            "fifa", "FIFA World Cup",
+            kind="international", tier=1, now=NOW,
+        )
+    # league competitions REQUIRE country + tier
+    with pytest.raises(ValueError, match="league"):
+        wh.upsert_competition(
+            "eng.1", "Premier League",
+            kind="league", country="England", now=NOW,
+        )
+    with pytest.raises(ValueError, match="league"):
+        wh.upsert_competition(
+            "eng.1", "Premier League", kind="league", now=NOW
+        )
+    with pytest.raises(ValueError):
+        wh.upsert_competition(
+            "eng.1", "Premier League",
+            kind="league", country="England", tier=0, now=NOW,
+        )
+    with pytest.raises(ValueError):
+        wh.upsert_competition("x.1", "X", kind="tournament", now=NOW)
+    wh.close()
+
+
+def test_competition_identity_drift_fail_closed(tmp_path) -> None:
+    """Regression 3: static kind/country/tier drift on one id rejected."""
+    wh = _wh(tmp_path)
+    wh.upsert_competition(
+        "ucl", "UEFA Champions League", kind="cup", now=NOW
+    )
+    # kind flip cup -> international
+    with pytest.raises(CompetitionIdentityDriftError):
+        wh.upsert_competition(
+            "ucl", "UEFA Champions League",
+            kind="international", now=NOW,
+        )
+    # kind flip cup -> league (with legacy placeholder values)
+    with pytest.raises(CompetitionIdentityDriftError):
+        wh.upsert_competition(
+            "ucl", "UEFA Champions League",
+            kind="league", country="Europe", tier=1, now=NOW,
+        )
+    wh.upsert_competition(
+        "eng.1", "Premier League", kind="league",
+        country="England", tier=1, now=NOW,
+    )
+    with pytest.raises(CompetitionIdentityDriftError):
+        wh.upsert_competition(
+            "eng.1", "Premier League",
+            kind="league", country="Spain", tier=1, now=NOW,
+        )
+    with pytest.raises(CompetitionIdentityDriftError):
+        wh.upsert_competition(
+            "eng.1", "Premier League",
+            kind="league", country="England", tier=2, now=NOW,
+        )
+    # display-name refresh remains allowed (name is not identity)
+    wh.upsert_competition(
+        "eng.1", "Premier League (EPL)", kind="league",
+        country="England", tier=1, now=NOW,
+    )
+    assert wh.get_competition("eng.1")["name"] == "Premier League (EPL)"
+    wh.close()
+
+
+# legacy league-shaped competitions contract (schema v1/v2), used to
+# prove the additive v3 migration below
+_LEGACY_COMPETITIONS = """
+CREATE TABLE competitions (
+    canonical_competition_id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    country TEXT NOT NULL,
+    tier INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
+_LEGACY_FIXTURES_V1 = """
+CREATE TABLE fixtures (
+    canonical_fixture_id TEXT PRIMARY KEY,
+    competition_id TEXT NOT NULL,
+    kickoff_at TEXT NOT NULL,
+    home_team_id TEXT NOT NULL,
+    away_team_id TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    provider_fixture_id TEXT,
+    provider_observed_at TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+"""
+
+
+def _legacy_row(cid: str, name: str, country: str, tier: int) -> str:
+    return (
+        f"INSERT INTO competitions VALUES ('{cid}', '{name}', "
+        f"'{country}', {tier}, '2026-01-01T00:00:00+00:00')"
+    )
+
+
+def test_v2_to_v3_competition_migration(tmp_path) -> None:
+    """Regression 4a: v2 rows readable after v3 migration, version set."""
+    db = tmp_path / "football.db"
+    conn = sqlite3.connect(str(db))
+    conn.executescript(_LEGACY_COMPETITIONS)
+    conn.execute(_legacy_row("eng.1", "Premier League", "England", 1))
+    # the exact pseudo-semantics the review flagged: UCL as Europe/1
+    conn.execute(_legacy_row("ucl", "UEFA Champions League", "Europe", 1))
+    conn.execute("PRAGMA user_version = 2")
+    conn.commit()
+    conn.close()
+    wh = FootballWarehouse.open(db)
+    version = wh.conn.execute("PRAGMA user_version").fetchone()[0]
+    assert version == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
+    assert FOOTBALL_WAREHOUSE_SCHEMA_VERSION >= 3
+    epl = wh.get_competition("eng.1")
+    assert (
+        epl["competition_kind"], epl["country"], epl["tier"]
+    ) == ("league", "England", 1)
+    ucl = wh.get_competition("ucl")
+    assert (
+        ucl["competition_kind"], ucl["country"], ucl["tier"]
+    ) == ("cup", None, None)
+    # migrated rows fall under the new drift guard immediately
+    with pytest.raises(CompetitionIdentityDriftError):
+        wh.upsert_competition(
+            "ucl", "UEFA Champions League",
+            kind="league", country="Europe", tier=1, now=NOW,
+        )
+    wh.close()
+
+
+def test_v1_to_v3_competition_migration(tmp_path) -> None:
+    """Regression 4b: v1 rows (incl. fixtures) survive the full chain."""
+    db = tmp_path / "football.db"
+    conn = sqlite3.connect(str(db))
+    conn.executescript(_LEGACY_COMPETITIONS)
+    conn.executescript(_LEGACY_FIXTURES_V1)
+    conn.execute(_legacy_row("eng.1", "Premier League", "England", 1))
+    conn.execute(
+        "INSERT INTO fixtures VALUES ("
+        "'fx-legacy', 'eng.1', '2026-03-16T15:00:00+00:00', "
+        "'arsenal', 'chelsea', 'football-data', 'm1', "
+        "'2026-03-14T12:00:00+00:00', '2026-03-14T12:00:00+00:00')"
+    )
+    conn.execute("PRAGMA user_version = 1")
+    conn.commit()
+    conn.close()
+    wh = FootballWarehouse.open(db)
+    assert wh.conn.execute("PRAGMA user_version").fetchone()[0] == (
+        FOOTBALL_WAREHOUSE_SCHEMA_VERSION
+    )
+    epl = wh.get_competition("eng.1")
+    assert (
+        epl["competition_kind"], epl["country"], epl["tier"]
+    ) == ("league", "England", 1)
+    fixture = wh.get_fixture("fx-legacy")
+    assert fixture is not None
+    assert fixture["home_team_id"] == "arsenal"  # row still readable
+    assert fixture["season"] == ""  # v2 backfill marker preserved
+    wh.close()
+
+
 def test_kickoff_point_in_time_rebuild_across_reschedule(tmp_path) -> None:
     """P0-3: reschedule keeps identity, kickoff is a versioned PIT fact.
 
@@ -664,7 +888,9 @@ def test_occurrence_reschedule_keeps_id(tmp_path) -> None:
     )
     assert "20260316" not in fx and "20260318" not in fx
     wh = _wh(tmp_path)
-    wh.upsert_competition("ucl", "UEFA Champions League", "Europe", 1, now=NOW)
+    wh.upsert_competition(
+        "ucl", "UEFA Champions League", kind="cup", now=NOW
+    )
     wh.upsert_team("arsenal", "Arsenal", "England", now=NOW)
     wh.upsert_team("real-madrid", "Real Madrid", "Spain", now=NOW)
     for kickoff, observed in (

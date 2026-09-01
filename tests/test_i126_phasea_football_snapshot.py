@@ -100,7 +100,8 @@ def _snapshot(**overrides) -> FootballFeatureSnapshotV1:
 def _seeded_warehouse(tmp_path: Path) -> FootballWarehouse:
     wh = FootballWarehouse.open(tmp_path / "football.db")
     wh.upsert_competition(
-        "eng.1", "Premier League", "England", 1, now=NOW
+        "eng.1", "Premier League", kind="league",
+        country="England", tier=1, now=NOW,
     )
     for team in ("arsenal", "chelsea"):
         wh.upsert_team(team, team.title(), "England", now=NOW)
