@@ -43,7 +43,7 @@ FOOTBALL_DB_ENV = "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
 
 #: Warehouse schema version (PRAGMA user_version). Bump ONLY with an
 #: explicit migration; never edit v1 semantics in place.
-FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 1
+FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 2
 
 #: Local rolling backup retention (issue #126: trader.db-style local
 #: backups, 14-day window, nothing in Git, nothing off-box).
@@ -152,6 +152,11 @@ CREATE TABLE IF NOT EXISTS fixtures (
     kickoff_at TEXT NOT NULL,
     home_team_id TEXT NOT NULL,
     away_team_id TEXT NOT NULL,
+    -- P0-7 (PR #140 final review 5492028248): the full static
+    -- identity the canonical id was minted from is persisted for
+    -- audit; once written, ANY drift on these fields is rejected.
+    season TEXT NOT NULL,
+    occurrence_key TEXT NOT NULL,
     provider TEXT NOT NULL,
     provider_fixture_id TEXT,
     provider_observed_at TEXT NOT NULL,
@@ -253,6 +258,28 @@ class FootballWarehouse:
             )
         if version < 1:
             self.conn.executescript(_SCHEMA_V1)
+            version = 1
+        if version < 2:
+            # P0-7: v1 football.db had no audited season /
+            # occurrence_key static-identity columns. Additive ALTERs
+            # keep pre-existing rows readable (backfilled as the
+            # empty edition marker); fresh writes always set both.
+            cols = {
+                r[1] for r in self.conn.execute(
+                    "PRAGMA table_info(fixtures)"
+                )
+            }
+            if "season" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE fixtures ADD COLUMN season TEXT "
+                    "NOT NULL DEFAULT ''"
+                )
+            if "occurrence_key" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE fixtures ADD COLUMN occurrence_key TEXT "
+                    "NOT NULL DEFAULT ''"
+                )
+        if version < FOOTBALL_WAREHOUSE_SCHEMA_VERSION:
             self.conn.execute(
                 f"PRAGMA user_version = {FOOTBALL_WAREHOUSE_SCHEMA_VERSION}"
             )
@@ -384,6 +411,8 @@ class FootballWarehouse:
         provider_fixture_id: str | None,
         provider_observed_at: str,
         now: str,
+        season: str,
+        occurrence_key: str,
     ) -> None:
         """Insert or reschedule a fixture.
 
@@ -400,28 +429,45 @@ class FootballWarehouse:
         with an older ``provider_observed_at`` never rolls the latest
         kickoff back (a newer timestamp with an older kickoff would be
         a self-contradictory projection).
+
+        P0-7 (final review 5492028248): the audited static identity is
+        the FULL field set the canonical id was minted from —
+        competition_key, season/edition, occurrence_key, home, away.
+        ``occurrence_key`` is required (fail-closed): an adapter that
+        cannot resolve a stable occurrence discriminator must not
+        write the fixture at all.
         """
+        if not occurrence_key or not occurrence_key.strip():
+            raise ValueError(
+                "occurrence_key is required (fail-closed): a fixture "
+                "without a stable provider-neutral occurrence "
+                "discriminator stays unresolved rather than merged"
+            )
         kickoff_utc = canonical_utc(kickoff_at)
         observed_utc = canonical_utc(provider_observed_at)
-        # P1-2: static identity (competition / home / away) is what the
-        # canonical id was minted from; once persisted it never moves.
+        # P1-2 + P0-7: static identity never moves once persisted.
         static = self.conn.execute(
             """
-            SELECT competition_id, home_team_id, away_team_id
+            SELECT competition_id, season, occurrence_key,
+                   home_team_id, away_team_id
             FROM fixtures WHERE canonical_fixture_id = ?
             """,
             (canonical_fixture_id,),
         ).fetchone()
         if static is not None and (
             static[0] != competition_id
-            or static[1] != home_team_id
-            or static[2] != away_team_id
+            or static[1] != season
+            or static[2] != occurrence_key
+            or static[3] != home_team_id
+            or static[4] != away_team_id
         ):
             raise FixtureIdentityDriftError(
                 f"fixture {canonical_fixture_id!r}: static identity "
-                f"recorded as (comp={static[0]!r}, home={static[1]!r}, "
-                f"away={static[2]!r}); refusing rewrite to "
-                f"(comp={competition_id!r}, home={home_team_id!r}, "
+                f"recorded as (comp={static[0]!r}, season={static[1]!r}, "
+                f"occurrence={static[2]!r}, home={static[3]!r}, "
+                f"away={static[4]!r}); refusing rewrite to "
+                f"(comp={competition_id!r}, season={season!r}, "
+                f"occurrence={occurrence_key!r}, home={home_team_id!r}, "
                 f"away={away_team_id!r})"
             )
         drift = self.conn.execute(
@@ -449,9 +495,10 @@ class FootballWarehouse:
             """
             INSERT INTO fixtures (
                 canonical_fixture_id, competition_id, kickoff_at,
-                home_team_id, away_team_id, provider, provider_fixture_id,
+                home_team_id, away_team_id, season, occurrence_key,
+                provider, provider_fixture_id,
                 provider_observed_at, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(canonical_fixture_id) DO UPDATE SET
                 kickoff_at = CASE
                     WHEN excluded.provider_observed_at >=
@@ -469,6 +516,8 @@ class FootballWarehouse:
                 kickoff_utc,
                 home_team_id,
                 away_team_id,
+                season,
+                occurrence_key,
                 provider,
                 provider_fixture_id,
                 observed_utc,
@@ -542,7 +591,7 @@ class FootballWarehouse:
         row = self.conn.execute(
             """
             SELECT canonical_fixture_id, competition_id, kickoff_at,
-                   home_team_id, away_team_id
+                   home_team_id, away_team_id, season, occurrence_key
             FROM fixtures WHERE canonical_fixture_id = ?
             """,
             (canonical_fixture_id,),
@@ -555,6 +604,8 @@ class FootballWarehouse:
             "kickoff_at": row[2],
             "home_team_id": row[3],
             "away_team_id": row[4],
+            "season": row[5],
+            "occurrence_key": row[6],
         }
 
     # -- point-in-time observations -------------------------------------

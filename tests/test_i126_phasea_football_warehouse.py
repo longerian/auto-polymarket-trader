@@ -41,8 +41,12 @@ from trader.football.warehouse import (
 NOW = "2026-03-14T12:00:00+00:00"
 CUTOFF = "2026-03-15T12:00:00+00:00"
 KICKOFF = "2026-03-16T15:00:00+00:00"
+# P0-7: occurrence_key is now REQUIRED (fail-closed) — every
+# canonical fixture carries a stable provider-neutral occurrence
+# discriminator (round/stage/leg/ordinal), never kickoff-derived.
 FX = canonical_fixture_id(
-    "eng.1", "arsenal", "chelsea", season="2026-27"
+    "eng.1", "arsenal", "chelsea", season="2026-27",
+    occurrence_key="md-29",
 )
 
 
@@ -72,6 +76,8 @@ def _seeded(tmp_path: Path) -> FootballWarehouse:
         provider_fixture_id="m1",
         provider_observed_at=NOW,
         now=NOW,
+        season="2026-27",
+        occurrence_key="md-29",
     )
     return wh
 
@@ -85,18 +91,23 @@ def test_normalize_and_canonical_ids() -> None:
     assert canonical_team_id("Arsenal FC") == "arsenal-fc"
     # P0-3: kickoff is NOT part of the canonical fixture identity —
     # reschedules never mint a new id.
-    # P0-5: the occurrence discriminator (season, optionally a
-    # stable fixture-instance key) IS part of the identity — different
-    # editions / different pairings-within-an-edition never merge.
+    # P0-5: the occurrence discriminator (season + a stable
+    # fixture-instance key) IS part of the identity.
+    # P0-7: occurrence_key is REQUIRED (fail-closed) and the
+    # competition namespace covers non-league competitions
+    # (ucl / uel / fifa), not just country.tier.
     assert (
         canonical_fixture_id(
-            "eng.1", "arsenal", "chelsea", season="2026-27"
+            "eng.1", "arsenal", "chelsea", season="2026-27",
+            occurrence_key="md-29",
         )
-        == "fx-eng-1-2026-27-arsenal-vs-chelsea"
+        == "fx-eng-1-2026-27-arsenal-vs-chelsea-md-29"
     )
-    assert "20260316" not in canonical_fixture_id(
-        "eng.1", "arsenal", "chelsea", season="2026-27"
+    id_no_ko = canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea", season="2026-27",
+        occurrence_key="md-29",
     )
+    assert "20260316" not in id_no_ko
     # occurrence discriminator round+leg (stable across reschedules)
     assert (
         canonical_fixture_id(
@@ -108,8 +119,24 @@ def test_normalize_and_canonical_ids() -> None:
         )
         == "fx-eng-1-2026-27-arsenal-vs-chelsea-md-7"
     )
+    # non-league competition namespace (P0-7)
+    assert canonical_competition_id(key="UCL") == "ucl"
+    assert canonical_competition_id(key="UEL") == "uel"
+    assert canonical_competition_id(key="FIFA") == "fifa"
     with pytest.raises(ValueError):
         canonical_competition_id("eng", 0)
+    with pytest.raises(ValueError):
+        canonical_competition_id()  # neither league nor key form
+    with pytest.raises(ValueError):
+        canonical_competition_id("eng", 1, key="ucl")  # ambiguous
+    with pytest.raises(ValueError):
+        canonical_competition_id("eng")  # country without tier
+    # blank occurrence_key is fail-closed, not silently dropped
+    with pytest.raises(ValueError):
+        canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea", season="2026-27",
+            occurrence_key="  ",
+        )
 
 
 def test_same_match_different_providers_one_identity(tmp_path) -> None:
@@ -488,6 +515,8 @@ def test_kickoff_point_in_time_rebuild_across_reschedule(tmp_path) -> None:
         provider_fixture_id="m1",
         provider_observed_at=RESCHEDULE_SEEN_AT,
         now=RESCHEDULE_SEEN_AT,
+        season="2026-27",
+        occurrence_key="md-29",
     )
     # identity stable, latest operational value updated
     assert wh.get_fixture(FX)["kickoff_at"] == NEW_KICKOFF
@@ -514,6 +543,8 @@ def test_kickoff_revision_drift_rejected(tmp_path) -> None:
             provider_fixture_id="m1",
             provider_observed_at=NOW,  # ...at the same observed instant
             now=NOW,
+            season="2026-27",
+            occurrence_key="md-29",
         )
     wh.close()
 
@@ -535,10 +566,12 @@ def test_fixture_occurrence_identity_discriminators() -> None:
     """
     # 1. different editions of the same pairing never merge
     id_2627 = canonical_fixture_id(
-        "eng.1", "arsenal", "chelsea", season="2026-27"
+        "eng.1", "arsenal", "chelsea", season="2026-27",
+        occurrence_key="md-7",
     )
     id_2728 = canonical_fixture_id(
-        "eng.1", "arsenal", "chelsea", season="2027-28"
+        "eng.1", "arsenal", "chelsea", season="2027-28",
+        occurrence_key="md-7",
     )
     assert id_2627 != id_2728
 
@@ -574,12 +607,113 @@ def test_fixture_occurrence_two_providers_one_identity(tmp_path) -> None:
     assert ids == {FX}
     # a different occurrence (next season's edition) is a DIFFERENT id
     other = canonical_fixture_id(
-        "eng.1", "arsenal", "chelsea", season="2027-28"
+        "eng.1", "arsenal", "chelsea", season="2027-28",
+        occurrence_key="md-7",
     )
     assert other != FX
     with pytest.raises(ValueError, match="refusing re-alias"):
         wh.alias_fixture("api-football", "9001", other)
     wh.close()
+
+
+# --- PR #140 final review 5492028248 regressions (P0-7) ------------------
+
+
+def test_ucl_uel_do_not_share_identity() -> None:
+    """P0-7 regression 1: UCL vs UEL (same edition + same pairing) are
+    DIFFERENT competitions and therefore can never share a canonical
+    fixture id, even when every other identity field coincides.
+    """
+    ucl = canonical_competition_id(key="ucl")
+    uel = canonical_competition_id(key="uel")
+    assert ucl != uel
+    fx_ucl = canonical_fixture_id(
+        ucl, "arsenal", "real-madrid", season="2026-27",
+        occurrence_key="group-stage-md-5",
+    )
+    fx_uel = canonical_fixture_id(
+        uel, "arsenal", "real-madrid", season="2026-27",
+        occurrence_key="group-stage-md-5",
+    )
+    assert fx_ucl != fx_uel
+
+
+def test_ucl_group_vs_knockout_distinct_fixture_ids() -> None:
+    """P0-7 regression 2: same UCL edition, same home/away pairing,
+    group stage vs knockout-stage occurrence -> different fixture ids
+    (an optional discriminator used to silently merge these).
+    """
+    group = canonical_fixture_id(
+        "ucl", "arsenal", "real-madrid", season="2026-27",
+        occurrence_key="group-a-md-6",
+    )
+    knockout = canonical_fixture_id(
+        "ucl", "arsenal", "real-madrid", season="2026-27",
+        occurrence_key="r16-leg1",
+    )
+    assert group != knockout
+
+
+def test_occurrence_reschedule_keeps_id(tmp_path) -> None:
+    """P0-7 regression 3: any occurrence rescheduled (kickoff moved)
+    keeps its canonical id — occurrence_key is never kickoff-derived.
+    """
+    fx = canonical_fixture_id(
+        "ucl", "arsenal", "real-madrid", season="2026-27",
+        occurrence_key="r16-leg1",
+    )
+    assert "20260316" not in fx and "20260318" not in fx
+    wh = _wh(tmp_path)
+    wh.upsert_competition("ucl", "UEFA Champions League", "Europe", 1, now=NOW)
+    wh.upsert_team("arsenal", "Arsenal", "England", now=NOW)
+    wh.upsert_team("real-madrid", "Real Madrid", "Spain", now=NOW)
+    for kickoff, observed in (
+        ("2026-03-16T20:00:00+00:00", NOW),
+        ("2026-03-18T20:00:00+00:00", "2026-03-15T13:00:00+00:00"),
+    ):
+        wh.upsert_fixture(
+            fx,
+            "ucl",
+            kickoff,
+            "arsenal",
+            "real-madrid",
+            provider="football-data",
+            provider_fixture_id="u1",
+            provider_observed_at=observed,
+            now=observed,
+            season="2026-27",
+            occurrence_key="r16-leg1",
+        )
+    got = wh.get_fixture(fx)
+    assert got is not None
+    assert got["canonical_fixture_id"] == fx
+    assert got["kickoff_at"] == "2026-03-18T20:00:00+00:00"
+    wh.close()
+
+
+def test_missing_occurrence_discriminator_fails_closed() -> None:
+    """P0-7 regression 4: an adapter that cannot resolve a stable
+    occurrence discriminator cannot mint a fixture id at all —
+    identity stays unresolved instead of silently merging two real
+    matches onto one id.
+    """
+    # omitted occurrence_key: required parameter -> TypeError
+    with pytest.raises(TypeError):
+        canonical_fixture_id(
+            "ucl", "arsenal", "real-madrid", season="2026-27"
+        )
+    # explicit None: fail-closed, not silently dropped
+    with pytest.raises(ValueError):
+        canonical_fixture_id(
+            "ucl", "arsenal", "real-madrid", season="2026-27",
+            occurrence_key=None,
+        )
+    # blank/whitespace: no alphanumeric content -> rejected
+    with pytest.raises(ValueError):
+        canonical_fixture_id(
+            "ucl", "arsenal", "real-madrid", season="2026-27",
+            occurrence_key="--",
+        )
 
 
 def test_observation_append_only_acquisition_events(tmp_path) -> None:
@@ -667,6 +801,8 @@ def test_fixture_latest_projection_monotonic(tmp_path) -> None:
         provider_fixture_id="m1",
         provider_observed_at="2026-03-15T13:00:00+00:00",
         now="2026-03-15T13:00:00+00:00",
+        season="2026-27",
+        occurrence_key="md-29",
     )
     assert wh.get_fixture(FX)["kickoff_at"] == "2026-03-18T15:00:00+00:00"
     # an out-of-order acquisition with an OLD observed_at + OLD kickoff
@@ -680,6 +816,8 @@ def test_fixture_latest_projection_monotonic(tmp_path) -> None:
         provider_fixture_id="m1",
         provider_observed_at="2026-03-14T09:00:00+00:00",  # older
         now="2026-03-16T00:00:00+00:00",
+        season="2026-27",
+        occurrence_key="md-29",
     )
     snap = wh.get_fixture(FX)
     assert snap["kickoff_at"] == "2026-03-18T15:00:00+00:00"
@@ -691,7 +829,10 @@ def test_fixture_latest_projection_monotonic(tmp_path) -> None:
 
 
 def test_fixture_static_identity_drift_rejected(tmp_path) -> None:
-    """P1-2: competition/home/away of an existing id never change."""
+    """P1-2 + P0-7: the full persisted static identity of an existing
+    canonical fixture id (competition_key, season/edition,
+    occurrence_key, home, away) never changes — any drift is rejected.
+    """
     wh = _seeded(tmp_path)
     with pytest.raises(FixtureIdentityDriftError, match="static identity"):
         wh.upsert_fixture(
@@ -704,6 +845,8 @@ def test_fixture_static_identity_drift_rejected(tmp_path) -> None:
             provider_fixture_id="m1",
             provider_observed_at=NOW,
             now=NOW,
+            season="2026-27",
+            occurrence_key="md-29",
         )
     with pytest.raises(FixtureIdentityDriftError, match="static identity"):
         wh.upsert_fixture(
@@ -716,12 +859,46 @@ def test_fixture_static_identity_drift_rejected(tmp_path) -> None:
             provider_fixture_id="m1",
             provider_observed_at=NOW,
             now=NOW,
+            season="2026-27",
+            occurrence_key="md-29",
+        )
+    # P0-7: season/edition is part of the audited static identity
+    with pytest.raises(FixtureIdentityDriftError, match="static identity"):
+        wh.upsert_fixture(
+            FX,
+            "eng.1",
+            KICKOFF,
+            "arsenal",
+            "chelsea",
+            provider="football-data",
+            provider_fixture_id="m1",
+            provider_observed_at=NOW,
+            now=NOW,
+            season="2027-28",  # edition drift for the SAME id
+            occurrence_key="md-29",
+        )
+    # P0-7: occurrence_key is part of the audited static identity
+    with pytest.raises(FixtureIdentityDriftError, match="static identity"):
+        wh.upsert_fixture(
+            FX,
+            "eng.1",
+            KICKOFF,
+            "arsenal",
+            "chelsea",
+            provider="football-data",
+            provider_fixture_id="m1",
+            provider_observed_at=NOW,
+            now=NOW,
+            season="2026-27",
+            occurrence_key="md-30",  # occurrence drift for the SAME id
         )
     # the original identity survived untouched
     fx = wh.get_fixture(FX)
     assert fx["competition_id"] == "eng.1"
     assert fx["home_team_id"] == "arsenal"
     assert fx["away_team_id"] == "chelsea"
+    assert fx["season"] == "2026-27"
+    assert fx["occurrence_key"] == "md-29"
     wh.close()
 
 

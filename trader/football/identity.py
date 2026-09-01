@@ -31,12 +31,39 @@ def normalize_name(name: str) -> str:
     return slug
 
 
-def canonical_competition_id(country: str, tier: int) -> str:
-    """Canonical competition key, e.g. ``eng.1`` (issue #126 §identity).
+def canonical_competition_id(
+    country: str | None = None,
+    tier: int | None = None,
+    *,
+    key: str | None = None,
+) -> str:
+    """Canonical, provider-neutral competition key.
 
-    ``country`` is an ISO-3166 alpha-3-ish mnemonic (``eng``, ``esp``,
-    ...); ``tier`` is the 1-based division level (1 = top flight).
+    Two stable namespaces (PR #140 final review 5492028248, P0-7):
+
+    - league namespace: ``<country>.<tier>`` (e.g. ``eng.1``) —
+      ``country`` is an ISO-3166 alpha-3-ish mnemonic and ``tier``
+      the 1-based division level;
+    - non-league namespace: ``<key>`` for cup / international
+      competitions that have no country+tier decomposition —
+      ``ucl``, ``uel``, ``fifa`` (the production config scope).
+      The key is a stable provider-neutral slug, NOT a provider id.
+
+    The two forms are mutually exclusive; giving neither (identity
+    cannot be represented) or both (ambiguous) fails closed.
     """
+    if key is not None:
+        if country is not None or tier is not None:
+            raise ValueError(
+                "specify exactly one form: league (country, tier) or "
+                "non-league key, not both"
+            )
+        return normalize_name(key)
+    if country is None or tier is None:
+        raise ValueError(
+            "competition identity requires either a league "
+            "(country, tier) pair or a non-league key (e.g. ucl/uel/fifa)"
+        )
     if tier < 1:
         raise ValueError("tier must be >= 1")
     return f"{normalize_name(country)}.{tier}"
@@ -53,7 +80,7 @@ def canonical_fixture_id(
     away_team_id: str,
     *,
     season: str,
-    occurrence_key: str | None = None,
+    occurrence_key: str,
 ) -> str:
     """Deterministic fixture id for ONE match occurrence.
 
@@ -66,10 +93,15 @@ def canonical_fixture_id(
 
     - ``season`` (required): the competition edition discriminator,
       stable across reschedules within the edition;
-    - ``occurrence_key`` (optional): a stable fixture-instance key
-      (round + leg, e.g. ``md-7`` / ``qf-leg2``) distinguishing a
-      repeated pairing WITHIN one edition (league double headers,
-      cup two-legged ties). Never derive it from kickoff.
+    - ``occurrence_key`` (REQUIRED, fail-closed — PR #140 final
+      review 5492028248 P0-7): a stable fixture-instance key (round /
+      stage / leg / fixture ordinal, e.g. ``md-7``, ``group-a-md-6``,
+      ``r16-leg2``) distinguishing a repeated pairing WITHIN one
+      edition (league double headers, UCL/UEL/FIFA group vs knockout
+      rematches). Never derive it from kickoff. An adapter that
+      cannot reliably resolve it must leave the identity unresolved —
+      omitting it is a hard error, never a silent merge of two real
+      matches onto one id.
 
     P0-3: the mutable kickoff instant is deliberately NOT part of the
     id — a reschedule never mints a new canonical occurrence. Kickoff
@@ -84,8 +116,13 @@ def canonical_fixture_id(
         "vs",
         normalize_name(away_team_id),
     ]
-    if occurrence_key is not None:
-        parts.append(normalize_name(occurrence_key))
+    if occurrence_key is None:
+        raise ValueError(
+            "occurrence_key is required (fail-closed): every canonical "
+            "fixture must carry a stable provider-neutral occurrence "
+            "discriminator; leave identity unresolved rather than merge"
+        )
+    parts.append(normalize_name(occurrence_key))
     return f"fx-{'-'.join(parts)}"
 
 

@@ -49,7 +49,8 @@ NOW = "2026-03-14T12:00:00+00:00"
 CUTOFF = "2026-03-15T12:00:00+00:00"
 KICKOFF = "2026-03-16T15:00:00+00:00"
 FX = canonical_fixture_id(
-    "eng.1", "arsenal", "chelsea", season="2026-27"
+    "eng.1", "arsenal", "chelsea", season="2026-27",
+    occurrence_key="md-29",
 )
 
 
@@ -114,6 +115,8 @@ def _seeded_warehouse(tmp_path: Path) -> FootballWarehouse:
         provider_fixture_id="2026-03-16-ARS-CHE",
         provider_observed_at=NOW,
         now=NOW,
+        season="2026-27",
+        occurrence_key="md-29",
     )
     wh.record_observation(
         entity_type="team",
@@ -394,6 +397,8 @@ def test_snapshot_rebuild_uses_kickoff_known_at_cutoff(tmp_path: Path) -> None:
         provider_fixture_id="2026-03-16-ARS-CHE",
         provider_observed_at=RESCHEDULE_SEEN_AT,
         now=RESCHEDULE_SEEN_AT,
+        season="2026-27",
+        occurrence_key="md-29",
     )
     # same canonical fixture id, pre-reschedule cutoff -> OLD kickoff
     old_again = build_snapshot_from_warehouse(wh, FX, CUTOFF)
