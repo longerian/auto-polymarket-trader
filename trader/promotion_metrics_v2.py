@@ -505,18 +505,31 @@ def head_to_head_report(
     #   - canonical resolved no-trade (``not_executed`` by strategy)
     #     ⇒ P&L 0, stake 0 — kept in the net-P&L comparison; a zero
     #     stake simply never enters the aggregate ROI denominator;
-    #   - executed + settled ⇒ real realized_pnl / executed_cost;
+    #   - settled P&L caliber (``executed`` OR complete canonical Paper
+    #     settlement: ``paper_settled`` with realized_pnl + cost) ⇒
+    #     real realized_pnl / executed_cost;
     #   - unresolved / incomplete / operational failure (fee_incomplete,
-    #     paper_settled, missing pnl on an executed row, …) ⇒ NEVER
-    #     faked as 0: the cohort is EXCLUDED from the significance
-    #     evidence and reported in the diagnostics with a reason.
+    #     incomplete paper_settled with realized_pnl None, missing
+    #     cost, …) ⇒ NEVER faked as 0: the cohort is EXCLUDED from the
+    #     significance evidence and reported in the diagnostics with
+    #     a reason.
+    # ChatGPT review 5490157551 P0: classify by data completeness +
+    # canonical settlement semantics — the SAME settled-P&L caliber
+    # as ``_paper_trading_metrics`` (realized_pnl present ⇒ settled
+    # P&L), not a second status authority. Canonical Paper trade
+    # settlements carry ``execution_status="paper_settled"`` with
+    # realized_pnl / executed_cost / fee_amount all populated and MUST
+    # enter the paired evidence like any executed row; incomplete
+    # paper_settled rows (realized_pnl None, blocker, missing cost)
+    # are excluded with an explicit reason, never faked as zero.
     _CANONICAL_NO_TRADE = {"not_executed"}
 
     def _cohort_side_stats(
         rows: list[dict],
-    ) -> tuple[dict[tuple, list[float]], dict[str, int]]:
+    ) -> tuple[dict[tuple, list[float]], dict[str, int], set]:
         by_cohort: dict[tuple, list[float]] = {}
         excluded: dict[str, int] = {}
+        excluded_keys: set = set()
         for row in rows:
             key = _cohort(row)
             if key is None:
@@ -525,26 +538,39 @@ def head_to_head_report(
             resolved = row.get("resolved_at") is not None
             if not resolved:
                 excluded["unresolved"] = excluded.get("unresolved", 0) + 1
+                excluded_keys.add(key)
                 continue
-            if status in _CANONICAL_NO_TRADE:
+            if status in _CANONICAL_NO_TRADE and row.get("realized_pnl") is None:
                 pnl, stake = 0.0, 0.0
             elif (
-                status == "executed"
-                and row.get("realized_pnl") is not None
+                row.get("realized_pnl") is not None
+                and row.get("executed_cost") is not None
             ):
+                # settled P&L caliber: executed OR complete canonical
+                # Paper settlement (paper_settled + realized_pnl/cost)
                 pnl = float(Decimal(str(row["realized_pnl"])))
-                stake = float(Decimal(str(row["executed_cost"] or "0")))
+                stake = float(Decimal(str(row["executed_cost"])))
             else:
-                reason = status or "unknown_execution_status"
+                if status in _CANONICAL_NO_TRADE:
+                    reason = "not_executed_missing_settlement"
+                elif row.get("realized_pnl") is None:
+                    reason = status or "missing_realized_pnl"
+                else:
+                    reason = f"{status or 'unknown_execution_status'}_missing_cost"
                 excluded[reason] = excluded.get(reason, 0) + 1
+                excluded_keys.add(key)
                 continue
             agg = by_cohort.setdefault(key, [0.0, 0.0])
             agg[0] += pnl
             agg[1] += stake
-        return by_cohort, excluded
+        return by_cohort, excluded, excluded_keys
 
-    base_side, base_excluded = _cohort_side_stats(paired_baseline)
-    chal_side, chal_excluded = _cohort_side_stats(paired_challenger)
+    base_side, base_excluded, base_excluded_keys = _cohort_side_stats(
+        paired_baseline
+    )
+    chal_side, chal_excluded, chal_excluded_keys = _cohort_side_stats(
+        paired_challenger
+    )
     excluded_reasons: dict[str, int] = {}
     for reason in set(base_excluded) | set(chal_excluded):
         excluded_reasons[reason] = (
@@ -561,7 +587,12 @@ def head_to_head_report(
         challenger_stakes=chal_stake_seq,
     )
     paired_significance["paired_cohorts"] = len(common)
-    paired_significance["excluded_cohorts"] = sum(excluded_reasons.values())
+    # ChatGPT review 5490157551 P1: excluded_reasons counts per
+    # side/status row; excluded_cohorts counts UNIQUE cohort keys so a
+    # cohort invalid on both sides is reported once, not twice.
+    paired_significance["excluded_cohorts"] = len(
+        base_excluded_keys | chal_excluded_keys
+    )
     paired_significance["excluded_reasons"] = excluded_reasons
     return {
         "generated_at": (

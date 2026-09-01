@@ -205,7 +205,9 @@ def test_p0_2_no_trade_cohort_stays_in_paired_evidence() -> None:
     this cohort — selection bias against the low-coverage challenger.
     """
     rows = [
-        _row("m1", status="executed", pnl="5", cost="10", challenger=False),
+        # canonical Paper settlement (paper_settled + settled P&L) —
+        # same caliber as executed, per review 5490157551
+        _row("m1", status="paper_settled", pnl="5", cost="10", challenger=False),
         _row("m1", status="not_executed", pnl=None, cost=None, challenger=True),
     ]
     report = head_to_head_report(_FakeStorage(rows), _FakeLedgers())
@@ -251,3 +253,77 @@ def test_p0_2_unresolved_cohort_excluded_with_diagnostics() -> None:
     # the paper books still report all paired rows (unchanged caliber)
     assert report["v1_paper"]["n"] == 3
     assert report["v2_paper"]["n"] == 3
+
+
+def test_review5490157551_p0_complete_paper_settlement_enters_evidence() -> None:
+    """Complete canonical Paper settlement counts as settled P&L.
+
+    ``paper_settled`` with realized_pnl + executed_cost populated is
+    the canonical Paper trade settlement (``trader/settlement.py``)
+    and shares the settled-P&L caliber of ``_paper_trading_metrics``.
+    The old classifier required status == "executed" and silently
+    dropped these — selection bias against the paper-only challenger.
+    """
+    rows = [
+        _row("m1", status="executed", pnl="5", cost="10", challenger=False),
+        _row(
+            "m1", status="paper_settled", pnl="3", cost="6",
+            challenger=True,
+        ),
+    ]
+    report = head_to_head_report(_FakeStorage(rows), _FakeLedgers())
+    sig = report["paired_statistical_significance"]
+    assert sig["paired_cohorts"] == 1
+    assert sig["n"] == 1
+    net = sig["net_pnl_difference"]
+    assert net["point_estimate"] == pytest.approx(-2.0)  # 3 − 5
+    assert sig["excluded_cohorts"] == 0
+    assert sig["excluded_reasons"] == {}
+
+
+def test_review5490157551_p0_incomplete_paper_settlement_excluded() -> None:
+    """Incomplete ``paper_settled`` (realized_pnl None) is excluded.
+
+    The fee-incomplete / blocker Paper settlement path also emits
+    ``paper_settled`` but with realized_pnl=None — never faked as 0.
+    """
+    rows = [
+        _row("m1", status="executed", pnl="5", cost="10", challenger=False),
+        _row(
+            "m1", status="paper_settled", pnl=None, cost=None,
+            challenger=True,
+        ),
+    ]
+    report = head_to_head_report(_FakeStorage(rows), _FakeLedgers())
+    sig = report["paired_statistical_significance"]
+    assert sig["paired_cohorts"] == 0
+    assert sig["excluded_cohorts"] == 1
+    assert sig["excluded_reasons"].get("paper_settled") == 1
+    # paper books still count the row (unchanged caliber)
+    assert report["v2_paper"]["n"] == 1
+
+
+def test_review5490157551_p1_excluded_cohorts_counts_unique_keys() -> None:
+    """A cohort invalid on BOTH sides is one excluded cohort, not two.
+
+    excluded_reasons stays per-side/status, excluded_cohorts counts
+    unique cohort keys (ChatGPT review 5490157551 P1).
+    """
+    rows = [
+        _row("m1", status="executed", pnl="5", cost="10", challenger=False),
+        _row("m1", status="not_executed", pnl=None, cost=None, challenger=True),
+        # cohort m2: both sides fee_incomplete ⇒ ONE excluded cohort
+        _row(
+            "m2", status="fee_incomplete", pnl=None, cost=None,
+            challenger=False,
+        ),
+        _row(
+            "m2", status="fee_incomplete", pnl=None, cost=None,
+            challenger=True,
+        ),
+    ]
+    report = head_to_head_report(_FakeStorage(rows), _FakeLedgers())
+    sig = report["paired_statistical_significance"]
+    assert sig["paired_cohorts"] == 1
+    assert sig["excluded_cohorts"] == 1  # unique cohort key m2
+    assert sig["excluded_reasons"].get("fee_incomplete") == 2  # per-row count
