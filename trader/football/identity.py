@@ -51,20 +51,42 @@ def canonical_fixture_id(
     competition_id: str,
     home_team_id: str,
     away_team_id: str,
+    *,
+    season: str,
+    occurrence_key: str | None = None,
 ) -> str:
-    """Deterministic fixture id: ``fx-<comp>-<home>-vs-<away>``.
+    """Deterministic fixture id for ONE match occurrence.
 
-    P0-3 (PR #140 review): the canonical identity is derived ONLY from
-    stable pairing attributes (competition, home, away). The kickoff
-    instant is deliberately NOT part of the id — football matches get
-    postponed / moved across days as a normal dynamic fact, and a
-    reschedule must never mint a new canonical identity. Kickoff lives
-    in the point-in-time ``fixture_kickoff_revisions`` table instead.
+    Shape: ``fx-<comp>-<season>-<home>-vs-<away>[-<occurrence_key>]``.
+
+    P0-5 (PR #140 R3 review): the pairing alone is NOT an occurrence
+    identity — Premier League 2026/27 and 2027/28 both contain
+    Arsenal vs Chelsea, and a pairing-only id would permanently merge
+    them. The id therefore also carries:
+
+    - ``season`` (required): the competition edition discriminator,
+      stable across reschedules within the edition;
+    - ``occurrence_key`` (optional): a stable fixture-instance key
+      (round + leg, e.g. ``md-7`` / ``qf-leg2``) distinguishing a
+      repeated pairing WITHIN one edition (league double headers,
+      cup two-legged ties). Never derive it from kickoff.
+
+    P0-3: the mutable kickoff instant is deliberately NOT part of the
+    id — a reschedule never mints a new canonical occurrence. Kickoff
+    lives in the point-in-time ``fixture_kickoff_revisions`` table,
+    and provider fixture aliases bind different providers' ids for
+    the same occurrence onto this one canonical id.
     """
-    return (
-        f"fx-{normalize_name(competition_id)}"
-        f"-{normalize_name(home_team_id)}-vs-{normalize_name(away_team_id)}"
-    )
+    parts = [
+        normalize_name(competition_id),
+        normalize_name(season),
+        normalize_name(home_team_id),
+        "vs",
+        normalize_name(away_team_id),
+    ]
+    if occurrence_key is not None:
+        parts.append(normalize_name(occurrence_key))
+    return f"fx-{'-'.join(parts)}"
 
 
 __all__ = [

@@ -571,6 +571,14 @@ def write_snapshot_artifact(
     Phase A only — nothing wires this into production research
     ``input_refs`` (that is Phase D behind the #138 Stage 4 gate).
     """
+    # P1-3 (PR #140 R3 review): an unfinalized snapshot (no stamped
+    # hash) is not evidence and can never be written as an artifact.
+    if snapshot.snapshot_hash is None:
+        raise ValueError(
+            "refusing to write unfinalized snapshot "
+            f"{snapshot.fixture_id!r} @ {snapshot.decision_cutoff_at!r}: "
+            "snapshot_hash is None (call finalize_snapshot first)"
+        )
     destination = (
         Path(runs_dir)
         / run_id

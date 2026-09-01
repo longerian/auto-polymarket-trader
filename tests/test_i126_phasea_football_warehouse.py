@@ -32,6 +32,7 @@ from trader.football.warehouse import (
     KickoffRevisionDriftError,
     LiveFootballDatabaseAccessError,
     SnapshotAuditDriftError,
+    FixtureIdentityDriftError,
     backup_football_database,
     default_football_db_path,
     resolve_football_db_path,
@@ -40,7 +41,9 @@ from trader.football.warehouse import (
 NOW = "2026-03-14T12:00:00+00:00"
 CUTOFF = "2026-03-15T12:00:00+00:00"
 KICKOFF = "2026-03-16T15:00:00+00:00"
-FX = canonical_fixture_id("eng.1", "arsenal", "chelsea")
+FX = canonical_fixture_id(
+    "eng.1", "arsenal", "chelsea", season="2026-27"
+)
 
 
 @pytest.fixture()
@@ -82,12 +85,28 @@ def test_normalize_and_canonical_ids() -> None:
     assert canonical_team_id("Arsenal FC") == "arsenal-fc"
     # P0-3: kickoff is NOT part of the canonical fixture identity —
     # reschedules never mint a new id.
+    # P0-5: the occurrence discriminator (season, optionally a
+    # stable fixture-instance key) IS part of the identity — different
+    # editions / different pairings-within-an-edition never merge.
     assert (
-        canonical_fixture_id("eng.1", "arsenal", "chelsea")
-        == "fx-eng-1-arsenal-vs-chelsea"
+        canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea", season="2026-27"
+        )
+        == "fx-eng-1-2026-27-arsenal-vs-chelsea"
     )
     assert "20260316" not in canonical_fixture_id(
-        "eng.1", "arsenal", "chelsea"
+        "eng.1", "arsenal", "chelsea", season="2026-27"
+    )
+    # occurrence discriminator round+leg (stable across reschedules)
+    assert (
+        canonical_fixture_id(
+            "eng.1",
+            "arsenal",
+            "chelsea",
+            season="2026-27",
+            occurrence_key="md-7",
+        )
+        == "fx-eng-1-2026-27-arsenal-vs-chelsea-md-7"
     )
     with pytest.raises(ValueError):
         canonical_competition_id("eng", 0)
@@ -496,6 +515,213 @@ def test_kickoff_revision_drift_rejected(tmp_path) -> None:
             provider_observed_at=NOW,  # ...at the same observed instant
             now=NOW,
         )
+    wh.close()
+
+
+# --- PR #140 R3 final review regressions (P0-5 / P0-6 / P1) --------------
+
+
+def test_fixture_occurrence_identity_discriminators() -> None:
+    """P0-5: canonical id carries an occurrence discriminator.
+
+    1. same competition + same pairing + different season/edition
+       -> different ids (no permanent cross-season merge);
+    2. same occurrence across a cross-day reschedule -> same id
+       (mutable kickoff never mints identity);
+    3. same edition, repeated pairing (two league meetings) with a
+       stable fixture-instance occurrence_key -> different ids;
+    4. two providers' fixture aliases for the same occurrence resolve
+       onto exactly one canonical id.
+    """
+    # 1. different editions of the same pairing never merge
+    id_2627 = canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea", season="2026-27"
+    )
+    id_2728 = canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea", season="2027-28"
+    )
+    assert id_2627 != id_2728
+
+    # 2. identity is kickoff-free: a cross-day reschedule keeps the id
+    assert "20260316" not in id_2627 and "20260318" not in id_2627
+
+    # 3. same edition, repeated pairing -> distinct occurrence ids
+    first = canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea", season="2026-27",
+        occurrence_key="md-7",
+    )
+    second = canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea", season="2026-27",
+        occurrence_key="md-24",
+    )
+    assert first != second != id_2627
+
+
+def test_fixture_occurrence_two_providers_one_identity(tmp_path) -> None:
+    """P0-5 case 4: provider aliases bind the same occurrence.
+
+    football-data "m1" and api-football "9001" are the SAME match
+    occurrence (same edition + pairing); both aliases must resolve to
+    exactly one canonical id, and re-aliasing stays immutable.
+    """
+    wh = _seeded(tmp_path)
+    wh.alias_fixture("football-data", "m1", FX)
+    wh.alias_fixture("api-football", "9001", FX)
+    ids = {
+        wh.resolve_fixture("football-data", "m1"),
+        wh.resolve_fixture("api-football", "9001"),
+    }
+    assert ids == {FX}
+    # a different occurrence (next season's edition) is a DIFFERENT id
+    other = canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea", season="2027-28"
+    )
+    assert other != FX
+    with pytest.raises(ValueError, match="refusing re-alias"):
+        wh.alias_fixture("api-football", "9001", other)
+    wh.close()
+
+
+def test_observation_append_only_acquisition_events(tmp_path) -> None:
+    """P0-6: acquisition evidence is immutable; re-fetch appends.
+
+    1. write pre-cutoff observation A;
+    2. later re-fetch of the SAME provider fact (same observed_at,
+       later fetched_at, different payload) inserts a NEW row;
+    3. exact duplicate replay is an idempotent NOOP (row count and
+       stored bytes unchanged, no semantic drift);
+    4. the historical as-of never sees B; a later cutoff
+       deterministically does.
+    """
+    wh = _seeded(tmp_path)
+    a = dict(
+        entity_type="team",
+        entity_id="chelsea",
+        feature_key="elo",
+        observed_at="2026-03-15T06:00:00+00:00",
+        provider="clubelo",
+        provider_entity_id="CHE",
+        fetched_at="2026-03-15T06:00:05+00:00",
+        provider_updated_at=None,
+        source_status="fresh",
+        raw_payload_hash="sha256:" + "a" * 64,
+        value_json="1775",
+    )
+    wh.record_observation(**a)  # 1. acquisition A
+    count_a = wh.conn.execute(
+        "SELECT COUNT(*) FROM feature_observations"
+    ).fetchone()[0]
+
+    wh.record_observation(**a)  # 3. exact replay: NOOP
+    assert wh.conn.execute(
+        "SELECT COUNT(*) FROM feature_observations"
+    ).fetchone()[0] == count_a
+
+    # 2. same provider + same observed_at, later fetch, new payload
+    b = a | {
+        "fetched_at": "2026-03-15T13:00:00+00:00",
+        "raw_payload_hash": "sha256:" + "b" * 64,
+        "value_json": "1781",
+    }
+    wh.record_observation(**b)  # appends, never updates A
+    rows = wh.conn.execute(
+        """
+        SELECT fetched_at, raw_payload_hash, value_json
+        FROM feature_observations ORDER BY fetched_at
+        """
+    ).fetchall()
+    assert rows == [
+        ("2026-03-15T06:00:05+00:00", "sha256:" + "a" * 64, "1775"),
+        ("2026-03-15T13:00:00+00:00", "sha256:" + "b" * 64, "1781"),
+    ]
+
+    # 4. deterministic as-of selection over immutable rows
+    old = wh.observation_as_of(
+        entity_type="team", entity_id="chelsea", feature_key="elo",
+        cutoff_at=CUTOFF,
+    )
+    assert old is not None and old["value_json"] == "1775"
+    new = wh.observation_as_of(
+        entity_type="team", entity_id="chelsea", feature_key="elo",
+        cutoff_at="2026-03-15T14:00:00+00:00",
+    )
+    assert new is not None and new["value_json"] == "1781"
+    wh.close()
+
+
+def test_fixture_latest_projection_monotonic(tmp_path) -> None:
+    """P1-1: out-of-order (older) acquisition never rolls back latest.
+
+    A newer provider_observed_at carrying an OLDER kickoff (late
+    provider echo of a stale value) must not overwrite the newest
+    kickoff projection.
+    """
+    wh = _seeded(tmp_path)
+    wh.upsert_fixture(
+        FX,
+        "eng.1",
+        "2026-03-18T15:00:00+00:00",  # newest kickoff
+        "arsenal",
+        "chelsea",
+        provider="football-data",
+        provider_fixture_id="m1",
+        provider_observed_at="2026-03-15T13:00:00+00:00",
+        now="2026-03-15T13:00:00+00:00",
+    )
+    assert wh.get_fixture(FX)["kickoff_at"] == "2026-03-18T15:00:00+00:00"
+    # an out-of-order acquisition with an OLD observed_at + OLD kickoff
+    wh.upsert_fixture(
+        FX,
+        "eng.1",
+        KICKOFF,
+        "arsenal",
+        "chelsea",
+        provider="football-data",
+        provider_fixture_id="m1",
+        provider_observed_at="2026-03-14T09:00:00+00:00",  # older
+        now="2026-03-16T00:00:00+00:00",
+    )
+    snap = wh.get_fixture(FX)
+    assert snap["kickoff_at"] == "2026-03-18T15:00:00+00:00"
+    assert (
+        snap["kickoff_at"] != snap.get("provider_observed_at")
+    )  # no new-timestamp + old-kickoff contradiction
+    assert wh.kickoff_as_of(FX, "2026-03-14T10:00:00+00:00") == KICKOFF
+    wh.close()
+
+
+def test_fixture_static_identity_drift_rejected(tmp_path) -> None:
+    """P1-2: competition/home/away of an existing id never change."""
+    wh = _seeded(tmp_path)
+    with pytest.raises(FixtureIdentityDriftError, match="static identity"):
+        wh.upsert_fixture(
+            FX,
+            "esp.1",  # different competition for the SAME canonical id
+            KICKOFF,
+            "arsenal",
+            "chelsea",
+            provider="football-data",
+            provider_fixture_id="m1",
+            provider_observed_at=NOW,
+            now=NOW,
+        )
+    with pytest.raises(FixtureIdentityDriftError, match="static identity"):
+        wh.upsert_fixture(
+            FX,
+            "eng.1",
+            KICKOFF,
+            "tottenham",  # different home team for the SAME id
+            "chelsea",
+            provider="football-data",
+            provider_fixture_id="m1",
+            provider_observed_at=NOW,
+            now=NOW,
+        )
+    # the original identity survived untouched
+    fx = wh.get_fixture(FX)
+    assert fx["competition_id"] == "eng.1"
+    assert fx["home_team_id"] == "arsenal"
+    assert fx["away_team_id"] == "chelsea"
     wh.close()
 
 

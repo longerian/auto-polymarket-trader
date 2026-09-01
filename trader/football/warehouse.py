@@ -71,6 +71,21 @@ class KickoffRevisionDriftError(RuntimeError):
     """
 
 
+class FixtureIdentityDriftError(RuntimeError):
+    """Raised when a canonical fixture id gets new static identity.
+
+    P1-2 (PR #140 R3 review): competition / home / away are the static
+    identity attributes a canonical fixture id was minted from. Once
+    persisted, receiving different values for the same id is identity
+    drift and fails closed — it is never silently rewritten.
+    """
+
+
+#: Sentinel bound as a parameter for NULL-safe value_json equality
+#: (NUL bytes cannot appear in SQL text, only in bound parameters).
+_NULL_SENTINEL = "\x00"
+
+
 def default_football_db_path() -> Path:
     return repo_root() / "data" / "football" / "football.db"
 
@@ -161,6 +176,13 @@ CREATE TABLE IF NOT EXISTS fixture_aliases (
     PRIMARY KEY (provider, provider_fixture_id)
 );
 
+-- P0-6 (PR #140 R3 review): feature_observations are append-only
+-- acquisition events, NOT mutable facts. There is deliberately NO
+-- UNIQUE key over (entity, provider, observed_at): a re-fetch of the
+-- same provider fact with a different payload is a NEW acquisition
+-- row (evidence history), and exact duplicates are idempotent NOOPs
+-- detected in record_observation(). Deterministic as-of selection
+-- lives in observation_as_of().
 CREATE TABLE IF NOT EXISTS feature_observations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     entity_type TEXT NOT NULL,          -- 'team' | 'fixture'
@@ -176,10 +198,7 @@ CREATE TABLE IF NOT EXISTS feature_observations (
         ('fresh', 'stale', 'unavailable', 'fetch_failed')
     ),
     raw_payload_hash TEXT NOT NULL,
-    value_json TEXT,
-    UNIQUE (
-        entity_type, entity_id, feature_key, provider, observed_at
-    )
+    value_json TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_feature_observation_as_of
@@ -375,9 +394,36 @@ class FootballWarehouse:
         ``fixtures.kickoff_at`` column carries the latest value for
         operational convenience; historical rebuilds use
         :meth:`kickoff_as_of`.
+
+        P1-1 (PR #140 R3 review): the latest-projection column only
+        accepts monotonic-newer acquisitions — an out-of-order fetch
+        with an older ``provider_observed_at`` never rolls the latest
+        kickoff back (a newer timestamp with an older kickoff would be
+        a self-contradictory projection).
         """
         kickoff_utc = canonical_utc(kickoff_at)
         observed_utc = canonical_utc(provider_observed_at)
+        # P1-2: static identity (competition / home / away) is what the
+        # canonical id was minted from; once persisted it never moves.
+        static = self.conn.execute(
+            """
+            SELECT competition_id, home_team_id, away_team_id
+            FROM fixtures WHERE canonical_fixture_id = ?
+            """,
+            (canonical_fixture_id,),
+        ).fetchone()
+        if static is not None and (
+            static[0] != competition_id
+            or static[1] != home_team_id
+            or static[2] != away_team_id
+        ):
+            raise FixtureIdentityDriftError(
+                f"fixture {canonical_fixture_id!r}: static identity "
+                f"recorded as (comp={static[0]!r}, home={static[1]!r}, "
+                f"away={static[2]!r}); refusing rewrite to "
+                f"(comp={competition_id!r}, home={home_team_id!r}, "
+                f"away={away_team_id!r})"
+            )
         drift = self.conn.execute(
             """
             SELECT kickoff_at FROM fixture_kickoff_revisions
@@ -407,9 +453,12 @@ class FootballWarehouse:
                 provider_observed_at, created_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(canonical_fixture_id) DO UPDATE SET
-                kickoff_at = excluded.kickoff_at,
-                home_team_id = excluded.home_team_id,
-                away_team_id = excluded.away_team_id,
+                kickoff_at = CASE
+                    WHEN excluded.provider_observed_at >=
+                         fixtures.provider_observed_at
+                    THEN excluded.kickoff_at
+                    ELSE fixtures.kickoff_at
+                END,
                 provider_observed_at =
                     MAX(fixtures.provider_observed_at,
                         excluded.provider_observed_at)
@@ -544,6 +593,42 @@ class FootballWarehouse:
             if provider_updated_at is not None
             else None
         )
+        # P0-6 (PR #140 R3 review): acquisition events are append-only.
+        # An EXACT duplicate (every column identical) is an idempotent
+        # NOOP; anything else inserts a NEW row — persisted acquisition
+        # evidence is never updated in place, so a re-fetch with a
+        # later fetched_at / different payload preserves both versions
+        # and every historical (fixture, cutoff) rebuild stays
+        # deterministic (see observation_as_of).
+        duplicate = self.conn.execute(
+            """
+            SELECT id FROM feature_observations
+            WHERE entity_type = ? AND entity_id = ? AND feature_key = ?
+              AND observed_at = ? AND provider = ?
+              AND provider_entity_id = ? AND fetched_at = ?
+              AND provider_updated_at IS ? AND source_status = ?
+              AND raw_payload_hash = ?
+              AND COALESCE(value_json, ?) = COALESCE(?, ?)
+            LIMIT 1
+            """,
+            (
+                entity_type,
+                entity_id,
+                feature_key,
+                observed_utc,
+                provider,
+                provider_entity_id,
+                fetched_utc,
+                provider_updated_utc,
+                source_status,
+                raw_payload_hash,
+                _NULL_SENTINEL,
+                value_json,
+                _NULL_SENTINEL,
+            ),
+        ).fetchone()
+        if duplicate is not None:
+            return  # exact same acquisition — idempotent NOOP
         self.conn.execute(
             """
             INSERT INTO feature_observations (
@@ -552,14 +637,6 @@ class FootballWarehouse:
                 provider_updated_at, source_status, raw_payload_hash,
                 value_json
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            ON CONFLICT(
-                entity_type, entity_id, feature_key, provider, observed_at
-            ) DO UPDATE SET
-                fetched_at = excluded.fetched_at,
-                provider_updated_at = excluded.provider_updated_at,
-                source_status = excluded.source_status,
-                raw_payload_hash = excluded.raw_payload_hash,
-                value_json = excluded.value_json
             """,
             (
                 entity_type,
@@ -763,6 +840,7 @@ __all__ = [
     "FOOTBALL_WAREHOUSE_SCHEMA_VERSION",
     "FootballBackupSummary",
     "FootballWarehouse",
+    "FixtureIdentityDriftError",
     "KickoffRevisionDriftError",
     "LiveFootballDatabaseAccessError",
     "SnapshotAuditDriftError",

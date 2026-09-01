@@ -48,7 +48,9 @@ from trader.football.warehouse import FootballWarehouse
 NOW = "2026-03-14T12:00:00+00:00"
 CUTOFF = "2026-03-15T12:00:00+00:00"
 KICKOFF = "2026-03-16T15:00:00+00:00"
-FX = canonical_fixture_id("eng.1", "arsenal", "chelsea")
+FX = canonical_fixture_id(
+    "eng.1", "arsenal", "chelsea", season="2026-27"
+)
 
 
 def _prov(
@@ -404,6 +406,105 @@ def test_snapshot_rebuild_uses_kickoff_known_at_cutoff(tmp_path: Path) -> None:
     assert new.kickoff_at == NEW_KICKOFF
     assert new.snapshot_hash != old.snapshot_hash
     wh.close()
+
+
+# --- PR #140 R3 final review regressions (P0-6 / P1-3) ---------------------
+
+
+def test_refetched_observation_never_rewrites_history(tmp_path: Path) -> None:
+    """P0-6: append-only acquisitions keep (fixture, cutoff) rebuilds
+    deterministic across a re-fetch that would have overwritten A.
+
+    1. write pre-cutoff observation A, build snapshot/hash A;
+    2. re-fetch the same provider fact (same observed_at, later
+       fetched_at, different payload) -> appended as B, never an
+       in-place update of A;
+    3. rebuilding the OLD cutoff is byte-identical (same hash A);
+    4. a later cutoff deterministically sees B;
+    5. replaying the exact acquisition A is a NOOP (no drift).
+    """
+    wh = _seeded_warehouse(tmp_path)
+
+    def _obs(**overrides):
+        kwargs = dict(
+            entity_type="fixture",
+            entity_id=FX,
+            feature_key="weather",
+            observed_at="2026-03-15T08:00:00+00:00",
+            provider="open-meteo",
+            provider_entity_id=FX,
+            fetched_at="2026-03-15T08:00:05+00:00",
+            provider_updated_at=None,
+            source_status="fresh",
+            raw_payload_hash="sha256:" + "1" * 64,
+            value_json=json.dumps({"temp_c": 11}),
+        )
+        kwargs.update(overrides)
+        return kwargs
+
+    # 1. pre-cutoff acquisition A
+    wh.record_observation(**_obs())
+    a = build_snapshot_from_warehouse(wh, FX, CUTOFF)
+    assert a.weather is not None and a.weather.value == {"temp_c": 11}
+
+    # 2. re-fetch: same provider + same observed_at, later fetch, new
+    # payload — must be a NEW acquisition row, not a rewrite of A
+    wh.record_observation(**_obs(
+        fetched_at="2026-03-15T13:00:00+00:00",
+        raw_payload_hash="sha256:" + "2" * 64,
+        value_json=json.dumps({"temp_c": 19}),
+    ))
+    rows = wh.conn.execute(
+        "SELECT fetched_at FROM feature_observations "
+        "WHERE entity_type='fixture' AND entity_id=? "
+        "AND feature_key='weather' ORDER BY fetched_at",
+        (FX,),
+    ).fetchall()
+    assert [r[0] for r in rows] == [
+        "2026-03-15T08:00:05+00:00",
+        "2026-03-15T13:00:00+00:00",
+    ]
+
+    # 3. old cutoff rebuild: byte-identical to pre-refetch hash A
+    again = build_snapshot_from_warehouse(wh, FX, CUTOFF)
+    assert again.canonical_payload() == a.canonical_payload()
+    assert again.snapshot_hash == a.snapshot_hash
+    assert again.weather.value == {"temp_c": 11}
+
+    # 4. later cutoff deterministically sees the re-fetched value B
+    later = build_snapshot_from_warehouse(
+        wh, FX, "2026-03-15T14:00:00+00:00"
+    )
+    assert later.weather is not None
+    assert later.weather.value == {"temp_c": 19}
+    assert later.snapshot_hash != a.snapshot_hash
+
+    # 5. exact replay of acquisition A is an idempotent NOOP
+    count = wh.conn.execute(
+        "SELECT COUNT(*) FROM feature_observations"
+    ).fetchone()[0]
+    wh.record_observation(**_obs())
+    assert wh.conn.execute(
+        "SELECT COUNT(*) FROM feature_observations"
+    ).fetchone()[0] == count
+    final = build_snapshot_from_warehouse(wh, FX, CUTOFF)
+    assert final.snapshot_hash == a.snapshot_hash
+    wh.close()
+
+
+def test_unfinalized_snapshot_rejected_by_writer(tmp_path: Path) -> None:
+    """P1-3: snapshot_hash=None must never hit disk as evidence."""
+    unfinalized = _snapshot()  # snapshot_hash is None
+    assert unfinalized.snapshot_hash is None
+    with pytest.raises(ValueError, match="snapshot_hash"):
+        write_snapshot_artifact(
+            unfinalized,
+            runs_dir=tmp_path / "runs",
+            run_id="r1",
+            candidate_key="k",
+        )
+    # nothing was written
+    assert not (tmp_path / "runs" / "r1").exists()
 
 
 # --- 3. unavailable / stale / fetch_failed are legal explicit states ------
