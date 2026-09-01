@@ -48,4 +48,13 @@ def mock_fresh_eval(monkeypatch):
 def _isolated_db_path(tmp_path, monkeypatch):
     env_db = tmp_path / "data" / "trader.db"
     monkeypatch.setenv("AUTO_POLYMARKET_DB_PATH", str(env_db))
+    # PR #140 P0-4: football.db gets the SAME per-test double-layer
+    # isolation as trader.db — autouse env override pointing at a
+    # tmp_path location, inherited by pytest-spawned subprocesses via
+    # os.environ. The fail-closed guard in FootballWarehouse.open()
+    # remains the second line of defense.
+    from trader.football.warehouse import FOOTBALL_DB_ENV
+
+    env_football = tmp_path / "data" / "football" / "football.db"
+    monkeypatch.setenv(FOOTBALL_DB_ENV, str(env_football))
     yield env_db

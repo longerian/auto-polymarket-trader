@@ -36,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from trader.dbpaths import is_test_mode, repo_root
+from trader.football.timeutil import canonical_utc
 
 #: Env override for the football warehouse path (issue #119 pattern).
 FOOTBALL_DB_ENV = "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
@@ -51,6 +52,23 @@ FOOTBALL_BACKUP_KEEP_DAYS = 14
 
 class LiveFootballDatabaseAccessError(RuntimeError):
     """Raised when test mode attempts to open the live football DB."""
+
+
+class SnapshotAuditDriftError(RuntimeError):
+    """Raised when a snapshot audit row would be silently rewritten.
+
+    P0-2 (PR #140 review): the snapshot audit trail is evidence — the
+    same (fixture, cutoff) must always map to the same hash/path.
+    """
+
+
+class KickoffRevisionDriftError(RuntimeError):
+    """Raised when one acquisition instant reports two kickoffs.
+
+    P0-3: kickoff revisions are versioned by the instant we learned
+    them; the same observed instant claiming a different kickoff is a
+    contradiction, not an update.
+    """
 
 
 def default_football_db_path() -> Path:
@@ -125,6 +143,24 @@ CREATE TABLE IF NOT EXISTS fixtures (
     created_at TEXT NOT NULL
 );
 
+-- P0-3 (PR #140 review): kickoff is a point-in-time, versionable
+-- fact. Reschedules append revisions instead of destroying history;
+-- a historical cutoff rebuild reads the kickoff known AT that cutoff.
+CREATE TABLE IF NOT EXISTS fixture_kickoff_revisions (
+    canonical_fixture_id TEXT NOT NULL,
+    kickoff_at TEXT NOT NULL,
+    observed_at TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    PRIMARY KEY (canonical_fixture_id, observed_at)
+);
+
+CREATE TABLE IF NOT EXISTS fixture_aliases (
+    provider TEXT NOT NULL,
+    provider_fixture_id TEXT NOT NULL,
+    canonical_fixture_id TEXT NOT NULL,
+    PRIMARY KEY (provider, provider_fixture_id)
+);
+
 CREATE TABLE IF NOT EXISTS feature_observations (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     entity_type TEXT NOT NULL,          -- 'team' | 'fixture'
@@ -179,13 +215,8 @@ class FootballWarehouse:
     def open(
         cls,
         path: str | Path | None = None,
-        *,
-        _for_tests_bypass_guard: bool = False,
     ) -> "FootballWarehouse":
-        if _for_tests_bypass_guard:  # pragma: no cover - safety valve
-            canonical = Path(path).resolve()
-        else:
-            canonical = guard_live_football_db(resolve_football_db_path(path))
+        canonical = guard_live_football_db(resolve_football_db_path(path))
         canonical.parent.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(str(canonical))
         conn.execute("PRAGMA foreign_keys = ON")
@@ -249,6 +280,41 @@ class FootballWarehouse:
         )
         self.conn.commit()
 
+    def alias_competition(
+        self, provider: str, provider_competition_id: str,
+        canonical_competition_id: str,
+    ) -> None:
+        """Immutable provider competition alias (same rules as teams)."""
+        existing = self.resolve_competition(provider, provider_competition_id)
+        if existing is not None and existing != canonical_competition_id:
+            raise ValueError(
+                f"provider {provider}:{provider_competition_id} already "
+                f"aliased to {existing}; refusing re-alias to "
+                f"{canonical_competition_id}"
+            )
+        self.conn.execute(
+            """
+            INSERT INTO competition_aliases (
+                provider, provider_competition_id, canonical_competition_id
+            ) VALUES (?, ?, ?)
+            ON CONFLICT(provider, provider_competition_id) DO NOTHING
+            """,
+            (provider, provider_competition_id, canonical_competition_id),
+        )
+        self.conn.commit()
+
+    def resolve_competition(
+        self, provider: str, provider_competition_id: str
+    ) -> str | None:
+        row = self.conn.execute(
+            """
+            SELECT canonical_competition_id FROM competition_aliases
+            WHERE provider = ? AND provider_competition_id = ?
+            """,
+            (provider, provider_competition_id),
+        ).fetchone()
+        return None if row is None else row[0]
+
     def alias_team(
         self, provider: str, provider_team_id: str, canonical_team_id: str
     ) -> None:
@@ -300,6 +366,39 @@ class FootballWarehouse:
         provider_observed_at: str,
         now: str,
     ) -> None:
+        """Insert or reschedule a fixture.
+
+        P0-3: a reschedule keeps the canonical identity (it is derived
+        from competition + pairing, never from kickoff) and appends a
+        kickoff revision stamped with ``provider_observed_at`` — the
+        acquisition instant at which WE learned that kickoff. The
+        ``fixtures.kickoff_at`` column carries the latest value for
+        operational convenience; historical rebuilds use
+        :meth:`kickoff_as_of`.
+        """
+        kickoff_utc = canonical_utc(kickoff_at)
+        observed_utc = canonical_utc(provider_observed_at)
+        drift = self.conn.execute(
+            """
+            SELECT kickoff_at FROM fixture_kickoff_revisions
+            WHERE canonical_fixture_id = ? AND observed_at = ?
+            """,
+            (canonical_fixture_id, observed_utc),
+        ).fetchone()
+        if drift is not None and drift[0] != kickoff_utc:
+            raise KickoffRevisionDriftError(
+                f"fixture {canonical_fixture_id!r}: acquisition instant "
+                f"{observed_utc} already recorded kickoff {drift[0]!r}; "
+                f"refusing contradictory kickoff {kickoff_utc!r}"
+            )
+        self.conn.execute(
+            """
+            INSERT OR IGNORE INTO fixture_kickoff_revisions (
+                canonical_fixture_id, kickoff_at, observed_at, provider
+            ) VALUES (?, ?, ?, ?)
+            """,
+            (canonical_fixture_id, kickoff_utc, observed_utc, provider),
+        )
         self.conn.execute(
             """
             INSERT INTO fixtures (
@@ -318,16 +417,77 @@ class FootballWarehouse:
             (
                 canonical_fixture_id,
                 competition_id,
-                kickoff_at,
+                kickoff_utc,
                 home_team_id,
                 away_team_id,
                 provider,
                 provider_fixture_id,
-                provider_observed_at,
+                observed_utc,
                 now,
             ),
         )
         self.conn.commit()
+
+    def alias_fixture(
+        self, provider: str, provider_fixture_id: str,
+        canonical_fixture_id: str,
+    ) -> None:
+        """Immutable provider fixture alias (same rules as teams).
+
+        P0-3: the provider's own fixture row id (which may survive a
+        cross-day reschedule unchanged) binds to ONE canonical fixture
+        id; re-aliasing to a different canonical id is rejected.
+        """
+        existing = self.resolve_fixture(provider, provider_fixture_id)
+        if existing is not None and existing != canonical_fixture_id:
+            raise ValueError(
+                f"provider {provider}:{provider_fixture_id} already "
+                f"aliased to {existing}; refusing re-alias to "
+                f"{canonical_fixture_id}"
+            )
+        self.conn.execute(
+            """
+            INSERT INTO fixture_aliases (
+                provider, provider_fixture_id, canonical_fixture_id
+            ) VALUES (?, ?, ?)
+            ON CONFLICT(provider, provider_fixture_id) DO NOTHING
+            """,
+            (provider, provider_fixture_id, canonical_fixture_id),
+        )
+        self.conn.commit()
+
+    def resolve_fixture(
+        self, provider: str, provider_fixture_id: str
+    ) -> str | None:
+        row = self.conn.execute(
+            """
+            SELECT canonical_fixture_id FROM fixture_aliases
+            WHERE provider = ? AND provider_fixture_id = ?
+            """,
+            (provider, provider_fixture_id),
+        ).fetchone()
+        return None if row is None else row[0]
+
+    def kickoff_as_of(
+        self, canonical_fixture_id: str, cutoff_at: str
+    ) -> str | None:
+        """Kickoff as KNOWN at the cutoff (P0-3 point-in-time fact).
+
+        Returns the latest kickoff revision whose acquisition instant
+        (``observed_at``) is at or before the cutoff — a historical
+        rebuild sees the pre-reschedule world, not today's value.
+        """
+        cutoff = canonical_utc(cutoff_at)
+        row = self.conn.execute(
+            """
+            SELECT kickoff_at FROM fixture_kickoff_revisions
+            WHERE canonical_fixture_id = ? AND observed_at <= ?
+            ORDER BY observed_at DESC
+            LIMIT 1
+            """,
+            (canonical_fixture_id, cutoff),
+        ).fetchone()
+        return None if row is None else row[0]
 
     def get_fixture(self, canonical_fixture_id: str) -> dict | None:
         row = self.conn.execute(
@@ -374,6 +534,16 @@ class FootballWarehouse:
             "fetch_failed",
         ):
             raise ValueError(f"unknown source_status {source_status!r}")
+        # P0-1: store timestamps in canonical UTC so SQL string
+        # comparisons carry true chronological semantics — mixed-offset
+        # ISO strings must never reach the PIT boundary comparisons.
+        observed_utc = canonical_utc(observed_at)
+        fetched_utc = canonical_utc(fetched_at)
+        provider_updated_utc = (
+            canonical_utc(provider_updated_at)
+            if provider_updated_at is not None
+            else None
+        )
         self.conn.execute(
             """
             INSERT INTO feature_observations (
@@ -395,11 +565,11 @@ class FootballWarehouse:
                 entity_type,
                 entity_id,
                 feature_key,
-                observed_at,
+                observed_utc,
                 provider,
                 provider_entity_id,
-                fetched_at,
-                provider_updated_at,
+                fetched_utc,
+                provider_updated_utc,
                 source_status,
                 raw_payload_hash,
                 value_json,
@@ -415,13 +585,19 @@ class FootballWarehouse:
         feature_key: str,
         cutoff_at: str,
     ) -> dict | None:
-        """Latest observation with ``observed_at <= cutoff_at``.
+        """Latest observation visible to the system at the cutoff.
 
-        Point-in-time P0 (issue #126 §六): anything first observed after
-        the cutoff is INVISIBLE here — no hindsight backfill can leak
-        into a historical replay. Tie-break on ``observed_at`` is
-        deterministic (fetched_at, then insertion id).
+        Point-in-time P0-1 (PR #140 review): the system-knowledge hard
+        boundary requires BOTH ``observed_at <= cutoff`` AND
+        ``fetched_at <= cutoff`` — a fact stamped before the cutoff but
+        actually fetched after it did not exist for us at decision
+        time and is INVISIBLE here (no hindsight backfill). All
+        comparisons run on canonical-UTC strings stored by
+        ``record_observation`` (string order == chronological order).
+        Tie-break on ``observed_at`` is deterministic (fetched_at, then
+        insertion id).
         """
+        cutoff = canonical_utc(cutoff_at)
         row = self.conn.execute(
             """
             SELECT observed_at, provider, provider_entity_id, fetched_at,
@@ -430,10 +606,11 @@ class FootballWarehouse:
             FROM feature_observations
             WHERE entity_type = ? AND entity_id = ? AND feature_key = ?
               AND observed_at <= ?
+              AND fetched_at <= ?
             ORDER BY observed_at DESC, fetched_at DESC, id DESC
             LIMIT 1
             """,
-            (entity_type, entity_id, feature_key, cutoff_at),
+            (entity_type, entity_id, feature_key, cutoff, cutoff),
         ).fetchone()
         if row is None:
             return None
@@ -459,21 +636,42 @@ class FootballWarehouse:
         artifact_path: str,
         now: str,
     ) -> None:
+        """Idempotent snapshot audit append (P0-2, fail-closed).
+
+        The same (fixture, cutoff) with the same hash/path is a legal
+        NOOP (deterministic rebuild). ANY drift — different hash or
+        different artifact path for the same audit key — raises
+        :class:`SnapshotAuditDriftError`; audit rows are never silently
+        rewritten.
+        """
+        cutoff = canonical_utc(decision_cutoff_at)
+        existing = self.conn.execute(
+            """
+            SELECT snapshot_hash, artifact_path FROM snapshots
+            WHERE canonical_fixture_id = ? AND decision_cutoff_at = ?
+            """,
+            (canonical_fixture_id, cutoff),
+        ).fetchone()
+        if existing is not None:
+            if existing[0] == snapshot_hash and existing[1] == artifact_path:
+                return  # idempotent rebuild of identical evidence
+            raise SnapshotAuditDriftError(
+                f"snapshot audit drift for {canonical_fixture_id!r} @ "
+                f"{cutoff}: recorded (hash={existing[0]!r}, "
+                f"path={existing[1]!r}) vs incoming "
+                f"(hash={snapshot_hash!r}, path={artifact_path!r}); "
+                "refusing silent rewrite of snapshot evidence"
+            )
         self.conn.execute(
             """
             INSERT INTO snapshots (
                 canonical_fixture_id, decision_cutoff_at, snapshot_hash,
                 artifact_path, created_at
             ) VALUES (?, ?, ?, ?, ?)
-            ON CONFLICT(canonical_fixture_id, decision_cutoff_at)
-            DO UPDATE SET
-                snapshot_hash = excluded.snapshot_hash,
-                artifact_path = excluded.artifact_path,
-                created_at = excluded.created_at
             """,
             (
                 canonical_fixture_id,
-                decision_cutoff_at,
+                cutoff,
                 snapshot_hash,
                 artifact_path,
                 now,
@@ -489,7 +687,7 @@ class FootballWarehouse:
             SELECT snapshot_hash FROM snapshots
             WHERE canonical_fixture_id = ? AND decision_cutoff_at = ?
             """,
-            (canonical_fixture_id, decision_cutoff_at),
+            (canonical_fixture_id, canonical_utc(decision_cutoff_at)),
         ).fetchone()
         return None if row is None else row[0]
 
@@ -565,7 +763,9 @@ __all__ = [
     "FOOTBALL_WAREHOUSE_SCHEMA_VERSION",
     "FootballBackupSummary",
     "FootballWarehouse",
+    "KickoffRevisionDriftError",
     "LiveFootballDatabaseAccessError",
+    "SnapshotAuditDriftError",
     "backup_football_database",
     "default_football_db_path",
     "guard_live_football_db",

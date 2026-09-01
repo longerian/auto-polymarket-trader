@@ -49,25 +49,20 @@ def canonical_team_id(name: str) -> str:
 
 def canonical_fixture_id(
     competition_id: str,
-    kickoff_utc_date: str,
     home_team_id: str,
     away_team_id: str,
 ) -> str:
-    """Deterministic fixture id: ``fx-<comp>-<YYYYMMDD>-<home>-vs-<away>``.
+    """Deterministic fixture id: ``fx-<comp>-<home>-vs-<away>``.
 
-    ``kickoff_utc_date`` must be the kickoff instant's UTC calendar date
-    (``YYYY-MM-DD``), so late-evening local kickoffs never split
-    identity across timezones.
+    P0-3 (PR #140 review): the canonical identity is derived ONLY from
+    stable pairing attributes (competition, home, away). The kickoff
+    instant is deliberately NOT part of the id — football matches get
+    postponed / moved across days as a normal dynamic fact, and a
+    reschedule must never mint a new canonical identity. Kickoff lives
+    in the point-in-time ``fixture_kickoff_revisions`` table instead.
     """
-    import re as _re
-
-    if not _re.fullmatch(r"\d{4}-\d{2}-\d{2}", kickoff_utc_date):
-        raise ValueError(
-            f"kickoff_utc_date must be YYYY-MM-DD, got {kickoff_utc_date!r}"
-        )
-    date = kickoff_utc_date.replace("-", "")
     return (
-        f"fx-{normalize_name(competition_id)}-{date}"
+        f"fx-{normalize_name(competition_id)}"
         f"-{normalize_name(home_team_id)}-vs-{normalize_name(away_team_id)}"
     )
 

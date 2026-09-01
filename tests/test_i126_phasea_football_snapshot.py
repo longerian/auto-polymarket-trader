@@ -30,6 +30,7 @@ from trader.football.snapshot import (
     FootballFeatureSnapshotV1,
     Provenance,
     FeatureValue,
+    SnapshotArtifactConflictError,
     TeamFeatures,
     build_snapshot_from_warehouse,
     canonical_json,
@@ -38,6 +39,7 @@ from trader.football.snapshot import (
     football_schema_hash,
     football_snapshot_hash,
     football_snapshot_path,
+    load_football_snapshot,
     validate_no_market_leakage,
     write_snapshot_artifact,
 )
@@ -46,7 +48,7 @@ from trader.football.warehouse import FootballWarehouse
 NOW = "2026-03-14T12:00:00+00:00"
 CUTOFF = "2026-03-15T12:00:00+00:00"
 KICKOFF = "2026-03-16T15:00:00+00:00"
-FX = canonical_fixture_id("eng.1", "2026-03-16", "arsenal", "chelsea")
+FX = canonical_fixture_id("eng.1", "arsenal", "chelsea")
 
 
 def _prov(
@@ -202,6 +204,206 @@ def test_observed_exactly_at_cutoff_is_legal() -> None:
     ok = FeatureValue(value=21, status="fresh", provenance=exact)
     snap = _snapshot(weather=ok)
     assert snap.weather is not None
+
+
+# --- PR #140 review regressions (P0-1 / P0-2 / P1) -------------------------
+
+
+def test_fetched_after_cutoff_rejected_at_model_level() -> None:
+    """P0-1: acquisition boundary enforced by the Pydantic contract.
+
+    observed_at before the cutoff, fetched_at after it — the snapshot
+    validator must refuse the artifact even if the warehouse filter
+    were bypassed.
+    """
+    late_fetch = _prov(
+        observed_at="2026-03-15T06:00:00+00:00",
+        fetched_at="2026-03-15T13:00:00+00:00",  # > cutoff 12:00
+    )
+    bad = FeatureValue(value=21, status="fresh", provenance=late_fetch)
+    with pytest.raises(ValidationError, match="fetched_at"):
+        _snapshot(weather=bad)
+
+
+def test_provider_stamp_cannot_substitute_for_acquisition() -> None:
+    """P0-1: provider_updated_at is provenance only.
+
+    A pre-cutoff provider stamp cannot legitimize a post-cutoff fetch.
+    """
+    sneaky = Provenance(
+        provider="clubelo",
+        provider_entity_id="ARS",
+        observed_at="2026-03-15T06:00:00+00:00",
+        fetched_at="2026-03-15T13:00:00+00:00",
+        provider_updated_at="2026-03-15T06:00:00+00:00",  # early stamp
+        source_status="fresh",
+        raw_payload_hash="sha256:" + "a" * 64,
+    )
+    bad = FeatureValue(value=21, status="fresh", provenance=sneaky)
+    with pytest.raises(ValidationError, match="fetched_at"):
+        _snapshot(weather=bad)
+
+
+def test_timestamps_normalized_to_canonical_utc() -> None:
+    """P0-1: nonzero offsets are canonicalized on the model itself."""
+    offset_prov = _prov(
+        observed_at="2026-03-15T14:00:00+03:00",  # = 11:00 UTC
+        fetched_at="2026-03-15T14:00:10+03:00",
+    )
+    assert offset_prov.observed_at == "2026-03-15T11:00:00+00:00"
+    assert offset_prov.fetched_at == "2026-03-15T11:00:10+00:00"
+    with pytest.raises(ValidationError):
+        _prov(observed_at="2026-03-15T06:00:00", fetched_at="2026-03-15T06:00:05")
+
+
+def test_fetched_after_cutoff_hidden_in_snapshot_rebuild(tmp_path) -> None:
+    """P0-1: warehouse-level boundary flows into the snapshot."""
+    wh = _seeded_warehouse(tmp_path)
+    wh.record_observation(
+        entity_type="team",
+        entity_id="chelsea",
+        feature_key="elo",
+        observed_at="2026-03-15T06:00:00+00:00",
+        provider="clubelo",
+        provider_entity_id="CHE",
+        fetched_at="2026-03-15T13:00:00+00:00",  # acquired after cutoff
+        provider_updated_at=None,
+        source_status="fresh",
+        raw_payload_hash="sha256:" + "7" * 64,
+        value_json="1775",
+    )
+    snap = build_snapshot_from_warehouse(wh, FX, CUTOFF)
+    assert snap.away.elo is None  # hindsight value invisible
+    wh.close()
+
+
+def test_schema_version_locked_to_v1() -> None:
+    """P0-2: a v1 model can never carry schema_version=2."""
+    payload = finalize_snapshot(_snapshot()).model_dump(mode="json")
+    payload["schema_version"] = 2
+    with pytest.raises(ValidationError):
+        FootballFeatureSnapshotV1.model_validate(payload)
+
+
+def test_tampered_snapshot_hash_rejected() -> None:
+    """P0-2: keep the old hash after editing the payload -> fail closed."""
+    finalized = finalize_snapshot(_snapshot())
+    payload = finalized.model_dump(mode="json")
+    payload["home"]["team_id"] = "tottenham"  # tamper, hash untouched
+    with pytest.raises(ValidationError, match="mismatch"):
+        FootballFeatureSnapshotV1.model_validate(payload)
+
+
+def test_load_snapshot_tamper_fail_closed(tmp_path: Path) -> None:
+    """P0-2: the canonical loader refuses tampered artifacts and
+    unfinalized (hash-less) payloads alike."""
+    finalized = finalize_snapshot(_snapshot())
+    path = write_snapshot_artifact(
+        finalized, runs_dir=tmp_path / "runs", run_id="r1",
+        candidate_key="k",
+    )
+    loaded = load_football_snapshot(path)
+    assert loaded.snapshot_hash == finalized.snapshot_hash
+    # tamper the artifact bytes, keep the recorded hash
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw["home"]["team_id"] = "tottenham"
+    tampered = tmp_path / "tampered.json"
+    tampered.write_text(json.dumps(raw), encoding="utf-8")
+    with pytest.raises(ValidationError, match="mismatch"):
+        load_football_snapshot(tampered)
+    # unfinalized payload (snapshot_hash=None) is not loadable evidence
+    with pytest.raises(ValueError, match="snapshot_hash"):
+        load_football_snapshot(_snapshot().model_dump(mode="json"))
+
+
+def test_artifact_writer_immutable_and_idempotent(tmp_path: Path) -> None:
+    """P0-2: same bytes -> NOOP; different bytes -> refuse overwrite."""
+    finalized = finalize_snapshot(_snapshot())
+    kwargs = dict(runs_dir=tmp_path / "runs", run_id="r1", candidate_key="k")
+    p1 = write_snapshot_artifact(finalized, **kwargs)
+    first_stat = p1.stat()
+    p2 = write_snapshot_artifact(finalized, **kwargs)  # idempotent NOOP
+    assert p1 == p2 and p1.read_bytes() == p2.read_bytes()
+    assert p1.stat().st_mtime_ns == first_stat.st_mtime_ns  # untouched
+    # a different snapshot (different cutoff) must NOT overwrite it
+    other = finalize_snapshot(
+        _snapshot(
+            as_of="2026-03-15T12:30:00+00:00",
+            decision_cutoff_at="2026-03-15T12:30:00+00:00",
+        )
+    )
+    with pytest.raises(SnapshotArtifactConflictError):
+        write_snapshot_artifact(other, **kwargs)
+    # original evidence intact
+    assert load_football_snapshot(p1).snapshot_hash == finalized.snapshot_hash
+
+
+def test_status_must_match_provenance_source_status() -> None:
+    """P1-1: fresh-looking value on fetch_failed provenance -> rejected."""
+    with pytest.raises(ValidationError, match="source_status"):
+        FeatureValue(
+            value=1842,
+            status="fresh",
+            provenance=_prov(status="fetch_failed"),
+        )
+    # the mirrored direction is rejected too
+    with pytest.raises(ValidationError, match="source_status"):
+        FeatureValue(
+            value=None,
+            status="fetch_failed",
+            provenance=_prov(status="fresh"),
+        )
+
+
+@pytest.mark.parametrize("bad_hash", ["md5:abcd", "sha256:xyz", "", "a" * 72])
+def test_hash_format_locked(bad_hash: str) -> None:
+    """P1-2: raw_payload_hash / snapshot_hash are sha256:<64 hex>."""
+    with pytest.raises(ValidationError):
+        Provenance(
+            provider="clubelo",
+            provider_entity_id="ARS",
+            observed_at="2026-03-15T06:00:00+00:00",
+            fetched_at="2026-03-15T06:00:05+00:00",
+            provider_updated_at=None,
+            source_status="fresh",
+            raw_payload_hash=bad_hash,
+        )
+    payload = finalize_snapshot(_snapshot()).model_dump(mode="json")
+    payload["snapshot_hash"] = bad_hash
+    with pytest.raises(ValidationError):
+        FootballFeatureSnapshotV1.model_validate(payload)
+
+
+def test_snapshot_rebuild_uses_kickoff_known_at_cutoff(tmp_path: Path) -> None:
+    """P0-3: historical rebuild pins the kickoff visible at the cutoff,
+    not today's latest value (hermetic across a cross-day reschedule)."""
+    wh = _seeded_warehouse(tmp_path)
+    old = build_snapshot_from_warehouse(wh, FX, CUTOFF)
+    assert old.kickoff_at == KICKOFF
+    RESCHEDULE_SEEN_AT = "2026-03-15T13:00:00+00:00"
+    NEW_KICKOFF = "2026-03-18T15:00:00+00:00"
+    wh.upsert_fixture(
+        FX,
+        "eng.1",
+        NEW_KICKOFF,
+        "arsenal",
+        "chelsea",
+        provider="football-data",
+        provider_fixture_id="2026-03-16-ARS-CHE",
+        provider_observed_at=RESCHEDULE_SEEN_AT,
+        now=RESCHEDULE_SEEN_AT,
+    )
+    # same canonical fixture id, pre-reschedule cutoff -> OLD kickoff
+    old_again = build_snapshot_from_warehouse(wh, FX, CUTOFF)
+    assert old_again.kickoff_at == KICKOFF
+    assert old_again.snapshot_hash == old.snapshot_hash  # byte-identical
+    # post-reschedule cutoff -> NEW kickoff, different hash
+    new = build_snapshot_from_warehouse(
+        wh, FX, "2026-03-16T12:00:00+00:00"
+    )
+    assert new.kickoff_at == NEW_KICKOFF
+    assert new.snapshot_hash != old.snapshot_hash
+    wh.close()
 
 
 # --- 3. unavailable / stale / fetch_failed are legal explicit states ------

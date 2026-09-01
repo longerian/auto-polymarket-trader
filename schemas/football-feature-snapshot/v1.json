@@ -1,5 +1,5 @@
 {
-  "schema_hash": "sha256:6a2a992dec38a9f6e17972e5d46d9a9c6e4ed7b6262fbdfdbf95d35c59b3a42b",
+  "schema_hash": "sha256:94cba85e5eca07af8c191a9e795a4dc8e34619d190ab2918b89dfaf9ef93cb61",
   "json_schema": {
     "$defs": {
       "FeatureValue": {
@@ -92,7 +92,7 @@
           },
           "raw_payload_hash": {
             "description": "sha256:<hex> of the raw provider payload",
-            "minLength": 8,
+            "pattern": "^sha256:[0-9a-f]{64}$",
             "title": "Raw Payload Hash",
             "type": "string"
           }
@@ -173,6 +173,7 @@
     "description": "Frozen pre-decision fundamental context for ONE fixture.",
     "properties": {
       "schema_version": {
+        "const": 1,
         "default": 1,
         "title": "Schema Version",
         "type": "integer"
@@ -229,6 +230,7 @@
       "snapshot_hash": {
         "anyOf": [
           {
+            "pattern": "^sha256:[0-9a-f]{64}$",
             "type": "string"
           },
           {
@@ -271,6 +273,21 @@
         "constraint": "snapshot_hash = sha256(canonical(payload|hash=null))",
         "enforced_by": "football_snapshot_hash",
         "message": "snapshot is rebuildable from fixture + cutoff (#138)"
+      },
+      "acquisition_boundary": {
+        "constraint": "observed_at <= decision_cutoff_at AND fetched_at <= decision_cutoff_at (canonical UTC)",
+        "enforced_by": "FootballFeatureSnapshotV1._point_in_time_and_provenance + FootballWarehouse.observation_as_of",
+        "message": "facts fetched after the cutoff did not exist for the system at decision time (PR #140 P0-1)"
+      },
+      "hash_verified_on_load": {
+        "constraint": "snapshot_hash (when set) == recomputed hash",
+        "enforced_by": "FootballFeatureSnapshotV1._hash_integrity",
+        "message": "tampered artifacts fail closed (PR #140 P0-2)"
+      },
+      "status_provenance_agreement": {
+        "constraint": "FeatureValue.status == provenance.source_status",
+        "enforced_by": "FeatureValue._null_value_when_unknown",
+        "message": "self-contradictory artifacts are rejected (PR #140 P1)"
       }
     }
   }

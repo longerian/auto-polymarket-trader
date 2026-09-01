@@ -38,10 +38,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import uuid
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
 from pydantic import (
+    AfterValidator,
     BaseModel,
     ConfigDict,
     Field,
@@ -49,6 +52,7 @@ from pydantic import (
     model_validator,
 )
 
+from trader.football.timeutil import canonical_utc, to_utc
 from trader.provenance import REPO_ROOT
 
 #: Snapshot contract version (immutable once merged; add v2 alongside).
@@ -63,7 +67,26 @@ FOOTBALL_SNAPSHOT_DIR = "schemas/football-feature-snapshot"
 SourceStatus = Literal["fresh", "stale", "unavailable", "fetch_failed"]
 
 #: Canonical JSON encoding for hashing (byte-stable across runs).
-Iso = Annotated[str, StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}T")]
+
+
+def _canonicalize_ts(value: str) -> str:
+    return canonical_utc(value)
+
+
+#: Every timestamp field is timezone-aware and normalized to canonical
+#: UTC at validation time (P0-1): no naive instants, no mixed offsets,
+#: and string order == chronological order for the stored form.
+Iso = Annotated[
+    str,
+    StringConstraints(pattern=r"^\d{4}-\d{2}-\d{2}T"),
+    AfterValidator(_canonicalize_ts),
+]
+
+#: Hash fields are locked to the actual digest format (P1-2):
+#: ``sha256:<64 lowercase hex>`` — not just any non-empty string.
+Sha256Hash = Annotated[
+    str, StringConstraints(pattern=r"^sha256:[0-9a-f]{64}$")
+]
 
 
 class Provenance(BaseModel):
@@ -85,8 +108,7 @@ class Provenance(BaseModel):
     fetched_at: Iso
     provider_updated_at: Iso | None = None
     source_status: SourceStatus
-    raw_payload_hash: str = Field(
-        min_length=8,
+    raw_payload_hash: Sha256Hash = Field(
         description="sha256:<hex> of the raw provider payload",
     )
 
@@ -122,6 +144,15 @@ class FeatureValue(BaseModel):
                 f"status={self.status!r} must carry value=null, not "
                 f"{self.value!r} (issue #126: never fake knowledge)"
             )
+        # P1-1 (PR #140 review): the value-level status and the
+        # provenance-level source_status must agree — a fresh-looking
+        # payload riding a fetch_failed provenance (or vice versa) is a
+        # self-contradictory artifact and is rejected.
+        if self.status != self.provenance.source_status:
+            raise ValueError(
+                f"status={self.status!r} disagrees with "
+                f"provenance.source_status={self.provenance.source_status!r}"
+            )
         return self
 
 
@@ -142,7 +173,7 @@ class FootballFeatureSnapshotV1(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    schema_version: int = FOOTBALL_SNAPSHOT_CONTRACT_VERSION
+    schema_version: Literal[1] = FOOTBALL_SNAPSHOT_CONTRACT_VERSION
     fixture_id: str = Field(min_length=1)
     competition: str = Field(min_length=1)
     kickoff_at: Iso
@@ -154,7 +185,7 @@ class FootballFeatureSnapshotV1(BaseModel):
     away: TeamFeatures
     weather: FeatureValue | None = None
     sources: list[Provenance] = Field(default_factory=list)
-    snapshot_hash: str | None = Field(
+    snapshot_hash: Sha256Hash | None = Field(
         default=None,
         description="sha256 over canonical JSON of this payload with "
         "snapshot_hash nulled; set by the builder, verified on load",
@@ -164,20 +195,51 @@ class FootballFeatureSnapshotV1(BaseModel):
 
     @model_validator(mode="after")
     def _point_in_time_and_provenance(self) -> "FootballFeatureSnapshotV1":
-        cutoff = self.decision_cutoff_at
+        cutoff = to_utc(self.decision_cutoff_at)
         for prov in self._all_provenance():
-            if prov.observed_at > cutoff:
+            if to_utc(prov.observed_at) > cutoff:
                 raise ValueError(
                     "point-in-time violation: provenance observed_at "
-                    f"{prov.observed_at} > decision_cutoff_at {cutoff} "
+                    f"{prov.observed_at} > decision_cutoff_at "
+                    f"{self.decision_cutoff_at} "
                     "(issue #126 §六: hindsight facts are forbidden)"
                 )
-            if prov.observed_at > prov.fetched_at:
+            # P0-1: system-knowledge hard boundary. ``observed_at`` is
+            # when the fact became knowable; ``fetched_at`` is when WE
+            # actually acquired it. A fact fetched after the cutoff did
+            # not exist for us at decision time — no hindsight backfill
+            # even when the provider stamped the fact itself earlier
+            # (``provider_updated_at`` stays pure provenance).
+            if to_utc(prov.fetched_at) > cutoff:
+                raise ValueError(
+                    "point-in-time violation: provenance fetched_at "
+                    f"{prov.fetched_at} > decision_cutoff_at "
+                    f"{self.decision_cutoff_at} "
+                    "(system acquired this fact after the cutoff)"
+                )
+            if to_utc(prov.observed_at) > to_utc(prov.fetched_at):
                 raise ValueError(
                     f"provenance observed_at {prov.observed_at} > "
                     f"fetched_at {prov.fetched_at} (we cannot have "
                     "observed a fact before fetching it)"
                 )
+        return self
+
+    @model_validator(mode="after")
+    def _hash_integrity(self) -> "FootballFeatureSnapshotV1":
+        # P0-2: tamper fail-closed. A snapshot carrying a snapshot_hash
+        # that does not match the recomputed canonical hash can never
+        # validate — the evidence chain is verified on every load, not
+        # only when it was written.
+        if (
+            self.snapshot_hash is not None
+            and self.snapshot_hash != football_snapshot_hash(self)
+        ):
+            raise ValueError(
+                "snapshot_hash mismatch: payload does not hash to its "
+                f"recorded digest {self.snapshot_hash!r} "
+                "(tampered or corrupted artifact, fail-closed)"
+            )
         return self
 
     def _all_provenance(self) -> list[Provenance]:
@@ -338,6 +400,26 @@ RUNTIME_ONLY_CONSTRAINTS: dict[str, dict[str, str]] = {
         "enforced_by": "football_snapshot_hash",
         "message": "snapshot is rebuildable from fixture + cutoff (#138)",
     },
+    "acquisition_boundary": {
+        "constraint": "observed_at <= decision_cutoff_at AND "
+        "fetched_at <= decision_cutoff_at (canonical UTC)",
+        "enforced_by": (
+            "FootballFeatureSnapshotV1._point_in_time_and_provenance "
+            "+ FootballWarehouse.observation_as_of"
+        ),
+        "message": "facts fetched after the cutoff did not exist for "
+        "the system at decision time (PR #140 P0-1)",
+    },
+    "hash_verified_on_load": {
+        "constraint": "snapshot_hash (when set) == recomputed hash",
+        "enforced_by": "FootballFeatureSnapshotV1._hash_integrity",
+        "message": "tampered artifacts fail closed (PR #140 P0-2)",
+    },
+    "status_provenance_agreement": {
+        "constraint": "FeatureValue.status == provenance.source_status",
+        "enforced_by": "FeatureValue._null_value_when_unknown",
+        "message": "self-contradictory artifacts are rejected (PR #140 P1)",
+    },
 }
 
 
@@ -365,7 +447,7 @@ def football_snapshot_path(
 #: Immutable version -> canonical hash registry (add-only, #108 R1).
 #: v1 registered at first generation (Phase A); immutable from merge.
 FOOTBALL_SNAPSHOT_HASHES: dict[int, str] = {
-    1: "sha256:6a2a992dec38a9f6e17972e5d46d9a9c6e4ed7b6262fbdfdbf95d35c59b3a42b",
+    1: "sha256:94cba85e5eca07af8c191a9e795a4dc8e34619d190ab2918b89dfaf9ef93cb61",
 }
 
 
@@ -414,6 +496,17 @@ def build_snapshot_from_warehouse(
     if fixture is None:
         raise KeyError(f"unknown fixture {fixture_id!r} in warehouse")
 
+    # P0-3: kickoff is a point-in-time fact. The rebuild uses the
+    # kickoff as it was KNOWN at the cutoff (latest revision observed
+    # at or before it), never today's latest value — a historical
+    # cutoff must reproduce the pre-reschedule world.
+    kickoff_at = warehouse.kickoff_as_of(fixture_id, decision_cutoff_at)
+    if kickoff_at is None:
+        raise KeyError(
+            f"no kickoff revision visible for fixture {fixture_id!r} "
+            f"at cutoff {decision_cutoff_at!r}"
+        )
+
     def _team_block(team_id: str) -> TeamFeatures:
         kwargs: dict[str, Any] = {"team_id": team_id}
         for key in _TEAM_FEATURE_ORDER:
@@ -436,7 +529,7 @@ def build_snapshot_from_warehouse(
     snapshot = FootballFeatureSnapshotV1(
         fixture_id=fixture_id,
         competition=fixture["competition_id"],
-        kickoff_at=fixture["kickoff_at"],
+        kickoff_at=kickoff_at,
         as_of=decision_cutoff_at,
         decision_cutoff_at=decision_cutoff_at,
         home=_team_block(fixture["home_team_id"]),
@@ -461,10 +554,20 @@ def write_snapshot_artifact(
     run_id: str,
     candidate_key: str,
 ) -> Path:
-    """Write the frozen snapshot artifact (canonical JSON).
+    """Write the frozen snapshot artifact (canonical JSON, immutable).
 
     Target layout (issue #126 §三):
     ``<runs_dir>/<run_id>/context/<candidate_key>-football-v1.json``.
+
+    P0-2 semantics — the writer is immutable + idempotent:
+
+    - artifact does not exist → atomic create (temp file + ``link``);
+    - artifact exists with byte-identical content → NOOP (idempotent
+      rebuild of the same (fixture, cutoff) evidence);
+    - artifact exists with different content → refused
+      (:class:`SnapshotArtifactConflictError`); run evidence can never
+      be silently overwritten.
+
     Phase A only — nothing wires this into production research
     ``input_refs`` (that is Phase D behind the #138 Stage 4 gate).
     """
@@ -474,10 +577,71 @@ def write_snapshot_artifact(
         / "context"
         / f"{candidate_key}-football-v{FOOTBALL_SNAPSHOT_CONTRACT_VERSION}.json"
     )
+    payload_bytes = (
+        canonical_json(snapshot.model_dump(mode="json")) + "\n"
+    ).encode("utf-8")
+    if destination.exists():
+        existing = destination.read_bytes()
+        if existing == payload_bytes:
+            return destination  # idempotent NOOP — same evidence
+        raise SnapshotArtifactConflictError(
+            f"refusing to overwrite existing snapshot artifact "
+            f"{destination}: stored bytes differ from the new payload "
+            "(snapshot artifacts are immutable evidence)"
+        )
     destination.parent.mkdir(parents=True, exist_ok=True)
-    payload = snapshot.model_dump(mode="json")
-    destination.write_text(canonical_json(payload) + "\n", encoding="utf-8")
+    # Atomic create-without-overwrite: write a private temp file, then
+    # hard-link it into place (link fails if the destination appeared
+    # concurrently; we then re-check bytes instead of clobbering).
+    tmp = destination.parent / (
+        f".{destination.name}.tmp-{os.getpid()}-{uuid.uuid4().hex}"
+    )
+    tmp.write_bytes(payload_bytes)
+    try:
+        try:
+            os.link(tmp, destination)
+        except FileExistsError:
+            existing = destination.read_bytes()
+            if existing != payload_bytes:
+                raise SnapshotArtifactConflictError(
+                    f"refusing to overwrite existing snapshot artifact "
+                    f"{destination}: stored bytes differ from the new "
+                    "payload (snapshot artifacts are immutable evidence)"
+                )
+    finally:
+        tmp.unlink(missing_ok=True)
     return destination
+
+
+class SnapshotArtifactConflictError(RuntimeError):
+    """Raised when an immutable snapshot artifact would be overwritten."""
+
+
+def load_football_snapshot(
+    source: dict[str, Any] | str | Path,
+) -> FootballFeatureSnapshotV1:
+    """Canonical loader/validator for snapshot artifacts (P0-2).
+
+    Accepts an already-parsed payload, a JSON string, or a path to a
+    canonical artifact file. Validation is fail-closed on every axis
+    enforced by the model: timezone-aware canonical-UTC point-in-time
+    boundaries, explicit statuses, market-blindness, v1 schema lock and
+    — critically — ``snapshot_hash`` must equal the recomputed
+    canonical hash, so a tampered artifact can never load.
+    """
+    if isinstance(source, (str, Path)):
+        text = Path(source).read_text(encoding="utf-8")
+        data = json.loads(text)
+    else:
+        data = source
+    if not isinstance(data, dict):
+        raise ValueError("snapshot payload must be a JSON object")
+    if data.get("snapshot_hash") is None:
+        raise ValueError(
+            "snapshot artifacts must carry a snapshot_hash "
+            "(unfinalized snapshots cannot be loaded as evidence)"
+        )
+    return FootballFeatureSnapshotV1.model_validate(data)
 
 
 __all__ = [
@@ -491,6 +655,8 @@ __all__ = [
     "FootballFeatureSnapshotV1",
     "Provenance",
     "RUNTIME_ONLY_CONSTRAINTS",
+    "Sha256Hash",
+    "SnapshotArtifactConflictError",
     "SourceStatus",
     "build_snapshot_from_warehouse",
     "canonical_json",
@@ -499,6 +665,7 @@ __all__ = [
     "football_schema_hash",
     "football_snapshot_hash",
     "football_snapshot_path",
+    "load_football_snapshot",
     "validate_no_market_leakage",
     "write_snapshot_artifact",
 ]

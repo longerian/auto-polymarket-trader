@@ -29,7 +29,9 @@ from trader.football.warehouse import (
     FOOTBALL_DB_ENV,
     FOOTBALL_WAREHOUSE_SCHEMA_VERSION,
     FootballWarehouse,
+    KickoffRevisionDriftError,
     LiveFootballDatabaseAccessError,
+    SnapshotAuditDriftError,
     backup_football_database,
     default_football_db_path,
     resolve_football_db_path,
@@ -38,7 +40,7 @@ from trader.football.warehouse import (
 NOW = "2026-03-14T12:00:00+00:00"
 CUTOFF = "2026-03-15T12:00:00+00:00"
 KICKOFF = "2026-03-16T15:00:00+00:00"
-FX = canonical_fixture_id("eng.1", "2026-03-16", "arsenal", "chelsea")
+FX = canonical_fixture_id("eng.1", "arsenal", "chelsea")
 
 
 @pytest.fixture()
@@ -78,14 +80,17 @@ def test_normalize_and_canonical_ids() -> None:
     assert normalize_name("Manchester  Ünited") == "manchester-united"
     assert canonical_competition_id("ENG", 1) == "eng.1"
     assert canonical_team_id("Arsenal FC") == "arsenal-fc"
+    # P0-3: kickoff is NOT part of the canonical fixture identity —
+    # reschedules never mint a new id.
     assert (
-        canonical_fixture_id("eng.1", "2026-03-16", "arsenal", "chelsea")
-        == "fx-eng-1-20260316-arsenal-vs-chelsea"
+        canonical_fixture_id("eng.1", "arsenal", "chelsea")
+        == "fx-eng-1-arsenal-vs-chelsea"
+    )
+    assert "20260316" not in canonical_fixture_id(
+        "eng.1", "arsenal", "chelsea"
     )
     with pytest.raises(ValueError):
         canonical_competition_id("eng", 0)
-    with pytest.raises(ValueError):
-        canonical_fixture_id("eng.1", "16-03-2026", "a", "b")
 
 
 def test_same_match_different_providers_one_identity(tmp_path) -> None:
@@ -253,6 +258,244 @@ def test_snapshot_audit_idempotent(tmp_path) -> None:
         wh.snapshot_hash_for(FX, CUTOFF) == "sha256:" + "e" * 64
     )
     assert wh.snapshot_hash_for(FX, NOW) is None
+    wh.close()
+
+
+# --- PR #140 review regressions (P0-1 / P0-2 / P0-3 / P1) ---------------
+
+
+def test_fetched_after_cutoff_invisible(tmp_path) -> None:
+    """P0-1: provider stamped the fact early, system fetched it late.
+
+    observed_at 06:00 <= cutoff 12:00, but fetched_at 13:00 > cutoff —
+    the fact did not exist for the system at decision time and must be
+    invisible to the historical replay.
+    """
+    wh = _seeded(tmp_path)
+    wh.record_observation(
+        entity_type="team",
+        entity_id="chelsea",
+        feature_key="elo",
+        observed_at="2026-03-15T06:00:00+00:00",
+        provider="clubelo",
+        provider_entity_id="CHE",
+        fetched_at="2026-03-15T13:00:00+00:00",  # after cutoff
+        provider_updated_at="2026-03-15T06:00:00+00:00",
+        source_status="fresh",
+        raw_payload_hash="sha256:" + "f" * 64,
+        value_json="1775",
+    )
+    assert (
+        wh.observation_as_of(
+            entity_type="team",
+            entity_id="chelsea",
+            feature_key="elo",
+            cutoff_at=CUTOFF,
+        )
+        is None
+    )
+    # a later cutoff DOES see it (it is not deleted, just not yet known)
+    assert (
+        wh.observation_as_of(
+            entity_type="team",
+            entity_id="chelsea",
+            feature_key="elo",
+            cutoff_at="2026-03-15T14:00:00+00:00",
+        )["value_json"]
+        == "1775"
+    )
+    wh.close()
+
+
+def test_nonzero_utc_offset_cannot_bypass_pit(tmp_path) -> None:
+    """P0-1: mixed-offset ISO lexicographic order != real UTC order.
+
+    - ``14:00+03:00`` (= 11:00 UTC, before cutoff) sorts AFTER the
+      cutoff string lexicographically -> naive compare would hide it;
+    - ``09:00-05:00`` (= 14:00 UTC, after cutoff) sorts BEFORE the
+      cutoff string -> naive compare would leak it.
+    Both must be classified by their true UTC instants.
+    """
+    wh = _seeded(tmp_path)
+    wh.record_observation(
+        entity_type="team",
+        entity_id="arsenal",
+        feature_key="elo",
+        observed_at="2026-03-15T14:00:00+03:00",  # 11:00 UTC <= cutoff
+        fetched_at="2026-03-15T14:00:00+03:00",
+        provider="clubelo",
+        provider_entity_id="ARS",
+        provider_updated_at=None,
+        source_status="fresh",
+        raw_payload_hash="sha256:" + "1" * 64,
+        value_json="1844",
+    )
+    wh.record_observation(
+        entity_type="team",
+        entity_id="chelsea",
+        feature_key="elo",
+        observed_at="2026-03-15T09:00:00-05:00",  # 14:00 UTC > cutoff
+        fetched_at="2026-03-15T09:00:00-05:00",
+        provider="clubelo",
+        provider_entity_id="CHE",
+        provider_updated_at=None,
+        source_status="fresh",
+        raw_payload_hash="sha256:" + "2" * 64,
+        value_json="1777",
+    )
+    visible = wh.observation_as_of(
+        entity_type="team",
+        entity_id="arsenal",
+        feature_key="elo",
+        cutoff_at=CUTOFF,
+    )
+    assert visible is not None and visible["value_json"] == "1844"
+    assert (
+        wh.observation_as_of(
+            entity_type="team",
+            entity_id="chelsea",
+            feature_key="elo",
+            cutoff_at=CUTOFF,
+        )
+        is None
+    )
+    # canonical-UTC storage: mixed offsets never reach the tables raw
+    assert visible["observed_at"] == "2026-03-15T11:00:00+00:00"
+    wh.close()
+
+
+def test_naive_timestamp_rejected(tmp_path) -> None:
+    """P0-1: timezone-naive instants have no PIT meaning -> rejected."""
+    wh = _seeded(tmp_path)
+    with pytest.raises(ValueError, match="timezone-aware"):
+        wh.record_observation(
+            entity_type="team",
+            entity_id="arsenal",
+            feature_key="elo",
+            observed_at="2026-03-15T06:00:00",  # naive
+            provider="clubelo",
+            provider_entity_id="ARS",
+            fetched_at="2026-03-15T06:00:05",
+            provider_updated_at=None,
+            source_status="fresh",
+            raw_payload_hash="sha256:" + "a" * 64,
+            value_json=None,
+        )
+    wh.close()
+
+
+def test_snapshot_audit_drift_rejected(tmp_path) -> None:
+    """P0-2: same (fixture, cutoff) must always map to the same hash.
+
+    Identical re-record is an idempotent NOOP; any hash or path drift
+    raises instead of silently rewriting audit evidence.
+    """
+    wh = _seeded(tmp_path)
+    kwargs = dict(
+        canonical_fixture_id=FX,
+        decision_cutoff_at=CUTOFF,
+        snapshot_hash="sha256:" + "e" * 64,
+        artifact_path="runs/r1/context/x.json",
+        now=NOW,
+    )
+    wh.record_snapshot(**kwargs)
+    wh.record_snapshot(**kwargs)  # idempotent NOOP
+    assert wh.snapshot_hash_for(FX, CUTOFF) == "sha256:" + "e" * 64
+    with pytest.raises(SnapshotAuditDriftError, match="drift"):
+        wh.record_snapshot(
+            **kwargs | {"snapshot_hash": "sha256:" + "9" * 64}
+        )
+    with pytest.raises(SnapshotAuditDriftError, match="drift"):
+        wh.record_snapshot(
+            **kwargs | {"artifact_path": "runs/r2/context/x.json"}
+        )
+    # the original audit row survived untouched
+    assert wh.snapshot_hash_for(FX, CUTOFF) == "sha256:" + "e" * 64
+    wh.close()
+
+
+def test_fixture_alias_immutable_and_resolvable(tmp_path) -> None:
+    """P0-3: provider fixture alias binding (same rules as teams)."""
+    wh = _seeded(tmp_path)
+    wh.alias_fixture("football-data", "m1", FX)
+    wh.alias_fixture("api-football", "9001", FX)
+    assert wh.resolve_fixture("football-data", "m1") == FX
+    assert wh.resolve_fixture("api-football", "9001") == FX
+    assert wh.resolve_fixture("unknown", "m1") is None
+    with pytest.raises(ValueError, match="refusing re-alias"):
+        wh.alias_fixture("football-data", "m1", "fx-eng-1-chelsea-vs-arsenal")
+    wh.close()
+
+
+def test_competition_alias_accessors(tmp_path) -> None:
+    """P1-3: competition alias claim closed with accessor + immutability."""
+    wh = _seeded(tmp_path)
+    wh.alias_competition("football-data", "PL", "eng.1")
+    wh.alias_competition("api-football", "39", "eng.1")
+    assert wh.resolve_competition("football-data", "PL") == "eng.1"
+    assert wh.resolve_competition("api-football", "39") == "eng.1"
+    assert wh.resolve_competition("football-data", "unknown") is None
+    with pytest.raises(ValueError, match="refusing re-alias"):
+        wh.alias_competition("football-data", "PL", "esp.1")
+    wh.close()
+
+
+def test_kickoff_point_in_time_rebuild_across_reschedule(tmp_path) -> None:
+    """P0-3: reschedule keeps identity, kickoff is a versioned PIT fact.
+
+    One provider fixture, kickoff moved across days. The canonical id
+    never changes; an old-cutoff rebuild sees the OLD kickoff, a
+    post-reschedule cutoff sees the NEW one — hermetic, no snapshot
+    rebuild ever reads today's latest kickoff for a historical cutoff.
+    """
+    wh = _seeded(tmp_path)
+    wh.alias_fixture("football-data", "m1", FX)
+    NEW_KICKOFF = "2026-03-18T15:00:00+00:00"
+    OLD_CUTOFF = CUTOFF  # 2026-03-15T12:00Z, before the reschedule
+    RESCHEDULE_SEEN_AT = "2026-03-15T13:00:00+00:00"
+    NEW_CUTOFF = "2026-03-16T12:00:00+00:00"
+
+    # pre-reschedule: old cutoff sees the original kickoff
+    assert wh.kickoff_as_of(FX, OLD_CUTOFF) == KICKOFF
+
+    # the same provider fixture is rescheduled across days
+    wh.upsert_fixture(
+        FX,
+        "eng.1",
+        NEW_KICKOFF,
+        "arsenal",
+        "chelsea",
+        provider="football-data",
+        provider_fixture_id="m1",
+        provider_observed_at=RESCHEDULE_SEEN_AT,
+        now=RESCHEDULE_SEEN_AT,
+    )
+    # identity stable, latest operational value updated
+    assert wh.get_fixture(FX)["kickoff_at"] == NEW_KICKOFF
+    # historical cutoff still rebuilds the pre-reschedule world
+    assert wh.kickoff_as_of(FX, OLD_CUTOFF) == KICKOFF
+    # post-reschedule cutoff sees the new kickoff
+    assert wh.kickoff_as_of(FX, NEW_CUTOFF) == NEW_KICKOFF
+    # the provider alias still resolves to the same canonical id
+    assert wh.resolve_fixture("football-data", "m1") == FX
+    wh.close()
+
+
+def test_kickoff_revision_drift_rejected(tmp_path) -> None:
+    """P0-3: same acquisition instant cannot claim two kickoffs."""
+    wh = _seeded(tmp_path)
+    with pytest.raises(KickoffRevisionDriftError):
+        wh.upsert_fixture(
+            FX,
+            "eng.1",
+            "2026-03-17T15:00:00+00:00",  # different kickoff...
+            "arsenal",
+            "chelsea",
+            provider="football-data",
+            provider_fixture_id="m1",
+            provider_observed_at=NOW,  # ...at the same observed instant
+            now=NOW,
+        )
     wh.close()
 
 
