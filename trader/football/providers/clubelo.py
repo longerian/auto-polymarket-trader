@@ -98,10 +98,13 @@ def _normalize_clubelo_rows(
 
     Elo is a float (provider publishes e.g. ``1950.37``; integer
     truncation loses precision). ``Rank``/``Level`` are optional in
-    provider semantics and may be absent/blank. Any malformed value
-    raises :class:`ProviderDataError` — provider-scoped, fail-closed,
-    raised BEFORE a single warehouse write so a bad row can never
-    leave a half-committed batch behind.
+    provider semantics and may be absent/blank OR the literal string
+    ``"None"`` — the provider's real missing-value format (the
+    maintained soccerdata client maps ``"None"`` to NaN before
+    casting; re-review 5494972393 P0-3 residual). Any other malformed
+    value raises :class:`ProviderDataError` — provider-scoped,
+    fail-closed, raised BEFORE a single warehouse write so a bad row
+    can never leave a half-committed batch behind.
     """
     normalized: list[dict] = []
     for row in rows:
@@ -109,10 +112,10 @@ def _normalize_clubelo_rows(
         try:
             value = {"elo": float(row["Elo"].strip())}
             rank = (row.get("Rank") or "").strip()
-            if rank:
+            if rank and rank != "None":
                 value["rank"] = int(rank)
             level = (row.get("Level") or "").strip()
-            if level:
+            if level and level != "None":
                 value["level"] = int(level)
         except ValueError as exc:
             raise ProviderDataError(

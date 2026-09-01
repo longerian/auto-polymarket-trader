@@ -21,11 +21,17 @@ Keyless JSON endpoints:
   ``historical=True``).
 
 PIT guarantees (single run): the response's ``hourly.time[0]`` IS the
-run's initialisation instant (verified live), so the adapter can —
-and does — verify from the payload alone that the selected forecast
-was issued at/before the decision cutoff; the observation value
-stamps ``model_run_issued_at`` so downstream evidence shows exactly
-which run produced it.
+run's initialisation instant (verified live). But initialisation is
+NOT public availability (re-review 5494972393 P0-2): per the official
+Single Runs docs, ``run=`` is the model initialisation time and global
+models typically need 4-6 hours of computation/distribution before a
+run is publicly accessible; exact ``last_run_availability_time`` is
+tracked separately on the model-updates/metadata interface and is not
+queryable per historical run. The adapter therefore pins ONE explicit
+model and applies a conservative documented availability lag
+(fail-closed direction) when selecting the PIT run: a run is only
+usable at a decision cutoff once ``initialisation + lag <= cutoff``.
+Real-time forward captures remain honest via ``fetched_at``.
 
 Scope decision: this adapter ingests ONE fixture-venue forecast as an
 append-only ``weather`` fixture observation. The kickoff-hour hourly
@@ -68,6 +74,22 @@ SINGLE_RUNS_URL = "https://single-runs-api.open-meteo.com/v1/forecast"
 #: Canonical model initialisation hours (UTC) used by the global
 #: models behind the default Open-Meteo blend.
 MODEL_RUN_INIT_HOURS = (0, 6, 12, 18)
+
+#: P0-2 (re-review 5494972393): the explicitly pinned weather model.
+#: GFS initialises at 00/06/12/18 UTC — matching
+#: ``MODEL_RUN_INIT_HOURS`` — so the run grid and the pin agree.
+WEATHER_MODEL = "gfs_seamless"
+
+#: P0-2 (re-review 5494972393): conservative availability lag applied
+#: between a run's initialisation and when it is publicly accessible.
+#: Open-Meteo's Single Runs docs state global models typically need
+#: 4-6 hours of computation/distribution after initialisation; exact
+#: per-run ``last_run_availability_time`` lives on the model-updates
+#: interface and cannot be proven for historical runs, so we take the
+#: documented upper bound (6h) — the fail-closed direction: we may
+#: miss the freshest run, but never claim one that was not yet
+#: publicly available at the decision cutoff.
+MODEL_RUN_AVAILABILITY_LAG_HOURS = 6.0
 
 _HOURLY_VARIABLES = (
     "temperature_2m",
@@ -126,11 +148,13 @@ def build_forecast_url(
 
 
 def previous_model_run_instant(decision_cutoff_at: str) -> str:
-    """Latest canonical model run init at/before the cutoff (P0-2).
+    """Latest canonical model run INIT at/before the cutoff.
 
-    Global models initialise at 00/06/12/18 UTC; the forecast a
-    decision at ``cutoff`` could legally see is the latest run whose
-    initialisation is ``<= cutoff``.
+    Pure initialisation arithmetic — this is NOT a public-availability
+    selector (re-review 5494972393 P0-2): a run initialised before the
+    cutoff may still have been computationally/distributionally
+    unavailable at it. PIT selection must use
+    :func:`latest_available_model_run_instant`.
     """
     cutoff = to_utc(canonical_utc(decision_cutoff_at))
     best = None
@@ -144,6 +168,35 @@ def previous_model_run_instant(decision_cutoff_at: str) -> str:
     return best.strftime("%Y-%m-%dT%H:%M")
 
 
+def latest_available_model_run_instant(decision_cutoff_at: str) -> str:
+    """Latest run PUBLICLY AVAILABLE at the cutoff (P0-2 re-review).
+
+    A run counts as available only once
+    ``initialisation + MODEL_RUN_AVAILABILITY_LAG_HOURS <= cutoff``.
+    Fails closed with :class:`ValueError` when no run of the pinned
+    model satisfies the bound (only possible within hours of the very
+    first init in the supported window) — we never manufacture an
+    issuance time from a not-yet-available initialisation.
+    """
+    cutoff = to_utc(canonical_utc(decision_cutoff_at))
+    lag = timedelta(hours=MODEL_RUN_AVAILABILITY_LAG_HOURS)
+    best = None
+    for hour in MODEL_RUN_INIT_HOURS:
+        candidate = cutoff.replace(
+            hour=hour, minute=0, second=0, microsecond=0
+        )
+        if candidate + lag <= cutoff:
+            best = candidate if best is None or candidate > best else best
+    if best is None:
+        raise ValueError(
+            f"no {WEATHER_MODEL} model run is publicly available by "
+            f"cutoff {cutoff.isoformat()} under the documented "
+            f"{MODEL_RUN_AVAILABILITY_LAG_HOURS}h availability lag; "
+            "failing closed instead of manufacturing an issuance time"
+        )
+    return best.strftime("%Y-%m-%dT%H:%M")
+
+
 def build_pit_forecast_url(
     latitude: float,
     longitude: float,
@@ -154,12 +207,14 @@ def build_pit_forecast_url(
     """(url, run_init) for the Single Runs PIT forecast (P0-2).
 
     Anchors the replay at an EXPLICIT decision cutoff: the model run
-    selected is the latest canonical init at/before that cutoff, and
-    the horizon covers the kickoff day. The returned URL's ``run``
-    parameter is the issuance anchor the adapter later verifies
+    selected is the latest run of the PINNED model that is PUBLICLY
+    AVAILABLE by that cutoff (initialisation + documented lag <=
+    cutoff — see :func:`latest_available_model_run_instant`), and the
+    horizon covers the kickoff day. The returned URL's ``run``
+    parameter is the initialisation anchor the adapter later verifies
     against the payload's own ``hourly.time[0]``.
     """
-    run_init = previous_model_run_instant(decision_cutoff_at)
+    run_init = latest_available_model_run_instant(decision_cutoff_at)
     kickoff = to_utc(canonical_utc(kickoff_at))
     # Horizon from run init must cover kickoff + slack; the API takes
     # whole forecast_days from the run init.
@@ -169,6 +224,7 @@ def build_pit_forecast_url(
         "longitude": longitude,
         "hourly": ",".join(_HOURLY_VARIABLES),
         "timezone": "UTC",
+        "models": WEATHER_MODEL,
         "run": run_init,
         "forecast_days": max(1, min(days, 16)),
     }
@@ -202,13 +258,18 @@ def parse_forecast_payload(payload_text: str) -> dict:
     return payload
 
 
-def run_issued_at(payload: dict) -> str:
-    """Model-run initialisation instant as claimed by the payload.
+def run_initialised_at(payload: dict) -> str:
+    """Model-run INITIALISATION instant as claimed by the payload.
 
     For Single Runs responses ``hourly.time[0]`` IS the run init (the
     horizon starts at initialisation — verified against the live
-    API). A payload whose horizon does not start at the requested
-    ``run`` is NOT a single-run forecast and is rejected by
+    API). This is deliberately NOT named "issued"/:func:`available`:
+    initialisation is when observations were assimilated, not when
+    the run became publicly accessible (re-review 5494972393 P0-2);
+    availability is governed by
+    :func:`latest_available_model_run_instant`. A payload whose
+    horizon does not start at the requested ``run`` is NOT a
+    single-run forecast and is rejected by
     :func:`pit_weather_at_kickoff`.
     """
     times = payload["hourly"].get("time") or []
@@ -225,18 +286,21 @@ def run_issued_at(payload: dict) -> str:
 def pit_weather_at_kickoff(
     payload: dict, kickoff_at: str, *, decision_cutoff_at: str, run_init: str
 ) -> dict | None:
-    """Kickoff-hour record from a single run issued <= cutoff (P0-2).
+    """Kickoff-hour record from a single run AVAILABLE at cutoff (P0-2).
 
     Fail-closed anti-hindsight guard: the payload's own horizon start
-    must EQUAL the requested run init, and that issuance instant must
-    be ``<= decision_cutoff_at``. A stitched near-actual series (e.g.
-    the historical-forecast-api) does not carry a run anchor at all —
-    any payload that claims issuance after the cutoff, or a different
+    must EQUAL the requested run init, that initialisation instant
+    must be ``<= decision_cutoff_at``, AND — the re-review 5494972393
+    fix — the run must be PUBLICLY AVAILABLE at the cutoff
+    (``initialisation + MODEL_RUN_AVAILABILITY_LAG_HOURS <= cutoff``).
+    A stitched near-actual series (e.g. the historical-forecast-api)
+    does not carry a run anchor at all — any payload that claims
+    initialisation or availability after the cutoff, or a different
     run than requested, is rejected instead of masquerading as a
     decision-time forecast. Returns None when the honest run's horizon
     does not cover the kickoff hour (explicit ``unavailable``).
     """
-    issued = run_issued_at(payload)
+    issued = run_initialised_at(payload)
     requested = canonical_utc(
         datetime.fromisoformat(run_init).replace(tzinfo=UTC).isoformat()
     )
@@ -246,15 +310,29 @@ def pit_weather_at_kickoff(
             f"not at the requested run init {requested}; refusing to "
             "treat a non-single-run series as a decision-time forecast"
         )
-    if issued > canonical_utc(decision_cutoff_at):
+    cutoff_utc = canonical_utc(decision_cutoff_at)
+    if issued > cutoff_utc:
         raise ProviderDataError(
             f"selected model run issued {issued} which is AFTER the "
             f"decision cutoff {decision_cutoff_at}; a forecast cannot "
             "be issued in the future of the decision (hindsight)"
         )
+    available_from = (
+        datetime.fromisoformat(run_init).replace(tzinfo=UTC)
+        + timedelta(hours=MODEL_RUN_AVAILABILITY_LAG_HOURS)
+    )
+    if canonical_utc(available_from.isoformat()) > cutoff_utc:
+        raise ProviderDataError(
+            f"model run initialised {issued} of {WEATHER_MODEL} was not "
+            f"yet publicly available at decision cutoff "
+            f"{decision_cutoff_at} (initialisation + "
+            f"{MODEL_RUN_AVAILABILITY_LAG_HOURS}h documented "
+            "computation/distribution lag); run initialisation time is "
+            "not availability time — refusing hindsight replay"
+        )
     record = weather_at_kickoff(payload, kickoff_at)
     if record is not None:
-        record = {"model_run_issued_at": issued, **record}
+        record = {"model_run_initialised_at": issued, **record}
     return record
 
 
@@ -313,13 +391,13 @@ def ingest_weather_forecast(
 
     PIT replay mode (``decision_cutoff_at`` + ``run_init``, P0-2): the
     payload is verified to be the SINGLE model run initialised at
-    ``run_init <= decision_cutoff_at`` (see
-    :func:`pit_weather_at_kickoff`); ``observed_at`` = the run's
-    issuance instant (when the value became knowable in the world)
-    and the value stamps ``model_run_issued_at``. The Phase A P0-1
-    acquisition boundary still governs replay: the observation is
-    invisible at cutoffs before its ``fetched_at``, so backfilled PIT
-    forecasts cannot leak into historical decisions.
+    ``run_init`` and PUBLICLY AVAILABLE by ``decision_cutoff_at``
+    (see :func:`pit_weather_at_kickoff`); ``observed_at`` = the run's
+    initialisation instant and the value stamps
+    ``model_run_initialised_at``. The Phase A P0-1 acquisition
+    boundary still governs replay: the observation is invisible at
+    cutoffs before its ``fetched_at``, so backfilled PIT forecasts
+    cannot leak into historical decisions.
     """
     text = (
         payload_text
@@ -355,7 +433,7 @@ def ingest_weather_forecast(
             decision_cutoff_at=decision_cutoff_at,
             run_init=run_init,
         )
-        observed_utc = run_issued_at(payload)
+        observed_utc = run_initialised_at(payload)
     else:
         record = weather_at_kickoff(payload, kickoff_utc)
         observed_utc = fetch_utc
@@ -440,18 +518,21 @@ def forecast_date_window(kickoff_at: str) -> tuple[str, str]:
 
 __all__ = [
     "FORECAST_URL",
+    "MODEL_RUN_AVAILABILITY_LAG_HOURS",
     "MODEL_RUN_INIT_HOURS",
     "SINGLE_RUNS_URL",
     "VENUE_COORDINATES",
+    "WEATHER_MODEL",
     "build_forecast_url",
     "build_pit_forecast_url",
     "fetch_forecast_payload",
     "forecast_date_window",
     "ingest_weather_forecast",
+    "latest_available_model_run_instant",
     "parse_forecast_payload",
     "pit_weather_at_kickoff",
     "previous_model_run_instant",
     "record_weather_fetch_failure",
-    "run_issued_at",
+    "run_initialised_at",
     "weather_at_kickoff",
 ]

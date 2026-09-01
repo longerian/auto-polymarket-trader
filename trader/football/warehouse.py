@@ -47,7 +47,13 @@ FOOTBALL_DB_ENV = "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
 #: ``competition_kind`` (league | cup | international); country/tier
 #: become NULLable and are REQUIRED for league kind only — non-league
 #: competitions never carry pseudo country/tier placeholders.
-FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 3
+#: PR #141 re-review 5494972393 P0-1b: v4 is the REAL schema
+#: SSOT — it carries the revision-level kickoff precision contract
+#: (fixture_kickoff_revisions.kickoff_precision). Earlier attempts
+#: shipped the v4 ALTERs while the constant stayed at 3, leaving
+#: migrated DBs re-entering the <4 branch forever and rejecting true
+#: v4 files; the constant and the migration now move together.
+FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 4
 
 #: Local rolling backup retention (issue #126: trader.db-style local
 #: backups, 14-day window, nothing in Git, nothing off-box).
@@ -201,6 +207,14 @@ CREATE TABLE IF NOT EXISTS fixture_kickoff_revisions (
     kickoff_at TEXT NOT NULL,
     observed_at TEXT NOT NULL,
     provider TEXT NOT NULL,
+    -- v4 (PR #141 re-review 5494972393 P0-1): precision is a
+    -- property of the REVISION, not of the fixture's latest
+    -- projection. A provider upgrading a date-only row to an exact
+    -- time later must never retroactively make the date-only world
+    -- look precise at historical cutoffs.
+    kickoff_precision TEXT NOT NULL DEFAULT 'exact' CHECK (
+        kickoff_precision IN ('exact', 'date_only')
+    ),
     PRIMARY KEY (canonical_fixture_id, observed_at)
 );
 
@@ -376,18 +390,31 @@ class FootballWarehouse:
                     """
                 )
         if version < 4:
-            # PR #141 review 5493798191 P0-1: flag kickoff precision.
-            # Additive ALTER; pre-existing rows read as 'exact'.
-            cols = {
+            # v4 (PR #141 re-review 5494972393 P0-1/P0-1b): precision
+            # moves onto the kickoff REVISIONS — the real v4 migration.
+            # Additive ALTERs; pre-existing rows read as 'exact'
+            # (identical to the previous fixtures-column default).
+            fix_cols = {
                 r[1] for r in self.conn.execute(
                     "PRAGMA table_info(fixtures)"
                 )
             }
-            if cols and "kickoff_precision" not in cols:
+            if fix_cols and "kickoff_precision" not in fix_cols:
                 self.conn.execute(
                     "ALTER TABLE fixtures ADD COLUMN kickoff_precision "
                     "TEXT NOT NULL DEFAULT 'exact' CHECK ("
                     "kickoff_precision IN ('exact', 'date_only'))"
+                )
+            rev_cols = {
+                r[1] for r in self.conn.execute(
+                    "PRAGMA table_info(fixture_kickoff_revisions)"
+                )
+            }
+            if rev_cols and "kickoff_precision" not in rev_cols:
+                self.conn.execute(
+                    "ALTER TABLE fixture_kickoff_revisions "
+                    "ADD COLUMN kickoff_precision TEXT NOT NULL "
+                    "DEFAULT 'exact'"
                 )
         if version < FOOTBALL_WAREHOUSE_SCHEMA_VERSION:
             self.conn.execute(
@@ -661,24 +688,33 @@ class FootballWarehouse:
             )
         drift = self.conn.execute(
             """
-            SELECT kickoff_at FROM fixture_kickoff_revisions
+            SELECT kickoff_at, kickoff_precision
+            FROM fixture_kickoff_revisions
             WHERE canonical_fixture_id = ? AND observed_at = ?
             """,
             (canonical_fixture_id, observed_utc),
         ).fetchone()
-        if drift is not None and drift[0] != kickoff_utc:
+        if drift is not None and (
+            drift[0] != kickoff_utc or drift[1] != kickoff_precision
+        ):
             raise KickoffRevisionDriftError(
                 f"fixture {canonical_fixture_id!r}: acquisition instant "
-                f"{observed_utc} already recorded kickoff {drift[0]!r}; "
-                f"refusing contradictory kickoff {kickoff_utc!r}"
+                f"{observed_utc} already recorded kickoff {drift[0]!r} "
+                f"(precision {drift[1]!r}); refusing contradictory "
+                f"kickoff {kickoff_utc!r} (precision "
+                f"{kickoff_precision!r})"
             )
         self.conn.execute(
             """
             INSERT OR IGNORE INTO fixture_kickoff_revisions (
-                canonical_fixture_id, kickoff_at, observed_at, provider
-            ) VALUES (?, ?, ?, ?)
+                canonical_fixture_id, kickoff_at, observed_at, provider,
+                kickoff_precision
+            ) VALUES (?, ?, ?, ?, ?)
             """,
-            (canonical_fixture_id, kickoff_utc, observed_utc, provider),
+            (
+                canonical_fixture_id, kickoff_utc, observed_utc, provider,
+                kickoff_precision,
+            ),
         )
         self.conn.execute(
             """
@@ -782,12 +818,37 @@ class FootballWarehouse:
         ).fetchone()
         return None if row is None else row[0]
 
-    def kickoff_precision(self, canonical_fixture_id: str) -> str | None:
-        """Precision flag of the fixture's current kickoff row (v4).
+    def kickoff_precision_as_of(
+        self, canonical_fixture_id: str, cutoff_at: str
+    ) -> str | None:
+        """Precision of the kickoff revision visible AT the cutoff.
 
-        ``'exact'`` | ``'date_only'`` | ``None`` (unknown fixture).
-        PR #141 review P0-1: archive cutoffs may only be derived from
-        kickoffs whose source carried a precise local time.
+        v4 (PR #141 re-review 5494972393 P0-1): precision is read from
+        the SAME revision :meth:`kickoff_as_of` selects — the latest
+        acquisition at or before the cutoff — never from today's
+        latest projection. A provider upgrading a date-only kickoff
+        to an exact time at T2 cannot make the world between T1 and
+        T2 retroactively precise.
+        """
+        cutoff = canonical_utc(cutoff_at)
+        row = self.conn.execute(
+            """
+            SELECT kickoff_precision FROM fixture_kickoff_revisions
+            WHERE canonical_fixture_id = ? AND observed_at <= ?
+            ORDER BY observed_at DESC
+            LIMIT 1
+            """,
+            (canonical_fixture_id, cutoff),
+        ).fetchone()
+        return None if row is None else row[0]
+
+    def kickoff_precision(self, canonical_fixture_id: str) -> str | None:
+        """Precision flag of the fixture's CURRENT (latest) kickoff row.
+
+        Latest-state convenience projection only (v4). Historical
+        cutoffs MUST use :meth:`kickoff_precision_as_of` — this method
+        reads today's world and can fabricate precision for a past
+        date-only-only world (re-review 5494972393 P0-1).
         """
         row = self.conn.execute(
             "SELECT kickoff_precision FROM fixtures "

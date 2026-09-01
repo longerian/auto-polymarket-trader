@@ -166,10 +166,17 @@ def archive_upcoming_fixture_snapshots(
                 f"{fixture_id}: no kickoff revision visible at cutoff"
             )
             continue
-        if warehouse.kickoff_precision(fixture_id) != "exact":
-            # PR #141 review P0-1: a date-only kickoff is an identity/
-            # attribution anchor, never a precise instant — deriving a
-            # T-24/T-2 cutoff from it would fabricate evidence.
+        if (
+            warehouse.kickoff_precision_as_of(
+                fixture_id, canonical_utc(cutoff_at)
+            )
+            != "exact"
+        ):
+            # PR #141 re-review 5494972393 P0-1: a date-only kickoff is
+            # an identity/attribution anchor, never a precise instant —
+            # and precision is judged from the revision VISIBLE AT THE
+            # CUTOFF, not today's latest projection, so a later exact
+            # upgrade cannot fabricate precise historical cutoffs.
             report.skipped.append(
                 f"{fixture_id}: kickoff_precision != 'exact' "
                 "(date-only source row); precise T-offset cutoffs are "
@@ -193,6 +200,22 @@ def archive_upcoming_fixture_snapshots(
                     f"{fixture_id}: kickoff not yet known at "
                     f"T-cutoff {decision_cutoff}; skipping (no honest "
                     "snapshot predates our own knowledge)"
+                )
+                continue
+            if (
+                warehouse.kickoff_precision_as_of(
+                    fixture_id, decision_cutoff
+                )
+                != "exact"
+            ):
+                # P0-1 (re-review): the revision visible AT this
+                # T-cutoff was date-only (the exact time was only
+                # published later) — minting this T-offset from the
+                # now-exact kickoff would be hindsight.
+                report.skipped.append(
+                    f"{fixture_id}: kickoff_precision != 'exact' at "
+                    f"T-cutoff {decision_cutoff} (date-only as known "
+                    "then); skipping (no fabricated T-offset)"
                 )
                 continue
             report.written.append(

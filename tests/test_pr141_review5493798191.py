@@ -243,18 +243,22 @@ class TestP02PitWeather:
             kickoff_at=self.KICKOFF, decision_cutoff_at=self.CUTOFF,
         )
         assert "single-runs-api.open-meteo.com" in url
-        assert "run=2026-03-14T12%3A00" in url
+        # re-review 5494972393 P0-2: at a 15:00Z cutoff the 12Z run is
+        # not yet publicly available (documented lag) — 06Z is the
+        # newest available run and the URL carries it.
+        assert "run=2026-03-14T06%3A00" in url
         assert run_init <= "2026-03-14T15:00"
 
-    def test_pit_ingest_issuance_at_or_before_cutoff(self, wh, tmp_path):
-        """T-24 replay: forecast issuance (run init) <= decision cutoff."""
+    def test_pit_ingest_initialisation_at_or_before_cutoff(self, wh, tmp_path):
+        """T-24 replay: the selected run's initialisation is at/before
+        the decision cutoff AND the run is publicly available there."""
         url, run_init = build_pit_forecast_url(
             51.5, -0.12,
             kickoff_at=self.KICKOFF, decision_cutoff_at=self.CUTOFF,
         )
-        assert run_init == "2026-03-14T12:00"
+        assert run_init == "2026-03-14T06:00"
         payload = _single_run_payload(
-            "2026-03-14T12:00", "2026-03-15T15:00"
+            "2026-03-14T06:00", "2026-03-15T15:00"
         )
         outcome = ingest_weather_forecast(
             wh, payload,
@@ -275,11 +279,14 @@ class TestP02PitWeather:
             entity_type="fixture", entity_id="fx-pit",
             feature_key="weather", cutoff_at=NOW,
         )
-        # observed_at is the model run issuance, which is <= cutoff
-        assert obs["observed_at"] == "2026-03-14T12:00:00+00:00"
+        # observed_at is the model run initialisation, which is
+        # <= cutoff and available there
+        assert obs["observed_at"] == "2026-03-14T06:00:00+00:00"
         assert obs["observed_at"] <= self.CUTOFF
         value = json.loads(obs["value_json"])
-        assert value["model_run_issued_at"] == "2026-03-14T12:00:00+00:00"
+        assert value["model_run_initialised_at"] == (
+            "2026-03-14T06:00:00+00:00"
+        )
 
     def test_pit_rejects_mismatched_run(self, wh, tmp_path):
         """Stitched series (no run anchor) can't masquerade as PIT."""
