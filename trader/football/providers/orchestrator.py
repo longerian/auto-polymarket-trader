@@ -1,0 +1,210 @@
+"""Free-provider ingest orchestration (issue #126 Phase B / #138 Stage 3).
+
+One entry point, :func:`ingest_free_providers`, that runs each keyless
+provider adapter and — critically for the #138 Stage 3 Done Gate —
+NEVER lets one provider's failure block the others or the caller:
+
+- every provider failure is caught, converted into an explicit
+  observable state in :class:`FreeProviderIngestReport`
+  (``fetch_failed`` + the error string);
+- ClubElo failure additionally records per-team ``fetch_failed``
+  ``elo`` observations for the teams already aliased to clubelo, so
+  downstream snapshot builders see the honest state instead of a
+  silently missing feature;
+- weather failures record per-fixture ``fetch_failed`` weather
+  observations (see :func:`open_meteo.record_weather_fetch_failure`).
+
+Nothing here is wired into any cron/scheduler/routine (hard Phase B
+rule): it is a library + one-shot manual entry point only. Real
+scheduling is a separate, explicitly-reviewed decision.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+
+from trader.football.providers import clubelo, football_data, open_meteo
+from trader.football.providers.base import (
+    Fetch,
+    IngestOutcome,
+    ProviderFetchError,
+)
+from trader.football.snapshot import canonical_json
+from trader.football.timeutil import canonical_utc
+
+
+def utc_now_iso() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+@dataclass
+class FreeProviderIngestReport:
+    """Aggregate observable report across all free providers."""
+
+    fetched_at: str
+    outcomes: list[IngestOutcome] = field(default_factory=list)
+
+    @property
+    def any_fetch_failed(self) -> bool:
+        return any(o.status == "fetch_failed" for o in self.outcomes)
+
+    def summary(self) -> str:
+        lines = [
+            f"free-provider ingest @ {self.fetched_at}: "
+            f"{len(self.outcomes)} source outcomes"
+        ]
+        for o in self.outcomes:
+            line = (
+                f"  - {o.provider}/{o.source}: {o.status} "
+                f"(fixtures={o.fixtures_written}, teams={o.teams_written}, "
+                f"observations={o.observations_recorded})"
+            )
+            if o.raw_artifact:
+                line += f" raw={o.raw_artifact}"
+            if o.error:
+                line += f" error={o.error!r}"
+            lines.append(line)
+        return "\n".join(lines)
+
+
+def _record_elo_fetch_failures(warehouse, fetched_at: str, error: str) -> IngestOutcome:
+    """Per-team fetch_failed elo observations for aliased clubelo teams."""
+    rows = warehouse.conn.execute(
+        """
+        SELECT provider_team_id, canonical_team_id
+        FROM team_aliases WHERE provider = ?
+        """,
+        (clubelo.PROVIDER,),
+    ).fetchall()
+    fetch_utc = canonical_utc(fetched_at)
+    from trader.football.providers.base import raw_payload_hash
+
+    failure_hash = raw_payload_hash(
+        canonical_json({"error": error, "fetched_at": fetch_utc})
+    )
+    outcome = IngestOutcome(
+        provider=clubelo.PROVIDER,
+        source="ratings/fetch_failed",
+        status="fetch_failed",
+        error=error,
+    )
+    for provider_team_id, team_id in rows:
+        warehouse.record_observation(
+            entity_type="team",
+            entity_id=team_id,
+            feature_key="elo",
+            observed_at=fetch_utc,
+            provider=clubelo.PROVIDER,
+            provider_entity_id=provider_team_id,
+            fetched_at=fetch_utc,
+            provider_updated_at=None,
+            source_status="fetch_failed",
+            raw_payload_hash=failure_hash,
+            value_json=None,
+        )
+        outcome.observations_recorded += 1
+    return outcome
+
+
+def ingest_free_providers(
+    warehouse,
+    *,
+    fetched_at: str | None = None,
+    now: str | None = None,
+    season_label: str = "2025-26",
+    divisions: Iterable[str] = ("E0",),
+    clubelo_date: str | None = None,
+    weather_targets: Iterable[tuple[str, str, float, float]] = (),
+    raw_root=None,
+    fetch: Fetch | None = None,
+) -> FreeProviderIngestReport:
+    """Run all keyless provider adapters; failures never propagate.
+
+    ``weather_targets``: iterable of ``(fixture_id, kickoff_at,
+    latitude, longitude)``. Historical clubelo replay passes
+    ``clubelo_date``; omit it for the current table.
+    """
+    fetched = canonical_utc(fetched_at or utc_now_iso())
+    now_iso = now or fetched
+    report = FreeProviderIngestReport(fetched_at=fetched)
+
+    # -- Football-Data.co.uk (historical results + stats) ---------------
+    for division in divisions:
+        source = f"{division}/{season_label}"
+        outcome = IngestOutcome(
+            provider=football_data.PROVIDER, source=source, status="fresh"
+        )
+        try:
+            csv_text = football_data.fetch_season_csv(
+                division, season_label, fetch=fetch
+            )
+            outcome = football_data.ingest_football_data_season(
+                warehouse,
+                csv_text,
+                division=division,
+                season_label=season_label,
+                fetched_at=fetched,
+                now=now_iso,
+                raw_root=raw_root,
+            )
+        except ProviderFetchError as exc:
+            # A results outage has no natural single entity row; it is
+            # surfaced observably in the report (status + error) and
+            # never blocks the other providers (#138 Stage 3 gate).
+            outcome.fail(str(exc))
+        report.outcomes.append(outcome)
+
+    # -- ClubElo (current / historical point-in-time Elo) ---------------
+    try:
+        csv_text = clubelo.fetch_clubelo_csv(clubelo_date, fetch=fetch)
+        outcome = clubelo.ingest_clubelo_ratings(
+            warehouse,
+            csv_text,
+            fetched_at=fetched,
+            now=now_iso,
+            as_of_date=clubelo_date,
+            raw_root=raw_root,
+        )
+    except ProviderFetchError as exc:
+        outcome = _record_elo_fetch_failures(warehouse, fetched, str(exc))
+    report.outcomes.append(outcome)
+
+    # -- Open-Meteo (T-24/T-2 style fixture weather) ---------------------
+    for fixture_id, kickoff_at, latitude, longitude in weather_targets:
+        start, end = open_meteo.forecast_date_window(kickoff_at)
+        url = open_meteo.build_forecast_url(
+            latitude, longitude, start_date=start, end_date=end
+        )
+        try:
+            payload_text = open_meteo.fetch_forecast_payload(url, fetch=fetch)
+            outcome = open_meteo.ingest_weather_forecast(
+                warehouse,
+                payload_text,
+                fixture_id=fixture_id,
+                kickoff_at=kickoff_at,
+                fetched_at=fetched,
+                source_url=url,
+                now=now_iso,
+                raw_root=raw_root,
+            )
+        except ProviderFetchError as exc:
+            outcome = open_meteo.record_weather_fetch_failure(
+                warehouse,
+                fixture_id=fixture_id,
+                kickoff_at=kickoff_at,
+                fetched_at=fetched,
+                source_url=url,
+                error=str(exc),
+            )
+        report.outcomes.append(outcome)
+
+    return report
+
+
+__all__ = [
+    "FreeProviderIngestReport",
+    "ingest_free_providers",
+    "utc_now_iso",
+]

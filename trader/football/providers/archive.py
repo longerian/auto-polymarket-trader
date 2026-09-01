@@ -1,0 +1,159 @@
+"""Point-in-time snapshot archive from natural production samples.
+
+#138 Stage 3 Done Gate requires that accumulated provider data already
+forms a durable snapshot archive: for real fixtures in the warehouse
+we build ``FootballFeatureSnapshotV1`` via the Phase A deterministic
+builder (fixture + cutoff, market-blind, leakage-validated), persist
+the immutable artifact and append the idempotent audit row — WITHOUT
+any of it touching production research ``input_refs`` (Stage 3 ban;
+Stage 4 baseline-freeze gate still closed).
+
+Cutoffs follow the strategy cadence (T-24h / T-2h before kickoff as
+known at decision time), which is exactly the kind of natural sample
+Stage 5 will eventually compare regimes on.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import timedelta
+
+from trader.football.snapshot import (
+    build_snapshot_from_warehouse,
+    write_snapshot_artifact,
+)
+from trader.football.timeutil import canonical_utc, to_utc
+
+#: Strategy research cadence offsets (issue #126 §六): snapshots are
+#: archived at the same T-24h / T-2h cutoffs the live research cycle
+#: would use, so the archive is a natural production sample.
+DEFAULT_CUTOFF_OFFSETS_HOURS = (24.0, 2.0)
+
+
+@dataclass
+class SnapshotArchiveResult:
+    fixture_id: str
+    decision_cutoff_at: str
+    snapshot_hash: str
+    artifact_path: str
+
+
+@dataclass
+class ArchiveReport:
+    written: list[SnapshotArchiveResult] = field(default_factory=list)
+    skipped: list[str] = field(default_factory=list)
+
+
+def _archive_candidate_key(fixture_id: str, decision_cutoff_at: str) -> str:
+    """Artifact key disambiguating (fixture, cutoff) evidence files.
+
+    Phase A's writer fixes the filename as
+    ``<candidate_key>-football-v1.json``; since one fixture archives
+    MULTIPLE cutoffs (T-24h / T-2h), the key must carry both the
+    fixture id and a compact cutoff stamp so distinct evidence files
+    never collide (immutability is per-(fixture, cutoff)).
+    """
+    compact = canonical_utc(decision_cutoff_at).replace(
+        "+00:00", ""
+    ).replace(":", "").replace("-", "").replace("T", "t")
+    return f"{fixture_id}-{compact}"
+
+
+def build_and_persist_snapshot(
+    warehouse,
+    fixture_id: str,
+    decision_cutoff_at: str,
+    *,
+    runs_dir,
+    run_id: str,
+    candidate_key: str | None = None,
+    now: str | None = None,
+) -> SnapshotArchiveResult:
+    """Deterministic rebuild + immutable artifact + audit append."""
+    cutoff_utc = canonical_utc(decision_cutoff_at)
+    key = candidate_key or _archive_candidate_key(fixture_id, cutoff_utc)
+    snapshot = build_snapshot_from_warehouse(
+        warehouse, fixture_id, decision_cutoff_at
+    )
+    assert snapshot.snapshot_hash is not None  # finalized by builder
+    path = write_snapshot_artifact(
+        snapshot,
+        runs_dir=runs_dir,
+        run_id=run_id,
+        candidate_key=key,
+    )
+    warehouse.record_snapshot(
+        canonical_fixture_id=fixture_id,
+        decision_cutoff_at=decision_cutoff_at,
+        snapshot_hash=snapshot.snapshot_hash,
+        artifact_path=str(path),
+        now=now or cutoff_utc,
+    )
+    return SnapshotArchiveResult(
+        fixture_id=fixture_id,
+        decision_cutoff_at=cutoff_utc,
+        snapshot_hash=snapshot.snapshot_hash,
+        artifact_path=str(path),
+    )
+
+
+def archive_upcoming_fixture_snapshots(
+    warehouse,
+    *,
+    cutoff_at: str,
+    horizon_hours: float = 48.0,
+    cutoff_offsets_hours: tuple[float, ...] = DEFAULT_CUTOFF_OFFSETS_HOURS,
+    runs_dir,
+    run_id: str,
+    now: str | None = None,
+) -> ArchiveReport:
+    """Archive snapshots for every fixture upcoming at ``cutoff_at``.
+
+    For each warehouse fixture whose kickoff (as known at the cutoff)
+    lies within ``(cutoff_at, cutoff_at + horizon]``, a snapshot is
+    built + persisted for each T-offset cutoff whose instant has
+    already passed (``<= cutoff_at``) — i.e. a T-24h snapshot is only
+    archived once the fixture is inside 24h. Fixtures with no kickoff
+    visible at the cutoff are skipped explicitly (never fabricated).
+    """
+    cutoff_dt = to_utc(canonical_utc(cutoff_at))
+    horizon = cutoff_dt + timedelta(hours=horizon_hours)
+    now_iso = now or canonical_utc(cutoff_at)
+    rows = warehouse.conn.execute(
+        "SELECT DISTINCT canonical_fixture_id FROM fixtures"
+    ).fetchall()
+    report = ArchiveReport()
+    for (fixture_id,) in rows:
+        kickoff = warehouse.kickoff_as_of(fixture_id, canonical_utc(cutoff_at))
+        if kickoff is None:
+            report.skipped.append(
+                f"{fixture_id}: no kickoff revision visible at cutoff"
+            )
+            continue
+        kickoff_dt = to_utc(kickoff)
+        if not (cutoff_dt < kickoff_dt <= horizon):
+            continue
+        for offset in cutoff_offsets_hours:
+            decision_cutoff = kickoff_dt - timedelta(hours=offset)
+            if decision_cutoff > cutoff_dt:
+                continue  # that T-offset has not matured yet
+            report.written.append(
+                build_and_persist_snapshot(
+                    warehouse,
+                    fixture_id,
+                    canonical_utc(decision_cutoff.isoformat()),
+                    runs_dir=runs_dir,
+                    run_id=run_id,
+                    now=now_iso,
+                )
+            )
+    return report
+
+
+__all__ = [
+    "DEFAULT_CUTOFF_OFFSETS_HOURS",
+    "ArchiveReport",
+    "SnapshotArchiveResult",
+    "archive_upcoming_fixture_snapshots",
+    "build_and_persist_snapshot",
+]
