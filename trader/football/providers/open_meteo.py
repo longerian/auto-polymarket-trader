@@ -173,28 +173,23 @@ def latest_available_model_run_instant(decision_cutoff_at: str) -> str:
 
     A run counts as available only once
     ``initialisation + MODEL_RUN_AVAILABILITY_LAG_HOURS <= cutoff``.
-    Fails closed with :class:`ValueError` when no run of the pinned
-    model satisfies the bound (only possible within hours of the very
-    first init in the supported window) — we never manufacture an
-    issuance time from a not-yet-available initialisation.
+    Implemented as: floor ``cutoff - availability_lag`` to the nearest
+    canonical init (review 5495549623), which by construction satisfies
+    the bound — including the previous-day 18Z run for cutoffs in
+    00:00–05:59Z (the cross-UTC-date case).
     """
     cutoff = to_utc(canonical_utc(decision_cutoff_at))
     lag = timedelta(hours=MODEL_RUN_AVAILABILITY_LAG_HOURS)
-    best = None
-    for hour in MODEL_RUN_INIT_HOURS:
-        candidate = cutoff.replace(
-            hour=hour, minute=0, second=0, microsecond=0
-        )
-        if candidate + lag <= cutoff:
-            best = candidate if best is None or candidate > best else best
-    if best is None:
-        raise ValueError(
-            f"no {WEATHER_MODEL} model run is publicly available by "
-            f"cutoff {cutoff.isoformat()} under the documented "
-            f"{MODEL_RUN_AVAILABILITY_LAG_HOURS}h availability lag; "
-            "failing closed instead of manufacturing an issuance time"
-        )
-    return best.strftime("%Y-%m-%dT%H:%M")
+    # Review 5495549623 (P0): subtract the availability lag FIRST, then
+    # floor the ADJUSTED instant to the nearest 00/06/12/18Z init.
+    # Flooring on the cutoff's own UTC date drops the previous-day 18Z
+    # run for 00:00–05:59Z cutoffs, failing closed although
+    # 18Z + lag <= cutoff holds. This is exactly the semantics of
+    # :func:`previous_model_run_instant` applied to ``cutoff - lag``.
+    best = previous_model_run_instant(
+        (cutoff - lag).isoformat()
+    )
+    return best
 
 
 def build_pit_forecast_url(
