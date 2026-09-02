@@ -4,7 +4,7 @@ Status: proposed implementation baseline
 
 Date: 2026-09-02
 
-Integration branch: `codex/v3-stable`
+Integration branch: `v3`
 
 Baseline commit: `cc5a5cd3a5198a9529f86d7e89cdbc4d22dc01cc`
 
@@ -13,10 +13,36 @@ Primary RFC: [issue #143](https://github.com/longerian/auto-polymarket-trader/is
 ## 1. Decision and start gate
 
 `master` remains the stable V2 architecture line. V3 work branches from and merges
-back into `codex/v3-stable`; a V3 feature PR must not target `master`. Production
-hotfixes made on `master` must be deliberately backported to `codex/v3-stable`
+back into `v3`; a V3 feature PR must not target `master`. Production
+hotfixes made on `master` must be deliberately backported to `v3`
 with their original tests and operational evidence. V3 changes do not flow back
 to `master` merely because they have merged into the V3 integration branch.
+
+The branch topology is deliberately simple:
+
+```text
+master                         # V2 production/stability line
+└── v3                         # long-lived V3 integration line
+    ├── codex/v3-00-architecture
+    ├── codex/v3-01-candidate-state
+    ├── codex/v3-02-domain-jobs
+    ├── codex/v3-03-agent-gateway
+    ├── codex/v3-04-control-api
+    ├── codex/v3-05-prefect-sidecar
+    ├── codex/v3-06-web-console
+    ├── codex/v3-07-scheduler-migration
+    ├── codex/v3-08-pydanticai-shadow
+    ├── codex/v3-09-cutover-hardening
+    └── codex/v3-10-explicit-cutover
+```
+
+Each work branch starts from the latest reviewed `v3` and its PR targets `v3`.
+The current branch is a pre-start-gate documentation seed; the exact V3
+implementation baseline must be frozen and recorded only after the Start Gate is
+green. Do not keep the architecture lines synchronized with recurring bidirectional
+merges. A V2 P0/P1 correctness, security, or data-safety fix is brought into `v3`
+deliberately, with the source issue/PR, applicability analysis, and a decision to
+backport or reimplement against the new authority boundary.
 
 This document is V3-0: an implementation plan only. It changes no production
 behavior, database schema, cron job, prompt, trading rule, strategy definition,
@@ -67,6 +93,14 @@ OpenClaw to northbound conversation and a southbound cognitive backend.
 ## 3. Architectural invariants
 
 These rules hold before, during, and after migration:
+
+> **It is forbidden to change strategy behavior, risk parameters, the research
+> regime, or live execution semantics on the grounds of “refactoring.”**
+
+Architecture work must not contain opportunistic predictor, calibration, lambda,
+sizing, research-output, scheduling-policy, approval, or execution optimization.
+If such a change is ever desired, it requires its own post-V3 issue, evidence,
+review, and rollout; it is not part of #143.
 
 1. Python owns deterministic transitions, validation, idempotency, deadlines,
    leases, retry classification, and execution gates.
@@ -408,35 +442,49 @@ derive candidate state or action eligibility.
 
 ## 9. PR sequence
 
-Every PR below is based on and targets `codex/v3-stable`. A PR is small enough to
-revert independently and includes its own migration/compatibility evidence.
+Every PR below is based on and targets `v3`. #143 is the architecture umbrella,
+not an implementation PR. The default Codex task unit is exactly one phase PR.
+If a phase still crosses more than one authority boundary or cannot be reviewed
+and reverted independently, split it into sequential sub-PRs without pulling
+later-phase scope forward.
 
 | PR | Scope | Dependency and exit gate |
 |---|---|---|
-| V3-0 | This plan plus ADR templates and frozen baseline manifest | Docs only; no production diff. #142/#131 may still be open. |
-| V3-0A | Physical production/test/runtime isolation hardening | Hermetic tests prove canonical, symlink, subprocess, backup, and Prefect-store separation. No path change for production. |
-| V3-1A | Candidate contracts, transition table, error enums, fixtures | Pure domain tests; no writer or schema change. Resolve candidate identity/event-version ADR. |
-| V3-1B | Additive candidate/event schema and deterministic legacy backfill | Golden-copy migration and rollback tests; ambiguous legacy rows fail closed. Production remains legacy authority. |
-| V3-1C | Shadow projector and mismatch report | Zero unexplained mismatches across issue fixtures and observation window. Read-only in production. |
-| V3-1D | Candidate authority switch plus legacy projection adapter | #143 start gate green; transactional/idempotency/rollback proof; no CLI or behavior drift. |
-| V3-2A | DurableJob/job-attempt schema, repository, error classification | Lease, fencing, deadline, duplicate, restart, and scope tests. No T-2 migration. |
-| V3-2B | Recovery then base-scan adapter | #120/#121 fixtures and network backoff tests; existing cron/CLI contract preserved. |
-| V3-3A | Product Control API read queries and shared read models | Contract snapshots match current dashboard/CLI; remains read-only. |
-| V3-3B | Web Console candidate/jobs/agent read views | `DESIGN.md`, accessibility, API, and browser tests green; no mutations. |
-| V3-4A | AgentTask/Result and AgentGateway contracts | Schema/hash/provenance/invalid-output/fallback tests. |
-| V3-4B | OpenClawBackend extraction from K3 path | #96/#99/#108/#112 fixtures green; effective model and staging validation unchanged. |
-| V3-4C | Move scan/research prompt control flow into Python | Deterministic replay proves equivalent outputs; prompts become thin cognitive contracts. |
-| V3-5 | Prefect daily-review-sidecar POC | #142 core already proven; sidecar failure cannot delay or alter authoritative delivery; separate runtime DB. |
-| V3-6A | Prefect core daily-review and recovery/base flows | Restart/duplicate/timeout comparison green; SQLite remains business truth. |
-| V3-6B | T-2 job/runtime migration | Last migration; dense cohort, cutoff, claim fencing, duplicate worker, crash, and auto-tail tests plus canary green. |
-| V3-7 | PydanticAI backend shadow POC | Non-critical task only; no production dependency or authority. Compare quality, provenance, cost, and latency. |
-| V3-8A | Authenticated operational Product Control commands | No live-capital command; command audit/idempotency/permissions complete. |
-| V3-8B | Exact live-approval transport, if still desired | Separate threat model and operator sign-off; delegates unchanged approval service. |
-| V3-9 | Remove expired compatibility code and reduce prompts/cron mirror | Consumer inventory empty, rollback window complete, full evidence archived. |
+| V3-00 | Architecture foundation and characterization: ADRs, module/dependency map, typed contract drafts, current-behavior characterization tests, compatibility/migration/rollback plan, and SSOT boundaries | No schema authority, cron, research output, risk, or execution change. Architecture review is the gate for V3-01. |
+| V3-01 | Candidate-scoped domain truth: aggregate/lifecycle, candidate `required_action`, workflow occurrence projection, legacy V2 reads, and #130/#132 fixtures | Do not rewrite scheduler or add Prefect. Execution semantics remain equivalent. Shadow/backfill/authority-switch work may be sequential sub-PRs within this phase. |
+| V3-02 | Durable DomainJob and error taxonomy: claim, lease, deadline, idempotency, `ErrorClass`/`ErrorScope`, and Base/T-2/recovery/eval adapters | Generic jobs must not absorb order submission or remote-ambiguity semantics. No execution-authority change. |
+| V3-03 | Agent Gateway and `OpenClawBackend`: `AgentBackend`, typed `AgentTask`/`AgentResult`, requested/effective model, fallback, provenance, validation, staging, and deterministic promotion | Production-compatible OpenClaw backend first. No PydanticAI production path and no agent scheduler/domain authority. |
+| V3-04 | Product Control API: one typed northbound boundary for OpenClaw Console and Web Console, command risk classes, authorization, idempotency, and audit | UI/LLM cannot bypass Kernel authority. Start read-only; privileged commands remain behind existing gates. |
+| V3-05 | Isolated Prefect POC for `daily-review-sidecar` only | #142 split and natural smoke already green. Prove schedule, retry, timeout, crash/restart, history, observability, separate runtime store, and failure isolation. POC can be removed without changing Kernel design. |
+| V3-06 | Web Console V3 read models and UI: candidate, job, agent, runtime, risk/execution, review/eval/performance views | Preserve existing console and `DESIGN.md`. Prefer read-only; any safe operation uses V3-04 and a separate authorization review. |
+| V3-07 | Operational scheduler migration: sidecar, maintenance/backup/settlement helper, recovery, base, then T-2 last | One flow per sub-PR with shadow/dual-run or deterministic equivalence, observation, and rollback. Old cron is retained until its replacement is proven. T-2 requires real deadline/capacity evidence. |
+| V3-08 | `PydanticAIBackend` shadow A/B on a non-critical cognitive task | Never replaces critical production research without a separate evidence gate. Compare validity, quality, latency, cost, provenance, and failure recovery. |
+| V3-09 | Production hardening and cutover preparation: physical isolation, backup/restore and DB migration rehearsals, failure injection, unavailable-runtime fail-closed behavior, paper shadow, console consistency, and rollback runbook | Preparation only. It does not switch production cron, DB authority, or live execution. |
+| V3-10 | Explicit production cutover | Separate Go/No-Go decision after required observation. Freeze V2 baseline, back up state, explicitly migrate runtime, and preserve the `master`/V2 rollback path. Never automatic. |
 
-PR numbers are work packages, not permission to merge concurrently. In
-particular, V3-1D and all runtime migrations wait for the start gate; V3-6B waits
-for every earlier runtime adapter to be proven.
+PR numbers are sequencing gates, not permission to merge concurrently. A phase
+may use suffixes such as V3-01A/01B when needed, but each sub-PR still changes at
+most one core authority boundary. A PR that mixes schema migration, scheduler
+migration, agent backend, and UI is invalid by construction. Temporary adapter
+duplication is preferable to a big-bang DRY rewrite when it improves review and
+rollback.
+
+### 9.1 Codex execution protocol
+
+Before starting any V3 phase, Codex must:
+
+1. read the latest #143 body and owner amendments;
+2. synchronize the latest reviewed `v3` and verify the work branch base;
+3. verify the phase's predecessor and Start Gate evidence;
+4. submit a phase-level implementation plan naming touched modules, tests,
+   migration impact, compatibility behavior, observation, and rollback;
+5. implement only that phase and stop after its PR is ready.
+
+Every V3 PR body must state `Behavior change: yes/no`. “Yes” is allowed only for
+the architecture behavior explicitly approved for that phase; it never permits
+strategy, predictor, research regime, calibration, lambda, sizing, risk,
+approval, or live-execution changes. Each PR requires unit plus
+characterization/regression coverage and an exact-head full-suite result.
 
 ## 10. Test strategy
 
@@ -548,5 +596,5 @@ V3 is architecture-stable only when:
 - obsolete compatibility writers and prompt control flow are removed only after
   their consumers and rollback windows are exhausted.
 
-Until all of these are true, `codex/v3-stable` is the V3 integration line, not a
+Until all of these are true, `v3` is the V3 integration line, not a
 replacement production line.
