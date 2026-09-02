@@ -107,6 +107,7 @@ def test_server_rejects_non_loopback_binding(tmp_path):
 
 
 @pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
+@pytest.mark.v3_characterization
 def test_api_is_get_only(running_dashboard, method):
     status, headers, body = _request(running_dashboard, method, "/api/overview")
 

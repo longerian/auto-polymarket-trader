@@ -155,6 +155,7 @@ def _snapshot(*, max_loss: str = "7"):
         (RuntimeError("unclassified"), True),
     ],
 )
+@pytest.mark.v3_characterization
 def test_i127_tiered_failures_gate_only_on_remote_side_effect(exc, expect_halt):
     storage = FakeStorage()
     operations = FakeOperations()

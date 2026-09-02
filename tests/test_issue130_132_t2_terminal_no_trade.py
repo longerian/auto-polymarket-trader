@@ -16,6 +16,8 @@ with ``not_at_approval_gate``.
 import json
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from trader.automation import (
     claim_due_t2_work,
     reconcile_t2_occurrences,
@@ -86,6 +88,7 @@ def _drive_candidate_to_no_trade(service, actions, workflow_id, key, at):
     assert any("no_trade" in blocker for blocker in result.blockers)
     return result
 
+@pytest.mark.v3_characterization
 def test_issue130_no_trade_candidate_terminalizes_row_and_stops_reclaim(
     tmp_path,
 ):
@@ -228,6 +231,7 @@ def _approval_gate_state(tmp_path):
     return storage, operations, actions, service, workflow_id
 
 
+@pytest.mark.v3_characterization
 def test_issue132_candidate_scoped_resume_reports_no_trade_not_approve(
     tmp_path,
 ):

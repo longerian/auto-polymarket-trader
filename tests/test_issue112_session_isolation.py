@@ -30,6 +30,8 @@ from datetime import datetime, UTC
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from trader.delegation import (
     DelegationRecord,
     DelegationStatus,
@@ -147,6 +149,7 @@ def _sidecar(runs_dir, run_id, task_id, attempt):
 # --- 1. exact production failure fixture ----------------------------------
 
 
+@pytest.mark.v3_characterization
 def test_issue112_regression1_glm_without_fallback_fails_closed(tmp_path):
     """Attempt1 requested K3 but executed GLM with fallbackUsed=false
     (stateful session leak) + a schema-VALID staged artifact: must

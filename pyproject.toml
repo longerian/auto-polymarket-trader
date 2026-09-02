@@ -27,6 +27,9 @@ packages = ["trader"]
 [tool.pytest.ini_options]
 addopts = "--strict-config --strict-markers"
 testpaths = ["tests"]
+markers = [
+    "v3_characterization: behavior-preserving V2 boundary baseline for V3 migration",
+]
 
 [tool.ruff]
 target-version = "py312"
