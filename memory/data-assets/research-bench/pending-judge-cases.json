@@ -1,66 +1,5 @@
 [
   {
-    "market_id": "3578043",
-    "researched_at": "2026-08-26T12:35:00Z",
-    "ranking": [
-      "home",
-      "draw",
-      "away"
-    ],
-    "confidence": "high",
-    "market_consistency": "aligned",
-    "evidence": [
-      {
-        "claim": "巴萨上轮联赛客场 5-0 血洗 Elche（Fermín López 2球），卫冕冠军状态火热；Athletic 首轮主场 1-3 负于 Sevilla，开季即陷入困境",
-        "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-athletic-bilbao-190500649.html",
-        "source_name": "Yahoo Sports (playmakerstats)",
-        "published_at": "2026-08-26T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "含双方最近一轮官方首发与比分，数据可靠"
-      },
-      {
-        "claim": "Athletic 伤停严重：Dani Vivian（腹股沟）、Unai Eguiluz（ACL）、Nico Serrano 伤缺，左后卫 Yuri Berchiche 红牌停赛——后防 4 人缺失",
-        "source_url": "https://www.goal.com/es-mx/noticias/previa-del-barcelona-vs-athletic-bilbao-en-laliga-los-campeones-en-racha-se-miden-a-unos-visitantes-en-apuros/bltf978e9e8fead1001",
-        "source_name": "Goal.com 西班牙语",
-        "published_at": "2026-08-26T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "西语权威赛前 previa，伤停信息与 Sports Mole 交叉一致"
-      },
-      {
-        "claim": "巴萨伤情：Bardghji（ACL）、Frenkie de Jong（MCL）缺阵，Gavi 伤退存疑；但 Yamal、Raphinha、Adeyemi、Fermín 进攻线完整；Flick 执教对 Athletic 6 战全胜",
-        "source_url": "https://www.sportsmole.co.uk/football/barcelona/preview/barcelona-vs-athletic-bilbao-prediction-team-news-lineups_603707.html",
-        "source_name": "Sports Mole",
-        "published_at": "2026-08-26T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "独立前瞻媒体，交叉验证伤停"
-      },
-      {
-        "claim": "上赛季双方最近一次交手巴萨 1-0 获胜；比赛在 Spotify Camp Nou（主场）进行",
-        "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-athletic-bilbao-190500649.html",
-        "source_name": "Yahoo Sports",
-        "published_at": "2026-08-26T00:00:00Z",
-        "supports": "home",
-        "reliability_note": "H2H 记录可验证"
-      }
-    ],
-    "veto_reasons": [],
-    "limitations": [
-      "T-24 无官方确认首发，按 brief 第5条不因此单独 veto；已核对双方可用性与比赛周期报道",
-      "Gavi 伤情为临场决定（doubt），影响有限",
-      "西甲门槛已上调至 0.45，本场 top 0.74 远超门槛；missing-signals 登记表无西甲场景命中条目"
-    ],
-    "contrary_case": "Athletic possession 型打法（上季控球率联赛第1）若摆低位防反，巴萨破密集防守偶有哑火；Gavi/De Jong 缺阵使中场轮换深度下降。但 Athletic 后防 4 人缺阵 + 开季惨败，反驳力度弱。",
-    "summary": "卫冕冠军巴萨主场迎战开局1-3惨败且后防4人缺阵的 Athletic：主队火力（上轮5-0）与对手伤停双重利好，Flick 对 Athletic 全胜。home 第一与市场（0.74）一致，confidence=high。",
-    "id": "daily-20260826T000342Z-m014-t24-5af848764a68",
-    "case_id": "daily-20260826T000342Z-m014-t24-5af848764a68",
-    "cutoff_at": "2026-08-26T12:35:00+00:00",
-    "phase": "T24",
-    "created_at": "2026-08-27T16:03:22.902371Z",
-    "case_hash": "sha256:0a79a356d4f9d3c6",
-    "template_version": "1",
-    "status": "PENDING"
-  },
-  {
     "market_id": "3595720",
     "researched_at": "2026-08-28T01:07:00Z",
     "ranking": [
@@ -1551,6 +1490,75 @@
     "phase": "T24",
     "created_at": "2026-08-29T15:46:32.392606Z",
     "case_hash": "sha256:de24b2ec9d0d3836",
+    "template_version": "1",
+    "status": "PENDING"
+  },
+  {
+    "market_id": "3621992",
+    "researched_at": "2026-08-29T15:52:00Z",
+    "ranking": [
+      "home",
+      "away",
+      "draw"
+    ],
+    "confidence": "medium",
+    "market_consistency": "aligned",
+    "evidence": [
+      {
+        "claim": "Tottenham伤病名单长但以恢复为主：Xavi Simons、Kulusevski、Odobert（膝）、Maddison（肩骨折）缺阵，Kudus/Sarr 疑问；同时 Van de Ven、Porro、Udogie 复出可首发，Savio 周中杯赛首秀1球1助，Marmoush 转会即可 debut，De Zerbi 确认 Tonali 首发战旧主",
+        "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-newcastle-predicted-lineup-confirmed-team-news-injury-latest-premier-league-today-b1295040.html",
+        "source_name": "Evening Standard（De Zerbi 赛前发布会引用）",
+        "published_at": "2026-08-29T15:00:00Z",
+        "supports": "home",
+        "reliability_note": "伦敦本地大报，直接引用主帅赛前发布会原话，T-2 当日更新"
+      },
+      {
+        "claim": "Newcastle缺 Dan Burn（踝，预计10月中才归）、Joelinton（腹股沟）、Livramento（小腿，主帅明确本轮不给上）、中锋 Osula（脚伤约两周），防线与锋线均人手紧张；Jaissle 新帅体系仍在磨合，杯赛3-2险胜 West Brom 防线多次门线解围",
+        "source_url": "https://www.rotowire.com/soccer/article/tottenham-vs-newcastle-prediction-predicted-lineups-team-news-130387",
+        "source_name": "RotoWire（含 Jaissle 发布会引语）",
+        "published_at": "2026-08-28T18:00:00Z",
+        "supports": "home",
+        "reliability_note": "独立体育数据媒体，伤停细节含主帅原话与回归时间表"
+      },
+      {
+        "claim": "Newcastle自上赛季起英超客场仅4胜22场（4/22），且是同期从领先位置丢分最多的球队（29分）；本场为 Jaissle 执教第二场正式比赛",
+        "source_url": "https://ca.sports.yahoo.com/news/tottenham-hotspur-vs-newcastle-united-054500767.html",
+        "source_name": "Yahoo Sports / PA Media match preview",
+        "published_at": "2026-08-29T06:00:00Z",
+        "supports": "home",
+        "reliability_note": "PA Media 通稿，含客队客场疲软的结构性数据"
+      },
+      {
+        "claim": "反方证据：双方近况均起伏——Spurs 上轮英超客场0-3负 Brentford（ Maddison 即该场受伤），Newcastle 首轮2-2逼平 Liverpool 两次领先且 Elanga/Wissa 状态好；上次交锋（2026-02-10）Newcastle 客场2-1赢球，该队在此球场历史战绩反而好",
+        "source_url": "https://ca.sports.yahoo.com/news/tottenham-hotspur-vs-newcastle-united-054500767.html",
+        "source_name": "Yahoo Sports / PA Media match preview",
+        "published_at": "2026-08-29T06:00:00Z",
+        "supports": "away",
+        "reliability_note": "同上通稿内的历史交锋与状态事实"
+      },
+      {
+        "claim": "双方均踢了周中联赛杯（Spurs 5-1 Charlton，Newcastle 3-2 West Brom），休息对等；Newcastle 中场新援 Nico Gonzalez 可能首秀但可能与本场上半段擦肩（come too early），中场由 Steur/Miley 年轻组合担纲",
+        "source_url": "https://www.givemesport.com/tottenham-newcastle-team-news-lineups-premier-league-2026-27",
+        "source_name": "GiveMeSport（引用双方主帅赛前发布会）",
+        "published_at": "2026-08-29T08:00:00Z",
+        "supports": "home",
+        "reliability_note": "主流体育媒体，PremierInjuries 伤停表+发布会引语交叉印证"
+      }
+    ],
+    "veto_reasons": [],
+    "limitations": [
+      "轮换/首发类信号在开赛前1小时才官宣，本研究的 predicted XI 仍可能与最终首发有出入（missing-signals 契约：首发刷新不完全覆盖时不上调至 high confidence）",
+      "天气未找到专门报道：伦敦8月末温和、Tottenham Hotspur Stadium 为可开合顶棚场地，预计无实质影响",
+      "主队自身伤停同样严重（Maddison/Kudus/Sarr 等），削弱了净优势幅度，故 home 优势判断为中等而非高"
+    ],
+    "contrary_case": "Spurs 刚在英超0-3惨败 Brentford 且中场创造力核心（Maddison/Simons/Kulusevski）齐缺；Newcastle 新帅首秀2-2逼平利物浦展现竞争力，且历史上客场对热刺战绩好（今年2月刚客场2-1取胜），若 Elanga/Wissa 延续状态，客队拿分乃至取胜路径真实存在",
+    "summary": "T-2 复核确认双方伤停信息与 T-24 一致且无突发新伤： Spurs 伤停多但为'恢复型'（Porro/VdV/Udogie/Savio/Marmoush 回归或加盟可上场），Newcastle 为'缺失型'（Burn/Joelinton/Livramento/Osula 缺阵、中锋空缺）且客场结构性疲软、新帅磨合期。市场 home 0.43/away 0.30/draw 0.25 与判断一致。排序 home>away>draw，中等置信（受 missing-signals 契约约束：官宣首发未出，不给 high）。",
+    "id": "daily-20260828T144244Z-m018-t2-9aabbd339761",
+    "case_id": "daily-20260828T144244Z-m018-t2-9aabbd339761",
+    "cutoff_at": "2026-08-29T15:52:00+00:00",
+    "phase": "T2",
+    "created_at": "2026-08-29T15:47:20.034892Z",
+    "case_hash": "sha256:9e7497802712067b",
     "template_version": "1",
     "status": "PENDING"
   }
