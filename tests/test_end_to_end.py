@@ -871,6 +871,7 @@ def test_two_independent_cli_apps_reject_material_change_before_post(
     assert live.post_count == 0
 
 
+@pytest.mark.v3_characterization
 def test_automation_daily_run_forces_read_only_inside_app_boundary(tmp_path):
     operations = FakeOperationsService()
     approval = FakeApprovalService()

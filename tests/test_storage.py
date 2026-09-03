@@ -318,6 +318,7 @@ def test_initialize_rejects_database_from_newer_schema(tmp_path: Path) -> None:
         db.initialize()
 
 
+@pytest.mark.v3_characterization
 def test_initialize_rejects_changed_code_for_existing_strategy_version(
     tmp_path: Path,
     monkeypatch,

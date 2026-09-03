@@ -74,6 +74,7 @@ def test_test_mode_absolute_live_path_refused():
         Storage.open(live_db_path())
 
 
+@pytest.mark.v3_characterization
 def test_test_mode_symlink_alias_to_live_db_refused(tmp_path):
     alias = tmp_path / "alias.db"
     alias.symlink_to(live_db_path())
