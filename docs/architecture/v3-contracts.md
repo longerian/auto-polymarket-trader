@@ -132,3 +132,21 @@ strategy snapshots, approval fingerprints and order idempotency keys remain
 stable during migration. Before an authority switch, V3 projections are
 read-only comparisons. After a switch, legacy workflow fields are derived
 one-way from V3 truth and contain no independent decision logic.
+
+## Data continuity tiers
+
+V3 is not required to reproduce every V2 workflow, session, or runtime row.
+Financial and audit facts—orders, fills, remote IDs, settlements,
+reconciliations, immutable strategy snapshots, historical approvals, audit
+events, diagnostics, and remote-ambiguity evidence—must be migrated or remain
+permanently queryable in a read-only V2 archive.
+
+Candidate, workflow, automation, research, performance, and eval lineage is
+imported when its identity and evidence can be proven. Ambiguous imports become
+`legacy_unresolved` and can never imply `TRADE_ELIGIBLE`. Prefect history,
+unexecuted temporary jobs/leases/retries, Agent sessions/cache, and rebuildable
+UI projections may restart at cutover.
+
+A fresh V3 store never means deleting, moving, renaming, or overwriting the V2
+live database. The V2 database remains a read-only historical source and the V3
+cutover records an explicit timestamp and import manifest.
