@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-01T13:10:00Z",
-  "note": "2026-09-01 21:00 run drained last pending market (Lyon vs Le Havre); today new resolution 3688206 (Aston Villa vs Arsenal) predicted correctly (away), not an error sample",
+  "updated_at": "2026-09-04T14:20:00Z",
+  "note": "2026-09-04 run: analyzed 3757656 (0-0 draw vs home pick 0.47). Research explicitly framed low-scoring tight match with draw/away credible in contrary_case -> execution_of_known_risk; no new missing signal. Toulouse 3755906 predicted correctly (away) - not an error sample. pending=0.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -44,6 +44,12 @@
       "date": "2026-08-29",
       "class": "execution_of_known_risk",
       "note": "pred home win, result 1-1 draw. Post-match: xG 1.68-0.66, 57% poss (ESPN). Draw script (CL elimination fatigue + Le Havre low-block draw-prone) was explicitly in pre-match contrary_case; no missing signal."
+    },
+    {
+      "market_id": "3757656",
+      "match": "Real Sociedad vs Celta de Vigo",
+      "date": "2026-09-03",
+      "class": "execution_of_known_risk"
     }
   ],
   "pending": []
