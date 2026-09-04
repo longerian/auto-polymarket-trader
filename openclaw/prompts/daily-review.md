@@ -239,28 +239,36 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    - 自动评分会：扫描 normalized traces，自动选择 profile，验证 scenario predicates（decision/workflow mode/status），关联 DB facts
    - 产出：data/eval-reports/trajectory-latest.json
    - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入当日报告
-5b. Dual-Judge（Trace Normalization 后执行）:
-   - 发现待 judge 的 case（确定性发现，从 DB 查询）：
-     python scripts/discover_judge_cases.py --db data/trader.db --output data/research-bench/pending-judge-cases.json
-   - **幂等检查**：文件名使用确定性格式 `{case_id}_{judge_id}_v{template_version}.json`，同 case+version 二次运行覆盖而非创建副本
-   - 对 pending list 中的每个 case，执行 Dual-Judge 流程：
-     a. prepare blind packet：**直接使用 pending entry 本身作为 case**（issue #100 后 discovery 输出已携带 canonical materialized case 形状：evidence 在 entry 顶层、cutoff_at 已归一化，不再嵌套在 research 字段下），将整个 entry 传给 `make_blind_packet`/`format_blind_packet_for_prompt`（过滤 post-cutoff evidence、strip hindsight fields、assign deterministic evidence IDs）。**禁止**从 `entry["research"]` 重新提取或自行拼装 case——pending entry 是唯一 handoff 表示。
-     a2. **零保留 evidence 门控（fail-closed）**：若 blind packet 过滤后 evidence 为空（0 条 pre-cutoff evidence 存活），该 case 为 UNJUDGEABLE——**不得 spawn judge**，记录 reason 后跳过（discovery 侧已分类，此处为执行侧兜底，Python `run_dual_judge_offline` 同样强制）
-     b. OpenClaw spawn 两个 isolated judge subagent，使用 dedicated judge agent（`agentId: "polymarket-judge-a"` / `agentId: "polymarket-judge-b"`，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter），每个收到相同的 blind packet
-     c. 收集两个 judge 的 JSON output
-     d. Python validate（schema/no-hindsight/evidence ID grounding，空 evidence 用空 set 禁止任意 ID）+ adjudicate（agreement + confidence → Silver or human-review）
-     e. Silver 写入 data/research-bench/silver/，human-review 写入 data/research-bench/review/
-     f. **完成标记**: 当且仅当 result.all_succeeded == True 时，调用 `mark_case_completed(case_id, template_version, result, case_hash)` 写入 adjudication-state.json；partial/error run 不标记完成，保持可重试
+5b. Dual-Judge（Trace Normalization 后执行；Issue #142 P1-D prepare→spawn→finalize adapter，强制）:
+   - **只调用确定性 prepare/finalize CLI，编排层禁止自行实现任何 Dual-Judge 机制**（Issue #142 D4，硬约束）：
+     * 禁止 `python -c`、禁止 Python/shell heredoc
+     * 禁止 `ls scripts/ | grep ...` 之类的脚本发现
+     * 禁止自行物化盲包 / 自行写盲包 prompt 文件（2026-09-04 21:00 事故根因：编排层用 heredoc 写出 0 字节盲包 `data/research-bench/tmp-blind0.md`，judge 子代理读空包失败并被升级为整 run error + not-delivered）
+     * Dual-Judge 的 discovery、幂等检查、UNJUDGEABLE 门控、盲包物化（含非空 fail-closed 回读校验）、spawn 计划全部由 prepare CLI 确定性完成
+   - Step 1（prepare，确定性）：
+     python scripts/prepare_dual_judge.py --db data/trader.db
+     - stdout 是确定性 JSON plan（`dual-judge-plan/1`：READY/UNJUDGEABLE/ERROR + summary + spawn_tasks），同时落盘 `data/research-bench/dual-judge-plan.json`
+     - 盲包 prompt 物化到确定性路径 `data/research-bench/blind-tmp/{case_id}_{judge_id}_v{template_version}.md`（同 case+version 重跑覆盖，幂等）；写入后非空回读校验，空文件 → 该 case 记 ERROR，绝不进入 spawn 计划
+     - 零保留 evidence（盲包过滤后为空）→ UNJUDGEABLE，记录 reason，不 spawn
+   - Step 2（spawn，编排层唯一动态职责）：对 plan 中每个 spawn_task，spawn 一个 isolated judge 子代理：
+     - `agent_id`（polymarket-judge-a / polymarket-judge-b，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter）
+     - 子代理 prompt = 读取 `packet_path` 指定的盲包文件全文作为 user message（judge 不得自行查 DB、不得读其他文件）
+     - 子代理输出 JSON 写到 `expected_output_path` 指定路径（确定性文件名，judge_id 由外部绑定，不允许 model 自由设定）
+     - spawn 失败仅记录，不中止 run
+   - Step 3（finalize，确定性）：
+     python scripts/finalize_dual_judge.py --provenance-json data/research-bench/judge-provenance.json
+     - `judge-provenance.json` 由编排层在 spawn 前写好：`{judge_id: {session_key, run_id, model}}`（外部绑定 provenance，judge 不可自报）
+     - finalize 负责：judge 输出 schema/no-hindsight/evidence grounding 校验、adjudication（agreement + confidence → Silver or human-review）、persist（judges/ + silver/ + review/）、完成标记（仅 all_succeeded 写 adjudication-state.json，partial/error 保持可重试）
+     - stdout 是确定性 JSON（outcomes + delivery bundle + summary），编排层不合成任何模型输出
+   - 编排层对 5b 的全部剩余职责：把 finalize 输出的 `delivery` bundle 行转发投递（见下方 Delivery contract），并把 summary 写入「✅ 执行状态汇总」
 
   - **Delivery contract（Issue #98，强制）**：judge subagent 的 raw JSON 只用于 Python validate/adjudicate 的输入；**任何 Discord delivery 都只能基于 validation/adjudication 后的 normalized fields 重新渲染**，禁止把两个 judge 的原始 JSON / rationale 原文 / material_evidence_ids 数组 / blind packet / evidence dump / JSON code block 拼进任何最终 announce。无需 LLM 再总结，直接从确定性结果字段拼人类可读文本。
-  - **Delivery boundary = `compose_delivery`**：每个 case 的 `DualJudgeResult` 处理完后立即调用 `trader.dual_judge_delivery.compose_delivery(results, case_meta, pending_review)` 生成 delivery bundle（`polymarket_aggregate` / `evolve_silver_lines` / `evolve_review_lines`（含 @owner 头行）/ `evolve_error_lines` / `send_evolve`）；所有输出字符串在返回前已统一通过 `assert_delivery_clean` 清洁断言。**prompt 层禁止自行拼装任何 judge 内容**——只负责把 composer 已渲染好的字符串 `message send` 到对应频道；per-judge label+confidence 由 composer 从 validated decisions join（缺失即 fail closed），绝不合成分数。
-  - **#polymarket 路由边界**：#polymarket（1535132427918385212）只承载 trading/ops 日报；Dual-Judge 在日报里最多允许一行聚合状态（`render_polymarket_aggregate`），例如：`Dual-Judge：processed=4 / Silver=3 / human-review=1 / errors=0；详情已路由 #evolve`。禁止单个 judge JSON、rationale 原文、material_evidence_ids 数组、blind packet dump、JSON code block 出现在 #polymarket 最终 announce。
-  - **#evolve agreement/Silver 投递**：本 run 处理的 agreement / Silver case 用 `render_silver_line` 每个 case 一行发送到 #evolve（channel: discord, target: 1536535757907566652），**不 @owner**，只带 case_id、比赛/日期、两个 label+confidence、最终 adjudication；**不带 rationale / raw JSON / evidence array**。
-  - **零噪音规则**：本 run 处理 0 case 且无 pending human-review 时，**不向 #evolve 发送任何额外消息**；#polymarket 日报仍可有一行 aggregate status。
-  - **partial / validation error / UNJUDGEABLE**：作为 eval pipeline 状态向 #evolve 发简短错误摘要（保留 retry 状态），不转发原始模型响应。
+  - **Delivery boundary = `compose_delivery`**：finalize CLI 已对每个 case 的 `DualJudgeResult` 调用 `trader.dual_judge_delivery.compose_delivery(results, case_meta, pending_review)` 生成 delivery bundle（`polymarket_aggregate` / `evolve_silver_lines` / `evolve_review_lines`（含 @owner 头行）/ `evolve_error_lines` / `send_evolve`）；所有输出字符串在返回前已统一通过 `assert_delivery_clean` 清洁断言。**prompt 层禁止自行拼装任何 judge 内容**——只负责把 composer 已渲染好的字符串 `message send` 到对应频道；per-judge label+confidence 由 composer 从 validated decisions join（缺失即 fail closed），绝不合成分数。
+  - **#polymarket 路由边界**：#polymarket（1535132427918385212）只承载 trading/ops 日报；Dual-Judge 在日报里最多允许一行聚合状态（`polymarket_aggregate`），例如：`Dual-Judge：processed=4 / Silver=3 / human-review=1 / errors=0；详情已路由 #evolve`。禁止单个 judge JSON、rationale 原文、material_evidence_ids 数组、blind packet dump、JSON code block 出现在 #polymarket 最终 announce。
+  - **#evolve agreement/Silver 投递**：本 run 处理的 agreement / Silver case 用 bundle 中 `evolve_silver_lines` 每个 case 一行发送到 #evolve（channel: discord, target: 1536535757907566652），**不 @owner**，只带 case_id、比赛/日期、两个 label+confidence、最终 adjudication；**不带 rationale / raw JSON / evidence array**。
+  - **零噪音规则**：本 run 处理 0 case 且无 pending human-review 时（`send_evolve=false`），**不向 #evolve 发送任何额外消息**；#polymarket 日报仍可有一行 aggregate status。
+  - **partial / validation error / UNJUDGEABLE**：作为 eval pipeline 状态（bundle 中 `evolve_error_lines`）向 #evolve 发简短错误摘要（保留 retry 状态），不转发原始模型响应。
    - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
-   - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
-   - **Tool isolation**：judge subagent 使用 dedicated agent config（`polymarket-judge-a` / `polymarket-judge-b`），agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter 工具
 5c. Human-review 介入通知（Dual-Judge 后必须执行，2026-08-20 补配置缺口）：
    - 检查 data/research-bench/review/ 目录：本次 run 新产生的 human-review case，以及历史积压且尚未在 adjudication-state.json 标记 completed 的 case，全部纳入通知范围
    - 对每条待裁决 case，用 message 工具（action=send）发送到 Discord 频道 #evolve（channel: discord, target: 1536535757907566652），消息必须 @ 用户（<@1124593678384631829>），内容包含：case_id、review_reason（judge 分歧 / 低置信度 / 结构检查失败等）、两个 judge 的 label + confidence、material evidence ID 摘要、对应比赛与日期（可用 `render_review_line` 渲染）；human-review 摘要允许展开必要细节（review_reason、两个 label+confidence、material evidence ID 摘要、比赛/日期），但**仍禁止 raw judge JSON dump**（`assert_delivery_clean` 兜底）

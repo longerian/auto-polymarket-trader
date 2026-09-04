@@ -189,6 +189,19 @@
     (discord:1536535757907566652)，delivery 只消费 validate/adjudicate 后
     的 normalized fields，禁止 raw judge JSON / rationale / evidence dump
     进入任何频道。重建本 cron 时不得漂移该双通道路由契约。
+    Step 5b 双判 adapter（Issue #142 P1-D）：编排层只允许三个动作：
+    (1) python scripts/prepare_dual_judge.py --db data/trader.db
+    （确定性 discovery/幂等/UNJUDGEABLE 门控/盲包物化+非空 fail-closed 回读校验，
+    stdout 输出 dual-judge-plan/1 JSON 与 spawn_tasks）；
+    (2) 对每个 spawn_task spawn isolated judge 子代理
+    （agent_id: polymarket-judge-a / polymarket-judge-b，judge 只读 packet
+    文件、只写 expected_output_path）；
+    (3) python scripts/finalize_dual_judge.py --provenance-json
+    data/research-bench/judge-provenance.json（校验/adjudication/persist/
+    完成标记 + compose_delivery bundle）。
+    禁止 python -c / heredoc / ls|grep 脚本发现 / 自行物化盲包（D4：
+    2026-09-04 21:00 事故根因是 heredoc 写出 0 字节盲包并被升级为整 run
+    error + not-delivered）。重建本 cron 时不得漂移该 adapter 契约。
     大标题：# 📊 每日复盘
 
 # ============================================================
