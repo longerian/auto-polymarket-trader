@@ -182,6 +182,8 @@ Proposed package: `trader/domain/`.
 - `candidate_events.py`: typed event payloads and event versioning.
 - `transitions.py`: transition table, prerequisites, terminal-state rules, and
   candidate-local invariants.
+- `candidate_actions.py`: pure candidate-local `required_action` projection
+  onto the exact V2 vocabulary (V3-01C).
 - `errors.py`: `ErrorClass`, `ErrorScope`, and safe public error envelopes.
 - Existing market, research, strategy, approval, order, settlement, and result
   models remain in place initially; they move only when a PR can preserve their
@@ -262,6 +264,20 @@ Each transition must atomically persist:
 A transition uses optimistic version checking inside `BEGIN IMMEDIATE`. Replaying
 the same idempotency key returns the recorded result; the same key with different
 semantic input is a storage conflict.
+
+V3-01C implements the candidate-local `required_action` portion of this phase
+as a pure projection in `trader/domain/candidate_actions.py`:
+`project_candidate_required_action(candidate)` maps every `CandidateState`
+onto the exact V2 `required_action` vocabulary through an exhaustive
+state-keyed table, fails closed on non-Candidate input, and only
+`TRADE_ELIGIBLE` can project `approve_trade`; `NO_TRADE` stays `none` even
+when an unrelated sibling is trade-eligible, because the projection accepts
+no workflow/sibling, clock, filesystem, database, config, or service input.
+`T24_RESEARCH_VALID` and `T2_FINALIZED` re-run their deterministic command as
+compat entries without fabricating research evidence or approving early. The
+projection is not wired into `trader/operations.py`, the CLI, automation,
+persistence, or the dashboard, and no V2 production module imports it; the
+workflow occurrence projection and legacy V2 reads remain later V3-01 work.
 
 ### 4.4 Durable jobs and failures
 
@@ -504,7 +520,7 @@ later-phase scope forward.
 | V3-10 | Explicit production cutover | Separate Go/No-Go decision after required observation. Freeze V2 baseline, back up state, explicitly migrate runtime, and preserve the `master`/V2 rollback path. Never automatic. |
 
 PR numbers are sequencing gates, not permission to merge concurrently. A phase
-may use suffixes such as V3-01A/01B when needed, but each sub-PR still changes at
+may use suffixes such as V3-01A/01B/01C when needed, but each sub-PR still changes at
 most one core authority boundary. A PR that mixes schema migration, scheduler
 migration, agent backend, and UI is invalid by construction. Temporary adapter
 duplication is preferable to a big-bang DRY rewrite when it improves review and

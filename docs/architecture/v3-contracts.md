@@ -1,10 +1,11 @@
 # V3 contracts
 
 Status: V3 implementation contract. The Candidate portion is executable in
-`trader/domain/`, and V3-01B adds an isolated Candidate persistence rehearsal
+`trader/domain/`, V3-01B adds an isolated Candidate persistence rehearsal
 store in `trader/persistence/` (dedicated SQLite file, no production
-authority). Projections and runtime routing remain pending and isolated from
-production.
+authority), and V3-01C adds the pure candidate required-action projection in
+`trader/domain/candidate_actions.py`. Remaining projections and runtime
+routing stay pending and isolated from production.
 
 These shapes define boundary ownership. Field names and serialization versions
 are finalized in their implementation phase. They do not authorize schema or
@@ -124,6 +125,53 @@ one candidate. A resolved imported candidate may support audit/progression,
 remote reconciliation, settlement, and review, but the repository permanently
 forbids it from transitioning into `TRADE_ELIGIBLE` or
 `EXECUTION_PENDING` — a fresh native lineage is required.
+
+## Candidate required-action projection (V3-01C)
+
+V3-01C adds `project_candidate_required_action(candidate)` in
+`trader/domain/candidate_actions.py`: a pure, candidate-local projection from
+a V3 `Candidate` aggregate onto the candidate's next required action, using
+the exact existing V2 `required_action` vocabulary (`research_t24`,
+`wait_t2`, `research_t2`, `approve_trade`, `investigate`, `none`) exposed as
+the `CandidateRequiredAction` enum.
+
+The mapping is an explicit table keyed by every `CandidateState`, asserted
+exhaustive at import time and by tests:
+
+```text
+DISCOVERED           -> research_t24
+T24_RESEARCH_PENDING -> research_t24
+T24_RESEARCH_VALID   -> research_t24 (compat entry re-runs the T24 command so
+                                      deterministic finalization can continue;
+                                      it must not imply more research evidence
+                                      is fabricated)
+T24_FINALIZED        -> wait_t2
+T2_SCHEDULED         -> wait_t2
+T2_RESEARCH_PENDING  -> research_t2
+T2_FINALIZED         -> research_t2  (compat entry re-runs the T2 command so
+                                      deterministic preflight/eligibility can
+                                      continue; never approve early)
+NO_TRADE             -> none
+TRADE_ELIGIBLE       -> approve_trade
+EXECUTION_PENDING    -> none
+EXECUTED             -> none
+REJECTED             -> none
+REMOTE_UNKNOWN       -> investigate
+SETTLED              -> none
+REVIEWED             -> none
+```
+
+Only `TRADE_ELIGIBLE` projects `approve_trade`, and `NO_TRADE` stays `none`
+even when an unrelated sibling is trade-eligible, because the function's only
+input is the `Candidate` itself — no workflow/sibling view, clock,
+filesystem, database, config, or service. A non-Candidate argument, including
+duck-typed V2 workflow rows, fails closed with `TypeError`.
+
+V3-01C is isolated and read-only. The projection is exported from
+`trader/domain/__init__.py` and is not imported by any V2 production module
+(`trader/operations.py`, CLI, automation, storage, risk, approval, execution,
+dashboard). Nothing is wired, routed, or persisted in this phase; the
+workflow occurrence projection and legacy V2 reads remain later V3-01 work.
 
 ## DomainJob
 
