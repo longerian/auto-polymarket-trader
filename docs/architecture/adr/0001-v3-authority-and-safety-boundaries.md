@@ -1,6 +1,6 @@
 # ADR 0001: V3 authority and safety boundaries
 
-Status: proposed for V3-00 review
+Status: accepted by V3-00; amended by the two-gate development policy
 
 Date: 2026-09-02
 
@@ -40,6 +40,13 @@ control the same system without duplicating business rules.
    isolated. Prompt instructions are not treated as a security boundary.
 10. Each #143 phase is implemented and reviewed as a separate PR targeting
     `v3`; an implementation task may not silently absorb a later phase.
+11. V3 development does not wait for V2 to become indefinitely stable. V3-00
+    satisfies the Development Gate; an independent Production Cutover Gate owns
+    migration, observation, backup, reconciliation, and rollback readiness.
+12. Before V3-10, migration and authority-switch machinery runs only in isolated
+    V3 stores/runtimes. Observation may consume immutable read-only V2
+    exports/snapshots, but cannot write the live V2 database or modify production
+    cron. V3-10 performs the only production authority switch.
 
 ## Non-negotiable behavior freeze
 

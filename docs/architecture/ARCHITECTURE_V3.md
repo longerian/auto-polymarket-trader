@@ -98,8 +98,12 @@ Go/No-Go cutover.
 
 Every V3 PR states `Behavior change: yes/no`, identifies its one authority
 boundary, lists compatibility and migration impact, and provides exact-head test
-evidence plus rollback instructions. V3-00 must be architecture-reviewed before
-V3-01 starts. Runtime migration remains blocked by the #143 Start Gate.
+evidence plus rollback instructions. V3-00 has passed the Development Gate, so
+V3-01 may start without waiting for V2 reliability convergence. Production cron,
+database, and live execution remain blocked until the independent V3-10
+Production Cutover Gate passes. Before V3-10, observations may consume immutable
+read-only V2 exports/snapshots, but V3 writes only to isolated V3/test storage and
+cannot register, replace, disable, or retire V2 production cron.
 
 The curated V2 behavioral baseline and how to run it are documented in
 [v3-characterization-suite.md](v3-characterization-suite.md).

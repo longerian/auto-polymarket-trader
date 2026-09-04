@@ -1,6 +1,6 @@
 # V3 architecture implementation plan
 
-Status: proposed implementation baseline
+Status: approved implementation plan; V3 development gate passed
 
 Date: 2026-09-02
 
@@ -10,7 +10,7 @@ Baseline commit: `cc5a5cd3a5198a9529f86d7e89cdbc4d22dc01cc`
 
 Primary RFC: [issue #143](https://github.com/longerian/auto-polymarket-trader/issues/143)
 
-## 1. Decision and start gate
+## 1. Decision and two-gate model
 
 `master` remains the stable V2 architecture line. V3 work branches from and merges
 back into `v3`; a V3 feature PR must not target `master`. Production
@@ -37,34 +37,56 @@ master                         # V2 production/stability line
 ```
 
 Each work branch starts from the latest reviewed `v3` and its PR targets `v3`.
-The current branch is a pre-start-gate documentation seed; the exact V3
-implementation baseline must be frozen and recorded only after the Start Gate is
-green. Do not keep the architecture lines synchronized with recurring bidirectional
-merges. A V2 P0/P1 correctness, security, or data-safety fix is brought into `v3`
-deliberately, with the source issue/PR, applicability analysis, and a decision to
-backport or reimplement against the new authority boundary.
+The reviewed V3-00 merge is the development baseline. Do not keep the architecture
+lines synchronized with recurring bidirectional merges. A V2 P0/P1 correctness,
+security, or data-safety fix is brought into `v3` deliberately, with the source
+issue/PR, applicability analysis, and a decision to backport or reimplement
+against the new authority boundary.
 
 This document is V3-0: an implementation plan only. It changes no production
 behavior, database schema, cron job, prompt, trading rule, strategy definition,
 risk limit, or approval path.
 
-Implementation beyond contracts and documentation is blocked until every start
-condition from #143 is recorded as satisfied:
+The original single Start Gate is replaced by two independent gates.
 
-1. #142 has separated the authoritative daily review/delivery core from the eval
-   and evolution sidecar, and the split has passed a natural production run.
-2. #131's deterministic capacity fix is merged and a natural dense T-2 cohort
-   has shown that eligible candidates do not starve.
-3. There are no unexplained P0/P1 incidents in the observation window.
-4. The #90 K3 rollout and #110 V2 comparison evidence are frozen as reproducible
-   baselines instead of being changed during the V3 migration.
-5. The exact V3 starting head passes the full test suite and required agent evals.
-6. The production database, memory, deployed cron configuration, and prompt
-   configuration have current, restorable backups.
+### 1.1 V3 development gate — passed
 
-Until that gate is green, allowed V3 work is limited to contracts, ADRs, fixtures,
-read-only projections, and hermetic tests. “No production behavior change” is an
-acceptance criterion, not a best-effort intention.
+V3-00 architecture foundation and characterization has been reviewed and merged
+into the isolated `v3` integration branch. V3 implementation may proceed without
+waiting for #142, #131, a quiet V2 P0/P1 observation window, or row-by-row V2/V3
+runtime equivalence. Those V2 reliability issues remain independently owned by
+`master`; only necessary correctness, security, fund-safety, or data-safety fixes
+are deliberately backported or reimplemented in V3.
+
+Development permission does not grant production cron, database, or live
+execution authority. Before V3-10, V3 may consume only immutable read-only
+production exports/snapshots for non-authoritative comparison. V3 code never
+opens or writes the live V2 database, never registers/replaces/disables a V2
+production cron, and persists all shadow evidence in an isolated V3/test data
+root. Each phase remains isolated, hermetic, reviewed, and behavior-preserving at
+the strategy/research/risk/approval/execution boundaries.
+
+### 1.2 Production cutover gate — required for V3-10
+
+Production remains on V2 until a separate Go/No-Go review proves:
+
+1. candidate, job, control, agent, and runtime invariants through unit, property,
+   characterization, migration, chaos, concurrency, and end-to-end tests;
+2. exact-head Linux full-suite success and applicable Agent eval evidence;
+3. no refactor-induced strategy, research regime, calibration, sizing, risk,
+   approval, or live-execution semantic change;
+4. the phase-defined paper/shadow or deterministic-equivalence observations,
+   using recorded inputs or immutable read-only exports and an isolated V3 data
+   root before cutover;
+5. restorable production DB, memory, deployed cron, and prompt backups;
+6. no unresolved remote ambiguity, account-trust halt, or financial
+   reconciliation gap;
+7. fail-closed behavior under runtime/backend outage, worker crash, duplicate
+   delivery, DB lock, deadline, and capacity pressure; and
+8. a rehearsed migration and rollback path retaining `master`/V2.
+
+“No production behavior change” remains an acceptance criterion, not a
+best-effort intention.
 
 ## 2. Inputs reviewed
 
@@ -325,7 +347,7 @@ deadline, lease-loss, and restart tests are green.
 | `openclaw/prompts/scan-12h.md` | Prompt currently branches and loops over deterministic work | Reduce to typed console invocation once Python flow owns branching/checkpointing. |
 | `openclaw/prompts/t2-dispatch.md` | Prompt interprets required actions and continues a session loop | Replace with thin worker trigger only after durable job migration; T-2 is last. |
 | `openclaw/prompts/recovery-dispatch.md` | Thin but still interprets dispatcher output | Replace after recovery job adapter is proven. |
-| `openclaw/prompts/daily-review.md` | Cognition, mechanics, delivery, eval, judging, evolution, SQL and backup coupled in one sampled program | #142 split is prerequisite; deterministic mechanics move to Python, cognitive steps become AgentTasks. |
+| `openclaw/prompts/daily-review.md` | Cognition, mechanics, delivery, eval, judging, evolution, SQL and backup coupled in one sampled program | #142 defines the core/sidecar boundary this decomposition follows, but its production convergence does not block development. Deterministic mechanics move to Python and cognitive steps become AgentTasks; production prompt replacement stays behind V3-10. |
 | `openclaw/cron/cron-manifest.yaml` | Repository mirror of deployed schedules, not runtime truth | Initially unchanged. Later generated/validated deployment manifest; deployed runtime remains explicitly observable. |
 
 ## 6. Database migration strategy
@@ -356,6 +378,12 @@ remain indexed columns.
 
 ### 6.2 Expand, backfill, compare, switch, contract
 
+Steps 1–6 are implemented and rehearsed before V3-10 only against isolated V3
+stores, copied fixtures, or immutable V2 exports. They do not expand or write the
+live V2 database and do not route production commands. V3-10 repeats the
+rehearsed import into the new production V3 store and performs the only production
+authority switch.
+
 1. **Expand:** add tables/indexes with `CREATE ... IF NOT EXISTS`; increment
    `CURRENT_SCHEMA_VERSION`; reject binaries older than the database as today.
 2. **Backfill:** deterministically project legacy candidates from manifests,
@@ -365,26 +393,28 @@ remain indexed columns.
 3. **Quarantine ambiguity:** rows with conflicting/missing lineage become
    `legacy_unresolved` import records and fail closed. They are not silently
    promoted to `TRADE_ELIGIBLE`.
-4. **Shadow compare:** current operations remain the only writer while the V3
-   projector independently computes state/next action. Store comparison results
-   and require zero unexplained mismatches over fixtures and the observation
-   window.
-5. **Switch authority:** one reviewed routing flag changes candidate commands to
-   the V3 repository. In the same PR, legacy workflow fields become compatibility
-   projections written from committed candidate events, not a second decision
-   engine.
+4. **Shadow compare:** recorded V2 operations remain the reference while the V3
+   projector independently computes state/next action in an isolated store.
+   Comparison results are persisted outside V2 production authority and require
+   zero unexplained mismatches over fixtures and the defined observation window.
+5. **Switch authority in the isolated V3 runtime:** one reviewed routing flag
+   changes V3 candidate commands to the V3 repository. In the same PR, legacy
+   workflow fields become compatibility projections written from committed
+   candidate events, not a second decision engine. This machinery is not enabled
+   for production until V3-10.
 6. **Contract later:** remove obsolete workflow decision branches only after all
    CLI, cron, console, recovery, and reporting consumers use the new service and
    rollback evidence has expired. Historical tables and events are retained.
 
-There is no open-ended semantic dual write. Before the switch, legacy is truth
-and V3 is a read-only shadow. After the switch, V3 is truth and legacy fields are
-one-way compatibility projections.
+There is no open-ended semantic dual write. In pre-cutover rehearsal, recorded V2
+state is the reference and V3 is an isolated shadow; after the isolated V3 switch,
+V3 is truth only inside that isolated runtime and legacy fields are one-way
+compatibility projections. Production V2 remains sole authority until V3-10.
 
 ### 6.3 Backup and rollback
 
-- Run a WAL-consistent backup and restore drill before every production schema
-  expansion or authority switch.
+- Run a WAL-consistent backup and restore drill before the V3-10 production
+  import/authority switch. No pre-V3-10 phase expands the live V2 schema.
 - Run migration/backfill against a copied fixture or a DB selected through
   `AUTO_POLYMARKET_DB_PATH`; never relocate `data/` to isolate a test.
 - A pre-switch rollback is a code rollback because new tables are additive.
@@ -451,13 +481,13 @@ later-phase scope forward.
 | PR | Scope | Dependency and exit gate |
 |---|---|---|
 | V3-00 | Architecture foundation and characterization: ADRs, module/dependency map, typed contract drafts, current-behavior characterization tests, compatibility/migration/rollback plan, and SSOT boundaries | No schema authority, cron, research output, risk, or execution change. Architecture review is the gate for V3-01. |
-| V3-01 | Candidate-scoped domain truth: aggregate/lifecycle, candidate `required_action`, workflow occurrence projection, legacy V2 reads, and #130/#132 fixtures | Do not rewrite scheduler or add Prefect. Execution semantics remain equivalent. Shadow/backfill/authority-switch work may be sequential sub-PRs within this phase. |
+| V3-01 | Candidate-scoped domain truth: aggregate/lifecycle, candidate `required_action`, workflow occurrence projection, legacy V2 reads, and #130/#132 fixtures | Do not rewrite scheduler or add Prefect. Execution semantics remain equivalent. Shadow/backfill/authority-switch machinery may be sequential sub-PRs but runs only in isolated V3 stores; production routing remains V2 until V3-10. |
 | V3-02 | Durable DomainJob and error taxonomy: claim, lease, deadline, idempotency, `ErrorClass`/`ErrorScope`, and Base/T-2/recovery/eval adapters | Generic jobs must not absorb order submission or remote-ambiguity semantics. No execution-authority change. |
 | V3-03 | Agent Gateway and `OpenClawBackend`: `AgentBackend`, typed `AgentTask`/`AgentResult`, requested/effective model, fallback, provenance, validation, staging, and deterministic promotion | Production-compatible OpenClaw backend first. No PydanticAI production path and no agent scheduler/domain authority. |
 | V3-04 | Product Control API: one typed northbound boundary for OpenClaw Console and Web Console, command risk classes, authorization, idempotency, and audit | UI/LLM cannot bypass Kernel authority. Start read-only; privileged commands remain behind existing gates. |
-| V3-05 | Isolated Prefect POC for `daily-review-sidecar` only | #142 split and natural smoke already green. Prove schedule, retry, timeout, crash/restart, history, observability, separate runtime store, and failure isolation. POC can be removed without changing Kernel design. |
+| V3-05 | Isolated Prefect POC for `daily-review-sidecar` only | May be developed independently of #142 production convergence. Prove schedule, retry, timeout, crash/restart, history, observability, separate runtime store, and failure isolation. POC can be removed without changing Kernel design; production takeover remains gated. |
 | V3-06 | Web Console V3 read models and UI: candidate, job, agent, runtime, risk/execution, review/eval/performance views | Preserve existing console and `DESIGN.md`. Prefer read-only; any safe operation uses V3-04 and a separate authorization review. |
-| V3-07 | Operational scheduler migration: sidecar, maintenance/backup/settlement helper, recovery, base, then T-2 last | One flow per sub-PR with shadow/dual-run or deterministic equivalence, observation, and rollback. Old cron is retained until its replacement is proven. T-2 requires real deadline/capacity evidence. |
+| V3-07 | Operational scheduler adapters and migration rehearsal: sidecar, maintenance/backup/settlement helper, recovery, base, then T-2 last | One flow per sub-PR in an isolated runtime with recorded inputs or read-only exports, deterministic equivalence, observation, and rollback. It never registers, replaces, disables, or retires production cron; that happens only in V3-10. T-2 requires deadline/capacity evidence. |
 | V3-08 | `PydanticAIBackend` shadow A/B on a non-critical cognitive task | Never replaces critical production research without a separate evidence gate. Compare validity, quality, latency, cost, provenance, and failure recovery. |
 | V3-09 | Production hardening and cutover preparation: physical isolation, backup/restore and DB migration rehearsals, failure injection, unavailable-runtime fail-closed behavior, paper shadow, console consistency, and rollback runbook | Preparation only. It does not switch production cron, DB authority, or live execution. |
 | V3-10 | Explicit production cutover | Separate Go/No-Go decision after required observation. Freeze V2 baseline, back up state, explicitly migrate runtime, and preserve the `master`/V2 rollback path. Never automatic. |
@@ -475,7 +505,12 @@ Before starting any V3 phase, Codex must:
 
 1. read the latest #143 body and owner amendments;
 2. synchronize the latest reviewed `v3` and verify the work branch base;
-3. verify the phase's predecessor and Start Gate evidence;
+3. verify the phase predecessor and V3 Development Gate; no phase before V3-10
+   may take over production cron, database authority, or live execution.
+   Pre-cutover observation consumes only immutable read-only exports/snapshots,
+   writes evidence only to isolated V3/test storage, and cannot register,
+   replace, disable, or retire V2 cron. V3-10 verifies the complete Production
+   Cutover Gate and performs the only production switch;
 4. submit a phase-level implementation plan naming touched modules, tests,
    migration impact, compatibility behavior, observation, and rollback;
 5. implement only that phase and stop after its PR is ready.
