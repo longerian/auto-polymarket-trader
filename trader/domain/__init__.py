@@ -10,6 +10,10 @@ from trader.domain.candidate import (
     CandidateState,
     TerminalReason,
 )
+from trader.domain.candidate_actions import (
+    CandidateRequiredAction,
+    project_candidate_required_action,
+)
 from trader.domain.candidate_events import (
     CandidateTransition,
     CandidateTransitionEvent,
@@ -27,6 +31,7 @@ __all__ = [
     "Candidate",
     "CandidateIdentity",
     "CandidateInvariantViolation",
+    "CandidateRequiredAction",
     "CandidateState",
     "CandidateTransition",
     "CandidateTransitionEvent",
@@ -36,4 +41,5 @@ __all__ = [
     "TerminalReason",
     "TransitionResult",
     "apply_candidate_transition",
+    "project_candidate_required_action",
 ]
