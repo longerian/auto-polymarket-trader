@@ -7,6 +7,26 @@ approval, and strict preflight. Live execution is never automatic unless the
 config is explicitly changed to auto mode and the operator has already
 validated the exact wallet, geography, and risk state.
 
+## Implementation ownership and review gate
+
+Every requirement and PR follows one project-wide workflow:
+
+1. The Codex/primary coordinating agent owns the implementation plan, the
+   module/safety boundaries, the acceptance criteria, and the review decision.
+2. Claude Code, using the operator-configured model, performs the concrete
+   file/code implementation strictly within the approved plan.
+3. Codex reviews the resulting diff and validation evidence. If changes are
+   required, Codex sends concrete findings back to Claude Code; Claude Code
+   implements the revisions.
+4. Repeat until Codex explicitly records review PASS. The implementer must
+   not self-approve.
+5. Merge only after Codex review PASS, required local validation, and the
+   required CI checks are green.
+
+Emergency safety fixes follow the same ownership/review chain, unless
+immediate containment requires a non-code operational action already
+authorized by existing rules.
+
 ## Local dashboard remains read-only
 
 For `打开运营面板` and equivalent requests, health-check the loopback dashboard,
