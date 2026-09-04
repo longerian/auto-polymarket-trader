@@ -1,8 +1,10 @@
 # V3 contracts
 
 Status: V3 implementation contract. The Candidate portion is executable in
-`trader/domain/`; persistence, projections, and runtime routing remain pending
-and isolated from production.
+`trader/domain/`, and V3-01B adds an isolated Candidate persistence rehearsal
+store in `trader/persistence/` (dedicated SQLite file, no production
+authority). Projections and runtime routing remain pending and isolated from
+production.
 
 These shapes define boundary ownership. Field names and serialization versions
 are finalized in their implementation phase. They do not authorize schema or
@@ -65,6 +67,63 @@ The V3-01A implementation is a pure domain package. It is not imported by the
 V2 CLI, storage, automation, risk, approval, or execution paths. Repository
 compare-and-swap and idempotent replay are introduced in the isolated V3 store
 phase; production authority remains V2 until V3-10.
+
+## Isolated Candidate store (V3-01B)
+
+V3-01B implements Candidate truth persistence in `trader/persistence/` as a
+completely isolated V3-only SQLite store. It is pre-cutover rehearsal
+infrastructure, not production routing, and holds no production authority:
+production truth remains V2 until V3-10.
+
+Store isolation is physical and fail-closed in every mode, not only pytest:
+
+- the store opens only an explicit caller-supplied path — there is no default
+  production path and no `AUTO_POLYMARKET_DB_PATH` fallback;
+- the canonical live V2 `data/trader.db` path, including symlink aliases, is
+  refused before the file is opened or written;
+- V2-shaped, foreign-application, mixed-marker, malformed, and newer-schema
+  files are rejected on open;
+- the file carries a dedicated `PRAGMA application_id` (`0x56334331`, ASCII
+  `"V3C1"`) and its own `v3_schema_migrations` ledger, fully separate from
+  `trader/schema.sql`, `trader/migrations.py`, `CURRENT_SCHEMA_VERSION`, and
+  the existing V2 `Storage`, which are untouched;
+- a valid V3 `application_id` never classifies a file by a generic table name
+  alone: future V3 financial tables are permitted, and open validates the
+  required candidate table/column/unique-key shapes and the ledger version.
+
+Repository semantics: `candidates` is the current projection (immutable
+identity, unique `(workflow_id, candidate_key)`, state, terminal reason,
+version, strategy/approval fields, origin kind, timestamps); the immutable
+`candidate_events` log records the event schema version, prior/result
+state+version, idempotency key, full semantic command fingerprint, input
+fingerprint, content-addressed evidence, actor/time/job/attempt/occurrence,
+and terminal/strategy/approval data under unique
+`(candidate_id, idempotency_key)` and `(candidate_id, result_version)` keys.
+Every transition runs in `BEGIN IMMEDIATE`, re-reads the current state inside
+the transaction, applies the `trader.domain` transition rules,
+compare-and-swaps the expected version, and appends the event atomically.
+Same candidate/idempotency key with the same semantic input returns the
+originally recorded `TransitionResult` even when actor, time, attempt, or
+expected_version differ on retry or the aggregate has since advanced; the
+same key with different semantic input raises a typed conflict; a distinct
+stale command raises `CandidateVersionConflict` and leaves the projection
+and event log unchanged.
+
+Legacy import never opens or reads a V2 database. It accepts only a typed
+record representing one content-addressed immutable export row and persists
+source ref/hash plus canonical record JSON and semantic fingerprint for
+audit. Stable candidate ids are derived deterministically from a
+collision-safe canonical serialization of `(workflow_id, candidate_key)`,
+never delimiter concatenation. Imports with incomplete identity/state proof,
+an invalid snapshot, conflicting lineage, or a `TRADE_ELIGIBLE`/
+`EXECUTION_PENDING` claim become `legacy_unresolved` without creating an
+authoritative candidate. Exact source replay is safe; the same source ref
+with a changed hash or semantic record is a typed conflict whose export is
+quarantined; multiple different exports proving the same snapshot link to
+one candidate. A resolved imported candidate may support audit/progression,
+remote reconciliation, settlement, and review, but the repository permanently
+forbids it from transitioning into `TRADE_ELIGIBLE` or
+`EXECUTION_PENDING` — a fresh native lineage is required.
 
 ## DomainJob
 
