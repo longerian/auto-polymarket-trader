@@ -1,6 +1,8 @@
-# V3 contract drafts
+# V3 contracts
 
-Status: non-executable V3-00 contract draft
+Status: V3 implementation contract. The Candidate portion is executable in
+`trader/domain/`; persistence, projections, and runtime routing remain pending
+and isolated from production.
 
 These shapes define boundary ownership. Field names and serialization versions
 are finalized in their implementation phase. They do not authorize schema or
@@ -33,7 +35,7 @@ idempotency key, input fingerprint, evidence/artifact hashes, originating
 job/attempt, prior/result state, and safe error metadata. Same key/same semantic
 input is replay-safe; same key/different input is a conflict.
 
-The initial lifecycle is the one approved in #143:
+The main lifecycle is the one approved in #143:
 
 ```text
 DISCOVERED → T24_RESEARCH_PENDING → T24_RESEARCH_VALID → T24_FINALIZED
@@ -45,6 +47,24 @@ DISCOVERED → T24_RESEARCH_PENDING → T24_RESEARCH_VALID → T24_FINALIZED
 Terminal capital outcomes may still acquire settlement/review evidence. They do
 not become trade-eligible again without a new immutable lineage and approved
 transition contract.
+
+The executable transition table also makes the fail-closed branches explicit:
+
+- any research/finalization state may become `NO_TRADE` with a typed reason;
+  `TRADE_ELIGIBLE` may also fail closed to `NO_TRADE` when the immutable
+  candidate becomes invalid before submission (for example stale price,
+  failed preflight, or invalidated approval), and then only `REVIEWED`;
+- `TRADE_ELIGIBLE` requires an immutable strategy ID;
+- `EXECUTION_PENDING` requires the strategy ID and exact approval fingerprint;
+- `REJECTED` can only advance to `REVIEWED`;
+- `REMOTE_UNKNOWN` cannot return to `EXECUTION_PENDING`; reconciliation may
+  resolve it to `EXECUTED` or `REJECTED`, without a second submission;
+- `EXECUTED` advances through `SETTLED` to `REVIEWED`.
+
+The V3-01A implementation is a pure domain package. It is not imported by the
+V2 CLI, storage, automation, risk, approval, or execution paths. Repository
+compare-and-swap and idempotent replay are introduced in the isolated V3 store
+phase; production authority remains V2 until V3-10.
 
 ## DomainJob
 
