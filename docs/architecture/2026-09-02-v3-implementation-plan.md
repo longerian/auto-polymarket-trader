@@ -339,7 +339,7 @@ deadline, lease-loss, and restart tests are green.
 | `trader/k3_dispatch.py`, delegation ledger/context modules | Deterministic OpenClaw spawn, staging, validation, promotion, provenance and fallback evidence | Extract versioned AgentGateway/OpenClawBackend contracts while preserving staging and effective-model checks from #99/#108/#112. |
 | `trader/execution.py` | Preflight, remote submission, reconciliation, side-effect-aware failure taxonomy | Remains a protected trading boundary behind application commands; no generic job retry may call execution. |
 | `trader/approvals.py`, `trader/auto_execution.py` | Exact snapshot approval, narrow auto policy, halt semantics | Remain authoritative. Product Control API delegates; it never duplicates approval logic. |
-| `trader/storage.py`, `trader/schema.sql`, `trader/migrations.py` | SQLite domain store; current schema version 5; additive migrations and live DB guard | Add repositories/tables through numbered migrations; retain immutable strategy and execution tables. |
+| `trader/storage.py`, `trader/schema.sql`, `trader/migrations.py` | SQLite domain store; current schema version 5; additive migrations and live DB guard | Add repositories/tables through numbered migrations; retain immutable strategy and execution tables. V3 candidate truth rehearses in the isolated `trader/persistence/` store (V3-01B: own SQLite file, `application_id`, and migration ledger, never `trader.db`) until the V3-10 cutover; this row's V2 machinery stays untouched before that. |
 | `trader/cli.py` | Composition root plus very large command/application facade | Shrink to transport/composition adapter. Preserve command names, JSON envelopes, and exit behavior during compatibility window. |
 | `trader/dashboard_read.py`, `dashboard_models.py` | Hand-written read projections over current tables | Move behind Product Control API query handlers/read models; retain existing response shapes until versioned replacement exists. |
 | `trader/dashboard_server.py` | Loopback-only GET server; non-GET returns 405 | Retain unchanged through read-only V3 console phases. Add commands only in a separately secured transport PR. |
@@ -375,6 +375,17 @@ Foreign keys point to existing market, workflow, strategy, approval, and order
 rows where those entities exist. JSON is reserved for versioned payloads and
 external evidence; state, identity, deadlines, leases, hashes, and classifications
 remain indexed columns.
+
+V3-01B implements the Candidate portion of this strategy in an isolated store:
+`trader/persistence/` owns a dedicated V3-only SQLite file with its own
+`PRAGMA application_id` (`0x56334331`) and `v3_schema_migrations` ledger,
+opened only through an explicit caller-supplied path (no production default,
+no `AUTO_POLYMARKET_DB_PATH` fallback) with fail-closed rejection of the live
+V2 database — including symlink aliases — in every mode, and of V2-shaped,
+foreign-application, mixed-marker, malformed, or newer-schema files. It is
+pre-cutover rehearsal infrastructure: `trader/schema.sql`,
+`trader/migrations.py`, `CURRENT_SCHEMA_VERSION`, and the existing V2
+`Storage` are unchanged, and no production routing or authority changes.
 
 ### 6.2 Expand, backfill, compare, switch, contract
 
