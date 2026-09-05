@@ -19,6 +19,13 @@ from trader.domain.candidate_events import (
     CandidateTransitionEvent,
     EvidenceRef,
 )
+from trader.domain.occurrence_projection import (
+    CandidateActionCount,
+    CandidateStateCount,
+    OccurrenceCandidateView,
+    WorkflowOccurrenceProjection,
+    project_workflow_occurrence,
+)
 from trader.domain.transitions import (
     CandidateInvariantViolation,
     CandidateVersionConflict,
@@ -29,17 +36,22 @@ from trader.domain.transitions import (
 
 __all__ = [
     "Candidate",
+    "CandidateActionCount",
     "CandidateIdentity",
     "CandidateInvariantViolation",
     "CandidateRequiredAction",
     "CandidateState",
+    "CandidateStateCount",
     "CandidateTransition",
     "CandidateTransitionEvent",
     "CandidateVersionConflict",
     "EvidenceRef",
     "InvalidCandidateTransition",
+    "OccurrenceCandidateView",
     "TerminalReason",
     "TransitionResult",
+    "WorkflowOccurrenceProjection",
     "apply_candidate_transition",
     "project_candidate_required_action",
+    "project_workflow_occurrence",
 ]
