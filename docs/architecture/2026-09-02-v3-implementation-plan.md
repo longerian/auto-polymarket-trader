@@ -442,6 +442,28 @@ only on Python exception class. The execution taxonomy from #127 remains the
 hard boundary: pre-submission deterministic failure cannot open a system halt;
 ambiguous remote submission or remote-confirmed/local-failed persistence can.
 
+V3-02A implements the taxonomy half of this phase as the isolated
+`trader/jobs/` package: the exact typed `ErrorClass`/`ErrorScope`
+StrEnums with the lower-case values above and the minimal frozen/slots
+`ErrorClassification` value object pairing one actual member of each.
+Direct construction fails closed on non-members (raw strings are never
+coerced, both fields are required) and there is no error
+message/detail/`last_error` field in this phase. The pair is
+descriptive evidence only — no retry/halt/backoff/terminal property,
+scheduler action, exception or text classifier, or execution command —
+and no class/scope combination is forbidden:
+`REMOTE_STATE_UNKNOWN` + `SYSTEM` is representable #127 evidence, yet
+the taxonomy itself can never open or close the account-trust halt.
+The historical boundaries hold: persisted error text is never a retry
+control signal (#120), only the protected execution boundary
+establishes remote-side-effect certainty and account trust (#127),
+and capacity/fairness/deadline scheduling is never inferred from an
+error class (#131). The package imports only the standard library, is
+imported by no V2 production module, and changes no production
+behavior; the pure DomainJob aggregate/lifecycle remains pending
+(V3-02B), then isolated job persistence/claim fencing (V3-02C), before
+any read-only V2 Base/T-2/recovery mapping slice.
+
 ### 4.5 Agent boundary
 
 Proposed package: `trader/agents/`.
