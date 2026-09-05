@@ -464,6 +464,42 @@ behavior; the pure DomainJob aggregate/lifecycle remains pending
 (V3-02B), then isolated job persistence/claim fencing (V3-02C), before
 any read-only V2 Base/T-2/recovery mapping slice.
 
+V3-02B1 implements the immutable snapshot half of V3-02B in the same
+isolated `trader/jobs/` package: the exact `JobStatus`
+(scheduled/claimed/running/completed/failed/expired) and
+`JobSubjectType` (candidate/occurrence/provider/system) StrEnums, the
+frozen/slots `JobIdentity` (`job_id`, opaque non-empty `job_type`,
+`subject_type`, `subject_id`, `idempotency_key`), and the frozen/slots
+`DomainJob` snapshot with UTC `scheduled_at`/`deadline_at`,
+`attempt_count`/`max_attempts`, the current lease owner/claim
+token/expiry, the required immutable `input_ref`/`input_hash`, the
+paired optional `output_ref`/`output_hash`, optional
+`ErrorClassification` evidence, an optional `runtime_ref` (operational
+provenance, not status-gated evidence), and the UTC
+`created_at`/`started_at`/`completed_at` timestamps. Construction is
+strict and non-coercing (actual enum members, non-empty text, real
+ints with `bool` rejected, lowercase 64-character SHA-256 hex digests,
+UTC-aware datetimes, `deadline_at >= scheduled_at`, no timestamp
+preceding `created_at`, `completed_at` not preceding `started_at`),
+lease fields and output fields are each all-present-or-all-absent, and
+each status admits exactly its own evidence shape — `scheduled`
+carries no lease/start/completion/output/error evidence, `claimed`
+adds an active lease, `running` adds `started_at`, and terminal
+`completed`/`failed`/`expired` drop the lease and require
+`completed_at`, with `completed` requiring output evidence and
+forbidding error evidence while `failed`/`expired` require terminal
+error evidence. `runtime_ref` is optional operational provenance that
+no status requires or forbids. `job_type` deliberately stays opaque
+non-empty text
+until the later mapping PRs prove a vocabulary; rejection messages are
+fixed safe text that never echoes the rejected value. B1 adds no
+transition, state-advancing constructor, persistence, claim/reclaim,
+deadline evaluation, retry/halt/capacity/fairness policy, scheduler
+action, or execution command: the pure lifecycle transition kernel
+follows in V3-02B2, then isolated job persistence/claim fencing
+(V3-02C). The package stays stdlib-only, imports no V2 production
+module, is imported by none, and changes no production behavior.
+
 ### 4.5 Agent boundary
 
 Proposed package: `trader/agents/`.

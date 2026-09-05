@@ -13,7 +13,9 @@ frozen V2 comparison result contracts, and V3-01E2b2 adds the
 deterministic comparison engine `compare_v2_export_with_candidates` in
 `trader/compat/`. V3-02A adds the pure error-taxonomy contracts
 (`ErrorClass`, `ErrorScope`, `ErrorClassification`) in the isolated
-`trader/jobs/` package.
+`trader/jobs/` package, and V3-02B1 adds the immutable DomainJob
+snapshot contracts (`JobStatus`, `JobSubjectType`, `JobIdentity`,
+`DomainJob`) in the same package.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -378,25 +380,63 @@ contract record.
 
 ## DomainJob
 
+V3-02B1 implements the immutable snapshot half of this contract in the
+isolated `trader/jobs/` package.
+
 ```text
+JobStatus = scheduled | claimed | running | completed | failed | expired
+JobSubjectType = candidate | occurrence | provider | system
+
+JobIdentity
+  job_id / job_type (opaque non-empty text) / subject_type / subject_id
+  idempotency_key
+
 DomainJob
-  job_id / job_type
-  subject_type / subject_id
+  identity / status
   scheduled_at / deadline_at
-  status: scheduled | claimed | running | completed | failed | expired
   attempt_count / max_attempts
   lease_owner / claim_token / lease_until
-  idempotency_key
-  input_ref / input_hash
-  output_ref / output_hash
-  error_class / error_scope
-  runtime_ref
+  input_ref / input_hash            (required, immutable input evidence)
+  output_ref / output_hash          (optional, paired)
+  error_classification              (optional ErrorClassification evidence)
+  runtime_ref                       (optional operational provenance)
   created_at / started_at / completed_at
 ```
 
-The domain repository owns claim fencing, deadline semantics and terminality.
-Prefect may invoke a safe attempt, but its retry/run state is operational
-evidence only. Order submission is not a generic DomainJob.
+Construction is strict, non-coercing, and fail-closed: enum fields
+require actual members, text identifiers/refs require non-empty text,
+counters require real ints (`bool` is rejected) with
+`max_attempts >= 1` and `0 <= attempt_count <= max_attempts`, hashes
+are lowercase 64-character SHA-256 hex digests, all datetimes are
+UTC-aware with `deadline_at >= scheduled_at`, no timestamp precedes
+`created_at`, and `completed_at` cannot precede `started_at` when both
+exist. Lease fields are all present or all absent (present values are
+non-empty/UTC-aware); input ref/hash are required while output
+ref/hash are both present or both absent. Each status admits exactly
+its own evidence shape: `scheduled` carries no lease, start,
+completion, output, or error evidence; `claimed` adds an active
+lease; `running` adds `started_at`; terminal states drop the lease and
+require `completed_at` — `completed` requires output evidence and
+forbids error evidence, while `failed`/`expired` require terminal
+`ErrorClassification` evidence and non-terminal states never carry
+error evidence. `runtime_ref` is optional operational provenance, not
+status-gated evidence: no status requires or forbids it. `job_type`
+deliberately remains opaque non-empty text until the later
+Base/T-2/recovery/eval mapping PRs prove a vocabulary.
+Validation errors are fixed safe messages that never echo the rejected
+value.
+
+`DomainJob` is a data snapshot, not an order-submission abstraction and
+not a lifecycle: V3-02B1 defines no transition, no constructor that
+advances state, no claim/reclaim/lease-extension, no deadline
+evaluation, no retry/halt/backoff/capacity/fairness policy, and no
+scheduler or execution command. The package imports only the standard
+library plus its own modules and no V2 production module imports it.
+The pure lifecycle transition kernel follows in V3-02B2; the domain
+repository then owns claim fencing, deadline semantics and
+terminality (V3-02C). Prefect may invoke a safe attempt, but its
+retry/run state is operational evidence only. Order submission is not
+a generic DomainJob.
 
 ## Error classification
 
@@ -434,9 +474,10 @@ scheduling is never inferred from an error class (#131). Recovery and
 transition policy belong to later deterministic owners.
 
 The package imports only the standard library and no V2 production
-module imports it. The pure DomainJob lifecycle remains pending
-(V3-02B), then isolated job persistence/claim fencing (V3-02C);
-production authority remains V2 until V3-10.
+module imports it. The immutable DomainJob snapshot contracts (V3-02B1,
+above) extend the same package; the pure lifecycle transition kernel
+remains pending (V3-02B2), then isolated job persistence/claim fencing
+(V3-02C); production authority remains V2 until V3-10.
 
 ## AgentTask and AgentResult
 
