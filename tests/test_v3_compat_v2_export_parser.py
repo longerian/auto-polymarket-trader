@@ -593,10 +593,10 @@ FORBIDDEN_V2_IMPORT_ROOTS = (
     "trader.cli",
 )
 # The exact modules trader/compat may import: its own modules (the V2
-# export parser and the V2 comparison contracts), the candidate domain
-# types (candidate plus the candidate-actions source of truth), and the
-# two pure persistence modules — never repository, store, or database
-# siblings under trader.persistence.
+# export parser and the V2 comparison contracts + engine), the candidate
+# domain types (candidate plus the candidate-actions source of truth),
+# and the two pure persistence modules — never repository, store, or
+# database siblings under trader.persistence.
 ALLOWED_TRADER_IMPORTS = frozenset(
     {
         "trader.compat.v2_comparison",
@@ -609,6 +609,7 @@ ALLOWED_TRADER_IMPORTS = frozenset(
 )
 ALLOWED_STDLIB_IMPORTS = {
     "__future__",
+    "collections.abc",
     "dataclasses",
     "datetime",
     "enum",

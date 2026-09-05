@@ -8,9 +8,10 @@ authority), V3-01C adds the pure candidate required-action projection in
 occurrence audit projection in `trader/domain/occurrence_projection.py`,
 V3-01E1 adds the pure legacy V2 candidate-export parser in
 `trader/compat/`, V3-01E2a extracts the shared legacy identity/state
-proof single source of truth (behavior-preserving), and V3-01E2b1 adds
-the frozen V2 comparison result contracts in `trader/compat/` (the
-V3-01E2b2 deterministic comparison engine is pending).
+proof single source of truth (behavior-preserving), V3-01E2b1 adds the
+frozen V2 comparison result contracts, and V3-01E2b2 adds the
+deterministic comparison engine `compare_v2_export_with_candidates` in
+`trader/compat/`.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -259,9 +260,9 @@ inferred or repaired — so the later repository import can classify it as
 `legacy_unresolved`; structural invalidity fails closed.
 `observed_required_action` is carried as a string or null and is not
 interpreted in E1. The deterministic V2/V3 comparison that consumes these
-observations (V3-01E2b) remains pending and binds its evidence to the
-exact export bytes through `payload_sha256`; this phase changes no
-database read/write, routing, or authority.
+observations (V3-01E2b) binds its evidence to the exact export bytes
+through `payload_sha256`; neither phase changes any database
+read/write, routing, or authority.
 
 ## Shared legacy proof single source of truth (V3-01E2a)
 
@@ -282,25 +283,65 @@ unchanged precedence (trade authority, snapshot hash, identity, state)
 and reason strings. No comparator, routing, database schema, authority,
 strategy, research, risk, approval, execution, scheduler, API, or
 production V2 behavior changes in this phase; the comparison result
-contracts follow in V3-01E2b1 (below) and the comparison engine remains
-pending V3-01E2b2 work.
+contracts follow in V3-01E2b1 and the deterministic engine in
+V3-01E2b2 (both below).
 
-## V2 comparison result contracts (V3-01E2b1)
+## V2 comparison contracts and deterministic engine (V3-01E2b1/b2)
 
 V3-01E2b1 adds the result half of the comparison contract in
 `trader/compat/v2_comparison.py`, exported from the package `__init__`:
 the typed `V2ComparisonStatus` (`match`/`mismatch`/`unresolved`) and
 `V2ComparisonReason` enums and the frozen/slots `V2ComparisonEntry`,
-`V2ComparisonStatusCount`, and `V2ComparisonResult` records. This phase
-deliberately ships no engine: there is no
-`compare_v2_export_with_candidates`, no pairing, no candidate iterable
-materialization, no export traversal, and no classification run — the
-module only defines and validates the result shapes the deterministic
-engine (V3-01E2b2) will emit. It imports, constructs, and transitions
-no `Candidate`; its only trader imports are
-`trader.domain.candidate`, `trader.domain.candidate_actions`, and the
-pure `trader.persistence.serialization` module; and no V2 production
-module imports it. Production authority remains V2 until V3-10.
+`V2ComparisonStatusCount`, and `V2ComparisonResult` records. b1
+deliberately shipped no engine: no pairing, no candidate iterable
+materialization, no export traversal, and no classification run — only
+the result shapes the deterministic engine validates.
+
+V3-01E2b2 adds the engine half on top:
+`compare_v2_export_with_candidates(export, candidates)`, a pure
+observation boundary comparing one already-parsed `V2CandidateExport`
+against an independent iterable of V3 `Candidate` snapshots
+(materialized exactly once) and classifying every V2 observation and
+every V3 candidate. It performs no path, file, database, environment,
+config, artifact, or service access; it never constructs, imports, or
+transitions a `Candidate` — including transitively: the shared state
+proof it reuses validates a snapshot through the same pure
+`validate_candidate_snapshot` validator the `Candidate` constructor
+delegates to, without instantiating any aggregate; it never mutates its
+inputs; and no V2 production module imports it. Repository import
+wiring for the classification stays pending; production authority
+remains V2 until V3-10.
+
+Validation fails closed and never infers or repairs: the export must be
+an actual `V2CandidateExport`, the candidates must be an iterable of
+actual `Candidate` items (text and non-iterables are rejected), and
+duplicate `candidate_id` or duplicate exact
+`(workflow_id, candidate_key)` values are rejected. Pairing is
+proven-and-exact only: a V2 record pairs with a V3 candidate when its
+identity is proven by the shared V3-01B rules — the pure
+`legacy_identity_problem`/`legacy_state_problem` validators in
+`trader.persistence.legacy_import`, to which the repository import also
+delegates, never a comparator-local copy — and both legacy coordinates
+are exactly equal to the candidate's `(workflow_id, candidate_key)` —
+never trimmed, inferred, repaired, or fallen back.
+
+Classification is deterministic with a fixed precedence: identity proof,
+then counterpart existence, then V2 state proof, then V2 action proof,
+then the field comparison. A pair matches only when the V2 legacy state
+is proven by the same shared full-snapshot rules — a superficial
+`CandidateState` enum value is not state proof; the version, timestamps,
+terminal reason, strategy, and approval fields must form a snapshot a
+`Candidate` could actually carry, proven by the one shared snapshot
+validator rather than by constructing the aggregate — and that state
+equals the V3 state, and the V2 `observed_required_action` is an exact
+`CandidateRequiredAction` value equal to the candidate's
+`project_candidate_required_action` — the same candidate-local projector
+reused, never a second mapping copy. Valid differences classify as
+state, action, or both mismatch. Unproven V2 identity, state, or action,
+a missing V3 counterpart, and a V3 candidate without a V2 observation
+are unresolved: every unproven V2 record remains a distinct
+`source_ref`-attributed entry and every unpaired V3 candidate a distinct
+`candidate_id`-attributed entry.
 
 `V2ComparisonResult` carries the export provenance exactly
 (`export_id`, canonical UTC `exported_at`, and the verified
@@ -326,8 +367,12 @@ every stored `v3_state`/`projected_required_action` pair is revalidated
 against the same immutable `CANDIDATE_REQUIRED_ACTIONS` mapping the
 V3-01C projector reads — so a forged terminal `NO_TRADE` entry claiming
 `approve_trade` fails closed while only `TRADE_ELIGIBLE` can ever carry
-it (#130/#132). There is deliberately no singular workflow action,
-stage, pending action, or candidate selector on any contract record.
+it (#130/#132: a terminal `NO_TRADE` record wrongly observed
+`approve_trade` classifies as an action mismatch against the
+independent V3 `NO_TRADE` candidate while a `TRADE_ELIGIBLE` +
+`approve_trade` sibling may match). There is deliberately no singular
+workflow action, stage, pending action, or candidate selector on any
+contract record.
 
 ## DomainJob
 

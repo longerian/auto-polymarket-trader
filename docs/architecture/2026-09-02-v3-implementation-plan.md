@@ -347,8 +347,8 @@ and reason strings. No comparator, routing, database schema, authority,
 strategy, research, risk, approval, execution, scheduler, API, or
 production V2 behavior changes in this phase. E2a passed review, local
 validation, and CI and merged in #153; the comparison was then split
-once more into the V3-01E2b1 result contracts (below) and the pending
-V3-01E2b2 engine.
+once more into the V3-01E2b1 result contracts (below) and the
+V3-01E2b2 engine (also below).
 
 V3-01E2b1 implements the contract half of the comparison on top of
 reviewed E2a: the typed `V2ComparisonStatus`
@@ -371,16 +371,51 @@ pair is revalidated against the immutable `CANDIDATE_REQUIRED_ACTIONS`
 mapping — so a forged `NO_TRADE` entry claiming `approve_trade` fails
 closed while only `TRADE_ELIGIBLE` can carry it (#130/#132) — and there
 is no singular workflow action, stage, pending action, or candidate
-selector. The phase ships no engine: no
-`compare_v2_export_with_candidates`, pairing, candidate iterable
+selector. The phase shipped no engine: no pairing, candidate iterable
 materialization, export traversal, or classification run, and no
-`Candidate` import or construction; the module's only trader imports
-are `trader.domain.candidate`, `trader.domain.candidate_actions`, and
-the pure `trader.persistence.serialization`. The deterministic engine
-(`compare_v2_export_with_candidates`) is V3-01E2b2 and starts only
-after b1 passes review, local validation, and CI; repository import
-wiring stays pending, and no V2 production module imports
-`trader/compat`.
+`Candidate` import or construction. b1 passed review, local validation,
+and CI and merged in #154.
+
+V3-01E2b2 implements the comparison engine half on top of reviewed b1:
+`compare_v2_export_with_candidates(export, candidates)` in
+`trader/compat/v2_comparison.py`, exported from the package `__init__`,
+a pure observation-only comparison of one already-parsed
+`V2CandidateExport` against an independent iterable of V3 `Candidate`
+snapshots, materialized exactly once. It touches no path, file,
+database, environment, config, artifact, or service; it never
+constructs, imports, or transitions a `Candidate` — including
+transitively: the shared state proof it reuses validates through the
+same pure `validate_candidate_snapshot` validator the `Candidate`
+constructor delegates to, without instantiating any aggregate — and
+never mutates its inputs. It rejects a wrong export type,
+non-iterable/text candidates, non-`Candidate` items, duplicate
+`candidate_id`, and duplicate exact `(workflow_id, candidate_key)`
+values. Pairing is proven-and-exact only — identity proven by the
+shared V3-01B rules (the pure `legacy_identity_problem`/
+`legacy_state_problem` validators in `trader.persistence.legacy_import`,
+to which the repository import also delegates; never a comparator-local
+copy) with both legacy coordinates exactly equal to the candidate's
+key, never trimmed, inferred, repaired, or fallen back. Classification
+uses typed `match`/`mismatch`/`unresolved` statuses with typed
+deterministic reasons and a fixed precedence (identity proof,
+counterpart existence, V2 state proof, V2 action proof, then the field
+comparison): a pair matches only when the V2 legacy state is proven by
+the same shared full-snapshot rules — a superficial `CandidateState`
+enum value is not state proof — and equals the V3 state, and the V2
+`observed_required_action` is an exact `CandidateRequiredAction` value
+equal to the candidate's reused `project_candidate_required_action`
+projection; valid differences classify as state/action/both mismatch;
+unproven V2 identity, state, or action, a missing V3 counterpart, and a
+V3 candidate without a V2 observation are unresolved, with every
+unproven V2 record kept as a distinct `source_ref`-attributed entry and
+every unpaired V3 candidate a distinct `candidate_id`-attributed one
+(#130/#132). The module's trader imports are its own
+`trader.compat.v2_export`, `trader.domain.candidate`,
+`trader.domain.candidate_actions`, and the pure
+`trader.persistence.legacy_import`/`serialization` modules. Repository
+import wiring stays pending: this phase performs no database
+read/write, routing, or authority change, and no V2 production module
+imports `trader/compat`.
 
 ### 4.4 Durable jobs and failures
 

@@ -1,54 +1,85 @@
-"""Frozen result contracts for the V2/V3 comparison (V3-01E2b1).
+"""Pure deterministic comparison of legacy V2 observations with V3 truth.
 
-This is the contract half of the comparison phase (V3-01E2b): the
-typed ``V2ComparisonStatus``/``V2ComparisonReason`` enums and the
-frozen/slots ``V2ComparisonEntry``, ``V2ComparisonStatusCount``, and
-``V2ComparisonResult`` records that the pending deterministic
-comparison engine (V3-01E2b2, ``compare_v2_export_with_candidates``)
-will emit against one parsed export and independent V3 candidate
-snapshots. The module touches no path, file, database, environment
-variable, config, artifact, or service; it imports, constructs, and
-transitions no ``Candidate``; and it performs no pairing, candidate
-materialization, export traversal, or classification of its own — it
-only defines and validates the result shapes. Production authority
-remains V2 until the V3-10 cutover.
+This is the comparison phase of the legacy V2 read path (V3-01E2b):
+the frozen result contracts (V3-01E2b1) plus the deterministic engine
+(V3-01E2b2), ``compare_v2_export_with_candidates`` — a pure
+observation boundary that compares one already-parsed
+``V2CandidateExport`` against an independent iterable of V3
+``Candidate`` snapshots and classifies every V2 observation and every
+V3 candidate. The comparison touches no path, file, database,
+environment variable, config, artifact, or service; it never
+constructs, imports, or transitions a ``Candidate`` and never mutates
+its inputs — the export, its records, and the candidates are read as
+evidence only. Repository import wiring for the classification stays
+pending; production authority remains V2 until the V3-10 cutover.
 
-The result carries the export's
+Pairing is proven-and-exact only: a V2 record pairs with a V3
+candidate only when the record's identity is proven by the shared
+V3-01B proof rules — the same single source of truth
+(``legacy_identity_problem``/``legacy_state_problem`` in
+``trader.persistence.legacy_import``) the repository import applies,
+never a comparator-local copy — and its ``workflow_id`` and
+``candidate_key`` are exactly equal, never trimmed, inferred,
+repaired, or fallen back, to the candidate's
+``(workflow_id, candidate_key)``, so a proven ``" workflow-1"`` never
+pairs with ``workflow-1``. A ``CandidateState`` enum value alone is
+not state proof: the full snapshot (version, timestamps, terminal
+reason, strategy, approval) must prove itself the same way the
+repository import demands. Classification is deterministic with a
+fixed precedence: identity proof, then counterpart existence, then V2
+state proof, then V2 action proof, then the field comparison.
+
+A pair matches only when the V2 legacy state snapshot is proven and
+its state equals the V3 state and the V2 ``observed_required_action``
+is an exact ``CandidateRequiredAction`` value equal to the candidate's
+``project_candidate_required_action`` — the same candidate-local
+projector reused, never a second mapping copy, so only
+``TRADE_ELIGIBLE`` can agree on ``approve_trade`` and a terminal
+``NO_TRADE`` candidate stays ``none`` (#130/#132). Valid differences
+classify as state, action, or both mismatch. Unproven V2 identity,
+state, or action, a missing V3 counterpart, and a V3 candidate without
+a V2 observation are unresolved: every unproven V2 record remains a
+distinct ``source_ref``-attributed entry and every unpaired V3
+candidate a distinct ``candidate_id``-attributed entry.
+
+The frozen/slots result carries the export's
 ``export_id``/``exported_at``/``payload_sha256`` provenance (binding
-comparison evidence to the exact export bytes), per-entry comparison
-evidence sorted by ``(source_ref, candidate_id)``, and exhaustive
-zero-inclusive status counts. ``observed_required_action`` stays the
-raw exported string — preserved verbatim, never interpreted here —
-while ``v2_state``/``v3_state``/``projected_required_action`` carry
-only typed claims a classification actually established.
-
-Direct construction fails closed. An entry rejects any
-status/reason/evidence combination the classifier could never produce:
-every reason belongs to exactly one status, every evidence field is
-required exactly where the fixed classification precedence establishes
-it and forbidden where it does not, every match/mismatch reason must
-match its stored compared evidence, and every stored
+the comparison evidence to the exact export bytes), per-entry
+comparison evidence sorted by ``(source_ref, candidate_id)``, and
+exhaustive zero-inclusive status counts. Direct construction fails
+closed: an entry rejects any status/reason/evidence combination the
+classifier could never produce — every stored
 ``v3_state``/``projected_required_action`` pair is revalidated against
-the same immutable candidate-actions mapping the projector reads —
-never a second copy — so a forged terminal ``NO_TRADE`` row claiming
-``approve_trade`` fails (#130/#132). The result rejects unsorted
-entries, duplicate attributions, a mismatched ``entry_count``, and
-non-exhaustive, misordered, or redistributed counts. There is
-deliberately no singular workflow action, stage, pending action, or
-candidate selector — #130/#132 proved a shared workflow advertisement
-leaks one sibling's decision onto another.
+the same immutable candidate-actions mapping, so a forged ``NO_TRADE``
+match claiming ``approve_trade`` fails — and the result rejects
+unsorted entries, duplicate attributions, and non-exhaustive or
+redistributed counts. There is deliberately no singular workflow
+action, stage, pending action, or candidate selector — #130/#132
+proved a shared workflow advertisement leaks one sibling's decision
+onto another.
 """
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 
-from trader.domain.candidate import CandidateState
+from trader.compat.v2_export import (
+    V2CandidateExport,
+    V2CandidateObservation,
+)
+from trader.domain.candidate import Candidate, CandidateState
 from trader.domain.candidate_actions import (
     CANDIDATE_REQUIRED_ACTIONS,
     CandidateRequiredAction,
+    project_candidate_required_action,
+)
+from trader.persistence.legacy_import import (
+    LegacyCandidateExport,
+    legacy_identity_problem,
+    legacy_state_problem,
 )
 from trader.persistence.serialization import (
     require_hex64,
@@ -104,6 +135,16 @@ _REASONS_BY_STATUS: dict[V2ComparisonStatus, frozenset[V2ComparisonReason]] = {
 }
 
 
+# The inverse index: the unique status each reason refines. Asserted
+# exhaustive below alongside its source, so classification and contract
+# validation can never disagree on a reason's status.
+_STATUS_BY_REASON: dict[V2ComparisonReason, V2ComparisonStatus] = {
+    reason: status
+    for status, reasons in _REASONS_BY_STATUS.items()
+    for reason in reasons
+}
+
+
 def _require_count(name: str, value: int) -> None:
     # ``bool`` is an ``int`` subclass, so it is excluded explicitly: audit
     # counts must be real non-negative integers.
@@ -142,6 +183,43 @@ def _compared_reason(
     if actions_agree:
         return V2ComparisonReason.STATE_DIFFERS
     return V2ComparisonReason.STATE_AND_ACTION_DIFFER
+
+
+def _proven_v2_state(legacy: LegacyCandidateExport) -> CandidateState | None:
+    """The record's full state-snapshot proof, or ``None``.
+
+    The same single source of truth the repository import applies
+    (``legacy_state_problem``): a superficial ``CandidateState`` enum
+    value is not state proof — the version, timestamps, terminal
+    reason, strategy, and approval fields must form a snapshot a
+    ``Candidate`` could actually carry, or the state stays unproven.
+    """
+
+    if legacy_state_problem(legacy) is not None:
+        return None
+    state = legacy.state
+    # The proof guarantees the enum; narrow only for the return type.
+    return state if isinstance(state, CandidateState) else None
+
+
+def _proven_legacy_key(
+    legacy: LegacyCandidateExport,
+) -> tuple[str, str] | None:
+    """The record's identity proof: the shared 01B rules, exact only.
+
+    The same single source of truth the repository import applies
+    (``legacy_identity_problem``) — the full identity coordinates
+    (``workflow_id``, ``candidate_key``, ``market_id``, ``event_id``),
+    never a local two-field copy — so a record the repository would
+    classify ``legacy_unresolved`` for invalid identity never pairs
+    here. Pairing additionally requires exact equality with a V3
+    legacy key.
+    """
+
+    if legacy_identity_problem(legacy) is not None:
+        return None
+    # The proof guarantees both coordinates are nonblank strings.
+    return (legacy.workflow_id, legacy.candidate_key)
 
 
 def _require(condition: bool, reason: V2ComparisonReason, message: str) -> None:
@@ -412,7 +490,185 @@ class V2ComparisonResult:
                 raise ValueError("status_counts must exactly match the entries")
 
 
+def _entry_for_observation(
+    observation: V2CandidateObservation,
+    counterparts: dict[tuple[str, str], Candidate],
+    observed_candidate_ids: set[str],
+) -> V2ComparisonEntry:
+    legacy = observation.legacy
+    observed = observation.observed_required_action
+    key = _proven_legacy_key(legacy)
+    if key is None:
+        # Identity precedence: nothing past identity is interpreted, but
+        # the record always remains its own source_ref-attributed entry.
+        return V2ComparisonEntry(
+            status=V2ComparisonStatus.UNRESOLVED,
+            reason=V2ComparisonReason.V2_IDENTITY_UNPROVEN,
+            source_ref=legacy.source_ref,
+            candidate_id=None,
+            workflow_id=None,
+            candidate_key=None,
+            v2_state=None,
+            v3_state=None,
+            observed_required_action=observed,
+            projected_required_action=None,
+        )
+    candidate = counterparts.get(key)
+    if candidate is None:
+        return V2ComparisonEntry(
+            status=V2ComparisonStatus.UNRESOLVED,
+            reason=V2ComparisonReason.MISSING_V3_COUNTERPART,
+            source_ref=legacy.source_ref,
+            candidate_id=None,
+            workflow_id=key[0],
+            candidate_key=key[1],
+            v2_state=_proven_v2_state(legacy),
+            v3_state=None,
+            observed_required_action=observed,
+            projected_required_action=None,
+        )
+    observed_candidate_ids.add(candidate.identity.candidate_id)
+    v3_state = candidate.state
+    projected = project_candidate_required_action(candidate)
+    v2_state = _proven_v2_state(legacy)
+    shared = {
+        "source_ref": legacy.source_ref,
+        "candidate_id": candidate.identity.candidate_id,
+        "workflow_id": key[0],
+        "candidate_key": key[1],
+        "v3_state": v3_state,
+        "projected_required_action": projected,
+    }
+    if v2_state is None:
+        return V2ComparisonEntry(
+            status=V2ComparisonStatus.UNRESOLVED,
+            reason=V2ComparisonReason.V2_STATE_UNPROVEN,
+            v2_state=None,
+            observed_required_action=observed,
+            **shared,
+        )
+    observed_action = _exact_action(observed)
+    if observed_action is None:
+        return V2ComparisonEntry(
+            status=V2ComparisonStatus.UNRESOLVED,
+            reason=V2ComparisonReason.V2_ACTION_UNPROVEN,
+            v2_state=v2_state,
+            observed_required_action=observed,
+            **shared,
+        )
+    reason = _compared_reason(
+        states_agree=v2_state == v3_state,
+        actions_agree=observed_action == projected,
+    )
+    return V2ComparisonEntry(
+        status=_STATUS_BY_REASON[reason],
+        reason=reason,
+        v2_state=v2_state,
+        observed_required_action=observed,
+        **shared,
+    )
+
+
+def _v3_only_entry(candidate: Candidate) -> V2ComparisonEntry:
+    identity = candidate.identity
+    return V2ComparisonEntry(
+        status=V2ComparisonStatus.UNRESOLVED,
+        reason=V2ComparisonReason.V3_WITHOUT_V2_OBSERVATION,
+        source_ref=None,
+        candidate_id=identity.candidate_id,
+        workflow_id=identity.workflow_id,
+        candidate_key=identity.candidate_key,
+        v2_state=None,
+        v3_state=candidate.state,
+        observed_required_action=None,
+        projected_required_action=project_candidate_required_action(candidate),
+    )
+
+
+def compare_v2_export_with_candidates(
+    export: V2CandidateExport,
+    candidates: Iterable[Candidate],
+) -> V2ComparisonResult:
+    """Compare one parsed V2 export against independent V3 candidates.
+
+    Validation fails closed and never infers or repairs: ``export`` must
+    be a ``trader.compat`` ``V2CandidateExport``, the candidate iterable
+    is materialized exactly once, every item must be a ``trader.domain``
+    ``Candidate``, and duplicate ``candidate_id`` or duplicate exact
+    ``(workflow_id, candidate_key)`` values are rejected. Pairing uses
+    only proven exact legacy identity; every V2 record and every
+    unpaired V3 candidate yields exactly one entry. Inputs are never
+    mutated.
+    """
+
+    if not isinstance(export, V2CandidateExport):
+        raise TypeError(
+            "compare_v2_export_with_candidates requires a trader.compat "
+            f"V2CandidateExport, got {type(export).__name__}"
+        )
+    if isinstance(candidates, (str, bytes)) or not isinstance(
+        candidates, Iterable
+    ):
+        raise TypeError(
+            "compare_v2_export_with_candidates requires an iterable of "
+            f"trader.domain Candidate, got {type(candidates).__name__}"
+        )
+    materialized = tuple(candidates)
+
+    counterparts: dict[tuple[str, str], Candidate] = {}
+    seen_candidate_ids: set[str] = set()
+    for candidate in materialized:
+        if not isinstance(candidate, Candidate):
+            raise TypeError(
+                "compare_v2_export_with_candidates requires trader.domain "
+                f"Candidate items, got {type(candidate).__name__}"
+            )
+        identity = candidate.identity
+        if identity.candidate_id in seen_candidate_ids:
+            raise ValueError(
+                f"duplicate candidate_id {identity.candidate_id!r} "
+                "in the candidate snapshot"
+            )
+        seen_candidate_ids.add(identity.candidate_id)
+        key = identity.legacy_key
+        if key in counterparts:
+            raise ValueError(
+                "duplicate exact (workflow_id, candidate_key) "
+                f"({key[0]!r}, {key[1]!r}) in the candidate snapshot"
+            )
+        counterparts[key] = candidate
+
+    entries: list[V2ComparisonEntry] = []
+    observed_candidate_ids: set[str] = set()
+    for observation in export.records:
+        entries.append(
+            _entry_for_observation(
+                observation, counterparts, observed_candidate_ids
+            )
+        )
+    for candidate in materialized:
+        if candidate.identity.candidate_id not in observed_candidate_ids:
+            entries.append(_v3_only_entry(candidate))
+
+    ordered = tuple(sorted(entries, key=_entry_sort_key))
+    status_totals = {status: 0 for status in V2ComparisonStatus}
+    for entry in ordered:
+        status_totals[entry.status] += 1
+    return V2ComparisonResult(
+        export_id=export.export_id,
+        exported_at=export.exported_at,
+        payload_sha256=export.payload_sha256,
+        entries=ordered,
+        entry_count=len(ordered),
+        status_counts=tuple(
+            V2ComparisonStatusCount(status=status, count=status_totals[status])
+            for status in V2ComparisonStatus
+        ),
+    )
+
+
 assert set(_REASONS_BY_STATUS) == set(V2ComparisonStatus)
 assert {
     reason for reasons in _REASONS_BY_STATUS.values() for reason in reasons
 } == set(V2ComparisonReason)
+assert len(_STATUS_BY_REASON) == len(V2ComparisonReason)
