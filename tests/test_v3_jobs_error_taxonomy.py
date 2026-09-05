@@ -13,14 +13,19 @@ class/scope matrix — including
 forbidden combination, the descriptive-evidence-only boundary (no pair
 exposes any retry/halt/backoff/terminal/execution/message surface), and
 the AST dependency boundary: ``trader/jobs`` imports nothing beyond the
-exact stdlib allowlist and its own module — proven by a synthetic
-rejected ``trader.execution``/``trader.domain`` import — exposes exactly
-the three contract names, and no V2 production module imports
+exact stdlib allowlist and its own modules — proven by a synthetic
+rejected ``trader.execution``/``trader.domain`` import and by
+``from trader import <module>`` root aliases that cannot smuggle a
+submodule past the scanner — the errors module exposes exactly the
+three contract names, and no V2 production module imports
 ``trader.jobs``.
 
 The taxonomy itself grants no account-halt, retry, or scheduling
-authority (#120/#127/#131); the DomainJob lifecycle, persistence, and
-V2 adapters stay pending (V3-02B+). No production behavior changes.
+authority (#120/#127/#131); the V3-02B1 immutable DomainJob snapshot
+contracts (covered by test_v3_jobs_domain_job.py) extend the package
+without touching the taxonomy surface, and the transition kernel,
+persistence, and V2 adapters stay pending (V3-02B2+). No production
+behavior changes.
 """
 
 import ast
@@ -200,27 +205,38 @@ def test_rejection_messages_are_fixed_text_that_never_echo_error_scope():
     assert "SECRET" not in str(excinfo.value)
 
 
-def test_package_exports_exactly_the_three_contracts():
+def test_package_exports_exactly_the_contract_surface():
     import trader.jobs
     import trader.jobs.errors
 
+    # V3-02B1 extends the package with the immutable job snapshot
+    # contracts; the error-taxonomy surface itself is unchanged.
     assert sorted(trader.jobs.__all__) == [
+        "DomainJob",
         "ErrorClass",
         "ErrorClassification",
         "ErrorScope",
+        "JobIdentity",
+        "JobStatus",
+        "JobSubjectType",
     ]
-    # The package namespace carries exactly the three contracts plus the
-    # unavoidable submodule binding Python adds for trader.jobs.errors.
+    # The package namespace carries exactly the seven contracts plus the
+    # unavoidable submodule bindings Python adds for its two modules.
     package_public = {
         name for name in vars(trader.jobs) if not name.startswith("_")
     }
-    assert package_public - {"errors"} == {
+    assert package_public - {"errors", "job"} == {
+        "DomainJob",
         "ErrorClass",
         "ErrorClassification",
         "ErrorScope",
+        "JobIdentity",
+        "JobStatus",
+        "JobSubjectType",
     }
-    # The contract module defines exactly the three contracts; imported
-    # helpers (the dataclass decorator) are implementation details.
+    # The error-taxonomy module still defines exactly its three
+    # contracts; imported helpers (the dataclass decorator) are
+    # implementation details.
     defined = {
         name
         for name, obj in vars(trader.jobs.errors).items()
@@ -231,8 +247,10 @@ def test_package_exports_exactly_the_three_contracts():
 
 
 JOBS_PACKAGE_DIR = Path("trader", "jobs")
-ALLOWED_STDLIB_IMPORTS = frozenset({"__future__", "dataclasses", "enum"})
-ALLOWED_JOBS_IMPORTS = frozenset({"trader.jobs", "trader.jobs.errors"})
+ALLOWED_STDLIB_IMPORTS = frozenset({"__future__", "dataclasses", "datetime", "enum"})
+ALLOWED_JOBS_IMPORTS = frozenset(
+    {"trader.jobs", "trader.jobs.errors", "trader.jobs.job"}
+)
 FORBIDDEN_IMPORT_ROOTS = (
     "trader.execution",
     "trader.auto_execution",
@@ -245,12 +263,16 @@ FORBIDDEN_IMPORT_ROOTS = (
     "trader.persistence",
     "trader.compat",
 )
+# ``from trader import x`` may bind the ``trader.x`` submodule rather
+# than a root-package attribute, so the scanner must record such
+# aliases or the boundary could be evaded through the root package.
+ROOT_PACKAGE = "trader"
 
 
 def test_jobs_imports_stay_within_the_exact_stdlib_boundary():
     jobs_root = Path(__file__).resolve().parents[1] / JOBS_PACKAGE_DIR
     paths = sorted(jobs_root.glob("*.py"))
-    assert {"__init__.py", "errors.py"} <= {path.name for path in paths}
+    assert {"__init__.py", "errors.py", "job.py"} <= {path.name for path in paths}
 
     violations: list[str] = []
     for path in paths:
@@ -282,6 +304,35 @@ def test_boundary_rejects_production_and_domain_imports_synthetic():
         "synthetic_jobs.py: forbidden import trader.domain.candidate",
         "synthetic_jobs.py: forbidden import trader.execution",
     ]
+
+
+def test_boundary_cannot_be_evaded_by_root_package_from_imports():
+    # Regression: ``from trader import x`` used to record only the
+    # ``trader`` root, so a V2 module could import the jobs package and
+    # a jobs module could import a forbidden production root through a
+    # bare alias. Both forms must resolve to the aliased submodule.
+    v2_names = _imported_modules("trader", ast.parse("from trader import jobs"))
+    assert v2_names == {"trader", "trader.jobs"}
+
+    jobs_names = _imported_modules(
+        "trader.jobs", ast.parse("from trader import execution")
+    )
+    assert jobs_names == {"trader", "trader.execution"}
+    assert _import_violations("synthetic_jobs.py", jobs_names) == [
+        "synthetic_jobs.py: unexpected import trader",
+        "synthetic_jobs.py: forbidden import trader.execution",
+    ]
+
+    # Stdlib and nested from-imports bind names inside an
+    # already-recorded module and stay unexpanded.
+    normal_names = _imported_modules(
+        "trader.jobs",
+        ast.parse(
+            "from dataclasses import dataclass\n"
+            "from trader.jobs.errors import ErrorClassification\n"
+        ),
+    )
+    assert normal_names == {"dataclasses", "trader.jobs.errors"}
 
 
 V3_PACKAGES = {"compat", "domain", "jobs", "persistence"}
@@ -346,14 +397,23 @@ def _import_violations(filename: str, names: set[str]) -> list[str]:
 
 
 def _imported_modules(package: str, tree: ast.Module) -> set[str]:
+    """Collect every module path the tree's import statements can bind."""
+
     names: set[str] = set()
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             names.update(alias.name for alias in node.names)
         elif isinstance(node, ast.ImportFrom):
             target = _absolute_from_target(package, node)
-            if target is not None:
-                names.add(target)
+            if target is None:
+                continue
+            names.add(target)
+            if target == ROOT_PACKAGE:
+                # An alias imported directly from the root package may
+                # bind a submodule (``from trader import jobs`` is
+                # statically indistinguishable from a root-attribute
+                # import), so record each alias as a module path.
+                names.update(f"{target}.{alias.name}" for alias in node.names)
     return names
 
 
