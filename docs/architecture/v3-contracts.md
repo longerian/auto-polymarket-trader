@@ -11,7 +11,9 @@ V3-01E1 adds the pure legacy V2 candidate-export parser in
 proof single source of truth (behavior-preserving), V3-01E2b1 adds the
 frozen V2 comparison result contracts, and V3-01E2b2 adds the
 deterministic comparison engine `compare_v2_export_with_candidates` in
-`trader/compat/`.
+`trader/compat/`. V3-02A adds the pure error-taxonomy contracts
+(`ErrorClass`, `ErrorScope`, `ErrorClassification`) in the isolated
+`trader/jobs/` package.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -398,17 +400,43 @@ evidence only. Order submission is not a generic DomainJob.
 
 ## Error classification
 
-```text
-ErrorClass = TRANSIENT | DETERMINISTIC | INVALID_OUTPUT |
-             DEADLINE_EXPIRED | REMOTE_STATE_UNKNOWN |
-             AUTH | QUOTA | INTERNAL_INVARIANT
+V3-02A implements this contract in the isolated `trader/jobs/` package.
 
-ErrorScope = TASK | CANDIDATE | OCCURRENCE | PROVIDER | SYSTEM
+```text
+ErrorClass = transient | deterministic | invalid_output |
+             deadline_expired | remote_state_unknown |
+             auth | quota | internal_invariant
+
+ErrorScope = task | candidate | occurrence | provider | system
+
+ErrorClassification
+  error_class: ErrorClass
+  error_scope: ErrorScope
 ```
 
-Classification considers side-effect certainty and recovery ownership. Only
-appropriate system/remote-ambiguity evidence may open the account trust halt.
-Historical `last_error` text is never a current retry signal.
+`ErrorClass`/`ErrorScope` are exact StrEnums with the lower-case values
+above; `ErrorClassification` is the minimal frozen/slots value object
+pairing one actual member of each. Direct construction fails closed on
+anything else — raw strings are never coerced — and both fields are
+required. There is no error message/detail/`last_error` field in this
+phase.
+
+The pair is descriptive evidence only: no retry/halt/backoff/terminal
+property, scheduler action, exception or text classifier, or execution
+command. No class/scope combination is forbidden —
+`REMOTE_STATE_UNKNOWN` + `SYSTEM` is representable #127 evidence — and
+the taxonomy itself can never open or close the account-trust halt.
+Classification considers side-effect certainty and recovery ownership:
+only the protected execution boundary may establish remote-side-effect
+certainty and account trust (#127), historical `last_error` text is
+never a current retry signal (#120), and capacity/fairness/deadline
+scheduling is never inferred from an error class (#131). Recovery and
+transition policy belong to later deterministic owners.
+
+The package imports only the standard library and no V2 production
+module imports it. The pure DomainJob lifecycle remains pending
+(V3-02B), then isolated job persistence/claim fencing (V3-02C);
+production authority remains V2 until V3-10.
 
 ## AgentTask and AgentResult
 
