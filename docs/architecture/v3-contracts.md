@@ -6,10 +6,11 @@ store in `trader/persistence/` (dedicated SQLite file, no production
 authority), V3-01C adds the pure candidate required-action projection in
 `trader/domain/candidate_actions.py`, V3-01D adds the pure workflow
 occurrence audit projection in `trader/domain/occurrence_projection.py`,
-and V3-01E1 adds the pure legacy V2 candidate-export parser in
-`trader/compat/`, and V3-01E2a extracts the shared legacy identity/state
-proof single source of truth (behavior-preserving; the V3-01E2b
-deterministic comparison is pending).
+V3-01E1 adds the pure legacy V2 candidate-export parser in
+`trader/compat/`, V3-01E2a extracts the shared legacy identity/state
+proof single source of truth (behavior-preserving), and V3-01E2b1 adds
+the frozen V2 comparison result contracts in `trader/compat/` (the
+V3-01E2b2 deterministic comparison engine is pending).
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -280,8 +281,53 @@ isolated V3 repository import classification delegates to them with
 unchanged precedence (trade authority, snapshot hash, identity, state)
 and reason strings. No comparator, routing, database schema, authority,
 strategy, research, risk, approval, execution, scheduler, API, or
-production V2 behavior changes in this phase; the comparison remains
-pending V3-01E2b work.
+production V2 behavior changes in this phase; the comparison result
+contracts follow in V3-01E2b1 (below) and the comparison engine remains
+pending V3-01E2b2 work.
+
+## V2 comparison result contracts (V3-01E2b1)
+
+V3-01E2b1 adds the result half of the comparison contract in
+`trader/compat/v2_comparison.py`, exported from the package `__init__`:
+the typed `V2ComparisonStatus` (`match`/`mismatch`/`unresolved`) and
+`V2ComparisonReason` enums and the frozen/slots `V2ComparisonEntry`,
+`V2ComparisonStatusCount`, and `V2ComparisonResult` records. This phase
+deliberately ships no engine: there is no
+`compare_v2_export_with_candidates`, no pairing, no candidate iterable
+materialization, no export traversal, and no classification run — the
+module only defines and validates the result shapes the deterministic
+engine (V3-01E2b2) will emit. It imports, constructs, and transitions
+no `Candidate`; its only trader imports are
+`trader.domain.candidate`, `trader.domain.candidate_actions`, and the
+pure `trader.persistence.serialization` module; and no V2 production
+module imports it. Production authority remains V2 until V3-10.
+
+`V2ComparisonResult` carries the export provenance exactly
+(`export_id`, canonical UTC `exported_at`, and the verified
+`payload_sha256` of the exact export bytes), the per-entry evidence as
+a tuple sorted by `(source_ref, candidate_id)` with unique `source_ref`
+and `candidate_id` attributions and an exact `entry_count`, and
+exhaustive zero-inclusive `V2ComparisonStatusCount` buckets in
+`V2ComparisonStatus` declaration order that must match the entries
+exactly — not merely total them. Each entry attributes V2 evidence
+through `source_ref`, V3 evidence through `candidate_id`, keeps
+`observed_required_action` as the raw exported string — preserved
+verbatim, never interpreted — and carries only the typed
+`v2_state`/`v3_state`/`projected_required_action` claims a
+fixed-precedence classification actually establishes.
+
+Direct construction fails closed. Every reason belongs to exactly one
+status, every evidence field is required exactly where the fixed
+classification precedence establishes it and forbidden where it does
+not (an identity-unproven record never carries a proven legacy key or a
+V3 counterpart; a V3-only row never carries V2 evidence), every
+match/mismatch reason must match its stored compared evidence, and
+every stored `v3_state`/`projected_required_action` pair is revalidated
+against the same immutable `CANDIDATE_REQUIRED_ACTIONS` mapping the
+V3-01C projector reads — so a forged terminal `NO_TRADE` entry claiming
+`approve_trade` fails closed while only `TRADE_ELIGIBLE` can ever carry
+it (#130/#132). There is deliberately no singular workflow action,
+stage, pending action, or candidate selector on any contract record.
 
 ## DomainJob
 

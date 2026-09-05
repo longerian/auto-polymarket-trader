@@ -315,21 +315,21 @@ constants, and noncanonical envelope UTC timestamps, rebuilds each
 `snapshot_hash` against `legacy_semantic_fingerprint` (an invariant each
 `V2CandidateObservation` also enforces on direct construction),
 preserves the exact verified payload digest as immutable
-`payload_sha256` provenance on the parsed export so V3-01E2b can bind
-comparison evidence to the exact export bytes, and rejects
+`payload_sha256` provenance on the parsed export so the V3-01E2b
+comparison can bind its evidence to the exact export bytes, and rejects
 duplicate `source_ref` and duplicate proven nonblank
 `(workflow_id, candidate_key)` pairs. Known-valid states, terminal
 reasons, and canonical timestamps become existing domain types while
 nullable or invalid scalar evidence is preserved verbatim for later
 `legacy_unresolved` classification — nothing is inferred or repaired —
 and `observed_required_action` is carried as a string or null without
-interpretation. The package's only trader imports are the exact
+interpretation. The parser's only trader imports are the exact
 `trader.domain.candidate`, `trader.persistence.legacy_import`, and
 `trader.persistence.serialization` modules — no repository, store, or
-other persistence module. The deterministic V2/V3 comparison (V3-01E2b)
-and any repository import wiring stay pending: this phase performs no
-database read/write, routing, or authority change, and no V2 production
-module imports `trader/compat`.
+other persistence module. The deterministic V2/V3 comparison (below)
+and any repository import wiring stayed pending at this phase: this
+phase performs no database read/write, routing, or authority change,
+and no V2 production module imports `trader/compat`.
 
 V3-01E2a is the behavior-preserving prerequisite for that comparison,
 split out because implementation review found a correct comparison must
@@ -345,9 +345,42 @@ isolated V3 repository import classification delegates to them with
 unchanged precedence — trade authority, snapshot hash, identity, state —
 and reason strings. No comparator, routing, database schema, authority,
 strategy, research, risk, approval, execution, scheduler, API, or
-production V2 behavior changes in this phase. The comparison itself
-(V3-01E2b) remains pending and starts only after E2a passes review,
-local validation, and CI.
+production V2 behavior changes in this phase. E2a passed review, local
+validation, and CI and merged in #153; the comparison was then split
+once more into the V3-01E2b1 result contracts (below) and the pending
+V3-01E2b2 engine.
+
+V3-01E2b1 implements the contract half of the comparison on top of
+reviewed E2a: the typed `V2ComparisonStatus`
+(`match`/`mismatch`/`unresolved`) and `V2ComparisonReason` enums and the
+frozen/slots `V2ComparisonEntry`, `V2ComparisonStatusCount`, and
+`V2ComparisonResult` records in `trader/compat/v2_comparison.py`,
+exported from the package `__init__`. The result carries the exact
+export provenance (`export_id`, canonical UTC `exported_at`, verified
+`payload_sha256`), per-entry evidence sorted by
+`(source_ref, candidate_id)` with unique attributions and an exact
+`entry_count`, and exhaustive zero-inclusive status counts in
+declaration order; each entry keeps `observed_required_action` as the
+raw exported string and carries only the typed claims a
+fixed-precedence classification establishes. Direct construction fails
+closed: every reason belongs to exactly one status, evidence is
+required exactly where that precedence establishes it and forbidden
+where it does not, match/mismatch reasons must match their stored
+compared evidence, and every `v3_state`/`projected_required_action`
+pair is revalidated against the immutable `CANDIDATE_REQUIRED_ACTIONS`
+mapping — so a forged `NO_TRADE` entry claiming `approve_trade` fails
+closed while only `TRADE_ELIGIBLE` can carry it (#130/#132) — and there
+is no singular workflow action, stage, pending action, or candidate
+selector. The phase ships no engine: no
+`compare_v2_export_with_candidates`, pairing, candidate iterable
+materialization, export traversal, or classification run, and no
+`Candidate` import or construction; the module's only trader imports
+are `trader.domain.candidate`, `trader.domain.candidate_actions`, and
+the pure `trader.persistence.serialization`. The deterministic engine
+(`compare_v2_export_with_candidates`) is V3-01E2b2 and starts only
+after b1 passes review, local validation, and CI; repository import
+wiring stays pending, and no V2 production module imports
+`trader/compat`.
 
 ### 4.4 Durable jobs and failures
 
