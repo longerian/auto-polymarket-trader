@@ -303,6 +303,34 @@ advertised as `approve_trade`). The projection performs no legacy V2 reads,
 persistence, or wiring (deferred to V3-01E), no V2 production module imports
 it, and production authority remains V2 until V3-10.
 
+V3-01E1 implements the export-parsing half of the legacy V2 read path as
+`parse_v2_candidate_export(payload, expected_sha256)` in a new isolated
+`trader/compat/` package: a pure bytes-in/DTO-out parser with no path,
+file, database, environment, config, artifact, or service access. It
+requires real bytes and the exact caller-supplied lowercase SHA-256
+digest, rejects malformed UTF-8/JSON, duplicate JSON object keys,
+unknown/missing keys at every structured level, wrong `$schema`
+constants, and noncanonical envelope UTC timestamps, rebuilds each
+`legacy` record as the existing `LegacyCandidateExport`, verifies
+`snapshot_hash` against `legacy_semantic_fingerprint` (an invariant each
+`V2CandidateObservation` also enforces on direct construction),
+preserves the exact verified payload digest as immutable
+`payload_sha256` provenance on the parsed export so V3-01E2 can bind
+comparison evidence to the exact export bytes, and rejects
+duplicate `source_ref` and duplicate proven nonblank
+`(workflow_id, candidate_key)` pairs. Known-valid states, terminal
+reasons, and canonical timestamps become existing domain types while
+nullable or invalid scalar evidence is preserved verbatim for later
+`legacy_unresolved` classification — nothing is inferred or repaired —
+and `observed_required_action` is carried as a string or null without
+interpretation. The package's only trader imports are the exact
+`trader.domain.candidate`, `trader.persistence.legacy_import`, and
+`trader.persistence.serialization` modules — no repository, store, or
+other persistence module. The deterministic V2/V3 comparison (V3-01E2)
+and any repository import wiring stay pending: this phase performs no
+database read/write, routing, or authority change, and no V2 production
+module imports `trader/compat`.
+
 ### 4.4 Durable jobs and failures
 
 Proposed package: `trader/jobs/`.

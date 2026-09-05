@@ -4,10 +4,12 @@ Status: V3 implementation contract. The Candidate portion is executable in
 `trader/domain/`, V3-01B adds an isolated Candidate persistence rehearsal
 store in `trader/persistence/` (dedicated SQLite file, no production
 authority), V3-01C adds the pure candidate required-action projection in
-`trader/domain/candidate_actions.py`, and V3-01D adds the pure workflow
-occurrence audit projection in `trader/domain/occurrence_projection.py`.
-Legacy V2 reads and runtime routing stay pending and isolated from
-production.
+`trader/domain/candidate_actions.py`, V3-01D adds the pure workflow
+occurrence audit projection in `trader/domain/occurrence_projection.py`,
+and V3-01E1 adds the pure legacy V2 candidate-export parser in
+`trader/compat/` (the V3-01E2 deterministic comparison is pending).
+Legacy V2 database reads and runtime routing stay pending and isolated
+from production.
 
 These shapes define boundary ownership. Field names and serialization versions
 are finalized in their implementation phase. They do not authorize schema or
@@ -213,6 +215,50 @@ scheduling only and never decides another candidate's state or action.
 V3-01D performs no legacy V2 reads, persistence, or wiring — those follow in
 V3-01E — and no V2 production module imports the projection. Production
 authority remains V2 until V3-10.
+
+## Legacy V2 export parser (V3-01E1)
+
+V3-01E1 adds `parse_v2_candidate_export(payload, expected_sha256)` in the
+isolated `trader/compat/` package: a pure bytes-in/DTO-out boundary that
+turns one content-addressed legacy V2 candidate export into frozen
+observation records. The parser performs no path, file, database,
+environment, config, artifact, or service access, imports no V2
+production module, and is imported by no V2 production module; under
+`trader.persistence` it imports only the exact `legacy_import` and
+`serialization` modules — never repository, store, or database siblings.
+Production authority remains V2 until V3-10.
+
+Every structured level is exact and fail-closed: the payload must be
+`bytes` whose exact SHA-256 equals the caller-supplied lowercase digest;
+the UTF-8 JSON must be well formed with no duplicate object keys; the
+envelope carries exactly `$schema` (the versioned
+`v3.compat.v2-candidate-export.v1` constant), a nonblank `export_id`, a
+canonical UTC `exported_at`, and a `records` list; each record carries
+exactly `legacy` and `observed_required_action`; and `legacy` must carry
+the exact field set emitted by `legacy_record_json`, rebuild as the
+existing `LegacyCandidateExport`, and carry a `snapshot_hash` equal to
+the recomputed `legacy_semantic_fingerprint`. Duplicate `source_ref`
+values and duplicate proven nonblank `(workflow_id, candidate_key)`
+pairs are rejected.
+
+The parsed export carries the exact verified payload digest as immutable
+`payload_sha256` provenance — a lowercase SHA-256 hex value validated on
+construction — so comparison evidence can be bound to the exact export
+bytes. Each `V2CandidateObservation` enforces the snapshot invariant
+itself on construction: direct construction with a legacy record whose
+`snapshot_hash` diverges from its recomputed
+`legacy_semantic_fingerprint` fails closed, not only the parser path.
+
+Known-valid `CandidateState`, `TerminalReason`, and canonical UTC
+timestamps become the existing domain types; nullable or invalid scalar
+identity/state/version/time evidence stays preserved verbatim — never
+inferred or repaired — so the later repository import can classify it as
+`legacy_unresolved`; structural invalidity fails closed.
+`observed_required_action` is carried as a string or null and is not
+interpreted in E1. The deterministic V2/V3 comparison that consumes these
+observations (V3-01E2) remains pending and binds its evidence to the
+exact export bytes through `payload_sha256`; this phase changes no
+database read/write, routing, or authority.
 
 ## DomainJob
 
