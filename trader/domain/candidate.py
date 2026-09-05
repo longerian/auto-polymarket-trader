@@ -84,66 +84,15 @@ class Candidate:
     def __post_init__(self) -> None:
         if not isinstance(self.identity, CandidateIdentity):
             raise ValueError("identity must be a CandidateIdentity")
-        if not isinstance(self.state, CandidateState):
-            raise ValueError("state must be a CandidateState")
-        if self.version < 0:
-            raise ValueError("candidate version must be non-negative")
-        _require_utc("created_at", self.created_at)
-        _require_utc("updated_at", self.updated_at)
-        if self.updated_at < self.created_at:
-            raise ValueError("updated_at cannot precede created_at")
-        if self.strategy_id is not None:
-            _require_text("strategy_id", self.strategy_id)
-        if self.terminal_reason is not None and not isinstance(
-            self.terminal_reason, TerminalReason
-        ):
-            raise ValueError("terminal_reason must be a TerminalReason")
-        if self.approval_fingerprint is not None:
-            _require_fingerprint(
-                "approval_fingerprint", self.approval_fingerprint
-            )
-            if self.state not in {
-                CandidateState.EXECUTION_PENDING,
-                CandidateState.EXECUTED,
-                CandidateState.REJECTED,
-                CandidateState.REMOTE_UNKNOWN,
-                CandidateState.SETTLED,
-                CandidateState.REVIEWED,
-            }:
-                raise ValueError(
-                    f"{self.state.value} cannot carry approval_fingerprint"
-                )
-            if self.strategy_id is None:
-                raise ValueError("approval_fingerprint requires strategy_id")
-        if self.state in CAPITAL_TERMINAL_STATES:
-            if self.terminal_reason is None:
-                raise ValueError(
-                    f"{self.state.value} requires a terminal reason"
-                )
-        elif self.state is not CandidateState.REVIEWED:
-            if self.terminal_reason is not None:
-                raise ValueError(
-                    f"{self.state.value} cannot carry a terminal reason"
-                )
-        if self.state in {
-            CandidateState.TRADE_ELIGIBLE,
-            CandidateState.EXECUTION_PENDING,
-            CandidateState.EXECUTED,
-            CandidateState.REJECTED,
-            CandidateState.REMOTE_UNKNOWN,
-            CandidateState.SETTLED,
-        } and self.strategy_id is None:
-            raise ValueError(f"{self.state.value} requires strategy_id")
-        if self.state in {
-            CandidateState.EXECUTION_PENDING,
-            CandidateState.EXECUTED,
-            CandidateState.REJECTED,
-            CandidateState.REMOTE_UNKNOWN,
-            CandidateState.SETTLED,
-        } and self.approval_fingerprint is None:
-            raise ValueError(
-                f"{self.state.value} requires approval_fingerprint"
-            )
+        validate_candidate_snapshot(
+            state=self.state,
+            version=self.version,
+            created_at=self.created_at,
+            updated_at=self.updated_at,
+            terminal_reason=self.terminal_reason,
+            strategy_id=self.strategy_id,
+            approval_fingerprint=self.approval_fingerprint,
+        )
 
     @classmethod
     def discovered(
@@ -157,6 +106,80 @@ class Candidate:
             created_at=occurred_at,
             updated_at=occurred_at,
         )
+
+
+def validate_candidate_snapshot(
+    *,
+    state: CandidateState,
+    version: int,
+    created_at: datetime,
+    updated_at: datetime,
+    terminal_reason: TerminalReason | None,
+    strategy_id: str | None,
+    approval_fingerprint: str | None,
+) -> None:
+    """Validate the snapshot fields one :class:`Candidate` may carry.
+
+    The single source of truth for the snapshot's field and cross-field
+    invariants: ``Candidate.__post_init__`` delegates here, and the pure
+    legacy state proof (``legacy_state_problem`` in
+    ``trader.persistence.legacy_import``) reuses the exact same rules to
+    decide whether a legacy export proves a state snapshot — without
+    constructing a ``Candidate`` or any other aggregate, so the proof
+    and the constructor can never diverge. Raises ``ValueError`` on the
+    first violated invariant; constructs nothing and mutates nothing.
+    """
+
+    if not isinstance(state, CandidateState):
+        raise ValueError("state must be a CandidateState")
+    if version < 0:
+        raise ValueError("candidate version must be non-negative")
+    _require_utc("created_at", created_at)
+    _require_utc("updated_at", updated_at)
+    if updated_at < created_at:
+        raise ValueError("updated_at cannot precede created_at")
+    if strategy_id is not None:
+        _require_text("strategy_id", strategy_id)
+    if terminal_reason is not None and not isinstance(
+        terminal_reason, TerminalReason
+    ):
+        raise ValueError("terminal_reason must be a TerminalReason")
+    if approval_fingerprint is not None:
+        _require_fingerprint("approval_fingerprint", approval_fingerprint)
+        if state not in {
+            CandidateState.EXECUTION_PENDING,
+            CandidateState.EXECUTED,
+            CandidateState.REJECTED,
+            CandidateState.REMOTE_UNKNOWN,
+            CandidateState.SETTLED,
+            CandidateState.REVIEWED,
+        }:
+            raise ValueError(f"{state.value} cannot carry approval_fingerprint")
+        if strategy_id is None:
+            raise ValueError("approval_fingerprint requires strategy_id")
+    if state in CAPITAL_TERMINAL_STATES:
+        if terminal_reason is None:
+            raise ValueError(f"{state.value} requires a terminal reason")
+    elif state is not CandidateState.REVIEWED:
+        if terminal_reason is not None:
+            raise ValueError(f"{state.value} cannot carry a terminal reason")
+    if state in {
+        CandidateState.TRADE_ELIGIBLE,
+        CandidateState.EXECUTION_PENDING,
+        CandidateState.EXECUTED,
+        CandidateState.REJECTED,
+        CandidateState.REMOTE_UNKNOWN,
+        CandidateState.SETTLED,
+    } and strategy_id is None:
+        raise ValueError(f"{state.value} requires strategy_id")
+    if state in {
+        CandidateState.EXECUTION_PENDING,
+        CandidateState.EXECUTED,
+        CandidateState.REJECTED,
+        CandidateState.REMOTE_UNKNOWN,
+        CandidateState.SETTLED,
+    } and approval_fingerprint is None:
+        raise ValueError(f"{state.value} requires approval_fingerprint")
 
 
 def _require_text(name: str, value: str) -> None:

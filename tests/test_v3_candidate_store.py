@@ -49,6 +49,10 @@ from trader.persistence import (
     transition_semantic_fingerprint,
 )
 from trader.persistence.errors import V3StoreIdentityError, V3StorePathError
+from trader.persistence.legacy_import import (
+    legacy_identity_problem,
+    legacy_state_problem,
+)
 from trader.persistence.repository import (
     _REPOSITORY_CAPABILITY,
     CandidateRepository,
@@ -1169,6 +1173,90 @@ def test_invalid_or_inverted_timestamps_import_as_invalid_state_proof(
                 ).fetchone()[0]
                 == 0
             )
+
+
+def test_repository_import_classification_delegates_to_shared_proof(tmp_path):
+    # The pure legacy_import validators are the single source of truth for
+    # legacy identity/state proof — the same rules the compat comparison
+    # (V3-01E2b) reuses — and repository import classification is exactly
+    # trade authority, then the snapshot hash, then those two proofs in
+    # order, so the two boundaries can never diverge again.
+    identity_cases = [
+        {"workflow_id": None},
+        {"workflow_id": "  "},
+        {"candidate_key": ""},
+        {"market_id": None},
+        {"market_id": "   "},
+        {"event_id": 7},
+    ]
+    state_cases = [
+        {"state": None},
+        {"state": "no_trade"},
+        {"version": None},
+        {"version": True},
+        {"created_at": datetime(2026, 9, 4, 1, 0)},
+        {"updated_at": NOW - timedelta(seconds=1)},
+        # NO_TRADE without a terminal reason has a superficially valid
+        # shape but cannot be a Candidate snapshot.
+        {"terminal_reason": None},
+    ]
+    with _open(tmp_path, "shared-proof.db") as store:
+        repo = store.repository()
+        for index, changes in enumerate(identity_cases):
+            record = _mutated_export(
+                source_ref=f"export://20260902/identity-{index}", **changes
+            )
+            assert legacy_identity_problem(record) == "invalid_identity"
+            outcome = repo.import_legacy(record)
+            assert not outcome.linked
+            assert (outcome.outcome, outcome.reason) == (
+                "legacy_unresolved",
+                "invalid_identity",
+            )
+        for index, changes in enumerate(state_cases):
+            record = _mutated_export(
+                source_ref=f"export://20260902/state-{index}", **changes
+            )
+            assert legacy_identity_problem(record) is None
+            assert legacy_state_problem(record) == "invalid_state_proof"
+            outcome = repo.import_legacy(record)
+            assert not outcome.linked
+            assert (outcome.outcome, outcome.reason) == (
+                "legacy_unresolved",
+                "invalid_state_proof",
+            )
+
+        # Trade authority and the snapshot hash keep their exact
+        # precedence ahead of both shared proofs: a fully proven
+        # TRADE_ELIGIBLE claim is still refused first.
+        authority = _export(
+            source_ref="export://20260902/authority",
+            state=CandidateState.TRADE_ELIGIBLE,
+            terminal_reason=None,
+            strategy_id="strategy-1",
+        )
+        assert legacy_identity_problem(authority) is None
+        assert legacy_state_problem(authority) is None
+        assert (
+            repo.import_legacy(authority).reason
+            == "imported_trade_authority_forbidden"
+        )
+        assert (
+            repo.import_legacy(
+                _export(
+                    source_ref="export://20260902/tampered",
+                    snapshot_hash=SHA_A,
+                )
+            ).reason
+            == "invalid_snapshot_hash"
+        )
+
+        # A fully proven record passes both proofs and links.
+        assert legacy_identity_problem(_export()) is None
+        assert legacy_state_problem(_export()) is None
+        assert repo.import_legacy(
+            _export(source_ref="export://20260902/proven")
+        ).linked
 
 
 def test_unresolved_record_json_preserves_original_invalid_values(tmp_path):

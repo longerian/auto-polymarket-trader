@@ -3,6 +3,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+import trader.domain.candidate as candidate_module
 from trader.domain import (
     Candidate,
     CandidateIdentity,
@@ -15,6 +16,7 @@ from trader.domain import (
     TerminalReason,
     apply_candidate_transition,
 )
+from trader.domain.candidate import validate_candidate_snapshot
 from trader.domain.transitions import ALLOWED_TRANSITIONS
 
 SHA_A = "a" * 64
@@ -513,3 +515,173 @@ def test_transition_metadata_is_fail_closed(field, value, message):
 
     with pytest.raises(ValueError, match=message):
         CandidateTransition(**values)
+
+
+def _construction_values(**changes) -> dict:
+    values = {
+        "identity": _candidate().identity,
+        "state": CandidateState.DISCOVERED,
+        "version": 4,
+        "created_at": NOW,
+        "updated_at": NOW,
+        "terminal_reason": None,
+        "strategy_id": None,
+        "approval_fingerprint": None,
+    }
+    values.update(changes)
+    return values
+
+
+@pytest.mark.parametrize("state", list(CandidateState))
+def test_candidate_construction_accepts_every_state_snapshot(state):
+    # Characterization (V3-01E2 review): the constructor's snapshot
+    # validation was extracted into the shared validate_candidate_snapshot
+    # helper — every state's valid snapshot must keep constructing.
+    assert _snapshot(state).state is state
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        (
+            {"identity": "not-an-identity"},
+            "identity must be a CandidateIdentity",
+        ),
+        ({"state": "no_trade"}, "state must be a CandidateState"),
+        ({"version": -1}, "candidate version must be non-negative"),
+        (
+            {"created_at": datetime(2026, 9, 4, 1, 0)},
+            "created_at must be a UTC-aware datetime",
+        ),
+        (
+            {"updated_at": datetime(2026, 9, 4, 1, 0)},
+            "updated_at must be a UTC-aware datetime",
+        ),
+        (
+            {"updated_at": NOW - timedelta(seconds=1)},
+            "updated_at cannot precede created_at",
+        ),
+        ({"strategy_id": "  "}, "strategy_id must be non-empty text"),
+        (
+            {"terminal_reason": "veto"},
+            "terminal_reason must be a TerminalReason",
+        ),
+        (
+            {"approval_fingerprint": "XYZ"},
+            "approval_fingerprint must be a lowercase SHA-256 hex digest",
+        ),
+        (
+            {"approval_fingerprint": SHA_A},
+            "discovered cannot carry approval_fingerprint",
+        ),
+        (
+            {"state": CandidateState.REVIEWED, "approval_fingerprint": SHA_A},
+            "approval_fingerprint requires strategy_id",
+        ),
+        (
+            {"state": CandidateState.NO_TRADE},
+            "no_trade requires a terminal reason",
+        ),
+        (
+            {"terminal_reason": TerminalReason("not_applicable")},
+            "discovered cannot carry a terminal reason",
+        ),
+        (
+            {"state": CandidateState.TRADE_ELIGIBLE},
+            "trade_eligible requires strategy_id",
+        ),
+        (
+            {
+                "state": CandidateState.EXECUTION_PENDING,
+                "strategy_id": "strategy-1",
+            },
+            "execution_pending requires approval_fingerprint",
+        ),
+    ],
+)
+def test_candidate_construction_rejects_invalid_snapshots_with_exact_messages(
+    changes, message
+):
+    # Characterization (V3-01E2 review): each invalid construction must
+    # keep failing on the same first violation with the same message the
+    # inline validation produced before the extraction.
+    with pytest.raises(ValueError, match=message):
+        Candidate(**_construction_values(**changes))
+
+
+def test_candidate_construction_delegates_to_the_shared_validator(
+    monkeypatch,
+):
+    # The constructor must apply the shared validator — not a duplicated
+    # copy of the rules — passing exactly its own snapshot fields.
+    calls: list[dict] = []
+    real = candidate_module.validate_candidate_snapshot
+
+    def spy(**kwargs):
+        calls.append(kwargs)
+        return real(**kwargs)
+
+    identity = _candidate().identity
+    monkeypatch.setattr(candidate_module, "validate_candidate_snapshot", spy)
+    candidate = Candidate(
+        identity=identity,
+        state=CandidateState.NO_TRADE,
+        version=4,
+        created_at=NOW,
+        updated_at=NOW,
+        terminal_reason=TerminalReason("representative_terminal"),
+        strategy_id=None,
+        approval_fingerprint=None,
+    )
+
+    assert candidate.state is CandidateState.NO_TRADE
+    assert calls == [
+        {
+            "state": CandidateState.NO_TRADE,
+            "version": 4,
+            "created_at": NOW,
+            "updated_at": NOW,
+            "terminal_reason": candidate.terminal_reason,
+            "strategy_id": None,
+            "approval_fingerprint": None,
+        }
+    ]
+
+
+def test_shared_validator_raises_the_constructors_exact_messages():
+    # The legacy state proof (V3-01E2a) reuses these exact rules without
+    # constructing an aggregate: same fields in, same first-violation
+    # message out as through the constructor.
+    values = {
+        "state": CandidateState.NO_TRADE,
+        "version": 3,
+        "created_at": NOW,
+        "updated_at": NOW,
+        "terminal_reason": TerminalReason("representative_terminal"),
+        "strategy_id": None,
+        "approval_fingerprint": None,
+    }
+    validate_candidate_snapshot(**values)
+
+    with pytest.raises(
+        ValueError, match="no_trade requires a terminal reason"
+    ):
+        validate_candidate_snapshot(**{**values, "terminal_reason": None})
+    with pytest.raises(
+        ValueError, match="updated_at cannot precede created_at"
+    ):
+        validate_candidate_snapshot(
+            **{**values, "updated_at": NOW - timedelta(seconds=1)}
+        )
+    with pytest.raises(ValueError, match="state must be a CandidateState"):
+        validate_candidate_snapshot(**{**values, "state": "no_trade"})
+    with pytest.raises(
+        ValueError, match="trade_eligible requires strategy_id"
+    ):
+        validate_candidate_snapshot(
+            **{
+                **values,
+                "state": CandidateState.TRADE_ELIGIBLE,
+                "terminal_reason": None,
+            }
+        )

@@ -315,7 +315,7 @@ constants, and noncanonical envelope UTC timestamps, rebuilds each
 `snapshot_hash` against `legacy_semantic_fingerprint` (an invariant each
 `V2CandidateObservation` also enforces on direct construction),
 preserves the exact verified payload digest as immutable
-`payload_sha256` provenance on the parsed export so V3-01E2 can bind
+`payload_sha256` provenance on the parsed export so V3-01E2b can bind
 comparison evidence to the exact export bytes, and rejects
 duplicate `source_ref` and duplicate proven nonblank
 `(workflow_id, candidate_key)` pairs. Known-valid states, terminal
@@ -326,10 +326,28 @@ and `observed_required_action` is carried as a string or null without
 interpretation. The package's only trader imports are the exact
 `trader.domain.candidate`, `trader.persistence.legacy_import`, and
 `trader.persistence.serialization` modules — no repository, store, or
-other persistence module. The deterministic V2/V3 comparison (V3-01E2)
+other persistence module. The deterministic V2/V3 comparison (V3-01E2b)
 and any repository import wiring stay pending: this phase performs no
 database read/write, routing, or authority change, and no V2 production
 module imports `trader/compat`.
+
+V3-01E2a is the behavior-preserving prerequisite for that comparison,
+split out because implementation review found a correct comparison must
+reuse the exact legacy identity/state proof rules or malformed legacy
+snapshots could be reported as matches. The `Candidate` snapshot
+invariant body is extracted into the pure `validate_candidate_snapshot`
+validator that `Candidate.__post_init__` delegates to (unchanged check
+order and messages); the pure `legacy_identity_problem` and
+`legacy_state_problem` proofs in `trader.persistence.legacy_import`
+become the single legacy-proof source of truth, the state proof reusing
+the shared validator without constructing any aggregate; and the
+isolated V3 repository import classification delegates to them with
+unchanged precedence — trade authority, snapshot hash, identity, state —
+and reason strings. No comparator, routing, database schema, authority,
+strategy, research, risk, approval, execution, scheduler, API, or
+production V2 behavior changes in this phase. The comparison itself
+(V3-01E2b) remains pending and starts only after E2a passes review,
+local validation, and CI.
 
 ### 4.4 Durable jobs and failures
 

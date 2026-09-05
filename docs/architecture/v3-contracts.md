@@ -7,7 +7,9 @@ authority), V3-01C adds the pure candidate required-action projection in
 `trader/domain/candidate_actions.py`, V3-01D adds the pure workflow
 occurrence audit projection in `trader/domain/occurrence_projection.py`,
 and V3-01E1 adds the pure legacy V2 candidate-export parser in
-`trader/compat/` (the V3-01E2 deterministic comparison is pending).
+`trader/compat/`, and V3-01E2a extracts the shared legacy identity/state
+proof single source of truth (behavior-preserving; the V3-01E2b
+deterministic comparison is pending).
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -256,9 +258,30 @@ inferred or repaired — so the later repository import can classify it as
 `legacy_unresolved`; structural invalidity fails closed.
 `observed_required_action` is carried as a string or null and is not
 interpreted in E1. The deterministic V2/V3 comparison that consumes these
-observations (V3-01E2) remains pending and binds its evidence to the
+observations (V3-01E2b) remains pending and binds its evidence to the
 exact export bytes through `payload_sha256`; this phase changes no
 database read/write, routing, or authority.
+
+## Shared legacy proof single source of truth (V3-01E2a)
+
+V3-01E2a is the behavior-preserving prerequisite for the pending
+V3-01E2b comparison: a correct comparison must reuse the exact legacy
+identity/state proof rules, or a malformed legacy snapshot could be
+reported as a match. The `Candidate` snapshot invariant body is
+extracted into the pure `validate_candidate_snapshot` validator in
+`trader/domain/candidate.py`, and `Candidate.__post_init__` delegates to
+it with unchanged check order and error messages. The pure
+`legacy_identity_problem`/`legacy_state_problem` proofs in
+`trader/persistence/legacy_import.py` become the single source of truth
+for legacy proof — the state proof reuses the shared validator without
+constructing a `Candidate` or any other aggregate, so a snapshot can
+never be proven for import yet rejected by the constructor — and the
+isolated V3 repository import classification delegates to them with
+unchanged precedence (trade authority, snapshot hash, identity, state)
+and reason strings. No comparator, routing, database schema, authority,
+strategy, research, risk, approval, execution, scheduler, API, or
+production V2 behavior changes in this phase; the comparison remains
+pending V3-01E2b work.
 
 ## DomainJob
 

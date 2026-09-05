@@ -41,8 +41,10 @@ from trader.persistence.legacy_import import (
     OUTCOME_LINKED,
     LegacyCandidateExport,
     LegacyImportOutcome,
+    legacy_identity_problem,
     legacy_record_json,
     legacy_semantic_fingerprint,
+    legacy_state_problem,
 )
 from trader.persistence.schema import validate_existing_store
 from trader.persistence.serialization import (
@@ -51,8 +53,6 @@ from trader.persistence.serialization import (
     evidence_payload,
     format_utc,
     parse_utc,
-    require_hex64,
-    require_utc,
     transition_semantic_fingerprint,
 )
 
@@ -703,9 +703,12 @@ def _import_problem(
 
     Trade authority is refused first and unconditionally. The snapshot
     hash precedes identity/state so the existing precedence of resolved
-    imports is unchanged. Incomplete or invalid identity/state data —
-    representable in the typed export — is classified deterministically
-    here, never inferred or repaired, and never becomes a candidate.
+    imports is unchanged. Identity and state-snapshot proof delegate to
+    the shared pure validators in ``trader.persistence.legacy_import``
+    — the same single source of truth the compat comparison reuses —
+    so incomplete or invalid identity/state data is classified
+    deterministically, never inferred or repaired, and never becomes a
+    candidate.
     """
     # A non-enum or unhashable state can never be a member: testing it
     # for membership directly would crash on unhashable values, and a
@@ -717,96 +720,7 @@ def _import_problem(
         return "imported_trade_authority_forbidden"
     if record.snapshot_hash != fingerprint:
         return "invalid_snapshot_hash"
-    if _identity_problem(record) is not None:
-        return "invalid_identity"
-    if _state_shape_problem(record) is not None:
-        return "invalid_state_proof"
-    try:
-        Candidate(
-            identity=CandidateIdentity(
-                candidate_id=derive_candidate_id(
-                    record.workflow_id, record.candidate_key
-                ),
-                workflow_id=record.workflow_id,
-                candidate_key=record.candidate_key,
-                market_id=record.market_id,
-                event_id=record.event_id,
-            ),
-            state=record.state,
-            version=record.version,
-            created_at=record.created_at,
-            updated_at=record.updated_at,
-            terminal_reason=record.terminal_reason,
-            strategy_id=record.strategy_id,
-            approval_fingerprint=record.approval_fingerprint,
-        )
-    except ValueError:
-        return "invalid_state_proof"
-    return None
-
-
-def _identity_problem(record: LegacyCandidateExport) -> str | None:
-    for name, value in (
-        ("workflow_id", record.workflow_id),
-        ("candidate_key", record.candidate_key),
-        ("market_id", record.market_id),
-    ):
-        if not _is_text(value):
-            return "invalid_identity"
-    if record.event_id is not None and not _is_text(record.event_id):
-        return "invalid_identity"
-    return None
-
-
-def _state_shape_problem(record: LegacyCandidateExport) -> str | None:
-    if not isinstance(record.state, CandidateState):
-        return "invalid_state_proof"
-    if isinstance(record.version, bool) or not isinstance(
-        record.version, int
-    ):
-        return "invalid_state_proof"
-    if record.version < 0:
-        return "invalid_state_proof"
-    for name, value in (
-        ("legacy created_at", record.created_at),
-        ("legacy updated_at", record.updated_at),
-    ):
-        if not _is_utc_moment(value):
-            return "invalid_state_proof"
-    if record.updated_at < record.created_at:
-        return "invalid_state_proof"
-    if record.terminal_reason is not None and not isinstance(
-        record.terminal_reason, TerminalReason
-    ):
-        return "invalid_state_proof"
-    if record.strategy_id is not None and not _is_text(record.strategy_id):
-        return "invalid_state_proof"
-    if record.approval_fingerprint is not None and not _is_hex64(
-        record.approval_fingerprint
-    ):
-        return "invalid_state_proof"
-    return None
-
-
-def _is_text(value: object) -> bool:
-    return isinstance(value, str) and bool(value.strip())
-
-
-def _is_utc_moment(value: object) -> bool:
-    if not isinstance(value, datetime):
-        return False
-    try:
-        require_utc("moment", value)
-    except ValueError:
-        return False
-    return True
-
-
-def _is_hex64(value: object) -> bool:
-    if not isinstance(value, str):
-        return False
-    try:
-        require_hex64("digest", value)
-    except ValueError:
-        return False
-    return True
+    identity = legacy_identity_problem(record)
+    if identity is not None:
+        return identity
+    return legacy_state_problem(record)
