@@ -184,6 +184,8 @@ Proposed package: `trader/domain/`.
   candidate-local invariants.
 - `candidate_actions.py`: pure candidate-local `required_action` projection
   onto the exact V2 vocabulary (V3-01C).
+- `occurrence_projection.py`: pure read-only workflow occurrence audit
+  roll-up delegating required actions candidate-locally (V3-01D).
 - `errors.py`: `ErrorClass`, `ErrorScope`, and safe public error envelopes.
 - Existing market, research, strategy, approval, order, settlement, and result
   models remain in place initially; they move only when a PR can preserve their
@@ -277,7 +279,29 @@ no workflow/sibling, clock, filesystem, database, config, or service input.
 compat entries without fabricating research evidence or approving early. The
 projection is not wired into `trader/operations.py`, the CLI, automation,
 persistence, or the dashboard, and no V2 production module imports it; the
-workflow occurrence projection and legacy V2 reads remain later V3-01 work.
+workflow occurrence projection (V3-01D, below) and legacy V2 reads remain
+later V3-01 work.
+
+V3-01D implements the workflow occurrence portion of this phase as
+`project_workflow_occurrence(workflow_id, candidates)` in
+`trader/domain/occurrence_projection.py`: a pure, immutable audit projection
+that materializes the candidate snapshot exactly once and returns
+deterministic `OccurrenceCandidateView` records sorted by
+`(candidate_key, candidate_id)`, each copying the candidate's evidence
+exactly and carrying a `required_action` delegated to
+`project_candidate_required_action` for that candidate only. Exhaustive
+immutable `CandidateStateCount`/`CandidateActionCount` buckets (declaration
+order, zeros included) total the occurrence, and the frozen records fail
+closed on direct construction: count fields must be real non-negative
+integers (`bool` and non-integer numerics are rejected) and every state and
+action bucket must exactly match the candidate views, so a forged record
+cannot redistribute counts behind a correct total. There is deliberately no
+workflow-level `required_action`, pending action, stage, or candidate
+selector — #130/#132 proved a shared workflow advertisement leaks one
+sibling's decision onto another (a terminal `NO_TRADE` candidate was
+advertised as `approve_trade`). The projection performs no legacy V2 reads,
+persistence, or wiring (deferred to V3-01E), no V2 production module imports
+it, and production authority remains V2 until V3-10.
 
 ### 4.4 Durable jobs and failures
 

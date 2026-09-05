@@ -3,9 +3,11 @@
 Status: V3 implementation contract. The Candidate portion is executable in
 `trader/domain/`, V3-01B adds an isolated Candidate persistence rehearsal
 store in `trader/persistence/` (dedicated SQLite file, no production
-authority), and V3-01C adds the pure candidate required-action projection in
-`trader/domain/candidate_actions.py`. Remaining projections and runtime
-routing stay pending and isolated from production.
+authority), V3-01C adds the pure candidate required-action projection in
+`trader/domain/candidate_actions.py`, and V3-01D adds the pure workflow
+occurrence audit projection in `trader/domain/occurrence_projection.py`.
+Legacy V2 reads and runtime routing stay pending and isolated from
+production.
 
 These shapes define boundary ownership. Field names and serialization versions
 are finalized in their implementation phase. They do not authorize schema or
@@ -171,7 +173,46 @@ V3-01C is isolated and read-only. The projection is exported from
 `trader/domain/__init__.py` and is not imported by any V2 production module
 (`trader/operations.py`, CLI, automation, storage, risk, approval, execution,
 dashboard). Nothing is wired, routed, or persisted in this phase; the
-workflow occurrence projection and legacy V2 reads remain later V3-01 work.
+workflow occurrence projection (V3-01D, below) and legacy V2 reads remain
+later V3-01 work.
+
+## Workflow occurrence projection (V3-01D)
+
+V3-01D adds `project_workflow_occurrence(workflow_id, candidates)` in
+`trader/domain/occurrence_projection.py`: a pure, immutable audit projection
+of one workflow occurrence's candidate snapshot. The only inputs are the
+workflow id and the candidate iterable, so clocks, the filesystem, the
+database, config, and services cannot influence the result; the iterable is
+materialized exactly once (single-pass generators are supported).
+
+The projection is deterministic and evidence-preserving:
+
+- each candidate becomes a frozen `OccurrenceCandidateView` and the views are
+  sorted by `(candidate_key, candidate_id)`, copying identity, state,
+  version, timestamps, terminal reason, strategy id, and approval
+  fingerprint exactly;
+- each view's `required_action` is delegated to
+  `project_candidate_required_action` for that candidate only — sibling
+  state never bleeds (#130/#132);
+- `state_counts` and `action_counts` are exhaustive immutable
+  `CandidateStateCount`/`CandidateActionCount` buckets in declaration order,
+  zeros included.
+
+Every frozen record fails closed on direct construction: count fields must
+be real non-negative integers (`bool` and non-integer numerics are rejected,
+so `True` can never pose as `1`), and every state bucket and every action
+bucket must exactly match the candidate views — a forged record cannot
+redistribute per-state/per-action counts behind a correct grand total.
+Non-`Candidate` items (including duck-typed V2 workflow rows), candidates of
+another workflow, and duplicate `candidate_id`/`candidate_key` values fail
+closed; an empty occurrence is valid.
+
+There is deliberately no workflow-level `required_action`, pending action,
+stage, or candidate selector: an occurrence groups candidates for audit and
+scheduling only and never decides another candidate's state or action.
+V3-01D performs no legacy V2 reads, persistence, or wiring — those follow in
+V3-01E — and no V2 production module imports the projection. Production
+authority remains V2 until V3-10.
 
 ## DomainJob
 
