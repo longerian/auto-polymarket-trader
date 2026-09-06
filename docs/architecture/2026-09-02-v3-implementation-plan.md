@@ -636,6 +636,42 @@ immutable transition events with the semantic fingerprint and
 replayable result evidence, same-command replay vs semantic conflict,
 projection/event atomicity, and repository ownership fencing.
 
+V3-02C2 implements that slice in the same isolated store
+(`trader/persistence/`): schema v3
+(`job-transition-events-v1`) adds the append-only
+`job_transition_events` ledger — integer primary key, foreign key to
+`jobs`, positive event schema version, per-job sequence from 1,
+command idempotency key, lowercase SHA-256 semantic fingerprint,
+canonical complete prior-snapshot/command/result payloads, typed
+prior/result statuses and attempt counts, and UTC `recorded_at`, with
+`UNIQUE (job_id, sequence)` as the exact lookup edge and
+`UNIQUE (job_id, idempotency_key)` as the replay edge, all validated on
+open — plus a fresh cumulative v1/v2/v3 initialization, an exact
+transactional concurrent-safe v2 -> v3 migration preserving every row,
+a ledger-prefix preflight that rejects a store already carrying any
+later-generation table before a lower migration writes anything, a
+no-op current reopen, and fail-closed partial/newer/malformed
+rejection with every C1 live-path/identity guard kept. The private
+`JobRepository` gains `apply_transition(job_id, command)` —
+`BEGIN IMMEDIATE`, exact reload/decode and full ordered event
+chain/head validation before any replay or conflict decision, same-key
+replay returning the validated original result with no write
+(different semantics is a typed fixed secret-safe conflict), the pure
+kernel, and one atomic event-plus-
+projection commit compare-and-swapped on the job id, prior status,
+exact attempt count, and null-safe prior claim token with rowcount one
+— and `events(job_id)` for deterministic immutable typed reads whose
+strict canonical decode recomputes the fingerprint, re-runs the kernel
+over prior+command, and proves anchors/identity/adjacency/immutable
+fields/head agreement, with typed secret-safe not-found/CAS/corruption
+failures and suppressed value-bearing exception chaining. The
+fingerprint is schema-tagged canonical JSON over every command field
+except the idempotency key; B2 fencing is unchanged and cross-job key
+reuse is allowed. No renewal/reclaim, due scan, policy, adapter,
+runtime, CLI, API, UI, V2 surface, or order semantics is added. The
+full contract and the recorded review evidence live in
+`docs/architecture/v3-contracts.md` (V3-02C2 section).
+
 ### 4.5 Agent boundary
 
 Proposed package: `trader/agents/`.

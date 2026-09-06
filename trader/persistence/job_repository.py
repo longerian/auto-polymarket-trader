@@ -1,9 +1,15 @@
-"""Scheduled-job create/read repository over the isolated V3 store.
+"""Scheduled-job create/read/transition repository over the isolated
+V3 store.
 
-V3-02C1 substrate only. The ``jobs`` table is the current projection:
-one typed column per ``DomainJob`` field, ``job_id`` primary key, and a
-globally unique job-level idempotency key. The C1 API is exactly
-``create``/``get``/``get_by_idempotency_key``:
+V3-02C1 substrate plus the V3-02C2 atomic transition/event authority.
+The ``jobs`` table is the current projection: one typed column per
+``DomainJob`` field, ``job_id`` primary key, and a globally unique
+job-level idempotency key. The ``job_transition_events`` table is the
+append-only ledger: one canonical, kernel-proven event row per applied
+transition, unique per-job sequence and per-job command key.
+
+The C1 API stays exactly ``create``/``get``/
+``get_by_idempotency_key``:
 
 - ``create`` inserts the supplied immutable snapshot without deriving
   timestamps, ids, hashes, policy, or transitions, and accepts only an
@@ -19,16 +25,33 @@ globally unique job-level idempotency key. The C1 API is exactly
   through ``DomainJob``; direct SQL corruption fails closed during
   decoding and is never normalized or silently repaired.
 
-There is no update, transition application, event append/read API,
-claim/reclaim, lease extension, deadline scan/expiry, compare-and-swap,
-command-level replay, scheduler query, delete, or import/backfill in
-this slice — those belong to V3-02C2/C3.
+C2 adds ``apply_transition``/``events``:
+
+- ``apply_transition(job_id, command)`` opens ``BEGIN IMMEDIATE``,
+  reloads and strictly decodes the current projection, proves the full
+  ordered event chain and head projection, and only then decides the
+  recorded command key: same semantics replays the validated stored
+  record's original result, even after later advancement, with no
+  write; different semantics is a typed fixed secret-safe conflict.
+  A new key applies the pure B2 kernel and persists the event row and
+  the compare-and-swapped projection atomically — SQL CAS on the job
+  id, prior status, exact attempt count, and null-safe prior claim
+  token with rowcount one;
+- ``events(job_id)`` returns the deterministic immutable typed read of
+  the complete ordered ledger, strictly decoded and chain/head
+  validated.
+
+B2 fencing stays exactly the kernel's: attempt-owned kinds need the
+exact current claim token and attempt, claim needs the full lease
+triple, expire is tokenless. There is no renewal/reclaim, lease
+extension, deadline scan/expiry policy, scheduler query, delete, or
+import/backfill in this slice — those belong to V3-02C3.
 """
 
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timedelta
+from datetime import UTC, datetime
 from enum import StrEnum
 
 from trader.jobs import (
@@ -39,15 +62,30 @@ from trader.jobs import (
     JobIdentity,
     JobStatus,
     JobSubjectType,
+    JobTransition,
+    JobTransitionResult,
+    apply_job_transition,
 )
 from trader.persistence.errors import (
     JobCreateConflict,
     JobCreateRejection,
+    JobNotFound,
+    JobProjectionConflict,
     JobSnapshotCorruption,
+    JobTransitionConflict,
     V3StoreIdentityError,
 )
+from trader.persistence.job_events import (
+    JOB_TRANSITION_EVENT_SCHEMA_VERSION,
+    JobTransitionEventRecord,
+    decode_job_transition_event,
+    encode_event_payloads,
+    is_initially_reachable_snapshot,
+    job_transition_semantic_fingerprint,
+    validate_transition_chain,
+)
 from trader.persistence.schema import validate_existing_store
-from trader.persistence.serialization import format_utc
+from trader.persistence.serialization import format_utc, parse_exact_utc
 
 
 class _JobRepositoryCapability:
@@ -60,7 +98,7 @@ _JOB_REPOSITORY_CAPABILITY = _JobRepositoryCapability()
 
 
 class JobRepository:
-    """Create/read persistence for the V3-02C1 scheduled-job projection.
+    """Create/read/transition persistence for the V3-02C1/C2 job store.
 
     Constructed only by :meth:`CandidateStore.open`, which first
     validates store identity, applies any registered migration, and
@@ -155,6 +193,113 @@ class JobRepository:
         ).fetchone()
         return None if row is None else self._to_job(row)
 
+    # -- transitions (V3-02C2) ---------------------------------------------
+
+    def apply_transition(
+        self, job_id: str, command: JobTransition
+    ) -> JobTransitionResult:
+        """Apply one B2 lifecycle command atomically, with replay.
+
+        ``BEGIN IMMEDIATE`` serializes writers, then the exact job is
+        reloaded and strictly decoded. The corruption contract is
+        proven before any replay or conflict decision, exactly as for a
+        new key: the current projection is strictly decoded, the
+        complete ordered event chain is decoded, and the chain and head
+        are validated to agree — a mutated head or an undecodable
+        current row fails closed on replay too and never returns a
+        stale recorded result. A recorded command idempotency key for
+        this job is then replay: when the validated record's
+        fingerprint matches the command's semantics, the originally
+        recorded result is returned with no write — even if the job has
+        since advanced; different semantics under the same key is a
+        typed fixed secret-safe conflict. A new key applies the pure
+        kernel and persists the event row plus the compare-and-swapped
+        projection in the one commit; the SQL CAS matches the job id,
+        prior status, exact attempt count, and null-safe prior claim
+        token, and any rowcount other than one is a typed conflict that
+        rolls everything back.
+        """
+        _require_text("job_id", job_id)
+        if not isinstance(command, JobTransition):
+            raise TypeError("apply_transition requires a JobTransition")
+        fingerprint = job_transition_semantic_fingerprint(command)
+        conn = self._conn
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            row = self._job_row(job_id)
+            if row is None:
+                raise JobNotFound(
+                    "no job projection exists for the referenced job id in this store"
+                )
+            current = self._to_job(row)
+            records = self._event_records(job_id)
+            validate_transition_chain(job_id, records, current)
+            replay = conn.execute(
+                "SELECT * FROM job_transition_events "
+                "WHERE job_id = ? AND idempotency_key = ?",
+                (job_id, command.idempotency_key),
+            ).fetchone()
+            if replay is not None:
+                # The replayed record is taken from the proven chain, so
+                # the returned result is provably part of it.
+                record = next(
+                    record
+                    for record in records
+                    if record.idempotency_key == command.idempotency_key
+                )
+                if record.fingerprint != fingerprint:
+                    raise JobTransitionConflict(
+                        "the command idempotency key is already recorded "
+                        "for this job with different semantic content"
+                    )
+                conn.execute("COMMIT")
+                return record.result
+            result = apply_job_transition(current, command)
+            self._insert_transition_event(
+                job_id,
+                len(records) + 1,
+                fingerprint,
+                current,
+                command,
+                result,
+            )
+            self._cas_update_projection(current, result)
+            conn.execute("COMMIT")
+            return result
+        except BaseException:
+            self._rollback()
+            raise
+
+    def events(self, job_id: str) -> tuple[JobTransitionEventRecord, ...]:
+        """Read the complete ordered transition ledger for one job.
+
+        The deterministic immutable typed read: every persisted event
+        row is strictly decoded through the canonical codec (unknown or
+        noncanonical payload spellings, fingerprint mismatches, and
+        kernel-disproven results fail closed) and the resulting chain
+        is proven against the current projection — anchors, identity,
+        adjacency, immutable fields, and head agreement included. An
+        unknown job id is a typed not-found; a job with no transitions
+        reads as the empty chain over its initial projection.
+        """
+        _require_text("job_id", job_id)
+        conn = self._conn
+        conn.execute("BEGIN")
+        try:
+            row = self._job_row(job_id)
+            if row is None:
+                raise JobNotFound(
+                    "no job projection exists for the referenced job id in this store"
+                )
+            current = self._to_job(row)
+            records = self._event_records(job_id)
+            validate_transition_chain(job_id, records, current)
+            conn.execute("COMMIT")
+        except BaseException:
+            self._rollback()
+            raise
+        return tuple(records)
+
     # -- internals ----------------------------------------------------------
 
     def _rollback(self) -> None:
@@ -165,6 +310,108 @@ class JobRepository:
         return self._conn.execute(
             "SELECT * FROM jobs WHERE job_id = ?", (job_id,)
         ).fetchone()
+
+    def _event_records(self, job_id: str) -> list[JobTransitionEventRecord]:
+        rows = self._conn.execute(
+            "SELECT * FROM job_transition_events WHERE job_id = ? ORDER BY sequence",
+            (job_id,),
+        ).fetchall()
+        return [decode_job_transition_event(row) for row in rows]
+
+    def _insert_transition_event(
+        self,
+        job_id: str,
+        sequence: int,
+        fingerprint: str,
+        prior_job: DomainJob,
+        command: JobTransition,
+        result: JobTransitionResult,
+    ) -> None:
+        prior_json, command_json, result_json = encode_event_payloads(
+            prior_job, command, result
+        )
+        self._conn.execute(
+            """
+            INSERT INTO job_transition_events (
+              schema_version, job_id, sequence, idempotency_key,
+              fingerprint, prior_job_json, command_json, result_json,
+              prior_status, result_status, prior_attempt_count,
+              result_attempt_count, recorded_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                JOB_TRANSITION_EVENT_SCHEMA_VERSION,
+                job_id,
+                sequence,
+                command.idempotency_key,
+                fingerprint,
+                prior_json,
+                command_json,
+                result_json,
+                result.prior_status.value,
+                result.result_status.value,
+                result.prior_attempt_count,
+                result.result_attempt_count,
+                format_utc(datetime.now(UTC)),
+            ),
+        )
+
+    def _cas_update_projection(
+        self, current: DomainJob, result: JobTransitionResult
+    ) -> None:
+        """Swap the projection to the result snapshot under ownership.
+
+        The WHERE clause is the SQL half of the B2 fencing contract:
+        the job id, the prior status, the exact prior attempt count,
+        and the null-safe prior claim token (``IS`` compares NULL as a
+        value). Anything else having advanced the row first leaves
+        rowcount at zero and the whole transaction — event row included
+        — rolls back through the typed conflict.
+        """
+        job = result.job
+        classification = job.error_classification
+        cursor = self._conn.execute(
+            """
+            UPDATE jobs
+            SET status = ?, attempt_count = ?, lease_owner = ?,
+                claim_token = ?, lease_until = ?, output_ref = ?,
+                output_hash = ?, error_class = ?, error_scope = ?,
+                runtime_ref = ?, started_at = ?, completed_at = ?
+            WHERE job_id = ? AND status = ? AND attempt_count = ?
+              AND claim_token IS ?
+            """,
+            (
+                job.status.value,
+                job.attempt_count,
+                job.lease_owner,
+                job.claim_token,
+                _format_optional_utc(job.lease_until),
+                job.output_ref,
+                job.output_hash,
+                (
+                    classification.error_class.value
+                    if classification is not None
+                    else None
+                ),
+                (
+                    classification.error_scope.value
+                    if classification is not None
+                    else None
+                ),
+                job.runtime_ref,
+                _format_optional_utc(job.started_at),
+                _format_optional_utc(job.completed_at),
+                current.identity.job_id,
+                current.status.value,
+                current.attempt_count,
+                current.claim_token,
+            ),
+        )
+        if cursor.rowcount != 1:
+            raise JobProjectionConflict(
+                "the job projection changed before the transition "
+                "could commit; the transition was not applied"
+            )
 
     def _insert_job(self, job: DomainJob) -> None:
         classification = job.error_classification
@@ -244,13 +491,10 @@ def _require_initially_scheduled(job: DomainJob) -> None:
     path additionally requires a fresh attempt budget and no operational
     runtime provenance, so only an initially reachable job ever enters
     the store. Later lifecycle states arrive exclusively through the
-    C2/C3 transition authorities.
+    C2/C3 transition authorities. The same predicate anchors the first
+    event of every persisted chain in :mod:`trader.persistence.job_events`.
     """
-    if (
-        job.status is not JobStatus.SCHEDULED
-        or job.attempt_count != 0
-        or job.runtime_ref is not None
-    ):
+    if not is_initially_reachable_snapshot(job):
         raise JobCreateRejection(
             "create accepts only an initially reachable scheduled job: "
             "actual scheduled status, attempt_count zero, and no lease, "
@@ -330,15 +574,9 @@ def _parse_stored_utc(name: str, value: str) -> datetime:
     Job-store corruption is never normalized: a stored value carrying a
     non-zero UTC offset — or no offset at all — is rejected instead of
     being folded into an equivalent UTC datetime. The candidate store
-    keeps its own shared decoder; this strictness is job-only in C1.
+    keeps its own normalizing decoder; this strictness is job-only.
     """
-    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    offset = parsed.utcoffset()
-    if offset is None:
-        raise ValueError(f"persisted jobs.{name} must be timezone-aware")
-    if offset != timedelta(0):
-        raise ValueError(f"persisted jobs.{name} must be actual UTC")
-    return parsed
+    return parse_exact_utc(f"persisted jobs.{name}", value)
 
 
 def _optional_utc(row: sqlite3.Row, name: str) -> datetime | None:

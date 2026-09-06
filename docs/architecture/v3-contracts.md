@@ -672,6 +672,124 @@ immutable transition events with the semantic fingerprint and
 replayable result evidence, same-command replay vs semantic conflict,
 projection/event atomicity, and repository ownership fencing.
 
+### Isolated job transition event store (V3-02C2)
+
+V3-02C2 extends the same isolated V3 store with the atomic
+transition/event authority over the accepted B2 kernel. The isolated
+`V3_SCHEMA_VERSION` moves from 2 to 3 with the exact ledger entry
+`(3, "job-transition-events-v1")` and one new append-only
+`job_transition_events` ledger table: an integer primary key, a foreign
+key to `jobs(job_id)`, a positive event schema version, the per-job
+`sequence` starting at 1, the command `idempotency_key`, the lowercase
+SHA-256 semantic `fingerprint`, the three canonical complete payload
+texts (the complete prior `DomainJob` snapshot, the complete
+`JobTransition` command, and the complete `JobTransitionResult`), the
+typed `prior_status`/`result_status` and `prior_attempt_count`/
+`result_attempt_count` columns, and the UTC `recorded_at`. `UNIQUE
+(job_id, sequence)` is also the exact event lookup edge and `UNIQUE
+(job_id, idempotency_key)` is the replay idempotency edge; the table,
+column, primary-key, unique-index, and foreign-key shapes are validated
+on open through PRAGMA introspection exactly like the C1 shapes, and a
+partial unique index — one carrying a WHERE clause — never satisfies a
+required key, exactly like the C1 lookup rule.
+
+Migration stays exact and additive: a fresh store initializes the
+cumulative v1/v2/v3 schema and all three ledger rows in one
+transaction; an exact v2 store upgrades to v3 under `BEGIN IMMEDIATE`
+with the prior generation's full identity shape validated before any
+write, the ledger re-read under the lock (a rival that already
+completed the step — possibly together with later steps — commits the
+empty transaction), and the DDL and ledger row committing together
+while every existing candidate, event, import, and job row is
+preserved byte-for-byte; an exact v1 store walks v1 -> v2 -> v3 the
+same way; an exact current reopen is a no-op. Before any lower
+migration writes, the exact ledger prefix is preflighted against every
+later registered generation's tables: a store already carrying a table
+its ledger has not reached — a v1 store with a v2- or v3-owned table,
+or a v2 store with a v3-owned table — is rejected with the ledger and
+file unchanged. Partial v3 shapes,
+missing/gapped/duplicated/unknown ledger history, and newer schemas
+fail closed, and every C1 live-path/identity guard (explicit path,
+live-V2/symlink refusal before open, application-id marker, mixed-V2
+rejection, foreign-key-enabled private construction) is unchanged.
+
+The semantic fingerprint is canonical and schema-tagged and covers
+every command field except the idempotency key: the kind, the exact
+expected attempt count, the UTC `occurred_at`, the lease owner/token/
+until triple, the runtime ref, the paired output ref/hash, and the
+error class/scope pair — so the same key replayed with any semantic
+difference is a conflict, and the same command semantics under a
+different key or on a different job is not.
+
+The private `JobRepository` (still only through
+`CandidateStore.job_repository()`) gains exactly two methods:
+
+- `apply_transition(job_id, command) -> JobTransitionResult`: opens
+  `BEGIN IMMEDIATE`, reloads and strictly decodes the exact job
+  projection, and proves the full ordered event chain and the current
+  head projection before any replay or conflict decision — a mutated
+  head or an undecodable current row fails closed on replay too and
+  never returns a stale recorded result. A recorded command key for
+  this job is then replay: when the validated stored record's
+  fingerprint matches the command's semantics, the originally
+  recorded result is returned with no write, even after the job has
+  since advanced; different semantics under the same key raises a
+  typed fixed secret-safe conflict. A new key applies the pure
+  `apply_job_transition` kernel and persists the event row and
+  the compare-and-swapped projection in the one commit. The SQL CAS
+  matches the job id, the prior status, the exact prior attempt count,
+  and the null-safe prior claim token (`IS`), and any rowcount other
+  than one is a typed conflict that rolls the whole transaction —
+  event row included — back.
+- `events(job_id) -> tuple[JobTransitionEventRecord, ...]`: the
+  deterministic immutable typed read of the complete ordered ledger.
+  Strict canonical decode refuses anything the encoder would not have
+  produced: unknown or missing payload fields, non-integral or boolean
+  counters, non-UTC or malformed timestamps, malformed hashes, unknown
+  schema tags or versions, duplicate keys, unsorted keys, whitespace,
+  and escaped unicode (the reconstructed domain values must re-encode
+  to the exact stored text). The stored fingerprint is recomputed from
+  the frozen command, the pure kernel must reproduce the frozen result
+  exactly, and the chain must agree with itself and the projection —
+  the first event anchored on the initially reachable scheduled
+  snapshot `create` accepts, sequences exactly 1..n, each event's
+  prior snapshot equal to the previous result snapshot (which proves
+  the immutable fields never changed), and the current projection equal
+  to the head. Failures are typed secret-safe not-found/CAS/corruption
+  errors with value-bearing exception chaining suppressed, so neither
+  `__cause__` nor `__context__` can leak a rejected stored value into
+  any traceback or log rendering.
+
+B2 fencing stays exactly the kernel's: attempt-owned kinds require the
+exact current claim token and attempt count, `claim` requires the
+complete new lease triple, and `expire` is tokenless with status/
+attempt/CAS enforcement only. Cross-job command-key reuse is allowed;
+the two unique keys are per-job. There is no lease renewal/reclaim,
+due/deadline scan, retry/halt/capacity policy, adapter, runtime, CLI,
+API, UI, V2 surface, or order semantics in C2 — those belong to
+V3-02C3 and later. Behavior change: yes — the isolated pre-cutover V3
+store gains atomic transition/event persistence. Production behavior
+change: no; no V2 production module imports the repository or the
+job-event codec, and production authority remains V2 until V3-10.
+
+Codex adversarial review of the V3-02C2 implementation records LOCAL
+REVIEW PASS after two implementation/review rounds. Three blocker
+families were found and fixed by Claude Code and re-verified: replay
+bypassed the ordered chain/head/projection corruption validation, a
+v1 store carrying partial v3 state was mutated to v2 before
+rejection, and partial unique indexes satisfied the authority
+uniqueness validation. Final independent local evidence at the
+current tree: focused transition/job/candidate set 480 passed; the
+`tests/test_v3*.py` set plus `tests/test_packaging.py` 1442 passed /
+7 skipped; Windows-compatible characterization 15 passed with the
+four known Unix fcntl collection blockers excluded; changed-file
+Ruff and `git diff --check` clean. No V2 or live production wiring
+or behavior changed, and production authority remains V2 until
+V3-10. PR, CI, and merge remain pending until Codex handles them.
+The next slice is V3-02C3, which remains separately contracted; its
+implementation contract is not defined here beyond the existing
+exclusions above.
+
 ## Error classification
 
 V3-02A implements this contract in the isolated `trader/jobs/` package.

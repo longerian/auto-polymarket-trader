@@ -1,4 +1,4 @@
-"""Isolated V3 truth persistence (V3-01B, V3-02C1).
+"""Isolated V3 truth persistence (V3-01B, V3-02C1/C2).
 
 This package is pre-cutover rehearsal infrastructure, not production
 routing. It owns a completely isolated V3-only SQLite store:
@@ -19,8 +19,11 @@ routing. It owns a completely isolated V3-only SQLite store:
   or foreign-key-disabled connection is rejected even if the private
   construction token is imported;
 - schema v2 (``job-store-v1``) adds the ``jobs`` current-projection
-  table for scheduled-job create/read persistence (V3-02C1) with an
-  additive, transactional v1 -> v2 migration;
+  table for scheduled-job create/read persistence (V3-02C1), and schema
+  v3 (``job-transition-events-v1``) adds the append-only
+  ``job_transition_events`` ledger for atomic transition/event
+  persistence (V3-02C2), each with an additive, transactional,
+  concurrent-safe migration;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -33,13 +36,18 @@ from trader.persistence.errors import (
     ImportedCandidateTradeForbidden,
     JobCreateConflict,
     JobCreateRejection,
+    JobEventCorruption,
+    JobNotFound,
+    JobProjectionConflict,
     JobSnapshotCorruption,
+    JobTransitionConflict,
     LegacyExportConflict,
     PersistenceError,
     V3StoreIdentityError,
     V3StorePathError,
 )
 from trader.persistence.identity import derive_candidate_id
+from trader.persistence.job_events import job_transition_semantic_fingerprint
 from trader.persistence.legacy_import import (
     LegacyCandidateExport,
     LegacyImportOutcome,
@@ -75,7 +83,11 @@ __all__ = [
     "ImportedCandidateTradeForbidden",
     "JobCreateConflict",
     "JobCreateRejection",
+    "JobEventCorruption",
+    "JobNotFound",
+    "JobProjectionConflict",
     "JobSnapshotCorruption",
+    "JobTransitionConflict",
     "LegacyCandidateExport",
     "LegacyExportConflict",
     "LegacyImportOutcome",
@@ -83,6 +95,7 @@ __all__ = [
     "V3StoreIdentityError",
     "V3StorePathError",
     "derive_candidate_id",
+    "job_transition_semantic_fingerprint",
     "legacy_record_json",
     "legacy_semantic_fingerprint",
     "transition_semantic_fingerprint",
