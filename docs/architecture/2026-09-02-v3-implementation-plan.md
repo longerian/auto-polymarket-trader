@@ -495,10 +495,89 @@ until the later mapping PRs prove a vocabulary; rejection messages are
 fixed safe text that never echoes the rejected value. B1 adds no
 transition, state-advancing constructor, persistence, claim/reclaim,
 deadline evaluation, retry/halt/capacity/fairness policy, scheduler
-action, or execution command: the pure lifecycle transition kernel
-follows in V3-02B2, then isolated job persistence/claim fencing
+action, or execution command: the pure lifecycle transition kernel is
+V3-02B2 (below), then isolated job persistence/claim fencing
 (V3-02C). The package stays stdlib-only, imports no V2 production
 module, is imported by none, and changes no production behavior.
+
+V3-02B2 implements the pure lifecycle transition kernel half in the
+same isolated `trader/jobs/` package (`job_transitions.py`): the
+exact `JobTransitionKind` StrEnum
+(claim/start/requeue/complete/fail/expire), the frozen/slots
+`JobTransition` command (kind, non-empty per-command
+`idempotency_key` distinct from the job-level
+`JobIdentity.idempotency_key`, the exact current
+`expected_attempt_count` stale guard, the UTC `occurred_at`, and only
+the kind-specific lease/output/error/runtime evidence), the
+frozen/slots `JobTransitionResult` evidence record (the new immutable
+`DomainJob` snapshot plus prior/result status, prior/result attempt
+count, command idempotency key, occurrence time, and explicit
+output/error/runtime evidence; no event persistence), the one pure
+`apply_job_transition(job, command)` function, and the typed
+secret-safe domain rejections for stale attempt
+(`StaleAttemptRejection`), illegal edge (`IllegalEdgeRejection`), and
+invariant/evidence violations (`TransitionInvariantRejection`). The
+closed transition table is exactly claim scheduled→claimed, start
+claimed→running, requeue claimed|running→scheduled, complete
+running→completed, fail claimed|running→failed, expire
+scheduled|claimed|running→expired; every other kind/status pair,
+every same-state transition, and every transition out of a terminal
+status fails closed, and no edge is ever chosen from an exception
+class, elapsed time, attempt count, Prefect state, scheduler state,
+or historical error. Only `claim` increments `attempt_count`, exactly
+once, requiring an unconsumed attempt and a complete new
+lease/token/expiry triple ending strictly after `occurred_at` and no
+later than `deadline_at`; because claim is also the sole entrance to
+claimed/running, a claimed/running source at attempt zero is
+unreachable lifecycle evidence and fails closed on apply and on direct
+result construction alike (scheduled attempt zero, including
+scheduled->expire, and scheduled-after-requeue counts stay valid);
+start/requeue/complete/fail are
+attempt-owned commands that must carry the exact current claim token
+(a pure snapshot precondition) with `occurred_at` before the active
+`lease_until`; `start` preserves the lease, sets
+`started_at = occurred_at`, and may attach one optional `runtime_ref`;
+`requeue` is an explicit caller decision clearing the lease and all
+current-attempt evidence while preserving the consumed attempt count
+and failing closed when no future attempt remains (its optional
+classification is audit evidence on the result only, never a current
+retry signal, #120); `complete` requires paired output evidence and
+forbids error evidence; `fail` requires caller-supplied
+`ErrorClassification` and may carry paired partial-output evidence;
+`expire` needs no attempt-owner token and requires a classification
+whose class is exactly `DEADLINE_EXPIRED`. Identity, job type/subject,
+job-level idempotency key, scheduled/deadline/created times, max
+attempts, and input ref/hash are immutable across every transition.
+The timestamp boundary is clock-free and deterministic (no transition
+before `scheduled_at`/`created_at`; non-expire kinds strictly before
+`deadline_at`, `expire` at or after it; completion never precedes a
+preserved `started_at`), and the idempotency boundary carries the
+per-command key with deterministic equality but performs no lookup,
+replay, deduplication, conflict check, transaction, compare-and-swap,
+or event write — V3-02C owns same-key replay and conflict behavior,
+atomic claim/reclaim, lease extension, repository fencing,
+deadline-enforcement authority, and the isolated job
+persistence/event store. Error evidence stays descriptive only, with
+no retry/halt/capacity/fairness property and no
+sibling/lane/priority/capacity selection (#127/#131). The module
+stays stdlib + own-package only, is imported by no V2 production
+module, and changes no production behavior.
+
+Codex adversarial review of the V3-02B2 implementation records LOCAL
+REVIEW PASS. Three review blocker families were fixed by Claude before
+PASS: forged `JobTransitionResult` occurrence timestamps, result-shape
+runtime/started provenance reachability, and impossible claimed/running
+`attempt_count=0` sources/results, now fail-closed by the B2
+result-record occurrence-time and reachability proofs. Local
+validation at PASS: focused jobs 657 passed / 7 skipped; all V3 1353
+passed / 7 skipped; Windows characterization 15 passed with the four
+known fcntl collection blockers excluded; changed-file Ruff and
+`git diff --check` clean. The phase changes no production authority or
+behavior, and GitHub CI and merge have not yet occurred. V3-02C must
+begin in a new single-PR Codex task from the latest reviewed `v3` and
+owns only the separately planned isolated job persistence, idempotent
+replay, atomic claim/reclaim, lease extension, repository fencing, and
+deadline atomicity.
 
 ### 4.5 Agent boundary
 

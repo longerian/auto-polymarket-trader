@@ -22,10 +22,11 @@ three contract names, and no V2 production module imports
 
 The taxonomy itself grants no account-halt, retry, or scheduling
 authority (#120/#127/#131); the V3-02B1 immutable DomainJob snapshot
-contracts (covered by test_v3_jobs_domain_job.py) extend the package
-without touching the taxonomy surface, and the transition kernel,
-persistence, and V2 adapters stay pending (V3-02B2+). No production
-behavior changes.
+contracts (covered by test_v3_jobs_domain_job.py) and the V3-02B2
+pure lifecycle transition kernel (covered by
+test_v3_jobs_transitions.py) extend the package without touching the
+taxonomy surface, and persistence and V2 adapters stay pending
+(V3-02C+). No production behavior changes.
 """
 
 import ast
@@ -210,29 +211,46 @@ def test_package_exports_exactly_the_contract_surface():
     import trader.jobs.errors
 
     # V3-02B1 extends the package with the immutable job snapshot
-    # contracts; the error-taxonomy surface itself is unchanged.
+    # contracts and V3-02B2 with the pure lifecycle transition kernel;
+    # the error-taxonomy surface itself is unchanged.
     assert sorted(trader.jobs.__all__) == [
         "DomainJob",
         "ErrorClass",
         "ErrorClassification",
         "ErrorScope",
+        "IllegalEdgeRejection",
         "JobIdentity",
         "JobStatus",
         "JobSubjectType",
+        "JobTransition",
+        "JobTransitionKind",
+        "JobTransitionRejection",
+        "JobTransitionResult",
+        "StaleAttemptRejection",
+        "TransitionInvariantRejection",
+        "apply_job_transition",
     ]
-    # The package namespace carries exactly the seven contracts plus the
-    # unavoidable submodule bindings Python adds for its two modules.
+    # The package namespace carries exactly the fifteen contracts plus
+    # the unavoidable submodule bindings Python adds for its modules.
     package_public = {
         name for name in vars(trader.jobs) if not name.startswith("_")
     }
-    assert package_public - {"errors", "job"} == {
+    assert package_public - {"errors", "job", "job_transitions"} == {
         "DomainJob",
         "ErrorClass",
         "ErrorClassification",
         "ErrorScope",
+        "IllegalEdgeRejection",
         "JobIdentity",
         "JobStatus",
         "JobSubjectType",
+        "JobTransition",
+        "JobTransitionKind",
+        "JobTransitionRejection",
+        "JobTransitionResult",
+        "StaleAttemptRejection",
+        "TransitionInvariantRejection",
+        "apply_job_transition",
     }
     # The error-taxonomy module still defines exactly its three
     # contracts; imported helpers (the dataclass decorator) are
@@ -249,7 +267,12 @@ def test_package_exports_exactly_the_contract_surface():
 JOBS_PACKAGE_DIR = Path("trader", "jobs")
 ALLOWED_STDLIB_IMPORTS = frozenset({"__future__", "dataclasses", "datetime", "enum"})
 ALLOWED_JOBS_IMPORTS = frozenset(
-    {"trader.jobs", "trader.jobs.errors", "trader.jobs.job"}
+    {
+        "trader.jobs",
+        "trader.jobs.errors",
+        "trader.jobs.job",
+        "trader.jobs.job_transitions",
+    }
 )
 FORBIDDEN_IMPORT_ROOTS = (
     "trader.execution",
@@ -272,7 +295,12 @@ ROOT_PACKAGE = "trader"
 def test_jobs_imports_stay_within_the_exact_stdlib_boundary():
     jobs_root = Path(__file__).resolve().parents[1] / JOBS_PACKAGE_DIR
     paths = sorted(jobs_root.glob("*.py"))
-    assert {"__init__.py", "errors.py", "job.py"} <= {path.name for path in paths}
+    assert {
+        "__init__.py",
+        "errors.py",
+        "job.py",
+        "job_transitions.py",
+    } <= {path.name for path in paths}
 
     violations: list[str] = []
     for path in paths:
