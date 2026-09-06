@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-04T14:20:00Z",
-  "note": "2026-09-04 run: analyzed 3757656 (0-0 draw vs home pick 0.47). Research explicitly framed low-scoring tight match with draw/away credible in contrary_case -> execution_of_known_risk; no new missing signal. Toulouse 3755906 predicted correctly (away) - not an error sample. pending=0.",
+  "updated_at": "2026-09-05T13:10:00Z",
+  "note": "2026-09-05 run: analyzed both new error markets (3772744, 3775007) as execution_of_known_risk; no research_gap; pending=0.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -50,6 +50,20 @@
       "match": "Real Sociedad vs Celta de Vigo",
       "date": "2026-09-03",
       "class": "execution_of_known_risk"
+    },
+    {
+      "market_id": "3772744",
+      "match": "PSG vs Monaco",
+      "date": "2026-09-04",
+      "class": "execution_of_known_risk",
+      "note": "live home pick (PSG @0.7); L'Équipe/CulturePSG: PSG led 1-0 (Marquinhos), undone by two second-half counters (Nazinho, Idumbo); pre-match contrary_case explicitly listed Monaco winning last two visits to Parc + PSG misfiring + defensive absences -> known risk landed; no missing signal"
+    },
+    {
+      "market_id": "3775007",
+      "match": "Real Betis vs Real Madrid",
+      "date": "2026-09-04",
+      "class": "execution_of_known_risk",
+      "note": "live away pick (Real Madrid); El País/La Vanguardia: Betis 1-0 (Parrott late), Madrid disallowed goal + missed pen late; pre-match contrary_case explicitly listed Madrid winless in last 4 visits incl 1-1 La Cartuja Apr 2026; El País pre-match restated no away win since 2021/22 -> known H2H risk landed; no missing signal"
     }
   ],
   "pending": []
