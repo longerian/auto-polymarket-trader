@@ -13,9 +13,13 @@ frozen V2 comparison result contracts, and V3-01E2b2 adds the
 deterministic comparison engine `compare_v2_export_with_candidates` in
 `trader/compat/`. V3-02A adds the pure error-taxonomy contracts
 (`ErrorClass`, `ErrorScope`, `ErrorClassification`) in the isolated
-`trader/jobs/` package, and V3-02B1 adds the immutable DomainJob
+`trader/jobs/` package, V3-02B1 adds the immutable DomainJob
 snapshot contracts (`JobStatus`, `JobSubjectType`, `JobIdentity`,
-`DomainJob`) in the same package.
+`DomainJob`) in the same package, and V3-02B2 adds the pure lifecycle
+transition kernel over those snapshots (`JobTransitionKind`,
+`JobTransition`, `JobTransitionResult`, `apply_job_transition`, and
+the typed secret-safe rejection classes) in
+`trader/jobs/job_transitions.py`.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -432,11 +436,139 @@ advances state, no claim/reclaim/lease-extension, no deadline
 evaluation, no retry/halt/backoff/capacity/fairness policy, and no
 scheduler or execution command. The package imports only the standard
 library plus its own modules and no V2 production module imports it.
-The pure lifecycle transition kernel follows in V3-02B2; the domain
+The pure lifecycle transition kernel is V3-02B2 (below); the domain
 repository then owns claim fencing, deadline semantics and
 terminality (V3-02C). Prefect may invoke a safe attempt, but its
 retry/run state is operational evidence only. Order submission is not
 a generic DomainJob.
+
+### Pure lifecycle transition kernel (V3-02B2)
+
+V3-02B2 implements the lifecycle half of this contract in
+`trader/jobs/job_transitions.py`: the exact `JobTransitionKind`
+StrEnum (`claim`/`start`/`requeue`/`complete`/`fail`/`expire`), the
+frozen/slots `JobTransition` command, the frozen/slots
+`JobTransitionResult` evidence record, the one pure
+`apply_job_transition(job, command)` function, and the typed
+secret-safe domain rejections `StaleAttemptRejection`,
+`IllegalEdgeRejection`, and `TransitionInvariantRejection` (sharing the
+`JobTransitionRejection` base). A command carries the kind, a
+non-empty per-command `idempotency_key` distinct from
+`JobIdentity.idempotency_key`, the exact current
+`expected_attempt_count`, the UTC `occurred_at`, and only the
+kind-specific lease/output/error/runtime evidence. A result carries
+the new immutable `DomainJob` snapshot plus the prior/result status,
+prior/result attempt count, command idempotency key, occurrence time,
+and the explicit output/error/runtime evidence; no event persistence
+is included.
+
+Only these edges exist; every other kind/status pair, every same-state
+transition, and every transition out of a terminal status fails closed
+with `IllegalEdgeRejection`:
+
+```text
+claim    scheduled                     -> claimed
+start    claimed                       -> running
+requeue  claimed | running             -> scheduled
+complete running                       -> completed
+fail     claimed | running             -> failed
+expire   scheduled | claimed | running -> expired
+```
+
+No edge is ever chosen from an exception class, elapsed time, attempt
+count, Prefect state, scheduler state, or historical error.
+`expected_attempt_count` must exactly equal the input snapshot's count
+(a pure stale-command guard, not a repository compare-and-swap). Only
+`claim` increments `attempt_count`, exactly once, and it requires an
+unconsumed attempt plus a complete new
+`lease_owner`/`claim_token`/`lease_until` triple ending strictly after
+`occurred_at` and no later than `deadline_at`. Because `claim` is also
+the sole entrance into `claimed`/`running` and increments the counter
+first, a claimed/running source snapshot at attempt zero is
+unreachable lifecycle evidence: every declared edge from it fails
+closed on apply and on direct result construction alike (scheduled
+attempt zero, including `scheduled -> expire`, and
+scheduled-after-requeue counts stay valid). `start`, `requeue`,
+`complete`, and `fail` are attempt-owned: they carry the current claim
+token explicitly, it must match the input snapshot (a pure snapshot
+precondition only), and their `occurred_at` must precede the active
+`lease_until`. `start` preserves the active lease, sets
+`started_at = occurred_at`, and may attach one optional non-empty
+`runtime_ref`. `requeue` is an explicit caller decision that clears
+the lease and all current-attempt snapshot evidence (`started_at`,
+`runtime_ref`, output, terminal error/completion), preserves the
+consumed attempt count, and is rejected when no future attempt
+remains; any error classification it carries is audit evidence on the
+result only and is never copied into the scheduled snapshot (#120).
+`complete` clears the lease, preserves started/runtime provenance,
+sets `completed_at = occurred_at`, requires a paired output ref/hash,
+and forbids error evidence. `fail` clears the lease, preserves any
+started/runtime provenance, sets `completed_at = occurred_at`,
+requires caller-supplied `ErrorClassification`, and may carry paired
+partial-output evidence already permitted by B1. `expire` clears any
+lease, preserves any started/runtime provenance, sets
+`completed_at = occurred_at`, requires no attempt-owner token (the
+later repository/deadline authority may expire unclaimed or abandoned
+work atomically), and requires caller-supplied classification whose
+class is exactly `DEADLINE_EXPIRED` — its scope stays explicit and is
+never inferred. Identity, job type/subject, job-level idempotency
+key, scheduled/deadline/created times, max attempts, and the input
+ref/hash are immutable across every transition, and every result
+snapshot is revalidated by the B1 constructor invariants. The result
+record is itself fail-closed on direct construction: it proves the
+occurrence-time evidence it carries — the created/scheduled floors,
+the hard deadline boundary, the claim lease window, `start`'s exact
+`started_at` binding with the lease still live at the occurrence
+time, the terminal kinds' exact `completed_at` binding, and requeue's
+remaining-attempt budget — plus the reachability evidence of the
+declared edge itself (a claim/requeue snapshot cannot retain the
+runtime provenance those transformations clear, a terminal snapshot's
+`started_at` presence must match whether the declared prior status was
+running, and a declared prior `claimed`/`running` status requires
+`prior_attempt_count >= 1`) — with the same typed fixed-text rejections.
+
+The timestamp boundary is deterministic and clock-free: command and
+lease datetimes are actual UTC-aware datetimes (booleans/coercion stay
+rejected), no transition may occur before `scheduled_at` or
+`created_at`, `claim`/`start`/`requeue`/`complete`/`fail` require
+`occurred_at < deadline_at` while `expire` requires
+`occurred_at >= deadline_at`, and completion time never precedes a
+preserved `started_at`. Every time is an explicit command input. The
+idempotency boundary is equally explicit: B2 validates and carries the
+per-command idempotency key but performs no lookup, replay,
+deduplication, semantic-fingerprint conflict check, transaction,
+compare-and-swap, or event write; calling the pure function twice
+against the same original snapshot deterministically yields equal
+results, and applying the same command to the returned snapshot is
+rejected by status/attempt preconditions. Error classification stays
+descriptive evidence only — the kernel has no classifier and no
+`retryable`/`should_retry`/backoff/`should_halt`/capacity/fairness
+property (#120/#127/#131), never selects siblings, lanes, priority,
+fairness, capacity, catch-up, or scaling, and never submits or retries
+an order.
+
+V3-02C owns the atomic remainder: same-key/same-command replay and
+same-key/different-command conflict behavior, atomic claim/reclaim,
+lease extension, repository fencing, deadline-enforcement authority,
+and the isolated job persistence/event store — none of which exists
+in B2. The kernel's module keeps the package boundary: stdlib plus
+`trader.jobs` modules only, imported by no V2 production module.
+
+Codex adversarial review of the V3-02B2 implementation records LOCAL
+REVIEW PASS. Three review blocker families were fixed by Claude before
+PASS: forged `JobTransitionResult` occurrence timestamps, result-shape
+runtime/started provenance reachability, and impossible claimed/running
+`attempt_count=0` sources/results — all now fail-closed by the
+result-record occurrence-time and reachability proofs above. Local
+validation at PASS: focused jobs 657 passed / 7 skipped; all V3 1353
+passed / 7 skipped; Windows characterization 15 passed with the four
+known fcntl collection blockers excluded; changed-file Ruff and
+`git diff --check` clean. No production authority or behavior changed,
+and GitHub CI and merge have not yet occurred. V3-02C must begin in a
+new single-PR Codex task from the latest reviewed `v3` and owns only
+the separately planned scope: isolated job persistence, idempotent
+replay, atomic claim/reclaim, lease extension, repository fencing, and
+deadline atomicity.
 
 ## Error classification
 
@@ -475,9 +607,9 @@ transition policy belong to later deterministic owners.
 
 The package imports only the standard library and no V2 production
 module imports it. The immutable DomainJob snapshot contracts (V3-02B1,
-above) extend the same package; the pure lifecycle transition kernel
-remains pending (V3-02B2), then isolated job persistence/claim fencing
-(V3-02C); production authority remains V2 until V3-10.
+above) extend the same package; the pure lifecycle transition kernel is
+V3-02B2 (DomainJob section, above), then isolated job persistence/claim
+fencing (V3-02C); production authority remains V2 until V3-10.
 
 ## AgentTask and AgentResult
 
