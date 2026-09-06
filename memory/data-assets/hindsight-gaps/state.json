@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-05T13:10:00Z",
-  "note": "2026-09-05 run: analyzed both new error markets (3772744, 3775007) as execution_of_known_risk; no research_gap; pending=0.",
+  "updated_at": "2026-09-06T13:15:00Z",
+  "note": "2026-09-06 run: 12 new error markets from 9/5 resolutions enqueued; analyzed 2 (3791936, 3791978) within budget; pending=10 left for next runs.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -64,7 +64,72 @@
       "date": "2026-09-04",
       "class": "execution_of_known_risk",
       "note": "live away pick (Real Madrid); El País/La Vanguardia: Betis 1-0 (Parrott late), Madrid disallowed goal + missed pen late; pre-match contrary_case explicitly listed Madrid winless in last 4 visits incl 1-1 La Cartuja Apr 2026; El País pre-match restated no away win since 2021/22 -> known H2H risk landed; no missing signal"
+    },
+    {
+      "market_id": "3791936",
+      "match": "Werder Bremen vs RB Leipzig",
+      "date": "2026-09-05",
+      "class": "match_variance",
+      "note": "picked away 0.56 (Leipzig); post-match bundesliga.com + rbleipzig.com official reports: Dinkci 4' early goal, Fullkrug 68' header, Grull 80'; Leipzig dominated possession, VAR no-penalty, corner cleared off line + Nusa crossbar; finishing/conversion variance dominated, model logic held; no missing signal"
+    },
+    {
+      "market_id": "3791978",
+      "match": "Brentford vs Sunderland",
+      "date": "2026-09-05",
+      "class": "match_variance",
+      "note": "picked home 0.55; post-match brentfordfc.com official report + MOTD quotes: Janelt opened scoring, Le Fee 81' penalty equalizer (Lewis-Potter foul); Brentford's league-most penalty concession stat was pre-existing but pre-match published source not verified this run (search providers failing) -> recorded as observation only, fail-closed, not added to must-check register"
     }
   ],
-  "pending": []
+  "pending": [
+    {
+      "market_id": "3791921",
+      "match": "Newcastle vs Bournemouth",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3789622",
+      "match": "Fiorentina vs Torino",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3791987",
+      "match": "Gladbach vs Elversberg",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3791994",
+      "match": "Brighton vs Leeds",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3791943",
+      "match": "Fulham vs Crystal Palace",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3791912",
+      "match": "Lens vs Lorient",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3792005",
+      "match": "Schalke vs Bayern",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3792016",
+      "match": "Hull vs Aston Villa",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3791959",
+      "match": "Nice vs Le Mans",
+      "date": "2026-09-05"
+    },
+    {
+      "market_id": "3796631",
+      "match": "Villarreal vs Deportivo",
+      "date": "2026-09-05"
+    }
+  ]
 }
