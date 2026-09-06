@@ -1,17 +1,17 @@
 """V3-02C1: isolated scheduled-job snapshot store (trader/persistence/).
 
-Hermetic tmp_path coverage for the C1 job-store substrate: fresh v2
-identity/schema/ledger/table/index shape, additive v1 -> v2 migration
-preserving existing candidate/event/import rows, transactional
-migration rollback, partial/newer/gapped/duplicated/unknown ledger and
-partial-schema rejection, exact v2 no-op reopen, exact ``DomainJob``
-round-trip for the initially scheduled shape, exact create replay, both
-collision directions with rollback and fixed secret-safe failures,
-fail-closed reconstruction of malformed persisted rows, fail-closed
-repository construction around unvalidated/V2/mixed/malformed/
-unmigrated/foreign-key-disabled connections, candidate persistence
-staying unchanged, and no V2 production module importing the new job
-repository.
+Hermetic tmp_path coverage for the C1 job-store substrate: fresh
+current (v3) identity/schema/ledger/table/index shape, additive
+v1 -> v3 migration preserving existing candidate/event/import rows,
+transactional migration rollback, partial/newer/gapped/duplicated/
+unknown ledger and partial-schema rejection, exact no-op reopen,
+exact ``DomainJob`` round-trip for the initially scheduled shape,
+exact create replay, both collision directions with rollback and fixed
+secret-safe failures, fail-closed reconstruction of malformed
+persisted rows, fail-closed repository construction around
+unvalidated/V2/mixed/malformed/unmigrated/foreign-key-disabled
+connections, candidate persistence staying unchanged, and no V2
+production module importing the new job repository.
 
 The live V2 ``data/trader.db`` is never opened, moved, or written.
 """
@@ -153,11 +153,22 @@ def _mutate(path: Path, *statements: str) -> None:
 
 
 def _downgrade_to_v1(path: Path) -> Path:
-    """Leave an exact v1 store: v1 ledger row only, no jobs table."""
+    """Leave an exact v1 store: v1 ledger row only, no jobs tables."""
     _mutate(
         path,
-        "DELETE FROM v3_schema_migrations WHERE version = 2",
+        "DELETE FROM v3_schema_migrations WHERE version >= 2",
+        "DROP TABLE job_transition_events",
         "DROP TABLE jobs",
+    )
+    return path
+
+
+def _downgrade_to_v2(path: Path) -> Path:
+    """Leave an exact v2 store: no event ledger table."""
+    _mutate(
+        path,
+        "DELETE FROM v3_schema_migrations WHERE version = 3",
+        "DROP TABLE job_transition_events",
     )
     return path
 
@@ -236,9 +247,9 @@ def _dump_candidate_tables(path: Path) -> dict[str, list[tuple]]:
 # -- fresh v2 shape --------------------------------------------------------
 
 
-def test_fresh_store_initializes_v2_job_schema_and_ledger(tmp_path):
+def test_fresh_store_initializes_v3_job_schema_and_ledger(tmp_path):
     with _open(tmp_path, "v3.db") as store:
-        assert V3_SCHEMA_VERSION == 2
+        assert V3_SCHEMA_VERSION == 3
         app_id = store.conn.execute("PRAGMA application_id").fetchone()[0]
         assert app_id == V3_APPLICATION_ID
 
@@ -248,6 +259,7 @@ def test_fresh_store_initializes_v2_job_schema_and_ledger(tmp_path):
         assert [(row[0], row[1]) for row in ledger] == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
+            (3, "job-transition-events-v1"),
         ]
 
         columns = {
@@ -291,7 +303,9 @@ def test_fresh_store_initializes_v2_job_schema_and_ledger(tmp_path):
 # -- v1 -> v2 migration ----------------------------------------------------
 
 
-def test_exact_v1_store_upgrades_to_v2_preserving_candidate_data(tmp_path):
+def test_exact_v1_store_upgrades_to_current_preserving_candidate_data(
+    tmp_path,
+):
     path = tmp_path / "migrate.db"
     with _open(tmp_path, "migrate.db") as store:
         repo = store.repository()
@@ -326,14 +340,17 @@ def test_exact_v1_store_upgrades_to_v2_preserving_candidate_data(tmp_path):
 
     _downgrade_to_v1(path)
     assert "jobs" not in _table_names(path)
+    assert "job_transition_events" not in _table_names(path)
     assert _ledger(path) == [(1, "candidate-store-v1")]
 
     with CandidateStore.open(path) as store:
         assert _ledger(path) == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
+            (3, "job-transition-events-v1"),
         ]
         assert "jobs" in _table_names(path)
+        assert "job_transition_events" in _table_names(path)
         # Candidate/event/import rows are preserved field-for-field.
         assert _dump_candidate_tables(path) == before
         candidate = store.repository().get("cand-m001")
@@ -374,6 +391,7 @@ def test_migration_rolls_back_ddl_and_ledger_together(tmp_path):
         assert _ledger(path) == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
+            (3, "job-transition-events-v1"),
         ]
 
 
@@ -500,7 +518,7 @@ def test_concurrent_exact_v1_upgrades_both_opens_succeed(
         ).fetchone()[0] == 1
         assert conn.execute(
             "SELECT COUNT(*) FROM v3_schema_migrations"
-        ).fetchone()[0] == 2
+        ).fetchone()[0] == 3
         assert conn.execute(
             "SELECT COUNT(*) FROM sqlite_master "
             "WHERE type = 'index' AND tbl_name = 'jobs' "
@@ -509,7 +527,7 @@ def test_concurrent_exact_v1_upgrades_both_opens_succeed(
     finally:
         conn.close()
 
-    # A third open of the single exact v2 generation is a no-op reopen.
+    # A third open of the single exact current generation is a no-op.
     with CandidateStore.open(path):
         pass
 
@@ -529,7 +547,7 @@ def test_v2_ledger_with_missing_jobs_table_rejected(tmp_path):
 def test_newer_gapped_duplicated_and_unknown_ledger_rejected(tmp_path):
     cases = {
         "newer": ("INSERT INTO v3_schema_migrations(version, name, "
-                  "applied_at) VALUES (3, 'future', '2027-01-01T00:00:00Z')"),
+                  "applied_at) VALUES (4, 'future', '2027-01-01T00:00:00Z')"),
         "gapped": "DELETE FROM v3_schema_migrations WHERE version = 1",
         "unknown-name": ("UPDATE v3_schema_migrations SET name = 'other' "
                          "WHERE version = 2"),

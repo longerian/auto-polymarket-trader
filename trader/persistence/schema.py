@@ -16,10 +16,18 @@ the ``jobs`` current-projection table for V3-02C1: one typed column per
 ``DomainJob`` field, ``job_id`` primary key, a globally unique job-level
 idempotency key, and fail-closed CHECK constraints on status/subject/
 error vocabularies, attempt bounds, lease and output pairing, and the
-per-status evidence shapes. A fresh store initializes the cumulative
-schema and both exact ledger rows in one transaction; an exact v1 store
-upgrades to v2 under ``BEGIN IMMEDIATE`` with DDL and the ledger row
-committing together.
+per-status evidence shapes. Schema v3
+(``job-transition-events-v1``) adds the ``job_transition_events``
+append-only ledger for V3-02C2: an integer primary key, a foreign key
+to ``jobs``, a positive event schema version, the per-job sequence,
+the command idempotency key, the lowercase SHA-256 semantic
+fingerprint, the canonical complete prior-snapshot/command/result
+payload texts, the typed prior/result statuses and attempt counts, and
+the UTC recording timestamp, with unique per-job sequence and
+per-job command keys. A fresh store initializes the cumulative
+schema and every exact ledger row in one transaction; an exact older
+store upgrades one registered generation at a time under
+``BEGIN IMMEDIATE`` with DDL and the ledger row committing together.
 
 Validation is fail-closed on open. A valid V3 ``application_id`` never
 classifies a file by a generic table name alone: future V3 migrations
@@ -52,13 +60,14 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 2
+V3_SCHEMA_VERSION = 3
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
+V3_MIGRATION_V3 = (3, "job-transition-events-v1")
 
 #: The exact complete ledger history a current-version store must show.
-V3_LEDGER_HISTORY = (V3_MIGRATION_V1, V3_MIGRATION_V2)
+V3_LEDGER_HISTORY = (V3_MIGRATION_V1, V3_MIGRATION_V2, V3_MIGRATION_V3)
 
 #: Tables introduced by each ledger version, in order.
 V3_VERSION_TABLES: dict[int, frozenset[str]] = {
@@ -71,6 +80,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
         }
     ),
     2: frozenset({"jobs"}),
+    3: frozenset({"job_transition_events"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -189,6 +199,24 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "completed_at",
         }
     ),
+    "job_transition_events": frozenset(
+        {
+            "id",
+            "schema_version",
+            "job_id",
+            "sequence",
+            "idempotency_key",
+            "fingerprint",
+            "prior_job_json",
+            "command_json",
+            "result_json",
+            "prior_status",
+            "result_status",
+            "prior_attempt_count",
+            "result_attempt_count",
+            "recorded_at",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -202,6 +230,12 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     ),
     "legacy_imports": (("source_ref",),),
     "jobs": (("idempotency_key",),),
+    # The per-job sequence unique key is also the exact event lookup
+    # edge; the per-job command key makes replay idempotent.
+    "job_transition_events": (
+        ("job_id", "sequence"),
+        ("job_id", "idempotency_key"),
+    ),
 }
 
 #: Non-unique lookup indexes the declared schema requires. Validated by
@@ -226,15 +260,19 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "legacy_imports": ("id",),
     "legacy_import_quarantine": ("id",),
     "jobs": ("job_id",),
+    "job_transition_events": ("id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
 #: appended events and import audit rows must reference an existing
-#: candidate row. A table rebuilt with the exact columns and unique keys
-#: but without these references could orphan authoritative lineage.
+#: candidate row, and every persisted job transition event must
+#: reference the job projection it advanced. A table rebuilt with the
+#: exact columns and unique keys but without these references could
+#: orphan authoritative lineage.
 REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
     "candidate_events": (("candidate_id", "candidates", "candidate_id"),),
     "legacy_imports": (("candidate_id", "candidates", "candidate_id"),),
+    "job_transition_events": (("job_id", "jobs", "job_id"),),
 }
 
 
@@ -334,8 +372,63 @@ def _job_ddl_statements() -> tuple[str, ...]:
         )
         """,
         "CREATE INDEX idx_jobs_subject ON jobs(subject_type, subject_id)",
-        "CREATE INDEX idx_jobs_status_deadline "
-        "ON jobs(status, deadline_at)",
+        "CREATE INDEX idx_jobs_status_deadline ON jobs(status, deadline_at)",
+    )
+
+
+def _job_transition_events_ddl_statements() -> tuple[str, ...]:
+    """The schema-v3 statements: one append-only event ledger table.
+
+    Every row freezes one applied transition: the positive event
+    payload schema version, the job it advanced (foreign-keyed to the
+    projection), the per-job sequence, the command idempotency key, the
+    lowercase SHA-256 semantic fingerprint, the canonical complete
+    prior-snapshot/command/result payload texts, the typed prior/result
+    statuses and attempt counts, and the UTC recording timestamp. The
+    two unique keys — per-job sequence and per-job command key — are
+    respectively the exact event lookup edge and the replay idempotency
+    edge. Payload content is validated strictly at read time by the C2
+    codec, never normalized or repaired here.
+    """
+    statuses = _enum_values(JobStatus)
+    return (
+        f"""
+        CREATE TABLE job_transition_events (
+          id INTEGER PRIMARY KEY,
+          schema_version INTEGER NOT NULL CHECK (
+            typeof(schema_version) = 'integer' AND schema_version > 0
+          ),
+          job_id TEXT NOT NULL REFERENCES jobs(job_id),
+          sequence INTEGER NOT NULL CHECK (
+            typeof(sequence) = 'integer' AND sequence >= 1
+          ),
+          idempotency_key TEXT NOT NULL,
+          fingerprint TEXT NOT NULL CHECK (
+            length(fingerprint) = 64
+            AND fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          prior_job_json TEXT NOT NULL,
+          command_json TEXT NOT NULL,
+          result_json TEXT NOT NULL,
+          prior_status TEXT NOT NULL CHECK (
+            prior_status IN ({statuses})
+          ),
+          result_status TEXT NOT NULL CHECK (
+            result_status IN ({statuses})
+          ),
+          prior_attempt_count INTEGER NOT NULL CHECK (
+            typeof(prior_attempt_count) = 'integer'
+            AND prior_attempt_count >= 0
+          ),
+          result_attempt_count INTEGER NOT NULL CHECK (
+            typeof(result_attempt_count) = 'integer'
+            AND result_attempt_count >= 0
+          ),
+          recorded_at TEXT NOT NULL,
+          UNIQUE (job_id, sequence),
+          UNIQUE (job_id, idempotency_key)
+        )
+        """,
     )
 
 
@@ -435,6 +528,7 @@ def _ddl_statements() -> tuple[str, ...]:
         )
         """,
         *_job_ddl_statements(),
+        *_job_transition_events_ddl_statements(),
     )
 
 
@@ -447,8 +541,9 @@ def initialize_store(conn: sqlite3.Connection) -> None:
     """Create the cumulative V3 store schema, ledger, and marker.
 
     A fresh store initializes every generation through the current
-    version — candidate tables, the ``jobs`` table, and one ledger row
-    per applied migration — inside one transaction.
+    version — candidate tables, the ``jobs`` table, the
+    ``job_transition_events`` table, and one ledger row per applied
+    migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -462,16 +557,12 @@ def initialize_store(conn: sqlite3.Connection) -> None:
         for statement in _DDL:
             conn.execute(statement)
         applied_at = format_utc(datetime.now(UTC))
-        conn.execute(
-            f"INSERT INTO {V3_LEDGER_TABLE}(version, name, applied_at) "
-            "VALUES (?, ?, ?)",
-            (*V3_MIGRATION_V1, applied_at),
-        )
-        conn.execute(
-            f"INSERT INTO {V3_LEDGER_TABLE}(version, name, applied_at) "
-            "VALUES (?, ?, ?)",
-            (*V3_MIGRATION_V2, applied_at),
-        )
+        for version, name in V3_LEDGER_HISTORY:
+            conn.execute(
+                f"INSERT INTO {V3_LEDGER_TABLE}(version, name, applied_at) "
+                "VALUES (?, ?, ?)",
+                (version, name, applied_at),
+            )
         conn.execute("COMMIT")
     except BaseException:
         if conn.in_transaction:
@@ -482,13 +573,19 @@ def initialize_store(conn: sqlite3.Connection) -> None:
 def upgrade_store(conn: sqlite3.Connection) -> None:
     """Bring an exact older V3 store up to the current schema.
 
-    An exact v1 store is upgraded to v2 with the DDL and the v2 ledger
-    row committing in one ``BEGIN IMMEDIATE`` transaction; existing
-    candidate, candidate-event, and legacy-import rows are preserved
-    byte-for-byte. An exact current-version store validates as a no-op.
-    Anything else — missing, gapped, duplicated, unknown, or newer
-    ledger history, a partial v2 shape, or a V2/foreign/mixed marker —
-    fails closed; migration never repairs an ambiguous file by guessing.
+    Each registered generation upgrade runs as its own exact
+    ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
+    committing together, so an exact v1 store walks v1 -> v2 -> v3 and
+    an exact v2 store upgrades straight to v3; existing candidate,
+    event, import, and job rows are preserved byte-for-byte. Before any
+    lower migration writes, the ledger prefix is preflighted against
+    every later registered generation's tables: a store already
+    carrying a table its ledger has not reached is rejected with the
+    ledger and file unchanged. An exact current-version store validates
+    as a no-op. Anything else — missing, gapped, duplicated, unknown,
+    or newer ledger history, a partial generation shape, or a
+    V2/foreign/mixed marker — fails closed; migration never repairs an
+    ambiguous file by guessing.
     """
     tables = _existing_tables(conn)
     _validate_identity_markers(conn, tables)
@@ -497,45 +594,86 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
             f"V3 store is missing required table {V3_LEDGER_TABLE!r}",
             reason="malformed_schema",
         )
-    if _ledger_rows(conn) == [V3_MIGRATION_V1]:
-        _upgrade_v1_to_v2(conn, tables)
-    # Whether a migration ran or the ledger was already current, only
+    recorded = _ledger_rows(conn)
+    if recorded == [V3_MIGRATION_V1]:
+        _upgrade_v1_to_v2(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [V3_MIGRATION_V1, V3_MIGRATION_V2]:
+        _upgrade_v2_to_v3(conn)
+    # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
 
 
-def _upgrade_v1_to_v2(conn: sqlite3.Connection, tables: set[str]) -> None:
-    # Pre-lock: validate every identity structure a valid v1 store
-    # already requires — candidate tables and the ledger table's
-    # column/primary-key shape included — so an invalid or ambiguous
-    # v1 file is rejected before any DDL or ledger write.
-    _validate_v1_identity(conn, tables)
+def _upgrade_v1_to_v2(conn: sqlite3.Connection) -> None:
+    _apply_registered_migration(
+        conn,
+        prior_history=(V3_MIGRATION_V1,),
+        validate_prior=_validate_v1_identity,
+        ddl=_job_ddl_statements(),
+        ledger_row=V3_MIGRATION_V2,
+    )
+
+
+def _upgrade_v2_to_v3(conn: sqlite3.Connection) -> None:
+    _apply_registered_migration(
+        conn,
+        prior_history=(V3_MIGRATION_V1, V3_MIGRATION_V2),
+        validate_prior=_validate_v2_identity,
+        ddl=_job_transition_events_ddl_statements(),
+        ledger_row=V3_MIGRATION_V3,
+    )
+
+
+def _apply_registered_migration(
+    conn: sqlite3.Connection,
+    *,
+    prior_history: tuple[tuple[int, str], ...],
+    validate_prior,
+    ddl: tuple[str, ...],
+    ledger_row: tuple[int, str],
+) -> None:
+    """Apply one registered generation upgrade exactly and atomically.
+
+    Pre-lock, the prior generation's full identity shape is validated
+    so an invalid or ambiguous file is rejected before any DDL or
+    ledger write. Under ``BEGIN IMMEDIATE`` the ledger is re-read: only
+    the locked state decides. When the locked ledger is still exactly
+    the prior generation, no table owned by any later registered
+    generation may exist — a v1 store already carrying a v2 or v3
+    table, or a v2 store carrying a v3 table, is an ambiguous partial
+    or future generation rejected before any write, never repaired or
+    re-applied. A rival opener that already completed this exact step —
+    possibly together with later steps — leaves a completed prefix and
+    commits the empty transaction; any other history is ambiguous and
+    never repaired.
+    """
+    validate_prior(conn, _existing_tables(conn))
     conn.execute("BEGIN IMMEDIATE")
     try:
-        # Re-read under the write lock: a concurrent opener may have
-        # completed this exact upgrade between the pre-lock ledger
-        # observation and the lock. Only the locked state decides.
         tables_now = _existing_tables(conn)
         recorded = _ledger_rows(conn)
-        if recorded == [V3_MIGRATION_V1]:
-            if V3_VERSION_TABLES[2] & tables_now:
+        if tuple(recorded) == prior_history:
+            prior_version = prior_history[-1][0]
+            if _tables_after(prior_version) & tables_now:
                 raise V3StoreIdentityError(
-                    "V3 store ledger is at schema 1 but v2 tables "
-                    "already exist; a partial job-store shape is never "
-                    "repaired or re-applied",
+                    f"V3 store ledger is at schema {prior_version} but "
+                    "tables owned by a later registered generation "
+                    "already exist; a partial future generation is "
+                    "never repaired or re-applied",
                     reason="malformed_schema",
                 )
             # The shapes are re-proved under the lock against the
             # tables that exist now, never against the stale read.
-            _validate_v1_identity(conn, tables_now)
-            for statement in _job_ddl_statements():
+            validate_prior(conn, tables_now)
+            for statement in ddl:
                 conn.execute(statement)
             conn.execute(
                 f"INSERT INTO {V3_LEDGER_TABLE}(version, name, applied_at)"
                 " VALUES (?, ?, ?)",
-                (*V3_MIGRATION_V2, format_utc(datetime.now(UTC))),
+                (*ledger_row, format_utc(datetime.now(UTC))),
             )
-        elif tuple(recorded) != V3_LEDGER_HISTORY:
+        elif tuple(recorded[: len(prior_history) + 1]) != (*prior_history, ledger_row):
             raise V3StoreIdentityError(
                 "V3 store ledger changed to an ambiguous history while "
                 "the migration lock was held; it is never repaired",
@@ -550,15 +688,23 @@ def _upgrade_v1_to_v2(conn: sqlite3.Connection, tables: set[str]) -> None:
         raise
 
 
-def _validate_v1_identity(
-    conn: sqlite3.Connection, tables: set[str]
-) -> None:
+def _validate_v1_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     """Validate the exact v1 store shape, the ledger table included."""
     v1_scope = _tables_through(1) | {V3_LEDGER_TABLE}
     _validate_table_shapes(conn, tables, scope=v1_scope)
     _validate_primary_keys(conn, scope=v1_scope)
     _validate_unique_indexes(conn, scope=v1_scope)
     _validate_foreign_keys(conn, scope=v1_scope)
+
+
+def _validate_v2_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v2 store shape, the ledger table included."""
+    v2_scope = _tables_through(2) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v2_scope)
+    _validate_primary_keys(conn, scope=v2_scope)
+    _validate_unique_indexes(conn, scope=v2_scope)
+    _validate_lookup_indexes(conn, scope=v2_scope)
+    _validate_foreign_keys(conn, scope=v2_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:
@@ -580,9 +726,7 @@ def validate_existing_store(conn: sqlite3.Connection) -> None:
     _validate_foreign_keys(conn)
 
 
-def _validate_identity_markers(
-    conn: sqlite3.Connection, tables: set[str]
-) -> None:
+def _validate_identity_markers(conn: sqlite3.Connection, tables: set[str]) -> None:
     app_id = _application_id(conn)
     if app_id != V3_APPLICATION_ID:
         if app_id == 0 and _V2_MARKER_TABLES & tables:
@@ -613,12 +757,23 @@ def _tables_through(version: int) -> frozenset[str]:
     return frozenset(accumulated)
 
 
+def _tables_after(version: int) -> frozenset[str]:
+    """Tables owned by every registered generation after ``version``.
+
+    A store whose ledger stops at ``version`` must carry none of them:
+    any such table makes the file an ambiguous partial or future
+    generation that no lower migration may touch.
+    """
+    accumulated: set[str] = set()
+    for step in range(version + 1, V3_SCHEMA_VERSION + 1):
+        accumulated |= V3_VERSION_TABLES[step]
+    return frozenset(accumulated)
+
+
 def _existing_tables(conn: sqlite3.Connection) -> set[str]:
     return {
         str(row[0])
-        for row in conn.execute(
-            "SELECT name FROM sqlite_master WHERE type = 'table'"
-        )
+        for row in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
     }
 
 
@@ -640,9 +795,7 @@ def _validate_table_shapes(
                 f"V3 store is missing required table {table!r}",
                 reason="malformed_schema",
             )
-        columns = {
-            str(row[1]) for row in conn.execute(f"PRAGMA table_info({table})")
-        }
+        columns = {str(row[1]) for row in conn.execute(f"PRAGMA table_info({table})")}
         if columns != set(required_columns):
             raise V3StoreIdentityError(
                 f"V3 table {table!r} does not have the required column "
@@ -661,18 +814,21 @@ def _validate_unique_indexes(
         for required in required_indexes:
             if required not in present:
                 raise V3StoreIdentityError(
-                    f"V3 table {table!r} lacks the required unique key "
-                    f"{required}",
+                    f"V3 table {table!r} lacks the required unique key {required}",
                     reason="malformed_schema",
                 )
 
 
-def _unique_index_columns(
-    conn: sqlite3.Connection, table: str
-) -> set[tuple[str, ...]]:
+def _unique_index_columns(conn: sqlite3.Connection, table: str) -> set[tuple[str, ...]]:
     indexes: set[tuple[str, ...]] = set()
     for row in conn.execute(f"PRAGMA index_list({table})").fetchall():
         if not row[2]:
+            continue
+        if len(row) > 4 and row[4]:
+            # A partial unique index covers only rows matching its
+            # WHERE clause; it does not enforce all-row uniqueness and
+            # never satisfies a required key, exactly like the lookup
+            # rule below.
             continue
         columns = tuple(
             str(item[2]) for item in conn.execute(f"PRAGMA index_info({row[1]})")
@@ -730,9 +886,7 @@ def _validate_primary_keys(
             )
 
 
-def _primary_key_columns(
-    conn: sqlite3.Connection, table: str
-) -> tuple[str, ...]:
+def _primary_key_columns(conn: sqlite3.Connection, table: str) -> tuple[str, ...]:
     parts = sorted(
         (int(row[5]), str(row[1]))
         for row in conn.execute(f"PRAGMA table_info({table})")
@@ -800,15 +954,16 @@ def _validate_ledger(conn: sqlite3.Connection) -> None:
             f"schema version {V3_SCHEMA_VERSION}",
             reason="newer_schema",
         )
-    if recorded == [V3_MIGRATION_V1]:
-        # The registered v1 -> v2 upgrade runs only through the store
-        # open path; repository construction refuses older stores.
-        raise V3StoreIdentityError(
-            "V3 store ledger is at older schema 1; open the store "
-            "through CandidateStore.open to apply the registered "
-            "migration before any repository use",
-            reason="older_schema",
-        )
+    for applied in range(1, len(V3_LEDGER_HISTORY)):
+        if tuple(recorded) == V3_LEDGER_HISTORY[:applied]:
+            # The registered upgrades run only through the store open
+            # path; repository construction refuses older stores.
+            raise V3StoreIdentityError(
+                f"V3 store ledger is at older schema {applied}; open "
+                "the store through CandidateStore.open to apply the "
+                "registered migration before any repository use",
+                reason="older_schema",
+            )
     raise V3StoreIdentityError(
         "V3 store ledger history is gapped, duplicated, or unknown; "
         "migration never repairs an ambiguous ledger",

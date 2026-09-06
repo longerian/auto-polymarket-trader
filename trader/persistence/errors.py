@@ -60,3 +60,19 @@ class JobCreateConflict(PersistenceError):
 
 class JobSnapshotCorruption(PersistenceError):
     """A persisted job row does not reconstruct as a valid DomainJob."""
+
+
+class JobNotFound(PersistenceError):
+    """No job projection exists for the referenced job id."""
+
+
+class JobTransitionConflict(PersistenceError):
+    """Same job/command key replayed with different semantic content."""
+
+
+class JobProjectionConflict(PersistenceError):
+    """The job projection changed before a transition could commit."""
+
+
+class JobEventCorruption(PersistenceError):
+    """A persisted transition event or its chain does not reconstruct."""

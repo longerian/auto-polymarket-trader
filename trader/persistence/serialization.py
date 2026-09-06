@@ -45,6 +45,23 @@ def parse_utc(value: str) -> datetime:
     return parsed.astimezone(UTC)
 
 
+def parse_exact_utc(name: str, value: str) -> datetime:
+    """Decode one stored job timestamp strictly as actual UTC.
+
+    Job-store corruption is never normalized: a stored value carrying a
+    non-zero UTC offset — or no offset at all — is rejected instead of
+    being folded into an equivalent UTC datetime. The candidate store
+    keeps its own normalizing decoder; this strictness is job-only.
+    """
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    offset = parsed.utcoffset()
+    if offset is None:
+        raise ValueError(f"{name} must be timezone-aware")
+    if offset != timedelta(0):
+        raise ValueError(f"{name} must be actual UTC")
+    return parsed
+
+
 def require_text(name: str, value: str) -> None:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be non-empty text")
