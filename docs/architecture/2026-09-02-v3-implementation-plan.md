@@ -461,8 +461,10 @@ and capacity/fairness/deadline scheduling is never inferred from an
 error class (#131). The package imports only the standard library, is
 imported by no V2 production module, and changes no production
 behavior; the pure DomainJob aggregate/lifecycle remains pending
-(V3-02B), then isolated job persistence/claim fencing (V3-02C), before
-any read-only V2 Base/T-2/recovery mapping slice.
+(V3-02B), then isolated job persistence (V3-02C, decomposed into the
+C1 job-store substrate, C2 atomic transition/event persistence, and C3
+lease/deadline authority), before any read-only V2 Base/T-2/recovery
+mapping slice.
 
 V3-02B1 implements the immutable snapshot half of V3-02B in the same
 isolated `trader/jobs/` package: the exact `JobStatus`
@@ -496,8 +498,10 @@ fixed safe text that never echoes the rejected value. B1 adds no
 transition, state-advancing constructor, persistence, claim/reclaim,
 deadline evaluation, retry/halt/capacity/fairness policy, scheduler
 action, or execution command: the pure lifecycle transition kernel is
-V3-02B2 (below), then isolated job persistence/claim fencing
-(V3-02C). The package stays stdlib-only, imports no V2 production
+V3-02B2 (below), then the isolated job snapshot store (V3-02C1) with
+atomic transition/event persistence (V3-02C2) and lease/deadline
+concurrency (V3-02C3) to follow. The package stays stdlib-only, imports
+no V2 production
 module, is imported by none, and changes no production behavior.
 
 V3-02B2 implements the pure lifecycle transition kernel half in the
@@ -573,11 +577,64 @@ validation at PASS: focused jobs 657 passed / 7 skipped; all V3 1353
 passed / 7 skipped; Windows characterization 15 passed with the four
 known fcntl collection blockers excluded; changed-file Ruff and
 `git diff --check` clean. The phase changes no production authority or
-behavior, and GitHub CI and merge have not yet occurred. V3-02C must
-begin in a new single-PR Codex task from the latest reviewed `v3` and
-owns only the separately planned isolated job persistence, idempotent
-replay, atomic claim/reclaim, lease extension, repository fencing, and
-deadline atomicity.
+behavior; B2 was accepted and merged in #159 (`06807ae`), and V3-02C
+was decomposed into the three sequentially reviewable slices C1/C2/C3
+before implementation began.
+
+V3-02C1 implements the isolated job snapshot store substrate in
+`trader/persistence/`: the isolated store's schema moves to v2 with the
+exact `(2, "job-store-v1")` ledger entry and one `jobs`
+current-projection table carrying every `DomainJob` field as
+typed/indexable columns (`job_id` primary key, globally unique
+job-level idempotency key, fail-closed CHECK constraints on status/
+subject/error vocabularies, attempt bounds, lease and output pairing,
+and per-status evidence shapes, plus only subject-identity and
+status/deadline indexes). Fresh stores initialize the cumulative
+schema and both ledger rows in one transaction; an exact v1 store
+upgrades to v2 additively under `BEGIN IMMEDIATE` with DDL and ledger
+committing together and existing candidate/event/import rows preserved
+field-for-field; exact v2 reopen is a no-op; missing, gapped,
+duplicated, unknown, newer, partial, or foreign/mixed ledger or shape
+history fails closed without repair. The narrow `JobRepository` is
+exposed only through `CandidateStore.job_repository()` behind the
+private-capability/foreign-key-enabled construction pattern, and its
+C1 API is exactly `create` (initially reachable scheduled snapshots
+only — actual `scheduled` status, `attempt_count == 0`, no
+lease/start/completion/output/error/runtime evidence — inserting the
+supplied immutable snapshot verbatim with exact replay returning the
+stored snapshot and typed secret-safe conflicts on either collision
+key) plus `get`/`get_by_idempotency_key` reconstructing the exact
+immutable domain value fail-closed on corruption. No update,
+transition application, event persistence, claim/reclaim, lease
+extension, deadline operation, compare-and-swap, command-level replay,
+scheduler query, delete, or import/backfill exists in C1, and no V2
+production module imports or calls the repository. Behavior change:
+yes — isolated pre-cutover V3 storage gains scheduled-job create/read
+persistence; production behavior change: no.
+
+Codex adversarial review of the V3-02C1 implementation records LOCAL
+REVIEW PASS. Two review rounds found seven blocker families, all fixed
+by Claude Code and re-verified: a malformed v1 ledger file was mutated
+before rejection, two concurrent exact-v1 opens raced the migration,
+stored non-UTC offsets were silently normalized, SQLite INTEGER
+affinity admitted non-integer counters, dropped/reshaped/partial
+lookup indexes were accepted on reopen, a repository-construction
+rejection leaked the open connection, and corrupt stored values leaked
+through the chained decoder exception in tracebacks. Final local
+evidence at PASS: job-store 35 passed; focused jobs/persistence +
+packaging 750 passed / 7 skipped; the `tests/test_v3*.py` set 1388
+passed / 7 skipped, and that set plus `tests/test_packaging.py` 1395
+passed / 7 skipped; Windows characterization 15 passed with the four
+known
+fcntl collection blockers excluded; changed-file Ruff and
+`git diff --check` clean. Merge and GitHub CI remain explicitly
+pending until Codex records them after the GitHub checks run.
+V3-02C2 must start as a new single-PR Codex task from the latest
+reviewed `v3` and own only the atomic transition/event persistence
+boundary: transactional application of the accepted B2 commands,
+immutable transition events with the semantic fingerprint and
+replayable result evidence, same-command replay vs semantic conflict,
+projection/event atomicity, and repository ownership fencing.
 
 ### 4.5 Agent boundary
 

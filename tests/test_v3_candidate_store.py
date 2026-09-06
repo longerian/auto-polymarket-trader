@@ -200,8 +200,11 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
         ledger = store.conn.execute(
             "SELECT version, name FROM v3_schema_migrations"
         ).fetchall()
+        # V3-02C1 added the cumulative v2 job-store ledger entry; the
+        # v1 candidate-store row stays first.
         assert [(row[0], row[1]) for row in ledger] == [
-            (V3_SCHEMA_VERSION, "candidate-store-v1")
+            (1, "candidate-store-v1"),
+            (V3_SCHEMA_VERSION, "job-store-v1"),
         ]
         assert store.path == path
 

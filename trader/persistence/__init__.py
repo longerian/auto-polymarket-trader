@@ -1,4 +1,4 @@
-"""Isolated V3 Candidate truth persistence (V3-01B).
+"""Isolated V3 truth persistence (V3-01B, V3-02C1).
 
 This package is pre-cutover rehearsal infrastructure, not production
 routing. It owns a completely isolated V3-only SQLite store:
@@ -11,12 +11,16 @@ routing. It owns a completely isolated V3-only SQLite store:
   ``CURRENT_SCHEMA_VERSION``, and the existing V2 ``Storage``;
 - fail-closed in every mode against the live V2 ``data/trader.db``
   (including symlink aliases) and against V2-shaped, foreign,
-  mixed-marker, malformed, or newer-schema files;
-- reachable as a repository only through ``CandidateStore.repository()``:
-  ``CandidateRepository`` is not part of the package public API, and its
-  constructor itself fails closed — an arbitrary, unvalidated, V2,
-  mixed, malformed, or foreign-key-disabled connection is rejected even
-  if the private construction token is imported;
+  mixed-marker, malformed, and newer-schema files;
+- reachable as a repository only through ``CandidateStore.repository()``
+  and ``CandidateStore.job_repository()``: neither repository class is
+  part of the package public API, and each constructor itself fails
+  closed — an arbitrary, unvalidated, V2, mixed, malformed, unmigrated,
+  or foreign-key-disabled connection is rejected even if the private
+  construction token is imported;
+- schema v2 (``job-store-v1``) adds the ``jobs`` current-projection
+  table for scheduled-job create/read persistence (V3-02C1) with an
+  additive, transactional v1 -> v2 migration;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
@@ -27,6 +31,9 @@ from trader.persistence.errors import (
     CandidateIdentityConflict,
     CandidateNotFound,
     ImportedCandidateTradeForbidden,
+    JobCreateConflict,
+    JobCreateRejection,
+    JobSnapshotCorruption,
     LegacyExportConflict,
     PersistenceError,
     V3StoreIdentityError,
@@ -66,6 +73,9 @@ __all__ = [
     "CandidateNotFound",
     "CandidateStore",
     "ImportedCandidateTradeForbidden",
+    "JobCreateConflict",
+    "JobCreateRejection",
+    "JobSnapshotCorruption",
     "LegacyCandidateExport",
     "LegacyExportConflict",
     "LegacyImportOutcome",
