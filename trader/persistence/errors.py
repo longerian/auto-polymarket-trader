@@ -1,14 +1,17 @@
-"""Typed failures for the isolated V3 candidate persistence package.
+"""Typed failures for the isolated V3 persistence package.
 
 Every error message is built only from ids, paths, table/column names,
 and typed reasons, so it is safe to persist and surface in diagnostics.
+The job-store failures additionally use fixed secret-safe text that
+never echoes job ids, idempotency keys, refs, tokens, hashes, arbitrary
+values, or SQLite text.
 """
 
 from __future__ import annotations
 
 
 class PersistenceError(RuntimeError):
-    """Base class for isolated V3 candidate-store failures."""
+    """Base class for isolated V3 store failures."""
 
 
 class V3StorePathError(PersistenceError):
@@ -45,3 +48,15 @@ class LegacyExportConflict(PersistenceError):
 
 class ImportedCandidateTradeForbidden(PersistenceError):
     """An imported lineage can never reach trade-authority states."""
+
+
+class JobCreateRejection(PersistenceError):
+    """create() received a snapshot that is not an initial scheduled job."""
+
+
+class JobCreateConflict(PersistenceError):
+    """create() collided on job_id or the job-level idempotency key."""
+
+
+class JobSnapshotCorruption(PersistenceError):
+    """A persisted job row does not reconstruct as a valid DomainJob."""

@@ -9,7 +9,9 @@ The store:
   symlink aliases, before the file is opened or written, in every mode
   (not only under pytest);
 - rejects V2-shaped, foreign-application, mixed-marker, malformed, and
-  newer-schema files through :mod:`trader.persistence.schema`.
+  newer-schema files through :mod:`trader.persistence.schema`;
+- applies the registered isolated-store migrations on open: an exact
+  v1 store upgrades to the current schema before any repository use.
 
 The package stays disconnected from the V2 CLI, automation, Storage,
 risk, approval, and execution composition roots.
@@ -25,6 +27,10 @@ from typing import Self
 from trader.dbpaths import live_db_path
 from trader.persistence import schema
 from trader.persistence.errors import V3StoreIdentityError, V3StorePathError
+from trader.persistence.job_repository import (
+    _JOB_REPOSITORY_CAPABILITY,
+    JobRepository,
+)
 from trader.persistence.repository import (
     _REPOSITORY_CAPABILITY,
     CandidateRepository,
@@ -32,25 +38,34 @@ from trader.persistence.repository import (
 
 
 class CandidateStore:
-    """Owns one SQLite connection to an isolated V3 candidate store."""
+    """Owns one SQLite connection to an isolated V3 store.
+
+    One connection, one store authority: the candidate repository and
+    the narrower scheduled-job repository share the same validated
+    connection; there is no second SQLite truth.
+    """
 
     def __init__(
         self,
         conn: sqlite3.Connection,
         path: Path,
         repository: CandidateRepository,
+        job_repository: JobRepository,
     ) -> None:
         self.conn = conn
         self.path = path
         self._repository = repository
+        self._job_repository = job_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
-        """Open (or initialize) the isolated V3 candidate store.
+        """Open (or initialize) the isolated V3 store.
 
         ``path`` is required and caller-supplied. Reusing the live V2
         database is impossible by construction: the canonical live path
         and its symlink aliases are refused before anything is opened.
+        A fresh file initializes the cumulative current schema; an exact
+        older store is migrated before any repository is constructed.
         """
         store_path = _require_explicit_path(path)
         _reject_live_v2_path(store_path)
@@ -62,18 +77,25 @@ class CandidateStore:
             if fresh:
                 schema.initialize_store(conn)
             else:
-                _validate_readable_store(conn, store_path)
+                _upgrade_readable_store(conn, store_path)
             # Set only after identity validation so a non-SQLite file can
             # never surface as a raw sqlite3 error from this pragma.
             conn.execute("PRAGMA foreign_keys = ON")
+            # Constructed inside the guard so a repository rejection can
+            # never leak the open connection.
+            repository = CandidateRepository(conn, _REPOSITORY_CAPABILITY)
+            job_repository = JobRepository(conn, _JOB_REPOSITORY_CAPABILITY)
         except BaseException:
             conn.close()
             raise
-        repository = CandidateRepository(conn, _REPOSITORY_CAPABILITY)
-        return cls(conn, store_path, repository)
+        return cls(conn, store_path, repository, job_repository)
 
     def repository(self) -> CandidateRepository:
         return self._repository
+
+    def job_repository(self) -> JobRepository:
+        """The narrow V3-02C1 scheduled-job create/read repository."""
+        return self._job_repository
 
     def close(self) -> None:
         self.conn.close()
@@ -123,11 +145,12 @@ def _reject_live_v2_path(path: Path) -> None:
         )
 
 
-def _validate_readable_store(
+def _upgrade_readable_store(
     conn: sqlite3.Connection, store_path: Path
 ) -> None:
+    """Migrate an exact older store, then validate the current shape."""
     try:
-        schema.validate_existing_store(conn)
+        schema.upgrade_store(conn)
     except sqlite3.DatabaseError as exc:
         raise V3StoreIdentityError(
             f"file at {store_path} is not a readable SQLite database: "
