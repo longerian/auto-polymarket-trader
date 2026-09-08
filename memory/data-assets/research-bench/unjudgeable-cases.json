@@ -238,5 +238,15 @@
     "template_version": "1",
     "status": "UNJUDGEABLE",
     "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+  },
+  {
+    "case_id": "daily-20260906T000458Z-m019-t24-617364c2f675",
+    "market_id": "3868710",
+    "phase": "T24",
+    "cutoff_at": null,
+    "case_hash": null,
+    "template_version": "1",
+    "status": "UNJUDGEABLE",
+    "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
   }
 ]

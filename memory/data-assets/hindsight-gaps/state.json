@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-06T13:15:00Z",
-  "note": "2026-09-06 run: 12 new error markets from 9/5 resolutions enqueued; analyzed 2 (3791936, 3791978) within budget; pending=10 left for next runs.",
+  "updated_at": "2026-09-07T13:12:00Z",
+  "note": "2026-09-07 run: drained 3 oldest pending (3791921/3789622/3791987, all execution_of_known_risk); enqueued 4 new error markets from 9/6 late resolutions; pending=11.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -78,24 +78,30 @@
       "date": "2026-09-05",
       "class": "match_variance",
       "note": "picked home 0.55; post-match brentfordfc.com official report + MOTD quotes: Janelt opened scoring, Le Fee 81' penalty equalizer (Lewis-Potter foul); Brentford's league-most penalty concession stat was pre-existing but pre-match published source not verified this run (search providers failing) -> recorded as observation only, fail-closed, not added to must-check register"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3791921",
       "match": "Newcastle vs Bournemouth",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "picked home 0.46; 2-2 (ESPN gameId 401879286, Sky Sports, OptaAnalyst FT note). Bournemouth better side per Opta; Tavernier 9' + Thiaw OG 35' 0-2, Barnes 37' & Ramsey late rescued point. Pre-match contrary_case explicitly listed 8-match PL H2H winless vs Bournemouth incl 1-4/1-2 home losses and Bournemouth scoring-first trend -> known H2H risk landed; no missing signal"
     },
     {
       "market_id": "3789622",
       "match": "Fiorentina vs Torino",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "picked home 0.42; 1-2 (ESPN 401874939, Viola Nation, Yahoo). Perri denied Mastantuono early, Pellegrino deflected opener, Mandragora equalizer + Che Adams acrobatic winner. Pre-match contrary_case explicitly flagged Fiorentina historic 0-pt crisis start (7-0 agg deficit) and Torino new-look attack capitalizing on fragile viola defense -> known risk landed; no missing signal"
     },
     {
       "market_id": "3791987",
       "match": "Gladbach vs Elversberg",
-      "date": "2026-09-05"
-    },
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "picked home 0.52; 3-4 (sportschau.de official-adjacent ARD report, zeit.de). Bolin 11'/44', Scally 3-2, then Krattenmacher 66'/90+2 + Keidel 80' comeback; 'krasse Fehlentscheidung' throw-in controversy. Pre-match contrary_case explicitly flagged Elversberg fearless fast-transition (just beat Leverkusen), Gladbach fragile defense missing 3 defenders -> known promoted-side momentum risk landed; no missing signal"
+    }
+  ],
+  "pending": [
     {
       "market_id": "3791994",
       "match": "Brighton vs Leeds",
@@ -130,6 +136,26 @@
       "market_id": "3796631",
       "match": "Villarreal vs Deportivo",
       "date": "2026-09-05"
+    },
+    {
+      "market_id": "3829888",
+      "match": "Everton vs Manchester United",
+      "date": "2026-09-06"
+    },
+    {
+      "market_id": "3829936",
+      "match": "Eintracht Frankfurt vs Augsburg",
+      "date": "2026-09-06"
+    },
+    {
+      "market_id": "3825449",
+      "match": "Bologna vs Sassuolo",
+      "date": "2026-09-06"
+    },
+    {
+      "market_id": "3829950",
+      "match": "Le Mans vs PFC",
+      "date": "2026-09-06"
     }
   ]
 }
