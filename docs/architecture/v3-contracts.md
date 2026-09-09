@@ -790,6 +790,99 @@ The next slice is V3-02C3, which remains separately contracted; its
 implementation contract is not defined here beyond the existing
 exclusions above.
 
+### Owned-lease renewal (V3-02C3a)
+
+V3-02C3a implements owned lease renewal only, as the first separately
+contracted V3-02C3 slice, in the same isolated packages:
+`trader/jobs/job_transitions.py` gains the `renew` command and the two
+owned-lease same-status edges, and `trader/persistence/` persists them
+through the unchanged C2 authority with one capability-marker ledger
+generation.
+
+The pure kernel extension is exact. `JobTransitionKind` gains exactly
+`RENEW = "renew"`, and the closed table gains exactly
+`renew claimed -> claimed` and `renew running -> running` — the sole
+same-status edges; every other kind/status pair, every other
+same-state transition, and every transition out of a terminal status
+still fails closed. A renew command carries exactly the existing
+command fields — the per-command `idempotency_key`, the exact
+`expected_attempt_count`, the UTC `occurred_at`, and the
+`lease_owner`/`claim_token`/`lease_until` triple — and no other
+evidence: no `runtime_ref`, no output evidence, no error
+classification. It requires the exact current lease owner, claim
+token, and attempt count; `occurred_at` strictly before both the
+current `lease_until` and the hard `deadline_at`; and the new
+`lease_until` strictly greater than the current `lease_until` and no
+later than `deadline_at`. The equality boundaries are exact:
+`occurred_at` equal to the current lease expiry rejects,
+`occurred_at` equal to the deadline rejects, a new lease equal to the
+current lease rejects, and a new lease exactly at the deadline is
+allowed. Renewal is attempt-neutral — it neither consumes nor checks
+attempt budget — and success changes exactly `lease_until`: status,
+attempt count, owner, token, started/completion timestamps, runtime
+provenance, output, and error evidence pass through untouched, the
+result record attaches no output/error/runtime evidence, and no retry
+or any other policy is ever inferred from an `ErrorClass` or history
+(#120/#127/#131). Direct `JobTransitionResult` construction proves
+the same occurrence-time evidence: the renewed lease must still be
+live at the occurrence time and within the deadline (the prior lease
+it exceeded is proven by the persisted chain, not by the record), and
+the shared started-provenance proof binds `started_at` presence to
+the declared prior status exactly as for the terminal kinds.
+
+Persistence stays the C2 path verbatim: `apply_transition` records
+one full prior-snapshot/command/result event and swaps the projection
+in the same atomic `BEGIN IMMEDIATE` commit, with the same
+canonical payloads (structural event schema stays v1 — no payload or
+column shape changes), the same semantic fingerprint over every
+command field except the key, and the same exact replay (validated
+original result returned with no write, even after later advancement)
+and same-key different-semantics conflict behavior.
+
+The SQL compare-and-swap is strengthened to bind the exact prior
+status, attempt count, null-safe lease owner, claim token, and lease
+expiry (`IS` comparisons). Concurrent renewals do not race this swap:
+`BEGIN IMMEDIATE` serializes writers, so a later distinct-key renewal
+opens its write transaction only after the earlier one commits,
+reloads the committed head, and must strictly extend that current
+lease. The strengthened owner/token/expiry binding is defense-in-depth
+for any unexpected projection mutation between the validated read and
+the swap: a renewal changes neither status, attempt, nor token, so
+those columns alone could not detect it, while the exact owner and
+expiry can — and any rowcount other than one rolls the whole
+transaction, event row included, back through the typed projection
+conflict.
+
+The store ledger moves to v4 with exactly `(4, "job-lease-renewal-v1")`
+as an atomic capability-marker migration: the generation owns no
+table and performs no DDL shape change, because the renewed lease
+lives in the existing `jobs` and `job_transition_events` columns and
+payloads exactly as before. A fresh store initializes the cumulative
+v1/v2/v3/v4 ledger in one transaction; an exact v3 store upgrades
+under `BEGIN IMMEDIATE` with the prior v3 shape re-proven pre-lock
+and under the lock and only the ledger row committed, preserving
+every candidate, event, import, job, and transition-event row
+byte-for-byte; an exact v4 reopen is a no-op; concurrent exact-v3
+opens leave exactly one marker row; a partial, gapped, duplicated,
+unknown, or newer ledger still fails closed, so an older binary is
+fenced by a v4 store (reason `newer_schema`) exactly as this binary
+is fenced by any future ledger. Every C1/C2 isolation and corruption
+guard — explicit path, live-V2/symlink refusal, application-id
+marker, mixed-V2 rejection, private foreign-key-enabled construction,
+strict canonical decode, chain/anchor/head validation, and
+secret-safe failure text — is unchanged.
+
+The slice adds no reclaim or expired-lease recovery, no due/deadline
+scan or selection, no scheduler/runtime/Prefect/OpenClaw wiring, no
+adapter, no CLI/API/UI, no worker priority/lanes/fairness/capacity/
+catch-up policy, no order/remote-side-effect/account-halt semantics,
+and no strategy/research/risk/approval/cron/config/live-execution
+surface; those remain separately contracted C3+ slices. No V2
+production module imports the kernel extension, the repository, or
+the codec. Behavior change: yes — the isolated pre-cutover V3 store
+gains owned-lease renewal. Production behavior change: no; production
+authority remains V2 until V3-10.
+
 ## Error classification
 
 V3-02A implements this contract in the isolated `trader/jobs/` package.

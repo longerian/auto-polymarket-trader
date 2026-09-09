@@ -24,7 +24,12 @@ the command idempotency key, the lowercase SHA-256 semantic
 fingerprint, the canonical complete prior-snapshot/command/result
 payload texts, the typed prior/result statuses and attempt counts, and
 the UTC recording timestamp, with unique per-job sequence and
-per-job command keys. A fresh store initializes the cumulative
+per-job command keys. Schema v4 (``job-lease-renewal-v1``) is the
+V3-02C3a owned-lease-renewal capability marker: a ledger-only
+generation that owns no table and changes no DDL shape, because the
+renewed lease lives in the existing ``jobs``/``job_transition_events``
+columns and payloads exactly as before. A fresh store initializes the
+cumulative
 schema and every exact ledger row in one transaction; an exact older
 store upgrades one registered generation at a time under
 ``BEGIN IMMEDIATE`` with DDL and the ledger row committing together.
@@ -60,16 +65,25 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 3
+V3_SCHEMA_VERSION = 4
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
 V3_MIGRATION_V3 = (3, "job-transition-events-v1")
+V3_MIGRATION_V4 = (4, "job-lease-renewal-v1")
 
 #: The exact complete ledger history a current-version store must show.
-V3_LEDGER_HISTORY = (V3_MIGRATION_V1, V3_MIGRATION_V2, V3_MIGRATION_V3)
+V3_LEDGER_HISTORY = (
+    V3_MIGRATION_V1,
+    V3_MIGRATION_V2,
+    V3_MIGRATION_V3,
+    V3_MIGRATION_V4,
+)
 
-#: Tables introduced by each ledger version, in order.
+#: Tables introduced by each ledger version, in order. The v4
+#: generation is a capability marker only: it owns no table and changes
+#: no DDL shape, so an exact v3 store already carries the full v4 table
+#: set.
 V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     1: frozenset(
         {
@@ -81,6 +95,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     ),
     2: frozenset({"jobs"}),
     3: frozenset({"job_transition_events"}),
+    4: frozenset(),
 }
 
 #: The V3 store's own migration ledger table.
@@ -575,13 +590,17 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
 
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
-    committing together, so an exact v1 store walks v1 -> v2 -> v3 and
-    an exact v2 store upgrades straight to v3; existing candidate,
+    committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
+    v4, an exact v2 store upgrades straight through v3 to v4, and an
+    exact v3 store gains only the v4 capability-marker ledger row;
+    existing candidate,
     event, import, and job rows are preserved byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
     carrying a table its ledger has not reached is rejected with the
-    ledger and file unchanged. An exact current-version store validates
+    ledger and file unchanged (the v4 generation owns no table, so its
+    upgrade writes the ledger row only). An exact current-version store
+    validates
     as a no-op. Anything else — missing, gapped, duplicated, unknown,
     or newer ledger history, a partial generation shape, or a
     V2/foreign/mixed marker — fails closed; migration never repairs an
@@ -600,6 +619,9 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         recorded = _ledger_rows(conn)
     if recorded == [V3_MIGRATION_V1, V3_MIGRATION_V2]:
         _upgrade_v2_to_v3(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [V3_MIGRATION_V1, V3_MIGRATION_V2, V3_MIGRATION_V3]:
+        _upgrade_v3_to_v4(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -625,6 +647,18 @@ def _upgrade_v2_to_v3(conn: sqlite3.Connection) -> None:
     )
 
 
+def _upgrade_v3_to_v4(conn: sqlite3.Connection) -> None:
+    # The capability-marker generation: no DDL, only the ledger row,
+    # committed atomically exactly like every table-owning generation.
+    _apply_registered_migration(
+        conn,
+        prior_history=(V3_MIGRATION_V1, V3_MIGRATION_V2, V3_MIGRATION_V3),
+        validate_prior=_validate_v3_identity,
+        ddl=(),
+        ledger_row=V3_MIGRATION_V4,
+    )
+
+
 def _apply_registered_migration(
     conn: sqlite3.Connection,
     *,
@@ -643,7 +677,9 @@ def _apply_registered_migration(
     generation may exist — a v1 store already carrying a v2 or v3
     table, or a v2 store carrying a v3 table, is an ambiguous partial
     or future generation rejected before any write, never repaired or
-    re-applied. A rival opener that already completed this exact step —
+    re-applied (a ledger-only generation owns no table, so its own
+    preflight set is empty and its upgrade writes the ledger row
+    alone). A rival opener that already completed this exact step —
     possibly together with later steps — leaves a completed prefix and
     commits the empty transaction; any other history is ambiguous and
     never repaired.
@@ -705,6 +741,21 @@ def _validate_v2_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v2_scope)
     _validate_lookup_indexes(conn, scope=v2_scope)
     _validate_foreign_keys(conn, scope=v2_scope)
+
+
+def _validate_v3_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v3 store shape, the ledger table included.
+
+    The v4 generation owns no table, so this is also the full shape a
+    current store must carry; the marker-only upgrade re-proves it
+    under the write lock before the ledger row commits.
+    """
+    v3_scope = _tables_through(3) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v3_scope)
+    _validate_primary_keys(conn, scope=v3_scope)
+    _validate_unique_indexes(conn, scope=v3_scope)
+    _validate_lookup_indexes(conn, scope=v3_scope)
+    _validate_foreign_keys(conn, scope=v3_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:
