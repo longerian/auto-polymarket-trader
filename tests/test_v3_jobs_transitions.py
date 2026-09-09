@@ -1,8 +1,9 @@
-"""V3-02B2: pure DomainJob lifecycle transition kernel (trader/jobs/).
+"""V3-02B2 (+ the V3-02C3a renew edge): pure DomainJob lifecycle
+transition kernel (trader/jobs/).
 
 Coverage for the lifecycle half of V3-02B over the immutable B1
 snapshots: the exact ``JobTransitionKind`` vocabulary
-(claim/start/requeue/complete/fail/expire), the frozen/slots
+(claim/start/renew/requeue/complete/fail/expire), the frozen/slots
 ``JobTransition`` command (kind, non-empty per-command
 ``idempotency_key`` distinct from ``JobIdentity.idempotency_key``, the
 exact-current ``expected_attempt_count`` stale guard, UTC
@@ -29,9 +30,10 @@ floors, at the deadline, at both lease window edges, at both terminal
 started-provenance directions, and at prior attempt one) stay
 acceptable evidence.
 
-The closed transition table is proven exhaustively: all ten declared
-kind/source edges succeed while the remaining twenty-six kind/status
-pairs — including every same-state transition and every transition out
+The closed transition table is proven exhaustively: all twelve declared
+kind/source edges succeed while the remaining thirty kind/status
+pairs — including every same-state transition outside ``renew``'s two
+owned-lease edges and every transition out
 of ``completed``/``failed``/``expired`` — fail closed with
 ``IllegalEdgeRejection``. ``claim`` is the sole attempt increment,
 requires an unconsumed attempt and a complete new lease triple, and
@@ -39,9 +41,18 @@ exhaustion fails closed; a claimed/running source at attempt zero is
 unreachable lifecycle evidence and fails closed on every declared
 edge (after the stale and edge guards) while scheduled attempt zero
 (claim and expire) and scheduled-after-requeue counts stay valid;
-``start``/``requeue``/``complete``/``fail``
+``start``/``renew``/``requeue``/``complete``/``fail``
 are attempt-owned commands requiring the exact current claim token and
-``occurred_at`` before ``lease_until``. Timestamp boundaries are
+``occurred_at`` before ``lease_until``. ``renew`` (V3-02C3a) is the
+sole owned-lease renewal and sole same-status edge: it carries the
+complete current owner/token/expiry triple, requires the exact current
+lease owner, ``occurred_at`` strictly before the current lease expiry
+and the hard deadline, and a new ``lease_until`` strictly beyond the
+current one and no later than the deadline — ``occurred_at`` equal to
+either boundary rejects, a new lease equal to the current one rejects,
+and a new lease exactly at the deadline is allowed — and success
+changes exactly ``lease_until`` with no retry inference from any error
+class or history. Timestamp boundaries are
 exhaustive including the exact equality cases: no transition before
 ``scheduled_at``/``created_at``, non-expire kinds strictly before
 ``deadline_at`` while ``expire`` requires ``occurred_at`` at or after
@@ -91,6 +102,7 @@ SCHEDULED_AT = datetime(2026, 9, 5, 1, 0, tzinfo=UTC)
 RUNNING_STARTED = datetime(2026, 9, 5, 1, 45, tzinfo=UTC)
 OCCURRED = datetime(2026, 9, 5, 2, 0, tzinfo=UTC)
 LEASE_UNTIL = datetime(2026, 9, 5, 2, 30, tzinfo=UTC)
+RENEWED_UNTIL = datetime(2026, 9, 5, 2, 45, tzinfo=UTC)
 DEADLINE = datetime(2026, 9, 5, 3, 0, tzinfo=UTC)
 EXPIRED_AT = datetime(2026, 9, 5, 3, 30, tzinfo=UTC)
 MICROSECOND = timedelta(microseconds=1)
@@ -168,6 +180,8 @@ KERNEL_CONTRACT_NAMES = frozenset(
 DECLARED_EDGES = {
     (JobTransitionKind.CLAIM, JobStatus.SCHEDULED): JobStatus.CLAIMED,
     (JobTransitionKind.START, JobStatus.CLAIMED): JobStatus.RUNNING,
+    (JobTransitionKind.RENEW, JobStatus.CLAIMED): JobStatus.CLAIMED,
+    (JobTransitionKind.RENEW, JobStatus.RUNNING): JobStatus.RUNNING,
     (JobTransitionKind.REQUEUE, JobStatus.CLAIMED): JobStatus.SCHEDULED,
     (JobTransitionKind.REQUEUE, JobStatus.RUNNING): JobStatus.SCHEDULED,
     (JobTransitionKind.COMPLETE, JobStatus.RUNNING): JobStatus.COMPLETED,
@@ -195,6 +209,7 @@ CLAIM_REACHED_EDGES = sorted(
 )
 ATTEMPT_OWNED_KINDS = (
     JobTransitionKind.START,
+    JobTransitionKind.RENEW,
     JobTransitionKind.REQUEUE,
     JobTransitionKind.COMPLETE,
     JobTransitionKind.FAIL,
@@ -354,6 +369,23 @@ def start_command(source: DomainJob | None = None, **overrides) -> JobTransition
     return JobTransition(**values)
 
 
+def renew_command(source: DomainJob | None = None, **overrides) -> JobTransition:
+    # Renew carries the complete current owner/token/expiry triple plus
+    # the strictly-greater new expiry.
+    job = source if source is not None else claimed_job()
+    values = {
+        "kind": JobTransitionKind.RENEW,
+        "idempotency_key": "cmd-renew-0001",
+        "expected_attempt_count": job.attempt_count,
+        "occurred_at": OCCURRED,
+        "lease_owner": job.lease_owner if job.lease_owner is not None else LEASE_OWNER,
+        "claim_token": job.claim_token if job.claim_token is not None else CLAIM_TOKEN,
+        "lease_until": RENEWED_UNTIL,
+    }
+    values.update(overrides)
+    return JobTransition(**values)
+
+
 def requeue_command(source: DomainJob | None = None, **overrides) -> JobTransition:
     job = source if source is not None else claimed_job()
     values = {
@@ -412,6 +444,7 @@ def expire_command(source: DomainJob | None = None, **overrides) -> JobTransitio
 COMMAND_BUILDERS = {
     JobTransitionKind.CLAIM: claim_command,
     JobTransitionKind.START: start_command,
+    JobTransitionKind.RENEW: renew_command,
     JobTransitionKind.REQUEUE: requeue_command,
     JobTransitionKind.COMPLETE: complete_command,
     JobTransitionKind.FAIL: fail_command,
@@ -452,15 +485,17 @@ def test_transition_kind_vocabulary_is_exact():
     assert [member.value for member in JobTransitionKind] == [
         "claim",
         "start",
+        "renew",
         "requeue",
         "complete",
         "fail",
         "expire",
     ]
-    assert len(JobTransitionKind) == 6
+    assert len(JobTransitionKind) == 7
     assert {name for name in vars(JobTransitionKind) if not name.startswith("_")} == {
         "CLAIM",
         "START",
+        "RENEW",
         "REQUEUE",
         "COMPLETE",
         "FAIL",
@@ -749,6 +784,39 @@ def test_start_command_evidence_rules(overrides, message):
 @pytest.mark.parametrize(
     ("overrides", "message"),
     [
+        (
+            {"lease_owner": None},
+            "renew requires lease_owner, claim_token, and lease_until",
+        ),
+        (
+            {"claim_token": None},
+            "renew requires lease_owner, claim_token, and lease_until",
+        ),
+        (
+            {"lease_until": None},
+            "renew requires lease_owner, claim_token, and lease_until",
+        ),
+        ({"runtime_ref": RUNTIME_REF}, "renew cannot carry runtime_ref"),
+        (
+            {"output_ref": OUTPUT_REF, "output_hash": SHA_OUT},
+            "renew cannot carry output evidence",
+        ),
+        (
+            {"error_classification": TRANSIENT_ERROR},
+            "renew cannot carry error evidence",
+        ),
+    ],
+)
+def test_renew_command_evidence_rules(overrides, message):
+    with pytest.raises(ValueError) as excinfo:
+        renew_command(**overrides)
+
+    assert str(excinfo.value) == message
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
         ({"claim_token": None}, "requeue requires a claim token"),
         ({"lease_owner": LEASE_OWNER}, "requeue cannot carry lease evidence"),
         ({"lease_until": LEASE_UNTIL}, "requeue cannot carry lease evidence"),
@@ -889,6 +957,7 @@ def test_result_rejects_malformed_fields(overrides, message):
         (JobTransitionKind.EXPIRE, JobStatus.EXPIRED, JobStatus.EXPIRED),
         (JobTransitionKind.CLAIM, JobStatus.COMPLETED, JobStatus.FAILED),
         (JobTransitionKind.REQUEUE, JobStatus.SCHEDULED, JobStatus.SCHEDULED),
+        (JobTransitionKind.RENEW, JobStatus.SCHEDULED, JobStatus.CLAIMED),
     ],
 )
 def test_result_rejects_undeclared_edges(kind, prior_status, result_status):
@@ -1013,6 +1082,16 @@ def test_result_rejects_snapshot_status_and_count_mismatches():
             JobTransitionKind.START,
             {"error_classification": TRANSIENT_ERROR},
             "start cannot carry error evidence",
+        ),
+        (
+            JobTransitionKind.RENEW,
+            {"error_classification": TRANSIENT_ERROR},
+            "renew cannot carry error evidence",
+        ),
+        (
+            JobTransitionKind.RENEW,
+            {"runtime_ref": RUNTIME_REF},
+            "renew cannot carry runtime_ref",
         ),
         (
             JobTransitionKind.REQUEUE,
@@ -1202,6 +1281,13 @@ def test_result_rejects_deadline_boundary_violations_for_every_kind(kind):
             {},
         ),
         (
+            JobTransitionKind.RENEW,
+            JobStatus.CLAIMED,
+            DEADLINE - MICROSECOND,
+            claimed_job(lease_until=DEADLINE),
+            {},
+        ),
+        (
             JobTransitionKind.COMPLETE,
             JobStatus.RUNNING,
             DEADLINE - MICROSECOND,
@@ -1225,7 +1311,7 @@ def test_result_rejects_deadline_boundary_violations_for_every_kind(kind):
             {"error_classification": DEADLINE_ERROR},
         ),
     ],
-    ids=["claim", "start", "requeue", "complete", "fail", "expire"],
+    ids=["claim", "start", "requeue", "renew", "complete", "fail", "expire"],
 )
 def test_result_accepts_the_exact_deadline_boundary(
     kind, prior_status, occurred_at, snapshot, evidence
@@ -1692,6 +1778,9 @@ def test_terminal_statuses_cannot_transition(kind, status):
     ],
 )
 def test_same_state_transitions_and_status_skipping_are_impossible(kind, status):
+    # Renew's claimed -> claimed and running -> running edges are the
+    # deliberate owned-lease exception; every other same-state or
+    # status-skipping pair stays closed.
     with pytest.raises(IllegalEdgeRejection):
         apply_edge(kind, build_job(status))
 
@@ -2042,6 +2131,27 @@ def test_transition_cannot_occur_before_created_or_scheduled():
     "kind", [k for k in JobTransitionKind if k is not JobTransitionKind.EXPIRE]
 )
 def test_non_expire_kinds_require_occurred_strictly_before_deadline(kind):
+    if kind is JobTransitionKind.RENEW:
+        # A renewal must fit strictly beyond the current lease and no
+        # later than the deadline, so the boundary scenario carries the
+        # current lease just inside the deadline and the last legal
+        # renewal lands its new lease exactly at the deadline.
+        source = claimed_job(lease_until=DEADLINE - MICROSECOND)
+        at_deadline = renew_command(
+            source, occurred_at=DEADLINE, lease_until=DEADLINE
+        )
+        with pytest.raises(TransitionInvariantRejection) as excinfo:
+            apply_job_transition(source, at_deadline)
+        assert str(excinfo.value) == (
+            "renew requires occurred_at before deadline_at"
+        )
+        last = renew_command(
+            source,
+            occurred_at=DEADLINE - 2 * MICROSECOND,
+            lease_until=DEADLINE,
+        )
+        assert apply_job_transition(source, last).job.lease_until == DEADLINE
+        return
     source_status = next(status for (k, status) in DECLARED_EDGES if k is kind)
     source = build_job(source_status)
     if source.lease_until is not None and source.lease_until < DEADLINE:
@@ -2175,6 +2285,123 @@ def test_claim_supplies_a_brand_new_lease_triple():
 
     assert result.job.claim_token == NEW_CLAIM_TOKEN
     assert result.job.lease_owner == NEW_LEASE_OWNER
+
+
+# --- owned-lease renewal (V3-02C3a) ---------------------------------------------
+
+
+def test_renew_renews_the_claimed_lease_and_changes_only_lease_until():
+    source = claimed_job()
+    result = apply_job_transition(source, renew_command(source))
+
+    assert result.kind is JobTransitionKind.RENEW
+    assert result.prior_status is JobStatus.CLAIMED
+    assert result.result_status is JobStatus.CLAIMED
+    assert result.prior_attempt_count == 1
+    assert result.result_attempt_count == 1
+    assert result.job.lease_until == RENEWED_UNTIL
+    # Success changes exactly the lease expiry: the result is the
+    # source snapshot with only lease_until replaced.
+    assert result.job == dataclasses.replace(source, lease_until=RENEWED_UNTIL)
+    assert result.output_ref is None
+    assert result.error_classification is None
+    assert result.runtime_ref is None
+
+
+def test_renew_renews_the_running_lease_preserving_started_and_runtime():
+    source = running_job(runtime_ref=PRIOR_RUNTIME_REF)
+    result = apply_job_transition(source, renew_command(source))
+
+    assert result.prior_status is JobStatus.RUNNING
+    assert result.result_status is JobStatus.RUNNING
+    assert result.job == dataclasses.replace(source, lease_until=RENEWED_UNTIL)
+    assert result.job.started_at == RUNNING_STARTED
+    assert result.job.runtime_ref == PRIOR_RUNTIME_REF
+
+
+def test_renew_requires_the_exact_current_lease_owner():
+    source = claimed_job()
+    wrong_owner = renew_command(source, lease_owner=NEW_LEASE_OWNER)
+
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, wrong_owner)
+
+    assert str(excinfo.value) == "lease owner does not match the current lease"
+    assert (
+        apply_job_transition(source, renew_command(source)).job.lease_until
+        == RENEWED_UNTIL
+    )
+
+
+def test_renew_lease_window_equalities_and_boundaries():
+    source = claimed_job()  # current lease LEASE_UNTIL, deadline DEADLINE.
+
+    equal = renew_command(source, lease_until=LEASE_UNTIL)
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, equal)
+    assert str(excinfo.value) == "lease_until must exceed the current lease"
+
+    backwards = renew_command(source, lease_until=LEASE_UNTIL - MICROSECOND)
+    with pytest.raises(TransitionInvariantRejection):
+        apply_job_transition(source, backwards)
+
+    beyond = renew_command(source, lease_until=DEADLINE + MICROSECOND)
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, beyond)
+    assert str(excinfo.value) == "lease_until cannot exceed deadline_at"
+
+    # The occurrence-time and exact-deadline-lease boundaries are shared
+    # with the attempt-owned and deadline suites above; this test owns
+    # only the renewal-window rules that are renew's alone.
+
+
+def test_renew_after_a_prior_renew_uses_the_new_lease_as_its_floor():
+    # Reapplying the same command to the renewed snapshot cannot shrink
+    # or re-pin the lease: the renewed expiry is the new floor.
+    source = claimed_job()
+    renewed = apply_job_transition(source, renew_command(source)).job
+
+    with pytest.raises(TransitionInvariantRejection):
+        apply_job_transition(renewed, renew_command(renewed))
+
+    further = renew_command(
+        renewed,
+        idempotency_key="cmd-renew-0002",
+        occurred_at=RENEWED_UNTIL - MICROSECOND,
+        lease_until=DEADLINE,
+    )
+    assert apply_job_transition(renewed, further).job.lease_until == DEADLINE
+
+
+def test_renew_infers_no_retry_from_error_class_or_history():
+    # #120/#127: renewal is ownership evidence only. The command cannot
+    # carry an error classification (proven by the evidence rules
+    # above), the result attaches none, and no class or history
+    # selects, defers, or forbids the edge.
+    source = running_job()
+    result = apply_job_transition(source, renew_command(source))
+    assert result.error_classification is None
+    assert result.job.error_classification is None
+    assert result.job.status is JobStatus.RUNNING
+
+
+def test_result_rejects_renew_lease_not_live_at_occurrence():
+    result = apply_job_transition(claimed_job(), renew_command())
+
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        rebuild_result(result, occurred_at=RENEWED_UNTIL)
+
+    assert str(excinfo.value) == "occurred_at must precede lease_until"
+
+
+def test_result_rejects_renew_lease_beyond_the_deadline():
+    result = apply_job_transition(claimed_job(), renew_command())
+    beyond = dataclasses.replace(result.job, lease_until=DEADLINE + MICROSECOND)
+
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        dataclasses.replace(result, job=beyond)
+
+    assert str(excinfo.value) == "lease_until cannot exceed deadline_at"
 
 
 # --- descriptive evidence only: no inferred retry/halt/capacity behavior ---------

@@ -1,7 +1,8 @@
 """Scheduled-job create/read/transition repository over the isolated
 V3 store.
 
-V3-02C1 substrate plus the V3-02C2 atomic transition/event authority.
+V3-02C1 substrate plus the V3-02C2 atomic transition/event authority
+and the V3-02C3a owned-lease renewal edge.
 The ``jobs`` table is the current projection: one typed column per
 ``DomainJob`` field, ``job_id`` primary key, and a globally unique
 job-level idempotency key. The ``job_transition_events`` table is the
@@ -35,17 +36,25 @@ C2 adds ``apply_transition``/``events``:
   write; different semantics is a typed fixed secret-safe conflict.
   A new key applies the pure B2 kernel and persists the event row and
   the compare-and-swapped projection atomically — SQL CAS on the job
-  id, prior status, exact attempt count, and null-safe prior claim
-  token with rowcount one;
+  id, prior status, exact attempt count, null-safe prior lease owner,
+  claim token, and lease expiry with rowcount one;
 - ``events(job_id)`` returns the deterministic immutable typed read of
   the complete ordered ledger, strictly decoded and chain/head
   validated.
 
 B2 fencing stays exactly the kernel's: attempt-owned kinds need the
 exact current claim token and attempt, claim needs the full lease
-triple, expire is tokenless. There is no renewal/reclaim, lease
-extension, deadline scan/expiry policy, scheduler query, delete, or
-import/backfill in this slice — those belong to V3-02C3.
+triple, expire is tokenless. V3-02C3a adds the kernel's owned-lease
+renewal edge (``renew`` claimed -> claimed and running -> running)
+through the same atomic event/projection path with the CAS binding the
+exact prior owner, token, and lease expiry: ``BEGIN IMMEDIATE``
+serializes writers, so a later distinct-key renewal reloads the
+committed head and strictly extends the current lease, and the
+strengthened CAS is defense-in-depth — any unexpected projection
+mutation between the validated read and the swap fails closed and
+rolls the whole transaction back. There is no reclaim, expired-lease
+recovery, due/deadline scan or selection policy, scheduler query,
+delete, or import/backfill in this slice.
 """
 
 from __future__ import annotations
@@ -215,8 +224,9 @@ class JobRepository:
         typed fixed secret-safe conflict. A new key applies the pure
         kernel and persists the event row plus the compare-and-swapped
         projection in the one commit; the SQL CAS matches the job id,
-        prior status, exact attempt count, and null-safe prior claim
-        token, and any rowcount other than one is a typed conflict that
+        prior status, exact attempt count, and the null-safe prior
+        lease owner, claim token, and lease expiry, and any rowcount
+        other than one is a typed conflict that
         rolls everything back.
         """
         _require_text("job_id", job_id)
@@ -361,12 +371,22 @@ class JobRepository:
     ) -> None:
         """Swap the projection to the result snapshot under ownership.
 
-        The WHERE clause is the SQL half of the B2 fencing contract:
-        the job id, the prior status, the exact prior attempt count,
-        and the null-safe prior claim token (``IS`` compares NULL as a
-        value). Anything else having advanced the row first leaves
-        rowcount at zero and the whole transaction — event row included
-        — rolls back through the typed conflict.
+        The WHERE clause is the SQL half of the fencing contract: the
+        job id, the prior status, the exact prior attempt count, the
+        null-safe prior lease owner, claim token, and lease expiry
+        (``IS`` compares NULL as a value; the stored expiry text is the
+        same canonical spelling this module wrote, so text equality is
+        datetime equality). The caller's ``BEGIN IMMEDIATE`` serializes
+        writers, so an ordinary rival renewal never moves
+        ``lease_until`` between the validated read and this swap: a
+        later distinct-key renewal reloads the committed head and
+        strictly extends the current lease. The owner/token/expiry
+        binding is defense-in-depth for any unexpected projection
+        mutation between that read and this update — a renewal changes
+        neither status, attempt, nor token, so the exact owner and
+        expiry are the edges that detect a lease-only mutation. Any
+        rowcount other than one fails closed: the whole transaction —
+        event row included — rolls back through the typed conflict.
         """
         job = result.job
         classification = job.error_classification
@@ -378,7 +398,7 @@ class JobRepository:
                 output_hash = ?, error_class = ?, error_scope = ?,
                 runtime_ref = ?, started_at = ?, completed_at = ?
             WHERE job_id = ? AND status = ? AND attempt_count = ?
-              AND claim_token IS ?
+              AND lease_owner IS ? AND claim_token IS ? AND lease_until IS ?
             """,
             (
                 job.status.value,
@@ -404,7 +424,9 @@ class JobRepository:
                 current.identity.job_id,
                 current.status.value,
                 current.attempt_count,
+                current.lease_owner,
                 current.claim_token,
+                _format_optional_utc(current.lease_until),
             ),
         )
         if cursor.rowcount != 1:

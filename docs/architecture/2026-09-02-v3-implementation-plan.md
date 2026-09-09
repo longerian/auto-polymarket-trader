@@ -672,6 +672,43 @@ runtime, CLI, API, UI, V2 surface, or order semantics is added. The
 full contract and the recorded review evidence live in
 `docs/architecture/v3-contracts.md` (V3-02C2 section).
 
+V3-02C3a implements the first separately contracted V3-02C3 slice —
+owned lease renewal only — across the same isolated packages:
+`trader/jobs/job_transitions.py` gains exactly the `renew` kind and
+the two owned-lease same-status edges (claimed -> claimed, running ->
+running, the sole same-state transitions in the closed table), with a
+command carrying exactly the existing idempotency key, exact expected
+attempt count, occurrence time, and owner/token/expiry triple and no
+other evidence; requiring the exact current owner, token, and
+attempt, occurrence strictly before the current lease expiry and the
+hard deadline, a new lease strictly beyond the current one and no
+later than the deadline (occurrence at either boundary rejects, an
+equal new lease rejects, a new lease exactly at the deadline is
+allowed), changing exactly `lease_until` on success, proving the same
+occurrence-time and provenance evidence on direct result
+construction, and never inferring any retry from an error class or
+history. Persistence flows through the unchanged C2
+`apply_transition`/event authority — one full prior/command/result
+event plus the projection swap atomically, structural event schema
+stayed at v1, exact replay/conflict semantics unchanged — while the
+SQL compare-and-swap is strengthened to bind the exact prior status,
+attempt count, null-safe owner, token, and lease expiry: `BEGIN
+IMMEDIATE` serialization keeps a later distinct-key renewal reloading
+the committed head and strictly extending the current lease, and the
+strengthened binding is defense-in-depth that fails closed and rolls
+back atomically on any unexpected projection mutation between the
+validated read and the swap. The isolated store ledger
+bumps to exactly `(4, "job-lease-renewal-v1")` as an atomic
+capability-marker migration owning no table and changing no DDL
+shape: fresh cumulative v1-v4 initialization, exact transactional
+v3 -> v4 upgrade preserving every row, no-op v4 reopen, concurrent
+upgrade safety, and newer-ledger fencing of older binaries, with all
+C1/C2 isolation and corruption guards kept. The full contract lives
+in `docs/architecture/v3-contracts.md` (V3-02C3a section); no
+reclaim, expired-lease recovery, due/deadline scan or selection,
+scheduler/runtime, adapter, CLI/API/UI, worker policy, order or
+execution semantics, or V2 surface is added.
+
 ### 4.5 Agent boundary
 
 Proposed package: `trader/agents/`.
