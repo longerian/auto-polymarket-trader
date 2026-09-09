@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-07T13:12:00Z",
-  "note": "2026-09-07 run: drained 3 oldest pending (3791921/3789622/3791987, all execution_of_known_risk); enqueued 4 new error markets from 9/6 late resolutions; pending=11.",
+  "updated_at": "2026-09-08T13:05:00Z",
+  "note": "2026-09-08 run: drained 3 oldest pending (3791994/3791943/3791912, all execution_of_known_risk; post-match sources premierleague.com/ESPN/Sky/AS/Le Télégramme); 9/7-9/8 window resolutions (3861679 Cagliari-Lecce, 3868710 Elche-Real Sociedad) both all-hit, no new error markets; pending=8.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -99,24 +99,30 @@
       "date": "2026-09-05",
       "class": "execution_of_known_risk",
       "note": "picked home 0.52; 3-4 (sportschau.de official-adjacent ARD report, zeit.de). Bolin 11'/44', Scally 3-2, then Krattenmacher 66'/90+2 + Keidel 80' comeback; 'krasse Fehlentscheidung' throw-in controversy. Pre-match contrary_case explicitly flagged Elversberg fearless fast-transition (just beat Leverkusen), Gladbach fragile defense missing 3 defenders -> known promoted-side momentum risk landed; no missing signal"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3791994",
       "match": "Brighton vs Leeds",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "picked home medium; 1-1. Post-match premierleague.com official report (https://www.premierleague.com/en/match/2645217/brighton-and-hove-albion-vs-leeds-united) + ESPN 401879290: Bogle 15' tapped in off Tanaka centre, sustained Leeds pressure, Tanaka disallowed offside goal, Vuskovic 71' unmarked header equalizer, Gross miscued point-blank late. Pre-match contrary_case explicitly flagged Brighton availability collapse (Mitoma/Minteh/Ferguson/Tzimas/Hinshelwood/Wieffer out, Rutter/Ayari doubtful) blunting the attack -> known injury risk landed; Leeds organized/unbeaten also pre-flagged; no missing signal"
     },
     {
       "market_id": "3791943",
       "match": "Fulham vs Crystal Palace",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "picked home medium; 2-3. Post-match ESPN 401879289 + Sky Sports + AS USA minute-by-minute: King 11' (deflected off Canvot), Kamada goal VAR-overturned offside, Mitchell 35' equalizer, Palace comeback win; ESPN: 'Fulham will be shocked not to walk away with three points given the chances' - conversion variance within an away win. Pre-match contrary_case explicitly listed H2H Palace won 4 of last 6 + Fulham 0 wins under Arbeloa/0-for-season -> known H2H/decay risk landed; no missing signal"
     },
     {
       "market_id": "3791912",
       "match": "Lens vs Lorient",
-      "date": "2026-09-05"
-    },
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "picked home medium; 0-1. Post-match Le Télégramme (https://www.letelegramme.fr/sports/football/fc-lorient/le-resume-du-succes-surprise-du-fc-lorient-a-lens-7111390.php) + ESPN 401876473: Koné 54' winner, Sagnan red card 90'+2, Lorient low-block away smash-and-grab at Bollaert. Pre-match contrary_case explicitly listed last H2H Lorient 2-1 upset (2026-03-14) + Lens just lost to Strasbourg + long injury list -> known upset risk landed; no missing signal"
+    }
+  ],
+  "pending": [
     {
       "market_id": "3792005",
       "match": "Schalke vs Bayern",
