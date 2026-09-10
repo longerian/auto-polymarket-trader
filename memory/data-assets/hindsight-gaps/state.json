@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-08T13:05:00Z",
-  "note": "2026-09-08 run: drained 3 oldest pending (3791994/3791943/3791912, all execution_of_known_risk; post-match sources premierleague.com/ESPN/Sky/AS/Le Télégramme); 9/7-9/8 window resolutions (3861679 Cagliari-Lecce, 3868710 Elche-Real Sociedad) both all-hit, no new error markets; pending=8.",
+  "updated_at": "2026-09-09T13:10:00Z",
+  "note": "2026-09-09 run: drained 3 oldest pending (3792005 match_variance, 3792016/3791959 execution_of_known_risk; post-match sources ESPN/premierleague.com/Sky/AS USA/beIN/transfermarkt/bavarianfootballworks/Sports Chosun); 9/8 UCL resolutions (3977528/3977525/3977521) research ranking[0] all matched winning outcome, no new error markets; pending=5.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -120,24 +120,30 @@
       "date": "2026-09-05",
       "class": "execution_of_known_risk",
       "note": "picked home medium; 0-1. Post-match Le Télégramme (https://www.letelegramme.fr/sports/football/fc-lorient/le-resume-du-succes-surprise-du-fc-lorient-a-lens-7111390.php) + ESPN 401876473: Koné 54' winner, Sagnan red card 90'+2, Lorient low-block away smash-and-grab at Bollaert. Pre-match contrary_case explicitly listed last H2H Lorient 2-1 upset (2026-03-14) + Lens just lost to Strasbourg + long injury list -> known upset risk landed; no missing signal"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3792005",
       "match": "Schalke vs Bayern",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "match_variance",
+      "note": "T2 pick away (high). 0-0 (ESPN 401884801, ESPN news 49838809, bavarianfootballworks 252630, Sports Chosun). Karius MOTM 5 saves incl 87' Kane denial; Bayern 83% possession, one-v-ones missed; first Bundesliga goalless game since Feb 2025, scoring streak 47 ended. Kompany benched Kane+Olise (Musiala also sub after seizure-related return); pre-match evidence already noted rotation lineup + Musiala/Gnabry out in contrary_case, but decisive driver was Karius heroics/conversion variance -> match_variance; no missing signal."
     },
     {
       "market_id": "3792016",
       "match": "Hull vs Aston Villa",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "T2 pick away (low). 0-0 (premierleague.com 2645220, ESPN 401878781, Sky Sports, AS USA). Villa first SOT of season, spurned big chances (Buendia over the top from Hemings cutback, Barkley scuffed, Jackson header); Hull unbeaten 3 clean sheets, Belloumi crossbar. Pre-match contrary_case explicitly listed Hull compact back five/zero conceded/sold-out MKM, Villa 0 goals + absences + Brugge CL rotation risk; Sports Mole model near-even 36/25.5/38.5 -> known risk landed; no missing signal."
     },
     {
       "market_id": "3791959",
       "match": "Nice vs Le Mans",
-      "date": "2026-09-05"
-    },
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "T24 pick home (medium). 1-1 (ESPN 401876470, beIN highlights, transfermarkt 4894923, The Athletic). Bourabaa 13' long-range rocket, Wahi equalizer (Nice first league goal), Mafouta hit post 86'; xG 1.05-1.27. Pre-match contrary_case explicitly scripted this exact scenario: Nice goal drought persisting -> low-scoring draw or smash-and-grab, away-or-draw majority; Le Mans scoring form flagged -> known risk landed; no missing signal."
+    }
+  ],
+  "pending": [
     {
       "market_id": "3796631",
       "match": "Villarreal vs Deportivo",
