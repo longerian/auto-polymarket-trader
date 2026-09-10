@@ -188,6 +188,7 @@ def _project_groups(storage: Any) -> dict[tuple[str | None, str], dict[str, Any]
         LEFT JOIN strategy_results
           ON strategy_results.strategy_id = orders.strategy_id
         WHERE order_fills.status = 'confirmed'
+          AND orders.status != 'PAPER'
         ORDER BY order_fills.id
         """
     ).fetchall()
