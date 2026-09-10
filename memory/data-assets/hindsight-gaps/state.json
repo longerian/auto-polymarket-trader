@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-09T13:10:00Z",
-  "note": "2026-09-09 run: drained 3 oldest pending (3792005 match_variance, 3792016/3791959 execution_of_known_risk; post-match sources ESPN/premierleague.com/Sky/AS USA/beIN/transfermarkt/bavarianfootballworks/Sports Chosun); 9/8 UCL resolutions (3977528/3977525/3977521) research ranking[0] all matched winning outcome, no new error markets; pending=5.",
+  "updated_at": "2026-09-10T13:15:00Z",
+  "note": "2026-09-10 run: drained 3 oldest pending (3796631/3829888/3829936, all execution_of_known_risk; post-match sources ESPN + Bundesliga official + NBC); 9/9-9/10 UCL resolutions (3977532/3977536/3977540/3977546/3977549/3977543) research ranking[0] all matched winning outcome, no new error markets; pending=2.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -141,24 +141,30 @@
       "date": "2026-09-05",
       "class": "execution_of_known_risk",
       "note": "T24 pick home (medium). 1-1 (ESPN 401876470, beIN highlights, transfermarkt 4894923, The Athletic). Bourabaa 13' long-range rocket, Wahi equalizer (Nice first league goal), Mafouta hit post 86'; xG 1.05-1.27. Pre-match contrary_case explicitly scripted this exact scenario: Nice goal drought persisting -> low-scoring draw or smash-and-grab, away-or-draw majority; Le Mans scoring form flagged -> known risk landed; no missing signal."
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3796631",
       "match": "Villarreal vs Deportivo",
-      "date": "2026-09-05"
+      "date": "2026-09-05",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.55; result 2-3 (ESPN 401882887). Deportivo came from behind twice, Aubameyang late winner. Pre-match contrary_case explicitly scripted Deportivo unbeaten + Aubameyang scoring in all 3 + low-block counter frustrating winless Villarreal -> known risk landed; no missing signal"
     },
     {
       "market_id": "3829888",
       "match": "Everton vs Manchester United",
-      "date": "2026-09-06"
+      "date": "2026-09-06",
+      "class": "execution_of_known_risk",
+      "note": "pick away 0.45 (Man Utd); result 2-2 (ESPN 401879291, NBC highlights). Mbeumo 46' opener, George 83' eq, Sesko 88', Maitland-Niles 96' debut screamer equalizer. Pre-match contrary_case explicitly listed Everton unbeaten + best defense + home new stadium + United 5 absences -> known draw/away risk landed; late stoppage-time strike is variance within scripted risk; no missing signal"
     },
     {
       "market_id": "3829936",
       "match": "Eintracht Frankfurt vs Augsburg",
-      "date": "2026-09-06"
-    },
+      "date": "2026-09-06",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.45; result 1-4 (ESPN 401884805, Bundesliga official highlights). Burkardt 6' opener then collapse: Ibrahimovic 46', Fellhauer 47', Claude-Maurice 65', Rieder 89'. Frankfurt xG 1.87-1.29 + 60% poss but defensive fragility (conceded 3 at Union MD1, Koch injury) was explicitly in pre-match contrary_case -> known risk landed; no missing signal"
+    }
+  ],
+  "pending": [
     {
       "market_id": "3825449",
       "match": "Bologna vs Sassuolo",
