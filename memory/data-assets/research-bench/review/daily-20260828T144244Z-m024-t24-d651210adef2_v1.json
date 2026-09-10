@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m024-t24-d651210adef2",
+    "judges": [
+      {
+        "judge_id": "polymarket-judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-1-football-whispers",
+          "evidence-2-sports-mole"
+        ]
+      },
+      {
+        "judge_id": "polymarket-judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-1-football-whispers",
+          "evidence-2-sports-mole"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260828T000518Z-m027",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-sportbet-one",
+      "evidence-2-black-white-read-all-over-sb-nation",
+      "evidence-3-yahoo-sports-football-italia-liveblog",
+      "evidence-4-transfermarkt-football-italia",
+      "evidence-5-wincomparator-footballpredictions"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

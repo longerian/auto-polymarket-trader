@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m020-t24-47ae7827b44b",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-odds-aggregation",
+    "evidence-1-tips-gg-odds-comparison",
+    "evidence-3-opta-analyst-rg-org-season-previews",
+    "evidence-2-sportskeeda-match-preview"
+  ],
+  "rationale": "Multiple independent odds aggregations cross-confirm home favourite with no book disagreement (e0-e1); Opta supercomputer relegation data anchors the structural gap (e3); form/h2h context acknowledged (e2,e4). Limitations honestly stated with a genuine contrary case; ranking is evidence-consistent and calibrated with draw kept live. Only minor gaps: thin samples and no lineup sheet.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:6eb00528-f8e8-41b9-b52e-abb5e641a8ab",
+    "run_id": "ec656dcc-196f-478b-96dd-d6f30c79988d",
+    "model": "zai/glm-5.2"
+  }
+}

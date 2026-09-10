@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m017-t24-47ae7827b44b",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-goonersguide-odds-comparison",
+    "evidence-3-rotowire"
+  ],
+  "rationale": "Two independent oddsmakers (consensus books + DraftKings) converge on ~70% home implied, corroborating ranking home>draw>away. Limitations honestly flagged (season opener, no direct Polymarket query, lineup doubt). Minor gap: summary cites H2H/league-position stats not tied to evidence IDs, slightly weakening traceability, but core ranking rests on solid priced evidence. No red flags.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:dd78af56-6f52-416b-b284-b76790f36d76",
+    "run_id": "d986de44-f500-4c6d-bf31-8e4c2ab347ae",
+    "model": "zai/glm-5.2"
+  }
+}

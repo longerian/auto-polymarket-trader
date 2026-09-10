@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m008-t24-b2673dd53c48",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-odds-aggregation"
+  ],
+  "rationale": "Single evidence item is a fresh (T-33min pre-cutoff) bookmaker aggregation giving explicit prices (~1.44 Inter) and implied probabilities consistent with the stated away>draw>home ranking. Reasoning acknowledges contrary case, limitations, and xG corroboration in summary. Weaknesses: only one source, no primary orderbook, uncorroborated xG/injury claims — but nothing misleading; adequate for medium-confidence CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:44eda992-5ce1-4bfd-9fab-e3719ad5c286",
+    "run_id": "faae0037-866c-45cd-b3b3-23791ff16081",
+    "model": "zai/glm-5.2"
+  }
+}

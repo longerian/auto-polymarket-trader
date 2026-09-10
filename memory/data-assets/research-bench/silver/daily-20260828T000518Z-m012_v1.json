@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260828T000518Z-m012",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.8,
+    "material_evidence_ids": [
+      "evidence-0-robinhood-prediction-markets",
+      "evidence-2-reuters",
+      "evidence-3-fox-sports-gooners-guide-bulinews",
+      "evidence-4-bundesliga-com-official-preview-get-german-football-news",
+      "evidence-5-the-athletic-injury-report-transfermarkt",
+      "evidence-7-wincomparator-statistical-preview"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

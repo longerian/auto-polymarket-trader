@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m017",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-goonersguide-odds-comparison",
+    "evidence-3-rotowire"
+  ],
+  "rationale": "Two independent, dated bookmaker sources (aggregate odds comparison + DraftKings) converge on ~70% home implied with no-vig figures, directly supporting the home>draw>away ranking. Contrary case and limitations (season-opener sample, inferred market consistency, late team news) are candidly disclosed. No overreach beyond evidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:365820a5-2b04-4e54-8729-f6238b5cbef5",
+    "run_id": "e0bc3c76-9a94-46aa-81ed-67bd087551dd",
+    "model": "zai/glm-5.2"
+  }
+}

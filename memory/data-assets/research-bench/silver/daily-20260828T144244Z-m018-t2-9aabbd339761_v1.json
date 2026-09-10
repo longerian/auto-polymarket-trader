@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m018-t2-9aabbd339761",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.8,
+    "material_evidence_ids": [
+      "evidence-0-evening-standard-de-zerbi",
+      "evidence-1-rotowire-jaissle",
+      "evidence-2-yahoo-sports-pa-media-match-preview",
+      "evidence-3-yahoo-sports-pa-media-match-preview"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

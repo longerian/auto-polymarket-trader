@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-la-gazzetta-dello-sport-probabili-formazioni-2026-08-28-05-19",
+      "evidence-1-tuttosport",
+      "evidence-2-eurosport-italia-opta",
+      "evidence-3-sports-mole-match-guide",
+      "evidence-4-sports-mole"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

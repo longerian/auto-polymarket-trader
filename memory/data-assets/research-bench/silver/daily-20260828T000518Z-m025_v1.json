@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260828T000518Z-m025",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.8,
+    "material_evidence_ids": [
+      "evidence-0-uefa-com",
+      "evidence-1-sofascore",
+      "evidence-2-espn"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

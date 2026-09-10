@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m003-t24-b2673dd53c48",
+  "judge_id": "polymarket-judge-a",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-2-ratingbet"
+  ],
+  "rationale": "Only one material evidence item (35-tip aggregation, single bookmaker-affiliated source, small sample) supporting the home>draw>away ranking. Reasoning transparently flags MD1 sample sparsity and thin Polymarket volume, and contrary case is acknowledged, which mitigates overconfidence. Weak sourcing and low-conviction favourite warrant WATCH rather than CLEAR; no fabrication or hindsight detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:recovered-5a742764",
+    "run_id": "recovered-2026-09-10-5a742764",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-la-gazzetta-dello-sport-probabili-formazioni-2026-08-28-05-19",
+    "evidence-1-tuttosport",
+    "evidence-2-eurosport-italia-opta",
+    "evidence-3-sports-mole-match-guide",
+    "evidence-4-sports-mole"
+  ],
+  "rationale": "Five dated, reputable sources (Gazzetta, Tuttosport, Opta/Eurosport, Sports Mole) converge on home win with squad, H2H, and model support. Limitations honestly flagged: independent model (~42%) well below market 65-70%, rotation ballottaggio, and contrary draw case addressed. Minor source friction on injury lists is reconcilable (non-starters vs matchday squad). Reasoning adequate; no hindsight leakage detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:c0d6868d-3af3-428c-97d9-f09e03df7b94",
+    "run_id": "4182e510-3bcb-41d6-8ac7-22d34d4b45d4",
+    "model": "zai/glm-5.2"
+  }
+}

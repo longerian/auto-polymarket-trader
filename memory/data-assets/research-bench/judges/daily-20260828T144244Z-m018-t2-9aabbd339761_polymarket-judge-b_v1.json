@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m018-t2-9aabbd339761",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-evening-standard-de-zerbi",
+    "evidence-1-rotowire-jaissle",
+    "evidence-2-yahoo-sports-pa-media-match-preview",
+    "evidence-3-yahoo-sports-pa-media-match-preview"
+  ],
+  "rationale": "Evidence is specific, sourced (presser-cited injury news, PA wire, RotoWire) and pre-cutoff. Ranking home>away>draw is supported: Newcastle absence-type injuries plus structural away weakness vs Spurs recovery-type returns. Contrary case (Brentford loss, H2H) is acknowledged, justifying medium not high confidence; lineup-refresh limitation explicitly flagged. Reasoning consistent with market. No hindsight or fabrication signals.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f8d4fd0c-167e-487a-afda-071e90d938b1",
+    "run_id": "d1198129-1a28-4eb7-aec8-62942e66f46b",
+    "model": "zai/glm-5.2"
+  }
+}

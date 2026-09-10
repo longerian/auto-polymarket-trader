@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260829T000519Z-m009-t24-b2673dd53c48",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+      "evidence-2-as-diario-as-espn",
+      "evidence-4-squawka-match-preview"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

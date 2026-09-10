@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T000518Z-m004",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-ratingbet-odds-tables",
+    "evidence-2-whoscored-statistical-preview",
+    "evidence-3-ratingbet-expert-analysis",
+    "evidence-4-fotmob-predicted-lineups-injuries-sportsgambler"
+  ],
+  "rationale": "Odds tables across six books, H2H record, and opponent form give convergent pre-cutoff evidence for home>draw>away. Limits are honestly flagged: predicted lineups, Leao uncertainty, one-match sample. Ranking is ordinal and market-aligned with a prudent haircut for Milan injuries; no overreach to exact probabilities.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4e0d474e-563f-48ee-8411-9112363a86b8",
+    "run_id": "d23e430b-ffa1-44a8-b0a0-e3808a1a6259",
+    "model": "zai/glm-5.2"
+  }
+}

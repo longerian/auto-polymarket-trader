@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260828T000518Z-m027",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sportbet-one",
+    "evidence-2-black-white-read-all-over-sb-nation",
+    "evidence-3-yahoo-sports-football-italia-liveblog",
+    "evidence-4-transfermarkt-football-italia",
+    "evidence-5-wincomparator-footballpredictions"
+  ],
+  "rationale": "Evidence base is strong: current bookmaker odds, both teams' MD1 match reports, key injury news (Yildiz/Gatti), and an independent statistical model. Sources are mainstream/reliable. Reasoning acknowledges contrary case (Yildiz loss, conservative model 60.4% vs ~80% implied) and estimates slightly below consensus without overreach. Limitations honestly stated. No red flags; quality meets bar.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:d52d8ac7-61b4-4f34-a31c-5e249b4477f2",
+    "run_id": "db559a0d-e88a-43a9-999d-2d4bb7c3b8f6",
+    "model": "zai/glm-5.2"
+  }
+}

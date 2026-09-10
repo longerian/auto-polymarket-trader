@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m009",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+    "evidence-2-as-diario-as-espn",
+    "evidence-4-squawka-match-preview"
+  ],
+  "rationale": "Three independent, dated, corroborating sources: bookmaker odds (quantitative favorite signal), recent form (Lazio won, Genoa goalless), and injury news (three Genoa attackers out). Ranking home>draw>away follows directly from evidence. Contrary case honestly acknowledged and priced (~25% draw). Limitations disclosed. Minor source discrepancy on opener opponent is immaterial to ranking. Reasoning adequate; no vetoes.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:198b7429-6cc5-41d5-9a33-fd98b2e38ad7",
+    "run_id": "d7dbda65-35b4-43b2-a9ee-d2b7944ec8f3",
+    "model": "zai/glm-5.2"
+  }
+}

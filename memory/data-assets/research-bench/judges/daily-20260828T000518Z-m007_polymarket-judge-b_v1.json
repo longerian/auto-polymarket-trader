@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T000518Z-m007",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-oddschecker-aggregating-fanduel-draftkings-bet365-betmgm-caesars-fanatics",
+    "evidence-1-bbc-sport",
+    "evidence-2-espn-the-guardian",
+    "evidence-3-sports-mole-premier-injuries"
+  ],
+  "rationale": "Five sourced, dated, pre-cutoff items from reliable outlets (book consensus, BBC, ESPN/Guardian, injury reports). Ranking matches market; contrary case honestly weighed (transition, defensive absences, small samples). Limitations acknowledged. Minor deductions: tiny competitive sample, fluid Forest XI, preview picks (evidence-4) are low-value tipster content. Adequate reasoning, no vetoes.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4075da9f-7060-4c96-bfcb-76c69a3dd461",
+    "run_id": "2a458749-81b4-4c1f-93f4-c3c1ee7a64ce",
+    "model": "zai/glm-5.2"
+  }
+}

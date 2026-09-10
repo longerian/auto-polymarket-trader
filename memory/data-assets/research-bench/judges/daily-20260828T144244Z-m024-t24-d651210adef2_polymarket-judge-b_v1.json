@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m024-t24-d651210adef2",
+  "judge_id": "polymarket-judge-b",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-1-football-whispers",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "Only two sources: one moderate-reliability commercial tipping site carrying the core win claim, plus a factual-but-thin MD1 draw note that neither strongly supports nor discriminates the home pick. Reasoning (fixture history + home advantage) is coherent and market-aligned, but key claims rest on a low-quality source and acknowledged thin samples. Adequate, not robust — WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:25bd406e-1b4b-43b2-9970-f46eebc1e6f7",
+    "run_id": "recovered-2026-09-10-ce070919",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "case_id": "daily-20260829T000519Z-m003",
+    "judges": [
+      {
+        "judge_id": "polymarket-judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-2-ratingbet"
+        ]
+      },
+      {
+        "judge_id": "polymarket-judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-2-ratingbet"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

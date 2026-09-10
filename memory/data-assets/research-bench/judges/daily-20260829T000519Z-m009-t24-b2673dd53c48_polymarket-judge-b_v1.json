@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m009-t24-b2673dd53c48",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+    "evidence-2-as-diario-as-espn",
+    "evidence-4-squawka-match-preview"
+  ],
+  "rationale": "Well-sourced packet: bookmaker odds (quantitative anchor), form from reputable outlets, and injury news align coherently. Contrary case honestly weighs pick'em pricing and opponent strength. Minor weakness: one-matchday sample and a factual discrepancy on Lazio's opener opponent, but these are disclosed and immaterial to the home>draw>away ranking. Reasoning adequate, sources reliable, no red flags.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5bf48343-4262-40e3-929c-0ef5bc8272b9",
+    "run_id": "6cd7b6bc-7ff6-4af3-9d87-76c69b8763be",
+    "model": "zai/glm-5.2"
+  }
+}

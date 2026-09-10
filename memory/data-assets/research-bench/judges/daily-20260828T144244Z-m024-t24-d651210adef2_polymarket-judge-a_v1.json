@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m024-t24-d651210adef2",
+  "judge_id": "polymarket-judge-a",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-1-football-whispers",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "Only two evidence items: a moderate-reliability commercial tip (4/5 Lorient) and a basic MD1 form fact (both 0-0). No independent tactical/injury/squad data; fixture-history claim uncited. Ranking is plausible and market-aligned, but evidentiary basis is thin, so WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:898d7c26-d78c-4d7e-a9a7-ead9bc4e10d0",
+    "run_id": "recovered-2026-09-10-eba32e43",
+    "model": "zai/glm-5.2"
+  }
+}

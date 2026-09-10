@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T000518Z-m025",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-uefa-com",
+    "evidence-1-sofascore",
+    "evidence-2-espn"
+  ],
+  "rationale": "Evidence is dated, specific, and triangulated across UEFA/Sofascore/ESPN. Material UCL elimination (Aug 26) factored into trimmed confidence; xG caveats disclosed; contrary case articulated. Market sources cross-checked. Limitations (thin matchday sample, lineup uncertainty) honestly stated rather than papered over. Ranking logically follows evidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:9dc15140-1a64-42c4-8ca1-f7df77368ea5",
+    "run_id": "2a67d4c8-e316-4795-a52e-d95f13dddb05",
+    "model": "zai/glm-5.2"
+  }
+}

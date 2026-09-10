@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m024-t24-47ae7827b44b",
+  "judge_id": "polymarket-judge-a",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-1-football-whispers",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "Reasoning is coherent and limitation-aware: home>draw>away matches market, contrary case acknowledged. But evidence base is thin — one moderate-reliability commercial tipping site plus a basic MD1 fact; no independent stats (xG, form, injuries). Conclusion is plausible but under-evidenced; not veto-worthy since no red flags, just shallow support. Watch, don't clear.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9a72a65a-5e6a-45e5-a509-b31cb0720e02",
+    "run_id": "recovered-2026-09-10-cf8e998c",
+    "model": "zai/glm-5.2"
+  }
+}

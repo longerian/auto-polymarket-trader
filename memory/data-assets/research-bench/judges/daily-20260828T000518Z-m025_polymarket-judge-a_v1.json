@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T000518Z-m025",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-uefa-com",
+    "evidence-1-sofascore",
+    "evidence-2-espn"
+  ],
+  "rationale": "Three distinct, dated, on-point sources (UEFA/Sofascore/ESPN) with quantified xG data. Reasoning is honest: flags Lyon's xG overperformance, UCL-exit fatigue/morale risk, and thin one-matchday sample. Limitations and contrary case explicitly stated; ranking trimmed to medium with market triangulation. No overclaiming, no hindsight, no veto triggers.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cb969aa2-8271-4452-951d-8e0f4a4b3a88",
+    "run_id": "e157bbe9-e845-4f68-bcd3-07d2af205e22",
+    "model": "zai/glm-5.2"
+  }
+}

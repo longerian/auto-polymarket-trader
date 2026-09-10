@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T000518Z-m007",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-oddschecker-aggregating-fanduel-draftkings-bet365-betmgm-caesars-fanatics",
+    "evidence-2-espn-the-guardian",
+    "evidence-3-sports-mole-premier-injuries"
+  ],
+  "rationale": "Evidence is well-sourced and triangulated: multi-book odds consensus anchors the ranking, corroborated by team form reports and concrete injury lists from named outlets. Reasoning acknowledges the contrary case (transition, small samples) and shades Liverpool below book-implied rather than blindly following market. Limitations honestly stated; no unverified claims or hindsight leakage. Minor deduction for tiny 1-match samples and provenance caveat, but adequate for a medium-confidence CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:0d8f8ffb-8a40-4936-b1d4-dba04398e96d",
+    "run_id": "e2254cde-4929-457f-b6d9-5f17900169e3",
+    "model": "zai/glm-5.2"
+  }
+}

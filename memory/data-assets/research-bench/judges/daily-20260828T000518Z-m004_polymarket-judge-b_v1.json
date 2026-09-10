@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T000518Z-m004",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-ratingbet-odds-tables",
+    "evidence-2-whoscored-statistical-preview",
+    "evidence-3-ratingbet-expert-analysis",
+    "evidence-4-fotmob-predicted-lineups-injuries-sportsgambler"
+  ],
+  "rationale": "Odds consensus across six books, H2H record, and Venezia's goalless opening loss strongly support home>draw>away. Research properly acknowledges material counterweight (Milan attack depletion) and applies a modest haircut rather than overstating. Limitations are candidly disclosed. Sources are mainstream previews with consistent pub dates near cutoff; no hindsight contamination detected; no veto triggers.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:51b56945-45a9-4dfd-a4f7-c64191bdb05d",
+    "run_id": "a2dd9eeb-9829-486a-96c1-4285ab6fa5c5",
+    "model": "zai/glm-5.2"
+  }
+}

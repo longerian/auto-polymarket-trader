@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m018-t2-9aabbd339761",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-evening-standard-de-zerbi",
+    "evidence-1-rotowire-jaissle",
+    "evidence-2-yahoo-sports-pa-media-match-preview",
+    "evidence-3-yahoo-sports-pa-media-match-preview"
+  ],
+  "rationale": "Evidence is dated, attributed to named outlets and manager pressers, distinguishes recovery-type vs out absences, includes quantitative away-weakness stats and an explicit contrary case. Confidence capped at medium per missing lineups, matching limitations. Ranking aligns with market; reasoning adequate, no hindsight signals.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b566288d-caed-499f-b914-b8bf7281b8c3",
+    "run_id": "recovered-2026-09-10-bc19a786",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m008",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-odds-aggregation"
+  ],
+  "rationale": "Single but solid evidence: convergent bookmaker odds (~1.44 Inter) providing quantitative probability estimates, published pre-cutoff (2026-08-28T23:39Z). Limitations honestly disclosed (1-round form, no live orderbook, lineup uncertainty), contrary case explicitly considered with tail risks. Odds aggregation is a reliable basis for market-consistent ranking; reasoning adequate. Only minor deduction: no primary/xG data in evidence itself despite summary citing it.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:3a1d992a-42f9-458d-8df7-2c5902a678c5",
+    "run_id": "6bea83ea-6e01-41be-ae2e-d735166066ec",
+    "model": "zai/glm-5.2"
+  }
+}

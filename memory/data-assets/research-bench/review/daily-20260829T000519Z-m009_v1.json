@@ -1,0 +1,28 @@
+[
+  {
+    "case_id": "daily-20260829T000519Z-m009",
+    "judges": [
+      {
+        "judge_id": "polymarket-judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+          "evidence-2-as-diario-as-espn",
+          "evidence-4-squawka-match-preview"
+        ]
+      },
+      {
+        "judge_id": "polymarket-judge-b",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+          "evidence-2-as-diario-as-espn",
+          "evidence-4-squawka-match-preview"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

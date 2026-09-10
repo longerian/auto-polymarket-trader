@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T000518Z-m012",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-robinhood-prediction-markets",
+    "evidence-3-fox-sports-gooners-guide-bulinews",
+    "evidence-5-the-athletic-injury-report-transfermarkt",
+    "evidence-2-reuters"
+  ],
+  "rationale": "Six diverse, dated, credible sources (Reuters, Athletic, official preview, market prices) covering squad value gap, form, injuries, and promotion context. Ranking aligns with triangulated market. Contrary case and variance explicitly acknowledged with appropriately hedged medium confidence; outlier source flagged as noise. Reasoning adequate; no hindsight contamination detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:b0d968f4-be1d-4665-8a3d-f9475827a377",
+    "run_id": "846b7852-e437-40ae-a590-e6bd81dbb343",
+    "model": "zai/glm-5.2"
+  }
+}

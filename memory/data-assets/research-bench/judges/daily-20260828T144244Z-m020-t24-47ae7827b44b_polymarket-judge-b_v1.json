@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m020-t24-47ae7827b44b",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-mightytips-odds-aggregation",
+    "evidence-1-tips-gg-odds-comparison",
+    "evidence-3-opta-analyst-rg-org-season-previews",
+    "evidence-2-sportskeeda-match-preview"
+  ],
+  "rationale": "Multiple independent, cross-consistent odds sources establish the favourite (~59% home); Opta supercomputer and bookmaker relegation lines give reliable structural evidence on the quality gap; match previews add current-form context including the 4-0 Roma loss. Reasoning acknowledges limitations (one round, no lineups, new-manager transition) and a genuine contrary case. H2H item is weakest (pundit anecdote) but non-load-bearing. No hindsight, no overreach; conclusion matches evidence strength with medium confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:027c6980-eb14-41d4-9d36-d77953457573",
+    "run_id": "7b8232a2-03ee-420a-b6a6-d25274231294",
+    "model": "zai/glm-5.2"
+  }
+}

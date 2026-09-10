@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m009",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+    "evidence-2-as-diario-as-espn",
+    "evidence-4-squawka-match-preview"
+  ],
+  "rationale": "Three independent, timely sources (odds board, match report, injury preview) triangulate: market prices Lazio favourite (~50-55%), form and H2H align, Genoa attack depleted. Contrary case honestly noted including pick'em-adjacent pricing and small sample. Limitations (one MW old, no lineups, opponent discrepancy) disclosed but non-fatal; ranking home>draw>away matches market. Reasoning adequate for medium confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:2b60216a-8774-4a6e-9df9-5b228ddc10eb",
+    "run_id": "aeae2073-7210-49b7-aa61-c172799eb30e",
+    "model": "zai/glm-5.2"
+  }
+}

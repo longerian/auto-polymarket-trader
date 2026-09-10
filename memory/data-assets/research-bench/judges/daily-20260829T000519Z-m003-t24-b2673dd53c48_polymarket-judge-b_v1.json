@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m003-t24-b2673dd53c48",
+  "judge_id": "polymarket-judge-b",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-2-ratingbet"
+  ],
+  "rationale": "Single tipster-aggregation source with small sample (35 tips) is weak evidentiary support; claims of home strength and Schalke squad continuity appear in summary/contrary_case without cited evidence items. Reasoning is internally consistent and acknowledges limitations (MD1 sample gap, thin volume), but the evidence base is too thin for CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:recovered-47599ab0",
+    "run_id": "recovered-2026-09-10-47599ab0",
+    "model": "zai/glm-5.2"
+  }
+}

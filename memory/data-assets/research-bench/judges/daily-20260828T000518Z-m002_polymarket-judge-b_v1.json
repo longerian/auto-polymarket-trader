@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T000518Z-m002",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.9,
+  "material_evidence_ids": [
+    "evidence-0-sportsgambler-aggregated-bookmaker-odds-corroborated-by-forebet-and-bavarian-football-works",
+    "evidence-2-yahoo-sports-kompany-pre-match-press-conference",
+    "evidence-3-goal-com-bundesliga-preview-get-german-football-news-season-preview",
+    "evidence-4-yahoo-sports-playmakerstats-preview-bulinews-onefootball"
+  ],
+  "rationale": "Multiple independent sources corroborate odds and team news; injury/suspension specifics (Musiala, Gnabry, Seimen) from named outlets; H2H and streak data support home>draw>away. Limitations honestly noted (unconfirmed XIs, market proxy). Reasoning adequate; no hindsight; no vetoes.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5b8a4a5b-224b-4b18-838b-014fe988c164",
+    "run_id": "7281922f-89f6-4eeb-80ff-e56a8b2a7289",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m008-t24-b2673dd53c48",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-odds-aggregation"
+  ],
+  "rationale": "Single odds-aggregation source is thin, but bookmaker prices are a reliable, verifiable signal and align with xG figures cited in the summary. Reasoning is sound: ranking away>draw>home with medium confidence and no vetoes is proportionate. Limitations (no live orderbook, unconfirmed lineup, 1-round form) are candidly disclosed; contrary case is fairly noted without overreach.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:eca4801f-206d-4bb9-a307-e1ceea32641c",
+    "run_id": "6664a7f8-2ad0-4b5b-b4c5-680352ed8767",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m003",
+  "judge_id": "polymarket-judge-a",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-2-ratingbet"
+  ],
+  "rationale": "Single evidence item from small-sample tipster aggregation (35 tips) is weak support; many cited stats (clean sheets, squad retention, cup performance) appear in summary/contrary_case without linked evidence IDs. Directional reasoning is coherent and market-aligned, but thin Polymarket volume and MD1 uncertainty warrant WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:7ee47d79-7bf7-4f39-aca9-d6007e7350e4",
+    "run_id": "cbb5cd55-8852-4e1b-a5e6-8472de37745f",
+    "model": "zai/glm-5.2"
+  }
+}

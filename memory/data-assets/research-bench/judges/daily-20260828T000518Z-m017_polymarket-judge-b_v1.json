@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T000518Z-m017",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-bvb-de-official-club-news-kovac-press-conference",
+    "evidence-5-bundesliga-com-official-league-match-report"
+  ],
+  "rationale": "Evidence comes from official club presser and league match report — high reliability, directly material to team news and H2H. Reasoning correctly weights squad quality, injuries, and form, honestly flags limitations (season opener, HSV injuries unconfirmed, no direct book read), and tempering own estimate below market rather than claiming edge. Contrary case acknowledged. No gaps rising to WATCH/VETO level.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:10e88c0f-8302-4ffd-acdb-934c80f8be54",
+    "run_id": "d7ae7e6f-1f0c-48ab-8251-2f07180538d4",
+    "model": "zai/glm-5.2"
+  }
+}

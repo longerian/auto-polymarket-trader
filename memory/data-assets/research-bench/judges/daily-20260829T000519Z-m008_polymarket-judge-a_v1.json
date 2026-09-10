@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m008",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-odds-aggregation"
+  ],
+  "rationale": "Single odds-aggregation item is credible and directly supports away>draw>home with quantified implied probabilities (~65-70/20-24/12-16), corroborated by xG figures in summary. Limitations (1-round form, no live orderbook, lineup uncertainty) and contrary case are candidly disclosed. Ranking matches market; no overreach. Slightly thin sourcing (one item, no book divergence check) keeps this CLEAR rather than exemplary.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e434adff-902f-4150-8b4f-8fbd42ae2e42",
+    "run_id": "4b3bb309-3066-4956-b7fd-670470378dd8",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m017",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0-toffeeweb-goonersguide-odds-comparison",
+    "evidence-3-rotowire"
+  ],
+  "rationale": "Two independent odds sources triangulate (BVB ~70%, draw ~17-18%, HSV ~11%), supporting the home>draw>away ranking. Limitations honestly flagged (season opener, no direct Polymarket prices, late team news) and contrary case acknowledged. Reasoning adequate, no red flags.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9be04d35-7ca3-4d11-be57-6b521af1d9d1",
+    "run_id": "992155de-4915-4eb9-ad50-50faea349644",
+    "model": "zai/glm-5.2"
+  }
+}

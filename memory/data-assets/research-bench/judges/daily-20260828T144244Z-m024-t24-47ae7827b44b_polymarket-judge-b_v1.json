@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m024-t24-47ae7827b44b",
+  "judge_id": "polymarket-judge-b",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-1-football-whispers",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "Only two evidence items: one moderate-reliability commercial tipping site and one factual match-report note. Fixture-history/home-advantage reasoning is plausible and market-aligned, and limitations are honestly disclosed, but no independent statistical or team-news corroboration supports the 52% home claim. Adequate for a WATCH, not strong enough to CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:06793bd6-afef-4582-9d51-3544d70e8228",
+    "run_id": "recovered-2026-09-10-a3ed82b3",
+    "model": "zai/glm-5.2"
+  }
+}

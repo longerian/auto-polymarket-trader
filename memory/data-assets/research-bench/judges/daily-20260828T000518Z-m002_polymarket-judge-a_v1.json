@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T000518Z-m002",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.88,
+  "material_evidence_ids": [
+    "evidence-0-sportsgambler-aggregated-bookmaker-odds-corroborated-by-forebet-and-bavarian-football-works",
+    "evidence-3-goal-com-bundesliga-preview-get-german-football-news-season-preview",
+    "evidence-4-yahoo-sports-playmakerstats-preview-bulinews-onefootball",
+    "evidence-5-sportsgambler-trends-forebet-streaks"
+  ],
+  "rationale": "Corroborated multi-source odds, injury/squad detail, H2H and trend data all align with the home>draw>away ranking. Limitations (opener variance, unconfirmed XIs, no observed Polymarket book) are honestly disclosed and don't undermine the conclusion. No hindsight indicators.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a922b0dc-1fc5-4921-bf82-cc2957544602",
+    "run_id": "b188b031-9403-413e-be31-a5f6b22578a6",
+    "model": "zai/glm-5.2"
+  }
+}

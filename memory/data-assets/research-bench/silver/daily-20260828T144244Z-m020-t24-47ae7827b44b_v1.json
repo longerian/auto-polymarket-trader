@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m020-t24-47ae7827b44b",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-mightytips-odds-aggregation",
+      "evidence-1-tips-gg-odds-comparison",
+      "evidence-2-sportskeeda-match-preview",
+      "evidence-3-opta-analyst-rg-org-season-previews"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

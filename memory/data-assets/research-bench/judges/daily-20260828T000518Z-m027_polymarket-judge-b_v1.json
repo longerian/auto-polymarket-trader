@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260828T000518Z-m027",
+  "judge_id": "polymarket-judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sportbet-one",
+    "evidence-2-black-white-read-all-over-sb-nation",
+    "evidence-3-yahoo-sports-football-italia-liveblog",
+    "evidence-4-transfermarkt-football-italia",
+    "evidence-5-wincomparator-footballpredictions"
+  ],
+  "rationale": "Evidence is specific, dated pre-cutoff, and sourced (bookmaker odds, match reports, injury news, statistical model). Reasoning acknowledges contrary case (Yildiz injury, model 60.4% vs ~80% implied) and tempers estimate to ~0.74 home, consistent with ranking. Small samples and unconfirmed lineups noted as limitations. No overreach; market-aligned; no veto triggers.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8e80f5f3-850d-4863-b945-fb35e23461ed",
+    "run_id": "b4b6d70d-4394-4780-b919-770ea0cf6b4a",
+    "model": "zai/glm-5.2"
+  }
+}

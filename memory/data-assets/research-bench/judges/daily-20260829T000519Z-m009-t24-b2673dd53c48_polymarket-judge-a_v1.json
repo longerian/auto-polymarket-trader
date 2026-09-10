@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m009-t24-b2673dd53c48",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0-espn-odds-rg-org-serie-a-odds-board",
+    "evidence-2-as-diario-as-espn",
+    "evidence-4-squawka-match-preview"
+  ],
+  "rationale": "Evidence spans market prices, recent form, and injury news from named sources; ranking (home>draw>away) is directly supported by implied probabilities (~50-55% Lazio). Limitations honestly flagged incl. one-matchday sample and source discrepancy on Lazio's opener opponent. Contrary case acknowledged (near pick'em price). Reasoning adequate, no overreach beyond evidence; medium confidence is calibrated.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:3371bc39-c76e-4dfd-b12e-d6e7072e95ed",
+    "run_id": "427126bd-aba3-4bb7-a41a-04c1c664e801",
+    "model": "zai/glm-5.2"
+  }
+}

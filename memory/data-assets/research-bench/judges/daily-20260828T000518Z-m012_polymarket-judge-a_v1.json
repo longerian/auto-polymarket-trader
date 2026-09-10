@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260828T000518Z-m012",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-robinhood-prediction-markets",
+    "evidence-2-reuters",
+    "evidence-3-fox-sports-gooners-guide-bulinews",
+    "evidence-4-bundesliga-com-official-preview-get-german-football-news",
+    "evidence-5-the-athletic-injury-report-transfermarkt",
+    "evidence-7-wincomparator-statistical-preview"
+  ],
+  "rationale": "Six diverse, reputable sources (Reuters, official Bundesliga preview, Athletic/Transfermarkt injuries, market prices, stats model) triangulated well. Reasoning is balanced: contrary case (debutant cauldron, 2022 Pokal precedent, coach transition, injuries) explicitly weighed; outlier source flagged as noise; limitations honest (opener variance, unconfirmed lineups). Ranking aligns with market, medium confidence appropriately calibrated with ~40% mass off away win. No red flags.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:52fc6c6c-a553-4ccf-b75a-b843da34522d",
+    "run_id": "761a0324-db0b-430a-9c73-3f9aeff9c509",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "daily-20260829T000519Z-m003",
+  "judge_id": "polymarket-judge-b",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-2-ratingbet"
+  ],
+  "rationale": "Reasoning is coherent and limitations are candidly disclosed, but the formal evidence base is a single tipster aggregation with a small sample (35 tips), which is a weak, low-reliability source. Supporting claims (home unbeaten run, squad continuity, rating stats) appear only in prose, not as cited evidence. No red flags or veto grounds; adequate for low-conviction monitoring, not full clearance.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:5f608fad-0c2c-4bec-8317-2087cb493efb",
+    "run_id": "0d6e017f-31a2-4355-adfc-7a7649d06128",
+    "model": "zai/glm-5.2"
+  }
+}

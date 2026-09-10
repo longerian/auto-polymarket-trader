@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260828T000518Z-m002",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.88,
+    "material_evidence_ids": [
+      "evidence-0-sportsgambler-aggregated-bookmaker-odds-corroborated-by-forebet-and-bavarian-football-works",
+      "evidence-2-yahoo-sports-kompany-pre-match-press-conference",
+      "evidence-3-goal-com-bundesliga-preview-get-german-football-news-season-preview",
+      "evidence-4-yahoo-sports-playmakerstats-preview-bulinews-onefootball",
+      "evidence-5-sportsgambler-trends-forebet-streaks"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

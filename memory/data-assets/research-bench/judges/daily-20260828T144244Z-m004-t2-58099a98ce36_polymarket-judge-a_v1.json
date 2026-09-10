@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260828T144244Z-m004-t2-58099a98ce36",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-la-gazzetta-dello-sport-probabili-formazioni-2026-08-28-05-19",
+    "evidence-1-tuttosport",
+    "evidence-2-eurosport-italia-opta",
+    "evidence-3-sports-mole-match-guide",
+    "evidence-4-sports-mole"
+  ],
+  "rationale": "Five pre-cutoff items from reputable local (Gazzetta, Tuttosport) and independent (Opta/Eurosport, Sports Mole) sources, mutually corroborating squad status, form, and H2H (4W-6D-18L, 4 straight Milan wins). Limitations honestly flag model 42% vs market 65-70% and rotation risk. Minor source conflict on injury lists (Gazzetta vs Tuttosport) but immaterial to direction. Reasoning supports home>draw>away adequately.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:adf36671-7fcb-4e76-a694-d3406fb1c65d",
+    "run_id": "1e3ca970-ac6d-46be-abb2-a92279de68b1",
+    "model": "zai/glm-5.2"
+  }
+}

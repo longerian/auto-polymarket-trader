@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260828T000518Z-m007",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.8,
+    "material_evidence_ids": [
+      "evidence-0-oddschecker-aggregating-fanduel-draftkings-bet365-betmgm-caesars-fanatics",
+      "evidence-1-bbc-sport",
+      "evidence-2-espn-the-guardian",
+      "evidence-3-sports-mole-premier-injuries"
+    ],
+    "judge_ids": [
+      "polymarket-judge-a",
+      "polymarket-judge-b"
+    ]
+  }
+]

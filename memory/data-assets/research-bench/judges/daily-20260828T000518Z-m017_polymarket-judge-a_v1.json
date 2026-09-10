@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T000518Z-m017",
+  "judge_id": "polymarket-judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-bvb-de-official-club-news-kovac-press-conference",
+    "evidence-5-bundesliga-com-official-league-match-report"
+  ],
+  "rationale": "Two independent, dated, high-quality sources (official club presser; official league match report). Injuries and HSV rebuild verified; H2H properly downweighted with stated rationale. Honest contrary case and limitations; own estimate near market with no forced disagreement. Minor gaps: HSV injury list unconfirmed, no direct book read, but these are disclosed and non-material to the home>draw>away ranking. Reasoning adequate, evidence sufficient.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:42ba17d5-b13e-412d-b68d-60ca51bfff6a",
+    "run_id": "95cf12d7-c63c-4ec1-8036-e38ab99de2aa",
+    "model": "zai/glm-5.2"
+  }
+}
