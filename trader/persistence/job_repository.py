@@ -1,8 +1,9 @@
 """Scheduled-job create/read/transition repository over the isolated
 V3 store.
 
-V3-02C1 substrate plus the V3-02C2 atomic transition/event authority
-and the V3-02C3a owned-lease renewal edge.
+V3-02C1 substrate plus the V3-02C2 atomic transition/event authority,
+the V3-02C3a owned-lease renewal edge, and the V3-02C3b expired-lease
+reclaim edge.
 The ``jobs`` table is the current projection: one typed column per
 ``DomainJob`` field, ``job_id`` primary key, and a globally unique
 job-level idempotency key. The ``job_transition_events`` table is the
@@ -52,9 +53,21 @@ serializes writers, so a later distinct-key renewal reloads the
 committed head and strictly extends the current lease, and the
 strengthened CAS is defense-in-depth — any unexpected projection
 mutation between the validated read and the swap fails closed and
-rolls the whole transaction back. There is no reclaim, expired-lease
-recovery, due/deadline scan or selection policy, scheduler query,
-delete, or import/backfill in this slice.
+rolls the whole transaction back. V3-02C3b adds the kernel's
+expired-lease reclaim edge (``reclaim`` claimed -> claimed and
+running -> claimed) through the same unchanged path verbatim: the
+command carries the complete new lease owner/token/until triple and no
+prior-owner credential, the kernel enforces the expired lease, the
+deadline, the rotated token, and the unconsumed attempt, and the same
+CAS binds the exact expired prior lease triple — competing connections
+serialize under ``BEGIN IMMEDIATE``, so two same-time distinct-key
+reclaims cannot both win: the loser reloads the fresh active lease and
+new attempt and fails closed, and a genuinely later command may
+reclaim only after that newer lease also expires and another attempt
+remains. The old owner is fenced twice after a reclaim (stale expected
+attempt plus superseded token), and reusing the prior token for a
+reclaim is itself rejected. There is no due/deadline scan or selection
+policy, scheduler query, delete, or import/backfill in this slice.
 """
 
 from __future__ import annotations

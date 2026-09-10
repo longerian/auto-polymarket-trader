@@ -13,14 +13,16 @@ key, occurrence time, and the explicit output/error/runtime evidence
 the transition attached; its direct construction proves the same
 occurrence-time evidence the kernel enforces — the
 created/scheduled floors, the hard deadline boundary, the claim
-lease window, ``renew``'s lease still live at the occurrence time
-and within the deadline, ``start``'s exact ``started_at`` binding
+and reclaim lease windows, ``renew``'s lease still live at the
+occurrence time and within the deadline, ``start``'s exact
+``started_at`` binding
 with a lease still live at the occurrence time, the terminal
 ``completed_at`` binding, and requeue's remaining-attempt budget —
 plus the
-reachability evidence of the declared edge itself: claim and requeue
-results cannot retain the snapshot runtime provenance those
-transformations clear, terminal results must carry ``started_at``
+reachability evidence of the declared edge itself: claim, reclaim,
+and requeue results cannot retain the snapshot runtime provenance
+those transformations clear, terminal results must carry
+``started_at``
 exactly when the declared prior status was running, and a declared
 prior claimed/running status cannot sit at attempt zero.
 ``apply_job_transition(job, command)`` is the
@@ -30,7 +32,8 @@ secret-safe rejections ``StaleAttemptRejection``,
 ``IllegalEdgeRejection``, and ``TransitionInvariantRejection``.
 
 Only these edges exist; every other kind/status pair, every same-state
-transition outside ``renew``'s two owned-lease edges, and every
+transition outside ``renew``'s two owned-lease edges and ``reclaim``'s
+claimed-to-claimed recovery edge, and every
 transition out of a terminal status fails closed:
 
 .. code-block:: text
@@ -38,6 +41,7 @@ transition out of a terminal status fails closed:
     claim    scheduled            -> claimed
     start    claimed              -> running
     renew    claimed | running    -> claimed | running (same status)
+    reclaim  claimed | running    -> claimed
     requeue  claimed | running    -> scheduled
     complete running              -> completed
     fail     claimed | running    -> failed
@@ -45,11 +49,15 @@ transition out of a terminal status fails closed:
 
 No edge is ever chosen from an exception class, elapsed time, attempt
 count, Prefect state, scheduler state, or historical error. ``claim``
-is the sole attempt increment and requires an unconsumed attempt plus a
-complete new lease owner/token/expiry triple ending strictly after
-``occurred_at`` and no later than ``deadline_at``. Because ``claim`` is
-also the sole entrance into ``claimed``/``running`` and increments the
-counter before any other edge may act, those two statuses can never
+and ``reclaim`` are the two attempt increments; each requires an
+unconsumed attempt plus a complete new lease owner/token/expiry triple
+ending strictly after ``occurred_at`` and no later than ``deadline_at``.
+Because ``claim`` is
+the sole initial entrance into ``claimed``/``running`` (from
+``scheduled``, with no active lease) and increments the counter before
+any other edge may act — and ``reclaim``, the only other edge landing
+in ``claimed``, requires an already claim-reached source and
+increments the counter itself — those two statuses can never
 legitimately sit at attempt zero: both ``apply_job_transition`` and
 direct ``JobTransitionResult`` construction reject such unreachable
 snapshots on any declared edge (a scheduled snapshot at attempt zero,
@@ -59,7 +67,7 @@ attempt-owned: they carry the current claim token explicitly and must
 match the input snapshot (a pure precondition only — atomic
 ownership/fence enforcement is V3-02C), and their ``occurred_at`` must
 precede the active ``lease_until``. ``renew`` (V3-02C3a) is the sole
-owned-lease renewal edge and the sole same-status edge: it carries the
+owner-authorized, owner-fenced lease-extension edge: it carries the
 complete owner/token/expiry triple of the lease it renews, requires the
 exact current lease owner and claim token, requires ``occurred_at``
 strictly before both the current ``lease_until`` and the hard
@@ -70,6 +78,22 @@ lease equal to the current one rejects, and a new lease exactly at the
 deadline is allowed. Success changes exactly ``lease_until``; status,
 attempt count, owner, token, and all other evidence pass through
 untouched, and no retry is ever inferred from an error class or
+history. ``reclaim`` (V3-02C3b) is the sole expired-lease recovery
+edge: it carries the complete new lease owner/token/expiry triple and
+no prior-owner credential, requires ``occurred_at`` at or after the
+expired ``lease_until`` and strictly before the hard ``deadline_at``,
+and requires a rotated claim token while the owner may stay the same
+logical worker (the rotated token plus incremented attempt is the
+stale-process fence). Its equality boundaries are exact: an occurrence
+equal to the expired lease is reclaimable and one microsecond before
+is not, an occurrence equal to the deadline is too late, a new lease
+equal to the occurrence rejects, a new lease exactly at the deadline
+is allowed, and an exhausted attempt budget rejects. Success returns
+the job to ``claimed`` with the attempt counter incremented exactly
+once, the lease triple replaced, and the prior attempt's
+``started_at``/``runtime_ref`` evidence cleared; no output, error, or
+completion evidence is created, and recovery is never an action
+authorized by the expired owner or inferred from an error class or
 history. ``requeue`` is
 an explicit caller decision that clears the lease and all
 current-attempt snapshot evidence while preserving the consumed attempt
@@ -113,6 +137,7 @@ class JobTransitionKind(StrEnum):
     CLAIM = "claim"
     START = "start"
     RENEW = "renew"
+    RECLAIM = "reclaim"
     REQUEUE = "requeue"
     COMPLETE = "complete"
     FAIL = "fail"
@@ -137,13 +162,16 @@ class TransitionInvariantRejection(JobTransitionRejection):
 
 # The closed table: the only (kind, source status) -> result status
 # edges that exist. Everything else fails closed, including every
-# same-state transition outside renew's two owned-lease edges and every
+# same-state transition outside renew's two owned-lease edges and
+# reclaim's claimed-to-claimed recovery edge and every
 # transition out of a terminal status.
 _TRANSITION_RESULTS: dict[tuple[JobTransitionKind, JobStatus], JobStatus] = {
     (JobTransitionKind.CLAIM, JobStatus.SCHEDULED): JobStatus.CLAIMED,
     (JobTransitionKind.START, JobStatus.CLAIMED): JobStatus.RUNNING,
     (JobTransitionKind.RENEW, JobStatus.CLAIMED): JobStatus.CLAIMED,
     (JobTransitionKind.RENEW, JobStatus.RUNNING): JobStatus.RUNNING,
+    (JobTransitionKind.RECLAIM, JobStatus.CLAIMED): JobStatus.CLAIMED,
+    (JobTransitionKind.RECLAIM, JobStatus.RUNNING): JobStatus.CLAIMED,
     (JobTransitionKind.REQUEUE, JobStatus.CLAIMED): JobStatus.SCHEDULED,
     (JobTransitionKind.REQUEUE, JobStatus.RUNNING): JobStatus.SCHEDULED,
     (JobTransitionKind.COMPLETE, JobStatus.RUNNING): JobStatus.COMPLETED,
@@ -170,9 +198,12 @@ _TERMINAL_KINDS = frozenset(
 # requeue's audit-only error classification.
 _EVIDENCE_OUTPUT_KINDS = _TERMINAL_KINDS
 _EVIDENCE_ERROR_KINDS = _TERMINAL_KINDS | {JobTransitionKind.REQUEUE}
-# Claim is the sole entrance into these statuses and it increments the
-# attempt counter first, so neither can legitimately sit at attempt
-# zero (B1 alone permits any count in [0, max_attempts] for any status).
+# Claim is the sole initial entrance into these statuses (from
+# scheduled, with no active lease) and it increments the attempt
+# counter first; reclaim, the only other edge landing in claimed,
+# requires an already claim-reached source and increments again, so
+# neither can legitimately sit at attempt zero (B1 alone permits any
+# count in [0, max_attempts] for any status).
 _CLAIM_REACHED_STATUSES = frozenset({JobStatus.CLAIMED, JobStatus.RUNNING})
 
 
@@ -302,7 +333,7 @@ class JobTransitionResult:
                 "prior claimed or running status requires prior_attempt_count"
                 " of at least one"
             )
-        if self.kind is JobTransitionKind.CLAIM:
+        if self.kind in (JobTransitionKind.CLAIM, JobTransitionKind.RECLAIM):
             if self.result_attempt_count != self.prior_attempt_count + 1:
                 raise TransitionInvariantRejection(
                     "result_attempt_count does not match the transition kind"
@@ -331,11 +362,12 @@ def apply_job_transition(
     Validation order is fixed: argument types, the stale attempt guard,
     the closed edge table, the source reachability floor (a
     claimed/running snapshot needs at least one consumed attempt), the
-    attempt budget (claim/requeue), the occurrence-time boundaries
-    (created/scheduled, then the hard deadline boundary and the lease
-    boundary), the attempt-owner claim token (and, for renew, the exact
-    lease owner, the strictly-growing new lease, and the deadline cap),
-    and the completion/started
+    attempt budget (claim/reclaim/requeue), the occurrence-time
+    boundaries (created/scheduled, then the hard deadline boundary and
+    the lease boundary), the attempt-owner claim token (and, for renew,
+    the exact lease owner, the strictly-growing new lease, and the
+    deadline cap; for reclaim, the expired lease boundary, the rotated
+    token, and the new lease window), and the completion/started
     ordering; only then is the new snapshot assembled and revalidated by
     the B1 constructor. Every rejection is typed, deterministic, and
     fixed safe text.
@@ -364,7 +396,11 @@ def apply_job_transition(
     kind = command.kind
     occurred_at = command.occurred_at
 
-    if kind in (JobTransitionKind.CLAIM, JobTransitionKind.REQUEUE):
+    if kind in (
+        JobTransitionKind.CLAIM,
+        JobTransitionKind.RECLAIM,
+        JobTransitionKind.REQUEUE,
+    ):
         if job.attempt_count >= job.max_attempts:
             raise TransitionInvariantRejection(
                 f"{kind.value} requires attempt_count below max_attempts"
@@ -414,6 +450,30 @@ def apply_job_transition(
         if command.lease_until <= job.lease_until:
             raise TransitionInvariantRejection(
                 "lease_until must exceed the current lease"
+            )
+        if command.lease_until > job.deadline_at:
+            raise TransitionInvariantRejection(
+                "lease_until cannot exceed deadline_at"
+            )
+    if kind is JobTransitionKind.RECLAIM:
+        # The lease must have expired: equality at the expiry is the
+        # first reclaimable moment. (Because every lease ends at or
+        # before the deadline, an occurrence at or after the deadline is
+        # already rejected above, so the boundary order is total.)
+        if occurred_at < job.lease_until:
+            raise TransitionInvariantRejection(
+                "reclaim requires occurred_at at or after lease_until"
+            )
+        # Recovery authority carries no prior-owner credential: the new
+        # token must rotate away from the expired one (the owner may
+        # stay the same logical worker).
+        if command.claim_token == job.claim_token:
+            raise TransitionInvariantRejection(
+                "reclaim requires a claim token different from the expired lease"
+            )
+        if command.lease_until <= occurred_at:
+            raise TransitionInvariantRejection(
+                "lease_until must be after occurred_at"
             )
         if command.lease_until > job.deadline_at:
             raise TransitionInvariantRejection(
@@ -495,13 +555,31 @@ def _build_result_job(
             ),
         )
     if kind is JobTransitionKind.RENEW:
-        # The sole owned-lease renewal and sole same-status edge: exactly
-        # the lease expiry moves, and the B1 constructor revalidates the
-        # renewed triple.
+        # The sole owner-authorized, owner-fenced lease-extension edge:
+        # exactly the lease expiry moves, and the B1 constructor
+        # revalidates the renewed triple.
         return replace(
             job,
             status=result_status,
             lease_until=command.lease_until,
+        )
+    if kind is JobTransitionKind.RECLAIM:
+        # Recovery installs a fresh attempt exactly like a first claim:
+        # the complete new lease triple replaces the expired one and
+        # every trace of the prior attempt's evidence clears.
+        return replace(
+            job,
+            status=result_status,
+            attempt_count=job.attempt_count + 1,
+            lease_owner=command.lease_owner,
+            claim_token=command.claim_token,
+            lease_until=command.lease_until,
+            started_at=None,
+            completed_at=None,
+            output_ref=None,
+            output_hash=None,
+            error_classification=None,
+            runtime_ref=None,
         )
     if kind is JobTransitionKind.REQUEUE:
         return replace(
@@ -595,6 +673,22 @@ def _validate_command_evidence(command: JobTransition) -> None:
         if command.error_classification is not None:
             raise ValueError("renew cannot carry error evidence")
         return
+    if kind is JobTransitionKind.RECLAIM:
+        if (
+            command.lease_owner is None
+            or command.claim_token is None
+            or command.lease_until is None
+        ):
+            raise ValueError(
+                "reclaim requires lease_owner, claim_token, and lease_until"
+            )
+        if command.runtime_ref is not None:
+            raise ValueError("reclaim cannot carry runtime_ref")
+        if command.output_ref is not None:
+            raise ValueError("reclaim cannot carry output evidence")
+        if command.error_classification is not None:
+            raise ValueError("reclaim cannot carry error evidence")
+        return
     if kind is JobTransitionKind.EXPIRE:
         if command.claim_token is not None:
             raise ValueError("expire cannot carry a claim token")
@@ -613,7 +707,8 @@ def _validate_command_evidence(command: JobTransition) -> None:
             raise ValueError("expire requires a DEADLINE_EXPIRED classification")
         return
     # start/requeue/complete/fail are attempt-owned commands; renew
-    # carried its full lease triple through its own branch above.
+    # and reclaim carried their full lease triples through their own
+    # branches above.
     if command.claim_token is None:
         raise ValueError(f"{name} requires a claim token")
     if carries_lease_evidence:
@@ -658,7 +753,10 @@ def _validate_result_occurrence(result: JobTransitionResult) -> None:
     lease window (strictly after ``occurred_at``, within the
     deadline), ``renew``'s lease still live at the occurrence time and
     within the deadline (the prior lease it exceeded is proven by the
-    event chain, not by this record), ``start``'s exact ``started_at``
+    event chain, not by this record), ``reclaim``'s fresh lease window
+    (strictly after ``occurred_at``, within the deadline; the expired
+    lease it recovers is likewise proven by the event chain, not by
+    this record), ``start``'s exact ``started_at``
     binding plus a lease
     still live at the occurrence time, and the terminal kinds' exact
     ``completed_at`` binding (B1 already orders it after
@@ -720,6 +818,18 @@ def _validate_result_occurrence(result: JobTransitionResult) -> None:
             raise TransitionInvariantRejection(
                 "lease_until cannot exceed deadline_at"
             )
+    elif kind is JobTransitionKind.RECLAIM:
+        # The fresh lease window mirrors claim's; the expired lease it
+        # recovers is prior-snapshot evidence the event chain proves,
+        # not evidence this record carries.
+        if job.lease_until <= occurred_at:
+            raise TransitionInvariantRejection(
+                "lease_until must be after occurred_at"
+            )
+        if job.lease_until > job.deadline_at:
+            raise TransitionInvariantRejection(
+                "lease_until cannot exceed deadline_at"
+            )
     elif kind in _TERMINAL_KINDS and job.completed_at != occurred_at:
         raise TransitionInvariantRejection(
             "job completed_at does not match occurred_at"
@@ -731,11 +841,14 @@ def _validate_result_evidence(result: JobTransitionResult) -> None:
 
     Beyond the record-level shape rules, the snapshot itself must
     carry only reachability evidence the declared edge can produce:
-    claim and requeue clear snapshot runtime provenance, and renew and
-    the terminal kinds preserve started provenance exactly as the
-    declared prior status leaves it (``running`` requires
-    ``started_at`` while ``claimed``/``scheduled`` forbid it, and B1
-    already gates the non-terminal kinds' own start evidence).
+    claim, reclaim, and requeue clear snapshot runtime provenance,
+    and renew and the terminal kinds preserve started provenance
+    exactly as the declared prior status leaves it (``running``
+    requires ``started_at`` while ``claimed``/``scheduled`` forbid
+    it, and B1 already gates the non-terminal kinds' own start
+    evidence; reclaim instead clears the prior attempt's start
+    provenance from both sources, which B1's claimed-result shape
+    already enforces).
     """
 
     kind = result.kind
@@ -772,6 +885,22 @@ def _validate_result_evidence(result: JobTransitionResult) -> None:
             )
         # Optional error classification stays audit evidence only: the
         # scheduled snapshot itself never carries it.
+        return
+    if kind is JobTransitionKind.RECLAIM:
+        if result.output_ref is not None:
+            raise ValueError("reclaim cannot carry output evidence")
+        if result.error_classification is not None:
+            raise ValueError("reclaim cannot carry error evidence")
+        if result.runtime_ref is not None:
+            raise ValueError("reclaim cannot carry runtime_ref")
+        if result.job.runtime_ref is not None:
+            raise TransitionInvariantRejection(
+                "reclaim must clear the snapshot runtime_ref"
+            )
+        # Recovery clears the prior attempt's start provenance from
+        # both sources, so the shared started-presence tail below does
+        # not apply: B1 already forbids started_at on the claimed
+        # result, whatever the declared prior status was.
         return
     if kind is JobTransitionKind.RENEW:
         if result.output_ref is not None:

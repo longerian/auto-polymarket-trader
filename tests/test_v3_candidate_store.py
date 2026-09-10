@@ -201,14 +201,16 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
             "SELECT version, name FROM v3_schema_migrations"
         ).fetchall()
         # V3-02C1 added the cumulative v2 job-store ledger entry,
-        # V3-02C2 the v3 event-ledger entry, and V3-02C3a the v4
-        # lease-renewal capability marker; the v1 candidate-store
-        # row stays first.
+        # V3-02C2 the v3 event-ledger entry, V3-02C3a the v4
+        # lease-renewal capability marker, and V3-02C3b the v5
+        # expired-lease-reclaim capability marker; the v1
+        # candidate-store row stays first.
         assert [(row[0], row[1]) for row in ledger] == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
             (3, "job-transition-events-v1"),
-            (V3_SCHEMA_VERSION, "job-lease-renewal-v1"),
+            (4, "job-lease-renewal-v1"),
+            (V3_SCHEMA_VERSION, "job-expired-lease-reclaim-v1"),
         ]
         assert store.path == path
 

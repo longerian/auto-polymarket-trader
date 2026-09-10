@@ -1,9 +1,9 @@
-"""V3-02B2 (+ the V3-02C3a renew edge): pure DomainJob lifecycle
-transition kernel (trader/jobs/).
+"""V3-02B2 (+ the V3-02C3a renew edge and the V3-02C3b reclaim edge):
+pure DomainJob lifecycle transition kernel (trader/jobs/).
 
 Coverage for the lifecycle half of V3-02B over the immutable B1
 snapshots: the exact ``JobTransitionKind`` vocabulary
-(claim/start/renew/requeue/complete/fail/expire), the frozen/slots
+(claim/start/renew/reclaim/requeue/complete/fail/expire), the frozen/slots
 ``JobTransition`` command (kind, non-empty per-command
 ``idempotency_key`` distinct from ``JobIdentity.idempotency_key``, the
 exact-current ``expected_attempt_count`` stale guard, UTC
@@ -23,20 +23,23 @@ or a requeue without a remaining attempt — and every forged
 reachability record — a claim/requeue snapshot retaining the runtime
 provenance those transformations clear, a terminal snapshot whose
 ``started_at`` presence contradicts the declared prior status, or a
-declared claimed/running prior status at attempt zero (claim is its
-sole entrance and increments the counter first) — fails closed with
-the same fixed texts, while the exact equality boundaries (at the
-floors, at the deadline, at both lease window edges, at both terminal
-started-provenance directions, and at prior attempt one) stay
-acceptable evidence.
+declared claimed/running prior status at attempt zero (claim is the
+sole initial entrance and increments the counter first, while reclaim
+requires an already claim-reached source and increments itself) —
+fails closed with the same fixed texts, while the exact equality
+boundaries (at the floors, at the deadline, at both lease window
+edges, at both terminal started-provenance directions, and at prior
+attempt one) stay acceptable evidence.
 
-The closed transition table is proven exhaustively: all twelve declared
-kind/source edges succeed while the remaining thirty kind/status
+The closed transition table is proven exhaustively: all fourteen declared
+kind/source edges succeed while the remaining twenty-eight kind/status
 pairs — including every same-state transition outside ``renew``'s two
-owned-lease edges and every transition out
+owned-lease edges and ``reclaim``'s claimed-to-claimed recovery edge,
+every reclaim source outside claimed/running, and every transition out
 of ``completed``/``failed``/``expired`` — fail closed with
-``IllegalEdgeRejection``. ``claim`` is the sole attempt increment,
-requires an unconsumed attempt and a complete new lease triple, and
+``IllegalEdgeRejection``. ``claim`` and ``reclaim`` are the two attempt
+increments, each requiring an unconsumed attempt and a complete new
+lease triple, and
 exhaustion fails closed; a claimed/running source at attempt zero is
 unreachable lifecycle evidence and fails closed on every declared
 edge (after the stale and edge guards) while scheduled attempt zero
@@ -44,7 +47,7 @@ edge (after the stale and edge guards) while scheduled attempt zero
 ``start``/``renew``/``requeue``/``complete``/``fail``
 are attempt-owned commands requiring the exact current claim token and
 ``occurred_at`` before ``lease_until``. ``renew`` (V3-02C3a) is the
-sole owned-lease renewal and sole same-status edge: it carries the
+sole owner-authorized, owner-fenced lease-extension edge: it carries the
 complete current owner/token/expiry triple, requires the exact current
 lease owner, ``occurred_at`` strictly before the current lease expiry
 and the hard deadline, and a new ``lease_until`` strictly beyond the
@@ -52,7 +55,24 @@ current one and no later than the deadline — ``occurred_at`` equal to
 either boundary rejects, a new lease equal to the current one rejects,
 and a new lease exactly at the deadline is allowed — and success
 changes exactly ``lease_until`` with no retry inference from any error
-class or history. Timestamp boundaries are
+class or history. ``reclaim`` (V3-02C3b) is the sole expired-lease
+recovery edge: it carries the complete new lease owner/token/until
+triple and no prior-owner credential, requires the current
+claimed/running snapshot's exact attempt count with an unconsumed
+attempt, an occurrence at or after the expired ``lease_until`` and
+strictly before the hard deadline, a new lease strictly after the
+occurrence and no later than the deadline, and a rotated claim token
+while the owner may stay the same logical worker — the equality
+boundaries are exact (occurrence equal to the expired lease is
+reclaimable, one microsecond before is not; occurrence equal to the
+deadline is too late; a new lease equal to the occurrence rejects; a
+new lease exactly at the deadline is allowed; an exhausted attempt
+budget rejects) — and success returns the job to ``claimed`` with the
+attempt counter incremented exactly once, the lease triple replaced,
+and the prior attempt's ``started_at``/``runtime_ref`` evidence
+cleared, with no output/error/completion evidence created and no
+recovery ever selected from an error class or history. Timestamp
+boundaries are
 exhaustive including the exact equality cases: no transition before
 ``scheduled_at``/``created_at``, non-expire kinds strictly before
 ``deadline_at`` while ``expire`` requires ``occurred_at`` at or after
@@ -103,6 +123,7 @@ RUNNING_STARTED = datetime(2026, 9, 5, 1, 45, tzinfo=UTC)
 OCCURRED = datetime(2026, 9, 5, 2, 0, tzinfo=UTC)
 LEASE_UNTIL = datetime(2026, 9, 5, 2, 30, tzinfo=UTC)
 RENEWED_UNTIL = datetime(2026, 9, 5, 2, 45, tzinfo=UTC)
+RECLAIMED_UNTIL = datetime(2026, 9, 5, 2, 45, tzinfo=UTC)
 DEADLINE = datetime(2026, 9, 5, 3, 0, tzinfo=UTC)
 EXPIRED_AT = datetime(2026, 9, 5, 3, 30, tzinfo=UTC)
 MICROSECOND = timedelta(microseconds=1)
@@ -120,6 +141,7 @@ CLAIM_TOKEN = "claim-4f2a1b"
 FORGED_TOKEN = "claim-forged-e0f1"
 NEW_LEASE_OWNER = "worker-base-7"
 NEW_CLAIM_TOKEN = "claim-9e31d0"
+RECLAIM_CLAIM_TOKEN = "claim-7c4e9a"
 
 INVALID_OUTPUT_ERROR = ErrorClassification(
     error_class=ErrorClass.INVALID_OUTPUT, error_scope=ErrorScope.TASK
@@ -182,6 +204,8 @@ DECLARED_EDGES = {
     (JobTransitionKind.START, JobStatus.CLAIMED): JobStatus.RUNNING,
     (JobTransitionKind.RENEW, JobStatus.CLAIMED): JobStatus.CLAIMED,
     (JobTransitionKind.RENEW, JobStatus.RUNNING): JobStatus.RUNNING,
+    (JobTransitionKind.RECLAIM, JobStatus.CLAIMED): JobStatus.CLAIMED,
+    (JobTransitionKind.RECLAIM, JobStatus.RUNNING): JobStatus.CLAIMED,
     (JobTransitionKind.REQUEUE, JobStatus.CLAIMED): JobStatus.SCHEDULED,
     (JobTransitionKind.REQUEUE, JobStatus.RUNNING): JobStatus.SCHEDULED,
     (JobTransitionKind.COMPLETE, JobStatus.RUNNING): JobStatus.COMPLETED,
@@ -197,11 +221,18 @@ ALL_KIND_STATUS_PAIRS = [
 UNDECLARED_PAIRS = [
     pair for pair in ALL_KIND_STATUS_PAIRS if pair not in DECLARED_EDGES
 ]
-NON_CLAIM_EDGES = [
-    pair for pair in DECLARED_EDGES if pair[0] is not JobTransitionKind.CLAIM
+# Claim and reclaim are the two attempt increments; every other
+# declared edge preserves the attempt count.
+NON_INCREMENTING_EDGES = [
+    pair
+    for pair in DECLARED_EDGES
+    if pair[0]
+    not in (JobTransitionKind.CLAIM, JobTransitionKind.RECLAIM)
 ]
 # Every declared edge whose source status holds a consumed attempt:
-# claim is the sole entrance to claimed/running and increments first.
+# claim is the sole initial entrance to claimed/running (from
+# scheduled, with no active lease) and increments first, while reclaim
+# requires an already claim-reached source and increments again.
 CLAIM_REACHED_EDGES = sorted(
     pair
     for pair in DECLARED_EDGES
@@ -386,6 +417,25 @@ def renew_command(source: DomainJob | None = None, **overrides) -> JobTransition
     return JobTransition(**values)
 
 
+def reclaim_command(source: DomainJob | None = None, **overrides) -> JobTransition:
+    # Reclaim carries the complete NEW lease owner/token/until triple and
+    # no prior-owner credential; the occurrence time defaults to the
+    # exact expired-lease boundary, which is reclaimable.
+    job = source if source is not None else claimed_job()
+    expired_at = job.lease_until if job.lease_until is not None else LEASE_UNTIL
+    values = {
+        "kind": JobTransitionKind.RECLAIM,
+        "idempotency_key": "cmd-reclaim-0001",
+        "expected_attempt_count": job.attempt_count,
+        "occurred_at": expired_at,
+        "lease_owner": job.lease_owner if job.lease_owner is not None else LEASE_OWNER,
+        "claim_token": RECLAIM_CLAIM_TOKEN,
+        "lease_until": RECLAIMED_UNTIL,
+    }
+    values.update(overrides)
+    return JobTransition(**values)
+
+
 def requeue_command(source: DomainJob | None = None, **overrides) -> JobTransition:
     job = source if source is not None else claimed_job()
     values = {
@@ -445,6 +495,7 @@ COMMAND_BUILDERS = {
     JobTransitionKind.CLAIM: claim_command,
     JobTransitionKind.START: start_command,
     JobTransitionKind.RENEW: renew_command,
+    JobTransitionKind.RECLAIM: reclaim_command,
     JobTransitionKind.REQUEUE: requeue_command,
     JobTransitionKind.COMPLETE: complete_command,
     JobTransitionKind.FAIL: fail_command,
@@ -486,16 +537,18 @@ def test_transition_kind_vocabulary_is_exact():
         "claim",
         "start",
         "renew",
+        "reclaim",
         "requeue",
         "complete",
         "fail",
         "expire",
     ]
-    assert len(JobTransitionKind) == 7
+    assert len(JobTransitionKind) == 8
     assert {name for name in vars(JobTransitionKind) if not name.startswith("_")} == {
         "CLAIM",
         "START",
         "RENEW",
+        "RECLAIM",
         "REQUEUE",
         "COMPLETE",
         "FAIL",
@@ -817,6 +870,39 @@ def test_renew_command_evidence_rules(overrides, message):
 @pytest.mark.parametrize(
     ("overrides", "message"),
     [
+        (
+            {"lease_owner": None},
+            "reclaim requires lease_owner, claim_token, and lease_until",
+        ),
+        (
+            {"claim_token": None},
+            "reclaim requires lease_owner, claim_token, and lease_until",
+        ),
+        (
+            {"lease_until": None},
+            "reclaim requires lease_owner, claim_token, and lease_until",
+        ),
+        ({"runtime_ref": RUNTIME_REF}, "reclaim cannot carry runtime_ref"),
+        (
+            {"output_ref": OUTPUT_REF, "output_hash": SHA_OUT},
+            "reclaim cannot carry output evidence",
+        ),
+        (
+            {"error_classification": TRANSIENT_ERROR},
+            "reclaim cannot carry error evidence",
+        ),
+    ],
+)
+def test_reclaim_command_evidence_rules(overrides, message):
+    with pytest.raises(ValueError) as excinfo:
+        reclaim_command(**overrides)
+
+    assert str(excinfo.value) == message
+
+
+@pytest.mark.parametrize(
+    ("overrides", "message"),
+    [
         ({"claim_token": None}, "requeue requires a claim token"),
         ({"lease_owner": LEASE_OWNER}, "requeue cannot carry lease evidence"),
         ({"lease_until": LEASE_UNTIL}, "requeue cannot carry lease evidence"),
@@ -958,6 +1044,10 @@ def test_result_rejects_malformed_fields(overrides, message):
         (JobTransitionKind.CLAIM, JobStatus.COMPLETED, JobStatus.FAILED),
         (JobTransitionKind.REQUEUE, JobStatus.SCHEDULED, JobStatus.SCHEDULED),
         (JobTransitionKind.RENEW, JobStatus.SCHEDULED, JobStatus.CLAIMED),
+        # Reclaim's sources outside claimed/running are undeclared pairs;
+        # a wrong result on the declared running source is a forged
+        # declared-edge record instead (proven below).
+        (JobTransitionKind.RECLAIM, JobStatus.SCHEDULED, JobStatus.CLAIMED),
     ],
 )
 def test_result_rejects_undeclared_edges(kind, prior_status, result_status):
@@ -996,6 +1086,26 @@ def test_result_rejects_result_status_that_disagrees_with_the_table():
 
     with pytest.raises(IllegalEdgeRejection) as excinfo:
         JobTransitionResult(**values)
+
+    assert str(excinfo.value) == (
+        "result_status does not match the declared transition"
+    )
+
+    # Reclaim's running edge returns to claimed only: a running result
+    # on the declared source is a forged declared-edge record with the
+    # same fixed text, not an undeclared kind/status pair.
+    reclaimed = {
+        "job": scheduled_job(),
+        "kind": JobTransitionKind.RECLAIM,
+        "prior_status": JobStatus.RUNNING,
+        "result_status": JobStatus.RUNNING,
+        "prior_attempt_count": 1,
+        "result_attempt_count": 2,
+        "idempotency_key": "cmd-forged-0000",
+        "occurred_at": OCCURRED,
+    }
+    with pytest.raises(IllegalEdgeRejection) as excinfo:
+        JobTransitionResult(**reclaimed)
 
     assert str(excinfo.value) == (
         "result_status does not match the declared transition"
@@ -1092,6 +1202,16 @@ def test_result_rejects_snapshot_status_and_count_mismatches():
             JobTransitionKind.RENEW,
             {"runtime_ref": RUNTIME_REF},
             "renew cannot carry runtime_ref",
+        ),
+        (
+            JobTransitionKind.RECLAIM,
+            {"error_classification": TRANSIENT_ERROR},
+            "reclaim cannot carry error evidence",
+        ),
+        (
+            JobTransitionKind.RECLAIM,
+            {"runtime_ref": RUNTIME_REF},
+            "reclaim cannot carry runtime_ref",
         ),
         (
             JobTransitionKind.REQUEUE,
@@ -1205,7 +1325,12 @@ def direct_result(
         "prior_status": prior_status,
         "result_status": DECLARED_EDGES[(kind, prior_status)],
         "prior_attempt_count": snapshot.attempt_count
-        - (1 if kind is JobTransitionKind.CLAIM else 0),
+        - (
+            1
+            if kind
+            in (JobTransitionKind.CLAIM, JobTransitionKind.RECLAIM)
+            else 0
+        ),
         "result_attempt_count": snapshot.attempt_count,
         "idempotency_key": "cmd-direct-0000",
         "occurred_at": occurred_at,
@@ -1288,6 +1413,17 @@ def test_result_rejects_deadline_boundary_violations_for_every_kind(kind):
             {},
         ),
         (
+            JobTransitionKind.RECLAIM,
+            JobStatus.CLAIMED,
+            DEADLINE - MICROSECOND,
+            claimed_job(
+                attempt_count=2,
+                claim_token=RECLAIM_CLAIM_TOKEN,
+                lease_until=DEADLINE,
+            ),
+            {},
+        ),
+        (
             JobTransitionKind.COMPLETE,
             JobStatus.RUNNING,
             DEADLINE - MICROSECOND,
@@ -1311,7 +1447,7 @@ def test_result_rejects_deadline_boundary_violations_for_every_kind(kind):
             {"error_classification": DEADLINE_ERROR},
         ),
     ],
-    ids=["claim", "start", "requeue", "renew", "complete", "fail", "expire"],
+    ids=["claim", "start", "requeue", "renew", "reclaim", "complete", "fail", "expire"],
 )
 def test_result_accepts_the_exact_deadline_boundary(
     kind, prior_status, occurred_at, snapshot, evidence
@@ -1448,6 +1584,38 @@ def test_result_rejects_claim_snapshot_retaining_runtime_provenance():
 
 
 @pytest.mark.parametrize("prior", [JobStatus.CLAIMED, JobStatus.RUNNING])
+def test_result_rejects_reclaim_snapshot_retaining_runtime_provenance(prior):
+    # Reclaim clears every trace of the expired attempt, so a reclaimed
+    # snapshot that still carries runtime provenance cannot be the
+    # result of a reclaim, whatever the record fields say.
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        direct_result(
+            JobTransitionKind.RECLAIM,
+            prior,
+            claimed_job(
+                attempt_count=2,
+                claim_token=RECLAIM_CLAIM_TOKEN,
+                lease_until=RECLAIMED_UNTIL,
+                runtime_ref=PRIOR_RUNTIME_REF,
+            ),
+            LEASE_UNTIL,
+        )
+    assert str(excinfo.value) == "reclaim must clear the snapshot runtime_ref"
+
+    # The exact boundary stays legal: a runtime-free reclaimed snapshot.
+    cleared = direct_result(
+        JobTransitionKind.RECLAIM,
+        prior,
+        claimed_job(
+            attempt_count=2, claim_token=RECLAIM_CLAIM_TOKEN,
+            lease_until=RECLAIMED_UNTIL,
+        ),
+        LEASE_UNTIL,
+    )
+    assert cleared.job.runtime_ref is None
+
+
+@pytest.mark.parametrize("prior", [JobStatus.CLAIMED, JobStatus.RUNNING])
 def test_result_rejects_requeue_snapshot_retaining_runtime_provenance(prior):
     # Requeue clears all current-attempt snapshot evidence, runtime
     # provenance included, before the next attempt claims again.
@@ -1546,7 +1714,9 @@ def test_result_rejects_claim_reached_prior_status_at_attempt_zero(
 ):
     # A declared prior claimed/running status at attempt zero is
     # evidence no legitimate lifecycle could have produced: claim is
-    # its sole entrance and it increments the counter first.
+    # the sole initial entrance and increments the counter first, and
+    # reclaim requires an already claim-reached source and increments
+    # again.
     with pytest.raises(TransitionInvariantRejection) as excinfo:
         direct_result(kind, prior, snapshot, occurred_at, **evidence)
 
@@ -1775,12 +1945,17 @@ def test_terminal_statuses_cannot_transition(kind, status):
         (JobTransitionKind.COMPLETE, JobStatus.CLAIMED),
         (JobTransitionKind.FAIL, JobStatus.SCHEDULED),
         (JobTransitionKind.START, JobStatus.SCHEDULED),
+        # Scheduled stays claimable only through the claim edge: reclaim
+        # is recovery authority over an expired lease, never a first
+        # claim.
+        (JobTransitionKind.RECLAIM, JobStatus.SCHEDULED),
     ],
 )
 def test_same_state_transitions_and_status_skipping_are_impossible(kind, status):
     # Renew's claimed -> claimed and running -> running edges are the
-    # deliberate owned-lease exception; every other same-state or
-    # status-skipping pair stays closed.
+    # deliberate owner-fenced lease-extension exception and reclaim's
+    # claimed -> claimed edge is recovery authority; every other
+    # same-state or status-skipping pair stays closed.
     with pytest.raises(IllegalEdgeRejection):
         apply_edge(kind, build_job(status))
 
@@ -1788,7 +1963,7 @@ def test_same_state_transitions_and_status_skipping_are_impossible(kind, status)
 # --- attempt rules --------------------------------------------------------------
 
 
-def test_claim_is_the_sole_attempt_increment():
+def test_claim_increments_the_attempt_count():
     first = apply_edge(JobTransitionKind.CLAIM, scheduled_job())
     assert first.prior_attempt_count == 0
     assert first.result_attempt_count == 1
@@ -1805,8 +1980,29 @@ def test_claim_is_the_sole_attempt_increment():
     assert last.result_attempt_count == 6
 
 
-@pytest.mark.parametrize(("kind", "source_status"), sorted(NON_CLAIM_EDGES))
-def test_every_non_claim_edge_preserves_attempt_count_and_max(kind, source_status):
+def test_reclaim_increments_the_attempt_count_exactly_once():
+    first = apply_edge(JobTransitionKind.RECLAIM, claimed_job())
+    assert first.prior_attempt_count == 1
+    assert first.result_attempt_count == 2
+    assert first.job.attempt_count == 2
+
+    from_running = apply_edge(JobTransitionKind.RECLAIM, running_job(attempt_count=2))
+    assert from_running.prior_attempt_count == 2
+    assert from_running.result_attempt_count == 3
+
+    last = apply_edge(
+        JobTransitionKind.RECLAIM,
+        claimed_job(attempt_count=5, max_attempts=6),
+    )
+    assert last.result_attempt_count == 6
+
+
+@pytest.mark.parametrize(
+    ("kind", "source_status"), sorted(NON_INCREMENTING_EDGES)
+)
+def test_every_non_incrementing_edge_preserves_attempt_count_and_max(
+    kind, source_status
+):
     source = build_job(source_status)
     result = apply_edge(kind, source)
 
@@ -1834,11 +2030,22 @@ def test_requeue_fails_closed_when_no_future_attempt_remains():
     assert str(excinfo.value) == "requeue requires attempt_count below max_attempts"
 
 
+def test_reclaim_fails_closed_when_attempts_are_exhausted():
+    exhausted = claimed_job(attempt_count=3, max_attempts=3)
+
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(exhausted, reclaim_command(exhausted))
+
+    assert str(excinfo.value) == "reclaim requires attempt_count below max_attempts"
+
+
 @pytest.mark.parametrize(("kind", "source_status"), CLAIM_REACHED_EDGES)
 def test_claim_reached_sources_fail_closed_at_attempt_zero(kind, source_status):
-    # Claim is the sole entrance to claimed/running and it increments
-    # the counter first, so those statuses can never legitimately sit
-    # at attempt zero, whatever B1 alone would permit.
+    # Claim is the sole initial entrance to claimed/running and it
+    # increments the counter first, and reclaim requires an already
+    # claim-reached source and increments again, so those statuses can
+    # never legitimately sit at attempt zero, whatever B1 alone would
+    # permit.
     unreachable = build_job(source_status, attempt_count=0)
 
     with pytest.raises(TransitionInvariantRejection) as excinfo:
@@ -1857,7 +2064,13 @@ def test_claim_reached_sources_succeed_at_the_exact_attempt_one(
     result = apply_job_transition(boundary, command_for(kind, boundary))
 
     assert result.prior_attempt_count == 1
-    assert result.result_attempt_count == 1
+    expected_count = (
+        2
+        if kind in (JobTransitionKind.CLAIM, JobTransitionKind.RECLAIM)
+        else 1
+    )
+    assert result.result_attempt_count == expected_count
+    assert result.job.attempt_count == expected_count
     assert result.result_status is DECLARED_EDGES[(kind, source_status)]
 
 
@@ -2152,6 +2365,27 @@ def test_non_expire_kinds_require_occurred_strictly_before_deadline(kind):
         )
         assert apply_job_transition(source, last).job.lease_until == DEADLINE
         return
+    if kind is JobTransitionKind.RECLAIM:
+        # A reclaim must fit at or after the expired lease and strictly
+        # before the deadline, so the boundary scenario expires the lease
+        # two microseconds inside the deadline and the last legal
+        # reclaim lands its new lease exactly at the deadline.
+        source = claimed_job(lease_until=DEADLINE - 2 * MICROSECOND)
+        at_deadline = reclaim_command(
+            source, occurred_at=DEADLINE, lease_until=DEADLINE
+        )
+        with pytest.raises(TransitionInvariantRejection) as excinfo:
+            apply_job_transition(source, at_deadline)
+        assert str(excinfo.value) == (
+            "reclaim requires occurred_at before deadline_at"
+        )
+        last = reclaim_command(
+            source,
+            occurred_at=DEADLINE - MICROSECOND,
+            lease_until=DEADLINE,
+        )
+        assert apply_job_transition(source, last).job.lease_until == DEADLINE
+        return
     source_status = next(status for (k, status) in DECLARED_EDGES if k is kind)
     source = build_job(source_status)
     if source.lease_until is not None and source.lease_until < DEADLINE:
@@ -2404,6 +2638,235 @@ def test_result_rejects_renew_lease_beyond_the_deadline():
     assert str(excinfo.value) == "lease_until cannot exceed deadline_at"
 
 
+# --- expired-lease reclaim (V3-02C3b) -------------------------------------------
+
+
+def test_reclaim_from_claimed_returns_to_claimed_with_a_fresh_attempt():
+    source = claimed_job()
+    result = apply_job_transition(source, reclaim_command(source))
+
+    assert result.kind is JobTransitionKind.RECLAIM
+    assert result.prior_status is JobStatus.CLAIMED
+    assert result.result_status is JobStatus.CLAIMED
+    assert result.prior_attempt_count == 1
+    assert result.result_attempt_count == 2
+    assert result.job.status is JobStatus.CLAIMED
+    assert result.job.attempt_count == 2
+    # The complete new lease triple replaces the expired one: the same
+    # logical owner may recover, the token rotates, and the fresh lease
+    # window opens strictly after the occurrence.
+    assert result.job.lease_owner == LEASE_OWNER
+    assert result.job.claim_token == RECLAIM_CLAIM_TOKEN
+    assert result.job.lease_until == RECLAIMED_UNTIL
+    # No prior-attempt start/completion/output/error/runtime evidence
+    # survives into the fresh attempt.
+    assert result.job.started_at is None
+    assert result.job.completed_at is None
+    assert result.job.output_ref is None
+    assert result.job.output_hash is None
+    assert result.job.error_classification is None
+    assert result.job.runtime_ref is None
+    # The record itself carries no output/error/runtime evidence.
+    assert result.output_ref is None
+    assert result.output_hash is None
+    assert result.error_classification is None
+    assert result.runtime_ref is None
+    # Identity, schedule, deadline, budget, and input evidence survive.
+    assert result.job.identity is source.identity
+    assert result.job.scheduled_at is source.scheduled_at
+    assert result.job.deadline_at is source.deadline_at
+    assert result.job.created_at is source.created_at
+    assert result.job.max_attempts == source.max_attempts
+    assert result.job.input_ref == source.input_ref
+    assert result.job.input_hash == source.input_hash
+
+
+def test_reclaim_from_running_clears_prior_attempt_evidence():
+    source = running_job(runtime_ref=PRIOR_RUNTIME_REF)
+    result = apply_job_transition(source, reclaim_command(source))
+
+    assert result.prior_status is JobStatus.RUNNING
+    assert result.result_status is JobStatus.CLAIMED
+    assert result.job.status is JobStatus.CLAIMED
+    assert result.job.started_at is None
+    assert result.job.runtime_ref is None
+    assert result.job.claim_token == RECLAIM_CLAIM_TOKEN
+    # A replacement worker starts over through the existing start edge.
+    restarted = apply_job_transition(
+        result.job,
+        start_command(
+            result.job,
+            claim_token=RECLAIM_CLAIM_TOKEN,
+            occurred_at=LEASE_UNTIL,
+        ),
+    )
+    assert restarted.result_status is JobStatus.RUNNING
+    assert restarted.job.started_at == LEASE_UNTIL
+
+
+def test_reclaim_owner_may_stay_or_rotate():
+    same_owner = apply_job_transition(
+        claimed_job(), reclaim_command(claimed_job())
+    )
+    assert same_owner.job.lease_owner == LEASE_OWNER
+
+    rotated = apply_job_transition(
+        claimed_job(), reclaim_command(claimed_job(), lease_owner=NEW_LEASE_OWNER)
+    )
+    assert rotated.job.lease_owner == NEW_LEASE_OWNER
+    # Either way the token and attempt rotate: the stale process fence
+    # is the token, not the owner name.
+    assert same_owner.job.claim_token == rotated.job.claim_token
+
+
+def test_reclaim_requires_the_lease_to_have_expired():
+    source = claimed_job()  # current lease LEASE_UNTIL.
+
+    before = reclaim_command(source, occurred_at=LEASE_UNTIL - MICROSECOND)
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, before)
+    assert str(excinfo.value) == (
+        "reclaim requires occurred_at at or after lease_until"
+    )
+
+    # Equality at the expired lease is reclaimable, and so is any later
+    # moment still before the hard deadline.
+    at_expiry = apply_job_transition(source, reclaim_command(source))
+    assert at_expiry.job.claim_token == RECLAIM_CLAIM_TOKEN
+    after = reclaim_command(
+        source,
+        idempotency_key="cmd-reclaim-later",
+        occurred_at=LEASE_UNTIL + MICROSECOND,
+    )
+    assert apply_job_transition(source, after).job.attempt_count == 2
+
+
+def test_reclaim_new_lease_window_equalities_and_boundaries():
+    source = claimed_job()  # occurrence at the expired LEASE_UNTIL.
+
+    at_occurred = reclaim_command(source, lease_until=LEASE_UNTIL)
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, at_occurred)
+    assert str(excinfo.value) == "lease_until must be after occurred_at"
+
+    just_after = reclaim_command(
+        source, lease_until=LEASE_UNTIL + MICROSECOND
+    )
+    assert (
+        apply_job_transition(source, just_after).job.lease_until
+        == LEASE_UNTIL + MICROSECOND
+    )
+
+    at_deadline = reclaim_command(source, lease_until=DEADLINE)
+    assert apply_job_transition(source, at_deadline).job.lease_until == DEADLINE
+
+    beyond = reclaim_command(source, lease_until=DEADLINE + MICROSECOND)
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, beyond)
+    assert str(excinfo.value) == "lease_until cannot exceed deadline_at"
+
+
+def test_reclaim_requires_a_rotated_claim_token():
+    source = claimed_job()
+
+    reused = reclaim_command(source, claim_token=CLAIM_TOKEN)
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        apply_job_transition(source, reused)
+    assert str(excinfo.value) == (
+        "reclaim requires a claim token different from the expired lease"
+    )
+
+    assert (
+        apply_job_transition(source, reclaim_command(source)).job.claim_token
+        == RECLAIM_CLAIM_TOKEN
+    )
+
+
+def test_reclaim_after_a_prior_reclaim_needs_the_new_lease_expired():
+    source = claimed_job()
+    reclaimed = apply_job_transition(source, reclaim_command(source))
+
+    # The same command is stale against the fresh attempt, and the old
+    # owner's evidence-fenced commands fail on the rotated token.
+    with pytest.raises(StaleAttemptRejection):
+        apply_job_transition(reclaimed.job, reclaim_command(source))
+    with pytest.raises(TransitionInvariantRejection, match="claim token"):
+        apply_job_transition(
+            reclaimed.job, renew_command(reclaimed.job, claim_token=CLAIM_TOKEN)
+        )
+
+    # A further reclaim needs the reclaimed lease to have expired too,
+    # another attempt to remain, and another fresh token.
+    still_live = reclaim_command(
+        reclaimed.job,
+        idempotency_key="cmd-reclaim-early",
+        occurred_at=RECLAIMED_UNTIL - MICROSECOND,
+        lease_until=DEADLINE,
+    )
+    with pytest.raises(TransitionInvariantRejection, match="at or after"):
+        apply_job_transition(reclaimed.job, still_live)
+
+    again = reclaim_command(
+        reclaimed.job,
+        idempotency_key="cmd-reclaim-0002",
+        occurred_at=RECLAIMED_UNTIL,
+        claim_token=NEW_CLAIM_TOKEN,
+        lease_until=DEADLINE,
+    )
+    twice = apply_job_transition(reclaimed.job, again)
+    assert twice.result_attempt_count == 3
+    assert twice.job.claim_token == NEW_CLAIM_TOKEN
+
+    # The attempt budget eventually exhausts and the job stays fenced.
+    exhausted = claimed_job(attempt_count=2, max_attempts=3)
+    last = apply_job_transition(exhausted, reclaim_command(exhausted))
+    with pytest.raises(TransitionInvariantRejection, match="below max_attempts"):
+        apply_job_transition(
+            last.job,
+            reclaim_command(
+                last.job, claim_token=NEW_CLAIM_TOKEN, lease_until=DEADLINE
+            ),
+        )
+
+
+def test_reclaim_infers_no_recovery_from_error_class_or_history():
+    # #120/#127/#131: reclaim is explicit recovery authority after lease
+    # loss. The command cannot carry an error classification (proven by
+    # the evidence rules above), the result attaches none, and no class
+    # or history selects, defers, or forbids the edge.
+    source = running_job()
+    result = apply_job_transition(source, reclaim_command(source))
+    assert result.error_classification is None
+    assert result.job.error_classification is None
+    assert result.job.status is JobStatus.CLAIMED
+
+
+def test_result_rejects_reclaim_lease_outside_the_window():
+    result = apply_job_transition(claimed_job(), reclaim_command())
+
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        rebuild_result(
+            result, job=claimed_job(attempt_count=2, lease_until=LEASE_UNTIL)
+        )
+    assert str(excinfo.value) == "lease_until must be after occurred_at"
+
+    with pytest.raises(TransitionInvariantRejection) as excinfo:
+        rebuild_result(
+            result,
+            job=claimed_job(attempt_count=2, lease_until=DEADLINE + MICROSECOND),
+        )
+    assert str(excinfo.value) == "lease_until cannot exceed deadline_at"
+
+    windowed = rebuild_result(
+        result, job=claimed_job(attempt_count=2, lease_until=RECLAIMED_UNTIL)
+    )
+    assert windowed.job.lease_until == RECLAIMED_UNTIL
+    at_deadline = rebuild_result(
+        result, job=claimed_job(attempt_count=2, lease_until=DEADLINE)
+    )
+    assert at_deadline.job.lease_until == DEADLINE
+
+
 # --- descriptive evidence only: no inferred retry/halt/capacity behavior ---------
 
 
@@ -2414,7 +2877,7 @@ def test_rejections_and_records_expose_no_retry_or_halt_surface():
     forbidden = (
         "replay dedup duplicate lookup fetch retrieve save load store"
         " persist write read transaction commit rollback fence fencing"
-        " renew extend backoff retry retryable should_retry retry_after"
+        " renew reclaim extend backoff retry retryable should_retry retry_after"
         " halt should_halt open_halt close_halt capacity fairness"
         " priority lane sibling select scheduler reschedule classify"
         " classifier from_exception submit execute cancel defer"
