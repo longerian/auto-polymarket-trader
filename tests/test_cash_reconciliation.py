@@ -169,3 +169,54 @@ def test_unredeemed_remote_position_remains_pending_during_reconciliation(tmp_pa
     assert summary.pending == 1
     assert storage.latest_token_reconciliations()[0]["status"] == "pending"
     assert storage.scalar("SELECT COUNT(*) FROM diagnostics WHERE status='open'") == 0
+
+
+def test_paper_orders_are_excluded_from_live_cash_reconciliation(tmp_path):
+    """Issue #163: paper fills must never feed the live cash reconciliation.
+
+    Paper orders have status='PAPER' and their fill payloads carry no
+    conditionId; reconciling them against the live remote account is
+    structurally impossible and only generates unavailable warnings.
+    """
+    storage = _database(tmp_path)
+    # A second strategy whose order is PAPER (paper fill, no conditionId).
+    storage.conn.execute(
+        """
+        INSERT INTO strategies(
+            id,research_id,market_id,mode,is_baseline,status,valid_until,payload_json
+        ) VALUES ('s2','r1','m1','conservative',0,'executed',
+                  '2026-07-20T00:00:00Z','{}')
+        """
+    )
+    storage.conn.execute(
+        """
+        INSERT INTO orders(
+            id,idempotency_key,strategy_id,remote_order_id,status,
+            created_at,updated_at,payload_json
+        ) VALUES (2,'k2','s2','paper-o2','PAPER',
+                  '2026-07-19T00:00:00Z','2026-07-19T00:00:00Z','{}')
+        """
+    )
+    storage.conn.execute(
+        """
+        INSERT INTO order_fills(
+            remote_trade_id,order_id,status,matched_at,token_id,side,price,size,
+            liquidity_role,fee_rate,fee_amount,updated_at,payload_json
+        ) VALUES ('paper-t2',2,'confirmed','2026-07-19T01:00:00Z',
+                  'paper-token','BUY','0.46','8.27',
+                  'taker',NULL,NULL,'2026-07-19T01:00:00Z',
+                  '{"paper_trading": true, "outcome": "home"}')
+        """
+    )
+    storage.conn.commit()
+    _sync(storage, redemption="5")
+
+    summary = CashReconciliationService(storage).reconcile(NOW)
+
+    # Only the live s1 fill is reconciled; the paper fill is invisible.
+    assert summary.checked == 1
+    assert summary.unavailable == 0
+    tokens = {
+        row["token_id"] for row in storage.latest_token_reconciliations()
+    }
+    assert tokens == {TOKEN}
