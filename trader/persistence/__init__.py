@@ -1,4 +1,4 @@
-"""Isolated V3 truth persistence (V3-01B, V3-02C1/C2/C3a).
+"""Isolated V3 truth persistence (V3-01B, V3-02C1/C2/C3a/C3b).
 
 This package is pre-cutover rehearsal infrastructure, not production
 routing. It owns a completely isolated V3-only SQLite store:
@@ -22,8 +22,10 @@ routing. It owns a completely isolated V3-only SQLite store:
   table for scheduled-job create/read persistence (V3-02C1), schema
   v3 (``job-transition-events-v1``) adds the append-only
   ``job_transition_events`` ledger for atomic transition/event
-  persistence (V3-02C2), and schema v4 (``job-lease-renewal-v1``) is
-  the V3-02C3a owned-lease-renewal capability marker — a ledger-only
+  persistence (V3-02C2), schema v4 (``job-lease-renewal-v1``) is
+  the V3-02C3a owned-lease-renewal capability marker, and schema v5
+  (``job-expired-lease-reclaim-v1``) is the V3-02C3b expired-lease
+  reclaim capability marker — each a ledger-only
   generation that owns no table and changes no DDL shape — each with
   an additive, transactional, concurrent-safe migration;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,

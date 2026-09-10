@@ -1,4 +1,5 @@
-"""V3-02C2 (+ the V3-02C3a renew edge and v4 marker): atomic
+"""V3-02C2 (+ the V3-02C3a renew edge/v4 marker and the V3-02C3b
+reclaim edge/v5 marker): atomic
 transition/event persistence (trader/persistence/).
 
 Hermetic tmp_path coverage for the C2 authority over the accepted B2
@@ -13,6 +14,7 @@ race), fresh cumulative v1/v2/v3 initialization and exact no-op
 reopen, the rejection of partial unique indexes that cannot enforce
 all-row sequence/command-key uniqueness, every declared lifecycle edge
 applied atomically (claim, start, renew from claimed and from running,
+reclaim from claimed and from running,
 requeue from claimed and from
 running, complete, fail, expire from scheduled/claimed/running) with
 the projection row equal to the pure kernel's result snapshot,
@@ -47,6 +49,29 @@ store upgrades with every job and event row preserved byte-for-byte
 and the ledger row committing atomically alone, an exact v4 reopen is
 a no-op, concurrent exact-v3 opens leave one marker row, and a newer
 ledger fences this binary (and a v4 store fences an older binary)
+fail-closed.
+
+V3-02C3b adds the expired-lease reclaim coverage on the same
+authority: ``reclaim`` from claimed and from running persists one
+full prior/command/result event and the projection swap atomically
+with exact replay (before and after later advancement) and per-field
+semantic conflicts, the attempt-budget/lease-expiry/deadline/rotation
+boundaries, the prior-attempt evidence clearing, the double fencing of
+old-owner commands, and the prior-token reuse rejection. Competing
+same-time distinct-key reclaims through two connections prove one
+atomic winner: the loser reloads the fresh active lease and new
+attempt and fails closed, and a genuinely later command reclaims only
+after that newer lease also expires and another attempt remains. The
+CAS binding, injected failures on both sides, and kernel-replay
+corruption rejection (a forged reclaim occurrence before the frozen
+prior lease expiry, a forged non-rotated token) prove the reclaim
+evidence is never normalized or repaired. The schema-v5
+``job-expired-lease-reclaim-v1`` capability marker is proven
+ledger-only exactly like v4: fresh cumulative v1..v5 initialization,
+an exact v4 store upgrades with every row preserved byte-for-byte and
+the ledger row committing atomically alone, an exact v5 reopen is a
+no-op, concurrent exact-v4 opens leave one marker row, and a v5 store
+fences an older binary (and a newer ledger fences this one)
 fail-closed.
 
 The live V2 ``data/trader.db`` is never opened, moved, or written.
@@ -110,6 +135,10 @@ EXPIRE_AT = NOW + timedelta(hours=2, minutes=5)
 LEASE_UNTIL = NOW + timedelta(minutes=40)
 RENEWED_UNTIL = NOW + timedelta(minutes=50)
 LEASE2_UNTIL = NOW + timedelta(minutes=55)
+RECLAIM_AT = NOW + timedelta(minutes=42)
+RECLAIMED_UNTIL = NOW + timedelta(minutes=65)
+RECLAIM2_AT = NOW + timedelta(minutes=70)
+RECLAIM2_UNTIL = NOW + timedelta(minutes=80)
 MICROSECOND = timedelta(microseconds=1)
 
 SHA_A = "a" * 64
@@ -120,6 +149,8 @@ OUTPUT_REF = "runs/run-1/staging/candidate-1.out.json"
 LEASE_OWNER = "worker-t2-3"
 CLAIM_TOKEN = "claim-4f2a1b"
 SECOND_TOKEN = "claim-9e31d0"
+RECLAIM_TOKEN = "claim-7c4e9a"
+RECLAIM2_TOKEN = "claim-b1f603"
 STALE_TOKEN = "claim-forged-e0f1"
 RUNTIME_REF = "prefect-run-9d7f"
 
@@ -264,6 +295,26 @@ def _renew_command(
     )
 
 
+def _reclaim_command(
+    key: str = "k-reclaim",
+    *,
+    attempt: int = 1,
+    occurred_at: datetime = RECLAIM_AT,
+    lease_owner: str = LEASE_OWNER,
+    claim_token: str = RECLAIM_TOKEN,
+    lease_until: datetime = RECLAIMED_UNTIL,
+) -> JobTransition:
+    return JobTransition(
+        kind=JobTransitionKind.RECLAIM,
+        idempotency_key=key,
+        expected_attempt_count=attempt,
+        occurred_at=occurred_at,
+        lease_owner=lease_owner,
+        claim_token=claim_token,
+        lease_until=lease_until,
+    )
+
+
 def _complete_command(
     token: str = CLAIM_TOKEN,
     key: str = "k-complete",
@@ -355,8 +406,14 @@ def _mutate(path: Path, *statements: str) -> None:
 
 
 def _downgrade_to_v3(path: Path) -> Path:
-    """Leave an exact v3 store: full v3 DDL, no v4 capability marker."""
-    _mutate(path, "DELETE FROM v3_schema_migrations WHERE version = 4")
+    """Leave an exact v3 store: full v3 DDL, no capability markers."""
+    _mutate(path, "DELETE FROM v3_schema_migrations WHERE version >= 4")
+    return path
+
+
+def _downgrade_to_v4(path: Path) -> Path:
+    """Leave an exact v4 store: no v5 reclaim capability marker."""
+    _mutate(path, "DELETE FROM v3_schema_migrations WHERE version >= 5")
     return path
 
 
@@ -455,7 +512,7 @@ def _running(
 
 def test_fresh_store_initializes_the_event_ledger_shape(tmp_path):
     with _open(tmp_path) as store:
-        assert V3_SCHEMA_VERSION == 4
+        assert V3_SCHEMA_VERSION == 5
         repo = store.job_repository()
         repo.create(_scheduled_job())
 
@@ -496,13 +553,14 @@ def test_fresh_store_initializes_the_event_ledger_shape(tmp_path):
             ]
             == 0
         )
-        # The fresh store carries the cumulative ledger, the v4
-        # capability marker included.
+        # The fresh store carries the cumulative ledger, the v4 and v5
+        # capability markers included.
         assert _ledger(store.path) == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
+            (5, "job-expired-lease-reclaim-v1"),
         ]
 
 
@@ -721,6 +779,7 @@ def test_exact_v2_store_upgrades_to_v3_preserving_rows(tmp_path):
             (2, "job-store-v1"),
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
+            (5, "job-expired-lease-reclaim-v1"),
         ]
         assert "job_transition_events" in _table_names(path)
         assert _dump_jobs(path) == before
@@ -762,6 +821,7 @@ def test_v2_to_v3_migration_rolls_back_ddl_and_ledger_together(tmp_path):
             (2, "job-store-v1"),
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
+            (5, "job-expired-lease-reclaim-v1"),
         ]
 
 
@@ -838,7 +898,7 @@ def test_concurrent_exact_v2_upgrades_both_opens_succeed(tmp_path, monkeypatch):
             == 1
         )
         assert (
-            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 4
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 5
         )
     finally:
         conn.close()
@@ -848,7 +908,7 @@ def test_concurrent_exact_v2_upgrades_both_opens_succeed(tmp_path, monkeypatch):
         pass
 
 
-def test_exact_v4_reopen_is_a_noop(tmp_path):
+def test_exact_v5_reopen_is_a_noop(tmp_path):
     path = tmp_path / "reopen.db"
     with _open(tmp_path, "reopen.db") as store:
         _claimed(store.job_repository())
@@ -908,12 +968,14 @@ def test_exact_v3_store_upgrades_to_v4_marker_preserving_rows(tmp_path):
     events_before = _dump_events(path)
     with CandidateStore.open(path) as store:
         # The marker commits alone: no table is created or reshaped and
-        # every job and event row survives byte-for-byte.
+        # every job and event row survives byte-for-byte. The walk now
+        # continues through the ledger-only v5 reclaim marker too.
         assert _ledger(path) == [
             (1, "candidate-store-v1"),
             (2, "job-store-v1"),
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
+            (5, "job-expired-lease-reclaim-v1"),
         ]
         assert _dump_jobs(path) == jobs_before
         assert _dump_events(path) == events_before
@@ -954,6 +1016,7 @@ def test_v4_marker_rolls_back_its_ledger_row_alone(tmp_path):
     ]
     with CandidateStore.open(path):
         assert _ledger(path)[3] == (4, "job-lease-renewal-v1")
+        assert _ledger(path)[4] == (5, "job-expired-lease-reclaim-v1")
 
 
 def test_concurrent_exact_v3_upgrades_both_opens_succeed(tmp_path, monkeypatch):
@@ -996,7 +1059,7 @@ def test_concurrent_exact_v3_upgrades_both_opens_succeed(tmp_path, monkeypatch):
             == 1
         )
         assert (
-            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 4
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 5
         )
     finally:
         conn.close()
@@ -1006,36 +1069,167 @@ def test_concurrent_exact_v3_upgrades_both_opens_succeed(tmp_path, monkeypatch):
         pass
 
 
-def test_v4_store_fences_an_older_binary_and_a_newer_ledger_fences_this_one(
+def test_v5_store_fences_older_binaries_and_a_newer_ledger_fences_this_one(
     tmp_path, monkeypatch
 ):
     path = tmp_path / "fence.db"
     with _open(tmp_path, "fence.db"):
         pass
 
-    # A v4 store opened by an older binary that only knows v3 is
+    # A v5 store opened by an older binary — a pre-C3b binary that
+    # only knows v4, or a pre-C3a binary that only knows v3 — is
     # rejected as a newer schema and never mutated.
-    monkeypatch.setattr(schema_module, "V3_SCHEMA_VERSION", 3)
-    monkeypatch.setattr(
-        schema_module, "V3_LEDGER_HISTORY", schema_module.V3_LEDGER_HISTORY[:3]
-    )
-    try:
-        with pytest.raises(V3StoreIdentityError) as excinfo:
-            CandidateStore.open(path)
-        assert excinfo.value.reason == "newer_schema"
-    finally:
-        monkeypatch.undo()
-    assert _ledger(path)[-1] == (4, "job-lease-renewal-v1")
+    for known_version in (3, 4):
+        monkeypatch.setattr(schema_module, "V3_SCHEMA_VERSION", known_version)
+        monkeypatch.setattr(
+            schema_module,
+            "V3_LEDGER_HISTORY",
+            schema_module.V3_LEDGER_HISTORY[:known_version],
+        )
+        try:
+            with pytest.raises(V3StoreIdentityError) as excinfo:
+                CandidateStore.open(path)
+            assert excinfo.value.reason == "newer_schema"
+        finally:
+            monkeypatch.undo()
+        assert _ledger(path)[-1] == (5, "job-expired-lease-reclaim-v1")
 
-    # A future v5 ledger equally fences this binary.
+    # A future v6 ledger equally fences this binary.
     _mutate(
         path,
         "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-        "VALUES (5, 'future', '2027-01-01T00:00:00Z')",
+        "VALUES (6, 'future', '2027-01-01T00:00:00Z')",
     )
     with pytest.raises(V3StoreIdentityError) as excinfo:
         CandidateStore.open(path)
     assert excinfo.value.reason == "newer_schema"
+
+
+# -- v4 -> v5 capability-marker migration -------------------------------------
+
+
+def test_exact_v4_store_upgrades_to_v5_marker_preserving_rows(tmp_path):
+    path = tmp_path / "reclaim-marker.db"
+    with _open(tmp_path, "reclaim-marker.db") as store:
+        repo = store.job_repository()
+        _running(repo)
+
+    _downgrade_to_v4(path)
+    assert _ledger(path) == [
+        (1, "candidate-store-v1"),
+        (2, "job-store-v1"),
+        (3, "job-transition-events-v1"),
+        (4, "job-lease-renewal-v1"),
+    ]
+
+    jobs_before = _dump_jobs(path)
+    events_before = _dump_events(path)
+    with CandidateStore.open(path) as store:
+        # The marker commits alone: no table is created or reshaped and
+        # every job and event row survives byte-for-byte.
+        assert _ledger(path) == [
+            (1, "candidate-store-v1"),
+            (2, "job-store-v1"),
+            (3, "job-transition-events-v1"),
+            (4, "job-lease-renewal-v1"),
+            (5, "job-expired-lease-reclaim-v1"),
+        ]
+        assert _dump_jobs(path) == jobs_before
+        assert _dump_events(path) == events_before
+        # The marked store accepts reclaim immediately: the running
+        # lease has expired by the reclaim occurrence time.
+        repo = store.job_repository()
+        result = repo.apply_transition("job-1", _reclaim_command())
+        assert result.kind is JobTransitionKind.RECLAIM
+        assert result.result_status is JobStatus.CLAIMED
+        assert repo.get("job-1").claim_token == RECLAIM_TOKEN
+        assert len(repo.events("job-1")) == 3
+
+    # An exact v5 reopen is a no-op.
+    with CandidateStore.open(path):
+        assert _ledger(path)[-1] == (5, "job-expired-lease-reclaim-v1")
+
+
+def test_v5_marker_rolls_back_its_ledger_row_alone(tmp_path):
+    path = tmp_path / "reclaim-marker-rollback.db"
+    with _open(tmp_path, "reclaim-marker-rollback.db"):
+        pass
+    _downgrade_to_v4(path)
+
+    original = schema_module.format_utc
+
+    def injected(moment):
+        raise RuntimeError("injected migration failure")
+
+    schema_module.format_utc = injected
+    conn = sqlite3.connect(str(path), isolation_level=None)
+    try:
+        with pytest.raises(RuntimeError, match="injected"):
+            schema_module.upgrade_store(conn)
+    finally:
+        schema_module.format_utc = original
+        conn.close()
+
+    # The failed marker upgrade wrote nothing.
+    assert _ledger(path) == [
+        (1, "candidate-store-v1"),
+        (2, "job-store-v1"),
+        (3, "job-transition-events-v1"),
+        (4, "job-lease-renewal-v1"),
+    ]
+    with CandidateStore.open(path):
+        assert _ledger(path)[4] == (5, "job-expired-lease-reclaim-v1")
+
+
+def test_concurrent_exact_v4_upgrades_both_opens_succeed(tmp_path, monkeypatch):
+    path = tmp_path / "reclaim-marker-race.db"
+    with _open(tmp_path, "reclaim-marker-race.db"):
+        pass
+    _downgrade_to_v4(path)
+
+    original = schema_module._ledger_rows
+    state = {"injecting": False, "injected": False}
+
+    def racing_ledger_rows(conn):
+        if state["injecting"] or state["injected"]:
+            return original(conn)
+        state["injected"] = True
+        state["injecting"] = True
+        try:
+            with CandidateStore.open(path) as rival:
+                assert rival.job_repository().get("job-1") is None
+        finally:
+            state["injecting"] = False
+        # The stale observation this opener actually made.
+        return [
+            schema_module.V3_MIGRATION_V1,
+            schema_module.V3_MIGRATION_V2,
+            schema_module.V3_MIGRATION_V3,
+            schema_module.V3_MIGRATION_V4,
+        ]
+
+    monkeypatch.setattr(schema_module, "_ledger_rows", racing_ledger_rows)
+
+    with CandidateStore.open(path) as store:
+        assert store.job_repository().get("job-1") is None
+
+    conn = sqlite3.connect(str(path))
+    try:
+        assert (
+            conn.execute(
+                "SELECT COUNT(*) FROM v3_schema_migrations WHERE version = 5"
+            ).fetchone()[0]
+            == 1
+        )
+        assert (
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 5
+        )
+    finally:
+        conn.close()
+
+    # A third open of the single exact current generation is a no-op.
+    with CandidateStore.open(path):
+        pass
 
 
 # -- the declared lifecycle kinds, atomically ----------------------------------
@@ -1925,6 +2119,475 @@ def test_renewed_chain_corruption_fails_closed(tmp_path):
             repo.apply_transition("job-1", _start_command())
         # Reads of the projection itself still work.
         assert repo.get("job-1").lease_until == RENEWED_UNTIL
+
+
+# -- expired-lease reclaim (V3-02C3b) ------------------------------------------
+
+
+def test_reclaim_from_claimed_and_running_applies_atomically(tmp_path):
+    with _open(tmp_path) as store:
+        repo = store.job_repository()
+        claimed = _claimed(repo)
+        command = _reclaim_command()
+        result = repo.apply_transition("job-1", command)
+
+        assert result == apply_job_transition(claimed.job, command)
+        assert result.prior_status is JobStatus.CLAIMED
+        assert result.result_status is JobStatus.CLAIMED
+        assert result.prior_attempt_count == 1
+        assert result.result_attempt_count == 2
+        assert result.job.attempt_count == 2
+        assert result.job.status is JobStatus.CLAIMED
+        assert result.job.lease_owner == LEASE_OWNER
+        assert result.job.claim_token == RECLAIM_TOKEN
+        assert result.job.lease_until == RECLAIMED_UNTIL
+        # The prior attempt's evidence is cleared and nothing new is
+        # created: no start, runtime, output, error, or completion.
+        assert result.job.started_at is None
+        assert result.job.runtime_ref is None
+        assert result.job.completed_at is None
+        assert result.job.output_ref is None
+        assert result.job.error_classification is None
+        assert result.runtime_ref is None
+        assert result.output_ref is None
+        assert result.error_classification is None
+        # Identity and immutable evidence pass through exactly.
+        assert result.job.identity == claimed.job.identity
+        assert result.job.scheduled_at == claimed.job.scheduled_at
+        assert result.job.deadline_at == claimed.job.deadline_at
+        assert result.job.created_at == claimed.job.created_at
+        assert result.job.max_attempts == claimed.job.max_attempts
+        assert (result.job.input_ref, result.job.input_hash) == (
+            claimed.job.input_ref,
+            claimed.job.input_hash,
+        )
+        assert repo.get("job-1") == result.job
+        assert _event_count(store) == 2
+
+        event = repo.events("job-1")[1]
+        assert event.sequence == 2
+        assert event.idempotency_key == command.idempotency_key
+        assert event.fingerprint == job_transition_semantic_fingerprint(command)
+        assert event.prior_job == claimed.job
+        assert event.command == command
+        assert event.result == result
+
+        # A replacement worker reaches running only through the
+        # existing start command under the new token.
+        started = repo.apply_transition(
+            "job-1", _start_command(RECLAIM_TOKEN, "k-start-2", attempt=2)
+        )
+        assert started.prior_status is JobStatus.CLAIMED
+        assert started.result_status is JobStatus.RUNNING
+        assert started.job.started_at == started.occurred_at
+
+    with _open(tmp_path, "reclaim-running.db") as store:
+        repo = store.job_repository()
+        running = _running(repo)
+        command = _reclaim_command()
+        result = repo.apply_transition("job-1", command)
+
+        assert result == apply_job_transition(running.job, command)
+        assert result.prior_status is JobStatus.RUNNING
+        assert result.result_status is JobStatus.CLAIMED
+        assert result.result_attempt_count == 2
+        # The expired running attempt's start provenance cleared too.
+        assert result.job.started_at is None
+        assert result.job.runtime_ref is None
+        assert repo.get("job-1") == result.job
+        assert _event_count(store) == 3
+        assert repo.events("job-1")[2].command.kind is JobTransitionKind.RECLAIM
+
+
+def test_reclaim_replay_returns_the_original_result(tmp_path):
+    with _open(tmp_path) as store:
+        repo = store.job_repository()
+        _claimed(repo)
+        command = _reclaim_command()
+        first = repo.apply_transition("job-1", command)
+        # Later advancement does not change the replay decision.
+        repo.apply_transition(
+            "job-1", _start_command(RECLAIM_TOKEN, "k-start-2", attempt=2)
+        )
+        repo.apply_transition(
+            "job-1", _complete_command(RECLAIM_TOKEN, "k-complete", attempt=2)
+        )
+
+        assert repo.apply_transition("job-1", command) == first
+        assert _event_count(store) == 4
+        assert repo.get("job-1").status is JobStatus.COMPLETED
+
+
+def test_reclaim_same_key_different_semantics_conflicts(tmp_path):
+    variations = {
+        "occurred_at": _reclaim_command(occurred_at=RECLAIM_AT + MICROSECOND),
+        "lease_owner": _reclaim_command(lease_owner="worker-base-7"),
+        "claim_token": _reclaim_command(claim_token=RECLAIM2_TOKEN),
+        "lease_until": _reclaim_command(lease_until=RECLAIM2_UNTIL),
+        "expected_attempt_count": _reclaim_command(attempt=0),
+    }
+    with _open(tmp_path) as store:
+        repo = store.job_repository()
+        _claimed(repo)
+        original = repo.apply_transition("job-1", _reclaim_command())
+        for name, command in variations.items():
+            with pytest.raises(JobTransitionConflict, match="semantic"):
+                repo.apply_transition("job-1", command)
+            assert repo.get("job-1") == original.job
+            assert _event_count(store) == 2
+
+
+def test_reclaim_boundaries_expiry_deadline_lease_and_budget(tmp_path):
+    with _open(tmp_path) as store:
+        repo = store.job_repository()
+        _claimed(repo)
+
+        too_early = _reclaim_command(
+            "k-early", occurred_at=LEASE_UNTIL - MICROSECOND
+        )
+        with pytest.raises(
+            TransitionInvariantRejection, match="at or after lease_until"
+        ):
+            repo.apply_transition("job-1", too_early)
+
+        at_deadline = _reclaim_command(
+            "k-deadline", occurred_at=DEADLINE, lease_until=DEADLINE
+        )
+        with pytest.raises(
+            TransitionInvariantRejection, match="before deadline_at"
+        ):
+            repo.apply_transition("job-1", at_deadline)
+
+        flat_lease = _reclaim_command("k-flat", lease_until=RECLAIM_AT)
+        with pytest.raises(
+            TransitionInvariantRejection, match="after occurred_at"
+        ):
+            repo.apply_transition("job-1", flat_lease)
+
+        beyond = _reclaim_command("k-beyond", lease_until=DEADLINE + MICROSECOND)
+        with pytest.raises(
+            TransitionInvariantRejection, match="exceed deadline_at"
+        ):
+            repo.apply_transition("job-1", beyond)
+
+        prior_token = _reclaim_command("k-reuse", claim_token=CLAIM_TOKEN)
+        with pytest.raises(
+            TransitionInvariantRejection, match="different from the expired lease"
+        ):
+            repo.apply_transition("job-1", prior_token)
+
+        stale = _reclaim_command("k-stale", attempt=0)
+        with pytest.raises(StaleAttemptRejection):
+            repo.apply_transition("job-1", stale)
+
+        assert _event_count(store) == 1
+
+        # Occurrence exactly at the expired lease is reclaimable; the
+        # new lease exactly at the deadline is allowed; the same
+        # logical owner may recover; a distinct owner may too.
+        result = repo.apply_transition(
+            "job-1", _reclaim_command(occurred_at=LEASE_UNTIL)
+        )
+        assert result.result_status is JobStatus.CLAIMED
+        assert result.job.lease_until == RECLAIMED_UNTIL
+        assert _event_count(store) == 2
+
+    with _open(tmp_path, "reclaim-edges-2.db") as store:
+        repo = store.job_repository()
+        _claimed(repo)
+        # A new lease exactly at the deadline is allowed.
+        result = repo.apply_transition(
+            "job-1", _reclaim_command("k-edge", lease_until=DEADLINE)
+        )
+        assert result.job.lease_until == DEADLINE
+
+    # A distinct replacement owner may reclaim too, once that lease
+    # has expired.
+    with _open(tmp_path, "reclaim-edges-3.db") as store:
+        repo = store.job_repository()
+        _claimed(repo)
+        repo.apply_transition("job-1", _reclaim_command())
+        result = repo.apply_transition(
+            "job-1",
+            _reclaim_command(
+                "k-owner",
+                attempt=2,
+                occurred_at=RECLAIM2_AT,
+                lease_owner="worker-base-7",
+                claim_token=RECLAIM2_TOKEN,
+                lease_until=RECLAIM2_UNTIL,
+            ),
+        )
+        assert result.job.lease_owner == "worker-base-7"
+
+    # An exhausted attempt budget rejects reclaim.
+    with _open(tmp_path, "reclaim-budget.db") as store:
+        repo = store.job_repository()
+        repo.create(_scheduled_job(max_attempts=1))
+        repo.apply_transition("job-1", _claim_command())
+        with pytest.raises(
+            TransitionInvariantRejection, match="below max_attempts"
+        ):
+            repo.apply_transition("job-1", _reclaim_command())
+        assert _event_count(store) == 1
+
+    # Every illegal reclaim source fails closed through the repository
+    # exactly as in the kernel: scheduled stays claimable only through
+    # claim, and no terminal state may be reclaimed.
+    with _open(tmp_path, "reclaim-source.db") as store:
+        repo = store.job_repository()
+        repo.create(_scheduled_job())
+        with pytest.raises(IllegalEdgeRejection):
+            repo.apply_transition("job-1", _reclaim_command(attempt=0))
+        repo.apply_transition("job-1", _claim_command())
+        repo.apply_transition("job-1", _start_command())
+        repo.apply_transition("job-1", _complete_command())
+        with pytest.raises(IllegalEdgeRejection):
+            repo.apply_transition("job-1", _reclaim_command(attempt=1))
+        assert _event_count(store) == 3
+
+
+def test_old_owner_commands_are_fenced_after_reclaim(tmp_path):
+    with _open(tmp_path) as store:
+        repo = store.job_repository()
+        _running(repo)
+        reclaimed = repo.apply_transition("job-1", _reclaim_command())
+        assert reclaimed.result_attempt_count == 2
+
+        # The old owner's stale attempt count fences first...
+        with pytest.raises(StaleAttemptRejection):
+            repo.apply_transition("job-1", _start_command(CLAIM_TOKEN, "k-s1"))
+        # ...and even with the fresh count, the expired token fences
+        # every attempt-owned kind legal from the claimed result.
+        for command in (
+            _start_command(CLAIM_TOKEN, "k-s2", attempt=2),
+            _renew_command("k-r1", attempt=2),
+            _requeue_command(CLAIM_TOKEN, "k-q1", attempt=2),
+        ):
+            with pytest.raises(TransitionInvariantRejection, match="claim token"):
+                repo.apply_transition("job-1", command)
+        assert _event_count(store) == 3
+
+        # The replacement worker reaches running under the rotated
+        # token; from there the old token is fenced for the terminal
+        # kinds too.
+        started = repo.apply_transition(
+            "job-1", _start_command(RECLAIM_TOKEN, "k-start-2", attempt=2)
+        )
+        for command in (
+            _complete_command(CLAIM_TOKEN, "k-c1", attempt=2),
+            _fail_command(CLAIM_TOKEN, "k-f1", attempt=2),
+        ):
+            with pytest.raises(TransitionInvariantRejection, match="claim token"):
+                repo.apply_transition("job-1", command)
+        assert _event_count(store) == 4
+
+        completed = repo.apply_transition(
+            "job-1", _complete_command(RECLAIM_TOKEN, "k-complete", attempt=2)
+        )
+        assert completed.result_status is JobStatus.COMPLETED
+        assert started.job.claim_token == RECLAIM_TOKEN
+
+
+def test_competing_reclaims_leave_one_atomic_winner(tmp_path):
+    path = tmp_path / "reclaim-race.db"
+    store1 = CandidateStore.open(path)
+    store2 = CandidateStore.open(path)
+    try:
+        repo1 = store1.job_repository()
+        repo2 = store2.job_repository()
+        repo1.create(_scheduled_job())
+        repo1.apply_transition("job-1", _claim_command())
+
+        # Two same-time distinct-key reclaims: the first commits; the
+        # loser's write transaction serializes after it, reloads the
+        # fresh active lease and new attempt, and fails closed.
+        winner = repo1.apply_transition(
+            "job-1", _reclaim_command("k-reclaim-a", claim_token=RECLAIM_TOKEN)
+        )
+        assert winner.result_attempt_count == 2
+        with pytest.raises(StaleAttemptRejection):
+            repo2.apply_transition(
+                "job-1", _reclaim_command("k-reclaim-b", claim_token=RECLAIM2_TOKEN)
+            )
+        # Even with the fresh attempt count, the newer lease is still
+        # live at that occurrence time.
+        with pytest.raises(
+            TransitionInvariantRejection, match="at or after lease_until"
+        ):
+            repo2.apply_transition(
+                "job-1",
+                _reclaim_command("k-reclaim-b", attempt=2, claim_token=RECLAIM2_TOKEN),
+            )
+        assert _event_count(store1) == 2
+        assert repo2.get("job-1") == winner.job
+
+        # A genuinely later command reclaims only after that newer
+        # lease also expires and another attempt remains.
+        later = repo2.apply_transition(
+            "job-1",
+            _reclaim_command(
+                "k-reclaim-b",
+                attempt=2,
+                occurred_at=RECLAIM2_AT,
+                claim_token=RECLAIM2_TOKEN,
+                lease_until=RECLAIM2_UNTIL,
+            ),
+        )
+        assert later.result_attempt_count == 3
+        assert later.job.claim_token == RECLAIM2_TOKEN
+        assert _event_count(store1) == 3
+        assert repo1.get("job-1") == later.job
+    finally:
+        store1.close()
+        store2.close()
+
+
+def test_reclaim_cas_binds_the_exact_expired_lease(tmp_path):
+    # BEGIN IMMEDIATE serializes writers, so an ordinary rival reclaim
+    # cannot land here. This injects the unexpected case the CAS guards
+    # as defense-in-depth — a projection mutation that moves exactly
+    # one of the bound prior edges (attempt, owner, token, or lease
+    # expiry) between the validated read and the swap, leaving the
+    # compare-and-swap at rowcount zero and rolling the whole commit
+    # back instead of overwriting the newer truth. (The prior-status
+    # edge cannot move alone: the per-status CHECK constraints bind it
+    # to the evidence columns, so any single-column status mutation
+    # itself fails closed.)
+    original = None
+
+    def racing_update(target_column, bind):
+        def cas(current, result):
+            repo._conn.execute(
+                f"UPDATE jobs SET {target_column} = ? WHERE job_id = 'job-1'",
+                bind,
+            )
+            return original(current, result)
+
+        return cas
+
+    for name, column, bind in (
+        ("lease-until", "lease_until", (format_utc(NOW + timedelta(hours=1)),)),
+        ("owner", "lease_owner", ("rival-worker",)),
+        ("token", "claim_token", ("claim-rival-51",)),
+        ("attempt", "attempt_count", (2,)),
+    ):
+        with _open(tmp_path, f"reclaim-cas-{name}.db") as store:
+            repo = store.job_repository()
+            _running(repo)
+            before = repo.get("job-1")
+            original = repo._cas_update_projection
+
+            repo._cas_update_projection = racing_update(column, bind)
+            with pytest.raises(JobProjectionConflict, match="projection changed"):
+                repo.apply_transition("job-1", _reclaim_command())
+            del repo._cas_update_projection
+            original = None
+
+            # Neither the event nor the projection change survived.
+            assert _event_count(store) == 2
+            assert repo.get("job-1") == before
+            assert not store.conn.in_transaction
+            # The store stays usable.
+            reclaimed = repo.apply_transition("job-1", _reclaim_command())
+            assert reclaimed.job.claim_token == RECLAIM_TOKEN
+            assert _event_count(store) == 3
+
+
+def test_injected_reclaim_failures_roll_back_both_sides(tmp_path):
+    with _open(tmp_path) as store:
+        repo = store.job_repository()
+        _running(repo)
+        before = repo.get("job-1")
+
+        def failing_insert(*args, **kwargs):
+            raise RuntimeError("injected event insert failure")
+
+        repo._insert_transition_event = failing_insert
+        with pytest.raises(RuntimeError, match="injected"):
+            repo.apply_transition("job-1", _reclaim_command())
+        del repo._insert_transition_event
+
+        def failing_cas(*args, **kwargs):
+            raise RuntimeError("injected projection failure")
+
+        repo._cas_update_projection = failing_cas
+        with pytest.raises(RuntimeError, match="injected"):
+            repo.apply_transition("job-1", _reclaim_command())
+        del repo._cas_update_projection
+
+        assert _event_count(store) == 2
+        assert repo.get("job-1") == before
+        assert not store.conn.in_transaction
+        assert (
+            repo.apply_transition("job-1", _reclaim_command()).job.claim_token
+            == RECLAIM_TOKEN
+        )
+        assert _event_count(store) == 3
+
+
+def test_reclaimed_chain_corruption_fails_closed(tmp_path):
+    # A forged reclaim occurrence before the frozen prior lease expiry
+    # is corruption: the prior-lease expiry proof is the pure kernel
+    # replayed over the frozen prior snapshot + command.
+    path = tmp_path / "reclaim-corrupt-early.db"
+    with _open(tmp_path, "reclaim-corrupt-early.db") as store:
+        repo = store.job_repository()
+        _running(repo)
+        repo.apply_transition("job-1", _reclaim_command())
+    conn = sqlite3.connect(str(path))
+    try:
+        row = conn.execute(
+            "SELECT command_json FROM job_transition_events "
+            "WHERE job_id = 'job-1' AND sequence = 3"
+        ).fetchone()
+        payload = json.loads(row[0])
+        payload["occurred_at"] = format_utc(LEASE_UNTIL - MICROSECOND)
+        conn.execute(
+            "UPDATE job_transition_events SET command_json = ? "
+            "WHERE job_id = 'job-1' AND sequence = 3",
+            (json.dumps(payload, sort_keys=True, separators=(",", ":")),),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    with CandidateStore.open(path) as store:
+        repo = store.job_repository()
+        with pytest.raises(JobEventCorruption):
+            repo.events("job-1")
+        with pytest.raises(JobEventCorruption):
+            repo.apply_transition(
+                "job-1", _start_command(RECLAIM_TOKEN, "k-start-2", attempt=2)
+            )
+        # Reads of the projection itself still work.
+        assert repo.get("job-1").claim_token == RECLAIM_TOKEN
+
+    # A forged non-rotated result token equally fails the kernel
+    # replay of the frozen evidence.
+    path = tmp_path / "reclaim-corrupt-token.db"
+    with _open(tmp_path, "reclaim-corrupt-token.db") as store:
+        repo = store.job_repository()
+        _running(repo)
+        repo.apply_transition("job-1", _reclaim_command())
+    conn = sqlite3.connect(str(path))
+    try:
+        row = conn.execute(
+            "SELECT result_json FROM job_transition_events "
+            "WHERE job_id = 'job-1' AND sequence = 3"
+        ).fetchone()
+        payload = json.loads(row[0])
+        payload["job"]["claim_token"] = CLAIM_TOKEN
+        conn.execute(
+            "UPDATE job_transition_events SET result_json = ? "
+            "WHERE job_id = 'job-1' AND sequence = 3",
+            (json.dumps(payload, sort_keys=True, separators=(",", ":")),),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    with CandidateStore.open(path) as store:
+        with pytest.raises(JobEventCorruption):
+            store.job_repository().events("job-1")
 
 
 # -- two connections share one committed truth -------------------------------

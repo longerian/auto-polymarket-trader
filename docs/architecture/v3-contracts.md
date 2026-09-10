@@ -883,6 +883,122 @@ the codec. Behavior change: yes — the isolated pre-cutover V3 store
 gains owned-lease renewal. Production behavior change: no; production
 authority remains V2 until V3-10.
 
+### Expired-lease reclaim (V3-02C3b)
+
+V3-02C3b implements atomically reclaiming one explicitly identified
+expired-lease job, as the second separately contracted V3-02C3 slice,
+in the same isolated packages: `trader/jobs/job_transitions.py` gains
+the `reclaim` command and its two edges, and `trader/persistence/`
+persists them through the unchanged C2 authority with one
+capability-marker ledger generation. The slice owns exactly one new
+authority: reclaiming one `claimed` or `running` job after its lease
+has expired, creating a fresh fenced attempt. It does not
+discover/select a row and does not decide deadline terminality; that
+cross-row deadline/due selection is the separate C3c slice.
+
+The pure kernel extension is exact. `JobTransitionKind` gains exactly
+`RECLAIM = "reclaim"`, and the closed table gains exactly
+`reclaim claimed -> claimed` and `reclaim running -> claimed` —
+reclaim always returns to `claimed`; a replacement worker must issue
+the existing `start` command separately before work is `running`.
+Every other kind/status pair, every other same-state transition, and
+every transition out of a terminal status still fails closed. A
+reclaim command carries exactly the existing explicit fields — the
+per-command `idempotency_key`, the exact `expected_attempt_count`, the
+UTC `occurred_at`, and the new `lease_owner`/`claim_token`/
+`lease_until` triple — and no prior-owner credential, runtime/output
+evidence, or error classification: reclaim is recovery authority
+after lease loss, not an action authorized by the expired owner and
+not a retry decision inferred from an error class or history. The
+kernel stays clock-free: `occurred_at` and the new `lease_until` are
+caller inputs and persistence `recorded_at` remains receipt/audit
+time only.
+
+Reclaim requires an exact current `claimed`/`running` snapshot with a
+positive attempt count; `expected_attempt_count` equal to that count;
+an unconsumed attempt (`attempt_count < max_attempts`);
+`occurred_at >=` the current `lease_until`; and `occurred_at <`
+`deadline_at`. The new lease triple must be complete, its
+`lease_until` strictly after `occurred_at` and no later than
+`deadline_at`. The new claim token must differ from the expired
+token; the owner field is replaced by the caller-supplied new owner
+but may compare equal to the prior owner, so one stable logical
+worker identity can recover after process restart — the rotated token
+plus incremented attempt is the stale-process fence. The equality
+boundaries are exact: `occurred_at == lease_until` is reclaimable and
+one microsecond before is not; `occurred_at == deadline_at` is too
+late; a new `lease_until == occurred_at` rejects and one exactly at
+the deadline is allowed; an exhausted attempt budget rejects. Success
+increments `attempt_count` exactly once, replaces the lease
+owner/token/until triple, sets status to `claimed`, and clears the
+prior attempt's `started_at` and `runtime_ref`; identity, job
+type/subject, job-level idempotency key, schedule/deadline/created
+times, max attempts, and input evidence remain exact, and no
+output/error/completion evidence is created. `scheduled` stays
+claimable only through the existing `claim` edge; terminal states and
+every other reclaim source stay illegal; the existing `renew`,
+owned completion/failure/requeue, and tokenless exact-job `expire`
+semantics are unchanged. Old-owner commands are fenced twice after a
+reclaim (their expected attempt is stale and their expired token is
+no longer current), and reusing the prior token for a reclaim is
+itself rejected. Direct `JobTransitionResult` construction proves the
+same evidence: the fresh lease window mirrors `claim`'s, the
+claimed-result shape forbids residual `started_at`/`runtime_ref`
+provenance, and the prior-lease expiry plus token rotation are proven
+by reapplying the pure kernel to the complete prior snapshot +
+command frozen in the event chain.
+
+Persistence stays the C2 path verbatim: one successful reclaim
+writes one complete prior-snapshot/command/result event and the new
+projection in the same `BEGIN IMMEDIATE` transaction; there is no
+reclaim scan/list/query API. The existing semantic fingerprint
+already covers every reclaim field except the command key, so exact
+same `(job_id, key)` semantics return the originally stored fully
+decoded result before or after later advancement with no write, and
+any field difference is the existing typed conflict; keys stay
+job-scoped. The existing projection CAS binds the exact prior
+status, attempt, null-safe owner, token, and lease-until. Competing
+connections serialize: two same-time distinct-key reclaim attempts
+cannot both win; the loser reloads the fresh active lease/new attempt
+and fails closed. A genuinely later command may reclaim only after
+that newer lease also expires and another attempt remains. Failure
+before either persistence side commits, injected failure on either
+side, SQLite/CAS/decode failure, or process crash leaves event and
+projection unchanged; the existing full chain/head validation still
+precedes replay and mutation; and corrupt, noncanonical, or forged
+evidence is rejected without normalization or repair.
+
+The store ledger moves to v5 with exactly
+`(5, "job-expired-lease-reclaim-v1")` as an atomic capability-marker
+migration: the generation owns no table and performs no DDL shape
+change — existing job/event columns and canonical payload field sets
+are sufficient and the event structural schema stays v1. A fresh
+store initializes the cumulative v1..v5 ledger in one transaction; an
+exact v4 store upgrades under `BEGIN IMMEDIATE` with the prior v4
+shape re-proven pre-lock and under the lock and only the ledger row
+committed, preserving every candidate, event, import, job, and
+transition-event row byte-for-byte; an exact v5 reopen is a no-op;
+concurrent exact-v4 opens leave exactly one marker row; a partial,
+gapped, duplicated, unknown, or newer ledger still fails closed, so
+an older binary is fenced by a v5 store (reason `newer_schema`)
+exactly as this binary is fenced by any future ledger. Every
+C1/C2/C3a isolation and corruption guard — explicit path,
+live-V2/symlink refusal, application-id marker, mixed-V2 rejection,
+private foreign-key-enabled construction, strict canonical decode,
+chain/anchor/head validation, and secret-safe failure text — is
+unchanged, and production V2 storage is untouched.
+
+The slice adds no C3c deadline/due scan or cross-row atomic
+selection, no scheduler/runtime/Prefect/OpenClaw wiring, no adapter
+or V2 mapping, no CLI/API/UI, no worker priority/lanes/fairness/
+capacity/backoff/catch-up policy, no generic retry policy, no
+order/remote-side-effect/account-halt semantics, and no
+strategy/research/risk/approval/cron/config/live-execution surface.
+No V2 production module imports the kernel extension, the repository,
+or the codec. Behavior change: yes — the isolated pre-cutover V3
+store gains exact-job expired-lease reclaim. Production behavior
+change: no; production authority remains V2 until V3-10.
+
 ## Error classification
 
 V3-02A implements this contract in the isolated `trader/jobs/` package.

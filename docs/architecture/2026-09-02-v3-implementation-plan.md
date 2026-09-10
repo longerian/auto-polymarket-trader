@@ -709,6 +709,55 @@ reclaim, expired-lease recovery, due/deadline scan or selection,
 scheduler/runtime, adapter, CLI/API/UI, worker policy, order or
 execution semantics, or V2 surface is added.
 
+V3-02C3b implements the second separately contracted V3-02C3 slice —
+atomically reclaiming one explicitly identified expired-lease job —
+across the same isolated packages: `trader/jobs/job_transitions.py`
+gains exactly the `reclaim` kind and its two edges (claimed ->
+claimed, running -> claimed, always returning to `claimed` so a
+replacement worker issues the existing `start` separately), with a
+command carrying exactly the existing idempotency key, exact expected
+attempt count, occurrence time, and the complete new
+owner/token/expiry triple — and no prior-owner credential,
+runtime/output evidence, or error classification. The kernel
+requires the exact current claimed/running snapshot with a positive
+attempt count and an unconsumed attempt, `occurred_at` at or after
+the expired `lease_until` and strictly before the hard `deadline_at`,
+a new lease strictly after the occurrence and no later than the
+deadline, and a rotated claim token while the owner may stay the
+same logical worker (the rotated token plus incremented attempt is
+the stale-process fence); success increments the attempt exactly
+once, replaces the lease triple, sets status to `claimed`, and
+clears the prior attempt's `started_at`/`runtime_ref`, with no
+output/error/completion evidence created and recovery never an
+action authorized by the expired owner or inferred from an error
+class or history. Old-owner commands are fenced twice after a
+reclaim (stale expected attempt plus superseded token), and reusing
+the prior token for a reclaim is itself rejected. Persistence flows
+through the unchanged C2 `apply_transition`/event authority — one
+full prior/command/result event plus the projection swap atomically,
+structural event schema stayed at v1, exact replay/conflict semantics
+unchanged, no reclaim scan/list/query API — while the existing
+projection CAS binds the exact prior status, attempt, null-safe
+owner, token, and lease-until: two same-time distinct-key competing
+reclaims cannot both win (the loser reloads the fresh active lease
+and new attempt and fails closed; a genuinely later command reclaims
+only after that newer lease also expires and another attempt
+remains), and the prior-lease expiry plus token rotation are proven
+by reapplying the pure kernel to the frozen prior snapshot + command
+in the event chain. The isolated store ledger
+bumps to exactly `(5, "job-expired-lease-reclaim-v1")` as an atomic
+capability-marker migration owning no table and changing no DDL
+shape: fresh cumulative v1-v5 initialization, exact transactional
+v4 -> v5 upgrade preserving every row byte-for-byte, no-op v5 reopen,
+concurrent upgrade safety, and newer-ledger fencing of older binaries
+(a v5 store fences a pre-C3b binary), with all C1/C2/C3a isolation
+and corruption guards kept and production V2 storage untouched. The
+full contract lives
+in `docs/architecture/v3-contracts.md` (V3-02C3b section); no C3c
+deadline/due scan or cross-row atomic selection, scheduler/runtime,
+adapter, CLI/API/UI, worker policy, generic retry policy, order or
+execution semantics, or V2 surface is added.
+
 ### 4.5 Agent boundary
 
 Proposed package: `trader/agents/`.
