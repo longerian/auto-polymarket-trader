@@ -76,3 +76,16 @@ class JobProjectionConflict(PersistenceError):
 
 class JobEventCorruption(PersistenceError):
     """A persisted transition event or its chain does not reconstruct."""
+
+
+class JobDueSelectionConflict(PersistenceError):
+    """Same selection key replayed with different semantic content.
+
+    Also raised when a new selection's key already exists as a command
+    key on the selected job's event chain: the selection surface cannot
+    attest a second transition under it.
+    """
+
+
+class JobDueSelectionCorruption(PersistenceError):
+    """A persisted due-selection row does not reconstruct canonically."""

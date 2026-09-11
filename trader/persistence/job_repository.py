@@ -2,13 +2,18 @@
 V3 store.
 
 V3-02C1 substrate plus the V3-02C2 atomic transition/event authority,
-the V3-02C3a owned-lease renewal edge, and the V3-02C3b expired-lease
-reclaim edge.
+the V3-02C3a owned-lease renewal edge, the V3-02C3b expired-lease
+reclaim edge, and the V3-02C3c deadline/due scan with cross-row atomic
+selection.
 The ``jobs`` table is the current projection: one typed column per
 ``DomainJob`` field, ``job_id`` primary key, and a globally unique
 job-level idempotency key. The ``job_transition_events`` table is the
 append-only ledger: one canonical, kernel-proven event row per applied
-transition, unique per-job sequence and per-job command key.
+transition, unique per-job sequence and per-job command key. The
+``job_due_selections`` table is the V3-02C3c append-only selection
+ledger: one row per globally unique selection key recording the
+canonical request, its fingerprint, and the exact outcome — the empty
+scan included.
 
 The C1 API stays exactly ``create``/``get``/
 ``get_by_idempotency_key``:
@@ -66,8 +71,39 @@ new attempt and fails closed, and a genuinely later command may
 reclaim only after that newer lease also expires and another attempt
 remains. The old owner is fenced twice after a reclaim (stale expected
 attempt plus superseded token), and reusing the prior token for a
-reclaim is itself rejected. There is no due/deadline scan or selection
-policy, scheduler query, delete, or import/backfill in this slice.
+reclaim is itself rejected.
+
+C3c adds the deadline/due read scan and the cross-row atomic
+selection, both store/repository-only:
+
+- ``due_jobs(occurred_at)`` is a read-only snapshot scan. It strictly
+  reconstructs every persisted job row before eligibility is decided —
+  a corrupt status/timestamp/counter cannot disappear from the
+  authority scan through a SQL predicate — derives the eligible set in
+  Python over decoded UTC datetimes, returns exactly the currently
+  eligible nonterminal jobs in the deterministic total order
+  ``(deadline_at, scheduled_at, job_id)``, validates the chains of
+  every returned row, mutates nothing, and grants no ownership;
+- ``select_due(request)`` is one ``BEGIN IMMEDIATE`` cross-row
+  selection. A recorded selection key is replay: the strictly decoded
+  stored request must fingerprint-match the incoming request (any
+  semantic difference is a typed secret-safe conflict), a non-empty
+  outcome strictly decodes its referenced event, validates the
+  selected job's full chain/current head, and returns the originally
+  recorded result; a ``none`` outcome returns the original ``None``
+  with no rescan. A new key scans, picks the deterministic head,
+  validates its chain, builds exactly one existing command (tokenless
+  ``expire`` for an overdue winner, ``claim`` for a due scheduled one)
+  from the request key and the selected snapshot's current attempt
+  count, and commits event, projection, and selection outcome together
+  — or appends one durable ``none`` outcome for an exact empty scan
+  and commits no job/event change. If the earliest winner cannot
+  accept the exact requested claim evidence the entire operation fails
+  closed; a later row is never substituted, and no lease is ever
+  clipped or normalized.
+
+There is no scheduler/runtime wiring, lane/batch/capacity/fairness
+policy, delete, or import/backfill in this slice.
 """
 
 from __future__ import annotations
@@ -85,17 +121,30 @@ from trader.jobs import (
     JobStatus,
     JobSubjectType,
     JobTransition,
+    JobTransitionKind,
     JobTransitionResult,
     apply_job_transition,
 )
 from trader.persistence.errors import (
     JobCreateConflict,
     JobCreateRejection,
+    JobDueSelectionConflict,
+    JobDueSelectionCorruption,
     JobNotFound,
     JobProjectionConflict,
     JobSnapshotCorruption,
     JobTransitionConflict,
     V3StoreIdentityError,
+)
+from trader.persistence.job_due_selection import (
+    JobDueSelectionOutcome,
+    JobDueSelectionRecord,
+    JobDueSelectionRequest,
+    decode_job_due_selection,
+    due_selection_order_key,
+    encode_selection_request,
+    is_due_selection_eligible,
+    job_due_selection_semantic_fingerprint,
 )
 from trader.persistence.job_events import (
     JOB_TRANSITION_EVENT_SCHEMA_VERSION,
@@ -107,7 +156,11 @@ from trader.persistence.job_events import (
     validate_transition_chain,
 )
 from trader.persistence.schema import validate_existing_store
-from trader.persistence.serialization import format_utc, parse_exact_utc
+from trader.persistence.serialization import (
+    format_utc,
+    parse_exact_utc,
+    require_utc,
+)
 
 
 class _JobRepositoryCapability:
@@ -323,6 +376,150 @@ class JobRepository:
             raise
         return tuple(records)
 
+    # -- deadline/due scan and cross-row selection (V3-02C3c) ----------------
+
+    def due_jobs(self, occurred_at: datetime) -> tuple[DomainJob, ...]:
+        """Read-only snapshot scan of the currently eligible jobs.
+
+        Every persisted job row is strictly reconstructed before
+        eligibility is decided, so a corrupt status, timestamp, or
+        counter cannot disappear from the authority scan through a SQL
+        predicate. Eligibility and the deterministic total order
+        ``(deadline_at, scheduled_at, job_id)`` are derived in Python
+        over decoded UTC datetimes; the chains of every returned row
+        are validated. The scan mutates nothing, records nothing, and
+        grants no ownership — it discovers eligible work across rows
+        without choosing a winner.
+        """
+        require_utc("occurred_at", occurred_at)
+        conn = self._conn
+        conn.execute("BEGIN")
+        try:
+            due = self._scan_due(occurred_at)
+            for job in due:
+                job_id = job.identity.job_id
+                validate_transition_chain(
+                    job_id, self._event_records(job_id), job
+                )
+            conn.execute("COMMIT")
+        except BaseException:
+            self._rollback()
+            raise
+        return tuple(due)
+
+    def select_due(
+        self, request: JobDueSelectionRequest
+    ) -> JobTransitionResult | None:
+        """Atomically select and apply one cross-row winner, with replay.
+
+        One ``BEGIN IMMEDIATE`` transaction. A recorded selection key
+        is replay: the strictly decoded stored request must carry the
+        incoming request's exact fingerprint (any semantic difference
+        is a typed secret-safe conflict that changes nothing), a
+        non-empty outcome strictly decodes its referenced event and
+        validates the selected job's full chain/current head before
+        returning the originally recorded result, and a ``none``
+        outcome returns the original ``None`` — before or after later
+        job creation or advancement, with no write and without
+        selecting another row.
+
+        A new key strictly decodes the cross-row snapshot, derives the
+        eligible set and total order, and validates the selected job's
+        complete event chain/head before any mutation. An overdue
+        winner applies one tokenless ``expire`` carrying the request's
+        explicit deadline classification; a due scheduled winner
+        applies one ``claim`` with the request's exact lease triple.
+        Either way the request key is the per-job command key, and
+        event, compare-and-swapped projection, and selection outcome
+        commit together — or all roll back. An exact empty scan appends
+        one durable ``none`` outcome and commits no job/event change.
+        If the earliest winner cannot accept the exact requested claim
+        evidence the entire operation fails closed; a later row is
+        never substituted.
+        """
+        if not isinstance(request, JobDueSelectionRequest):
+            raise TypeError("select_due requires a JobDueSelectionRequest")
+        fingerprint = job_due_selection_semantic_fingerprint(request)
+        conn = self._conn
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            stored = conn.execute(
+                "SELECT * FROM job_due_selections WHERE idempotency_key = ?",
+                (request.idempotency_key,),
+            ).fetchone()
+            if stored is not None:
+                record = decode_job_due_selection(stored)
+                if record.fingerprint != fingerprint:
+                    raise JobDueSelectionConflict(
+                        "the selection idempotency key is already "
+                        "recorded with different semantic content"
+                    )
+                if record.outcome == JobDueSelectionOutcome.NONE:
+                    conn.execute("COMMIT")
+                    return None
+                result = self._replay_due_selection(record)
+                conn.execute("COMMIT")
+                return result
+
+            due = self._scan_due(request.occurred_at)
+            if not due:
+                self._insert_due_selection(
+                    request, fingerprint, JobDueSelectionOutcome.NONE, None
+                )
+                conn.execute("COMMIT")
+                return None
+
+            winner = due[0]
+            job_id = winner.identity.job_id
+            records = self._event_records(job_id)
+            validate_transition_chain(job_id, records, winner)
+            if any(
+                record.idempotency_key == request.idempotency_key
+                for record in records
+            ):
+                raise JobDueSelectionConflict(
+                    "the selection idempotency key is already recorded "
+                    "as a command key on the selected job's transition "
+                    "chain"
+                )
+            overdue = winner.deadline_at <= request.occurred_at
+            if overdue:
+                command = JobTransition(
+                    kind=JobTransitionKind.EXPIRE,
+                    idempotency_key=request.idempotency_key,
+                    expected_attempt_count=winner.attempt_count,
+                    occurred_at=request.occurred_at,
+                    error_classification=request.error_classification,
+                )
+                outcome = JobDueSelectionOutcome.EXPIRED
+            else:
+                command = JobTransition(
+                    kind=JobTransitionKind.CLAIM,
+                    idempotency_key=request.idempotency_key,
+                    expected_attempt_count=winner.attempt_count,
+                    occurred_at=request.occurred_at,
+                    lease_owner=request.lease_owner,
+                    claim_token=request.claim_token,
+                    lease_until=request.lease_until,
+                )
+                outcome = JobDueSelectionOutcome.CLAIMED
+            result = apply_job_transition(winner, command)
+            event_id = self._insert_transition_event(
+                job_id,
+                len(records) + 1,
+                job_transition_semantic_fingerprint(command),
+                winner,
+                command,
+                result,
+            )
+            self._cas_update_projection(winner, result)
+            self._insert_due_selection(request, fingerprint, outcome, event_id)
+            conn.execute("COMMIT")
+            return result
+        except BaseException:
+            self._rollback()
+            raise
+
     # -- internals ----------------------------------------------------------
 
     def _rollback(self) -> None:
@@ -341,6 +538,138 @@ class JobRepository:
         ).fetchall()
         return [decode_job_transition_event(row) for row in rows]
 
+    def _scan_due(self, occurred_at: datetime) -> list[DomainJob]:
+        """Strictly decode every job row and derive the eligible order.
+
+        The whole cross-row snapshot is reconstructed through
+        ``DomainJob`` first — never filtered through SQL predicates —
+        then eligibility and the deterministic total order are decided
+        in Python over the decoded UTC datetimes. A corrupt row
+        anywhere in the store fails the scan, even a row that would
+        never be eligible.
+        """
+        rows = self._conn.execute("SELECT * FROM jobs").fetchall()
+        jobs = [self._to_job(row) for row in rows]
+        eligible = [
+            job for job in jobs if is_due_selection_eligible(job, occurred_at)
+        ]
+        eligible.sort(key=due_selection_order_key)
+        return eligible
+
+    def _replay_due_selection(
+        self, record: JobDueSelectionRecord
+    ) -> JobTransitionResult:
+        """Prove the recorded outcome and return its original result.
+
+        The request and the referenced event are strictly decoded (both
+        fingerprints recomputed by their decoders), the selected job's
+        full chain and current head are validated, the referenced event
+        must be exactly the chain transition recorded under the
+        selection key, and the event's kind, result status, and command
+        evidence must match the declared outcome and the frozen
+        request. A replay never returns stale unvalidated evidence.
+        """
+        row = self._conn.execute(
+            "SELECT * FROM job_transition_events WHERE id = ?",
+            (record.event_id,),
+        ).fetchone()
+        if row is None:
+            raise JobDueSelectionCorruption(
+                "the persisted selection references a transition event "
+                "that does not exist"
+            )
+        event = decode_job_transition_event(row)
+        job_id = event.job_id
+        current_row = self._job_row(job_id)
+        if current_row is None:
+            raise JobDueSelectionCorruption(
+                "the persisted selection references a job projection "
+                "that does not exist"
+            )
+        current = self._to_job(current_row)
+        records = self._event_records(job_id)
+        validate_transition_chain(job_id, records, current)
+        matches = [
+            item
+            for item in records
+            if item.idempotency_key == record.idempotency_key
+        ]
+        if len(matches) != 1 or matches[0] != event:
+            raise JobDueSelectionCorruption(
+                "the persisted selection's referenced event is not the "
+                "recorded transition of the selection key"
+            )
+        command = event.command
+        request = record.request
+        if record.outcome == JobDueSelectionOutcome.CLAIMED:
+            if command.kind is not JobTransitionKind.CLAIM:
+                raise JobDueSelectionCorruption(
+                    "the persisted selection outcome does not match the "
+                    "kind of its referenced transition event"
+                )
+            if event.result.result_status is not JobStatus.CLAIMED:
+                raise JobDueSelectionCorruption(
+                    "the persisted selection outcome does not match the "
+                    "result of its referenced transition event"
+                )
+            if command.occurred_at != request.occurred_at or (
+                command.lease_owner,
+                command.claim_token,
+                command.lease_until,
+            ) != (
+                request.lease_owner,
+                request.claim_token,
+                request.lease_until,
+            ):
+                raise JobDueSelectionCorruption(
+                    "the referenced transition event was not built from "
+                    "the frozen selection request"
+                )
+        else:
+            if command.kind is not JobTransitionKind.EXPIRE:
+                raise JobDueSelectionCorruption(
+                    "the persisted selection outcome does not match the "
+                    "kind of its referenced transition event"
+                )
+            if event.result.result_status is not JobStatus.EXPIRED:
+                raise JobDueSelectionCorruption(
+                    "the persisted selection outcome does not match the "
+                    "result of its referenced transition event"
+                )
+            if (
+                command.occurred_at != request.occurred_at
+                or command.error_classification != request.error_classification
+            ):
+                raise JobDueSelectionCorruption(
+                    "the referenced transition event was not built from "
+                    "the frozen selection request"
+                )
+        return event.result
+
+    def _insert_due_selection(
+        self,
+        request: JobDueSelectionRequest,
+        fingerprint: str,
+        outcome: str,
+        event_id: int | None,
+    ) -> None:
+        self._conn.execute(
+            """
+            INSERT INTO job_due_selections (
+              idempotency_key, fingerprint, request_json, outcome,
+              event_id, recorded_at
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                request.idempotency_key,
+                fingerprint,
+                encode_selection_request(request),
+                outcome,
+                event_id,
+                format_utc(datetime.now(UTC)),
+            ),
+        )
+
     def _insert_transition_event(
         self,
         job_id: str,
@@ -349,11 +678,11 @@ class JobRepository:
         prior_job: DomainJob,
         command: JobTransition,
         result: JobTransitionResult,
-    ) -> None:
+    ) -> int:
         prior_json, command_json, result_json = encode_event_payloads(
             prior_job, command, result
         )
-        self._conn.execute(
+        cursor = self._conn.execute(
             """
             INSERT INTO job_transition_events (
               schema_version, job_id, sequence, idempotency_key,
@@ -378,6 +707,7 @@ class JobRepository:
                 format_utc(datetime.now(UTC)),
             ),
         )
+        return int(cursor.lastrowid)
 
     def _cas_update_projection(
         self, current: DomainJob, result: JobTransitionResult

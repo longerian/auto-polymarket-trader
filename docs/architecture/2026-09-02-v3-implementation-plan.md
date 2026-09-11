@@ -758,6 +758,52 @@ deadline/due scan or cross-row atomic selection, scheduler/runtime,
 adapter, CLI/API/UI, worker policy, generic retry policy, order or
 execution semantics, or V2 surface is added.
 
+V3-02C3c implements the third separately contracted V3-02C3 slice —
+the deadline/due read scan and idempotent cross-row atomic selection —
+in the same isolated packages: `trader/persistence/` adds the strict
+frozen `JobDueSelectionRequest` (a global selection key, the exact UTC
+`occurred_at`, the explicit claim lease triple, and an explicit
+classification whose class is exactly `DEADLINE_EXPIRED`), the
+canonical request codec with its schema-tagged semantic fingerprint,
+the pure eligibility predicate and `(deadline_at, scheduled_at,
+job_id)` total order over decoded Python UTC datetimes, and two
+store/repository-only APIs: read-only `due_jobs(occurred_at)` (every
+persisted row strictly reconstructed before eligibility — no SQL time
+predicate can hide a corrupt row — chains of every returned row
+validated, no mutation, no ownership) and one-`BEGIN IMMEDIATE`
+`select_due(request)` (an overdue winner applies the existing
+tokenless `expire`, a due scheduled winner the existing `claim`, both
+built with the request key as the per-job command key and the selected
+snapshot's current attempt count; event, projection, and selection
+outcome commit atomically together, or one durable `none` outcome
+commits for an exact empty scan; an earliest-winner lease mismatch
+fails closed without substituting a later row; `DomainJob`, the
+transition vocabulary, and every C3a/C3b edge stay unchanged). The
+selection idempotency key is globally unique with same-key/same-request
+replay returning the originally recorded result — including the
+original `None`, before or after later advancement — and any semantic
+difference a typed secret-safe conflict; a non-empty outcome references
+exactly one existing transition event and replay strictly re-proves
+the request, both fingerprints, the selected job's full chain/head,
+and the outcome/event binding, while corruption, forged bindings,
+noncanonical payloads, and drift fail closed without repair. The
+isolated store ledger bumps to exactly `(6, "job-deadline-due-selection-v1")`
+with the minimal append-only `job_due_selections` ledger (globally
+unique selection key, request fingerprint, canonical request payload,
+exact outcome, unique nullable event foreign key with the outcome/
+reference pairing CHECK, UTC `recorded_at`): fresh cumulative v1-v6
+initialization, exact transactional v5 -> v6 upgrade preserving every
+row byte-for-byte, no-op v6 reopen, concurrent upgrade safety, and
+newer-ledger fencing of older binaries (a v6 store fences a pre-C3c
+binary), with all C1/C2/C3a/C3b isolation and corruption guards kept
+and production V2 storage untouched. The full contract lives in
+`docs/architecture/v3-contracts.md` (V3-02C3c section); no
+scheduler/runtime/Prefect/OpenClaw wiring, adapter, V2 mapping,
+CLI/API/UI, lane/batch/capacity/fairness/retry/backoff policy (#158
+capacity mechanisms remain later scheduler/application work — this
+slice supplies only the generic deadline-ordered repository
+primitive), order or execution semantics, or V2 surface is added.
+
 ### 4.5 Agent boundary
 
 Proposed package: `trader/agents/`.

@@ -1,4 +1,4 @@
-"""Isolated V3 truth persistence (V3-01B, V3-02C1/C2/C3a/C3b).
+"""Isolated V3 truth persistence (V3-01B, V3-02C1/C2/C3a/C3b/C3c).
 
 This package is pre-cutover rehearsal infrastructure, not production
 routing. It owns a completely isolated V3-only SQLite store:
@@ -23,10 +23,13 @@ routing. It owns a completely isolated V3-only SQLite store:
   v3 (``job-transition-events-v1``) adds the append-only
   ``job_transition_events`` ledger for atomic transition/event
   persistence (V3-02C2), schema v4 (``job-lease-renewal-v1``) is
-  the V3-02C3a owned-lease-renewal capability marker, and schema v5
+  the V3-02C3a owned-lease-renewal capability marker, schema v5
   (``job-expired-lease-reclaim-v1``) is the V3-02C3b expired-lease
   reclaim capability marker — each a ledger-only
-  generation that owns no table and changes no DDL shape — each with
+  generation that owns no table and changes no DDL shape — and schema
+  v6 (``job-deadline-due-selection-v1``) adds the append-only
+  ``job_due_selections`` ledger for the V3-02C3c deadline/due scan and
+  cross-row atomic selection, each with
   an additive, transactional, concurrent-safe migration;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
@@ -40,6 +43,8 @@ from trader.persistence.errors import (
     ImportedCandidateTradeForbidden,
     JobCreateConflict,
     JobCreateRejection,
+    JobDueSelectionConflict,
+    JobDueSelectionCorruption,
     JobEventCorruption,
     JobNotFound,
     JobProjectionConflict,
@@ -87,6 +92,8 @@ __all__ = [
     "ImportedCandidateTradeForbidden",
     "JobCreateConflict",
     "JobCreateRejection",
+    "JobDueSelectionConflict",
+    "JobDueSelectionCorruption",
     "JobEventCorruption",
     "JobNotFound",
     "JobProjectionConflict",
