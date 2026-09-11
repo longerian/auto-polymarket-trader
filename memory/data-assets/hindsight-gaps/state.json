@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-10T13:15:00Z",
-  "note": "2026-09-10 run: drained 3 oldest pending (3796631/3829888/3829936, all execution_of_known_risk; post-match sources ESPN + Bundesliga official + NBC); 9/9-9/10 UCL resolutions (3977532/3977536/3977540/3977546/3977549/3977543) research ranking[0] all matched winning outcome, no new error markets; pending=2.",
+  "updated_at": "2026-09-11T13:20:00Z",
+  "note": "2026-09-11 run: drained 2 old pending (3825449/3829950, both execution_of_known_risk; sources ESPN/Yahoo + RMC/Ouest-France) + 1 new error market (3977555 PSV 1-1 Shakhtar, execution_of_known_risk; sources UEFA official + BBC). Batch limit 3 reached. pending=0.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -162,18 +162,28 @@
       "date": "2026-09-06",
       "class": "execution_of_known_risk",
       "note": "pick home 0.45; result 1-4 (ESPN 401884805, Bundesliga official highlights). Burkardt 6' opener then collapse: Ibrahimovic 46', Fellhauer 47', Claude-Maurice 65', Rieder 89'. Frankfurt xG 1.87-1.29 + 60% poss but defensive fragility (conceded 3 at Union MD1, Koch injury) was explicitly in pre-match contrary_case -> known risk landed; no missing signal"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3825449",
       "match": "Bologna vs Sassuolo",
-      "date": "2026-09-06"
+      "date": "2026-09-06",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.42; 2-2 draw (ESPN 401874751, Yahoo). Bologna dominant (xG 1.91-1.40, 21-15 shots, 61.5% poss) but crisis attack misfired; Dovbyk (sub) scraped late equalizer. Own draw prob 0.31 second-ranked; Sassuolo momentum attack pre-flagged in contrary_case -> known risk landed/variance; no missing signal"
     },
     {
       "market_id": "3829950",
-      "match": "Le Mans vs PFC",
-      "date": "2026-09-06"
+      "match": "Marseille vs Paris FC",
+      "date": "2026-09-06",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.58; 2-3 (RMC Sport https://rmcsport.bfmtv.com/football/ligue-1/om-paris-fc-suivez-le-match-de-cloture-de-la-3e-journee-de-ligue-1-en-live_LS-202609060331.html, Ouest-France). Sinayoko hat-trick (1,19,86 pen) vs Gouiri 8/53. Pre-match contrary_case explicitly stated PFC unbeaten + 2 clean sheets + 3-0 over Nice + OM fragility \"away win or draw is a realistic outcome\" -> known risk landed; no missing signal"
+    },
+    {
+      "market_id": "3977555",
+      "match": "PSV vs Shakhtar Donetsk",
+      "date": "2026-09-11",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.58; 1-1 (UEFA official highlights https://www.youtube.com/watch?v=Fy7486gQLFY, BBC). Mendoza 45+ Dest 48 goal exchange around HT. Pre-match contrary_case pre-flagged Shakhtar European pedigree + Brazilian counter core vs high line; market implied PSV ~69%. Draw 0.24 own second-ranked -> known risk landed; no missing signal"
     }
-  ]
+  ],
+  "pending": []
 }
