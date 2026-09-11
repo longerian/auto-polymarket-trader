@@ -160,6 +160,12 @@
     to: "1535132427918385212"
   deleteAfterRun: false
   timeoutSeconds: 1200  # budget hardening: repo mirror 600→1200；live job dec9d961 实际 900→1200（merge 前已同步）。Hindsight bounded ≤3 + whole-run 锚点 budget guard（step 0 记 run_started_at_epoch，remaining<180 不启动新 market）
+  # Issue #142 P0-B：core 日报每日仅一次，单次失败即告警（after=1），不等连续两次
+  failureAlert:
+    after: 1
+    channel: discord
+    to: "1535132427918385212"  # #polymarket
+    cooldownMs: 3600000
   prompt_file: prompts/daily-review.md
   description: >
     每天晚上21:00赛后复盘：纸盘结算、归因分析、策略调优。timeout 600 → 1200
@@ -190,6 +196,35 @@
     的 normalized fields，禁止 raw judge JSON / rationale / evidence dump
     进入任何频道。重建本 cron 时不得漂移该双通道路由契约。
     大标题：# 📊 每日复盘
+
+- name: "Polymarket 每日复盘 Eval Sidecar（eval/judge，Issue #142 P0-A）"
+  id: "daily-review-sidecar"  # operator-assigned UUID on registration
+  schedule:
+    kind: cron
+    expr: "30 21 * * *"  # 每天晚上 21:30 北京时间（core 21:00 后 30 分钟）
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1536535757907566652"  # #evolve
+  deleteAfterRun: false
+  timeoutSeconds: 1500
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket（sidecar 失败告警走 ops 频道）
+    cooldownMs: 3600000
+  prompt_file: prompts/daily-review-sidecar.md
+  description: >
+    Issue #142 P0-A 物理拆分：原 daily-review Step 5/5a/5b/5c（Continuous
+    Eval / Trace Normalization / Dual-Judge / Human-review 通知）迁移至本
+    独立 cron。独立 session、独立失败域：对本 run 的任何失败只产生 eval
+    状态/告警，结构上无法取消 core（21:00）的日报投递。禁止写入/改写
+    reviews/YYYY-MM-DD_daily.md（core 一次成型定稿）；前置输入只来自
+    DB/磁盘持久状态，缺失时确定性 NOOP/DEGRADED；零噪音：无事可报时
+    最终响应为字面 NO_REPLY。#evolve 通知契约（normalized fields only、
+    禁 raw judge JSON、human-review @owner）与 #98/#136 契约不变。
 
 # ============================================================
 # One-Shot T-2 Jobs — RETIRED (Issue #55)

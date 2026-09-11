@@ -287,7 +287,7 @@ class TestGap2CutoffPropagation:
         assert "web_search" in content
         assert "forbidden" in content.lower() or "without" in content.lower()
 
-        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review.md"
+        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review-sidecar.md"
         prompt_content = prompt.read_text(encoding="utf-8")
         assert "polymarket-judge-a" in prompt_content
         assert "polymarket-judge-b" in prompt_content

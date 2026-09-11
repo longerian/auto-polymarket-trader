@@ -56,7 +56,7 @@ This produces:
 - `data/eval-reports/production-latest.json`
 - Review-only candidates under `evals/candidates/generated/`
 
-Include the production-eval summary in the Polymarket daily report. A failed
+Since Issue #142 P0-A the eval steps run in the daily-review sidecar cron (21:30); report the production-eval summary in the sidecar status announcement to #evolve (never in the #polymarket daily report). A failed
 production eval is evidence to investigate, not permission to mutate live
 strategy parameters or retry execution.
 
@@ -90,7 +90,7 @@ production trajectory PASS from fixture smoke. Production trajectory profiles
 (READY, VETO, STALE, DUPLICATE) are implemented-but-not-yet-production-verified.
 The SCAN profile is verified against real trace 9b306280.
 
-Dual-Judge is now wired into the daily-review cron. The eval pipeline is:
+Dual-Judge is wired into the daily-review sidecar cron (Issue #142 P0-A split; formerly the 21:00 daily-review cron). The eval pipeline is:
 collection → normalization → continuous eval → trajectory grading →
 dual-judge adjudication → Silver/human-review. The "collection/normalization
 only" limitation has been lifted.

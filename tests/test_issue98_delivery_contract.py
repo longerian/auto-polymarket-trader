@@ -40,7 +40,7 @@ from trader.dual_judge_delivery import (
 from trader.research_bench import LABELS, adjudicate_silver, parse_judges
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PROMPT = REPO_ROOT / "openclaw" / "prompts" / "daily-review.md"
+PROMPT = REPO_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"  # issue #142 P0-A: dual-judge delivery contract lives in the sidecar prompt
 MANIFEST = REPO_ROOT / "openclaw" / "cron" / "cron-manifest.yaml"
 
 SECRET = "SECRET rationale text that must never leak"

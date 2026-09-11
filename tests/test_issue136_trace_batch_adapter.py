@@ -25,7 +25,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = PROJECT_ROOT / "scripts" / "normalize_openclaw_trace.py"
-PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review.md"
+PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"  # issue #142 P0-A: eval steps live in the sidecar prompt
 EVALS_DOC = (
     PROJECT_ROOT
     / ".agents"
@@ -319,7 +319,7 @@ def test_prompt_has_no_agent_side_raw_glob_traversal() -> None:
     assert "禁止自行遍历" in prompt
 
 
-# --- 8. prompt: Steps 5/5a/5b/5c non-fatal eval sidecar contract -----------
+# --- 8. prompt: Steps 5/5a/5b/5c non-fatal eval sidecar contract (issue #142 P0-A: asserted against the SIDECAR prompt) -----------
 
 
 def test_prompt_pins_eval_sidecar_non_fatal_contract() -> None:

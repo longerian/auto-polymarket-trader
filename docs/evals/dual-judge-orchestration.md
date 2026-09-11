@@ -5,7 +5,7 @@
 The dual-judge system enforces a strict boundary between model execution and deterministic evaluation:
 
 ```
-OpenClaw main orchestration (daily-review cron)
+OpenClaw main orchestration (daily-review-sidecar cron, issue #142 P0-A split)
   -> prepare blind packet (Python: strips hindsight fields)
   -> spawn isolated Judge A subagent/session (OpenClaw)
   -> spawn isolated Judge B subagent/session (OpenClaw)
@@ -31,7 +31,7 @@ No OpenAI/Anthropic SDK calls belong in Python.
 
 ## How to run a dual-judge evaluation
 
-### From OpenClaw daily-review orchestration
+### From OpenClaw daily-review-sidecar orchestration
 
 1. Python prepares the blind packet:
 ```python
@@ -110,7 +110,7 @@ the agent policy level, not by per-call parameters.
 **Rationale**: A judge with web access could discover the match result
 (hindsight), violating the core no-hindsight constraint of the dual-judge
 system.  Dedicated agents with scoped tool policies provide defence in
-depth — even if the daily-review prompt is buggy, the judge agent
+depth — even if the daily-review-sidecar prompt is buggy, the judge agent
 cannot access forbidden tools.
 
 **Runtime verification**: After configuring judge agents, verify the
@@ -119,7 +119,7 @@ test spawn.  The effective tool list must NOT include any of the
 forbidden tools listed above.
 
 The Python side cannot enforce tool availability at the OpenClaw level,
-but the daily-review prompt must spawn judge sub-agents using the
+but the daily-review-sidecar prompt must spawn judge sub-agents using the
 correct `agentId` values (`polymarket-judge-a` / `polymarket-judge-b`).
 
 **Provenance**: Each judge result persisted to
