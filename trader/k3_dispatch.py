@@ -260,6 +260,196 @@ def clamp_spawn_timeout(
     return min(int(requested_timeout_seconds), allowed)
 
 
+#: Issue #158 P1: conservative default per-delegation duration used by
+#: the T-24 capacity prediction when no ledger history exists yet
+#: (first occurrence of a dense cohort). Production #90 observation:
+#: p50 ~100s, p95 ~173s, max ~425s — 150s sits between p50 and p95.
+DEFAULT_T24_DELEGATION_SECONDS = 150.0
+
+#: Issue #158 P1: percentile (0-1) of historical delegation latency used
+#: as the per-delegation capacity estimate (conservative sizing).
+T24_CAPACITY_LATENCY_PERCENTILE = 0.95
+
+
+def t24_delegation_latency_samples(
+    runs_dir: str | Path,
+    run_id: str,
+) -> list[float]:
+    """Issue #158 P1: historical per-delegation durations for one run.
+
+    Deterministic read over the run's ``delegations.jsonl`` ledger:
+    for every terminal T-24 delegation row the duration is
+    ``finished_at - started_at`` of the matching SPAWNED intent row
+    (matched by the durable dispatch_id + attempt identity, with the
+    legacy task_id fallback for pre-#112 rows). Returns a sorted list
+    of durations in seconds; empty when the run has no terminal
+    history yet (callers fall back to the default estimate)."""
+    ledger = default_ledger_path(runs_dir, run_id)
+    if not ledger.is_file():
+        return []
+    try:
+        records = parse_ledger(ledger)
+    except (OSError, ValueError):
+        return []
+    spawned_at: dict[tuple, float] = {}
+    samples: list[float] = []
+    for record in records:
+        if record.phase != T24_DELEGATION_PHASE:
+            continue
+        if record.status is DelegationStatus.SPAWNED:
+            if record.started_at:
+                try:
+                    ts = datetime.fromisoformat(record.started_at).timestamp()
+                except ValueError:
+                    continue
+                spawned_at[(record.task_id, record.dispatch_id, record.attempt)] = ts
+            continue
+        if record.finished_at:
+            try:
+                finished = datetime.fromisoformat(record.finished_at).timestamp()
+            except ValueError:
+                continue
+            start = spawned_at.get(
+                (record.task_id, record.dispatch_id, record.attempt)
+            )
+            if start is not None:
+                duration = finished - start
+                if duration > 0:
+                    samples.append(duration)
+    samples.sort()
+    return samples
+
+
+def percentile_of(sorted_samples: list[float], fraction: float) -> float | None:
+    """Nearest-rank percentile over an already-sorted sample list."""
+    if not sorted_samples:
+        return None
+    rank = max(
+        1,
+        min(len(sorted_samples), int(fraction * len(sorted_samples) + 0.999999)),
+    )
+    return sorted_samples[rank - 1]
+
+
+def t24_capacity_estimate(
+    runs_dir: str | Path,
+    run_id: str,
+) -> tuple[float, str]:
+    """Issue #158 P1: ``(per_delegation_seconds, latency_source)``.
+
+    Prefers the deterministic p95 of the run's own terminal delegation
+    history (``ledger_p95``); falls back to the conservative production
+    default (``default``) when the ledger has no durations yet."""
+    p95 = percentile_of(
+        t24_delegation_latency_samples(runs_dir, run_id),
+        T24_CAPACITY_LATENCY_PERCENTILE,
+    )
+    if p95 is not None:
+        return float(p95), "ledger_p95"
+    return DEFAULT_T24_DELEGATION_SECONDS, "default"
+
+
+def predict_t24_capacity(
+    *,
+    pending_count: int,
+    per_delegation_seconds: float,
+    remaining_seconds: float | None,
+) -> dict:
+    """Issue #158 P1: deterministic dense-cohort capacity prediction.
+
+    Compares the predicted serial service time of the pending batch
+    (``pending_count × per_delegation + finalize reserve``) against the
+    remaining whole-run budget, BEFORE dispatch. When the prediction
+    says the batch cannot be fully serviced this occurrence, the
+    ``overload`` flag and the deterministic deferred-prefix count are
+    the audit record (#158 acceptance 3: the deadline risk is emitted
+    BEFORE the SLA breach, not discovered on the next scan).
+
+    ``serviceable_estimate`` mirrors the #116/#117 budget-guard
+    per-candidate check exactly: a delegation starts only while the
+    remaining budget is >= the shared floor
+    (``MIN_NEW_DELEGATION_REMAINING_SECONDS`` = grace + finalize
+    reserve + min spawn timeout = 360s), and each serviced candidate
+    then consumes one ``per_delegation_seconds`` estimate. This removes
+    the ~1-candidate optimistic bias of the previous
+    ``(remaining - finalize) // latency`` floor, which ignored the
+    grace/min-timeout margin the live guard enforces.
+
+    ``remaining_seconds=None`` (missing #116 anchor) keeps the
+    prediction deterministic: budget unavailable -> nothing is
+    serviceable this occurrence and the existing fail-closed loop owns
+    the behavior. """
+    predicted_total = (
+        float(pending_count) * float(per_delegation_seconds)
+        + FINALIZE_RESERVE_SECONDS
+    )
+    if remaining_seconds is None:
+        serviceable = 0
+        overload = pending_count > 0
+    else:
+        serviceable = 0
+        remaining_budget = float(remaining_seconds)
+        while remaining_budget >= MIN_NEW_DELEGATION_REMAINING_SECONDS:
+            serviceable += 1
+            remaining_budget -= float(per_delegation_seconds)
+        overload = pending_count > serviceable
+    return {
+        "pending_count": int(pending_count),
+        "per_delegation_seconds": float(per_delegation_seconds),
+        "remaining_seconds": (
+            None if remaining_seconds is None else float(remaining_seconds)
+        ),
+        "predicted_total_seconds": predicted_total,
+        "serviceable_estimate": serviceable,
+        "expected_deferred_count": max(0, pending_count - serviceable),
+        "overload": overload,
+    }
+
+
+def t24_deadline_pressure_limit(
+    *,
+    remaining_keys,
+    candidates_by_key: dict,
+    now: datetime,
+    base_limit: int,
+) -> dict:
+    """Issue #158 P1: deadline-pressure adaptive batch limit.
+
+    ``remaining_keys`` arrives in ``rank_research_candidates`` order
+    (deadline tier FIRST — a candidate whose usable cutoff falls
+    before the next scheduled base occurrence is served by the current
+    slot or not at all). When the deadline-pressure (tier-0) prefix
+    exceeds the base ``SCAN_RESEARCH_BATCH_LIMIT``, the batch limit is
+    raised to cover the whole tier-0 prefix so deadline-critical
+    candidates are dispatched in the CURRENT slot instead of silently
+    rolling to a slot past their T-24 SLA. Ordering semantics are
+    untouched: the expanded batch is still the same deterministic
+    ranked prefix, and the #116/#117 per-candidate budget guard still
+    stops the loop fail-safely when the run budget runs out."""
+    # Same import cycle pattern as trader/daily.py rank_research_candidates
+    from trader.automation import next_base_occurrence
+    from trader.risk import strategy_expiry
+
+    next_occurrence = next_base_occurrence(now)
+    tier0_count = 0
+    for key in remaining_keys:
+        candidate = candidates_by_key.get(key)
+        if candidate is None:
+            continue
+        if strategy_expiry(candidate.kickoff_utc, "T2") < next_occurrence:
+            tier0_count += 1
+        else:
+            # ranked order: tier-0 is a prefix, stop at the first tier-1
+            break
+    expanded_limit = max(base_limit, tier0_count)
+    return {
+        "base_limit": int(base_limit),
+        "deadline_pressure_count": tier0_count,
+        "batch_limit": expanded_limit,
+        "expanded": expanded_limit > base_limit,
+    }
+
+
 def t24_task_id(run_id: str, candidate_key: str) -> str:
     """Envelope task id: ``<RUN_ID>-t24-<candidate-key>`` (§1)."""
     return f"{run_id}-t24-{candidate_key}"

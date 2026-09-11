@@ -1062,8 +1062,69 @@ class CodexTraderApp:
             # manifest binding, usable window, budget, and
             # receipt/provenance/schema guards below.
             batch_keys = [candidate_key]
+            # Issue #158 P1 review item: compute the deadline-pressure
+            # diagnostic on the SAME basis as the batch path so the
+            # capacity_prediction schema is identical for single-
+            # candidate catch-up dispatches; the expansion itself is
+            # NOT applied here (candidate_key pins exactly one key).
+            from trader.k3_dispatch import t24_deadline_pressure_limit
+
+            pressure = t24_deadline_pressure_limit(
+                remaining_keys=view.remaining_keys,
+                candidates_by_key=by_key,
+                now=now,
+                base_limit=view.batch_limit,
+            )
         else:
             batch_keys = list(view.batch_keys)
+            # Issue #158 P1: deadline-pressure batch expansion — when
+            # the deadline-critical (tier-0) prefix of the ranked
+            # remaining set exceeds the base batch limit, raise the
+            # limit so those candidates are serviced in the CURRENT
+            # slot instead of silently rolling past their T-24 SLA.
+            # Purely deterministic (same ranked prefix); the #116/#117
+            # per-candidate budget guard below still stops new
+            # delegations fail-safely when the run budget runs out.
+            from trader.k3_dispatch import t24_deadline_pressure_limit
+
+            pressure = t24_deadline_pressure_limit(
+                remaining_keys=view.remaining_keys,
+                candidates_by_key=by_key,
+                now=now,
+                base_limit=view.batch_limit,
+            )
+            if pressure["expanded"]:
+                batch_keys = list(
+                    view.remaining_keys[: pressure["batch_limit"]]
+                )
+
+        # Issue #158 P1: capacity prediction BEFORE dispatch —
+        # deterministic dense-cohort overload diagnostic emitted
+        # before any spawn (never discovered on the next scan).
+        from trader.k3_dispatch import (
+            predict_t24_capacity,
+            t24_capacity_estimate,
+        )
+
+        per_delegation_seconds, latency_source = t24_capacity_estimate(
+            self.runs_dir, run_id
+        )
+        capacity_prediction = predict_t24_capacity(
+            pending_count=len(batch_keys),
+            per_delegation_seconds=per_delegation_seconds,
+            remaining_seconds=whole_run_budget_remaining(
+                run_started_at_epoch=run_started_at_epoch,
+                now_epoch=self._wall_clock().timestamp(),
+                whole_run_budget_seconds=whole_run_budget_seconds,
+            ),
+        )
+        capacity_prediction["latency_source"] = latency_source
+        capacity_prediction["batch_expansion"] = pressure
+        if capacity_prediction["overload"]:
+            serviceable = capacity_prediction["serviceable_estimate"]
+            capacity_prediction["expected_deferred_keys"] = list(
+                batch_keys[serviceable:]
+            )
 
         results: list[dict[str, Any]] = []
 
@@ -1091,7 +1152,9 @@ class CodexTraderApp:
         }
         for key in batch_keys:
             # Issue #116: whole-run budget guard — checked BEFORE each
-            # NEW T-24 delegation. remaining < 240s (or estimation
+            # NEW T-24 delegation. remaining < 360s — the shared
+            # grace+finalize+min-timeout floor (60+240+60, see
+            # MIN_NEW_DELEGATION_REMAINING_SECONDS) — (or estimation
             # unavailable -> fail closed) stops starting new
             # delegations; already-checkpointed candidates stay durable
             # and the remaining set resumes on the next occurrence
@@ -1194,6 +1257,7 @@ class CodexTraderApp:
             "candidate_key": candidate_key,
             "batch_keys": batch_keys,
             "budget_guard": budget_guard,
+            "capacity_prediction": capacity_prediction,
             "quarantined": quarantined,
             "reconciled": reconciled,
             "marker_repaired": marker_repaired,
@@ -3137,7 +3201,8 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "Issue #116 whole-run budget anchor: epoch seconds recorded "
-            "at cron-session start; remaining < 240s stops NEW "
+            "at cron-session start; remaining < 360s (the shared "
+            "grace+finalize+min-timeout floor) stops NEW "
             "delegations (fail-closed when omitted)"
         ),
     )
