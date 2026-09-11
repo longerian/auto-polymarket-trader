@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""Deterministic Dual-Judge **finalize** adapter (Issue #142 P1-D, Step 5b).
+
+Reads the plan emitted by ``scripts/prepare_dual_judge.py`` plus the judge
+outputs collected by the orchestrator (per-judge JSON objects), then —
+reusing ``trader.dual_judge`` canonical authorities verbatim — validates,
+adjudicates, persists Silver/review, marks cases completed (fail-closed on
+missing case_hash, PR #166 guard), and emits the composer-rendered delivery
+bundle (``trader.dual_judge_delivery.compose_delivery``).  Raw judge JSON is
+never delivered; only pre-rendered strings leave this script.
+
+Usage (orchestrator writes collected outputs to a JSON file, or pipes stdin)::
+
+    python scripts/finalize_dual_judge.py \\
+        --plan data/research-bench/judge-plan.json \\
+        --inputs data/research-bench/judge-outputs-collected.json
+
+Inputs file/stdin shape (list; one entry per spawned judge)::
+
+    [
+      {
+        "case_id": "...",
+        "judge_id": "judge-a",
+        "output": {<raw judge JSON reply>},
+        "provenance": {"session_key": "...", "run_id": "...", "model": "..."}
+      }, ...
+    ]
+
+Output: delivery bundle JSON on stdout (compose_delivery shape) + SUMMARY
+status lines on stderr.  Per-case failures (validation error, missing
+judge, provenance/persistence error, missing case_hash) are best-effort:
+recorded as error summaries, never abort the remaining cases, never crash
+the sidecar run (eval FAIL != cron failure).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from trader.dual_judge import (  # noqa: E402
+    DualJudgeResult,
+    mark_case_completed,
+    persist_adjudication,
+    persist_judge_results,
+    run_dual_judge_offline,
+)
+from trader.dual_judge_delivery import compose_delivery  # noqa: E402
+
+
+def _load_inputs(path: Path | None) -> list[dict[str, Any]]:
+    if path is not None:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    else:
+        data = json.loads(sys.stdin.read())
+    if not isinstance(data, list):
+        raise ValueError("judge inputs must be a JSON list")
+    return data
+
+
+def finalize_from_plan(
+    plan: dict[str, Any],
+    judge_inputs: list[dict[str, Any]],
+    *,
+    bench_root: Path,
+    cases: dict[str, dict[str, Any]],
+) -> tuple[dict[str, Any], list[DualJudgeResult], list[str]]:
+    """Validate + adjudicate + persist + mark completed for every plan case.
+
+    Reuses ``run_dual_judge_offline`` (validate + adjudicate + structural
+    gate + a2 zero-evidence fail-closed), ``persist_judge_results``,
+    ``persist_adjudication``, ``mark_case_completed`` (fail-closed without
+    case_hash) and ``compose_delivery`` verbatim — no parallel logic fork.
+
+    Returns (delivery_bundle, results, per_case_errors).
+    """
+    # Index collected outputs per case for deterministic lookup.
+    by_case: dict[str, dict[str, dict[str, Any]]] = {}
+    for item in judge_inputs:
+        if not isinstance(item, dict):
+            continue
+        case_id = str(item.get("case_id", ""))
+        judge_id = str(item.get("judge_id", ""))
+        by_case.setdefault(case_id, {})[judge_id] = item
+
+    results: list[DualJudgeResult] = []
+    case_meta: dict[str, dict[str, Any]] = {}
+    per_case_errors: list[str] = []
+
+    for entry in plan.get("cases", []):
+        case_id = entry["case_id"]
+        template_version = entry["template_version"]
+        judge_ids = list(entry.get("judge_ids", ["judge-a", "judge-b"]))
+        collected = by_case.get(case_id, {})
+
+        # Private case payload (review P1): comes from the private cases
+        # file, NOT from the plan. Missing = prepare output incomplete/
+        # stale → retryable per-case error (never crash the batch).
+        case_entry = cases.get(case_id)
+        if case_entry is None:
+            results.append(
+                DualJudgeResult(
+                    case_id=case_id,
+                    decisions=(),
+                    silver=[],
+                    review=[],
+                    errors=(
+                        "missing private case payload; re-run prepare_dual_judge",
+                    ),
+                )
+            )
+            per_case_errors.append(
+                f"{case_id}: missing private case payload (re-run prepare)")
+            continue
+
+        # Missing judge outputs → error entry (keep retryable; never mark
+        # completed).  No case_hash-less completion, no partial completion.
+        missing = [jid for jid in judge_ids if jid not in collected]
+        if missing:
+            results.append(
+                DualJudgeResult(
+                    case_id=case_id,
+                    decisions=(),
+                    silver=[],
+                    review=[],
+                    errors=(
+                        f"missing judge output(s) for {missing}; case left retryable",
+                    ),
+                )
+            )
+            per_case_errors.append(f"{case_id}: missing judge outputs {missing}")
+            continue
+
+        outputs = [collected[jid] for jid in judge_ids]
+        # NOTE (review P2): provenance is orchestrator-attested — Python
+        # cannot verify it against actual spawn session metadata by
+        # architecture; the sidecar prompt pins "provenance 取自 spawn 的
+        # session/run 元数据，非模型自报". persist_judge_results will
+        # overwrite any judge-self-reported provenance with these values.
+        provenance = {
+            jid: (outputs[i].get("provenance") or {})
+            for i, jid in enumerate(judge_ids)
+        }
+        raw_outputs = [outputs[i].get("output") for i in range(len(judge_ids))]
+
+        # Canonical validate + adjudicate (incl. a2 zero-evidence gate and
+        # structural gate) — authority stays in trader.dual_judge.
+        result = run_dual_judge_offline(
+            case_entry,
+            raw_outputs[0],
+            raw_outputs[1],
+            judge_a_id=judge_ids[0],
+            judge_b_id=judge_ids[1],
+            cutoff_at=entry.get("cutoff_at"),
+        )
+        results.append(result)
+
+        # Delivery metadata (review P2): match/date suffix for silver and
+        # human-review lines — populated best-effort from the private case
+        # payload; absent fields degrade to no suffix (composer handles
+        # empty case_meta).
+        match_name = str(case_entry.get("match") or case_entry.get("match_name") or "").strip()
+        match_date = str(case_entry.get("researched_at") or "")[:10]
+        if match_name:
+            case_meta[case_id] = {"match": match_name, "date": match_date}
+
+        if not result.all_succeeded:
+            per_case_errors.append(
+                f"{case_id}: validation/adjudication error(s): "
+                + "; ".join(result.errors)
+            )
+            continue
+
+        # Persistence (judge files with externally-bound provenance,
+        # silver/review artifacts) — best-effort per case.
+        try:
+            persist_judge_results(
+                case_id,
+                result,
+                output_dir=bench_root / "judges",
+                template_version=template_version,
+                provenance=provenance,
+            )
+            persist_adjudication(
+                case_id,
+                result,
+                output_dir=bench_root,
+                template_version=template_version,
+            )
+        except Exception as exc:  # best-effort: one case never kills the batch
+            per_case_errors.append(f"{case_id}: persistence error: {exc}")
+            continue
+
+        # Completion marking — ONLY on full success AND with a case_hash
+        # from the prepare plan.  mark_case_completed itself fail-closes
+        # (raises) on a missing hash (issue #142 / PR #166 guard); we
+        # surface that as a per-case error rather than completing.
+        # Catch Exception (review P2): an OSError/json error writing
+        # adjudication-state.json must not abort the whole batch either.
+        try:
+            mark_case_completed(
+                case_id,
+                template_version,
+                result,
+                case_hash=entry.get("case_hash"),
+                state_path=bench_root / "adjudication-state.json",
+            )
+        except Exception as exc:  # best-effort per case
+            per_case_errors.append(f"{case_id}: completion refused: {exc}")
+
+    bundle = compose_delivery(results, case_meta, pending_review=0)
+    return bundle, results, per_case_errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description=(
+            "Deterministic Dual-Judge finalize: validate/adjudicate/persist/"
+            "mark-completed + emit composer-rendered delivery bundle."
+        )
+    )
+    parser.add_argument(
+        "--plan", type=Path, required=True,
+        help="Plan JSON produced by scripts/prepare_dual_judge.py",
+    )
+    parser.add_argument(
+        "--inputs", type=Path, default=None,
+        help="Collected judge outputs JSON file (default: stdin)",
+    )
+    parser.add_argument(
+        "--cases", type=Path, default=None,
+        help=(
+            "Private cases JSON (default: <plan dir>/judge-cases-private.json; "
+            "written by prepare_dual_judge, never referenced by the prompt)"
+        ),
+    )
+    parser.add_argument(
+        "--bench-root", type=Path,
+        default=PROJECT_ROOT / "data" / "research-bench",
+    )
+    parser.add_argument(
+        "--bundle-output", type=Path, default=None,
+        help="Optional path to also write the delivery bundle JSON",
+    )
+    args = parser.parse_args()
+
+    plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    cases_path = args.cases or args.plan.with_name("judge-cases-private.json")
+    if not cases_path.exists():
+        print(
+            f"ERROR: private cases file not found: {cases_path}; "
+            "re-run prepare_dual_judge first",
+            file=sys.stderr,
+        )
+        return 2
+    cases = json.loads(cases_path.read_text(encoding="utf-8"))
+    if not isinstance(cases, dict):
+        print("ERROR: private cases file must be a JSON object", file=sys.stderr)
+        return 2
+    try:
+        judge_inputs = _load_inputs(args.inputs)
+    except (json.JSONDecodeError, ValueError) as exc:
+        print(f"ERROR: cannot parse judge inputs: {exc}", file=sys.stderr)
+        return 2
+
+    bundle, results, per_case_errors = finalize_from_plan(
+        plan, judge_inputs, bench_root=args.bench_root, cases=cases
+    )
+
+    if args.bundle_output:
+        args.bundle_output.parent.mkdir(parents=True, exist_ok=True)
+        args.bundle_output.write_text(
+            json.dumps(bundle, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+
+    # Delivery bundle on stdout — the ONLY thing the orchestrator relays to
+    # Discord (pre-rendered strings; never raw judge JSON).
+    print(json.dumps(bundle, ensure_ascii=False, indent=2))
+    print(
+        f"SUMMARY: processed={len(results)} "
+        f"silver={sum(len(r.silver) for r in results)} "
+        f"review={sum(len(r.review) for r in results)} "
+        f"errors={sum(len(r.errors) for r in results) + len(per_case_errors)}",
+        file=sys.stderr,
+    )
+    for err in per_case_errors:
+        print(f"CASE-ERROR: {err}", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
