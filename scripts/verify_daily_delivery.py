@@ -136,8 +136,9 @@ def classify(job_payload: dict, *, now_ms: int, window_minutes: int) -> Verdict:
 
     enabled = job_payload.get("enabled", True)
     if not enabled:
-        # Job disabled: the absence of a run is a configuration problem, not a
-        # silent delivery anomaly; annotate loudly but do not alert-classify.
+        # Job disabled: a configuration problem, not a delivery anomaly per
+        # se — but the report will silently stop arriving, so alert-classify
+        # regardless of window position (10:00 no-run is already wrong).
         return Verdict(
             classification=CLASS_DELIVERY_ANOMALY,
             exit_code=EXIT_DELIVERY_ANOMALY,
