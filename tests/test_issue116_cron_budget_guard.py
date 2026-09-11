@@ -185,8 +185,15 @@ class TestWholeRunBudgetGuardCLI:
         assert view is not None and len(view.remaining_keys) > 0
 
     def test_remaining_at_boundary_starts(self, tmp_path, capsys, monkeypatch):
-        """remaining == 360s (unified floor) -> delegation still
-        starts, spawn timeout clamped to the floor 60s."""
+        """remaining == 360s (unified floor) -> the FIRST delegation
+        still starts, spawn timeout clamped to the floor 60s.
+
+        Issue #158 P2 (bounded-concurrency dispatch): at exactly the
+        floor there is no room for a SECOND parallel delegation — the
+        in-flight reservation (one ~150s estimated window) drops the
+        effective remaining below the 360s floor, so the guard stops
+        after the first spawn with the same fail-closed semantics.
+        """
         from trader.cli import main
         import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import (
@@ -211,9 +218,20 @@ class TestWholeRunBudgetGuardCLI:
             == 0
         )
         out = json.loads(capsys.readouterr().out)
-        assert out["budget_guard"]["stopped_reason"] is None
-        assert len(stub.calls) == len(out["batch_keys"])
-        assert all(r["status"] == "completed_valid" for r in out["results"])
+        assert out["budget_guard"]["stopped_reason"] == (
+            "remaining_below_threshold"
+        )
+        assert (
+            out["budget_guard"]["stopped_at_candidate"]
+            == out["batch_keys"][1]
+        )
+        assert out["budget_guard"]["remaining_seconds_at_stop"] == (
+            pytest.approx(360.0 - 150.0)
+        )
+        # exactly one spawn (first ranked candidate), timeout clamped
+        # to the 60s floor window
+        assert len(stub.calls) == 1
+        assert [r["status"] for r in out["results"]] == ["completed_valid"]
 
     def test_budget_stop_resumes_on_next_occurrence(
         self, tmp_path, capsys, monkeypatch
@@ -593,7 +611,6 @@ class TestMidBatchBudgetStopResume:
     def test_mid_batch_stop_and_resume_only_remaining(
         self, tmp_path, capsys, monkeypatch
     ):
-        from datetime import timedelta
         from trader.cli import main
         import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import _prepare_workflow
@@ -602,16 +619,15 @@ class TestMidBatchBudgetStopResume:
         stub = _TimeoutRecordingSpawn()
         monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
-        # Wall clock advances 1600s per COMPLETED spawn: A(m001) runs
-        # at remaining 1800; the loop's pre-B check sees remaining 200
-        # (<240) and stops — B(m002) never spawns.
-        monkeypatch.setattr(
-            app,
-            "_wall_clock",
-            lambda: now + timedelta(seconds=1600 * len(stub.calls)),
-        )
-
-        anchor1 = _anchor_from(now, elapsed=0)
+        # Issue #158 P2 (bounded-concurrency dispatch): the serial
+        # spawn-count-advancing wall clock is racy under parallel
+        # delegations (whether B is admitted depends on whether A's
+        # spawn already advanced the counter). Use a FROZEN clock and
+        # a fixed remaining budget of 500s instead: A is admitted
+        # (500 >= 360), B is deterministically reservation-blocked
+        # (500 - 150 estimated in-flight window = 350 < 360) — the
+        # same mid-batch stop/resume acceptance, race-free.
+        anchor1 = _anchor_from(now, elapsed=1300)  # remaining = 500s
         assert (
             main(
                 [
@@ -629,6 +645,9 @@ class TestMidBatchBudgetStopResume:
         a_key, b_key = batch[0], batch[1]
         assert out1["budget_guard"]["stopped_reason"] == "remaining_below_threshold"
         assert out1["budget_guard"]["stopped_at_candidate"] == b_key
+        assert out1["budget_guard"]["remaining_seconds_at_stop"] == (
+            pytest.approx(500.0 - 150.0)
+        )
         # exactly ONE spawn (A); B was never dispatched
         assert [t for t, _ in stub.calls] and len(stub.calls) == 1
         a_statuses = {r["candidate_key"]: r["status"] for r in out1["results"]}

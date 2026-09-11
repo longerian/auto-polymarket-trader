@@ -45,11 +45,13 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import threading
 import uuid
+from contextlib import nullcontext
 from dataclasses import dataclass
 from datetime import datetime, UTC
 from pathlib import Path
-from typing import Callable
+from typing import Callable, NamedTuple
 
 from trader.delegation import (
     DelegationOutcome,
@@ -270,6 +272,123 @@ DEFAULT_T24_DELEGATION_SECONDS = 150.0
 #: as the per-delegation capacity estimate (conservative sizing).
 T24_CAPACITY_LATENCY_PERCENTILE = 0.95
 
+#: Issue #158 P2: bounded T-24 dispatch concurrency — at most this many
+#: T-24 delegations may be in flight (spawned -> completed) at once.
+#: User ruling 2026-09: concurrency 2 is acceptable (K3 quota peak
+#: doubling confirmed); 2026-09-04 dense cohort of 21 candidates took
+#: 21 × ~150s ≈ 3150s serial and breached the 1800s T-24 SLA, while
+#: bounded-2 ≈ 1600s fits one slot. This is a HARD CAP: it is exposed
+#: as a constant (not unbounded config) and MUST NOT be raised without
+#: an explicit user ruling (K3 quota + budget semantics review).
+T24_DISPATCH_MAX_CONCURRENCY = 2
+
+#: Issue #158 P2 review P1-2: wall-clock budget a worker thread waits
+#: for the dispatcher thread to execute its queued scan-note marker
+#: before abandoning the marker (diagnostic recorded) and returning.
+#: Healthy dispatch drains the marker queue every loop iteration
+#: (~50ms), so this only ever fires when the dispatcher thread has
+#: crashed or is tearing down — the worker must never hang on it.
+T24_MARKER_DRAIN_TIMEOUT_SECONDS = 30.0
+
+
+class T24InflightDelegation(NamedTuple):
+    """Issue #158 P2: one registered in-flight T-24 delegation."""
+
+    candidate_key: str
+    started_epoch: float
+    #: conservative remaining-duration estimate for the reservation
+    #: model (p95/default per-delegation latency); decays with wall
+    #: clock so a long-running delegation frees budget gradually.
+    estimate_seconds: float
+
+
+class T24InflightRegistry:
+    """Issue #158 P2: thread-safe registry of in-flight T-24 delegations.
+
+    Budget-reservation model for bounded-concurrency dispatch: a NEW
+    delegation may spawn only when the whole-run remaining budget
+    MINUS the summed remaining estimates of the currently in-flight
+    delegations still clears the #116/#117 shared floor
+    (``MIN_NEW_DELEGATION_REMAINING_SECONDS``). This is deliberately
+    NOT 2× serial accumulation: in-flight delegations run in parallel
+    on the wall clock, so each reserves only its own remaining window
+    (decaying as the wall clock advances), and the reservation is a
+    belt-and-suspenders admission gate on top of the per-delegation
+    spawn clamp (each spawn window is already individually clamped to
+    the whole-run remaining budget minus grace+finalize). Fail-closed
+    semantics are unchanged: a missing budget anchor refuses new
+    spawns regardless of the registry state.
+    """
+
+    def __init__(self, per_delegation_estimate_seconds: float):
+        self._default_estimate = float(per_delegation_estimate_seconds)
+        self._lock = threading.Lock()
+        self._inflight: dict[str, T24InflightDelegation] = {}
+
+    def register(
+        self,
+        candidate_key: str,
+        *,
+        started_epoch: float,
+        estimate_seconds: float | None = None,
+    ) -> None:
+        entry = T24InflightDelegation(
+            candidate_key=candidate_key,
+            started_epoch=float(started_epoch),
+            estimate_seconds=(
+                float(estimate_seconds)
+                if estimate_seconds is not None
+                else self._default_estimate
+            ),
+        )
+        with self._lock:
+            self._inflight[candidate_key] = entry
+
+    def release(self, candidate_key: str) -> None:
+        with self._lock:
+            self._inflight.pop(candidate_key, None)
+
+    def reserved_remaining_seconds(
+        self, *, now_epoch: float, exclude_key: str | None = None
+    ) -> float:
+        """Summed remaining-duration estimates of in-flight delegations.
+
+        Each in-flight delegation reserves
+        ``max(0, estimate - (now - started))``: a delegation that has
+        already consumed most of its estimated window releases its
+        reservation accordingly (fail-safe in the conservative
+        direction — the estimate never grows)."""
+        now = float(now_epoch)
+        total = 0.0
+        with self._lock:
+            for entry in self._inflight.values():
+                if exclude_key is not None and entry.candidate_key == exclude_key:
+                    continue
+                total += max(
+                    0.0,
+                    entry.estimate_seconds - (now - entry.started_epoch),
+                )
+        return total
+
+    def inflight_count(self) -> int:
+        with self._lock:
+            return len(self._inflight)
+
+
+def concurrency_adjusted_remaining(
+    wall_remaining: float | None,
+    inflight_reserved_seconds: float,
+) -> float | None:
+    """Issue #158 P2: budget remaining for a NEW delegation spawn.
+
+    ``None`` (missing #116 anchor) propagates — fail closed, zero
+    relaxation. Otherwise the in-flight reservation is subtracted
+    from the wall-clock remaining budget before the #116/#117 floor
+    check / spawn clamp."""
+    if wall_remaining is None:
+        return None
+    return float(wall_remaining) - float(inflight_reserved_seconds)
+
 
 def t24_delegation_latency_samples(
     runs_dir: str | Path,
@@ -354,26 +473,35 @@ def predict_t24_capacity(
     pending_count: int,
     per_delegation_seconds: float,
     remaining_seconds: float | None,
+    max_concurrent_delegations: int = 1,
 ) -> dict:
     """Issue #158 P1: deterministic dense-cohort capacity prediction.
 
-    Compares the predicted serial service time of the pending batch
-    (``pending_count × per_delegation + finalize reserve``) against the
-    remaining whole-run budget, BEFORE dispatch. When the prediction
+    Compares the predicted service time of the pending batch against
+    the remaining whole-run budget, BEFORE dispatch. When the prediction
     says the batch cannot be fully serviced this occurrence, the
     ``overload`` flag and the deterministic deferred-prefix count are
     the audit record (#158 acceptance 3: the deadline risk is emitted
     BEFORE the SLA breach, not discovered on the next scan).
 
-    ``serviceable_estimate`` mirrors the #116/#117 budget-guard
-    per-candidate check exactly: a delegation starts only while the
-    remaining budget is >= the shared floor
-    (``MIN_NEW_DELEGATION_REMAINING_SECONDS`` = grace + finalize
-    reserve + min spawn timeout = 360s), and each serviced candidate
-    then consumes one ``per_delegation_seconds`` estimate. This removes
-    the ~1-candidate optimistic bias of the previous
-    ``(remaining - finalize) // latency`` floor, which ignored the
-    grace/min-timeout margin the live guard enforces.
+    Issue #158 P2: ``max_concurrent_delegations`` updates the service
+    model to the bounded-concurrency dispatch timeline — delegations
+    are serviced in waves of at most ``max_concurrent_delegations``
+    running in PARALLEL on the wall clock (serial sum only within the
+    wave count). The admission rule is the SAME deterministic budget
+    model as the live #116/#117 gate, applied per candidate through
+    the shared helpers (``concurrency_adjusted_remaining`` +
+    ``budget_allows_new_delegation``): a candidate counts as
+    serviceable only while its effective budget — wave-remaining
+    minus the per-delegation reservations of its already-counted
+    wave siblings — clears the shared floor
+    (``MIN_NEW_DELEGATION_REMAINING_SECONDS`` = 360s), and each fully
+    counted wave consumes one ``per_delegation_seconds`` from the
+    wave-remaining budget. This matches the live admission pass when
+    delegations run to their per-delegation estimate (the
+    conservative direction: live overruns only shrink the budget
+    further). Default 1 keeps the P1 (serial) prediction semantics
+    byte-for-byte.
 
     ``remaining_seconds=None`` (missing #116 anchor) keeps the
     prediction deterministic: budget unavailable -> nothing is
@@ -383,15 +511,35 @@ def predict_t24_capacity(
         float(pending_count) * float(per_delegation_seconds)
         + FINALIZE_RESERVE_SECONDS
     )
+    concurrency = max(1, int(max_concurrent_delegations))
     if remaining_seconds is None:
         serviceable = 0
         overload = pending_count > 0
     else:
         serviceable = 0
         remaining_budget = float(remaining_seconds)
-        while remaining_budget >= MIN_NEW_DELEGATION_REMAINING_SECONDS:
+        pending = int(pending_count)
+        wave_inflight = 0
+        while pending > 0:
+            # Same deterministic budget model as the live admission
+            # pass: the candidate's effective budget is the wave
+            # remaining budget minus the per-delegation reservations
+            # of its already-counted wave siblings, checked against
+            # the shared #116/#117 floor via the shared helpers.
+            effective = concurrency_adjusted_remaining(
+                remaining_budget,
+                wave_inflight * float(per_delegation_seconds),
+            )
+            if not budget_allows_new_delegation(effective):
+                break
             serviceable += 1
-            remaining_budget -= float(per_delegation_seconds)
+            pending -= 1
+            wave_inflight += 1
+            if wave_inflight >= concurrency:
+                # wave fully counted on the parallel timeline: the
+                # wall clock advanced one per-delegation window
+                remaining_budget -= float(per_delegation_seconds)
+                wave_inflight = 0
         overload = pending_count > serviceable
     return {
         "pending_count": int(pending_count),
@@ -403,6 +551,7 @@ def predict_t24_capacity(
         "serviceable_estimate": serviceable,
         "expected_deferred_count": max(0, pending_count - serviceable),
         "overload": overload,
+        "max_concurrent_delegations": concurrency,
     }
 
 
@@ -1269,6 +1418,7 @@ def delegate_t24_candidate(
     sessions_root: str | Path | None = None,
     budget_probe: Callable[[], float | None] | None = None,
     research_contract: str = "v1",
+    promote_lock: threading.Lock | None = None,
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1284,6 +1434,13 @@ def delegate_t24_candidate(
        ``completed`` only after a successful promote
     7. persist terminal outcome (crash between 6 and 7 is repaired by
        :func:`reconcile_terminal_accounting`)
+
+    Issue #158 P2: ``promote_lock`` optionally serializes the critical
+    validate→atomic-promote section across concurrent in-flight
+    delegations (bounded-concurrency dispatch). The lock NEVER covers
+    a spawn: parallel delegations only serialize the authoritative
+    write itself, preserving the single-writer promote authority while
+    the subprocess waits overlap in wall-clock time.
     """
     now = now or datetime.now(UTC)
     if research_contract not in ("v1", "v2"):
@@ -1607,10 +1764,14 @@ def delegate_t24_candidate(
         # semantics — semantic-invalid / I/O / internal are different
         # buckets and only the FIRST consumes the GLM semantic retry.
         try:
-            if contract_is_v2:
-                promote_valid_research_v2(staging, final_path, candidate.market_id)
-            else:
-                promote_valid_research(staging, final_path, candidate.market_id)
+            _promote_guard = (
+                promote_lock if promote_lock is not None else nullcontext()
+            )
+            with _promote_guard:
+                if contract_is_v2:
+                    promote_valid_research_v2(staging, final_path, candidate.market_id)
+                else:
+                    promote_valid_research(staging, final_path, candidate.market_id)
         except (ResearchError, ResearchV2Error) as exc:
             if isinstance(exc.__cause__, OSError):
                 # R1 P0-5: read-side I/O failure (load_research wraps

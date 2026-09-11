@@ -1102,6 +1102,7 @@ class CodexTraderApp:
         # deterministic dense-cohort overload diagnostic emitted
         # before any spawn (never discovered on the next scan).
         from trader.k3_dispatch import (
+            T24_DISPATCH_MAX_CONCURRENCY,
             predict_t24_capacity,
             t24_capacity_estimate,
         )
@@ -1117,6 +1118,10 @@ class CodexTraderApp:
                 now_epoch=self._wall_clock().timestamp(),
                 whole_run_budget_seconds=whole_run_budget_seconds,
             ),
+            # Issue #158 P2: the serviceability model mirrors the
+            # bounded-concurrency dispatch timeline (waves of at most
+            # T24_DISPATCH_MAX_CONCURRENCY parallel delegations).
+            max_concurrent_delegations=T24_DISPATCH_MAX_CONCURRENCY,
         )
         capacity_prediction["latency_source"] = latency_source
         capacity_prediction["batch_expansion"] = pressure
@@ -1128,16 +1133,27 @@ class CodexTraderApp:
 
         results: list[dict[str, Any]] = []
 
-        def _budget_probe() -> float | None:
-            """Issue #116 R1: live whole-run remaining-budget probe —
-            consumed right before EVERY real spawn inside the delegate
-            lifecycle (attempt-1 and the semantic retry), so clamping
-            always sees post-previous-candidate truth."""
+        def _wall_remaining() -> float | None:
             return whole_run_budget_remaining(
                 run_started_at_epoch=run_started_at_epoch,
                 now_epoch=self._wall_clock().timestamp(),
                 whole_run_budget_seconds=whole_run_budget_seconds,
             )
+
+        def _budget_probe() -> float | None:
+            """Issue #116 R1: live whole-run remaining-budget probe —
+            consumed right before EVERY real spawn inside the delegate
+            lifecycle (attempt-1 and the semantic retry), so clamping
+            always sees post-previous-candidate truth.
+
+            Issue #158 P2: the probe stays WALL-anchored. Parallel
+            in-flight delegations share wall-clock time (their windows
+            overlap, they do not add), and each spawn window is
+            individually clamped so timeout + grace + finalize fits
+            the whole-run remaining budget; the in-flight RESERVATION
+            applies at admission (below), never inside the clamp —
+            subtracting it here would double-count parallel time."""
+            return _wall_remaining()
 
         budget_guard: dict[str, Any] = {
             "run_started_at_epoch": run_started_at_epoch,
@@ -1146,39 +1162,127 @@ class CodexTraderApp:
                 if whole_run_budget_seconds is not None
                 else 1800
             ),
+            # Issue #158 P2: bounded-concurrency dispatch audit fields.
+            "max_inflight_delegations": T24_DISPATCH_MAX_CONCURRENCY,
             "stopped_reason": None,
             "stopped_at_candidate": None,
             "remaining_seconds_at_stop": None,
+            "inflight_reserve_seconds_at_stop": None,
         }
-        for key in batch_keys:
-            # Issue #116: whole-run budget guard — checked BEFORE each
-            # NEW T-24 delegation. remaining < 360s — the shared
-            # grace+finalize+min-timeout floor (60+240+60, see
-            # MIN_NEW_DELEGATION_REMAINING_SECONDS) — (or estimation
-            # unavailable -> fail closed) stops starting new
-            # delegations; already-checkpointed candidates stay durable
-            # and the remaining set resumes on the next occurrence
-            # (existing checkpoint/resume infrastructure, #62/#54).
-            remaining = whole_run_budget_remaining(
-                run_started_at_epoch=run_started_at_epoch,
-                now_epoch=self._wall_clock().timestamp(),
-                whole_run_budget_seconds=whole_run_budget_seconds,
-            )
-            if not budget_allows_new_delegation(remaining):
-                budget_guard["stopped_reason"] = (
-                    "budget_unavailable_fail_closed"
-                    if remaining is None
-                    else "remaining_below_threshold"
+
+        # ── Issue #158 P2: bounded-concurrency T-24 dispatch ────────
+        #
+        # Concurrency model (hard cap T24_DISPATCH_MAX_CONCURRENCY = 2,
+        # user ruling 2026-09; raising it requires a new ruling — K3
+        # quota + budget semantics):
+        #
+        # * ADMISSION is single-threaded and stays on the dispatcher
+        #   (main) thread: candidates are admitted strictly in the
+        #   deterministic ranked batch order (deadline tier-0 prefix
+        #   first), at most 2 in flight (spawned -> completed).
+        #
+        # * BUDGET RESERVATION (fail-closed, zero relaxation): before
+        #   admitting a NEW delegation the guard checks
+        #   wall_remaining - Σ(in-flight remaining estimates) against
+        #   the shared #116/#117 floor (360s). In-flight delegations
+        #   run in parallel on the wall clock, so the reservation is
+        #   per-delegation remaining window (decaying as wall time
+        #   advances) — NOT a 2× serial sum. A missing anchor (None)
+        #   still refuses every spawn. A finishing/failed delegation
+        #   releases its reservation, which may re-admit later
+        #   candidates in the same occurrence.
+        #
+        # * RACE SAFETY:
+        #   - ledger/quarantine-event JSONL appends are serialized by a
+        #     process-local lock (trader.delegation, #158 P2);
+        #   - the validate→atomic-promote critical section is
+        #     serialized by a shared promote_lock, so the authoritative
+        #     research path keeps a single-writer promote authority
+        #     (#112/#114 semantics unchanged: no valid receipt -> the
+        #     gate still quarantines);
+        #   - spawn sidecars/staging/final/quarantine artifacts are
+        #     per-(task, attempt, dispatch-id) scoped — disjoint paths;
+        #   - scan-note markers (SQLite) are FUNNELED to the
+        #     dispatcher thread via a queue (the sqlite connection is
+        #     not safe for cross-thread use); worker marker calls block
+        #     until the dispatcher drains, so marker ordering stays
+        #     single-threaded and deterministic.
+        #
+        # * FAILURE ISOLATION: one in-flight delegation failing (any
+        #   terminal bucket) never touches the other in-flight
+        #   delegation; its ledger rows are task-scoped, and its
+        #   reservation release is the ONLY budget interaction.
+        import concurrent.futures
+        import queue as _queue
+        import threading as _threading
+
+        from trader.k3_dispatch import (
+            T24InflightRegistry,
+            T24_MARKER_DRAIN_TIMEOUT_SECONDS,
+            concurrency_adjusted_remaining,
+        )
+
+        inflight = T24InflightRegistry(per_delegation_seconds)
+        promote_lock = _threading.Lock()
+        marker_requests: _queue.Queue = _queue.Queue()
+
+        def _queued_marker(candidate_key: str, stage: str) -> None:
+            """Worker-thread marker shim: enqueue and wait until the
+            dispatcher (main) thread executes the real marker. Keeps
+            every SQLite write on the dispatcher thread — no
+            cross-thread sqlite connection use, no interleaved audit
+            rows.
+
+            #158 P2 review P1-2: the wait is BOUNDED. If the
+            dispatcher thread crashed (batch-key LookupError, marker
+            failure, KeyboardInterrupt) it can never drain the queue,
+            and an unbounded wait would hang the worker inside the
+            pool's ``shutdown(wait=True)`` — a dispatcher-thread
+            exception would then deadlock the whole command. On
+            timeout the marker is abandoned, the audit gap is
+            recorded in the budget-guard diagnostics, and the worker
+            returns so the pool can shut down."""
+            done = _threading.Event()
+            marker_requests.put((candidate_key, stage, done))
+            if not done.wait(T24_MARKER_DRAIN_TIMEOUT_SECONDS):
+                budget_guard.setdefault(
+                    "marker_drain_timeouts", []
+                ).append(
+                    {
+                        "candidate_key": candidate_key,
+                        "stage": stage,
+                        "waited_seconds": T24_MARKER_DRAIN_TIMEOUT_SECONDS,
+                    }
                 )
-                budget_guard["stopped_at_candidate"] = key
-                budget_guard["remaining_seconds_at_stop"] = remaining
-                break
-            candidate = by_key.get(key)
-            if candidate is None:
-                raise LookupError(
-                    f"batch key {key} missing from manifest"
-                )
-            record = delegate_t24_candidate(
+
+        def _drain_markers() -> None:
+            first_exc: BaseException | None = None
+            while True:
+                try:
+                    ck, stage, done = marker_requests.get_nowait()
+                except _queue.Empty:
+                    if first_exc is not None:
+                        raise first_exc
+                    return
+                try:
+                    _marker(ck, stage)
+                except BaseException as exc:  # noqa: BLE001
+                    # #158 P2 review P1-2: a marker failure must not
+                    # strand the OTHER queued markers — drain the
+                    # whole queue (every waiter is released) and
+                    # re-raise the first failure afterwards so the
+                    # dispatcher error path keeps its original
+                    # semantics.
+                    if first_exc is None:
+                        first_exc = exc
+                finally:
+                    done.set()
+
+        records_by_key: dict[str, object] = {}
+        worker_error: BaseException | None = None
+
+        def _delegate_worker(key: str, candidate):
+            return delegate_t24_candidate(
                 run_id=run_id,
                 workflow_id=wf,
                 candidate=candidate,
@@ -1186,8 +1290,9 @@ class CodexTraderApp:
                 runs_dir=self.runs_dir,
                 time_budget_seconds=budget_seconds,
                 now=now,
-                marker=_marker,
+                marker=_queued_marker,
                 budget_probe=_budget_probe,
+                promote_lock=promote_lock,
                 # R2 (PR #118 P0-2): with the v2 generation enabled the
                 # T-24 delegation dispatches the market-blind v2
                 # envelope; default OFF keeps the v1 envelope.
@@ -1195,61 +1300,166 @@ class CodexTraderApp:
                     "v2" if self.config.strategy_v2.enabled else "v1"
                 ),
             )
-            results.append(
-                {
-                    "candidate_key": key,
-                    "task_id": record.task_id,
-                    "phase": T24_DELEGATION_PHASE,
-                    "status": record.status.value,
-                    "requested_model": record.requested_model,
-                    "effective_model": record.effective_model,
-                    "fallback_used": record.fallback_used,
-                    "fallback_layer": (
-                        record.fallback_layer.value
-                        if record.fallback_layer is not None
-                        else None
-                    ),
-                    "fallback_reason": (
-                        record.fallback_reason.value
-                        if record.fallback_reason is not None
-                        else None
-                    ),
-                    # Issue #112 R3 (triage Decision 1): proven-route
-                    # classification for canary acceptance. A delegated
-                    # occurrence is operationally acceptable when its
-                    # producer route is a K3 primary success OR a proven
-                    # native provider fallback (quota etc.); the
-                    # K3-effective cohort (#90) is measured separately
-                    # from the operational delegation sample.
-                    "route_proven": (
-                        "k3_primary"
-                        if (
-                            record.status.value == "completed_valid"
-                            and record.effective_model == "kimi/k3"
-                            and not record.fallback_used
+
+        pending_keys = list(batch_keys)
+        futures: dict[concurrent.futures.Future, str] = {}
+        stopped = False
+        try:
+            with concurrent.futures.ThreadPoolExecutor(
+                max_workers=T24_DISPATCH_MAX_CONCURRENCY,
+                thread_name_prefix="t24-dispatch",
+            ) as pool:
+                while (
+                    (pending_keys and not stopped and worker_error is None)
+                    or futures
+                ):
+                    _drain_markers()
+                    # reap completed delegations (release reservations
+                    # BEFORE collecting results so the admission pass below
+                    # sees post-completion truth)
+                    for fut in [f for f in futures if f.done()]:
+                        key = futures.pop(fut)
+                        inflight.release(key)
+                        exc = fut.exception()
+                        if exc is not None:
+                            if worker_error is None:
+                                worker_error = exc
+                            continue
+                        records_by_key[key] = fut.result()
+                    if not pending_keys or stopped or worker_error is not None:
+                        if futures:
+                            concurrent.futures.wait(
+                                list(futures), timeout=0.05
+                            )
+                        continue
+                    # admission pass — single-threaded, ranked order,
+                    # bounded by T24_DISPATCH_MAX_CONCURRENCY in flight
+                    while (
+                        pending_keys
+                        and len(futures) < T24_DISPATCH_MAX_CONCURRENCY
+                        and not stopped
+                        and worker_error is None
+                    ):
+                        key = pending_keys[0]
+                        # Issue #116/#117 budget guard, #158 P2 concurrency
+                        # form: wall remaining MINUS the in-flight
+                        # reservation must still clear the shared 360s
+                        # floor (or the anchor is missing -> fail closed).
+                        wall = _wall_remaining()
+                        reserved = inflight.reserved_remaining_seconds(
+                            now_epoch=self._wall_clock().timestamp()
                         )
-                        else "native_fallback"
-                        if (
-                            record.status.value == "completed_valid"
-                            and record.fallback_used
-                            and record.fallback_layer is not None
-                            and record.fallback_layer.value
-                            == "native_provider"
+                        remaining = concurrency_adjusted_remaining(
+                            wall, reserved
                         )
-                        else "unproven"
-                    ),
-                    "validation_result": record.validation_result,
-                    # #99 machine-readable recovery provenance (NOT a
-                    # terminal status): ANY-ATTEMPT task-level semantics
-                    # (R2-P1-BLOCKER) — canary acceptance asserts
-                    # artifact_recovery_used == 0 before #90 resumes.
-                    "artifact_recovery_used": task_recovery_used(
-                        runs_dir=self.runs_dir,
-                        run_id=run_id,
-                        task_id=record.task_id,
-                    ),
-                }
-            )
+                        if not budget_allows_new_delegation(remaining):
+                            budget_guard["stopped_reason"] = (
+                                "budget_unavailable_fail_closed"
+                                if remaining is None
+                                else "remaining_below_threshold"
+                            )
+                            budget_guard["stopped_at_candidate"] = key
+                            budget_guard["remaining_seconds_at_stop"] = remaining
+                            budget_guard[
+                                "inflight_reserve_seconds_at_stop"
+                            ] = reserved
+                            stopped = True
+                            break
+                        candidate = by_key.get(key)
+                        if candidate is None:
+                            raise LookupError(
+                                f"batch key {key} missing from manifest"
+                            )
+                        inflight.register(
+                            key, started_epoch=self._wall_clock().timestamp()
+                        )
+                        fut = pool.submit(_delegate_worker, key, candidate)
+                        futures[fut] = key
+                        pending_keys.pop(0)
+                    if futures:
+                        concurrent.futures.wait(list(futures), timeout=0.05)
+        finally:
+            # #158 P2 review P1-2: dispatcher-thread teardown backstop.
+            # ANY dispatcher exception escaping the dispatch loop
+            # (batch-key LookupError, marker failure re-raised by
+            # _drain_markers, KeyboardInterrupt) must release every
+            # queued marker waiter before the pool's shutdown(wait=True)
+            # blocks on workers still running. Best effort: workers
+            # admitted after this drain are covered by the bounded
+            # marker wait above and never hang.
+            try:
+                _drain_markers()
+            except BaseException:  # noqa: BLE001
+                pass
+        _drain_markers()
+        if worker_error is not None:
+            # surface the first worker exception after cleanup — the
+            # serial loop raised in place; ordering of the durable
+            # side effects (ledger rows, artifacts) is unchanged
+            raise worker_error
+
+        def _result_row(key: str, record) -> dict[str, Any]:
+            return {
+                "candidate_key": key,
+                "task_id": record.task_id,
+                "phase": T24_DELEGATION_PHASE,
+                "status": record.status.value,
+                "requested_model": record.requested_model,
+                "effective_model": record.effective_model,
+                "fallback_used": record.fallback_used,
+                "fallback_layer": (
+                    record.fallback_layer.value
+                    if record.fallback_layer is not None
+                    else None
+                ),
+                "fallback_reason": (
+                    record.fallback_reason.value
+                    if record.fallback_reason is not None
+                    else None
+                ),
+                # Issue #112 R3 (triage Decision 1): proven-route
+                # classification for canary acceptance. A delegated
+                # occurrence is operationally acceptable when its
+                # producer route is a K3 primary success OR a proven
+                # native provider fallback (quota etc.); the
+                # K3-effective cohort (#90) is measured separately
+                # from the operational delegation sample.
+                "route_proven": (
+                    "k3_primary"
+                    if (
+                        record.status.value == "completed_valid"
+                        and record.effective_model == "kimi/k3"
+                        and not record.fallback_used
+                    )
+                    else "native_fallback"
+                    if (
+                        record.status.value == "completed_valid"
+                        and record.fallback_used
+                        and record.fallback_layer is not None
+                        and record.fallback_layer.value
+                        == "native_provider"
+                    )
+                    else "unproven"
+                ),
+                "validation_result": record.validation_result,
+                # #99 machine-readable recovery provenance (NOT a
+                # terminal status): ANY-ATTEMPT task-level semantics
+                # (R2-P1-BLOCKER) — canary acceptance asserts
+                # artifact_recovery_used == 0 before #90 resumes.
+                "artifact_recovery_used": task_recovery_used(
+                    runs_dir=self.runs_dir,
+                    run_id=run_id,
+                    task_id=record.task_id,
+                ),
+            }
+
+        # deterministic result order: ranked batch order (tier-0 first),
+        # independent of completion order on the parallel timeline
+        results = [
+            _result_row(key, records_by_key[key])
+            for key in batch_keys
+            if key in records_by_key
+        ]
         return {
             "command": "k3-dispatch",
             "workflow_id": wf,

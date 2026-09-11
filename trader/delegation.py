@@ -35,6 +35,7 @@ import os
 import hashlib
 import logging
 import re
+import threading
 from datetime import date
 from datetime import UTC, datetime
 from enum import StrEnum
@@ -571,13 +572,27 @@ INVALID_QUARANTINE_DIRNAME = ".invalid"
 QUARANTINE_EVENTS_FILENAME = "quarantine-events.jsonl"
 
 
+#: Issue #158 P2: process-local mutex serializing JSONL appends to
+#: the shared delegation ledger and the quarantine event log. With
+#: bounded-concurrency T-24 dispatch (two in-flight delegations) both
+#: files are appended from worker threads; each append is a single
+#: flushed line, and the lock guarantees no interleave even on
+#: platforms without atomic O_APPEND single-write semantics.
+_JSONL_APPEND_LOCK = threading.Lock()
+
+
 def _append_quarantine_event(
     quarantine_root: Path, event: dict[str, object]
 ) -> None:
-    """Crash-durable append-only record of one quarantine (R5 P0-3)."""
+    """Crash-durable append-only record of one quarantine (R5 P0-3).
+
+    Issue #158 P2: serialized by the same process-local JSONL lock as
+    the delegation ledger (concurrent quarantines from two in-flight
+    delegations must never interleave lines)."""
     events = quarantine_root / QUARANTINE_EVENTS_FILENAME
-    with events.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(event, sort_keys=True) + "\n")
+    with _JSONL_APPEND_LOCK:
+        with events.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(event, sort_keys=True) + "\n")
 
 
 def _backfill_missing_quarantine_sidecar(artifact: Path, task_id: str) -> None:
@@ -778,11 +793,18 @@ def append_delegation_record(
 
     Phase 1 writes a run-local artifact only (never a production DB
     table). The record itself carries the no-secrets assertion.
-    """
+
+    Issue #158 P2 review P1-1: the append runs under the same
+    process-local ``_JSONL_APPEND_LOCK`` as the quarantine event log
+    — under bounded-concurrency dispatch two worker threads append
+    ledger rows concurrently and each append must remain a single
+    flushed line (no interleave, even on platforms without atomic
+    O_APPEND single-write semantics)."""
     path = Path(ledger_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as ledger:
-        ledger.write(record.model_dump_json() + "\n")
+    with _JSONL_APPEND_LOCK:
+        with path.open("a", encoding="utf-8") as ledger:
+            ledger.write(record.model_dump_json() + "\n")
     return path
 
 
