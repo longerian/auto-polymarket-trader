@@ -103,6 +103,36 @@ issue #142. Contract mirrors: `openclaw/prompts/daily-review.md`,
 `openclaw/cron/cron-manifest.yaml`, and the gateway cron payloads
 (operator sync step, like every other mirror change).
 
+## Silent not-delivered delivery verifier (Issue #142 P1-C)
+
+The gateway-native `failureAlert` (P0-B) only fires on `error` runs. The
+remaining gap is the **2026-09-01 run-3 class**: a run that finishes with
+`status=ok` but `delivery=not-delivered` — the daily report silently never
+reaches `#polymarket` and no native alert fires. `scripts/verify_daily_delivery.py`
+is the deterministic, **alert-only** verifier for exactly that class:
+
+- After the expected core completion window (21:00 + `--window-minutes`,
+  default 45) it fetches the live job state via the single read-only
+  command `openclaw cron get <job-id>` (default job
+  `dec9d961-20b6-496c-881d-d39ebe05606e`) and classifies the **last
+  occurrence for today** (Asia/Shanghai, zoneinfo-deterministic boundaries):
+  - `DELIVERED` — ok + delivered → silent NOOP, exit 0.
+  - `EXECUTION_ERROR` — run errored → annotate only, exit 0; the native
+    `failureAlert.after=1` owns alerting (never rerun).
+  - `DELIVERY_ANOMALY` — ok + not-delivered (or no occurrence for today
+    after the window closed) → print the alert text plus one compact
+    machine-readable JSON line and exit `3` so a wrapper can alert.
+  - `NO_OCCURRENCE_YET` — before the window closes → NOOP, exit 0.
+- **It NEVER reruns settlement / Hindsight / review to "repair" delivery**
+  (alert-only first; a manual replay is always an explicit operator
+  decision) and it issues no gateway command other than the read-only
+  `cron get`.
+- Expected wiring (operator choice, deliberately NOT registered in code):
+  a one-shot manual check after an incident, or a small wrapper cron at
+  ~22:15 Asia/Shanghai that runs
+  `python scripts/verify_daily_delivery.py` and forwards the alert on
+  nonzero exit. No new gateway cron is added by this repository.
+
 ## Hindsight Gap feedback loop (PR #74)
 
 The 21:00 review cron's step 3a mines, for every wrong prediction,
