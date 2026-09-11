@@ -27,7 +27,7 @@
    sidecar 内部的整洁性要求。
 
 ## 项目上下文引导（必须，与 core 相同）
-1. `cd ~/Documents/auto-polymarket-trader && source .venv/bin/activate`
+1. `cd ~/Documents/auto-polymarket-trader`（**所有 python 命令一律直接用 `.venv/bin/python` 单命令直调**——禁止 `source activate`、禁止把多条命令串成一条 exec 链；2026-09-11 21:30 run 即因 source 串链 exec 失败升级为 run error）
 2. 读取仓库根目录 `AGENTS.md`
 3. 读取 `.agents/skills/run-polymarket-daily/references/evals.md`
 4. 之后仅在本 Polymarket 项目任务内遵循上述项目规则
@@ -41,7 +41,7 @@
      「✅ 执行状态汇总」，继续后续步骤；不得中止 daily-review run，
      不得取消 #polymarket 最终日报投递。Eval FAIL 本身是业务评估结果，
      不等于 cron failure；tool/runtime 失败不能吞掉已完成的主体复盘产物。
-   - python scripts/run_continuous_eval.py --db data/trader.db --limit 20
+   - .venv/bin/python scripts/run_continuous_eval.py --db data/trader.db --limit 20
    - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例
    - 将 PASS/FAIL、pass_rate、失败 workflow 和失败 check 写入本 run 的状态汇总（随 announce 投递 #evolve，不进入日报）
    - Eval FAIL 只触发调查/记录，不授权重试交易、修改 live 参数、删除失败 case 或降低阈值
@@ -49,7 +49,7 @@
    - **只调用确定性 batch CLI，禁止自行遍历**（Issue #136：Agent 不得自行
      `for ... data/eval-traces/raw/*.jsonl` 逐个判断/normalize；trace discovery
      与控制流全部由 Python adapter 决定）:
-     python scripts/normalize_openclaw_trace.py --raw-dir data/eval-traces/raw --normalized-dir data/eval-traces/normalized --skip-if-active
+     .venv/bin/python scripts/normalize_openclaw_trace.py --raw-dir data/eval-traces/raw --normalized-dir data/eval-traces/normalized --skip-if-active
    - Agent 只读取 batch CLI 的 stdout 状态输出（NOOP / NORMALIZE / SKIP /
      RE-NORMALIZE / ERROR / SUMMARY）并写入「✅ 执行状态汇总」；
      raw 目录为空或不存在时 CLI 返回确定性 NOOP + exit 0，这是正常状态，
@@ -59,14 +59,14 @@
      由 CLI 自动 re-normalize 覆盖
    - 注意：当前 smoke.json 为 fixture，不得用 fixture smoke PASS 声称真实 production trajectory PASS
    - 执行 Production Trajectory 自动评分：
-     python scripts/run_production_trajectory.py --db data/trader.db
+     .venv/bin/python scripts/run_production_trajectory.py --db data/trader.db
    - 自动评分会：扫描 normalized traces，自动选择 profile，验证 scenario predicates（decision/workflow mode/status），关联 DB facts
    - 产出：data/eval-reports/trajectory-latest.json
    - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入本 run 的状态汇总（随 announce 投递 #evolve，不进入日报）
 5b. Dual-Judge（Trace Normalization 后执行；Issue #142 P1-D：确定性 prepare→spawn→finalize 适配器）:
   - **分工边界（强制）**：所有确定性控制流——case 发现、adjudication-state 幂等检查、cutoff 过滤、blind packet 物化与非空校验（a2 门控）、adjudication、持久化、完成标记、delivery 渲染——全部由 Python CLI 适配器完成。LLM 编排器（本 run）的动态职责只剩四件事：**运行 prepare CLI → 按计划逐 case spawn 两个隔离 judge agent（内联附件）→ 把收集到的输出交给 finalize CLI → 把 composer 渲染好的字符串按路由发出**。Python 不 spawn judge；LLM 不重实现发现/物化/裁决。
   - **Step 1 — prepare（确定性）**：
-    python scripts/prepare_dual_judge.py --db data/trader.db --plan data/research-bench/judge-plan.json
+    .venv/bin/python scripts/prepare_dual_judge.py --db data/trader.db --plan data/research-bench/judge-plan.json
     - 输出 judge task plan：每个 READY case 携带 case_id、case_hash、template_version、judge_ids、evidence_ids、两个 judge 的完整 blind packet 文本（spawn 附件用）与 expected output path；UNJUDGEABLE case 只进 plan 的 unjudgeable 列表（含稳定 reason），不 spawn。plan 无时间戳，同 DB+同 state → 逐字节相同的计划（确定性回归已测）。0 个 READY case 时输出确定性 NOOP + exit 0，不是错误。
     - prepare 内部复用 `scripts/discover_judge_cases.py` 的发现/幂等权威（in-process 调用，无逻辑分叉）。adjudication-state 缺失/损坏时 prepare fail-closed（exit 2，同 discovery 语义）；新装环境用 --bootstrap-state。
   - **Step 2 — spawn（LLM 唯一动态职责）**：对 plan 中每个 READY case，用 `sessions_spawn` 逐条 spawn 两个 isolated judge subagent（`agentId: "polymarket-judge-a"` / `agentId: "polymarket-judge-b"`，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter），每个收到相同的 blind packet：
@@ -74,7 +74,7 @@
     a2. **零保留 evidence 门控（fail-closed）**：blind packet 过滤后 evidence 为空的 case 是 UNJUDGEABLE——不 spawn、不重试，reason 已由 prepare 记入 plan 的 unjudgeable 列表（Python `run_dual_judge_offline` 在 finalize 侧同样强制）
     - **Judge identity binding**：judge_id 由 plan / judge agent id 外部指定，不允许 model 自由设定；judge 输出按 case 归拢为 inputs（每条：case_id、judge_id、output、provenance{session_key/run_id/model}，provenance 取自 spawn 的 session/run 元数据，非模型自报）
   - **Step 3 — finalize（确定性）**：
-    python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
+    .venv/bin/python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
 
     ⚠️ prepare 同时会写 judge-cases-private.json（0600，含赛后上下文）——该文件**仅供 finalize 消费**，编排层禁止读取、禁止引用、禁止将其内容传给 judge 或任何频道
     - 复用 `trader.dual_judge` 权威：validate（schema/no-hindsight/evidence ID grounding）→ adjudicate（agreement + confidence → Silver or human-review，含结构门控）→ Silver 写入 data/research-bench/silver/、human-review 写入 data/research-bench/review/ → `mark_case_completed`（仅 all_succeeded 且携带 plan 的 case_hash；缺 hash fail-closed 拒绝标记，保持可重试）；per-case 错误 best-effort 记录，不中止其余 case。stdout 输出 delivery bundle（`compose_delivery` 渲染后的字符串），编排器只 `message send`，不得自行拼装任何 judge 内容。
