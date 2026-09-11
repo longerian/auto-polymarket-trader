@@ -224,7 +224,9 @@
     reviews/YYYY-MM-DD_daily.md（core 一次成型定稿）；前置输入只来自
     DB/磁盘持久状态，缺失时确定性 NOOP/DEGRADED；零噪音：无事可报时
     最终响应为字面 NO_REPLY。#evolve 通知契约（normalized fields only、
-    禁 raw judge JSON、human-review @owner）与 #98/#136 契约不变。
+    禁 raw judge JSON、human-review @owner）与 #98/#136 契约不变。Step 5b 为
+    确定性 prepare→spawn→finalize Python 适配器（Issue #142 P1-D）：LLM
+    编排器只负责 judge subagent spawn 与投递。
 
 # ============================================================
 # One-Shot T-2 Jobs — RETIRED (Issue #55)
