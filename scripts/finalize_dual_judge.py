@@ -46,6 +46,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from trader.dual_judge import (  # noqa: E402
     DualJudgeResult,
+    mark_case_completed,
     persist_adjudication,
     persist_judge_results,
     run_dual_judge_offline,
@@ -68,6 +69,7 @@ def finalize_from_plan(
     judge_inputs: list[dict[str, Any]],
     *,
     bench_root: Path,
+    cases: dict[str, dict[str, Any]],
 ) -> tuple[dict[str, Any], list[DualJudgeResult], list[str]]:
     """Validate + adjudicate + persist + mark completed for every plan case.
 
@@ -97,6 +99,26 @@ def finalize_from_plan(
         judge_ids = list(entry.get("judge_ids", ["judge-a", "judge-b"]))
         collected = by_case.get(case_id, {})
 
+        # Private case payload (review P1): comes from the private cases
+        # file, NOT from the plan. Missing = prepare output incomplete/
+        # stale → retryable per-case error (never crash the batch).
+        case_entry = cases.get(case_id)
+        if case_entry is None:
+            results.append(
+                DualJudgeResult(
+                    case_id=case_id,
+                    decisions=(),
+                    silver=[],
+                    review=[],
+                    errors=(
+                        "missing private case payload; re-run prepare_dual_judge",
+                    ),
+                )
+            )
+            per_case_errors.append(
+                f"{case_id}: missing private case payload (re-run prepare)")
+            continue
+
         # Missing judge outputs → error entry (keep retryable; never mark
         # completed).  No case_hash-less completion, no partial completion.
         missing = [jid for jid in judge_ids if jid not in collected]
@@ -116,6 +138,11 @@ def finalize_from_plan(
             continue
 
         outputs = [collected[jid] for jid in judge_ids]
+        # NOTE (review P2): provenance is orchestrator-attested — Python
+        # cannot verify it against actual spawn session metadata by
+        # architecture; the sidecar prompt pins "provenance 取自 spawn 的
+        # session/run 元数据，非模型自报". persist_judge_results will
+        # overwrite any judge-self-reported provenance with these values.
         provenance = {
             jid: (outputs[i].get("provenance") or {})
             for i, jid in enumerate(judge_ids)
@@ -125,7 +152,7 @@ def finalize_from_plan(
         # Canonical validate + adjudicate (incl. a2 zero-evidence gate and
         # structural gate) — authority stays in trader.dual_judge.
         result = run_dual_judge_offline(
-            entry["case"],
+            case_entry,
             raw_outputs[0],
             raw_outputs[1],
             judge_a_id=judge_ids[0],
@@ -133,6 +160,15 @@ def finalize_from_plan(
             cutoff_at=entry.get("cutoff_at"),
         )
         results.append(result)
+
+        # Delivery metadata (review P2): match/date suffix for silver and
+        # human-review lines — populated best-effort from the private case
+        # payload; absent fields degrade to no suffix (composer handles
+        # empty case_meta).
+        match_name = str(case_entry.get("match") or case_entry.get("match_name") or "").strip()
+        match_date = str(case_entry.get("researched_at") or "")[:10]
+        if match_name:
+            case_meta[case_id] = {"match": match_name, "date": match_date}
 
         if not result.all_succeeded:
             per_case_errors.append(
@@ -165,9 +201,9 @@ def finalize_from_plan(
         # from the prepare plan.  mark_case_completed itself fail-closes
         # (raises) on a missing hash (issue #142 / PR #166 guard); we
         # surface that as a per-case error rather than completing.
+        # Catch Exception (review P2): an OSError/json error writing
+        # adjudication-state.json must not abort the whole batch either.
         try:
-            from trader.dual_judge import mark_case_completed
-
             mark_case_completed(
                 case_id,
                 template_version,
@@ -175,7 +211,7 @@ def finalize_from_plan(
                 case_hash=entry.get("case_hash"),
                 state_path=bench_root / "adjudication-state.json",
             )
-        except ValueError as exc:
+        except Exception as exc:  # best-effort per case
             per_case_errors.append(f"{case_id}: completion refused: {exc}")
 
     bundle = compose_delivery(results, case_meta, pending_review=0)
@@ -198,6 +234,13 @@ def main() -> int:
         help="Collected judge outputs JSON file (default: stdin)",
     )
     parser.add_argument(
+        "--cases", type=Path, default=None,
+        help=(
+            "Private cases JSON (default: <plan dir>/judge-cases-private.json; "
+            "written by prepare_dual_judge, never referenced by the prompt)"
+        ),
+    )
+    parser.add_argument(
         "--bench-root", type=Path,
         default=PROJECT_ROOT / "data" / "research-bench",
     )
@@ -208,6 +251,18 @@ def main() -> int:
     args = parser.parse_args()
 
     plan = json.loads(args.plan.read_text(encoding="utf-8"))
+    cases_path = args.cases or args.plan.with_name("judge-cases-private.json")
+    if not cases_path.exists():
+        print(
+            f"ERROR: private cases file not found: {cases_path}; "
+            "re-run prepare_dual_judge first",
+            file=sys.stderr,
+        )
+        return 2
+    cases = json.loads(cases_path.read_text(encoding="utf-8"))
+    if not isinstance(cases, dict):
+        print("ERROR: private cases file must be a JSON object", file=sys.stderr)
+        return 2
     try:
         judge_inputs = _load_inputs(args.inputs)
     except (json.JSONDecodeError, ValueError) as exc:
@@ -215,7 +270,7 @@ def main() -> int:
         return 2
 
     bundle, results, per_case_errors = finalize_from_plan(
-        plan, judge_inputs, bench_root=args.bench_root
+        plan, judge_inputs, bench_root=args.bench_root, cases=cases
     )
 
     if args.bundle_output:

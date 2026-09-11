@@ -75,6 +75,8 @@
     - **Judge identity binding**：judge_id 由 plan / judge agent id 外部指定，不允许 model 自由设定；judge 输出按 case 归拢为 inputs（每条：case_id、judge_id、output、provenance{session_key/run_id/model}，provenance 取自 spawn 的 session/run 元数据，非模型自报）
   - **Step 3 — finalize（确定性）**：
     python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
+
+    ⚠️ prepare 同时会写 judge-cases-private.json（0600，含赛后上下文）——该文件**仅供 finalize 消费**，编排层禁止读取、禁止引用、禁止将其内容传给 judge 或任何频道
     - 复用 `trader.dual_judge` 权威：validate（schema/no-hindsight/evidence ID grounding）→ adjudicate（agreement + confidence → Silver or human-review，含结构门控）→ Silver 写入 data/research-bench/silver/、human-review 写入 data/research-bench/review/ → `mark_case_completed`（仅 all_succeeded 且携带 plan 的 case_hash；缺 hash fail-closed 拒绝标记，保持可重试）；per-case 错误 best-effort 记录，不中止其余 case。stdout 输出 delivery bundle（`compose_delivery` 渲染后的字符串），编排器只 `message send`，不得自行拼装任何 judge 内容。
   - **D4 防御性编排禁令（defense-in-depth，强制）**：本 run 不得以任何方式绕过 prepare/finalize 适配器自行编排 Step 5b：**禁止 `python -c`**（任何内联 Python 代码执行）、**禁止 heredoc**（`<<EOF` / `cat <<` 拼脚本）、**禁止 `ls|grep` / shell glob 自行发现脚本或 case**、**禁止用 shell 重实现 discovery/materialization/adjudication**（包括 `for data/research-bench/*.json` 之类遍历、jq/python 内联重组 blind packet、自行改写 adjudication-state.json）。发现/物化/裁决只能来自上述两个 CLI；运行它们时也不得包裹额外脚本逻辑。
   - 幂等：文件名确定性格式 `{case_id}_{judge_id}_v{template_version}.json`，同 case+version 二次运行覆盖而非创建副本；已 completed（state 中 all_succeeded + case_hash 匹配）的 case 不会重新进入 plan。

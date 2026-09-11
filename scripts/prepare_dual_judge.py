@@ -106,6 +106,10 @@ def build_judge_task_plan(
     )
 
     ready_cases: list[dict[str, Any]] = []
+    # Review P1 (#142): full materialized cases (incl. hindsight fields and
+    # post-cutoff evidence) travel via a SEPARATE private file consumed by
+    # finalize — never via the orchestrator-facing plan.
+    private_cases: dict[str, dict[str, Any]] = {}
     unjudgeable: list[dict[str, Any]] = []
     for entry in discovered:
         if entry.get("status") == STATUS_UNJUDGEABLE:
@@ -177,13 +181,10 @@ def build_judge_task_plan(
             "judge_ids": list(judge_ids),
             "evidence_ids": evidence_ids,
             "spawn": spawn,
-            # Canonical materialized case (issue #100: single handoff
-            # representation) — finalize reuses it to re-derive valid
-            # evidence IDs without re-reading the DB.
-            "case": entry,
         })
+        private_cases[case_id] = entry
 
-    return {
+    plan = {
         "template_version": ready_cases[0]["template_version"]
         if ready_cases
         else (template_version or ""),
@@ -193,6 +194,7 @@ def build_judge_task_plan(
         "unjudgeable": unjudgeable,
         "counts": {"ready": len(ready_cases), "unjudgeable": len(unjudgeable)},
     }
+    return plan, private_cases
 
 
 def main() -> int:
@@ -241,7 +243,7 @@ def main() -> int:
     from scripts.discover_judge_cases import AdjudicationStateError
 
     try:
-        plan = build_judge_task_plan(
+        plan, private_cases = build_judge_task_plan(
             db_path,
             bench_root,
             template_version=args.template_version,
@@ -257,6 +259,16 @@ def main() -> int:
     plan_path.write_text(
         json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+    # Private cases file (review P1): full materialized cases including
+    # hindsight/post-cutoff context — consumed ONLY by finalize_dual_judge,
+    # never referenced by the orchestrator prompt. Restricted permissions.
+    cases_path = plan_path.with_name("judge-cases-private.json")
+    cases_path.write_text(
+        json.dumps(private_cases, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    cases_path.chmod(0o600)
+    print(f"CASES: {cases_path} (private; finalize-only)")
     # Human-readable status for the orchestrator's run summary (stdout only;
     # the plan itself contains no timestamps so it stays byte-deterministic).
     print(

@@ -405,3 +405,83 @@ def test_prompt_keeps_b2_inline_attachment_contract() -> None:
     assert "attachments" in prompt
     assert "禁止任何磁盘路径中转" in prompt
     assert "blind-packet.md" in prompt
+
+
+# ===========================================================================
+# Review P1 regression: plan must not leak hindsight/post-cutoff case data
+# ===========================================================================
+
+class TestPlanPrivacySplit:
+    def test_plan_has_no_case_field_or_hindsight_markers(self, tmp_path: Path) -> None:
+        db = tmp_path / "trader.db"
+        _make_db(db)
+        assessment = _assessment()
+        # Hindsight + post-cutoff context that the plan must never carry.
+        assessment["final_score"] = "home"
+        assessment["evidence"].append({
+            "claim": "post-cutoff info", "source_url": "https://example.com/late",
+            "source_name": "Late", "published_at": "2099-01-01T00:00:00Z",
+            "supports": "away",
+        })
+        _insert_row(db, "case-priv", assessment)
+        bench = tmp_path / "bench"
+        result = _run_prepare(db, bench)
+        assert result.returncode == 0, result.stderr
+        plan_text = (bench / "judge-plan.json").read_text(encoding="utf-8")
+        plan = json.loads(plan_text)
+        entry = plan["cases"][0]
+        assert "case" not in entry, "plan entry must not embed the case payload"
+        assert "final_score" not in plan_text, "plan must not leak hindsight fields"
+        assert "post-cutoff info" not in plan_text, (
+            "plan must not leak post-cutoff evidence")
+
+    def test_private_cases_file_exists_restricted_and_carries_case(
+        self, tmp_path: Path,
+    ) -> None:
+        db = tmp_path / "trader.db"
+        _make_db(db)
+        _insert_row(db, "case-priv", _assessment())
+        bench = tmp_path / "bench"
+        result = _run_prepare(db, bench)
+        assert result.returncode == 0, result.stderr
+        cases_path = bench / "judge-cases-private.json"
+        assert cases_path.exists(), "prepare must write the private cases file"
+        assert (cases_path.stat().st_mode & 0o777) == 0o600
+        cases = json.loads(cases_path.read_text(encoding="utf-8"))
+        assert "case-priv" in cases and cases["case-priv"]["case_id"] == "case-priv"
+
+    def test_finalize_missing_private_cases_file_fails_loud(self, tmp_path: Path) -> None:
+        db = tmp_path / "trader.db"
+        _make_db(db)
+        _insert_row(db, "case-nocases", _assessment())
+        bench = tmp_path / "bench"
+        assert _run_prepare(db, bench).returncode == 0
+        (bench / "judge-cases-private.json").unlink()
+        plan = bench / "judge-plan.json"
+        inputs = bench / "inputs.json"
+        inputs.write_text(json.dumps(_judge_inputs("case-nocases")), encoding="utf-8")
+        result = _run_finalize(plan, inputs, bench)
+        assert result.returncode == 2, "missing private cases file must fail loud"
+
+    def test_finalize_missing_case_payload_is_retryable_not_fatal(
+        self, tmp_path: Path,
+    ) -> None:
+        db = tmp_path / "trader.db"
+        _make_db(db)
+        _insert_row(db, "case-x", _assessment())
+        _insert_row(db, "case-y", _assessment())
+        bench = tmp_path / "bench"
+        assert _run_prepare(db, bench).returncode == 0
+        # Drop one case from the private file (simulates stale prepare)
+        cases = json.loads((bench / "judge-cases-private.json").read_text(encoding="utf-8"))
+        cases.pop("case-y")
+        (bench / "judge-cases-private.json").write_text(
+            json.dumps(cases), encoding="utf-8")
+        plan = bench / "judge-plan.json"
+        inputs = bench / "inputs.json"
+        inputs.write_text(
+            json.dumps(_judge_inputs("case-x") + _judge_inputs("case-y")),
+            encoding="utf-8")
+        result = _run_finalize(plan, inputs, bench)
+        assert result.returncode == 0, "one missing payload must not kill the batch"
+        assert "missing private case payload" in result.stderr
