@@ -64,6 +64,12 @@
        （省略 `--workflow` 时自动选择 canonical unfinished base；
        `--run-started-at-epoch` 为 Issue #116 whole-run budget guard 锚点，必传——
        缺失时 fail-closed 不启动任何新委派）。
+       Issue #158 P1（deadline 压力批量扩展）：当 deadline tier-0 候选
+       （可用截止早于下一个 base occurrence）数量超过基础批量 8 时，
+       k3-dispatch 会确定性提升本槽位批量上限（仍按同一排序前缀，串行
+       委派不变）；输出中的 `capacity_prediction` 块（候选数、单委派
+       时长估计 p95/默认、剩余预算、预计需推迟候选）是 #158 的 overload
+       审计诊断，无需人工干预，仅照常汇总报告。
        该命令对 `scan_batch.batch_keys` 中每个候选：确定性构建
        Phase 1 信封 → 先落 `SPAWNED` delegation ledger 行（
        `runs/<RUN_ID>/delegations.jsonl`）→ 经 OpenClaw CLI 确定性
