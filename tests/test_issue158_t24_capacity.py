@@ -376,10 +376,19 @@ class TestDenseCohortCLI:
         # deterministic ranked remaining prefix from scan_batch_view
         assert out["batch_keys"] == list(pre_view.remaining_keys[:21])
         # budget guard never fired a hard stop before spawns began;
-        # every spawned delegation is in ranked batch order
-        assert stub.calls == [
-            f"{out['manifest_run_id']}-t24-{key}" for key in out["batch_keys"]
-        ][: len(stub.calls)]
+        # Issue #158 P2: spawns happen on the bounded-concurrency (2)
+        # parallel timeline — admission is strictly ranked order, but
+        # two adjacent in-flight delegations may interleave their
+        # actual spawn invocations (call i is batch key i or i-1).
+        spawned_keys = [
+            t.rsplit("-t24-", 1)[1] for t in stub.calls
+        ]
+        ranks = [out["batch_keys"].index(k) for k in spawned_keys]
+        assert set(ranks) == set(range(len(ranks)))
+        assert all(-1 <= rank - i <= 0 for i, rank in enumerate(ranks)), (
+            "spawn order must respect ranked admission within the "
+            "bounded-concurrency window (tier-0 prefix first)"
+        )
         # prediction flagged the overload BEFORE dispatch (audit)
         prediction = out["capacity_prediction"]
         assert prediction["overload"] is True
@@ -534,6 +543,7 @@ class TestDenseCohortCLI:
             "serviceable_estimate",
             "expected_deferred_count",
             "overload",
+            "max_concurrent_delegations",
             "latency_source",
             "batch_expansion",
         }
