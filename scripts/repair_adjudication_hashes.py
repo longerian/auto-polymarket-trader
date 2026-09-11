@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sqlite3
 import sys
@@ -83,7 +84,15 @@ def repair_state(
             assessment = json.loads(assessment_raw)
         except json.JSONDecodeError:
             assessment = {}
-        cutoff_at = _parse_cutoff(assessment) if assessment else None
+        cutoff_at = None
+        try:
+            cutoff_at = _parse_cutoff(assessment) if assessment else None
+        except ValueError as exc:
+            # Malformed timestamp in a completed entry (DB drift): skip
+            # rather than abort the whole repair (subagent review P2).
+            print(f"SKIP {key}: invalid cutoff ({exc})")
+            skipped += 1
+            continue
         new_hash = _compute_case_hash(
             case_id,
             str(row["market_id"]),
@@ -106,10 +115,15 @@ def repair_state(
 
     backup = state_path.with_name(state_path.name + f".bak-{_now_stamp()}")
     shutil.copy2(state_path, backup)
-    state_path.write_text(
+    # Atomic write (subagent review P2): never truncate the live state file
+    # in place — a crash mid-write would corrupt it and discovery then
+    # fails closed until manual recovery from the backup.
+    tmp_path = state_path.with_name(state_path.name + f".tmp-{_now_stamp()}")
+    tmp_path.write_text(
         json.dumps(state, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    os.replace(tmp_path, state_path)
     print(f"\nApplied {repaired} repair(s); {skipped} skipped. "
           f"Backup written to {backup}")
     return 0
