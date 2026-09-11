@@ -226,6 +226,15 @@
     最终响应为字面 NO_REPLY。#evolve 通知契约（normalized fields only、
     禁 raw judge JSON、human-review @owner）与 #98/#136 契约不变。
 
+# ⚠️ Issue #142 P1-C：沉默 not-delivered 投递验证器（alert-only，未注册 gateway job）
+# scripts/verify_daily_delivery.py 在 21:00+窗口（默认 45min）后对 core job
+# （dec9d961-20b6-496c-881d-d39ebe05606e）最后一次 occurrence 做
+# ok/not-delivered 分类：DELIVERED / EXECUTION_ERROR（native failureAlert 负责）/
+# DELIVERY_ANOMALY（告警+非零退出）/ NO_OCCURRENCE_YET。只读
+# `openclaw cron get`，绝不重跑日报/结算。接线方式（operator 自选）：
+# one-shot 人工检查或 ~22:15 外层 wrapper cron；本 manifest 不新增 job。
+# 契约见 docs/automation.md "Silent not-delivered delivery verifier"。
+
 # ============================================================
 # One-Shot T-2 Jobs — RETIRED (Issue #55)
 # ============================================================
