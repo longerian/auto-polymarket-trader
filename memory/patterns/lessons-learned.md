@@ -35,7 +35,7 @@
 - 2026-09-09（本 run 结算，北京 9/10 02:55-05:16）：7 场 UCL resolve 研究维度全部命中——Stuttgart home ✅、Barcelona home ✅、PSG home ✅、Liverpool home ✅、Napoli vs Arsenal away pick ✅、Sporting home ✅；纸盘 4 笔结算（含 Stuttgart home +2.12）；**edge-sized-v2 影子 2 市场 miss**（Barcelona draw pick ❌、Stuttgart away pick ❌）
 - 待 resolve：6 笔 paper 订单（9/9 批次 3 笔 + 9/10 批次 3 笔）
 
-**目标**: 总胜率 ≥60%（live canonical 差距: -2.4pp；胜率 57.6% 较 9/9 的 56.2% +1.4pp）
+**目标**: 总胜率 ≥75%（2026-09-11 老板更新，原 ≥60%；live canonical 当前 57.9%，差距 -17.1pp）
 
 ---
 

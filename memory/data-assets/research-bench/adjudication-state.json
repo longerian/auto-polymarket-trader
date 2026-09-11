@@ -3435,7 +3435,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:aa5279cb8770cbe1",
     "template_version": "1",
     "completed_at": "2026-09-10T05:59:38.273571+00:00"
   },
@@ -3445,7 +3445,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:03213ed9100b0046",
     "template_version": "1",
     "completed_at": "2026-09-10T05:59:38.277509+00:00"
   },
@@ -3455,7 +3455,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:0fc92906163287fc",
     "template_version": "1",
     "completed_at": "2026-09-10T05:59:38.280287+00:00"
   },
@@ -3465,7 +3465,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:ab3d1a3c37c00197",
     "template_version": "1",
     "completed_at": "2026-09-10T05:59:38.283285+00:00"
   },
@@ -3475,7 +3475,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:854e16e15cbbc8f3",
     "template_version": "1",
     "completed_at": "2026-09-10T06:00:52.562570+00:00"
   },
@@ -3485,7 +3485,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:292f7948e79dda05",
     "template_version": "1",
     "completed_at": "2026-09-10T06:00:52.565698+00:00"
   },
@@ -3495,7 +3495,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:b4a06f83a9c7f86f",
     "template_version": "1",
     "completed_at": "2026-09-10T06:05:36.642461+00:00"
   },
@@ -3505,7 +3505,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:6ccf43df0e893fc3",
     "template_version": "1",
     "completed_at": "2026-09-10T07:43:39.962529+00:00"
   },
@@ -3515,7 +3515,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:ab9bd27064b66dd4",
     "template_version": "1",
     "completed_at": "2026-09-10T07:43:39.965625+00:00"
   },
@@ -3525,7 +3525,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:5887a91dbc37ceea",
     "template_version": "1",
     "completed_at": "2026-09-10T07:44:54.206127+00:00"
   },
@@ -3535,7 +3535,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:fbb601f08ee46093",
     "template_version": "1",
     "completed_at": "2026-09-10T07:44:54.209566+00:00"
   },
@@ -3545,7 +3545,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:78ddc4d34d114f7a",
     "template_version": "1",
     "completed_at": "2026-09-10T07:46:26.082476+00:00"
   },
@@ -3555,7 +3555,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:6010500fb7613f8d",
     "template_version": "1",
     "completed_at": "2026-09-10T07:53:07.734071+00:00"
   },
@@ -3565,7 +3565,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:0e363a7dbebea60d",
     "template_version": "1",
     "completed_at": "2026-09-10T07:52:42.887529+00:00"
   },
@@ -3575,7 +3575,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:00bc660a9413c45d",
     "template_version": "1",
     "completed_at": "2026-09-10T07:52:42.884280+00:00"
   },
@@ -3585,7 +3585,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:971a2dba1b27b5dd",
     "template_version": "1",
     "completed_at": "2026-09-10T07:52:23.067510+00:00"
   },
@@ -3595,7 +3595,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:93e97f4074289a98",
     "template_version": "1",
     "completed_at": "2026-09-10T07:53:47.204345+00:00"
   },
@@ -3605,7 +3605,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:7edf8730fc5232b8",
     "template_version": "1",
     "completed_at": "2026-09-10T07:50:08.631445+00:00"
   },
@@ -3615,7 +3615,7 @@
     "silver_count": 1,
     "review_count": 0,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:9e7497802712067b",
     "template_version": "1",
     "completed_at": "2026-09-10T07:50:41.282848+00:00"
   },
@@ -3625,7 +3625,7 @@
     "silver_count": 0,
     "review_count": 1,
     "error_count": 0,
-    "case_hash": null,
+    "case_hash": "sha256:de24b2ec9d0d3836",
     "template_version": "1",
     "completed_at": "2026-09-10T07:50:58.360487+00:00"
   }
