@@ -110,9 +110,15 @@ class TestCapacityPredictionConcurrency:
         assert p["serviceable_estimate"] == 10  # P1 semantics kept
 
     def test_concurrency_two_21_candidate_incident_shape(self):
-        """21 candidates, 150s p95, 1800s budget, bounded-2: waves of
-        two — 10 waves * 2 = 20 serviceable, 1 deferred (the 11th
-        wave's admission floor fails: 1800-10*150 = 300 < 360)."""
+        """21 candidates, 150s p95, 1800s budget, bounded-2. The
+        serviceable count uses the SAME per-candidate budget model as
+        the live admission gate: within a wave the second member must
+        clear the floor AFTER its sibling's per-delegation reservation
+        (1800-150=1650 >= 360 OK), and each counted wave consumes one
+        150s window. Wave 10's second member sees 1800-10*150=300 <
+        360 -> 19 serviceable, 2 deferred. (The pre-review wave model
+        admitted the whole wave on a single floor check and reported
+        20 — one candidate optimistic vs the live guard.)"""
         from trader.k3_dispatch import predict_t24_capacity
 
         p = predict_t24_capacity(
@@ -122,8 +128,8 @@ class TestCapacityPredictionConcurrency:
             max_concurrent_delegations=2,
         )
         assert p["max_concurrent_delegations"] == 2
-        assert p["serviceable_estimate"] == 20
-        assert p["expected_deferred_count"] == 1
+        assert p["serviceable_estimate"] == 19
+        assert p["expected_deferred_count"] == 2
         assert p["overload"] is True
 
     def test_concurrency_two_dense_cohort_fits_when_latent(self):
@@ -485,3 +491,197 @@ if __name__ == "__main__":
     import pytest
 
     pytest.main([__file__, "-v"])
+
+
+class TestLedgerAppendTakesSharedLock:
+    """#158 P2 review P1-1: append_delegation_record must serialize on
+    the SAME process-local lock as the quarantine event appends (the
+    dispatch-thread comment promises both JSONL writers are
+    serialized)."""
+
+    def test_append_blocks_while_shared_lock_held(self, tmp_path):
+        from trader import delegation as delegation_mod
+        from trader.delegation import (
+            DelegationRecord,
+            DelegationStatus,
+            append_delegation_record,
+        )
+
+        ledger = tmp_path / "delegations.jsonl"
+        assert delegation_mod._JSONL_APPEND_LOCK.acquire(timeout=1)
+        try:
+            worker = threading.Thread(
+                target=lambda: append_delegation_record(
+                    DelegationRecord(
+                        task_id="task-blocked",
+                        phase="t24_research",
+                        subject_id="c-1",
+                        run_id="run-1",
+                        workflow_id="wf-1",
+                        requested_model="kimi/k3",
+                        effective_model="kimi/k3",
+                        status=DelegationStatus.SPAWNED,
+                    ),
+                    ledger,
+                ),
+                daemon=True,
+            )
+            worker.start()
+            worker.join(0.5)
+            # blocked on the shared lock — proves append acquires it
+            assert worker.is_alive()
+        finally:
+            delegation_mod._JSONL_APPEND_LOCK.release()
+        worker.join(10)
+        assert not worker.is_alive()
+        assert (
+            len(delegation_mod.parse_ledger(ledger)) == 1
+        )
+
+
+class TestPredictionMatchesLiveAdmission:
+    """#158 P2 review P1-3: predict_t24_capacity's serviceable count
+    must equal a discrete simulation of the LIVE admission gate (the
+    real T24InflightRegistry reservation + concurrency_adjusted_remaining
+    + budget_allows_new_delegation helpers) on the deterministic budget
+    timeline where every delegation completes exactly at its
+    per-delegation estimate."""
+
+    @pytest.mark.parametrize(
+        "pending", [1, 2, 3, 5, 21]
+    )
+    @pytest.mark.parametrize("concurrency", [1, 2])
+    @pytest.mark.parametrize(
+        "budget",
+        [None, 0.0, 200.0, 359.999, 360.0, 360.001, 500.0, 720.0,
+         1800.0, 3000.0],
+    )
+    def test_serviceable_matches_simulated_admission(
+        self, pending, concurrency, budget
+    ):
+        from trader.k3_dispatch import (
+            T24InflightRegistry,
+            budget_allows_new_delegation,
+            concurrency_adjusted_remaining,
+            predict_t24_capacity,
+        )
+
+        per = 150.0
+        prediction = predict_t24_capacity(
+            pending_count=pending,
+            per_delegation_seconds=per,
+            remaining_seconds=budget,
+            max_concurrent_delegations=concurrency,
+        )
+        if budget is None:
+            # missing #116 anchor -> fail closed, zero serviceable
+            assert prediction["serviceable_estimate"] == 0
+            return
+
+        # discrete simulation of the dispatcher admission loop:
+        # admission passes are prompt; each delegation completes
+        # exactly `per` seconds after its admission (the estimate both
+        # models share).
+        registry = T24InflightRegistry(per)
+        base_epoch = 1_000_000.0
+        wall_total = float(budget)
+        t = 0.0
+        remaining_pending = int(pending)
+        admitted = 0
+        inflight_starts: list[tuple[str, float]] = []
+        while True:
+            while (
+                remaining_pending
+                and registry.inflight_count() < concurrency
+            ):
+                reserved = registry.reserved_remaining_seconds(
+                    now_epoch=base_epoch + t
+                )
+                effective = concurrency_adjusted_remaining(
+                    wall_total - t, reserved
+                )
+                if not budget_allows_new_delegation(effective):
+                    break
+                key = f"k{admitted}"
+                registry.register(key, started_epoch=base_epoch + t)
+                inflight_starts.append((key, t))
+                remaining_pending -= 1
+                admitted += 1
+            if not inflight_starts:
+                break
+            t = min(s for _, s in inflight_starts) + per
+            done = {k for k, s in inflight_starts if s + per <= t + 1e-9}
+            for k in done:
+                registry.release(k)
+            inflight_starts = [
+                (k, s) for k, s in inflight_starts if k not in done
+            ]
+
+        assert admitted == prediction["serviceable_estimate"], (
+            f"prediction diverged from the live admission model "
+            f"(pending={pending}, concurrency={concurrency}, "
+            f"budget={budget})"
+        )
+
+
+class TestDispatcherExceptionNoDeadlock:
+    """#158 P2 review P1-2: a dispatcher-thread exception must never
+    deadlock workers blocked on marker drain inside the pool's
+    shutdown(wait=True)."""
+
+    def test_marker_failure_on_dispatcher_thread_does_not_hang(
+        self, tmp_path, capsys, monkeypatch
+    ):
+        from test_issue158_t24_capacity import _prepare_dense
+        from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        import trader.k3_dispatch as k3mod
+        from trader.cli import main
+
+        app, actions, service, now, wf = _prepare_dense(tmp_path, capsys)
+        anchor = now.timestamp()  # fresh 1800s budget
+        # fast-failing spawn: worker exits right after its (already
+        # released) started marker, no further marker calls
+        stub = _ModuleSpawn({}, rc=3)
+        monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+
+        def _boom(*args, **kwargs):
+            raise RuntimeError("marker backend down")
+
+        # the FIRST marker executed via the drain queue raises on the
+        # dispatcher thread (pre-dispatch gate markers never fire on a
+        # fresh run)
+        monkeypatch.setattr(service, "record_scan_research_marker", _boom)
+
+        outcome: dict[str, object] = {}
+
+        def _run() -> None:
+            try:
+                outcome["rc"] = main(
+                    [
+                        "k3-dispatch", "--workflow", wf,
+                        "--run-started-at-epoch", str(anchor),
+                        "--json",
+                    ],
+                    app=app,
+                )
+            except BaseException as exc:  # noqa: BLE001
+                outcome["exc"] = exc
+
+        runner = threading.Thread(target=_run, daemon=True)
+        runner.start()
+        runner.join(60)
+        assert not runner.is_alive(), (
+            "k3-dispatch deadlocked: dispatcher-thread marker failure "
+            "must release queued marker waiters and let the pool shut "
+            "down"
+        )
+        # the dispatcher failure surfaces as a nonzero exit (main's
+        # final safety net), not a silent success
+        assert outcome.get("rc") == 1
+        # no dispatch workers linger after the failure exit
+        assert not [
+            th
+            for th in threading.enumerate()
+            if th.name.startswith("t24-dispatch")
+        ]

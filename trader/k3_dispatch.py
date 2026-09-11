@@ -282,6 +282,14 @@ T24_CAPACITY_LATENCY_PERCENTILE = 0.95
 #: an explicit user ruling (K3 quota + budget semantics review).
 T24_DISPATCH_MAX_CONCURRENCY = 2
 
+#: Issue #158 P2 review P1-2: wall-clock budget a worker thread waits
+#: for the dispatcher thread to execute its queued scan-note marker
+#: before abandoning the marker (diagnostic recorded) and returning.
+#: Healthy dispatch drains the marker queue every loop iteration
+#: (~50ms), so this only ever fires when the dispatcher thread has
+#: crashed or is tearing down — the worker must never hang on it.
+T24_MARKER_DRAIN_TIMEOUT_SECONDS = 30.0
+
 
 class T24InflightDelegation(NamedTuple):
     """Issue #158 P2: one registered in-flight T-24 delegation."""
@@ -480,11 +488,20 @@ def predict_t24_capacity(
     model to the bounded-concurrency dispatch timeline — delegations
     are serviced in waves of at most ``max_concurrent_delegations``
     running in PARALLEL on the wall clock (serial sum only within the
-    wave count). The admission rule per wave still mirrors the
-    #116/#117 budget-guard floor exactly: a wave starts only while
-    the wall-clock remaining budget is >= the shared floor
-    (``MIN_NEW_DELEGATION_REMAINING_SECONDS`` = 360s). Default 1 keeps
-    the P1 (serial) prediction semantics byte-for-byte.
+    wave count). The admission rule is the SAME deterministic budget
+    model as the live #116/#117 gate, applied per candidate through
+    the shared helpers (``concurrency_adjusted_remaining`` +
+    ``budget_allows_new_delegation``): a candidate counts as
+    serviceable only while its effective budget — wave-remaining
+    minus the per-delegation reservations of its already-counted
+    wave siblings — clears the shared floor
+    (``MIN_NEW_DELEGATION_REMAINING_SECONDS`` = 360s), and each fully
+    counted wave consumes one ``per_delegation_seconds`` from the
+    wave-remaining budget. This matches the live admission pass when
+    delegations run to their per-delegation estimate (the
+    conservative direction: live overruns only shrink the budget
+    further). Default 1 keeps the P1 (serial) prediction semantics
+    byte-for-byte.
 
     ``remaining_seconds=None`` (missing #116 anchor) keeps the
     prediction deterministic: budget unavailable -> nothing is
@@ -502,14 +519,27 @@ def predict_t24_capacity(
         serviceable = 0
         remaining_budget = float(remaining_seconds)
         pending = int(pending_count)
-        while (
-            pending > 0
-            and remaining_budget >= MIN_NEW_DELEGATION_REMAINING_SECONDS
-        ):
-            wave = min(concurrency, pending)
-            serviceable += wave
-            pending -= wave
-            remaining_budget -= float(per_delegation_seconds)
+        wave_inflight = 0
+        while pending > 0:
+            # Same deterministic budget model as the live admission
+            # pass: the candidate's effective budget is the wave
+            # remaining budget minus the per-delegation reservations
+            # of its already-counted wave siblings, checked against
+            # the shared #116/#117 floor via the shared helpers.
+            effective = concurrency_adjusted_remaining(
+                remaining_budget,
+                wave_inflight * float(per_delegation_seconds),
+            )
+            if not budget_allows_new_delegation(effective):
+                break
+            serviceable += 1
+            pending -= 1
+            wave_inflight += 1
+            if wave_inflight >= concurrency:
+                # wave fully counted on the parallel timeline: the
+                # wall clock advanced one per-delegation window
+                remaining_budget -= float(per_delegation_seconds)
+                wave_inflight = 0
         overload = pending_count > serviceable
     return {
         "pending_count": int(pending_count),

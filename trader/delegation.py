@@ -793,11 +793,18 @@ def append_delegation_record(
 
     Phase 1 writes a run-local artifact only (never a production DB
     table). The record itself carries the no-secrets assertion.
-    """
+
+    Issue #158 P2 review P1-1: the append runs under the same
+    process-local ``_JSONL_APPEND_LOCK`` as the quarantine event log
+    — under bounded-concurrency dispatch two worker threads append
+    ledger rows concurrently and each append must remain a single
+    flushed line (no interleave, even on platforms without atomic
+    O_APPEND single-write semantics)."""
     path = Path(ledger_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as ledger:
-        ledger.write(record.model_dump_json() + "\n")
+    with _JSONL_APPEND_LOCK:
+        with path.open("a", encoding="utf-8") as ledger:
+            ledger.write(record.model_dump_json() + "\n")
     return path
 
 

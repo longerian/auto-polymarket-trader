@@ -1218,6 +1218,7 @@ class CodexTraderApp:
 
         from trader.k3_dispatch import (
             T24InflightRegistry,
+            T24_MARKER_DRAIN_TIMEOUT_SECONDS,
             concurrency_adjusted_remaining,
         )
 
@@ -1230,19 +1231,50 @@ class CodexTraderApp:
             dispatcher (main) thread executes the real marker. Keeps
             every SQLite write on the dispatcher thread — no
             cross-thread sqlite connection use, no interleaved audit
-            rows."""
+            rows.
+
+            #158 P2 review P1-2: the wait is BOUNDED. If the
+            dispatcher thread crashed (batch-key LookupError, marker
+            failure, KeyboardInterrupt) it can never drain the queue,
+            and an unbounded wait would hang the worker inside the
+            pool's ``shutdown(wait=True)`` — a dispatcher-thread
+            exception would then deadlock the whole command. On
+            timeout the marker is abandoned, the audit gap is
+            recorded in the budget-guard diagnostics, and the worker
+            returns so the pool can shut down."""
             done = _threading.Event()
             marker_requests.put((candidate_key, stage, done))
-            done.wait()
+            if not done.wait(T24_MARKER_DRAIN_TIMEOUT_SECONDS):
+                budget_guard.setdefault(
+                    "marker_drain_timeouts", []
+                ).append(
+                    {
+                        "candidate_key": candidate_key,
+                        "stage": stage,
+                        "waited_seconds": T24_MARKER_DRAIN_TIMEOUT_SECONDS,
+                    }
+                )
 
         def _drain_markers() -> None:
+            first_exc: BaseException | None = None
             while True:
                 try:
                     ck, stage, done = marker_requests.get_nowait()
                 except _queue.Empty:
+                    if first_exc is not None:
+                        raise first_exc
                     return
                 try:
                     _marker(ck, stage)
+                except BaseException as exc:  # noqa: BLE001
+                    # #158 P2 review P1-2: a marker failure must not
+                    # strand the OTHER queued markers — drain the
+                    # whole queue (every waiter is released) and
+                    # re-raise the first failure afterwards so the
+                    # dispatcher error path keeps its original
+                    # semantics.
+                    if first_exc is None:
+                        first_exc = exc
                 finally:
                     done.set()
 
@@ -1272,79 +1304,93 @@ class CodexTraderApp:
         pending_keys = list(batch_keys)
         futures: dict[concurrent.futures.Future, str] = {}
         stopped = False
-        with concurrent.futures.ThreadPoolExecutor(
-            max_workers=T24_DISPATCH_MAX_CONCURRENCY,
-            thread_name_prefix="t24-dispatch",
-        ) as pool:
-            while (
-                (pending_keys and not stopped and worker_error is None)
-                or futures
-            ):
-                _drain_markers()
-                # reap completed delegations (release reservations
-                # BEFORE collecting results so the admission pass below
-                # sees post-completion truth)
-                for fut in [f for f in futures if f.done()]:
-                    key = futures.pop(fut)
-                    inflight.release(key)
-                    exc = fut.exception()
-                    if exc is not None:
-                        if worker_error is None:
-                            worker_error = exc
-                        continue
-                    records_by_key[key] = fut.result()
-                if not pending_keys or stopped or worker_error is not None:
-                    if futures:
-                        concurrent.futures.wait(
-                            list(futures), timeout=0.05
-                        )
-                    continue
-                # admission pass — single-threaded, ranked order,
-                # bounded by T24_DISPATCH_MAX_CONCURRENCY in flight
+        try:
+            with concurrent.futures.ThreadPoolExecutor(
+                max_workers=T24_DISPATCH_MAX_CONCURRENCY,
+                thread_name_prefix="t24-dispatch",
+            ) as pool:
                 while (
-                    pending_keys
-                    and len(futures) < T24_DISPATCH_MAX_CONCURRENCY
-                    and not stopped
-                    and worker_error is None
+                    (pending_keys and not stopped and worker_error is None)
+                    or futures
                 ):
-                    key = pending_keys[0]
-                    # Issue #116/#117 budget guard, #158 P2 concurrency
-                    # form: wall remaining MINUS the in-flight
-                    # reservation must still clear the shared 360s
-                    # floor (or the anchor is missing -> fail closed).
-                    wall = _wall_remaining()
-                    reserved = inflight.reserved_remaining_seconds(
-                        now_epoch=self._wall_clock().timestamp()
-                    )
-                    remaining = concurrency_adjusted_remaining(
-                        wall, reserved
-                    )
-                    if not budget_allows_new_delegation(remaining):
-                        budget_guard["stopped_reason"] = (
-                            "budget_unavailable_fail_closed"
-                            if remaining is None
-                            else "remaining_below_threshold"
+                    _drain_markers()
+                    # reap completed delegations (release reservations
+                    # BEFORE collecting results so the admission pass below
+                    # sees post-completion truth)
+                    for fut in [f for f in futures if f.done()]:
+                        key = futures.pop(fut)
+                        inflight.release(key)
+                        exc = fut.exception()
+                        if exc is not None:
+                            if worker_error is None:
+                                worker_error = exc
+                            continue
+                        records_by_key[key] = fut.result()
+                    if not pending_keys or stopped or worker_error is not None:
+                        if futures:
+                            concurrent.futures.wait(
+                                list(futures), timeout=0.05
+                            )
+                        continue
+                    # admission pass — single-threaded, ranked order,
+                    # bounded by T24_DISPATCH_MAX_CONCURRENCY in flight
+                    while (
+                        pending_keys
+                        and len(futures) < T24_DISPATCH_MAX_CONCURRENCY
+                        and not stopped
+                        and worker_error is None
+                    ):
+                        key = pending_keys[0]
+                        # Issue #116/#117 budget guard, #158 P2 concurrency
+                        # form: wall remaining MINUS the in-flight
+                        # reservation must still clear the shared 360s
+                        # floor (or the anchor is missing -> fail closed).
+                        wall = _wall_remaining()
+                        reserved = inflight.reserved_remaining_seconds(
+                            now_epoch=self._wall_clock().timestamp()
                         )
-                        budget_guard["stopped_at_candidate"] = key
-                        budget_guard["remaining_seconds_at_stop"] = remaining
-                        budget_guard[
-                            "inflight_reserve_seconds_at_stop"
-                        ] = reserved
-                        stopped = True
-                        break
-                    candidate = by_key.get(key)
-                    if candidate is None:
-                        raise LookupError(
-                            f"batch key {key} missing from manifest"
+                        remaining = concurrency_adjusted_remaining(
+                            wall, reserved
                         )
-                    inflight.register(
-                        key, started_epoch=self._wall_clock().timestamp()
-                    )
-                    fut = pool.submit(_delegate_worker, key, candidate)
-                    futures[fut] = key
-                    pending_keys.pop(0)
-                if futures:
-                    concurrent.futures.wait(list(futures), timeout=0.05)
+                        if not budget_allows_new_delegation(remaining):
+                            budget_guard["stopped_reason"] = (
+                                "budget_unavailable_fail_closed"
+                                if remaining is None
+                                else "remaining_below_threshold"
+                            )
+                            budget_guard["stopped_at_candidate"] = key
+                            budget_guard["remaining_seconds_at_stop"] = remaining
+                            budget_guard[
+                                "inflight_reserve_seconds_at_stop"
+                            ] = reserved
+                            stopped = True
+                            break
+                        candidate = by_key.get(key)
+                        if candidate is None:
+                            raise LookupError(
+                                f"batch key {key} missing from manifest"
+                            )
+                        inflight.register(
+                            key, started_epoch=self._wall_clock().timestamp()
+                        )
+                        fut = pool.submit(_delegate_worker, key, candidate)
+                        futures[fut] = key
+                        pending_keys.pop(0)
+                    if futures:
+                        concurrent.futures.wait(list(futures), timeout=0.05)
+        finally:
+            # #158 P2 review P1-2: dispatcher-thread teardown backstop.
+            # ANY dispatcher exception escaping the dispatch loop
+            # (batch-key LookupError, marker failure re-raised by
+            # _drain_markers, KeyboardInterrupt) must release every
+            # queued marker waiter before the pool's shutdown(wait=True)
+            # blocks on workers still running. Best effort: workers
+            # admitted after this drain are covered by the bounded
+            # marker wait above and never hang.
+            try:
+                _drain_markers()
+            except BaseException:  # noqa: BLE001
+                pass
         _drain_markers()
         if worker_error is not None:
             # surface the first worker exception after cleanup — the

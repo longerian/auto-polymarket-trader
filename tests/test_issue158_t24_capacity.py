@@ -22,6 +22,8 @@ Acceptance coverage:
 from __future__ import annotations
 
 import json
+import threading
+import time
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -336,22 +338,58 @@ def _prepare_dense(tmp_path, capsys, *, count=21, kickoff_hours=6):
     return app, actions, service, now, payload["workflow_id"]
 
 
+class _RankOrderedSpawn:
+    """Deterministic-ordering spawn stub (#158 P2 review P0-1).
+
+    Admission on the dispatcher thread is strictly ranked, but the
+    OBSERVED order of spawn invocations from the two bounded-concurrency
+    workers is subject to OS scheduling — asserting on raw observation
+    order is inherently flaky. This stub makes the observation
+    deterministic WITHOUT changing dispatch semantics: the invocation
+    for batch rank ``i`` does not begin until the invocation for every
+    lower rank has fully recorded (a per-rank condition-variable gate,
+    10s timeout so a real ordering regression fails the assertion
+    instead of hanging the suite). The spawn calls then record in
+    exactly ranked admission order."""
+
+    def __init__(self, batch_keys: list[str]):
+        from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        self._inner = _ModuleSpawn({})
+        self.calls = self._inner.calls
+        self._batch_keys = list(batch_keys)
+        self._cond = threading.Condition()
+        self._prefix = 0  # ranks 0..prefix-1 fully recorded
+
+    def __call__(self, *, task_id, **kwargs):
+        key = task_id.rsplit("-t24-", 1)[1]
+        rank = self._batch_keys.index(key)
+        deadline = time.monotonic() + 10.0
+        with self._cond:
+            while self._prefix != rank:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not self._cond.wait(remaining):
+                    break  # gate timeout -> ordering assert fails below
+        result = self._inner.__call__(task_id=task_id, **kwargs)
+        with self._cond:
+            self._prefix = rank + 1
+            self._cond.notify_all()
+        return result
+
+
 class TestDenseCohortCLI:
     """Real CLI dispatch path: 21-candidate dense cohort (#158)."""
 
     def test_dense_cohort_expands_batch_and_orders_by_rank(
         self, tmp_path, capsys, monkeypatch
     ):
-        from test_k3_dispatch_cli_e2e import _ModuleSpawn
-
         import trader.k3_dispatch as k3mod
         from trader.cli import main
 
         app, actions, service, now, wf = _prepare_dense(tmp_path, capsys)
-        stub = _ModuleSpawn({})
-        monkeypatch.setattr(k3mod, "spawn_specialist", stub)
-        # ranked-order snapshot BEFORE dispatch (the run completes all)
         pre_view = service.scan_batch_view(wf, now=now)
+        stub = _RankOrderedSpawn(list(pre_view.remaining_keys[:21]))
+        monkeypatch.setattr(k3mod, "spawn_specialist", stub)
 
         anchor = _anchor_from(now, elapsed=0)  # fresh 1800s budget
         assert (
@@ -376,18 +414,19 @@ class TestDenseCohortCLI:
         # deterministic ranked remaining prefix from scan_batch_view
         assert out["batch_keys"] == list(pre_view.remaining_keys[:21])
         # budget guard never fired a hard stop before spawns began;
-        # Issue #158 P2: spawns happen on the bounded-concurrency (2)
-        # parallel timeline — admission is strictly ranked order, but
-        # two adjacent in-flight delegations may interleave their
-        # actual spawn invocations (call i is batch key i or i-1).
+        # Issue #158 P2 review P0-1: admission is single-threaded and
+        # strictly ranked (tier-0 prefix first) — the stub gates each
+        # spawn invocation on all lower-ranked invocations having
+        # recorded, so the observed spawn order IS the admission order
+        # deterministically (raw interleaving of two adjacent in-flight
+        # workers is OS-scheduler noise, not an admission invariant).
         spawned_keys = [
             t.rsplit("-t24-", 1)[1] for t in stub.calls
         ]
         ranks = [out["batch_keys"].index(k) for k in spawned_keys]
-        assert set(ranks) == set(range(len(ranks)))
-        assert all(-1 <= rank - i <= 0 for i, rank in enumerate(ranks)), (
-            "spawn order must respect ranked admission within the "
-            "bounded-concurrency window (tier-0 prefix first)"
+        assert ranks == list(range(21)), (
+            "spawn order must equal the ranked admission order "
+            "(tier-0 prefix first)"
         )
         # prediction flagged the overload BEFORE dispatch (audit)
         prediction = out["capacity_prediction"]
