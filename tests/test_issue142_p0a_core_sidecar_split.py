@@ -95,6 +95,9 @@ def test_sidecar_prompt_owns_eval_steps() -> None:
 def test_sidecar_prompt_cannot_write_finalized_daily_report() -> None:
     sidecar = _read(SIDECAR_PROMPT)
     assert "绝不写入/改写" in sidecar
+    # P1 wording regression (subagent review): no inherited "写入当日报告"
+    assert "写入当日报告" not in sidecar
+    assert "写入当日日报" not in sidecar
     assert "YYYY-MM-DD_daily.md" in sidecar
     assert "零核心权威" in sidecar
     # prerequisites are durable-only; missing prerequisites are NOOP/DEGRADED
@@ -146,13 +149,19 @@ def test_manifest_core_has_failure_alert_after_one() -> None:
 
 def test_manifest_has_sidecar_job() -> None:
     manifest = _read(MANIFEST)
-    start = manifest.index("daily-review-sidecar")
-    block = manifest[manifest.index("- name:", 0 if start == 0 else start - 2000):manifest.index("# One-Shot T-2 Jobs", start)]
+    # Anchor on the exact sidecar job header; slice to the next top-level
+    # section marker so description length cannot silently shift the window.
+    anchor = '- name: "Polymarket 每日复盘 Eval Sidecar'
+    start = manifest.index(anchor)
+    end = manifest.index("# ============================================================", start)
+    block = manifest[start:end]
     assert '"30 21 * * *"' in block
+    assert "Asia/Shanghai" in block
     assert "sessionTarget: isolated" in block
     assert "prompts/daily-review-sidecar.md" in block
     assert "1536535757907566652" in block  # delivery → #evolve
     assert "after: 2" in block  # sidecar alert tolerance
+    assert "1535132427918385212" in block  # ops alerts → #polymarket
     # separate failure domain: distinct job name/id from core
     assert "Eval Sidecar" in block
 

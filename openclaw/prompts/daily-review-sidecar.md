@@ -43,7 +43,7 @@
      不等于 cron failure；tool/runtime 失败不能吞掉已完成的主体复盘产物。
    - python scripts/run_continuous_eval.py --db data/trader.db --limit 20
    - 产出：data/eval-reports/production-latest.json + evals/candidates/generated/ 下的 review-only 候选用例
-   - 将 PASS/FAIL、pass_rate、失败 workflow 和失败 check 写入当日报告
+   - 将 PASS/FAIL、pass_rate、失败 workflow 和失败 check 写入本 run 的状态汇总（随 announce 投递 #evolve，不进入日报）
    - Eval FAIL 只触发调查/记录，不授权重试交易、修改 live 参数、删除失败 case 或降低阈值
 5a. Trace Normalization + Auto-Grading（Continuous Eval 后执行；eval sidecar / best-effort 收尾链）:
    - **只调用确定性 batch CLI，禁止自行遍历**（Issue #136：Agent 不得自行
@@ -62,7 +62,7 @@
      python scripts/run_production_trajectory.py --db data/trader.db
    - 自动评分会：扫描 normalized traces，自动选择 profile，验证 scenario predicates（decision/workflow mode/status），关联 DB facts
    - 产出：data/eval-reports/trajectory-latest.json
-   - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入当日报告
+   - 将 trajectory PASS/FAIL、profile 选择、失败 check 写入本 run 的状态汇总（随 announce 投递 #evolve，不进入日报）
 5b. Dual-Judge（Trace Normalization 后执行）:
    - 发现待 judge 的 case（确定性发现，从 DB 查询）：
      python scripts/discover_judge_cases.py --db data/trader.db --output data/research-bench/pending-judge-cases.json
@@ -79,11 +79,11 @@
 
   - **Delivery contract（Issue #98，强制）**：judge subagent 的 raw JSON 只用于 Python validate/adjudicate 的输入；**任何 Discord delivery 都只能基于 validation/adjudication 后的 normalized fields 重新渲染**，禁止把两个 judge 的原始 JSON / rationale 原文 / material_evidence_ids 数组 / blind packet / evidence dump / JSON code block 拼进任何最终 announce。无需 LLM 再总结，直接从确定性结果字段拼人类可读文本。
   - **Delivery boundary = `compose_delivery`**：每个 case 的 `DualJudgeResult` 处理完后立即调用 `trader.dual_judge_delivery.compose_delivery(results, case_meta, pending_review)` 生成 delivery bundle（`polymarket_aggregate` / `evolve_silver_lines` / `evolve_review_lines`（含 @owner 头行）/ `evolve_error_lines` / `send_evolve`）；所有输出字符串在返回前已统一通过 `assert_delivery_clean` 清洁断言。**prompt 层禁止自行拼装任何 judge 内容**——只负责把 composer 已渲染好的字符串 `message send` 到对应频道；per-judge label+confidence 由 composer 从 validated decisions join（缺失即 fail closed），绝不合成分数。
-  - **#polymarket 路由边界**：#polymarket（1535132427918385212）只承载 trading/ops 日报；Dual-Judge 在日报里最多允许一行聚合状态（`render_polymarket_aggregate`），例如：`Dual-Judge：processed=4 / Silver=3 / human-review=1 / errors=0；详情已路由 #evolve`。禁止单个 judge JSON、rationale 原文、material_evidence_ids 数组、blind packet dump、JSON code block 出现在 #polymarket 最终 announce。
+  - **#polymarket 路由边界（P0-A 拆分后修订）**：#polymarket（1535132427918385212）只承载 core 日报，本 sidecar **不向 #polymarket 发送任何消息**；原「日报内一行聚合状态」改为随本 run announce 投递 #evolve（`render_polymarket_aggregate` 格式，例如：`Dual-Judge：processed=4 / Silver=3 / human-review=1 / errors=0`）。禁止单个 judge JSON、rationale 原文、material_evidence_ids 数组、blind packet dump、JSON code block 出现在任何频道的 announce。
   - **#evolve agreement/Silver 投递**：本 run 处理的 agreement / Silver case 用 `render_silver_line` 每个 case 一行发送到 #evolve（channel: discord, target: 1536535757907566652），**不 @owner**，只带 case_id、比赛/日期、两个 label+confidence、最终 adjudication；**不带 rationale / raw JSON / evidence array**。
-  - **零噪音规则**：本 run 处理 0 case 且无 pending human-review 时，**不向 #evolve 发送任何额外消息**；#polymarket 日报仍可有一行 aggregate status。
+  - **零噪音规则**：本 run 处理 0 case 且无 pending human-review 时，**不向 #evolve 发送任何额外消息**；聚合状态行随本 run announce 投递 #evolve，不写 #polymarket、不进日报。
   - **partial / validation error / UNJUDGEABLE**：作为 eval pipeline 状态向 #evolve 发简短错误摘要（保留 retry 状态），不转发原始模型响应。
-   - Dual-Judge 结果写入当日报告（Silver count, review count, disagreements）
+   - Dual-Judge 结果写入本 run 的状态汇总（Silver count, review count, disagreements；随 announce 投递 #evolve，不进入日报）
    - **Judge identity binding**：judge_id 由外部参数指定，不允许 model 自由设定
    - **Tool isolation**：judge subagent 使用 dedicated agent config（`polymarket-judge-a` / `polymarket-judge-b`），agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter 工具
 5c. Human-review 介入通知（Dual-Judge 后必须执行，2026-08-20 补配置缺口）：
