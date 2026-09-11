@@ -1,24 +1,33 @@
 [
-  {
-    "case_id": "daily-20260829T000519Z-m003-t24-b2673dd53c48",
-    "judges": [
-      {
-        "judge_id": "polymarket-judge-a",
-        "label": "WATCH",
-        "confidence": 0.6,
-        "material_evidence_ids": [
-          "evidence-2-ratingbet"
-        ]
-      },
-      {
-        "judge_id": "polymarket-judge-b",
-        "label": "WATCH",
-        "confidence": 0.6,
-        "material_evidence_ids": [
-          "evidence-2-ratingbet"
-        ]
-      }
-    ],
-    "reason": "low_confidence"
+ {
+  "case_id": "daily-20260829T000519Z-m003-t24-b2673dd53c48",
+  "judges": [
+   {
+    "judge_id": "polymarket-judge-a",
+    "label": "WATCH",
+    "confidence": 0.6,
+    "material_evidence_ids": [
+     "evidence-2-ratingbet"
+    ]
+   },
+   {
+    "judge_id": "polymarket-judge-b",
+    "label": "WATCH",
+    "confidence": 0.6,
+    "material_evidence_ids": [
+     "evidence-2-ratingbet"
+    ]
+   }
+  ],
+  "reason": "low_confidence"
+ },
+ {
+  "human_decision": {
+   "label": "WATCH",
+   "decided_at": "2026-09-10T14:49:19.599641+00:00",
+   "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-10, precedent 2026-08-20)",
+   "basis": "post-hoc adjudication using actual match results + judge records",
+   "note": "Same artifact (T-24 variant). WATCH retained."
   }
+ }
 ]

@@ -1,26 +1,35 @@
 [
-  {
-    "case_id": "daily-20260828T144244Z-m017",
-    "tier": "silver",
-    "label": "CLEAR",
-    "confidence": 0.8,
-    "material_evidence_ids": [
-      "evidence-0-toffeeweb-goonersguide-odds-comparison",
-      "evidence-3-rotowire"
-    ],
-    "judge_ids": [
-      "polymarket-judge-a",
-      "polymarket-judge-b"
-    ],
-    "review_reason": "structural_check_failed",
-    "structural_checks": {
-      "ranking_complete": true,
-      "contrary_case_present": true,
-      "evidence_count": false,
-      "independent_publishers": true,
-      "evidence_grounded": true,
-      "evidence_freshness": true,
-      "no_post_cutoff_evidence": true
-    }
+ {
+  "case_id": "daily-20260828T144244Z-m017",
+  "tier": "silver",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+   "evidence-0-toffeeweb-goonersguide-odds-comparison",
+   "evidence-3-rotowire"
+  ],
+  "judge_ids": [
+   "polymarket-judge-a",
+   "polymarket-judge-b"
+  ],
+  "review_reason": "structural_check_failed",
+  "structural_checks": {
+   "ranking_complete": true,
+   "contrary_case_present": true,
+   "evidence_count": false,
+   "independent_publishers": true,
+   "evidence_grounded": true,
+   "evidence_freshness": true,
+   "no_post_cutoff_evidence": true
   }
+ },
+ {
+  "human_decision": {
+   "label": "CLEAR",
+   "decided_at": "2026-09-10T14:49:19.599641+00:00",
+   "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-10, precedent 2026-08-20)",
+   "basis": "post-hoc adjudication using actual match results + judge records",
+   "note": "Same match BVB 2-0 HSV. Two independent odds sources (aggregator + DraftKings no-vig) triangulate ~70% home; honest limitations. Direction confirmed."
+  }
+ }
 ]
