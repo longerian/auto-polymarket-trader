@@ -452,6 +452,16 @@ def mark_case_completed(
             f"completed with {len(result.errors)} error(s); "
             "only fully successful results can be completed"
         )
+    # Issue #142: fail-closed on missing case_hash. A completed entry with
+    # case_hash=None can never satisfy discovery's idempotency check
+    # (stored hash must equal the recomputed hash), so the case would be
+    # re-discovered as READY on every run and re-judged forever.
+    if not case_hash:
+        raise ValueError(
+            f"mark_case_completed: refusing to mark case {case_id!r} "
+            "completed without a case_hash; discovery idempotency requires "
+            "the stored hash to match the recomputed hash (issue #142)"
+        )
     path = Path(state_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     state = load_adjudication_state(path)
