@@ -1062,7 +1062,19 @@ class CodexTraderApp:
             # manifest binding, usable window, budget, and
             # receipt/provenance/schema guards below.
             batch_keys = [candidate_key]
-            pressure: dict[str, Any] | None = None
+            # Issue #158 P1 review item: compute the deadline-pressure
+            # diagnostic on the SAME basis as the batch path so the
+            # capacity_prediction schema is identical for single-
+            # candidate catch-up dispatches; the expansion itself is
+            # NOT applied here (candidate_key pins exactly one key).
+            from trader.k3_dispatch import t24_deadline_pressure_limit
+
+            pressure = t24_deadline_pressure_limit(
+                remaining_keys=view.remaining_keys,
+                candidates_by_key=by_key,
+                now=now,
+                base_limit=view.batch_limit,
+            )
         else:
             batch_keys = list(view.batch_keys)
             # Issue #158 P1: deadline-pressure batch expansion — when
@@ -1107,8 +1119,7 @@ class CodexTraderApp:
             ),
         )
         capacity_prediction["latency_source"] = latency_source
-        if pressure is not None:
-            capacity_prediction["batch_expansion"] = pressure
+        capacity_prediction["batch_expansion"] = pressure
         if capacity_prediction["overload"]:
             serviceable = capacity_prediction["serviceable_estimate"]
             capacity_prediction["expected_deferred_keys"] = list(
@@ -1141,7 +1152,9 @@ class CodexTraderApp:
         }
         for key in batch_keys:
             # Issue #116: whole-run budget guard — checked BEFORE each
-            # NEW T-24 delegation. remaining < 240s (or estimation
+            # NEW T-24 delegation. remaining < 360s — the shared
+            # grace+finalize+min-timeout floor (60+240+60, see
+            # MIN_NEW_DELEGATION_REMAINING_SECONDS) — (or estimation
             # unavailable -> fail closed) stops starting new
             # delegations; already-checkpointed candidates stay durable
             # and the remaining set resumes on the next occurrence
@@ -3188,7 +3201,8 @@ def _build_parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             "Issue #116 whole-run budget anchor: epoch seconds recorded "
-            "at cron-session start; remaining < 240s stops NEW "
+            "at cron-session start; remaining < 360s (the shared "
+            "grace+finalize+min-timeout floor) stops NEW "
             "delegations (fail-closed when omitted)"
         ),
     )

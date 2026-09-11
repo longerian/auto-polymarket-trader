@@ -324,7 +324,10 @@ def percentile_of(sorted_samples: list[float], fraction: float) -> float | None:
     """Nearest-rank percentile over an already-sorted sample list."""
     if not sorted_samples:
         return None
-    rank = max(1, min(len(sorted_samples), int(fraction * len(sorted_samples) + 0.999999)))
+    rank = max(
+        1,
+        min(len(sorted_samples), int(fraction * len(sorted_samples) + 0.999999)),
+    )
     return sorted_samples[rank - 1]
 
 
@@ -362,6 +365,16 @@ def predict_t24_capacity(
     the audit record (#158 acceptance 3: the deadline risk is emitted
     BEFORE the SLA breach, not discovered on the next scan).
 
+    ``serviceable_estimate`` mirrors the #116/#117 budget-guard
+    per-candidate check exactly: a delegation starts only while the
+    remaining budget is >= the shared floor
+    (``MIN_NEW_DELEGATION_REMAINING_SECONDS`` = grace + finalize
+    reserve + min spawn timeout = 360s), and each serviced candidate
+    then consumes one ``per_delegation_seconds`` estimate. This removes
+    the ~1-candidate optimistic bias of the previous
+    ``(remaining - finalize) // latency`` floor, which ignored the
+    grace/min-timeout margin the live guard enforces.
+
     ``remaining_seconds=None`` (missing #116 anchor) keeps the
     prediction deterministic: budget unavailable -> nothing is
     serviceable this occurrence and the existing fail-closed loop owns
@@ -374,13 +387,11 @@ def predict_t24_capacity(
         serviceable = 0
         overload = pending_count > 0
     else:
-        serviceable = max(
-            0,
-            int(
-                (float(remaining_seconds) - FINALIZE_RESERVE_SECONDS)
-                // float(per_delegation_seconds)
-            ),
-        )
+        serviceable = 0
+        remaining_budget = float(remaining_seconds)
+        while remaining_budget >= MIN_NEW_DELEGATION_REMAINING_SECONDS:
+            serviceable += 1
+            remaining_budget -= float(per_delegation_seconds)
         overload = pending_count > serviceable
     return {
         "pending_count": int(pending_count),

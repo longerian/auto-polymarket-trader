@@ -22,12 +22,10 @@ Acceptance coverage:
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
-
-UTC = timezone.utc
 
 
 def _anchor_from(now: datetime, *, elapsed: float) -> float:
@@ -164,6 +162,47 @@ class TestPredictCapacity:
         assert prediction["remaining_seconds"] is None
         assert prediction["expected_deferred_count"] == 3
 
+    def test_serviceable_estimate_parity_with_budget_guard(self):
+        """Review item: serviceable_estimate mirrors the #116/#117
+        budget-guard per-candidate check — a delegation counts as
+        serviceable only while remaining >= the shared 360s floor at
+        ITS dispatch moment, then consumes one per-delegation
+        estimate."""
+        from trader.k3_dispatch import (
+            MIN_NEW_DELEGATION_REMAINING_SECONDS,
+            predict_t24_capacity,
+        )
+
+        # remaining=540s with 100s delegations: guard checks pass at
+        # 540 and 440, fail at 340 < 360 -> 2 serviceable. The old
+        # (remaining - finalize) // latency floor reported 3 here —
+        # ~1 candidate optimistic vs the live guard.
+        assert (
+            predict_t24_capacity(
+                pending_count=21,
+                per_delegation_seconds=100.0,
+                remaining_seconds=540.0,
+            )["serviceable_estimate"]
+            == 2
+        )
+        # exact-floor boundary mirrors budget_allows_new_delegation
+        assert (
+            predict_t24_capacity(
+                pending_count=3,
+                per_delegation_seconds=100.0,
+                remaining_seconds=MIN_NEW_DELEGATION_REMAINING_SECONDS,
+            )["serviceable_estimate"]
+            == 1
+        )
+        assert (
+            predict_t24_capacity(
+                pending_count=3,
+                per_delegation_seconds=100.0,
+                remaining_seconds=MIN_NEW_DELEGATION_REMAINING_SECONDS - 1,
+            )["serviceable_estimate"]
+            == 0
+        )
+
 
 class TestDeadlinePressureLimit:
     """Unit: deadline-pressure adaptive batch limit."""
@@ -255,13 +294,14 @@ def _dense_app(tmp_path, *, count=21, kickoff_hours=6):
     candidate is deadline tier 0 — the current occurrence is each
     candidate's last serviceable slot.
     """
+    from test_k3_dispatch_cli_e2e import (
+        _k3_trader_config,
+        _StubActions,
+    )
+
     from trader.cli import CodexTraderApp
     from trader.operations import DailyOperationsService
     from trader.operations_storage import OperationsStorage
-    from test_k3_dispatch_cli_e2e import (
-        _StubActions,
-        _k3_trader_config,
-    )
 
     now = datetime(2026, 9, 4, 12, tzinfo=UTC)
     kickoff = now + timedelta(hours=kickoff_hours)
@@ -302,9 +342,10 @@ class TestDenseCohortCLI:
     def test_dense_cohort_expands_batch_and_orders_by_rank(
         self, tmp_path, capsys, monkeypatch
     ):
-        from trader.cli import main
-        import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        import trader.k3_dispatch as k3mod
+        from trader.cli import main
 
         app, actions, service, now, wf = _prepare_dense(tmp_path, capsys)
         stub = _ModuleSpawn({})
@@ -354,9 +395,10 @@ class TestDenseCohortCLI:
         """Overloaded dense cohort: the per-candidate #117 guard still
         stops new delegations fail-safely; deferred candidates stay
         pending (durable resume) — semantics unchanged by expansion."""
-        from trader.cli import main
-        import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        import trader.k3_dispatch as k3mod
+        from trader.cli import main
 
         app, actions, service, now, wf = _prepare_dense(tmp_path, capsys)
         stub = _ModuleSpawn({})
@@ -398,9 +440,10 @@ class TestDenseCohortCLI:
     ):
         """Missing #116 anchor on a dense cohort: fail-closed, zero
         spawns — the expansion never weakens the fail-safe."""
-        from trader.cli import main
-        import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        import trader.k3_dispatch as k3mod
+        from trader.cli import main
 
         app, actions, service, now, wf = _prepare_dense(tmp_path, capsys)
         stub = _ModuleSpawn({})
@@ -423,9 +466,10 @@ class TestDenseCohortCLI:
     ):
         """Tier-1 (no deadline pressure) cohort: batch limit and batch
         keys identical to the pre-#158 semantics."""
-        from trader.cli import main
-        import trader.k3_dispatch as k3mod
         from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        import trader.k3_dispatch as k3mod
+        from trader.cli import main
 
         app, actions, service, now, wf = _prepare_dense(
             tmp_path, capsys, count=21, kickoff_hours=30
@@ -448,6 +492,57 @@ class TestDenseCohortCLI:
         out = json.loads(capsys.readouterr().out)
         assert len(out["batch_keys"]) == 8  # SCAN_RESEARCH_BATCH_LIMIT
         assert out["capacity_prediction"]["batch_expansion"]["expanded"] is False
+
+    def test_single_candidate_diagnostic_schema_matches_batch(
+        self, tmp_path, capsys, monkeypatch
+    ):
+        """Review item: the --candidate-key catch-up path emits the
+        SAME capacity_prediction schema as the batch path (including
+        batch_expansion). The expansion diagnostic is computed on the
+        batch basis but never widens the pinned single-candidate
+        batch."""
+        from test_k3_dispatch_cli_e2e import _ModuleSpawn
+
+        import trader.k3_dispatch as k3mod
+        from trader.cli import main
+
+        app, actions, service, now, wf = _prepare_dense(tmp_path, capsys)
+        stub = _ModuleSpawn({})
+        monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+
+        anchor = _anchor_from(now, elapsed=0)
+        assert (
+            main(
+                [
+                    "k3-dispatch", "--workflow", wf,
+                    "--candidate-key", "m01",
+                    "--run-started-at-epoch", str(anchor),
+                    "--json",
+                ],
+                app=app,
+            )
+            == 0
+        )
+        out = json.loads(capsys.readouterr().out)
+        prediction = out["capacity_prediction"]
+        # identical field set to the (non-overload) batch path
+        assert set(prediction) == {
+            "pending_count",
+            "per_delegation_seconds",
+            "remaining_seconds",
+            "predicted_total_seconds",
+            "serviceable_estimate",
+            "expected_deferred_count",
+            "overload",
+            "latency_source",
+            "batch_expansion",
+        }
+        assert prediction["pending_count"] == 1
+        assert prediction["batch_expansion"]["expanded"] is True
+        # the pinned single-candidate batch is NEVER widened
+        assert out["batch_keys"] == ["m01"]
+        assert [r["candidate_key"] for r in out["results"]] == ["m01"]
+        assert len(stub.calls) == 1
 
 
 if __name__ == "__main__":
