@@ -127,7 +127,7 @@ class TestGap1ProvenanceAndToolIsolation:
 
     def test_daily_review_prompt_uses_agent_id(self):
         """Daily-review prompt must reference agentId-based spawning."""
-        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review.md"
+        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review-sidecar.md"
         content = prompt.read_text(encoding="utf-8")
         assert "polymarket-judge-a" in content
         assert "polymarket-judge-b" in content

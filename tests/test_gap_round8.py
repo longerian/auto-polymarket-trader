@@ -54,7 +54,7 @@ class TestGap1AgentBasedToolIsolation:
 
     def test_daily_review_uses_agent_id(self):
         """Daily-review prompt uses agentId-based spawning."""
-        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review.md"
+        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review-sidecar.md"
         content = prompt.read_text(encoding="utf-8")
         assert "polymarket-judge-a" in content
         assert "polymarket-judge-b" in content
@@ -199,7 +199,7 @@ class TestGap2CompletionStateInvariant:
 
     def test_daily_review_has_mark_completed_step(self):
         """Daily-review prompt wires mark_case_completed after persistence."""
-        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review.md"
+        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review-sidecar.md"
         content = prompt.read_text(encoding="utf-8")
         assert "mark_case_completed" in content or "完成标记" in content
 

@@ -71,9 +71,37 @@ OpenClaw gateway cron jobs natively support a `failureAlert` block
 `includeSkipped`). This repository's manifest
 (`openclaw/cron/cron-manifest.yaml`) references it for the base scan and
 the T-2 dispatcher (alert after 2 consecutive failed runs, 1h cooldown,
-#polymarket). The gateway-side job update is a post-merge operator step —
+#polymarket), and — since Issue #142 P0-B — for the daily-review core with
+`after: 1` (the daily report occurs once per day; waiting for two
+consecutive failures would delay operator visibility by a day) and for
+the daily-review sidecar (`after: 2`, alerts to #polymarket). The
+gateway-side job update is a post-merge operator step —
 no new alerting system is built here, and no runtime code reads or writes
 platform cron state.
+
+## Daily-review core / sidecar split (Issue #142 P0-A)
+
+Since Issue #142 Phase 1 the 21:00 daily review is physically split into
+two fixed cron jobs with separate failure domains:
+
+- **daily-review core** (21:00, `prompts/daily-review.md`): settlement,
+  attribution, Hindsight, canonical stats, report finalize (single write),
+  first memory backup, `#polymarket` announce. It executes **no** eval /
+trace / dual-judge work and its delivery is structurally independent of
+any eval sidecar state.
+- **daily-review sidecar** (21:30, `prompts/daily-review-sidecar.md`):
+  Continuous Eval, trace normalization, Dual-Judge, human-review
+  notifications (former steps 5/5a/5b/5c). It never rewrites the finalized
+  daily report, reads prerequisites only from durable DB/files (missing
+  prerequisites are explicit NOOP/DEGRADED, never a reason to mutate the
+core report), and has zero authority over the core delivery state.
+
+Production A/B evidence motivating the split (2026-09-01, same prompt
+21:00 `error`+not-delivered vs 21:10 rerun `ok`+delivered) is recorded in
+issue #142. Contract mirrors: `openclaw/prompts/daily-review.md`,
+`openclaw/prompts/daily-review-sidecar.md`,
+`openclaw/cron/cron-manifest.yaml`, and the gateway cron payloads
+(operator sync step, like every other mirror change).
 
 ## Hindsight Gap feedback loop (PR #74)
 
