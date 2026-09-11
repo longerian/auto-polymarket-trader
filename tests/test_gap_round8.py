@@ -128,7 +128,11 @@ class TestGap2CompletionStateInvariant:
             silver=[{"case_id": "case-ok"}], review=[], errors=(),
         )
         state_path = tmp_path / "state.json"
-        mark_case_completed("case-ok", "1", result, state_path=state_path)
+        # Issue #142: case_hash is required (fail-closed) — a completed
+        # entry without a hash can never satisfy discovery idempotency.
+        mark_case_completed(
+            "case-ok", "1", result, case_hash="sha256:ab12cd34ef56ab12",
+            state_path=state_path)
         assert is_case_completed("case-ok", "1", state_path)
 
     def test_completion_state_includes_case_hash(self, tmp_path: Path):
