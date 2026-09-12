@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-11T13:20:00Z",
-  "note": "2026-09-11 run: drained 2 old pending (3825449/3829950, both execution_of_known_risk; sources ESPN/Yahoo + RMC/Ouest-France) + 1 new error market (3977555 PSV 1-1 Shakhtar, execution_of_known_risk; sources UEFA official + BBC). Batch limit 3 reached. pending=0.",
+  "updated_at": "2026-09-12T13:10:00Z",
+  "note": "2026-09-12 run: 1 new error market (3965726 Union Berlin 1-3 Schalke, execution_of_known_risk; sources Sky Sport DE + ESPN + FOX). pending=0.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -183,6 +183,13 @@
       "date": "2026-09-11",
       "class": "execution_of_known_risk",
       "note": "pick home 0.58; 1-1 (UEFA official highlights https://www.youtube.com/watch?v=Fy7486gQLFY, BBC). Mendoza 45+ Dest 48 goal exchange around HT. Pre-match contrary_case pre-flagged Shakhtar European pedigree + Brazilian counter core vs high line; market implied PSV ~69%. Draw 0.24 own second-ranked -> known risk landed; no missing signal"
+    },
+    {
+      "market_id": "3965726",
+      "match": "Union Berlin vs Schalke 04",
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "T24 pick home 0.43 (low conf); 1-3 (Sky Sport DE https://sport.sky.de/fussball/union-berlin-vs-schalke-04/spielbericht/563328 2026-09-11 22:36 CET, ESPN 401884793, FOX boxscore 912570). Gosens opener vs ex-club, Aouchiche 46' (Adamu assist); Schalke first Bundesliga win since May 2023, building on 0-0 Bayern defensive validation. Pre-match research (T24 artifact 2026-09-10T00:13:57Z, decision cutoff) already flagged Union defensive fragility (7 conceded), long injury list, and Schalke's 'freshly validated elite-level defensive' performance in contrary_case/summary; low confidence recorded -> known risk landed; no missing signal; no register entry."
     }
   ],
   "pending": []
