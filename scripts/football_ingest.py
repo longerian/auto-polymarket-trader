@@ -41,6 +41,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from trader.football.providers import (  # noqa: E402
     VENUE_COORDINATES,
     archive_upcoming_fixture_snapshots,
+    fetch_fixtures_csv,
+    ingest_football_data_fixtures,
     ingest_free_providers,
 )
 from trader.football.providers.orchestrator import (  # noqa: E402
@@ -124,6 +126,21 @@ def main(argv: list[str] | None = None) -> int:
         "--divisions",
         default="E0",
         help="comma-separated Football-Data divisions (default E0)",
+    )
+    parser.add_argument(
+        "--fixtures-feed",
+        action="store_true",
+        help="ingest the Football-Data upcoming-fixtures feed "
+        "(fixtures.csv — future schedule identity for Phase D "
+        "snapshots; honors --season/--divisions; manual trigger "
+        "only, no cron)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="with --fixtures-feed: full parse/normalize/team-resolution "
+        "report, but no DB writes and no raw archive (idempotent by "
+        "construction — nothing is touched)",
     )
     parser.add_argument(
         "--skip-football-data", action="store_true"
@@ -291,6 +308,42 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
 
+    if args.fixtures_feed:
+        if args.dry_run and not (
+            args.skip_football_data and args.skip_clubelo
+        ):
+            parser.error(
+                "--dry-run mutates nothing; combine it with "
+                "--skip-football-data --skip-clubelo (and skip "
+                "--archive-snapshots) to keep the run read-only"
+            )
+        feed_payload = fetch_fixtures_csv()
+        feed_report = ingest_football_data_fixtures(
+            warehouse,
+            feed_payload,
+            season_label=args.season,
+            fetched_at=fetched_at,
+            now=fetched_at,
+            divisions=tuple(
+                d.strip() for d in args.divisions.split(",") if d.strip()
+            ),
+            raw_root=raw_root,
+            dry_run=args.dry_run,
+        )
+        line = (
+            f"fixtures feed ({feed_report.provider}/{feed_report.source}): "
+            f"{feed_report.status} fixtures={feed_report.fixtures_written} "
+            f"teams={feed_report.teams_written} "
+            f"observations={feed_report.observations_recorded}"
+        )
+        if feed_report.raw_artifact:
+            line += f" raw={feed_report.raw_artifact}"
+        print(line)
+        for note in feed_report.notes:
+            print(f"  ! {note}")
+        if feed_report.error:
+            print(f"  ! error={feed_report.error!r}")
+
     if not args.skip_free_providers:
         report = ingest_free_providers(
             warehouse,
@@ -367,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
         for note in archive.skipped:
             print(f"  ! {note}")
 
-    if not args.no_backup:
+    if not args.no_backup and not args.dry_run:
         backup_dir = Path(
             args.backup_dir or (Path(db_path).parent / "backups")
         )
