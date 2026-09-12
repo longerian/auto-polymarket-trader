@@ -233,7 +233,15 @@ def ingest_football_data_fixtures(
             }
         )
 
-    # -- pass 2: write the fully validated payload -----------------
+    # -- pass 2: write the fully validated payload, ATOMICALLY -----
+    #
+    # PR #189 review P1-1: pass 1 alone cannot make the batch atomic —
+    # a mid-batch warehouse error (e.g. a kickoff drift raised by row
+    # N) used to leave rows 1..N-1 already committed by their own
+    # per-method commits. The whole write sequence now runs inside one
+    # warehouse.batch() savepoint: it lands whole or not at all. (The
+    # raw artifact written above is content-hash idempotent, so a
+    # rolled-back batch can never leave contradictory evidence.)
     #
     # (dry-run: pass 1 already validated the whole payload; report
     # what WOULD happen — fixture count, pending names — and return
@@ -252,50 +260,51 @@ def ingest_football_data_fixtures(
             "raw payload NOT archived"
         )
         return outcome
-    for division, (competition_id, (country, tier)) in competitions.items():
-        warehouse.upsert_competition(
-            competition_id,
-            f"{division} {season_label}",
-            kind="league",
-            country=country,
-            tier=tier,
-            now=now,
-        )
-        warehouse.alias_competition(PROVIDER, division, competition_id)
-        outcome.teams_written += 1
-    for entry in normalized:
-        warehouse.upsert_fixture(
-            entry["fixture_id"],
-            entry["competition_id"],
-            entry["kickoff"],
-            entry["home_id"],
-            entry["away_id"],
-            provider=PROVIDER,
-            provider_fixture_id=entry["provider_fixture_id"],
-            provider_observed_at=fetch_utc,
-            now=now,
-            season=season_label,
-            occurrence_key="league",
-            kickoff_precision=entry["precision"],
-        )
-        warehouse.alias_team(PROVIDER, entry["home_name"], entry["home_id"])
-        warehouse.alias_team(PROVIDER, entry["away_name"], entry["away_id"])
-        warehouse.alias_fixture(
-            PROVIDER, entry["provider_fixture_id"], entry["fixture_id"]
-        )
-        outcome.fixtures_written += 1
-    for name, suggested in sorted(pending_names.items()):
-        warehouse.record_pending_team(
-            PROVIDER,
-            name,
-            suggested_slug=suggested,
-            reason="no exact alias/slug match for fixtures-feed name",
-            now=now,
-        )
-        outcome.notes.append(
-            f"pending team {name!r} (suggested slug {suggested!r}): "
-            "fixture(s) skipped until the alias is decided"
-        )
+    with warehouse.batch():
+        for division, (competition_id, (country, tier)) in competitions.items():
+            warehouse.upsert_competition(
+                competition_id,
+                f"{division} {season_label}",
+                kind="league",
+                country=country,
+                tier=tier,
+                now=now,
+            )
+            warehouse.alias_competition(PROVIDER, division, competition_id)
+            outcome.teams_written += 1
+        for entry in normalized:
+            warehouse.upsert_fixture(
+                entry["fixture_id"],
+                entry["competition_id"],
+                entry["kickoff"],
+                entry["home_id"],
+                entry["away_id"],
+                provider=PROVIDER,
+                provider_fixture_id=entry["provider_fixture_id"],
+                provider_observed_at=fetch_utc,
+                now=now,
+                season=season_label,
+                occurrence_key="league",
+                kickoff_precision=entry["precision"],
+            )
+            warehouse.alias_team(PROVIDER, entry["home_name"], entry["home_id"])
+            warehouse.alias_team(PROVIDER, entry["away_name"], entry["away_id"])
+            warehouse.alias_fixture(
+                PROVIDER, entry["provider_fixture_id"], entry["fixture_id"]
+            )
+            outcome.fixtures_written += 1
+        for name, suggested in sorted(pending_names.items()):
+            warehouse.record_pending_team(
+                PROVIDER,
+                name,
+                suggested_slug=suggested,
+                reason="no exact alias/slug match for fixtures-feed name",
+                now=now,
+            )
+            outcome.notes.append(
+                f"pending team {name!r} (suggested slug {suggested!r}): "
+                "fixture(s) skipped until the alias is decided"
+            )
     return outcome
 
 

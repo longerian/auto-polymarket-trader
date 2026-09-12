@@ -284,6 +284,100 @@ def test_schema_v6_pending_table_migrates(tmp_path):
     wh2.close()
 
 
+def test_mid_batch_drift_rolls_back_whole_batch(tmp_path):
+    """PR #189 review P1-1: a mid-batch drift error must leave ZERO
+    partial writes — not a half-committed batch of rows 1..N-1."""
+    wh = _wh(tmp_path)
+    _seed(wh)
+    wh.upsert_competition(
+        "eng.1", "E0 2026-27", kind="league", country="eng", tier=1,
+        now=NOW,
+    )
+    # Pre-stage row 2 (Nott'm Forest vs Liverpool) with a kickoff
+    # revision at the SAME acquisition instant as the feed fetch but a
+    # DIFFERENT kickoff: the feed's row-2 upsert drifts and raises
+    # KickoffRevisionDriftError after row 1 already went through.
+    fx_row2 = canonical_fixture_id(
+        "eng.1", "nott-m-forest", "liverpool", season="2026-27",
+        occurrence_key="league",
+    )
+    wh.upsert_fixture(
+        fx_row2, "eng.1", "2026-09-13T17:30:00+00:00",
+        "nott-m-forest", "liverpool",
+        provider="football-data",
+        provider_fixture_id="E0:2627:nott-m-forest:liverpool",
+        provider_observed_at=NOW,
+        now=NOW, season="2026-27", occurrence_key="league",
+    )
+    with pytest.raises(KickoffRevisionDriftError):
+        ingest_football_data_fixtures(
+            wh, FEED_CSV, season_label="2026-27", fetched_at=NOW, now=NOW,
+            divisions=("E0",),
+        )
+    # Zero partial writes: row 1 (Arsenal-Chelsea) must NOT survive,
+    # and neither may any alias, competition alias, or pending row
+    # from this aborted batch.
+    assert wh.conn.execute("SELECT count(*) FROM fixtures").fetchone()[0] == 1
+    assert wh.conn.execute(
+        "SELECT count(*) FROM fixtures WHERE canonical_fixture_id != ?",
+        (fx_row2,),
+    ).fetchone()[0] == 0
+    assert wh.conn.execute(
+        "SELECT count(*) FROM team_aliases WHERE provider = ?", (PROVIDER,)
+    ).fetchone()[0] == 0
+    assert wh.conn.execute(
+        "SELECT count(*) FROM fixture_aliases WHERE provider = ?",
+        (PROVIDER,),
+    ).fetchone()[0] == 0
+    assert wh.conn.execute(
+        "SELECT count(*) FROM competition_aliases WHERE provider = ?",
+        (PROVIDER,),
+    ).fetchone()[0] == 0
+    assert wh.conn.execute(
+        "SELECT count(*) FROM fixture_kickoff_revisions WHERE provider = ?",
+        (PROVIDER,),
+    ).fetchone()[0] == 0
+    wh.close()
+
+
+def test_cli_dry_run_rejects_write_flags(tmp_path, capsys):
+    """PR #189 review P1-2: --dry-run + any write flag fails fast at
+    parse time (exit 2), before the DB is opened or mutated."""
+    import sys
+
+    project_root = Path(__file__).resolve().parent.parent
+    sys.path.insert(0, str(project_root))
+    from scripts import football_ingest  # noqa: E402
+
+    base = [
+        "--db", str(tmp_path / "football.db"),
+        "--dry-run",
+        "--fixtures-feed",
+        "--skip-football-data",
+        "--skip-clubelo",
+    ]
+    write_flag_combos = [
+        ["--archive-snapshots"],
+        [
+            "--weather-fixture", "fx-eng-1-2026-27-arsenal-vs-chelsea-league",
+            "--kickoff", "2026-09-12T14:00:00+00:00", "--venue", "london",
+        ],
+        [
+            "--build-features",
+            "fx-eng-1-2026-27-arsenal-vs-chelsea-league="
+            "2026-09-11T14:00:00+00:00",
+        ],
+        ["--api-football", "--skip-free-providers"],
+    ]
+    for extra in write_flag_combos:
+        with pytest.raises(SystemExit) as exc:
+            football_ingest.main([*base, *extra])
+        assert exc.value.code == 2
+        assert "--dry-run is read-only" in capsys.readouterr().err
+    # the flag guard fires before anything is opened or written
+    assert not (tmp_path / "football.db").exists()
+
+
 def test_dry_run_reports_but_writes_nothing(tmp_path):
     """dry-run: full pass-1 validation, zero warehouse mutations."""
     warehouse = _wh(tmp_path)

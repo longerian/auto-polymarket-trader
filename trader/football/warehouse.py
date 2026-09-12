@@ -31,6 +31,7 @@ from __future__ import annotations
 import json
 import re
 import sqlite3
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -303,6 +304,44 @@ class FootballWarehouse:
 
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
+        self._batch_depth = 0
+
+    def _commit(self) -> None:
+        """Commit unless an enclosing :meth:`batch` defers it."""
+        if self._batch_depth:
+            return  # the batch's RELEASE commits the whole unit atomically
+        self.conn.commit()
+
+    @contextmanager
+    def batch(self):
+        """Atomic multi-write batch (PR #189 review P1-1).
+
+        Per-method ``conn.commit()`` calls are deferred (via
+        :meth:`_commit`) until the batch exits, and the whole unit is
+        wrapped in a SAVEPOINT: a mid-batch error (e.g. a kickoff
+        drift raised by row N) ROLLs BACK rows 1..N-1 too — a batch
+        either lands whole or leaves zero partial writes. Nested
+        ``batch()`` joins the outer unit (one atomic unit per batch).
+        """
+        if self._batch_depth:
+            self._batch_depth += 1
+            try:
+                yield
+            finally:
+                self._batch_depth -= 1
+            return
+        self.conn.commit()  # settle any pending implicit txn first
+        self.conn.execute("SAVEPOINT football_batch")
+        self._batch_depth = 1
+        try:
+            yield
+        except BaseException:
+            self._batch_depth = 0
+            self.conn.execute("ROLLBACK TO football_batch")
+            self.conn.execute("RELEASE football_batch")
+            raise
+        self._batch_depth = 0
+        self.conn.execute("RELEASE football_batch")
 
     @classmethod
     def open(
@@ -479,7 +518,7 @@ class FootballWarehouse:
             self.conn.execute(
                 f"PRAGMA user_version = {FOOTBALL_WAREHOUSE_SCHEMA_VERSION}"
             )
-            self.conn.commit()
+            self._commit()
 
     # -- identity ------------------------------------------------------
 
@@ -555,7 +594,7 @@ class FootballWarehouse:
                 country, tier, now,
             ),
         )
-        self.conn.commit()
+        self._commit()
 
     def get_competition(
         self, canonical_competition_id: str
@@ -593,7 +632,7 @@ class FootballWarehouse:
             """,
             (canonical_team_id, name, country, now),
         )
-        self.conn.commit()
+        self._commit()
 
     def alias_competition(
         self, provider: str, provider_competition_id: str,
@@ -616,7 +655,7 @@ class FootballWarehouse:
             """,
             (provider, provider_competition_id, canonical_competition_id),
         )
-        self.conn.commit()
+        self._commit()
 
     def resolve_competition(
         self, provider: str, provider_competition_id: str
@@ -654,7 +693,7 @@ class FootballWarehouse:
             """,
             (provider, provider_team_id, canonical_team_id),
         )
-        self.conn.commit()
+        self._commit()
 
     def resolve_team(
         self, provider: str, provider_team_id: str
@@ -710,7 +749,7 @@ class FootballWarehouse:
                 seen_utc, seen_utc,
             ),
         )
-        self.conn.commit()
+        self._commit()
 
     def upsert_fixture(
         self,
@@ -858,7 +897,7 @@ class FootballWarehouse:
                 kickoff_precision,
             ),
         )
-        self.conn.commit()
+        self._commit()
 
     def alias_fixture(
         self, provider: str, provider_fixture_id: str,
@@ -886,7 +925,7 @@ class FootballWarehouse:
             """,
             (provider, provider_fixture_id, canonical_fixture_id),
         )
-        self.conn.commit()
+        self._commit()
 
     def resolve_fixture(
         self, provider: str, provider_fixture_id: str
@@ -1078,7 +1117,7 @@ class FootballWarehouse:
                 value_json,
             ),
         )
-        self.conn.commit()
+        self._commit()
 
     def observation_as_of(
         self,
@@ -1180,7 +1219,7 @@ class FootballWarehouse:
                 now,
             ),
         )
-        self.conn.commit()
+        self._commit()
 
     def snapshot_evidence(
         self, canonical_fixture_id: str, decision_cutoff_at: str
@@ -1259,7 +1298,7 @@ class FootballWarehouse:
             """,
             (fixture_id, cutoff, payload_hash, payload_json, now),
         )
-        self.conn.commit()
+        self._commit()
 
     def feature_snapshot_evidence(
         self, fixture_id: str, decision_at: str

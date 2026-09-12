@@ -241,6 +241,28 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    # PR #189 review P1-2: --dry-run promises a read-only run; any
+    # other write-triggering flag in the same invocation silently
+    # broke that promise (e.g. --archive-snapshots kept persisting
+    # snapshots). Fail fast at parse time — before the DB is even
+    # opened — instead of letting the write path run anyway.
+    if args.dry_run:
+        _write_flags = [
+            flag
+            for flag, enabled in (
+                ("--archive-snapshots", args.archive_snapshots),
+                ("--weather-fixture", args.weather_fixture),
+                ("--build-features", args.build_features),
+                ("--api-football", args.api_football),
+            )
+            if enabled
+        ]
+        if _write_flags:
+            parser.error(
+                "--dry-run is read-only; writing flag(s) "
+                f"{' '.join(_write_flags)} cannot be combined with it"
+            )
+
     db_path = args.db or os.environ.get(
         "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
     ) or "data/football/football.db"
