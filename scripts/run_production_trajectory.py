@@ -293,8 +293,15 @@ def main() -> int:
         trace_paths = [args.trace]
     else:
         if not args.traces_dir.exists():
-            print(f"Error: traces dir not found: {args.traces_dir}", file=sys.stderr)
-            return 1
+            # Issue #142: a missing traces dir is a normal empty state
+            # (nothing normalized yet), mirroring
+            # normalize_openclaw_trace.py NOOP semantics — not an error.
+            print(
+                f"NOOP: traces dir not found: {args.traces_dir} "
+                "(nothing to grade)"
+            )
+            print("SUMMARY: trace_count=0 graded=0 (traces dir missing)")
+            return 0
         trace_paths = sorted(args.traces_dir.glob("*.json"))
 
     if not trace_paths:
