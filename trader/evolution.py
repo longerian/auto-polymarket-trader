@@ -36,6 +36,10 @@ class EvolutionEvent:
     fitness_after: float | None = None
     accepted: bool = False
     rejection_reason: str | None = None
+    #: PR #180 review P2-4: content-level dedup key (hash of
+    #: parent_revision + variant content). Optional for callers using
+    #: hand-built lineage rows; the harness loop always sets it.
+    variant_content_key: str | None = None
 
     def __post_init__(self) -> None:
         if not self.parent_revision or not self.child_revision:
@@ -61,4 +65,5 @@ class EvolutionEvent:
             "fitness_after": self.fitness_after,
             "accepted": int(self.accepted),
             "rejection_reason": self.rejection_reason,
+            "variant_content_key": self.variant_content_key,
         }

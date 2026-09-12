@@ -59,8 +59,10 @@ def test_evolution_events_table_created_by_migrations(tmp_path: Path) -> None:
         "accepted",
         "rejection_reason",
         "created_at",
+        "variant_content_key",
     }
-    assert CURRENT_SCHEMA_VERSION == 5
+    # PR #180 review P2-4: v6 adds the content-level dedup key column
+    assert CURRENT_SCHEMA_VERSION == 6
     assert EVOLUTION_EVENTS_MIGRATION == (5, "evolution-events")
 
 
