@@ -918,7 +918,10 @@ class CodexTraderApp:
                 None,
             )
             if callable(select_base):
-                current = select_base(now=now)
+                # latest_automation_pre_t2_workflow only accepts
+                # updated_after (kw) — never pass now (fixes the
+                # recurring TypeError in operation-failures.log).
+                current = select_base()
             else:
                 current = service.operations.latest_active_workflow()
             if current is None:

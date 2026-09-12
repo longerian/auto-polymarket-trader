@@ -660,3 +660,39 @@ def test_r4_marker_repaired_for_terminal_receipt_without_marker(
     assert not any(
         r["candidate_key"] == "m001" for r in out2.get("marker_repaired", [])
     )
+
+
+def test_k3_dispatch_default_workflow_selection_kwarg_contract(
+    tmp_path, capsys, monkeypatch
+):
+    """Regression: k3-dispatch without --workflow must not blow up on
+    ``select_base(now=now)``.
+
+    ``latest_automation_pre_t2_workflow`` only accepts ``updated_after``
+    (signature since #54 R2); the duck-typed shim at the k3_dispatch
+    default-owner path once passed ``now=`` and raised TypeError 18x in
+    production operation-failures.log. This locks the no-kwarg call.
+    """
+    from trader.cli import main
+    import trader.k3_dispatch as k3mod
+    import inspect
+    from trader.operations_storage import OperationsStorage
+
+    sig = inspect.signature(
+        OperationsStorage.latest_automation_pre_t2_workflow
+    )
+    assert "now" not in sig.parameters
+
+    app, actions, service, now, wf = _prepare_workflow(tmp_path, capsys)
+    stub = _ModuleSpawn({})
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+    # no --workflow: exercises the default-owner select_base branch
+    assert (
+        main(
+            ["k3-dispatch", "--run-started-at-epoch", str(now.timestamp()), "--json"],
+            app=app,
+        )
+        == 0
+    )
+    out = json.loads(capsys.readouterr().out)
+    assert out["workflow_id"] == wf
