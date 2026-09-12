@@ -41,6 +41,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from trader.football.providers import (  # noqa: E402
     VENUE_COORDINATES,
     archive_upcoming_fixture_snapshots,
+    fetch_fixtures_csv,
+    ingest_football_data_fixtures,
     ingest_free_providers,
 )
 from trader.football.providers.orchestrator import (  # noqa: E402
@@ -124,6 +126,34 @@ def main(argv: list[str] | None = None) -> int:
         "--divisions",
         default="E0",
         help="comma-separated Football-Data divisions (default E0)",
+    )
+    parser.add_argument(
+        "--fixtures-feed",
+        action="store_true",
+        help="ingest the Football-Data upcoming-fixtures feed "
+        "(fixtures.csv — future schedule identity for Phase D "
+        "snapshots; honors --season/--divisions; manual trigger "
+        "only, no cron)",
+    )
+    parser.add_argument(
+        "--only-fixtures-feed",
+        action="store_true",
+        help="implies --fixtures-feed and short-circuits after it "
+        "(feed-only run; does not fall through to the season/elo/"
+        "weather pass — review P2-2/P2-3)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="with --fixtures-feed: full parse/normalize/team-resolution "
+        "report, but no DB writes and no raw archive (idempotent by "
+        "construction — nothing is touched; ported from #189)",
+    )
+    parser.add_argument(
+        "--list-pending-teams",
+        action="store_true",
+        help="print the provider_team_pending parking lot (review "
+        "P2-1) and exit; resolve rows via alias_team wiring",
     )
     parser.add_argument(
         "--skip-football-data", action="store_true"
@@ -251,8 +281,33 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     fetched_at = utc_now_iso()
-    if args.skip_free_providers and not args.api_football:
-        parser.error("--skip-free-providers requires --api-football")
+    if args.skip_free_providers and not (
+        args.api_football or args.only_fixtures_feed
+    ):
+        parser.error(
+            "--skip-free-providers requires --api-football "
+            "or --only-fixtures-feed"
+        )
+
+    if args.only_fixtures_feed:
+        args.fixtures_feed = True
+
+    if args.list_pending_teams:
+        rows = warehouse.conn.execute(
+            "SELECT provider, provider_team_id, suggested_slug, reason, "
+            "occurrences, first_seen_at, last_seen_at "
+            "FROM provider_team_pending ORDER BY occurrences DESC"
+        ).fetchall()
+        print(f"provider_team_pending: {len(rows)} row(s)")
+        for row in rows:
+            print(
+                f"  {row['occurrences']}x {row['provider']}:"
+                f"{row['provider_team_id']} -> "
+                f"{row['suggested_slug']!r} ({row['reason']}) "
+                f"first={row['first_seen_at']} last={row['last_seen_at']}"
+            )
+        warehouse.close()
+        return 0
 
     if args.build_features:
         from trader.football.features import (
@@ -290,6 +345,71 @@ def main(argv: list[str] | None = None) -> int:
         warehouse.close()
         return 0
 
+
+    if args.fixtures_feed:
+        if args.dry_run:
+            # r2 P2-1: read-only guard must cover EVERY mutating path,
+            # not just the season/elo pass.
+            problems = []
+            if not (
+                args.skip_football_data and args.skip_clubelo
+            ):
+                problems.append(
+                    "combine --skip-football-data --skip-clubelo"
+                )
+            if args.archive_snapshots:
+                problems.append("skip --archive-snapshots")
+            if args.weather_fixture:
+                problems.append("skip --weather-fixture")
+            if args.build_features:
+                problems.append("skip --build-features")
+            if args.api_football:
+                problems.append("skip --api-football")
+            if problems:
+                parser.error(
+                    "--dry-run mutates nothing; " + "; ".join(problems)
+                )
+        feed_payload = fetch_fixtures_csv()
+        feed_report = ingest_football_data_fixtures(
+            warehouse,
+            feed_payload,
+            season_label=args.season,
+            fetched_at=fetched_at,
+            now=fetched_at,
+            divisions=tuple(
+                d.strip() for d in args.divisions.split(",") if d.strip()
+            ),
+            raw_root=raw_root,
+            dry_run=args.dry_run,
+        )
+        line = (
+            f"fixtures feed ({feed_report.provider}/{feed_report.source}): "
+            f"{feed_report.status} fixtures={feed_report.fixtures_written} "
+            f"teams={feed_report.teams_written} "
+            f"observations={feed_report.observations_recorded}"
+        )
+        if feed_report.raw_artifact:
+            line += f" raw={feed_report.raw_artifact}"
+        print(line)
+        pending_rows = warehouse.conn.execute(
+            "SELECT COUNT(*) FROM provider_team_pending"
+        ).fetchone()[0]
+        print(
+            f"  pending teams (parking lot): {pending_rows} "
+            f"(inspect via --list-pending-teams)"
+        )
+        for note in feed_report.notes:
+            print(f"  ! {note}")
+        if feed_report.error:
+            print(f"  ! error={feed_report.error!r}")
+
+    if args.only_fixtures_feed:
+        # Review P2-2/P2-3: feed-only run short-circuits here — it
+        # never falls through to the season/elo/weather pass, and a
+        # fixtures.csv failure above cannot block that pass either
+        # (run them as separate invocations).
+        warehouse.close()
+        return 0
 
     if not args.skip_free_providers:
         report = ingest_free_providers(
@@ -367,7 +487,7 @@ def main(argv: list[str] | None = None) -> int:
         for note in archive.skipped:
             print(f"  ! {note}")
 
-    if not args.no_backup:
+    if not args.no_backup and not args.dry_run:
         backup_dir = Path(
             args.backup_dir or (Path(db_path).parent / "backups")
         )

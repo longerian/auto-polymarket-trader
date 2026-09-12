@@ -73,6 +73,11 @@ from trader.football.providers.football_data import (
     parse_football_data_csv,
     season_code,
 )
+from trader.football.providers.football_data_fixtures import (
+    FOOTBALL_DATA_FIXTURES_URL,
+    fetch_fixtures_csv,
+    ingest_football_data_fixtures,
+)
 from trader.football.providers.open_meteo import (
     FORECAST_URL,
     SINGLE_RUNS_URL,
@@ -100,6 +105,7 @@ __all__ = [
     "QuotaLedger",
     "ApiFootballSecretMissingError",
     "FOOTBALL_DATA_DIVISIONS",
+    "FOOTBALL_DATA_FIXTURES_URL",
     "FORECAST_URL",
     "FreeProviderIngestReport",
     "IngestOutcome",
@@ -112,12 +118,14 @@ __all__ = [
     "build_and_persist_snapshot",
     "build_pit_forecast_url",
     "compute_elo_table",
+    "fetch_fixtures_csv",
     "http_fetch_bytes",
     "http_fetch_text",
     "ingest_api_football",
     "ingest_api_football_payload",
     "ingest_clubelo_ratings",
     "ingest_computed_elo_ratings",
+    "ingest_football_data_fixtures",
     "ingest_football_data_season",
     "ingest_free_providers",
     "ingest_weather_forecast",
