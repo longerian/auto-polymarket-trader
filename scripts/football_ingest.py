@@ -47,6 +47,9 @@ from trader.football.providers.orchestrator import (  # noqa: E402
     ingest_api_football,
     utc_now_iso,
 )
+from trader.football.providers.api_football import (  # noqa: E402
+    ApiFootballSecretMissingError,
+)
 from trader.football.warehouse import (  # noqa: E402
     FootballWarehouse,
     backup_football_database,
@@ -269,17 +272,22 @@ def main(argv: list[str] | None = None) -> int:
         # missing key aborts the paid channel (fail-closed) while the
         # free pass above — if it ran — is already committed.
         _load_env_local_key()
-        api_report = ingest_api_football(
-            warehouse,
-            fixture_map=fixture_map,
-            endpoints=[
-                e.strip()
-                for e in args.api_football_endpoints.split(",")
-                if e.strip()
-            ],
-            fetched_at=fetched_at,
-            raw_root=raw_root,
-        )
+        try:
+            api_report = ingest_api_football(
+                warehouse,
+                fixture_map=fixture_map,
+                endpoints=[
+                    e.strip()
+                    for e in args.api_football_endpoints.split(",")
+                    if e.strip()
+                ],
+                fetched_at=fetched_at,
+                raw_root=raw_root,
+            )
+        except ApiFootballSecretMissingError as exc:
+            # Review P2-3: clean CLI exit instead of a bare traceback.
+            parser.error(str(exc))
+            return  # unreachable; parser.error exits
         print(api_report.summary())
 
     if args.archive_snapshots:

@@ -166,6 +166,13 @@ class QuotaLedger:
     over-count (conservative — never under-count the spend). Days
     older than :data:`QUOTA_KEEP_DAYS` are pruned on every write, so
     the ledger rolls at each UTC-day boundary.
+
+    Concurrency: **single-process by design** (the CLI entry is
+    default-OFF and manually invoked). The read-modify-write is
+    atomic within one process only — two concurrent processes on
+    the same ledger file can interleave and last-write-wins, which
+    would UNDER-count. If a second concurrent consumer ever appears,
+    add an ``fcntl.flock`` guard before extending this gate.
     """
 
     def __init__(
@@ -591,6 +598,32 @@ def fetch_and_ingest(
             error=str(exc),
         )
         outcome.notes.append("quota-exhausted: request skipped, unspent")
+        # Review P2-1: make the quota skip observable in the warehouse
+        # (same pattern as the free channel's fetch_failed rows).
+        fetch_utc = canonical_utc(fetched_at)
+        warehouse.record_observation(
+            entity_type="fixture",
+            entity_id=canonical_fixture_id,
+            feature_key=feature_key,
+            observed_at=fetch_utc,
+            provider=PROVIDER,
+            provider_entity_id=provider_fixture_id,
+            fetched_at=fetch_utc,
+            provider_updated_at=None,
+            source_status="unavailable",
+            raw_payload_hash=raw_payload_hash(
+                canonical_json(
+                    {
+                        "quota": "exhausted",
+                        "feature_key": feature_key,
+                        "provider_fixture_id": provider_fixture_id,
+                        "fetched_at": fetch_utc,
+                    }
+                )
+            ),
+            value_json=None,
+        )
+        outcome.observations_recorded += 1
         return outcome
     except ProviderFetchError as exc:
         return IngestOutcome(
@@ -599,15 +632,31 @@ def fetch_and_ingest(
             status="fetch_failed",
             error=str(exc),
         ).fail(str(exc))
-    return ingest_api_football_payload(
-        warehouse,
-        payload,
-        feature_key=feature_key,
-        provider_fixture_id=provider_fixture_id,
-        canonical_fixture_id=canonical_fixture_id,
-        fetched_at=fetched_at,
-        raw_root=raw_root,
-    )
+    try:
+        return ingest_api_football_payload(
+            warehouse,
+            payload,
+            feature_key=feature_key,
+            provider_fixture_id=provider_fixture_id,
+            canonical_fixture_id=canonical_fixture_id,
+            fetched_at=fetched_at,
+            raw_root=raw_root,
+        )
+    except (
+        ProviderDataError,
+        ApiFootballFixtureDriftError,
+        ValueError,
+    ) as exc:
+        # Review P1: one malformed payload / alias drift must fail its
+        # own source only — never abort the whole paid channel
+        # (#138 Stage 3 per-source isolation). The remaining fixtures
+        # keep running and the spent quota stays observable per-source.
+        return IngestOutcome(
+            provider=PROVIDER,
+            source=f"{feature_key}/{provider_fixture_id}",
+            status="fetch_failed",
+            error=str(exc),
+        ).fail(str(exc))
 
 
 __all__ = [

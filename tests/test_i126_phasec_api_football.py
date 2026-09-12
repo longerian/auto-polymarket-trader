@@ -265,6 +265,67 @@ class TestQuotaLedger:
         assert outcome.status == "unavailable"
         assert any("quota-exhausted" in n for n in outcome.notes)
         assert json.loads(path.read_text())["days"]["2026-09-12"] == 1
+        # Review P2-1: the skip must be observable in the warehouse
+        row = wh.conn.execute(
+            "SELECT source_status, value_json FROM feature_observations "
+            "WHERE provider = 'api-football' AND feature_key = 'injuries' "
+            "AND entity_id = ?",
+            (CANONICAL_FID,),
+        ).fetchone()
+        assert row is not None
+        assert row[0] == "unavailable"
+        assert row[1] is None
+        assert outcome.observations_recorded == 1
+
+    def test_malformed_payload_fails_source_not_channel(self, wh, tmp_path):
+        # Review P1: a malformed/drifted lineups payload must fail ITS
+        # OWN source; the channel keeps running and the next call on
+        # the same ledger still ingests cleanly.
+        path = tmp_path / "quota.json"
+
+        class SeqTransport:
+            """Stateful fake: first fetch drifts, second is good."""
+
+            def __init__(self):
+                self.results = iter(
+                    [
+                        _lineups_payload(fixture_id="999999"),
+                        _lineups_payload(),
+                    ]
+                )
+                self.calls = []
+
+            def __call__(self, url, headers):
+                self.calls.append((url, dict(headers)))
+                return next(self.results)
+
+        transport = SeqTransport()
+        bad = fetch_and_ingest(
+            wh,
+            feature_key="lineups",
+            provider_fixture_id=PROVIDER_FID,
+            canonical_fixture_id=CANONICAL_FID,
+            fetched_at=NOW,
+            api_key=FAKE_KEY,
+            ledger=QuotaLedger(path, limit=10, now=NOW),
+            fetch=transport,
+        )
+        assert bad.status == "fetch_failed"
+        assert "drift" in bad.error.lower() or "fixture" in bad.error.lower()
+        good = fetch_and_ingest(
+            wh,
+            feature_key="lineups",
+            provider_fixture_id=PROVIDER_FID,
+            canonical_fixture_id=CANONICAL_FID,
+            fetched_at=NOW,
+            api_key=FAKE_KEY,
+            ledger=QuotaLedger(path, limit=10, now=NOW),
+            fetch=transport,
+        )
+        assert good.status != "fetch_failed"
+        assert len(transport.calls) == 2  # channel kept running
+        # both calls spent quota; nothing was silently dropped
+        assert json.loads(path.read_text())["days"]["2026-09-12"] == 2
 
     def test_default_ledger_path_is_repo_scoped(self):
         path = default_quota_ledger_path()
