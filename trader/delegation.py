@@ -247,6 +247,13 @@ class DelegationRecord(BaseModel):
     started_at: str | None = None
     finished_at: str | None = None
     elapsed_seconds: float | None = None
+    # #126 Phase D: research caliber regime marker ("A" legacy /
+    # "B" feature-snapshot wiring on). Regime A rows predate the
+    # wiring — they simply read as None (interpreted as A).
+    research_regime: str | None = None
+    # #126 Phase D fail-closed audit: "ok" | "build_failed:<reason>"
+    # | None (flag OFF / pre-wiring). Never blocks the delegation.
+    feature_snapshot_status: str | None = None
 
     @model_validator(mode="after")
     def reject_secret_like_content(self) -> DelegationRecord:

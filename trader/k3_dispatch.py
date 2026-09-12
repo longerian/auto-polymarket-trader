@@ -81,6 +81,7 @@ from trader.research_v2 import (
     ResearchV2Error,
     research_v2_schema_descriptor,
 )
+from trader.football.research_wiring import attach_feature_snapshot
 from trader.market_blind import build_t24_envelope_v2
 from trader.k3_route_proof import (
     NativeFallbackProof,
@@ -780,6 +781,7 @@ def build_t24_envelope(
     context_manifest: dict | None = None,
     attempt: int = 1,
     dispatch_id: str | None = None,
+    feature_snapshot: dict | None = None,
 ) -> tuple[str, Path]:
     """Deterministically render the Phase 1 envelope for one candidate.
 
@@ -864,6 +866,10 @@ def build_t24_envelope(
         # tool names only — never content copies).
         "context_manifest": manifest,
     }
+    # #126 Phase D: attach the FootballFeatureSnapshotV1 wiring to the
+    # research INPUT (input_refs + feature block). ``None`` (flag OFF)
+    # leaves the envelope byte-identical to the pre-wiring shape.
+    attach_feature_snapshot(envelope, feature_snapshot)
     lines = [_ENVELOPE_HEADER, json.dumps(envelope, indent=2, sort_keys=True)]
     # Issue #112 R2 P0-2: the exact producer payload is DISPATCH-scoped
     # — the same stable task's later occurrence never overwrites the
@@ -1419,6 +1425,7 @@ def delegate_t24_candidate(
     budget_probe: Callable[[], float | None] | None = None,
     research_contract: str = "v1",
     promote_lock: threading.Lock | None = None,
+    feature_snapshot_provider: Callable[[], dict | None] | None = None,
 ) -> DelegationRecord:
     """Full deterministic lifecycle for ONE k3-on T-24 candidate.
 
@@ -1489,6 +1496,9 @@ def delegate_t24_candidate(
                 status=DelegationStatus.DEFERRED_BUDGET,
                 error_class=error_class,
                 started_at=utc_now_iso(),
+                research_regime=(
+                    "B" if feature_snapshot_provider is not None else "A"
+                ),
             )
     else:
         spawn_timeout_1 = time_budget_seconds
@@ -1515,6 +1525,34 @@ def delegate_t24_candidate(
     # the same provenance gate.
     authoritative_preexisting = final_path.is_file()
 
+    # #126 Phase D: build + persist the FootballFeatureSnapshotV1 for
+    # this candidate BEFORE the envelope render (flag ON only). The
+    # provider returns the wiring dict; a provider-side failure is
+    # already fail-closed ("build_failed:<reason>") — an unexpected
+    # provider exception is likewise converted so a snapshot problem
+    # can NEVER block the research delegation itself.
+    feature_snapshot_wiring: dict | None = None
+    if feature_snapshot_provider is not None:
+        try:
+            feature_snapshot_wiring = feature_snapshot_provider()
+        except Exception:  # noqa: BLE001 — fail-closed, never block
+            feature_snapshot_wiring = {
+                "status": "build_failed:provider_error",
+                "regime": "B",
+                "input_ref": None,
+                "feature_snapshot": None,
+            }
+    research_regime = (
+        feature_snapshot_wiring["regime"]
+        if feature_snapshot_wiring is not None
+        else "A"
+    )
+    feature_snapshot_status = (
+        feature_snapshot_wiring["status"]
+        if feature_snapshot_wiring is not None
+        else None
+    )
+
     if contract_is_v2:
         _, message_path = build_t24_envelope_v2(
             run_id=run_id,
@@ -1524,6 +1562,7 @@ def delegate_t24_candidate(
             time_budget_seconds=spawn_timeout_1,
             now=now,
             dispatch_id=dispatch_id,
+            feature_snapshot=feature_snapshot_wiring,
         )
     else:
         _, message_path = build_t24_envelope(
@@ -1536,6 +1575,7 @@ def delegate_t24_candidate(
             time_budget_seconds=spawn_timeout_1,
             now=now,
             dispatch_id=dispatch_id,
+            feature_snapshot=feature_snapshot_wiring,
         )
 
     # 1. durable intent BEFORE dispatch (#96: no silent spawn skip).
@@ -1552,6 +1592,8 @@ def delegate_t24_candidate(
             dispatch_id=dispatch_id,
             attempt=1,
             started_at=utc_now_iso(),
+            research_regime=research_regime,
+            feature_snapshot_status=feature_snapshot_status,
         ),
         ledger,
     )
@@ -1880,6 +1922,13 @@ def delegate_t24_candidate(
                     started_at=utc_now_iso(),
                     dispatch_id=dispatch_id,
                     attempt=2,
+                    # Review P2-1: this durable in-flight row must carry
+                    # the same regime/snapshot provenance as the
+                    # attempt-1 intent record — otherwise an append-only
+                    # audit read sees None (= regime A) during the retry
+                    # window for a regime-B delegation.
+                    research_regime=research_regime,
+                    feature_snapshot_status=feature_snapshot_status,
                 ),
                 ledger,
             )
@@ -1896,6 +1945,7 @@ def delegate_t24_candidate(
                 model_ref=GLM_FALLBACK_MODEL_REF,
                 attempt=2,
                 dispatch_id=dispatch_id,
+                feature_snapshot=feature_snapshot_wiring,
             ) if not contract_is_v2 else build_t24_envelope_v2(
                 run_id=run_id,
                 workflow_id=workflow_id,
@@ -1905,6 +1955,7 @@ def delegate_t24_candidate(
                 now=now,
                 attempt=2,
                 dispatch_id=dispatch_id,
+                feature_snapshot=feature_snapshot_wiring,
             )
             # R2 P0-3b: attempt-2 pre-spawn provenance — snapshot taken
             # at the retry dispatch boundary.
@@ -2069,6 +2120,8 @@ def delegate_t24_candidate(
         validation_result=validation_result,
         error_class=error_class,
         finished_at=utc_now_iso(),
+        research_regime=research_regime,
+        feature_snapshot_status=feature_snapshot_status,
     )
     append_delegation_record(record, ledger)
     # 6b. completed marker ONLY after a successful promote AND its

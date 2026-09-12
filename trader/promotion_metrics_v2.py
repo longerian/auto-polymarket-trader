@@ -20,7 +20,7 @@ an alpha proof (issue #110 §九):
 from __future__ import annotations
 
 import math
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
@@ -362,6 +362,7 @@ def head_to_head_report(
     *,
     now: datetime | None = None,
     min_samples: int = 30,
+    regime_boundary: datetime | None = None,
 ) -> dict:
     """v1.1.1 Paper baseline vs EDGE_SIZED_V2 Paper challenger report.
 
@@ -462,6 +463,25 @@ def head_to_head_report(
         for row in ledgers.forecast_records()
         if row.get("outcome") is not None
     ]
+    # #126 Phase D: additive regime segmentation of the forecast
+    # cohorts. Regime A (legacy) data is NEVER deleted or rewritten —
+    # it stays archived in its own segment; regime B starts at
+    # ``regime_boundary`` (the first T-24 scan after the
+    # feature-snapshot wiring flag was flipped by an explicit user
+    # ruling) and its cohort counts restart from zero and accumulate
+    # anew. ``regime_boundary=None`` (default) keeps every sample in
+    # regime A and reports an empty regime B segment — the existing
+    # report keys stay computed over ALL samples, unchanged.
+    def _regime_of(row: Mapping[str, Any]) -> str:
+        if regime_boundary is None:
+            return "A"
+        try:
+            ts = datetime.fromisoformat(str(row.get("decision_ts") or ""))
+        except ValueError:
+            return "A"
+        if ts.tzinfo is None:
+            return "A"
+        return "B" if ts >= regime_boundary else "A"
     samples = [
         ForecastSample(
             market_id=row["market_id"],
@@ -658,4 +678,41 @@ def head_to_head_report(
             samples, trading_records, min_samples=min_samples
         ),
         "paired_statistical_significance": paired_significance,
+        # #126 Phase D: per-regime forecast cohort segmentation
+        # (additive key — see the regime contract above).
+        "research_regime_segments": {
+            "A": {
+                "label": (
+                    "regime A (legacy, pre feature-snapshot wiring) — "
+                    "archived, never rewritten"
+                ),
+                "n": sum(1 for row in settled_forecasts if _regime_of(row) == "A"),
+                "cohorts": brier_skill_report([
+                    sample
+                    for sample, row in zip(
+                        samples, settled_forecasts, strict=True
+                    )
+                    if _regime_of(row) == "A"
+                ])["cohorts"],
+            },
+            "B": {
+                "label": (
+                    "regime B (feature-snapshot wiring, cohort counts "
+                    "restart from zero at the boundary)"
+                ),
+                "boundary": (
+                    regime_boundary.isoformat()
+                    if regime_boundary is not None
+                    else None
+                ),
+                "n": sum(1 for row in settled_forecasts if _regime_of(row) == "B"),
+                "cohorts": brier_skill_report([
+                    sample
+                    for sample, row in zip(
+                        samples, settled_forecasts, strict=True
+                    )
+                    if _regime_of(row) == "B"
+                ])["cohorts"],
+            },
+        },
     }

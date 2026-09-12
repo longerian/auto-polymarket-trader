@@ -1278,6 +1278,30 @@ class CodexTraderApp:
                 finally:
                     done.set()
 
+        def _t24_feature_snapshot_provider(candidate, at):
+            # #126 Phase D: lazy per-candidate warehouse access for the
+            # FootballFeatureSnapshotV1 build+persist. Live-DB
+            # protection comes from FootballWarehouse.open()'s
+            # guard_live_football_db for every caller (no test-mode
+            # branch here); a missing/empty
+            # warehouse resolves fail-closed inside the builder
+            # ("build_failed:*"), never raising past the delegation.
+            def _provider():
+                from trader.football.research_wiring import (
+                    build_candidate_feature_snapshot,
+                )
+                from trader.football.warehouse import FootballWarehouse
+
+                warehouse = FootballWarehouse.open()
+                try:
+                    return build_candidate_feature_snapshot(
+                        warehouse, candidate, now=at
+                    )
+                finally:
+                    warehouse.close()
+
+            return _provider
+
         records_by_key: dict[str, object] = {}
         worker_error: BaseException | None = None
 
@@ -1298,6 +1322,20 @@ class CodexTraderApp:
                 # envelope; default OFF keeps the v1 envelope.
                 research_contract=(
                     "v2" if self.config.strategy_v2.enabled else "v1"
+                ),
+                # #126 Phase D: default-OFF feature-snapshot wiring into
+                # the research input. The provider opens the football
+                # warehouse lazily, per candidate, and is itself
+                # fail-closed — a build failure degrades the delegation
+                # (no feature block) and never blocks it.
+                feature_snapshot_provider=(
+                    self._t24_feature_snapshot_provider(candidate, now)
+                    if getattr(
+                        self.config.strategy_v2,
+                        "feature_snapshot_in_research",
+                        False,
+                    )
+                    else None
                 ),
             )
 
