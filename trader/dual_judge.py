@@ -653,6 +653,62 @@ def load_judge_template() -> str:
     return template_path.read_text(encoding="utf-8")
 
 
+# ---------------------------------------------------------------------------
+# Blind packet structural integrity gate (2026-09-12 #evolve 刷屏事故)
+# ---------------------------------------------------------------------------
+
+def validate_blind_packet_md(
+    blind_md: str,
+    *,
+    case_id: str,
+    judge_id: str,
+    cutoff_at: str,
+) -> None:
+    """Fail-closed structural integrity gate for a formatted blind packet.
+
+    Detects the corruption family observed on 2026-09-12 (#evolve spam
+    incident): multi-document concatenation (several conflicting versions of
+    the same packet spliced together), header truncation, and unbalanced
+    code fences.  A corrupted packet must NEVER be spawned to a judge —
+    judges locked into reading garbage degenerate into loops and leak
+    transcripts into delivery channels.
+
+    Raises ``ValueError`` with a stable reason prefix on any violation.
+    """
+    reasons: list[str] = []
+
+    if blind_md.count("## Blind Research Packet") != 1:
+        reasons.append(
+            "MULTI_OR_MISSING_PACKET_HEADER: "
+            f"expected exactly 1 '## Blind Research Packet', "
+            f"found {blind_md.count('## Blind Research Packet')}"
+        )
+
+    for field, expected in (
+        ("**Case ID:**", case_id),
+        ("**Judge ID:**", judge_id),
+        ("**Cutoff Time:**", cutoff_at),
+    ):
+        occurrences = blind_md.count(field)
+        if occurrences != 1:
+            reasons.append(
+                f"FIELD_COUNT_MISMATCH: '{field}' appears {occurrences} times "
+                f"(expected 1)"
+            )
+        elif f"{field} {expected}" not in blind_md:
+            reasons.append(f"FIELD_VALUE_MISMATCH: '{field}' value != {expected}")
+
+    fence_count = blind_md.count("```")
+    if fence_count % 2 != 0:
+        reasons.append(
+            f"UNBALANCED_CODE_FENCES: found {fence_count} fence markers "
+            "(truncated/malformed JSON block)"
+        )
+
+    if reasons:
+        raise ValueError("UNJUDGEABLE_PACKET_INTEGRITY: " + "; ".join(reasons))
+
+
 def format_blind_packet_for_prompt(
     case: dict[str, Any], cutoff_at: str, judge_id: str
 ) -> str:

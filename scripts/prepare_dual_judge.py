@@ -65,6 +65,7 @@ from scripts.discover_judge_cases import (  # noqa: E402
 from trader.dual_judge import (  # noqa: E402
     format_blind_packet_for_prompt,
     prepare_blind_packet,
+    validate_blind_packet_md,
 )
 
 # Dedicated isolated judge agent ids (sidecar prompt Step 5b contract).
@@ -161,6 +162,23 @@ def build_judge_task_plan(
                     f"prepare: empty blind packet text for {case_id}/{judge_id}; "
                     "refusing to emit spawn entry (fail-closed)"
                 )
+            # Structural integrity gate (2026-09-12 #evolve spam incident):
+            # concatenated/truncated packets must never reach a judge —
+            # judges fed garbage degenerate and leak transcripts into
+            # delivery channels.  Fail-closed as UNJUDGEABLE, no spawn.
+            try:
+                validate_blind_packet_md(
+                    blind_md,
+                    case_id=case_id,
+                    judge_id=judge_id,
+                    cutoff_at=cutoff_at,
+                )
+            except ValueError as exc:
+                unjudgeable.append({
+                    "case_id": case_id,
+                    "reason": f"UNJUDGEABLE_PACKET_INTEGRITY: {exc}",
+                })
+                break
             spawn.append({
                 "judge_id": judge_id,
                 "agent_id": agent_ids.get(judge_id, judge_id),

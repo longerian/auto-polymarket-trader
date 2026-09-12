@@ -24,6 +24,7 @@ from trader.dual_judge import (
     persist_judge_results,
     prepare_blind_packet,
     run_dual_judge_offline,
+    validate_blind_packet_md,
     validate_judge_output,
 )
 
@@ -449,3 +450,53 @@ def test_production_research_artifact_dual_judge():
     assert result.all_succeeded
     assert len(result.silver) == 1
     assert result.silver[0]["label"] == "CLEAR"
+
+
+# ---------------------------------------------------------------------------
+# Blind packet structural integrity gate (2026-09-12 #evolve spam incident)
+# ---------------------------------------------------------------------------
+
+class TestValidateBlindPacketMd:
+    def _valid_packet(self):
+        return format_blind_packet_for_prompt(_case(), "2026-09-01T00:00:00Z", "judge-a")
+
+    def test_valid_packet_passes(self):
+        md = self._valid_packet()
+        # resolve the case id the packet actually carries
+        from trader.dual_judge import prepare_blind_packet
+        case_id = prepare_blind_packet(_case(), cutoff_at="2026-09-01T00:00:00Z")["id"]
+        validate_blind_packet_md(
+            md, case_id=case_id, judge_id="judge-a", cutoff_at="2026-09-01T00:00:00Z"
+        )
+
+    def test_multi_document_concatenation_rejected(self):
+        md = self._valid_packet()
+        from trader.dual_judge import prepare_blind_packet
+        case_id = prepare_blind_packet(_case(), cutoff_at="2026-09-01T00:00:00Z")["id"]
+        corrupted = md + "\n" + md  # two versions spliced (43.0 vs 50.0 family)
+        with pytest.raises(ValueError, match="UNJUDGEABLE_PACKET_INTEGRITY"):
+            validate_blind_packet_md(
+                corrupted, case_id=case_id, judge_id="judge-a",
+                cutoff_at="2026-09-01T00:00:00Z",
+            )
+
+    def test_unbalanced_fences_rejected(self):
+        md = self._valid_packet()
+        from trader.dual_judge import prepare_blind_packet
+        case_id = prepare_blind_packet(_case(), cutoff_at="2026-09-01T00:00:00Z")["id"]
+        truncated = md[: md.rfind("```")]  # cut inside the JSON block
+        with pytest.raises(ValueError, match="UNBALANCED_CODE_FENCES"):
+            validate_blind_packet_md(
+                truncated, case_id=case_id, judge_id="judge-a",
+                cutoff_at="2026-09-01T00:00:00Z",
+            )
+
+    def test_cutoff_value_mismatch_rejected(self):
+        md = self._valid_packet()
+        from trader.dual_judge import prepare_blind_packet
+        case_id = prepare_blind_packet(_case(), cutoff_at="2026-09-01T00:00:00Z")["id"]
+        with pytest.raises(ValueError, match="FIELD_VALUE_MISMATCH"):
+            validate_blind_packet_md(
+                md, case_id=case_id, judge_id="judge-a",
+                cutoff_at="2026-09-08T16:30:00Z",
+            )

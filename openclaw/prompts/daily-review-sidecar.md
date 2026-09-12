@@ -73,6 +73,7 @@
     b2. **Blind packet 传递契约（强制，2026-09-07 修复 #142 故障形态二）**：blind packet 内容必须通过 `sessions_spawn` 的 `attachments` 参数（`[{name: "blind-packet.md", content: <plan 里 blind_packet_md 全文>}]`）直接内联传给 judge subagent，task 消息中同时附上 packet 全文。**禁止任何磁盘路径中转**（包括但不限于 `/tmp/tmp-blind*.md`、workspace 路径、repo 内文件路径）——judge agent 的 tools policy 禁 exec/read，无法主动读文件；且 /tmp 不跨会话/沙箱共享（2026-09-06 run 双 judge 读取失败根因），spawn 前写盘即等于传空气。spawn 前必须自检 attachments 非空且 content 含 evidence 条目，空 packet 走 a2 fail-closed 不 spawn（prepare 已剔除空 packet，此处为执行侧兜底）
     a2. **零保留 evidence 门控（fail-closed）**：blind packet 过滤后 evidence 为空的 case 是 UNJUDGEABLE——不 spawn、不重试，reason 已由 prepare 记入 plan 的 unjudgeable 列表（Python `run_dual_judge_offline` 在 finalize 侧同样强制）
     - **Judge identity binding**：judge_id 由 plan / judge agent id 外部指定，不允许 model 自由设定；judge 输出按 case 归拢为 inputs（每条：case_id、judge_id、output、provenance{session_key/run_id/model}，provenance 取自 spawn 的 session/run 元数据，非模型自报）
+    - **Judge spawn 投递闸门（2026-09-12 #evolve 刷屏事故，最高优先级强制）**：judge subagent 一律 `mode:"run"` spawn，**禁止 `thread:true` / 任何频道绑定投递**（judge 会话不是频道参与者，它的 transcript 绝不允许流进任何 Discord 频道）；judge 的退化输出/重复片段/读取失败重试过程**全部静默丢弃**，编排器不得转发、不得摘要、不得逐条复述任何 judge 中间产物。本 run 最终投递到频道的消息只有两类：① finalize CLI stdout 的 delivery bundle（composer 渲染）② 本 run 自己的状态汇总；出现多条连发、内容含 `【turns` / 重复 `(略)` / judge 推理链片段时，立即停止发送并收口为一条错误摘要。
   - **Step 3 — finalize（确定性）**：
     .venv/bin/python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
 
