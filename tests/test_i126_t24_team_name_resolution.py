@@ -162,6 +162,34 @@ class TestFailClosed:
         finally:
             wh.close()
 
+    def test_ambiguous_pairing_fails_closed_valueerror(
+            self, tmp_path):
+        # two distinct fixtures for the SAME pairing inside the
+        # 36h window (e.g. league + cup double header) must raise
+        # ValueError(fixture_ambiguous) — never silently pick one
+        wh = _seed_warehouse(tmp_path)
+        try:
+            wh.upsert_fixture(
+                "fx-esp-1-2026-27-celta-vs-malaga-cup",
+                "esp.1", "2026-09-13T11:00:00+00:00",
+                "celta", "malaga",
+                provider="football-data",
+                provider_fixture_id=(
+                    "2026-09-13-celta-malaga-cup"),
+                provider_observed_at=NOW,
+                now=NOW,
+                season="2026-27",
+                occurrence_key="cup",
+            )
+            with pytest.raises(ValueError, match="fixture_ambiguous"):
+                resolve_fixture_for_candidate(
+                    wh,
+                    _candidate("RC Celta de Vigo", "Málaga CF",
+                               "2026-09-13T11:00:00+00:00"),
+                )
+        finally:
+            wh.close()
+
     def test_kickoff_outside_window_still_unresolved(self, tmp_path):
         wh = _seed_warehouse(tmp_path)
         try:
