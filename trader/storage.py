@@ -824,18 +824,18 @@ class Storage:
         hold an unexplained rejection.
         """
         with self.transaction() as conn:
+            row = event.to_row()
+            row["created_at"] = _normalize_timestamp(created_at)
             conn.execute(
                 """
                 INSERT INTO evolution_events(
                     parent_revision, child_revision, mutation_description,
                     proposer_trace_id, fitness_before, fitness_after,
-                    accepted, rejection_reason, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    accepted, rejection_reason, variant_content_key,
+                    created_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
-                (
-                    *event.to_row().values(),
-                    _normalize_timestamp(created_at),
-                ),
+                tuple(row.values()),
             )
 
     def evolution_event_count(self) -> int:
@@ -859,6 +859,26 @@ class Storage:
         sql += " ORDER BY id"
         rows = self.conn.execute(sql, params).fetchall()
         return tuple(dict(row) for row in rows)
+
+    def latest_rejected_evolution_event_by_content_key(
+        self, variant_content_key: str
+    ) -> dict[str, Any] | None:
+        """Latest rejected event with this content key (SQL pushdown).
+
+        PR #180 review P2-4: rejection-history dedup lookup keyed on
+        the mutation's *content* (parent_revision + variant hash) via
+        an indexed partial index, instead of fetching every rejected
+        row and string-comparing descriptions in Python.
+        """
+        row = self.conn.execute(
+            """
+            SELECT * FROM evolution_events
+            WHERE accepted = 0 AND variant_content_key = ?
+            ORDER BY id DESC LIMIT 1
+            """,
+            (variant_content_key,),
+        ).fetchone()
+        return dict(row) if row else None
 
 
     def unresolved_markets(

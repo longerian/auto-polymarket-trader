@@ -9,12 +9,13 @@ from trader.strategy_versions import (
     strategy_code_revision,
 )
 
-CURRENT_SCHEMA_VERSION = 5
+CURRENT_SCHEMA_VERSION = 6
 STRATEGY_VERSIONING_MIGRATION = (1, "strategy-versioning")
 OPERATIONS_LAYER_MIGRATION = (2, "operations-layer")
 EXTERNAL_FILLS_MIGRATION = (3, "external-fills")
 TOKEN_RECONCILIATION_MIGRATION = (4, "token-cash-reconciliation")
 EVOLUTION_EVENTS_MIGRATION = (5, "evolution-events")
+EVOLUTION_CONTENT_DEDUP_MIGRATION = (6, "evolution-content-dedup")
 
 STRATEGY_COLUMNS = {
     "strategy_definition_id": (
@@ -57,6 +58,8 @@ def apply_migrations(
         _record_migration(conn, TOKEN_RECONCILIATION_MIGRATION)
         _create_evolution_events_table(conn)
         _record_migration(conn, EVOLUTION_EVENTS_MIGRATION)
+        _add_missing_evolution_content_key_column(conn)
+        _record_migration(conn, EVOLUTION_CONTENT_DEDUP_MIGRATION)
         _add_missing_network_retry_columns(conn)
         conn.commit()
     except BaseException:
@@ -305,6 +308,7 @@ def _create_evolution_events_table(conn: sqlite3.Connection) -> None:
           accepted INTEGER NOT NULL CHECK(accepted IN (0,1)),
           rejection_reason TEXT,
           created_at TEXT NOT NULL,
+          variant_content_key TEXT,
           -- R1 (Kimi review): mirror the schema.sql DB-level invariant
           -- so raw SQL writes cannot persist unexplained rejections.
           CHECK (accepted = 1 OR rejection_reason IS NOT NULL)
@@ -315,6 +319,37 @@ def _create_evolution_events_table(conn: sqlite3.Connection) -> None:
         """
         CREATE INDEX IF NOT EXISTS idx_evolution_events_child
         ON evolution_events(child_revision)
+        """
+    )
+
+
+def _add_missing_evolution_content_key_column(
+    conn: sqlite3.Connection,
+) -> None:
+    """PR #180 review P2-4: content-level rejection dedup key.
+
+    ``evolution_events.variant_content_key`` stores a hash of
+    (parent_revision, variant content) so rejection-history dedup can
+    be pushed down as an indexed SQL lookup keyed on the mutation's
+    *content* (issue #107) instead of exact description strings.
+    Additive + idempotent: legacy NULL rows simply never match a
+    content-key dedup query, preserving pre-existing semantics for
+    old data.
+    """
+    existing = {
+        row[1]
+        for row in conn.execute("PRAGMA table_info(evolution_events)").fetchall()
+    }
+    if not existing:
+        return
+    if "variant_content_key" not in existing:
+        conn.execute(
+            "ALTER TABLE evolution_events ADD COLUMN variant_content_key TEXT"
+        )
+    conn.execute(
+        """
+        CREATE INDEX IF NOT EXISTS idx_evolution_events_content_key
+        ON evolution_events(variant_content_key) WHERE accepted = 0
         """
     )
 

@@ -276,6 +276,7 @@ CREATE TABLE IF NOT EXISTS evolution_events (
   accepted INTEGER NOT NULL CHECK(accepted IN (0,1)),
   rejection_reason TEXT,
   created_at TEXT NOT NULL,
+  variant_content_key TEXT,
   -- R1 (Kimi review): DB-level invariant — a rejected event MUST carry
   -- a reason, so a raw SQL write bypassing EvolutionEvent cannot
   -- persist an unexplained rejection.
@@ -283,3 +284,8 @@ CREATE TABLE IF NOT EXISTS evolution_events (
 );
 CREATE INDEX IF NOT EXISTS idx_evolution_events_child
   ON evolution_events(child_revision);
+-- PR #180 review P2-4: indexed content-level rejection dedup key
+-- (hash of parent_revision + variant content; description is only a
+-- human-readable supplement).
+CREATE INDEX IF NOT EXISTS idx_evolution_events_content_key
+  ON evolution_events(variant_content_key) WHERE accepted = 0;

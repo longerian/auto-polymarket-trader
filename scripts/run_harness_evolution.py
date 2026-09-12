@@ -89,31 +89,51 @@ def main() -> int:
     storage = Storage.open(resolve_db_path(args.db))
     try:
         storage.initialize()
+        # PR #180 review P3-7: no hardcoded enabled=True — pass the
+        # sentinel path through and let the loop decide for itself,
+        # eliminating the TOCTOU window between the CLI check above
+        # (messaging only) and the loop's write gate.
         loop = HarnessEvolutionLoop(
             storage,
             min_improvement=args.min_improvement,
-            enabled=True,
+            sentinel=args.sentinel,
         )
         outcomes = []
         for item in raw:
-            proposal = HarnessProposal(
-                target=str(item["target"]),
-                mutation_description=str(item["mutation_description"]),
-                child_variant=item.get("child_variant"),
-                proposer_trace_id=item.get("proposer_trace_id"),
-                fitness_before=item.get("fitness_before"),
-                fitness_after=item.get("fitness_after"),
-            )
-            outcome = loop.run_proposal(proposal)
-            outcomes.append(
-                {
-                    "status": outcome.status,
-                    "child_revision": outcome.child_revision,
-                    "rejection_reason": (
-                        outcome.event.rejection_reason if outcome.event else None
-                    ),
-                }
-            )
+            # PR #180 review P2-2: per-proposal isolation — one broken
+            # proposal (missing key, unexpected loop error) must not
+            # abort the remaining proposals.
+            try:
+                proposal = HarnessProposal(
+                    target=str(item["target"]),
+                    mutation_description=str(item["mutation_description"]),
+                    child_variant=item.get("child_variant"),
+                    proposer_trace_id=item.get("proposer_trace_id"),
+                    fitness_before=item.get("fitness_before"),
+                    fitness_after=item.get("fitness_after"),
+                )
+                outcome = loop.run_proposal(proposal)
+                outcomes.append(
+                    {
+                        "status": outcome.status,
+                        "child_revision": outcome.child_revision,
+                        "rejection_reason": (
+                            outcome.event.rejection_reason
+                            if outcome.event
+                            else None
+                        ),
+                    }
+                )
+            except Exception as exc:  # noqa: BLE001 - isolate one item
+                outcomes.append(
+                    {
+                        "status": "error",
+                        "child_revision": None,
+                        "rejection_reason": (
+                            f"proposal processing error: {exc!r}"
+                        ),
+                    }
+                )
         print(json.dumps({"harness_evolution": {"status": "ran", "outcomes": outcomes}}, indent=2))
         return 0
     finally:
