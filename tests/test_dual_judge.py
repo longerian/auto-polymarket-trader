@@ -549,9 +549,10 @@ def test_prepare_packet_integrity_failure_excludes_case_from_ready(monkeypatch):
     unj = plan["unjudgeable"][0]
     assert unj["case_id"] == "match-1-t2"
     assert unj["reason"].startswith("UNJUDGEABLE_PACKET_INTEGRITY")
-    # No half-spawn leak into any spawn list.
+    # No half-spawn leak: every ready case must carry the COMPLETE judge
+    # pair (a half-populated spawn list must never survive to the plan).
     for c in plan["cases"]:
-        for sp in c["spawn"]:
-            assert sp["judge_id"] == "judge-b" or sp["judge_id"] == "judge-a"
+        assert sorted(sp["judge_id"] for sp in c["spawn"]) == ["judge-a", "judge-b"]
+    assert plan["counts"]["ready"] + plan["counts"]["unjudgeable"] == 1
     # Determinism guard: reason embeds the specific structural cause.
     assert "MULTI_OR_MISSING_PACKET_HEADER" in unj["reason"]
