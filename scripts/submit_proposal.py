@@ -327,6 +327,11 @@ def submit_proposal(
         rb_fp = evolution_review.get("researchbench_fingerprint")
         if rb_fp:
             record_artifact_seen("researchbench", rb_fp)
+        # Issue #183: close the anti-spam loop for hindsight patterns too —
+        # the same missing-signal fingerprint must not re-trigger.
+        hin_fp = evolution_review.get("hindsight_pattern_fingerprint")
+        if hin_fp:
+            record_artifact_seen("hindsight_pattern", hin_fp)
     except Exception as exc:
         # Artifact marking failure should not block, but must be visible
         if watermark_warning is None:
