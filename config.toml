@@ -93,4 +93,7 @@ enabled = true
 # #126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs
 # (regime B marker + cohort recount). DEFAULT OFF — production flip is
 # an explicit user ruling; build failures degrade, never block.
-feature_snapshot_in_research = false
+feature_snapshot_in_research = true
+# 固化 boundary：research regime B 生效时刻（UTC）。首个含特征快照的
+# T-24 扫描从此时起；head-to-head 据此分段，B 段 cohort 从零重计。
+research_regime_b_effective = "2026-09-12T07:15:00+00:00"

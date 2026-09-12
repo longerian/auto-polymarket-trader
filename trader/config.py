@@ -255,6 +255,12 @@ class StrategyV2Config(BaseModel):
     # Snapshot build failures NEVER block a delegation (fail-closed,
     # recorded as feature_snapshot_status="build_failed:<reason>").
     feature_snapshot_in_research: bool = False
+    # #126 Phase D: the UTC instant research regime B became
+    # effective (feature_snapshot_in_research flipped ON at/after
+    # this instant). REPORTING-ONLY provenance: the head-to-head
+    # report segments cohorts at this boundary and recounts regime-B
+    # samples from zero; None keeps every sample in regime A.
+    research_regime_b_effective: str | None = None
 
 
 def strategy_v2_config_revision(v2_config: StrategyV2Config) -> str:

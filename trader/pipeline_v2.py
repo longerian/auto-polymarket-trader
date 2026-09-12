@@ -532,7 +532,25 @@ class StrategyV2SettlementHook:
         if self.storage is not None:
             from trader.promotion_metrics_v2 import head_to_head_report
 
-            report = head_to_head_report(self.storage, self.ledgers)
+            # #126 Phase D (review P3-2 fix): the regime boundary is
+            # 固化 in config (research_regime_b_effective) — the
+            # report segments regime-A legacy vs regime-B cohorts at
+            # that instant instead of defaulting everything to A.
+            boundary_raw = getattr(
+                self.config.strategy_v2,
+                "research_regime_b_effective",
+                None,
+            )
+            regime_boundary = (
+                datetime.fromisoformat(boundary_raw)
+                if boundary_raw
+                else None
+            )
+            report = head_to_head_report(
+                self.storage,
+                self.ledgers,
+                regime_boundary=regime_boundary,
+            )
             path = self.ledgers.path.with_name("head-to-head.json")
             tmp = path.with_suffix(".json.tmp")
             tmp.write_text(
