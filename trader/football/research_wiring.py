@@ -36,6 +36,7 @@ from trader.football.features import (
     persist_feature_snapshot_v1,
 )
 from trader.football.identity import canonical_team_id
+from trader.football.team_aliases import resolve_display_team
 from trader.football.warehouse import FeatureSnapshotDriftError
 
 #: input_refs entry type for a FootballFeatureSnapshotV1 reference.
@@ -70,6 +71,38 @@ FIXTURE_MATCH_WINDOW = timedelta(hours=36)
 BUILD_FAILED_PREFIX = "build_failed:"
 
 
+def _resolve_canonical_team_id(warehouse, display_name: str) -> str:
+    """Display name (e.g. Polymarket's "RC Celta de Vigo") →
+    warehouse canonical team id (e.g. ``celta``).
+
+    Two-step, fail-closed, NEVER fuzzy:
+
+    1. naive slug — if the identity slug of the display name IS a
+       warehouse canonical team id (``Celta`` → ``celta``), use it;
+    2. curated alias-group resolution against the warehouse ``teams``
+       table names (shared table with the api-football cold-start,
+       ``trader.football.team_aliases``) — exactly one 100-score match
+       wins; zero ⇒ ``LookupError``, several ⇒ ``ValueError``.
+
+    Read through the warehouse connection (existing API surface) —
+    no hardcoded DB path in the resolver.
+    """
+    slug = canonical_team_id(display_name)
+    row = warehouse.conn.execute(
+        "SELECT canonical_team_id FROM teams WHERE canonical_team_id = ?",
+        (slug,),
+    ).fetchone()
+    if row is not None:
+        return str(row[0])
+    teams = [
+        (str(r[0]), str(r[1]))
+        for r in warehouse.conn.execute(
+            "SELECT canonical_team_id, name FROM teams"
+        ).fetchall()
+    ]
+    return resolve_display_team(display_name, teams)
+
+
 def resolve_fixture_for_candidate(
     warehouse,
     candidate,
@@ -80,15 +113,21 @@ def resolve_fixture_for_candidate(
 
     The market candidate carries display team names + a kickoff, never
     a canonical fixture id, so resolution is by (canonical home team,
-    canonical away team, kickoff proximity). Fail-closed ambiguity:
+    canonical away team, kickoff proximity). Display names that do not
+    slug-match a warehouse team id ("RC Celta de Vigo", "Manchester
+    United FC", ...) are resolved through the curated alias groups
+    (issue #126 — 2026-09-12 run went 8/8 ``fixture_unresolved`` on
+    exactly this gap). Fail-closed ambiguity:
 
     - no fixture row for the pairing → ``LookupError`` (unresolved)
+    - team name unresolvable → ``LookupError`` (fail-closed, no
+      fuzzy fallback)
     - no kickoff revision visible → ``LookupError``
     - multiple fixtures in the window (e.g. a double header) →
       ``ValueError`` (ambiguous — never silently pick one)
     """
-    home_id = canonical_team_id(candidate.home_team)
-    away_id = canonical_team_id(candidate.away_team)
+    home_id = _resolve_canonical_team_id(warehouse, candidate.home_team)
+    away_id = _resolve_canonical_team_id(warehouse, candidate.away_team)
     rows = warehouse.conn.execute(
         """
         SELECT canonical_fixture_id FROM fixtures
