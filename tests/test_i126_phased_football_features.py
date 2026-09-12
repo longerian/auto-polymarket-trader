@@ -374,6 +374,60 @@ def test_injuries_counts_per_side(tmp_path):
     wh.close()
 
 
+def test_injuries_unavailable_never_fabricates_zero(tmp_path):
+    # Review P1: a degradation row (unavailable, value_json=None)
+    # must yield nulls + explicit reason — never a fabricated 0/0/0.
+    wh = _seed(tmp_path)
+    _obs(
+        wh, entity_type="fixture", entity_id=FX, feature_key="injuries",
+        observed_at="2026-03-15T10:00:00+00:00",
+        provider="api-football", status="unavailable",
+        value_json=None,
+    )
+    payload = build_feature_snapshot_v1(
+        wh, fixture_id=FX, decision_at=DECISION
+    )
+    injuries = payload["injuries"]
+    assert injuries["home_count"] is None
+    assert injuries["away_count"] is None
+    assert injuries["unattributed_count"] is None
+    assert injuries["reason"] == (
+        "injuries_observation_not_fresh_at_decision_at:unavailable"
+    )
+    wh.close()
+
+
+def test_injuries_fresh_then_unavailable_does_not_rollback(tmp_path):
+    # Review P1: a later degradation row must not overwrite earlier
+    # fresh injury counts with fabricated zeros.
+    wh = _seed(tmp_path)
+    _obs(
+        wh, entity_type="fixture", entity_id=FX, feature_key="injuries",
+        observed_at="2026-03-14T10:00:00+00:00",
+        provider="api-football",
+        value_json=canonical_json(
+            [{"player": "A", "team": "Arsenal"}]
+        ),
+    )
+    _obs(
+        wh, entity_type="fixture", entity_id=FX, feature_key="injuries",
+        observed_at="2026-03-15T10:00:00+00:00",
+        provider="api-football", status="unavailable",
+        value_json=None,
+    )
+    payload = build_feature_snapshot_v1(
+        wh, fixture_id=FX, decision_at=DECISION
+    )
+    injuries = payload["injuries"]
+    # latest visible row is the degradation row -> explicit nulls,
+    # NOT home_count=0 pretending the injury vanished
+    assert injuries["home_count"] is None
+    assert injuries["reason"].startswith(
+        "injuries_observation_not_fresh_at_decision_at:"
+    )
+    wh.close()
+
+
 def test_injuries_missing_is_null_with_reason(tmp_path):
     wh = _seed(tmp_path)
     payload = build_feature_snapshot_v1(
@@ -383,6 +437,26 @@ def test_injuries_missing_is_null_with_reason(tmp_path):
     assert payload["injuries"]["reason"] == (
         "no_injuries_observation_visible_at_decision_at"
     )
+    wh.close()
+
+
+def test_lineups_fetch_failed_is_not_disguised_as_unpublished(tmp_path):
+    # Review P2-1: a transport failure is not a "checked, not yet
+    # published" probe — it must surface as nulls + explicit reason.
+    wh = _seed(tmp_path)
+    _obs(
+        wh, entity_type="fixture", entity_id=FX, feature_key="lineups",
+        observed_at="2026-03-15T10:00:00+00:00",
+        provider="api-football", status="fetch_failed",
+        value_json=None,
+    )
+    payload = build_feature_snapshot_v1(
+        wh, fixture_id=FX, decision_at=DECISION
+    )
+    lineups = payload["lineups"]
+    assert lineups["home_published"] is None
+    assert lineups["away_published"] is None
+    assert lineups["reason"] == "lineups_fetch_failed_at_decision_at"
     wh.close()
 
 

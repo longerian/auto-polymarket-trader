@@ -118,8 +118,11 @@ def _elo_source_breakpoints(history: list[dict]) -> list[dict]:
     order; every adjacent pair with a different provider yields one
     breakpoint ``{"observed_at", "from", "to"}``. Ties on observed_at
     keep the insertion order from the query (deterministic). Only the
-    two legal elo-lane providers participate; any other provider
-    value is passed through verbatim (fail-visible, not guessed).
+    two legal elo-lane providers participate; other provider values
+    are filtered out upstream (silently, by the caller's provider
+    allow-list) — this function documents that behavior rather than
+    raising: an unknown provider is treated as out-of-lane, not an
+    error.
     """
     breakpoints: list[dict] = []
     previous: str | None = None
@@ -301,6 +304,21 @@ def _injuries_feature(
             "observed_at": None,
             "reason": "no_injuries_observation_visible_at_decision_at",
         }
+    # Review P1: degradation rows (unavailable / fetch_failed) carry
+    # value_json=None. Reading them as 0/0/0 would fabricate "no
+    # injuries" AND silently overwrite earlier fresh data. Fail to
+    # explicit nulls + reason instead.
+    if obs["source_status"] != "fresh" or obs["value_json"] is None:
+        return {
+            "home_count": None,
+            "away_count": None,
+            "unattributed_count": None,
+            "observed_at": obs["observed_at"],
+            "reason": (
+                "injuries_observation_not_fresh_at_decision_at:"
+                f"{obs['source_status']}"
+            ),
+        }
     records: list[dict] = []
     if obs["value_json"] is not None:
         try:
@@ -346,6 +364,17 @@ def _lineups_feature(
             "away_published": None,
             "observed_at": None,
             "reason": "no_lineups_observation_visible_at_decision_at",
+        }
+    # Review P2-1: fetch_failed is a transport failure, not a
+    # "checked, not yet published" probe — do not disguise it as
+    # published=False. unavailable stays the legitimate pre-publication
+    # signal (published=False, reason=None).
+    if obs["source_status"] == "fetch_failed":
+        return {
+            "home_published": None,
+            "away_published": None,
+            "observed_at": obs["observed_at"],
+            "reason": "lineups_fetch_failed_at_decision_at",
         }
     published = (
         obs["source_status"] == "fresh" and obs["value_json"] is not None
@@ -400,6 +429,12 @@ def build_feature_snapshot_v1(
     payload with ``payload_hash`` nulled). Same inputs => identical
     bytes => identical hash. Missing-but-checkable features are
     null + reason; nothing is fabricated.
+
+    Known rebuild-drift boundary (accepted, fail-closed): recent-form
+    ordering and team-name attribution read the fixtures/teams tables'
+    CURRENT revisions, not PIT revisions; a post-decision reschedule,
+    side flip, or rename changes rebuild output and raises
+    FeatureSnapshotDriftError rather than silently diverging.
     """
     fixture = warehouse.get_fixture(fixture_id)
     if fixture is None:

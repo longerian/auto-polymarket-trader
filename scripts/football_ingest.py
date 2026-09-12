@@ -266,6 +266,18 @@ def main(argv: list[str] | None = None) -> int:
                 f"bad --build-features {args.build_features!r}; expected "
                 "FIXTURE_ID=DECISION_AT"
             )
+        # Review P3-3: fail fast with a readable message on a
+        # malformed decision timestamp instead of a deep error from
+        # canonical_utc inside the snapshot builder.
+        from trader.football.snapshot import canonical_utc
+        try:
+            canonical_utc(instant.strip())
+        except (ValueError, TypeError) as exc:
+            parser.error(
+                f"bad DECISION_AT {instant.strip()!r} in --build-features: "
+                f"{exc} (expected ISO-8601 instant, e.g. "
+                "2026-03-15T11:00:00+00:00)"
+            )
         payload = build_feature_snapshot_v1(
             warehouse,
             fixture_id=target.strip(),
