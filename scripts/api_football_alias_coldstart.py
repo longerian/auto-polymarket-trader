@@ -389,7 +389,12 @@ def _write_review_report(
 def _default_coldstart_ledger_path(ledger: QuotaLedger) -> Path:
     """Sibling file next to the shared ledger — cold-start's OWN
     daily spend counter, so COLDSTART_DAILY_CAP is not eaten by the
-    ops crons' usage of the shared 100/day ledger (review P1-1)."""
+    ops crons' usage of the shared 100/day ledger (review P1-1).
+
+    NOTE (review r2 P3-3): the own cap is keyed to the shared
+    ledger's PATH — ops and this script must point --quota-ledger-
+    path at the same file (the default does) or the own-cap splits
+    per file. """
     return Path(ledger.path).parent / "api_football_coldstart_quota.json"
 
 
@@ -415,12 +420,26 @@ def _coldstart_fetch(
     coldstart_ledger: QuotaLedger,
     fetch=None,
 ) -> bytes:
-    """Reserve on BOTH ledgers before network: own ledger first
-    (cheap cap enforcement), then the shared provider ledger."""
+    """Reserve on BOTH ledgers before network.
+
+    Review r2 P2-1: the shared ledger is re-checked BEFORE the own
+    reserve, so a shared-exhausted day burns at most ONE own slot
+    (the TOCTOU window between check and reserve), never one per
+    planned request; runners additionally break on exhaustion."""
+    if ledger.used_today() >= ledger.limit:
+        raise ApiFootballQuotaExhaustedError(
+            "shared api-football quota exhausted (pre-check)"
+        )
     coldstart_ledger.reserve()
-    return api_football_fetch(
-        url, api_key=api_key, ledger=ledger, fetch=fetch
-    )
+    try:
+        return api_football_fetch(
+            url, api_key=api_key, ledger=ledger, fetch=fetch
+        )
+    except ApiFootballQuotaExhaustedError:
+        # shared reserve failed after own was spent — burn that own
+        # slot conservatively (over-count, never under-count) but do
+        # not let the caller loop on to repeat the pattern.
+        raise
 
 
 def run_teams_coldstart(
@@ -441,9 +460,6 @@ def run_teams_coldstart(
     leagues = dict(scope or BIG_FIVE_LEAGUE_IDS)
     season_label = season_label or _default_season_label(now)
     season = _season_to_api(season_label)
-    coldstart_ledger = QuotaLedger(
-        _default_coldstart_ledger_path(ledger), limit=daily_cap, now=now
-    )
 
     plan: list[tuple[str, int, list[tuple[str, str]]]] = []
     for comp_id, league_id in sorted(leagues.items()):
@@ -477,6 +493,12 @@ def run_teams_coldstart(
         summary.status = "unavailable:api-key-missing"
         return summary
 
+    # review r2 P3-1: own ledger constructed AFTER the dry-run early
+    # return so a dry-run has zero filesystem side effects.
+    coldstart_ledger = QuotaLedger(
+        _default_coldstart_ledger_path(ledger), limit=daily_cap, now=now
+    )
+
     remaining = _remaining_budget(ledger, coldstart_ledger, daily_cap)
     if summary.requests_planned > min(remaining, tier_limit):
         # Fail-closed budget precheck: a run that cannot complete
@@ -502,8 +524,11 @@ def run_teams_coldstart(
                 fetch=fetch,
             )
         except ApiFootballQuotaExhaustedError:
+            # review r2 P2-1: break, never continue — each retry of a
+            # shared-exhausted day would burn one own-ledger slot for
+            # zero requests.
             summary.skipped_budget += 1
-            continue
+            break
         summary.requests_made += 1
         envelope = parse_api_football_payload(payload)
         for item in envelope["response"]:
@@ -639,9 +664,6 @@ def run_fixtures_coldstart(
     leagues = dict(scope or BIG_FIVE_LEAGUE_IDS)
     season_label = season_label or _default_season_label(now)
     season = _season_to_api(season_label)
-    coldstart_ledger = QuotaLedger(
-        _default_coldstart_ledger_path(ledger), limit=daily_cap, now=now
-    )
 
     start = datetime.fromisoformat(canonical_utc(now))
     horizon = start + timedelta(days=window_days)
@@ -709,6 +731,12 @@ def run_fixtures_coldstart(
         summary.status = "unavailable:api-key-missing"
         return summary
 
+    # review r2 P3-1: own ledger constructed AFTER the dry-run early
+    # return so a dry-run has zero filesystem side effects.
+    coldstart_ledger = QuotaLedger(
+        _default_coldstart_ledger_path(ledger), limit=daily_cap, now=now
+    )
+
     remaining = _remaining_budget(ledger, coldstart_ledger, daily_cap)
     if summary.requests_planned > min(remaining, tier_limit):
         summary.status = "skipped:insufficient-budget"
@@ -738,8 +766,9 @@ def run_fixtures_coldstart(
                 fetch=fetch,
             )
         except ApiFootballQuotaExhaustedError:
+            # review r2 P2-1: see run_teams_coldstart.
             summary.skipped_budget += len(fixtures)
-            continue
+            break
         summary.requests_made += 1
         envelope = parse_api_football_payload(payload)
         provider_fixtures = [

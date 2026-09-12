@@ -657,3 +657,42 @@ class TestReviewRound1:
             season_label="2025-26",
         )
         assert s1.report_path != s2.report_path
+
+    def test_midrun_quota_exhaustion_reports_partial(self, wh, tmp_path):
+        # r2 P3-2: a mid-run ApiFootballQuotaExhaustedError must
+        # surface as status=partial:quota-exhausted (not silent ok),
+        # stop the loop (break, not continue), and burn at most one
+        # own-ledger slot on the failed iteration.
+        from trader.football.providers.api_football import (
+            ApiFootballQuotaExhaustedError,
+        )
+
+        class HalfExhaustedTransport:
+            """1st league OK, 2nd raises (simulates shared ledger
+            exhausted mid-run), 3rd+ must never be called."""
+
+            def __init__(self):
+                self.calls = 0
+
+            def __call__(self, url, headers):
+                self.calls += 1
+                if self.calls >= 2:
+                    raise ApiFootballQuotaExhaustedError("boom")
+                return _teams_payload([])
+
+        transport = HalfExhaustedTransport()
+        summary = coldstart.run_teams_coldstart(
+            wh, now=NOW, api_key="k",
+            ledger=QuotaLedger(tmp_path / "quota.json", now=NOW),
+            report_dir=tmp_path / "reports", fetch=transport,
+            season_label="2025-26",
+        )
+        assert summary.status == "partial:quota-exhausted"
+        assert summary.requests_made == 1
+        assert summary.skipped_budget == 1
+        assert transport.calls == 2  # break: third league never hit
+        own = json.loads(
+            (tmp_path / "api_football_coldstart_quota.json").read_text()
+        )
+        # own ledger: 1 success + at most 1 burned failed reserve
+        assert own["days"]["2026-09-12"] in (1, 2)
