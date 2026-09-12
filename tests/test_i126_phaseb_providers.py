@@ -427,6 +427,7 @@ class TestOrchestration:
         report = ingest_free_providers(
             wh, fetched_at=NOW, now=NOW,
             divisions=("E0",), season_label="2025-26",
+            elo_source="clubelo",
             raw_root=tmp_path / "raw", fetch=fetch,
         )
         assert report.any_fetch_failed
@@ -453,6 +454,7 @@ class TestOrchestration:
         report = ingest_free_providers(
             wh, fetched_at=NOW, now=NOW,
             divisions=("E0",), season_label="2025-26",
+            elo_source="clubelo",
             raw_root=tmp_path / "raw", fetch=fetch,
         )
         elo_outcome = report.outcomes[1]
