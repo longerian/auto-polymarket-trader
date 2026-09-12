@@ -37,7 +37,10 @@ from trader.football.providers import (  # noqa: E402
     ingest_free_providers,
 )
 from trader.football.providers.orchestrator import utc_now_iso  # noqa: E402
-from trader.football.warehouse import FootballWarehouse  # noqa: E402
+from trader.football.warehouse import (  # noqa: E402
+    FootballWarehouse,
+    backup_football_database,
+)
 
 
 def resolve_raw_root(db_path: str | Path, raw_dir: str | None = None) -> str:
@@ -116,6 +119,18 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--runs-dir", default="runs")
     parser.add_argument("--run-id", default=None)
+    parser.add_argument(
+        "--no-backup",
+        action="store_true",
+        help="skip the post-ingest timestamped backup (default: backup "
+        "after every run, 14-day rolling retention, mirroring "
+        "trader.db local-backup-only policy, issue #126)",
+    )
+    parser.add_argument(
+        "--backup-dir",
+        default=None,
+        help="backup directory (default: <db parent>/backups)",
+    )
     args = parser.parse_args(argv)
 
     db_path = args.db or os.environ.get(
@@ -181,6 +196,18 @@ def main(argv: list[str] | None = None) -> int:
             print(f"    artifact={result.artifact_path}")
         for note in archive.skipped:
             print(f"  ! {note}")
+
+    if not args.no_backup:
+        backup_dir = Path(
+            args.backup_dir or (Path(db_path).parent / "backups")
+        )
+        backup = backup_football_database(
+            Path(db_path), backup_dir
+        )
+        print(
+            f"football db backup: {backup.destination.name} "
+            f"({backup.bytes_copied} bytes, pruned={backup.pruned})"
+        )
 
     warehouse.close()
     return 0
