@@ -861,6 +861,20 @@ contracted (03B2/03C, then 03C's OpenClaw adapter). Standard library
 only, no V2 imports/wiring: behavior change is the new isolated
 application API alone, and production behavior is unchanged.
 
+V3-03C1 implements the first concrete backend adapter while preserving that
+kernel boundary: `trader/agents/backends/openclaw.py` renders an immutable
+`AgentTask` into a versioned bounded canonical OpenClaw request, invokes one
+exact injected typed transport/session-runner port exactly once, and strictly
+decodes its untrusted response into the existing `AgentResult`. It returns only
+opaque transport-staged output/evidence references; it performs no artifact
+read/write/move/promotion, persistence, replay, retry, scheduling, domain
+transition, or trading action. The real CLI/network/session/filesystem
+transport and production composition root remain absent; hermetic fakes prove
+the minimal `AgentTask -> OpenClawBackend -> AgentGateway` accepted/rejected
+vertical. The exact contract and incident/L-001/L-008/L-009 mapping live in
+`v3-03c1-openclaw-backend-plan.md`. Behavior change is additive isolated API;
+production behavior remains unchanged before V3-10.
+
 ### 4.6 Runtime adapter
 
 Proposed package: `trader/runtime/` with `prefect_adapter.py` and flow modules.

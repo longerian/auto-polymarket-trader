@@ -1380,6 +1380,42 @@ Behavior change: yes — a new isolated application API. Production
 behavior change: no; production authority remains V2 until V3-10. The
 concrete backend transport (03C) remains pending.
 
+### V3-03C1 OpenClaw backend transport adapter
+
+V3-03C1 adds the isolated `trader/agents/backends/` package. Its concrete
+`OpenClawBackend(transport, clock)` implements the unchanged one-method
+`AgentBackend.run(task) -> AgentResult` boundary. It deterministically renders
+the full immutable task as bounded canonical
+`v3.agent.openclaw-request.v1` bytes, derives a fresh bounded session key from
+the task identity plus caller-allocated invocation id, calls the exact typed
+`OpenClawTransport.run(OpenClawTransportRequest) -> bytes` signature once, and
+strictly decodes `v3.agent.openclaw-response.v1` into the existing 03A result.
+
+The response binds the exact task/invocation/session/requested model and may
+carry only explicit primary or proven native-provider fallback identity,
+execution/fallback evidence refs, ordered unique transport-staged output refs,
+usage/timing, validation declaration, and closed errors. Missing/conflicting or
+unknown identity, forged effective model/fallback, cross-session evidence,
+malformed/oversized/noncanonical responses, and stale/conflicting staging refs
+fail closed without inference. The backend never initiates semantic retry,
+reads artifact bytes, validates research, writes or promotes a path, persists a
+receipt, schedules work, advances domain state, or decides terminality. 03B
+continues to independently read/hash/authenticate/validate the referenced bytes
+before it may form an in-memory `ValidatedBundle`; backend-declared `VALID`
+never bypasses it.
+
+The injected transport is a future southbound I/O boundary, not implemented in
+C1; hermetic fakes supply all transport/session/staging evidence for executable
+normal/error/default-signature and gateway vertical tests. This is the semantic
+port of #96/#99/#108/#112 and partial consumption of #181 L-001, with L-009's
+single canonical signature and L-008 hermeticity explicit. It is not a Git port
+from `master`. The authoritative detailed contract, response shapes, acceptance
+matrix, compatibility, exclusions, and rollback are in
+`v3-03c1-openclaw-backend-plan.md`. Behavior change: yes, additive isolated API;
+production behavior change: no. A real transport/composition root, durable
+promotion/persistence/replay, runtime/Prefect, daily-review wiring, and
+PydanticAI remain later separately reviewed work.
+
 ## Product Control API
 
 Queries include system status, candidate list/detail/explanation, jobs, runtime
