@@ -135,6 +135,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--skip-clubelo", action="store_true")
     parser.add_argument(
+        "--elo-source",
+        choices=("computed", "clubelo"),
+        default="computed",
+        help="elo rating channel: 'computed' (default — self-compute "
+        "from Football-Data results already in the warehouse, no "
+        "network; adaptive choice while the official ClubElo API is "
+        "down) or 'clubelo' (official API fetch). Zero-cost switch "
+        "back when the API recovers",
+    )
+    parser.add_argument(
         "--weather-fixture",
         default=None,
         help="canonical fixture id for a weather forecast capture",
@@ -248,6 +258,7 @@ def main(argv: list[str] | None = None) -> int:
                 else [d.strip() for d in args.divisions.split(",") if d.strip()]
             ),
             clubelo_date=None if args.skip_clubelo else args.clubelo_date,
+            elo_source=None if args.skip_clubelo else args.elo_source,
             weather_targets=weather_targets,
             raw_root=raw_root,
         )

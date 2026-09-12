@@ -409,6 +409,7 @@ class TestP03ClubElo:
         report = ingest_free_providers(
             wh, fetched_at=NOW, now=NOW,
             divisions=("E0",), season_label="2025-26",
+            elo_source="clubelo",
             weather_targets=[("fx-ok", "2026-09-01T15:00:00+00:00", 51.5, -0.12)],
             raw_root=tmp_path / "raw", fetch=fetch,
         )

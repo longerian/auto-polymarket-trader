@@ -28,6 +28,7 @@ from datetime import UTC, datetime
 from trader.football.providers import (
     api_football,
     clubelo,
+    computed_elo,
     football_data,
     open_meteo,
 )
@@ -127,6 +128,7 @@ def ingest_free_providers(
     season_label: str = "2025-26",
     divisions: Iterable[str] = ("E0",),
     clubelo_date: str | None = None,
+    elo_source: str | None = "computed",
     weather_targets: Iterable[tuple[str, str, float, float]] = (),
     raw_root=None,
     fetch: Fetch | None = None,
@@ -135,7 +137,16 @@ def ingest_free_providers(
 
     ``weather_targets``: iterable of ``(fixture_id, kickoff_at,
     latitude, longitude)``. Historical clubelo replay passes
-    ``clubelo_date``; omit it for the current table.
+    ``clubelo_date`` (used as the as-of date for EITHER elo
+    source); omit it for the current table.
+
+    ``elo_source``: ``"computed"`` (default — self-compute Elo from
+    the Football-Data results already in the warehouse, no network;
+    the adaptive choice while the official ClubElo API is down) or
+    ``"clubelo"`` (official API, network fetch). ``None`` skips the
+    elo stage entirely (``--skip-clubelo`` equivalence). The two
+    channels write observations with different provider lineage
+    (``computed-elo`` vs ``clubelo``) and never pollute each other.
     """
     fetched = canonical_utc(fetched_at or utc_now_iso())
     now_iso = now or fetched
@@ -167,20 +178,47 @@ def ingest_free_providers(
             outcome.fail(str(exc))
         report.outcomes.append(outcome)
 
-    # -- ClubElo (current / historical point-in-time Elo) ---------------
-    try:
-        csv_text = clubelo.fetch_clubelo_csv(clubelo_date, fetch=fetch)
-        outcome = clubelo.ingest_clubelo_ratings(
-            warehouse,
-            csv_text,
-            fetched_at=fetched,
-            now=now_iso,
-            as_of_date=clubelo_date,
-            raw_root=raw_root,
+    # -- Elo ratings (computed local replay | official ClubElo) -----
+    if elo_source is None:
+        pass  # elo stage skipped entirely (--skip-clubelo)
+    elif elo_source == "computed":
+        # Pure DB computation — no network, cannot fetch-fail; still
+        # isolated defensively so the stage can never block others.
+        try:
+            outcome = computed_elo.ingest_computed_elo_ratings(
+                warehouse,
+                fetched_at=fetched,
+                now=now_iso,
+                as_of_date=clubelo_date,
+                raw_root=raw_root,
+            )
+        except Exception as exc:  # pragma: no cover - defensive
+            outcome = IngestOutcome(
+                provider=computed_elo.PROVIDER,
+                source="ratings/current",
+                status="fetch_failed",
+            )
+            outcome.fail(str(exc))
+        report.outcomes.append(outcome)
+    elif elo_source == "clubelo":
+        try:
+            csv_text = clubelo.fetch_clubelo_csv(clubelo_date, fetch=fetch)
+            outcome = clubelo.ingest_clubelo_ratings(
+                warehouse,
+                csv_text,
+                fetched_at=fetched,
+                now=now_iso,
+                as_of_date=clubelo_date,
+                raw_root=raw_root,
+            )
+        except ProviderFetchError as exc:
+            outcome = _record_elo_fetch_failures(warehouse, fetched, str(exc))
+        report.outcomes.append(outcome)
+    else:
+        raise ValueError(
+            f"elo_source must be 'clubelo', 'computed' or None, "
+            f"got {elo_source!r}"
         )
-    except ProviderFetchError as exc:
-        outcome = _record_elo_fetch_failures(warehouse, fetched, str(exc))
-    report.outcomes.append(outcome)
 
     # -- Open-Meteo (T-24/T-2 style fixture weather) ---------------------
     for fixture_id, kickoff_at, latitude, longitude in weather_targets:
