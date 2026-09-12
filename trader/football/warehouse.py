@@ -53,7 +53,10 @@ FOOTBALL_DB_ENV = "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
 #: shipped the v4 ALTERs while the constant stayed at 3, leaving
 #: migrated DBs re-entering the <4 branch forever and rejecting true
 #: v4 files; the constant and the migration now move together.
-FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 4
+FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 5
+#: v5 (#126 Phase D): additive ``football_feature_snapshots`` table —
+#: append-only audit home for the Phase D feature-snapshot builder
+#: output (payload-hash idempotent insert-or-verify; never rewritten).
 
 #: Local rolling backup retention (issue #126: trader.db-style local
 #: backups, 14-day window, nothing in Git, nothing off-box).
@@ -69,6 +72,16 @@ class SnapshotAuditDriftError(RuntimeError):
 
     P0-2 (PR #140 review): the snapshot audit trail is evidence — the
     same (fixture, cutoff) must always map to the same hash/path.
+    """
+
+
+class FeatureSnapshotDriftError(RuntimeError):
+    """Raised when a feature snapshot row would be silently rewritten.
+
+    #126 Phase D: ``football_feature_snapshots`` rows are evidence —
+    the same (fixture, decision_at) must always hash to the same
+    payload; a different hash for the same audit key is drift and
+    fails closed instead of overwriting.
     """
 
 
@@ -263,6 +276,18 @@ CREATE TABLE IF NOT EXISTS snapshots (
     created_at TEXT NOT NULL,
     PRIMARY KEY (canonical_fixture_id, decision_cutoff_at)
 );
+
+-- v5 (#126 Phase D): append-only audit home for the Phase D
+-- feature-snapshot builder output; payload-hash idempotent
+-- insert-or-verify, never rewritten (see record_feature_snapshot).
+CREATE TABLE IF NOT EXISTS football_feature_snapshots (
+    fixture_id TEXT NOT NULL,
+    decision_at TEXT NOT NULL,
+    payload_hash TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (fixture_id, decision_at)
+);
 """
 
 
@@ -416,6 +441,21 @@ class FootballWarehouse:
                     "ADD COLUMN kickoff_precision TEXT NOT NULL "
                     "DEFAULT 'exact'"
                 )
+        if version < 5:
+            # v5 (#126 Phase D): append-only feature snapshot audit
+            # table. Additive CREATE only — no existing table touched.
+            self.conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS football_feature_snapshots (
+                    fixture_id TEXT NOT NULL,
+                    decision_at TEXT NOT NULL,
+                    payload_hash TEXT NOT NULL,
+                    payload_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    PRIMARY KEY (fixture_id, decision_at)
+                );
+                """
+            )
         if version < FOOTBALL_WAREHOUSE_SCHEMA_VERSION:
             self.conn.execute(
                 f"PRAGMA user_version = {FOOTBALL_WAREHOUSE_SCHEMA_VERSION}"
@@ -1111,6 +1151,67 @@ class FootballWarehouse:
         ).fetchone()
         return None if row is None else row[0]
 
+    # -- feature snapshots (v5, #126 Phase D) --------------------------
+
+    def record_feature_snapshot(
+        self,
+        *,
+        fixture_id: str,
+        decision_at: str,
+        payload_hash: str,
+        payload_json: str,
+        now: str,
+    ) -> None:
+        """Append-only insert-or-verify for a feature snapshot row.
+
+        The same (fixture_id, decision_at) with the same payload hash
+        is an idempotent NOOP (deterministic rebuild). A different
+        hash for the same audit key raises
+        :class:`FeatureSnapshotDriftError` — snapshot evidence is
+        never silently rewritten (append-only, #126 Phase D).
+        """
+        cutoff = canonical_utc(decision_at)
+        existing = self.conn.execute(
+            """
+            SELECT payload_hash FROM football_feature_snapshots
+            WHERE fixture_id = ? AND decision_at = ?
+            """,
+            (fixture_id, cutoff),
+        ).fetchone()
+        if existing is not None:
+            if existing[0] == payload_hash:
+                return  # idempotent rebuild of identical evidence
+            raise FeatureSnapshotDriftError(
+                f"feature snapshot drift for {fixture_id!r} @ {cutoff}: "
+                f"recorded hash {existing[0]!r} vs incoming "
+                f"{payload_hash!r}; refusing silent rewrite of "
+                "snapshot evidence"
+            )
+        self.conn.execute(
+            """
+            INSERT INTO football_feature_snapshots (
+                fixture_id, decision_at, payload_hash, payload_json,
+                created_at
+            ) VALUES (?, ?, ?, ?, ?)
+            """,
+            (fixture_id, cutoff, payload_hash, payload_json, now),
+        )
+        self.conn.commit()
+
+    def feature_snapshot_evidence(
+        self, fixture_id: str, decision_at: str
+    ) -> tuple[str, str] | None:
+        """Recorded ``(payload_hash, payload_json)`` for an audit key."""
+        row = self.conn.execute(
+            """
+            SELECT payload_hash, payload_json
+            FROM football_feature_snapshots
+            WHERE fixture_id = ? AND decision_at = ?
+            """,
+            (fixture_id, canonical_utc(decision_at)),
+        ).fetchone()
+        return None if row is None else (row[0], row[1])
+
     def close(self) -> None:
         self.conn.close()
 
@@ -1184,6 +1285,7 @@ __all__ = [
     "FootballBackupSummary",
     "FootballWarehouse",
     "CompetitionIdentityDriftError",
+    "FeatureSnapshotDriftError",
     "FixtureIdentityDriftError",
     "KickoffRevisionDriftError",
     "LiveFootballDatabaseAccessError",

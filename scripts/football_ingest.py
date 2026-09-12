@@ -193,6 +193,14 @@ def main(argv: list[str] | None = None) -> int:
         "(keeps the secret-safe channel on its own invocation)",
     )
     parser.add_argument(
+        "--build-features",
+        default=None,
+        metavar="FIXTURE_ID=DECISION_AT",
+        help="build + append-only persist a FootballFeatureSnapshotV1 "
+        "for one (fixture, decision instant) and exit (#126 Phase D; "
+        "manual trigger only — no cron, no production wiring)",
+    )
+    parser.add_argument(
         "--archive-snapshots",
         action="store_true",
         help="archive T-24h/T-2h snapshots for upcoming fixtures",
@@ -245,6 +253,31 @@ def main(argv: list[str] | None = None) -> int:
     fetched_at = utc_now_iso()
     if args.skip_free_providers and not args.api_football:
         parser.error("--skip-free-providers requires --api-football")
+
+    if args.build_features:
+        from trader.football.features import (
+            build_feature_snapshot_v1,
+            persist_feature_snapshot_v1,
+        )
+
+        target, separator, instant = args.build_features.partition("=")
+        if not separator or not target.strip() or not instant.strip():
+            parser.error(
+                f"bad --build-features {args.build_features!r}; expected "
+                "FIXTURE_ID=DECISION_AT"
+            )
+        payload = build_feature_snapshot_v1(
+            warehouse,
+            fixture_id=target.strip(),
+            decision_at=instant.strip(),
+        )
+        persist_feature_snapshot_v1(warehouse, payload, now=fetched_at)
+        print(f"feature snapshot built: {payload['fixture_id']}")
+        print(f"  decision_at={payload['decision_at']}")
+        print(f"  payload_hash={payload['payload_hash']}")
+        warehouse.close()
+        return 0
+
 
     if not args.skip_free_providers:
         report = ingest_free_providers(

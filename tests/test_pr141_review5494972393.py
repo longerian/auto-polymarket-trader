@@ -38,7 +38,10 @@ from trader.football.providers.open_meteo import (
     latest_available_model_run_instant,
     run_initialised_at,
 )
-from trader.football.warehouse import FootballWarehouse
+from trader.football.warehouse import (
+    FOOTBALL_WAREHOUSE_SCHEMA_VERSION,
+    FootballWarehouse,
+)
 
 NOW = "2026-09-01T12:00:00+00:00"
 
@@ -239,12 +242,15 @@ class TestP01PitKickoffPrecision:
 
 class TestP01bSchemaVersion:
     def test_fresh_db_is_user_version_4(self, tmp_path):
+        # v4 semantics preserved; later ADDITIVE migrations may bump
+        # the constant (v5: football_feature_snapshots, #126 Phase D)
+        # so pin to the live SSOT constant instead of a literal.
         db = tmp_path / "fresh.db"
         warehouse = FootballWarehouse.open(db)
         version = warehouse.conn.execute(
             "PRAGMA user_version"
         ).fetchone()[0]
-        assert version == 4
+        assert version == FOOTBALL_WAREHOUSE_SCHEMA_VERSION >= 4
         rev_cols = {
             r[1] for r in warehouse.conn.execute(
                 "PRAGMA table_info(fixture_kickoff_revisions)"
@@ -257,7 +263,7 @@ class TestP01bSchemaVersion:
         reopened = FootballWarehouse.open(db)
         assert reopened.conn.execute(
             "PRAGMA user_version"
-        ).fetchone()[0] == 4
+        ).fetchone()[0] == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
         reopened.close()
 
     def test_v3_db_migrates_to_v4(self, tmp_path):
@@ -294,7 +300,7 @@ class TestP01bSchemaVersion:
         warehouse = FootballWarehouse.open(db)
         assert warehouse.conn.execute(
             "PRAGMA user_version"
-        ).fetchone()[0] == 4
+        ).fetchone()[0] == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
         rev_cols = {
             r[1] for r in warehouse.conn.execute(
                 "PRAGMA table_info(fixture_kickoff_revisions)"
@@ -323,7 +329,7 @@ class TestP01bSchemaVersion:
         reopened = FootballWarehouse.open(db)
         assert reopened.conn.execute(
             "PRAGMA user_version"
-        ).fetchone()[0] == 4
+        ).fetchone()[0] == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
         reopened.close()
 
 
