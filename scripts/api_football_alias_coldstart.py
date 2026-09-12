@@ -147,8 +147,9 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"1 fc koln", "koln", "fc koln"}),
     frozenset({"real madrid", "madrid"}),
     frozenset({"atletico de madrid", "atletico madrid",
-               "atletico"}),
-    frozenset({"athletic club", "athletic bilbao", "athletic"}),
+               "atletico", "ath madrid"}),
+    frozenset({"athletic club", "athletic bilbao", "athletic",
+               "ath bilbao"}),
     frozenset({"real betis balompie", "real betis", "betis"}),
     frozenset({"celta de vigo", "celta vigo", "celta"}),
     frozenset({"rayo vallecano", "rayo"}),
@@ -162,10 +163,6 @@ ALIAS_GROUPS: tuple[frozenset[str], ...] = (
     frozenset({"ca osasuna", "osasuna"}),
     frozenset({"rd mallorca", "mallorca"}),
     frozenset({"deportivo alaves", "alaves"}),
-    frozenset({"athletic club", "athletic bilbao", "athletic",
-               "ath bilbao"}),
-    frozenset({"atletico de madrid", "atletico madrid", "atletico",
-               "ath madrid"}),
     frozenset({"nottingham forest", "nottingham",
                "nott m forest", "nottm forest"}),
     frozenset({"sporting gijon", "sporting de gijon", "sp gijon"}),
@@ -175,6 +172,23 @@ _ALIAS_INDEX: dict[str, frozenset[str]] = {}
 for _group in ALIAS_GROUPS:
     for _variant in _group:
         _ALIAS_INDEX.setdefault(_variant, _group)
+
+# P2-1 fail-fast: groups must be pairwise disjoint. Two groups
+# sharing a variant would silently split one club's equivalence set
+# (setdefault keeps only the first group), degrading matches into
+# review for no visible reason. Static table -- validate at import so
+# any future overlap edit crashes loudly (tests and CLI alike)
+# instead of misbehaving.
+_seen_variants: dict[str, int] = {}
+for _i, _group in enumerate(ALIAS_GROUPS):
+    for _variant in _group:
+        if _variant in _seen_variants:
+            raise RuntimeError(
+                f"ALIAS_GROUPS overlap on {_variant!r} "
+                f"(groups #{_seen_variants[_variant]} and #{_i}); "
+                "merge them into one group"
+            )
+        _seen_variants[_variant] = _i
 
 
 def alias_key(name: str) -> str | None:
@@ -261,6 +275,17 @@ class ColdstartSummary:
             f"quota_used_today={self.quota_used_end} "
             f"report={self.report_path}"
         )
+
+
+def _default_season_label(now: str) -> str:
+    """Derive the season label from `now` (review P3-2): European
+    seasons start in July, so month>=7 is the season-start year,
+    else the previous year. '2026-09-12' -> '2026-27' (never a
+    stale hardcoded default that would silently burn quota on the
+    wrong season)."""
+    dt = datetime.fromisoformat(canonical_utc(now))
+    start = dt.year if dt.month >= 7 else dt.year - 1
+    return f"{start}-{str(start + 1)[2:]}"
 
 
 def _season_to_api(season_label: str) -> int:
@@ -361,13 +386,50 @@ def _write_review_report(
 # -- teams cold start ---------------------------------------------------------
 
 
+def _default_coldstart_ledger_path(ledger: QuotaLedger) -> Path:
+    """Sibling file next to the shared ledger — cold-start's OWN
+    daily spend counter, so COLDSTART_DAILY_CAP is not eaten by the
+    ops crons' usage of the shared 100/day ledger (review P1-1)."""
+    return Path(ledger.path).parent / "api_football_coldstart_quota.json"
+
+
+def _remaining_budget(
+    ledger: QuotaLedger,
+    coldstart_ledger: QuotaLedger,
+    daily_cap: int,
+) -> int:
+    """Effective remaining requests for THIS run: bounded by the
+    shared provider ledger (100/day hard), the cold-start's own
+    daily cap (counts ONLY cold-start requests), and the tier limit
+    (applied by the caller)."""
+    shared_remaining = ledger.limit - ledger.used_today()
+    own_remaining = daily_cap - coldstart_ledger.used_today()
+    return min(shared_remaining, own_remaining)
+
+
+def _coldstart_fetch(
+    url: str,
+    *,
+    api_key: str,
+    ledger: QuotaLedger,
+    coldstart_ledger: QuotaLedger,
+    fetch=None,
+) -> bytes:
+    """Reserve on BOTH ledgers before network: own ledger first
+    (cheap cap enforcement), then the shared provider ledger."""
+    coldstart_ledger.reserve()
+    return api_football_fetch(
+        url, api_key=api_key, ledger=ledger, fetch=fetch
+    )
+
+
 def run_teams_coldstart(
     warehouse,
     *,
     now: str,
     api_key: str | None,
     ledger: QuotaLedger,
-    season_label: str = "2025-26",
+    season_label: str | None = None,
     dry_run: bool = False,
     report_dir: Path | None = None,
     fetch=None,
@@ -377,7 +439,11 @@ def run_teams_coldstart(
 ) -> ColdstartSummary:
     summary = ColdstartSummary(command="teams", dry_run=dry_run)
     leagues = dict(scope or BIG_FIVE_LEAGUE_IDS)
+    season_label = season_label or _default_season_label(now)
     season = _season_to_api(season_label)
+    coldstart_ledger = QuotaLedger(
+        _default_coldstart_ledger_path(ledger), limit=daily_cap, now=now
+    )
 
     plan: list[tuple[str, int, list[tuple[str, str]]]] = []
     for comp_id, league_id in sorted(leagues.items()):
@@ -411,7 +477,7 @@ def run_teams_coldstart(
         summary.status = "unavailable:api-key-missing"
         return summary
 
-    remaining = min(daily_cap, ledger.limit) - summary.quota_used_start
+    remaining = _remaining_budget(ledger, coldstart_ledger, daily_cap)
     if summary.requests_planned > min(remaining, tier_limit):
         # Fail-closed budget precheck: a run that cannot complete
         # within the remaining budget fetches nothing at all.
@@ -428,8 +494,12 @@ def run_teams_coldstart(
     for comp_id, league_id, canonical in plan:
         url = teams_url(league_id, season)
         try:
-            payload = api_football_fetch(
-                url, api_key=api_key, ledger=ledger, fetch=fetch
+            payload = _coldstart_fetch(
+                url,
+                api_key=api_key,
+                ledger=ledger,
+                coldstart_ledger=coldstart_ledger,
+                fetch=fetch,
             )
         except ApiFootballQuotaExhaustedError:
             summary.skipped_budget += 1
@@ -480,10 +550,16 @@ def run_teams_coldstart(
                 )
 
     summary.quota_used_end = ledger.used_today()
+    if summary.skipped_budget and summary.requests_made < summary.requests_planned:
+        # P2-5: mid-run quota exhaustion is visible in status, not
+        # just counters (a silent "ok" with half the plan unfetched
+        # hides the TOCTOU window between precheck and reserves).
+        summary.status = "partial:quota-exhausted"
     report_dir = report_dir or Path("data/football")
+    _stamp = canonical_utc(now).replace("-", "").replace(":", "")
     report_path = (
         report_dir
-        / f"api_football_alias_coldstart_teams_{utc_today(now)}.json"
+        / f"api_football_alias_coldstart_teams_{_stamp[:15]}Z.json"
     )
     _write_review_report(
         report_path,
@@ -509,10 +585,14 @@ def _match_fixtures(
     fixture against one date+league payload.
 
     Candidate = provider fixture whose HOME and AWAY provider team
-    ids both alias to the canonical home/away team ids. Exactly one
-    candidate wins; zero or many go to review (never a guess)."""
+    ids both alias to the canonical home/away team ids AND whose
+    kickoff (UTC date) equals the canonical fixture's kickoff UTC
+    date (P2-2: a stale rescheduled entry in the provider payload
+    must never become an immutable alias). Exactly one candidate
+    wins; zero or many go to review (never a guess)."""
     want_home = canonical_fixture["home_team_id"]
     want_away = canonical_fixture["away_team_id"]
+    want_date = canonical_utc(canonical_fixture["kickoff_at"])[:10]
     candidates = []
     for pf in provider_fixtures:
         teams = pf.get("teams") or {}
@@ -520,6 +600,12 @@ def _match_fixtures(
         p_away = (teams.get("away") or {}).get("id")
         if p_home is None or p_away is None:
             continue
+        p_date = ((pf.get("fixture") or {}).get("date") or "")
+        try:
+            if canonical_utc(p_date)[:10] != want_date:
+                continue
+        except ValueError:
+            continue  # missing/naive provider date: never a candidate
         if (
             resolve_provider_team(str(p_home)) == want_home
             and resolve_provider_team(str(p_away)) == want_away
@@ -540,7 +626,7 @@ def run_fixtures_coldstart(
     now: str,
     api_key: str | None,
     ledger: QuotaLedger,
-    season_label: str = "2025-26",
+    season_label: str | None = None,
     window_days: int = 7,
     dry_run: bool = False,
     report_dir: Path | None = None,
@@ -551,7 +637,11 @@ def run_fixtures_coldstart(
 ) -> ColdstartSummary:
     summary = ColdstartSummary(command="fixtures", dry_run=dry_run)
     leagues = dict(scope or BIG_FIVE_LEAGUE_IDS)
+    season_label = season_label or _default_season_label(now)
     season = _season_to_api(season_label)
+    coldstart_ledger = QuotaLedger(
+        _default_coldstart_ledger_path(ledger), limit=daily_cap, now=now
+    )
 
     start = datetime.fromisoformat(canonical_utc(now))
     horizon = start + timedelta(days=window_days)
@@ -619,7 +709,7 @@ def run_fixtures_coldstart(
         summary.status = "unavailable:api-key-missing"
         return summary
 
-    remaining = min(daily_cap, ledger.limit) - summary.quota_used_start
+    remaining = _remaining_budget(ledger, coldstart_ledger, daily_cap)
     if summary.requests_planned > min(remaining, tier_limit):
         summary.status = "skipped:insufficient-budget"
         summary.skipped_budget = summary.requests_planned
@@ -640,8 +730,12 @@ def run_fixtures_coldstart(
     ):
         url = fixtures_by_date_url(date, league_id, season)
         try:
-            payload = api_football_fetch(
-                url, api_key=api_key, ledger=ledger, fetch=fetch
+            payload = _coldstart_fetch(
+                url,
+                api_key=api_key,
+                ledger=ledger,
+                coldstart_ledger=coldstart_ledger,
+                fetch=fetch,
             )
         except ApiFootballQuotaExhaustedError:
             summary.skipped_budget += len(fixtures)
@@ -681,10 +775,14 @@ def run_fixtures_coldstart(
                 )
 
     summary.quota_used_end = ledger.used_today()
+    if summary.skipped_budget and summary.requests_made < summary.requests_planned:
+        # P2-5: see run_teams_coldstart.
+        summary.status = "partial:quota-exhausted"
     report_dir = report_dir or Path("data/football")
+    _stamp = canonical_utc(now).replace("-", "").replace(":", "")
     report_path = (
         report_dir
-        / f"api_football_alias_coldstart_fixtures_{utc_today(now)}.json"
+        / f"api_football_alias_coldstart_fixtures_{_stamp[:15]}Z.json"
     )
     _write_review_report(
         report_path,
@@ -714,8 +812,9 @@ def _build_parser() -> argparse.ArgumentParser:
             "data/football/football.db)",
         )
         p.add_argument(
-            "--season", default="2025-26",
-            help="season label e.g. 2025-26 (api season = start year)",
+            "--season", default=None,
+            help="season label e.g. 2025-26 (default: derived from "
+            "--now; api season = start year)",
         )
         p.add_argument(
             "--now", default=None,
@@ -817,6 +916,14 @@ def main(argv: list[str] | None = None) -> int:
                 warehouse.alias_fixture(
                     PROVIDER, provider_fid, canonical_fid
                 )
+        elif team_pairs or fixture_pairs:
+            # P3-1: never silently swallow manual pairs in dry-run.
+            print(
+                f"[dry-run] ignoring {len(team_pairs)} team alias "
+                f"pair(s) and {len(fixture_pairs)} fixture alias "
+                "pair(s): dry-run performs no writes. Re-run without "
+                "--dry-run to apply them."
+            )
 
         runner = (
             run_teams_coldstart

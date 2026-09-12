@@ -206,6 +206,7 @@ class TestNameMatching:
 
 class TestTeamsColdstart:
     def _run(self, wh, tmp_path, transport, **kw):
+        kw.setdefault("season_label", "2025-26")
         return coldstart.run_teams_coldstart(
             wh,
             now=NOW,
@@ -338,6 +339,7 @@ class TestTeamsColdstart:
             wh, now=NOW, api_key=FAKE_KEY,
             ledger=QuotaLedger(quota, now=NOW),
             report_dir=tmp_path / "reports", fetch=transport,
+            season_label="2025-26",
         )
         assert json.loads(quota.read_text())["days"]["2026-09-12"] == 5
 
@@ -353,6 +355,7 @@ class TestFixtureColdstart:
         wh.alias_team("api-football", "51", "manchester-city")
 
     def _run(self, wh, tmp_path, transport, **kw):
+        kw.setdefault("season_label", "2025-26")
         return coldstart.run_fixtures_coldstart(
             wh,
             now=NOW,
@@ -448,19 +451,55 @@ class TestFixtureColdstart:
     def test_manual_confirmation_path_stays_authoritative(
         self, wh, tmp_path
     ):
-        # --api-football-fixture writes the alias before any matching
+        # P2-3: a REAL manual pair, applied non-dry-run, must land in
+        # fixture_aliases before any matching (and no network needed:
+        # the aliased fixture is skipped, nothing else is in window).
+        self._seed_aliases(wh)
+        db = tmp_path / "football.db"
+        result = coldstart.main(
+            [
+                "fixtures",
+                "--db", str(db),
+                "--now", NOW,
+                "--season", "2025-26",
+                "--quota-ledger-path", str(tmp_path / "q.json"),
+                "--report-dir", str(tmp_path / "reports"),
+                "--window-days", "2",
+                "--api-football-fixture",
+                "1035049=fx-eng-1-2025-26-arsenal-vs-chelsea-league-1700",
+            ]
+        )
+        assert result == 0
+        from trader.football.warehouse import FootballWarehouse
+
+        check = FootballWarehouse.open(str(db))
+        assert (
+            check.resolve_fixture(
+                "api-football", "1035049"
+            )
+            == "fx-eng-1-2025-26-arsenal-vs-chelsea-league-1700"
+        )
+        check.close()
+
+    def test_dry_run_prints_notice_for_ignored_manual_pairs(
+        self, wh, tmp_path, capsys
+    ):
         self._seed_aliases(wh)
         result = coldstart.main(
             [
                 "fixtures",
                 "--db", str(tmp_path / "football.db"),
                 "--now", NOW,
+                "--season", "2025-26",
                 "--quota-ledger-path", str(tmp_path / "q.json"),
                 "--report-dir", str(tmp_path / "reports"),
-                "--dry-run",  # manual pairs only run when not dry-run
+                "--dry-run",
+                "--team-alias", "42=arsenal",
             ]
         )
         assert result == 0
+        out = capsys.readouterr().out
+        assert "[dry-run] ignoring 1 team alias pair(s)" in out
 
 
 # -- config sanity ---------------------------------------------------------------
@@ -479,3 +518,142 @@ class TestConfig:
 
     def test_season_label_to_api_season(self):
         assert coldstart._season_to_api("2025-26") == 2025
+
+
+# -- review round-1 regressions (P1-1 / P2-1 / P2-2 / P3-2) ---------------------
+
+
+class TestReviewRound1:
+    def test_alias_groups_are_pairwise_disjoint(self):
+        # P2-1: a variant in two groups would silently split a club's
+        # equivalence set (module import would also fail-fast).
+        seen: dict[str, int] = {}
+        for i, group in enumerate(coldstart.ALIAS_GROUPS):
+            for variant in group:
+                assert variant not in seen, (
+                    f"variant {variant!r} in groups #{seen[variant]} "
+                    f"and #{i}"
+                )
+                seen[variant] = i
+
+    def test_season_default_derived_from_now(self):
+        # P3-2: never a stale hardcoded season burning quota.
+        assert (
+            coldstart._default_season_label(
+                "2026-09-12T10:30:00+00:00"
+            ) == "2026-27"
+        )
+        assert (
+            coldstart._default_season_label(
+                "2026-03-01T10:30:00+00:00"
+            ) == "2025-26"
+        )
+        assert (
+            coldstart._default_season_label(
+                "2026-07-01T00:00:00+00:00"
+            ) == "2026-27"
+        )
+
+    def test_ops_spend_does_not_block_coldstart(self, wh, tmp_path):
+        # P1-1: the daily cap counts ONLY cold-start's own requests;
+        # 20 ops requests on the shared ledger must not starve a
+        # cold-start whose own budget is untouched.
+        quota = tmp_path / "quota.json"
+        shared = QuotaLedger(quota, now=NOW)
+        for _ in range(20):
+            shared.reserve()
+        transport = FakeTransport(
+            {
+                coldstart.teams_url(lid, 2025): _teams_payload([])
+                for lid in (39, 78, 140, 135, 61)
+            }
+        )
+        summary = coldstart.run_teams_coldstart(
+            wh, now=NOW, api_key=FAKE_KEY,
+            ledger=QuotaLedger(quota, now=NOW),
+            report_dir=tmp_path / "reports", fetch=transport,
+            season_label="2025-26",
+        )
+        assert summary.status == "ok"
+        assert summary.requests_made == 5
+        own = json.loads(
+            (tmp_path / "api_football_coldstart_quota.json").read_text()
+        )
+        assert own["days"]["2026-09-12"] == 5
+
+    def test_coldstart_own_cap_blocks_second_run_same_day(
+        self, wh, tmp_path
+    ):
+        # P1-1 converse: cold-start's own 20/day cap is enforced
+        # across invocations via the own ledger.
+        quota = tmp_path / "quota.json"
+        own_path = tmp_path / "api_football_coldstart_quota.json"
+        own = QuotaLedger(own_path, limit=20, now=NOW)
+        for _ in range(20):
+            own.reserve()
+        transport = FakeTransport()  # any call would assert
+        summary = coldstart.run_teams_coldstart(
+            wh, now=NOW, api_key=FAKE_KEY,
+            ledger=QuotaLedger(quota, now=NOW),
+            report_dir=tmp_path / "reports", fetch=transport,
+            season_label="2025-26",
+        )
+        assert summary.status == "skipped:insufficient-budget"
+        assert transport.calls == []
+
+    def test_fixture_date_mismatch_is_not_a_candidate(
+        self, wh, tmp_path
+    ):
+        # P2-2: a rescheduled/stale provider row with the right team
+        # pair but the wrong kickoff date must NOT become an
+        # immutable alias.
+        self_aliases = wh
+        self_aliases.alias_team("api-football", "42", "arsenal")
+        self_aliases.alias_team("api-football", "49", "chelsea")
+        transport = FakeTransport(
+            {
+                coldstart.fixtures_by_date_url("2026-09-13", 39, 2025):
+                _fixtures_payload(
+                    [
+                        # right teams, WRONG date (moved to 09-20)
+                        _provider_fixture(1035049, 42, 49, "2026-09-20"),
+                    ]
+                ),
+            }
+        )
+        summary = coldstart.run_fixtures_coldstart(
+            wh, now=NOW, api_key=FAKE_KEY,
+            ledger=QuotaLedger(tmp_path / "quota.json", now=NOW),
+            report_dir=tmp_path / "reports", fetch=transport,
+            season_label="2025-26", window_days=2,
+        )
+        assert summary.fixtures_resolved == 0
+        assert summary.fixtures_review == 1
+        assert (
+            wh.resolve_fixture("api-football", "1035049") is None
+        )
+
+    def test_reports_are_timestamped_not_daily_overwritten(
+        self, wh, tmp_path
+    ):
+        # P2-4: same-day reruns must not overwrite the earlier report.
+        quota = tmp_path / "quota.json"
+        empty = FakeTransport(
+            {
+                coldstart.teams_url(lid, 2025): _teams_payload([])
+                for lid in (39, 78, 140, 135, 61)
+            }
+        )
+        s1 = coldstart.run_teams_coldstart(
+            wh, now="2026-09-12T10:30:00+00:00", api_key=FAKE_KEY,
+            ledger=QuotaLedger(quota, now=NOW),
+            report_dir=tmp_path / "reports", fetch=empty,
+            season_label="2025-26",
+        )
+        s2 = coldstart.run_teams_coldstart(
+            wh, now="2026-09-12T14:00:00+00:00", api_key=FAKE_KEY,
+            ledger=QuotaLedger(quota, now=NOW),
+            report_dir=tmp_path / "reports", fetch=empty,
+            season_label="2025-26",
+        )
+        assert s1.report_path != s2.report_path
