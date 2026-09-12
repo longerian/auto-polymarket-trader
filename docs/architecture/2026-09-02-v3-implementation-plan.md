@@ -827,6 +827,21 @@ The northbound OpenClaw conversational console and southbound
 console may call Product Control API operations allowed to the operator. The
 backend can only fulfill a typed cognitive task and cannot call control commands.
 
+V3-03A implements the contract half of this boundary as the isolated
+`trader/agents/` package — exactly `contracts.py` (the immutable,
+versioned `AgentTask`/`AgentResult` envelopes plus their nested frozen
+records and typed vocabularies over envelope contract version 1, with
+strict non-coercing fail-closed construction and fixed secret-safe
+rejection text) and `backend.py` (the one-method `AgentBackend`
+Protocol; no concrete backend, submit/poll/cancel/retry surface) —
+per the Codex-approved exact data contract in
+`docs/architecture/v3-03a-agent-contract-plan.md`, with the code
+mapping recorded in the V3-03A section of `v3-contracts.md`. Standard
+library only, no V2 imports/wiring, no gateway/backend implementation,
+codec, session, network, tool, file, persistence, scheduler, or CLI
+surface: behavior change is the new isolated contract API alone, and
+production behavior is unchanged.
+
 ### 4.6 Runtime adapter
 
 Proposed package: `trader/runtime/` with `prefect_adapter.py` and flow modules.

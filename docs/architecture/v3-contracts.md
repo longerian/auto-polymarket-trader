@@ -29,7 +29,10 @@ V3-02C3a the owned-lease renewal edge (schema v4 marker), V3-02C3b the
 exact-job expired-lease reclaim edge (schema v5 marker), and V3-02C3c
 the deadline/due read scan and idempotent cross-row atomic selection
 with the `job_due_selections` ledger (schema v6), each in its own
-section below.
+section below. V3-03A adds the immutable, versioned cognitive
+request/result evidence contracts (`AgentTask`, `AgentResult`, their
+nested frozen records, and the `AgentBackend` Protocol) in the
+isolated `trader/agents/` package, in its own section below.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -1220,6 +1223,58 @@ AgentResult
 
 Backends cannot write authoritative artifacts, mutate domain state, schedule
 work, or decide retry/terminality. The kernel validates and promotes results.
+
+### V3-03A implementation (trader/agents/)
+
+V3-03A implements the contract half of this boundary — the immutable,
+versioned, in-memory cognitive request/result evidence with strict
+structural validation — as the exact data contract in the approved
+`docs/architecture/v3-03a-agent-contract-plan.md` (the authoritative
+wording; this section maps it to code only):
+
+- `trader/agents/contracts.py`: the `ToolCapability`
+  (read_input/web_search/web_fetch), `FallbackLayer` (none/
+  native_provider/semantic_retry), `FallbackReason`, `ResultStatus`
+  (completed/failed/timed_out/cancelled), `ValidationState`
+  (unvalidated/valid/invalid), and `SafeErrorCode` StrEnums; the
+  frozen/slots `SchemaIdentity`, `ArtifactRef`, `ModelIdentity`,
+  `ModelRequest`, `ToolPolicy`, `TaskIdentity`, `ExpectedProvenance`,
+  `FallbackEvidence`, `ResultProvenance`, `OutputArtifact`, and
+  `Usage` records; and the `AgentTask`/`AgentResult` envelopes over
+  envelope contract version 1 (`AGENT_CONTRACT_VERSION`), with
+  `task_id`/`latency`/`total_tokens` as read-only derived projections.
+  Construction is strict, non-coercing, and fail-closed: every scalar,
+  container, nested-contract, and enum field accepts only its exact
+  declared type (exact `str`/`int`/`tuple`, the exact `datetime`
+  class with an immutable `datetime.timezone` instance at exact zero
+  offset — datetime subclasses and custom or mutable tzinfo are
+  rejected, never normalized or copied; `timezone(timedelta(0))` and
+  `timezone.utc` are accepted), and exact-type checks never call an
+  attacker-controlled `repr`/`str`/`format`/`utcoffset`. Every
+  rejection site routes through one central fixed-message helper
+  raising secret-safe `ValueError` text `from None`, so a rejection
+  inside an active payload-bearing exception handler still renders
+  clean. All sequences are immutable tuples
+  (lists/dicts/iterators are rejected); identifiers are bounded
+  canonical tokens (`IDENTIFIER_MAX_LENGTH`); and the plan's
+  task/result status-shape, provenance
+  echo, effective/fallback model, output-schema, usage, and error-code
+  invariants are enforced exactly. Every `AgentResult` carries exactly
+  one explicit `FallbackEvidence` — a required field whose layer is
+  always declared (`NONE` when no fallback occurred; `None` or an
+  omitted field is rejected), closing the #112 omission ambiguity.
+- `trader/agents/backend.py`: the `AgentBackend` Protocol with exactly
+  `run(self, task: AgentTask) -> AgentResult` — no concrete backend,
+  default execution, or submit/poll/cancel/retry method.
+
+The package imports only the standard library (plus its own modules),
+no V2 production module imports it, and no gateway/backend
+implementation, serialization/transport codec, session, network, tool
+invocation, file IO, staging/promotion, persistence, scheduler,
+runtime, CLI/API/UI, config, prompt, or cron surface exists in this
+phase. Behavior change: yes — a new isolated Python contract API.
+Production behavior change: no; production authority remains V2 until
+V3-10. The backend/gateway slices remain pending (V3-03B/03C).
 
 ## Product Control API
 
