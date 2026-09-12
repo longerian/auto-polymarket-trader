@@ -37,7 +37,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -47,6 +46,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from football_ingest import _load_env_local_key  # noqa: E402
 
+from trader.football.team_aliases import (  # noqa: E402,F401 — shared, re-exported for backward compat
+    ALIAS_GROUPS,
+    TeamCandidate,
+    _score_match,
+    alias_key,
+    match_team,
+    normalize_name,
+)
 from trader.football.providers.api_football import (  # noqa: E402
     API_FOOTBALL_URL,
     ApiFootballQuotaExhaustedError,
@@ -86,172 +93,12 @@ CONFIDENCE_AUTO = "auto_exact"
 CONFIDENCE_REVIEW = "review"
 
 
-# -- name normalization ------------------------------------------------------
-
-
-def normalize_name(name: str) -> str:
-    """lowercase, strip accents/diacritics/punctuation, collapse ws."""
-    text = unicodedata.normalize("NFKD", name or "")
-    text = "".join(ch for ch in text if not unicodedata.combining(ch))
-    text = text.lower()
-    # keep alphanumerics + spaces; drop punctuation (F.C., C.F., dots)
-    text = "".join(ch if ch.isalnum() or ch == " " else " " for ch in text)
-    return " ".join(text.split())
-
-
-#: Curated equivalence groups: every normalized variant in a group
-#: aliases to the same team. Add-only; NEVER remove a variant once a
-#: cold-start run has written aliases derived from it.
-ALIAS_GROUPS: tuple[frozenset[str], ...] = (
-    frozenset({"manchester united", "man utd", "man united",
-               "manchester utd"}),
-    frozenset({"manchester city", "man city"}),
-    frozenset({"newcastle united", "newcastle", "newcastle utd"}),
-    frozenset({"tottenham hotspur", "tottenham", "spurs"}),
-    frozenset({"wolverhampton wanderers", "wolves",
-               "wolverhampton"}),
-    frozenset({"brighton and hove albion", "brighton",
-               "brighton hove albion"}),
-    frozenset({"west ham united", "west ham"}),
-    frozenset({"leicester city", "leicester"}),
-    frozenset({"internazionale", "inter", "inter milan"}),
-    frozenset({"ac milan", "milan"}),
-    frozenset({"as roma", "roma"}),
-    frozenset({"ss lazio", "lazio"}),
-    frozenset({"atalanta bc", "atalanta"}),
-    frozenset({"hellas verona", "verona"}),
-    frozenset({"juventus", "juve"}),
-    frozenset({"ssc napoli", "napoli"}),
-    frozenset({"paris saint germain", "psg", "paris sg"}),
-    frozenset({"olympique lyonnais", "lyon"}),
-    frozenset({"olympique de marseille", "olympique marseille",
-               "marseille"}),
-    frozenset({"as monaco", "monaco"}),
-    frozenset({"lille osc", "lille"}),
-    frozenset({"rc lens", "lens"}),
-    frozenset({"stade rennais fc", "rennes"}),
-    frozenset({"stade brestois 29", "stade brestois", "brest"}),
-    frozenset({"saint etienne", "st etienne",
-               "as saint etienne"}),
-    frozenset({"fc nantes", "nantes"}),
-    frozenset({"stade de reims", "reims"}),
-    frozenset({"borussia dortmund", "dortmund"}),
-    frozenset({"sc freiburg", "freiburg"}),
-    frozenset({"vfl wolfsburg", "wolfsburg"}),
-    frozenset({"fsv mainz 05", "mainz 05", "mainz"}),
-    frozenset({"1899 hoffenheim", "tsg hoffenheim", "hoffenheim"}),
-    frozenset({"fc augsburg", "augsburg"}),
-    frozenset({"vfl bochum", "bochum"}),
-    frozenset({"1 fc heidenheim", "fc heidenheim", "heidenheim"}),
-    frozenset({"fc st pauli", "st pauli"}),
-    frozenset({"sv elversberg", "elversberg"}),
-    frozenset({"borussia monchengladbach", "monchengladbach",
-               "gladbach", "m gladbach", "mgladbach"}),
-    frozenset({"bayer 04 leverkusen", "bayer leverkusen",
-               "leverkusen"}),
-    frozenset({"eintracht frankfurt", "frankfurt",
-               "ein frankfurt", "e frankfurt"}),
-    frozenset({"fc bayern munchen", "bayern munchen", "bayern",
-               "bayern munich"}),
-    frozenset({"rb leipzig", "leipzig"}),
-    frozenset({"vfb stuttgart", "stuttgart"}),
-    frozenset({"sv werder bremen", "werder bremen", "bremen"}),
-    frozenset({"fc schalke 04", "schalke 04", "schalke"}),
-    frozenset({"hertha bsc", "hertha berlin", "hertha"}),
-    frozenset({"1 fc koln", "koln", "fc koln"}),
-    frozenset({"real madrid", "madrid"}),
-    frozenset({"atletico de madrid", "atletico madrid",
-               "atletico", "ath madrid"}),
-    frozenset({"athletic club", "athletic bilbao", "athletic",
-               "ath bilbao"}),
-    frozenset({"real betis balompie", "real betis", "betis"}),
-    frozenset({"rcd espanyol", "espanyol", "espanol"}),
-    frozenset({"celta de vigo", "celta vigo", "celta"}),
-    frozenset({"rayo vallecano", "rayo"}),
-    frozenset({"ud las palmas", "las palmas"}),
-    frozenset({"real sociedad", "sociedad"}),
-    frozenset({"valencia cf", "valencia"}),
-    frozenset({"villarreal cf", "villarreal", "villareal"}),
-    frozenset({"sevilla fc", "sevilla"}),
-    frozenset({"girona fc", "girona"}),
-    frozenset({"getafe cf", "getafe"}),
-    frozenset({"ca osasuna", "osasuna"}),
-    frozenset({"rd mallorca", "mallorca"}),
-    frozenset({"deportivo alaves", "alaves"}),
-    frozenset({"nottingham forest", "nottingham",
-               "nott m forest", "nottm forest"}),
-    frozenset({"sporting gijon", "sporting de gijon", "sp gijon"}),
-)
-
-_ALIAS_INDEX: dict[str, frozenset[str]] = {}
-for _group in ALIAS_GROUPS:
-    for _variant in _group:
-        _ALIAS_INDEX.setdefault(_variant, _group)
-
-# P2-1 fail-fast: groups must be pairwise disjoint. Two groups
-# sharing a variant would silently split one club's equivalence set
-# (setdefault keeps only the first group), degrading matches into
-# review for no visible reason. Static table -- validate at import so
-# any future overlap edit crashes loudly (tests and CLI alike)
-# instead of misbehaving.
-_seen_variants: dict[str, int] = {}
-for _i, _group in enumerate(ALIAS_GROUPS):
-    for _variant in _group:
-        if _variant in _seen_variants:
-            raise RuntimeError(
-                f"ALIAS_GROUPS overlap on {_variant!r} "
-                f"(groups #{_seen_variants[_variant]} and #{_i}); "
-                "merge them into one group"
-            )
-        _seen_variants[_variant] = _i
-
-
-def alias_key(name: str) -> str | None:
-    """Canonical equivalence-group key for a normalized name, if any."""
-    group = _ALIAS_INDEX.get(normalize_name(name))
-    return min(group) if group else None
-
-
-@dataclass
-class TeamCandidate:
-    canonical_team_id: str
-    name: str
-    score: int  # 100 == at/above the auto bar
-
-
-def _score_match(provider_name: str, canonical_name: str) -> int:
-    """Deterministic score: 100 iff names normalize equal OR share a
-    curated alias group; anything else is 0 (below the auto bar — we
-    deliberately do NOT auto-write fuzzy/substring matches)."""
-    pn, cn = normalize_name(provider_name), normalize_name(canonical_name)
-    if not pn or not cn:
-        return 0
-    if pn == cn:
-        return 100
-    pa, ca = alias_key(pn), alias_key(cn)
-    if pa is not None and pa == ca:
-        return 100
-    return 0
-
-
-def match_team(
-    provider_name: str, canonical_teams: list[tuple[str, str]]
-) -> tuple[str | None, list[TeamCandidate]]:
-    """Return (auto-writable canonical id or None, top candidates).
-
-    Auto bar: exactly ONE canonical team scores 100. Ties at 100 are
-    ambiguity; zero 100s ⇒ unmatched. Both return ``None`` — never a
-    silent guess; the caller routes both to the review report.
-    """
-    scored = [
-        TeamCandidate(cid, cname, _score_match(provider_name, cname))
-        for cid, cname in canonical_teams
-        if _score_match(provider_name, cname) > 0
-    ]
-    top = [c for c in scored if c.score == 100]
-    if len(top) == 1:
-        return top[0].canonical_team_id, scored
-    return None, scored
+# Name normalization + curated alias groups + deterministic matching
+# now live in the shared module ``trader.football.team_aliases``
+# (moved verbatim from here by issue #126 Phase D so the T-24
+# candidate resolver can reuse the exact same table; the imports
+# above re-export them unchanged — ``coldstart.normalize_name`` etc.
+# keep working).
 
 
 # -- summaries ---------------------------------------------------------------
