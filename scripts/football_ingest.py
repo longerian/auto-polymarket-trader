@@ -39,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from trader.football.providers import (  # noqa: E402
+    UNDERSTAT_LEAGUES,
     VENUE_COORDINATES,
     archive_upcoming_fixture_snapshots,
     fetch_fixtures_csv,
@@ -154,6 +155,23 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="print the provider_team_pending parking lot (review "
         "P2-1) and exit; resolve rows via alias_team wiring",
+    )
+    parser.add_argument(
+        "--understat-leagues",
+        default=None,
+        metavar="LEAGUE[,LEAGUE...]",
+        help="ingest Understat xG/goals/forecast via the agent-browser "
+        "CLI for the given league slugs (one of: "
+        + ", ".join(sorted(UNDERSTAT_LEAGUES))
+        + "); runs inside the free-provider pass at the SAME cadence "
+        "as Football-Data; each league is failure-isolated",
+    )
+    parser.add_argument(
+        "--understat-season-year",
+        type=int,
+        default=None,
+        help="Understat season START year (e.g. 2025 = 2025/26; "
+        "default: derived from --season)",
     )
     parser.add_argument(
         "--skip-football-data", action="store_true"
@@ -425,6 +443,16 @@ def main(argv: list[str] | None = None) -> int:
             clubelo_date=None if args.skip_clubelo else args.clubelo_date,
             elo_source=None if args.skip_clubelo else args.elo_source,
             weather_targets=weather_targets,
+            understat_leagues=(
+                ()
+                if not args.understat_leagues
+                else [
+                    l.strip()
+                    for l in args.understat_leagues.split(",")
+                    if l.strip()
+                ]
+            ),
+            understat_season_year=args.understat_season_year,
             raw_root=raw_root,
         )
         print(report.summary())

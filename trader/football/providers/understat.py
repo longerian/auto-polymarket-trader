@@ -1,0 +1,591 @@
+"""Understat xG adapter (issue #126 Phase B).
+
+Source: https://understat.com — Expected Goals, goals and pre-match
+forecast probabilities per match for the big-5 European leagues. The
+site has no public API; the league page embeds the FULL season match
+array as a JavaScript variable (``window.datesData``) rendered by the
+page's own bundle. Acquisition therefore goes through the
+``agent-browser`` CLI (headless-browser automation, globally
+installed on this machine): ``open`` the league page, then ``eval``
+``JSON.stringify(window.datesData)`` and capture the dumped JSON text
+as the exact raw payload. Every transport-level failure (CLI missing,
+non-zero exit, page variable absent, unparsable eval output) raises
+:class:`ProviderFetchError` — fail-closed, no fabrication.
+
+Hard Phase B rules (unchanged by this adapter):
+
+- writes go ONLY through the Phase A warehouse (append-only
+  observations, PIT ``observed_at``/``fetched_at``, immutable
+  aliases, raw payload archive);
+- nothing feeds production research ``input_refs`` (#138 Stage 3
+  ban; Stage 4 gate not open); entry is a manual/ingest-orchestrated
+  CLI flag at the SAME cadence as the Football-Data pass — no new
+  high-frequency scraping.
+
+Scope decisions (fail-closed, mirroring the sibling adapters):
+
+- **Leagues:** the big-5 competitions Understat covers, mapped
+  add-only to the canonical league namespace (country mnemonic +
+  tier 1): ``EPL→eng.1``, ``La_liga→esp.1``, ``Bundesliga→ger.1``,
+  ``Serie_A→ita.1``, ``Ligue_1→fra.1`` (schema v3 competition
+  metadata: league requires country+tier — never pseudo values).
+- **Season:** Understat addresses a season by its START year
+  (``2025`` = the 2025/26 edition). The adapter converts to/from
+  the warehouse's ``YYYY-YY`` season label deterministically.
+- **Ingested (per match, all 380):** kickoff (converted from the
+  page's stadium-local wall time to real UTC via the league's IANA
+  zone, DST-safe), ``xg`` fixture observation for PLAYED matches
+  (``isResult=true``: xG both sides + final goals), and a
+  ``forecast`` fixture observation for EVERY match (Understat's
+  pre-match win/draw/lose model probabilities). Unplayed matches
+  contribute schedule identity only for ``xg`` (never fabricated) —
+  the forecast is a pre-match model output and IS recorded for both
+  played and future matches.
+- **PIT honesty:** xG + goals became knowable at full time
+  (kickoff + 2h estimate, same anchor as Football-Data); the
+  forecast carries no provider-side knowable-earlier timestamp, so
+  its ``observed_at`` is the honest acquisition instant
+  (``observed_at == fetched_at``; never a fabricated pre-match
+  instant that might postdate the fetch).
+- **Team resolution:** EXACT match only (sibling ``football-data``
+  alias → this provider's own prior alias → pre-existing canonical
+  slug), fail-closed to ``provider_team_pending`` — Understat's
+  titles ("Manchester United" vs Football-Data's "Man United")
+  must be aliased by decision, never fuzzy-guessed; unmatched
+  fixtures are recorded unresolved (pending + notes), not dropped.
+- **occurrence_key=``league``:** same double-round-robin contract
+  as the Football-Data season CSVs; the Understat match id lives in
+  the immutable provider fixture alias
+  (``<league>:<start_year>:<match_id>``).
+"""
+
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import zoneinfo
+
+from trader.football.identity import (
+    canonical_competition_id,
+    canonical_fixture_id,
+    canonical_team_id,
+)
+from trader.football.providers.base import (
+    IngestOutcome,
+    ProviderDataError,
+    ProviderFetchError,
+    persist_raw_artifact,
+    raw_payload_hash,
+)
+from trader.football.timeutil import canonical_utc
+
+PROVIDER = "understat"
+
+#: League slug (Understat URL segment) -> (country mnemonic, tier,
+#: display name). Add-only; an unknown league fails closed.
+UNDERSTAT_LEAGUES: dict[str, tuple[str, int, str]] = {
+    "EPL": ("eng", 1, "Premier League"),
+    "La_liga": ("esp", 1, "La Liga"),
+    "Bundesliga": ("ger", 1, "Bundesliga"),
+    "Serie_A": ("ita", 1, "Serie A"),
+    "Ligue_1": ("fra", 1, "Ligue 1"),
+}
+
+#: Country mnemonic -> IANA timezone of the league's stadia (the
+#: page's ``datetime`` is stadium-local wall time with no zone;
+#: kickoffs must become real UTC so DST can never skew cutoffs).
+_LEAGUE_TIMEZONES: dict[str, str] = {
+    "eng": "Europe/London",
+    "esp": "Europe/Madrid",
+    "ger": "Europe/Berlin",
+    "ita": "Europe/Rome",
+    "fra": "Europe/Paris",
+}
+
+#: Understat league page pattern; the season is its START year.
+UNDERSTAT_LEAGUE_URL = "https://understat.com/league/{league}/{season_year}"
+
+#: Sibling season-CSV provider whose alias universe we try first
+#: (same competitions, mostly-identical name strings).
+_SEASON_PROVIDER = "football-data"
+
+#: Estimated full-time offset after kickoff (xG/goals observed_at
+#: basis — same anchor as the Football-Data adapter).
+_FULL_TIME_OFFSET_HOURS = 2
+
+#: Subprocess timeout per agent-browser invocation (seconds).
+AGENT_BROWSER_TIMEOUT = 90.0
+
+#: Injectable browser transport: argv -> stdout. The default runs
+#: the real ``agent-browser`` CLI; tests inject hermetic fakes.
+BrowserRunner = "callable"
+
+
+def understat_league_url(league: str, season_year: int) -> str:
+    if league not in UNDERSTAT_LEAGUES:
+        raise ValueError(
+            f"league {league!r} not in the Phase B scope "
+            f"{sorted(UNDERSTAT_LEAGUES)}; add it explicitly instead "
+            "of guessing its identity"
+        )
+    return UNDERSTAT_LEAGUE_URL.format(league=league, season_year=int(season_year))
+
+
+def season_label_for(season_year: int) -> str:
+    """Understat start year 2025 -> warehouse label ``2025-26``."""
+    year = int(season_year)
+    return f"{year}-{str(year + 1)[-2:]}"
+
+
+def _season_year_for(season_label: str) -> int:
+    first, _, last = season_label.partition("-")
+    if not last:
+        raise ValueError(
+            f"season label {season_label!r} must look like '2025-26'"
+        )
+    return int(first[:4])
+
+
+def default_browser_runner(argv: list[str]) -> str:
+    """Run one ``agent-browser`` CLI invocation; return its stdout.
+
+    Fail-closed: a missing binary, non-zero exit, or empty output
+    raises :class:`ProviderFetchError` (never returns fabricated
+    text). PATH may not include npm's global bin on this machine, so
+    the binary is resolved via ``shutil.which`` first, then the
+    ``npm prefix -g`` fallback.
+    """
+    import shutil
+    import subprocess
+
+    binary = shutil.which("agent-browser")
+    if binary is None:
+        # PATH may omit npm's global bin on this machine; resolve via
+        # `npm prefix -g` (never a guess — only an executable candidate
+        # that actually exists and is executable is accepted).
+        try:
+            import os
+
+            prefix = subprocess.run(
+                ["npm", "prefix", "-g"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            ).stdout.strip()
+            candidate = f"{prefix}/bin/agent-browser"
+            if prefix and os.access(candidate, os.X_OK):
+                binary = candidate
+        except Exception:  # noqa: BLE001 - resolution fallback only
+            binary = None
+    if binary is None:
+        try:
+            import subprocess as _sp
+
+            prefix = _sp.run(
+                ["npm", "prefix", "-g"],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            ).stdout.strip()
+            candidate = f"{prefix}/bin/agent-browser"
+            import os
+
+            if prefix and os.access(candidate, os.X_OK):
+                binary = candidate
+        except Exception:  # noqa: BLE001 - resolution fallback only
+            binary = None
+    if binary is None:
+        raise ProviderFetchError(
+            "agent-browser CLI not found on PATH (or via npm prefix -g); "
+            "install it before ingesting understat data"
+        )
+    try:
+        result = subprocess.run(
+            [binary, *argv],
+            capture_output=True,
+            text=True,
+            timeout=AGENT_BROWSER_TIMEOUT,
+        )
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        raise ProviderFetchError(
+            f"agent-browser {' '.join(argv)} failed: {exc}"
+        ) from exc
+    if result.returncode != 0:
+        stderr = (result.stderr or "").strip()
+        raise ProviderFetchError(
+            f"agent-browser {' '.join(argv)} exited "
+            f"{result.returncode}: {stderr[:400]}"
+        )
+    return result.stdout
+
+
+def _parse_eval_output(output: str) -> str:
+    """Extract the JSON text from one ``eval`` invocation's stdout.
+
+    ``agent-browser eval`` prints the JS expression result. Robust to
+    both renderings: the raw JSON text, or a JS-string-literal
+    wrapping (leading/trailing double quotes) of it. Anything else —
+    ``undefined``, ``null``, empty — is a missing page variable and
+    fails closed.
+    """
+    text = output.strip()
+    if not text or text in ("undefined", "null"):
+        raise ProviderFetchError(
+            "understat page variable datesData is missing/undefined — "
+            "refusing to fabricate a payload"
+        )
+    if len(text) >= 2 and text[0] == '"' and text[-1] == '"':
+        try:
+            unwrapped = json.loads(text)
+        except ValueError:
+            raise ProviderFetchError(
+                "understat eval output is a quoted string that is not "
+                "valid JSON — refusing to guess a payload"
+            ) from None
+        if not isinstance(unwrapped, str):
+            raise ProviderFetchError(
+                "understat eval output unwrapped to a non-string — "
+                "unexpected datesData shape"
+            )
+        text = unwrapped
+    return text
+
+
+def fetch_understat_dates_data(
+    league: str,
+    season_year: int,
+    *,
+    runner=None,
+) -> str:
+    """Fetch one league-season ``datesData`` as raw JSON text.
+
+    Drives the agent-browser CLI: ``open`` the league page (waits
+    for load), then ``eval JSON.stringify(window.datesData)``. The
+    captured JSON text IS the raw payload for hashing/archiving.
+    """
+    do_run = runner or default_browser_runner
+    url = understat_league_url(league, season_year)
+    try:
+        do_run(["open", url])
+        output = do_run(["eval", "JSON.stringify(window.datesData)"])
+        payload = _parse_eval_output(output)
+        # Validate at the fetch boundary so a malformed dump fails
+        # closed HERE (transport/parse layer), never mid-ingest.
+        parse_understat_dates_data(payload)
+    except ProviderFetchError:
+        raise
+    except Exception as exc:  # transport outage (CLI died, timeout…)
+        raise ProviderFetchError(
+            f"agent-browser understat fetch for {league}/{season_year} "
+            f"failed: {exc}"
+        ) from exc
+    return payload
+
+
+def parse_understat_dates_data(payload_text: str) -> list[dict]:
+    """Parse + structurally validate the ``datesData`` JSON array.
+
+    Each item must carry the match identity core (``id``, ``h``/``a``
+    with ``title``, ``datetime``, ``isResult``). Value normalization
+    (xG floats, goals ints, forecast) happens in the ingest two-pass
+    so a malformed VALUE fails the whole provider atomically (P0-3
+    sibling contract). Malformed JSON or a non-list top level raise
+    :class:`ProviderFetchError` (transport/parse boundary).
+    """
+    try:
+        data = json.loads(payload_text)
+    except ValueError as exc:
+        raise ProviderFetchError(
+            f"understat datesData is not parsable JSON: {exc}"
+        ) from exc
+    if not isinstance(data, list):
+        raise ProviderFetchError(
+            "understat datesData parsed to a non-list "
+            f"({type(data).__name__}) — unexpected page shape"
+        )
+    for item in data:
+        if not isinstance(item, dict):
+            raise ProviderDataError(
+                f"understat datesData item is not an object: {item!r}"
+            )
+        for key in ("id", "h", "a", "datetime", "isResult"):
+            if key not in item:
+                raise ProviderDataError(
+                    f"understat match item missing key {key!r}: "
+                    f"{sorted(item)}"
+                )
+        for side in ("h", "a"):
+            team = item.get(side) or {}
+            if not isinstance(team, dict) or not (team.get("title") or "").strip():
+                raise ProviderDataError(
+                    f"understat match {item.get('id')!r}: side {side!r} "
+                    "missing a non-empty team title"
+                )
+    return data
+
+
+def _kickoff_utc(match: dict, league: str) -> str:
+    """Convert the page's local wall ``datetime`` to canonical UTC.
+
+    ``datetime`` is stadium-local ("2025-08-15 19:00:00", no zone);
+    the league's stadia share the country's IANA zone, so the
+    conversion is DST-safe via ``zoneinfo`` — same approach as the
+    Football-Data Time column (PR #141 P0-1).
+    """
+    country, _, _ = UNDERSTAT_LEAGUES[league]
+    tz = zoneinfo.ZoneInfo(_LEAGUE_TIMEZONES[country])
+    raw = str(match["datetime"]).strip()
+    try:
+        naive = _dt.datetime.strptime(raw, "%Y-%m-%d %H:%M:%S")
+    except ValueError as exc:
+        raise ProviderDataError(
+            f"understat match {match['id']!r}: unparsable datetime "
+            f"{raw!r}: {exc}"
+        ) from exc
+    return canonical_utc(naive.replace(tzinfo=tz).isoformat())
+
+
+def _resolve_team(warehouse, name: str) -> "str | None":
+    """Exact-match resolution (fixtures-feed pattern, P0-5).
+
+    Order: sibling ``football-data`` alias → this provider's own
+    prior alias → pre-existing canonical slug. ``None`` parks the
+    name in ``provider_team_pending`` instead of guessing.
+    """
+    via_fd = warehouse.resolve_team(_SEASON_PROVIDER, name)
+    if via_fd is not None:
+        return via_fd
+    via_own = warehouse.resolve_team(PROVIDER, name)
+    if via_own is not None:
+        return via_own
+    slug = canonical_team_id(name)
+    if warehouse.team_exists(slug):
+        return slug
+    return None
+
+
+def ingest_understat_league(
+    warehouse,
+    payload: str,
+    *,
+    league: str,
+    season_year: int,
+    fetched_at: str,
+    now: str,
+    raw_root=None,
+) -> IngestOutcome:
+    """Normalize + persist one league-season ``datesData`` payload.
+
+    Two-pass (P0-3 sibling contract): the ENTIRE payload is parsed
+    and value-normalized BEFORE any warehouse write, so a malformed
+    match can never leave a half-committed batch behind. Writes:
+    league competition (country+tier), resolved teams + immutable
+    aliases, canonical fixtures (occurrence_key ``league``) with
+    kickoff revisions, and append-only ``xg`` (played) +
+    ``forecast`` (all) fixture observations. Re-ingesting identical
+    bytes is fully idempotent (Phase A duplicate-NOOP semantics).
+    """
+    if league not in UNDERSTAT_LEAGUES:
+        raise ValueError(
+            f"league {league!r} not in the Phase B scope "
+            f"{sorted(UNDERSTAT_LEAGUES)}"
+        )
+    country, tier, display = UNDERSTAT_LEAGUES[league]
+    season_label = season_label_for(season_year)
+    competition_id = canonical_competition_id(country, tier)
+    outcome = IngestOutcome(
+        provider=PROVIDER, source=f"{league}/{season_label}", status="fresh"
+    )
+    payload_hash = raw_payload_hash(payload)
+    if raw_root is not None:
+        outcome.raw_artifact = str(
+            persist_raw_artifact(
+                raw_root,
+                PROVIDER,
+                payload,
+                name=f"{league}-{season_year}-{payload_hash[7:15]}.json",
+            )
+        )
+    fetch_utc = canonical_utc(fetched_at)
+    matches = parse_understat_dates_data(payload)
+
+    # -- pass 1: normalize the whole payload, no writes yet ----------
+    normalized: list[dict] = []
+    pending_names: dict[str, str] = {}
+    for match in matches:
+        home_name = (match["h"]["title"] or "").strip()
+        away_name = (match["a"]["title"] or "").strip()
+        provider_fixture_id = f"{league}:{season_year}:{match['id']}"
+        entry = {
+            "match_id": str(match["id"]),
+            "home_name": home_name,
+            "away_name": away_name,
+            "is_result": bool(match["isResult"]),
+            "kickoff": _kickoff_utc(match, league),
+            "provider_fixture_id": provider_fixture_id,
+            "xg_value": None,
+            "forecast_value": None,
+        }
+        # -- xG + goals (played matches only) --------------------------
+        if entry["is_result"]:
+            try:
+                goals = match.get("goals") or {}
+                xg = match.get("xG") or {}
+                entry["xg_value"] = {
+                    "home_goals": int(goals["h"]),
+                    "away_goals": int(goals["a"]),
+                    "home_xg": float(xg["h"]),
+                    "away_xg": float(xg["a"]),
+                }
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ProviderDataError(
+                    f"understat match {match['id']!r}: malformed "
+                    f"goals/xG values: {exc}"
+                ) from exc
+        # -- pre-match forecast (knowable pre-kickoff; observed at the
+        #    honest acquisition instant, never a fabricated earlier one)
+        forecast = match.get("forecast")
+        if isinstance(forecast, dict):
+            try:
+                entry["forecast_value"] = {
+                    "home_win": float(forecast["w"]),
+                    "draw": float(forecast["d"]),
+                    "away_win": float(forecast["l"]),
+                }
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ProviderDataError(
+                    f"understat match {match['id']!r}: malformed "
+                    f"forecast values: {exc}"
+                ) from exc
+        # -- team resolution (exact match only, P0-5) ------------------
+        home_id = _resolve_team(warehouse, home_name)
+        away_id = _resolve_team(warehouse, away_name)
+        for name, resolved in ((home_name, home_id), (away_name, away_id)):
+            if resolved is None:
+                pending_names.setdefault(name, canonical_team_id(name))
+        if home_id is None or away_id is None:
+            entry["fixture_id"] = None  # unresolved: parked, not dropped
+        else:
+            entry["home_id"] = home_id
+            entry["away_id"] = away_id
+            entry["fixture_id"] = canonical_fixture_id(
+                competition_id,
+                home_id,
+                away_id,
+                season=season_label,
+                occurrence_key="league",
+            )
+        normalized.append(entry)
+
+    # -- pass 2: write the fully validated payload ---------------------
+    warehouse.upsert_competition(
+        competition_id,
+        f"{display} {season_label}",
+        kind="league",
+        country=country,
+        tier=tier,
+        now=now,
+    )
+    warehouse.alias_competition(PROVIDER, league, competition_id)
+    outcome.teams_written += 1
+    from trader.football.snapshot import canonical_json
+
+    for entry in normalized:
+        home_name, away_name = entry["home_name"], entry["away_name"]
+        if entry["fixture_id"] is None:
+            outcome.notes.append(
+                f"{entry['provider_fixture_id']} ({home_name} vs "
+                f"{away_name}): team name unresolved — fixture parked "
+                "in provider_team_pending, not ingested"
+            )
+            continue
+        fixture_id = entry["fixture_id"]
+        warehouse.upsert_fixture(
+            fixture_id,
+            competition_id,
+            entry["kickoff"],
+            entry["home_id"],
+            entry["away_id"],
+            provider=PROVIDER,
+            provider_fixture_id=entry["provider_fixture_id"],
+            provider_observed_at=fetch_utc,
+            now=now,
+            season=season_label,
+            occurrence_key="league",
+            kickoff_precision="exact",
+        )
+        warehouse.alias_team(PROVIDER, home_name, entry["home_id"])
+        warehouse.alias_team(PROVIDER, away_name, entry["away_id"])
+        warehouse.alias_fixture(
+            PROVIDER, entry["provider_fixture_id"], fixture_id
+        )
+        outcome.fixtures_written += 1
+        outcome.teams_written += 2
+        if entry["xg_value"] is not None:
+            # xG + goals became knowable at full time (~kickoff + 2h)
+            # and we fetched at fetch_utc: honest PIT for backfill.
+            kickoff_dt = _dt.datetime.fromisoformat(entry["kickoff"])
+            observed_utc = canonical_utc(
+                (
+                    kickoff_dt
+                    + _dt.timedelta(hours=_FULL_TIME_OFFSET_HOURS)
+                ).isoformat()
+            )
+            warehouse.record_observation(
+                entity_type="fixture",
+                entity_id=fixture_id,
+                feature_key="xg",
+                observed_at=observed_utc,
+                provider=PROVIDER,
+                provider_entity_id=entry["provider_fixture_id"],
+                fetched_at=fetch_utc,
+                provider_updated_at=None,
+                source_status="fresh",
+                raw_payload_hash=payload_hash,
+                value_json=canonical_json(entry["xg_value"]),
+            )
+            outcome.observations_recorded += 1
+        if entry["forecast_value"] is not None:
+            # The forecast carries no provider-side knowable-earlier
+            # timestamp; observed_at = the honest acquisition instant.
+            warehouse.record_observation(
+                entity_type="fixture",
+                entity_id=fixture_id,
+                feature_key="forecast",
+                observed_at=fetch_utc,
+                provider=PROVIDER,
+                provider_entity_id=entry["provider_fixture_id"],
+                fetched_at=fetch_utc,
+                provider_updated_at=None,
+                source_status="fresh",
+                raw_payload_hash=payload_hash,
+                value_json=canonical_json(entry["forecast_value"]),
+            )
+            outcome.observations_recorded += 1
+    for name, suggested in sorted(pending_names.items()):
+        warehouse.record_pending_team(
+            PROVIDER,
+            name,
+            suggested_slug=suggested,
+            reason="no exact alias/slug match for understat team title",
+            now=now,
+        )
+        outcome.notes.append(
+            f"pending team {name!r} (suggested slug {suggested!r}): "
+            "matches skipped until the alias is decided"
+        )
+    return outcome
+
+
+__all__ = [
+    "AGENT_BROWSER_TIMEOUT",
+    "PROVIDER",
+    "UNDERSTAT_LEAGUES",
+    "UNDERSTAT_LEAGUE_URL",
+    "default_browser_runner",
+    "fetch_understat_dates_data",
+    "ingest_understat_league",
+    "parse_understat_dates_data",
+    "season_label_for",
+    "understat_league_url",
+]

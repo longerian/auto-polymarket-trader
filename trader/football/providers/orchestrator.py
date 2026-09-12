@@ -31,6 +31,7 @@ from trader.football.providers import (
     computed_elo,
     football_data,
     open_meteo,
+    understat,
 )
 from trader.football.providers.api_football import (
     ApiFootballQuotaExhaustedError,
@@ -49,6 +50,16 @@ from trader.football.timeutil import canonical_utc
 
 def utc_now_iso() -> str:
     return datetime.now(UTC).isoformat()
+
+
+def _season_year_from_label(season_label: str) -> int:
+    first, _, _ = season_label.partition("-")
+    try:
+        return int(first[:4])
+    except ValueError as exc:
+        raise ValueError(
+            f"season label {season_label!r} must look like '2025-26'"
+        ) from exc
 
 
 @dataclass
@@ -130,6 +141,9 @@ def ingest_free_providers(
     clubelo_date: str | None = None,
     elo_source: str | None = "computed",
     weather_targets: Iterable[tuple[str, str, float, float]] = (),
+    understat_leagues: Iterable[str] = (),
+    understat_season_year: int | None = None,
+    understat_runner=None,
     raw_root=None,
     fetch: Fetch | None = None,
 ) -> FreeProviderIngestReport:
@@ -147,6 +161,14 @@ def ingest_free_providers(
     elo stage entirely (``--skip-clubelo`` equivalence). The two
     channels write observations with different provider lineage
     (``computed-elo`` vs ``clubelo``) and never pollute each other.
+
+    ``understat_leagues``: optional Understat xG stage (issue #126
+    Phase B). Default empty = OFF; when set (e.g. ``("EPL",)``) each
+    league is fetched via the agent-browser CLI and ingested at the
+    SAME cadence as this pass. ``understat_runner`` injects the
+    browser transport (tests); each league is isolated — a fetch or
+    data failure records a ``fetch_failed`` outcome and never blocks
+    the remaining providers or leagues.
     """
     fetched = canonical_utc(fetched_at or utc_now_iso())
     now_iso = now or fetched
@@ -219,6 +241,46 @@ def ingest_free_providers(
             f"elo_source must be 'clubelo', 'computed' or None, "
             f"got {elo_source!r}"
         )
+
+    # -- Understat xG (optional; agent-browser transport) -------------
+    if understat_leagues:
+        season_year = understat_season_year or _season_year_from_label(
+            season_label
+        )
+        for league in understat_leagues:
+            outcome = IngestOutcome(
+                provider=understat.PROVIDER,
+                source=f"{league}/{season_label}",
+                status="fresh",
+            )
+            if league not in understat.UNDERSTAT_LEAGUES:
+                # unknown slug: observable failure, never a crash that
+                # could block the remaining providers/leagues
+                outcome.fail(
+                    f"unknown understat league {league!r}; scope is "
+                    f"{sorted(understat.UNDERSTAT_LEAGUES)}"
+                )
+                report.outcomes.append(outcome)
+                continue
+            try:
+                payload = understat.fetch_understat_dates_data(
+                    league, season_year, runner=understat_runner
+                )
+                outcome = understat.ingest_understat_league(
+                    warehouse,
+                    payload,
+                    league=league,
+                    season_year=season_year,
+                    fetched_at=fetched,
+                    now=now_iso,
+                    raw_root=raw_root,
+                )
+            except ProviderFetchError as exc:
+                # Same isolation gate as every other stage: an
+                # agent-browser outage (or a malformed payload) is
+                # observable here and never blocks anything else.
+                outcome.fail(str(exc))
+            report.outcomes.append(outcome)
 
     # -- Open-Meteo (T-24/T-2 style fixture weather) ---------------------
     for fixture_id, kickoff_at, latitude, longitude in weather_targets:
