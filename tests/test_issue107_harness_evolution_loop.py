@@ -554,7 +554,7 @@ def test_cli_sentinel_gate_and_per_proposal_isolation(
     )
     assert out.returncode == 0, out.stderr
     assert '"status": "disabled"' in out.stdout
-    assert not db.exists() or True  # no loop writes
+    assert not db.exists()  # no loop writes
 
     # sentinel present → runs; malformed first item isolated, second ok
     sentinel = tmp_path / "harness-loop.enabled"

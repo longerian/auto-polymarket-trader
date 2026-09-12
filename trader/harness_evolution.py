@@ -373,7 +373,7 @@ def find_rejected_by_description(
     row = storage.conn.execute(
         """
         SELECT * FROM evolution_events
-        WHERE mutation_description = ?
+        WHERE mutation_description = ? AND accepted = 0
         ORDER BY id DESC LIMIT 1
         """,
         (mutation_description,),
