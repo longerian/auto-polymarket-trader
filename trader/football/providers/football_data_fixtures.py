@@ -60,6 +60,7 @@ from trader.football.providers.base import (
 from trader.football.providers.football_data import (
     FOOTBALL_DATA_DIVISIONS,
     _kickoff_utc,
+    _parse_date,
     parse_football_data_csv,
     season_code,
 )
@@ -94,14 +95,6 @@ def _season_window(season_label: str) -> tuple[tuple[int, int, int], tuple[int, 
         (y1, _SEASON_START_MONTH, 1),
         (y2, _SEASON_START_MONTH - 1, 30),
     )
-
-
-def _row_date_ymd(row: dict[str, str]) -> tuple[int, int, int]:
-    # dd/mm/yyyy (or dd/mm/yy) — same convention as the season CSVs.
-    day, month, year = row["Date"].strip().split("/")
-    if len(year) == 2:
-        year = ("19" + year) if int(year) > 50 else ("20" + year)
-    return int(year), int(month), int(day)
 
 
 def _resolve_team(
@@ -178,7 +171,7 @@ def ingest_football_data_fixtures(
         division = row["Div"]
         if division not in scope:
             continue  # out-of-scope division: not an error, just skip
-        ymd = _row_date_ymd(row)
+        ymd = _parse_date(row["Date"])
         if not (window_start <= ymd <= window_end):
             outcome.notes.append(
                 f"{division} {row['Date']} {row['HomeTeam']} vs "

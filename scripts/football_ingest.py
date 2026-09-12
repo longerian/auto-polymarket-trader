@@ -136,6 +136,19 @@ def main(argv: list[str] | None = None) -> int:
         "only, no cron)",
     )
     parser.add_argument(
+        "--only-fixtures-feed",
+        action="store_true",
+        help="implies --fixtures-feed and short-circuits after it "
+        "(feed-only run; does not fall through to the season/elo/"
+        "weather pass — review P2-2/P2-3)",
+    )
+    parser.add_argument(
+        "--list-pending-teams",
+        action="store_true",
+        help="print the provider_team_pending parking lot (review "
+        "P2-1) and exit; resolve rows via alias_team wiring",
+    )
+    parser.add_argument(
         "--skip-football-data", action="store_true"
     )
     parser.add_argument(
@@ -261,8 +274,33 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     fetched_at = utc_now_iso()
-    if args.skip_free_providers and not args.api_football:
-        parser.error("--skip-free-providers requires --api-football")
+    if args.skip_free_providers and not (
+        args.api_football or args.only_fixtures_feed
+    ):
+        parser.error(
+            "--skip-free-providers requires --api-football "
+            "or --only-fixtures-feed"
+        )
+
+    if args.only_fixtures_feed:
+        args.fixtures_feed = True
+
+    if args.list_pending_teams:
+        rows = warehouse.conn.execute(
+            "SELECT provider, provider_team_id, suggested_slug, reason, "
+            "occurrences, first_seen_at, last_seen_at "
+            "FROM provider_team_pending ORDER BY occurrences DESC"
+        ).fetchall()
+        print(f"provider_team_pending: {len(rows)} row(s)")
+        for row in rows:
+            print(
+                f"  {row['occurrences']}x {row['provider']}:"
+                f"{row['provider_team_id']} -> "
+                f"{row['suggested_slug']!r} ({row['reason']}) "
+                f"first={row['first_seen_at']} last={row['last_seen_at']}"
+            )
+        warehouse.close()
+        return 0
 
     if args.build_features:
         from trader.football.features import (
@@ -323,10 +361,25 @@ def main(argv: list[str] | None = None) -> int:
         if feed_report.raw_artifact:
             line += f" raw={feed_report.raw_artifact}"
         print(line)
+        pending_rows = warehouse.conn.execute(
+            "SELECT COUNT(*) FROM provider_team_pending"
+        ).fetchone()[0]
+        print(
+            f"  pending teams (parking lot): {pending_rows} "
+            f"(inspect via --list-pending-teams)"
+        )
         for note in feed_report.notes:
             print(f"  ! {note}")
         if feed_report.error:
             print(f"  ! error={feed_report.error!r}")
+
+    if args.only_fixtures_feed:
+        # Review P2-2/P2-3: feed-only run short-circuits here — it
+        # never falls through to the season/elo/weather pass, and a
+        # fixtures.csv failure above cannot block that pass either
+        # (run them as separate invocations).
+        warehouse.close()
+        return 0
 
     if not args.skip_free_providers:
         report = ingest_free_providers(
