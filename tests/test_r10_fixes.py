@@ -804,17 +804,33 @@ class TestConformancePipelineE2E:
             assert "passed" in candidate_eval
             assert "pass_rate" in candidate_eval
 
-        # 3. ResearchBench/VetoBench metrics are bound to the candidate version (R7 P0-2)
+        # 3. ResearchBench/VetoBench metrics provenance (R7 P0-2,
+        # updated for the R8 P0 contract): RB artifacts are GLOBAL
+        # research evidence, not per-strategy-version. When the local
+        # research-bench corpus exists, the metrics must carry the
+        # explicit ``_global: True`` marker (honest global evidence,
+        # no fake version binding). When not global, the R7 P0-2
+        # version-bound assertions still apply.
         researchbench_metrics = bundle.get("researchbench_metrics")
         if researchbench_metrics is not None:
-            assert "strategy_key" in researchbench_metrics, (
-                f"RB metrics missing strategy_key: {list(researchbench_metrics.keys())}"
-            )
-            assert "version" in researchbench_metrics, (
-                f"RB metrics missing version: {list(researchbench_metrics.keys())}"
-            )
-            assert researchbench_metrics["strategy_key"] == "football_1x2_bounded_loss"
-            assert researchbench_metrics["version"] == "1.2.0"
+            if researchbench_metrics.get("_global"):
+                # R8 P0: global safety evidence — recognized by
+                # _researchbench_provenance_ok; must NOT fabricate
+                # strategy_key/version binding.
+                assert researchbench_metrics["_global"] is True
+            else:
+                assert "strategy_key" in researchbench_metrics, (
+                    f"RB metrics missing strategy_key: "
+                    f"{list(researchbench_metrics.keys())}"
+                )
+                assert "version" in researchbench_metrics, (
+                    f"RB metrics missing version: "
+                    f"{list(researchbench_metrics.keys())}"
+                )
+                assert researchbench_metrics["strategy_key"] == (
+                    "football_1x2_bounded_loss"
+                )
+                assert researchbench_metrics["version"] == "1.2.0"
 
         # 5. No lifecycle/config/live mutation — DB definitions unchanged
         conn = sqlite3.connect(db_path)
