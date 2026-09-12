@@ -64,8 +64,10 @@ a different fixture id than the mapped one is rejected
 
 from __future__ import annotations
 
+import fcntl
 import json
 from collections.abc import Callable, Mapping
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -167,12 +169,11 @@ class QuotaLedger:
     older than :data:`QUOTA_KEEP_DAYS` are pruned on every write, so
     the ledger rolls at each UTC-day boundary.
 
-    Concurrency: **single-process by design** (the CLI entry is
-    default-OFF and manually invoked). The read-modify-write is
-    atomic within one process only — two concurrent processes on
-    the same ledger file can interleave and last-write-wins, which
-    would UNDER-count. If a second concurrent consumer ever appears,
-    add an ``fcntl.flock`` guard before extending this gate.
+    Concurrency: cross-process safe via ``fcntl.flock`` on a sibling
+    lock file (review P2-2) — injuries-daily and lineups-window are
+    separate cron processes and may overlap on catch-up/manual runs;
+    the flock serializes the read-modify-write so concurrent reserves
+    can never last-write-wins under-count.
     """
 
     def __init__(
@@ -212,6 +213,24 @@ class QuotaLedger:
         )
         tmp.replace(self.path)
 
+    @contextmanager
+    def _locked(self):
+        """Serialize the read-modify-write across processes (P2-2).
+
+        The lock lives on a sibling ``.lock`` file — NOT the ledger
+        itself, because ``_save`` atomically replaces the ledger's
+        inode (tmp.replace) which would orphan an flock held on the
+        old inode.
+        """
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        lock_path = self.path.with_name(f"{self.path.name}.lock")
+        with open(lock_path, "a") as lock_fh:
+            fcntl.flock(lock_fh, fcntl.LOCK_EX)
+            try:
+                yield
+            finally:
+                fcntl.flock(lock_fh, fcntl.LOCK_UN)
+
     def used_today(self) -> int:
         days = self._load()["days"]
         value = days.get(self._today, 0)
@@ -225,29 +244,32 @@ class QuotaLedger:
 
         Raises :class:`ApiFootballQuotaExhaustedError` BEFORE any
         network traffic when today's usage would exceed the limit.
+        The check-and-increment is serialized by an exclusive flock
+        so concurrent processes cannot both pass the same check.
         """
-        data = self._load()
-        days = data["days"]
-        used = days.get(self._today, 0)
-        try:
-            used = int(used)
-        except (TypeError, ValueError):
-            used = self.limit
-        if used >= self.limit:
-            raise ApiFootballQuotaExhaustedError(
-                f"api-football daily quota reached ({used}/{self.limit} "
-                f"on UTC {self._today}); request skipped without network "
-                "traffic (quota unspent)"
-            )
-        days[self._today] = used + 1
-        # rolling prune: the ledger keeps only a bounded window
-        horizon = (
-            datetime.strptime(self._today, "%Y-%m-%d").replace(tzinfo=UTC)
-            - timedelta(days=self.keep_days)
-        ).strftime("%Y-%m-%d")
-        for day in [d for d in days if d < horizon]:
-            del days[day]
-        self._save(data)
+        with self._locked():
+            data = self._load()
+            days = data["days"]
+            used = days.get(self._today, 0)
+            try:
+                used = int(used)
+            except (TypeError, ValueError):
+                used = self.limit
+            if used >= self.limit:
+                raise ApiFootballQuotaExhaustedError(
+                    f"api-football daily quota reached ({used}/{self.limit} "
+                    f"on UTC {self._today}); request skipped without network "
+                    "traffic (quota unspent)"
+                )
+            days[self._today] = used + 1
+            # rolling prune: the ledger keeps only a bounded window
+            horizon = (
+                datetime.strptime(self._today, "%Y-%m-%d").replace(tzinfo=UTC)
+                - timedelta(days=self.keep_days)
+            ).strftime("%Y-%m-%d")
+            for day in [d for d in days if d < horizon]:
+                del days[day]
+            self._save(data)
 
 
 # -- transport ------------------------------------------------------------
