@@ -50,6 +50,10 @@ from trader.football.providers.clubelo import (
     ingest_clubelo_ratings,
     parse_clubelo_csv,
 )
+from trader.football.providers.computed_elo import (
+    compute_elo_table,
+    ingest_computed_elo_ratings,
+)
 from trader.football.providers.football_data import (
     FOOTBALL_DATA_DIVISIONS,
     ingest_football_data_season,
@@ -84,9 +88,11 @@ __all__ = [
     "archive_upcoming_fixture_snapshots",
     "build_and_persist_snapshot",
     "build_pit_forecast_url",
+    "compute_elo_table",
     "http_fetch_bytes",
     "http_fetch_text",
     "ingest_clubelo_ratings",
+    "ingest_computed_elo_ratings",
     "ingest_football_data_season",
     "ingest_free_providers",
     "ingest_weather_forecast",
