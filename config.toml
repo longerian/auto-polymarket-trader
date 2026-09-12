@@ -97,3 +97,14 @@ feature_snapshot_in_research = true
 # 固化 boundary：research regime B 生效时刻（UTC）。首个含特征快照的
 # T-24 扫描从此时起；head-to-head 据此分段，B 段 cohort 从零重计。
 research_regime_b_effective = "2026-09-12T07:15:00+00:00"
+
+# Research-regime boundary registry (#181 §5/§6, REPORTING-ONLY SSOT).
+# regime segmentation: samples with decision_ts < first boundary are
+# regime "A"; each boundary names the regime effective from that UTC
+# instant until the next boundary. Future regimes (C, D, ...) append
+# here — never hardcode boundaries in code. Drift-guarded against
+# strategy_v2.research_regime_b_effective by test.
+[[research_regimes.boundaries]]
+name = "B"
+effective = "2026-09-12T07:15:00+00:00"
+note = "#126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs (EDGE_SIZED_V2 2.0.0 -> 2.1.0)"
