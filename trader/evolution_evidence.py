@@ -594,6 +594,10 @@ def _collect_hindsight_patterns(hindsight_dir: Path) -> dict[str, Any]:
             category = candidate.get("evidence_diff_class")
             if not isinstance(category, str) or not category.strip():
                 continue
+            # Defensive whitelist mirroring promotion contract (review P2-2):
+            # authoritative area cannot contain out-of-set values today.
+            if category not in {"未查", "被淹没", "源质量"}:
+                continue
             # Fail-closed anti-leakage boundary (same rule as promotion;
             # aggregation does not re-adjudicate, only re-enforce).
             cutoff = _parse_ts_or_none(candidate.get("decision_cutoff_at"))
@@ -615,9 +619,11 @@ def _collect_hindsight_patterns(hindsight_dir: Path) -> dict[str, Any]:
             entry["leagues"][league] = entry["leagues"].get(league, 0) + 1
             entry["market_ids"].add(market_id)
             cutoff_iso = cutoff.isoformat()
-            if entry["first_decision_cutoff_at"] is None or cutoff_iso < entry["first_decision_cutoff_at"]:
+            # Compare tz-aware datetimes, not ISO strings (lexicographic ISO
+            # ordering breaks when offsets differ across files — review P2-1).
+            if entry["first_decision_cutoff_at"] is None or cutoff < _parse_ts_or_none(entry["first_decision_cutoff_at"]):
                 entry["first_decision_cutoff_at"] = cutoff_iso
-            if entry["last_decision_cutoff_at"] is None or cutoff_iso > entry["last_decision_cutoff_at"]:
+            if entry["last_decision_cutoff_at"] is None or cutoff > _parse_ts_or_none(entry["last_decision_cutoff_at"]):
                 entry["last_decision_cutoff_at"] = cutoff_iso
 
     if not categories and attribution_count == 0:
