@@ -842,6 +842,25 @@ codec, session, network, tool, file, persistence, scheduler, or CLI
 surface: behavior change is the new isolated contract API alone, and
 production behavior is unchanged.
 
+V3-03B implements the deterministic acceptance kernel of this boundary
+as `trader/agents/gateway.py` — `AgentGateway` over six explicitly
+injected dependencies (the backend plus the trusted `ArtifactSource`,
+`SchemaSource`, `ExecutionEvidenceVerifier`, `OutputValidator`, and
+`GatewayClock` ports), the closed `GatewayReason` vocabulary, and the
+strict frozen `ArtifactContent`/`ValidatedBundle`/`GatewayOutcome`
+records — per the Codex-approved contract in
+`docs/architecture/v3-03b-agent-validation-plan.md`, with the code
+mapping recorded in the V3-03B section of `v3-contracts.md`. The
+kernel is deterministic and in-memory only: it accepts one
+invocation's untrusted result into an immutable validated bundle and
+never promotes, stages, persists, schedules, retries, or trades. The
+`gateway.py: submit/poll/cancel` sketch above predates the approved
+contract; there is deliberately no submit/poll/cancel surface, no
+promotion port, and no concrete transport — those stay separately
+contracted (03B2/03C, then 03C's OpenClaw adapter). Standard library
+only, no V2 imports/wiring: behavior change is the new isolated
+application API alone, and production behavior is unchanged.
+
 ### 4.6 Runtime adapter
 
 Proposed package: `trader/runtime/` with `prefect_adapter.py` and flow modules.
