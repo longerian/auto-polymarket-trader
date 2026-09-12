@@ -20,6 +20,13 @@ football.db under pytest):
     python scripts/football_ingest.py \
         --weather-fixture fx-eng-1-2025-26-arsenal-vs-chelsea-league \
         --kickoff "2026-04-11T15:00:00+01:00" --venue london
+
+    # secret-safe API-Football injuries+lineups for mapped fixtures
+    # (default OFF; requires API_FOOTBALL_KEY via .env.local or env;
+    #  quota-metered: 100 requests/day free tier, fail-closed skip)
+    python scripts/football_ingest.py --api-football \
+        --api-football-fixture 1035049=fx-eng-1-2025-26-arsenal-vs-chelsea-league-1723 \
+        --skip-football-data --skip-clubelo
 """
 
 from __future__ import annotations
@@ -36,7 +43,13 @@ from trader.football.providers import (  # noqa: E402
     archive_upcoming_fixture_snapshots,
     ingest_free_providers,
 )
-from trader.football.providers.orchestrator import utc_now_iso  # noqa: E402
+from trader.football.providers.orchestrator import (  # noqa: E402
+    ingest_api_football,
+    utc_now_iso,
+)
+from trader.football.providers.api_football import (  # noqa: E402
+    ApiFootballSecretMissingError,
+)
 from trader.football.warehouse import (  # noqa: E402
     FootballWarehouse,
     backup_football_database,
@@ -55,6 +68,38 @@ def resolve_raw_root(db_path: str | Path, raw_dir: str | None = None) -> str:
     if raw_dir:
         return raw_dir
     return str(Path(db_path).parent / "raw")
+
+
+def _load_env_local_key() -> str | None:
+    """Resolve API_FOOTBALL_KEY from .env.local (never logged).
+
+    Phase C secret-safe rule: the ingest script — not library code —
+    bridges .env.local into the process env so the provider stays
+    environment-driven and testable. Existing process env always
+    wins; .env.local only fills the gap.
+    """
+    import os
+
+    if os.environ.get("API_FOOTBALL_KEY"):
+        return os.environ["API_FOOTBALL_KEY"]
+    env_path = Path(__file__).resolve().parents[1] / ".env.local"
+    if not env_path.exists():
+        return None
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("export "):
+            stripped = stripped.removeprefix("export ").strip()
+        name, separator, value = stripped.partition("=")
+        if separator and name.strip() == "API_FOOTBALL_KEY":
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+                value = value[1:-1]
+            if value:
+                os.environ["API_FOOTBALL_KEY"] = value
+            return value or None
+    return None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -120,6 +165,34 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--longitude", type=float, default=None)
     parser.add_argument(
+        "--api-football",
+        action="store_true",
+        help="run the secret-safe API-Football provider (default OFF; "
+        "requires API_FOOTBALL_KEY from env or .env.local; "
+        "quota-metered, fail-closed at 100 requests/day UTC)",
+    )
+    parser.add_argument(
+        "--api-football-fixture",
+        action="append",
+        default=[],
+        metavar="PROVIDER_ID=CANONICAL_ID",
+        help="fixture mapping for --api-football; repeatable, format "
+        "'<api-football fixture id>=<canonical fixture id>' (aliased "
+        "immutably on first run; drift fails closed)",
+    )
+    parser.add_argument(
+        "--api-football-endpoints",
+        default="injuries,lineups",
+        help="comma-separated api-football endpoints (default "
+        "'injuries,lineups')",
+    )
+    parser.add_argument(
+        "--skip-free-providers",
+        action="store_true",
+        help="with --api-football: skip the free-provider ingest pass "
+        "(keeps the secret-safe channel on its own invocation)",
+    )
+    parser.add_argument(
         "--archive-snapshots",
         action="store_true",
         help="archive T-24h/T-2h snapshots for upcoming fixtures",
@@ -170,22 +243,63 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     fetched_at = utc_now_iso()
-    report = ingest_free_providers(
-        warehouse,
-        fetched_at=fetched_at,
-        now=fetched_at,
-        season_label=args.season,
-        divisions=(
-            ()
-            if args.skip_football_data
-            else [d.strip() for d in args.divisions.split(",") if d.strip()]
-        ),
-        clubelo_date=None if args.skip_clubelo else args.clubelo_date,
-        elo_source=None if args.skip_clubelo else args.elo_source,
-        weather_targets=weather_targets,
-        raw_root=raw_root,
-    )
-    print(report.summary())
+    if args.skip_free_providers and not args.api_football:
+        parser.error("--skip-free-providers requires --api-football")
+
+    if not args.skip_free_providers:
+        report = ingest_free_providers(
+            warehouse,
+            fetched_at=fetched_at,
+            now=fetched_at,
+            season_label=args.season,
+            divisions=(
+                ()
+                if args.skip_football_data
+                else [d.strip() for d in args.divisions.split(",") if d.strip()]
+            ),
+            clubelo_date=None if args.skip_clubelo else args.clubelo_date,
+            elo_source=None if args.skip_clubelo else args.elo_source,
+            weather_targets=weather_targets,
+            raw_root=raw_root,
+        )
+        print(report.summary())
+
+    if args.api_football:
+        if not args.api_football_fixture:
+            parser.error(
+                "--api-football requires at least one "
+                "--api-football-fixture PROVIDER_ID=CANONICAL_ID"
+            )
+        fixture_map = []
+        for pair in args.api_football_fixture:
+            provider_fid, separator, canonical_fid = pair.partition("=")
+            if not separator or not provider_fid.strip() or not canonical_fid.strip():
+                parser.error(
+                    f"bad --api-football-fixture {pair!r}; expected "
+                    "PROVIDER_ID=CANONICAL_ID"
+                )
+            fixture_map.append((provider_fid.strip(), canonical_fid.strip()))
+        # Secret-safe entry: resolve the key BEFORE any request; a
+        # missing key aborts the paid channel (fail-closed) while the
+        # free pass above — if it ran — is already committed.
+        _load_env_local_key()
+        try:
+            api_report = ingest_api_football(
+                warehouse,
+                fixture_map=fixture_map,
+                endpoints=[
+                    e.strip()
+                    for e in args.api_football_endpoints.split(",")
+                    if e.strip()
+                ],
+                fetched_at=fetched_at,
+                raw_root=raw_root,
+            )
+        except ApiFootballSecretMissingError as exc:
+            # Review P2-3: clean CLI exit instead of a bare traceback.
+            parser.error(str(exc))
+            return  # unreachable; parser.error exits
+        print(api_report.summary())
 
     if args.archive_snapshots:
         run_id = args.run_id or f"football-smoke-{fetched_at[:10]}"

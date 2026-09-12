@@ -32,6 +32,19 @@ Transport is injectable: every adapter takes a ``fetch`` callable
 tests inject hermetic fakes so CI never touches the network.
 """
 
+from trader.football.providers.api_football import (
+    API_KEY_ENV,
+    PROVIDER as API_FOOTBALL_PROVIDER,
+    QUOTA_DAILY_LIMIT,
+    ApiFootballFixtureDriftError,
+    ApiFootballQuotaExhaustedError,
+    ApiFootballSecretMissingError,
+    QuotaLedger,
+    ingest_api_football_payload as ingest_api_football_payload,
+    normalize_injuries,
+    normalize_lineups,
+    resolve_api_key,
+)
 from trader.football.providers.archive import (
     archive_upcoming_fixture_snapshots,
     build_and_persist_snapshot,
@@ -71,11 +84,21 @@ from trader.football.providers.open_meteo import (
     weather_at_kickoff,
 )
 from trader.football.providers.orchestrator import (
+    ApiFootballIngestReport,
     FreeProviderIngestReport,
+    ingest_api_football,
     ingest_free_providers,
 )
 
 __all__ = [
+    "API_FOOTBALL_PROVIDER",
+    "API_KEY_ENV",
+    "ApiFootballFixtureDriftError",
+    "ApiFootballIngestReport",
+    "ApiFootballQuotaExhaustedError",
+    "QUOTA_DAILY_LIMIT",
+    "QuotaLedger",
+    "ApiFootballSecretMissingError",
     "FOOTBALL_DATA_DIVISIONS",
     "FORECAST_URL",
     "FreeProviderIngestReport",
@@ -91,17 +114,22 @@ __all__ = [
     "compute_elo_table",
     "http_fetch_bytes",
     "http_fetch_text",
+    "ingest_api_football",
+    "ingest_api_football_payload",
     "ingest_clubelo_ratings",
     "ingest_computed_elo_ratings",
     "ingest_football_data_season",
     "ingest_free_providers",
     "ingest_weather_forecast",
+    "normalize_injuries",
+    "normalize_lineups",
     "parse_clubelo_csv",
     "parse_football_data_csv",
     "parse_forecast_payload",
     "persist_raw_artifact",
     "raw_payload_hash",
     "record_weather_fetch_failure",
+    "resolve_api_key",
     "season_code",
     "weather_at_kickoff",
 ]
