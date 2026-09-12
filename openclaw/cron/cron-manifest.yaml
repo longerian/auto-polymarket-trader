@@ -265,3 +265,32 @@
   deleteAfterRun: true
   timeoutSeconds: 600
   prompt_file: prompts/t2-confirm.md
+
+- name: "Polymarket 每日进化复盘（evolution review）"
+  id: "f5d77cba-6a05-4d65-9376-25e470602398"
+  schedule:
+    kind: cron
+    expr: "0 22 * * *"  # 每天晚上 22:00（core 21:00 + sidecar 21:30 之后）
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1536535757907566652"  # #evolve
+  deleteAfterRun: false
+  timeoutSeconds: 1200
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1535132427918385212"  # #polymarket（失败告警走 ops 频道）
+    cooldownMs: 3600000
+  description: >
+    2026-09-12 自进化启用（Owner 裁定，#181 bounded evolution 治理下）：
+    哨兵 data/evolution/.enabled 已创建，激活策略 shadow evolution loop。
+    每晚 22:00 跑 run_evolution_review.py 收集 evidence；证据不足
+    （<30 个新结算观察且无重复 pattern）时仅输出 summary；证据充分时按
+    openclaw/prompts/evolution-review.md 契约生成 shadow proposal。
+    promotion 一律人工治理，绝不自动生效；绝不修改生产策略。
+    harness 级演化（issue #107）哨兵 data/evolution/harness-loop.enabled
+    同日创建，但 harness loop 无 cron（按需人工触发，等首批真实
+    prompt/rubric 提议再接入调度）。
