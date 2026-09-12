@@ -13,11 +13,16 @@ failure in one layer can never affect the other on the same day):
 - ``injuries-daily`` — injuries for fixtures kicking off within the
   next 36 hours whose competition is in the big-five scope
   (eng.1 / ger.1 / esp.1 / ita.1 / fra.1). Layer budget: at most
-  :data:`INJURIES_TIER_LIMIT` requests per invocation-day; fixtures
-  beyond the budget are skipped and counted (fail-closed, no error).
+  :data:`INJURIES_TIER_LIMIT` requests **per invocation** (once-daily
+  cron ⇒ once a day; manual re-runs spend again — injuries has no
+  dedup); the shared :data:`DAILY_HARD_CAP` is the true daily bound.
+  Fixtures beyond the budget are skipped and counted (fail-closed,
+  no error).
 - ``lineups-window`` — lineups for fixtures kicking off within the
   next 90 minutes. Layer budget: at most
-  :data:`LINEUPS_TIER_LIMIT` requests; a fixture that already has a
+  :data:`LINEUPS_TIER_LIMIT` requests **per invocation** — NOT a
+  daily quota (a */20 cron may invoke dozens of times; the shared
+  hard cap bounds the day); a fixture that already has a
   ``fresh`` api-football lineups observation today is skipped without
   spending quota (near-realtime feature: unpublished ``unavailable``
   observations deliberately do NOT dedup — later ticks retry until
@@ -299,11 +304,22 @@ def run_layer(
     if api_key is None:
         # Missing key: fail-closed skip of the WHOLE layer, still
         # observable, still exit-clean. Never a quota-burning 4xx.
+        # Review P3-1: fixtures with a fresh lineups row today are
+        # filtered out — the skip row is observability, not a status
+        # downgrade of successfully acquired data.
         summary.status = "unavailable:api-key-missing"
+        observable = [
+            (canonical_fid, provider_fid)
+            for canonical_fid, provider_fid in mapped
+            if not (
+                layer == "lineups"
+                and has_fresh_lineups_today(warehouse, canonical_fid, now)
+            )
+        ]
         _record_layer_unavailable(
             warehouse,
             layer=layer,
-            mapped=mapped,
+            mapped=observable,
             fetched_at=now,
             reason="api-key-missing",
         )
