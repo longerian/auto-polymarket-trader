@@ -45,3 +45,12 @@ def test_empty_traces_dir_is_noop_exit_zero(tmp_path):
     result = _run(tmp_path / "empty")
     assert result.returncode == 0, result.stderr
     assert "No normalized traces found" in result.stdout
+    assert "SUMMARY: trace_count=0 graded=0 (empty traces dir)" in result.stdout
+
+
+def test_non_directory_traces_path_is_input_error(tmp_path):
+    stray = tmp_path / "not-a-dir.json"
+    stray.write_text("{}", encoding="utf-8")
+    result = _run(stray)
+    assert result.returncode == 1
+    assert "not a directory" in result.stderr

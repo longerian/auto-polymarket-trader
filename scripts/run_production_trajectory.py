@@ -292,10 +292,17 @@ def main() -> int:
             return 1
         trace_paths = [args.trace]
     else:
-        if not args.traces_dir.exists():
+        if not args.traces_dir.is_dir():
             # Issue #142: a missing traces dir is a normal empty state
             # (nothing normalized yet), mirroring
             # normalize_openclaw_trace.py NOOP semantics — not an error.
+            # A non-directory path (e.g. a stray file) IS an input error.
+            if args.traces_dir.exists():
+                print(
+                    f"Error: traces dir is not a directory: {args.traces_dir}",
+                    file=sys.stderr,
+                )
+                return 1
             print(
                 f"NOOP: traces dir not found: {args.traces_dir} "
                 "(nothing to grade)"
@@ -306,6 +313,7 @@ def main() -> int:
 
     if not trace_paths:
         print("No normalized traces found to grade.")
+        print("SUMMARY: trace_count=0 graded=0 (empty traces dir)")
         return 0
 
     print(f"Production Trajectory Auto-Grader")
