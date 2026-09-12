@@ -918,7 +918,11 @@ class CodexTraderApp:
                 None,
             )
             if callable(select_base):
-                current = select_base(now=now)
+                # #190: canonical selector takes no freshness filter
+                # (#54 R2 semantics) — never pass `now` (signature is
+                # `updated_after`, mismatch raised TypeError on every
+                # no-workflow-id k3_dispatch occurrence).
+                current = select_base()
             else:
                 current = service.operations.latest_active_workflow()
             if current is None:

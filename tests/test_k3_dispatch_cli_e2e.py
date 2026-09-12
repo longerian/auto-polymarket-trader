@@ -660,3 +660,39 @@ def test_r4_marker_repaired_for_terminal_receipt_without_marker(
     assert not any(
         r["candidate_key"] == "m001" for r in out2.get("marker_repaired", [])
     )
+
+
+def test_k3_dispatch_no_workflow_id_uses_canonical_selector(
+    tmp_path, capsys, monkeypatch
+):
+    """Issue #190 regression: k3-dispatch without --workflow must resolve
+    the base through ``latest_automation_pre_t2_workflow()`` without a
+    ``now`` kwarg (signature is ``updated_after``; passing ``now`` raised
+    TypeError on every no-workflow-id occurrence in production)."""
+    from trader.cli import main
+    import trader.k3_dispatch as k3mod
+
+    app, actions, service, now, wf = _prepare_workflow(tmp_path, capsys)
+    view = service.scan_batch_view(wf, now=now)
+    assert view.batch_keys, "workflow must have a pending batch"
+
+    stub = _ModuleSpawn({})
+    monkeypatch.setattr(k3mod, "spawn_specialist", stub)
+
+    assert (
+        main(
+            [
+                "k3-dispatch",
+                "--run-started-at-epoch",
+                str(now.timestamp()),
+                "--json",
+            ],
+            app=app,
+        )
+        == 0
+    )
+    out = json.loads(capsys.readouterr().out)
+    assert out["command"] == "k3-dispatch"
+    assert out["results"], "no-workflow-id path reached batch dispatch"
+    for result in out["results"]:
+        assert result["status"] == "completed_valid"
