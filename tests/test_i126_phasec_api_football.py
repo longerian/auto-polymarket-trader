@@ -43,7 +43,10 @@ from trader.football.providers.api_football import (
     fetch_and_ingest,
     ingest_api_football_payload,
 )
-from trader.football.warehouse import FootballWarehouse
+from trader.football.warehouse import (
+    FOOTBALL_WAREHOUSE_SCHEMA_VERSION,
+    FootballWarehouse,
+)
 
 NOW = "2026-09-12T10:30:00+00:00"
 PROVIDER_FID = "1035049"
@@ -469,9 +472,13 @@ class TestFixtureMapping:
         assert (
             wh.resolve_fixture("api-football", PROVIDER_FID) == CANONICAL_FID
         )
-        # schema unchanged: Phase A alias table reused, NO migration
+        # schema unchanged by the api-football channel itself: the
+        # Phase A alias table is reused (no provider-specific table);
+        # the global version may rise via ADDITIVE migrations from
+        # later phases (v5: football_feature_snapshots, #126 Phase D)
+        # so pin to the live constant, not a frozen literal.
         version = wh.conn.execute("PRAGMA user_version").fetchone()[0]
-        assert version == 4
+        assert version == FOOTBALL_WAREHOUSE_SCHEMA_VERSION
 
     def test_realias_drift_fails_closed(self, wh):
         ingest_api_football_payload(
