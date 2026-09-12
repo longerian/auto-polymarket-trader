@@ -31,6 +31,11 @@ EVALS_DIR = Path("data/evals")
 EXPERIMENTS_DIR = Path("data/evolution/experiments")
 RECEIPTS_DIR = Path("data/evolution/receipts")
 LESSONS_PATH = Path("memory/patterns/lessons-learned.md")
+# Issue #183: hindsight-gap attributions (authoritative, promoted-only
+# zone written by promote_hindsight_attribution; promotion is the
+# fail-closed validation boundary, this collector never re-adjudicates).
+HINDSIGHT_GAPS_DIR = Path("data/hindsight-gaps")
+HINDSIGHT_ATTRIBUTIONS_DIRNAME = "attributions"
 
 # Actual production machine-readable paths (P1-1 fix)
 PRODUCTION_EVAL_PATH = Path("data/eval-reports/production-latest.json")
@@ -46,6 +51,7 @@ def collect_evidence(
     evals_dir: Path | None = None,
     receipts_dir: Path | None = None,
     lessons_path: Path | None = None,
+    hindsight_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Collect all structured evidence available for evolution review.
 
@@ -56,6 +62,7 @@ def collect_evidence(
         evals_dir: Override for eval results directory.
         receipts_dir: Override for materializer receipts directory.
         lessons_path: Override for lessons-learned file.
+        hindsight_dir: Override for hindsight-gaps root (issue #183).
 
     Returns:
         Structured dictionary with all collected evidence.
@@ -65,6 +72,7 @@ def collect_evidence(
     eva_dir = evals_dir or EVALS_DIR
     rec_dir = receipts_dir or RECEIPTS_DIR
     les_path = lessons_path or LESSONS_PATH
+    hin_dir = hindsight_dir or HINDSIGHT_GAPS_DIR
 
     strategy_performance = _collect_strategy_performance(db_path, config)
     paired_evaluations = _collect_paired_evaluations(exp_dir)
@@ -74,6 +82,7 @@ def collect_evidence(
     research_bench = _collect_research_bench()
     receipts = _collect_receipts(rec_dir)
     lessons = _collect_lessons(les_path)
+    hindsight_patterns = _collect_hindsight_patterns(hin_dir)
 
     resolved_count = _count_resolved_samples(db_path, config)
 
@@ -86,6 +95,7 @@ def collect_evidence(
         "research_bench": research_bench,
         "materializer_receipts": receipts,
         "lessons_learned": lessons,
+        "hindsight_patterns": hindsight_patterns,
         "resolved_sample_count": resolved_count,
         "strategy_keys": list(TUNABLE_PARAMETERS.keys()),
         "config_summary": _config_summary(config),
@@ -490,3 +500,173 @@ def _count_resolved_samples(
         return 0
     finally:
         conn.close()
+# ── Issue #183: hindsight-gap attribution patterns (10th evidence source) ──
+
+
+def _parse_ts_or_none(value: object):
+    """Parse a timezone-aware ISO timestamp or return None."""
+    if not isinstance(value, str):
+        return None
+    from datetime import datetime
+
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed
+
+
+def _empty_hindsight_patterns(hindsight_dir: Path) -> dict[str, Any]:
+    """Deterministic NOOP structure (missing/empty directory)."""
+    return {
+        "available": False,
+        "attribution_count": 0,
+        "signal_category_breakdown": {},
+        "provenance": str(hindsight_dir / HINDSIGHT_ATTRIBUTIONS_DIRNAME),
+    }
+
+
+def _collect_hindsight_patterns(hindsight_dir: Path) -> dict[str, Any]:
+    """Aggregate hindsight-gap missing-signal patterns (issue #183).
+
+    Reads only the authoritative attributions zone
+    (``<hindsight_dir>/attributions/*.json``) — files land there solely
+    via ``promote_hindsight_attribution``, whose deterministic
+    validation is the fail-closed boundary. This collector aggregates;
+    it never re-adjudicates attribution class or evidence quality.
+
+    The one invariant re-checked defensively at aggregation time is the
+    anti-leakage timestamp boundary: a ``missing_signal_candidate`` only
+    counts when its ``pre_match_published_at`` and
+    ``decision_cutoff_at`` are parseable timezone-aware timestamps AND
+    ``published <= cutoff``. Candidates failing this are skipped
+    (fail-closed), mirroring the promotion contract exactly.
+
+    Output (deterministic, sorted keys everywhere):
+    - ``signal_category_breakdown``: per evidence-diff category
+      (未查/被淹没/源质量) → sample count, per-league counts, distinct
+      market ids, decision_cutoff time range.
+    - ``win_loss_correlation``: per category, split of the underlying
+      markets by optional decision-outcome field (``decision_hit`` /
+      ``outcome``) when present; ``unknown`` otherwise. Hindsight
+      attributions mostly cover wrong markets, so this is descriptive,
+      not causal.
+
+    Missing directory / unreadable / malformed files → deterministic
+    empty structure; never raises.
+    """
+    attributions_dir = hindsight_dir / HINDSIGHT_ATTRIBUTIONS_DIRNAME
+    if not attributions_dir.exists():
+        return _empty_hindsight_patterns(hindsight_dir)
+
+    categories: dict[str, dict[str, Any]] = {}
+    attribution_count = 0
+    market_outcomes: dict[str, dict[str, str]] = {}
+
+    for path in sorted(attributions_dir.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError, UnicodeError):
+            continue
+        if not isinstance(payload, dict):
+            continue
+        attribution_count += 1
+
+        market_id = str(payload.get("market_id") or path.stem)
+        league = str(payload.get("league") or "unknown")
+        # Optional decision-outcome correlation fields (defensive).
+        if isinstance(payload.get("decision_hit"), bool):
+            outcome = "win" if payload["decision_hit"] else "loss"
+        elif payload.get("outcome") in ("win", "loss"):
+            outcome = str(payload["outcome"])
+        else:
+            outcome = "unknown"
+        market_outcomes.setdefault(market_id, {})[league] = outcome
+
+        candidates = payload.get("missing_signal_candidates")
+        if not isinstance(candidates, list):
+            continue
+        for candidate in candidates:
+            if not isinstance(candidate, dict):
+                continue
+            category = candidate.get("evidence_diff_class")
+            if not isinstance(category, str) or not category.strip():
+                continue
+            # Defensive whitelist mirroring promotion contract (review P2-2):
+            # authoritative area cannot contain out-of-set values today.
+            if category not in {"未查", "被淹没", "源质量"}:
+                continue
+            # Fail-closed anti-leakage boundary (same rule as promotion;
+            # aggregation does not re-adjudicate, only re-enforce).
+            cutoff = _parse_ts_or_none(candidate.get("decision_cutoff_at"))
+            published = _parse_ts_or_none(candidate.get("pre_match_published_at"))
+            if cutoff is None or published is None or published > cutoff:
+                continue
+
+            entry = categories.setdefault(
+                category,
+                {
+                    "count": 0,
+                    "leagues": {},
+                    "market_ids": set(),
+                    "first_decision_cutoff_at": None,
+                    "last_decision_cutoff_at": None,
+                },
+            )
+            entry["count"] += 1
+            entry["leagues"][league] = entry["leagues"].get(league, 0) + 1
+            entry["market_ids"].add(market_id)
+            cutoff_iso = cutoff.isoformat()
+            # Compare tz-aware datetimes, not ISO strings (lexicographic ISO
+            # ordering breaks when offsets differ across files — review P2-1).
+            if entry["first_decision_cutoff_at"] is None or cutoff < _parse_ts_or_none(entry["first_decision_cutoff_at"]):
+                entry["first_decision_cutoff_at"] = cutoff_iso
+            if entry["last_decision_cutoff_at"] is None or cutoff > _parse_ts_or_none(entry["last_decision_cutoff_at"]):
+                entry["last_decision_cutoff_at"] = cutoff_iso
+
+    if not categories and attribution_count == 0:
+        return _empty_hindsight_patterns(hindsight_dir)
+
+    # Serialise (sets → sorted lists; attach win/loss correlation).
+    breakdown: dict[str, Any] = {}
+    correlation: dict[str, Any] = {}
+    for category in sorted(categories):
+        entry = categories[category]
+        market_ids = sorted(entry["market_ids"])
+        breakdown[category] = {
+            "count": entry["count"],
+            "distinct_markets": len(market_ids),
+            "leagues": dict(sorted(entry["leagues"].items())),
+            "market_ids": market_ids,
+            "first_decision_cutoff_at": entry["first_decision_cutoff_at"],
+            "last_decision_cutoff_at": entry["last_decision_cutoff_at"],
+        }
+        # Win/loss correlation over the markets citing this category.
+        wins = losses = unknown = 0
+        for mid in market_ids:
+            outcomes = market_outcomes.get(mid, {})
+            took = "unknown"
+            for value in outcomes.values():
+                took = value
+                break
+            if took == "win":
+                wins += 1
+            elif took == "loss":
+                losses += 1
+            else:
+                unknown += 1
+        correlation[category] = {
+            "win_markets": wins,
+            "loss_markets": losses,
+            "unknown_outcome_markets": unknown,
+        }
+
+    return {
+        "available": True,
+        "attribution_count": attribution_count,
+        "signal_category_breakdown": breakdown,
+        "win_loss_correlation": correlation,
+        "provenance": str(attributions_dir),
+    }

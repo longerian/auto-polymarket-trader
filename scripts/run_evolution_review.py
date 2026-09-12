@@ -153,6 +153,29 @@ def main() -> int:
             "researchbench", researchbench_fingerprint, path=args.watermark
         )
 
+    # Issue #183: hindsight-gap missing-signal patterns through the
+    # same watermark anti-spam semantics (same fingerprint → no re-trigger).
+    hindsight_new = False
+    hindsight_fingerprint = None
+    hindsight_patterns = evidence.get("hindsight_patterns", {})
+    if hindsight_patterns.get("available") and hindsight_patterns.get("signal_category_breakdown"):
+        # Durable trigger material only: per-category counts + distinct
+        # market ids. A brand-new missing-signal market or category change
+        # mints a new fingerprint; identical content never re-triggers.
+        breakdown = hindsight_patterns["signal_category_breakdown"]
+        hindsight_status = {
+            category: {
+                "count": data.get("count", 0),
+                "market_ids": data.get("market_ids", []),
+            }
+            for category, data in sorted(breakdown.items())
+            if isinstance(data, dict)
+        }
+        hindsight_fingerprint = artifact_fingerprint("hindsight_pattern", hindsight_status)
+        hindsight_new = check_artifact_watermark(
+            "hindsight_pattern", hindsight_fingerprint, path=args.watermark
+        )
+
     # Determine recommendation: ALL triggers must pass watermark
     # No OR bypass — only trigger if watermark says evidence is genuinely new
     if active_shadow_count > 0:
@@ -171,6 +194,8 @@ def main() -> int:
             trigger_sources.append("new_repeating_pattern")
         if researchbench_new:
             trigger_sources.append("new_researchbench_status")
+        if hindsight_new:
+            trigger_sources.append("new_hindsight_pattern")
     elif eval_failure_new:
         # New eval failure (not seen before) can trigger on its own
         trigger = True
@@ -181,6 +206,11 @@ def main() -> int:
     elif researchbench_new:
         trigger = True
         trigger_sources = ["new_researchbench_status"]
+    elif hindsight_new:
+        # Issue #183: a new (watermark-unseen) hindsight missing-signal
+        # pattern repetition is legitimate proposal evidence on its own.
+        trigger = True
+        trigger_sources = ["new_hindsight_pattern"]
     else:
         recommendation = "insufficient_new_evidence_no_proposal"
         trigger = False
@@ -208,6 +238,8 @@ def main() -> int:
         "repeating_pattern_fingerprint": repeating_pattern_fingerprint,
         "researchbench_fingerprint": researchbench_fingerprint,
         "researchbench_is_new": researchbench_new,
+        "hindsight_patterns_is_new": hindsight_new,
+        "hindsight_pattern_fingerprint": hindsight_fingerprint,
     }
 
     rendered = json.dumps(evidence, indent=2, sort_keys=True, default=str) + "\n"
