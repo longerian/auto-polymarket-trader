@@ -19,9 +19,13 @@ Locks for the ``football-data-fixtures`` provider adapter
 from __future__ import annotations
 
 import sqlite3
+import sys
 from pathlib import Path
 
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import football_ingest  # noqa: E402
 
 from trader.football.identity import canonical_fixture_id
 from trader.football.warehouse import (
@@ -301,7 +305,8 @@ def test_dry_run_reports_but_writes_nothing(tmp_path):
         dry_run=True,
     )
     assert report.status == "dry-run"
-    assert report.fixtures_written == 3  # would-write count (all rows resolve)
+    assert report.fixtures_validated == 3  # would-write count
+    assert report.fixtures_written == 0    # nothing actually written
     assert report.raw_artifact is None  # no raw archive either
     assert any("0 written" in n for n in report.notes)
     # nothing landed anywhere
@@ -316,4 +321,54 @@ def test_dry_run_reports_but_writes_nothing(tmp_path):
         (PROVIDER,),
     ).fetchone()[0] == 0
     assert not list(raw_root.glob("**/*")) if raw_root.exists() else True
+    warehouse.close()
+
+
+def test_cli_dry_run_guard_rejects_mutating_flags(tmp_path):
+    """r2 P2-1/P3-3: --dry-run with any mutating flag must SystemExit
+    (read-only guard covers season/elo, archive, weather, features,
+    api-football)."""
+    import pytest
+
+    base = [
+        "--db", str(tmp_path / "football.db"),
+        "--fixtures-feed", "--dry-run",
+        "--skip-football-data", "--skip-clubelo",
+    ]
+    with pytest.raises(SystemExit):
+        football_ingest.main(base + ["--archive-snapshots"])
+    with pytest.raises(SystemExit):
+        football_ingest.main(base + ["--weather-fixture", "--venue", "x"])
+    with pytest.raises(SystemExit):
+        football_ingest.main(base + ["--build-features"])
+    # and without the two skip flags at all:
+    with pytest.raises(SystemExit):
+        football_ingest.main([
+            "--db", str(tmp_path / "football.db"),
+            "--fixtures-feed", "--dry-run",
+        ])
+
+
+def test_dry_run_reports_pending_names_would_skip(tmp_path):
+    """r2 P3-3: dry-run with an unresolved team surfaces the
+    would-skip note (len(pending_names)>0 path)."""
+    warehouse = _wh(tmp_path)
+    _seed(warehouse)
+    csv_text = FEED_CSV.replace("Arsenal", "Arssenal")  # unresolved
+    report = ingest_football_data_fixtures(
+        warehouse,
+        csv_text,
+        season_label="2026-27",
+        fetched_at=NOW,
+        now=NOW,
+        divisions=("E0",),
+        raw_root=str(tmp_path / "raw"),
+        dry_run=True,
+    )
+    assert report.status == "dry-run"
+    assert any("pending team" in n and "would be skipped" in n
+               for n in report.notes)
+    assert warehouse.conn.execute(
+        "SELECT COUNT(*) FROM provider_team_pending"
+    ).fetchone()[0] == 0  # parking lot untouched in dry-run
     warehouse.close()

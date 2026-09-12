@@ -347,14 +347,28 @@ def main(argv: list[str] | None = None) -> int:
 
 
     if args.fixtures_feed:
-        if args.dry_run and not (
-            args.skip_football_data and args.skip_clubelo
-        ):
-            parser.error(
-                "--dry-run mutates nothing; combine it with "
-                "--skip-football-data --skip-clubelo (and skip "
-                "--archive-snapshots) to keep the run read-only"
-            )
+        if args.dry_run:
+            # r2 P2-1: read-only guard must cover EVERY mutating path,
+            # not just the season/elo pass.
+            problems = []
+            if not (
+                args.skip_football_data and args.skip_clubelo
+            ):
+                problems.append(
+                    "combine --skip-football-data --skip-clubelo"
+                )
+            if args.archive_snapshots:
+                problems.append("skip --archive-snapshots")
+            if args.weather_fixture:
+                problems.append("skip --weather-fixture")
+            if args.build_features:
+                problems.append("skip --build-features")
+            if args.api_football:
+                problems.append("skip --api-football")
+            if problems:
+                parser.error(
+                    "--dry-run mutates nothing; " + "; ".join(problems)
+                )
         feed_payload = fetch_fixtures_csv()
         feed_report = ingest_football_data_fixtures(
             warehouse,

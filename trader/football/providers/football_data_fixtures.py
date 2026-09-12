@@ -229,8 +229,10 @@ def ingest_football_data_fixtures(
     # pending names — and return without a single warehouse mutation.)
     if dry_run:
         outcome.status = "dry-run"
-        outcome.fixtures_written = len(normalized)
-        outcome.teams_written = len(competitions)
+        # explicit would-write counters (r2 P2-2): fixtures_written /
+        # teams_written stay 0 in dry-run so programmatic consumers
+        # reading "written" fields can never be misled.
+        outcome.fixtures_validated = len(normalized)
         for name, suggested in sorted(pending_names.items()):
             outcome.notes.append(
                 f"pending team {name!r} (suggested slug {suggested!r}): "
