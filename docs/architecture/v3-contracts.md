@@ -1268,13 +1268,117 @@ wording; this section maps it to code only):
   default execution, or submit/poll/cancel/retry method.
 
 The package imports only the standard library (plus its own modules),
-no V2 production module imports it, and no gateway/backend
+no V2 production module imports it, and no concrete backend
 implementation, serialization/transport codec, session, network, tool
 invocation, file IO, staging/promotion, persistence, scheduler,
 runtime, CLI/API/UI, config, prompt, or cron surface exists in this
 phase. Behavior change: yes — a new isolated Python contract API.
 Production behavior change: no; production authority remains V2 until
-V3-10. The backend/gateway slices remain pending (V3-03B/03C).
+V3-10.
+
+### V3-03B implementation (trader/agents/gateway.py)
+
+V3-03B implements the deterministic acceptance half of the boundary —
+one authority only: deterministic acceptance of one cognitive
+invocation's untrusted result into an immutable in-memory validated
+bundle — as the exact contract in the approved
+`docs/architecture/v3-03b-agent-validation-plan.md` (the authoritative
+wording; this section maps it to code only):
+
+- `trader/agents/gateway.py` `AgentGateway(backend, artifacts,
+  schemas, evidence, validator, clock).run(task) -> GatewayOutcome`:
+  six explicitly injected dependencies — no defaults, discovery, or
+  backend-specific branches — executing the closed sequence: a fixed
+  safe `ValueError` `from None` on a non-exact `AgentTask` before any
+  dependency call; a clock read before dispatch (`not_started`
+  strictly before `created_at`, `deadline_expired` at/after
+  `deadline`, both with zero backend calls); exactly one
+  `backend.run(task)` invocation (`TimeoutError` → `backend_timeout`,
+  other `Exception` → `backend_error`, `BaseException` propagating
+  with no bundle, no retry/fallback execution/queue/dedup/scheduling);
+  a clock read after return where deadline equality-or-later and
+  bad/backward reads reject regardless of a timely backend
+  self-report; exact-`AgentResult` type, full frozen task snapshot
+  equality (not only `task_id`), and observed-interval
+  (`dispatch_time <= started_at <= finished_at <= observed return`)
+  checks mapping to `invalid_result`/`task_mismatch`/
+  `invalid_timing`; non-completed statuses → `backend_failed`/
+  `backend_timeout`/`backend_cancelled` and backend-declared INVALID →
+  `invalid_output`, all without output reads or validation, while
+  VALID and UNVALIDATED take the identical independent route; schema
+  bytes then execution/fallback/output artifact bytes snapshotted
+  once per exact ref with conflicting digests for one opaque ref
+  across roles rejected (`artifact_ref_conflict`) and kernel-computed
+  SHA-256 matching (`artifact_error`/`artifact_hash_mismatch`,
+  `schema_error`/`schema_hash_mismatch`); a clock check after every
+  external port call where expiry or a backward read prevents any
+  further call and discards any partial output, and after-call clock
+  failure/expiry outranks that call's exception or invalid return;
+  then execution-evidence authentication
+  (`evidence_error`/`evidence_rejected`) and complete-output
+  validation (`validation_error`), with the post-validator clock read
+  serving as the final check before acceptance. The returned bundle
+  carries the same exact immutable bytes that were hashed and passed
+  to the validator, the original result, the pinned schema bytes, and
+  `checked_at`; no failure returns a result, payload, or bundle —
+  only the closed reason, and no exception string, payload text, or
+  traceback ever enters an outcome.
+- The five trusted, read-only, deterministic ports (`ArtifactSource`,
+  `SchemaSource`, `ExecutionEvidenceVerifier`, `OutputValidator`,
+  `GatewayClock`) are typing contracts, not a sandbox, and their
+  responsibilities and limits belong to the composition root: the
+  sources resolve exactly the requested identity to immutable bytes
+  and the schema source must additionally bind name and version as
+  well as hash to its trusted registry (a version-blind source
+  serving digest-matching bytes for a wrong identity is a
+  trusted-port failure the kernel cannot detect); the verifier must
+  independently authenticate task/invocation/prompt/code identity,
+  requested and effective models, the explicit fallback layer/reason
+  including NONE, attempt times, and the binding of every output
+  reference and digest to this invocation, rejecting missing,
+  ambiguous, cross-session, or merely model-authored assertions —
+  hash equality is not authentication; the validator owns the
+  authoritative schema/subject/input decision and the inclusive
+  `decision_cutoff` evidence boundary (retrospective cutoffs
+  supported; no new research policy) with no backend VALID flag
+  bypassing it; and the clock returns exact UTC datetimes with reads
+  that never move backwards. Port booleans require `is True`, never
+  truthiness; exceptions and wrong types fail closed; ports decide no
+  acceptance, retry, scheduling, promotion, or domain terminality —
+  the kernel chooses acceptance only after all checks pass.
+- `GatewayReason` is the closed 20-value vocabulary (`accepted`,
+  `not_started`, `deadline_expired`, `clock_error`, `backend_timeout`,
+  `backend_error`, `invalid_result`, `task_mismatch`, `invalid_timing`,
+  `backend_failed`, `backend_cancelled`, `invalid_output`,
+  `artifact_error`, `artifact_hash_mismatch`, `artifact_ref_conflict`,
+  `schema_error`, `schema_hash_mismatch`, `evidence_error`,
+  `evidence_rejected`, `validation_error`) whose precedence follows
+  the sequence above.
+- `ArtifactContent` (an `ArtifactRef` plus exact bytes with the
+  digest checked on construction), `ValidatedBundle` (the `AgentResult`,
+  schema bytes, the exact full `ArtifactContent` tuple in result
+  output order, and `checked_at`, with completed/non-invalid, exact
+  schema digest, exact output-tuple, and `finished_at <= checked_at <
+  deadline` constructor checks), and `GatewayOutcome` (reason
+  `accepted` if and only if a bundle is present) are strict
+  frozen/slots records in the same exact-type, fixed-message,
+  secret-safe construction discipline as the 03A contracts. Public
+  records prove structural consistency, not cryptographic
+  authorization: direct construction cannot substitute for running
+  trusted validation, and no API in this phase consumes a bundle as a
+  promotion capability.
+
+There is deliberately no promotion port: durable promotion, filesystem
+staging, receipt persistence, atomic writes, and replay fencing are a
+second authority deferred to a separately contracted 03B2/03C slice,
+an accepted bundle is evidence at a point in time and never permission
+to write a path, advance a job or candidate, or trade, and each caller
+still allocates a fresh invocation id per physical invocation (durable
+reuse fencing is later work). The module imports only the standard
+library plus its own package, and no V2 production module imports it.
+Behavior change: yes — a new isolated application API. Production
+behavior change: no; production authority remains V2 until V3-10. The
+concrete backend transport (03C) remains pending.
 
 ## Product Control API
 

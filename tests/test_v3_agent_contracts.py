@@ -42,7 +42,10 @@ acceptance matrix:
    the stdlib/own-package AST import boundary holds (with synthetic
    evasion attempts), no V2 production module imports
    ``trader.agents``, and the test-only fakes do no subprocess,
-   network, tool, or file work;
+   network, tool, or file work. The isolation checks are narrowly
+   extended (V3-03B) to recognize the own-package
+   ``trader/agents/gateway.py`` module and its exports while keeping
+   every no-production-consumer check;
 7. validation itself runs in the phase workflow (focused, all-V3,
    characterization, smoke, Ruff, diff) and is recorded by Codex.
 
@@ -1751,12 +1754,27 @@ def test_package_exports_exactly_the_contract_surface() -> None:
     import trader.agents.backend
     import trader.agents.contracts
 
-    expected_exports = EXPECTED_CONTRACTS_EXPORTS | {"AgentBackend"}
+    expected_exports = EXPECTED_CONTRACTS_EXPORTS | {
+        "AgentBackend",
+        # Narrow V3-03B extension: the gateway kernel surface.
+        "AgentGateway",
+        "ArtifactContent",
+        "ArtifactSource",
+        "ExecutionEvidenceVerifier",
+        "GatewayClock",
+        "GatewayOutcome",
+        "GatewayReason",
+        "OutputValidator",
+        "SchemaSource",
+        "ValidatedBundle",
+    }
     assert sorted(trader.agents.__all__) == sorted(expected_exports)
     package_public = {
         name for name in vars(trader.agents) if not name.startswith("_")
     }
-    assert package_public - {"backend", "contracts"} == expected_exports
+    assert package_public - {"backend", "contracts", "gateway"} == (
+        expected_exports
+    )
     defined = {
         name
         for name, obj in vars(trader.agents.contracts).items()
@@ -1782,13 +1800,22 @@ def test_package_exports_exactly_the_contract_surface() -> None:
 
 AGENTS_PACKAGE_DIR = Path("trader", "agents")
 ALLOWED_STDLIB_IMPORTS = frozenset(
-    {"__future__", "dataclasses", "datetime", "enum", "typing"}
+    {
+        "__future__",
+        "collections.abc",
+        "dataclasses",
+        "datetime",
+        "enum",
+        "hashlib",
+        "typing",
+    }
 )
 ALLOWED_AGENTS_IMPORTS = frozenset(
     {
         "trader.agents",
         "trader.agents.contracts",
         "trader.agents.backend",
+        "trader.agents.gateway",
     }
 )
 FORBIDDEN_IMPORT_ROOTS = (
@@ -1808,12 +1835,13 @@ FORBIDDEN_IMPORT_ROOTS = (
 ROOT_PACKAGE = "trader"
 
 
-def test_agents_package_is_exactly_the_three_contract_modules() -> None:
+def test_agents_package_is_exactly_the_contract_and_gateway_modules() -> None:
     agents_root = Path(__file__).resolve().parents[1] / AGENTS_PACKAGE_DIR
     assert {path.name for path in agents_root.glob("*.py")} == {
         "__init__.py",
         "backend.py",
         "contracts.py",
+        "gateway.py",
     }
 
 
