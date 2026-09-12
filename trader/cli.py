@@ -1329,7 +1329,7 @@ class CodexTraderApp:
                 # fail-closed — a build failure degrades the delegation
                 # (no feature block) and never blocks it.
                 feature_snapshot_provider=(
-                    self._t24_feature_snapshot_provider(candidate, now)
+                    _t24_feature_snapshot_provider(candidate, now)
                     if getattr(
                         self.config.strategy_v2,
                         "feature_snapshot_in_research",

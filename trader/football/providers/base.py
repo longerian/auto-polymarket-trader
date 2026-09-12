@@ -178,6 +178,7 @@ class IngestOutcome:
     source: str
     status: str  # 'fresh' | 'stale' | 'unavailable' | 'fetch_failed'
     fixtures_written: int = 0
+    fixtures_validated: int = 0  # dry-run would-write count (0 otherwise)
     teams_written: int = 0
     observations_recorded: int = 0
     raw_artifact: str | None = None
