@@ -284,8 +284,8 @@ CREATE TABLE IF NOT EXISTS evolution_events (
 );
 CREATE INDEX IF NOT EXISTS idx_evolution_events_child
   ON evolution_events(child_revision);
--- PR #180 review P2-4: indexed content-level rejection dedup key
--- (hash of parent_revision + variant content; description is only a
--- human-readable supplement).
-CREATE INDEX IF NOT EXISTS idx_evolution_events_content_key
-  ON evolution_events(variant_content_key) WHERE accepted = 0;
+-- PR #180 review P2-4 + hotfix(#107): the content-key partial index is created
+-- ONLY by the migration path (_add_missing_evolution_content_key_column), which
+-- first ALTERs the column onto pre-v6 databases. Keeping it out of schema.sql
+-- prevents executescript from creating an index on a column that legacy DBs
+-- do not have yet (live v5 -> v6 upgrade crash, caught 2026-09-12).

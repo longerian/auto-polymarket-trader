@@ -588,3 +588,51 @@ def test_cli_sentinel_gate_and_per_proposal_isolation(
         assert row["proposer_trace_id"] == "trace-cli"
     finally:
         storage.close()
+
+
+def test_initialize_upgrades_pre_v6_evolution_events_db(tmp_path):
+    """Hotfix 2026-09-12: live v5 -> v6 upgrade crash.
+
+    schema.sql used to CREATE INDEX on evolution_events(variant_content_key)
+    during executescript, before the ALTER migration could add the column to
+    a legacy v5 database. Simulate a genuine pre-v6 DB and require
+    Storage.initialize() to upgrade it cleanly (column + partial index).
+    """
+    import sqlite3
+
+    db = tmp_path / "legacy_v5.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        """
+        CREATE TABLE evolution_events (
+          id INTEGER PRIMARY KEY,
+          parent_revision TEXT NOT NULL,
+          child_revision TEXT NOT NULL,
+          mutation_description TEXT NOT NULL,
+          proposer_trace_id TEXT,
+          fitness_before REAL,
+          fitness_after REAL,
+          accepted INTEGER NOT NULL CHECK (accepted IN (0,1)),
+          rejection_reason TEXT,
+          created_at TEXT NOT NULL
+        );
+        """
+    )
+    conn.commit()
+    conn.close()
+
+    storage = Storage.open(db)
+    try:
+        storage.initialize()  # must not raise (was: no such column)
+        cols = {
+            row[1]
+            for row in storage.conn.execute("PRAGMA table_info(evolution_events)")
+        }
+        assert "variant_content_key" in cols
+        idx = storage.conn.execute(
+            "SELECT name FROM sqlite_master WHERE type='index'"
+            " AND name='idx_evolution_events_content_key'"
+        ).fetchone()
+        assert idx is not None
+    finally:
+        storage.close()
