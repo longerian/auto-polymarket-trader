@@ -128,6 +128,7 @@ def ingest_football_data_fixtures(
     now: str,
     divisions: "tuple[str, ...] | None" = None,
     raw_root=None,
+    dry_run: bool = False,
 ) -> IngestOutcome:
     """Normalize + persist the fixtures feed (schedule identity only).
 
@@ -142,7 +143,7 @@ def ingest_football_data_fixtures(
         provider=PROVIDER, source=f"fixtures.csv/{season_label}", status="fresh"
     )
     payload_hash = raw_payload_hash(csv_text)
-    if raw_root is not None:
+    if raw_root is not None and not dry_run:
         artifact = persist_raw_artifact(
             raw_root,
             PROVIDER,
@@ -222,6 +223,24 @@ def ingest_football_data_fixtures(
         )
 
     # -- pass 2: write the fully validated payload --------------------
+    #
+    # (dry-run, ported from the #189 branch: pass 1 already validated
+    # the whole payload; report what WOULD happen — fixture count,
+    # pending names — and return without a single warehouse mutation.)
+    if dry_run:
+        outcome.status = "dry-run"
+        outcome.fixtures_written = len(normalized)
+        outcome.teams_written = len(competitions)
+        for name, suggested in sorted(pending_names.items()):
+            outcome.notes.append(
+                f"pending team {name!r} (suggested slug {suggested!r}): "
+                "fixture(s) would be skipped until the alias is decided"
+            )
+        outcome.notes.append(
+            f"dry-run: {len(normalized)} fixture(s) validated, 0 written; "
+            "raw payload NOT archived"
+        )
+        return outcome
     for division, (competition_id, (country, tier)) in competitions.items():
         warehouse.upsert_competition(
             competition_id,

@@ -143,6 +143,13 @@ def main(argv: list[str] | None = None) -> int:
         "weather pass — review P2-2/P2-3)",
     )
     parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="with --fixtures-feed: full parse/normalize/team-resolution "
+        "report, but no DB writes and no raw archive (idempotent by "
+        "construction — nothing is touched; ported from #189)",
+    )
+    parser.add_argument(
         "--list-pending-teams",
         action="store_true",
         help="print the provider_team_pending parking lot (review "
@@ -340,6 +347,14 @@ def main(argv: list[str] | None = None) -> int:
 
 
     if args.fixtures_feed:
+        if args.dry_run and not (
+            args.skip_football_data and args.skip_clubelo
+        ):
+            parser.error(
+                "--dry-run mutates nothing; combine it with "
+                "--skip-football-data --skip-clubelo (and skip "
+                "--archive-snapshots) to keep the run read-only"
+            )
         feed_payload = fetch_fixtures_csv()
         feed_report = ingest_football_data_fixtures(
             warehouse,
@@ -351,6 +366,7 @@ def main(argv: list[str] | None = None) -> int:
                 d.strip() for d in args.divisions.split(",") if d.strip()
             ),
             raw_root=raw_root,
+            dry_run=args.dry_run,
         )
         line = (
             f"fixtures feed ({feed_report.provider}/{feed_report.source}): "
@@ -457,7 +473,7 @@ def main(argv: list[str] | None = None) -> int:
         for note in archive.skipped:
             print(f"  ! {note}")
 
-    if not args.no_backup:
+    if not args.no_backup and not args.dry_run:
         backup_dir = Path(
             args.backup_dir or (Path(db_path).parent / "backups")
         )

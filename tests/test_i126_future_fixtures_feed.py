@@ -282,3 +282,38 @@ def test_schema_v6_pending_table_migrates(tmp_path):
         "SELECT count(*) FROM provider_team_pending"
     ).fetchone()[0] == 1
     wh2.close()
+
+
+def test_dry_run_reports_but_writes_nothing(tmp_path):
+    """dry-run (ported from #189): full pass-1 validation, zero
+    warehouse mutations, no raw archive."""
+    warehouse = _wh(tmp_path)
+    _seed(warehouse)
+    raw_root = tmp_path / "raw"
+    report = ingest_football_data_fixtures(
+        warehouse,
+        FEED_CSV,
+        season_label="2026-27",
+        fetched_at=NOW,
+        now=NOW,
+        divisions=("E0", "D1"),
+        raw_root=str(raw_root),
+        dry_run=True,
+    )
+    assert report.status == "dry-run"
+    assert report.fixtures_written == 3  # would-write count (all rows resolve)
+    assert report.raw_artifact is None  # no raw archive either
+    assert any("0 written" in n for n in report.notes)
+    # nothing landed anywhere
+    assert warehouse.conn.execute(
+        "SELECT COUNT(*) FROM fixtures"
+    ).fetchone()[0] == 0
+    assert warehouse.conn.execute(
+        "SELECT COUNT(*) FROM provider_team_pending"
+    ).fetchone()[0] == 0
+    assert warehouse.conn.execute(
+        "SELECT COUNT(*) FROM team_aliases WHERE provider = ?",
+        (PROVIDER,),
+    ).fetchone()[0] == 0
+    assert not list(raw_root.glob("**/*")) if raw_root.exists() else True
+    warehouse.close()
