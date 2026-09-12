@@ -201,6 +201,32 @@ class TestIngestComputedElo:
         assert canonical_team_id("Arsenal") in aliased.values()
         assert canonical_team_id("Everton") in aliased.values()
 
+    def test_computed_aliases_are_identity_aliases_and_immutable(self, wh):
+        # P2-2 lock: aliases minted by the computed path are identity
+        # aliases — provider_team_id always equals the canonical team's
+        # own name — and re-running never mutates them. If a future change
+        # starts writing provider-native ids (e.g. ClubElo "ManCity") or
+        # rewrites rows on conflict, this test fails.
+        ingest_computed_elo_ratings(wh, fetched_at=FETCHED, now=NOW)
+        rows = wh.conn.execute(
+            "SELECT a.provider_team_id, t.name FROM team_aliases a "
+            "JOIN teams t ON t.id = a.canonical_team_id "
+            "WHERE a.provider = 'clubelo'"
+        ).fetchall()
+        assert rows, "computed path must mint aliases"
+        for alias_name, team_name in rows:
+            assert alias_name == team_name
+        before = sorted(rows)
+        ingest_computed_elo_ratings(wh, fetched_at=FETCHED, now=NOW)
+        after = sorted(
+            wh.conn.execute(
+                "SELECT a.provider_team_id, t.name FROM team_aliases a "
+                "JOIN teams t ON t.id = a.canonical_team_id "
+                "WHERE a.provider = 'clubelo'"
+            ).fetchall()
+        )
+        assert before == after
+
 
 class TestChannelsDoNotPollute:
     def test_clubelo_channel_then_computed(self, wh):
