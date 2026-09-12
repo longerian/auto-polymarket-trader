@@ -38,6 +38,15 @@ Hypothesis-Tree 式负结果保留）做回测时，**哪些维度的历史数�
 proposer trace、fitness 前后、接受/拒绝与理由）。**被拒绝的提议同样落盘**
 ——负结果一等公民。#104 之前的演化决策无此记录，不可追补。
 
+#107 起 harness 级演化 loop（`trader/harness_evolution.py` +
+`scripts/run_harness_evolution.py`）接入写入：prompt/rubric/harness
+变体的每次提议（接受或拒绝）各落一条记录，fitness 取 paired
+evaluator 可比标量。**可用起点 = 各部署点创建
+`data/evolution/harness-loop.enabled` 哨兵文件的时点**（默认关闭，
+关闭期零写入）。语义边界：策略参数演化仍走 strategy shadow loop，
+不写入本表。变体未提交 git 前，child_revision 为
+`variant:<内容哈希>` 合成 id，接受并落地后才替换为真实 git SHA。
+
 ## 负结果契约
 
 `veto_reasons` / `limitations` / `contrary_case`（及 evidence 字段）纳入带

@@ -842,6 +842,25 @@ class Storage:
         """Row count of the evolution lineage ledger (tests/diagnostics)."""
         return int(self.scalar("SELECT COUNT(*) FROM evolution_events"))
 
+    def fetch_evolution_events(
+        self, *, accepted: bool | None = None
+    ) -> tuple[dict[str, Any], ...]:
+        """Read the evolution lineage ledger (id order).
+
+        Issue #107 consumer side: lineage-chain reconstruction and
+        rejection-history dedup.  ``accepted`` optionally filters on
+        the decision flag.
+        """
+        sql = "SELECT * FROM evolution_events"
+        params: tuple[Any, ...] = ()
+        if accepted is not None:
+            sql += " WHERE accepted = ?"
+            params = (int(accepted),)
+        sql += " ORDER BY id"
+        rows = self.conn.execute(sql, params).fetchall()
+        return tuple(dict(row) for row in rows)
+
+
     def unresolved_markets(
         self, market_id: str | None = None
     ) -> tuple[dict[str, Any], ...]:
