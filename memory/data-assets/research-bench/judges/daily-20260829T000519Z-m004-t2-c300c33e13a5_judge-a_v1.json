@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m004-t2-c300c33e13a5",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-evening-standard",
+    "evidence-1-yahoo-sports-match-preview-with-o-neil-press-quotes",
+    "evidence-3-the-athletic-nyt"
+  ],
+  "rationale": "Research quality is sound. Lineup and injury facts are corroborated across at least three independent publishers (Evening Standard, Yahoo/O'Neil press quotes, The Athletic), with an odds-based corroboration (Action Network) used appropriately as secondary support rather than primary proof. The home-first ranking is supported by concrete, checkable claims: H2H dominance (7/10), Ipswich's midfield absences, and squad-depth asymmetry. Contrarian signals (Utd's opening-day loss, six absences, wet/windy conditions) are not suppressed — they are surfaced in the contrary_case and used to justify medium rather than high confidence and to flag draw as the tail risk. Limitations are honestly disclosed, including the manager-identity ambiguity and reliance on predicted rather than confirmed XIs. No hindsight leakage indicators, no single-source dependency for the material claims, and no overconfidence in the probability framing. Minor deduction: weather evidence is drawn from a betting preview rather than a meteorological source, and one analyst's Ipswich +1.5 lean is cited without full context — neither is material to the ranking.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260829T000519Z-m004-t2-c300c33e13a5__judge-a",
+    "run_id": "e3c774af-881d-4af7-b170-3b3621332e3f",
+    "model": "zai/glm-5.2"
+  }
+}

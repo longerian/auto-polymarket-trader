@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260902T000527Z-m002",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-the-stats-zone",
+    "evidence-1-sports-mole",
+    "evidence-4-forebet"
+  ],
+  "rationale": "The assessment is well-constructed for a market-blind forecast. Evidence base is adequate: form data for both sides is specific (score lines, shots on target, possession) and cross-corroborated across independent outlets (The Stats Zone, Sports Mole, Forebet, with reliability notes citing secondary confirmation via ESPN/FotMob/365scores). Team news (Borja Iglesias out, Remiro doubtful, Alonso return) is directly decision-relevant and properly weighted in both directions. Reasoning quality is sound: the home>draw>away ranking follows from home advantage plus Celta's joint-worst attack, while contrary factors (Sociedad's poor overall form, GK doubt, Celta's favorable recent H2H, Aspas return) are honestly surfaced in the contrary_case and limitations rather than suppressed. The 0.47/0.29/0.24 distribution appropriately reflects a tight, low-scoring fixture rather than overconfidence in the favorite — consistent with the 'medium' confidence label. No fabricated statistics, no post-cutoff information, no market-price leakage, and no veto-grade red flags. Residual weaknesses are minor and disclosed: early-season small sample, absence of xG/structured data, and reliance on preview aggregators for team news — these warrant the medium confidence but do not rise to WATCH. Probabilities sum to 1.0 and the schema is fully honored.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260902T000527Z-m002__judge-b",
+    "run_id": "3545651f-a507-43e2-b60f-4747a00a8747",
+    "model": "zai/glm-5.2"
+  }
+}

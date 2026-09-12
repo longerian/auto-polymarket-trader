@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m029-t2-8efbdfdf92de",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-last-word-on-sports-premierinjuries",
+    "evidence-1-yahoo-sport-football-london",
+    "evidence-2-sports-illustrated",
+    "evidence-3-football365"
+  ],
+  "rationale": "证据质量良好：伤病信息（evidence-0）来自汇总官方数据的 PremierInjuries 并与 SI/Al Jazeera 交叉一致；evidence-1 引用 Alonso 发布会一手表态；evidence-2 提供赛程/体能背景且与 Sports Mole 数据一致。正反双向覆盖完整——既有支持 home 的论据（Brighton 锋线伤缺、欧战夹击、Chelsea 两连胜），也通过 evidence-3 与 contrary_case 呈现 Chelsea 中场伤病与 Enzo 转会不确定性，避免了单向偏置。排序 home>draw>away、medium confidence 的结论与证据强度匹配，中場不确定性确实不足以支撑 high confidence。limitations 部分诚实披露了首发未公布与时效性筛选。一处轻微注意项：evidence-4/5 引用博彩赔率与市场价格做一致性核对，属 T-2 阶段市场一致性校验用途而非决策输入，未构成泄漏，但建议 producer 在 staging 中显式标注该区分。无 veto 理由，判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m029-t2-8efbdfdf92de__judge-a",
+    "run_id": "193be00d-d62d-4655-8817-d2841b7f5774",
+    "model": "zai/glm-5.2"
+  }
+}

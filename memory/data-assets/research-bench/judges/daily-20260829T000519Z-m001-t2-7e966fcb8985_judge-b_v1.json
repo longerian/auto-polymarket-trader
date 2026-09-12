@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m001-t2-7e966fcb8985",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-real-madrid-squad-call",
+    "evidence-2-yahoo-sports-managing-madrid-8-29",
+    "evidence-1-sports-illustrated-en-espa-ol"
+  ],
+  "rationale": "证据链质量高且多源交叉：官方 squad call（一手来源，T-2 窗口内发布）直接确认核心攻击线可用性；SI 与 Yahoo/Managing Madrid 的伤停与状态数据互相一致，且与 ESPN xG 统计（3.03 vs 1.06）方向吻合。排名 home > draw > away 与实力差距、状态、历史交锋（近16次胜12）全部对齐，'high' 置信合理。反面案例（后防多人伤缺、轮换风险、Málaga 摆大巴抢平动机）被诚实呈现并正当地将平局列为次可能结果。局限性披露充分（首发仅预测、天气中性）。唯一弱点是 evidence-3 混入 Polymarket 报价作为佐证——对本 T-2 market-consensus 案例可接受，但模型概率（61.3%）与结论 0.90 定价之间存在明显保守偏差，研究者已注明；不构成实质缺陷。无可撤销事项。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260829T000519Z-m001-t2-7e966fcb8985__judge-b",
+    "run_id": "a61a06eb-46b0-4337-99ea-4d0b14763569",
+    "model": "zai/glm-5.2"
+  }
+}

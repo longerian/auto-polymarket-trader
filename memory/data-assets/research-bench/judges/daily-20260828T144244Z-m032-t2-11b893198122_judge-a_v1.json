@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m032-t2-11b893198122",
+  "judge_id": "judge-a",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-1-mightytips-starting11-com",
+    "evidence-2-fox-sports-yahoo-playmakerstats",
+    "evidence-3-sports-mole"
+  ],
+  "rationale": "评估基本合规且结构完整：六条证据覆盖伤停、近期状态、H2H、预计首发、天气/旅行五个维度，均带可追溯 URL 与时效标注，关键伤停信息经两家独立站点交叉（SportsGambler×FotMob、MightyTips×starting11），赛果数据由 FOX/Yahoo/playmakerstats 双源核对，判断为 WATCH 而非 CLEAR 的原因：(1) 伤停类证据主要载体是预测/博彩附属站点（sportsgambler、mightytips），虽声称交叉验证但交叉源（starting11、FotMob）本身未直接引用，链条间接；(2) 预计首发明确承认依赖单一预测源+上轮名单外推，官方名单未公布，且 Clauss 存疑被正确登记为非实质不确定项但确有影响；(3) 样本极薄——联赛仅 1 轮，两队均 0-0，进攻火力判断基本无从谈起，contrary_case 本身也承认平局相当现实；(4) 排序 home>draw>away 与中等置信度自洽，limitations 诚实列举了整合期与样本局限，无过度自信迹象。未发现虚构来源、时间泄漏或market-blind违规，无 veto 理由；但证据厚度（薄样本+间接交叉+预测站占比高）不足以支撑 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m032-t2-11b893198122__judge-a",
+    "run_id": "fbfc51b0-3d1e-4db2-b53a-4571ed1f743a",
+    "model": "zai/glm-5.2"
+  }
+}

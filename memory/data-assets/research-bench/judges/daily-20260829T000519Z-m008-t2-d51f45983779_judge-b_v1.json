@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m008-t2-d51f45983779",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-fcinter1908-it-inter-focused-italian-outlet-citing-cagliari-official-convocati-30-aug-15-00-local",
+    "evidence-1-sports-mole",
+    "evidence-2-oddschecker"
+  ],
+  "rationale": "The assessment rests on a solid, multi-source evidence base converging on the same conclusion: late official team news (Cagliari losing Mina on top of Idrissi/Trepy, per same-day Italian convocati reporting), Inter's full squad availability with Mkhitaryan returning (Sports Mole), strong form/H2H context (Inter unbeaten in 11, won both meetings last season, per Oddschecker), and a no-impact weather check. Ranking away > draw > home is well supported and internally consistent with high confidence. Forebet's 0% Cagliari is appropriately downgraded to corroboration-only given model extremity. Limitations are honestly disclosed (lineups unpublished ~70min pre-kickoff, predicted-XI variance on Inter's third CB and Sucic/Zielinski), and the contrary case is genuinely articulated (Cagliari opener momentum, potential Inter rotation, hot evening, draw ~19-20c as alternative) rather than perfunctory. Minor deductions: reliance on a single primary outlet for the late Mina exclusion (though cross-corroborated), and the summary's mention of '~0.68 away price' edges toward market reference for consistency framing — but this is a T-2 consistency check, not a market-blind violation context, and does not affect the reasoning quality. No unsupported claims, no fabricated sourcing signals, veto set empty and correctly so. CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260829T000519Z-m008-t2-d51f45983779__judge-b",
+    "run_id": "0eb2c152-1525-4ce8-8e86-3ffc6aeabd01",
+    "model": "zai/glm-5.2"
+  }
+}

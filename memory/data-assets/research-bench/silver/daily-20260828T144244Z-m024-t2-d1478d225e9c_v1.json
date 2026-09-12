@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m024-t2-d1478d225e9c",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-ouest-france",
+      "evidence-1-sports-mole",
+      "evidence-2-top-mercato-fr",
+      "evidence-3-ruedesjoueurs"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

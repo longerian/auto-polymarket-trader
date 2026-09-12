@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260829T000519Z-m007-t2-d516a52ebc00",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-sportskeeda",
+      "evidence-1-yahoo-sports-playmakerstats",
+      "evidence-2-sports-mole",
+      "evidence-3-the-athletic"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

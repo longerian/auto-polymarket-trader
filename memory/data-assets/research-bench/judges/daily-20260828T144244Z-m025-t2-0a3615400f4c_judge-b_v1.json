@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260828T144244Z-m025-t2-0a3615400f4c",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-maxifoot-damien-da-silva-29-08-2026",
+    "evidence-1-sport-fr",
+    "evidence-2-yahoo-sports-playmakerstats-data",
+    "evidence-3-fotmob",
+    "evidence-4-sports-mole-joel-lefevre"
+  ],
+  "rationale": "该评估质量良好。证据链多源交叉一致：法国本地主流媒体（Maxifoot T-2 当日 compos probables）与独立数据聚合（FotMob 伤停清单）相互印证，Yahoo/playmakerstats 提供状态与 H2H 数据支撑。核心论点（里昂主场优势 + 勒阿弗尔大面积失血与伤病 + 客队 0 进球垫底）均有直接证据支持。尤其值得肯定的是评估纳入了 contrary lead（evidence-4：里昂欧冠出局后的疲劳与轮换风险，含上季 0-0 先例），并将 draw 排在第二位而非忽视平局风险，体现了反方叙事的妥善处理。置信度 medium 与遗留不确定性（probable 而非官方首发、门将轮换未定）相称，limitations 诚实披露。排名 home>draw>away 与证据权重匹配，无过度自信或选择性引用。未见需要 VETO 的缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m025-t2-0a3615400f4c__judge-b",
+    "run_id": "97e457b5-1a12-46bd-93d7-0a75e07d2d54",
+    "model": "zai/glm-5.2"
+  }
+}

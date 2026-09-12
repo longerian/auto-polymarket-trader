@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260829T000519Z-m007-t2-d516a52ebc00",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-2-sports-mole",
+    "evidence-3-the-athletic",
+    "evidence-0-sportskeeda",
+    "evidence-1-yahoo-sports-playmakerstats"
+  ],
+  "rationale": "评估整体质量良好。证据来源可靠且可交叉验证：Sports Mole 与 The Athletic 分别提供双方 T-2 伤停刷新（均为登记表认可的权威面板源），Sportskeeda/Yahoo 提供双方近况事实（摩纳哥全胜+欧战晋级 vs 马赛 4-0 大胜+一周休整），H2H 统计有明确标注仅作佐证不单独支撑置信。推理平衡：既识别摩纳哥主场/H2H/状态优势，也通过 contrary_case 明确呈现马赛路径（伤停更集中+欧战轮换风险+以逸待劳），最终维持 home > away > draw 排序与 medium 置信相称。limitations 诚实披露了首发临近开赛才公布、轮换不确定性、预测站点意见分裂三点，并按契约正确拒绝授予 high confidence。天气证据虽无实质影响但做了直接验证记录，符合规范。无 veto 理由，无 hindsight 污染迹象，研究时点信息与 cutoff 一致。唯一小瑕疵是 weather/H2H 类弱证据对排序贡献有限，但不影响整体判定。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260829T000519Z-m007-t2-d516a52ebc00__judge-b",
+    "run_id": "5d5bc773-d8c3-4a3a-8938-8b081fed4d29",
+    "model": "zai/glm-5.2"
+  }
+}

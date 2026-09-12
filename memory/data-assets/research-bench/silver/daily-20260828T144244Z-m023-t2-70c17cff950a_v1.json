@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m023-t2-70c17cff950a",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-football-whispers",
+      "evidence-1-maxifoot-fr",
+      "evidence-2-sports-mole",
+      "evidence-3-angers-sco"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

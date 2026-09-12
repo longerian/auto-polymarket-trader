@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260902T000527Z-m001",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-report-lille-2-2-psg-2026-08-28",
+    "evidence-1-espn-match-data-toulouse-0-2-lyon-2026-08-22",
+    "evidence-3-sportsmole-match-preview-toulouse-vs-lille-team-news",
+    "evidence-4-the-stats-zone-preview-toulouse-vs-lille-team-news"
+  ],
+  "rationale": "The assessment is well-grounded for a market-blind forecast. Core form claims rest on Tier-1 ESPN match reports/results (Lille unbeaten with 4 pts incl. a 2-2 vs PSG; Toulouse winless, 16th, outplayed 0.67 vs 2.59 xG by Lyon), which are verifiable and pre-cutoff. Squad-news items come from established preview outlets with cross-corroboration noted (Yahoo Sports, The Stats Zone). Reasoning properly weighs both sides: Lille's late-window sales (Fernandez-Pardo, Correia) and injuries are acknowledged, Toulouse's defensive/midfield absences are cited, and a concrete contrary case is articulated. Notably, conflicts (Giroud injury listing vs. his two assists vs PSG; Nicolaisen suspension unconfirmed) are surfaced in limitations rather than suppressed — a mark of honest treatment. The 0.47/0.27/0.26 distribution with medium confidence is proportionate to a two-matchday sample and does not overclaim precision. Ranking (away > draw > home) follows coherently from the evidence, H2H is invoked only as supporting context, and no market prices were used. Residual weaknesses — thin season sample, one-source suspension claim, untested Lille depth — are disclosed and appropriately reflected in the medium confidence rather than hidden. No veto triggers (no fabricated sources, no leakage, no overconfident tail).",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260902T000527Z-m001__judge-a",
+    "run_id": "e190e55c-8c38-4913-876b-0a55201183ad",
+    "model": "zai/glm-5.2"
+  }
+}

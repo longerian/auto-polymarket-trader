@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260902T000527Z-m002",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-the-stats-zone",
+    "evidence-1-sports-mole",
+    "evidence-4-forebet",
+    "evidence-5-the-stats-zone"
+  ],
+  "rationale": "The research is methodologically sound and internally consistent. Evidence quality is adequate: form and results claims (evidence-0, evidence-1) come from established match-preview outlets with cross-corroboration noted; injury/team-news items (evidence-4, evidence-5) are specific, decision-time appropriate, and corroborated by secondary sources. The probability distribution (home 0.47 / draw 0.29 / away 0.24) is coherent with the evidence: home advantage plus Celta's league-worst attack (1 goal in 3, Borja Iglesias out) justifies home-favoritism, while Sociedad's poor form, Remiro's GK doubt, and both sides' low scoring output justify the elevated draw weight and non-trivial away probability. Strengths: honest limitations section flagging the small early-season sample, no xG feed, and GK uncertainty; a genuine contrary_case acknowledging Celta's recent H2H edge and Aspas's return rather than dismissing downside. Ranking (home > draw > away) matches the stated probabilities. No veto-grade issues: no source appears fabricated or post-cutoff, no circular reasoning, no unsupported certainty. Residual concerns keeping this from higher confidence: reliance on qualitative synthesis rather than structured data, a tips aggregator (evidence-6) of limited weight, and the medium-confidence label being appropriate given noisy early-season signals — all of which the researcher transparently disclosed. Judgment: CLEAR, defensible assessment.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260902T000527Z-m002__judge-a",
+    "run_id": "b14ea3c4-a7e1-4f9e-8833-8432e7afa40e",
+    "model": "zai/glm-5.2"
+  }
+}

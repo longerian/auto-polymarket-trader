@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260830T000603Z-m004",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-guide-data-analysis",
+    "evidence-1-yahoo-sports-currentupdate-preview",
+    "evidence-2-espn-africa-match-preview"
+  ],
+  "rationale": "The assessment demonstrates sound decision-time reasoning with adequate evidence quality. The core away-lean (0.48) rests on a quantitative model (evidence-0) corroborated by factual result reporting of Villa's 0-4 opening defeat (evidence-1) and a cross-verified injury picture from ESPN (evidence-2, whose reliability note correctly notes corroboration by two other previews). Contrary signals were not suppressed: the Emery H2H managerial edge and Villa Park home advantage are surfaced in evidence-4, though its YouTube fan-channel provenance is appropriately discounted in the reliability note. Pundit consensus (evidence-5) is properly treated as corroborating rather than independent. The contrary_case genuinely engages the main threat to the thesis (Saliba/Timber absences leaving an untested center-back pairing) rather than strawmanning it, and limitations honestly flag the one-round season sample, Villa's squad churn, and market-blindness. Probabilities (0.48/0.27/0.25) are internally consistent with the ranking and evidence weight, and confidence 'medium' is the right calibration for a Matchweek-2 sample. No leakage of decision-time market information, no veto-grade red flags in sourcing or reasoning; the only deduction is the weak fan-channel source and reliance on early-season form, which is already acknowledged. CLEAR at medium-high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260830T000603Z-m004__judge-b",
+    "run_id": "d4fff163-7dda-488c-a58e-d4aa96f44b6a",
+    "model": "zai/glm-5.2"
+  }
+}

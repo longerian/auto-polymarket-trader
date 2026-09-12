@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260829T000519Z-m003-t2-48983b555d37",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-kicker-de-german-football-primary-outlet",
+      "evidence-2-the-athletic-nyt",
+      "evidence-3-whoscored-match-preview",
+      "evidence-4-bulinews-bundesliga-specialist-outlet"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

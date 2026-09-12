@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m023-t2-70c17cff950a",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-football-whispers",
+    "evidence-1-maxifoot-fr",
+    "evidence-3-angers-sco"
+  ],
+  "rationale": "证据链质量整体扎实：四条证据覆盖独立英文数据站(Football Whispers)、法国主流媒体赛前compos(Maxifoot)、英文赛前预览(Sports Mole)与参赛俱乐部官方法语一手源(Angers SCO官网)，多语言交叉验证一致，无单一来源依赖。核心排序依据(Angers跨季10轮不胜、客场进球并列最少、先失球23场零逆转、3名中后场伤停、Auxerre主力中卫停赛)均有可验证的具体事实支撑而非模糊断言。诚实披露了反面论点(Auxerre自身7-9人缺阵、夏窗换血磨合期、首轮2-5惨败)并在置信度上正确降级为medium而非过度自信，市场一致性标注aligned与排序自洽。局限性披露充分(lineup未官方确认、Faivre出场信息源冲突按存疑处理)。唯一保留：evidence-2(Sports Mole)的预测性首发仅为推测且与evidence-1部分重叠，权重应低；且赛季初样本薄(每队仅1轮)使统计性论据基数偏小——这不足以触发WATCH，因研究者已通过medium置信度与limitations显性承认该弱点。综合判定CLEAR：排序推理与证据支持匹配、无hindsight污染迹象、无veto事由。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m023-t2-70c17cff950a__judge-b",
+    "run_id": "a658ae59-ae93-4213-b35e-b0df272040f4",
+    "model": "zai/glm-5.2"
+  }
+}

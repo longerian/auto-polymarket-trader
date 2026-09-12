@@ -1,0 +1,30 @@
+{
+  "polymarket_aggregate": "Dual-Judge：processed=20 / Silver=11 / human-review=9 / errors=0；详情已路由 #evolve",
+  "evolve_silver_lines": [
+    "✅ daily-20260828T144244Z-m024-t2-d1478d225e9c — judge-a:CLEAR 0.85 | judge-b:CLEAR 0.85 → agreement / Silver / human-review=no",
+    "✅ daily-20260828T144244Z-m027-t2-e65d5ca1195a — judge-a:CLEAR 0.85 | judge-b:CLEAR 0.85 → agreement / Silver / human-review=no",
+    "✅ daily-20260828T144244Z-m023-t2-70c17cff950a — judge-a:CLEAR 0.82 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260828T144244Z-m025-t2-0a3615400f4c — judge-a:CLEAR 0.82 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260830T000603Z-m004 — judge-a:CLEAR 0.78 | judge-b:CLEAR 0.78 → agreement / Silver / human-review=no",
+    "✅ daily-20260829T000519Z-m002-t2-b8953db5bfaa — judge-a:CLEAR 0.82 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260829T000519Z-m004-t2-c300c33e13a5 — judge-a:CLEAR 0.82 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260829T000519Z-m003-t2-48983b555d37 — judge-a:CLEAR 0.78 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260829T000519Z-m008-t2-d51f45983779 — judge-a:CLEAR 0.78 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260829T000519Z-m007-t2-d516a52ebc00 — judge-a:CLEAR 0.82 | judge-b:CLEAR 0.82 → agreement / Silver / human-review=no",
+    "✅ daily-20260902T000527Z-m002 — judge-a:CLEAR 0.78 | judge-b:CLEAR 0.78 → agreement / Silver / human-review=no"
+  ],
+  "evolve_review_lines": [
+    "🧑⚖️ 待人工裁决 <@1124593678384631829>",
+    "🧑⚖️ daily-20260828T144244Z-m022-t2-8111ec816302 — judge-a:CLEAR 0.72 | judge-b:CLEAR 0.78 → human-review (low_confidence) | evidence: evidence-1-anal-tica-fantasy-fantasy-2026-08-29-08-17, evidence-2-sports-mole",
+    "🧑⚖️ daily-20260830T000603Z-m001 — judge-a:CLEAR 0.65 | judge-b:WATCH 0.55 → human-review (judge_disagreement) | evidence: evidence-3-sports-mole, evidence-5-tactical-logic-ai-youtube",
+    "🧑⚖️ edge-sized-v2:20260830T000603Z:3688206 — judge-a:CLEAR 0.75 | judge-b:CLEAR 0.82 → human-review (structural_check_failed) | evidence: evidence-0-sports-mole-match-guide-data-analysis, evidence-1-yahoo-sports-currentupdate-preview, evidence-2-espn-africa-match-preview",
+    "🧑⚖️ daily-20260828T144244Z-m033-t24-e8e177364cfa — judge-a:WATCH 0.72 | judge-b:WATCH 0.62 → human-review (low_confidence) | evidence: evidence-0-football-whispers, evidence-4-football-whispers",
+    "🧑⚖️ daily-20260828T144244Z-m032-t2-11b893198122 — judge-a:WATCH 0.62 | judge-b:CLEAR 0.82 → human-review (judge_disagreement) | evidence: evidence-1-mightytips-starting11-com, evidence-2-fox-sports-yahoo-playmakerstats, evidence-3-sports-mole",
+    "🧑⚖️ daily-20260828T144244Z-m029-t2-8efbdfdf92de — judge-a:CLEAR 0.85 | judge-b:CLEAR 0.72 → human-review (low_confidence) | evidence: evidence-0-last-word-on-sports-premierinjuries, evidence-1-yahoo-sport-football-london, evidence-2-sports-illustrated, evidence-3-football365",
+    "🧑⚖️ daily-20260828T144244Z-m033-t2-a0eef446c248 — judge-a:CLEAR 0.82 | judge-b:WATCH 0.72 → human-review (judge_disagreement) | evidence: evidence-0-kreiszeitung-deichstube-local-werder-beat, evidence-1-fox-sports-match-page, evidence-3-the-athletic-injury-report",
+    "🧑⚖️ daily-20260829T000519Z-m001-t2-7e966fcb8985 — judge-a:WATCH 0.72 | judge-b:CLEAR 0.85 → human-review (judge_disagreement) | evidence: evidence-0-real-madrid-squad-call, evidence-1-sports-illustrated-en-espa-ol, evidence-2-yahoo-sports-managing-madrid-8-29, evidence-3-sports-mole-match-guide",
+    "🧑⚖️ daily-20260902T000527Z-m001 — judge-a:CLEAR 0.82 | judge-b:CLEAR 0.72 → human-review (low_confidence) | evidence: evidence-0-espn-match-report-lille-2-2-psg-2026-08-28, evidence-1-espn-match-data-toulouse-0-2-lyon-2026-08-22, evidence-3-sportsmole-match-preview-toulouse-vs-lille-team-news, evidence-4-the-stats-zone-preview-toulouse-vs-lille-team-news"
+  ],
+  "evolve_error_lines": [],
+  "send_evolve": true
+}

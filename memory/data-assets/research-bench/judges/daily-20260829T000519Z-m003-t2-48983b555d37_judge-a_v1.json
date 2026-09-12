@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260829T000519Z-m003-t2-48983b555d37",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-kicker-de-german-football-primary-outlet",
+    "evidence-2-the-athletic-nyt",
+    "evidence-3-whoscored-match-preview",
+    "evidence-4-bulinews-bundesliga-specialist-outlet"
+  ],
+  "rationale": "Evidence base is strong and multi-source: kicker (authoritative German outlet) confirms fixture/context, The Athletic and WhoScored provide mutually corroborating injury boards for both sides, and Bulinews adds competitive-form context (Schalke's cup win vs 0-3/0-3 top-tier friendly losses). All evidence was published at or before cutoff. The reasoning is balanced: it acknowledges Augsburg's own absentee list is actually deeper (evidence-3 supports away, honestly included against the home-first ranking), the contrary case is substantive (Schalke's H2H edge, intact title-winning core), and limitations (unconfirmed XIs at T-2h, Karaman fitness) are candidly disclosed. Medium confidence is appropriate given the injury ambiguity on both sides and promoted-side variance. Two minor weaknesses keep this short of unqualified CLEAR: (1) the ranking home > away > draw embeds a fairly fine away/draw ordering (~0.30 vs ~0.28) that the evidence does not independently pin down — it leans on market consistency rather than research-internal grounds; (2) the contrary case's H2H statistic (11-4 in 25 meetings) is asserted without a cited evidence item. Neither rises to a WATCH-level defect: sources are reliable, claims are internally consistent, no hindsight leakage or unsupported material claims are present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260829T000519Z-m003-t2-48983b555d37__judge-a",
+    "run_id": "d18a969d-0a03-4941-8092-78b46279c37f",
+    "model": "zai/glm-5.2"
+  }
+}

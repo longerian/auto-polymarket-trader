@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m022-t2-8111ec816302",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-1-anal-tica-fantasy-fantasy-2026-08-29-08-17",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "T-2 复核质量合格：伤停证据（evidence-1）为赛前当日更新面板且经官方医疗公报交叉验证，直接支撑主胜方向（西班牙人三主力缺阵 vs 皇家社会主力框架完整）；独立统计模型（evidence-2，41.6%主胜）提供非市场来源的方向性支持。evidence-3 为博彩聚合信号，作者已如实标注其仅为市场一致定价反映而非独立判断，未虚增证据强度。contrary_case 充分呈现主队五连败、场均失球3+的重大反向风险，limitations 明确据此压低置信度至 medium，理由链自洽。排序 home>draw>away 与独立模型方向一致，置信度校准审慎（未因市场对齐而升high），无veto合理。扣分点：状态面与定价张力较大而证据中缺少对主队连败根因（如赛程强度）的独立分析，且模型概率(41.6%)与博彩定价(51%)的差距未被讨论，故给 CLEAR 而非满分置信。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m022-t2-8111ec816302__judge-a",
+    "run_id": "0c3f8e56-7344-46e1-b51f-588a81adc2b9",
+    "model": "zai/glm-5.2"
+  }
+}

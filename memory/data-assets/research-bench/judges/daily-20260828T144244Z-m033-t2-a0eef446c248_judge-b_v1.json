@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m033-t2-a0eef446c248",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-kreiszeitung-deichstube-local-werder-beat",
+    "evidence-3-the-athletic-injury-report",
+    "evidence-1-fox-sports-match-page"
+  ],
+  "rationale": "The core home-favorable thesis is well-supported: Werder's heavy injury list is corroborated by two independent sources (local DeichStube beat press with direct Thioune quotes, and The Athletic matchday injury report), and Freiburg's form/fitness facts are cross-checkable. Source hygiene is good — aggregator content (MightyTips) is used only for verifiable season facts and flagged as such. However, three weaknesses keep this at WATCH rather than CLEAR: (1) the summary explicitly references market price ('market prices home ~0.55') which, while framed as consistency alignment, is borderline for a market-blind v2 contract — it is descriptive rather than input, but should have been excluded from a hindsight-stripped blind packet; (2) official XIs were not published at research time (~75 min pre-kickoff), so the lineup claims rest on inference, and Freiburg's 3-day UECL turnaround plus possible rotation in attack is a genuine unquantified risk that the medium confidence only partially prices; (3) season-opener sample validity is thin — Freiburg's five wins came against lower-tier opposition, so the form edge may be overstated. None of these rises to a veto: the ranking home > draw > away follows reasonably from squad availability asymmetry alone. Recommended label WATCH with the market-price mention in the summary flagged as a process defect for the producer pipeline.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m033-t2-a0eef446c248__judge-b",
+    "run_id": "a579135b-cdcc-4c71-aefd-ca61a1c49fbe",
+    "model": "zai/glm-5.2"
+  }
+}

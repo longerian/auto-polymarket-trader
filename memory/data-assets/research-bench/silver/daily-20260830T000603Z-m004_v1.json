@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260830T000603Z-m004",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole-match-guide-data-analysis",
+      "evidence-1-yahoo-sports-currentupdate-preview",
+      "evidence-2-espn-africa-match-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

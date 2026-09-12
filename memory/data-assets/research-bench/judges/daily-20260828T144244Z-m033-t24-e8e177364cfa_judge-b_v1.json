@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m033-t24-e8e177364cfa",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0-football-whispers",
+    "evidence-4-football-whispers"
+  ],
+  "rationale": "The forecast (home 0.48 / draw 0.27 / away 0.25) is directionally sound and internally consistent with the narrative: a clear quality gap (7th vs 15th, H2H dominance, Bremen away woes and injuries) supports home favoritism, while rotation risk from a midweek Conference League qualifier and Bremen's low-scoring profile justify a non-overwhelming home probability and a draw as secondary. The ranking home > draw > away is coherent and the contrary_case is substantive rather than pro-forma. However, material evidence is thin: both cited items come from a single betting-affiliate preview (Football Whispers), whose incentives and rigor are limited, and much of the supporting detail in the summary (H2H 10-0 aggregate, injury list, 57 GA, clean-sheet record) is uncited and unverifiable against the evidence list. Limitations are honestly stated (season opener, zero new-season league data, unconfirmed lineups), and confidence is appropriately capped at medium. No veto triggers: no market-price contamination, no hindsight leakage in the evidence (published 2026-08-28, before cutoff), no implausible probability claims. The assessment is adequate for its purpose but rests on a single-source evidence base, which alone keeps it at WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m033-t24-e8e177364cfa__judge-b",
+    "run_id": "d52ae4e0-94a0-4905-aa13-6f22dd06af07",
+    "model": "zai/glm-5.2"
+  }
+}

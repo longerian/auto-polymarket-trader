@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m004-t2-c300c33e13a5",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-evening-standard",
+    "evidence-1-yahoo-sports-match-preview-with-o-neil-press-quotes",
+    "evidence-3-the-athletic-nyt"
+  ],
+  "rationale": "Assessment demonstrates adequate multi-source corroboration from independent publishers (Evening Standard, Yahoo Sports with direct manager press quotes, Action Network, The Athletic). Injury and lineup facts are cross-confirmed by at least two sources each; H2H record (7/2/1 in last 10) directly supports the home-first ranking. The reasoning is calibrated rather than overconfident: medium confidence is justified given Man Utd's poor opener, six absences, and untested remade attack, and the contrary_case and draw tail risk are honestly articulated. Limitations section transparently flags unconfirmed lineups, the manager-identity ambiguity (which was correctly excluded from the decision basis), and the non-meteorological weather source. The lone weather item supporting 'draw' is appropriately weighted as a minor modifier, not a driver. No hindsight leakage indicators: all evidence published at/before cutoff, no reference to odds movement after cutoff or match outcome. The market_consistency=aligned framing uses only pre-cutoff bookmaker context, which is permitted for the assessment layer. Minor deductions: Action Network is a single prediction outlet (used only as corroboration, correctly), and the Athletic evidence published at cutoff-day timestamp borders the boundary but remains pre-cutoff. Overall the evidence quality, source reliability, and reasoning adequacy meet the bar; no veto triggers present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260829T000519Z-m004-t2-c300c33e13a5__judge-b",
+    "run_id": "b6eccc22-c856-4480-a090-208d5d270d75",
+    "model": "zai/glm-5.2"
+  }
+}

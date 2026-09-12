@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m033-t24-e8e177364cfa",
+  "judge_id": "judge-a",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-football-whispers",
+    "evidence-4-football-whispers"
+  ],
+  "rationale": "The assessment is internally coherent and epistemically honest: probabilities (0.48/0.27/0.25) are tempered rather than extreme, limitations correctly flag the season-opener data vacuum, Freiburg's three-day European turnaround, and unconfirmed lineups, and the contrary case is substantive (rotation risk, mediocre underlying domestic form, zero clean sheets, Bremen new-coach bounce plus Füllkrug return). However, quality concerns keep this below CLEAR: (1) the formal evidence base is only two claims, both from a single betting-affiliate preview (Football Whispers) — the summary's more decisive facts (four straight H2H wins with 10-0 aggregate, Bremen's 3-away-wins-in-16 record, the specific injury list including Boniface long-term) are asserted in prose but not carried as sourced evidence items, so provenance for the strongest home-supporting claims is thin; (2) one source doubles as both the primary home case and the only draw case, making the assessment hostage to that outlet's quality; (3) the 0.48/0.25 home-away split is reasonable given the stated quality gap but sits close to what a single affiliate preview would suggest, with no independent cross-check documented. No integrity violations: no market prices referenced, cutoff respected, veto list appropriately empty. Recommendation logged as WATCH — sound reasoning, but a second independent source (league table, injury wire) would have been needed for CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m033-t24-e8e177364cfa__judge-a",
+    "run_id": "035a8092-bbf7-414f-b00a-323cfe2f0051",
+    "model": "zai/glm-5.2"
+  }
+}

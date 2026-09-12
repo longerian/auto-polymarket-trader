@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m025-t2-0a3615400f4c",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-maxifoot-damien-da-silva-29-08-2026",
+    "evidence-1-sport-fr",
+    "evidence-3-fotmob",
+    "evidence-4-sports-mole-joel-lefevre"
+  ],
+  "rationale": "评估质量良好：五条证据全部来自cutoff前发布（8/28-8/29），来源构成合理的多语言交叉验证组合——法国本地主流媒体(Maxifoot/Sport.fr)提供probable XI与转会失血清单，FotMob独立数据聚合确认伤停，Yahoo/playmakerstats提供状态与H2H，Sports Mole提供反面叙事。核心推理链（里昂首轮2-0零封、勒阿弗尔垫底0进球、客队8人离队+3伤员的深度削弱→home首位）有多源支撑且相互一致。突出优点是明确采纳contrary lead：里昂8/26欧冠附加赛被淘汰后休息少3天+轮换风险+上季同对阵0-0先例，将draw置于away之前，与置信medium相称，未过度自信。局限性披露诚实（probable级别阵容、门将二选一未定、天气仅单一来源标注）。未发现 hindsight 污染、来源循环引用或结论跳跃；ranking结构与证据权重方向一致。属可直接放行的合格研究。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m025-t2-0a3615400f4c__judge-a",
+    "run_id": "711599af-3155-43d9-8f43-d16f3bc77690",
+    "model": "zai/glm-5.2"
+  }
+}

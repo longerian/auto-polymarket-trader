@@ -1,0 +1,17 @@
+[
+  {
+    "case_id": "daily-20260829T000519Z-m004-t2-c300c33e13a5",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-evening-standard",
+      "evidence-1-yahoo-sports-match-preview-with-o-neil-press-quotes",
+      "evidence-3-the-athletic-nyt"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

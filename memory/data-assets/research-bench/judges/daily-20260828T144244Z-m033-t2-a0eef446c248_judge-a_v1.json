@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m033-t2-a0eef446c248",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-kreiszeitung-deichstube-local-werder-beat",
+    "evidence-3-the-athletic-injury-report",
+    "evidence-1-fox-sports-match-page"
+  ],
+  "rationale": "The home>draw>away ranking is well-supported by multiple independent, pre-cutoff sources that corroborate each other on material facts: Werder's heavy injury list (8+ out/doubtful, including GK depth and both flank wing-backs) is confirmed by both the local beat press with direct Thioune quotes and The Athletic's independent matchday injury report; Freiburg's strong form and near full-strength XI are cross-checked via FOX Sports results data. Source reliability is properly tiered (local daily and The Athletic weighted as primary; MightyTips used only for cross-checkable league facts; weather source non-material). The assessment is honest about its own weaknesses — official XIs not yet published, Freiburg's 3-day UECL turnaround inviting rotation, and low-information season-opener sample — which correctly justifies medium rather than high confidence. The contrary case is substantive (Füllkrug-led patched XI, Pokal 3-0 win, H2H edge) and not strawmanned. No hindsight leakage, no market-price dependence in the reasoning chain, veto list empty with no obvious unexamined disqualifier. Minor deduction for reliance on aggregator data (evidence-2) and unconfirmed lineups, but these were disclosed in limitations and do not rise to WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m033-t2-a0eef446c248__judge-a",
+    "run_id": "b68aaef0-9349-461c-a99b-46297b8c845c",
+    "model": "zai/glm-5.2"
+  }
+}

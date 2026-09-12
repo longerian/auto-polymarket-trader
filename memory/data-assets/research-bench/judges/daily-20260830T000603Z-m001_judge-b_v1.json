@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260830T000603Z-m001",
+  "judge_id": "judge-b",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-3-sports-mole",
+    "evidence-5-tactical-logic-ai-youtube"
+  ],
+  "rationale": "The directional conclusion (Roma away favorite) is plausible and internally consistent with the summary's cited facts (4-0 opening win over Fiorentina, H2H dominance 14/17, xG gap 0.90 vs 1.75), and the probability set (0.58/0.24/0.18) is coherent with the ranking. However, evidence quality is thin: only two items are attached, one of which is a small independent YouTube model channel self-flagged as 'directional signal only', and the Sports Mole item is mislabeled as supporting 'home' when its content (Lecce's weak form, 0.7 goals/game) actually supports the away case — a labeling defect that a validator should catch. Key summary claims (Roma's third-place finish, 14/17 H2H, Pellegrini absence) carry no attached evidence URLs, and limitations are honestly disclosed (one-matchday sample, conflicting manager reports). No veto triggers exist: no fabricated-looking sources, no market-price contamination visible, no hindsight leakage. But the gap between the summary's evidentiary narrative and the actually-attached evidence, plus the mislabeled support tag, means this passes only at WATCH rather than CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260830T000603Z-m001__judge-b",
+    "run_id": "af02a176-895c-43b5-85d7-174129023d63",
+    "model": "zai/glm-5.2"
+  }
+}

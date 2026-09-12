@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m008-t2-d51f45983779",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-fcinter1908-it-inter-focused-italian-outlet-citing-cagliari-official-convocati-30-aug-15-00-local",
+    "evidence-1-sports-mole",
+    "evidence-3-forebet"
+  ],
+  "rationale": "The assessment is well-grounded in pre-cutoff information with no hindsight leakage detected. Evidence converges from independent angles: (1) same-day official squad-list reporting (Cagliari's convocati) for the Mina injury — a primary, timely source; (2) Sports Mole team news on Inter's near-full availability including H2H scoring record; (3) oddschecker form/H2H context; (4) forebet as corroboration only, correctly downgraded in the reliability note. The reasoning chain (Inter unbeaten run, full squad vs Cagliari missing three defenders) adequately supports ranking away > draw > home at high confidence, and the contrary_case honestly prices the draw alternative. Limitations are candid (lineups unpublished ~70min pre-kickoff, predicted-XI variance). Two minor caveats keep this below unqualified CLEAR-grade confidence: forebet's stated 0% for the home win is implausibly extreme and should have been discounted more explicitly rather than cited at face value, and evidence-2/3 (oddschecker/forebet) partially embed bookmaker-implied information — acceptable as corroboration under the contract since market-consistency is separately declared, but the high (vs medium) confidence label is slightly aggressive given the lineup uncertainty acknowledged. No vetoes are appropriate: weather clear, no suspensions, no integrity flags. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260829T000519Z-m008-t2-d51f45983779__judge-a",
+    "run_id": "9e7085f1-7cde-403b-ad04-c3a687c03510",
+    "model": "zai/glm-5.2"
+  }
+}

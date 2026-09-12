@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m027-t2-e65d5ca1195a",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia",
+    "evidence-1-dazn-italia",
+    "evidence-2-juventus-com",
+    "evidence-3-sports-mole"
+  ],
+  "rationale": "评估质量整体扎实：伤停/停赛/首发信息由 Sky Sport Italia 与 DAZN Italia 两个独立权威意语信源交叉确认（Yıldız/McKennie 缺阵、Nicolussi Caviglia 缺阵、无停赛），且均为赛前 24-48h 内发布、时点合规；历史交锋采用俱乐部官方一手统计（对 Parma 意甲 28 胜、上赛季双杀含 4-1）；首轮状态对比有 xG 数据支撑而非仅凭比分。排名 home>draw>away 与阵容深度、主场历史、双方状态差的多重证据一致，high 置信度对 80% 隐含概率级别的强弱差是合理的。limitations 与 contrary_case 诚实指出了 Yıldız 缺阵对进攻组织的削弱、Parma 首轮 xG 略优以及 Juve 小比分惯性带来的平局尾部风险，未发现过度自信或选择性举证。两点小瑕疵不构成 WATCH：(1) evidence-4 使用博彩赔率作校准，标注为辅助性并声明非独立预测依据，且本案为 v1 口径（含 market_consistency 字段），不违反 market-blind 约束；(2) Sky 与 DAZN 对 Yıldız 替身人选判断略有分歧，已在 limitations 中披露且不影响胜负方向判断。天气必查项已覆盖，无 missing_signal 遗漏。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m027-t2-e65d5ca1195a__judge-a",
+    "run_id": "e73f6772-a7da-4e68-9ed0-bf58e86f2c80",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260829T000519Z-m002-t2-b8953db5bfaa",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-ouest-france",
+    "evidence-2-sportskeeda"
+  ],
+  "rationale": "研究评估质量整体扎实：证据链四条来源相互独立且交叉一致（法国西部报本地权威、Sports Mole/Sportskeeda 英文预览、Top Mercato 法语伤停复核），核心论据覆盖实力对比（雷恩 J1 逼平 PSG vs 升班马 16 年重返 L1）、主场历史（21 世纪主场对 Le Mans 不败）、伤停实质信息（Bamba 条款缺席为确定性利空、Yohou/Larouci 伤疑、Camara 复出）。排名 home > draw > away 与各证据方向一致，medium 置信设定恰当。反方案（contrary_case）认真对待了 Le Mans 跨两级 12 场不败与雷恩防守瑕疵，limitations 诚实披露了 Forebet 平局模型的背离与首发公布前的不确定性，未出现过度自信。唯一轻微保留：证据 3 引用博彩赔率作为佐证，在 market-blind v2 契约下属于边缘使用（作为一致性佐证而非决策输入，且该评估为 T-2 hindsight 剥离件，未违背 producer 契约），不足以降级为 WATCH。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260829T000519Z-m002-t2-b8953db5bfaa__judge-b",
+    "run_id": "2e8c5296-ed48-477f-9ce6-8e0da17661e6",
+    "model": "zai/glm-5.2"
+  }
+}

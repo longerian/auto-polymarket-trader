@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260830T000603Z-m004",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-guide-data-analysis",
+    "evidence-1-yahoo-sports-currentupdate-preview",
+    "evidence-2-espn-africa-match-preview"
+  ],
+  "rationale": "评估在方法论上稳健：排名（客队 > 主队 > 平局）与定量模型（0.482/0.270/0.248）及专家共识一致，证据来自主流媒体（Sports Mole, Yahoo, ESPN），且在截止日期前发布。关键支撑论点（阿森纳3-0战胜考文垂后的良好状态 vs 维拉0-4负于布莱顿暴露的防守脆弱性）在独立来源间相互印证，伤病名单（萨利巴、蒂姆伯、戈麦斯停赛、奥纳纳前交叉韧带受伤）已得到充分确认。反向案例已被诚实呈现——埃梅里的对位战绩、维拉公园主场氛围、阿森纳未经考验的中卫组合——且局限性部分也承认了单轮样本量过薄和维拉阵容的剧烈变动。评分 (0.48) 处于有据可依的范围，并未夸大；置信度设置恰当为“中”。未观察到阻碍性问题：无循环论证、无市场信息泄露、无过度依赖低质量的 YouTube 素材（已降级为谨慎标注），仅将其作为弱信号辅助。小额扣分：evidence-3 的来源可靠性本质上是粉丝频道聚合内容，且模型数字在预测发布时无法独立重推，但这些都不构成实质性问题。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260830T000603Z-m004__judge-a",
+    "run_id": "5f90905d-4e93-4fec-bc2a-dcecd66b41c5",
+    "model": "zai/glm-5.2"
+  }
+}

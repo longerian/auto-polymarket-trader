@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260830T000603Z-m001",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-3-sports-mole",
+    "evidence-5-tactical-logic-ai-youtube"
+  ],
+  "rationale": "The assessment is internally coherent and its conclusion (away 0.58 > draw 0.24 > home 0.18) is well supported by multiple independent lines of reasoning available at cutoff: Roma's dominant H2H record (14 wins in last 17), a 4-0 opening-day win, third-place finish, and Lecce's low scoring output (0.7 goals/game) and unstable form — the Sports Mole item is an established preview outlet and corroborated by fixture data. Probabilities sum to 1 and are appropriately tempered (medium confidence, draw acknowledged as credible secondary). Weaknesses are properly disclosed rather than hidden: the xG model comes from a small independent YouTube channel (directional signal only), the one-matchday sample is thin, and conflicting manager reporting for Lecce is explicitly flagged as unresolved. None of these weaknesses undermines the directional ranking, and the contrary case is genuinely argued (Lecce momentum, Roma pre-season wobble, low-scoring fixture pattern) rather than perfunctory. Minor deduction in confidence for reliance on the low-reliability xG source and unresolved lineup uncertainty, but no veto-level defects: no fabricated evidence, no post-cutoff information, no probability-schema violations.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260830T000603Z-m001__judge-a",
+    "run_id": "65ef47ce-7cc4-46c2-8a64-5f9d058e2975",
+    "model": "zai/glm-5.2"
+  }
+}

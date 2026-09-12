@@ -1,0 +1,18 @@
+{
+  "case_id": "edge-sized-v2:20260830T000603Z:3688206",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-guide-data-analysis",
+    "evidence-1-yahoo-sports-currentupdate-preview",
+    "evidence-2-espn-africa-match-preview"
+  ],
+  "rationale": "The assessment demonstrates solid evidence discipline and reasoning adequacy for a market-blind T-24 forecast. Evidence base is appropriately multi-source (quantitative model, factual result reporting, corroborated injury lists, pundit consensus) with reasonable reliability notes, including honest flagging of the weakest source (fan-channel H2H aggregation) and null support where evidence is genuinely two-sided (injuries hitting both teams). The probability distribution (0.27/0.25/0.48) is anchored to an independent statistical model rather than fabricated, is directionally consistent across evidence items, and plausibly reflects both Arsenal's form/depth advantage and Villa's defensive fragility while not overstating certainty. Strengths: contrary case is substantive rather than boilerplate (Saliba/Timber absences, untested center-back pairing, Emery H2H edge); limitations section candidly identifies the weak-informative one-round season sample, Villa's squad churn, and the market-blind constraint. No veto triggers present: no market-price leakage, no decision-time-unavailable information, no internal contradictions between probabilities and evidence, no single-source dependence for the headline forecast. Minor deductions: the 0.48 headline leans on a single model output cross-checked only by qualitative pundit alignment (not independent quant corroboration), and evidence-3's home-support signal is thinly sourced — these warrant attention but not WATCH-level concern given overall coherence and honest uncertainty framing.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-edge-sized-v2:20260830T000603Z:3688206__judge-b",
+    "run_id": "ac2ccdaa-85cd-4d96-81a3-9920308121bc",
+    "model": "zai/glm-5.2"
+  }
+}

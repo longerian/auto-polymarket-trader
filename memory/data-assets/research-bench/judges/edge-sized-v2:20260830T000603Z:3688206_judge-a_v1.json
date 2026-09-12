@@ -1,0 +1,18 @@
+{
+  "case_id": "edge-sized-v2:20260830T000603Z:3688206",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0-sports-mole-match-guide-data-analysis",
+    "evidence-1-yahoo-sports-currentupdate-preview",
+    "evidence-2-espn-africa-match-preview"
+  ],
+  "rationale": "The assessment is internally coherent and well-sourced. Multiple independent sources (Sports Mole quantitative model, ESPN injury report, two Yahoo previews) converge on Arsenal as a moderate away favorite, and the 0.48/0.25/0.27 distribution aligns with the cited model output (48.2/24.8/27). Team news is corroborated across at least two outlets per the reliability notes. The assessment properly surfaces contrary evidence (Emery's 5-2 managerial H2H edge, Saliba/Timber defensive absences, Villa new-signing upside) and assigns non-trivial mass to home (0.27) and draw (0.25) rather than over-concentrating. Limitations honestly flag the one-round season sample and Villa's squad churn. Weaknesses: the YouTube fan-channel citation (evidence-3) is low quality though only supporting a minor adjustment; the Guimaraes attribution could not be independently verified within the packet; and pundit consensus (evidence-4) partially overlaps evidence-0, slightly double-counting directional support. These are not disqualifying: the forecast is moderate, hedged, medium confidence, and the evidence-to-probability mapping is reasonable. No veto triggers, no signs of hindsight contamination or market-price leakage. Label CLEAR with modest confidence reflecting the thin early-season sample.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-edge-sized-v2:20260830T000603Z:3688206__judge-a",
+    "run_id": "8acbacf1-cc9c-4cc6-9b76-34d142eeb3d6",
+    "model": "zai/glm-5.2"
+  }
+}

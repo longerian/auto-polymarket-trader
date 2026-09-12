@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m002-t2-b8953db5bfaa",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-ouest-france",
+    "evidence-1-sports-mole",
+    "evidence-3-top-mercato"
+  ],
+  "rationale": "研究质量良好：四条证据来源独立且交叉一致（Ouest-France 为勒芒当地权威媒体，Top Mercato 法语源复核伤停），推理链条清晰——雷恩 J1 逼平 PSG 展示实力、主场历史交锋占优、勒芒后防三人缺阵/伤疑（Bamba 条款缺席、Yohou/Larouci 伤疑）均直接支持 home 排序第一。结论中等置信恰当：研究者诚实披露了升班马 12 场不败的尾部风险、雷恩自身防守瑕疵与平局场景，limitations 覆盖了 Forebet 背离与首发未公布的不确定性。evidence-2（Sportskeeda）引用博彩赔率与市场一致性信息，属市场对齐佐证而非独立增量信号，不列为 material。无 veto 理由，无过度自信，排名 home > draw > away 在 T-2 时点证据下成立。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260829T000519Z-m002-t2-b8953db5bfaa__judge-a",
+    "run_id": "76923f37-1d41-4c87-bbd3-2a97398dd457",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m029-t2-8efbdfdf92de",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-last-word-on-sports-premierinjuries",
+    "evidence-1-yahoo-sport-football-london",
+    "evidence-2-sports-illustrated"
+  ],
+  "rationale": "研究质量总体扎实：核心方向性判断(home>draw>away)建立在三条相互独立且时效性良好(8/29-8/30)的证据链上——对手伤病名单(引PremierInjuries并经SI/Al Jazeera交叉核验)、主队开季状态与锋线成型(引用 Alonso 发布会一手表态的跟队报道)、赛程疲劳差( Brighton 周中欧战强阵 vs Chelsea 休整充足)，来源覆盖本地跟队/主流媒体/数据汇总三个层次并有可靠性备注。反方案件(contrary_case)诚实呈现了 Brighton 状态、历史交锋与 Chelsea 中场不确定性，limitations 明确登记首发未公布与旧时效来源剔除，推理与 medium confidence 定级相称，无过度自信。两处轻微扣分而非否决理由：(1) evidence-3(Football365)的个别伤病名单细节(如 Henderson)与赛前语境存在轻微可疑、未获第二来源逐条交叉，但仅用于下调置信度而非支撑方向，影响有限；(2) evidence-4 为市场一致性核对用途而非预测输入，在本 packet 契约下允许。结论：证据充分、来源可靠、推理无泄漏，CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m029-t2-8efbdfdf92de__judge-b",
+    "run_id": "0d8e6fea-8c5e-4c0b-a5a4-a2c71693c93c",
+    "model": "zai/glm-5.2"
+  }
+}

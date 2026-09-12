@@ -1,0 +1,17 @@
+{
+  "case_id": "daily-20260828T144244Z-m022-t2-8111ec816302",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-anal-tica-fantasy-fantasy-2026-08-29-08-17",
+    "evidence-2-sports-mole"
+  ],
+  "rationale": "研究质量良好：伤停证据（evidence-1）来自赛前当日更新的阵容面板并与官方医疗公报交叉验证，可靠性高，是支撑主胜排序的核心材料证据；独立统计模型（evidence-2，Sports Mole 41.6/27.4/31.0）提供了非市场来源的方向性支撑。排序 home > draw > away 与三方证据一致。研究员正确识别了主队五连败、状态极差的显著反向风险并将其反映在 contrary_case 与 medium 置信度中，而非盲目给出 high，推理恰当且无事后信息污染迹象。扣分点：evidence-3 为博彩聚合信号，在市场一致性评估中权重有限，且主场历史优势与当前状态之间的张力未做定量权衡；总体仍属合理、可放行的评估。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m022-t2-8111ec816302__judge-b",
+    "run_id": "a2c2bd1b-7632-49dc-ac56-2f14c41da2f1",
+    "model": "zai/glm-5.2"
+  }
+}

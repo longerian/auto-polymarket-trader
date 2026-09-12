@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m023-t2-70c17cff950a",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-football-whispers",
+    "evidence-1-maxifoot-fr",
+    "evidence-2-sports-mole",
+    "evidence-3-angers-sco"
+  ],
+  "rationale": "研究质量良好：四条证据覆盖独立英文数据站、法国主流媒体compos probables、英文赛前预览与参赛俱乐部官方法语一手源，形成多语言多来源交叉验证链。核心论点（Angers跨季10轮不胜、客场进攻力垫底、先失球零逆转、三名中后场伤停）均可在赛程与赛季数据上交叉核验，伤停信息与法国源一致。研究者诚实地披露了Auxerre自身7-9人缺阵、新帅磨合期、Faivre出场信息源冲突等反方证据，并将置信度合理地收敛至medium而非high，contrary case具体可证伪。排序home>draw>away与证据方向一致，逻辑充分。唯一保留：官方首发名单开赛前约1小时才公布，late lineup依赖推测，但研究者已在limitations中如实登记，不构成扣分项。无veto理由，无信息泄漏迹象（结论未引用事后信息）。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m023-t2-70c17cff950a__judge-a",
+    "run_id": "bdd77f48-c7a3-4745-9c02-24f499d9ed0b",
+    "model": "zai/glm-5.2"
+  }
+}

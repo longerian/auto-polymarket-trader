@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260829T000519Z-m001-t2-7e966fcb8985",
+  "judge_id": "judge-a",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-real-madrid-squad-call",
+    "evidence-1-sports-illustrated-en-espa-ol",
+    "evidence-2-yahoo-sports-managing-madrid-8-29",
+    "evidence-3-sports-mole-match-guide"
+  ],
+  "rationale": "证据质量整体优秀：官方squad call一手来源确认核心攻击线完整（evidence-0），SI伤停名单与官方交叉一致（evidence-1），Yahoo/ESPN的状态与xG差距数据（3.0 vs 0.5场均进球、xG 3.03 vs 1.06）量化扎实（evidence-2），Sports Mole模型与历史交锋（近16次胜12）提供独立方向验证（evidence-3）。home>draw>away排序与high置信在纯竞技证据下成立。但扣分项：evidence-4（即Sports Mole条目中混入的Polymarket home yes 0.90/0.91报价）引用了决策时点市场价格，违反v2 market-blind研究契约中producer不得接触市场定价的边界——虽然该价格仅用于一致性佐证而非概率推导，且方向与其余独立证据一致（不构成结论反转风险），但契约污染本身需记录并复核staging产出的envelope元数据。此外contrary_case合理指出皇马后防5-7人伤缺与轮换风险，draw作为次优排序恰当。结论：竞技判断本身CLEAR级，因market契约污染降级为WATCH，建议核查而非否决。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260829T000519Z-m001-t2-7e966fcb8985__judge-a",
+    "run_id": "be70b804-eabf-4bf8-bafc-c4391e86023a",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260829T000519Z-m003-t2-48983b555d37",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-kicker-de-german-football-primary-outlet",
+    "evidence-2-the-athletic-nyt",
+    "evidence-4-bulinews-bundesliga-specialist-outlet"
+  ],
+  "rationale": "Research quality is sound. Fixture facts are anchored by kicker.de (authoritative German source) and corroborated by multiple independent outlets (Yahoo/playmakerstats, The Athletic, WhoScored, Bulinews). Reasoning correctly weighs Augsburg's top-flight continuity, home advantage, and Schalke's lopsided 0-3/0-3 pre-season defeats against top-tier opposition, while the contrary_case honestly surfaces Augsburg's longer absentee list and Schalke's H2H edge (11-4) — supporting the medium confidence rather than overclaiming. Ranking home > away > draw with draw last is the weakest link (opener between a relegation-candidate host and a promoted side is draw-prone, and away/draw were near-equal), but the ordering is defensible given Schalke's step-up risk. No fabricated evidence, no temporal leakage (all sources published at/before cutoff), vetoes empty with appropriate limitations recorded. No correctness or integrity grounds for VETO; minor caution on draw/away ordering merits at most a note, not WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260829T000519Z-m003-t2-48983b555d37__judge-b",
+    "run_id": "c56d674c-0de0-4752-891f-38deb32243a3",
+    "model": "zai/glm-5.2"
+  }
+}

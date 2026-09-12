@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m025-t2-0a3615400f4c",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-maxifoot-damien-da-silva-29-08-2026",
+      "evidence-1-sport-fr",
+      "evidence-2-yahoo-sports-playmakerstats-data",
+      "evidence-3-fotmob",
+      "evidence-4-sports-mole-joel-lefevre"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

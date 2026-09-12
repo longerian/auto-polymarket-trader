@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260902T000527Z-m001",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-report-lille-2-2-psg-2026-08-28",
+    "evidence-1-espn-match-data-toulouse-0-2-lyon-2026-08-22",
+    "evidence-4-the-stats-zone-preview-toulouse-vs-lille-team-news"
+  ],
+  "rationale": "The assessment is well-constructed and market-blind compliant. Core form claims rest on tier-1 ESPN match reports/results (Lille unbeaten 4 pts incl. 2-2 vs PSG; Toulouse winless 1 pt, outplayed by Lyon 0.67 vs 2.59 xG), which are highly reliable and directly support the away-first ranking. Injury/transfer context is drawn from established preview outlets with explicit corroboration notes, and material conflicts (Giroud's status, Nicolaisen suspension) are surfaced in limitations rather than ignored. The contrary_case is substantive, and the probability ordering (away 0.47 > draw 0.27 > home 0.26) is a defensible mapping from the evidence, with medium confidence appropriately reflecting the two-match sample. Residual concerns are minor: H2H claim (last 4 wins, 17 of 30) in the summary lacks a cited evidence item, and the 0.47/0.27/0.26 split is judgement-based without a stated model — but neither rises to WATCH given the direction and ordering are adequately supported. No hindsight leakage detected: all sources predate the 2026-09-02T00:07:30Z cutoff and no market prices are referenced.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260902T000527Z-m001__judge-b",
+    "run_id": "be8b4d20-8e15-4624-930c-4044119cecb4",
+    "model": "zai/glm-5.2"
+  }
+}

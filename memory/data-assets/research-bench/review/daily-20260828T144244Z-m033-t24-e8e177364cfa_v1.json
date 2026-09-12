@@ -1,0 +1,35 @@
+[
+ {
+  "case_id": "daily-20260828T144244Z-m033-t24-e8e177364cfa",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.72,
+    "material_evidence_ids": [
+     "evidence-0-football-whispers",
+     "evidence-4-football-whispers"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "WATCH",
+    "confidence": 0.62,
+    "material_evidence_ids": [
+     "evidence-0-football-whispers",
+     "evidence-4-football-whispers"
+    ]
+   }
+  ],
+  "reason": "low_confidence"
+ },
+ {
+  "human_decision": {
+   "label": "CLEAR",
+   "decided_at": "2026-09-12T01:35:00+00:00",
+   "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-12, precedent 2026-08-20)",
+   "basis": "post-hoc adjudication using actual match results (Polymarket market_resolutions, gamma) + judge records",
+   "note": "Freiburg 4-1 Werder: 预测home第一，赛果home，方向命中（T-24阶段）"
+  }
+ }
+]

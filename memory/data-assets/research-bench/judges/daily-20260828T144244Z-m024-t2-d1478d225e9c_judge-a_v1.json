@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m024-t2-d1478d225e9c",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-ouest-france",
+    "evidence-1-sports-mole",
+    "evidence-2-top-mercato-fr"
+  ],
+  "rationale": "研究质量良好：核心论据由三个独立且可靠的来源交叉支撑（布列塔尼本地权威日报 Ouest-France 的首发预测、Sports Mole 与法国媒体 Top Mercato 的伤停名单，三源在 Lorient 近满员与 Troyes 四人缺阵+夏窗重建失血上完全一致）。往绩（近3次交手全胜）与天气为辅助证据，且被正确定级为非实质因素。推理链与结论匹配：主胜首选合理，同时 contrary_case 明确指出 Lorient 对升班马主场历史疲软（近13次仅2胜）与低比分倾向，并以 medium 置信度对齐市场定价 0.51、不主张高置信 edge——展现了恰当的校准意识而非过度自信。limitations 诚实披露了赛季仅1场的小样本、首发未官方确认及部分时间戳为保守估计。未发现泄漏决策后信息、无 veto 理由、排名与证据方向一致。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:dj5b-daily-20260828T144244Z-m024-t2-d1478d225e9c__judge-a",
+    "run_id": "1a86bd79-d2df-415c-8b99-585caa229662",
+    "model": "zai/glm-5.2"
+  }
+}

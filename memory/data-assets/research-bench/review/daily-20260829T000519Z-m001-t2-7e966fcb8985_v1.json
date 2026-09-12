@@ -1,0 +1,38 @@
+[
+ {
+  "case_id": "daily-20260829T000519Z-m001-t2-7e966fcb8985",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.72,
+    "material_evidence_ids": [
+     "evidence-0-real-madrid-squad-call",
+     "evidence-1-sports-illustrated-en-espa-ol",
+     "evidence-2-yahoo-sports-managing-madrid-8-29",
+     "evidence-3-sports-mole-match-guide"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+     "evidence-0-real-madrid-squad-call",
+     "evidence-2-yahoo-sports-managing-madrid-8-29",
+     "evidence-1-sports-illustrated-en-espa-ol"
+    ]
+   }
+  ],
+  "reason": "judge_disagreement"
+ },
+ {
+  "human_decision": {
+   "label": "CLEAR",
+   "decided_at": "2026-09-12T01:35:00+00:00",
+   "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-12, precedent 2026-08-20)",
+   "basis": "post-hoc adjudication using actual match results (Polymarket market_resolutions, gamma) + judge records",
+   "note": "Real Madrid 4-0 Malaga: 预测home第一，赛果home，方向命中"
+  }
+ }
+]

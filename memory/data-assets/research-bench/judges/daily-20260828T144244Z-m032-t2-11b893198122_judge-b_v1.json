@@ -1,0 +1,18 @@
+{
+  "case_id": "daily-20260828T144244Z-m032-t2-11b893198122",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-mightytips-starting11-com",
+    "evidence-2-fox-sports-yahoo-playmakerstats",
+    "evidence-3-sports-mole"
+  ],
+  "rationale": "研究质量整体扎实：核心论点（尼斯伤停更重、巴黎FC仅轮换级缺阵）由两家独立伤停数据源交叉确认（evidence-0/1，SportsGambler×FotMob、MightyTips×starting11），赛果与积分数据由 FOX/Yahoo/playmakerstats 双源核对，H2H 可多源复核。推理链完整：伤停不对称→H2H不败→预计首发外推→天气/旅行对称排除，方向收敛于主胜但幅度温和，与 medium confidence 匹配，无过度自信。contrary_case 诚实呈现反方（两队0球开局、Diouf近10场4零封、平局现实性），limitations 明确登记 Clauss 存疑与单源首发外推等非实质不确定项。小瑕疵：预测站（MightyTips/SportsGambler）本身可靠性有限但已按规则交叉独立源；evidence-6 的天气与结论关联性较弱属填充性证据。均不构成实质缺陷，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m032-t2-11b893198122__judge-b",
+    "run_id": "71c15fa7-2b83-4fec-a6ee-a8a7357ef4ce",
+    "model": "zai/glm-5.2"
+  }
+}

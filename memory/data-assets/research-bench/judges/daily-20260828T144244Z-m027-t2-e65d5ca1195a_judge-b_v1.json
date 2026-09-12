@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m027-t2-e65d5ca1195a",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-sky-sport-italia",
+    "evidence-1-dazn-italia",
+    "evidence-2-juventus-com",
+    "evidence-3-sports-mole"
+  ],
+  "rationale": "研究质量良好：信源覆盖面完整且权威（Sky Sport/DAZN 官方伤停首发、Juventus 官方历史交锋、Sports Mole xG 数据、气象站天气），必查项（伤停/停赛/首发/天气）均有最新意语一手信源支撑。推理链条合理：主队首轮取胜且 xG 占优、历史交锋压倒性优势（近9次主场不败、上赛季双杀）、客队客场揭幕战长期疲软，均指向 home 第一。研究者诚实披露了 contrary case（Yıldız/McKennie 缺阵致进攻重组、Juve 近季小胜惯性带来平局尾部风险）与 limitations，且 veto_reasons 为空与证据强度一致。轻微扣分点：evidence-4 使用博彩赔率作校准（已如实标注为辅助性质，非独立依据），以及 Sky 与 DAZN 对 Yıldız 替身判断存在小分歧但未影响结论方向。总体 label=CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m027-t2-e65d5ca1195a__judge-b",
+    "run_id": "bb8cd8a7-b09b-4c5f-9639-c7ca93f6bfdb",
+    "model": "zai/glm-5.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260828T144244Z-m024-t2-d1478d225e9c",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-ouest-france",
+    "evidence-1-sports-mole",
+    "evidence-2-top-mercato-fr",
+    "evidence-3-ruedesjoueurs"
+  ],
+  "rationale": "证据链质量良好：伤停与首发信息由三个独立来源（布列塔尼本地权威 Ouest-France、Sports Mole、法国 topmercato）交叉一致，均支持 Lorient 阵容稳定满员而 Troyes 四人缺阵且夏窗失血的核心判据；往绩与市场一致性由聚合站交叉验证。推理与结论匹配：主胜首选有充分材料支撑，同时研究者主动援引 Lorient 主场对升班马近 13 次仅 2 胜的反例与低比分倾向，将置信度正确压制为 medium 且不做 edge 主张，自洽且诚实。limitations 坦承样本极小与 compo probable 的预测性质，符合 fail-closed 精神。ranking home > draw > away 与证据权重一致，无越权信息、无事后泄漏迹象。唯一弱点是 evidence-3 混入了市场定价参考，但仅作一致性交叉而非独立支撑，且研究者已明示该源的降级定位，不构成实质缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:dj5b-daily-20260828T144244Z-m024-t2-d1478d225e9c__judge-b",
+    "run_id": "53de65b6-abbd-4b57-81d5-2565f70d8e2a",
+    "model": "zai/glm-5.2"
+  }
+}
