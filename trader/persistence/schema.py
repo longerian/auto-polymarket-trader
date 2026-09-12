@@ -30,7 +30,14 @@ V3-02C3a owned-lease-renewal capability marker and schema v5
 reclaim capability marker: each is a ledger-only
 generation that owns no table and changes no DDL shape, because the
 renewed/reclaimed lease lives in the existing ``jobs`` and
-``job_transition_events`` columns and payloads exactly as before. A
+``job_transition_events`` columns and payloads exactly as before.
+Schema v6 (``job-deadline-due-selection-v1``) adds the
+``job_due_selections`` append-only ledger for the V3-02C3c cross-row
+selection authority: the globally unique selection key, the lowercase
+SHA-256 request fingerprint, the canonical complete request payload,
+the exact outcome, the unique nullable reference to the one transition
+event a non-empty outcome recorded, and the UTC recording timestamp.
+A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
 store upgrades one registered generation at a time under
@@ -67,13 +74,14 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 5
+V3_SCHEMA_VERSION = 6
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
 V3_MIGRATION_V3 = (3, "job-transition-events-v1")
 V3_MIGRATION_V4 = (4, "job-lease-renewal-v1")
 V3_MIGRATION_V5 = (5, "job-expired-lease-reclaim-v1")
+V3_MIGRATION_V6 = (6, "job-deadline-due-selection-v1")
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -82,6 +90,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V3,
     V3_MIGRATION_V4,
     V3_MIGRATION_V5,
+    V3_MIGRATION_V6,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -101,6 +110,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     3: frozenset({"job_transition_events"}),
     4: frozenset(),
     5: frozenset(),
+    6: frozenset({"job_due_selections"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -237,6 +247,17 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "recorded_at",
         }
     ),
+    "job_due_selections": frozenset(
+        {
+            "id",
+            "idempotency_key",
+            "fingerprint",
+            "request_json",
+            "outcome",
+            "event_id",
+            "recorded_at",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -255,6 +276,12 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     "job_transition_events": (
         ("job_id", "sequence"),
         ("job_id", "idempotency_key"),
+    ),
+    # The selection key is globally unique on the selection surface and
+    # one transition event can back at most one recorded selection.
+    "job_due_selections": (
+        ("idempotency_key",),
+        ("event_id",),
     ),
 }
 
@@ -281,6 +308,7 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "legacy_import_quarantine": ("id",),
     "jobs": ("job_id",),
     "job_transition_events": ("id",),
+    "job_due_selections": ("id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -293,6 +321,7 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
     "candidate_events": (("candidate_id", "candidates", "candidate_id"),),
     "legacy_imports": (("candidate_id", "candidates", "candidate_id"),),
     "job_transition_events": (("job_id", "jobs", "job_id"),),
+    "job_due_selections": (("event_id", "job_transition_events", "id"),),
 }
 
 
@@ -452,6 +481,44 @@ def _job_transition_events_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _job_due_selections_ddl_statements() -> tuple[str, ...]:
+    """The schema-v6 statements: one append-only selection ledger table.
+
+    Every row freezes one cross-row selection outcome: the globally
+    unique selection idempotency key, the lowercase SHA-256 request
+    fingerprint, the canonical complete request payload, the exact
+    outcome, the unique nullable reference to the one transition event
+    a non-empty outcome recorded, and the UTC recording timestamp. The
+    CHECK constraints are the write-path half of the fail-closed
+    guarantee: the outcome vocabulary and the exact outcome/reference
+    pairing (``none`` references no event; ``claimed``/``expired``
+    reference exactly one). Payload content is validated strictly at
+    read time by the C3c codec, never normalized or repaired here.
+    """
+    return (
+        """
+        CREATE TABLE job_due_selections (
+          id INTEGER PRIMARY KEY,
+          idempotency_key TEXT NOT NULL UNIQUE,
+          fingerprint TEXT NOT NULL CHECK (
+            length(fingerprint) = 64
+            AND fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          request_json TEXT NOT NULL,
+          outcome TEXT NOT NULL CHECK (
+            outcome IN ('none', 'claimed', 'expired')
+          ),
+          event_id INTEGER UNIQUE REFERENCES job_transition_events(id),
+          recorded_at TEXT NOT NULL,
+          CHECK (
+            (outcome = 'none' AND event_id IS NULL)
+            OR (outcome != 'none' AND event_id IS NOT NULL)
+          )
+        )
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -549,6 +616,7 @@ def _ddl_statements() -> tuple[str, ...]:
         """,
         *_job_ddl_statements(),
         *_job_transition_events_ddl_statements(),
+        *_job_due_selections_ddl_statements(),
     )
 
 
@@ -596,9 +664,10 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5, an exact v2 store upgrades straight through v3 and v4 to
-    v5, an exact v3 store gains only the v4/v5 capability-marker
-    ledger rows, and an exact v4 store gains only the v5 one;
+    v4 -> v5 -> v6, an exact v2 store upgrades straight through to v6,
+    an exact v3 store gains the v4/v5 capability-marker ledger rows and
+    the v6 selection ledger, an exact v4 store gains v5 and v6, and an
+    exact v5 store gains only the v6 selection ledger;
     existing candidate,
     event, import, and job rows are preserved byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
@@ -636,6 +705,15 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V4,
     ]:
         _upgrade_v4_to_v5(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+    ]:
+        _upgrade_v5_to_v6(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -688,6 +766,24 @@ def _upgrade_v4_to_v5(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v4_identity,
         ddl=(),
         ledger_row=V3_MIGRATION_V5,
+    )
+
+
+def _upgrade_v5_to_v6(conn: sqlite3.Connection) -> None:
+    # The V3-02C3c selection-ledger generation: one new append-only
+    # table and the ledger row, committed atomically together.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+        ),
+        validate_prior=_validate_v5_identity,
+        ddl=_job_due_selections_ddl_statements(),
+        ledger_row=V3_MIGRATION_V6,
     )
 
 
@@ -794,8 +890,8 @@ def _validate_v4_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     """Validate the exact v4 store shape, the ledger table included.
 
     The v4 and v5 generations own no table, so this is also the full
-    shape a current store must carry; the marker-only upgrade re-proves
-    it under the write lock before the ledger row commits.
+    shape a v5 store must carry; the marker-only upgrade re-proves it
+    under the write lock before the ledger row commits.
     """
     v4_scope = _tables_through(4) | {V3_LEDGER_TABLE}
     _validate_table_shapes(conn, tables, scope=v4_scope)
@@ -803,6 +899,21 @@ def _validate_v4_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v4_scope)
     _validate_lookup_indexes(conn, scope=v4_scope)
     _validate_foreign_keys(conn, scope=v4_scope)
+
+
+def _validate_v5_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v5 store shape, the ledger table included.
+
+    The v5 generation owns no table, so its table scope is the v4 one;
+    the v6 selection-ledger upgrade re-proves this exact shape under
+    the write lock before the new table and ledger row commit.
+    """
+    v5_scope = _tables_through(5) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v5_scope)
+    _validate_primary_keys(conn, scope=v5_scope)
+    _validate_unique_indexes(conn, scope=v5_scope)
+    _validate_lookup_indexes(conn, scope=v5_scope)
+    _validate_foreign_keys(conn, scope=v5_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:

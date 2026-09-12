@@ -24,6 +24,12 @@ snapshot store: the store's schema v2 (`jobs` current-projection table
 plus the exact `(2, "job-store-v1")` ledger entry) with an additive,
 transactional v1 -> v2 migration and the narrow create/read
 `JobRepository`, exposed only through `CandidateStore.job_repository()`.
+V3-02C2 adds the atomic transition/event authority (schema v3),
+V3-02C3a the owned-lease renewal edge (schema v4 marker), V3-02C3b the
+exact-job expired-lease reclaim edge (schema v5 marker), and V3-02C3c
+the deadline/due read scan and idempotent cross-row atomic selection
+with the `job_due_selections` ledger (schema v6), each in its own
+section below.
 Legacy V2 database reads and runtime routing stay pending and isolated
 from production.
 
@@ -998,6 +1004,154 @@ No V2 production module imports the kernel extension, the repository,
 or the codec. Behavior change: yes — the isolated pre-cutover V3
 store gains exact-job expired-lease reclaim. Production behavior
 change: no; production authority remains V2 until V3-10.
+
+### Deadline/due scan and cross-row atomic selection (V3-02C3c)
+
+V3-02C3c implements the third separately contracted V3-02C3 slice —
+the deadline/due read scan and the idempotent cross-row atomic
+selection — in the same isolated packages: `trader/persistence/` gains
+the strict frozen selection request, the canonical request codec, and
+the two store/repository-only APIs `due_jobs`/`select_due`, persisted
+under one new schema generation. The slice owns exactly one new
+authority: the isolated V3 durable-job repository may discover
+eligible work across job rows and atomically choose one deterministic
+winner. The same transaction either records a hard-deadline `expire`,
+records a due scheduled-job `claim`, or records that the scan was
+empty. It does not run work, and it adds no scheduler/runtime, no
+lane/batch/capacity/fairness/retry/backoff policy, and no production
+wiring. `DomainJob`, the `JobTransitionKind` vocabulary, and every
+C3a/C3b edge stay unchanged: C3c reuses only the existing pure
+`expire` and `claim` kernels.
+
+The request is strict and frozen and carries only: a global selection
+idempotency key, the exact UTC `occurred_at`, the explicit claim
+`lease_owner`/`claim_token`/`lease_until` triple, and an explicit
+`ErrorClassification` whose class is exactly `DEADLINE_EXPIRED` (the
+scope is caller evidence and is never inferred). The request's lease
+must be strictly after `occurred_at`; whether it also fits the
+selected job's immutable deadline is decided by the pure kernel
+against the selected snapshot, and is never clipped, shortened,
+normalized, or inferred — if the earliest winner cannot accept the
+exact requested claim evidence, the entire operation fails closed and
+a later row is never substituted. The request carries no job id,
+filter, limit, lane, priority, capacity, retry, runtime, output, or
+execution evidence.
+
+`due_jobs(occurred_at)` is a read-only snapshot scan returning exactly
+the currently eligible nonterminal jobs in the deterministic total
+order `(deadline_at, scheduled_at, job_id)`. Every persisted job row
+is strictly reconstructed before eligibility is decided — a corrupt
+status, timestamp, or counter cannot disappear from the authority scan
+through a SQL predicate — eligibility is decided in Python over
+decoded UTC datetimes (never SQLite text ordering), the chains of
+every returned row are validated, and the scan mutates nothing and
+grants no ownership. Inside one exact snapshot, eligibility is only:
+(1) deadline-expired — status `scheduled`, `claimed`, or `running`
+with `deadline_at <= occurred_at`; or (2) due-to-claim — status
+`scheduled` with `scheduled_at <= occurred_at < deadline_at` and
+`attempt_count < max_attempts`. The equality boundaries are exact:
+`occurred_at == deadline_at` selects `expire`, never `claim`;
+`occurred_at == scheduled_at` is due and one microsecond before is
+not; `claimed`/`running` jobs before their deadline are never selected
+even when their lease is expired (exact-job reclaim remains the sole
+recovery authority); a scheduled row with an exhausted attempt budget
+is not claimable and remains untouched until its deadline, when it
+becomes expiration-eligible. Because every expired deadline is at or
+before `occurred_at` and every claimable deadline is after it,
+hard-deadline terminalization necessarily outranks claiming; the tie
+breakers are structural and deterministic only, with no job-type
+priority, lane, fairness, capacity, caller-order, or random choice.
+
+`select_due(request)` is one `BEGIN IMMEDIATE` cross-row selection
+returning the one recorded claim/expire result, or `None` for an
+exact empty scan; it never selects more than one job per new selection
+key. A new key strictly decodes the cross-row snapshot, derives the
+eligible set and total order, and validates the selected job's
+complete event chain/head before any mutation; then it builds exactly
+one existing command from the selected snapshot's exact current
+attempt count and the request key as the per-job command key — a
+tokenless `expire` with the request's explicit deadline classification
+for an overdue winner, or a `claim` with the request's exact lease
+triple for a due scheduled winner — applies only `apply_job_transition`,
+inserts the existing complete transition event, compare-and-swaps the
+exact projection with the unchanged C2/C3a/C3b fence, and appends the
+selection outcome in the same transaction. Event, projection, and
+non-empty selection outcome commit together or none do; an empty
+outcome is equally durable and atomic; a failure in decode, chain
+validation, pure-domain validation, event insert, projection CAS,
+selection insert, SQLite, or process execution rolls back every side.
+Cross-connection distinct selection keys serialize under `BEGIN
+IMMEDIATE`: the first chooses the deterministic head, the next reloads
+committed truth and can choose only the next currently eligible row,
+and no two successful selections can claim or expire the same prior
+snapshot. Deadline expiration stays tokenless exactly as B2 defined
+it, so stale owners cannot complete, renew, or reclaim after the
+committed expiry.
+
+Cross-row selection carries its own durable replay edge, because
+job-scoped command keys alone cannot prove which row an operation
+selected and an empty scan has no transition event: the minimal
+append-only `job_due_selections` ledger. The selection idempotency key
+is globally unique for this operation surface, and its schema-tagged
+canonical request fingerprint covers every semantic request field
+except the key. Same key plus same complete request returns the
+originally recorded result — including the original `None` — before or
+after later job creation or advancement, with no write and without
+selecting another row; same key plus any semantic difference raises a
+new typed fixed secret-safe selection conflict and changes nothing. A
+non-empty selection row references exactly one existing transition
+event through its unique nullable foreign key and declares `claimed`
+or `expired`; an empty row declares `none` and references no event,
+with the exact outcome/reference pairing enforced by a CHECK and by
+the decoder. Replay of a non-empty outcome strictly decodes the
+request and the referenced event, recomputes both fingerprints,
+validates the selected job's full chain and current head, and proves
+the referenced event's kind, result status, and command evidence
+match the declared outcome and the frozen request — it never returns
+stale unvalidated evidence. Missing or extra fields, wrong types,
+bool-as-int, noncanonical JSON, timestamps, hashes, or enums, broken
+event references, forged outcome-kind/result bindings, duplicate
+keys, or projection/chain drift raise typed secret-safe corruption;
+nothing is normalized or repaired, and value-bearing exception
+chaining is suppressed so no rejected stored value can leak into any
+traceback or log rendering. Cross-job command-key reuse remains valid
+outside the global selection-key surface.
+
+The isolated store ledger moves to v6 with exactly
+`(6, "job-deadline-due-selection-v1")`: one new append-only table
+(`job_due_selections`: integer primary key, the globally unique
+selection key, the lowercase SHA-256 request fingerprint, the
+canonical complete request payload, the exact outcome, the unique
+nullable foreign key to `job_transition_events(id)` with the exact
+outcome/reference pairing CHECK, and the UTC `recorded_at`) with the
+table/column/primary-key/unique-index/foreign-key shapes validated on
+every open through PRAGMA introspection. A fresh store initializes the
+cumulative v1..v6 ledger in one transaction; an exact v5 store
+upgrades under `BEGIN IMMEDIATE` with the prior v5 shape re-proven
+pre-lock and under the lock, the ledger preflighted against every
+later registered generation's tables, and the DDL and ledger row
+committing together while every existing candidate, import, job, and
+transition-event row is preserved byte-for-byte; an exact v6 reopen is
+a no-op; concurrent exact-v5 opens converge on one generation; a
+partial, malformed, gapped, unknown, or newer ledger or table shape
+fails closed without repair, so an older binary is fenced by a v6
+store exactly as this binary is fenced by any future ledger. Rollback
+is code revert plus discard/restore of the isolated v6 rehearsal DB;
+production V2 storage is untouched.
+
+The slice adds no scheduler/runtime/Prefect/OpenClaw wiring, no
+adapter or V2 mapping, no CLI/API/UI, no batch size, lookahead, lane,
+priority beyond the deadline total order, fairness, capacity
+prediction, overload diagnostics, catch-up, retry, or backoff policy,
+no order/remote-side-effect/account-halt semantics, and no
+strategy/research/risk/approval/cron/config/live-execution surface;
+#158 capacity mechanisms remain later scheduler/application work —
+this slice supplies only the generic deadline-ordered repository
+primitive. No V2 production module imports the selection codec, the
+request, or the repository's selection APIs. Behavior change: yes —
+the isolated pre-cutover V3 store gains deterministic deadline/due
+scanning and idempotent cross-row atomic selection. Production
+behavior change: no; production authority remains V2 until V3-10.
 
 ## Error classification
 

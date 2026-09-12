@@ -407,13 +407,21 @@ def _mutate(path: Path, *statements: str) -> None:
 
 def _downgrade_to_v3(path: Path) -> Path:
     """Leave an exact v3 store: full v3 DDL, no capability markers."""
-    _mutate(path, "DELETE FROM v3_schema_migrations WHERE version >= 4")
+    _mutate(
+        path,
+        "DELETE FROM v3_schema_migrations WHERE version >= 4",
+        "DROP TABLE job_due_selections",
+    )
     return path
 
 
 def _downgrade_to_v4(path: Path) -> Path:
     """Leave an exact v4 store: no v5 reclaim capability marker."""
-    _mutate(path, "DELETE FROM v3_schema_migrations WHERE version >= 5")
+    _mutate(
+        path,
+        "DELETE FROM v3_schema_migrations WHERE version >= 5",
+        "DROP TABLE job_due_selections",
+    )
     return path
 
 
@@ -422,6 +430,7 @@ def _downgrade_to_v2(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 3",
+        "DROP TABLE job_due_selections",
         "DROP TABLE job_transition_events",
     )
     return path
@@ -432,6 +441,7 @@ def _downgrade_to_v1(path: Path) -> Path:
     _mutate(
         path,
         "DELETE FROM v3_schema_migrations WHERE version >= 2",
+        "DROP TABLE job_due_selections",
         "DROP TABLE job_transition_events",
         "DROP TABLE jobs",
     )
@@ -512,7 +522,7 @@ def _running(
 
 def test_fresh_store_initializes_the_event_ledger_shape(tmp_path):
     with _open(tmp_path) as store:
-        assert V3_SCHEMA_VERSION == 5
+        assert V3_SCHEMA_VERSION == 6
         repo = store.job_repository()
         repo.create(_scheduled_job())
 
@@ -561,6 +571,7 @@ def test_fresh_store_initializes_the_event_ledger_shape(tmp_path):
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
             (5, "job-expired-lease-reclaim-v1"),
+            (6, "job-deadline-due-selection-v1"),
         ]
 
 
@@ -780,6 +791,7 @@ def test_exact_v2_store_upgrades_to_v3_preserving_rows(tmp_path):
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
             (5, "job-expired-lease-reclaim-v1"),
+            (6, "job-deadline-due-selection-v1"),
         ]
         assert "job_transition_events" in _table_names(path)
         assert _dump_jobs(path) == before
@@ -822,6 +834,7 @@ def test_v2_to_v3_migration_rolls_back_ddl_and_ledger_together(tmp_path):
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
             (5, "job-expired-lease-reclaim-v1"),
+            (6, "job-deadline-due-selection-v1"),
         ]
 
 
@@ -898,7 +911,8 @@ def test_concurrent_exact_v2_upgrades_both_opens_succeed(tmp_path, monkeypatch):
             == 1
         )
         assert (
-            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 5
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0]
+            == 6
         )
     finally:
         conn.close()
@@ -976,6 +990,7 @@ def test_exact_v3_store_upgrades_to_v4_marker_preserving_rows(tmp_path):
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
             (5, "job-expired-lease-reclaim-v1"),
+            (6, "job-deadline-due-selection-v1"),
         ]
         assert _dump_jobs(path) == jobs_before
         assert _dump_events(path) == events_before
@@ -1059,7 +1074,8 @@ def test_concurrent_exact_v3_upgrades_both_opens_succeed(tmp_path, monkeypatch):
             == 1
         )
         assert (
-            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 5
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0]
+            == 6
         )
     finally:
         conn.close()
@@ -1079,7 +1095,7 @@ def test_v5_store_fences_older_binaries_and_a_newer_ledger_fences_this_one(
     # A v5 store opened by an older binary — a pre-C3b binary that
     # only knows v4, or a pre-C3a binary that only knows v3 — is
     # rejected as a newer schema and never mutated.
-    for known_version in (3, 4):
+    for known_version in (3, 4, 5):
         monkeypatch.setattr(schema_module, "V3_SCHEMA_VERSION", known_version)
         monkeypatch.setattr(
             schema_module,
@@ -1092,13 +1108,13 @@ def test_v5_store_fences_older_binaries_and_a_newer_ledger_fences_this_one(
             assert excinfo.value.reason == "newer_schema"
         finally:
             monkeypatch.undo()
-        assert _ledger(path)[-1] == (5, "job-expired-lease-reclaim-v1")
+        assert _ledger(path)[-1] == (6, "job-deadline-due-selection-v1")
 
-    # A future v6 ledger equally fences this binary.
+    # A future v7 ledger equally fences this binary.
     _mutate(
         path,
         "INSERT INTO v3_schema_migrations(version, name, applied_at) "
-        "VALUES (6, 'future', '2027-01-01T00:00:00Z')",
+        "VALUES (7, 'future', '2027-01-01T00:00:00Z')",
     )
     with pytest.raises(V3StoreIdentityError) as excinfo:
         CandidateStore.open(path)
@@ -1133,6 +1149,7 @@ def test_exact_v4_store_upgrades_to_v5_marker_preserving_rows(tmp_path):
             (3, "job-transition-events-v1"),
             (4, "job-lease-renewal-v1"),
             (5, "job-expired-lease-reclaim-v1"),
+            (6, "job-deadline-due-selection-v1"),
         ]
         assert _dump_jobs(path) == jobs_before
         assert _dump_events(path) == events_before
@@ -1145,9 +1162,11 @@ def test_exact_v4_store_upgrades_to_v5_marker_preserving_rows(tmp_path):
         assert repo.get("job-1").claim_token == RECLAIM_TOKEN
         assert len(repo.events("job-1")) == 3
 
-    # An exact v5 reopen is a no-op.
+    # An exact v5 reopen walks only the v6 ledger row and stays a no-op
+    # from there.
     with CandidateStore.open(path):
-        assert _ledger(path)[-1] == (5, "job-expired-lease-reclaim-v1")
+        assert _ledger(path)[4] == (5, "job-expired-lease-reclaim-v1")
+        assert _ledger(path)[5] == (6, "job-deadline-due-selection-v1")
 
 
 def test_v5_marker_rolls_back_its_ledger_row_alone(tmp_path):
@@ -1222,7 +1241,8 @@ def test_concurrent_exact_v4_upgrades_both_opens_succeed(tmp_path, monkeypatch):
             == 1
         )
         assert (
-            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0] == 5
+            conn.execute("SELECT COUNT(*) FROM v3_schema_migrations").fetchone()[0]
+            == 6
         )
     finally:
         conn.close()
