@@ -410,6 +410,11 @@ def _fit_evaluate(
         brier_pre.tolist(),
         seed=SHADOW_SEED,
     )
+    # NOTE: reference is the RAW forecast (brier_pre), not the market
+    # midpoint — this measures skill improvement FROM calibration, so
+    # the block is named bss_vs_raw_forecast (the ledger's
+    # market_brier_score stays available for a future market-referenced
+    # block once Regime B cohorts mature).
     bss_block = {
         "point_estimate": bss["point_estimate"],
         "ci_low": bss["ci_low"],
@@ -451,6 +456,10 @@ def _fit_evaluate(
             "evaluated" if cv_rows else InsufficientEvidence
         ),
     }
+    if regime == "A" and cv_rows:
+        # descriptive-only fold metrics, but keep the dry-run wording
+        # consistent so no CV output can be read as a GO (#181 §6)
+        cv_block["disclaimer"] = REGIME_A_DISCLAIMER
 
     return {
         "regime": regime,
@@ -468,7 +477,7 @@ def _fit_evaluate(
             "log_loss_raw": round(float(ll_pre.mean()), 8),
             "log_loss_calibrated": round(float(ll_post.mean()), 8),
         },
-        "bss_vs_market": bss_block,
+        "bss_vs_raw_forecast": bss_block,
         "brier_improvement": brier_block,
         "log_loss_improvement": ll_block,
         "ece": {
@@ -549,7 +558,7 @@ def build_report(
 def load_settled_samples(db_path: str | Path) -> list[CalibSample]:
     """READ-ONLY load of settled forecast_ledger rows.
 
-    Opens SQLite in immutable read-only URI mode; never writes. Only
+    Opens SQLite read-only (mode=ro URI); never writes. Only
     rows with a settled ``outcome`` AND a frozen ``selected_outcome``
     are usable calibration samples.
     """
