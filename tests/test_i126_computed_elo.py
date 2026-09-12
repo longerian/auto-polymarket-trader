@@ -210,7 +210,7 @@ class TestIngestComputedElo:
         ingest_computed_elo_ratings(wh, fetched_at=FETCHED, now=NOW)
         rows = wh.conn.execute(
             "SELECT a.provider_team_id, t.name FROM team_aliases a "
-            "JOIN teams t ON t.id = a.canonical_team_id "
+            "JOIN teams t ON t.canonical_team_id = a.canonical_team_id "
             "WHERE a.provider = 'clubelo'"
         ).fetchall()
         assert rows, "computed path must mint aliases"
@@ -221,7 +221,7 @@ class TestIngestComputedElo:
         after = sorted(
             wh.conn.execute(
                 "SELECT a.provider_team_id, t.name FROM team_aliases a "
-                "JOIN teams t ON t.id = a.canonical_team_id "
+                "JOIN teams t ON t.canonical_team_id = a.canonical_team_id "
                 "WHERE a.provider = 'clubelo'"
             ).fetchall()
         )
