@@ -1922,6 +1922,13 @@ def delegate_t24_candidate(
                     started_at=utc_now_iso(),
                     dispatch_id=dispatch_id,
                     attempt=2,
+                    # Review P2-1: this durable in-flight row must carry
+                    # the same regime/snapshot provenance as the
+                    # attempt-1 intent record — otherwise an append-only
+                    # audit read sees None (= regime A) during the retry
+                    # window for a regime-B delegation.
+                    research_regime=research_regime,
+                    feature_snapshot_status=feature_snapshot_status,
                 ),
                 ledger,
             )

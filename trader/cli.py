@@ -1280,8 +1280,10 @@ class CodexTraderApp:
 
         def _t24_feature_snapshot_provider(candidate, at):
             # #126 Phase D: lazy per-candidate warehouse access for the
-            # FootballFeatureSnapshotV1 build+persist. Test mode keeps
-            # the live-DB guard (issue #119 pattern); a missing/empty
+            # FootballFeatureSnapshotV1 build+persist. Live-DB
+            # protection comes from FootballWarehouse.open()'s
+            # guard_live_football_db for every caller (no test-mode
+            # branch here); a missing/empty
             # warehouse resolves fail-closed inside the builder
             # ("build_failed:*"), never raising past the delegation.
             def _provider():
