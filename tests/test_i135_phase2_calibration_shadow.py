@@ -38,6 +38,7 @@ from trader.calibration_shadow import (
     platt_fit,
     platt_predict,
     regime_of,
+    _parse_ts,
     _assert_single_regime,
 )
 from trader.stat_audit import InsufficientEvidence
@@ -353,3 +354,220 @@ def test_improvement_block_insufficient_when_empty() -> None:
     block = improvement_block([], regime="A")
     assert block["verdict"] == InsufficientEvidence
     assert block["point_estimate"] is None
+
+
+# --- regime boundary registry (config SSOT) ------------------------------------
+
+
+def _config_text(boundaries_toml: str, v2_field: str | None) -> str:
+    v2 = (
+        f'research_regime_b_effective = "{v2_field}"' if v2_field else ""
+    )
+    return f"""
+[risk]
+[k3_specialists]
+[trading]
+[competitions]
+codes = ["EPL"]
+[auto_trading]
+[strategy_v2]
+feature_snapshot_in_research = true
+{v2}
+{boundaries_toml}
+"""
+
+
+def test_load_boundaries_from_registry_and_drift_guard() -> None:
+    from trader.calibration_shadow import load_boundaries
+    from trader.config import load_config_from_text
+
+    good = _config_text(
+        '[[research_regimes.boundaries]]\nname = "B"\n'
+        'effective = "2026-09-12T07:15:00+00:00"',
+        "2026-09-12T07:15:00+00:00",
+    )
+    cfg = load_config_from_text(good)
+    b = load_boundaries(cfg)
+    assert b == [("B", _parse_ts("2026-09-12T07:15:00+00:00"))]
+
+    # drift: strategy_v2 field disagrees with registry B
+    bad = _config_text(
+        '[[research_regimes.boundaries]]\nname = "B"\n'
+        'effective = "2026-09-12T07:15:00+00:00"',
+        "2026-09-13T00:00:00+00:00",
+    )
+    with pytest.raises(ValueError, match="drift"):
+        load_boundaries(load_config_from_text(bad))
+
+    # drift: registry declares B but strategy_v2 field unset
+    unset = _config_text(
+        '[[research_regimes.boundaries]]\nname = "B"\n'
+        'effective = "2026-09-12T07:15:00+00:00"',
+        None,
+    )
+    with pytest.raises(ValueError, match="drift"):
+        load_boundaries(load_config_from_text(unset))
+
+
+def test_load_boundaries_rejects_bad_registries() -> None:
+    from trader.calibration_shadow import load_boundaries
+    from trader.config import load_config_from_text
+
+    # name "A" is implicit and may not be declared
+    with pytest.raises(ValueError, match="implicit"):
+        load_boundaries(load_config_from_text(_config_text(
+            '[[research_regimes.boundaries]]\nname = "A"\n'
+            'effective = "2026-01-01T00:00:00+00:00"', None)))
+    # non-increasing boundaries rejected
+    with pytest.raises(ValueError, match="increasing"):
+        load_boundaries(load_config_from_text(_config_text(
+            '[[research_regimes.boundaries]]\nname = "B"\n'
+            'effective = "2026-09-12T07:15:00+00:00"\n'
+            '[[research_regimes.boundaries]]\nname = "C"\n'
+            'effective = "2026-09-01T00:00:00+00:00"',
+            "2026-09-12T07:15:00+00:00")))
+
+
+def test_regime_of_multi_boundary_extension_CD() -> None:
+    boundaries = [
+        ("B", _parse_ts("2026-09-12T07:15:00+00:00")),
+        ("C", _parse_ts("2026-10-01T00:00:00+00:00")),
+    ]
+    assert regime_of("2026-09-12T07:14:59+00:00", boundaries) == "A"
+    assert regime_of("2026-09-12T07:15:00+00:00", boundaries) == "B"
+    assert regime_of("2026-09-30T23:59:59+00:00", boundaries) == "B"
+    assert regime_of("2026-10-01T00:00:00+00:00", boundaries) == "C"
+
+
+def test_build_report_multi_regime_blocks_and_registry_echo() -> None:
+    boundaries = [
+        ("B", _parse_ts("2026-09-12T07:15:00+00:00")),
+        ("C", _parse_ts("2026-10-01T00:00:00+00:00")),
+    ]
+    a = _regime_a_samples(30)
+    b = [
+        CalibSample(
+            lineage_key=f"b{i:02d}",
+            market_id=f"m-b{i}",
+            decision_ts=f"2026-09-12T08:00:{i:02d}+00:00",
+            regime="B",
+            p=0.4 + 0.01 * i,
+            y=1.0 if i % 3 == 0 else 0.0,
+            q=0.4,
+            confidence=0.5,
+        )
+        for i in range(25)
+    ]
+    c = [
+        CalibSample(
+            lineage_key=f"c{i:02d}",
+            market_id=f"m-c{i}",
+            decision_ts=f"2026-10-02T08:00:{i:02d}+00:00",
+            regime="C",
+            p=0.3 + 0.02 * i,
+            y=1.0 if i % 4 == 0 else 0.0,
+            q=0.35,
+            confidence=0.5,
+        )
+        for i in range(21)
+    ]
+    report = build_report(
+        samples=a + b + c,
+        db_path="x.db",
+        boundaries=boundaries,
+    )
+    assert report["regime_A"]["n"] == 30
+    assert report["regime_B"]["n"] == 25
+    assert report["regime_C"]["n"] == 21
+    assert report["regime_C"]["status"] == "live-regime shadow fit"
+    # registry echoed verbatim (self-describing report)
+    assert report["research_regimes"] == [
+        {"name": "B", "effective": "2026-09-12T07:15:00+00:00"},
+        {"name": "C", "effective": "2026-10-01T00:00:00+00:00"},
+    ]
+
+
+def test_cli_reads_boundary_registry_from_config(tmp_path) -> None:
+    import sqlite3
+
+    from trader.calibration_shadow import load_boundaries, main
+    from trader.config import load_config
+
+    # the repo's real config.toml IS the SSOT registry — verify it
+    # loads and the drift guard passes (no DB needed)
+    cfg = load_config("config.toml")
+    boundaries = load_boundaries(cfg)
+    assert [n for n, _ in boundaries] == ["B"]
+
+    # hermetic end-to-end CLI run on a synthetic ledger + temp config
+    db = tmp_path / "ledgers.db"
+    conn = sqlite3.connect(db)
+    conn.executescript(
+        """
+        CREATE TABLE forecast_ledger (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            lineage_key TEXT NOT NULL UNIQUE,
+            market_id TEXT NOT NULL,
+            decision_ts TEXT NOT NULL,
+            snapshot_ts TEXT NOT NULL,
+            snapshot_id INTEGER,
+            p_raw TEXT NOT NULL,
+            p_calibrated TEXT NOT NULL,
+            calibration_version TEXT NOT NULL,
+            provenance TEXT NOT NULL,
+            q_mid TEXT NOT NULL,
+            best_bid TEXT NOT NULL,
+            best_ask TEXT NOT NULL,
+            spread TEXT NOT NULL,
+            selected_outcome TEXT,
+            outcome TEXT,
+            brier_score TEXT,
+            log_loss TEXT,
+            market_brier_score TEXT,
+            market_log_loss TEXT,
+            settled_at TEXT
+        );
+        """
+    )
+    rows = [
+        # (lineage, decision_ts, selected, outcome, p_raw, q_mid)
+        ("a1", "2026-09-01T12:00:00+00:00", "HOME", "HOME", "0.55", "0.52"),
+        ("a2", "2026-09-02T12:00:00+00:00", "DRAW", "AWAY", "0.30", "0.28"),
+        ("a3", "2026-09-03T12:00:00+00:00", "AWAY", "AWAY", "0.45", "0.44"),
+        ("a4", "2026-09-04T12:00:00+00:00", "HOME", "AWAY", "0.60", "0.58"),
+        ("b1", "2026-09-12T08:00:00+00:00", "HOME", "HOME", "0.50", "0.50"),
+    ]
+    for lk, ts, sel, out, p, q in rows:
+        conn.execute(
+            "INSERT INTO forecast_ledger (lineage_key, market_id,"
+            " decision_ts, snapshot_ts, p_raw, p_calibrated,"
+            " calibration_version, provenance, q_mid, best_bid,"
+            " best_ask, spread, selected_outcome, outcome, settled_at)"
+            " VALUES (?, 'm1', ?, ?, ?, ?, 'identity-v0', '{}', ?,"
+            " '0', '1', '0.5', ?, ?, '2026-09-13T00:00:00+00:00')",
+            (lk, ts, ts, json.dumps({"HOME": p, "DRAW": "0.2", "AWAY": "0.25"}),
+             p, json.dumps({"HOME": q, "DRAW": "0.25", "AWAY": "0.25"}), sel, out),
+        )
+    conn.commit()
+    conn.close()
+
+    cfg_path = tmp_path / "config.toml"
+    cfg_path.write_text(_config_text(
+        '[[research_regimes.boundaries]]\nname = "B"\n'
+        'effective = "2026-09-12T07:15:00+00:00"',
+        "2026-09-12T07:15:00+00:00",
+    ), encoding="utf-8")
+
+    out = tmp_path / "cli_report.json"
+    rc = main([
+        "--db", str(db),
+        "--config", str(cfg_path),
+        "--out", str(out),
+    ])
+    assert rc == 0
+    report = json.loads(out.read_text())
+    assert report["research_regimes"] == [
+        {"name": "B", "effective": "2026-09-12T07:15:00+00:00"}
+    ]
+    assert report["regime_A"]["n"] == 4
+    assert report["regime_B"]["n"] == 1

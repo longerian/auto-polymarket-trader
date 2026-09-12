@@ -337,8 +337,38 @@ def ab_decision_config_revision(config: "AppConfig") -> str:
     return f"sha256:{digest}"
 
 
+class ResearchRegimeBoundaryConfig(BaseModel):
+    """One research-regime boundary (#181 §5/§6, REPORTING-ONLY).
+
+    ``name`` is the regime label for samples whose decision_ts >=
+    ``effective`` and before the next boundary ("A" is implicit for
+    everything before the first boundary). This registry is the SSOT
+    for regime segmentation; ``strategy_v2.research_regime_b_effective``
+    remains the pipeline_v2 consumer field and is drift-guarded against
+    this registry by test.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1)
+    effective: str = Field(min_length=1)
+    note: str | None = None
+
+
+class ResearchRegimesConfig(BaseModel):
+    """Ordered registry of research-regime boundaries (reporting-only)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    boundaries: tuple[ResearchRegimeBoundaryConfig, ...] = Field(default=())
+
+
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+    research_regimes: ResearchRegimesConfig = Field(
+        default_factory=ResearchRegimesConfig
+    )
 
     risk: RiskConfig
     trading: TradingConfig

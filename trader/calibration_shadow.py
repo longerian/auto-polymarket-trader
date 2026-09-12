@@ -66,8 +66,17 @@ from trader.stat_audit import (
 SHADOW_SEED = 20260912
 
 #: Issue #181 §6: regime B starts at this decision_ts (UTC, inclusive).
+#: FALLBACK ONLY — the canonical SSOT is the ``[research_regimes]``
+#: registry in config.toml (#181 §5/§6); this constant keeps the
+#: hermetic evaluation core importable without a config file and is
+#: drift-guarded against the registry by test.
 REGIME_B_BOUNDARY = datetime(2026, 9, 12, 7, 15, 0, tzinfo=UTC)
 REGIME_B_BOUNDARY_ISO = "2026-09-12T07:15:00+00:00"
+
+#: Ordered default boundary list (name, effective). "A" is implicit
+#: (everything before the first boundary). Same fallback semantics as
+#: REGIME_B_BOUNDARY above.
+DEFAULT_BOUNDARIES: list[tuple[str, datetime]] = [("B", REGIME_B_BOUNDARY)]
 
 CALIBRATION_VERSION_ISOTONIC = "shadow-isotonic-v1"
 CALIBRATION_VERSION_PLATT = "shadow-platt-v1"
@@ -121,9 +130,71 @@ def _parse_ts(raw: str) -> datetime:
     return ts
 
 
-def regime_of(decision_ts: str) -> str:
-    """Regime segmentation by decision_ts (#181 §6). A before, B >=."""
-    return "B" if _parse_ts(decision_ts) >= REGIME_B_BOUNDARY else "A"
+def regime_of(
+    decision_ts: str,
+    boundaries: list[tuple[str, datetime]] | None = None,
+) -> str:
+    """Regime segmentation by decision_ts (#181 §6).
+
+    ``boundaries`` is an ordered (name, effective) list; a sample is
+    the regime of the LAST boundary whose effective instant is <=
+    decision_ts, defaulting to "A" before the first boundary. The
+    canonical list comes from the config.toml ``[research_regimes]``
+    registry (see ``load_boundaries``).
+    """
+    if boundaries is None:
+        boundaries = DEFAULT_BOUNDARIES
+    ts = _parse_ts(decision_ts)
+    regime = "A"
+    for name, effective in boundaries:
+        if ts >= effective:
+            regime = name
+    return regime
+
+
+def load_boundaries(config: Any) -> list[tuple[str, datetime]]:
+    """Load the regime boundary registry from an AppConfig (SSOT).
+
+    Fail-closed: names must be unique and non-"A" (A is implicit),
+    effective instants must be strictly increasing, and — drift guard —
+    any ``strategy_v2.research_regime_b_effective`` must exactly match
+    the registry's "B" boundary (pipeline_v2 still consumes the
+    strategy_v2 field; the two must never diverge).
+    """
+    registry = config.research_regimes.boundaries
+    boundaries: list[tuple[str, datetime]] = []
+    names: set[str] = set()
+    for entry in registry:
+        if entry.name == "A":
+            raise ValueError(
+                'research regime name "A" is implicit (pre-first-'
+                'boundary); do not declare it in the registry'
+            )
+        if entry.name in names:
+            raise ValueError(f"duplicate regime name: {entry.name}")
+        names.add(entry.name)
+        boundaries.append((entry.name, _parse_ts(entry.effective)))
+    for (_, earlier), (_, later) in zip(boundaries, boundaries[1:]):
+        if later <= earlier:
+            raise ValueError(
+                "research regime boundaries must be strictly "
+                "increasing in effective time"
+            )
+    v2_field = config.strategy_v2.research_regime_b_effective
+    b_map = dict(boundaries)
+    if "B" in b_map:
+        if v2_field is None:
+            raise ValueError(
+                "drift: [research_regimes] declares regime B but "
+                "strategy_v2.research_regime_b_effective is unset"
+            )
+        if _parse_ts(v2_field) != b_map["B"]:
+            raise ValueError(
+                "drift: strategy_v2.research_regime_b_effective "
+                f"({v2_field}) != registry B boundary "
+                f"({b_map['B'].isoformat()})"
+            )
+    return boundaries
 
 
 def _assert_single_regime(samples: list[CalibSample]) -> None:
@@ -497,10 +568,16 @@ def build_report(
     samples: list[CalibSample],
     db_path: str,
     calibration_version: str = CALIBRATION_VERSION_ISOTONIC,
+    boundaries: list[tuple[str, datetime]] | None = None,
 ) -> dict[str, Any]:
     """Full shadow report (pure function of samples — deterministic)."""
+    if boundaries is None:
+        boundaries = DEFAULT_BOUNDARIES
     method = "isotonic" if "isotonic" in calibration_version else "platt"
-    by_regime: dict[str, list[CalibSample]] = {"A": [], "B": []}
+    regime_names = ["A"] + [name for name, _ in boundaries]
+    by_regime: dict[str, list[CalibSample]] = {
+        name: [] for name in regime_names
+    }
     for s in samples:
         by_regime[s.regime].append(s)
 
@@ -513,22 +590,7 @@ def build_report(
     else:
         regime_a = {"regime": "A", "n": 0, "status": REGIME_B_INSUFFICIENT}
 
-    if by_regime["B"]:
-        regime_b = _fit_evaluate(by_regime["B"], method=method)
-        regime_b["status"] = "live-regime shadow fit"
-    else:
-        regime_b = {
-            "regime": "B",
-            "n": 0,
-            "status": REGIME_B_INSUFFICIENT,
-            "verdict": InsufficientEvidence,
-            "note": (
-                "no settled Regime B samples yet — pipeline supports "
-                "the regime, report fails safe to n=0, insufficient"
-            ),
-        }
-
-    return {
+    report: dict[str, Any] = {
         "schema_version": REPORT_SCHEMA_VERSION,
         "report": "calibration-shadow",
         "calibration_version": calibration_version,
@@ -538,6 +600,12 @@ def build_report(
         "seed": SHADOW_SEED,
         "db_path": str(db_path),
         "regime_b_boundary": REGIME_B_BOUNDARY_ISO,
+        # self-describing: the full boundary registry used for this
+        # report (SSOT: config.toml [research_regimes])
+        "research_regimes": [
+            {"name": name, "effective": eff.isoformat()}
+            for name, eff in boundaries
+        ],
         "n_settled_total": len(samples),
         "method": method,
         "target_semantics": (
@@ -548,14 +616,36 @@ def build_report(
             "the same [0,1] hit-probability semantics"
         ),
         "regime_A": regime_a,
-        "regime_B": regime_b,
     }
+
+    for name in regime_names[1:]:
+        rows = by_regime[name]
+        if rows:
+            block = _fit_evaluate(rows, method=method)
+            block["status"] = "live-regime shadow fit"
+        else:
+            block = {
+                "regime": name,
+                "n": 0,
+                "status": REGIME_B_INSUFFICIENT,
+                "verdict": InsufficientEvidence,
+                "note": (
+                    f"no settled Regime {name} samples yet — pipeline "
+                    "supports the regime, report fails safe to n=0, "
+                    "insufficient"
+                ),
+            }
+        report[f"regime_{name}"] = block
+    return report
 
 
 # ── read-only ledger access ───────────────────────────────────────────────
 
 
-def load_settled_samples(db_path: str | Path) -> list[CalibSample]:
+def load_settled_samples(
+    db_path: str | Path,
+    boundaries: list[tuple[str, datetime]] | None = None,
+) -> list[CalibSample]:
     """READ-ONLY load of settled forecast_ledger rows.
 
     Opens SQLite read-only (mode=ro URI); never writes. Only
@@ -592,7 +682,7 @@ def load_settled_samples(db_path: str | Path) -> list[CalibSample]:
                 lineage_key=r["lineage_key"],
                 market_id=r["market_id"],
                 decision_ts=r["decision_ts"],
-                regime=regime_of(r["decision_ts"]),
+                regime=regime_of(r["decision_ts"], boundaries),
                 p=float(Decimal(str(p_raw[sel]))),
                 y=hit,
                 q=float(Decimal(str(q_mid[sel]))),
@@ -631,16 +721,32 @@ def main(argv: list[str] | None = None) -> int:
         default="isotonic",
         help="calibration method (shadow only)",
     )
+    parser.add_argument(
+        "--config",
+        default="config.toml",
+        help=(
+            "config path for the [research_regimes] boundary registry "
+            "(SSOT; fail-closed if missing/unreadable)"
+        ),
+    )
     args = parser.parse_args(argv)
+
+    from trader.config import load_config
+
+    config = load_config(args.config)  # fail-closed on missing/invalid
+    boundaries = load_boundaries(config)
 
     version = (
         CALIBRATION_VERSION_ISOTONIC
         if args.method == "isotonic"
         else CALIBRATION_VERSION_PLATT
     )
-    samples = load_settled_samples(args.db)
+    samples = load_settled_samples(args.db, boundaries)
     report = build_report(
-        samples=samples, db_path=args.db, calibration_version=version
+        samples=samples,
+        db_path=args.db,
+        calibration_version=version,
+        boundaries=boundaries,
     )
 
     out_path = Path(args.out)
@@ -660,6 +766,8 @@ def main(argv: list[str] | None = None) -> int:
         if blk.get("regime") == "A" and blk.get("n"):
             print(f"    {REGIME_A_DISCLAIMER}")
     print(f"  params: shadow only, not wired")
+    for name, effective in boundaries:
+        print(f"  regime {name}: effective {effective.isoformat()}")
     print(f"  report: {out_path}")
     return 0
 
