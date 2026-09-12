@@ -56,3 +56,6 @@ data/evolution/lifecycle.lock
 # PR #74: hindsight-gap runtime checkpoint state (never committed)
 data/hindsight-gaps/
 memory/db/
+
+# issue #126 Phase C: local API-Football quota ledger (machine-local state)
+data/football/api_football_quota.json

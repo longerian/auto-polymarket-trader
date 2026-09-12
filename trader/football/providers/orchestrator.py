@@ -25,7 +25,18 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
-from trader.football.providers import clubelo, football_data, open_meteo
+from trader.football.providers import (
+    api_football,
+    clubelo,
+    football_data,
+    open_meteo,
+)
+from trader.football.providers.api_football import (
+    ApiFootballQuotaExhaustedError,
+    ApiFootballSecretMissingError,
+    QuotaLedger,
+    resolve_api_key,
+)
 from trader.football.providers.base import (
     Fetch,
     IngestOutcome,
@@ -203,8 +214,107 @@ def ingest_free_providers(
     return report
 
 
+@dataclass
+class ApiFootballIngestReport:
+    """Aggregate observable report for the secret-safe provider (Phase C).
+
+    Deliberately a SEPARATE type from :class:`FreeProviderIngestReport`:
+    the paid provider must never be mistaken for — or mixed into —
+    the keyless free-provider channel (separate entry point, separate
+    transaction batch, quota + secret concerns stay observable on
+    their own report).
+    """
+
+    fetched_at: str
+    outcomes: list[IngestOutcome] = field(default_factory=list)
+
+    @property
+    def any_fetch_failed(self) -> bool:
+        return any(o.status == "fetch_failed" for o in self.outcomes)
+
+    def summary(self) -> str:
+        lines = [
+            f"api-football ingest @ {self.fetched_at}: "
+            f"{len(self.outcomes)} source outcomes"
+        ]
+        for o in self.outcomes:
+            line = (
+                f"  - {o.provider}/{o.source}: {o.status} "
+                f"(observations={o.observations_recorded})"
+            )
+            if o.raw_artifact:
+                line += f" raw={o.raw_artifact}"
+            if o.error:
+                line += f" error={o.error!r}"
+            lines.append(line)
+        return "\n".join(lines)
+
+
+def ingest_api_football(
+    warehouse,
+    *,
+    fixture_map: Iterable[tuple[str, str]],
+    endpoints: Iterable[str] = ("injuries", "lineups"),
+    fetched_at: str | None = None,
+    api_key: str | None = None,
+    quota_ledger_path=None,
+    quota_limit: int = api_football.QUOTA_DAILY_LIMIT,
+    raw_root=None,
+    fetch=None,
+) -> ApiFootballIngestReport:
+    """Run the secret-safe API-Football provider (issue #126 Phase C).
+
+    Deliberately NOT part of :func:`ingest_free_providers` — the
+    quota-metered paid provider runs in its own invocation so a key/
+    quota problem can never affect (or hide inside) the keyless
+    channel, and vice versa. Nothing here is wired into any
+    scheduler/cron/routine; ``football_ingest.py --api-football`` is
+    an explicit, default-OFF manual entry only.
+
+    ``fixture_map``: iterable of ``(provider_fixture_id,
+    canonical_fixture_id)`` pairs; each pair is aliased immutably on
+    first sight (drift fails closed). Every endpoint in ``endpoints``
+    is fetched per fixture, each consuming ONE quota slot via the
+    persistent UTC-day ledger (fail-closed skip at the limit).
+
+    Fail-closed secret rule: the key is resolved from
+    ``API_FOOTBALL_KEY`` (or passed explicitly by the CLI after
+    .env.local loading); missing key raises BEFORE any request — no
+    default-key path exists. The key is never included in the report,
+    outcomes, or errors.
+    """
+    key = api_key or resolve_api_key()  # raises ApiFootballSecretMissingError
+    fetched = canonical_utc(fetched_at or utc_now_iso())
+    report = ApiFootballIngestReport(fetched_at=fetched)
+    ledger = QuotaLedger(
+        quota_ledger_path or api_football.default_quota_ledger_path(),
+        limit=quota_limit,
+        now=fetched,
+    )
+    for provider_fixture_id, canonical_fixture_id in fixture_map:
+        for endpoint in endpoints:
+            report.outcomes.append(
+                api_football.fetch_and_ingest(
+                    warehouse,
+                    feature_key=endpoint,
+                    provider_fixture_id=str(provider_fixture_id),
+                    canonical_fixture_id=canonical_fixture_id,
+                    fetched_at=fetched,
+                    api_key=key,
+                    ledger=ledger,
+                    raw_root=raw_root,
+                    fetch=fetch,
+                )
+            )
+    return report
+
+
 __all__ = [
+    "ApiFootballIngestReport",
+    "ApiFootballQuotaExhaustedError",
+    "ApiFootballSecretMissingError",
     "FreeProviderIngestReport",
+    "ingest_api_football",
     "ingest_free_providers",
     "utc_now_iso",
 ]
