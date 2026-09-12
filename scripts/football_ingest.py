@@ -158,13 +158,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--understat-leagues",
-        default=None,
+        default="EPL,La_liga,Bundesliga,Serie_A,Ligue_1",
         metavar="LEAGUE[,LEAGUE...]",
         help="ingest Understat xG/goals/forecast via the agent-browser "
         "CLI for the given league slugs (one of: "
         + ", ".join(sorted(UNDERSTAT_LEAGUES))
-        + "); runs inside the free-provider pass at the SAME cadence "
-        "as Football-Data; each league is failure-isolated",
+        + "); default: all five Phase B leagues. Pass an empty "
+        "string to disable the stage. Runs inside the free-provider "
+        "pass at the SAME cadence as Football-Data; each league is "
+        "failure-isolated",
     )
     parser.add_argument(
         "--understat-season-year",
