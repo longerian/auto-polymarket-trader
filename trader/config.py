@@ -246,6 +246,15 @@ class StrategyV2Config(BaseModel):
     paper_fee_rate: Decimal = Field(default=Decimal("0"), ge=0)
     paper_fee_exponent: int = Field(default=3, ge=0)
     paper_fee_taker_only: bool = True
+    # #126 Phase D (second slice): wire FootballFeatureSnapshotV1 into
+    # the T-24 research delegation inputs (input_refs + structured
+    # feature block) and stamp research_regime="B". DEFAULT OFF: the
+    # regime-B production switch is an explicit user ruling — flipping
+    # it makes the FIRST post-flip T-24 scan the new-caliber starting
+    # point (cohort counts restart from zero; regime A stays archived).
+    # Snapshot build failures NEVER block a delegation (fail-closed,
+    # recorded as feature_snapshot_status="build_failed:<reason>").
+    feature_snapshot_in_research: bool = False
 
 
 def strategy_v2_config_revision(v2_config: StrategyV2Config) -> str:

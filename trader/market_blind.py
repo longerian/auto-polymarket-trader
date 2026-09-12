@@ -31,6 +31,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from trader.football.research_wiring import attach_feature_snapshot
 from trader.research_v2 import research_v2_schema_descriptor
 
 #: Normative deny-list: any of these key names appearing ANYWHERE in
@@ -128,6 +129,7 @@ def build_t24_envelope_v2(
     now: datetime | None = None,
     attempt: int = 1,
     dispatch_id: str | None = None,
+    feature_snapshot: dict | None = None,
 ) -> tuple[str, Path]:
     """Render the Phase A v2 (market-blind) T-24 envelope.
 
@@ -198,6 +200,11 @@ def build_t24_envelope_v2(
             "specialist has zero trading/config/scheduler authority"
         ),
     }
+    # #126 Phase D: feature-snapshot wiring into the market-blind
+    # research input (input_refs + feature block). ``None`` (flag OFF)
+    # leaves the envelope unchanged. Attached BEFORE the blindness
+    # assert so a leaky future feature payload fails closed here.
+    attach_feature_snapshot(envelope, feature_snapshot)
     assert_market_blind(envelope)
     lines = [_ENVELOPE_HEADER_V2, json.dumps(envelope, indent=2, sort_keys=True)]
     if dispatch_id:

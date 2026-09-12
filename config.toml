@@ -90,3 +90,7 @@ parameters = { max_loss_fraction = "0.20", minimum_top_probability = "0.42", min
 
 [strategy_v2]
 enabled = true
+# #126 Phase D: FootballFeatureSnapshotV1 into T-24 research inputs
+# (regime B marker + cohort recount). DEFAULT OFF — production flip is
+# an explicit user ruling; build failures degrade, never block.
+feature_snapshot_in_research = false
