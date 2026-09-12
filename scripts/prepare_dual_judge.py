@@ -155,6 +155,7 @@ def build_judge_task_plan(
         ]
 
         spawn: list[dict[str, Any]] = []
+        packet_corrupted = False
         for judge_id in judge_ids:
             blind_md = format_blind_packet_for_prompt(entry, cutoff_at, judge_id)
             if not blind_md or not blind_md.strip():
@@ -178,6 +179,7 @@ def build_judge_task_plan(
                     "case_id": case_id,
                     "reason": f"UNJUDGEABLE_PACKET_INTEGRITY: {exc}",
                 })
+                packet_corrupted = True
                 break
             spawn.append({
                 "judge_id": judge_id,
@@ -190,6 +192,11 @@ def build_judge_task_plan(
                     f"judges/{case_id}_{judge_id}_v{case_version}.json"
                 ),
             })
+
+        if packet_corrupted:
+            # Mutually exclusive with ready_cases: a corrupted packet case
+            # must NEVER emit a (possibly half-populated) spawn list.
+            continue
 
         ready_cases.append({
             "case_id": case_id,

@@ -474,7 +474,7 @@ class TestValidateBlindPacketMd:
         from trader.dual_judge import prepare_blind_packet
         case_id = prepare_blind_packet(_case(), cutoff_at="2026-09-01T00:00:00Z")["id"]
         corrupted = md + "\n" + md  # two versions spliced (43.0 vs 50.0 family)
-        with pytest.raises(ValueError, match="UNJUDGEABLE_PACKET_INTEGRITY"):
+        with pytest.raises(ValueError, match="MULTI_OR_MISSING_PACKET_HEADER"):
             validate_blind_packet_md(
                 corrupted, case_id=case_id, judge_id="judge-a",
                 cutoff_at="2026-09-01T00:00:00Z",
@@ -500,3 +500,58 @@ class TestValidateBlindPacketMd:
                 md, case_id=case_id, judge_id="judge-a",
                 cutoff_at="2026-09-08T16:30:00Z",
             )
+
+
+def test_prepare_packet_integrity_failure_excludes_case_from_ready(monkeypatch):
+    """2026-09-12 #evolve incident regression (review P0+P2): a case whose
+    judge-b packet fails integrity validation must land in unjudgeable ONLY
+    — never in ready_cases, never with a half-populated spawn list."""
+    import scripts.prepare_dual_judge as prep_mod
+    from scripts.prepare_dual_judge import build_judge_task_plan
+    from trader.dual_judge import validate_blind_packet_md as real_validate
+
+    cutoff = "2026-08-09T12:00:00Z"
+    entry = dict(_case())
+    entry.update({
+        "status": "PENDING",
+        "case_id": "match-1-t2",
+        "cutoff_at": cutoff,
+        "template_version": "1",
+        "case_hash": "sha256:deadbeef",
+    })
+
+    def fake_discover(*args, **kwargs):
+        return [entry]
+
+    def flaky_validate(blind_md, *, case_id, judge_id, cutoff_at):
+        if judge_id == "judge-b":
+            raise ValueError(
+                "UNJUDGEABLE_PACKET_INTEGRITY: MULTI_OR_MISSING_PACKET_HEADER"
+            )
+        return real_validate(
+            blind_md, case_id=case_id, judge_id=judge_id, cutoff_at=cutoff_at
+        )
+
+    monkeypatch.setattr(prep_mod, "discover_pending_judge_cases", fake_discover)
+    monkeypatch.setattr(prep_mod, "validate_blind_packet_md", flaky_validate)
+
+    plan, _private = build_judge_task_plan(
+        None,
+        Path("/nonexistent-bench"),
+        completion_state_path=Path("/nonexistent-state.json"),
+    )
+
+    # Mutual exclusivity: unjudgeable ONLY.
+    assert plan["counts"]["ready"] == 0
+    assert plan["counts"]["unjudgeable"] == 1
+    ready_ids = [c["case_id"] for c in plan["cases"]]
+    assert "match-1-t2" not in ready_ids
+    unj = plan["unjudgeable"][0]
+    assert unj["case_id"] == "match-1-t2"
+    assert unj["reason"].startswith("UNJUDGEABLE_PACKET_INTEGRITY")
+    # No half-spawn leak into any spawn list.
+    for c in plan["cases"]:
+        for sp in c["spawn"]:
+            assert sp["judge_id"] == "judge-b" or sp["judge_id"] == "judge-a"
+    # Determinism guard: reason embeds the specific structural cause.
+    assert "MULTI_OR_MISSING_PACKET_HEADER" in unj["reason"]
