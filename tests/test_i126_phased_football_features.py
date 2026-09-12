@@ -39,7 +39,7 @@ HOME, AWAY = "arsenal", "chelsea"
 
 def _seed(tmp_path: Path) -> FootballWarehouse:
     wh = FootballWarehouse.open(tmp_path / "football.db")
-    assert FOOTBALL_WAREHOUSE_SCHEMA_VERSION == 5  # v5 additive migration
+    assert FOOTBALL_WAREHOUSE_SCHEMA_VERSION == 6  # v6 additive migration (provider_team_pending)
     wh.upsert_competition(
         "eng.1", "Premier League", kind="league",
         country="England", tier=1, now=NOW,
@@ -578,7 +578,7 @@ def test_schema_v5_migration_from_v4(tmp_path):
     conn.close()
     wh = FootballWarehouse.open(db)
     version = wh.conn.execute("PRAGMA user_version").fetchone()[0]
-    assert version == 5
+    assert version == FOOTBALL_WAREHOUSE_SCHEMA_VERSION  # >= 6 after v6
     assert wh.conn.execute(
         "SELECT x FROM snapshots"
     ).fetchone()[0] == "kept"

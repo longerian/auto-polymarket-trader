@@ -53,7 +53,7 @@ FOOTBALL_DB_ENV = "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
 #: shipped the v4 ALTERs while the constant stayed at 3, leaving
 #: migrated DBs re-entering the <4 branch forever and rejecting true
 #: v4 files; the constant and the migration now move together.
-FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 5
+FOOTBALL_WAREHOUSE_SCHEMA_VERSION = 6
 #: v5 (#126 Phase D): additive ``football_feature_snapshots`` table —
 #: append-only audit home for the Phase D feature-snapshot builder
 #: output (payload-hash idempotent insert-or-verify; never rewritten).
@@ -456,6 +456,25 @@ class FootballWarehouse:
                 );
                 """
             )
+        if version < 6:
+            # v6 (#126 future-fixtures feed): parking lot for provider
+            # team names that failed EXACT resolution — the feed never
+            # force-creates canonical identity from a guess. Additive
+            # CREATE only; nothing existing is touched.
+            self.conn.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS provider_team_pending (
+                    provider TEXT NOT NULL,
+                    provider_team_id TEXT NOT NULL,
+                    suggested_slug TEXT NOT NULL,
+                    reason TEXT NOT NULL,
+                    first_seen_at TEXT NOT NULL,
+                    last_seen_at TEXT NOT NULL,
+                    occurrences INTEGER NOT NULL DEFAULT 1,
+                    PRIMARY KEY (provider, provider_team_id)
+                );
+                """
+            )
         if version < FOOTBALL_WAREHOUSE_SCHEMA_VERSION:
             self.conn.execute(
                 f"PRAGMA user_version = {FOOTBALL_WAREHOUSE_SCHEMA_VERSION}"
@@ -648,6 +667,50 @@ class FootballWarehouse:
             (provider, provider_team_id),
         ).fetchone()
         return None if row is None else row[0]
+
+    def team_exists(self, canonical_team_id: str) -> bool:
+        """Exact canonical-slug membership test (no fuzzy matching)."""
+        row = self.conn.execute(
+            "SELECT 1 FROM teams WHERE canonical_team_id = ?",
+            (canonical_team_id,),
+        ).fetchone()
+        return row is not None
+
+    def record_pending_team(
+        self,
+        provider: str,
+        provider_team_id: str,
+        *,
+        suggested_slug: str,
+        reason: str,
+        now: str,
+    ) -> None:
+        """Park an unresolved provider team name (v6, #126 feed).
+
+        Exact-match resolution failure is a WAIT state, not an error:
+        the row is recorded (first/last seen, occurrence count) for a
+        human/script alias decision. The provider never force-creates
+        canonical identity from a guessed match.
+        """
+        from trader.football.timeutil import canonical_utc
+
+        seen_utc = canonical_utc(now)
+        self.conn.execute(
+            """
+            INSERT INTO provider_team_pending (
+                provider, provider_team_id, suggested_slug, reason,
+                first_seen_at, last_seen_at, occurrences
+            ) VALUES (?, ?, ?, ?, ?, ?, 1)
+            ON CONFLICT(provider, provider_team_id) DO UPDATE SET
+                last_seen_at = excluded.last_seen_at,
+                occurrences = occurrences + 1
+            """,
+            (
+                provider, provider_team_id, suggested_slug, reason,
+                seen_utc, seen_utc,
+            ),
+        )
+        self.conn.commit()
 
     def upsert_fixture(
         self,
