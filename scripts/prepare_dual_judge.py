@@ -73,6 +73,54 @@ DEFAULT_AGENT_IDS = {"judge-a": "polymarket-judge-a", "judge-b": "polymarket-jud
 DEFAULT_JUDGE_IDS = ("judge-a", "judge-b")
 ATTACHMENT_NAME = "blind-packet.md"
 
+# Issue #218 (2026-09-13 #evolve leak): OpenClaw sessions_spawn's
+# ``attachments`` parameter materializes files on disk and injects PATH
+# references into the spawned session — it does NOT inline content.  Judge
+# agents' tools policy forbids read/exec, so an "attached" blind packet is
+# structurally unreadable: the judge degenerates and its transcript leaks
+# into delivery channels.  Blind packets must therefore travel ONLY as
+# inline text in the spawn task message.  ``spawn_task_text`` below is the
+# complete, copy-paste-ready task message; the orchestrator must relay it
+# VERBATIM (no re-assembly, no summarization, no attachments parameter).
+SPAWN_TASK_ROLE_PREAMBLE = """You are {judge_id} ({agent_id}), an isolated dual-judge sub-agent for the Polymarket daily-review eval sidecar (Issue #142 Step 5b).
+
+Contract (mandatory):
+- The complete Blind Research Packet is inlined BELOW in this message. It is your ONLY input. Do NOT try to read files, do NOT attempt any tool calls — your tools policy forbids read/exec; there is nothing on disk for you.
+- Do NOT use any information not available at the packet's cutoff time. Do NOT search for or reference the final score, match result, or realized PnL.
+- Base your judgment ONLY on the evidence quality, source reliability, and reasoning adequacy stated in the packet.
+- Your ENTIRE response must be the output JSON described in the packet — no prose outside the JSON block.
+- You must copy the packet's `**Packet Digest:**` value verbatim into the `packet_digest` field of your output JSON (finalize hard-verifies it; mismatch = case discarded).
+
+--- BEGIN BLIND PACKET (inlined; relay verbatim) ---
+"""
+
+SPAWN_TASK_TAIL = """
+--- END BLIND PACKET ---
+
+Respond with the output JSON only. Your response must end with the `packet_digest` field echoing the value from the packet header above: {packet_digest}
+"""
+
+
+def build_spawn_task_text(
+    *,
+    judge_id: str,
+    agent_id: str,
+    blind_packet_md: str,
+) -> str:
+    """Build the complete, copy-paste-ready judge spawn task message.
+
+    The blind packet travels fully inlined (Issue #218): no attachments
+    parameter, no disk paths.  Deterministic pure function of its inputs.
+    """
+    from trader.dual_judge import extract_packet_digest
+
+    digest = extract_packet_digest(blind_packet_md) or "<MISSING>"
+    return (
+        SPAWN_TASK_ROLE_PREAMBLE.format(judge_id=judge_id, agent_id=agent_id)
+        + blind_packet_md
+        + SPAWN_TASK_TAIL.format(packet_digest=digest)
+    )
+
 
 def build_judge_task_plan(
     db_path: Path,
@@ -186,6 +234,16 @@ def build_judge_task_plan(
                 "agent_id": agent_ids.get(judge_id, judge_id),
                 "attachment_name": ATTACHMENT_NAME,
                 "blind_packet_md": blind_md,
+                # Issue #218: the ONLY sanctioned delivery channel for the
+                # blind packet — full inline text in the spawn task message.
+                # The orchestrator must copy this VERBATIM as the task; the
+                # attachments parameter is FORBIDDEN (it degrades to a
+                # disk path reference judges cannot read).
+                "spawn_task_text": build_spawn_task_text(
+                    judge_id=judge_id,
+                    agent_id=agent_ids.get(judge_id, judge_id),
+                    blind_packet_md=blind_md,
+                ),
                 # Path is bench-root-relative so the plan stays identical
                 # regardless of where the bench lives (determinism).
                 "expected_output_path": (
