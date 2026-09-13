@@ -612,3 +612,54 @@ def test_freetext_lesson_word_without_any_verified_ref_rejected(
     )
     assert not result.valid
     assert BudgetViolation.INVALID_LESSON_REFERENCE in result.violations
+
+
+# ── review round 3: word-list gap in free-text lesson scan (N-2) ──────
+
+
+def test_freetext_chinese_lesson_claim_without_typed_ref_rejected(
+    tmp_path: Path,
+) -> None:
+    """N-2: generic Chinese claims (教训/经验) with no typed ref are
+    INVALID_LESSON_REFERENCE; the same claim WITH a verified typed
+    ref passes."""
+    registry = _supported_setup(tmp_path, lesson_id="L930")
+    ref = _typed_ref(registry, "L930")
+
+    def _narrative(hypothesis: str) -> StrategyProposal:
+        return StrategyProposal(
+            proposal_schema_version=2,
+            proposal_id="P048",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.2.0",
+            hypothesis=hypothesis,
+            falsification="shadow paired eval hit-rate regression",
+            changes={"minimum_top_probability": "0.56"},
+            evidence=ProposalEvidence(resolved_sample_count=100),
+            created_at=NOW,
+            source="e2e-test",
+        )
+
+    for text in (
+        "根据历史教训，提高 minimum_top_probability",
+        "过往经验表明应该提高 minimum_top_probability",
+        "validated lessons support raising minimum_top_probability",
+    ):
+        result = validate_proposal_budget(
+            _narrative(text), lesson_registry=registry, now=NOW,
+            resolved_sample_count=100,
+        )
+        assert not result.valid, text
+        assert BudgetViolation.INVALID_LESSON_REFERENCE in result.violations
+
+        backed = _narrative(text).model_copy(
+            update={
+                "evidence": _narrative(text).evidence.model_copy(
+                    update={"lesson_refs": (ref,)}
+                )
+            }
+        )
+        assert validate_proposal_budget(
+            backed, lesson_registry=registry, now=NOW,
+            resolved_sample_count=100,
+        ).valid, text

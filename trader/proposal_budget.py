@@ -55,7 +55,12 @@ _SHORT_STREAK_PATTERNS = re.compile(
 
 # P1-2 (review): free-text lesson mentions must be backed by typed refs.
 _LESSON_ID_PATTERNS = re.compile(r"\bL\d+\b")
-_LESSON_WORD_PATTERN = re.compile(r"\blesson\b", re.IGNORECASE)
+# N-2 (review round 2): plural "lessons" and Chinese 教训/经验
+# must also be caught — generic lesson-claiming prose in either
+# language requires a verified typed ref.
+_LESSON_WORD_PATTERN = re.compile(
+    r"\blessons?\b|教训|经验", re.IGNORECASE
+)
 
 
 @dataclass(frozen=True)

@@ -191,6 +191,10 @@ def hypothesis_fingerprint(lesson: Lesson) -> str:
         "comparator": h.comparator.model_dump(),
         "direction": h.direction,
         "min_effect": h.min_effect,
+        # N-3 (review round 2): params discriminate otherwise-equal
+        # hypotheses (e.g. different process_invariant names) so
+        # distinct invariants are not misjudged as duplicates.
+        "params": h.params,
     }
     return "sha256:" + hashlib.sha256(_canonical(payload).encode()).hexdigest()
 

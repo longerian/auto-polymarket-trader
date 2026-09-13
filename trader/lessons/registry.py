@@ -94,12 +94,25 @@ class LessonRegistry:
         self.events_path = self.root / EVENTS_FILE
         self.projection_path = self.root / PROJECTION_FILE
         self.validations_dir = self.root / VALIDATIONS_DIRNAME
+        # N-4 (review round 2): per-instance event cache, keyed on the
+        # events.jsonl mtime_ns + size. The log is strictly append-only
+        # and every append updates mtime/size, so a stat check is a safe
+        # invalidation signal; a tampered log (same size, edited bytes)
+        # is only relevant across processes, where a fresh instance
+        # re-reads anyway. This avoids re-hashing the full chain on every
+        # dereference_lesson_ref / projection call.
+        self._events_cache: list[dict[str, Any]] | None = None
+        self._events_cache_key: tuple[int, int] | None = None
 
     # -- events ------------------------------------------------------------
 
     def _load_events(self) -> list[dict[str, Any]]:
         if not self.events_path.exists():
             return []
+        st = self.events_path.stat()
+        cache_key = (st.st_mtime_ns, st.st_size)
+        if self._events_cache is not None and self._events_cache_key == cache_key:
+            return list(self._events_cache)
         events: list[dict[str, Any]] = []
         prev_hash = None
         for lineno, line in enumerate(
@@ -123,6 +136,8 @@ class LessonRegistry:
                 )
             prev_hash = event["event_hash"]
             events.append(event)
+        self._events_cache = events
+        self._events_cache_key = cache_key
         return events
 
     def append_event(

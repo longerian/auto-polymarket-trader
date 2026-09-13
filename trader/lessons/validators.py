@@ -472,8 +472,13 @@ def _discovery_window_overlap(lesson: Lesson, timestamps: list[str]) -> bool:
     window = lesson.discovery.discovery_window
     if window is None:
         return False
-    _, window_end = window
-    return any(ts < window_end for ts in timestamps)
+    window_start, window_end = window
+    # N-1 (review round 2): only samples INSIDE the window
+    # (window_start <= ts < window_end) self-certify. Checking only
+    # ts < window_end wrongly rejected any window whose end extends
+    # past the discovery cutoff (rate_comparison / conditional_rate
+    # load all matches with kickoff_before=cutoff).
+    return any(window_start <= ts < window_end for ts in timestamps)
 
 
 def _economics(

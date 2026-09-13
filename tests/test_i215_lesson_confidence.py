@@ -1107,3 +1107,110 @@ def test_review2_scan_drift_stable_league_untouched(tmp_path: Path) -> None:
     assert report["marked_stale"] == []
     entry = _entry(registry, "L341", now="2025-12-01T00:00:00+00:00")
     assert entry["freshness_status"] == FreshnessStatus.FRESH.value
+
+
+# ── review round 3 regressions (independent audit fixes) ─────────────────
+
+
+def test_review3_discovery_window_after_cutoff_passes_rate_comparison(
+    tmp_path: Path,
+) -> None:
+    """N-1: a discovery_window entirely AFTER the validation samples
+    (window_start >= cutoff; samples all kickoff_before=cutoff) must
+    NOT trip overlap — the old `ts < window_end` check rejected every
+    rate_comparison/conditional_rate lesson whenever window_end was
+    past the cutoff."""
+    db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    future_window = _rate_lesson("L350", "eng.1").model_copy(
+        update={
+            "discovery": Discovery(
+                source="test",
+                cutoff=CUTOFF,
+                discovery_window=(
+                    "2026-02-01T00:00:00+00:00",
+                    "2026-06-01T00:00:00+00:00",
+                ),
+            )
+        }
+    )
+    outcome = run_validator(future_window, _ctx(db))
+    assert outcome["reason"] != "discovery_window_overlap"
+    assert outcome["ok"] is True
+
+
+def test_review3_discovery_window_real_overlap_rejected_rate_comparison(
+    tmp_path: Path,
+) -> None:
+    """N-1 negative: a window genuinely containing 2023-season
+    validation kickoffs is still rejected."""
+    db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    overlapping = _rate_lesson("L351", "eng.1").model_copy(
+        update={
+            "discovery": Discovery(
+                source="test",
+                cutoff=CUTOFF,
+                discovery_window=(
+                    "2023-09-01T00:00:00+00:00",
+                    "2024-01-01T00:00:00+00:00",
+                ),
+            )
+        }
+    )
+    outcome = run_validator(overlapping, _ctx(db))
+    assert outcome["ok"] is False
+    assert outcome["reason"] == "discovery_window_overlap"
+
+
+def test_review3_fingerprint_includes_params() -> None:
+    """N-3: hypothesis.params participates in the fingerprint so two
+    process_invariant lessons with different invariant names are NOT
+    duplicates; structural identity (same params) still dedups."""
+    a = _rate_lesson("L001", "eng.1")
+    b = _rate_lesson("L002", "eng.1")
+    assert hypothesis_fingerprint(a) == hypothesis_fingerprint(b)
+
+    inv_a = a.model_copy(
+        update={
+            "hypothesis": a.hypothesis.model_copy(
+                update={"params": {"invariant": "warehouse_pit_provenance"}}
+            )
+        }
+    )
+    inv_b = b.model_copy(
+        update={
+            "hypothesis": b.hypothesis.model_copy(
+                update={"params": {"invariant": "warehouse_snapshot_atomic"}}
+            )
+        }
+    )
+    assert hypothesis_fingerprint(inv_a) != hypothesis_fingerprint(inv_b)
+    # same params + same structure → same fingerprint regardless of id
+    inv_b_same = b.model_copy(
+        update={
+            "hypothesis": b.hypothesis.model_copy(
+                update={"params": {"invariant": "warehouse_pit_provenance"}}
+            )
+        }
+    )
+    assert hypothesis_fingerprint(inv_a) == hypothesis_fingerprint(inv_b_same)
+
+
+def test_review3_registry_events_cache_invalidates_on_append(
+    tmp_path: Path,
+) -> None:
+    """N-4: the per-instance events cache must never serve stale data —
+    a fresh append_event invalidates it on the next _load_events."""
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L360", "eng.1"))
+    first = registry._load_events()
+    assert len(first) == 1
+    # cached read returns identical content
+    assert registry._load_events() == first
+    registry.append_event(
+        "lesson_marked_stale", lesson_id="L360", payload={}, at=NOW
+    )
+    second = registry._load_events()
+    assert len(second) == len(first) + 1
