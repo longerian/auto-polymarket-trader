@@ -1404,6 +1404,16 @@ continues to independently read/hash/authenticate/validate the referenced bytes
 before it may form an in-memory `ValidatedBundle`; backend-declared `VALID`
 never bypasses it.
 
+Accepted receipt timing is evidence rather than decoration: the exact canonical
+claimed interval is preserved in `AgentResult` only when it lies wholly inside
+the backend's trusted pre/post transport-call observations and is not reversed.
+Malformed receipt timing maps to the same output-free internal failure as other
+codec defects, using the observed attempt interval. Raising or malformed clock
+reads become fixed secret-safe `ValueError` values. Likewise, only the exact
+`OpenClawTransportError` class still carrying an exact closed code receives
+typed classification; subclasses or mutated/missing codes map to internal
+without exception-controlled lookup or rendering.
+
 The injected transport is a future southbound I/O boundary, not implemented in
 C1; hermetic fakes supply all transport/session/staging evidence for executable
 normal/error/default-signature and gateway vertical tests. This is the semantic

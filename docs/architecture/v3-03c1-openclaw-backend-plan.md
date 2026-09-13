@@ -80,7 +80,11 @@ the deterministic key for the task. It is a request value, not permission to
 write an authoritative path.
 
 `OpenClawTransportError` is the only typed operational exception the port may
-use. It carries one closed `OpenClawTransportErrorCode` only:
+use. Only the exact exception class still carrying an exact closed
+`OpenClawTransportErrorCode` member receives typed classification; subclasses
+and mutated or missing codes are arbitrary transport failures and map to
+`FAILED + INTERNAL` without invoking exception-controlled hashing, equality,
+or rendering. The closed code vocabulary is:
 `provider | auth | quota | timeout | cancelled`. It has no free-text payload,
 provider body, credential, prompt, transcript, or chained exception. The backend
 maps it to the corresponding 03A result status/error. Any other `Exception`
@@ -182,11 +186,18 @@ become a safe `FAILED + INTERNAL` result; they are never repaired, promoted, or
 retried by this backend.
 
 The backend samples its injected exact-UTC clock immediately before and after
-the one transport call. These observations give typed exception paths a real
-attempt interval. A bad/backward clock or a start at/after the task deadline
-raises fixed safe `ValueError` (the gateway maps an escaping backend exception
-to `backend_error`); transport/result timing remains independently checked by
-`AgentResult` and `AgentGateway`. No wall-clock default is available.
+the one transport call. These observations give typed exception and malformed-
+receipt paths a real attempt interval. An accepted receipt preserves its own
+canonical claimed times only when
+`observed_start <= receipt.started_at <= receipt.finished_at <= observed_finish`;
+a reversal or claim outside that interval becomes the normal safe
+`FAILED + INTERNAL` malformed-receipt result using the observed interval. A
+raising, malformed, or backward clock or a start at/after the task deadline
+raises fixed safe `ValueError` without dependency text or rendered chaining
+(the gateway maps an escaping backend exception to `backend_error`);
+`AgentResult` and `AgentGateway` independently enforce their remaining timing
+invariants. No wall-clock default is available, and clock `BaseException`
+values propagate.
 
 ## Existing V2 and incident mapping
 
