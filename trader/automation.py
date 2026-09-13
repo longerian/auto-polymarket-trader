@@ -1682,15 +1682,27 @@ def t2_fence_root_cause(
             and lease_live
         )
         if not uncontested:
+            terminal = status in T2_TERMINAL_STATUSES
+            if terminal:
+                reason = (
+                    "tokenless call against a TERMINAL durable row — "
+                    "the occurrence already reached a final outcome; "
+                    "there is no live claim to recover and no "
+                    "dispatcher tick will rearm it"
+                )
+            else:
+                reason = (
+                    "tokenless call, but the durable row was "
+                    "reclaimed, requeued, or its lease expired — "
+                    "recovery belongs to the next fixed dispatcher "
+                    "tick, never to this worker"
+                )
             return {
                 "fence_root_cause": "ownership_race",
                 "evidence": evidence,
                 "recovery": {
                     "reconstructable": False,
-                    "reason": "tokenless call, but the durable row was "
-                    "reclaimed, requeued, terminal, or its lease "
-                    "expired — recovery belongs to the next fixed "
-                    "dispatcher tick, never to this worker",
+                    "reason": reason,
                 },
             }
         reconstructed = f"{run_id}:{claimed_at}"
@@ -1709,6 +1721,10 @@ def t2_fence_root_cause(
                     f"--workflow {workflow_id} --market {market_id} "
                     f"--claim-token {reconstructed} --json",
                 ],
+                "recipe_flags_source": (
+                    "mirrors the canonical T-2 dispatcher prompt "
+                    "flags (--source automation --read-only --hours 48)"
+                ),
                 "note": "read-only recipe reconstructed from the "
                 "authoritative automation_runs row (single live claim, "
                 "unexpired lease): refresh the stale preflight via the "

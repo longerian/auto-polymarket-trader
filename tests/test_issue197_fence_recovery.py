@@ -289,3 +289,42 @@ def test_issue197_superseded_and_malformed_token_root_causes(tmp_path):
     assert stale["fence_root_cause"] == "ownership_race"
     assert stale["recovery"]["reconstructable"] is False
     storage.close()
+
+
+def test_issue197_terminal_row_tokenless_reason_names_terminal(
+    tmp_path, monkeypatch
+):
+    """P3-1 regression: a tokenless call against a TERMINAL durable row
+    stays ownership_race (no recipe), and the reason explicitly says
+    the row is terminal — instead of the misleading 'reclaimed,
+    requeued, terminal, or lease expired' catch-all that implies a
+    future dispatcher tick might rearm it."""
+    _hermetic_env(monkeypatch)
+    h = _harness(tmp_path)
+    storage, app = h["storage"], h["app"]
+    workflow_id, market_id = h["workflow_id"], "market-1"
+
+    storage.conn.execute(
+        "UPDATE automation_runs SET status = 'missed' "
+        "WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?",
+        (workflow_id, market_id),
+    )
+    storage.conn.commit()
+
+    tokenless = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id=market_id,
+        claim_token=None,
+    )
+    assert tokenless["blocker_code"] == "claim_token_missing"
+    assert tokenless["fence_root_cause"] == "ownership_race"
+    assert tokenless["recovery"]["reconstructable"] is False
+    assert "TERMINAL" in tokenless["recovery"]["reason"]
+    # the catch-all "recovery belongs to the next fixed dispatcher
+    # tick" wording must NOT appear for terminal rows — nothing to rearm
+    assert "recovery belongs to the next" not in tokenless["recovery"]["reason"]
+    assert "requeued" not in tokenless["recovery"]["reason"]
+    storage.close()
