@@ -1,0 +1,439 @@
+"""Lesson registry: append-only event log SSOT + projection (#215 §7).
+
+Layout under the registry root (default ``data/lesson-registry``)::
+
+    lesson-events.jsonl      # SSOT, strictly append-only, hash-chained
+    lessons.json             # current projection (rebuildable)
+    validations/L001/V001.json   # immutable validation artifacts
+    lessons-view.md          # auto-rendered human view (#215 §7:
+                             # lessons-learned.md 降级为渲染视图)
+
+State model (#215 §6): ``support_status`` (raw|supported|refuted|
+inconclusive) and ``freshness_status`` (fresh|stale) are ORTHOGONAL
+projections over events. ``revalidated`` is an event, never a status.
+
+``usable_as_evolution_evidence`` requires::
+
+    support_status == supported
+    AND freshness_status == fresh
+    AND now < valid_until
+    AND validation_ref/hash exact-match (checked at dereference time)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any
+
+from trader.lessons.spec import (
+    FreshnessStatus,
+    Lesson,
+    SupportStatus,
+    hypothesis_fingerprint,
+)
+
+DEFAULT_REGISTRY_ROOT = Path("data/lesson-registry")
+
+EVENT_TYPES = frozenset(
+    {
+        "lesson_created",
+        "validation_completed",
+        "lesson_supported",
+        "lesson_refuted",
+        "lesson_inconclusive",
+        "lesson_marked_stale",
+        "lesson_revalidated",
+        "lesson_superseded",
+    }
+)
+
+EVENTS_FILE = "lesson-events.jsonl"
+PROJECTION_FILE = "lessons.json"
+VALIDATIONS_DIRNAME = "validations"
+VIEW_FILE = "lessons-view.md"
+
+
+class RegistryError(RuntimeError):
+    """Raised on event-log contract violations (fail-closed)."""
+
+
+class EventChainTamperedError(RegistryError):
+    """Raised when the append-only hash chain does not verify."""
+
+
+def _canonical(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _event_hash(event: dict[str, Any]) -> str:
+    payload = {k: event[k] for k in sorted(event) if k != "event_hash"}
+    return "sha256:" + hashlib.sha256(
+        _canonical(payload).encode("utf-8")
+    ).hexdigest()
+
+
+def _parse_ts(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed
+
+
+def validation_artifact_hash(artifact: dict[str, Any]) -> str:
+    payload = {k: v for k, v in artifact.items() if k != "validation_hash"}
+    return "sha256:" + hashlib.sha256(_canonical(payload).encode("utf-8")).hexdigest()
+
+
+class LessonRegistry:
+    """Append-only event log + derived projection for lessons."""
+
+    def __init__(self, root: str | Path) -> None:
+        self.root = Path(root)
+        self.events_path = self.root / EVENTS_FILE
+        self.projection_path = self.root / PROJECTION_FILE
+        self.validations_dir = self.root / VALIDATIONS_DIRNAME
+
+    # -- events ------------------------------------------------------------
+
+    def _load_events(self) -> list[dict[str, Any]]:
+        if not self.events_path.exists():
+            return []
+        events: list[dict[str, Any]] = []
+        prev_hash = None
+        for lineno, line in enumerate(
+            self.events_path.read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            if not line.strip():
+                continue
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise EventChainTamperedError(
+                    f"line {lineno}: unparseable event"
+                ) from exc
+            if event.get("event_hash") != _event_hash(event):
+                raise EventChainTamperedError(
+                    f"line {lineno}: event hash mismatch (tampered?)"
+                )
+            if prev_hash is not None and event.get("prev_event_hash") != prev_hash:
+                raise EventChainTamperedError(
+                    f"line {lineno}: hash chain broken"
+                )
+            prev_hash = event["event_hash"]
+            events.append(event)
+        return events
+
+    def append_event(
+        self, event_type: str, *, lesson_id: str, payload: dict[str, Any],
+        at: str,
+    ) -> dict[str, Any]:
+        """Append one event; the log is only ever appended to."""
+        if event_type not in EVENT_TYPES:
+            raise RegistryError(f"unknown event type {event_type!r}")
+        events = self._load_events()
+        prev_hash = events[-1]["event_hash"] if events else None
+        event = {
+            "event_id": len(events) + 1,
+            "event_type": event_type,
+            "lesson_id": lesson_id,
+            "at": at,
+            "payload": payload,
+            "prev_event_hash": prev_hash,
+        }
+        event["event_hash"] = _event_hash(event)
+        self.root.mkdir(parents=True, exist_ok=True)
+        with self.events_path.open("a", encoding="utf-8") as fh:
+            fh.write(_canonical(event) + "\n")
+        return event
+
+    # -- lessons -----------------------------------------------------------
+
+    def create_lesson(self, lesson: Lesson) -> dict[str, Any]:
+        events = self._load_events()
+        for event in events:
+            if (
+                event["event_type"] == "lesson_created"
+                and event["payload"]["lesson"]["lesson_id"] == lesson.lesson_id
+            ):
+                raise RegistryError(
+                    f"lesson {lesson.lesson_id!r} already exists "
+                    "(append-only: never re-create; supersede instead)"
+                )
+        payload = {
+            "lesson": json.loads(lesson.model_dump_json()),
+            "hypothesis_fingerprint": hypothesis_fingerprint(lesson),
+        }
+        return self.append_event(
+            "lesson_created",
+            lesson_id=lesson.lesson_id,
+            payload=payload,
+            at=lesson.created_at,
+        )
+
+    def next_validation_id(self, lesson_id: str) -> str:
+        n = len(
+            [
+                e
+                for e in self._load_events()
+                if e["event_type"] == "validation_completed"
+                and e["lesson_id"] == lesson_id
+            ]
+        )
+        return f"V{n + 1:03d}"
+
+    def record_validation(self, artifact: dict[str, Any]) -> dict[str, Any]:
+        """Persist the validation artifact + emit validation events.
+
+        Emits ``validation_completed`` followed by the support-state
+        event (``lesson_supported`` / ``lesson_refuted`` /
+        ``lesson_inconclusive``, or ``lesson_revalidated`` when a
+        previously-supported-then-stale lesson re-validates SUPPORTED
+        — revalidation is an EVENT, not a status, #215 §6).
+        """
+        artifact = dict(artifact)
+        artifact["validation_hash"] = validation_artifact_hash(artifact)
+        lesson_id = artifact["lesson_id"]
+        vdir = self.validations_dir / lesson_id
+        vdir.mkdir(parents=True, exist_ok=True)
+        vpath = vdir / f"{artifact['validation_id']}.json"
+        if vpath.exists():
+            raise RegistryError(
+                f"validation artifact {vpath} already exists "
+                "(immutable evidence, fail-closed)"
+            )
+        vpath.write_text(
+            _canonical(artifact) + "\n", encoding="utf-8"
+        )
+        events = self._load_events()
+        prior_support = self._support_from_events(events, lesson_id)
+        prior_freshness = self._freshness_from_events(events, lesson_id)
+        at = artifact["computed_at"]
+        self.append_event(
+            "validation_completed",
+            lesson_id=lesson_id,
+            payload={
+                "validation_id": artifact["validation_id"],
+                "validation_hash": artifact["validation_hash"],
+                "gate": artifact["gate"],
+                "batch_id": artifact.get("batch_id"),
+                "q_value": artifact["stats"].get("q_value"),
+            },
+            at=at,
+        )
+        gate = artifact["gate"]
+        if gate == "SUPPORTED":
+            if prior_support == "supported" and prior_freshness == "stale":
+                self.append_event(
+                    "lesson_revalidated", lesson_id=lesson_id, payload={}, at=at
+                )
+            else:
+                self.append_event(
+                    "lesson_supported",
+                    lesson_id=lesson_id,
+                    payload={"validation_id": artifact["validation_id"]},
+                    at=at,
+                )
+        elif gate == "REFUTED":
+            self.append_event(
+                "lesson_refuted",
+                lesson_id=lesson_id,
+                payload={"validation_id": artifact["validation_id"]},
+                at=at,
+            )
+        else:
+            self.append_event(
+                "lesson_inconclusive",
+                lesson_id=lesson_id,
+                payload={"validation_id": artifact["validation_id"]},
+                at=at,
+            )
+        self.rebuild_projection()
+        return artifact
+
+    def mark_stale(
+        self, lesson_id: str, *, reason: str, evidence: dict[str, Any],
+        at: str,
+    ) -> dict[str, Any]:
+        return self.append_event(
+            "lesson_marked_stale",
+            lesson_id=lesson_id,
+            payload={"reason": reason, "evidence": evidence},
+            at=at,
+        )
+
+    # -- projection --------------------------------------------------------
+
+    @staticmethod
+    def _support_from_events(
+        events: list[dict[str, Any]], lesson_id: str
+    ) -> str:
+        status = SupportStatus.RAW.value
+        for event in events:
+            if event["lesson_id"] != lesson_id:
+                continue
+            et = event["event_type"]
+            if et == "lesson_created":
+                status = SupportStatus.RAW.value
+            elif et == "lesson_supported" or et == "lesson_revalidated":
+                status = SupportStatus.SUPPORTED.value
+            elif et == "lesson_refuted":
+                status = SupportStatus.REFUTED.value
+            elif et == "lesson_inconclusive":
+                status = SupportStatus.INCONCLUSIVE.value
+        return status
+
+    @staticmethod
+    def _freshness_from_events(
+        events: list[dict[str, Any]], lesson_id: str
+    ) -> str:
+        # fresh by default once validated; stale until a revalidation
+        # event clears it after lesson_marked_stale.
+        fresh: bool | None = None
+        for event in events:
+            if event["lesson_id"] != lesson_id:
+                continue
+            et = event["event_type"]
+            if et in ("lesson_supported", "lesson_revalidated"):
+                fresh = True
+            elif et == "lesson_refuted":
+                fresh = None  # freshness is moot for refuted lessons
+            elif et == "lesson_marked_stale":
+                fresh = False
+        return FreshnessStatus.STALE.value if fresh is False else (
+            FreshnessStatus.FRESH.value if fresh else FreshnessStatus.STALE.value
+        )
+
+    def rebuild_projection(self, *, now: str | None = None) -> dict[str, Any]:
+        """Rebuild ``lessons.json`` from the event log (SSOT → view)."""
+        events = self._load_events()
+        lessons: dict[str, dict[str, Any]] = {}
+        last_validation: dict[str, dict[str, Any]] = {}
+        for event in events:
+            lid = event["lesson_id"]
+            if event["event_type"] == "lesson_created":
+                lessons[lid] = dict(event["payload"]["lesson"])
+                lessons[lid]["hypothesis_fingerprint"] = event["payload"][
+                    "hypothesis_fingerprint"
+                ]
+                last_validation[lid] = None
+            elif event["event_type"] == "validation_completed":
+                last_validation[lid] = {
+                    "validation_id": event["payload"]["validation_id"],
+                    "validation_hash": event["payload"]["validation_hash"],
+                    "gate": event["payload"]["gate"],
+                    "batch_id": event["payload"].get("batch_id"),
+                    "q_value": event["payload"].get("q_value"),
+                    "completed_at": event["at"],
+                }
+            elif event["event_type"] == "lesson_marked_stale":
+                lessons[lid]["stale_reason"] = event["payload"]["reason"]
+                lessons[lid]["stale_evidence"] = event["payload"]["evidence"]
+                lessons[lid]["stale_at"] = event["at"]
+            elif event["event_type"] == "lesson_revalidated":
+                lessons[lid].pop("stale_reason", None)
+                lessons[lid].pop("stale_evidence", None)
+                lessons[lid].pop("stale_at", None)
+
+        now_dt = _parse_ts(now) if now else datetime.now(UTC)
+        entries: list[dict[str, Any]] = []
+        for lid in sorted(lessons):
+            lesson = lessons[lid]
+            support = self._support_from_events(events, lid)
+            freshness = self._freshness_from_events(events, lid)
+            val = last_validation.get(lid)
+            entry = dict(lesson)
+            entry["support_status"] = support
+            entry["freshness_status"] = freshness
+            entry["last_validation"] = val
+            valid_until = None
+            if val is not None:
+                days = entry.get("hypothesis", {}).get(
+                    "revalidate_every_days", 365
+                )
+                valid_until = (
+                    _parse_ts(val["completed_at"]) + timedelta(days=days)
+                ).isoformat()
+            entry["valid_until"] = valid_until
+            expired = bool(
+                valid_until is not None and now_dt >= _parse_ts(valid_until)
+            )
+            entry["expired"] = expired
+            entry["usable_as_evolution_evidence"] = bool(
+                support == SupportStatus.SUPPORTED.value
+                and freshness == FreshnessStatus.FRESH.value
+                and val is not None
+                and not expired
+            )
+            entries.append(entry)
+
+        projection = {
+            "rebuilt_at": (now or datetime.now(UTC).isoformat()),
+            "lessons": entries,
+        }
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.projection_path.write_text(
+            _canonical(projection) + "\n", encoding="utf-8"
+        )
+        return projection
+
+    def projection(self, *, now: str | None = None) -> dict[str, Any]:
+        """Current projection; rebuilds when the file is missing.
+
+        When an explicit ``now`` is supplied the projection is ALWAYS
+        rebuilt from the event log: time-dependent fields (expiry,
+        usability) must reflect the caller's clock, never a cached
+        earlier render.
+        """
+        if now is not None or not self.projection_path.exists():
+            return self.rebuild_projection(now=now)
+        return json.loads(self.projection_path.read_text(encoding="utf-8"))
+
+    def lesson_entries(self, *, now: str | None = None) -> list[dict[str, Any]]:
+        return self.projection(now=now)["lessons"]
+
+    def usable_lessons(self, *, now: str | None = None) -> list[dict[str, Any]]:
+        return [
+            e
+            for e in self.lesson_entries(now=now)
+            if e["usable_as_evolution_evidence"]
+        ]
+
+    # -- typed lesson-ref dereference (#215 §9) ----------------------------
+
+    def dereference_lesson_ref(
+        self,
+        lesson_id: str,
+        *,
+        validation_id: str,
+        validation_hash: str,
+        expected_status: str = "supported",
+        now: str | None = None,
+    ) -> tuple[bool, str]:
+        """Deterministic typed-ref check for the budget validator.
+
+        Returns ``(ok, reason)``; any failure is fail-closed with a
+        machine-readable reason (``stale_lesson_reference`` /
+        ``refuted_lesson_reference`` / ``unknown_lesson`` /
+        ``unknown_validation`` / ``hash_mismatch`` /
+        ``status_mismatch``).
+        """
+        entries = {e["lesson_id"]: e for e in self.lesson_entries(now=now)}
+        entry = entries.get(lesson_id)
+        if entry is None:
+            return False, "unknown_lesson"
+        val = entry.get("last_validation")
+        if val is None or val.get("validation_id") != validation_id:
+            return False, "unknown_validation"
+        if val.get("validation_hash") != validation_hash:
+            return False, "hash_mismatch"
+        if entry["support_status"] != expected_status:
+            if entry["support_status"] == "refuted":
+                return False, "refuted_lesson_reference"
+            return False, "status_mismatch"
+        if entry["freshness_status"] != FreshnessStatus.FRESH.value:
+            return False, "stale_lesson_reference"
+        if entry.get("expired"):
+            return False, "stale_lesson_reference"
+        return True, "ok"

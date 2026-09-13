@@ -1,0 +1,159 @@
+"""Frozen hypothesis specs for lessons (#215 §1, §2).
+
+A lesson is NOT free-form text: before it can enter validation its
+hypothesis is frozen into a structured, executable spec. The
+deterministic :func:`hypothesis_fingerprint` (structural fields only —
+never an LLM) supports dedup of synonymous lessons.
+
+Five lesson types (each with its own validator, #215 §2):
+
+- ``rate_comparison``     — e.g. league draw rate vs peer leagues
+- ``conditional_rate``    — e.g. conditional subpopulation rate vs
+                            league baseline
+- ``model_calibration``   — forecast bucket calibration error +
+                            economics (NOT raw hit rate vs 0.5)
+- ``trading_edge``        — bucket ROI / realized edge / P&L
+- ``process_invariant``   — deterministic contract checks
+
+Data-source boundary (#215 §10): populations not covered by the
+football warehouse (E0/E1/D1/SP1/I1/F1 → eng.1/eng.2/ger.1/esp.1/
+ita.1/fra.1) or the strategy ledgers honestly validate to
+INCONCLUSIVE with ``reason=source_not_available``.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from enum import StrEnum
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+#: Canonical competition ids present in the football-data warehouse.
+WAREHOUSE_LEAGUES: frozenset[str] = frozenset(
+    {"eng.1", "eng.2", "ger.1", "esp.1", "ita.1", "fra.1"}
+)
+
+
+class LessonType(StrEnum):
+    RATE_COMPARISON = "rate_comparison"
+    CONDITIONAL_RATE = "conditional_rate"
+    MODEL_CALIBRATION = "model_calibration"
+    TRADING_EDGE = "trading_edge"
+    PROCESS_INVARIANT = "process_invariant"
+
+
+class SupportStatus(StrEnum):
+    """#215 §6: support is one orthogonal dimension."""
+
+    RAW = "raw"
+    SUPPORTED = "supported"
+    REFUTED = "refuted"
+    INCONCLUSIVE = "inconclusive"
+
+
+class FreshnessStatus(StrEnum):
+    """#215 §6: freshness is the other orthogonal dimension."""
+
+    FRESH = "fresh"
+    STALE = "stale"
+
+
+class Gate(StrEnum):
+    """Three-state validation verdict (#215 §3)."""
+
+    SUPPORTED = "SUPPORTED"
+    REFUTED = "REFUTED"
+    INCONCLUSIVE = "INCONCLUSIVE"
+
+
+class Population(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    league: str | None = None
+    peer_leagues: tuple[str, ...] = ()
+    probability_bucket: tuple[float, float] | None = None
+
+
+class Condition(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["both_teams_prior_draw_rate_gt"]
+    threshold: float = Field(ge=0.0, le=1.0)
+
+
+class Comparator(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["peer_leagues", "constant"]
+    value: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class Discovery(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    source: str
+    #: Everything at/after this cutoff is holdout-territory and MUST
+    #: NOT feed discovery-side estimation (#215 §5 anti self-验证).
+    cutoff: str
+
+
+class HypothesisSpec(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    population: Population
+    condition: Condition | None = None
+    metric: str
+    comparator: Comparator
+    direction: Literal["greater", "less"]
+    #: Minimum meaningful effect (absolute, e.g. +3pp draw lift).
+    min_effect: float = Field(gt=0.0, le=1.0)
+    #: Sample floor below which the lesson can never leave INCONCLUSIVE.
+    n_min: int = Field(default=30, ge=1)
+    #: Re-validation period (#215 §6 freshness / T1 decay).
+    revalidate_every_days: int = Field(default=365, ge=1)
+    #: Validator-specific extras (e.g. invariant name, economics flag).
+    params: dict[str, Any] = Field(default_factory=dict)
+
+
+class Lesson(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    lesson_id: str
+    statement: str
+    lesson_type: LessonType
+    hypothesis: HypothesisSpec
+    discovery: Discovery
+    origin: str = "lessons-learned.md"
+    created_at: str
+
+
+def _canonical(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def hypothesis_fingerprint(lesson: Lesson) -> str:
+    """Deterministic fingerprint over structural fields only (#215 §1).
+
+    ``lesson_type + population + condition + metric + comparator +
+    direction + min_effect`` — deliberately excludes narrative
+    ``statement`` so structurally identical lessons dedup even when
+    worded differently. LLM similarity may only *suggest* duplicates;
+    it can never auto-declare synonymy.
+    """
+    h = lesson.hypothesis
+    payload = {
+        "lesson_type": lesson.lesson_type.value,
+        "population": h.population.model_dump(),
+        "condition": h.condition.model_dump() if h.condition else None,
+        "metric": h.metric,
+        "comparator": h.comparator.model_dump(),
+        "direction": h.direction,
+        "min_effect": h.min_effect,
+    }
+    return "sha256:" + hashlib.sha256(_canonical(payload).encode()).hexdigest()
+
+
+def is_warehouse_league(league: str) -> bool:
+    """True when the league is inside the football-data coverage set."""
+    return league in WAREHOUSE_LEAGUES

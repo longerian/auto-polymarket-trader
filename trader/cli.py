@@ -3287,6 +3287,24 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
             return 1
         return 0
 
+    if args.command == "lessons":
+        from trader.lessons.cli import run_lessons_command
+
+        try:
+            result = run_lessons_command(
+                action=args.action,
+                registry_root=args.registry,
+                football_db=args.football_db,
+                ledgers_db=args.ledgers_db,
+                all_lessons=args.all,
+                now=args.now,
+            )
+        except (ValueError, OSError) as exc:
+            print(f"{type(exc).__name__}: lessons command rejected", file=sys.stderr)
+            return 2
+        print(_canonical_json(result))
+        return 0
+
     app = app or CodexTraderApp()
     if args.command in {"execute", "daily-execute"}:
         if app.config.trading.mode is ExecutionMode.AUTO:
@@ -3742,6 +3760,25 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     retire.add_argument("--key", required=True)
     retire.add_argument("--version", required=True)
+    lessons = subcommands.add_parser(
+        "lessons",
+        help="lesson confidence validation registry (issue #215, read-only)",
+    )
+    lessons.add_argument(
+        "action",
+        nargs="?",
+        choices=["validate", "status", "render"],
+        default="status",
+    )
+    lessons.add_argument(
+        "--registry",
+        default=str(Path("data/lesson-registry")),
+    )
+    lessons.add_argument("--football-db", default=None)
+    lessons.add_argument("--ledgers-db", default=None)
+    lessons.add_argument("--all", action="store_true")
+    lessons.add_argument("--now", default=None)
+    lessons.add_argument("--json", action="store_true")
     subcommands.add_parser(
         "notify",
         help="send a digest of new fills, settlements, and diagnostics",

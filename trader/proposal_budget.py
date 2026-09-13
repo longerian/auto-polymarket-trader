@@ -29,6 +29,9 @@ class BudgetViolation(StrEnum):
     LEAGUE_SPECIFIC_FROM_TINY_SAMPLE = "league_specific_from_tiny_sample"
     SINGLE_MATCH_BASIS = "single_match_basis"
     SHORT_STREAK_BASIS = "short_streak_basis"
+    # Issue #215 §9: typed lesson refs fail closed.
+    STALE_LESSON_REFERENCE = "stale_lesson_reference"
+    INVALID_LESSON_REFERENCE = "invalid_lesson_reference"
 
 
 # ── Budget thresholds ───────────────────────────────────────────────────
@@ -73,7 +76,20 @@ def validate_proposal_budget(
     live_parameters: dict[str, str] | None = None,
     resolved_sample_count: int = 0,
     league_sample_counts: dict[str, int] | None = None,
+    lesson_registry: Any | None = None,
+    now: str | None = None,
 ) -> BudgetResult:
+    """Validate a proposal against the conservative mutation budget.
+
+    Issue #215 §9: proposals citing lessons via typed ``lesson_refs``
+    are dereferenced deterministically against the lesson registry.
+    ANY failure (unknown lesson/validation, hash mismatch, refuted /
+    stale / expired lesson) fails closed — the AI cannot self-claim a
+    lesson is validated. When ``lesson_refs`` are present but no
+    registry is supplied the proposal is rejected outright
+    (``invalid_lesson_reference``): absence of a verifier is not
+    verification.
+    """
     """Validate a proposal against the conservative mutation budget.
 
     Args:
@@ -130,6 +146,28 @@ def validate_proposal_budget(
     # Check: evidence sample size from proposal
     if proposal.evidence.resolved_sample_count < MIN_RESOLVED_SAMPLES:
         violations.append(BudgetViolation.INSUFFICIENT_SAMPLES)
+
+    # ── Issue #215 §9: typed lesson refs fail closed ────────────────
+    refs = getattr(proposal.evidence, "lesson_refs", ()) or ()
+    if refs:
+        if lesson_registry is None:
+            violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
+        else:
+            for ref in refs:
+                ok, reason = lesson_registry.dereference_lesson_ref(
+                    ref.lesson_id,
+                    validation_id=ref.validation_id,
+                    validation_hash=ref.validation_hash,
+                    expected_status=ref.expected_status,
+                    now=now,
+                )
+                if ok:
+                    continue
+                if reason == "stale_lesson_reference":
+                    violations.append(BudgetViolation.STALE_LESSON_REFERENCE)
+                else:
+                    violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
+                break
 
     # ── P0-5: Actually enforce SINGLE_MATCH and SHORT_STREAK ──────────
 

@@ -69,17 +69,39 @@ class ProposalValidationResult(BaseModel):
 # ── Proposal model ───────────────────────────────────────────────────────
 
 
+class LessonRef(BaseModel):
+    """Typed lesson reference (issue #215 §9).
+
+    The AI cannot self-claim that a lesson is validated: the budget
+    validator dereferences each ref against the lesson registry
+    deterministically and fails closed on any mismatch
+    (``stale_lesson_reference`` et al).
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    lesson_id: str = Field(min_length=1)
+    validation_id: str = Field(min_length=1)
+    validation_hash: str = Field(min_length=1)
+    expected_status: str = "supported"
+
+
 class ProposalEvidence(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     resolved_sample_count: int = Field(ge=0)
     references: tuple[str, ...] = ()
+    # Issue #215 §9: typed lesson refs (proposal schema v2 surface).
+    # String ``references`` remain free-form context and are NEVER
+    # sufficient to cite a lesson as evidence.
+    lesson_refs: tuple[LessonRef, ...] = ()
 
 
 class StrategyProposal(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    proposal_schema_version: int = Field(ge=1, le=1)
+    # Issue #215 §9: v2 = typed lesson_refs on the evidence block.
+    proposal_schema_version: int = Field(ge=1, le=2)
     proposal_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     strategy_key: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     base_version: Annotated[

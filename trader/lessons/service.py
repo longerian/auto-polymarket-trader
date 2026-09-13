@@ -1,0 +1,233 @@
+"""Lesson validation orchestration (#215): batch validate + BH-FDR +
+staleness scan + human-view rendering.
+
+Fail-closed discipline: this service only READS historical data
+(football warehouse, strategy ledgers) and WRITES the lesson
+registry. It never touches research decisions or production strategy
+parameters. A ``supported`` lesson is only eligible to become
+proposal EVIDENCE — it never enters production directly.
+"""
+from __future__ import annotations
+
+import uuid
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from trader.lessons.gate import evaluate_gate
+from trader.lessons.registry import (
+    DEFAULT_REGISTRY_ROOT,
+    VIEW_FILE,
+    LessonRegistry,
+)
+from trader.lessons.seed import seed_lessons
+from trader.lessons.spec import Lesson, SupportStatus, hypothesis_fingerprint
+from trader.lessons.stats import bh_adjust
+from trader.lessons.validators import ValidationContext, run_validator
+
+
+def now_utc() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+def load_or_bootstrap(
+    root: str | Path = DEFAULT_REGISTRY_ROOT,
+    *,
+    seeds: list[Lesson] | None = None,
+) -> LessonRegistry:
+    """Open the registry, bootstrapping seed lessons on first run."""
+    registry = LessonRegistry(root)
+    if not registry.events_path.exists():
+        for lesson in seeds if seeds is not None else seed_lessons():
+            registry.create_lesson(lesson)
+        registry.rebuild_projection()
+    return registry
+
+
+def _lesson_from_entry(entry: dict[str, Any]) -> Lesson:
+    payload = {
+        k: entry[k]
+        for k in ("lesson_id", "statement", "lesson_type", "hypothesis",
+                  "discovery", "origin", "created_at")
+    }
+    return Lesson.model_validate(payload)
+
+
+def validate_all(
+    registry: LessonRegistry,
+    ctx: ValidationContext,
+    *,
+    lesson_ids: list[str] | None = None,
+    batch_id: str | None = None,
+    now: str | None = None,
+) -> dict[str, Any]:
+    """Validate due lessons as one BH-FDR-controlled batch (#215 §4).
+
+    Due = raw lessons, or supported lessons that went stale/expired
+    (revalidation). Each validation emits registry events + an
+    immutable artifact, then the projection is rebuilt.
+    """
+    now = now or now_utc()
+    batch_id = batch_id or f"batch-{uuid.uuid4().hex[:12]}"
+    entries = registry.lesson_entries(now=now)
+    due: list[dict[str, Any]] = []
+    for entry in entries:
+        if lesson_ids is not None and entry["lesson_id"] not in lesson_ids:
+            continue
+        if lesson_ids is not None:
+            due.append(entry)
+            continue
+        support = entry["support_status"]
+        if support == SupportStatus.RAW.value:
+            due.append(entry)
+        elif support == SupportStatus.SUPPORTED.value and (
+            entry["freshness_status"] != "fresh" or entry.get("expired")
+        ):
+            due.append(entry)
+
+    outcomes: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    for entry in due:
+        lesson = _lesson_from_entry(entry)
+        outcome = run_validator(lesson, ctx)
+        outcomes.append((entry, outcome))
+
+    # BH-FDR across the batch's statistical hypotheses (#215 §4)
+    p_indexed: list[tuple[int, float]] = [
+        (i, o["p_value"])
+        for i, (_, o) in enumerate(outcomes)
+        if o.get("ok") and o.get("p_value") is not None
+        and o["validator"] != "process_invariant"
+    ]
+    q_values = dict.fromkeys((i for i, _ in p_indexed), None)
+    if p_indexed:
+        q_list = bh_adjust([p for _, p in p_indexed])
+        q_values.update({i: q for (i, _), q in zip(p_indexed, q_list)})
+
+    results: list[dict[str, Any]] = []
+    for i, (entry, outcome) in enumerate(outcomes):
+        q_value = q_values.get(i)
+        if outcome.get("ok") and outcome.get("p_value") is not None:
+            outcome["q_value"] = q_value
+        gate, reasons = evaluate_gate(
+            outcome,
+            n_min=entry["hypothesis"]["n_min"],
+            q_value=q_value if q_value is not None else (
+                outcome.get("q_value")
+            ),
+        )
+        lesson = _lesson_from_entry(entry)
+        artifact = {
+            "validation_id": registry.next_validation_id(entry["lesson_id"]),
+            "lesson_id": entry["lesson_id"],
+            "lesson_type": entry["lesson_type"],
+            "hypothesis_fingerprint": hypothesis_fingerprint(lesson),
+            "statement": entry["statement"],
+            "computed_at": now,
+            "batch_id": batch_id,
+            "gate": gate,
+            "gate_reasons": reasons,
+            "stats": outcome,
+        }
+        registry.record_validation(artifact)
+        results.append(
+            {
+                "lesson_id": entry["lesson_id"],
+                "validation_id": artifact["validation_id"],
+                "gate": gate,
+                "reasons": reasons,
+                "n": outcome["n"],
+                "effect_estimate": outcome["effect_estimate"],
+                "p_value": outcome.get("p_value"),
+                "q_value": q_value,
+            }
+        )
+    registry.rebuild_projection(now=now)
+    render_view(registry, now=now)
+    return {
+        "batch_id": batch_id,
+        "validated": len(results),
+        "results": results,
+        "projection": {
+            e["lesson_id"]: {
+                "support_status": e["support_status"],
+                "freshness_status": e["freshness_status"],
+                "usable_as_evolution_evidence": e[
+                    "usable_as_evolution_evidence"
+                ],
+            }
+            for e in registry.lesson_entries(now=now)
+        },
+    }
+
+
+def scan_staleness(
+    registry: LessonRegistry, *, now: str | None = None
+) -> list[str]:
+    """T1 passive decay: expire overdue validated lessons (#215 §6)."""
+    now = now or now_utc()
+    marked: list[str] = []
+    for entry in registry.lesson_entries(now=now):
+        if (
+            entry["support_status"] == SupportStatus.SUPPORTED.value
+            and entry["freshness_status"] == "fresh"
+            and entry.get("expired")
+        ):
+            registry.mark_stale(
+                entry["lesson_id"],
+                reason="validation_expired",
+                evidence={"valid_until": entry["valid_until"]},
+                at=now,
+            )
+            marked.append(entry["lesson_id"])
+    if marked:
+        registry.rebuild_projection(now=now)
+        render_view(registry, now=now)
+    return marked
+
+
+_BADGE = {
+    "supported": "✅ SUPPORTED",
+    "refuted": "❌ REFUTED",
+    "inconclusive": "❓ INCONCLUSIVE",
+    "raw": "📝 RAW",
+}
+
+
+def render_view(registry: LessonRegistry, *, now: str | None = None) -> Path:
+    """Render the human-readable view (#215 §7: registry is the SSOT,
+    lessons-learned markdown is only a projection)."""
+    entries = registry.lesson_entries(now=now)
+    lines = [
+        "# Lessons Learned — auto-rendered view (issue #215)",
+        "",
+        "> SSOT: data/lesson-registry/lesson-events.jsonl + validations/.",
+        "> This file is a projection; never hand-edit as evidence.",
+        "",
+    ]
+    for entry in entries:
+        val = entry.get("last_validation")
+        badge = _BADGE.get(entry["support_status"], entry["support_status"])
+        if entry["support_status"] == "supported":
+            if entry["freshness_status"] == "stale":
+                badge = "⏳ STALE (待复验)"
+            elif entry.get("expired"):
+                badge = "⏳ STALE (待复验)"
+        stats = ""
+        if val:
+            stats = (
+                f" ({val['completed_at'][:10]}, gate={val['gate']}, "
+                f"validation={val['validation_id']})"
+            )
+        lines.append(f"### {entry['lesson_id']} {entry['statement']}")
+        lines.append(f"- 验证: {badge}{stats}")
+        lines.append(
+            f"- usable_as_evolution_evidence: "
+            f"{entry['usable_as_evolution_evidence']}"
+        )
+        if entry.get("stale_reason"):
+            lines.append(f"- stale 原因: {entry['stale_reason']}")
+        lines.append("")
+    view = registry.root / VIEW_FILE
+    view.parent.mkdir(parents=True, exist_ok=True)
+    view.write_text("\n".join(lines), encoding="utf-8")
+    return view

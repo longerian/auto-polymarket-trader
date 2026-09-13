@@ -52,6 +52,7 @@ def collect_evidence(
     receipts_dir: Path | None = None,
     lessons_path: Path | None = None,
     hindsight_dir: Path | None = None,
+    lessons_registry_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Collect all structured evidence available for evolution review.
 
@@ -61,8 +62,14 @@ def collect_evidence(
         experiments_dir: Override for experiment tracker directory.
         evals_dir: Override for eval results directory.
         receipts_dir: Override for materializer receipts directory.
-        lessons_path: Override for lessons-learned file.
+        lessons_path: Override for lessons-learned file (human view).
         hindsight_dir: Override for hindsight-gaps root (issue #183).
+        lessons_registry_dir: Override for the lesson registry root
+            (issue #215). The registry — not lessons-learned.md — is
+            the machine SSOT for observational lessons; only lessons
+            with ``usable_as_evolution_evidence == True`` (supported
+            AND fresh AND unexpired AND validation_ref/hash present)
+            are exposed as evolution evidence.
 
     Returns:
         Structured dictionary with all collected evidence.
@@ -82,6 +89,7 @@ def collect_evidence(
     research_bench = _collect_research_bench()
     receipts = _collect_receipts(rec_dir)
     lessons = _collect_lessons(les_path)
+    validated_lessons = _collect_validated_lessons(lessons_registry_dir)
     hindsight_patterns = _collect_hindsight_patterns(hin_dir)
 
     resolved_count = _count_resolved_samples(db_path, config)
@@ -95,6 +103,7 @@ def collect_evidence(
         "research_bench": research_bench,
         "materializer_receipts": receipts,
         "lessons_learned": lessons,
+        "validated_lessons": validated_lessons,
         "hindsight_patterns": hindsight_patterns,
         "resolved_sample_count": resolved_count,
         "strategy_keys": list(TUNABLE_PARAMETERS.keys()),
@@ -429,6 +438,70 @@ def _collect_receipts(receipts_dir: Path) -> list[dict[str, Any]]:
         except (json.JSONDecodeError, OSError):
             continue
     return results
+
+
+def _collect_validated_lessons(
+    registry_dir: Path | None,
+) -> dict[str, Any]:
+    """Collect usable lessons from the #215 registry (fail-closed).
+
+    Only lessons with ``usable_as_evolution_evidence == True`` are
+    exposed, each carrying its confidence metadata (effect estimate,
+    CI, p/q values, posterior probability, validation ref). A missing
+    registry returns a deterministic empty structure — unvalidated
+    observations never silently become evolution evidence.
+    """
+    from trader.lessons.registry import LessonRegistry
+
+    if registry_dir is None or not (
+        Path(registry_dir) / "lesson-events.jsonl"
+    ).exists():
+        return {
+            "available": False,
+            "lessons": [],
+            "provenance": str(registry_dir) if registry_dir else None,
+        }
+    registry = LessonRegistry(registry_dir)
+    lessons = []
+    for entry in registry.usable_lessons():
+        val = entry.get("last_validation") or {}
+        artifact = None
+        vpath = (
+            Path(registry_dir) / "validations" / entry["lesson_id"]
+            / f"{val.get('validation_id')}.json"
+        )
+        if vpath.exists():
+            try:
+                artifact = json.loads(vpath.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                artifact = None
+        stats = (artifact or {}).get("stats", {})
+        lessons.append(
+            {
+                "lesson_id": entry["lesson_id"],
+                "statement": entry["statement"],
+                "lesson_type": entry["lesson_type"],
+                "hypothesis_fingerprint": entry.get("hypothesis_fingerprint"),
+                "confidence": {
+                    "n": stats.get("n"),
+                    "effect_estimate": stats.get("effect_estimate"),
+                    "min_effect": stats.get("min_effect"),
+                    "ci_95": stats.get("ci_95"),
+                    "p_value": stats.get("p_value"),
+                    "q_value": stats.get("q_value"),
+                    "posterior_probability_effect_gt_min": stats.get(
+                        "posterior_probability_effect_gt_min"
+                    ),
+                },
+                "validation_ref": val,
+                "valid_until": entry.get("valid_until"),
+            }
+        )
+    return {
+        "available": True,
+        "lessons": lessons,
+        "provenance": str(registry_dir),
+    }
 
 
 def _collect_lessons(lessons_path: Path) -> dict[str, Any]:

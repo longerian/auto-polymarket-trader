@@ -1,0 +1,74 @@
+"""CLI surface for lesson confidence validation (#215).
+
+``python trader.py lessons validate --all``
+``python trader.py lessons status``
+``python trader.py lessons render``
+"""
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from trader.lessons.datasources import default_football_db, default_ledgers_db
+from trader.lessons.registry import DEFAULT_REGISTRY_ROOT, LessonRegistry
+from trader.lessons.service import (
+    load_or_bootstrap,
+    now_utc,
+    render_view,
+    scan_staleness,
+    validate_all,
+)
+from trader.lessons.validators import ValidationContext
+
+
+def run_lessons_command(
+    *,
+    action: str,
+    registry_root: str,
+    football_db: str | None,
+    ledgers_db: str | None,
+    all_lessons: bool,
+    now: str | None,
+) -> dict[str, Any]:
+    ctx = ValidationContext(
+        football_db=Path(football_db) if football_db else default_football_db(),
+        ledgers_db=Path(ledgers_db) if ledgers_db else default_ledgers_db(),
+        now=now or now_utc(),
+    )
+    if action == "validate":
+        registry = load_or_bootstrap(registry_root)
+        stale = scan_staleness(registry, now=now or now_utc())
+        report = validate_all(registry, ctx, now=now or now_utc())
+        report["marked_stale"] = stale
+        return report
+    if action == "status":
+        registry = LessonRegistry(registry_root)
+        if not registry.events_path.exists():
+            return {"available": False, "registry_root": registry_root}
+        entries = registry.lesson_entries(now=now)
+        return {
+            "available": True,
+            "registry_root": registry_root,
+            "lessons": [
+                {
+                    "lesson_id": e["lesson_id"],
+                    "support_status": e["support_status"],
+                    "freshness_status": e["freshness_status"],
+                    "usable_as_evolution_evidence": e[
+                        "usable_as_evolution_evidence"
+                    ],
+                    "valid_until": e.get("valid_until"),
+                }
+                for e in entries
+            ],
+        }
+    if action == "render":
+        registry = LessonRegistry(registry_root)
+        if not registry.events_path.exists():
+            return {"available": False, "registry_root": registry_root}
+        path = render_view(registry, now=now)
+        return {"available": True, "view": str(path)}
+    raise ValueError(f"unknown lessons action {action!r}")
+
+
+__all__ = ["run_lessons_command", "DEFAULT_REGISTRY_ROOT"]
