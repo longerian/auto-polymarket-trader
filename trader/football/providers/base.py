@@ -63,6 +63,91 @@ class RawArtifactConflictError(RuntimeError):
     """A raw artifact with the same name but different bytes exists."""
 
 
+class RawArtifactIntegrityError(RuntimeError):
+    """A raw artifact's on-disk bytes no longer match its name hash.
+
+    Issue #205: evidence files are content-stamped
+    ``<division>-<season>-<hash8>.csv`` where ``hash8`` is the first
+    8 hex chars of the sha256 over the exact persisted bytes. A
+    mismatch means the file was rewritten after the fact (observed
+    in the wild: a text-mode rewrite normalized CRLF to LF across
+    all 30 football-data CSVs) — an append-only evidence breach.
+    """
+
+
+# quarantine directory name (kept inside the provider dir, dot-prefixed
+# so a naive provider glob never treats quarantined files as evidence)
+RAW_QUARANTINE_DIRNAME = ".quarantine"
+
+
+def raw_artifact_name_hash(path: str | Path) -> str | None:
+    """Extract the trailing ``-<hash8>`` stamp from an artifact name.
+
+    Returns ``None`` when the name carries no recognizable 8-hex
+    content stamp (legacy or foreign naming).
+    """
+    stem = Path(path).stem
+    candidate = stem.rsplit("-", 1)[-1]
+    if len(candidate) == 8 and all(c in "0123456789abcdef" for c in candidate):
+        return candidate
+    return None
+
+
+def scan_raw_integrity(
+    raw_root: str | Path,
+) -> list[tuple[Path, str | None, str, bool]]:
+    """Verify every stamped raw artifact against its own bytes.
+
+    Returns ``(path, name_hash8, actual_hash8, ok)`` tuples for every
+    file under ``<raw_root>/<provider>/`` that carries a ``-<hash8>``
+    stamp. Unstamped names are reported with ``name_hash8=None`` and
+    ``ok=False`` (cannot prove integrity → treat as violation).
+    """
+    results: list[tuple[Path, str | None, str, bool]] = []
+    root = Path(raw_root)
+    if not root.is_dir():
+        return results
+    for provider_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+        if provider_dir.name == RAW_QUARANTINE_DIRNAME:
+            continue
+        for artifact in sorted(provider_dir.glob("*")):
+            if not artifact.is_file() or artifact.name.startswith("."):
+                continue
+            actual = hashlib.sha256(artifact.read_bytes()).hexdigest()[:8]
+            stamped = raw_artifact_name_hash(artifact)
+            ok = stamped is not None and stamped == actual
+            results.append((artifact, stamped, actual, ok))
+    return results
+
+
+def quarantine_raw_artifacts(
+    raw_root: str | Path,
+    mismatches: list[Path],
+    *,
+    label: str,
+) -> list[Path]:
+    """Move violated evidence into a timestamped quarantine folder.
+
+    Quarantine NEVER deletes: files move to
+    ``<raw_root>/<provider>/.quarantine/<label>/<name>`` so a later
+    re-fetch can re-persist the canonical bytes under the original
+    name while the tampered copy stays auditable (issue #205).
+    """
+    moved: list[Path] = []
+    for path in mismatches:
+        provider_dir = path.parent
+        dest_dir = provider_dir / RAW_QUARANTINE_DIRNAME / label
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        destination = dest_dir / path.name
+        if destination.exists():
+            raise RawArtifactIntegrityError(
+                f"quarantine destination already exists: {destination}"
+            )
+        path.replace(destination)
+        moved.append(destination)
+    return moved
+
+
 def _decode_response_body(body: bytes) -> str:
     """Decode raw response bytes for text parsing (PR #141 P1-1).
 
@@ -199,9 +284,14 @@ __all__ = [
     "ProviderDataError",
     "ProviderFetchError",
     "RawArtifactConflictError",
+    "RawArtifactIntegrityError",
+    "RAW_QUARANTINE_DIRNAME",
     "http_fetch_bytes",
     "http_fetch_text",
     "payload_text",
     "persist_raw_artifact",
+    "quarantine_raw_artifacts",
+    "raw_artifact_name_hash",
     "raw_payload_hash",
+    "scan_raw_integrity",
 ]

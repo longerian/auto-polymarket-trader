@@ -45,6 +45,8 @@ from trader.football.providers import (  # noqa: E402
     fetch_fixtures_csv,
     ingest_football_data_fixtures,
     ingest_free_providers,
+    quarantine_raw_artifacts,
+    scan_raw_integrity,
 )
 from trader.football.providers.orchestrator import (  # noqa: E402
     ingest_api_football,
@@ -261,7 +263,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs-dir", default="runs")
     parser.add_argument("--run-id", default=None)
     parser.add_argument(
-        "--no-backup",
+        "--verify-raw",
+        action="store_true",
+        help="scan raw artifacts for name-hash vs on-disk-bytes "
+        "integrity violations (issue #205) and exit non-zero if any "
+        "are found; performs no writes",
+    )
+    parser.add_argument(
+        "--quarantine-mismatched-raw",
+        action="store_true",
+        help="EXPLICIT repair path (issue #205): quarantine raw "
+        "artifacts whose bytes no longer match their name hash into "
+        "<provider>/.quarantine/<label>/ (never deleted), so the "
+        "subsequent ingest re-persists canonical upstream bytes under "
+        "the original names",
+    )
+    parser.add_argument("--no-backup",
         action="store_true",
         help="skip the post-ingest timestamped backup (default: backup "
         "after every run, 14-day rolling retention, mirroring "
@@ -280,6 +297,41 @@ def main(argv: list[str] | None = None) -> int:
     warehouse = FootballWarehouse.open(db_path)
     # PR #141 review P1-2: raw artifacts follow the DB, not the cwd.
     raw_root = resolve_raw_root(db_path, args.raw_dir)
+
+    # -- issue #205: explicit integrity verify / quarantine repair -----
+    if args.verify_raw or args.quarantine_mismatched_raw:
+        report = scan_raw_integrity(raw_root)
+        violations = [(p, stamped, actual) for p, stamped, actual, ok in report if not ok]
+        for path, stamped, actual in violations:
+            print(
+                f"INTEGRITY_VIOLATION {path} name_hash8={stamped} "
+                f"actual_hash8={actual}",
+                file=sys.stderr,
+            )
+        print(
+            f"raw-integrity: {len(report)} stamped artifacts scanned, "
+            f"{len(violations)} violations"
+        )
+        if args.quarantine_mismatched_raw and violations:
+            from trader.football.providers.orchestrator import utc_now_iso
+
+            label = utc_now_iso().replace(":", "").replace("-", "")
+            moved = quarantine_raw_artifacts(
+                raw_root, [p for p, _, _ in violations], label=label
+            )
+            for dest in moved:
+                print(f"QUARANTINED -> {dest}")
+        if violations:
+            if not args.quarantine_mismatched_raw:
+                return 1
+            print(
+                "violations quarantined; continuing so this ingest "
+                "re-persists canonical upstream bytes"
+            )
+        else:
+            if args.verify_raw:
+                return 0
+    # -- end issue #205 ----------------------------------------------
 
     weather_targets = []
     if args.weather_fixture:
