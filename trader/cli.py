@@ -404,9 +404,12 @@ class CodexTraderApp:
                 else:
                     blocker_code = "claim_token_superseded"
                     blockers = [
-                        "claim ownership lost before candidate resume: a "
-                        "newer dispatcher tick reclaimed this occurrence. "
-                        "Stop; the next fixed tick owns the recovery"
+                        "claim ownership lost before candidate resume: the "
+                        "presented claim token no longer matches the "
+                        "durable row's live claim — superseded by a newer "
+                        "dispatcher tick, released by a requeue (lease "
+                        "expiry or budget defer), or malformed. Stop; the "
+                        "next fixed tick owns the recovery"
                     ]
                 return {
                     "command": "daily-run",
@@ -648,9 +651,27 @@ class CodexTraderApp:
                         claimed_at=claim_stamp,
                     )
                     if deferred is not None:
+                        # Review P2 (#198): the defer above RELEASED this
+                        # worker's claim lease, so the echoed claim token
+                        # is expired from this instant — a blind rerun of
+                        # the earlier rerun_command would be correctly
+                        # fenced (claim_token_superseded). Never hand the
+                        # worker a runnable command on this path: null the
+                        # rerun_command and state the recovery explicitly
+                        # (the next fixed tick reclaims the row).
                         payload["session_action"] = "stop"
                         payload["continue_dispatch"] = False
                         payload["session_reason"] = "budget_deferred"
+                        payload["rerun_command"] = None
+                        payload["blockers"] = [
+                            "budget deferred: the occurrence was durably "
+                            "requeued and this worker's claim lease was "
+                            "released — the echoed claim_token is already "
+                            "expired. Do NOT rerun any command; the next "
+                            "fixed 15-minute dispatcher tick reclaims "
+                            "the occurrence and resumes from the durable "
+                            "research checkpoint"
+                        ]
                         return payload
                     # R2 review P0-1: ownership CAS missed (a newer
                     # worker reclaimed the row after our lease expired).
@@ -1740,9 +1761,10 @@ class CodexTraderApp:
                 blockers = [
                     "claim ownership lost before auto execution: the "
                     "presented claim token no longer matches durable "
-                    f"occurrence {durable_run_id} (a newer dispatcher "
-                    "tick reclaimed it). Stop; the next fixed tick owns "
-                    "the recovery"
+                    f"occurrence {durable_run_id} — superseded by a newer "
+                    "dispatcher tick, released by a requeue (lease expiry "
+                    "or budget defer), or malformed. Stop; the next "
+                    "fixed tick owns the recovery"
                 ]
             return {
                 "workflow_id": workflow_id,

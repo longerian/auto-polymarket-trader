@@ -313,3 +313,106 @@ def test_issue198_stale_token_replay_fenced_superseded(tmp_path):
     assert result["blocker_code"] == "claim_token_superseded"
     assert result["remote_writes_allowed"] is False
     storage.close()
+
+
+def test_issue198_budget_deferred_payload_has_no_runnable_rerun(
+    tmp_path, monkeypatch
+):
+    """Review P2 + P3-2 (#198): the budget_deferred early-exit RELEASED
+    this worker's claim lease, so the token is expired from that
+    instant. The deferred payload must still echo claim_token (for the
+    audit trail) but must NOT carry a runnable rerun_command — instead
+    it states "do not rerun; the next tick reclaims". A blind replay
+    of the stale token is correctly fenced (P3-1 wording covers the
+    requeued-lease-release cause)."""
+    _hermetic_env(monkeypatch)
+    h = _harness(tmp_path)
+    storage, operations, app = h["storage"], h["operations"], h["app"]
+    workflow_id, market_id = h["workflow_id"], "market-1"
+    token = h["claim_token"]
+
+    # Burn the tick budget past the heavy-research start threshold
+    # (900s budget; 830s elapsed leaves 70s < 720s + 120s reserve)
+    # while the next action is still heavy research.
+    app._wall_clock = lambda: h["scheduled_for"] + timedelta(seconds=830)
+    payload = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id=market_id,
+        claim_token=token,
+    )
+    assert payload["session_action"] == "stop"
+    assert payload["continue_dispatch"] is False
+    assert payload["session_reason"] == "budget_deferred"
+    # claim_token is still echoed for traceability ...
+    assert payload["claim_token"] == token
+    # ... but NO runnable rerun command survives on this path.
+    assert payload["rerun_command"] is None
+    assert len(payload["blockers"]) == 1
+    blocker = payload["blockers"][0].lower()
+    assert "do not rerun" in blocker
+    assert "next" in blocker and "tick" in blocker
+
+    # The durable row was requeued with the lease released.
+    row = storage.conn.execute(
+        """
+        SELECT status, claimed_at FROM automation_runs
+        WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    assert row["status"] == "scheduled"
+    assert row["claimed_at"] is None
+
+    # A blind replay of the (now expired) token is correctly fenced —
+    # and the superseded blocker wording covers the requeued-release
+    # cause (P3-1), staying distinct from claim_token_missing.
+    replay = app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id=market_id,
+        claim_token=token,
+    )
+    assert replay["session_reason"] == "claim_ownership_lost"
+    assert replay["blocker_code"] == "claim_token_superseded"
+    assert "requeue" in replay["blockers"][0].lower()
+    storage.close()
+
+
+def test_issue198_auto_tail_tokenless_fallback_scoped_to_non_durable_flows():
+    """Review P3-3 (#198): the build_t2_directive auto_tail points
+    every re-invocation at the payload's rerun_command, and the
+    tokenless daily-auto-execute fallback appears ONLY as a scoped
+    command restricted to flows without a durable T-2 occurrence —
+    never as a general-purpose recovery command against the ladder."""
+    from trader.automation import build_t2_directive
+
+    directive = build_t2_directive(
+        "wf-198",
+        "market-198",
+        datetime(2026, 9, 12, 16, 0, tzinfo=UTC),
+        auto_execute=True,
+    )
+    prompt = directive.prompt
+
+    # Every ladder re-invocation goes through the payload's embedded
+    # tokened rerun_command, never a prompt-reconstructed command.
+    assert "use that exact `rerun_command`" in prompt
+    assert "never a command reconstructed from this prompt" in prompt
+
+    # The tokenless fallback command exists but is scoped: it is only
+    # valid for flows WITHOUT a durable T-2 occurrence, and any use
+    # against a durable occurrence is explicitly called out as fenced.
+    fallback = (
+        "python trader.py daily-auto-execute --workflow wf-198 "
+        "--market market-198 --json"
+    )
+    assert fallback in prompt
+    scoped = prompt.split(fallback, 1)[1]
+    assert "only valid for a flow without a durable T-2 occurrence" in scoped
+    assert "against a durable occurrence it is fenced" in scoped
+    assert "never drop or re-derive the token" in prompt
