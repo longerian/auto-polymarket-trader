@@ -18,6 +18,7 @@ from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
     validate_t2_claim_token,
+    renew_t2_claim_lease,
     t2_tail_allows_tokenless_finalize,
     automation_run_id,
     finalize_auto_execute_t2_tail,
@@ -423,6 +424,42 @@ class CodexTraderApp:
                     "blockers": blockers,
                     "remote_writes_allowed": False,
                 }
+        # Issue #198: lease heartbeat. The ownership pre-check above
+        # passed, so this worker provably owns the live claim — renew
+        # the dispatch lease (now + T2_DISPATCH_LEASE_MINUTES) so a long
+        # multi-stage flow (research → rerun → auto-execute) cannot
+        # outlive its lease and be rearmed to scheduled by
+        # reconcile_t2_occurrences mid-flight. The renewal is a CAS
+        # (status='running' AND claimed_at=token stamp) and is strictly
+        # best-effort: any failure (token mismatch, reclaimed row, db
+        # error) must NOT block the main flow — the worker simply
+        # continues under its existing lease and the unchanged #127 R4
+        # fence in daily-auto-execute still fail-closes on stale
+        # ownership. Never weakens validate_t2_claim_token semantics.
+        # Issue #198 review P3-2: renewal is scoped to the SAME
+        # candidate-level gate as the ownership pre-check above
+        # (source=automation + market) — the only shape whose token can
+        # ever match a live running row. Non-candidate-level calls
+        # (manual source, no market scope) never reach this point, so
+        # they skip the guaranteed-miss CAS and its useless DB write.
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and market_id is not None
+            and claim_token is not None
+        ):
+            try:
+                renew_t2_claim_lease(
+                    service.operations,
+                    workflow_id=workflow_id,
+                    market_id=market_id,
+                    claim_token=claim_token,
+                    now=now,
+                )
+            except Exception:
+                # Heartbeat failure is never fatal: proceed with the
+                # pre-renewal lease state (identical to pre-#198
+                # behavior).
+                pass
         if market_id is not None:
             if workflow_id is None:
                 raise ValueError("--market requires --workflow")

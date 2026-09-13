@@ -296,7 +296,9 @@ class FakeOperationsCliApp(FakeCliApp):
             "remote_writes_allowed": True,
         }
 
-    def daily_auto_execute(self, *, workflow_id, market_id, claim_token=None):
+    def daily_auto_execute(
+        self, *, workflow_id, market_id, claim_token=None, claim_token_file=None
+    ):
         self.calls.append(
             ("daily-auto-execute", workflow_id, market_id, claim_token)
         )
