@@ -44,8 +44,11 @@ acceptance matrix:
    ``trader.agents``, and the test-only fakes do no subprocess,
    network, tool, or file work. The isolation checks are narrowly
    extended (V3-03B) to recognize the own-package
-   ``trader/agents/gateway.py`` module and its exports while keeping
-   every no-production-consumer check;
+   ``trader/agents/gateway.py`` module and its exports, then again
+   (V3-03C1) to recognize the own-package
+   ``trader/agents/backends/`` adapter subpackage, its exports, and
+   the stdlib ``json`` module its canonical rendering uses — while
+   keeping every no-production-consumer check;
 7. validation itself runs in the phase workflow (focused, all-V3,
    characterization, smoke, Ruff, diff) and is recorded by Codex.
 
@@ -1767,14 +1770,32 @@ def test_package_exports_exactly_the_contract_surface() -> None:
         "OutputValidator",
         "SchemaSource",
         "ValidatedBundle",
+    } | {
+        # Narrow V3-03C1 extension: the OpenClaw backend adapter surface.
+        "OPENCLAW_AGENT_PROFILE_ID",
+        "OPENCLAW_MAX_ENVELOPE_BYTES",
+        "OPENCLAW_MAX_FALLBACK_MODELS",
+        "OPENCLAW_MAX_INPUT_REFS",
+        "OPENCLAW_MAX_RESPONSE_BYTES",
+        "OPENCLAW_MAX_TOOL_CAPABILITIES",
+        "OPENCLAW_REQUEST_SCHEMA",
+        "OPENCLAW_RESPONSE_SCHEMA",
+        "OPENCLAW_TRANSPORT_CONTRACT_VERSION",
+        "OpenClawBackend",
+        "OpenClawBackendClock",
+        "OpenClawTransport",
+        "OpenClawTransportError",
+        "OpenClawTransportErrorCode",
+        "OpenClawTransportRequest",
+        "derive_openclaw_session_key",
+        "render_openclaw_envelope",
     }
     assert sorted(trader.agents.__all__) == sorted(expected_exports)
     package_public = {
         name for name in vars(trader.agents) if not name.startswith("_")
     }
-    assert package_public - {"backend", "contracts", "gateway"} == (
-        expected_exports
-    )
+    submodules = {"backend", "backends", "contracts", "gateway"}
+    assert package_public - submodules == expected_exports
     defined = {
         name
         for name, obj in vars(trader.agents.contracts).items()
@@ -1807,6 +1828,7 @@ ALLOWED_STDLIB_IMPORTS = frozenset(
         "datetime",
         "enum",
         "hashlib",
+        "json",
         "typing",
     }
 )
@@ -1815,6 +1837,8 @@ ALLOWED_AGENTS_IMPORTS = frozenset(
         "trader.agents",
         "trader.agents.contracts",
         "trader.agents.backend",
+        "trader.agents.backends",
+        "trader.agents.backends.openclaw",
         "trader.agents.gateway",
     }
 )
@@ -1843,12 +1867,18 @@ def test_agents_package_is_exactly_the_contract_and_gateway_modules() -> None:
         "contracts.py",
         "gateway.py",
     }
+    # Narrow V3-03C1 extension: the own-package adapter subpackage.
+    backends_root = agents_root / "backends"
+    assert {path.name for path in backends_root.glob("*.py")} == {
+        "__init__.py",
+        "openclaw.py",
+    }
 
 
 def test_agents_imports_stay_within_the_exact_stdlib_boundary() -> None:
     agents_root = Path(__file__).resolve().parents[1] / AGENTS_PACKAGE_DIR
     violations: list[str] = []
-    for path in sorted(agents_root.glob("*.py")):
+    for path in sorted(agents_root.rglob("*.py")):
         tree = ast.parse(
             path.read_text(encoding="utf-8"), filename=str(path)
         )
