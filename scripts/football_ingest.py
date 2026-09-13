@@ -313,8 +313,6 @@ def main(argv: list[str] | None = None) -> int:
             f"{len(violations)} violations"
         )
         if args.quarantine_mismatched_raw and violations:
-            from trader.football.providers.orchestrator import utc_now_iso
-
             label = utc_now_iso().replace(":", "").replace("-", "")
             moved = quarantine_raw_artifacts(
                 raw_root, [p for p, _, _ in violations], label=label
