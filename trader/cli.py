@@ -17,6 +17,7 @@ from trader.approvals import EXACT_APPROVAL_PHRASES, ApprovalService
 from trader.auto_execution import AutoDecisionStatus, AutoExecutionService
 from trader.automation import (
     _parse_timestamp as _parse_ts,
+    t2_fence_root_cause,
     validate_t2_claim_token,
     renew_t2_claim_lease,
     t2_tail_allows_tokenless_finalize,
@@ -412,6 +413,19 @@ class CodexTraderApp:
                         "expiry or budget defer), or malformed. Stop; the "
                         "next fixed tick owns the recovery"
                     ]
+                # Issue #197: classify the fence miss against the
+                # authoritative durable row so the two m015 root causes
+                # (orchestration token loss vs genuine ownership race)
+                # are distinguishable in alerts, and the tokenless-
+                # against-a-live-claim case carries the verified
+                # read-only recovery recipe. Fence semantics unchanged.
+                diagnosis = t2_fence_root_cause(
+                    service.operations,
+                    workflow_id=workflow_id,
+                    market_id=market_id,
+                    claim_token=claim_token,
+                    now=now,
+                )
                 return {
                     "command": "daily-run",
                     "workflow_id": workflow_id,
@@ -422,6 +436,8 @@ class CodexTraderApp:
                     "session_reason": "claim_ownership_lost",
                     "blocker_code": blocker_code,
                     "blockers": blockers,
+                    "fence_root_cause": diagnosis["fence_root_cause"],
+                    "recovery": diagnosis["recovery"],
                     "remote_writes_allowed": False,
                 }
         # Issue #198: lease heartbeat. The ownership pre-check above
@@ -1803,6 +1819,17 @@ class CodexTraderApp:
                     "or budget defer), or malformed. Stop; the next "
                     "fixed tick owns the recovery"
                 ]
+            # Issue #197: same root-cause classification + read-only
+            # recovery recipe as the daily-run fence — fence stays
+            # fail-closed, only the blocker payload becomes
+            # self-healable for cron operators / AI triage.
+            diagnosis = t2_fence_root_cause(
+                operations_storage,
+                workflow_id=workflow_id,
+                market_id=market_id,
+                claim_token=claim_token,
+                now=self._wall_clock(),
+            )
             return {
                 "workflow_id": workflow_id,
                 "market_id": market_id,
@@ -1811,6 +1838,8 @@ class CodexTraderApp:
                 "required_action": "none",
                 "blocker_code": blocker_code,
                 "blockers": blockers,
+                "fence_root_cause": diagnosis["fence_root_cause"],
+                "recovery": diagnosis["recovery"],
                 "remote_writes_allowed": False,
                 "session_action": "stop",
                 "continue_dispatch": False,

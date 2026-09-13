@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from hashlib import sha256
-from typing import Literal, cast
+from typing import Any, Literal, cast
 from zoneinfo import ZoneInfo
 
 from trader.daily import (
@@ -1590,6 +1590,157 @@ def validate_t2_claim_token(
     # expired — possibly awaiting a NEWER worker's claim): reject. The
     # stale worker must stop; the next fixed tick owns the reclaim.
     return False
+
+
+def t2_fence_root_cause(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    claim_token: str | None,
+    now: datetime,
+) -> dict[str, Any]:
+    """Issue #197: classify WHY the #127 R4 ownership fence fired.
+
+    The fence itself (:func:`validate_t2_claim_token` /
+    :func:`t2_tail_allows_tokenless_finalize`) is unchanged and stays
+    fail-closed — this helper only reads the authoritative durable row
+    and produces a machine-readable root-cause diagnosis for the
+    blocker payload, so monitoring/operators can distinguish the two
+    incident classes the m015 post-mortem conflated:
+
+    * ``orchestration_token_loss`` — a TOKENLESS call against a live,
+      uncontested claim (still ``running``, original single claim,
+      unexpired lease). The durable row is healthy; the orchestration
+      layer (LLM worker rerun loop) dropped the handoff token. This is
+      the ONLY class that gets a recovery recipe: the token is
+      reconstructable verbatim from the authoritative row
+      (``run_id:claimed_at``) because that row is provably still owned
+      by exactly this one claim.
+    * ``ownership_race`` — the row was reclaimed (``claim_count`` > 1),
+      requeued, terminal, or its lease expired: a NEWER dispatcher tick
+      (or the next one) owns recovery. No recipe is emitted; handing a
+      reconstructed token to a stale worker would let it adopt the
+      newer worker's identity and MUST NOT happen.
+
+    The recovery payload is descriptive output only — nothing here
+    executes, mutates, or relaxes the fence (tokenless authority for a
+    ``running`` row with a claim stamp stays rejected, #127 R4 P0-6).
+    """
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    row = operations.conn.execute(
+        """
+        SELECT id, status, claimed_at, lease_expires_at, claim_count
+        FROM automation_runs
+        WHERE kind = 't2' AND workflow_id = ? AND scope_key = ?
+        """,
+        (workflow_id, market_id),
+    ).fetchone()
+    if row is None:
+        return {
+            "fence_root_cause": "row_absent",
+            "evidence": {"durable_row": False},
+            "recovery": {
+                "reconstructable": False,
+                "reason": "no durable T-2 occurrence for this "
+                "workflow/market — nothing to fence or recover",
+            },
+        }
+    run_id = str(row["id"])
+    status = str(row["status"])
+    claimed_at = (
+        None if row["claimed_at"] is None else str(row["claimed_at"])
+    )
+    claim_count = int(row["claim_count"] or 0)
+    lease_expires_at = (
+        None
+        if row["lease_expires_at"] is None
+        else str(row["lease_expires_at"])
+    )
+    evidence = {
+        "durable_row": True,
+        "automation_run_id": run_id,
+        "status": status,
+        "claim_count": claim_count,
+        "claimed_at": claimed_at,
+        "lease_expires_at": lease_expires_at,
+    }
+    lease_live = False
+    if lease_expires_at is not None:
+        try:
+            lease_live = _parse_timestamp(lease_expires_at) > now.astimezone(
+                UTC
+            )
+        except ValueError:
+            lease_live = False
+    if claim_token is None:
+        uncontested = (
+            status == "running"
+            and claimed_at is not None
+            and claim_count <= 1
+            and lease_live
+        )
+        if not uncontested:
+            return {
+                "fence_root_cause": "ownership_race",
+                "evidence": evidence,
+                "recovery": {
+                    "reconstructable": False,
+                    "reason": "tokenless call, but the durable row was "
+                    "reclaimed, requeued, terminal, or its lease "
+                    "expired — recovery belongs to the next fixed "
+                    "dispatcher tick, never to this worker",
+                },
+            }
+        reconstructed = f"{run_id}:{claimed_at}"
+        return {
+            "fence_root_cause": "orchestration_token_loss",
+            "evidence": evidence,
+            "recovery": {
+                "reconstructable": True,
+                "claim_token": reconstructed,
+                "steps": [
+                    "python trader.py daily-run "
+                    f"--workflow {workflow_id} --market {market_id} "
+                    "--source automation --read-only --hours 48 --json "
+                    f"--claim-token {reconstructed}",
+                    "python trader.py daily-auto-execute "
+                    f"--workflow {workflow_id} --market {market_id} "
+                    f"--claim-token {reconstructed} --json",
+                ],
+                "note": "read-only recipe reconstructed from the "
+                "authoritative automation_runs row (single live claim, "
+                "unexpired lease): refresh the stale preflight via the "
+                "read-only daily-run FIRST (a bare daily-auto-execute "
+                "replay is rejected by 'automatic preflight is stale'), "
+                "then auto-execute. Descriptive output only — never "
+                "executed automatically; replay manually only after "
+                "confirming this session is the sole dispatcher worker "
+                "for this occurrence",
+            },
+        }
+    # A token was presented but rejected. A malformed shape never
+    # raced anything; everything else means the live row moved on.
+    malformed = ":" not in claim_token
+    return {
+        "fence_root_cause": (
+            "token_malformed" if malformed else "ownership_race"
+        ),
+        "evidence": evidence,
+        "recovery": {
+            "reconstructable": False,
+            "reason": (
+                "the presented --claim-token is malformed (expected "
+                "<run_id>:<claimed_at>)"
+                if malformed
+                else "the presented claim token no longer matches the "
+                "durable row's live claim — superseded by a newer "
+                "dispatcher tick, released by a requeue, or the row is "
+                "terminal. Stop; the next fixed tick owns the recovery"
+            ),
+        },
+    }
 
 
 def renew_t2_claim_lease(
