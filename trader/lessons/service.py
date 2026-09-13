@@ -9,11 +9,16 @@ proposal EVIDENCE — it never enters production directly.
 """
 from __future__ import annotations
 
+import json
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from trader.lessons.drift import (
+    detect_calibration_drift,
+    detect_rate_drift,
+)
 from trader.lessons.gate import evaluate_gate
 from trader.lessons.registry import (
     DEFAULT_REGISTRY_ROOT,
@@ -183,6 +188,90 @@ def scan_staleness(
         registry.rebuild_projection(now=now)
         render_view(registry, now=now)
     return marked
+
+
+def scan_drift(
+    registry: LessonRegistry,
+    ctx: Any,
+    *,
+    now: str | None = None,
+) -> dict[str, Any]:
+    """P2-1 (review): wire the two-window drift detectors (#215 §8)
+    into the runtime. Read-only over historical data + append-only
+    ``lesson_marked_stale`` events when drift is confirmed — this
+    never touches research decisions or production parameters.
+
+    The reference rate/n come from the lesson's own immutable
+    validation artifact (point estimate + n at validation time);
+    ``recent_after`` is the validation completion timestamp, so only
+    genuinely post-validation observations enter the drift windows.
+    """
+    now = now or now_utc()
+    results: list[dict[str, Any]] = []
+    marked: list[str] = []
+    for entry in registry.lesson_entries(now=now):
+        if (
+            entry["support_status"] != SupportStatus.SUPPORTED.value
+            or entry["freshness_status"] != "fresh"
+        ):
+            continue
+        val = entry.get("last_validation")
+        if val is None:
+            continue
+        vpath = (
+            registry.validations_dir
+            / entry["lesson_id"]
+            / f"{val['validation_id']}.json"
+        )
+        if not vpath.exists():
+            continue
+        artifact = json.loads(vpath.read_text(encoding="utf-8"))
+        stats = artifact.get("stats", {})
+        reference_rate = stats.get("point_estimate")
+        reference_n = stats.get("n")
+        if reference_rate is None or not reference_n:
+            continue
+        recent_after = val["completed_at"]
+        lesson = _lesson_from_entry(entry)
+        lesson_type = entry["lesson_type"]
+        if lesson_type in ("rate_comparison", "conditional_rate"):
+            drift = detect_rate_drift(
+                lesson,
+                ctx,
+                reference_rate=reference_rate,
+                reference_n=reference_n,
+                recent_after=recent_after,
+            )
+        elif lesson_type in ("model_calibration", "trading_edge"):
+            drift = detect_calibration_drift(
+                lesson,
+                ctx,
+                reference_rate=reference_rate,
+                reference_n=reference_n,
+                recent_after=recent_after,
+            )
+        else:
+            continue
+        results.append(
+            {
+                "lesson_id": entry["lesson_id"],
+                "lesson_type": lesson_type,
+                "drift": drift.get("drift", False),
+                "reason": drift.get("reason"),
+            }
+        )
+        if drift.get("drift"):
+            registry.mark_stale(
+                entry["lesson_id"],
+                reason="drift_detected",
+                evidence=drift,
+                at=now,
+            )
+            marked.append(entry["lesson_id"])
+    if marked:
+        registry.rebuild_projection(now=now)
+        render_view(registry, now=now)
+    return {"scanned": len(results), "results": results, "marked_stale": marked}
 
 
 _BADGE = {

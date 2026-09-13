@@ -86,7 +86,14 @@ def main() -> int:
         print(rendered, end="")
         return 0
 
-    evidence = collect_evidence(resolve_db_path(args.db), args.config)
+    evidence = collect_evidence(
+        resolve_db_path(args.db),
+        args.config,
+        # P1-1 (review): validated lessons from the #215 registry must
+        # reach real evolution evidence; without this override the
+        # collector would never see them in production.
+        lessons_registry_dir=Path("data/lesson-registry"),
+    )
 
     # Add evolution review metadata with watermark-based trigger check
     resolved = evidence.get("resolved_sample_count", 0)

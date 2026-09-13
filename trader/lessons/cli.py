@@ -17,6 +17,7 @@ from trader.lessons.service import (
     load_or_bootstrap,
     now_utc,
     render_view,
+    scan_drift,
     scan_staleness,
     validate_all,
 )
@@ -70,6 +71,12 @@ def run_lessons_command(
             return {"available": False, "registry_root": registry_root}
         path = render_view(registry, now=now)
         return {"available": True, "view": str(path)}
+    if action == "scan-drift":
+        registry = LessonRegistry(registry_root)
+        if not registry.events_path.exists():
+            return {"available": False, "registry_root": registry_root}
+        report = scan_drift(registry, ctx, now=now or now_utc())
+        return {"available": True, "registry_root": registry_root, **report}
     if action == "funnel":
         registry = LessonRegistry(registry_root)
         if not registry.events_path.exists():

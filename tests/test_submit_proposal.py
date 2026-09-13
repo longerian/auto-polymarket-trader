@@ -29,7 +29,13 @@ def enable_evolution(tmp_path: Path):
     sentinel.touch()
     sp_mod.ENABLED_SENTINEL = sentinel
     rer_mod.ENABLED_SENTINEL = sentinel
+    # P1-1 review: submit_proposal now loads the lesson registry
+    # (load_or_bootstrap) — redirect it into tmp_path so tests stay
+    # hermetic and never bootstrap data/lesson-registry in the repo.
+    original_registry_root = sp_mod.LESSONS_REGISTRY_ROOT
+    sp_mod.LESSONS_REGISTRY_ROOT = tmp_path / "data" / "lesson-registry"
     yield
+    sp_mod.LESSONS_REGISTRY_ROOT = original_registry_root
     sp_mod.ENABLED_SENTINEL = original_sp
     rer_mod.ENABLED_SENTINEL = original_rer
 

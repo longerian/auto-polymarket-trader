@@ -96,6 +96,11 @@ class Discovery(BaseModel):
     #: Everything at/after this cutoff is holdout-territory and MUST
     #: NOT feed discovery-side estimation (#215 §5 anti self-验证).
     cutoff: str
+    #: P2-7 (review): time range [start, end) of the OBSERVATION
+    #: samples that produced the hypothesis. Validators assert that
+    #: the validation window does not intersect it — discovery data
+    #: must never self-certify the hypothesis it suggested.
+    discovery_window: tuple[str, str] | None = None
 
 
 class Actionability(BaseModel):

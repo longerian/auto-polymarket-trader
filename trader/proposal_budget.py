@@ -53,6 +53,10 @@ _SHORT_STREAK_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
+# P1-2 (review): free-text lesson mentions must be backed by typed refs.
+_LESSON_ID_PATTERNS = re.compile(r"\bL\d+\b")
+_LESSON_WORD_PATTERN = re.compile(r"\blesson\b", re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class BudgetResult:
@@ -81,6 +85,17 @@ def validate_proposal_budget(
 ) -> BudgetResult:
     """Validate a proposal against the conservative mutation budget.
 
+    Args:
+        proposal: The strategy tuning proposal.
+        live_parameters: Current live parameter values (for delta checks).
+        resolved_sample_count: Total resolved samples for the strategy.
+        league_sample_counts: Per-league sample sizes (if known).
+        lesson_registry: Lesson registry used to dereference typed refs.
+        now: Optional clock override for expiry evaluation.
+
+    Returns:
+        BudgetResult indicating whether the proposal is within budget.
+
     Issue #215 §9: proposals citing lessons via typed ``lesson_refs``
     are dereferenced deterministically against the lesson registry.
     ANY failure (unknown lesson/validation, hash mismatch, refuted /
@@ -89,17 +104,6 @@ def validate_proposal_budget(
     registry is supplied the proposal is rejected outright
     (``invalid_lesson_reference``): absence of a verifier is not
     verification.
-    """
-    """Validate a proposal against the conservative mutation budget.
-
-    Args:
-        proposal: The strategy tuning proposal.
-        live_parameters: Current live parameter values (for delta checks).
-        resolved_sample_count: Total resolved samples for the strategy.
-        league_sample_counts: Per-league sample sizes (if known).
-
-    Returns:
-        BudgetResult indicating whether the proposal is within budget.
     """
     violations: list[BudgetViolation] = []
 
@@ -149,6 +153,7 @@ def validate_proposal_budget(
 
     # ── Issue #215 §9: typed lesson refs fail closed ────────────────
     refs = getattr(proposal.evidence, "lesson_refs", ()) or ()
+    verified_lesson_ids: set[str] = set()
     if refs:
         if lesson_registry is None:
             violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
@@ -162,12 +167,29 @@ def validate_proposal_budget(
                     now=now,
                 )
                 if ok:
+                    verified_lesson_ids.add(ref.lesson_id)
                     continue
                 if reason == "stale_lesson_reference":
                     violations.append(BudgetViolation.STALE_LESSON_REFERENCE)
                 else:
                     violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
                 break
+
+    # ── P1-2 (review): free-text lesson bypass ─────────────────────
+    # A lesson mentioned in ANY narrative field (hypothesis,
+    # falsification, references) MUST be backed by a typed lesson_ref
+    # that dereferences successfully. Claiming "L017 已验证" in prose
+    # without the typed ref is INVALID_LESSON_REFERENCE, and prose
+    # that merely mentions "lesson" as evidence likewise requires at
+    # least one verified typed ref.
+    narrative_parts: list[str] = [proposal.hypothesis, proposal.falsification]
+    narrative_parts.extend(getattr(proposal.evidence, "references", ()) or ())
+    narrative = "\n".join(narrative_parts)
+    mentioned_ids = set(_LESSON_ID_PATTERNS.findall(narrative))
+    if mentioned_ids or _LESSON_WORD_PATTERN.search(narrative):
+        unbacked = mentioned_ids - verified_lesson_ids
+        if lesson_registry is None or unbacked or not verified_lesson_ids:
+            violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
 
     # ── P0-5: Actually enforce SINGLE_MATCH and SHORT_STREAK ──────────
 

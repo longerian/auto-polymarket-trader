@@ -269,6 +269,16 @@ def _draw_rate_outcome(
 ) -> dict[str, Any]:
     h = lesson.hypothesis
     cutoff = lesson.discovery.cutoff
+    # P2-7 (review): validation samples must not overlap the
+    # discovery observation window — discovery data cannot also
+    # validate the hypothesis it suggested (anti self-证实).
+    if _discovery_window_overlap(lesson, [m.kickoff_at for m in matches]):
+        return _outcome(
+            lesson,
+            validator=validator,
+            ok=False,
+            reason="discovery_window_overlap",
+        )
     baseline, reason, sources = _baseline_rate(lesson, ctx, cutoff)
     if baseline is None:
         return _outcome(
@@ -456,6 +466,16 @@ def _ts_holdout(
     return result
 
 
+def _discovery_window_overlap(lesson: Lesson, timestamps: list[str]) -> bool:
+    """P2-7 (review): any validation sample inside the discovery
+    observation window (samples before its end) is self-certification."""
+    window = lesson.discovery.discovery_window
+    if window is None:
+        return False
+    _, window_end = window
+    return any(ts < window_end for ts in timestamps)
+
+
 def _economics(
     ctx: ValidationContext, lesson: Lesson, bucket: tuple[float, float] | None
 ) -> dict[str, Any]:
@@ -502,6 +522,15 @@ def validate_model_calibration(
     if bucket is not None:
         lo, hi = bucket
         samples = [s for s in samples if lo <= s.p_selected < hi]
+    if _discovery_window_overlap(
+        lesson, [s.decision_ts for s in samples]
+    ):
+        return _outcome(
+            lesson,
+            validator="model_calibration",
+            ok=False,
+            reason="discovery_window_overlap",
+        )
     if not samples:
         return _outcome(
             lesson,
@@ -594,6 +623,15 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
     if bucket is not None:
         lo, hi = bucket
         entries = [e for e in entries if lo <= e.entry_cost < hi]
+    if _discovery_window_overlap(
+        lesson, [e.decision_ts for e in entries]
+    ):
+        return _outcome(
+            lesson,
+            validator="trading_edge",
+            ok=False,
+            reason="discovery_window_overlap",
+        )
     if not entries:
         return _outcome(
             lesson,
@@ -653,6 +691,16 @@ def _check_warehouse_pit_provenance(
             "SELECT observed_at, fetched_at FROM feature_observations "
             "WHERE feature_key = 'final_score'"
         ).fetchall()
+    except sqlite3.OperationalError:
+        # P2-4 (review): a missing/unmigrated table is a data-source
+        # problem, not a violation — fail closed per-lesson instead of
+        # blowing up the whole validation batch.
+        return _outcome(
+            lesson,
+            validator="process_invariant",
+            ok=False,
+            reason="source_not_available",
+        )
     finally:
         conn.close()
     total = len(rows)

@@ -38,6 +38,8 @@ from trader.experiment_tracker import (  # noqa: E402
     find_active_by_strategy_key,
     register_experiment,
 )
+from trader.lessons.registry import DEFAULT_REGISTRY_ROOT  # noqa: E402
+from trader.lessons.service import load_or_bootstrap  # noqa: E402
 from trader.proposal import StrategyProposal  # noqa: E402
 from trader.proposal_budget import (  # noqa: E402
     BudgetResult,
@@ -51,6 +53,10 @@ from trader.shadow_materializer import (  # noqa: E402
 
 # ── Activation-safety sentinel (P0-5) ──────────────────────────────
 ENABLED_SENTINEL = Path("data/evolution/.enabled")
+
+# Lesson registry root (P1-1 review): module-level so tests can redirect
+# it; production default is the #215 registry root.
+LESSONS_REGISTRY_ROOT = DEFAULT_REGISTRY_ROOT
 
 
 def _is_evolution_enabled() -> bool:
@@ -213,12 +219,29 @@ def submit_proposal(
     league_samples = _authoritative_league_samples(
         Path(db_path), config_path, proposal.strategy_key
     )
+    # P1-1 (review): typed lesson refs MUST be dereferenceable in the
+    # production path — without a registry every typed ref would be
+    # rejected (fail-closed) and validated lessons could never be
+    # cited as evidence.
+    try:
+        lesson_registry = load_or_bootstrap(LESSONS_REGISTRY_ROOT)
+    except Exception as exc:  # noqa: BLE001 - registry corruption
+        return {
+            "status": "invalid",
+            "proposal_id": proposal.proposal_id,
+            "fingerprint": mat_result.fingerprint,
+            "message": f"lesson registry unavailable: {type(exc).__name__}: {exc}",
+            "budget": None,
+            "shadow_version": None,
+            "experiment_id": None,
+        }
 
     budget: BudgetResult = validate_proposal_budget(
         proposal,
         live_parameters=live_params,
         resolved_sample_count=resolved_count,
         league_sample_counts=league_samples,
+        lesson_registry=lesson_registry,
     )
     if not budget.valid:
         return {

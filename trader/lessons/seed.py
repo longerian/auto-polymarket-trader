@@ -42,7 +42,9 @@ def _lesson(
         hypothesis=hypothesis,
         discovery=Discovery(source=_DISCOVERY_REVIEWS, cutoff=cutoff),
         origin=origin,
-        created_at=datetime(2026, 9, 13, tzinfo=UTC).isoformat(),
+        # P3-3 (review): dynamic date — a hardcoded created_at lies
+        # about when the seed actually entered the registry.
+        created_at=datetime.now(UTC).isoformat(),
     )
 
 

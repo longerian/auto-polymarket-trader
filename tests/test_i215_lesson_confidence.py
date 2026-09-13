@@ -931,3 +931,179 @@ def test_cli_lessons_validate_all(tmp_path: Path, capsys, monkeypatch):
 
 def test_cli_lessons_requires_known_action() -> None:
     assert cli_main(["lessons", "--action", "bogus"]) == 2
+
+
+# ── review round 2 regressions (PR #216 audit fixes) ─────────────────────
+
+
+def test_review2_duplicate_fingerprint_rejected(tmp_path: Path) -> None:
+    """P2-5: same frozen hypothesis under a new lesson_id is rejected."""
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L100", "eng.1"))
+    with pytest.raises(RegistryError, match="hypothesis_fingerprint"):
+        registry.create_lesson(_rate_lesson("L200", "eng.1"))
+
+
+def test_review2_source_not_available_preserves_support(tmp_path: Path) -> None:
+    """P2-2: revalidation against a missing data source must not
+    rewrite a previously-supported lesson to inconclusive."""
+    db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L300", "eng.1"))
+    report = validate_all(registry, _ctx(db), now=NOW)
+    assert report["results"][0]["gate"] == "SUPPORTED"
+
+    # revalidate while the warehouse is unavailable (e.g. migration)
+    report2 = validate_all(
+        registry, _ctx(None), lesson_ids=["L300"], now=NOW
+    )
+    result2 = report2["results"][0]
+    assert result2["gate"] == "INCONCLUSIVE"
+    assert "source_not_available" in result2["reasons"]
+    # prior support preserved (only the event was recorded)
+    entry = _entry(registry, "L300")
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["freshness_status"] == FreshnessStatus.FRESH.value
+    assert entry["usable_as_evolution_evidence"] is True
+
+
+def test_review2_dereference_ignores_stale_projection_file(
+    tmp_path: Path,
+) -> None:
+    """P2-3: dereference rebuilds from the event log, never trusting
+    the on-disk projection; P3-2: reads never rewrite the file."""
+    db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L310", "eng.1"))
+    validate_all(registry, _ctx(db), now=NOW)
+    val = _entry(registry, "L310")["last_validation"]
+
+    # a read must not rewrite the persisted projection (P3-2)
+    projection_file = tmp_path / "registry" / "lessons.json"
+    before = projection_file.read_text()
+    registry.lesson_entries(now=NOW)
+    assert projection_file.read_text() == before
+
+    # even a tampered/stale projection cannot fool dereference (P2-3)
+    projection_file.write_text('{"lessons": [], "tampered": true}')
+    ok, reason = registry.dereference_lesson_ref(
+        "L310",
+        validation_id=val["validation_id"],
+        validation_hash=val["validation_hash"],
+        now=NOW,
+    )
+    assert ok, reason
+
+
+def test_review2_process_invariant_missing_table_source_not_available(
+    tmp_path: Path,
+) -> None:
+    """P2-4: a missing feature_observations table is
+    source_not_available, not a batch-killing OperationalError."""
+    import sqlite3
+
+    empty_db = tmp_path / "empty-football.db"
+    conn = sqlite3.connect(empty_db)
+    conn.execute("CREATE TABLE unrelated (x INTEGER)")
+    conn.commit()
+    conn.close()
+    lesson = Lesson(
+        lesson_id="L320",
+        statement="pit provenance holds",
+        lesson_type=LessonType.PROCESS_INVARIANT,
+        hypothesis=HypothesisSpec(
+            population=Population(league="eng.1"),
+            metric="pit_provenance",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="greater",
+            min_effect=0.01,
+            params={"invariant": "warehouse_pit_provenance"},
+        ),
+        discovery=Discovery(source="test", cutoff=CUTOFF),
+        created_at=NOW,
+    )
+    outcome = run_validator(lesson, _ctx(empty_db))
+    assert outcome["ok"] is False
+    assert outcome["reason"] == "source_not_available"
+
+
+def test_review2_discovery_window_overlap_rejected(tmp_path: Path) -> None:
+    """P2-7: validation samples inside the discovery observation
+    window cannot self-certify the hypothesis."""
+    ledgers = _seed_forecasts(tmp_path, n=60, p="0.45", hits_every=5)
+    # decision_ts spans 2025-06-01 .. 2025-06-27
+    overlapping = _calibration_lesson("L330").model_copy(
+        update={
+            "discovery": Discovery(
+                source="test",
+                cutoff="2026-01-01T00:00:00+00:00",
+                discovery_window=(
+                    "2025-06-10T00:00:00+00:00",
+                    "2025-06-20T00:00:00+00:00",
+                ),
+            )
+        }
+    )
+    outcome = run_validator(overlapping, _ctx(None, ledgers))
+    assert outcome["ok"] is False
+    assert outcome["reason"] == "discovery_window_overlap"
+
+    # disjoint window validates normally
+    disjoint = _calibration_lesson("L331").model_copy(
+        update={
+            "discovery": Discovery(
+                source="test",
+                cutoff="2026-01-01T00:00:00+00:00",
+                discovery_window=(
+                    "2025-05-01T00:00:00+00:00",
+                    "2025-05-31T00:00:00+00:00",
+                ),
+            )
+        }
+    )
+    control = run_validator(disjoint, _ctx(None, ledgers))
+    assert control["ok"] is True
+
+
+def test_review2_scan_drift_marks_stale(tmp_path: Path) -> None:
+    """P2-1: drift detectors are wired into the runtime — confirmed
+    two-window drift marks the lesson stale (append-only event)."""
+    from trader.lessons.service import scan_drift
+
+    db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L340", "eng.1"))
+    t1 = "2025-01-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(db), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED"
+
+    # post-validation world: eng.1 draw rate collapses to ~2%
+    _seed_league(tmp_path, "eng.1", seasons=["2025"], draw_pct=2)
+
+    later = "2025-12-01T00:00:00+00:00"
+    drift_report = scan_drift(registry, _ctx(db), now=later)
+    assert drift_report["marked_stale"] == ["L340"]
+    entry = _entry(registry, "L340", now=later)
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["freshness_status"] == FreshnessStatus.STALE.value
+    assert entry["usable_as_evolution_evidence"] is False
+
+
+def test_review2_scan_drift_stable_league_untouched(tmp_path: Path) -> None:
+    """P2-1 negative control: no drift → no staleness event."""
+    from trader.lessons.service import scan_drift
+
+    db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L341", "eng.1"))
+    validate_all(registry, _ctx(db), now="2025-01-01T00:00:00+00:00")
+    _seed_league(tmp_path, "eng.1", seasons=["2025"], draw_pct=33)
+    report = scan_drift(
+        registry, _ctx(db), now="2025-12-01T00:00:00+00:00"
+    )
+    assert report["marked_stale"] == []
+    entry = _entry(registry, "L341", now="2025-12-01T00:00:00+00:00")
+    assert entry["freshness_status"] == FreshnessStatus.FRESH.value

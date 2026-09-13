@@ -286,7 +286,10 @@ class TestWatermarkAntiSpam:
         monkeypatch.chdir(tmp_path)
         monkeypatch.setattr(
             rer_mod, "collect_evidence",
-            lambda db, cfg: collect_evidence(db, cfg, hindsight_dir=hin),
+            lambda db, cfg, **kw: collect_evidence(
+                db, cfg, hindsight_dir=hin,
+                lessons_registry_dir=kw.get("lessons_registry_dir"),
+            ),
         )
         return rer_mod, out, wm
 

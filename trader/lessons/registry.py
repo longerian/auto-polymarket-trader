@@ -152,6 +152,7 @@ class LessonRegistry:
 
     def create_lesson(self, lesson: Lesson) -> dict[str, Any]:
         events = self._load_events()
+        fingerprint = hypothesis_fingerprint(lesson)
         for event in events:
             if (
                 event["event_type"] == "lesson_created"
@@ -161,9 +162,24 @@ class LessonRegistry:
                     f"lesson {lesson.lesson_id!r} already exists "
                     "(append-only: never re-create; supersede instead)"
                 )
+            if (
+                event["event_type"] == "lesson_created"
+                and event["payload"].get("hypothesis_fingerprint") == fingerprint
+            ):
+                # P2-5 (review): structural dedup — the same frozen
+                # hypothesis cannot re-enter under a fresh lesson_id
+                # (that would silently dilute the BH-FDR batch).
+                # Supersede explicitly instead.
+                raise RegistryError(
+                    f"lesson {lesson.lesson_id!r} duplicates the frozen "
+                    f"hypothesis of existing lesson "
+                    f"{event['payload']['lesson']['lesson_id']!r} "
+                    "(same hypothesis_fingerprint; supersede explicitly "
+                    "instead of re-registering)"
+                )
         payload = {
             "lesson": json.loads(lesson.model_dump_json()),
-            "hypothesis_fingerprint": hypothesis_fingerprint(lesson),
+            "hypothesis_fingerprint": fingerprint,
         }
         return self.append_event(
             "lesson_created",
@@ -242,6 +258,12 @@ class LessonRegistry:
                 payload={"validation_id": artifact["validation_id"]},
                 at=at,
             )
+        elif artifact.get("stats", {}).get("reason") == "source_not_available":
+            # P2-2 (review): a missing data source is NOT evidence
+            # against the lesson. Revalidation that cannot even read
+            # its data must leave the prior support state untouched
+            # (only the validation_completed event above is recorded).
+            pass
         else:
             self.append_event(
                 "lesson_inconclusive",
@@ -305,9 +327,10 @@ class LessonRegistry:
             FreshnessStatus.FRESH.value if fresh else FreshnessStatus.STALE.value
         )
 
-    def rebuild_projection(self, *, now: str | None = None) -> dict[str, Any]:
-        """Rebuild ``lessons.json`` from the event log (SSOT → view)."""
-        events = self._load_events()
+    def _build_projection(
+        self, events: list[dict[str, Any]], *, now: str | None = None
+    ) -> dict[str, Any]:
+        """Pure in-memory rebuild of the projection (never writes)."""
         lessons: dict[str, dict[str, Any]] = {}
         last_validation: dict[str, dict[str, Any]] = {}
         for event in events:
@@ -372,6 +395,11 @@ class LessonRegistry:
             "rebuilt_at": (now or datetime.now(UTC).isoformat()),
             "lessons": entries,
         }
+        return projection
+
+    def rebuild_projection(self, *, now: str | None = None) -> dict[str, Any]:
+        """Rebuild ``lessons.json`` from the event log (SSOT → view)."""
+        projection = self._build_projection(self._load_events(), now=now)
         self.root.mkdir(parents=True, exist_ok=True)
         self.projection_path.write_text(
             _canonical(projection) + "\n", encoding="utf-8"
@@ -379,16 +407,16 @@ class LessonRegistry:
         return projection
 
     def projection(self, *, now: str | None = None) -> dict[str, Any]:
-        """Current projection; rebuilds when the file is missing.
+        """Current projection, ALWAYS rebuilt in memory from the SSOT.
 
-        When an explicit ``now`` is supplied the projection is ALWAYS
-        rebuilt from the event log: time-dependent fields (expiry,
-        usability) must reflect the caller's clock, never a cached
-        earlier render.
+        P2-3 (review): reads never trust the on-disk
+        ``lessons.json`` projection — it may be stale. The view is
+        recomputed from the hash-chain-verified event log on every
+        read. P3-2: this read path is pure in-memory — the file is
+        only ever written by an explicit ``rebuild_projection``.
         """
-        if now is not None or not self.projection_path.exists():
-            return self.rebuild_projection(now=now)
-        return json.loads(self.projection_path.read_text(encoding="utf-8"))
+        projection = self._build_projection(self._load_events(), now=now)
+        return projection
 
     def lesson_entries(self, *, now: str | None = None) -> list[dict[str, Any]]:
         return self.projection(now=now)["lessons"]
@@ -412,6 +440,10 @@ class LessonRegistry:
         now: str | None = None,
     ) -> tuple[bool, str]:
         """Deterministic typed-ref check for the budget validator.
+
+        P2-3 (review): never trusts the cached ``lessons.json``
+        projection — the view is rebuilt from the hash-chain-verified
+        event log on every call (stale-view references fail closed).
 
         Returns ``(ok, reason)``; any failure is fail-closed with a
         machine-readable reason (``stale_lesson_reference`` /

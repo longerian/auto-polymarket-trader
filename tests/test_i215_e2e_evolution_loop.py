@@ -249,6 +249,9 @@ def test_full_e2e_supported_to_promoted_lineage(tmp_path: Path) -> None:
     )
 
     # paired forward eval says significant improvement → promoted outcome
+    # (P2-6 note: the eval itself is owned by issue #135's paired
+    # evaluator; here we SIMULATE its output feeding the lineage —
+    # these numbers are hand-injected, not computed by this test)
     lineage.record_outcome(
         record.experiment_id,
         outcome="promoted",
@@ -306,6 +309,7 @@ def test_full_e2e_failed_experiment_keeps_lesson_supported(tmp_path: Path) -> No
         proposal.proposal_id, experiment_id=record.experiment_id, at=NOW
     )
     # paired forward eval FAILS: intervention ineffective
+    # (P2-6 note: simulated #135 paired-evaluator output, hand-injected)
     lineage.record_outcome(
         record.experiment_id,
         outcome="rejected",
@@ -333,6 +337,7 @@ def test_full_e2e_failed_experiment_keeps_lesson_supported(tmp_path: Path) -> No
     assert exposed["negative_interventions"][0]["proposal_id"] == "P045"
 
     # outcome is immutable (append-only)
+    # (P2-6 note: the simulated #135 eval output cannot be rewritten)
     with pytest.raises(LineageError):
         lineage.record_outcome(
             record.experiment_id, outcome="promoted",
@@ -444,7 +449,18 @@ def test_actionability_optional_lesson_still_usable_evidence(
     """追加裁定 §2: non-mappable lessons may omit actionability."""
     registry = _supported_setup(tmp_path, lesson_id="L920")
     lesson = _actionable_lesson("L921")
-    lesson = lesson.model_copy(update={"actionability": None})
+    lesson = lesson.model_copy(
+        update={
+            "actionability": None,
+            # P2-5 review: structural fingerprint dedup forbids an
+            # identical frozen hypothesis under a new id — vary a
+            # structural field (min_effect) so this is a distinct
+            # frozen hypothesis rather than a fingerprint duplicate.
+            "hypothesis": lesson.hypothesis.model_copy(
+                update={"min_effect": 0.035}
+            ),
+        }
+    )
     registry.create_lesson(lesson)
     db = _seed_league(tmp_path / "extra", "eng.1", draw_pct=33)
     _seed_league(tmp_path / "extra", "ger.1", draw_pct=24)
@@ -513,3 +529,86 @@ def test_cli_lessons_funnel(tmp_path: Path, capsys, monkeypatch) -> None:
     assert payload["available"] is True
     assert payload["funnel"]["counts"]["supported_lessons"] == 1
     assert payload["funnel"]["counts"]["generated_proposals"] == 1
+
+
+# ── review round 2: free-text lesson bypass (P1-2) ────────────────────
+
+
+def test_freetext_lesson_claim_without_typed_ref_rejected(
+    tmp_path: Path,
+) -> None:
+    """P1-2: claiming "L900 已验证" in narrative text without a typed
+    lesson_ref is INVALID_LESSON_REFERENCE — prose is not evidence."""
+    registry = _supported_setup(tmp_path, lesson_id="L920")
+    base = _typed_ref(registry, "L920")
+    hypothesis = "因为 L920 已验证，提高 minimum_top_probability"
+    proposal = StrategyProposal(
+        proposal_schema_version=2,
+        proposal_id="P046",
+        strategy_key="football_1x2_bounded_loss",
+        base_version="1.2.0",
+        hypothesis=hypothesis,
+        falsification="shadow paired eval hit-rate regression",
+        changes={"minimum_top_probability": "0.56"},
+        evidence=ProposalEvidence(resolved_sample_count=100),
+        created_at=NOW,
+        source="e2e-test",
+    )
+    result = validate_proposal_budget(
+        proposal, lesson_registry=registry, now=NOW, resolved_sample_count=100,
+    )
+    assert not result.valid
+    assert BudgetViolation.INVALID_LESSON_REFERENCE in result.violations
+
+    # same claim WITH the matching typed ref passes
+    good = proposal.model_copy(
+        update={
+            "evidence": proposal.evidence.model_copy(
+                update={"lesson_refs": (base,)}
+            )
+        }
+    )
+    assert validate_proposal_budget(
+        good, lesson_registry=registry, now=NOW, resolved_sample_count=100,
+    ).valid
+
+    # typed ref for L920 but narrative claims a different lesson id
+    mismatched = proposal.model_copy(
+        update={
+            "hypothesis": "因为 L999 已验证，提高 minimum_top_probability",
+            "evidence": proposal.evidence.model_copy(
+                update={"lesson_refs": (base,)}
+            ),
+        }
+    )
+    result2 = validate_proposal_budget(
+        mismatched, lesson_registry=registry, now=NOW,
+        resolved_sample_count=100,
+    )
+    assert not result2.valid
+    assert BudgetViolation.INVALID_LESSON_REFERENCE in result2.violations
+
+
+def test_freetext_lesson_word_without_any_verified_ref_rejected(
+    tmp_path: Path,
+) -> None:
+    """P1-2: bare 'lesson' prose with zero verified typed refs fails
+    even without an explicit L-id mention."""
+    registry = _supported_setup(tmp_path, lesson_id="L921")
+    proposal = StrategyProposal(
+        proposal_schema_version=2,
+        proposal_id="P047",
+        strategy_key="football_1x2_bounded_loss",
+        base_version="1.2.0",
+        hypothesis="based on a validated lesson, raise the floor",
+        falsification="shadow paired eval hit-rate regression",
+        changes={"minimum_top_probability": "0.56"},
+        evidence=ProposalEvidence(resolved_sample_count=100),
+        created_at=NOW,
+        source="e2e-test",
+    )
+    result = validate_proposal_budget(
+        proposal, lesson_registry=registry, now=NOW, resolved_sample_count=100,
+    )
+    assert not result.valid
+    assert BudgetViolation.INVALID_LESSON_REFERENCE in result.violations
