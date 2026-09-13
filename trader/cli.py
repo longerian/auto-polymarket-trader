@@ -436,7 +436,17 @@ class CodexTraderApp:
         # continues under its existing lease and the unchanged #127 R4
         # fence in daily-auto-execute still fail-closes on stale
         # ownership. Never weakens validate_t2_claim_token semantics.
-        if claim_token is not None:
+        # Issue #198 review P3-2: renewal is scoped to the SAME
+        # candidate-level gate as the ownership pre-check above
+        # (source=automation + market) — the only shape whose token can
+        # ever match a live running row. Non-candidate-level calls
+        # (manual source, no market scope) never reach this point, so
+        # they skip the guaranteed-miss CAS and its useless DB write.
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and market_id is not None
+            and claim_token is not None
+        ):
             try:
                 renew_t2_claim_lease(
                     service.operations,

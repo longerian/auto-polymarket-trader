@@ -350,6 +350,123 @@ def test_i198_daily_run_heartbeat_wired_and_non_blocking(tmp_path, monkeypatch):
     storage.close()
 
 
+def test_i198_terminal_rows_never_renew(tmp_path):
+    """#201 review P3-1: a row already driven to a terminal outcome
+    (completed/failed/missed) must fail the renewal CAS — there is no
+    live lease to extend, and the UPDATE's status='running' guard
+    keeps it that way. The token may still validate for payload reads
+    (R4 terminal replay), but renewal stays a miss and the row is
+    untouched."""
+    for terminal in ("completed", "failed", "missed"):
+        case_dir = tmp_path / terminal
+        case_dir.mkdir()
+        storage, operations, _s, workflow_id, token, row = _setup_claimed(case_dir)
+        storage.conn.execute(
+            "UPDATE automation_runs SET status = ? WHERE scope_key = 'market-1'",
+            (terminal,),
+        )
+        storage.conn.commit()
+        assert (
+            renew_t2_claim_lease(
+                operations,
+                workflow_id=workflow_id,
+                market_id="market-1",
+                claim_token=token,
+                now=NOW + timedelta(minutes=10),
+            )
+            is False
+        )
+        after = storage.conn.execute(
+            "SELECT status, claimed_at, lease_expires_at FROM automation_runs "
+            "WHERE scope_key = 'market-1'"
+        ).fetchone()
+        assert after["status"] == terminal
+        assert str(after["claimed_at"]) == str(row["claimed_at"])
+        assert str(after["lease_expires_at"]) == str(row["lease_expires_at"])
+        storage.close()
+
+
+def test_i198_renewal_scoped_to_candidate_gate_no_useless_cas(
+    tmp_path, monkeypatch
+):
+    """#201 review P3-2: the heartbeat CAS is invoked ONLY under the
+    candidate-level gate (source=automation + market). A non-candidate
+    daily-run carrying a claim token (manual source / no market scope)
+    must not fire the guaranteed-miss renewal at all — zero useless DB
+    writes. Automation+market with a token still fires exactly once."""
+    import trader.cli as cli
+
+    storage, operations, service, workflow_id, token, _row = _setup_claimed(
+        tmp_path
+    )
+
+    calls = []
+    monkeypatch.setattr(
+        cli, "renew_t2_claim_lease", lambda operations_, **kwargs: calls.append(1)
+    )
+
+    app = cli.CodexTraderApp(
+        config_path=_auto_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+        operations_builder=lambda a, hours: service,
+        wall_clock=lambda: NOW + timedelta(hours=3),
+    )
+    # Interactive source + token: outside the gate — no renewal call.
+    app.daily_run(
+        workflow_id=workflow_id,
+        source="interactive",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+        claim_token=token,
+    )
+    assert calls == []
+    # Automation source but no market scope: still outside the gate.
+    app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        claim_token=token,
+    )
+    assert calls == []
+    # Candidate-level (automation + market + token): fires exactly once.
+    app.daily_run(
+        workflow_id=workflow_id,
+        source="automation",
+        hours=48,
+        remote_writes_allowed=False,
+        market_id="market-1",
+        claim_token=token,
+    )
+    assert len(calls) == 1
+    storage.close()
+
+
+def test_i198_naive_now_rejected(tmp_path):
+    """#201 review P3-3 (#202 timezone discipline): a naive `now` must
+    be rejected with ValueError BEFORE any DB write — same guard as
+    every other time-boundary helper."""
+    import pytest
+
+    storage, operations, _s, workflow_id, token, _row = _setup_claimed(tmp_path)
+    naive = datetime(2026, 7, 20, 12, 10)  # no tzinfo
+    with pytest.raises(ValueError, match="timezone-aware"):
+        renew_t2_claim_lease(
+            operations,
+            workflow_id=workflow_id,
+            market_id="market-1",
+            claim_token=token,
+            now=naive,
+        )
+    # Rejected before the CAS: lease state untouched.
+    after = storage.conn.execute(
+        "SELECT lease_expires_at FROM automation_runs WHERE scope_key = 'market-1'"
+    ).fetchone()
+    assert after["lease_expires_at"] is not None
+    storage.close()
+
+
 def _auto_config(tmp_path):
     from test_end_to_end import _daily_config
 
