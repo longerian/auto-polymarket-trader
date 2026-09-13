@@ -26,6 +26,10 @@ from typing import Self
 
 from trader.dbpaths import live_db_path
 from trader.persistence import schema
+from trader.persistence.agent_acceptance import (
+    _ACCEPTANCE_REPOSITORY_CAPABILITY,
+    AgentAcceptanceRepository,
+)
 from trader.persistence.errors import V3StoreIdentityError, V3StorePathError
 from trader.persistence.job_repository import (
     _JOB_REPOSITORY_CAPABILITY,
@@ -40,9 +44,10 @@ from trader.persistence.repository import (
 class CandidateStore:
     """Owns one SQLite connection to an isolated V3 store.
 
-    One connection, one store authority: the candidate repository and
-    the narrower scheduled-job repository share the same validated
-    connection; there is no second SQLite truth.
+    One connection, one store authority: the candidate repository, the
+    narrower scheduled-job repository, and the V3-03C2a agent
+    acceptance repository share the same validated connection; there
+    is no second SQLite truth.
     """
 
     def __init__(
@@ -51,11 +56,13 @@ class CandidateStore:
         path: Path,
         repository: CandidateRepository,
         job_repository: JobRepository,
+        acceptance_repository: AgentAcceptanceRepository,
     ) -> None:
         self.conn = conn
         self.path = path
         self._repository = repository
         self._job_repository = job_repository
+        self._acceptance_repository = acceptance_repository
 
     @classmethod
     def open(cls, path: str | Path) -> CandidateStore:
@@ -85,10 +92,15 @@ class CandidateStore:
             # never leak the open connection.
             repository = CandidateRepository(conn, _REPOSITORY_CAPABILITY)
             job_repository = JobRepository(conn, _JOB_REPOSITORY_CAPABILITY)
+            acceptance_repository = AgentAcceptanceRepository(
+                conn, _ACCEPTANCE_REPOSITORY_CAPABILITY
+            )
         except BaseException:
             conn.close()
             raise
-        return cls(conn, store_path, repository, job_repository)
+        return cls(
+            conn, store_path, repository, job_repository, acceptance_repository
+        )
 
     def repository(self) -> CandidateRepository:
         return self._repository
@@ -96,6 +108,10 @@ class CandidateStore:
     def job_repository(self) -> JobRepository:
         """The narrow V3-02C1 scheduled-job create/read repository."""
         return self._job_repository
+
+    def acceptance_repository(self) -> AgentAcceptanceRepository:
+        """The narrow V3-03C2a agent acceptance repository."""
+        return self._acceptance_repository
 
     def close(self) -> None:
         self.conn.close()

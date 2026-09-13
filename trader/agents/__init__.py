@@ -51,7 +51,13 @@ deterministic public helpers that grant no IO capability.
 The gateway accepts one invocation's untrusted result into an
 in-memory bundle only — an accepted bundle is evidence at a point in
 time, never permission to write a path, advance a job or candidate,
-or trade; durable promotion is separately contracted later work. A
+or trade; durable promotion is separately contracted later work. One
+accepted gateway outcome additionally carries a module-private
+identity capability minted only on the gateway's success path
+(V3-03C2a): it is excluded from the outcome's repr, equality, and
+hash, has no public constructor, factory, or export, and exists so
+the isolated acceptance persistence layer can distinguish genuine
+gateway evidence from a constructed bundle. A
 backend result proves structural consistency only; the kernel
 independently validates real output through trusted, explicitly
 injected ports. Production authority remains V2 until the V3-10

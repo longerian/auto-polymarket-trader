@@ -2,9 +2,9 @@
 
 Every error message is built only from ids, paths, table/column names,
 and typed reasons, so it is safe to persist and surface in diagnostics.
-The job-store failures additionally use fixed secret-safe text that
-never echoes job ids, idempotency keys, refs, tokens, hashes, arbitrary
-values, or SQLite text.
+The job-store and agent-acceptance failures additionally use fixed
+secret-safe text that never echoes job or task ids, idempotency keys,
+refs, tokens, hashes, arbitrary values, or SQLite text.
 """
 
 from __future__ import annotations
@@ -89,3 +89,31 @@ class JobDueSelectionConflict(PersistenceError):
 
 class JobDueSelectionCorruption(PersistenceError):
     """A persisted due-selection row does not reconstruct canonically."""
+
+
+class AgentAcceptanceRejection(PersistenceError):
+    """accept() received evidence the trusted gateway did not mint.
+
+    A bare bundle or result, a backend self-report, a rejected or
+    forged outcome, a mutated private marker, or an invalid
+    idempotency key is rejected before any database write. The read
+    handoff raises the same fixed-text rejection for a malformed
+    lookup identifier, also before any SQL runs.
+    """
+
+
+class AgentAcceptanceConflict(PersistenceError):
+    """Same acceptance key replayed with different semantic content."""
+
+
+class AgentAcceptanceCorruption(PersistenceError):
+    """A persisted acceptance receipt does not reconstruct canonically."""
+
+
+class AgentAcceptanceStoreError(PersistenceError):
+    """An acceptance commit's outcome is unknown; no receipt is returned.
+
+    The failure may sit exactly at the commit boundary, so durable
+    state is never reported as unrecorded: the caller resolves it only
+    by replaying the exact acceptance or reading the committed row.
+    """
