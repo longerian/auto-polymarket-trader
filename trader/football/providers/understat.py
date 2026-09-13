@@ -172,51 +172,16 @@ def _normalize_proxy_value(raw: str) -> str | None:
     return f"http://{hostport}"
 
 
-def _gsettings_manual_proxy() -> str | None:
-    """Read GNOME manual proxy (host/port) if the mode is ``manual``.
-
-    The gateway/cron environment carries no proxy env vars, so without
-    this fallback agent-browser falls back to its own (buggy) system
-    detection. Reading gsettings directly and formatting cleanly avoids
-    both the bug and any hardcoded machine default.
-    """
-    import subprocess as _sp
-
-    try:
-        mode = _sp.run(
-            ["gsettings", "get", "org.gnome.system.proxy", "mode"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        ).stdout.strip()
-        if mode != "'manual'":
-            return None
-        host = _sp.run(
-            ["gsettings", "get", "org.gnome.system.proxy.http", "host"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        ).stdout.strip().strip("'")
-        port = _sp.run(
-            ["gsettings", "get", "org.gnome.system.proxy.http", "port"],
-            capture_output=True,
-            text=True,
-            timeout=10,
-        ).stdout.strip()
-        if not host or not port.isdigit():
-            return None
-        return f"http://{host}:{port}"
-    except Exception:  # noqa: BLE001 - probe only, never fatal
-        return None
-
-
 def _resolve_browser_proxy() -> str | None:
     """Resolve an explicit, Chromium-safe proxy for agent-browser.
 
-    Priority: ``AGENT_BROWSER_PROXY`` > ``https_proxy``/``http_proxy``
-    (normalized) > GNOME manual proxy (cleanly formatted). Returns
-    ``None`` when nothing resolvable — caller then passes no ``--proxy``
-    (direct / current behavior).
+    Issue #207 ruling (2026-09-13): Understat is reachable DIRECTLY,
+    so the default is no proxy at all — we inject ``--proxy-bypass *``
+    to deterministically override the GNOME manual proxy that
+    agent-browser would otherwise inherit in URL form (Chromium:
+    ``net::ERR_NO_SUPPORTED_PROXIES``). Only an explicit
+    ``AGENT_BROWSER_PROXY`` / ``https_proxy`` / ``http_proxy`` env var
+    opts into a proxied launch (normalized to Chromium-safe form).
     """
     import os
 
@@ -224,7 +189,7 @@ def _resolve_browser_proxy() -> str | None:
         value = _normalize_proxy_value(os.environ.get(key, ""))
         if value:
             return value
-    return _gsettings_manual_proxy()
+    return None
 
 
 def default_browser_runner(argv: list[str]) -> str:
@@ -282,14 +247,25 @@ def default_browser_runner(argv: list[str]) -> str:
         )
     try:
         command = [binary, *argv]
-        # Issue #207: always pass an explicit, Chromium-safe --proxy so
-        # agent-browser never re-derives a URL-form proxy from GNOME
-        # settings (ERR_NO_SUPPORTED_PROXIES). Injected right after the
-        # subcommand, and never duplicated if the caller set one.
-        if "--proxy" not in command:
+        # Issue #207: never let agent-browser re-derive a URL-form proxy
+        # from GNOME settings (ERR_NO_SUPPORTED_PROXIES). Explicit env
+        # proxy -> clean --proxy; otherwise force DIRECT with
+        # --proxy-bypass * (Understat verified reachable without proxy).
+        # Injected right after the subcommand; caller-supplied flags win.
+        if "--proxy" not in command and "--proxy-bypass" not in command:
             proxy = _resolve_browser_proxy()
             if proxy and len(command) > 1:
-                command = [command[0], command[1], "--proxy", proxy, *command[2:]]
+                command = [
+                    command[0], command[1], "--proxy", proxy, *command[2:]
+                ]
+            elif len(command) > 1:
+                command = [
+                    command[0],
+                    command[1],
+                    "--proxy-bypass",
+                    "*",
+                    *command[2:],
+                ]
         result = subprocess.run(
             command,
             capture_output=True,

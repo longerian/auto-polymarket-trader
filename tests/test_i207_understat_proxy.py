@@ -5,8 +5,13 @@ GNOME manual proxy and passed Chromium a URL-form
 ``--proxy-server=http://127.0.0.1:7897/`` — Chromium only accepts the
 bare ``host:port`` (or scheme://host:port for socks) form and failed
 every Understat navigation with ``net::ERR_NO_SUPPORTED_PROXIES``,
-while the very same proxy worked fine via curl. The provider now
-resolves and injects an explicit, Chromium-safe ``--proxy`` itself.
+while the very same proxy worked fine via curl.
+
+Ruling (2026-09-13): Understat is reachable DIRECTLY, so the default
+is no proxy — the provider injects ``--proxy-bypass *`` to
+deterministically override any inherited system proxy. An explicit
+``AGENT_BROWSER_PROXY`` / ``https_proxy`` / ``http_proxy`` env var
+opts into a proxied launch with a Chromium-safe normalized value.
 """
 
 from __future__ import annotations
@@ -17,7 +22,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from trader.football.providers.understat import (  # noqa: E402
-    _gsettings_manual_proxy,
     _normalize_proxy_value,
     _resolve_browser_proxy,
 )
@@ -50,49 +54,17 @@ def test_resolve_env_priority(monkeypatch):
     assert _resolve_browser_proxy() == "http://10.0.0.2:8080"
 
 
-def test_gsettings_manual_proxy_fallback(monkeypatch):
-    import subprocess as real_subprocess
+def test_no_gsettings_fallback_direct_by_default(monkeypatch):
+    """Issue #207 ruling: no gsettings fallback — direct by default."""
+    import trader.football.providers.understat as mod
 
-    calls = []
-
-    def fake_run(cmd, **kwargs):
-        calls.append(cmd[-1])
-        key = cmd[-1]
-        if key == "mode":
-            out = "'manual'"
-        elif key == "host":
-            out = "'127.0.0.1'"
-        else:
-            out = "7897"
-        import types
-
-        return types.SimpleNamespace(stdout=out + "\n")
-
-    # _gsettings_manual_proxy imports the subprocess singleton locally,
-    # so patch the real module (not an understat attribute)
-    monkeypatch.setattr(real_subprocess, "run", fake_run)
-    monkeypatch.delenv("AGENT_BROWSER_PROXY", raising=False)
-    monkeypatch.delenv("https_proxy", raising=False)
-    monkeypatch.delenv("http_proxy", raising=False)
-    assert _resolve_browser_proxy() == "http://127.0.0.1:7897"
-    assert calls  # probe actually consulted gsettings
+    assert not hasattr(mod, "_gsettings_manual_proxy")
+    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
+        monkeypatch.delenv(key, raising=False)
+    assert _resolve_browser_proxy() is None
 
 
-def test_gsettings_non_manual_returns_none(monkeypatch):
-    import types
-
-    def fake_run(cmd, **kwargs):
-        key = cmd[-1]
-        out = "'none'" if key == "mode" else "'127.0.0.1'"
-        return types.SimpleNamespace(stdout=out + "\n")
-
-    import subprocess as real_subprocess
-
-    monkeypatch.setattr(real_subprocess, "run", fake_run)
-    assert _gsettings_manual_proxy() is None
-
-
-def test_runner_injects_proxy_after_subcommand(monkeypatch):
+def _fake_runner_env(monkeypatch):
     import shutil as real_shutil
     import subprocess as real_subprocess
     import types
@@ -106,10 +78,14 @@ def test_runner_injects_proxy_after_subcommand(monkeypatch):
         return types.SimpleNamespace(returncode=0, stdout="ok", stderr="")
 
     monkeypatch.setattr(real_subprocess, "run", fake_run)
-    # default_browser_runner resolves the binary via shutil.which
     monkeypatch.setattr(
         real_shutil, "which", lambda name: "/usr/local/bin/agent-browser"
     )
+    return mod, captured
+
+
+def test_runner_injects_proxy_after_subcommand(monkeypatch):
+    mod, captured = _fake_runner_env(monkeypatch)
     monkeypatch.setenv("AGENT_BROWSER_PROXY", "http://127.0.0.1:7897/")
     out = mod.default_browser_runner(["open", "https://understat.com/"])
     assert out == "ok"
@@ -120,36 +96,32 @@ def test_runner_injects_proxy_after_subcommand(monkeypatch):
         "--proxy",
         "http://127.0.0.1:7897",
     ]
+    assert "--proxy-bypass" not in cmd  # proxy set: no bypass injection
 
 
-def test_runner_never_duplicates_or_forces_proxy(monkeypatch):
-    import shutil as real_shutil
-    import subprocess as real_subprocess
-    import types
+def test_runner_forces_direct_when_no_proxy_resolvable(monkeypatch):
+    """Issue #207 ruling: default is DIRECT — inject --proxy-bypass * to
+    deterministically override the inherited GNOME manual proxy."""
+    mod, captured = _fake_runner_env(monkeypatch)
+    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
+        monkeypatch.delenv(key, raising=False)
+    mod.default_browser_runner(["open", "https://understat.com/"])
+    cmd = captured["cmd"]
+    assert cmd[2:5] == ["--proxy-bypass", "*", "https://understat.com/"]
 
-    import trader.football.providers.understat as mod
 
-    captured = {}
-
-    def fake_run(cmd, **kwargs):
-        captured["cmd"] = list(cmd)
-        return types.SimpleNamespace(returncode=0, stdout="ok", stderr="")
-
-    monkeypatch.setattr(real_subprocess, "run", fake_run)
-    monkeypatch.setattr(
-        real_shutil, "which", lambda name: "/usr/local/bin/agent-browser"
-    )
-    # caller-supplied --proxy is never duplicated
+def test_runner_never_duplicates_or_double_bypass(monkeypatch):
+    mod, captured = _fake_runner_env(monkeypatch)
+    # caller-supplied --proxy is never duplicated, no bypass injected
     mod.default_browser_runner(
         ["open", "--proxy", "http://1.2.3.4:1", "https://understat.com/"]
     )
     assert captured["cmd"].count("--proxy") == 1
-    # nothing resolvable -> no injection (direct behavior preserved)
-    monkeypatch.delenv("AGENT_BROWSER_PROXY", raising=False)
-    monkeypatch.delenv("https_proxy", raising=False)
-    monkeypatch.delenv("http_proxy", raising=False)
-    monkeypatch.setattr(
-        mod, "_gsettings_manual_proxy", lambda: None
+    assert "--proxy-bypass" not in captured["cmd"]
+    # caller-supplied --proxy-bypass is never duplicated
+    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
+        monkeypatch.delenv(key, raising=False)
+    mod.default_browser_runner(
+        ["open", "--proxy-bypass", "internal", "https://understat.com/"]
     )
-    mod.default_browser_runner(["open", "https://understat.com/"])
-    assert "--proxy" not in captured["cmd"]
+    assert captured["cmd"].count("--proxy-bypass") == 1
