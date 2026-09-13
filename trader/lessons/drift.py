@@ -245,18 +245,17 @@ def _lift_window_deviates(
     se: float,
     ref_lo: float,
     ref_hi: float,
-    *,
-    direction: str,
 ) -> tuple[bool, float]:
     """Normal test of a window RELATIVE effect (lift) against the
-    validation-time reference band, on the drifted side (same
-    semantics as ``_normal_window_deviates`` but for a single
-    pre-computed lift estimate)."""
-    if direction == "greater":
-        prob = _normal_cdf((ref_lo - mean) / se)
-        return prob >= DRIFT_CONFIDENCE and mean < ref_lo, prob
-    prob = 1.0 - _normal_cdf((ref_hi - mean) / se)
-    return prob >= DRIFT_CONFIDENCE and mean > ref_hi, prob
+    validation-time reference band, ALWAYS on the lower side: both
+    ``reference_effect`` and each window ``mean`` are already
+    direction-ALIGNED via ``_aligned()`` (larger = stronger support
+    for the hypothesis), so lesson degradation for ANY original
+    direction means the aligned effect fell BELOW the band
+    (targeted review 5190427951 P1-a — no original-direction branch
+    after alignment)."""
+    prob = _normal_cdf((ref_lo - mean) / se)
+    return prob >= DRIFT_CONFIDENCE and mean < ref_lo, prob
 
 
 def detect_relative_rate_drift(
@@ -347,9 +346,7 @@ def detect_relative_rate_drift(
         se = math.sqrt(se_sq)
         if se <= 0:
             se = 1e-9
-        deviates, prob = _lift_window_deviates(
-            effect, se, ref_lo, ref_hi, direction=h.direction
-        )
+        deviates, prob = _lift_window_deviates(effect, se, ref_lo, ref_hi)
         windows.append(
             {
                 "n_target": n_t,

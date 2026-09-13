@@ -373,9 +373,18 @@ def _draw_rate_outcome(
     h = lesson.hypothesis
     cutoff = lesson.discovery.cutoff
     horizon = horizon or cutoff
-    # P2-7 (review): validation samples must not overlap the
-    # discovery observation window — discovery data cannot also
-    # validate the hypothesis it suggested (anti self-证实).
+    # P1-b (targeted review 5190427951): discovery-window rows are
+    # EXCLUDED from the eligible population (they cannot validate
+    # the hypothesis they suggested) — their mere presence in the
+    # loaded history no longer poisons the whole validation.
+    matches, discovery_excluded = _exclude_discovery_window(
+        lesson, matches, ts_key=lambda m: m.kickoff_at
+    )
+    if complement_matches is not None:
+        complement_matches, _ = _exclude_discovery_window(
+            lesson, complement_matches, ts_key=lambda m: m.kickoff_at
+        )
+    # fail-closed post-filter invariant
     if _discovery_window_overlap(lesson, [m.kickoff_at for m in matches]):
         return _outcome(
             lesson,
@@ -565,7 +574,12 @@ def _draw_rate_outcome(
         validation_effect=validation_effect,
         holdout_effect=holdout_effect,
     )
-    aux = {"draws": k, "n_total_observed": len(matches), **aux_peer}
+    aux = {
+        "draws": k,
+        "n_total_observed": len(matches),
+        "discovery_window_excluded": discovery_excluded,
+        **aux_peer,
+    }
     if condition_label is not None:
         aux["condition"] = condition_label
     # P1-3 (convergence review 5190285322): for NON-constant
@@ -767,9 +781,32 @@ def _ts_holdout(
     return result
 
 
+def _exclude_discovery_window(
+    lesson: Lesson, items: list, ts_key
+) -> tuple[list, int]:
+    """Targeted review 5190427951 P1-b: EXCLUDE samples inside the
+    frozen ``discovery_window`` from the eligible validation
+    population instead of rejecting the whole run. Under the
+    full-history ``validation_horizon`` the discovery rows live in
+    the same warehouse/ledger forever, so "any overlap ⇒
+    INCONCLUSIVE" made real lessons permanently unvalidatable — the
+    contract says the window is *excluded*, not that its presence
+    poisons the run. Returns ``(eligible_items, excluded_count)``."""
+    window = lesson.discovery.discovery_window
+    if window is None:
+        return items, 0
+    window_start, window_end = window
+    kept = [
+        x for x in items if not (window_start <= ts_key(x) < window_end)
+    ]
+    return kept, len(items) - len(kept)
+
+
 def _discovery_window_overlap(lesson: Lesson, timestamps: list[str]) -> bool:
-    """P2-7 (review): any validation sample inside the discovery
-    observation window (samples before its end) is self-certification."""
+    """Post-filter fail-closed invariant: after
+    ``_exclude_discovery_window`` no eligible sample may lie inside
+    the discovery observation window (samples before its end would
+    be self-certification)."""
     window = lesson.discovery.discovery_window
     if window is None:
         return False
@@ -829,9 +866,13 @@ def validate_model_calibration(
     if bucket is not None:
         lo, hi = bucket
         samples = [s for s in samples if lo <= s.p_selected < hi]
-    if _discovery_window_overlap(
-        lesson, [s.decision_ts for s in samples]
-    ):
+    # P1-b (targeted review 5190427951): exclude discovery-window
+    # rows instead of rejecting the whole run on their presence.
+    samples, discovery_excluded = _exclude_discovery_window(
+        lesson, samples, ts_key=lambda s: s.decision_ts
+    )
+    # fail-closed post-filter invariant
+    if _discovery_window_overlap(lesson, [s.decision_ts for s in samples]):
         return _outcome(
             lesson,
             validator="model_calibration",
@@ -919,6 +960,7 @@ def validate_model_calibration(
             "mean_forecast_p": mean_p,
             "calibration_error": calibration_error,
             "n_total_observed": len(samples),
+            "discovery_window_excluded": discovery_excluded,
             "economics": economics,
         },
         windows={
@@ -965,9 +1007,13 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
     if bucket is not None:
         lo, hi = bucket
         entries = [e for e in entries if lo <= e.entry_cost < hi]
-    if _discovery_window_overlap(
-        lesson, [e.decision_ts for e in entries]
-    ):
+    # P1-b (targeted review 5190427951): exclude discovery-window
+    # rows instead of rejecting the whole run on their presence.
+    entries, discovery_excluded = _exclude_discovery_window(
+        lesson, entries, ts_key=lambda e: e.decision_ts
+    )
+    # fail-closed post-filter invariant
+    if _discovery_window_overlap(lesson, [e.decision_ts for e in entries]):
         return _outcome(
             lesson,
             validator="trading_edge",
@@ -1014,6 +1060,7 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
             "total_pnl": sum(e.settled_pnl for e in validation_entries),
             "mean_roi": core.point_estimate,
             "n_total_observed": len(entries),
+            "discovery_window_excluded": discovery_excluded,
         },
         windows={
             "discovery_cutoff": lesson.discovery.cutoff,

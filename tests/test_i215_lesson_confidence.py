@@ -1074,11 +1074,15 @@ def test_review2_process_invariant_missing_table_source_not_available(
     assert outcome["reason"] == "source_not_available"
 
 
-def test_review2_discovery_window_overlap_rejected(tmp_path: Path) -> None:
-    """P2-7: validation samples inside the discovery observation
-    window cannot self-certify the hypothesis."""
+def test_review2_discovery_window_overlap_excluded_not_poisoned(
+    tmp_path: Path,
+) -> None:
+    """P2-7 + targeted review 5190427951 P1-b: samples inside the
+    discovery observation window are EXCLUDED from the eligible
+    population (they cannot self-certify) — but their presence no
+    longer poisons the whole run with INCONCLUSIVE."""
     ledgers = _seed_forecasts(tmp_path, n=60, p="0.45", hits_every=5)
-    # decision_ts spans 2025-06-01 .. 2025-06-27
+    # decision_ts spans 2025-06-01 .. 2025-06-27 (one per day)
     overlapping = _calibration_lesson("L330").model_copy(
         update={
             "discovery": Discovery(
@@ -1092,8 +1096,21 @@ def test_review2_discovery_window_overlap_rejected(tmp_path: Path) -> None:
         }
     )
     outcome = run_validator(overlapping, _ctx(None, ledgers))
-    assert outcome["ok"] is False
-    assert outcome["reason"] == "discovery_window_overlap"
+    assert outcome["ok"] is True
+    assert outcome["reason"] != "discovery_window_overlap"
+    from trader.lessons.datasources import load_settled_forecasts
+
+    samples = load_settled_forecasts(ledgers)
+    # every sample inside the discovery window is excluded from the
+    # eligible validation population (Jun 10..19, each day seeded
+    # twice by the 60-sample mod-27 generator → 20 rows)
+    ws, we = "2025-06-10T00:00:00+00:00", "2025-06-20T00:00:00+00:00"
+    expected_excluded = sum(
+        1 for s in samples if ws <= s.decision_ts < we
+    )
+    assert expected_excluded == 20
+    assert outcome["aux"]["discovery_window_excluded"] == expected_excluded
+    assert outcome["aux"]["n_total_observed"] == len(samples) - expected_excluded
 
     # disjoint window validates normally
     disjoint = _calibration_lesson("L331").model_copy(
@@ -1110,6 +1127,7 @@ def test_review2_discovery_window_overlap_rejected(tmp_path: Path) -> None:
     )
     control = run_validator(disjoint, _ctx(None, ledgers))
     assert control["ok"] is True
+    assert control["aux"]["discovery_window_excluded"] == 0
 
 
 def test_review2_scan_drift_marks_stale(tmp_path: Path) -> None:
@@ -1186,11 +1204,13 @@ def test_review3_discovery_window_after_cutoff_passes_rate_comparison(
     assert outcome["ok"] is True
 
 
-def test_review3_discovery_window_real_overlap_rejected_rate_comparison(
+def test_review3_discovery_window_rows_excluded_rate_comparison(
     tmp_path: Path,
 ) -> None:
-    """N-1 negative: a window genuinely containing 2023-season
-    validation kickoffs is still rejected."""
+    """Targeted review 5190427951 P1-b: a discovery window genuinely
+    containing 2023-season kickoffs EXCLUDES those rows — the lesson
+    still validates on the independent (post-window) 2024 evidence
+    instead of being poisoned INCONCLUSIVE forever."""
     db = _seed_league(tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33)
     _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
     _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
@@ -1207,8 +1227,14 @@ def test_review3_discovery_window_real_overlap_rejected_rate_comparison(
         }
     )
     outcome = run_validator(overlapping, _ctx(db))
-    assert outcome["ok"] is False
-    assert outcome["reason"] == "discovery_window_overlap"
+    assert outcome["reason"] != "discovery_window_overlap"
+    assert outcome["ok"] is True
+    assert outcome["aux"]["discovery_window_excluded"] > 0
+    we = "2024-01-01T00:00:00+00:00"
+    assert outcome["windows"]["validation"][0] >= we
+    assert outcome["windows"]["holdout"][0] is None or (
+        outcome["windows"]["holdout"][0] >= we
+    )
 
 
 def test_review3_fingerprint_includes_params() -> None:
@@ -2312,3 +2338,203 @@ def test_review5_drift_comove_lift_stable_no_stale(tmp_path: Path) -> None:
     assert report["marked_stale"] == [], report["results"]
     entry = _entry(registry, "L455", now=later)
     assert entry["freshness_status"] == FreshnessStatus.FRESH.value
+
+
+# ── targeted review 5190427951 regressions ───────────────────────────────
+
+
+def _less_relative_lesson(lesson_id: str, league: str = "eng.1") -> Lesson:
+    return Lesson(
+        lesson_id=lesson_id,
+        statement=f"{league} draw rate below peers",
+        lesson_type=LessonType.RATE_COMPARISON,
+        hypothesis=HypothesisSpec(
+            population=Population(
+                league=league,
+                peer_leagues=("ger.1", "esp.1"),
+            ),
+            metric="draw_rate",
+            comparator=Comparator(type="peer_leagues"),
+            direction="less",
+            min_effect=0.03,
+            n_min=30,
+        ),
+        discovery=Discovery(source="test", cutoff=CUTOFF),
+        created_at=NOW,
+    )
+
+
+def _less_relative_fixture(
+    tmp_path: Path,
+    lesson_id: str,
+    *,
+    post_target_draw_pct: int,
+    post_peer_draw_pct: int,
+) -> tuple[LessonRegistry, Path]:
+    """P1-a (targeted review 5190427951): direction="less" peer
+    lesson validated at target 20% vs peers 33% (aligned effect
+    ≈ +13pp), then post-validation seasons move target/peers."""
+    db = _seed_league(
+        tmp_path, "eng.1", seasons=["2023"], draw_pct=20, season_size=380
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path, peer, seasons=["2023"], draw_pct=33, season_size=380
+        )
+    registry = _registry_with_lesson(
+        tmp_path, _less_relative_lesson(lesson_id, "eng.1")
+    )
+    t1 = "2024-06-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(db), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED", report["results"][0]
+    artifact = json.loads(
+        (
+            tmp_path / "registry" / "validations" / lesson_id / "V001.json"
+        ).read_text()
+    )
+    ref = artifact["stats"]["drift_reference"]
+    assert ref["metric"] == "relative_rate_effect"
+    # direction-aligned effect: peers 33% − target 20% ≈ +13pp
+    assert ref["raw_estimate"] == pytest.approx(0.13, abs=0.02)
+    _seed_league(
+        tmp_path,
+        "eng.1",
+        seasons=["2025"],
+        draw_pct=post_target_draw_pct,
+        season_size=380,
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path,
+            peer,
+            seasons=["2025"],
+            draw_pct=post_peer_draw_pct,
+            season_size=380,
+        )
+    return registry, db
+
+
+def test_targeted_less_relative_drift_convergence_stale(
+    tmp_path: Path,
+) -> None:
+    """P1-a: for a direction="less" relative lesson the aligned
+    effect (baseline − rate) COLLAPSES (and reverses) when the
+    target converges with — and crosses — the comparator;
+    scan_drift must mark it stale.
+    The old original-direction branch tested the upper side
+    (mean > ref_hi) after alignment and missed the collapse."""
+    from trader.lessons.service import scan_drift
+
+    registry, db = _less_relative_fixture(
+        tmp_path,
+        "L460",
+        post_target_draw_pct=40,
+        post_peer_draw_pct=33,
+    )
+    later = "2025-12-01T00:00:00+00:00"
+    report = scan_drift(registry, _ctx(db), now=later)
+    assert report["marked_stale"] == ["L460"], report["results"]
+    result = [r for r in report["results"] if r["lesson_id"] == "L460"][0]
+    assert result["metric"] == "relative_rate_effect"
+    entry = _entry(registry, "L460", now=later)
+    assert entry["freshness_status"] == FreshnessStatus.STALE.value
+    assert entry["usable_as_evolution_evidence"] is False
+
+
+def test_targeted_less_relative_stable_margin_fresh(tmp_path: Path) -> None:
+    """P1-a negative control: the aligned margin stays ≈ +13pp
+    (target 20%, peers 33%) → no drift, lesson remains fresh."""
+    from trader.lessons.service import scan_drift
+
+    registry, db = _less_relative_fixture(
+        tmp_path,
+        "L461",
+        post_target_draw_pct=20,
+        post_peer_draw_pct=33,
+    )
+    later = "2025-12-01T00:00:00+00:00"
+    report = scan_drift(registry, _ctx(db), now=later)
+    assert report["marked_stale"] == [], report["results"]
+    entry = _entry(registry, "L461", now=later)
+    assert entry["freshness_status"] == FreshnessStatus.FRESH.value
+
+
+def test_targeted_discovery_window_excluded_v001_v002(tmp_path: Path) -> None:
+    """P1-b ①②③: a lesson with an explicit discovery window over the
+    2023 season is NOT poisoned INCONCLUSIVE — the 2023 rows are
+    excluded from the eligible population and V001 validates on the
+    independent 2024 evidence; V002 later consumes the NEW 2025
+    post-discovery data while still excluding the same 2023 rows."""
+    from trader.lessons.lifecycle import run_lesson_lifecycle
+
+    db = _seed_league(
+        tmp_path,
+        "eng.1",
+        seasons=["2023", "2024"],
+        draw_pct=33,
+        season_sizes={"2023": 140, "2024": 380},
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path,
+            peer,
+            seasons=["2023", "2024"],
+            draw_pct=24,
+            season_sizes={"2023": 100, "2024": 380},
+        )
+    windowed = _rate_lesson("L462", "eng.1").model_copy(
+        update={
+            "discovery": Discovery(
+                source="test",
+                cutoff=CUTOFF,
+                # covers every 2023-season kickoff (Oct 2023)
+                discovery_window=(
+                    "2023-01-01T00:00:00+00:00",
+                    "2024-01-01T00:00:00+00:00",
+                ),
+            )
+        }
+    )
+    registry = _registry_with_lesson(tmp_path, windowed)
+
+    # ① independent (post-window) 2024 evidence → SUPPORTED
+    t1 = "2025-01-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(db), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED", report["results"][0]
+
+    # ② V001 artifact: the 2023 discovery rows are excluded and the
+    # validation/holdout blocks contain zero in-window samples
+    v1 = json.loads(
+        (registry.root / "validations" / "L462" / "V001.json").read_text()
+    )
+    assert v1["stats"]["aux"]["discovery_window_excluded"] == 140
+    assert v1["stats"]["aux"]["n_total_observed"] == 380
+    we = "2024-01-01T00:00:00+00:00"
+    assert v1["stats"]["windows"]["validation"][0] >= we
+    assert v1["stats"]["windows"]["holdout"][0] >= we
+
+    # ③ T3: new 2025 season lands; V002 consumes the post-discovery
+    # data (counts grow) while still excluding the same 2023 rows
+    _seed_league(
+        tmp_path, "eng.1", seasons=["2025"], draw_pct=33, season_size=380
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path, peer, seasons=["2025"], draw_pct=24, season_size=380
+        )
+    later = "2025-11-15T00:00:00+00:00"
+    lifecycle = run_lesson_lifecycle(registry.root, _ctx(db), now=later)
+    v2 = [
+        r
+        for r in lifecycle["steps"]["validate_due"]["results"]
+        if r["lesson_id"] == "L462"
+    ][0]
+    assert v2["validation_id"] == "V002"
+    assert v2["gate"] == "SUPPORTED", v2
+    v2_artifact = json.loads(
+        (registry.root / "validations" / "L462" / "V002.json").read_text()
+    )
+    assert v2_artifact["stats"]["aux"]["discovery_window_excluded"] == 140
+    assert v2_artifact["stats"]["aux"]["n_total_observed"] == 760
+    assert v2_artifact["stats"]["windows"]["validation"][1] >= "2025-01-01"
+    assert v2_artifact["stats"]["windows"]["validation"][0] >= we
