@@ -139,6 +139,61 @@ class TestConformanceScoring:
         )
         assert artifact is None  # fail closed
 
+    def test_corrupt_db_row_not_masked_by_registered_config_version(
+        self, tmp_path: Path
+    ) -> None:
+        """Regression (9467b02): a DB row with corrupt/missing params must
+        NOT fall back to a same-version definition registered in config.toml.
+        The config fallback is only for candidates absent from the DB;
+        a present-but-unusable DB row must fail closed — otherwise the
+        registered shadow parameters silently replace the candidate's own."""
+        import sqlite3
+
+        from scripts.run_candidate_eval import produce_candidate_eval_run
+
+        db_path = tmp_path / "trader.db"
+        _make_fixture_db(db_path)  # valid table shell…
+        # …then corrupt the 1.2.0 row's parameters_json
+        conn = sqlite3.connect(db_path)
+        conn.execute(
+            "UPDATE strategy_definitions SET parameters_json='{not-json' "
+            "WHERE version='1.2.0'"
+        )
+        conn.commit()
+        conn.close()
+
+        # config.toml registers shadow v1.2.0 (evo-20260912-001) — the
+        # producer must still refuse instead of substituting those params.
+        artifact = produce_candidate_eval_run(
+            db_path, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        assert artifact is None  # fail closed — config must not mask DB row
+
+    def test_config_fallback_still_used_when_db_row_absent(
+        self, tmp_path: Path
+    ) -> None:
+        """The fallback remains legitimate when the DB has NO row at all:
+        a version registered only in config.toml still evaluates."""
+        from trader.config import load_config
+        from scripts.run_candidate_eval import produce_candidate_eval_run
+
+        repo_config = load_config("config.toml")
+        if not any(
+            d.key == "football_1x2_bounded_loss" and d.version == "1.2.0"
+            for d in repo_config.strategies
+        ):
+            pytest.skip("repo config no longer registers bounded_loss v1.2.0")
+
+        db_path = tmp_path / "trader.db"
+        _make_fixture_db(db_path, version="0.9.9")  # different version row
+
+        artifact = produce_candidate_eval_run(
+            db_path, "football_1x2_bounded_loss", "1.2.0",
+            config_path="config.toml",
+        )
+        assert artifact is not None  # 1.2.0 from config, row absent from DB
+
     def test_different_parameters_produce_different_outputs(
         self, tmp_path: Path
     ) -> None:

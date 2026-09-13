@@ -65,31 +65,37 @@ def test_auto_trading_rejects_inverted_trade_limits() -> None:
 def test_default_config_has_one_live_strategy_version() -> None:
     config = load_config(PROJECT_ROOT / "config.toml")
 
-    assert [
-        (definition.key, definition.version, definition.lifecycle)
-        for definition in config.strategies
-    ] == [
-        (
-            "football_1x2_coverage",
-            "1.0.0",
-            StrategyLifecycle.LIVE,
-        ),
-        (
-            "football_1x2_bounded_loss",
-            "1.0.0",
-            StrategyLifecycle.RETIRED,
-        ),
-        (
-            "football_1x2_bounded_loss",
-            "1.1.0",
-            StrategyLifecycle.RETIRED,
-        ),
-        (
-            "football_1x2_bounded_loss",
-            "1.1.1",
-            StrategyLifecycle.LIVE,
-        ),
-    ]
+    # Production config may legitimately register shadow/retired versions
+    # (e.g. shadow v1.2.0 — evo-20260912-001). The invariant that matters:
+    # every strategy key has EXACTLY ONE lifecycle=live version (trade
+    # authority must never be split across two live versions of a key).
+    live_by_key: dict[str, list[str]] = {}
+    for definition in config.strategies:
+        if definition.lifecycle is StrategyLifecycle.LIVE:
+            live_by_key.setdefault(definition.key, []).append(definition.version)
+
+    assert live_by_key == {
+        "football_1x2_coverage": ["1.0.0"],
+        "football_1x2_bounded_loss": ["1.1.1"],
+    }
+    # Every registered key must have exactly one live version.
+    for key in {d.key for d in config.strategies}:
+        assert len(live_by_key.get(key, [])) == 1, (
+            f"strategy '{key}' must have exactly one live version, "
+            f"got {live_by_key.get(key)}"
+        )
+
+    # Shadow registrations, when present, must be shadow-lifecycle only
+    # (never live) and versioned strictly above the live version.
+    for definition in config.strategies:
+        if definition.lifecycle is StrategyLifecycle.SHADOW:
+            key_live = live_by_key[definition.key][0]
+            assert tuple(int(p) for p in definition.version.split(".")) > tuple(
+                int(p) for p in key_live.split(".")
+            ), (
+                f"shadow {definition.key} v{definition.version} must be newer "
+                f"than live v{key_live}"
+            )
 
 
 def test_app_config_rejects_two_live_versions_for_same_strategy_key() -> None:

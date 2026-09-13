@@ -450,6 +450,29 @@ def _load_definition_from_db(
         conn.close()
 
 
+def _db_row_exists(db_path: Path, strategy_key: str, version: str) -> bool:
+    """True when a strategy_definitions row exists for the candidate.
+
+    Distinguishes "candidate not registered in DB" (config fallback is a
+    legitimate resolution) from "candidate row exists but its parameters
+    are unusable" (must fail closed — config must never silently mask a
+    corrupt or incomplete DB row).
+    """
+    if not db_path.exists():
+        return False
+    conn = sqlite3.connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT 1 FROM strategy_definitions WHERE strategy_key=? AND version=?",
+            (strategy_key, version),
+        ).fetchone()
+        return row is not None
+    except sqlite3.Error:
+        return False
+    finally:
+        conn.close()
+
+
 def _load_definition_from_config(
     config_path: str, strategy_key: str, version: str
 ) -> StrategyDefinitionConfig | None:
@@ -479,9 +502,14 @@ def produce_candidate_eval_run(
 
     Candidate parameters from DB directly drive build_versioned_candidate().
     """
-    # Try DB first, then config
+    # Try DB first, then config. A present-but-invalid DB row (corrupt
+    # JSON, non-dict parameters, missing required params) must FAIL CLOSED:
+    # falling through to config.toml would silently substitute registered
+    # shadow parameters for the candidate's own broken ones.
     definition = _load_definition_from_db(db_path, strategy_key, candidate_version)
     if definition is None:
+        if _db_row_exists(db_path, strategy_key, candidate_version):
+            return None  # fail closed — DB row present but unusable
         definition = _load_definition_from_config(config_path, strategy_key, candidate_version)
     if definition is None:
         return None  # fail closed
