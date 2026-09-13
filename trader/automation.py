@@ -1592,6 +1592,59 @@ def validate_t2_claim_token(
     return False
 
 
+def renew_t2_claim_lease(
+    operations: OperationsStorage,
+    *,
+    workflow_id: str,
+    market_id: str,
+    claim_token: str | None,
+    now: datetime,
+    lease: timedelta | None = None,
+) -> bool:
+    """Issue #198: lease heartbeat renewal for a live dispatcher claim.
+
+    A candidate-scoped ``daily-run`` (source=automation + market) invoked
+    by the worker that still holds a matching claim token atomically
+    extends ``lease_expires_at = now + lease`` via CAS — the UPDATE only
+    lands when the durable row is still ``running`` under the EXACT
+    ``claimed_at`` stamp carried by this worker's token. This keeps long
+    multi-stage worker flows (research → rerun → auto-execute) inside
+    their lease so ``reconcile_t2_occurrences`` never rearms a live row
+    mid-flight (the #198 "claim ownership lost before auto execution"
+    failure mode).
+
+    Fail-closed semantics are unchanged: a missing/malformed token, a
+    row reclaimed by a newer worker, a rearmed ``scheduled`` row, or a
+    terminal row all fail the CAS and return ``False`` — the caller
+    continues under the pre-existing (unrenewed) lease and the #127 R4
+    fence (:func:`validate_t2_claim_token`) still rejects stale/stale-
+    stamp tokens exactly as before. This helper NEVER changes row
+    status, ``claimed_at``, or ``claim_count`` — it only touches
+    ``lease_expires_at`` of a still-live claim it can prove it owns.
+    """
+    if not claim_token:
+        return False
+    parts = claim_token.split(":", 1)
+    if len(parts) != 2 or not parts[0] or not parts[1]:
+        return False
+    run_id, claimed_at = parts
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(UTC)
+    lease = lease or timedelta(minutes=T2_DISPATCH_LEASE_MINUTES)
+    with operations.storage.transaction() as conn:
+        updated = conn.execute(
+            """
+            UPDATE automation_runs
+            SET lease_expires_at = ?
+            WHERE id = ? AND workflow_id = ? AND scope_key = ?
+              AND status = 'running' AND claimed_at = ?
+            """,
+            (_utc_stamp(now + lease), run_id, workflow_id, market_id, claimed_at),
+        ).rowcount
+    return updated == 1
+
+
 def t2_tail_allows_tokenless_finalize(
     operations: OperationsStorage,
     *,
