@@ -257,6 +257,33 @@ class TestFinalizeRelayVerification:
         assert any("PLAN_PACKET_DIGEST_MISSING" in e for e in errors)
         assert not all(r.all_succeeded for r in results)
 
+    def test_empty_spawn_list_is_fail_closed_not_silent_skip(self, tmp_path):
+        # Review P2-1 regression: empty spawn must NOT silently disable the
+        # digest verification (fail-open edge).
+        case = _make_case()
+        entry = _plan_entry(case)
+        entry["spawn"] = []
+        _, results, errors = finalize_from_plan(
+            {"cases": [entry]}, [], bench_root=tmp_path, cases={case["id"]: case}
+        )
+        assert any("empty spawn list" in e for e in errors)
+        assert not all(r.all_succeeded for r in results)
+
+    def test_inconsistent_spawn_digests_rejected(self, tmp_path):
+        # Review P3-1 regression: judge-a/judge-b plan packets must carry
+        # the SAME digest; disagreement is a plan integrity error.
+        case = _make_case()
+        entry = _plan_entry(case)
+        entry["spawn"][1]["blind_packet_md"] = entry["spawn"][1]["blind_packet_md"].replace(
+            extract_packet_digest(entry["spawn"][1]["blind_packet_md"]),
+            "sha256:" + "e" * 64,
+        )
+        _, results, errors = finalize_from_plan(
+            {"cases": [entry]}, [], bench_root=tmp_path, cases={case["id"]: case}
+        )
+        assert any("PLAN_PACKET_DIGEST_INCONSISTENT" in e for e in errors)
+        assert not all(r.all_succeeded for r in results)
+
     def test_clean_relay_passes(self, tmp_path):
         case = _make_case()
         cutoff = "2026-09-12T00:00:00Z"
@@ -283,18 +310,27 @@ class TestFinalizeRelayVerification:
 # 5. Spawn audit
 # ---------------------------------------------------------------------------
 
-def _write_trajectory(root: Path, agent: str, session_id: str, *, delivery=False):
+def _write_trajectory(root: Path, agent: str, session_id: str, *, delivery=False,
+                      file_name: str | None = None):
+    """Write a fake trajectory. Mirrors real OpenClaw naming: the FILE is
+    named by traceId (NOT the subagent uuid); the sessionKey inside the
+    events carries the subagent uuid (independent-review P1-1)."""
     d = root / agent / "sessions"
     d.mkdir(parents=True, exist_ok=True)
     events = [
-        {"type": "session.started", "data": {}},
+        {
+            "type": "session.started",
+            "sessionKey": f"agent:{agent}:subagent:{session_id}",
+            "data": {},
+        },
         {"type": "turn.completed", "data": {
             "messagingToolSentTargets": ["discord:123"] if delivery else [],
             "messagingToolSentMediaUrls": [],
         }},
         {"type": "session.ended", "data": {"status": "success"}},
     ]
-    (d / f"{session_id}.trajectory.jsonl").write_text(
+    name = file_name or ("trace-" + session_id[:8] + "-deadbeef.trajectory.jsonl")
+    (d / name).write_text(
         "\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8"
     )
 
@@ -325,6 +361,9 @@ class TestAuditJudgeSpawns:
         assert any("CHANNEL_DELIVERY_DETECTED" in v for v in report["entries"][0]["violations"])
 
     def test_missing_session_log_fails(self, tmp_path):
+        # Real-world shape: files named by traceId, sessionKey only inside
+        # content. A session_key with no matching content → SESSION_LOG_MISSING.
+        _write_trajectory(tmp_path, "polymarket-judge-a", "1111-aaaa")
         report = audit_collected_inputs(
             tmp_path,
             [{"case_id": "c1", "judge_id": "judge-a",
@@ -332,6 +371,21 @@ class TestAuditJudgeSpawns:
         )
         assert report["ok"] is False
         assert any("SESSION_LOG_MISSING" in v for v in report["entries"][0]["violations"])
+
+    def test_scan_resolves_by_content_not_filename(self, tmp_path):
+        # P1-1 regression: filename bears no relation to the subagent uuid;
+        # resolution must succeed via sessionKey content scan.
+        _write_trajectory(
+            tmp_path, "polymarket-judge-a", "42ba17d5-b13e-412d-b68d-60ca51bfff6a",
+            file_name="fccb3b33-b23c-4a7f-90f1-dbbe63a7cca1.trajectory.jsonl",
+        )
+        report = audit_collected_inputs(
+            tmp_path,
+            [{"case_id": "c1", "judge_id": "judge-a",
+              "provenance": {
+                  "session_key": "agent:polymarket-judge-a:subagent:42ba17d5-b13e-412d-b68d-60ca51bfff6a"}}],
+        )
+        assert report["ok"] is True
 
     def test_non_subagent_session_key_fails(self, tmp_path):
         report = audit_collected_inputs(

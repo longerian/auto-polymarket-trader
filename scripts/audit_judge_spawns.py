@@ -44,18 +44,36 @@ if str(PROJECT_ROOT) not in sys.path:
 DEFAULT_AGENTS_ROOT = Path.home() / ".openclaw" / "agents"
 
 # session_key shape: agent:<agent-id>:subagent:<session-id>
-_SESSION_KEY_RE = re.compile(r"^agent:(?P<agent>[^:]+):subagent:(?P<session>[0-9a-fA-F-]+)$")
+_SESSION_KEY_RE = re.compile(r"^agent:(?P<agent>[^:]+):subagent:[0-9a-fA-F-]+$")
 _TRAJECTORY_SUFFIX = ".trajectory.jsonl"
 
 
-def _session_files(agents_root: Path, session_key: str) -> tuple[Path, Path] | None:
-    """Resolve (agent sessions dir, trajectory file) for a session key."""
+def _find_trajectory(agents_root: Path, session_key: str) -> Path | None:
+    """Resolve the trajectory file for a session key by content scan.
+
+    OpenClaw names trajectory files by traceId, NOT by the sub-agent id in
+    the session_key (verified against real data: 0/153 filename matches),
+    so filename-based resolution is useless.  Instead, scan the agent's
+    sessions directory for the trajectory whose events carry this exact
+    ``sessionKey``.  First match wins; returns ``None`` when not found.
+    """
     match = _SESSION_KEY_RE.match(session_key)
     if not match:
         return None
     sessions_dir = agents_root / match.group("agent") / "sessions"
-    trajectory = sessions_dir / (match.group("session") + _TRAJECTORY_SUFFIX)
-    return sessions_dir, trajectory
+    if not sessions_dir.is_dir():
+        return None
+    # Tolerate both compact ("sessionKey":"k" — real OpenClaw logs) and
+    # default ("sessionKey": "k" — json.dumps defaults) JSON separators.
+    needle = session_key
+    for candidate in sorted(sessions_dir.glob("*" + _TRAJECTORY_SUFFIX)):
+        try:
+            text = candidate.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if f'"sessionKey":"{needle}"' in text or f'"sessionKey": "{needle}"' in text:
+            return candidate
+    return None
 
 
 def audit_session(
@@ -64,8 +82,8 @@ def audit_session(
     run_id: str | None,
 ) -> dict[str, Any]:
     """Audit one judge sub-agent session from its trajectory log."""
-    resolved = _session_files(agents_root, session_key)
-    if resolved is None:
+    resolved = _find_trajectory(agents_root, session_key)
+    if _SESSION_KEY_RE.match(session_key) is None:
         return {
             "session_key": session_key,
             "ok": False,
@@ -74,12 +92,13 @@ def audit_session(
                 "match agent:<id>:subagent:<uuid> (channel/thread binding?)"
             ],
         }
-    _, trajectory = resolved
-    if not trajectory.exists():
+    trajectory = resolved
+    if trajectory is None:
         return {
             "session_key": session_key,
             "ok": False,
-            "violations": [f"SESSION_LOG_MISSING: {trajectory} not found"],
+            "violations": ["SESSION_LOG_MISSING: no trajectory event-file carries "
+                            "this sessionKey under the agent's sessions dir"],
         }
 
     violations: list[str] = []

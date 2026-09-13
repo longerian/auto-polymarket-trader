@@ -694,6 +694,14 @@ def compute_blind_packet_digest(blind: dict[str, Any]) -> str:
     Computed over ``json.dumps(blind, ensure_ascii=False, indent=2)`` — the
     exact serialization embedded in the packet's ```json block — so the
     digest is a pure function of the hindsight-stripped payload.
+
+    Known limitation (independent review P2-2, Issue #195): the digest echo
+    verifies that the packet HEADER line survived the relay intact.  It
+    catches the observed corruption family (truncation/splicing/header
+    loss) but does NOT prove the packet BODY was relayed byte-perfect — a
+    hypothetical relay that damages only the body while preserving the
+    header line would still pass.  Cheap body anchors (e.g. judge-echoed
+    evidence count) can be layered on later if #142 incidents recur.
     """
     payload = json.dumps(blind, ensure_ascii=False, indent=2)
     return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
