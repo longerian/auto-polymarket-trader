@@ -27,6 +27,24 @@ from trader.football.providers.understat import (  # noqa: E402
 )
 
 
+_ALL_PROXY_ENV_KEYS = (
+    "AGENT_BROWSER_PROXY",
+    "https_proxy",
+    "HTTPS_PROXY",
+    "http_proxy",
+    "HTTP_PROXY",
+    "ALL_PROXY",
+    "all_proxy",
+)
+
+
+def _clear_proxy_env(monkeypatch):
+    """Issue #213: ambient proxy vars leak into resolver tests — clear
+    every recognized key so assertions are environment-independent."""
+    for key in _ALL_PROXY_ENV_KEYS:
+        monkeypatch.delenv(key, raising=False)
+
+
 def test_normalize_strips_url_form_and_trailing_slash():
     assert (
         _normalize_proxy_value("http://127.0.0.1:7897/")
@@ -59,6 +77,7 @@ def test_normalize_case_and_socks5h_and_shape():
 
 
 def test_resolve_env_priority(monkeypatch):
+    _clear_proxy_env(monkeypatch)
     monkeypatch.setenv("AGENT_BROWSER_PROXY", "http://10.0.0.1:8080/")
     monkeypatch.setenv("https_proxy", "http://10.0.0.2:8080")
     assert _resolve_browser_proxy() == "http://10.0.0.1:8080"
@@ -67,6 +86,7 @@ def test_resolve_env_priority(monkeypatch):
 
 
 def test_resolve_lowercase_wins_over_uppercase_and_http_fallback(monkeypatch):
+    _clear_proxy_env(monkeypatch)
     # review P2-1: uppercase forms recognized; lowercase preferred
     monkeypatch.setenv("HTTPS_PROXY", "http://10.0.0.3:8080")
     monkeypatch.setenv("HTTP_PROXY", "http://10.0.0.4:8080")
@@ -85,8 +105,7 @@ def test_no_gsettings_fallback_direct_by_default(monkeypatch):
     import trader.football.providers.understat as mod
 
     assert not hasattr(mod, "_gsettings_manual_proxy")
-    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
-        monkeypatch.delenv(key, raising=False)
+    _clear_proxy_env(monkeypatch)
     assert _resolve_browser_proxy() is None
 
 
@@ -157,8 +176,7 @@ def test_runner_forces_direct_when_no_proxy_resolvable(monkeypatch):
     """Issue #207 ruling: default is DIRECT — inject --proxy-bypass * to
     deterministically override the inherited GNOME manual proxy."""
     mod, captured = _fake_runner_env(monkeypatch)
-    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
-        monkeypatch.delenv(key, raising=False)
+    _clear_proxy_env(monkeypatch)
     mod.default_browser_runner(["open", "https://understat.com/"])
     cmd = captured["cmd"]
     assert cmd[2:5] == ["--proxy-bypass", "*", "https://understat.com/"]
@@ -173,9 +191,51 @@ def test_runner_never_duplicates_or_double_bypass(monkeypatch):
     assert captured["cmd"].count("--proxy") == 1
     assert "--proxy-bypass" not in captured["cmd"]
     # caller-supplied --proxy-bypass is never duplicated
-    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
-        monkeypatch.delenv(key, raising=False)
+    _clear_proxy_env(monkeypatch)
     mod.default_browser_runner(
         ["open", "--proxy-bypass", "internal", "https://understat.com/"]
     )
     assert captured["cmd"].count("--proxy-bypass") == 1
+
+
+def test_fetch_understat_waits_for_dates_data_and_fails_closed(monkeypatch):
+    """Issue #213: open->eval races the page JS that defines datesData
+    (3-5s render delay observed). The fetch must retry the stringify
+    eval until the variable is defined, and fail closed when never."""
+    import json
+
+    import pytest
+
+    import trader.football.providers.understat as mod
+    from trader.football.providers.base import ProviderFetchError
+
+    calls = []
+
+    def fake_runner(argv):
+        calls.append(list(argv))
+        if argv[0] == "open":
+            return "ok"
+        # stringify eval: undefined for the first 2 attempts, then payload
+        attempt = sum(1 for c in calls if c[:2] == ["eval", "JSON.stringify(window.datesData)"])
+        if attempt <= 2:
+            return "undefined"
+        return json.dumps(
+            [{"id": "1", "h": {"title": "A"}, "a": {"title": "B"},
+              "datetime": "2026-09-13 12:00:00", "isResult": False}]
+        )
+
+    monkeypatch.setattr(mod, "DATES_DATA_POLL_INTERVAL_S", 0.0)
+    payload = mod.fetch_understat_dates_data("EPL", 2026, runner=fake_runner)
+    assert json.loads(payload)[0]["id"] == "1"
+    # retried: at least 3 stringify attempts happened
+    assert sum(1 for c in calls if c[:2] == ["eval", "JSON.stringify(window.datesData)"]) >= 3
+
+    # never defined -> fail closed after bounded wait
+    def never_runner(argv):
+        if argv[0] == "open":
+            return "ok"
+        return "undefined"
+
+    monkeypatch.setattr(mod, "DATES_DATA_WAIT_TIMEOUT_S", 0.0)
+    with pytest.raises(ProviderFetchError, match="missing/undefined"):
+        mod.fetch_understat_dates_data("EPL", 2026, runner=never_runner)
