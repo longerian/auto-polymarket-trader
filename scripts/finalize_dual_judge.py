@@ -50,6 +50,8 @@ from trader.dual_judge import (  # noqa: E402
     persist_adjudication,
     persist_judge_results,
     run_dual_judge_offline,
+    verify_collected_judge_input,
+    verify_plan_packets,
 )
 from trader.dual_judge_delivery import compose_delivery  # noqa: E402
 
@@ -81,13 +83,25 @@ def finalize_from_plan(
     Returns (delivery_bundle, results, per_case_errors).
     """
     # Index collected outputs per case for deterministic lookup.
+    # Issue #195: hard re-verification of the collected inputs — mapping
+    # fields (case_id/judge_id) must match the authoritative plan, and any
+    # relayed attachment_md must be structurally valid and byte-identical
+    # to the plan's blind_packet_md.  Violations fail-close the case as
+    # UNJUDGEABLE (no persist, no completion), mirroring the prepare-side
+    # packet integrity gate for the LLM relay hop.
     by_case: dict[str, dict[str, dict[str, Any]]] = {}
+    relay_blockers: dict[str, list[str]] = {}
     for item in judge_inputs:
         if not isinstance(item, dict):
             continue
         case_id = str(item.get("case_id", ""))
         judge_id = str(item.get("judge_id", ""))
-        by_case.setdefault(case_id, {})[judge_id] = item
+        slot = by_case.setdefault(case_id, {})
+        if judge_id in slot:
+            relay_blockers.setdefault(case_id, []).append(
+                f"duplicate collected input for judge {judge_id!r}"
+            )
+        slot[judge_id] = item
 
     results: list[DualJudgeResult] = []
     case_meta: dict[str, dict[str, Any]] = {}
@@ -117,6 +131,38 @@ def finalize_from_plan(
             )
             per_case_errors.append(
                 f"{case_id}: missing private case payload (re-run prepare)")
+            continue
+
+        # Issue #195 (1): collected-input hard re-verification.  Structural
+        # mapping + relayed-attachment byte-equality against the plan.
+        # Defense-in-depth: also re-run the packet gate on the plan itself.
+        relay_reasons = list(relay_blockers.get(case_id, []))
+        try:
+            verify_plan_packets(entry)
+        except ValueError as exc:
+            relay_reasons.append(str(exc))
+        for jid in judge_ids:
+            item = collected.get(jid) if isinstance(collected, dict) else None
+            if item is None:
+                continue
+            try:
+                verify_collected_judge_input(item, plan_case=entry)
+            except ValueError as exc:
+                relay_reasons.append(str(exc))
+        if relay_reasons:
+            results.append(
+                DualJudgeResult(
+                    case_id=case_id,
+                    decisions=(),
+                    silver=[],
+                    review=[],
+                    errors=tuple(relay_reasons),
+                )
+            )
+            per_case_errors.append(
+                f"{case_id}: UNJUDGEABLE collected-input re-verification "
+                "failed: " + "; ".join(relay_reasons)
+            )
             continue
 
         # Missing judge outputs → error entry (keep retryable; never mark

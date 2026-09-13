@@ -709,6 +709,106 @@ def validate_blind_packet_md(
         raise ValueError("UNJUDGEABLE_PACKET_INTEGRITY: " + "; ".join(reasons))
 
 
+def verify_plan_packets(plan_case: dict[str, Any]) -> None:
+    """Issue #195 defense-in-depth: re-validate the plan's own packets.
+
+    prepare already gates every packet, but finalize re-runs the same
+    structural gate on the authoritative plan text so a stale/hand-edited
+    plan can never reach adjudication either.
+
+    Raises ``ValueError`` (``UNJUDGEABLE_PACKET_INTEGRITY:`` prefix) on any
+    violation.
+    """
+    cutoff_at = str(plan_case.get("cutoff_at", ""))
+    for spawn_entry in plan_case.get("spawn", []):
+        validate_blind_packet_md(
+            str(spawn_entry.get("blind_packet_md", "")),
+            case_id=str(plan_case.get("case_id", "")),
+            judge_id=str(spawn_entry.get("judge_id", "")),
+            cutoff_at=cutoff_at,
+        )
+
+
+def verify_collected_judge_input(
+    item: Any, *, plan_case: dict[str, Any]
+) -> None:
+    """Issue #195: finalize-side hard re-verification of a collected input.
+
+    The 2026-09-12 #evolve spam incident showed the orchestrator LLM can
+    corrupt a blind packet while relaying it into ``sessions_spawn``
+    attachments.  prepare only gates its own output; this function gates
+    the *collected* side: the mapping fields (case_id/judge_id) must match
+    the authoritative plan entry, and — when the orchestrator reports the
+    attachment it actually relayed (``attachment_md``, top-level or under
+    ``provenance``) — that text must pass the same structural gate AND be
+    byte-identical to the plan's ``blind_packet_md``.
+
+    Any violation raises ``ValueError`` with a stable
+    ``UNJUDGEABLE_COLLECTED_INPUT:`` prefix → finalize fail-closes the case
+    (UNJUDGEABLE, no persist, no completion).
+    """
+    case_id = str(plan_case.get("case_id", ""))
+    reasons: list[str] = []
+
+    if not isinstance(item, dict):
+        raise ValueError("UNJUDGEABLE_COLLECTED_INPUT: input item is not an object")
+
+    item_case = item.get("case_id")
+    if not isinstance(item_case, str) or not item_case:
+        reasons.append(f"case_id missing/not a string: {item_case!r}")
+    elif item_case != case_id:
+        reasons.append(f"case_id mismatch: expected {case_id!r}, got {item_case!r}")
+
+    item_judge = item.get("judge_id")
+    plan_judges = [
+        str(j) for j in plan_case.get("judge_ids", ("judge-a", "judge-b"))
+    ]
+    if not isinstance(item_judge, str) or not item_judge:
+        reasons.append(f"judge_id missing/not a string: {item_judge!r}")
+    elif item_judge not in plan_judges:
+        reasons.append(
+            f"judge_id {item_judge!r} not in plan judge_ids {plan_judges}"
+        )
+
+    attachment = item.get("attachment_md")
+    if attachment is None:
+        prov = item.get("provenance")
+        attachment = prov.get("attachment_md") if isinstance(prov, dict) else None
+
+    if attachment is not None:
+        if not isinstance(attachment, str) or not attachment.strip():
+            reasons.append(
+                "attachment_md present but empty/not a string "
+                "(orchestrator must relay the verbatim attachment or omit "
+                "the field)"
+            )
+        else:
+            if item_judge in plan_judges and item_case == case_id:
+                try:
+                    validate_blind_packet_md(
+                        attachment,
+                        case_id=case_id,
+                        judge_id=item_judge,
+                        cutoff_at=str(plan_case.get("cutoff_at", "")),
+                    )
+                except ValueError as exc:
+                    reasons.append(f"attachment structural gate: {exc}")
+                plan_md = ""
+                for spawn_entry in plan_case.get("spawn", []):
+                    if str(spawn_entry.get("judge_id")) == item_judge:
+                        plan_md = str(spawn_entry.get("blind_packet_md", ""))
+                        break
+                if attachment != plan_md:
+                    reasons.append(
+                        "ATTACHMENT_MISMATCH: relayed attachment_md is not "
+                        "byte-identical to the authoritative plan "
+                        "blind_packet_md for this judge"
+                    )
+
+    if reasons:
+        raise ValueError("UNJUDGEABLE_COLLECTED_INPUT: " + "; ".join(reasons))
+
+
 def format_blind_packet_for_prompt(
     case: dict[str, Any], cutoff_at: str, judge_id: str
 ) -> str:

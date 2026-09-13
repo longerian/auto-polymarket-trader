@@ -72,10 +72,15 @@
   - **Step 2 — spawn（LLM 唯一动态职责）**：对 plan 中每个 READY case，用 `sessions_spawn` 逐条 spawn 两个 isolated judge subagent（`agentId: "polymarket-judge-a"` / `agentId: "polymarket-judge-b"`，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter），每个收到相同的 blind packet：
     b2. **Blind packet 传递契约（强制，2026-09-07 修复 #142 故障形态二）**：blind packet 内容必须通过 `sessions_spawn` 的 `attachments` 参数（`[{name: "blind-packet.md", content: <plan 里 blind_packet_md 全文>}]`）直接内联传给 judge subagent，task 消息中同时附上 packet 全文。**禁止任何磁盘路径中转**（包括但不限于 `/tmp/tmp-blind*.md`、workspace 路径、repo 内文件路径）——judge agent 的 tools policy 禁 exec/read，无法主动读文件；且 /tmp 不跨会话/沙箱共享（2026-09-06 run 双 judge 读取失败根因），spawn 前写盘即等于传空气。spawn 前必须自检 attachments 非空且 content 含 evidence 条目，空 packet 走 a2 fail-closed 不 spawn（prepare 已剔除空 packet，此处为执行侧兜底）
     a2. **零保留 evidence 门控（fail-closed）**：blind packet 过滤后 evidence 为空的 case 是 UNJUDGEABLE——不 spawn、不重试，reason 已由 prepare 记入 plan 的 unjudgeable 列表（Python `run_dual_judge_offline` 在 finalize 侧同样强制）
-    - **Judge identity binding**：judge_id 由 plan / judge agent id 外部指定，不允许 model 自由设定；judge 输出按 case 归拢为 inputs（每条：case_id、judge_id、output、provenance{session_key/run_id/model}，provenance 取自 spawn 的 session/run 元数据，非模型自报）
+    - **Judge identity binding**：judge_id 由 plan / judge agent id 外部指定，不允许 model 自由设定；judge 输出按 case 归拢为 inputs（每条：case_id、judge_id、output、provenance{session_key/run_id/model}，provenance 取自 spawn 的 session/run 元数据，非模型自报）；每条 input 必须附带 `attachment_md`：实际发送给该 judge 的附件全文逐字副本（Issue #195）——finalize 会将其与 plan 权威 blind_packet_md 做结构校验 + 逐字节比对，不一致即 UNJUDGEABLE fail-closed，该 case 不入库不标记完成。禁止凭记忆重述/摘要 attachment_md，只允许原样转抄
     - **Judge spawn 投递闸门（2026-09-12 #evolve 刷屏事故，最高优先级强制）**：judge subagent 一律 `mode:"run"` spawn，**禁止 `thread:true` / 任何频道绑定投递**（judge 会话不是频道参与者，它的 transcript 绝不允许流进任何 Discord 频道）；judge 的退化输出/重复片段/读取失败重试过程**全部静默丢弃**，编排器不得转发、不得摘要、不得逐条复述任何 judge 中间产物。本 run 最终投递到频道的消息只有两类：① finalize CLI stdout 的 delivery bundle（composer 渲染）② 本 run 自己的状态汇总；出现多条连发、内容含 `【turns` / 重复 `(略)` / judge 推理链片段时，立即停止发送并收口为一条错误摘要。
   - **Step 3 — finalize（确定性）**：
     .venv/bin/python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
+
+    finalize 现含 Issue #195 硬回验：collected inputs 的 case_id/judge_id 必须与权威 plan 一致，attachment_md 与 plan 的 blind_packet_md 逐字节一致，否则该 case UNJUDGEABLE fail-closed（不持久化、不标记完成，错误进 per-case 摘要）
+  - **Step 3b — judge spawn 事后审计（Issue #195，finalize 后执行）**：
+    .venv/bin/python scripts/audit_judge_spawns.py --since-hours 48
+    - 只读扫描 judge agent 的 session transcripts + gateway config，验证 judge session 无 thread 绑定、无 channel 绑定/投递、无禁用工具调用；报告落盘 data/research-bench/audit/，stdout 的 AUDIT/VIOLATION 摘要行写入本 run 状态汇总；发现 VIOLATION（exit 2）时不重试、不转发 transcript，只把摘要行计入状态汇总
 
     ⚠️ prepare 同时会写 judge-cases-private.json（0600，含赛后上下文）——该文件**仅供 finalize 消费**，编排层禁止读取、禁止引用、禁止将其内容传给 judge 或任何频道
     - 复用 `trader.dual_judge` 权威：validate（schema/no-hindsight/evidence ID grounding）→ adjudicate（agreement + confidence → Silver or human-review，含结构门控）→ Silver 写入 data/research-bench/silver/、human-review 写入 data/research-bench/review/ → `mark_case_completed`（仅 all_succeeded 且携带 plan 的 case_hash；缺 hash fail-closed 拒绝标记，保持可重试）；per-case 错误 best-effort 记录，不中止其余 case。stdout 输出 delivery bundle（`compose_delivery` 渲染后的字符串），编排器只 `message send`，不得自行拼装任何 judge 内容。
