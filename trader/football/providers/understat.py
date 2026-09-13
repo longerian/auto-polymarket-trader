@@ -146,6 +146,88 @@ def _season_year_for(season_label: str) -> int:
     return int(first[:4])
 
 
+def _normalize_proxy_value(raw: str) -> str | None:
+    """Normalize any proxy spec into a Chromium-safe ``--proxy`` value.
+
+    Issue #207: agent-browser 0.37.1 forwards GNOME manual proxy (and
+    URL-form env values) as ``--proxy-server=http://host:port/`` — a
+    URL form Chromium rejects wholesale with
+    ``net::ERR_NO_SUPPORTED_PROXIES``. We therefore resolve and format
+    the proxy ourselves: ``http://127.0.0.1:7897/`` -> ``http://127.0.0.1:7897``.
+    ``socks5``/``socks4`` schemes are preserved (Chromium supports them);
+    anything else degrades to ``http://host:port``.
+    """
+    text = raw.strip()
+    if not text:
+        return None
+    scheme, sep, rest = text.partition("://")
+    scheme = scheme.lower()
+    if scheme == "socks5h":
+        # Chromium has no socks5h; socks5 (remote-DNS-capable) is the
+        # closest supported mapping (review P3-2).
+        scheme = "socks5"
+    if not sep:
+        # bare host[:port] — validate the shape so obvious garbage
+        # (whitespace, non-digit ports) fails in the resolver instead
+        # of at Chromium launch (review P3-3). A bare hostname without
+        # a port is a valid Chromium --proxy-server value.
+        candidate = text.rstrip("/")
+        if any(ch.isspace() for ch in candidate):
+            return None
+        host, sep2, port = candidate.rpartition(":")
+        if sep2 and (not host or not port.isdigit()):
+            return None
+        return candidate or None
+    hostport = rest.strip("/").split("/")[0]
+    if not hostport:
+        return None
+    if scheme in ("socks5", "socks4"):
+        return f"{scheme}://{hostport}"
+    return f"http://{hostport}"
+
+
+def _resolve_browser_proxy() -> str | None:
+    """Resolve an explicit, Chromium-safe proxy for agent-browser.
+
+    Issue #207 ruling (2026-09-13): Understat is reachable DIRECTLY,
+    so the default is no proxy at all — we inject ``--proxy-bypass *``
+    to deterministically override the GNOME manual proxy that
+    agent-browser would otherwise inherit in URL form (Chromium:
+    ``net::ERR_NO_SUPPORTED_PROXIES``). Only an explicit
+    ``AGENT_BROWSER_PROXY`` / ``https_proxy`` (either case) /
+    ``http_proxy`` env var opts into a proxied launch (normalized to
+    Chromium-safe form).
+    """
+    import os
+
+    for key in (
+        "AGENT_BROWSER_PROXY",
+        "https_proxy",
+        "HTTPS_PROXY",
+        "http_proxy",
+        "HTTP_PROXY",
+    ):
+        value = _normalize_proxy_value(os.environ.get(key, ""))
+        if value:
+            return value
+    return None
+
+
+def _resolve_browser_bypass() -> str | None:
+    """Pass NO_PROXY through when a proxy is injected (review P2-2).
+
+    Without this, ``http_proxy`` + ``NO_PROXY=understat.com`` would
+    inject ``--proxy`` while silently dropping the bypass intent.
+    """
+    import os
+
+    for key in ("NO_PROXY", "no_proxy"):
+        value = os.environ.get(key, "").strip()
+        if value:
+            return value
+    return None
+
+
 def default_browser_runner(argv: list[str]) -> str:
     """Run one ``agent-browser`` CLI invocation; return its stdout.
 
@@ -200,8 +282,35 @@ def default_browser_runner(argv: list[str]) -> str:
             "install it before ingesting understat data"
         )
     try:
+        command = [binary, *argv]
+        # Issue #207: never let agent-browser re-derive a URL-form proxy
+        # from GNOME settings (ERR_NO_SUPPORTED_PROXIES). Explicit env
+        # proxy -> clean --proxy (+ NO_PROXY passthrough); otherwise
+        # force DIRECT with --proxy-bypass * (Understat verified
+        # reachable without proxy). Injected right after the
+        # subcommand; caller-supplied flags win. argv without a
+        # subcommand (len==1) is a degenerate call — no injection
+        # point exists, all real call sites pass one (review P3-4).
+        if "--proxy" not in command and "--proxy-bypass" not in command:
+            proxy = _resolve_browser_proxy()
+            if proxy and len(command) > 1:
+                inject = ["--proxy", proxy]
+                bypass = _resolve_browser_bypass()
+                if bypass:
+                    inject += ["--proxy-bypass", bypass]
+                command = [
+                    command[0], command[1], *inject, *command[2:]
+                ]
+            elif len(command) > 1:
+                command = [
+                    command[0],
+                    command[1],
+                    "--proxy-bypass",
+                    "*",
+                    *command[2:],
+                ]
         result = subprocess.run(
-            [binary, *argv],
+            command,
             capture_output=True,
             text=True,
             timeout=AGENT_BROWSER_TIMEOUT,
