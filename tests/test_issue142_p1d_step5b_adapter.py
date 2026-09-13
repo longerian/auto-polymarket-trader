@@ -243,20 +243,26 @@ def _plan_with_one_case(tmp_path: Path) -> tuple[Path, Path]:
     return bench / "judge-plan.json", bench
 
 
-def _judge_inputs(case_id: str, judge_ids=("judge-a", "judge-b")) -> list[dict]:
+def _judge_inputs(case_id: str, judge_ids=("judge-a", "judge-b"),
+                  packet_digest: str | None = None) -> list[dict]:
     inputs = []
     for i, jid in enumerate(judge_ids):
+        out = {
+            "case_id": case_id,
+            "judge_id": jid,
+            "label": "CLEAR",
+            "confidence": 0.9,
+            "material_evidence_ids": ["evidence-0-club"],
+            "rationale": "solid",
+        }
+        if packet_digest is not None:
+            # Issue #195: judges echo the packet digest embedded in the
+            # blind packet they received.
+            out["packet_digest"] = packet_digest
         inputs.append({
             "case_id": case_id,
             "judge_id": jid,
-            "output": {
-                "case_id": case_id,
-                "judge_id": jid,
-                "label": "CLEAR",
-                "confidence": 0.9,
-                "material_evidence_ids": ["evidence-0-club"],
-                "rationale": "solid",
-            },
+            "output": out,
             "provenance": {
                 "session_key": f"sess-{jid}",
                 "run_id": f"run-{jid}",
@@ -264,6 +270,16 @@ def _judge_inputs(case_id: str, judge_ids=("judge-a", "judge-b")) -> list[dict]:
             },
         })
     return inputs
+
+
+def _plan_digest(plan: Path) -> str:
+    """Extract the packet digest from a prepare-emitted plan (Issue #195)."""
+    plan_data = json.loads(plan.read_text(encoding="utf-8"))
+    for spawn in plan_data["cases"][0]["spawn"]:
+        for line in spawn["blind_packet_md"].splitlines():
+            if line.strip().startswith("**Packet Digest:**"):
+                return line.strip().split("**Packet Digest:**", 1)[1].strip()
+    raise AssertionError("plan blind_packet_md lacks a Packet Digest line")
 
 
 def _run_finalize(plan: Path, inputs_path: Path | None, bench: Path,
@@ -293,7 +309,7 @@ def _run_finalize_json(plan: Path, inputs: list[dict], bench: Path,
 
 def test_finalize_persists_silver_and_marks_completed_with_hash(tmp_path: Path) -> None:
     plan, bench = _plan_with_one_case(tmp_path)
-    result = _run_finalize_json(plan, _judge_inputs("case-ok"), bench)
+    result = _run_finalize_json(plan, _judge_inputs("case-ok", packet_digest=_plan_digest(plan)), bench)
     assert result.returncode == 0, result.stderr
     bundle = json.loads(result.stdout)
     assert bundle["send_evolve"] is True
@@ -317,7 +333,7 @@ def test_finalize_persists_silver_and_marks_completed_with_hash(tmp_path: Path) 
 
 def test_finalize_delivery_is_composer_rendered_not_raw_json(tmp_path: Path) -> None:
     plan, bench = _plan_with_one_case(tmp_path)
-    result = _run_finalize_json(plan, _judge_inputs("case-ok"), bench)
+    result = _run_finalize_json(plan, _judge_inputs("case-ok", packet_digest=_plan_digest(plan)), bench)
     bundle = json.loads(result.stdout)
     silver_line = bundle["evolve_silver_lines"][0]
     assert "case-ok" in silver_line
@@ -331,7 +347,7 @@ def test_finalize_delivery_is_composer_rendered_not_raw_json(tmp_path: Path) -> 
 
 def test_finalize_rejects_malformed_judge_output(tmp_path: Path) -> None:
     plan, bench = _plan_with_one_case(tmp_path)
-    inputs = _judge_inputs("case-ok")
+    inputs = _judge_inputs("case-ok", packet_digest=_plan_digest(plan))
     inputs[1]["output"]["label"] = "MAYBE"  # invalid label
     result = _run_finalize_json(plan, inputs, bench)
     assert result.returncode == 0, result.stderr  # best-effort, not a crash
@@ -369,7 +385,7 @@ def test_finalize_refuses_completion_without_case_hash(tmp_path: Path) -> None:
         return plan_data
 
     result = _run_finalize_json(
-        plan, _judge_inputs("case-ok"), bench, mutate_plan=strip_hash
+        plan, _judge_inputs("case-ok", packet_digest=_plan_digest(plan)), bench, mutate_plan=strip_hash
     )
     assert result.returncode == 0  # best-effort
     assert "completion refused" in result.stderr
@@ -480,7 +496,10 @@ class TestPlanPrivacySplit:
         plan = bench / "judge-plan.json"
         inputs = bench / "inputs.json"
         inputs.write_text(
-            json.dumps(_judge_inputs("case-x") + _judge_inputs("case-y")),
+            json.dumps(
+                _judge_inputs("case-x", packet_digest=_plan_digest(plan))
+                + _judge_inputs("case-y", packet_digest=_plan_digest(plan))
+            ),
             encoding="utf-8")
         result = _run_finalize(plan, inputs, bench)
         assert result.returncode == 0, "one missing payload must not kill the batch"
