@@ -202,3 +202,54 @@ def hypothesis_fingerprint(lesson: Lesson) -> str:
 def is_warehouse_league(league: str) -> bool:
     """True when the league is inside the football-data coverage set."""
     return league in WAREHOUSE_LEAGUES
+
+
+#: P2-2 (final review): strict per-LessonType metric/comparator
+#: contract. A frozen hypothesis whose (metric, comparator) pair is
+#: not listed here does not match its validator's semantics and is
+#: ``invalid_spec`` (fail-closed) — validators never silently test
+#: something other than what was frozen.
+LESSON_TYPE_CONTRACTS: dict[str, dict[str, frozenset[str]]] = {
+    "rate_comparison": {
+        "metrics": frozenset({"draw_rate"}),
+        "comparators": frozenset({"peer_leagues", "constant"}),
+    },
+    "conditional_rate": {
+        "metrics": frozenset({"draw_rate"}),
+        "comparators": frozenset({"peer_leagues", "constant"}),
+    },
+    "model_calibration": {
+        "metrics": frozenset({"calibration_error"}),
+        "comparators": frozenset({"constant"}),
+    },
+    "trading_edge": {
+        "metrics": frozenset({"roi"}),
+        "comparators": frozenset({"constant"}),
+    },
+    "process_invariant": {
+        "metrics": frozenset({"pit_provenance"}),
+        "comparators": frozenset({"constant"}),
+    },
+}
+
+
+def spec_contract_violation(lesson: Lesson) -> str | None:
+    """Return a machine-readable contract reason, or None if valid."""
+    h = lesson.hypothesis
+    contract = LESSON_TYPE_CONTRACTS.get(lesson.lesson_type.value)
+    if contract is None:
+        return f"invalid_spec:unknown_lesson_type:{lesson.lesson_type.value}"
+    if h.metric not in contract["metrics"]:
+        return f"invalid_spec:metric_not_allowed_for_type:{h.metric}"
+    if h.comparator.type not in contract["comparators"]:
+        return f"invalid_spec:comparator_not_allowed_for_type:{h.comparator.type}"
+    if lesson.lesson_type.value == "conditional_rate" and h.condition is None:
+        return "invalid_spec:conditional_rate_requires_condition"
+    if (
+        lesson.lesson_type.value == "process_invariant"
+        and not isinstance(h.params.get("invariant"), str)
+    ):
+        return "invalid_spec:process_invariant_requires_invariant_param"
+    if h.comparator.type == "constant" and h.comparator.value is None:
+        return "invalid_spec:constant_comparator_requires_value"
+    return None

@@ -26,14 +26,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from trader.experiment_tracker import (  # noqa: E402
-    ExperimentRecord,
     TRACKER_DIR,
     load_experiment,
-    save_experiment,
+    sample_tier,  # noqa: E402
     update_experiment_status,
 )
-from trader.experiment_tracker import sample_tier  # noqa: E402
-
+from trader.lessons.lineage_runtime import (  # noqa: E402
+    record_outcome_from_paired_rejection,
+)
 
 # ── Report schema → tracker status mapping ──────────────────────────────
 
@@ -300,7 +300,16 @@ def sync_report_to_tracker(
     if updated is None:
         raise RuntimeError(f"failed to update experiment: {experiment_id}")
 
-    return {
+    # ── P1-2 (final review): a #40 paired-gate REJECT is terminal
+    # statistical evidence — record it in the intervention lineage
+    # (evidence from THIS report, never hand-injected; idempotent).
+    lineage_warning = None
+    if gate_outcome == "REJECT":
+        lineage_warning = record_outcome_from_paired_rejection(
+            experiment_id=experiment_id, report=report
+        )
+
+    result = {
         "experiment_id": experiment_id,
         "status": status,
         "paired_samples": pair_count,
@@ -309,6 +318,9 @@ def sync_report_to_tracker(
         "evidence_hash": evidence_hash,
         "version_check": "passed",
     }
+    if lineage_warning:
+        result["lineage_warning"] = lineage_warning
+    return result
 
 
 def main() -> int:

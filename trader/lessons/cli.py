@@ -41,7 +41,18 @@ def run_lessons_command(
     if action == "validate":
         registry = load_or_bootstrap(registry_root)
         stale = scan_staleness(registry, now=now or now_utc())
-        report = validate_all(registry, ctx, now=now or now_utc())
+        # P2-5 (final review): --all is genuinely implemented — it
+        # forces validation of EVERY registered lesson (including
+        # fresh supported ones); the default remains "due only"
+        # (raw / stale / expired).
+        lesson_ids = None
+        if all_lessons:
+            lesson_ids = [
+                e["lesson_id"] for e in registry.lesson_entries(now=now)
+            ]
+        report = validate_all(
+            registry, ctx, lesson_ids=lesson_ids, now=now or now_utc()
+        )
         report["marked_stale"] = stale
         return report
     if action == "status":

@@ -9,14 +9,13 @@ proposal EVIDENCE — it never enters production directly.
 """
 from __future__ import annotations
 
-import json
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from trader.lessons.drift import (
-    detect_calibration_drift,
+    detect_continuous_drift,
     detect_rate_drift,
 )
 from trader.lessons.gate import evaluate_gate
@@ -215,26 +214,40 @@ def scan_drift(
             or entry["freshness_status"] != "fresh"
         ):
             continue
-        val = entry.get("last_validation")
+        # P1-3 (final review): anchor on the last SUPPORTING validation
+        # (never a failed revalidation attempt).
+        val = entry.get("last_supporting_validation") or entry.get(
+            "last_validation"
+        )
         if val is None:
             continue
-        vpath = (
-            registry.validations_dir
-            / entry["lesson_id"]
-            / f"{val['validation_id']}.json"
+        # P1-4 (final review): the artifact is loaded through the
+        # fail-closed verified reader (existence + hash + gate).
+        artifact, artifact_reason = registry.load_verified_validation_artifact(
+            entry["lesson_id"],
+            val["validation_id"],
+            expected_hash=val["validation_hash"],
+            expected_gate="SUPPORTED",
         )
-        if not vpath.exists():
+        if artifact is None:
+            results.append(
+                {
+                    "lesson_id": entry["lesson_id"],
+                    "lesson_type": entry["lesson_type"],
+                    "drift": False,
+                    "reason": f"artifact_unavailable:{artifact_reason}",
+                }
+            )
             continue
-        artifact = json.loads(vpath.read_text(encoding="utf-8"))
         stats = artifact.get("stats", {})
-        reference_rate = stats.get("point_estimate")
-        reference_n = stats.get("n")
-        if reference_rate is None or not reference_n:
-            continue
         recent_after = val["completed_at"]
         lesson = _lesson_from_entry(entry)
         lesson_type = entry["lesson_type"]
         if lesson_type in ("rate_comparison", "conditional_rate"):
+            reference_rate = stats.get("point_estimate")
+            reference_n = stats.get("n")
+            if reference_rate is None or not reference_n:
+                continue
             drift = detect_rate_drift(
                 lesson,
                 ctx,
@@ -243,11 +256,25 @@ def scan_drift(
                 recent_after=recent_after,
             )
         elif lesson_type in ("model_calibration", "trading_edge"):
-            drift = detect_calibration_drift(
+            # P1-5 (final review): reference is the validation-time
+            # EFFECT (calibration residual / mean ROI) with its own
+            # standard error recovered from the artifact CI — the
+            # drift test then monitors exactly the hypothesis metric.
+            reference_effect = stats.get("effect_estimate")
+            ci = stats.get("ci_95") or [None, None]
+            reference_se = (
+                (float(ci[1]) - float(ci[0])) / (2.0 * 1.959963984540054)
+                if isinstance(ci[0], (int, float))
+                and isinstance(ci[1], (int, float))
+                else None
+            )
+            if reference_effect is None or not reference_se:
+                continue
+            drift = detect_continuous_drift(
                 lesson,
                 ctx,
-                reference_rate=reference_rate,
-                reference_n=reference_n,
+                reference_effect=float(reference_effect),
+                reference_se=float(reference_se),
                 recent_after=recent_after,
             )
         else:

@@ -23,6 +23,7 @@ from trader.lessons.datasources import (
 )
 from trader.lessons.spec import Lesson
 from trader.lessons.stats import (
+    beta_beta_diff_gt,
     beta_posterior_gt,
     binom_lower_tail,
     binom_upper_tail,
@@ -143,6 +144,71 @@ def normal_core(
     )
 
 
+def two_proportion_core(
+    *,
+    k1: int,
+    n1: int,
+    k2: int,
+    n2: int,
+    direction: str,
+    min_effect: float,
+) -> CoreStats:
+    """Two-proportion inference (target rate vs SAMPLED peer baseline).
+
+    P2-1 (final review): the peer rate is itself an estimate from
+    ``n2`` observations, never a fixed ``p``. Effect = p1 - p2 with a
+    two-proportion normal CI / one-tailed z-test, and the posterior is
+    Beta-vs-Beta ``P(p_target - p_peer > min_effect)`` via deterministic
+    grid integration (no sampling noise).
+    """
+    p1, p2 = k1 / n1, k2 / n2
+    se = math.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
+    if se == 0.0:
+        se = 1e-9
+    diff = p1 - p2 if direction == "greater" else p2 - p1
+    z = diff / se
+    p_value = 0.5 * (1.0 - math.erf(z / math.sqrt(2.0)))
+    ci = normal_ci(diff, se)
+    a1 = PRIOR_KAPPA * 0.5 + k1
+    b1 = PRIOR_KAPPA * 0.5 + (n1 - k1)
+    a2 = PRIOR_KAPPA * 0.5 + k2
+    b2 = PRIOR_KAPPA * 0.5 + (n2 - k2)
+    if direction == "greater":
+        posterior = beta_beta_diff_gt(min_effect, a1, b1, a2, b2)
+    else:
+        posterior = beta_beta_diff_gt(-min_effect, a2, b2, a1, b1)
+    return CoreStats(
+        n=n1,
+        effect_estimate=diff,
+        ci_95=ci,
+        p_value=p_value,
+        posterior_probability_effect_gt_min=posterior,
+        point_estimate=p1,
+        baseline=p2,
+    )
+
+
+VALIDATION_FRACTION = 0.70
+
+
+def temporal_validation_holdout_split(
+    items: list[Any], *, ts_key: Any = None
+) -> tuple[list[Any], list[Any]]:
+    """P1-6 (final review): non-overlapping validation / holdout blocks.
+
+    Samples are ordered by decision/kickoff time; the FIRST 70% form
+    the validation block (the ONLY data used for primary estimation:
+    effect / CI / p / posterior / q / comparator baseline), the LAST
+    30% form the holdout block (used exclusively for replication —
+    same-direction + no-collapse). One observation never appears in
+    both blocks.
+    """
+    key = ts_key or (lambda x: x)
+    ordered = sorted(items, key=key)
+    cut = int(len(ordered) * VALIDATION_FRACTION)
+    return ordered[:cut], ordered[cut:]
+
+
 def _outcome(
     lesson: Lesson,
     *,
@@ -182,20 +248,27 @@ def _outcome(
 
 def _baseline_rate(
     lesson: Lesson, ctx: ValidationContext, cutoff: str
-) -> tuple[float | None, str | None, list[str]]:
-    """Resolve the comparator baseline (#215 §1 comparator spec)."""
+) -> tuple[float | None, int, int, str | None, list[str]]:
+    """Resolve the comparator baseline (#215 §1 comparator spec).
+
+    Returns ``(baseline_rate, k_peer, n_peer, reason, sources)``.
+    P1-6: ``cutoff`` bounds the peer estimation window at the holdout
+    start so the baseline is never estimated from holdout data; P2-1:
+    for peer comparators the peer counts are returned so the caller
+    can run two-proportion inference instead of fixing the peer rate.
+    """
     h = lesson.hypothesis
     comp = h.comparator
     sources: list[str] = []
     if comp.type == "constant":
         if comp.value is None:
-            return None, "invalid_spec", sources
-        return comp.value, None, sources
+            return None, 0, 0, "invalid_spec", sources
+        return comp.value, 0, 0, None, sources
     peers = h.population.peer_leagues
     if not peers:
-        return None, "invalid_spec", sources
+        return None, 0, 0, "invalid_spec", sources
     if ctx.football_db is None:
-        return None, "source_not_available", sources
+        return None, 0, 0, "source_not_available", sources
     pooled: list[LeagueMatch] = []
     for league in peers:
         matches = load_league_matches(
@@ -204,53 +277,39 @@ def _baseline_rate(
         sources.append(f"football:{league}:{len(matches)}")
         pooled.extend(matches)
     if not pooled:
-        return None, "source_not_available", sources
+        return None, 0, 0, "source_not_available", sources
     draws = sum(1 for m in pooled if m.is_draw)
-    return draws / len(pooled), None, sources
-
-
-def _split_by_season(
-    matches: list[LeagueMatch],
-) -> tuple[list[LeagueMatch], list[LeagueMatch]]:
-    """Temporal split by season blocks (#215 §5: never a random split)."""
-    seasons = sorted({m.season for m in matches})
-    if len(seasons) < 2:
-        return matches, []
-    mid = (len(seasons) + 1) // 2
-    early, late = set(seasons[:mid]), set(seasons[mid:])
-    first = [m for m in matches if m.season in early]
-    second = [m for m in matches if m.season in late]
-    return first, second
+    return draws / len(pooled), draws, len(pooled), None, sources
 
 
 def _rate_holdout(
-    matches: list[LeagueMatch],
+    validation_matches: list[LeagueMatch],
+    holdout_matches: list[LeagueMatch],
     *,
     baseline: float,
     direction: str,
     min_effect: float,
 ) -> dict[str, Any]:
-    first, second = _split_by_season(matches)
+    """P1-6 holdout replication: holdout data ONLY replicates the
+    direction/effect of the validation block; it never participated
+    in primary estimation."""
     result: dict[str, Any] = {
-        "split": "season",
-        "n_first": len(first),
-        "n_second": len(second),
+        "split": "temporal",
+        "n_validation": len(validation_matches),
+        "n_holdout": len(holdout_matches),
         "same_direction": None,
         "collapse": None,
     }
-    if not first or not second:
+    if not validation_matches or not holdout_matches:
         result["insufficient"] = True
         return result
-    k1 = sum(1 for m in first if m.is_draw)
-    k2 = sum(1 for m in second if m.is_draw)
-    e1 = (k1 / len(first)) - baseline if direction == "greater" else baseline - (
-        k1 / len(first)
-    )
-    e2 = (k2 / len(second)) - baseline if direction == "greater" else baseline - (
-        k2 / len(second)
-    )
-    result["effect_first"] = e1
-    result["effect_second"] = e2
+    k1 = sum(1 for m in validation_matches if m.is_draw)
+    k2 = sum(1 for m in holdout_matches if m.is_draw)
+    r1, r2 = k1 / len(validation_matches), k2 / len(holdout_matches)
+    e1 = (r1 - baseline) if direction == "greater" else (baseline - r1)
+    e2 = (r2 - baseline) if direction == "greater" else (baseline - r2)
+    result["effect_validation"] = e1
+    result["effect_holdout"] = e2
     # direction-aligned effects: same formula for both directions
     result["same_direction"] = (e1 > 0) == (e2 > 0) and e2 > 0
     # collapse: second-half effect below half of the first-half effect
@@ -279,7 +338,26 @@ def _draw_rate_outcome(
             ok=False,
             reason="discovery_window_overlap",
         )
-    baseline, reason, sources = _baseline_rate(lesson, ctx, cutoff)
+    # P1-6 (final review): non-overlapping validation/holdout blocks;
+    # primary estimation (effect/CI/p/posterior + comparator baseline)
+    # uses the VALIDATION block only.
+    validation_matches, holdout_matches = temporal_validation_holdout_split(
+        matches, ts_key=lambda m: m.kickoff_at
+    )
+    if not validation_matches:
+        return _outcome(
+            lesson,
+            validator=validator,
+            ok=False,
+            reason="source_not_available",
+            data_sources=[f"football:{h.population.league}:0"],
+        )
+    holdout_start = (
+        holdout_matches[0].kickoff_at if holdout_matches else cutoff
+    )
+    baseline, k_peer, n_peer, reason, sources = _baseline_rate(
+        lesson, ctx, min(holdout_start, cutoff)
+    )
     if baseline is None:
         return _outcome(
             lesson,
@@ -288,25 +366,46 @@ def _draw_rate_outcome(
             reason=reason,
             data_sources=sources,
         )
-    k = sum(1 for m in matches if m.is_draw)
-    core = binomial_core(
-        k=k,
-        n=len(matches),
+    k = sum(1 for m in validation_matches if m.is_draw)
+    if h.comparator.type == "peer_leagues" and n_peer > 0:
+        # P2-1: peer rate is an estimate — two-proportion inference.
+        core = two_proportion_core(
+            k1=k,
+            n1=len(validation_matches),
+            k2=k_peer,
+            n2=n_peer,
+            direction=h.direction,
+            min_effect=h.min_effect,
+        )
+        aux_peer = {"peer_k": k_peer, "peer_n": n_peer}
+    else:
+        core = binomial_core(
+            k=k,
+            n=len(validation_matches),
+            baseline=baseline,
+            direction=h.direction,
+            min_effect=h.min_effect,
+        )
+        aux_peer = {}
+    windows = {
+        "discovery_cutoff": cutoff,
+        "validation": [
+            validation_matches[0].kickoff_at,
+            validation_matches[-1].kickoff_at,
+        ],
+        "holdout": [
+            holdout_matches[0].kickoff_at if holdout_matches else None,
+            holdout_matches[-1].kickoff_at if holdout_matches else None,
+        ],
+    }
+    holdout = _rate_holdout(
+        validation_matches,
+        holdout_matches,
         baseline=baseline,
         direction=h.direction,
         min_effect=h.min_effect,
     )
-    windows = {
-        "discovery_cutoff": cutoff,
-        "validation": [
-            min((m.kickoff_at for m in matches), default=None),
-            max((m.kickoff_at for m in matches), default=None),
-        ],
-    }
-    holdout = _rate_holdout(
-        matches, baseline=baseline, direction=h.direction, min_effect=h.min_effect
-    )
-    aux = {"draws": k}
+    aux = {"draws": k, "n_total_observed": len(matches), **aux_peer}
     if condition_label is not None:
         aux["condition"] = condition_label
     return _outcome(
@@ -436,30 +535,28 @@ def validate_conditional_rate(
 
 
 def _ts_holdout(
-    samples: list[tuple[str, float]],
+    validation_samples: list[tuple[str, float]],
+    holdout_samples: list[tuple[str, float]],
     *,
     direction: str,
 ) -> dict[str, Any]:
-    """Temporal split by decision-time halves (#215 §5)."""
-    ordered = sorted(samples, key=lambda s: s[0])
-    mid = len(ordered) // 2
-    first, second = ordered[:mid], ordered[mid:]
+    """P1-6 holdout replication over pre-split blocks (no double use)."""
     result: dict[str, Any] = {
         "split": "decision_ts",
-        "n_first": len(first),
-        "n_second": len(second),
+        "n_validation": len(validation_samples),
+        "n_holdout": len(holdout_samples),
         "same_direction": None,
         "collapse": None,
     }
-    if not first or not second:
+    if not validation_samples or not holdout_samples:
         result["insufficient"] = True
         return result
-    m1 = fmean(v for _, v in first)
-    m2 = fmean(v for _, v in second)
+    m1 = fmean(v for _, v in validation_samples)
+    m2 = fmean(v for _, v in holdout_samples)
     e1 = m1 if direction == "greater" else -m1
     e2 = m2 if direction == "greater" else -m2
-    result["effect_first"] = e1
-    result["effect_second"] = e2
+    result["effect_validation"] = e1
+    result["effect_holdout"] = e2
     result["same_direction"] = (e1 > 0) == (e2 > 0) and e2 > 0
     result["collapse"] = bool(e1 > 0 and e2 < 0.5 * e1)
     result["insufficient"] = False
@@ -544,10 +641,22 @@ def validate_model_calibration(
             reason="source_not_available",
             data_sources=["ledgers:forecast:0"],
         )
-    n = len(samples)
-    hits = sum(1 for s in samples if s.outcome == s.selected_outcome)
+    # P1-6: primary estimation over the VALIDATION block only.
+    validation_samples, holdout_samples = temporal_validation_holdout_split(
+        samples, ts_key=lambda s: s.decision_ts
+    )
+    if not validation_samples:
+        return _outcome(
+            lesson,
+            validator="model_calibration",
+            ok=False,
+            reason="source_not_available",
+            data_sources=["ledgers:forecast:0"],
+        )
+    n = len(validation_samples)
+    hits = sum(1 for s in validation_samples if s.outcome == s.selected_outcome)
     hit_rate = hits / n
-    mean_p = fmean(s.p_selected for s in samples)
+    mean_p = fmean(s.p_selected for s in validation_samples)
     # Calibration error: realized minus forecast. Direction-aligned:
     # "greater" claims realized > forecast (underconfident);
     # "less" claims realized < forecast (overconfident).
@@ -573,7 +682,14 @@ def validate_model_calibration(
                 s.decision_ts,
                 (1.0 if s.outcome == s.selected_outcome else 0.0) - s.p_selected,
             )
-            for s in samples
+            for s in validation_samples
+        ],
+        [
+            (
+                s.decision_ts,
+                (1.0 if s.outcome == s.selected_outcome else 0.0) - s.p_selected,
+            )
+            for s in holdout_samples
         ],
         direction=h.direction,
     )
@@ -597,13 +713,18 @@ def validate_model_calibration(
             "hit_rate": hit_rate,
             "mean_forecast_p": mean_p,
             "calibration_error": calibration_error,
+            "n_total_observed": len(samples),
             "economics": economics,
         },
         windows={
             "discovery_cutoff": lesson.discovery.cutoff,
             "validation": [
-                min(s.decision_ts for s in samples),
-                max(s.decision_ts for s in samples),
+                validation_samples[0].decision_ts,
+                validation_samples[-1].decision_ts,
+            ],
+            "holdout": [
+                holdout_samples[0].decision_ts if holdout_samples else None,
+                holdout_samples[-1].decision_ts if holdout_samples else None,
             ],
         },
         holdout=holdout,
@@ -645,14 +766,27 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
             reason="source_not_available",
             data_sources=["ledgers:counterfactual:0"],
         )
+    validation_entries, holdout_entries = temporal_validation_holdout_split(
+        entries, ts_key=lambda e: e.decision_ts
+    )
+    if not validation_entries:
+        return _outcome(
+            lesson,
+            validator="trading_edge",
+            ok=False,
+            reason="source_not_available",
+            data_sources=["ledgers:counterfactual:0"],
+        )
     core = normal_core(
-        values=[e.roi for e in entries],
+        values=[e.roi for e in validation_entries],
         direction=h.direction,
         min_effect=h.min_effect,
         prior_sd=EDGE_PRIOR_SD,
     )
     holdout = _ts_holdout(
-        [(e.decision_ts, e.roi) for e in entries], direction=h.direction
+        [(e.decision_ts, e.roi) for e in validation_entries],
+        [(e.decision_ts, e.roi) for e in holdout_entries],
+        direction=h.direction,
     )
     return _outcome(
         lesson,
@@ -661,14 +795,19 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
         reason=None,
         core=core,
         aux={
-            "total_pnl": sum(e.settled_pnl for e in entries),
+            "total_pnl": sum(e.settled_pnl for e in validation_entries),
             "mean_roi": core.point_estimate,
+            "n_total_observed": len(entries),
         },
         windows={
             "discovery_cutoff": lesson.discovery.cutoff,
             "validation": [
-                min(e.decision_ts for e in entries),
-                max(e.decision_ts for e in entries),
+                validation_entries[0].decision_ts,
+                validation_entries[-1].decision_ts,
+            ],
+            "holdout": [
+                holdout_entries[0].decision_ts if holdout_entries else None,
+                holdout_entries[-1].decision_ts if holdout_entries else None,
             ],
         },
         holdout=holdout,
@@ -762,6 +901,14 @@ VALIDATORS = {
 
 
 def run_validator(lesson: Lesson, ctx: ValidationContext) -> dict[str, Any]:
+    from trader.lessons.spec import spec_contract_violation
+
+    violation = spec_contract_violation(lesson)
+    if violation is not None:
+        return _outcome(
+            lesson, validator=str(lesson.lesson_type), ok=False,
+            reason=violation,
+        )
     fn = VALIDATORS.get(lesson.lesson_type.value)
     if fn is None:
         return _outcome(

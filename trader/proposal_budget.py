@@ -55,11 +55,23 @@ _SHORT_STREAK_PATTERNS = re.compile(
 
 # P1-2 (review): free-text lesson mentions must be backed by typed refs.
 _LESSON_ID_PATTERNS = re.compile(r"\bL\d+\b")
-# N-2 (review round 2): plural "lessons" and Chinese 教训/经验
-# must also be caught — generic lesson-claiming prose in either
-# language requires a verified typed ref.
-_LESSON_WORD_PATTERN = re.compile(
-    r"\blessons?\b|教训|经验", re.IGNORECASE
+# P3 (final review): bare 中文词「经验」「教训」(and the English word
+# "lesson") appear constantly in ordinary review/retrospective prose
+# (e.g. “这次复盘总结经验教训”) with no lesson-authority meaning —
+# enforcing a typed ref on every such mention produced false
+# INVALID_LESSON_REFERENCE hits. Enforcement now triggers only on
+# UNAMBIGUOUS lesson-authority signals:
+#   1. an explicit lesson id (L###) not covered by a verified ref; or
+#   2. an explicit validated-lesson/typed-ref claim vocabulary
+#      (已验证经验 / validated lesson / lesson_refs / typed ref …).
+# A bare 经验/教训/lesson narrative is NOT treated as a lesson claim.
+_LESSON_AUTHORITY_PATTERNS = re.compile(
+    r"已验证的?(?:经验|教训)"
+    r"|(?:经验|教训)\s*L\d+"
+    r"|validated\s+lessons?\b"
+    r"|lesson[_ ]refs?\b"
+    r"|typed\s+(?:lesson\s+)?refs?\b",
+    re.IGNORECASE,
 )
 
 
@@ -180,18 +192,20 @@ def validate_proposal_budget(
                     violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
                 break
 
-    # ── P1-2 (review): free-text lesson bypass ─────────────────────
+    # ── P1-2 (review) + P3 (final review): free-text lesson bypass ─
     # A lesson mentioned in ANY narrative field (hypothesis,
     # falsification, references) MUST be backed by a typed lesson_ref
-    # that dereferences successfully. Claiming "L017 已验证" in prose
-    # without the typed ref is INVALID_LESSON_REFERENCE, and prose
-    # that merely mentions "lesson" as evidence likewise requires at
-    # least one verified typed ref.
+    # that dereferences successfully — but only when the narrative
+    # carries an unambiguous lesson-authority signal: an explicit
+    # L### id, or validated-lesson/typed-ref vocabulary. Ordinary
+    # 经验/教训/lesson prose (retrospective narration) is not a
+    # lesson claim and must not be flagged.
     narrative_parts: list[str] = [proposal.hypothesis, proposal.falsification]
     narrative_parts.extend(getattr(proposal.evidence, "references", ()) or ())
     narrative = "\n".join(narrative_parts)
     mentioned_ids = set(_LESSON_ID_PATTERNS.findall(narrative))
-    if mentioned_ids or _LESSON_WORD_PATTERN.search(narrative):
+    authority_claim = bool(_LESSON_AUTHORITY_PATTERNS.search(narrative))
+    if mentioned_ids or authority_claim:
         unbacked = mentioned_ids - verified_lesson_ids
         if lesson_registry is None or unbacked or not verified_lesson_ids:
             violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)

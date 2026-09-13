@@ -108,12 +108,27 @@ class LineageStore:
         budget-validator dereference. The refs are frozen into the
         lineage so later validation changes cannot retroactively
         rewrite which evidence the proposal relied on.
+
+        P1-2 (final review): idempotent on retry — replaying the same
+        submission (same proposal_id + same frozen refs) never emits
+        a duplicate event.
         """
         if not proposal_id or not lesson_refs:
             raise LineageError("proposal_id and lesson_refs are required")
         for ref in lesson_refs:
             if not {"lesson_id", "validation_id", "validation_hash"} <= set(ref):
                 raise LineageError(f"incomplete lesson ref {ref!r}")
+        for record in self._load():
+            if (
+                record["record_type"] == "proposal_cited_lessons"
+                and record["proposal_id"] == proposal_id
+            ):
+                if record["lesson_refs"] == [dict(r) for r in lesson_refs]:
+                    return record
+                raise LineageError(
+                    f"proposal {proposal_id!r} already cited different "
+                    "lesson refs (append-only: citations are immutable)"
+                )
         return self._append(
             {
                 "record_type": "proposal_cited_lessons",
@@ -135,7 +150,17 @@ class LineageStore:
         Kept separate from cited-lesson records so the funnel can
         distinguish generated vs valid proposals; a rejected proposal
         never enters the experiment chain.
+
+        Idempotent on retry: the same (proposal_id, reason) rejection
+        is recorded exactly once.
         """
+        for record in self._load():
+            if (
+                record["record_type"] == "proposal_budget_rejected"
+                and record["proposal_id"] == proposal_id
+                and record["reason"] == reason
+            ):
+                return record
         return self._append(
             {
                 "record_type": "proposal_budget_rejected",
@@ -154,6 +179,23 @@ class LineageStore:
         experiment_id: str,
         at: str,
     ) -> dict[str, Any]:
+        existing = next(
+            (
+                r for r in self._load()
+                if r["record_type"] == "experiment_created"
+                and r["experiment_id"] == experiment_id
+            ),
+            None,
+        )
+        if existing is not None:
+            if existing["proposal_id"] != proposal_id:
+                raise LineageError(
+                    f"experiment {experiment_id!r} already descends from "
+                    f"a different proposal (immutable lineage)"
+                )
+            # P1-2 (final review): idempotent retry (replay of the same
+            # experiment creation never duplicates the event).
+            return existing
         records = self._load()
         if not any(
             r["record_type"] == "proposal_cited_lessons"
@@ -212,6 +254,20 @@ class LineageStore:
             and r["experiment_id"] == experiment_id
             for r in records
         ):
+            prior = next(
+                r for r in records
+                if r["record_type"] == "experiment_outcome"
+                and r["experiment_id"] == experiment_id
+            )
+            # P1-2 (final review): retry with the IDENTICAL terminal
+            # outcome is an idempotent no-op; a DIFFERENT outcome on
+            # an already-recorded experiment remains fail-closed.
+            if (
+                prior["outcome"] == outcome
+                and prior["statistically_positive"]
+                == bool(statistically_positive)
+            ):
+                return prior
             raise LineageError(
                 f"experiment {experiment_id!r} already has an outcome "
                 "(append-only: outcomes are immutable)"

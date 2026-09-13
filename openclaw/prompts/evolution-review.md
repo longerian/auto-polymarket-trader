@@ -76,6 +76,15 @@ python scripts/run_evolution_review.py --db data/trader.db --config config.toml 
 
 使用确定性 proposal-submission 防火墙提交 proposal（不绕过 budget 验证）：
 
+**Proposal schema v2（issue #215 §9）**：若本 proposal 依赖已验证经验，必须从
+evidence JSON 的 `validated_lessons[].validation_ref` **逐字复制**
+`lesson_id / validation_id / validation_hash` 到 `evidence.lesson_refs`
+（`expected_status: "supported"`），`proposal_schema_version` 为 `2`
+（JSON 中写作 `"proposal_schema_version": 2`）。
+`validated_lessons` 是唯一 lesson authority；`memory/patterns/lessons-learned.md`
+仅是人类视图，不得作为证据引用。没有 typed ref 的经验叙述会被预算验证器
+fail-closed 拒绝。
+
 ```bash
 # 必须经过 submit_proposal.py，不能直接调用 create_shadow_strategy.py
 python scripts/submit_proposal.py --proposal <path> --config config.toml --db data/trader.db --dry-run

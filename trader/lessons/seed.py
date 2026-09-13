@@ -91,12 +91,19 @@ def seed_lessons() -> list[Lesson]:
         ),
         _lesson(
             "L004",
-            "0.60–0.75 概率区间命中率不低于 0.60 基准",
+            "0.60–0.75 概率区间预测未系统性高估"
+            "（realized 不低于 forecast + 2pp，校准误差方向 greater）",
             LessonType.MODEL_CALIBRATION,
             HypothesisSpec(
                 population=Population(probability_bucket=(0.60, 0.75)),
-                metric="hit_rate_vs_constant",
-                comparator=Comparator(type="constant", value=0.60),
+                # P2-2 (final review): the frozen spec must match the
+                # validator's semantics — model_calibration tests the
+                # calibration residual (realized hit-rate minus mean
+                # forecast p), never a raw hit-rate vs a constant like
+                # the old "hit_rate_vs_constant" 0.60 comparator. The
+                # claim is re-frozen in calibration-error terms.
+                metric="calibration_error",
+                comparator=Comparator(type="constant", value=0.0),
                 direction="greater",
                 min_effect=0.02,
             ),

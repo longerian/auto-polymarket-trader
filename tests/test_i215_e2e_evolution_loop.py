@@ -614,15 +614,16 @@ def test_freetext_lesson_word_without_any_verified_ref_rejected(
     assert BudgetViolation.INVALID_LESSON_REFERENCE in result.violations
 
 
-# ── review round 3: word-list gap in free-text lesson scan (N-2) ──────
+# ── final review P3: 经验/教训 false-positive suppression ────────
 
 
 def test_freetext_chinese_lesson_claim_without_typed_ref_rejected(
     tmp_path: Path,
 ) -> None:
-    """N-2: generic Chinese claims (教训/经验) with no typed ref are
-    INVALID_LESSON_REFERENCE; the same claim WITH a verified typed
-    ref passes."""
+    """P3 (final review): UNAMBIGUOUS lesson-authority claims (L### id,
+    已验证经验, validated lesson, typed-ref vocabulary) with no typed
+    ref are INVALID_LESSON_REFERENCE; the same claims WITH a verified
+    typed ref pass."""
     registry = _supported_setup(tmp_path, lesson_id="L930")
     ref = _typed_ref(registry, "L930")
 
@@ -641,9 +642,11 @@ def test_freetext_chinese_lesson_claim_without_typed_ref_rejected(
         )
 
     for text in (
-        "根据历史教训，提高 minimum_top_probability",
-        "过往经验表明应该提高 minimum_top_probability",
+        "根据已验证经验 L930 已验证，提高 minimum_top_probability",
+        "根据已验证经验，提高 minimum_top_probability",
         "validated lessons support raising minimum_top_probability",
+        "lesson_refs from the registry support raising the floor",
+        "the typed ref backs raising minimum_top_probability",
     ):
         result = validate_proposal_budget(
             _narrative(text), lesson_registry=registry, now=NOW,
@@ -663,3 +666,37 @@ def test_freetext_chinese_lesson_claim_without_typed_ref_rejected(
             backed, lesson_registry=registry, now=NOW,
             resolved_sample_count=100,
         ).valid, text
+
+
+def test_freetext_ordinary_experience_prose_not_flagged(tmp_path: Path) -> None:
+    """P3 (final review): ordinary retrospective prose mentioning
+    经验/教训/lessons with NO lesson-authority claim must NOT be
+    flagged (lowest false-positive-rate wording) — e.g.
+    “这次复盘总结经验教训” is normal narration, not a lesson citation."""
+    registry = _supported_setup(tmp_path, lesson_id="L932")
+
+    def _narrative(hypothesis: str) -> StrategyProposal:
+        return StrategyProposal(
+            proposal_schema_version=2,
+            proposal_id="P049",
+            strategy_key="football_1x2_bounded_loss",
+            base_version="1.2.0",
+            hypothesis=hypothesis,
+            falsification="shadow paired eval hit-rate regression",
+            changes={"minimum_top_probability": "0.56"},
+            evidence=ProposalEvidence(resolved_sample_count=100),
+            created_at=NOW,
+            source="e2e-test",
+        )
+
+    for text in (
+        "这次复盘总结经验教训，提高 minimum_top_probability",
+        "过往经验表明应该提高 minimum_top_probability",
+        "根据历史教训，提高 minimum_top_probability",
+        "we learned lessons from yesterday, raise the floor",
+    ):
+        result = validate_proposal_budget(
+            _narrative(text), lesson_registry=registry, now=NOW,
+            resolved_sample_count=100,
+        )
+        assert result.valid, (text, result.to_dict())

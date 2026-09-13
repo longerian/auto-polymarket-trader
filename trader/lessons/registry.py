@@ -348,6 +348,7 @@ class LessonRegistry:
         """Pure in-memory rebuild of the projection (never writes)."""
         lessons: dict[str, dict[str, Any]] = {}
         last_validation: dict[str, dict[str, Any]] = {}
+        last_supporting: dict[str, dict[str, Any]] = {}
         for event in events:
             lid = event["lesson_id"]
             if event["event_type"] == "lesson_created":
@@ -356,6 +357,7 @@ class LessonRegistry:
                     "hypothesis_fingerprint"
                 ]
                 last_validation[lid] = None
+                last_supporting[lid] = None
             elif event["event_type"] == "validation_completed":
                 last_validation[lid] = {
                     "validation_id": event["payload"]["validation_id"],
@@ -365,6 +367,14 @@ class LessonRegistry:
                     "q_value": event["payload"].get("q_value"),
                     "completed_at": event["at"],
                 }
+                # P1-3 (final review): the authoritative SUPPORTING ref
+                # is the last validation that actually ran data and
+                # concluded gate=SUPPORTED — a failed revalidation
+                # (e.g. source_not_available / INCONCLUSIVE) records an
+                # ATTEMPT but must never renew the TTL or replace the
+                # supporting ref.
+                if event["payload"].get("gate") == "SUPPORTED":
+                    last_supporting[lid] = dict(last_validation[lid])
             elif event["event_type"] == "lesson_marked_stale":
                 lessons[lid]["stale_reason"] = event["payload"]["reason"]
                 lessons[lid]["stale_evidence"] = event["payload"]["evidence"]
@@ -385,13 +395,16 @@ class LessonRegistry:
             entry["support_status"] = support
             entry["freshness_status"] = freshness
             entry["last_validation"] = val
+            supporting = last_supporting.get(lid)
+            entry["last_validation_attempt"] = val
+            entry["last_supporting_validation"] = supporting
             valid_until = None
-            if val is not None:
+            if supporting is not None:
                 days = entry.get("hypothesis", {}).get(
                     "revalidate_every_days", 365
                 )
                 valid_until = (
-                    _parse_ts(val["completed_at"]) + timedelta(days=days)
+                    _parse_ts(supporting["completed_at"]) + timedelta(days=days)
                 ).isoformat()
             entry["valid_until"] = valid_until
             expired = bool(
@@ -402,6 +415,7 @@ class LessonRegistry:
                 support == SupportStatus.SUPPORTED.value
                 and freshness == FreshnessStatus.FRESH.value
                 and val is not None
+                and supporting is not None
                 and not expired
             )
             entries.append(entry)
@@ -445,6 +459,47 @@ class LessonRegistry:
 
     # -- typed lesson-ref dereference (#215 §9) ----------------------------
 
+    def load_verified_validation_artifact(
+        self,
+        lesson_id: str,
+        validation_id: str,
+        *,
+        expected_hash: str,
+        expected_gate: str = "SUPPORTED",
+    ) -> tuple[dict[str, Any] | None, str | None]:
+        """P1-4 (final review): fail-closed artifact verification.
+
+        The read path must actually verify the immutable validation
+        artifact, not just compare strings in the event projection:
+        file exists, JSON parses, ``lesson_id``/``validation_id``
+        match, the recomputed artifact hash equals BOTH the hash
+        recorded inside the artifact AND the caller-supplied event
+        hash, and the artifact gate matches ``expected_gate``. ANY
+        failure returns ``(None, reason)`` — never a partial artifact.
+        Shared by budget dereference and evolution evidence.
+        """
+        vpath = self.validations_dir / lesson_id / f"{validation_id}.json"
+        if not vpath.exists():
+            return None, "artifact_missing"
+        try:
+            artifact = json.loads(vpath.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError, UnicodeError):
+            return None, "artifact_unreadable"
+        if not isinstance(artifact, dict):
+            return None, "artifact_unreadable"
+        if artifact.get("lesson_id") != lesson_id:
+            return None, "artifact_lesson_mismatch"
+        if artifact.get("validation_id") != validation_id:
+            return None, "artifact_validation_mismatch"
+        recorded = artifact.get("validation_hash")
+        if recorded != expected_hash:
+            return None, "hash_mismatch"
+        if validation_artifact_hash(artifact) != recorded:
+            return None, "artifact_tampered"
+        if artifact.get("gate") != expected_gate:
+            return None, "artifact_gate_mismatch"
+        return artifact, None
+
     def dereference_lesson_ref(
         self,
         lesson_id: str,
@@ -464,17 +519,35 @@ class LessonRegistry:
         machine-readable reason (``stale_lesson_reference`` /
         ``refuted_lesson_reference`` / ``unknown_lesson`` /
         ``unknown_validation`` / ``hash_mismatch`` /
-        ``status_mismatch``).
+        ``status_mismatch`` / ``artifact_missing`` / ``artifact_tampered``
+        / …).
+
+        P1-3 (final review): the typed ref must match the lesson's
+        LAST SUPPORTING validation (the last immutable validation
+        with gate=SUPPORTED) — a failed revalidation attempt
+        (e.g. source_not_available / INCONCLUSIVE) is recorded as
+        ``last_validation_attempt`` but can never become the
+        authoritative supporting ref or renew the TTL. P1-4: the
+        immutable artifact behind the ref is loaded and hash-verified
+        on every dereference.
         """
         entries = {e["lesson_id"]: e for e in self.lesson_entries(now=now)}
         entry = entries.get(lesson_id)
         if entry is None:
             return False, "unknown_lesson"
-        val = entry.get("last_validation")
+        val = entry.get("last_supporting_validation")
         if val is None or val.get("validation_id") != validation_id:
             return False, "unknown_validation"
         if val.get("validation_hash") != validation_hash:
             return False, "hash_mismatch"
+        artifact, artifact_reason = self.load_verified_validation_artifact(
+            lesson_id,
+            validation_id,
+            expected_hash=validation_hash,
+            expected_gate="SUPPORTED",
+        )
+        if artifact is None:
+            return False, artifact_reason or "artifact_unverified"
         if entry["support_status"] != expected_status:
             if entry["support_status"] == "refuted":
                 return False, "refuted_lesson_reference"

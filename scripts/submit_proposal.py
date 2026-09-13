@@ -38,6 +38,7 @@ from trader.experiment_tracker import (  # noqa: E402
     find_active_by_strategy_key,
     register_experiment,
 )
+from trader.lessons.lineage import LineageStore  # noqa: E402
 from trader.lessons.registry import DEFAULT_REGISTRY_ROOT  # noqa: E402
 from trader.lessons.service import load_or_bootstrap  # noqa: E402
 from trader.proposal import StrategyProposal  # noqa: E402
@@ -62,6 +63,69 @@ LESSONS_REGISTRY_ROOT = DEFAULT_REGISTRY_ROOT
 def _is_evolution_enabled() -> bool:
     """Check if evolution is explicitly enabled (default-off guard)."""
     return ENABLED_SENTINEL.exists()
+
+
+def _record_lineage_proposal(
+    proposal: StrategyProposal,
+    fingerprint: str,
+    *,
+    accepted: bool,
+    reason: str | None = None,
+) -> str | None:
+    """P1-2 (final review): wire the Lesson→Proposal lineage into the
+    REAL submission runtime (not just tests).
+
+    - budget pass + proposal accepted → ``record_proposal`` (the
+      budget validator has already dereferenced every typed ref);
+    - budget rejection → ``record_budget_rejection``.
+
+    Idempotent: LineageStore deduplicates replays, so a retried
+    submission never double-records. Failures are surfaced as a
+    warning string (a lineage write failure must not take down the
+    submission pipeline).
+    """
+    try:
+        lineage = LineageStore(LESSONS_REGISTRY_ROOT)
+        refs = [
+            {
+                "lesson_id": ref.lesson_id,
+                "validation_id": ref.validation_id,
+                "validation_hash": ref.validation_hash,
+            }
+            for ref in (getattr(proposal.evidence, "lesson_refs", ()) or ())
+        ]
+        if accepted:
+            if not refs:
+                return None  # nothing cited → no citation record
+            lineage.record_proposal(
+                proposal.proposal_id, lesson_refs=refs, at=proposal.created_at
+            )
+        else:
+            lineage.record_budget_rejection(
+                proposal.proposal_id,
+                reason=reason or "budget_validation_failed",
+                at=proposal.created_at,
+            )
+        return None
+    except Exception as exc:  # noqa: BLE001 - evidence path best effort
+        return f"lineage: {type(exc).__name__}: {exc}"
+
+
+def _record_lineage_experiment(
+    proposal: StrategyProposal, experiment_id: str | None
+) -> str | None:
+    """P1-2: experiment creation success → ``record_experiment``."""
+    if experiment_id is None:
+        return None
+    try:
+        LineageStore(LESSONS_REGISTRY_ROOT).record_experiment(
+            proposal.proposal_id,
+            experiment_id=experiment_id,
+            at=proposal.created_at,
+        )
+        return None
+    except Exception as exc:  # noqa: BLE001
+        return f"lineage-experiment: {type(exc).__name__}: {exc}"
 
 
 def _live_parameters(config_path: str | Path, strategy_key: str) -> dict[str, str] | None:
@@ -244,6 +308,10 @@ def submit_proposal(
         lesson_registry=lesson_registry,
     )
     if not budget.valid:
+        _record_lineage_proposal(
+            proposal, mat_result.fingerprint, accepted=False,
+            reason=budget.message,
+        )
         return {
             "status": "invalid",
             "proposal_id": proposal.proposal_id,
@@ -314,6 +382,13 @@ def submit_proposal(
         existing = find_by_fingerprint(mat_result_write.fingerprint, tracker_dir)
         experiment_id = existing.experiment_id if existing else None
 
+    # ── P1-2 (final review): accepted proposal + experiment into the
+    # intervention lineage (idempotent replays, warning-only on failure)
+    lineage_warning = _record_lineage_proposal(
+        proposal, mat_result_write.fingerprint, accepted=True
+    )
+    lineage_exp_warning = _record_lineage_experiment(proposal, experiment_id)
+
     # ── Step 5: Record evidence watermark (anti-spam closure) ──────
     watermark_warning = None
     try:
@@ -373,6 +448,14 @@ def submit_proposal(
     }
     if watermark_warning:
         result["watermark_warning"] = watermark_warning
+    if lineage_warning:
+        result["lineage_warning"] = lineage_warning
+    if lineage_exp_warning:
+        result["lineage_warning"] = (
+            result.get("lineage_warning", "") + "; " + lineage_exp_warning
+            if "lineage_warning" in result
+            else lineage_exp_warning
+        )
     if not dry_run and evidence_path is None:
         result["evidence_warning"] = (
             "evidence_path not provided; artifact fingerprints not marked as seen"

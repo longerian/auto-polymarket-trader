@@ -276,6 +276,16 @@ schema）：
 - `proposal` 内层：#39 StrategyProposal schema 全部必填字段，必须能被
   真实 `trader.proposal.StrategyProposal.model_validate()` 接受（多了
   任何 extra field 都会被拒）；`source` 必须为 `k3-evolution-specialist`
+- **proposal schema v2（issue #215 §9）**：`proposal_schema_version`
+  必须为 `2`（JSON 字面量 `"proposal_schema_version": 2`）。若 proposal
+  依赖已验证经验，必须从 authoritative
+  snapshot 的 `validated_lessons[].validation_ref` **逐字复制**
+  `lesson_id / validation_id / validation_hash` 到
+  `proposal.evidence.lesson_refs`（`expected_status: "supported"`）。
+  `validated_lessons` 是唯一 lesson authority；
+  `memory/patterns/lessons-learned.md` 仅人类视图，不得引用。预算
+  验证器对每个 typed ref deterministic dereference，无 ref 的经验
+  叙述 fail-closed。
 - **`proposal.evidence.references` 必须精确包含
   `data/evolution/snapshots/<snapshot_id>.json`**（repo-relative 路径，
   即本 envelope 综合的 authoritative snapshot；validator 会

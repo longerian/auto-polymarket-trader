@@ -158,6 +158,50 @@ def beta_posterior_gt(
     return 1.0 - beta_cdf(threshold, a, b)
 
 
+def beta_beta_diff_gt(
+    threshold: float,
+    a1: float,
+    b1: float,
+    a2: float,
+    b2: float,
+    *,
+    grid: int = 2001,
+) -> float:
+    """``P(X - Y > threshold)`` for independent Beta posteriors.
+
+    Deterministic Simpson-rule integration of the difference density
+    over the shifted support; reproducible across environments.
+    """
+    if threshold <= -1.0:
+        return 1.0
+    if threshold >= 1.0:
+        return 0.0
+    lo = max(0.0, threshold)
+    hi = min(1.0, 1.0 + threshold)
+    if hi <= lo:
+        return 0.0
+    n_int = grid if grid % 2 == 1 else grid + 1
+    step = (hi - lo) / (n_int - 1)
+    total = 0.0
+    for i in range(n_int):
+        x = lo + i * step
+        # density of Y = x - threshold under Beta(a2, b2) times
+        # P(X > x) = 1 - BetaCDF(x; a1, b1)
+        py = x - threshold
+        if py <= 0.0 or py >= 1.0:
+            weight = 0.0
+        else:
+            log_py = (
+                (a2 - 1.0) * math.log(py)
+                + (b2 - 1.0) * math.log(1.0 - py)
+                + math.lgamma(a2 + b2) - math.lgamma(a2) - math.lgamma(b2)
+            )
+            weight = math.exp(log_py) * (1.0 - beta_cdf(x, a1, b1))
+        coeff = 4.0 if i % 2 == 1 else (2.0 if 0 < i < n_int - 1 else 1.0)
+        total += coeff * weight
+    return min(1.0, max(0.0, total * step / 3.0))
+
+
 def normal_ci(mean: float, se: float, *, z: float = Z_95) -> tuple[float, float]:
     """Two-sided normal-approximation interval."""
     return (mean - z * se, mean + z * se)

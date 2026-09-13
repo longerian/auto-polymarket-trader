@@ -68,7 +68,8 @@ def load_league_matches(
         sql = (
             "SELECT f.canonical_fixture_id AS fid, f.season AS season, "
             "       f.kickoff_at AS kickoff, f.home_team_id AS home, "
-            "       f.away_team_id AS away, o.value_json AS value "
+            "       f.away_team_id AS away, o.value_json AS value, "
+            "       o.observed_at AS obs_at, o.fetched_at AS fetched_at "
             "FROM fixtures f "
             "JOIN feature_observations o "
             "  ON o.entity_type = 'fixture' AND o.entity_id = f.canonical_fixture_id "
@@ -80,16 +81,23 @@ def load_league_matches(
             sql += "AND f.kickoff_at >= ? "
             params.append(kickoff_after)
         sql += "ORDER BY f.kickoff_at, f.canonical_fixture_id"
-        latest: dict[str, sqlite3.Row] = {}
+        latest: dict[str, tuple[str, str, sqlite3.Row]] = {}
         for row in conn.execute(sql, params):
             fid = row["fid"]
+            # P2-3 (final review): de-dup one final_score per fixture by
+            # OBSERVATION/ACQUISITION time (observed_at, then fetched_at
+            # as deterministic tiebreak) — the same as-of semantics the
+            # warehouse uses elsewhere. Comparing kickoff (as before)
+            # is always equal within a fixture and kept the FIRST row
+            # arbitrarily on ties.
+            obs_key = (str(row["obs_at"]), str(row["fetched_at"]))
             prev = latest.get(fid)
-            if prev is None or row["kickoff"] >= prev["kickoff"]:
-                # de-dup: one final_score per fixture (latest obs wins)
-                latest[fid] = row
+            if prev is None or obs_key >= prev[0]:
+                # de-dup: one final_score per fixture (latest observation wins)
+                latest[fid] = (obs_key, row["fid"], row)
         matches: list[LeagueMatch] = []
         for fid in sorted(latest):
-            row = latest[fid]
+            row = latest[fid][2]
             value = row["value"]
             if not value:
                 continue
@@ -140,6 +148,25 @@ class ForecastSample:
     brier: float | None
 
 
+def _canonicalize_by_market(samples: list[tuple[str, str, int, Any]]) -> list[Any]:
+    """P2-4 (final review): one statistical unit per market.
+
+    Repeated decisions on the SAME market (T-24 refresh, T-2 re-run,
+    retries, lineage siblings) are NOT independent Bernoulli trials —
+    counting them as separate n would be pseudo-replication. The
+    canonical unit is one observation per ``market_id``: the LATEST
+    decision (max decision_ts; ledger row order breaks ties
+    deterministically) wins. Inputs are ``(market_id, decision_ts,
+    row_index, sample)`` tuples.
+    """
+    best: dict[str, tuple[str, int, Any]] = {}
+    for market_id, ts, idx, sample in samples:
+        prev = best.get(market_id)
+        if prev is None or (ts, idx) >= (prev[0], prev[1]):
+            best[market_id] = (ts, idx, sample)
+    return [best[m][2] for m in sorted(best)]
+
+
 def load_settled_forecasts(
     ledgers_db: str | Path, *, decided_before: str | None = None
 ) -> list[ForecastSample]:
@@ -153,13 +180,16 @@ def load_settled_forecasts(
         return []
     store = LedgerStore(p)
     rows = store.forecast_records()
-    samples: list[ForecastSample] = []
-    for row in rows:
+    indexed: list[tuple[str, str, int, Any]] = []
+    for i, row in enumerate(rows):
         if row.get("selected_outcome") is None or row.get("outcome") is None:
             continue
         ts = str(row["decision_ts"])
         if decided_before is not None and ts >= decided_before:
             continue
+        indexed.append((str(row["market_id"]), ts, i, row))
+    samples: list[ForecastSample] = []
+    for row in _canonicalize_by_market(indexed):
         try:
             raw = row["p_calibrated"]
             probs = json.loads(raw) if isinstance(raw, str) else raw
@@ -175,7 +205,7 @@ def load_settled_forecasts(
         samples.append(
             ForecastSample(
                 market_id=str(row["market_id"]),
-                decision_ts=ts,
+                decision_ts=str(row["decision_ts"]),
                 selected_outcome=str(row["selected_outcome"]),
                 p_selected=p_sel,
                 outcome=str(row["outcome"]),
@@ -208,18 +238,21 @@ def load_settled_counterfactuals(
         return []
     store = LedgerStore(p)
     rows = store.counterfactual_records()
-    samples: list[EdgeSample] = []
-    for row in rows:
+    indexed: list[tuple[str, str, int, Any]] = []
+    for i, row in enumerate(rows):
         if row.get("settled_pnl") is None:
             continue
         ts = str(row["decision_ts"])
         if decided_before is not None and ts >= decided_before:
             continue
+        indexed.append((str(row["market_id"]), ts, i, row))
+    samples: list[EdgeSample] = []
+    for row in _canonicalize_by_market(indexed):
         try:
             samples.append(
                 EdgeSample(
                     market_id=str(row["market_id"]),
-                    decision_ts=ts,
+                    decision_ts=str(row["decision_ts"]),
                     outcome=str(row["outcome"]),
                     entry_cost=float(str(row["entry_cost"])),
                     stake=float(str(row["counterfactual_stake"])),

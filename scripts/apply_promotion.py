@@ -33,10 +33,13 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from trader.experiment_tracker import load_experiment  # noqa: E402
+from trader.lessons.lineage_runtime import (  # noqa: E402
+    record_outcome_from_promotion_action,
+)
 from trader.promotion_decision import HumanAction  # noqa: E402
 from trader.promotion_executor import (  # noqa: E402
     PromotionError,
-    PromotionExecutionResult,
     execute_promotion_action,
 )
 
@@ -151,6 +154,36 @@ def main() -> int:
         return 2
 
     # Report
+    # ── P1-2 (final review): terminal promotion outcome into the
+    # intervention lineage — evidence from the actual decision record
+    # + paired evaluation payload (never hand-injected). Idempotent;
+    # failure is a warning, not a pipeline break.
+    lineage_warning = None
+    try:
+        record = load_experiment(args.experiment_id, tracker_dir=args.tracker_dir)
+        paired_eval = None
+        if getattr(args, "paired_eval_path", None) and Path(
+            args.paired_eval_path
+        ).exists():
+            try:
+                paired_eval = json.loads(
+                    Path(args.paired_eval_path).read_text(encoding="utf-8")
+                )
+            except (json.JSONDecodeError, OSError):
+                paired_eval = None
+        if record is not None:
+            lineage_warning = record_outcome_from_promotion_action(
+                experiment_id=args.experiment_id,
+                proposal_id=record.proposal_id,
+                human_action=action.value,
+                paired_eval=paired_eval,
+                decision={
+                    "decision_id": result.decision_record.decision_id,
+                    "rationale": getattr(args, "rationale", None),
+                },
+            )
+    except Exception as exc:  # noqa: BLE001
+        lineage_warning = f"lineage-outcome: {type(exc).__name__}: {exc}"
     print(
         json.dumps(
             {
@@ -163,6 +196,7 @@ def main() -> int:
                 "before_after_lifecycle_snapshot": (
                     result.decision_record.before_after_lifecycle_snapshot
                 ),
+                **({"lineage_warning": lineage_warning} if lineage_warning else {}),
             },
             indent=2,
         )

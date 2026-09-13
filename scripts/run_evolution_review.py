@@ -26,17 +26,22 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from trader.dbpaths import resolve_db_path  # noqa: E402
+from trader.delegation import persist_evolution_snapshot  # noqa: E402
 from trader.evidence_watermark import (  # noqa: E402
     artifact_fingerprint,
     check_artifact_watermark,
     check_new_evidence_trigger,
-    DEFAULT_WATERMARK_PATH,
 )
-from trader.delegation import persist_evolution_snapshot  # noqa: E402
-from trader.dbpaths import resolve_db_path  # noqa: E402
 from trader.evolution_evidence import collect_evidence  # noqa: E402
+from trader.lessons.datasources import (  # noqa: E402
+    default_football_db,
+    default_ledgers_db,
+)
+from trader.lessons.registry import LessonRegistry  # noqa: E402
+from trader.lessons.service import scan_drift  # noqa: E402
+from trader.lessons.validators import ValidationContext  # noqa: E402
 from trader.proposal_budget import MIN_RESOLVED_SAMPLES  # noqa: E402
-
 
 # ── Activation-safety sentinel (P0-5) ──────────────────────────────
 # Evolution is default-OFF. Explicit sentinel file must exist for any
@@ -86,6 +91,13 @@ def main() -> int:
         print(rendered, end="")
         return 0
 
+    # ── P1-2 (final review): drift scan wired into the daily review
+    # job (#215 original acceptance). Read-only over historical data +
+    # append-only ``lesson_marked_stale`` events on confirmed drift;
+    # any failure is a warning field and NEVER breaks the main
+    # evidence-collection workflow.
+    lesson_drift = run_lesson_drift_scan(Path("data/lesson-registry"))
+
     evidence = collect_evidence(
         resolve_db_path(args.db),
         args.config,
@@ -94,6 +106,7 @@ def main() -> int:
         # collector would never see them in production.
         lessons_registry_dir=Path("data/lesson-registry"),
     )
+    evidence["lesson_drift_scan"] = lesson_drift
 
     # Add evolution review metadata with watermark-based trigger check
     resolved = evidence.get("resolved_sample_count", 0)
@@ -281,6 +294,31 @@ def main() -> int:
     print(rendered, end="")
 
     return 0
+
+
+def run_lesson_drift_scan(registry_root: Path) -> dict:
+    """P1-2 (final review): drift scan sidecar for the daily review job.
+
+    Read-only over historical data + append-only ``lesson_marked_stale``
+    events on confirmed drift; ANY failure is captured as a warning
+    payload and never breaks the main evidence-collection workflow.
+    """
+    try:
+        registry = LessonRegistry(registry_root)
+        if not registry.events_path.exists():
+            return {"available": False, "reason": "registry_missing"}
+        return {
+            "available": True,
+            **scan_drift(
+                registry,
+                ValidationContext(
+                    football_db=default_football_db(),
+                    ledgers_db=default_ledgers_db(),
+                ),
+            ),
+        }
+    except Exception as exc:  # noqa: BLE001 - read-only sidecar
+        return {"available": False, "reason": f"{type(exc).__name__}: {exc}"}
 
 
 def _check_repeating_patterns(evidence: dict) -> list:

@@ -476,18 +476,24 @@ def _collect_validated_lessons(
         negative_by_lesson.setdefault(neg["lesson_id"], []).append(neg)
     lessons = []
     for entry in registry.usable_lessons():
-        val = entry.get("last_validation") or {}
-        artifact = None
-        vpath = (
-            Path(registry_dir) / "validations" / entry["lesson_id"]
-            / f"{val.get('validation_id')}.json"
+        # P1-3 (final review): the exposed validation ref is the last
+        # SUPPORTING validation, never a failed revalidation attempt.
+        val = entry.get("last_supporting_validation") or {}
+        # P1-4 (final review): the artifact is loaded through the
+        # fail-closed verified reader (exists + parses + ids match +
+        # recomputed hash == event hash + gate == SUPPORTED). A
+        # missing/tampered artifact excludes the lesson entirely —
+        # evolution evidence must never expose an unreproducible
+        # validation, even with degraded confidence fields.
+        artifact, _reason = registry.load_verified_validation_artifact(
+            entry["lesson_id"],
+            val.get("validation_id", ""),
+            expected_hash=val.get("validation_hash", ""),
+            expected_gate="SUPPORTED",
         )
-        if vpath.exists():
-            try:
-                artifact = json.loads(vpath.read_text(encoding="utf-8"))
-            except (json.JSONDecodeError, OSError):
-                artifact = None
-        stats = (artifact or {}).get("stats", {})
+        if artifact is None:
+            continue
+        stats = artifact.get("stats", {})
         lessons.append(
             {
                 "lesson_id": entry["lesson_id"],

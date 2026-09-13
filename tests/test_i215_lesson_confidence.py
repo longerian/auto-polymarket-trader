@@ -265,7 +265,9 @@ def test_rate_comparison_supported(tmp_path: Path) -> None:
     result = report["results"][0]
     assert result["gate"] == "SUPPORTED", result
     stats = result
-    assert stats["n"] >= 300
+    # P1-6 (final review): primary n counts the VALIDATION block only
+    # (70% temporal split); the holdout block is recorded separately.
+    assert stats["n"] >= 200
     assert stats["effect_estimate"] >= 0.03
     assert stats["p_value"] < 0.05
     assert stats["q_value"] is not None and stats["q_value"] < 0.05
@@ -342,8 +344,8 @@ def test_discovery_cutoff_excludes_post_cutoff_data(tmp_path: Path) -> None:
     assert strict_out["effect_estimate"] < leaky_out["effect_estimate"]
     assert strict_out["windows"]["validation"][1] < "2025-01-01"
     # discovery/validation leakage guard: no validation sample at/after
-    # the discovery cutoff
-    assert strict_out["n"] == 400
+    # the discovery cutoff (P1-6: n = validation block = 70% of 400)
+    assert strict_out["n"] == 280
 
 
 # ── acceptance 2: ledger model_calibration / trading_edge ─────────────────
@@ -402,7 +404,9 @@ def _calibration_lesson(lesson_id: str) -> Lesson:
 
 def test_model_calibration_supported(tmp_path: Path) -> None:
     # forecast 0.45, realized 20% → strong overconfidence (direction=less)
-    ledgers = _seed_forecasts(tmp_path, n=60, p="0.45", hits_every=5)
+    # P1-6: primary estimation uses the 70% validation block → seed
+    # enough total samples (200 → 140 primary) for the posterior gate.
+    ledgers = _seed_forecasts(tmp_path, n=200, p="0.45", hits_every=5)
     registry = _registry_with_lesson(
         tmp_path, _calibration_lesson("L010")
     )
@@ -857,7 +861,7 @@ def test_evolution_evidence_only_usable_lessons(tmp_path: Path) -> None:
     ids = [item["lesson_id"] for item in collected["lessons"]]
     assert ids == ["L070"]
     lesson = collected["lessons"][0]
-    assert lesson["confidence"]["n"] >= 300
+    assert lesson["confidence"]["n"] >= 200
     assert lesson["confidence"]["p_value"] < 0.05
     assert lesson["validation_ref"]["validation_hash"].startswith("sha256:")
 
