@@ -19,6 +19,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import write_sanitized_config
+
 from trader.dbpaths import (
     DB_PATH_ENV,
     LiveDatabaseAccessError,
@@ -125,6 +127,11 @@ def test_submit_proposal_real_path_defaults_to_tmp_db(tmp_path, monkeypatch):
     import scripts.submit_proposal as sp
 
     _enable_evolution_sentinel(sp, tmp_path)
+    # Sanitized config: the production config.toml legitimately registers
+    # shadow v1.2.0 (evo-20260912-001), which would make the materializer
+    # BLOCK this proposal at step 1 — before the db_path is ever consumed.
+    # Dropping only shadow blocks keeps the DB-isolation path under test.
+    config = write_sanitized_config(tmp_path / "config.toml")
     proposal = tmp_path / "proposal.json"
     import json
 
@@ -137,7 +144,7 @@ def test_submit_proposal_real_path_defaults_to_tmp_db(tmp_path, monkeypatch):
         return 0
 
     monkeypatch.setattr(sp, "_authoritative_resolved_count", _capture)
-    sp.submit_proposal(proposal, dry_run=True)
+    sp.submit_proposal(proposal, config_path=config, dry_run=True)
     assert Path(captured["db"]) == Path(os.environ[DB_PATH_ENV]).resolve()
     assert captured["db"] != live_db_path()
 
@@ -147,12 +154,15 @@ def test_submit_proposal_real_path_refuses_explicit_live_db(tmp_path, monkeypatc
     import scripts.submit_proposal as sp
 
     _enable_evolution_sentinel(sp, tmp_path)
+    config = write_sanitized_config(tmp_path / "config.toml")
     proposal = tmp_path / "proposal.json"
     import json
 
     proposal.write_text(json.dumps(PROPOSAL_JSON))
     with pytest.raises(LiveDatabaseAccessError):
-        sp.submit_proposal(proposal, db_path="data/trader.db", dry_run=True)
+        sp.submit_proposal(
+            proposal, config_path=config, db_path="data/trader.db", dry_run=True
+        )
 
 
 def test_real_entrypoint_subprocess_consumes_env_override(tmp_path):
@@ -160,6 +170,7 @@ def test_real_entrypoint_subprocess_consumes_env_override(tmp_path):
     entrypoint (no explicit --db) must resolve the inherited env override."""
     import json
 
+    config = write_sanitized_config(tmp_path / "config.toml")
     proposal = tmp_path / "proposal.json"
     proposal.write_text(json.dumps(PROPOSAL_JSON))
     script = (
@@ -174,11 +185,11 @@ def test_real_entrypoint_subprocess_consumes_env_override(tmp_path):
         "sp._authoritative_resolved_count = (\n"
         "    lambda db, cfg, k: (captured.__setitem__('db', str(db)), 0)[1]\n"
         ")\n"
-        "sp.submit_proposal(Path(sys.argv[2]), dry_run=True)\n"
+        "sp.submit_proposal(Path(sys.argv[2]), config_path=sys.argv[3], dry_run=True)\n"
         "print('DBCAP=' + captured.get('db', 'MISSING'))\n"
     )
     result = subprocess.run(
-        [sys.executable, "-c", script, str(tmp_path), str(proposal)],
+        [sys.executable, "-c", script, str(tmp_path), str(proposal), str(config)],
         cwd=Path(__file__).resolve().parents[1],
         env=os.environ.copy(),
         capture_output=True,
