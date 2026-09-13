@@ -46,12 +46,38 @@ def test_normalize_keeps_bare_hostport_and_socks_schemes():
     assert _normalize_proxy_value("http:///") is None
 
 
+def test_normalize_case_and_socks5h_and_shape():
+    # review P3-1: scheme is case-insensitive
+    assert _normalize_proxy_value("SOCKS5://h:1080") == "socks5://h:1080"
+    # review P3-2: socks5h maps to socks5 (closest Chromium-supported)
+    assert _normalize_proxy_value("socks5h://h:1080") == "socks5://h:1080"
+    # review P3-3: whitespace / bad ports rejected in-resolver; a bare
+    # hostname stays a valid Chromium --proxy-server value
+    assert _normalize_proxy_value("not a proxy") is None
+    assert _normalize_proxy_value("host:notaport") is None
+    assert _normalize_proxy_value("localhost") == "localhost"
+
+
 def test_resolve_env_priority(monkeypatch):
     monkeypatch.setenv("AGENT_BROWSER_PROXY", "http://10.0.0.1:8080/")
     monkeypatch.setenv("https_proxy", "http://10.0.0.2:8080")
     assert _resolve_browser_proxy() == "http://10.0.0.1:8080"
     monkeypatch.delenv("AGENT_BROWSER_PROXY")
     assert _resolve_browser_proxy() == "http://10.0.0.2:8080"
+
+
+def test_resolve_lowercase_wins_over_uppercase_and_http_fallback(monkeypatch):
+    # review P2-1: uppercase forms recognized; lowercase preferred
+    monkeypatch.setenv("HTTPS_PROXY", "http://10.0.0.3:8080")
+    monkeypatch.setenv("HTTP_PROXY", "http://10.0.0.4:8080")
+    assert _resolve_browser_proxy() == "http://10.0.0.3:8080"
+    monkeypatch.delenv("HTTPS_PROXY")
+    # https beats http when both present
+    monkeypatch.setenv("https_proxy", "http://10.0.0.5:8080")
+    assert _resolve_browser_proxy() == "http://10.0.0.5:8080"
+    monkeypatch.delenv("https_proxy")
+    # http_proxy alone is the last env fallback
+    assert _resolve_browser_proxy() == "http://10.0.0.4:8080"
 
 
 def test_no_gsettings_fallback_direct_by_default(monkeypatch):
@@ -81,6 +107,10 @@ def _fake_runner_env(monkeypatch):
     monkeypatch.setattr(
         real_shutil, "which", lambda name: "/usr/local/bin/agent-browser"
     )
+    # isolate from the host's real NO_PROXY (gateway env carries a huge
+    # list) so bypass-passthrough assertions are deterministic
+    for key in ("NO_PROXY", "no_proxy"):
+        monkeypatch.delenv(key, raising=False)
     return mod, captured
 
 
@@ -96,7 +126,31 @@ def test_runner_injects_proxy_after_subcommand(monkeypatch):
         "--proxy",
         "http://127.0.0.1:7897",
     ]
-    assert "--proxy-bypass" not in cmd  # proxy set: no bypass injection
+    assert "--proxy-bypass" not in cmd  # proxy set, no NO_PROXY -> no bypass
+
+
+def test_runner_passes_no_proxy_through_with_injected_proxy(monkeypatch):
+    """Review P2-2: NO_PROXY must not be silently dropped when a proxy
+    is injected from env (http_proxy + NO_PROXY=understat.com)."""
+    mod, captured = _fake_runner_env(monkeypatch)
+    monkeypatch.setenv("http_proxy", "http://127.0.0.1:7897")
+    monkeypatch.setenv("NO_PROXY", "understat.com,localhost")
+    mod.default_browser_runner(["open", "https://understat.com/"])
+    cmd = captured["cmd"]
+    assert cmd[2:6] == [
+        "--proxy",
+        "http://127.0.0.1:7897",
+        "--proxy-bypass",
+        "understat.com,localhost",
+    ]
+
+
+def test_runner_no_injection_for_bare_argv(monkeypatch):
+    """Review P3-4: argv without a subcommand has no injection point —
+    degenerate call passes through untouched instead of crashing."""
+    mod, captured = _fake_runner_env(monkeypatch)
+    mod.default_browser_runner([])
+    assert captured["cmd"] == ["/usr/local/bin/agent-browser"]
 
 
 def test_runner_forces_direct_when_no_proxy_resolvable(monkeypatch):

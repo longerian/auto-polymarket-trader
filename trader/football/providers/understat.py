@@ -161,9 +161,23 @@ def _normalize_proxy_value(raw: str) -> str | None:
     if not text:
         return None
     scheme, sep, rest = text.partition("://")
+    scheme = scheme.lower()
+    if scheme == "socks5h":
+        # Chromium has no socks5h; socks5 (remote-DNS-capable) is the
+        # closest supported mapping (review P3-2).
+        scheme = "socks5"
     if not sep:
-        # bare host:port (already Chromium-safe)
-        return text.rstrip("/")
+        # bare host[:port] — validate the shape so obvious garbage
+        # (whitespace, non-digit ports) fails in the resolver instead
+        # of at Chromium launch (review P3-3). A bare hostname without
+        # a port is a valid Chromium --proxy-server value.
+        candidate = text.rstrip("/")
+        if any(ch.isspace() for ch in candidate):
+            return None
+        host, sep2, port = candidate.rpartition(":")
+        if sep2 and (not host or not port.isdigit()):
+            return None
+        return candidate or None
     hostport = rest.strip("/").split("/")[0]
     if not hostport:
         return None
@@ -180,13 +194,35 @@ def _resolve_browser_proxy() -> str | None:
     to deterministically override the GNOME manual proxy that
     agent-browser would otherwise inherit in URL form (Chromium:
     ``net::ERR_NO_SUPPORTED_PROXIES``). Only an explicit
-    ``AGENT_BROWSER_PROXY`` / ``https_proxy`` / ``http_proxy`` env var
-    opts into a proxied launch (normalized to Chromium-safe form).
+    ``AGENT_BROWSER_PROXY`` / ``https_proxy`` (either case) /
+    ``http_proxy`` env var opts into a proxied launch (normalized to
+    Chromium-safe form).
     """
     import os
 
-    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
+    for key in (
+        "AGENT_BROWSER_PROXY",
+        "https_proxy",
+        "HTTPS_PROXY",
+        "http_proxy",
+        "HTTP_PROXY",
+    ):
         value = _normalize_proxy_value(os.environ.get(key, ""))
+        if value:
+            return value
+    return None
+
+
+def _resolve_browser_bypass() -> str | None:
+    """Pass NO_PROXY through when a proxy is injected (review P2-2).
+
+    Without this, ``http_proxy`` + ``NO_PROXY=understat.com`` would
+    inject ``--proxy`` while silently dropping the bypass intent.
+    """
+    import os
+
+    for key in ("NO_PROXY", "no_proxy"):
+        value = os.environ.get(key, "").strip()
         if value:
             return value
     return None
@@ -249,14 +285,21 @@ def default_browser_runner(argv: list[str]) -> str:
         command = [binary, *argv]
         # Issue #207: never let agent-browser re-derive a URL-form proxy
         # from GNOME settings (ERR_NO_SUPPORTED_PROXIES). Explicit env
-        # proxy -> clean --proxy; otherwise force DIRECT with
-        # --proxy-bypass * (Understat verified reachable without proxy).
-        # Injected right after the subcommand; caller-supplied flags win.
+        # proxy -> clean --proxy (+ NO_PROXY passthrough); otherwise
+        # force DIRECT with --proxy-bypass * (Understat verified
+        # reachable without proxy). Injected right after the
+        # subcommand; caller-supplied flags win. argv without a
+        # subcommand (len==1) is a degenerate call — no injection
+        # point exists, all real call sites pass one (review P3-4).
         if "--proxy" not in command and "--proxy-bypass" not in command:
             proxy = _resolve_browser_proxy()
             if proxy and len(command) > 1:
+                inject = ["--proxy", proxy]
+                bypass = _resolve_browser_bypass()
+                if bypass:
+                    inject += ["--proxy-bypass", bypass]
                 command = [
-                    command[0], command[1], "--proxy", proxy, *command[2:]
+                    command[0], command[1], *inject, *command[2:]
                 ]
             elif len(command) > 1:
                 command = [
