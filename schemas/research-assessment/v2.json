@@ -37,7 +37,11 @@
                 }
               ],
               "default": null,
-              "title": "Published At"
+              "description": "Timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): naive or date-only values such as '2026-09-12' are rejected — include an explicit UTC offset or 'Z'. See x-runtime-constraints.",
+              "title": "Published At",
+              "x-runtime-constraints": {
+                "timezone-aware": "required"
+              }
             },
             "reliability_note": {
               "anyOf": [
@@ -168,9 +172,13 @@
         "type": "string"
       },
       "researched_at": {
+        "description": "Timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): naive or date-only values such as '2026-09-12' are rejected — include an explicit UTC offset or 'Z'. See x-runtime-constraints.",
         "format": "date-time",
         "title": "Researched At",
-        "type": "string"
+        "type": "string",
+        "x-runtime-constraints": {
+          "timezone-aware": "required"
+        }
       },
       "summary": {
         "minLength": 1,
@@ -196,5 +204,5 @@
     ],
     "type": "object"
   },
-  "schema_hash": "sha256:fae49c5eb565a1ee9120efb562dbd3ba3d365cd9f3589e8f49b2930580e3db85"
+  "schema_hash": "sha256:202a424d145eee8324ca4f3cbebc6e09c624ccbde08f30867319f0471f9a5561"
 }

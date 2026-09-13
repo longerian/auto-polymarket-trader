@@ -272,6 +272,9 @@ RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
 #: still has not shipped, so revising its own unshipped snapshot (not
 #: editing any historical v1 artifact) keeps the registry add-only
 #: from a production standpoint. Immutable from merge onward.
+#: Issue #199: declared the timezone-aware timestamp runtime-only
+#: constraint on researched_at / evidence[].published_at (same
+#: revision rationale as above — v2 still unshipped).
 RESEARCH_SNAPSHOT_HASHES[2] = (
-    "sha256:fae49c5eb565a1ee9120efb562dbd3ba3d365cd9f3589e8f49b2930580e3db85"
+    "sha256:202a424d145eee8324ca4f3cbebc6e09c624ccbde08f30867319f0471f9a5561"
 )

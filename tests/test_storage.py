@@ -930,7 +930,16 @@ def test_save_research_normalizes_every_timestamp_without_mutating_caller(
     assert assessment.evidence[0].published_at is published_at
 
 
-def test_save_research_rejects_naive_evidence_timestamp(tmp_path: Path) -> None:
+def test_save_research_normalizes_naive_evidence_timestamp(tmp_path: Path) -> None:
+    """#199 stopgap: naive evidence timestamps no longer block finalize.
+
+    Old policy (pre-#199): strict ``ValueError`` — one date-only
+    ``published_at`` blocked the ENTIRE run's finalize (14 candidates,
+    run 20260912T120522Z). New policy: normalize naive values as UTC
+    with a loud warning (write side rejects them fail-closed at the
+    v2 load boundary; this is only the historical-artifact escape
+    hatch). The market-snapshot naive rejection above stays strict.
+    """
     db = Storage.open(tmp_path / "trader.db")
     db.initialize()
     db.save_market_snapshot(_market(), datetime(2026, 7, 12, tzinfo=UTC))
@@ -947,15 +956,16 @@ def test_save_research_rejects_naive_evidence_timestamp(tmp_path: Path) -> None:
         }
     )
 
-    with pytest.raises(ValueError, match="timezone-aware"):
-        db.save_research(
-            "research-1",
-            "T24",
-            assessment,
-            datetime(2026, 7, 12, tzinfo=UTC),
-        )
+    db.save_research(
+        "research-1",
+        "T24",
+        assessment,
+        datetime(2026, 7, 12, tzinfo=UTC),
+    )
 
-    assert db.scalar("SELECT COUNT(*) FROM research_runs") == 0
+    row = db.scalar("SELECT assessment_json FROM research_runs")
+    assert row is not None
+    assert '"published_at":"2026-07-12T02:30:00Z"' in row
 
 
 def test_save_research_relies_on_schema_phase_constraint(tmp_path: Path) -> None:
