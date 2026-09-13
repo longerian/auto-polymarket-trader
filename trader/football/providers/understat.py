@@ -63,6 +63,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import time
 import zoneinfo
 
 from trader.football.identity import (
@@ -360,6 +361,22 @@ def _parse_eval_output(output: str) -> str:
     return text
 
 
+
+#: Bounded wait for the page JS to define ``datesData`` (issue #213).
+#: ``open`` returns at load, but Understat renders the page variable
+#: via inline script afterwards — an immediate ``eval`` races it and
+#: reads ``undefined`` (3-5s render delay observed in the wild).
+DATES_DATA_WAIT_TIMEOUT_S = 15.0
+DATES_DATA_POLL_INTERVAL_S = 1.5
+
+
+def _eval_output_missing(output: "str | None") -> bool:
+    """True when an eval result indicates the variable is not (yet)
+    defined — the retryable case (issue #213)."""
+    text = (output or "").strip()
+    return not text or text in ("undefined", "null", '"undefined"', '"null"')
+
+
 def fetch_understat_dates_data(
     league: str,
     season_year: int,
@@ -376,7 +393,18 @@ def fetch_understat_dates_data(
     url = understat_league_url(league, season_year)
     try:
         do_run(["open", url])
-        output = do_run(["eval", "JSON.stringify(window.datesData)"])
+        deadline = time.monotonic() + DATES_DATA_WAIT_TIMEOUT_S
+        while True:
+            output = do_run(["eval", "JSON.stringify(window.datesData)"])
+            if not _eval_output_missing(output):
+                break
+            if time.monotonic() >= deadline:
+                raise ProviderFetchError(
+                    "understat page variable datesData is missing/undefined "
+                    f"— refusing to fabricate a payload ({league}/{season_year} "
+                    f"waited {DATES_DATA_WAIT_TIMEOUT_S}s after load)"
+                )
+            time.sleep(DATES_DATA_POLL_INTERVAL_S)
         payload = _parse_eval_output(output)
         # Validate at the fetch boundary so a malformed dump fails
         # closed HERE (transport/parse layer), never mid-ingest.
