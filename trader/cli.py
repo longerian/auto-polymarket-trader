@@ -3298,6 +3298,7 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
                 ledgers_db=args.ledgers_db,
                 all_lessons=args.all,
                 now=args.now,
+                file=getattr(args, "file", None),
             )
         except (ValueError, OSError) as exc:
             print(f"{type(exc).__name__}: lessons command rejected", file=sys.stderr)
@@ -3762,12 +3763,15 @@ def _build_parser() -> argparse.ArgumentParser:
     retire.add_argument("--version", required=True)
     lessons = subcommands.add_parser(
         "lessons",
-        help="lesson confidence validation registry (issue #215, read-only)",
+        help="lesson confidence registry (issue #215; register is the only machine ingest)",
     )
     lessons.add_argument(
         "action",
         nargs="?",
-        choices=["validate", "status", "render", "funnel", "scan-drift"],
+        choices=[
+            "validate", "status", "render", "funnel", "scan-drift",
+            "register",
+        ],
         default="status",
     )
     lessons.add_argument(
@@ -3778,6 +3782,11 @@ def _build_parser() -> argparse.ArgumentParser:
     lessons.add_argument("--ledgers-db", default=None)
     lessons.add_argument("--all", action="store_true")
     lessons.add_argument("--now", default=None)
+    lessons.add_argument(
+        "--file",
+        default=None,
+        help="candidate JSON for 'lessons register' (P1-A, #215)",
+    )
     lessons.add_argument("--json", action="store_true")
     subcommands.add_parser(
         "notify",

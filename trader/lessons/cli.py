@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from trader.lessons.candidates import register_candidate
 from trader.lessons.datasources import default_football_db, default_ledgers_db
 from trader.lessons.funnel import funnel_report
 from trader.lessons.lineage import LineageStore
@@ -32,12 +33,21 @@ def run_lessons_command(
     ledgers_db: str | None,
     all_lessons: bool,
     now: str | None,
+    file: str | None = None,
 ) -> dict[str, Any]:
     ctx = ValidationContext(
         football_db=Path(football_db) if football_db else default_football_db(),
         ledgers_db=Path(ledgers_db) if ledgers_db else default_ledgers_db(),
         now=now or now_utc(),
     )
+    if action == "register":
+        # P1-A (convergence review): the ONLY machine registration
+        # path — a deterministic, Pydantic-validated, dedup-checked
+        # RAW candidate ingest. The AI generates the candidate
+        # payload only; it can never write the event log directly.
+        if not file:
+            raise ValueError("register requires --file <candidate.json>")
+        return register_candidate(registry_root, Path(file), now=now or now_utc())
     if action == "validate":
         registry = load_or_bootstrap(registry_root)
         stale = scan_staleness(registry, now=now or now_utc())

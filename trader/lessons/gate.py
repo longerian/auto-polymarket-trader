@@ -42,7 +42,13 @@ def evaluate_gate(
     # process_invariant: deterministic check, no probability machinery
     if outcome["validator"] == "process_invariant":
         violations = int(outcome.get("aux", {}).get("violations", 0))
-        if violations == 0 and outcome["n"] > 0:
+        n = int(outcome["n"])
+        # P2-2 (convergence review): n == 0 is NO EVIDENCE, not a
+        # refuted contract — an empty observation table must never
+        # produce REFUTED(invariant_violations:0).
+        if n == 0:
+            return "INCONCLUSIVE", ["insufficient_sample:0"]
+        if violations == 0:
             return "SUPPORTED", ["invariant_holds"]
         return "REFUTED", [f"invariant_violations:{violations}"]
 

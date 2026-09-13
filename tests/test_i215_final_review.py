@@ -336,18 +336,23 @@ def test_p1_2_drift_scan_wired_into_daily_review_never_breaks_it(
     registry_root = tmp_path / "data" / "lesson-registry"
     registry_root.mkdir(parents=True)
 
-    # 1) failure resilience: a corrupt registry makes the drift sidecar
-    #    fail-closed WITHOUT raising (never breaks the main workflow)
+    # 1) failure resilience: a corrupt registry makes the lifecycle
+    #    sidecar fail-closed WITHOUT raising (never breaks the main
+    #    workflow; P1-A convergence review: the drift scan is now the
+    #    last step of the full lifecycle sidecar)
     (registry_root / "lesson-events.jsonl").write_text("garbage\n")
-    from scripts.run_evolution_review import run_lesson_drift_scan
+    from scripts.run_evolution_review import run_lesson_lifecycle_sidecar
 
-    result = run_lesson_drift_scan(registry_root)
-    assert result["available"] is False
-    assert "reason" in result
+    result = run_lesson_lifecycle_sidecar(registry_root)
+    assert isinstance(result, dict)  # never raises
+    step_errors = [
+        s.get("error") for s in result.get("steps", {}).values()
+    ]
+    assert any(step_errors) or result.get("available") is False
 
     # 2) end-to-end wiring: a VALID registry runs through the daily
     #    review job (run_evolution_review.py) and the evidence JSON
-    #    carries the drift-scan block; exit code stays 0.
+    #    carries the lifecycle block; exit code stays 0.
     shutil.rmtree(registry_root)
     registry_root.mkdir(parents=True)
     LessonRegistry(registry_root).create_lesson(_rate_lesson("L560"))
@@ -364,9 +369,9 @@ def test_p1_2_drift_scan_wired_into_daily_review_never_breaks_it(
     )
     assert proc.returncode == 0, proc.stderr
     out = json.loads((tmp_path / "evidence.json").read_text())
-    drift = out.get("lesson_drift_scan", {})
-    assert drift.get("available") is True
-    assert "scanned" in drift
+    lifecycle = out.get("lesson_lifecycle", {})
+    assert lifecycle.get("available") is True
+    assert "scan_drift" in lifecycle.get("steps", {})
 
 
 # ── P1-3: supporting validation vs failed revalidation ────────────────
@@ -841,10 +846,12 @@ def test_p2_1_two_proportion_inference_on_peer_baseline(
         (registry.root / "validations" / "L541" / "V001.json").read_text()
     )
     aux = artifact["stats"]["aux"]
-    # the peer counts are recorded: the baseline was treated as an
-    # ESTIMATE, not a fixed p
-    assert aux["peer_n"] >= 200
-    assert aux["peer_k"] > 0
+    # the peer counts are recorded (P1-C: split by validation/holdout
+    # time windows): the baseline was treated as an ESTIMATE, not a
+    # fixed p
+    assert aux["peer_n_validation"] >= 200
+    assert aux["peer_k_validation"] > 0
+    assert aux["peer_n_holdout"] > 0
     # two-proportion primitive sanity
     core = two_proportion_core(
         k1=110, n1=280, k2=72, n2=280, direction="greater", min_effect=0.03

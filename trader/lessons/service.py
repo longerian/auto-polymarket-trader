@@ -72,6 +72,7 @@ def validate_all(
     immutable artifact, then the projection is rebuilt.
     """
     now = now or now_utc()
+    now_dt = datetime.fromisoformat(now.replace("Z", "+00:00"))
     batch_id = batch_id or f"batch-{uuid.uuid4().hex[:12]}"
     entries = registry.lesson_entries(now=now)
     due: list[dict[str, Any]] = []
@@ -81,6 +82,18 @@ def validate_all(
         if lesson_ids is not None:
             due.append(entry)
             continue
+        # P1-A.4 (convergence review): default "due only" mode honors
+        # the retry/backoff schedule — a lesson whose last attempt was
+        # INCONCLUSIVE is not retried until next_retry_at, preventing
+        # daily automated runs from spamming attempt events. Explicit
+        # lesson_ids (manual --all / forced revalidation) bypass it.
+        next_retry_at = entry.get("next_retry_at")
+        if next_retry_at is not None:
+            retry_dt = datetime.fromisoformat(
+                next_retry_at.replace("Z", "+00:00")
+            )
+            if now_dt < retry_dt:
+                continue
         support = entry["support_status"]
         if support == SupportStatus.RAW.value:
             due.append(entry)
@@ -256,19 +269,24 @@ def scan_drift(
                 recent_after=recent_after,
             )
         elif lesson_type in ("model_calibration", "trading_edge"):
-            # P1-5 (final review): reference is the validation-time
-            # EFFECT (calibration residual / mean ROI) with its own
-            # standard error recovered from the artifact CI — the
-            # drift test then monitors exactly the hypothesis metric.
-            reference_effect = stats.get("effect_estimate")
-            ci = stats.get("ci_95") or [None, None]
-            reference_se = (
-                (float(ci[1]) - float(ci[0])) / (2.0 * 1.959963984540054)
-                if isinstance(ci[0], (int, float))
-                and isinstance(ci[1], (int, float))
-                else None
-            )
+            # P1-B (convergence review): drift consumes the RAW-unit
+            # reference recorded in the validation artifact
+            # (drift_reference.raw_estimate / raw_se — original
+            # residual / ROI units), never the direction-aligned
+            # effect_estimate, whose sign flips for direction="less"
+            # lessons and would mis-anchor the reference band.
+            drift_ref = stats.get("drift_reference") or {}
+            reference_effect = drift_ref.get("raw_estimate")
+            reference_se = drift_ref.get("raw_se")
             if reference_effect is None or not reference_se:
+                results.append(
+                    {
+                        "lesson_id": entry["lesson_id"],
+                        "lesson_type": lesson_type,
+                        "drift": False,
+                        "reason": "no_raw_drift_reference",
+                    }
+                )
                 continue
             drift = detect_continuous_drift(
                 lesson,

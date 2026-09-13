@@ -37,6 +37,7 @@ from trader.lessons.service import (
 )
 from trader.lessons.spec import (
     Comparator,
+    Condition,
     Discovery,
     FreshnessStatus,
     HypothesisSpec,
@@ -70,8 +71,15 @@ def _seed_league(
     season_size: int = 200,
     teams: int = 20,
     kickoff_year_offset: int = 0,
+    draw_pct_by_season: dict[str, int] | None = None,
+    season_sizes: dict[str, int] | None = None,
 ) -> Path:
-    """Build a synthetic football warehouse with deterministic draws."""
+    """Build a synthetic football warehouse with deterministic draws.
+
+    ``draw_pct_by_season`` / ``season_sizes`` override the global
+    draw rate / size PER season (P1-C regression: peers that drift in
+    the holdout window while the target drifts too).
+    """
     db = tmp_path / "football.db"
     wh = FootballWarehouse.open(db)
     wh.upsert_competition(
@@ -82,14 +90,24 @@ def _seed_league(
         wh.upsert_team(f"t{t}", f"Team {t}", league.split(".")[0], now=NOW)
     for season in seasons:
         year = int(season[:4]) + kickoff_year_offset
+        size = (
+            season_sizes.get(season, season_size)
+            if season_sizes
+            else season_size
+        )
+        pct = (
+            draw_pct_by_season.get(season, draw_pct)
+            if draw_pct_by_season
+            else draw_pct
+        )
         count = 0
         for a in range(teams):
             for b in range(teams):
-                if a == b or count >= season_size:
+                if a == b or count >= size:
                     continue
                 fid = f"fx-{league}-{season}-t{a}-vs-t{b}-league"
                 kickoff = f"{year}-10-{(count % 27) + 1:02d}T15:00:00+00:00"
-                is_draw = (a * 31 + b * 17) % 100 < draw_pct
+                is_draw = (a * 31 + b * 17) % 100 < pct
                 goals = (1, 1) if is_draw else (2, 0)
                 wh.upsert_fixture(
                     fid, league, kickoff, f"t{a}", f"t{b}",
@@ -1218,3 +1236,758 @@ def test_review3_registry_events_cache_invalidates_on_append(
     )
     second = registry._load_events()
     assert len(second) == len(first) + 1
+
+
+# ── convergence review (PR #216 review 5190175404) regressions ────────────
+
+
+def test_review4_two_proportion_less_threshold_sign() -> None:
+    """P1-D: direction="less" posterior is P(p_peer - p_target >
+    +min_effect). The old beta_beta_diff_gt(-min_effect, ...) computed
+    P(diff > -min_effect) and inflated near-threshold posteriors."""
+    from trader.lessons.stats import beta_beta_diff_gt
+    from trader.lessons.validators import PRIOR_KAPPA, two_proportion_core
+
+    k1, n1 = 200, 1000  # target 20%
+    k2, n2 = 250, 1000  # peer 25%
+    core = two_proportion_core(
+        k1=k1, n1=n1, k2=k2, n2=n2, direction="less", min_effect=0.03
+    )
+    a1 = PRIOR_KAPPA * 0.5 + k1
+    b1 = PRIOR_KAPPA * 0.5 + (n1 - k1)
+    a2 = PRIOR_KAPPA * 0.5 + k2
+    b2 = PRIOR_KAPPA * 0.5 + (n2 - k2)
+    correct = beta_beta_diff_gt(0.03, a2, b2, a1, b1)
+    buggy = beta_beta_diff_gt(-0.03, a2, b2, a1, b1)
+    # near-threshold: correct posterior is meaningfully below 0.90
+    # while the old sign-flipped threshold pushed it near 1.0
+    assert core.posterior_probability_effect_gt_min == pytest.approx(correct)
+    assert core.posterior_probability_effect_gt_min < 0.90
+    assert buggy > 0.95
+
+
+def test_review4_two_proportion_less_greater_symmetry() -> None:
+    """P1-D sanity: direction="less" with target/peer swapped equals
+    the mirrored direction="greater" question."""
+    from trader.lessons.validators import two_proportion_core
+
+    less = two_proportion_core(
+        k1=200, n1=1000, k2=300, n2=1000, direction="less", min_effect=0.03
+    )
+    greater = two_proportion_core(
+        k1=300, n1=1000, k2=200, n2=1000, direction="greater",
+        min_effect=0.03,
+    )
+    assert less.posterior_probability_effect_gt_min == pytest.approx(
+        greater.posterior_probability_effect_gt_min
+    )
+
+
+def test_review4_process_invariant_zero_rows_inconclusive(
+    tmp_path: Path,
+) -> None:
+    """P2-2: n == 0 is NO EVIDENCE — an empty observation table must
+    be INCONCLUSIVE(insufficient_sample:0), never REFUTED."""
+    import sqlite3
+
+    from trader.lessons.gate import evaluate_gate
+
+    empty_db = tmp_path / "empty-football.db"
+    conn = sqlite3.connect(empty_db)
+    conn.execute(
+        "CREATE TABLE feature_observations ("
+        "observed_at TEXT, fetched_at TEXT, feature_key TEXT)"
+    )
+    conn.commit()
+    conn.close()
+    lesson = Lesson(
+        lesson_id="L400",
+        statement="pit provenance holds",
+        lesson_type=LessonType.PROCESS_INVARIANT,
+        hypothesis=HypothesisSpec(
+            population=Population(league="eng.1"),
+            metric="pit_provenance",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="greater",
+            min_effect=0.01,
+            params={"invariant": "warehouse_pit_provenance"},
+        ),
+        discovery=Discovery(source="test", cutoff=CUTOFF),
+        created_at=NOW,
+    )
+    outcome = run_validator(lesson, _ctx(empty_db))
+    assert outcome["ok"] is True
+    assert outcome["n"] == 0
+    assert outcome["aux"]["violations"] == 0
+    gate, reasons = evaluate_gate(outcome, n_min=30, q_value=None)
+    assert gate == "INCONCLUSIVE"
+    assert "insufficient_sample:0" in reasons
+
+
+def test_review4_process_invariant_zero_violations_supported(
+    tmp_path: Path,
+) -> None:
+    """P2-2 control: n>0 with 0 violations stays SUPPORTED."""
+    import sqlite3
+
+    from trader.lessons.gate import evaluate_gate
+
+    ok_db = tmp_path / "ok-football.db"
+    conn = sqlite3.connect(ok_db)
+    conn.execute(
+        "CREATE TABLE feature_observations ("
+        "observed_at TEXT, fetched_at TEXT, feature_key TEXT)"
+    )
+    conn.executemany(
+        "INSERT INTO feature_observations VALUES (?, ?, 'final_score')",
+        [("2024-01-01T00:00:00+00:00", "2024-01-02T00:00:00+00:00")] * 5,
+    )
+    conn.commit()
+    conn.close()
+    lesson = Lesson(
+        lesson_id="L401",
+        statement="pit provenance holds",
+        lesson_type=LessonType.PROCESS_INVARIANT,
+        hypothesis=HypothesisSpec(
+            population=Population(league="eng.1"),
+            metric="pit_provenance",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="greater",
+            min_effect=0.01,
+            params={"invariant": "warehouse_pit_provenance"},
+        ),
+        discovery=Discovery(source="test", cutoff=CUTOFF),
+        created_at=NOW,
+    )
+    outcome = run_validator(lesson, _ctx(ok_db))
+    gate, reasons = evaluate_gate(outcome, n_min=1, q_value=None)
+    assert (gate, reasons) == ("SUPPORTED", ["invariant_holds"])
+
+
+# P1-B: drift consumes the RAW-unit reference through scan_drift
+
+
+def _seed_forecasts_dated(
+    db: Path,
+    *,
+    tag: str,
+    start: str,
+    n: int,
+    p: str,
+    hits_every: int,
+) -> None:
+    """Append settled forecasts with decision_ts starting at ``start``
+    (ISO date), one per 6 hours — used for post-validation drift
+    windows."""
+    from datetime import timedelta
+
+    base = datetime.fromisoformat(start)
+    store = LedgerStore(db)
+    for i in range(n):
+        ts = base + timedelta(hours=6 * i)
+        fid = store.record_forecast(
+            market_id=f"{tag}-{i}",
+            decision_ts=ts,
+            snapshot_ts=ts,
+            snapshot_id=None,
+            lineage_key=f"run:{tag}:{i}",
+            p_raw={"home": p, "draw": "0.3", "away": "0.3"},
+            p_calibrated={"home": p, "draw": "0.3", "away": "0.3"},
+            calibration_version="identity-v0",
+            provenance={"model": "m", "prompt_hash": "h",
+                        "config_revision": "c", "research_schema_version": 2},
+            q_mid={"home": p, "draw": "0.3", "away": "0.3"},
+            best_bid={"home": p, "draw": "0.3", "away": "0.3"},
+            best_ask={"home": p, "draw": "0.3", "away": "0.3"},
+            spread={"home": "0.01", "draw": "0.01", "away": "0.01"},
+            selected_outcome="home",
+        )
+        winning = "home" if (i % hits_every == 0) else "away"
+        store.settle_forecast(forecast_id=fid, winning_outcome=winning)
+
+
+def _calibration_less_lesson(lesson_id: str, *, cutoff: str) -> Lesson:
+    return Lesson(
+        lesson_id=lesson_id,
+        statement="0.40-0.50 bucket overconfident (direction=less)",
+        lesson_type=LessonType.MODEL_CALIBRATION,
+        hypothesis=HypothesisSpec(
+            population=Population(probability_bucket=(0.40, 0.50)),
+            metric="calibration_error",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="less",
+            min_effect=0.03,
+            n_min=30,
+        ),
+        discovery=Discovery(source="test", cutoff=cutoff),
+        created_at=NOW,
+    )
+
+
+def _review4_calibration_drift_fixture(tmp_path: Path, post_hits_every: int):
+    from trader.lessons.service import scan_drift
+
+    ledgers = tmp_path / "ledgers.db"
+    # validation-era samples (2025-06): forecast .45, realized 1/4
+    # → raw residual ≈ -0.20, stable overconfident bucket
+    _seed_forecasts(tmp_path, n=200, p="0.45", hits_every=4)
+    # post-validation drift window samples (2025-08): hits_every
+    # controls the residual regime AFTER the validation timestamp
+    _seed_forecasts_dated(
+        ledgers,
+        tag="post",
+        start="2025-08-01",
+        n=120,
+        p="0.45",
+        hits_every=post_hits_every,
+    )
+    registry = _registry_with_lesson(
+        tmp_path, _calibration_less_lesson("L410", cutoff="2025-07-15")
+    )
+    t1 = "2025-07-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(None, ledgers), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED", report["results"][0]
+    artifact_stats = report["results"][0]
+    # P1-B: the artifact records the RAW residual reference (negative
+    # for overconfident), NOT the direction-aligned positive effect
+    drift_ref_vpath = (
+        tmp_path / "registry" / "validations" / "L410" / "V001.json"
+    )
+    artifact = json.loads(drift_ref_vpath.read_text())
+    ref = artifact["stats"]["drift_reference"]
+    assert ref["metric"] == "calibration_residual"
+    assert ref["raw_estimate"] == pytest.approx(-0.20, abs=0.02)
+    assert artifact["stats"]["effect_estimate"] == pytest.approx(
+        0.20, abs=0.02
+    )
+    return registry, ledgers, scan_drift, artifact_stats
+
+
+def test_review4_scan_drift_less_calibration_stable_no_drift(
+    tmp_path: Path,
+) -> None:
+    """P1-B: model_calibration direction=less with a STABLE raw
+    residual (still ≈ -0.20 post-validation) must NOT be marked
+    stale — the drift band is built on the RAW residual, not the
+    flipped sign."""
+    registry, ledgers, scan_drift, _ = _review4_calibration_drift_fixture(
+        tmp_path, post_hits_every=4
+    )
+    report = scan_drift(
+        registry, _ctx(None, ledgers), now="2025-12-01T00:00:00+00:00"
+    )
+    assert report["marked_stale"] == []
+    entry = _entry(registry, "L410", now="2025-12-01T00:00:00+00:00")
+    assert entry["freshness_status"] == FreshnessStatus.FRESH.value
+
+
+def test_review4_scan_drift_less_calibration_regression_stale(
+    tmp_path: Path,
+) -> None:
+    """P1-B: direction=less overconfidence regressing from ≈ -20pp to
+    ≈ +55pp residual → both drift windows confirm against the RAW
+    band → lesson marked stale."""
+    registry, ledgers, scan_drift, _ = _review4_calibration_drift_fixture(
+        tmp_path, post_hits_every=1  # realized 100% → residual +0.55
+    )
+    later = "2025-12-01T00:00:00+00:00"
+    report = scan_drift(registry, _ctx(None, ledgers), now=later)
+    assert report["marked_stale"] == ["L410"]
+    entry = _entry(registry, "L410", now=later)
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["freshness_status"] == FreshnessStatus.STALE.value
+
+
+def _seed_counterfactuals_dated(
+    db: Path,
+    *,
+    tag: str,
+    start: str,
+    n: int,
+    price: str,
+    win_every: int,
+) -> None:
+    from datetime import timedelta
+
+    base = datetime.fromisoformat(start)
+    store = LedgerStore(db)
+    for i in range(n):
+        ts = base + timedelta(hours=6 * i)
+        cid = store.record_counterfactual(
+            market_id=f"{tag}-{i}",
+            decision_ts=ts,
+            snapshot_ts=ts,
+            snapshot_id=None,
+            lineage_key=f"cf:{tag}:{i}",
+            outcome="home",
+            q_mid={"home": price, "draw": "0.3", "away": "0.3"},
+            best_bid={"home": price, "draw": "0.3", "away": "0.3"},
+            best_ask={"home": price, "draw": "0.3", "away": "0.3"},
+            entry_cost=price,
+            p_raw={"home": price, "draw": "0.3", "away": "0.3"},
+            p_trade={"home": price, "draw": "0.3", "away": "0.3"},
+            forecast_edge="0.01",
+            net_edge="0.01",
+            counterfactual_size=str(1 / float(price)),
+            counterfactual_stake="1",
+        )
+        winning = "home" if (i % win_every == 0) else "away"
+        store.settle_counterfactual(
+            counterfactual_id=cid, winning_outcome=winning
+        )
+
+
+def _edge_less_lesson(lesson_id: str, *, cutoff: str) -> Lesson:
+    return Lesson(
+        lesson_id=lesson_id,
+        statement="0.40-0.60 entry bucket loses money (roi below 0)",
+        lesson_type=LessonType.TRADING_EDGE,
+        hypothesis=HypothesisSpec(
+            population=Population(probability_bucket=(0.40, 0.60)),
+            metric="roi",
+            comparator=Comparator(type="constant", value=0.0),
+            direction="less",
+            min_effect=0.05,
+            n_min=30,
+        ),
+        discovery=Discovery(source="test", cutoff=cutoff),
+        created_at=NOW,
+    )
+
+
+def _review4_edge_drift_fixture(tmp_path: Path, post_win_every: int):
+    from trader.lessons.service import scan_drift
+
+    ledgers = tmp_path / "ledgers.db"
+    # validation era (2025-06): price .50, win 25% → mean ROI -0.5
+    _seed_counterfactuals(
+        tmp_path, n=200, price="0.50", win_every=4
+    )
+    # post-validation era (2025-08)
+    _seed_counterfactuals_dated(
+        ledgers,
+        tag="post",
+        start="2025-08-01",
+        n=120,
+        price="0.50",
+        win_every=post_win_every,
+    )
+    registry = _registry_with_lesson(
+        tmp_path, _edge_less_lesson("L411", cutoff="2025-07-15")
+    )
+    t1 = "2025-07-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(None, ledgers), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED", report["results"][0]
+    artifact = json.loads(
+        (
+            tmp_path / "registry" / "validations" / "L411" / "V001.json"
+        ).read_text()
+    )
+    ref = artifact["stats"]["drift_reference"]
+    assert ref["metric"] == "mean_roi"
+    assert ref["raw_estimate"] < 0  # raw ROI, not sign-flipped
+    return registry, ledgers, scan_drift
+
+
+def test_review4_scan_drift_less_edge_stable_no_drift(tmp_path: Path) -> None:
+    """P1-B: trading_edge direction=less with stable NEGATIVE raw ROI
+    stays fresh (negative control)."""
+    registry, ledgers, scan_drift = _review4_edge_drift_fixture(
+        tmp_path, post_win_every=4  # ROI still -0.5
+    )
+    report = scan_drift(
+        registry, _ctx(None, ledgers), now="2025-12-01T00:00:00+00:00"
+    )
+    assert report["marked_stale"] == []
+
+
+def test_review4_scan_drift_less_edge_regression_stale(tmp_path: Path) -> None:
+    """P1-B: trading_edge direction=less, ROI regressing to 0 → both
+    windows confirm drift against the raw negative band → stale."""
+    registry, ledgers, scan_drift = _review4_edge_drift_fixture(
+        tmp_path, post_win_every=1  # win 100% → mean ROI +1.0
+    )
+    later = "2025-12-01T00:00:00+00:00"
+    report = scan_drift(registry, _ctx(None, ledgers), now=later)
+    assert report["marked_stale"] == ["L411"]
+    entry = _entry(registry, "L411", now=later)
+    assert entry["freshness_status"] == FreshnessStatus.STALE.value
+
+
+# P1-C: peer holdout must be an independent replication
+
+
+def _seed_peer_codrift(tmp_path: Path, *, peer_holdout_draw_pct: int) -> Path:
+    """Target eng.1: 2023 draw 40% (140 matches) → 2024 draw 38%
+    (60). Peers: 2023 draw 20% (100 each) → 2024
+    ``peer_holdout_draw_pct`` (100 each). Validation lift ≈ +21pp; if
+    peers stay at 20% in the holdout the target replicates (≈ +24pp);
+    if peers drift up to 55% the true holdout lift is ≈ -11pp and the
+    replication must FAIL."""
+    db = _seed_league(
+        tmp_path,
+        "eng.1",
+        seasons=["2023", "2024"],
+        draw_pct=40,
+        season_sizes={"2023": 140, "2024": 60},
+        draw_pct_by_season={"2023": 40, "2024": 38},
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path,
+            peer,
+            seasons=["2023", "2024"],
+            draw_pct=20,
+            season_sizes={"2023": 100, "2024": 100},
+            draw_pct_by_season={"2023": 20, "2024": peer_holdout_draw_pct},
+        )
+    return db
+
+
+def test_review4_peer_holdout_codrift_fails_replication(
+    tmp_path: Path,
+) -> None:
+    """P1-C counter-example: peers drift UP in the holdout window too.
+    Old code scored the holdout target (~45%) against the VALIDATION
+    peer baseline (~21%) → fake replication pass. New code scores
+    target_holdout vs peers_holdout (~45% vs ~56% = -11pp) →
+    replication fails, gate is NOT SUPPORTED."""
+    db = _seed_peer_codrift(tmp_path, peer_holdout_draw_pct=55)
+    registry = _registry_with_lesson(
+        tmp_path, _rate_lesson("L420", "eng.1")
+    )
+    report = validate_all(registry, _ctx(db), now=NOW)
+    result = report["results"][0]
+    assert result["gate"] != "SUPPORTED", result
+    entry = _entry(registry, "L420")
+    assert entry["support_status"] != SupportStatus.SUPPORTED.value
+    artifact = json.loads(
+        (
+            tmp_path / "registry" / "validations" / "L420" / "V001.json"
+        ).read_text()
+    )
+    holdout = artifact["stats"]["holdout"]
+    # holdout effect is measured against the HOLDOUT peer rate (~56%)
+    assert holdout["effect_holdout"] == pytest.approx(-0.11, abs=0.05)
+    assert not holdout["same_direction"]
+    assert "holdout_direction_mismatch" in result["reasons"]
+
+
+def test_review4_peer_holdout_stable_replicates(tmp_path: Path) -> None:
+    """P1-C positive control: peers hold steady at 20% in the holdout
+    → true holdout lift ≈ +24pp → replication passes, lesson
+    SUPPORTED (the OLD code would also pass this — only the co-drift
+    case discriminates)."""
+    db = _seed_peer_codrift(tmp_path, peer_holdout_draw_pct=20)
+    registry = _registry_with_lesson(
+        tmp_path, _rate_lesson("L421", "eng.1")
+    )
+    report = validate_all(registry, _ctx(db), now=NOW)
+    result = report["results"][0]
+    assert result["gate"] == "SUPPORTED", result
+    artifact = json.loads(
+        (
+            tmp_path / "registry" / "validations" / "L421" / "V001.json"
+        ).read_text()
+    )
+    stats = artifact["stats"]
+    assert stats["holdout"]["same_direction"] is True
+    assert stats["holdout"]["effect_holdout"] == pytest.approx(
+        0.24, abs=0.05
+    )
+    # primary two-proportion used the validation-window peers
+    assert stats["aux"]["peer_n_validation"] > 0
+    assert stats["aux"]["peer_n_holdout"] > 0
+
+
+# P2-1: L006 comparator consistency
+
+
+def test_review4_l006_same_league_comparator() -> None:
+    """P2-1: the L006 seed spec uses same_league_complement — the
+    frozen statement (conditional subset vs league baseline) is what
+    the validator actually tests, and the fingerprint discriminates
+    the comparator."""
+    seeds = {s.lesson_id: s for s in seed_lessons()}
+    l006 = seeds["L006"]
+    assert l006.hypothesis.comparator.type == "same_league_complement"
+    assert not l006.hypothesis.population.peer_leagues
+    peer_variant = l006.model_copy(
+        update={
+            "hypothesis": l006.hypothesis.model_copy(
+                update={"comparator": Comparator(type="peer_leagues")}
+            )
+        }
+    )
+    assert hypothesis_fingerprint(l006) != hypothesis_fingerprint(
+        peer_variant
+    )
+    from trader.lessons.spec import spec_contract_violation
+
+    assert spec_contract_violation(l006) is None
+
+
+def test_review4_conditional_rate_complement_semantics(
+    tmp_path: Path,
+) -> None:
+    """P2-1 runtime: conditional_rate with same_league_complement
+    validates the conditional subset against the SAME league's
+    non-conditional complement (validation + holdout blocks)."""
+    db = _seed_league(
+        tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=25
+    )
+    lesson = Lesson(
+        lesson_id="L422",
+        statement="conditional draw rate above same-league baseline",
+        lesson_type=LessonType.CONDITIONAL_RATE,
+        hypothesis=HypothesisSpec(
+            population=Population(league="eng.1"),
+            condition=Condition(
+                kind="both_teams_prior_draw_rate_gt", threshold=0.30
+            ),
+            metric="draw_rate",
+            comparator=Comparator(type="same_league_complement"),
+            direction="greater",
+            min_effect=0.03,
+        ),
+        discovery=Discovery(source="test", cutoff=CUTOFF),
+        created_at=NOW,
+    )
+    outcome = run_validator(lesson, _ctx(db))
+    assert outcome["ok"] is True, outcome["reason"]
+    assert outcome["aux"]["comparator"] == "same_league_complement"
+    assert outcome["aux"]["complement_n_validation"] > 0
+    # peer-league machinery is NOT involved
+    assert "peer_n_validation" not in outcome["aux"]
+    # holdout effect measured against the holdout-window complement
+    holdout = outcome["holdout"]
+    if not holdout.get("insufficient"):
+        assert holdout["effect_holdout"] is not None
+
+
+# P1-A: registration / lifecycle / backoff / season boundary
+
+
+def _candidate_payload(league: str = "eng.1") -> dict:
+    return {
+        "statement": f"{league} draw rate above European peers",
+        "lesson_type": "rate_comparison",
+        "hypothesis": {
+            "population": {
+                "league": league,
+                "peer_leagues": ["ger.1", "esp.1"],
+            },
+            "metric": "draw_rate",
+            "comparator": {"type": "peer_leagues"},
+            "direction": "greater",
+            "min_effect": 0.03,
+            "n_min": 30,
+            "revalidate_every_days": 365,
+            "params": {},
+        },
+        "discovery": {
+            "source": "daily-review",
+            "cutoff": CUTOFF,
+        },
+        "origin": "daily-review",
+    }
+
+
+def test_review4_register_candidate_deterministic(tmp_path: Path) -> None:
+    """P1-A.1: register validates the frozen hypothesis, auto-assigns
+    lesson_id, appends lesson_created with support_status=raw; the AI
+    never writes the event log directly."""
+    from trader.lessons.cli import run_lessons_command
+
+    root = tmp_path / "registry"
+    candidate_file = tmp_path / "candidate.json"
+    candidate_file.write_text(
+        json.dumps(_candidate_payload()), encoding="utf-8"
+    )
+    result = run_lessons_command(
+        action="register",
+        registry_root=str(root),
+        football_db=None,
+        ledgers_db=None,
+        all_lessons=False,
+        now=NOW,
+        file=str(candidate_file),
+    )
+    assert result["registered"] is True
+    # auto-assigned after the bootstrapped seeds (L001..L006)
+    assert result["lesson_id"] == "L007"
+    registry = LessonRegistry(root)
+    entries = registry.lesson_entries(now=NOW)
+    by_id = {e["lesson_id"]: e for e in entries}
+    assert by_id["L007"]["support_status"] == SupportStatus.RAW.value
+    events = registry._load_events()
+    created = [e for e in events if e["event_type"] == "lesson_created"]
+    assert any(
+        e["payload"]["lesson"]["lesson_id"] == "L007" for e in created
+    )
+
+
+def test_review4_register_candidate_dedup_and_reject(tmp_path: Path) -> None:
+    """P1-A.1: duplicate frozen hypothesis and contract-violating
+    specs are rejected fail-closed."""
+    from trader.lessons.cli import run_lessons_command
+
+    root = tmp_path / "registry"
+    first = tmp_path / "c1.json"
+    first.write_text(json.dumps(_candidate_payload()), encoding="utf-8")
+    run_lessons_command(
+        action="register", registry_root=str(root), football_db=None,
+        ledgers_db=None, all_lessons=False, now=NOW, file=str(first),
+    )
+    # same frozen hypothesis under a new file → fingerprint dedup
+    dup = tmp_path / "c2.json"
+    dup.write_text(json.dumps(_candidate_payload()), encoding="utf-8")
+    with pytest.raises(ValueError, match="candidate rejected"):
+        run_lessons_command(
+            action="register", registry_root=str(root), football_db=None,
+            ledgers_db=None, all_lessons=False, now=NOW, file=str(dup),
+        )
+    # spec contract violation (metric not allowed for the type)
+    bad = dict(_candidate_payload())
+    bad["hypothesis"] = dict(bad["hypothesis"], metric="roi")
+    bad_file = tmp_path / "c3.json"
+    bad_file.write_text(json.dumps(bad), encoding="utf-8")
+    with pytest.raises(ValueError, match="invalid_spec"):
+        run_lessons_command(
+            action="register", registry_root=str(root), football_db=None,
+            ledgers_db=None, all_lessons=False, now=NOW,
+            file=str(bad_file),
+        )
+
+
+def test_review4_inconclusive_retry_backoff(tmp_path: Path) -> None:
+    """P1-A.4: source_not_available attempts schedule next_retry_at
+    (7d → 14d …) so daily lifecycle runs cannot spam attempts."""
+    registry = _registry_with_lesson(
+        tmp_path, _rate_lesson("L430", "kor.1")
+    )
+    t0 = "2026-09-13T00:00:00+00:00"
+    report = validate_all(registry, _ctx(None), now=t0)  # no warehouse
+    assert "source_not_available" in report["results"][0]["reasons"]
+    entry = _entry(registry, "L430", now=t0)
+    assert entry["inconclusive_attempt_streak"] == 1
+    assert entry["next_retry_at"] == "2026-09-20T00:00:00+00:00"
+    # next day: backoff defers the retry (due-only mode)
+    next_day = "2026-09-14T00:00:00+00:00"
+    report2 = validate_all(registry, _ctx(None), now=next_day)
+    assert report2["validated"] == 0
+    # after next_retry_at: attempt V002, streak 2, retry +14d
+    after = "2026-09-21T00:00:00+00:00"
+    report3 = validate_all(registry, _ctx(None), now=after)
+    assert report3["results"][0]["validation_id"] == "V002"
+    entry = _entry(registry, "L430", now=after)
+    assert entry["inconclusive_attempt_streak"] == 2
+    assert entry["next_retry_at"] == "2026-10-05T00:00:00+00:00"
+    # explicit lesson_ids (forced revalidation) bypass the backoff
+    forced = validate_all(
+        registry, _ctx(None), lesson_ids=["L430"], now="2026-09-22T00:00:00+00:00"
+    )
+    assert forced["results"][0]["validation_id"] == "V003"
+
+
+def test_review4_season_boundary_due_rule(tmp_path: Path) -> None:
+    """P1-A.6 / T3: a new warehouse season after the last supporting
+    validation window deterministically queues revalidation."""
+    from trader.lessons.lifecycle import season_boundary_due
+
+    db = _seed_league(
+        tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33
+    )
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    registry = _registry_with_lesson(
+        tmp_path, _rate_lesson("L440", "eng.1")
+    )
+    t1 = "2025-01-01T00:00:00+00:00"
+    validate_all(registry, _ctx(db), now=t1)
+    # no new season → not due
+    assert season_boundary_due(registry, _ctx(db), now=t1) == []
+    # a 2025 season lands → T3 queue fires
+    _seed_league(tmp_path, "eng.1", seasons=["2025"], draw_pct=33)
+    due = season_boundary_due(
+        registry, _ctx(db), now="2025-12-01T00:00:00+00:00"
+    )
+    assert [d["lesson_id"] for d in due] == ["L440"]
+    assert due[0]["reason"] == "season_boundary_crossed"
+    assert due[0]["latest_season"] == "2025"
+
+
+def test_review4_lifecycle_sidecar_fail_soft(tmp_path: Path) -> None:
+    """P1-A.3: the lifecycle sidecar is fail-soft per step and reports
+    the ordered steps."""
+    from trader.lessons.lifecycle import run_lesson_lifecycle
+
+    report = run_lesson_lifecycle(
+        tmp_path / "registry", _ctx(None), now=NOW
+    )
+    # bootstraps the seed registry; per-league sources missing →
+    # INCONCLUSIVE attempts, but every step reports ok
+    assert report["available"] is True
+    assert report["steps"]["load_or_bootstrap"]["ok"] is True
+    assert "marked_stale" in report["steps"]["scan_staleness"]
+    assert "queued" in report["steps"]["season_boundary_queue"]
+    assert report["steps"]["validate_due"]["ok"] is True
+    assert "scanned" in report["steps"]["scan_drift"]
+
+
+def test_review4_e2e_daily_review_candidate_to_evolution_evidence(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """P1-A.5 E2E over the REAL production entries: daily-review
+    candidate JSON → lessons register → RAW in registry → next
+    evolution run (lifecycle sidecar) auto-validates → the supported
+    lesson appears in validated_lessons evolution evidence."""
+    from trader.evolution_evidence import _collect_validated_lessons
+    from trader.lessons.cli import run_lessons_command
+    from trader.lessons.lifecycle import run_lesson_lifecycle
+
+    db = _seed_league(
+        tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33
+    )
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    root = tmp_path / "registry"
+
+    # daily-review registers a structured RAW candidate
+    candidate_file = tmp_path / "candidate.json"
+    candidate_file.write_text(
+        json.dumps(_candidate_payload()), encoding="utf-8"
+    )
+    result = run_lessons_command(
+        action="register",
+        registry_root=str(root),
+        football_db=None,
+        ledgers_db=None,
+        all_lessons=False,
+        now=NOW,
+        file=str(candidate_file),
+    )
+    lesson_id = result["lesson_id"]
+    registry = LessonRegistry(root)
+    by_id = {e["lesson_id"]: e for e in registry.lesson_entries(now=NOW)}
+    assert by_id[lesson_id]["support_status"] == SupportStatus.RAW.value
+    assert not by_id[lesson_id]["usable_as_evolution_evidence"]
+
+    # next evolution run: lifecycle sidecar auto-validates the lesson
+    report = run_lesson_lifecycle(root, _ctx(db), now=NOW)
+    assert report["steps"]["validate_due"]["ok"] is True
+    validated = {
+        r["lesson_id"]: r["gate"]
+        for r in report["steps"]["validate_due"]["results"]
+    }
+    assert validated[lesson_id] == "SUPPORTED"
+
+    # the supported lesson reaches evolution evidence
+    registry = LessonRegistry(root)
+    entry = {
+        e["lesson_id"]: e for e in registry.lesson_entries(now=NOW)
+    }[lesson_id]
+    assert entry["usable_as_evolution_evidence"] is True
+    collected = _collect_validated_lessons(root)
+    assert collected["available"] is True
+    assert lesson_id in [item["lesson_id"] for item in collected["lessons"]]

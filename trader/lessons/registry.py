@@ -54,6 +54,13 @@ PROJECTION_FILE = "lessons.json"
 VALIDATIONS_DIRNAME = "validations"
 VIEW_FILE = "lessons-view.md"
 
+#: P1-A.4 (convergence review): exponential retry backoff for
+#: INCONCLUSIVE validation attempts (source_not_available, …) —
+#: 7d, 14d, 28d, … capped at 60d — so daily automated lifecycle
+#: runs do not spam attempt events.
+RETRY_BACKOFF_BASE_DAYS = 7
+RETRY_BACKOFF_MAX_DAYS = 60
+
 
 class RegistryError(RuntimeError):
     """Raised on event-log contract violations (fail-closed)."""
@@ -250,6 +257,14 @@ class LessonRegistry:
                 "gate": artifact["gate"],
                 "batch_id": artifact.get("batch_id"),
                 "q_value": artifact["stats"].get("q_value"),
+                # P1-A.4 (convergence review): record the machine
+                # reason so the projection can schedule
+                # retry/backoff (next_retry_at) for inconclusive /
+                # source_not_available attempts.
+                "reason": (
+                    artifact.get("stats", {}).get("reason")
+                    or (artifact.get("gate_reasons") or [None])[0]
+                ),
             },
             at=at,
         )
@@ -385,6 +400,22 @@ class LessonRegistry:
                 lessons[lid].pop("stale_at", None)
 
         now_dt = _parse_ts(now) if now else datetime.now(UTC)
+        # P1-A.4 (convergence review): retry/backoff schedule for
+        # INCONCLUSIVE attempts (source_not_available, insufficient
+        # sample, …). The streak of consecutive trailing INCONCLUSIVE
+        # attempts grows the backoff exponentially so automated daily
+        # lifecycle runs cannot spam V002/V003/… attempts forever.
+        streak: dict[str, int] = {}
+        last_attempt_at: dict[str, str] = {}
+        for event in events:
+            if event["event_type"] != "validation_completed":
+                continue
+            lid = event["lesson_id"]
+            if event["payload"].get("gate") == "INCONCLUSIVE":
+                streak[lid] = streak.get(lid, 0) + 1
+            else:
+                streak[lid] = 0
+            last_attempt_at[lid] = event["at"]
         entries: list[dict[str, Any]] = []
         for lid in sorted(lessons):
             lesson = lessons[lid]
@@ -411,6 +442,24 @@ class LessonRegistry:
                 valid_until is not None and now_dt >= _parse_ts(valid_until)
             )
             entry["expired"] = expired
+            attempt_streak = streak.get(lid, 0)
+            entry["inconclusive_attempt_streak"] = attempt_streak
+            next_retry_at = None
+            if (
+                val is not None
+                and val.get("gate") == "INCONCLUSIVE"
+                and attempt_streak > 0
+                and lid in last_attempt_at
+            ):
+                backoff_days = min(
+                    RETRY_BACKOFF_BASE_DAYS * (2 ** (attempt_streak - 1)),
+                    RETRY_BACKOFF_MAX_DAYS,
+                )
+                next_retry_at = (
+                    _parse_ts(last_attempt_at[lid])
+                    + timedelta(days=backoff_days)
+                ).isoformat()
+            entry["next_retry_at"] = next_retry_at
             entry["usable_as_evolution_evidence"] = bool(
                 support == SupportStatus.SUPPORTED.value
                 and freshness == FreshnessStatus.FRESH.value

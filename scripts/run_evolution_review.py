@@ -38,8 +38,6 @@ from trader.lessons.datasources import (  # noqa: E402
     default_football_db,
     default_ledgers_db,
 )
-from trader.lessons.registry import LessonRegistry  # noqa: E402
-from trader.lessons.service import scan_drift  # noqa: E402
 from trader.lessons.validators import ValidationContext  # noqa: E402
 from trader.proposal_budget import MIN_RESOLVED_SAMPLES  # noqa: E402
 
@@ -91,12 +89,16 @@ def main() -> int:
         print(rendered, end="")
         return 0
 
-    # ── P1-2 (final review): drift scan wired into the daily review
-    # job (#215 original acceptance). Read-only over historical data +
-    # append-only ``lesson_marked_stale`` events on confirmed drift;
-    # any failure is a warning field and NEVER breaks the main
+    # ── P1-A (convergence review): full lesson lifecycle sidecar
+    # wired into the daily review job (#215 §8: the evolution run
+    # must first drain the revalidation queue):
+    # load_or_bootstrap → scan_staleness / season-boundary queue →
+    # validate due (retry/backoff) → scan_drift. Fail-soft: any
+    # failure is a warning payload and NEVER breaks the main
     # evidence-collection workflow.
-    lesson_drift = run_lesson_drift_scan(Path("data/lesson-registry"))
+    lesson_lifecycle = run_lesson_lifecycle_sidecar(
+        Path("data/lesson-registry")
+    )
 
     evidence = collect_evidence(
         resolve_db_path(args.db),
@@ -106,7 +108,7 @@ def main() -> int:
         # collector would never see them in production.
         lessons_registry_dir=Path("data/lesson-registry"),
     )
-    evidence["lesson_drift_scan"] = lesson_drift
+    evidence["lesson_lifecycle"] = lesson_lifecycle
 
     # Add evolution review metadata with watermark-based trigger check
     resolved = evidence.get("resolved_sample_count", 0)
@@ -296,27 +298,24 @@ def main() -> int:
     return 0
 
 
-def run_lesson_drift_scan(registry_root: Path) -> dict:
-    """P1-2 (final review): drift scan sidecar for the daily review job.
-
-    Read-only over historical data + append-only ``lesson_marked_stale``
-    events on confirmed drift; ANY failure is captured as a warning
-    payload and never breaks the main evidence-collection workflow.
+def run_lesson_lifecycle_sidecar(registry_root: Path) -> dict:
+    """P1-A (convergence review): lesson lifecycle sidecar for the
+    daily review job — bootstrap + staleness/season-boundary queue +
+    validate due + drift scan, in that order, each step fail-soft.
+    Read-only over historical data; the ONLY writer is the
+    append-only lesson registry. ANY failure is captured as a
+    warning payload and never breaks the main workflow.
     """
     try:
-        registry = LessonRegistry(registry_root)
-        if not registry.events_path.exists():
-            return {"available": False, "reason": "registry_missing"}
-        return {
-            "available": True,
-            **scan_drift(
-                registry,
-                ValidationContext(
-                    football_db=default_football_db(),
-                    ledgers_db=default_ledgers_db(),
-                ),
+        from trader.lessons.lifecycle import run_lesson_lifecycle
+
+        return run_lesson_lifecycle(
+            registry_root,
+            ValidationContext(
+                football_db=default_football_db(),
+                ledgers_db=default_ledgers_db(),
             ),
-        }
+        )
     except Exception as exc:  # noqa: BLE001 - read-only sidecar
         return {"available": False, "reason": f"{type(exc).__name__}: {exc}"}
 

@@ -128,17 +128,21 @@ def seed_lessons() -> list[Lesson]:
         _lesson(
             "L006",
             "双方上一赛季平局率均 >30% 时，比赛平局率高于联赛 baseline"
-            "（仓库覆盖域：eng.1）",
+            "（同联赛非条件对照，仓库覆盖域：eng.1）",
             LessonType.CONDITIONAL_RATE,
             HypothesisSpec(
-                population=Population(
-                    league="eng.1", peer_leagues=EUROPEAN_PEERS
-                ),
+                population=Population(league="eng.1"),
                 condition=Condition(
                     kind="both_teams_prior_draw_rate_gt", threshold=0.30
                 ),
                 metric="draw_rate",
-                comparator=Comparator(type="peer_leagues"),
+                # P2-1 (convergence review): the frozen statement
+                # compares the conditional subset against the SAME
+                # league's baseline — the comparator is the league's
+                # own non-conditional complement (same_league_complement),
+                # NOT European peers. statement / fingerprint /
+                # validator now answer the same question.
+                comparator=Comparator(type="same_league_complement"),
                 direction="greater",
                 min_effect=0.03,
             ),

@@ -85,8 +85,16 @@ class Condition(BaseModel):
 class Comparator(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    type: Literal["peer_leagues", "constant"]
+    type: Literal["peer_leagues", "constant", "same_league_complement"]
     value: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+# P2-1 (convergence review): same_league_complement — the comparator
+# for "conditional subset vs the SAME league's non-conditional
+# population" hypotheses (e.g. L006). Statistically cleaner than
+# subset vs an unconditional baseline that CONTAINS the subset, and
+# distinct from peer_leagues ("vs European peers"): statement /
+# fingerprint / validator must answer the SAME question.
 
 
 class Discovery(BaseModel):
@@ -216,7 +224,9 @@ LESSON_TYPE_CONTRACTS: dict[str, dict[str, frozenset[str]]] = {
     },
     "conditional_rate": {
         "metrics": frozenset({"draw_rate"}),
-        "comparators": frozenset({"peer_leagues", "constant"}),
+        "comparators": frozenset(
+            {"peer_leagues", "constant", "same_league_complement"}
+        ),
     },
     "model_calibration": {
         "metrics": frozenset({"calibration_error"}),

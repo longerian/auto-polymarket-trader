@@ -59,6 +59,12 @@ class CoreStats:
     posterior_probability_effect_gt_min: float
     point_estimate: float | None = None
     baseline: float | None = None
+    #: Standard error of the RAW (un-direction-aligned) point
+    #: estimate — P1-B (convergence review): the drift reference must
+    #: be recorded in the hypothesis metric's ORIGINAL units
+    #: (drift_reference.raw_estimate / raw_se), never the
+    #: direction-aligned effect.
+    se: float | None = None
 
 
 def binomial_core(
@@ -141,6 +147,7 @@ def normal_core(
         posterior_probability_effect_gt_min=posterior,
         point_estimate=mean,
         baseline=0.0,
+        se=se,
     )
 
 
@@ -176,7 +183,14 @@ def two_proportion_core(
     if direction == "greater":
         posterior = beta_beta_diff_gt(min_effect, a1, b1, a2, b2)
     else:
-        posterior = beta_beta_diff_gt(-min_effect, a2, b2, a1, b1)
+        # P1-D (convergence review): direction="less" asks
+        # P(p_peer - p_target > +min_effect) — swap X/Y (peer becomes
+        # the FIRST beta) but keep the threshold at +min_effect. The
+        # old beta_beta_diff_gt(-min_effect, ...) computed
+        # P(p_peer - p_target > -min_effect), inflating the posterior
+        # near the threshold and possibly flipping a sub-0.90 case to
+        # SUPPORTED.
+        posterior = beta_beta_diff_gt(min_effect, a2, b2, a1, b1)
     return CoreStats(
         n=n1,
         effect_estimate=diff,
@@ -220,6 +234,7 @@ def _outcome(
     windows: dict[str, Any] | None = None,
     holdout: dict[str, Any] | None = None,
     data_sources: list[str] | None = None,
+    drift_reference: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     h = lesson.hypothesis
     return {
@@ -240,59 +255,66 @@ def _outcome(
         "windows": windows or {},
         "holdout": holdout,
         "data_sources": data_sources or [],
+        # P1-B (convergence review): the drift reference is stored in
+        # the hypothesis metric's ORIGINAL (raw) units so runtime
+        # drift — which observes the same raw statistic — can never be
+        # sign-mismatched against a direction-aligned effect.
+        "drift_reference": drift_reference,
     }
 
 
 # -- rate_comparison / conditional_rate -------------------------------------
 
 
-def _baseline_rate(
-    lesson: Lesson, ctx: ValidationContext, cutoff: str
-) -> tuple[float | None, int, int, str | None, list[str]]:
-    """Resolve the comparator baseline (#215 §1 comparator spec).
+def _peer_window_counts(
+    lesson: Lesson,
+    ctx: ValidationContext,
+    *,
+    kickoff_after: str,
+    kickoff_before: str,
+) -> tuple[int, int, list[str]]:
+    """P1-C (convergence review): peer draws/total inside the given
+    TIME window, so the peer comparator is estimated on data
+    time-aligned with the target block it is compared against.
 
-    Returns ``(baseline_rate, k_peer, n_peer, reason, sources)``.
-    P1-6: ``cutoff`` bounds the peer estimation window at the holdout
-    start so the baseline is never estimated from holdout data; P2-1:
-    for peer comparators the peer counts are returned so the caller
-    can run two-proportion inference instead of fixing the peer rate.
+    Returns ``(draws, total, sources)``.
     """
-    h = lesson.hypothesis
-    comp = h.comparator
+    peers = lesson.hypothesis.population.peer_leagues
     sources: list[str] = []
-    if comp.type == "constant":
-        if comp.value is None:
-            return None, 0, 0, "invalid_spec", sources
-        return comp.value, 0, 0, None, sources
-    peers = h.population.peer_leagues
-    if not peers:
-        return None, 0, 0, "invalid_spec", sources
-    if ctx.football_db is None:
-        return None, 0, 0, "source_not_available", sources
-    pooled: list[LeagueMatch] = []
-    for league in peers:
-        matches = load_league_matches(
-            ctx.football_db, league, kickoff_before=cutoff
-        )
-        sources.append(f"football:{league}:{len(matches)}")
-        pooled.extend(matches)
-    if not pooled:
-        return None, 0, 0, "source_not_available", sources
-    draws = sum(1 for m in pooled if m.is_draw)
-    return draws / len(pooled), draws, len(pooled), None, sources
+    draws = total = 0
+    if ctx.football_db is not None:
+        for league in peers:
+            matches = load_league_matches(
+                ctx.football_db,
+                league,
+                kickoff_before=kickoff_before,
+                kickoff_after=kickoff_after,
+            )
+            sources.append(f"football:{league}:{len(matches)}")
+            draws += sum(1 for m in matches if m.is_draw)
+            total += len(matches)
+    return draws, total, sources
 
 
 def _rate_holdout(
     validation_matches: list[LeagueMatch],
     holdout_matches: list[LeagueMatch],
     *,
-    baseline: float,
-    direction: str,
-    min_effect: float,
+    validation_effect: float | None,
+    holdout_effect: float | None,
 ) -> dict[str, Any]:
     """P1-6 holdout replication: holdout data ONLY replicates the
     direction/effect of the validation block; it never participated
-    in primary estimation."""
+    in primary estimation.
+
+    P1-C (convergence review): both effects are computed against the
+    comparator's OWN time window — ``validation_effect`` uses the
+    validation-window comparator rate, ``holdout_effect`` uses a
+    holdout-window comparator rate estimated independently from
+    holdout-period peer/complement data. If the comparator has no
+    holdout-period data the replication is ``insufficient`` (fail
+    closed), never a fake pass against a stale validation baseline.
+    """
     result: dict[str, Any] = {
         "split": "temporal",
         "n_validation": len(validation_matches),
@@ -300,14 +322,15 @@ def _rate_holdout(
         "same_direction": None,
         "collapse": None,
     }
-    if not validation_matches or not holdout_matches:
+    if (
+        not validation_matches
+        or not holdout_matches
+        or validation_effect is None
+        or holdout_effect is None
+    ):
         result["insufficient"] = True
         return result
-    k1 = sum(1 for m in validation_matches if m.is_draw)
-    k2 = sum(1 for m in holdout_matches if m.is_draw)
-    r1, r2 = k1 / len(validation_matches), k2 / len(holdout_matches)
-    e1 = (r1 - baseline) if direction == "greater" else (baseline - r1)
-    e2 = (r2 - baseline) if direction == "greater" else (baseline - r2)
+    e1, e2 = validation_effect, holdout_effect
     result["effect_validation"] = e1
     result["effect_holdout"] = e2
     # direction-aligned effects: same formula for both directions
@@ -318,6 +341,10 @@ def _rate_holdout(
     return result
 
 
+def _aligned(rate: float, baseline: float, direction: str) -> float:
+    return (rate - baseline) if direction == "greater" else (baseline - rate)
+
+
 def _draw_rate_outcome(
     lesson: Lesson,
     ctx: ValidationContext,
@@ -325,6 +352,7 @@ def _draw_rate_outcome(
     matches: list[LeagueMatch],
     condition_label: str | None,
     validator: str,
+    complement_matches: list[LeagueMatch] | None = None,
 ) -> dict[str, Any]:
     h = lesson.hypothesis
     cutoff = lesson.discovery.cutoff
@@ -355,30 +383,136 @@ def _draw_rate_outcome(
     holdout_start = (
         holdout_matches[0].kickoff_at if holdout_matches else cutoff
     )
-    baseline, k_peer, n_peer, reason, sources = _baseline_rate(
-        lesson, ctx, min(holdout_start, cutoff)
-    )
-    if baseline is None:
-        return _outcome(
-            lesson,
-            validator=validator,
-            ok=False,
-            reason=reason,
-            data_sources=sources,
-        )
+    comp = h.comparator
     k = sum(1 for m in validation_matches if m.is_draw)
-    if h.comparator.type == "peer_leagues" and n_peer > 0:
-        # P2-1: peer rate is an estimate — two-proportion inference.
+    r_val = k / len(validation_matches)
+    aux_peer: dict[str, Any] = {}
+    sources: list[str] = [f"football:{h.population.league}:{len(matches)}"]
+    holdout_effect: float | None = None
+    if comp.type == "same_league_complement":
+        # P2-1 (convergence review): the frozen statement compares the
+        # conditional subset against the SAME league's complement
+        # (matches with conditioning info that do NOT satisfy the
+        # condition) — never peer leagues. Validation and holdout use
+        # the SAME semantics, each on its own time block.
+        if complement_matches is None:
+            return _outcome(
+                lesson, validator=validator, ok=False, reason="invalid_spec"
+            )
+        c_val = [
+            m for m in complement_matches if m.kickoff_at < holdout_start
+        ]
+        c_hold = [
+            m for m in complement_matches if m.kickoff_at >= holdout_start
+        ]
+        if not c_val:
+            return _outcome(
+                lesson,
+                validator=validator,
+                ok=False,
+                reason="source_not_available",
+                data_sources=[
+                    f"football:{h.population.league}:complement:0"
+                ],
+            )
+        k_cv = sum(1 for m in c_val if m.is_draw)
+        n_cv = len(c_val)
+        baseline = k_cv / n_cv
         core = two_proportion_core(
             k1=k,
             n1=len(validation_matches),
-            k2=k_peer,
-            n2=n_peer,
+            k2=k_cv,
+            n2=n_cv,
             direction=h.direction,
             min_effect=h.min_effect,
         )
-        aux_peer = {"peer_k": k_peer, "peer_n": n_peer}
+        aux_peer = {
+            "comparator": "same_league_complement",
+            "complement_k_validation": k_cv,
+            "complement_n_validation": n_cv,
+            "complement_k_holdout": sum(1 for m in c_hold if m.is_draw),
+            "complement_n_holdout": len(c_hold),
+        }
+        sources.append(
+            f"football:{h.population.league}:complement:{n_cv}/{len(c_hold)}"
+        )
+        if holdout_matches and c_hold:
+            r_hold = (
+                sum(1 for m in holdout_matches if m.is_draw)
+                / len(holdout_matches)
+            )
+            r_c_hold = aux_peer["complement_k_holdout"] / len(c_hold)
+            holdout_effect = _aligned(r_hold, r_c_hold, h.direction)
+    elif comp.type == "peer_leagues":
+        peers = h.population.peer_leagues
+        if not peers:
+            return _outcome(
+                lesson, validator=validator, ok=False, reason="invalid_spec"
+            )
+        if ctx.football_db is None:
+            return _outcome(
+                lesson,
+                validator=validator,
+                ok=False,
+                reason="source_not_available",
+            )
+        # P1-C (convergence review): the peer comparator is split on
+        # the TARGET's validation/holdout time boundary. Primary
+        # two-proportion inference uses target_validation vs
+        # peers_validation; the holdout effect is target_holdout vs
+        # peers_holdout — a genuine independent replication. If the
+        # peers drift in the holdout window too, the holdout lift
+        # correctly collapses instead of fake-passing against the
+        # stale validation baseline.
+        val_start = validation_matches[0].kickoff_at
+        k_pv, n_pv, peer_sources = _peer_window_counts(
+            lesson,
+            ctx,
+            kickoff_after=val_start,
+            kickoff_before=holdout_start,
+        )
+        k_ph, n_ph, _ = _peer_window_counts(
+            lesson,
+            ctx,
+            kickoff_after=holdout_start,
+            kickoff_before=cutoff,
+        )
+        sources.extend(peer_sources)
+        if n_pv == 0:
+            return _outcome(
+                lesson,
+                validator=validator,
+                ok=False,
+                reason="source_not_available",
+                data_sources=peer_sources,
+            )
+        baseline = k_pv / n_pv
+        core = two_proportion_core(
+            k1=k,
+            n1=len(validation_matches),
+            k2=k_pv,
+            n2=n_pv,
+            direction=h.direction,
+            min_effect=h.min_effect,
+        )
+        aux_peer = {
+            "peer_k_validation": k_pv,
+            "peer_n_validation": n_pv,
+            "peer_k_holdout": k_ph,
+            "peer_n_holdout": n_ph,
+        }
+        if holdout_matches and n_ph:
+            r_hold = (
+                sum(1 for m in holdout_matches if m.is_draw)
+                / len(holdout_matches)
+            )
+            holdout_effect = _aligned(r_hold, k_ph / n_ph, h.direction)
     else:
+        if comp.value is None:
+            return _outcome(
+                lesson, validator=validator, ok=False, reason="invalid_spec"
+            )
+        baseline = comp.value
         core = binomial_core(
             k=k,
             n=len(validation_matches),
@@ -386,7 +520,13 @@ def _draw_rate_outcome(
             direction=h.direction,
             min_effect=h.min_effect,
         )
-        aux_peer = {}
+        if holdout_matches:
+            r_hold = (
+                sum(1 for m in holdout_matches if m.is_draw)
+                / len(holdout_matches)
+            )
+            holdout_effect = _aligned(r_hold, baseline, h.direction)
+    validation_effect = _aligned(r_val, baseline, h.direction)
     windows = {
         "discovery_cutoff": cutoff,
         "validation": [
@@ -401,9 +541,8 @@ def _draw_rate_outcome(
     holdout = _rate_holdout(
         validation_matches,
         holdout_matches,
-        baseline=baseline,
-        direction=h.direction,
-        min_effect=h.min_effect,
+        validation_effect=validation_effect,
+        holdout_effect=holdout_effect,
     )
     aux = {"draws": k, "n_total_observed": len(matches), **aux_peer}
     if condition_label is not None:
@@ -417,7 +556,7 @@ def _draw_rate_outcome(
         aux=aux,
         windows=windows,
         holdout=holdout,
-        data_sources=sources + [f"football:{h.population.league}:{len(matches)}"],
+        data_sources=sources,
     )
 
 
@@ -503,6 +642,12 @@ def validate_conditional_rate(
             aux={"why": "conditional_rate needs >=2 seasons of prior history"},
         )
     conditional: list[LeagueMatch] = []
+    # P2-1 (convergence review): for same_league_complement the
+    # comparator population is the SAME league's eligible matches
+    # (conditioning info available) that do NOT satisfy the frozen
+    # condition — computed on the same per-season prior-rate replay,
+    # so statement / fingerprint / validator answer one question.
+    complement: list[LeagueMatch] = []
     for season_idx, season in enumerate(seasons):
         prior_season = seasons[season_idx - 1] if season_idx > 0 else None
         if prior_season is None:
@@ -522,12 +667,19 @@ def validate_conditional_rate(
                 and away[0] / away[1] > cond.threshold
             ):
                 conditional.append(m)
+            else:
+                complement.append(m)
     return _draw_rate_outcome(
         lesson,
         ctx,
         matches=conditional,
         condition_label=f"both_teams_prior_draw_rate_gt:{cond.threshold}",
         validator="conditional_rate",
+        complement_matches=(
+            complement
+            if h.comparator.type == "same_league_complement"
+            else None
+        ),
     )
 
 
@@ -729,6 +881,15 @@ def validate_model_calibration(
         },
         holdout=holdout,
         data_sources=[f"ledgers:forecast:{n}"],
+        # P1-B: raw-unit drift reference — the runtime observes the
+        # RAW calibration residual (realized hit minus forecast p), so
+        # the artifact records exactly that quantity (never the
+        # direction-aligned effect, whose sign flips for "less").
+        drift_reference={
+            "metric": "calibration_residual",
+            "raw_estimate": calibration_error,
+            "raw_se": se,
+        },
     )
 
 
@@ -812,6 +973,14 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
         },
         holdout=holdout,
         data_sources=[f"ledgers:counterfactual:{len(entries)}"],
+        # P1-B: raw-unit drift reference — the runtime observes RAW
+        # per-market ROI; direction="less" lessons would otherwise be
+        # compared against a negated (sign-flipped) reference band.
+        drift_reference={
+            "metric": "mean_roi",
+            "raw_estimate": core.point_estimate,
+            "raw_se": core.se,
+        },
     )
 
 
