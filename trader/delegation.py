@@ -510,6 +510,28 @@ def research_staging_path(research_dir: str | Path, candidate_key: str) -> Path:
     return Path(research_dir) / RESEARCH_STAGING_DIRNAME / f"{candidate_key}.json"
 
 
+def _stamp_promote_researched_at(staging_path: Path) -> None:
+    """Rewrite ``researched_at`` with the deterministic promote-time UTC stamp.
+
+    Issue #158 SLA audit (2026-09-13): the specialist producer sometimes
+    wrote a LOCAL wall-clock time suffixed with ``Z`` into the assessment
+    (ambiguous/mislabeled), so downstream consumers cannot trust the
+    model-authored field. The promote step is the single deterministic
+    authority for when the artifact became authoritative: stamp the real
+    UTC promote time into the JSON before the atomic replace. This is a
+    metadata normalization only — every research field is preserved.
+    """
+    payload = json.loads(staging_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict):
+        return
+    payload["researched_at"] = (
+        datetime.now(UTC).isoformat().replace("+00:00", "Z")
+    )
+    tmp = staging_path.with_name(staging_path.name + ".stamp.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, staging_path)
+
+
 def promote_valid_research(
     staging_path: str | Path,
     authoritative_path: str | Path,
@@ -525,6 +547,7 @@ def promote_valid_research(
     discard decision — the authoritative path is never touched.
     """
     assessment = load_research(Path(staging_path), expected_market_id)
+    _stamp_promote_researched_at(Path(staging_path))
     final = Path(authoritative_path)
     final.parent.mkdir(parents=True, exist_ok=True)
     os.replace(staging_path, final)
@@ -548,6 +571,7 @@ def promote_valid_research_v2(
     from trader.research_v2 import load_research_v2
 
     assessment = load_research_v2(Path(staging_path), expected_market_id)
+    _stamp_promote_researched_at(Path(staging_path))
     final = Path(authoritative_path)
     final.parent.mkdir(parents=True, exist_ok=True)
     os.replace(staging_path, final)
