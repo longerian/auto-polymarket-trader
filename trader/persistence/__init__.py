@@ -12,12 +12,13 @@ routing. It owns a completely isolated V3-only SQLite store:
 - fail-closed in every mode against the live V2 ``data/trader.db``
   (including symlink aliases) and against V2-shaped, foreign,
   mixed-marker, malformed, and newer-schema files;
-- reachable as a repository only through ``CandidateStore.repository()``
-  and ``CandidateStore.job_repository()``: neither repository class is
-  part of the package public API, and each constructor itself fails
-  closed — an arbitrary, unvalidated, V2, mixed, malformed, unmigrated,
-  or foreign-key-disabled connection is rejected even if the private
-  construction token is imported;
+- reachable as a repository only through ``CandidateStore.repository()``,
+  ``CandidateStore.job_repository()``, and
+  ``CandidateStore.acceptance_repository()``: none of the repository
+  classes is part of the package public API, and each constructor
+  itself fails closed — an arbitrary, unvalidated, V2, mixed,
+  malformed, unmigrated, or foreign-key-disabled connection is
+  rejected even if the private construction token is imported;
 - schema v2 (``job-store-v1``) adds the ``jobs`` current-projection
   table for scheduled-job create/read persistence (V3-02C1), schema
   v3 (``job-transition-events-v1``) adds the append-only
@@ -26,17 +27,30 @@ routing. It owns a completely isolated V3-only SQLite store:
   the V3-02C3a owned-lease-renewal capability marker, schema v5
   (``job-expired-lease-reclaim-v1``) is the V3-02C3b expired-lease
   reclaim capability marker — each a ledger-only
-  generation that owns no table and changes no DDL shape — and schema
+  generation that owns no table and changes no DDL shape — schema
   v6 (``job-deadline-due-selection-v1``) adds the append-only
   ``job_due_selections`` ledger for the V3-02C3c deadline/due scan and
-  cross-row atomic selection, each with
-  an additive, transactional, concurrent-safe migration;
+  cross-row atomic selection, and schema v7
+  (``agent-acceptance-receipts-v1``) adds the append-only
+  ``agent_acceptance_receipts`` ledger for the V3-03C2a durable
+  gateway acceptance receipts (pre-cutover cognitive evidence with no
+  Candidate/Job foreign keys), each with
+  an additive, transactional, concurrent-safe migration. The committed
+  receipt value itself, ``AgentAcceptanceReceipt``, is the package's
+  one public acceptance handoff: the read-only durable evidence type
+  restart, audit, and the future publication protocol consume without
+  resubmitting anything to the gateway;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
 """
 
+from trader.persistence.agent_receipt import AgentAcceptanceReceipt
 from trader.persistence.errors import (
+    AgentAcceptanceConflict,
+    AgentAcceptanceCorruption,
+    AgentAcceptanceRejection,
+    AgentAcceptanceStoreError,
     CandidateIdempotencyConflict,
     CandidateIdentityConflict,
     CandidateNotFound,
@@ -85,6 +99,11 @@ __all__ = [
     "V3_APPLICATION_ID",
     "V3_LEDGER_TABLE",
     "V3_SCHEMA_VERSION",
+    "AgentAcceptanceConflict",
+    "AgentAcceptanceCorruption",
+    "AgentAcceptanceReceipt",
+    "AgentAcceptanceRejection",
+    "AgentAcceptanceStoreError",
     "CandidateIdempotencyConflict",
     "CandidateIdentityConflict",
     "CandidateNotFound",

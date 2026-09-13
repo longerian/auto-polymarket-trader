@@ -37,6 +37,17 @@ selection authority: the globally unique selection key, the lowercase
 SHA-256 request fingerprint, the canonical complete request payload,
 the exact outcome, the unique nullable reference to the one transition
 event a non-empty outcome recorded, and the UTC recording timestamp.
+Schema v7 (``agent-acceptance-receipts-v1``) adds the
+``agent_acceptance_receipts`` append-only ledger for the V3-03C2a
+durable agent acceptance authority: the opaque derived receipt id
+(exact primary key), the unique idempotency key (the replay edge),
+the lowercase SHA-256 semantic fingerprint (deliberately not globally
+unique — distinct explicit keys may record equal semantics), the
+minimum lookup/audit columns (task id, invocation id, schema
+name/version/hash, checked and recorded times), and the canonical
+complete payload. It carries strict digest and integer checks and no
+foreign key to the Candidate or Job tables: it is pre-cutover
+cognitive evidence, not domain state.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -74,7 +85,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 6
+V3_SCHEMA_VERSION = 7
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -82,6 +93,7 @@ V3_MIGRATION_V3 = (3, "job-transition-events-v1")
 V3_MIGRATION_V4 = (4, "job-lease-renewal-v1")
 V3_MIGRATION_V5 = (5, "job-expired-lease-reclaim-v1")
 V3_MIGRATION_V6 = (6, "job-deadline-due-selection-v1")
+V3_MIGRATION_V7 = (7, "agent-acceptance-receipts-v1")
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -91,6 +103,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V4,
     V3_MIGRATION_V5,
     V3_MIGRATION_V6,
+    V3_MIGRATION_V7,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -111,6 +124,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     4: frozenset(),
     5: frozenset(),
     6: frozenset({"job_due_selections"}),
+    7: frozenset({"agent_acceptance_receipts"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -258,6 +272,21 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "recorded_at",
         }
     ),
+    "agent_acceptance_receipts": frozenset(
+        {
+            "receipt_id",
+            "idempotency_key",
+            "semantic_fingerprint",
+            "task_id",
+            "invocation_id",
+            "schema_name",
+            "schema_version",
+            "schema_sha256",
+            "checked_at",
+            "recorded_at",
+            "payload_json",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -283,6 +312,10 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
         ("idempotency_key",),
         ("event_id",),
     ),
+    # The acceptance key is the replay edge; the semantic fingerprint
+    # is deliberately not unique because distinct explicit keys may
+    # intentionally record the same semantics.
+    "agent_acceptance_receipts": (("idempotency_key",),),
 }
 
 #: Non-unique lookup indexes the declared schema requires. Validated by
@@ -309,6 +342,7 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "jobs": ("job_id",),
     "job_transition_events": ("id",),
     "job_due_selections": ("id",),
+    "agent_acceptance_receipts": ("receipt_id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -519,6 +553,49 @@ def _job_due_selections_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _agent_acceptance_receipts_ddl_statements() -> tuple[str, ...]:
+    """The schema-v7 statements: one append-only receipt ledger table.
+
+    Every row freezes one committed gateway acceptance: the opaque
+    derived receipt id (exact primary key), the unique idempotency key
+    that is the replay edge, the lowercase SHA-256 semantic
+    fingerprint (not globally unique — distinct explicit keys may
+    intentionally record the same semantics), the minimum lookup and
+    audit columns, and the canonical complete payload text. The CHECK
+    constraints are the write-path half of the fail-closed guarantee:
+    strict lowercase digests and an exact positive integer schema
+    version. Payload content is validated strictly at read time by the
+    C2a codec, never normalized or repaired here. There is no foreign
+    key to the Candidate or Job tables: the ledger is pre-cutover
+    cognitive evidence, not domain state.
+    """
+    return (
+        """
+        CREATE TABLE agent_acceptance_receipts (
+          receipt_id TEXT PRIMARY KEY,
+          idempotency_key TEXT NOT NULL UNIQUE,
+          semantic_fingerprint TEXT NOT NULL CHECK (
+            length(semantic_fingerprint) = 64
+            AND semantic_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          task_id TEXT NOT NULL,
+          invocation_id TEXT NOT NULL,
+          schema_name TEXT NOT NULL,
+          schema_version INTEGER NOT NULL CHECK (
+            typeof(schema_version) = 'integer' AND schema_version > 0
+          ),
+          schema_sha256 TEXT NOT NULL CHECK (
+            length(schema_sha256) = 64
+            AND schema_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          checked_at TEXT NOT NULL,
+          recorded_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        )
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -617,6 +694,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_job_ddl_statements(),
         *_job_transition_events_ddl_statements(),
         *_job_due_selections_ddl_statements(),
+        *_agent_acceptance_receipts_ddl_statements(),
     )
 
 
@@ -630,8 +708,9 @@ def initialize_store(conn: sqlite3.Connection) -> None:
 
     A fresh store initializes every generation through the current
     version — candidate tables, the ``jobs`` table, the
-    ``job_transition_events`` table, and one ledger row per applied
-    migration — inside one transaction.
+    ``job_transition_events`` and ``job_due_selections`` ledgers, the
+    ``agent_acceptance_receipts`` ledger, and one ledger row per
+    applied migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
     try:
@@ -664,11 +743,11 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5 -> v6, an exact v2 store upgrades straight through to v6,
-    an exact v3 store gains the v4/v5 capability-marker ledger rows and
-    the v6 selection ledger, an exact v4 store gains v5 and v6, and an
-    exact v5 store gains only the v6 selection ledger;
-    existing candidate,
+    v4 -> v5 -> v6 -> v7, an exact v2 store upgrades straight through
+    to v7, an exact v3 store gains the v4/v5 capability-marker ledger
+    rows and the v6 and v7 ledgers, an exact v4 store gains v5, v6,
+    and v7, an exact v5 store gains v6 and v7, and an exact v6 store
+    gains only the v7 acceptance-receipt ledger; existing candidate,
     event, import, and job rows are preserved byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
@@ -714,6 +793,16 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V5,
     ]:
         _upgrade_v5_to_v6(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+    ]:
+        _upgrade_v6_to_v7(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -784,6 +873,25 @@ def _upgrade_v5_to_v6(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v5_identity,
         ddl=_job_due_selections_ddl_statements(),
         ledger_row=V3_MIGRATION_V6,
+    )
+
+
+def _upgrade_v6_to_v7(conn: sqlite3.Connection) -> None:
+    # The V3-03C2a acceptance-receipt generation: one new append-only
+    # table and the ledger row, committed atomically together.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+        ),
+        validate_prior=_validate_v6_identity,
+        ddl=_agent_acceptance_receipts_ddl_statements(),
+        ledger_row=V3_MIGRATION_V7,
     )
 
 
@@ -914,6 +1022,20 @@ def _validate_v5_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v5_scope)
     _validate_lookup_indexes(conn, scope=v5_scope)
     _validate_foreign_keys(conn, scope=v5_scope)
+
+
+def _validate_v6_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v6 store shape, the ledger table included.
+
+    The v7 acceptance-receipt upgrade re-proves this exact shape under
+    the write lock before the new table and ledger row commit.
+    """
+    v6_scope = _tables_through(6) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v6_scope)
+    _validate_primary_keys(conn, scope=v6_scope)
+    _validate_unique_indexes(conn, scope=v6_scope)
+    _validate_lookup_indexes(conn, scope=v6_scope)
+    _validate_foreign_keys(conn, scope=v6_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:

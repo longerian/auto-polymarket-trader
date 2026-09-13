@@ -96,12 +96,27 @@ output ref tuple in result order, and ``finished_at <= checked_at <
 deadline`` — public records prove structural consistency, not
 cryptographic authorization, so direct construction can never
 substitute for running the trusted validation, and no API in this
-phase consumes a bundle as a promotion capability. The module imports
+phase consumes a bundle as a promotion capability.
+
+One accepted outcome additionally carries a module-private
+``_GatewayAcceptance`` identity capability, minted only on the
+gateway's success path after every check and bound by object identity
+to the exact bundle of that acceptance. Structural validity of a
+``ValidatedBundle`` is not proof the trusted gateway ran, so the V3
+acceptance persistence layer (separately contracted in V3-03C2a)
+refuses any outcome that does not carry one. Like every authority
+boundary in this codebase this is a supported-Python-API boundary,
+not a security sandbox against reflection or ``object.__setattr__``:
+the capability has no public constructor, factory, or export, never
+serializes, is immutable under ordinary supported Python operations,
+and is excluded from the outcome's repr, equality, and
+hash, so the accepted-outcome public shape stays exactly as it was.
+The module imports
 only the standard library and its own package's contracts.
 """
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta, timezone
 from enum import StrEnum
 from hashlib import sha256
@@ -309,17 +324,75 @@ class ValidatedBundle:
             _reject("checked_at must precede the task deadline")
 
 
+class _GatewayAcceptanceToken:
+    """Module-private construction token for the acceptance capability."""
+
+    __slots__ = ()
+
+
+_GATEWAY_ACCEPTANCE_TOKEN = _GatewayAcceptanceToken()
+
+
+class _GatewayAcceptance:
+    """Module-private identity capability for one accepted outcome.
+
+    Minted only by this module's gateway success path — after every
+    schema/artifact/evidence/validator/clock check — and bound by
+    object identity to the exact :class:`ValidatedBundle` of that
+    acceptance, so a capability replayed against a different bundle
+    carries no proof. It has no public constructor, factory, or
+    export: the class and its token are reachable only outside the
+    supported Python API, and like every authority boundary here this
+    is not a sandbox against reflection. The bundle binding is
+    immutable under ordinary supported Python operations — attribute
+    assignment and deletion reject with fixed text — so a genuine
+    capability cannot be rebound to another bundle without stepping
+    outside the supported API. It never serializes and never renders
+    the bundle it binds.
+    """
+
+    __slots__ = ("_bundle",)
+
+    def __init__(
+        self,
+        token: _GatewayAcceptanceToken,
+        bundle: ValidatedBundle,
+    ) -> None:
+        if token is not _GATEWAY_ACCEPTANCE_TOKEN:
+            _reject(
+                "the gateway acceptance capability is created only by "
+                "the gateway success path"
+            )
+        object.__setattr__(self, "_bundle", bundle)
+
+    def __setattr__(self, name: str, value: object) -> NoReturn:
+        _reject("the gateway acceptance capability is immutable")
+
+    def __delattr__(self, name: str) -> NoReturn:
+        _reject("the gateway acceptance capability is immutable")
+
+    def __reduce__(self) -> NoReturn:
+        _reject("the gateway acceptance capability is not serializable")
+
+
 @dataclass(frozen=True, slots=True)
 class GatewayOutcome:
     """Closed outcome of one gateway invocation.
 
     ``reason`` is ``accepted`` if and only if a bundle is present;
     every failure carries exactly its closed reason and nothing else —
-    no result, payload, exception text, or traceback.
+    no result, payload, exception text, or traceback. An accepted
+    outcome additionally carries the module-private gateway
+    acceptance capability (V3-03C2a) in ``_acceptance``; it is
+    excluded from repr, equality, and hash, so the public shape and
+    value semantics of every outcome stay exactly as they were.
     """
 
     reason: GatewayReason
     bundle: ValidatedBundle | None = None
+    _acceptance: _GatewayAcceptance | None = field(
+        default=None, repr=False, compare=False, kw_only=True
+    )
 
     def __post_init__(self) -> None:
         if type(self.reason) is not GatewayReason:
@@ -474,7 +547,14 @@ class _Invocation:
             outputs=outputs,
             checked_at=checked_at,
         )
-        return GatewayOutcome(reason=GatewayReason.ACCEPTED, bundle=bundle)
+        # The private capability is minted only here, on the one
+        # success path, after every check and bound to this exact
+        # bundle.
+        return GatewayOutcome(
+            reason=GatewayReason.ACCEPTED,
+            bundle=bundle,
+            _acceptance=_GatewayAcceptance(_GATEWAY_ACCEPTANCE_TOKEN, bundle),
+        )
 
     def _read_clock(self) -> datetime:
         """Read the trusted clock once; bad or backward reads halt closed."""
@@ -588,6 +668,30 @@ class _Invocation:
         )
         if verdict is not True:
             raise _Halt(GatewayReason.VALIDATION_ERROR)
+
+
+def _carries_gateway_acceptance(outcome: GatewayOutcome) -> bool:
+    """Whether ``outcome`` carries this gateway's private acceptance proof.
+
+    The supported-Python-API authority boundary consumed by the V3
+    acceptance persistence layer: the answer is true only for an
+    exact accepted outcome whose module-private capability was minted
+    by this module's success path for that exact bundle. A rejected
+    outcome, a bare constructed outcome, a mutated marker, or a
+    genuine capability replayed against a different bundle carries
+    none. Never raises and never renders any value.
+    """
+
+    if type(outcome) is not GatewayOutcome:
+        return False
+    if outcome.reason is not GatewayReason.ACCEPTED:
+        return False
+    if type(outcome.bundle) is not ValidatedBundle:
+        return False
+    acceptance = outcome._acceptance
+    if type(acceptance) is not _GatewayAcceptance:
+        return False
+    return acceptance._bundle is outcome.bundle
 
 
 def _reject(message: str) -> NoReturn:

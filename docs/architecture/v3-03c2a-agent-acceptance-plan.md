@@ -63,7 +63,8 @@ module-private identity capability created only on the gateway's success path,
 after every existing schema/artifact/evidence/validator/clock check. Rejected
 outcomes carry none. The accepted-outcome public shape and equality remain
 compatible; the marker is non-serializable, excluded from repr/equality/hash,
-and has no public constructor/factory/export. As elsewhere in this codebase, this
+immutable through ordinary supported Python operations, and has no public
+constructor/factory/export. As elsewhere in this codebase, this
 is a supported-Python-API authority boundary, not a security sandbox against
 reflection or `object.__setattr__`.
 
@@ -79,10 +80,19 @@ No other public route inserts a receipt. Repository construction remains guarded
 by the validated-store capability, so an arbitrary SQLite connection cannot
 become a second writer.
 
+The receipt value is exported from `trader.persistence` as the stable read-only
+handoff type. The repository also exposes exactly two non-mutating lookups:
+`get(receipt_id)` and `get_by_idempotency_key(idempotency_key)`, each returning
+the fully decoded/revalidated receipt or `None`. They never accept a bundle or
+create/update a row. This lets restart/audit and future C2b consume the committed
+receipt itself; C2b must never require a fresh gateway submission to rediscover
+durable acceptance.
+
 ## Receipt v1 and canonical semantic fingerprint
 
 `AgentAcceptanceReceipt` is a frozen/slotted exact value. Receipt schema version
-is exact integer `1`. It exposes only bounded identifiers, enums, exact UTC
+is an explicit field equal to exact integer `1`. It exposes only bounded
+identifiers, enums, exact UTC
 timestamps, nonnegative exact integers, immutable tuples, and SHA-256 digests:
 
 - opaque deterministic `receipt_id`;
@@ -175,7 +185,9 @@ pre-cutover cognitive evidence, not domain state.
 
 Required migration evidence:
 
-- genuine previous-version synthetic v6 DB with representative candidate,
+- genuine frozen previous-version synthetic v6 DB built directly from the v6
+  schema/ledger definition (not by initializing v7 and deleting v7 state), with
+  representative candidate,
   candidate-event, legacy-import, job, job-event and due-selection rows;
 - v6 -> v7 upgrade with exact row preservation;
 - migration failure rolls back both DDL and ledger;
