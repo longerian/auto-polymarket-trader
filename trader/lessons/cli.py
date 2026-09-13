@@ -10,6 +10,8 @@ from pathlib import Path
 from typing import Any
 
 from trader.lessons.datasources import default_football_db, default_ledgers_db
+from trader.lessons.funnel import funnel_report
+from trader.lessons.lineage import LineageStore
 from trader.lessons.registry import DEFAULT_REGISTRY_ROOT, LessonRegistry
 from trader.lessons.service import (
     load_or_bootstrap,
@@ -68,6 +70,17 @@ def run_lessons_command(
             return {"available": False, "registry_root": registry_root}
         path = render_view(registry, now=now)
         return {"available": True, "view": str(path)}
+    if action == "funnel":
+        registry = LessonRegistry(registry_root)
+        if not registry.events_path.exists():
+            return {"available": False, "registry_root": registry_root}
+        return {
+            "available": True,
+            "registry_root": registry_root,
+            "funnel": funnel_report(
+                registry, LineageStore(registry_root), now=now
+            ),
+        }
     raise ValueError(f"unknown lessons action {action!r}")
 
 

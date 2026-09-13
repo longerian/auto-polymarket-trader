@@ -447,10 +447,18 @@ def _collect_validated_lessons(
 
     Only lessons with ``usable_as_evolution_evidence == True`` are
     exposed, each carrying its confidence metadata (effect estimate,
-    CI, p/q values, posterior probability, validation ref). A missing
+    CI, p/q values, posterior probability, validation ref, validation
+    + holdout windows, valid_until, actionability). A missing
     registry returns a deterministic empty structure — unvalidated
     observations never silently become evolution evidence.
+
+    追加裁定 §1/§4: exposed lessons carry ONLY "may be cited as
+    proposal evidence" eligibility — they never contain live parameter
+    mutations. §5: prior negative intervention outcomes are attached
+    per lesson so proposal generation sees failed interventions
+    without touching lesson support status.
     """
+    from trader.lessons.lineage import LineageStore
     from trader.lessons.registry import LessonRegistry
 
     if registry_dir is None or not (
@@ -462,6 +470,10 @@ def _collect_validated_lessons(
             "provenance": str(registry_dir) if registry_dir else None,
         }
     registry = LessonRegistry(registry_dir)
+    lineage = LineageStore(registry_dir)
+    negative_by_lesson: dict[str, list[dict[str, Any]]] = {}
+    for neg in lineage.negative_interventions():
+        negative_by_lesson.setdefault(neg["lesson_id"], []).append(neg)
     lessons = []
     for entry in registry.usable_lessons():
         val = entry.get("last_validation") or {}
@@ -482,6 +494,7 @@ def _collect_validated_lessons(
                 "statement": entry["statement"],
                 "lesson_type": entry["lesson_type"],
                 "hypothesis_fingerprint": entry.get("hypothesis_fingerprint"),
+                "role": "proposal_evidence_eligibility_only",
                 "confidence": {
                     "n": stats.get("n"),
                     "effect_estimate": stats.get("effect_estimate"),
@@ -493,8 +506,21 @@ def _collect_validated_lessons(
                         "posterior_probability_effect_gt_min"
                     ),
                 },
-                "validation_ref": val,
+                "validation_ref": {
+                    "validation_id": val.get("validation_id"),
+                    "validation_hash": val.get("validation_hash"),
+                    "gate": val.get("gate"),
+                    "completed_at": val.get("completed_at"),
+                },
+                "windows": {
+                    "validation": stats.get("windows", {}).get("validation"),
+                    "holdout": stats.get("holdout"),
+                },
                 "valid_until": entry.get("valid_until"),
+                "actionability": entry.get("actionability"),
+                "negative_interventions": negative_by_lesson.get(
+                    entry["lesson_id"], []
+                ),
             }
         )
     return {

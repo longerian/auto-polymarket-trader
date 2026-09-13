@@ -3767,7 +3767,7 @@ def _build_parser() -> argparse.ArgumentParser:
     lessons.add_argument(
         "action",
         nargs="?",
-        choices=["validate", "status", "render"],
+        choices=["validate", "status", "render", "funnel"],
         default="status",
     )
     lessons.add_argument(

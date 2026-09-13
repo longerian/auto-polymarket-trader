@@ -27,7 +27,7 @@ import json
 from enum import StrEnum
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 #: Canonical competition ids present in the football-data warehouse.
 WAREHOUSE_LEAGUES: frozenset[str] = frozenset(
@@ -98,6 +98,39 @@ class Discovery(BaseModel):
     cutoff: str
 
 
+class Actionability(BaseModel):
+    """Intervention-surface hint for a supported lesson (追加裁定 §2).
+
+    This is a **search-space hint**, never an execution command:
+
+    - ``candidate_parameters`` carries parameter NAMES only — exact
+      values are always proposed by the proposal itself and gated by
+      the mutation budget, shadow evaluation and promotion gates;
+    - ``expected_direction`` may only say ``increase``/``decrease``.
+
+    A supported lesson with empty/absent actionability remains valid
+    research/evolution evidence; it simply does not force a proposal.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    strategy_keys: tuple[str, ...] = ()
+    candidate_parameters: tuple[str, ...] = ()
+    expected_direction: dict[str, Literal["increase", "decrease"]] = (
+        Field(default_factory=dict)
+    )
+
+    @model_validator(mode="after")
+    def direction_keys_within_candidates(self) -> Actionability:
+        unknown = set(self.expected_direction) - set(self.candidate_parameters)
+        if unknown:
+            raise ValueError(
+                f"expected_direction keys not in candidate_parameters: "
+                f"{sorted(unknown)}"
+            )
+        return self
+
+
 class HypothesisSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -126,6 +159,9 @@ class Lesson(BaseModel):
     discovery: Discovery
     origin: str = "lessons-learned.md"
     created_at: str
+    #: Intervention-surface hint (追加裁定 §2). Optional: lessons that
+    #: cannot map onto tunable parameters may omit it.
+    actionability: Actionability | None = None
 
 
 def _canonical(obj: Any) -> str:
