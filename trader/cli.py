@@ -386,6 +386,31 @@ class CodexTraderApp:
                 market_id=market_id,
                 claim_token=claim_token,
             ):
+                # Issue #198 observability: distinguish a worker that
+                # LOST the token (tokenless rerun / reconstructed
+                # command) from a worker whose ORIGINAL token was
+                # superseded by a newer dispatcher reclaim. Both stay
+                # fail-closed (#63 R4 semantics unchanged); only the
+                # message becomes actionable.
+                if claim_token is None:
+                    blocker_code = "claim_token_missing"
+                    blockers = [
+                        "claim ownership lost before candidate resume: "
+                        "--claim-token was not passed. Rerun the exact "
+                        "command from the t2-dispatch claim (it embeds "
+                        "--claim-token); never reconstruct the daily-run "
+                        "command from the directive prompt alone"
+                    ]
+                else:
+                    blocker_code = "claim_token_superseded"
+                    blockers = [
+                        "claim ownership lost before candidate resume: the "
+                        "presented claim token no longer matches the "
+                        "durable row's live claim — superseded by a newer "
+                        "dispatcher tick, released by a requeue (lease "
+                        "expiry or budget defer), or malformed. Stop; the "
+                        "next fixed tick owns the recovery"
+                    ]
                 return {
                     "command": "daily-run",
                     "workflow_id": workflow_id,
@@ -394,6 +419,8 @@ class CodexTraderApp:
                     "session_action": "stop",
                     "continue_dispatch": False,
                     "session_reason": "claim_ownership_lost",
+                    "blocker_code": blocker_code,
+                    "blockers": blockers,
                     "remote_writes_allowed": False,
                 }
         if market_id is not None:
@@ -500,6 +527,29 @@ class CodexTraderApp:
             and workflow_id is not None
             and market_id is not None
             and claim_token is not None
+        ):
+            # Issue #198 structural token relay: EVERY candidate-scoped
+            # automation daily-run payload echoes the ORIGINAL claim
+            # token (already validated above) plus the exact rerun
+            # command embedding it, so a worker deep in the multi-stage
+            # research → producer → rerun → auto-execute ladder never
+            # has to reconstruct the command from memory or the
+            # tokenless directive-prompt template (the m015/m022
+            # regression path). Ownership still comes ONLY from the
+            # token handed at t2-dispatch claim time — nothing here
+            # re-derives it from the live row (#127 R3/R4 fence kept).
+            payload["claim_token"] = claim_token
+            payload["rerun_command"] = (
+                "python trader.py daily-run "
+                f"--workflow {workflow_id} --market {market_id} "
+                "--source automation --read-only --hours 48 --json "
+                f"--claim-token {claim_token}"
+            )
+        if (
+            workflow_source is WorkflowSource.AUTOMATION
+            and workflow_id is not None
+            and market_id is not None
+            and claim_token is not None
             and result.required_action == "approve_trade"
         ):
             # Issue #127 R3 review P0-4: the exact auto-execute command
@@ -601,9 +651,27 @@ class CodexTraderApp:
                         claimed_at=claim_stamp,
                     )
                     if deferred is not None:
+                        # Review P2 (#198): the defer above RELEASED this
+                        # worker's claim lease, so the echoed claim token
+                        # is expired from this instant — a blind rerun of
+                        # the earlier rerun_command would be correctly
+                        # fenced (claim_token_superseded). Never hand the
+                        # worker a runnable command on this path: null the
+                        # rerun_command and state the recovery explicitly
+                        # (the next fixed tick reclaims the row).
                         payload["session_action"] = "stop"
                         payload["continue_dispatch"] = False
                         payload["session_reason"] = "budget_deferred"
+                        payload["rerun_command"] = None
+                        payload["blockers"] = [
+                            "budget deferred: the occurrence was durably "
+                            "requeued and this worker's claim lease was "
+                            "released — the echoed claim_token is already "
+                            "expired. Do NOT rerun any command; the next "
+                            "fixed 15-minute dispatcher tick reclaims "
+                            "the occurrence and resumes from the durable "
+                            "research checkpoint"
+                        ]
                         return payload
                     # R2 review P0-1: ownership CAS missed (a newer
                     # worker reclaimed the row after our lease expired).
@@ -1668,13 +1736,44 @@ class CodexTraderApp:
                 claim_token=claim_token,
             )
         ):
+            # Issue #198 observability: the fence stays fail-closed, but
+            # the blocker is now distinguishable and actionable. A
+            # tokenless call against a durable owned tail means the
+            # worker dropped/never carried the ORIGINAL handoff token
+            # (the m015/m022 regression): tell it exactly where the
+            # tokened command lives. A presented-but-invalid token means
+            # a newer dispatcher tick reclaimed the row: stop, recovery
+            # belongs to the next fixed tick.
+            durable_run_id = automation_run_id(tail_directive)
+            if claim_token is None:
+                blocker_code = "claim_token_missing"
+                blockers = [
+                    "claim ownership lost before auto execution: "
+                    "--claim-token was not passed but durable T-2 "
+                    f"occurrence {durable_run_id} owns this tail. Rerun "
+                    "the candidate-scoped daily-run command from the "
+                    "t2-dispatch claim (its payload echoes claim_token / "
+                    "rerun_command / auto_execute_command); never "
+                    "reconstruct daily-auto-execute without the token"
+                ]
+            else:
+                blocker_code = "claim_token_superseded"
+                blockers = [
+                    "claim ownership lost before auto execution: the "
+                    "presented claim token no longer matches durable "
+                    f"occurrence {durable_run_id} — superseded by a newer "
+                    "dispatcher tick, released by a requeue (lease expiry "
+                    "or budget defer), or malformed. Stop; the next "
+                    "fixed tick owns the recovery"
+                ]
             return {
                 "workflow_id": workflow_id,
                 "market_id": market_id,
                 "candidate_key": candidate_key,
                 "status": "no_action",
                 "required_action": "none",
-                "blockers": ["claim ownership lost before auto execution"],
+                "blocker_code": blocker_code,
+                "blockers": blockers,
                 "remote_writes_allowed": False,
                 "session_action": "stop",
                 "continue_dispatch": False,
