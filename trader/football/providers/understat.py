@@ -146,6 +146,87 @@ def _season_year_for(season_label: str) -> int:
     return int(first[:4])
 
 
+def _normalize_proxy_value(raw: str) -> str | None:
+    """Normalize any proxy spec into a Chromium-safe ``--proxy`` value.
+
+    Issue #207: agent-browser 0.37.1 forwards GNOME manual proxy (and
+    URL-form env values) as ``--proxy-server=http://host:port/`` — a
+    URL form Chromium rejects wholesale with
+    ``net::ERR_NO_SUPPORTED_PROXIES``. We therefore resolve and format
+    the proxy ourselves: ``http://127.0.0.1:7897/`` -> ``http://127.0.0.1:7897``.
+    ``socks5``/``socks4`` schemes are preserved (Chromium supports them);
+    anything else degrades to ``http://host:port``.
+    """
+    text = raw.strip()
+    if not text:
+        return None
+    scheme, sep, rest = text.partition("://")
+    if not sep:
+        # bare host:port (already Chromium-safe)
+        return text.rstrip("/")
+    hostport = rest.strip("/").split("/")[0]
+    if not hostport:
+        return None
+    if scheme in ("socks5", "socks4"):
+        return f"{scheme}://{hostport}"
+    return f"http://{hostport}"
+
+
+def _gsettings_manual_proxy() -> str | None:
+    """Read GNOME manual proxy (host/port) if the mode is ``manual``.
+
+    The gateway/cron environment carries no proxy env vars, so without
+    this fallback agent-browser falls back to its own (buggy) system
+    detection. Reading gsettings directly and formatting cleanly avoids
+    both the bug and any hardcoded machine default.
+    """
+    import subprocess as _sp
+
+    try:
+        mode = _sp.run(
+            ["gsettings", "get", "org.gnome.system.proxy", "mode"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).stdout.strip()
+        if mode != "'manual'":
+            return None
+        host = _sp.run(
+            ["gsettings", "get", "org.gnome.system.proxy.http", "host"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).stdout.strip().strip("'")
+        port = _sp.run(
+            ["gsettings", "get", "org.gnome.system.proxy.http", "port"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        ).stdout.strip()
+        if not host or not port.isdigit():
+            return None
+        return f"http://{host}:{port}"
+    except Exception:  # noqa: BLE001 - probe only, never fatal
+        return None
+
+
+def _resolve_browser_proxy() -> str | None:
+    """Resolve an explicit, Chromium-safe proxy for agent-browser.
+
+    Priority: ``AGENT_BROWSER_PROXY`` > ``https_proxy``/``http_proxy``
+    (normalized) > GNOME manual proxy (cleanly formatted). Returns
+    ``None`` when nothing resolvable — caller then passes no ``--proxy``
+    (direct / current behavior).
+    """
+    import os
+
+    for key in ("AGENT_BROWSER_PROXY", "https_proxy", "http_proxy"):
+        value = _normalize_proxy_value(os.environ.get(key, ""))
+        if value:
+            return value
+    return _gsettings_manual_proxy()
+
+
 def default_browser_runner(argv: list[str]) -> str:
     """Run one ``agent-browser`` CLI invocation; return its stdout.
 
@@ -200,8 +281,17 @@ def default_browser_runner(argv: list[str]) -> str:
             "install it before ingesting understat data"
         )
     try:
+        command = [binary, *argv]
+        # Issue #207: always pass an explicit, Chromium-safe --proxy so
+        # agent-browser never re-derives a URL-form proxy from GNOME
+        # settings (ERR_NO_SUPPORTED_PROXIES). Injected right after the
+        # subcommand, and never duplicated if the caller set one.
+        if "--proxy" not in command:
+            proxy = _resolve_browser_proxy()
+            if proxy and len(command) > 1:
+                command = [command[0], command[1], "--proxy", proxy, *command[2:]]
         result = subprocess.run(
-            [binary, *argv],
+            command,
             capture_output=True,
             text=True,
             timeout=AGENT_BROWSER_TIMEOUT,
