@@ -118,6 +118,9 @@ def _enable_evolution_sentinel(sp, tmp_path):
     sentinel.parent.mkdir(parents=True, exist_ok=True)
     sentinel.touch()
     sp.ENABLED_SENTINEL = sentinel
+    # P1-1 review: submit_proposal now load_or_bootstraps the lesson
+    # registry — keep these repo-cwd tests hermetic.
+    sp.LESSONS_REGISTRY_ROOT = tmp_path / "data" / "lesson-registry"
 
 
 def test_submit_proposal_real_path_defaults_to_tmp_db(tmp_path, monkeypatch):
@@ -179,6 +182,9 @@ def test_real_entrypoint_subprocess_consumes_env_override(tmp_path):
         "from pathlib import Path\n"
         "import scripts.submit_proposal as sp\n"
         "sp.ENABLED_SENTINEL = Path(sys.argv[1]) / 'data/evolution/.enabled'\n"
+        "sp.LESSONS_REGISTRY_ROOT = (\n"
+        "    Path(sys.argv[1]) / 'data/lesson-registry'\n"
+        ")\n"
         "sp.ENABLED_SENTINEL.parent.mkdir(parents=True, exist_ok=True)\n"
         "sp.ENABLED_SENTINEL.touch()\n"
         "captured = {}\n"

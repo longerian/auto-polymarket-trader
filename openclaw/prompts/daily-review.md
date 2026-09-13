@@ -220,6 +220,24 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    统计并更新 lessons-learned.md（canonical projection 是统计唯一事实源，
    禁止 raw ad-hoc COUNT(strategy_results)；更新遵循「记忆文件写入契约」：
    读全文 → 一次整文件重写 workspace 副本）
+4a. 新经验注册（Issue #215 P1-A，机器注册入口）：当本次复盘形成
+   **新的观察性经验**（可被统计验证的假设，如“某条件下平局率偏高”、
+   “某概率区间校准偏移”）时，除更新 lessons-learned.md（仅人类记忆视图）
+   外，**必须同时提交 structured RAW candidate**：
+   1. 把候选假设写成 JSON 文件（Pydantic schema 见
+      trader/lessons/candidates.py 的 LessonCandidate：statement /
+      lesson_type / hypothesis（population/metric/comparator/direction/
+      min_effect 等 frozen 字段）/ discovery（source+cutoff，必要时
+      discovery_window）/ origin="daily-review"），存到
+      data/lesson-candidates/YYYY-MM-DD-<slug>.json
+   2. 运行唯一机器注册入口：
+      `python trader.py lessons register --file data/lesson-candidates/<file>.json`
+   3. 注册器会 deterministic 校验 schema 与 spec 契约、自动分配 lesson_id、
+      fingerprint 去重、append lesson_created 事件（support_status=raw）；
+      后续由 evolution run 的 lesson lifecycle sidecar 自动 validate。
+   4. AI **只能生成 candidate payload，绝不直接写 lesson-events.jsonl**；
+      lessons-learned.md 不再是机器入口。register 失败（schema/dedup
+      拒绝）不中止 run：记入最终投递消息「✅ 执行状态汇总」即可
 5. （已物理拆分，Issue #142 P0-A）Continuous Eval / Trace Normalization /
    Dual-Judge / Human-review 通知已全部迁移到独立 cron
    **daily-review-sidecar**（每日 21:30，独立 session、独立失败域，

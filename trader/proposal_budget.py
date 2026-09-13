@@ -29,6 +29,9 @@ class BudgetViolation(StrEnum):
     LEAGUE_SPECIFIC_FROM_TINY_SAMPLE = "league_specific_from_tiny_sample"
     SINGLE_MATCH_BASIS = "single_match_basis"
     SHORT_STREAK_BASIS = "short_streak_basis"
+    # Issue #215 §9: typed lesson refs fail closed.
+    STALE_LESSON_REFERENCE = "stale_lesson_reference"
+    INVALID_LESSON_REFERENCE = "invalid_lesson_reference"
 
 
 # ── Budget thresholds ───────────────────────────────────────────────────
@@ -47,6 +50,27 @@ _SINGLE_MATCH_PATTERNS = re.compile(
 )
 _SHORT_STREAK_PATTERNS = re.compile(
     r"\b(\d+)\s*(?:match|game|market|result|consecutive|streak)\w*\b",
+    re.IGNORECASE,
+)
+
+# P1-2 (review): free-text lesson mentions must be backed by typed refs.
+_LESSON_ID_PATTERNS = re.compile(r"\bL\d+\b")
+# P3 (final review): bare 中文词「经验」「教训」(and the English word
+# "lesson") appear constantly in ordinary review/retrospective prose
+# (e.g. “这次复盘总结经验教训”) with no lesson-authority meaning —
+# enforcing a typed ref on every such mention produced false
+# INVALID_LESSON_REFERENCE hits. Enforcement now triggers only on
+# UNAMBIGUOUS lesson-authority signals:
+#   1. an explicit lesson id (L###) not covered by a verified ref; or
+#   2. an explicit validated-lesson/typed-ref claim vocabulary
+#      (已验证经验 / validated lesson / lesson_refs / typed ref …).
+# A bare 经验/教训/lesson narrative is NOT treated as a lesson claim.
+_LESSON_AUTHORITY_PATTERNS = re.compile(
+    r"已验证的?(?:经验|教训)"
+    r"|(?:经验|教训)\s*L\d+"
+    r"|validated\s+lessons?\b"
+    r"|lesson[_ ]refs?\b"
+    r"|typed\s+(?:lesson\s+)?refs?\b",
     re.IGNORECASE,
 )
 
@@ -73,6 +97,8 @@ def validate_proposal_budget(
     live_parameters: dict[str, str] | None = None,
     resolved_sample_count: int = 0,
     league_sample_counts: dict[str, int] | None = None,
+    lesson_registry: Any | None = None,
+    now: str | None = None,
 ) -> BudgetResult:
     """Validate a proposal against the conservative mutation budget.
 
@@ -81,9 +107,20 @@ def validate_proposal_budget(
         live_parameters: Current live parameter values (for delta checks).
         resolved_sample_count: Total resolved samples for the strategy.
         league_sample_counts: Per-league sample sizes (if known).
+        lesson_registry: Lesson registry used to dereference typed refs.
+        now: Optional clock override for expiry evaluation.
 
     Returns:
         BudgetResult indicating whether the proposal is within budget.
+
+    Issue #215 §9: proposals citing lessons via typed ``lesson_refs``
+    are dereferenced deterministically against the lesson registry.
+    ANY failure (unknown lesson/validation, hash mismatch, refuted /
+    stale / expired lesson) fails closed — the AI cannot self-claim a
+    lesson is validated. When ``lesson_refs`` are present but no
+    registry is supplied the proposal is rejected outright
+    (``invalid_lesson_reference``): absence of a verifier is not
+    verification.
     """
     violations: list[BudgetViolation] = []
 
@@ -130,6 +167,48 @@ def validate_proposal_budget(
     # Check: evidence sample size from proposal
     if proposal.evidence.resolved_sample_count < MIN_RESOLVED_SAMPLES:
         violations.append(BudgetViolation.INSUFFICIENT_SAMPLES)
+
+    # ── Issue #215 §9: typed lesson refs fail closed ────────────────
+    refs = getattr(proposal.evidence, "lesson_refs", ()) or ()
+    verified_lesson_ids: set[str] = set()
+    if refs:
+        if lesson_registry is None:
+            violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
+        else:
+            for ref in refs:
+                ok, reason = lesson_registry.dereference_lesson_ref(
+                    ref.lesson_id,
+                    validation_id=ref.validation_id,
+                    validation_hash=ref.validation_hash,
+                    expected_status=ref.expected_status,
+                    now=now,
+                )
+                if ok:
+                    verified_lesson_ids.add(ref.lesson_id)
+                    continue
+                if reason == "stale_lesson_reference":
+                    violations.append(BudgetViolation.STALE_LESSON_REFERENCE)
+                else:
+                    violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
+                break
+
+    # ── P1-2 (review) + P3 (final review): free-text lesson bypass ─
+    # A lesson mentioned in ANY narrative field (hypothesis,
+    # falsification, references) MUST be backed by a typed lesson_ref
+    # that dereferences successfully — but only when the narrative
+    # carries an unambiguous lesson-authority signal: an explicit
+    # L### id, or validated-lesson/typed-ref vocabulary. Ordinary
+    # 经验/教训/lesson prose (retrospective narration) is not a
+    # lesson claim and must not be flagged.
+    narrative_parts: list[str] = [proposal.hypothesis, proposal.falsification]
+    narrative_parts.extend(getattr(proposal.evidence, "references", ()) or ())
+    narrative = "\n".join(narrative_parts)
+    mentioned_ids = set(_LESSON_ID_PATTERNS.findall(narrative))
+    authority_claim = bool(_LESSON_AUTHORITY_PATTERNS.search(narrative))
+    if mentioned_ids or authority_claim:
+        unbacked = mentioned_ids - verified_lesson_ids
+        if lesson_registry is None or unbacked or not verified_lesson_ids:
+            violations.append(BudgetViolation.INVALID_LESSON_REFERENCE)
 
     # ── P0-5: Actually enforce SINGLE_MATCH and SHORT_STREAK ──────────
 

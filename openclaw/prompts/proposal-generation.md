@@ -54,11 +54,11 @@
 
 ## Proposal Schema
 
-输出必须符合 #39 的 StrategyProposal schema：
+输出必须符合 #39 的 StrategyProposal schema（**proposal schema v2**，issue #215 §9）：
 
 ```json
 {
-  "proposal_schema_version": 1,
+  "proposal_schema_version": 2,
   "proposal_id": "evo-YYYYMMDD-NNN",
   "strategy_key": "football_1x2_bounded_loss",
   "base_version": "1.1.1",
@@ -69,12 +69,38 @@
   },
   "evidence": {
     "resolved_sample_count": 35,
-    "references": ["data/evals/...", "memory/patterns/lessons-learned.md"]
+    "references": ["data/evals/..."],
+    "lesson_refs": [
+      {
+        "lesson_id": "L001",
+        "validation_id": "V001",
+        "validation_hash": "sha256:...",
+        "expected_status": "supported"
+      }
+    ]
   },
   "created_at": "2026-08-11T12:00:00Z",
   "source": "k3-evolution-specialist（K3 specialist 路径）或 openclaw-evolution-review（主 GLM legacy 路径）——按调用路径选择"
 }
 ```
+
+### lesson_refs 唯一合法来源：validated_lessons（schema v2 强制）
+
+- **唯一 lesson authority 是 evolution evidence JSON 中的
+  `validated_lessons[].validation_ref`**（来自 #215 lesson registry，
+  只有 supported + fresh + 未过期的 lesson 才会出现）。
+- 若 proposal 的 hypothesis/references 叙述依赖某条已验证经验，
+  **必须逐字复制**对应 `lesson_id / validation_id / validation_hash`
+  三个字段到 `evidence.lesson_refs`（expected_status 固定
+  `"supported"`）——不得手写、不得缩写、不得复述。
+- 预算验证器会对每个 typed ref 做 deterministic dereference：
+  未知 lesson/validation、hash 不匹配、refuted/stale/expired、
+  artifact 缺失或被篡改 → 一律 fail-closed 拒绝。
+- 叙述中出现 `L###`/已验证经验/validated lesson 等字样而没有对应
+  typed ref 同样会被拒绝（free-text 不是证据）。
+- `memory/patterns/lessons-learned.md` 仅是人类可读视图，
+  **不得**作为 lesson 证据引用或写入 references；machine 证据只认
+  `validated_lessons`。
 
 ## 提交流程（canonical — 唯一提交防火墙）
 

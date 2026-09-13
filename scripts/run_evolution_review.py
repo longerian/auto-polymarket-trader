@@ -26,17 +26,20 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from trader.dbpaths import resolve_db_path  # noqa: E402
+from trader.delegation import persist_evolution_snapshot  # noqa: E402
 from trader.evidence_watermark import (  # noqa: E402
     artifact_fingerprint,
     check_artifact_watermark,
     check_new_evidence_trigger,
-    DEFAULT_WATERMARK_PATH,
 )
-from trader.delegation import persist_evolution_snapshot  # noqa: E402
-from trader.dbpaths import resolve_db_path  # noqa: E402
 from trader.evolution_evidence import collect_evidence  # noqa: E402
+from trader.lessons.datasources import (  # noqa: E402
+    default_football_db,
+    default_ledgers_db,
+)
+from trader.lessons.validators import ValidationContext  # noqa: E402
 from trader.proposal_budget import MIN_RESOLVED_SAMPLES  # noqa: E402
-
 
 # ── Activation-safety sentinel (P0-5) ──────────────────────────────
 # Evolution is default-OFF. Explicit sentinel file must exist for any
@@ -86,7 +89,26 @@ def main() -> int:
         print(rendered, end="")
         return 0
 
-    evidence = collect_evidence(resolve_db_path(args.db), args.config)
+    # ── P1-A (convergence review): full lesson lifecycle sidecar
+    # wired into the daily review job (#215 §8: the evolution run
+    # must first drain the revalidation queue):
+    # load_or_bootstrap → scan_staleness / season-boundary queue →
+    # validate due (retry/backoff) → scan_drift. Fail-soft: any
+    # failure is a warning payload and NEVER breaks the main
+    # evidence-collection workflow.
+    lesson_lifecycle = run_lesson_lifecycle_sidecar(
+        Path("data/lesson-registry")
+    )
+
+    evidence = collect_evidence(
+        resolve_db_path(args.db),
+        args.config,
+        # P1-1 (review): validated lessons from the #215 registry must
+        # reach real evolution evidence; without this override the
+        # collector would never see them in production.
+        lessons_registry_dir=Path("data/lesson-registry"),
+    )
+    evidence["lesson_lifecycle"] = lesson_lifecycle
 
     # Add evolution review metadata with watermark-based trigger check
     resolved = evidence.get("resolved_sample_count", 0)
@@ -274,6 +296,28 @@ def main() -> int:
     print(rendered, end="")
 
     return 0
+
+
+def run_lesson_lifecycle_sidecar(registry_root: Path) -> dict:
+    """P1-A (convergence review): lesson lifecycle sidecar for the
+    daily review job — bootstrap + staleness/season-boundary queue +
+    validate due + drift scan, in that order, each step fail-soft.
+    Read-only over historical data; the ONLY writer is the
+    append-only lesson registry. ANY failure is captured as a
+    warning payload and never breaks the main workflow.
+    """
+    try:
+        from trader.lessons.lifecycle import run_lesson_lifecycle
+
+        return run_lesson_lifecycle(
+            registry_root,
+            ValidationContext(
+                football_db=default_football_db(),
+                ledgers_db=default_ledgers_db(),
+            ),
+        )
+    except Exception as exc:  # noqa: BLE001 - read-only sidecar
+        return {"available": False, "reason": f"{type(exc).__name__}: {exc}"}
 
 
 def _check_repeating_patterns(evidence: dict) -> list:
