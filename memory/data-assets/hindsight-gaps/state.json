@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-12T13:10:00Z",
-  "note": "2026-09-12 run: 1 new error market (3965726 Union Berlin 1-3 Schalke, execution_of_known_risk; sources Sky Sport DE + ESPN + FOX). pending=0.",
+  "updated_at": "2026-09-13T13:00:00Z",
+  "note": "2026-09-13 run: 12 new error markets (draw-heavy batch); analyzed 3 (budget guard ok), 9 remain pending for next runs.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -190,7 +190,74 @@
       "date": "2026-09-12",
       "class": "execution_of_known_risk",
       "note": "T24 pick home 0.43 (low conf); 1-3 (Sky Sport DE https://sport.sky.de/fussball/union-berlin-vs-schalke-04/spielbericht/563328 2026-09-11 22:36 CET, ESPN 401884793, FOX boxscore 912570). Gosens opener vs ex-club, Aouchiche 46' (Adamu assist); Schalke first Bundesliga win since May 2023, building on 0-0 Bayern defensive validation. Pre-match research (T24 artifact 2026-09-10T00:13:57Z, decision cutoff) already flagged Union defensive fragility (7 conceded), long injury list, and Schalke's 'freshly validated elite-level defensive' performance in contrary_case/summary; low confidence recorded -> known risk landed; no missing signal; no register entry."
+    },
+    {
+      "market_id": "3989251",
+      "match": "Liverpool vs Fulham",
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "T2 pick home; 0-0 (Sky Sports https://www.skysports.com/football/liverpool-vs-fulham/6004717957903039232 2026-09-12 18:34 UK, ESPN 401879279, This Is Anfield). Iraola presser: 'players were tired... lack of freshness' post-Atletico UCL; Munoz hit bar, Isak late header wide; third draw in four, still winless at home under Iraola. Pre-match contrary_case explicitly scripted 'draw case is live: Liverpool drawn three straight at Anfield, winless at home under new manager Iraola, missing Ekitike' -> known risk landed; no missing signal"
+    },
+    {
+      "market_id": "4046400",
+      "match": "Lazio vs Milan",
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "pick away (Milan); 2-2 (Corriere dello Sport https://www.corrieredellosport.it/news/calcio/serie-a/2026/09/12-151190979/ 12.09.2026 19:54, Gazzetta live). Cancellieri 10' (Zaccagni assist), Noslin 39' 2-0; Moreira double 65'/67' rescued Milan. Pre-match contrary_case explicitly listed Lazio 3/3 start + unbeaten last-3 home H2H vs Milan (won both Rome fixtures 1-0 last season) + Milan Allegri-distraction -> both-sided known risk split into draw; no missing signal"
+    },
+    {
+      "market_id": "3989305",
+      "match": "Augsburg vs Leverkusen",
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "pick home (Augsburg); 2-2 (Sportschau https://www.sportschau.de/fussball/bundesliga/schick-rettet-leverkusen-remis-in-augsburg,spielbericht-fc-augsburg-bayer-leverkusen-118.html 12.09.2026 19:34, ESPN 401884795, The Athletic box). Gregoritsch double; Schick late equalizer rescued Leverkusen. Pre-match contrary_case explicitly flagged small-sample Augsburg start vs Leverkusen top-2 underlying stats + Mounié absence -> known risk split into draw; no missing signal"
     }
   ],
-  "pending": []
+  "pending": [
+    {
+      "market_id": "3986276",
+      "match": "Atalanta vs Cagliari",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "3989227",
+      "match": "Chelsea vs Hull City",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "3989250",
+      "match": "Strasbourg vs Monaco",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "3989267",
+      "match": "Mainz vs Frankfurt",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "3989288",
+      "match": "Crystal Palace vs Ipswich",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "3989310",
+      "match": "Aston Villa vs Nottingham Forest",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "3989324",
+      "match": "Köln vs Werder Bremen",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "4019518",
+      "match": "Osasuna vs Espanyol",
+      "date": "2026-09-12"
+    },
+    {
+      "market_id": "4019521",
+      "match": "Athletic Club vs Elche",
+      "date": "2026-09-12"
+    }
+  ]
 }
