@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+
+from conftest import write_sanitized_config
 from unittest.mock import patch
 
 import pytest
@@ -30,6 +32,14 @@ def enable_evolution(tmp_path: Path):
     yield
     sp_mod.ENABLED_SENTINEL = original_sp
     rer_mod.ENABLED_SENTINEL = original_rer
+
+
+@pytest.fixture
+def temp_config(tmp_path: Path) -> Path:
+    """Sanitized config copy (no pre-registered shadow) for isolation."""
+    dest = tmp_path / "config.toml"
+    write_sanitized_config(dest)
+    return dest
 
 
 @pytest.fixture
@@ -92,11 +102,12 @@ class TestSubmitProposal:
         self,
         fixture_proposal: Path,
         fixture_dirs: dict[str, Path],
+        temp_config: Path,
     ) -> None:
         """Dry-run should pass #39 + #41 validation without writing."""
         result = submit_proposal(
             fixture_proposal,
-            config_path="config.toml",
+            config_path=temp_config,
             dry_run=True,
             receipts_dir=fixture_dirs["receipts_dir"],
             lock_dir=fixture_dirs["lock_dir"],
@@ -112,11 +123,12 @@ class TestSubmitProposal:
         self,
         fixture_proposal: Path,
         fixture_dirs: dict[str, Path],
+        temp_config: Path,
     ) -> None:
         """When budget is checked, its result is included."""
         result = submit_proposal(
             fixture_proposal,
-            config_path="config.toml",
+            config_path=temp_config,
             dry_run=True,
             receipts_dir=fixture_dirs["receipts_dir"],
             lock_dir=fixture_dirs["lock_dir"],
@@ -130,13 +142,14 @@ class TestSubmitProposal:
         self,
         fixture_proposal: Path,
         fixture_dirs: dict[str, Path],
+        temp_config: Path,
         tmp_path: Path,
     ) -> None:
         """P0-2: submit_proposal must call record_proposal() after materialization."""
         with patch("scripts.submit_proposal.record_proposal") as mock_record:
             result = submit_proposal(
                 fixture_proposal,
-                config_path="config.toml",
+                config_path=temp_config,
                 dry_run=True,
                 receipts_dir=fixture_dirs["receipts_dir"],
                 lock_dir=fixture_dirs["lock_dir"],
