@@ -1426,6 +1426,25 @@ production behavior change: no. A real transport/composition root, durable
 promotion/persistence/replay, runtime/Prefect, daily-review wiring, and
 PydanticAI remain later separately reviewed work.
 
+### V3-03C2a durable acceptance boundary
+
+V3-03C2 is split because SQLite receipt commit and filesystem publication cannot
+form one ACID transaction. C2a adds only the isolated durable acceptance receipt
+and replay fence; C2b will separately own prepared intent, immutable filesystem
+publication and crash recovery. The detailed C2a authority, canonical receipt,
+migration, adversarial and rollback contract is
+`v3-03c2a-agent-acceptance-plan.md`.
+
+A C2a receipt may be created only from the private success capability carried by
+an outcome actually accepted by `AgentGateway`; a bare or separately constructed
+`ValidatedBundle`, `AgentResult`, or backend `VALID` assertion is not accepted.
+The receipt binds the complete task/result/invocation/schema/output evidence and
+gateway check time under one semantic fingerprint and one unique replay key in
+the isolated V3 SQLite store. It is pre-cutover evidence only: it performs no
+filesystem operation, publishes no authoritative research artifact, and grants
+no Candidate, DomainJob, scheduling, retry, research/trade eligibility, approval,
+execution, or capital authority.
+
 ## Product Control API
 
 Queries include system status, candidate list/detail/explanation, jobs, runtime
