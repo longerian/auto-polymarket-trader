@@ -177,6 +177,31 @@ class ResearchV2Error(ValueError):
     pass
 
 
+def _reject_naive_timestamps(assessment: ResearchAssessmentV2) -> None:
+    """#199: fail-closed on date-only / timezone-naive timestamps.
+
+    Pydantic happily parses ``"2026-09-12"`` into a naive datetime, which
+    is ambiguous (whose midnight?) and later explodes deep in storage
+    (``_utc_datetime``), blocking an entire run's finalize. Reject at
+    the acceptance boundary instead, so a date-only submission is a
+    clean ``schema_invalid`` rather than a delayed crash. The shared
+    ``Evidence`` model stays untouched (v1/v2 both use it); this check
+    is v2-load-scoped by design.
+    """
+
+    def _require(value: datetime | None, field: str) -> None:
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ResearchV2Error(
+                f"{field} must be a timezone-aware ISO-8601 timestamp "
+                f"(date-only values such as '2026-09-12' are ambiguous "
+                f"and rejected — include an explicit UTC offset or 'Z')"
+            )
+
+    _require(assessment.researched_at, "researched_at")
+    for index, item in enumerate(assessment.evidence):
+        _require(item.published_at, f"evidence[{index}].published_at")
+
+
 def load_research_v2_payload(payload: dict) -> ResearchAssessmentV2:
     """Validate an in-memory v2 research payload (fail-closed).
 
@@ -192,6 +217,7 @@ def load_research_v2_payload(payload: dict) -> ResearchAssessmentV2:
         raise ResearchV2Error(str(exc)) from exc
     if not assessment.evidence:
         raise ResearchV2Error("research requires at least one evidence source")
+    _reject_naive_timestamps(assessment)
     return assessment
 
 
@@ -211,6 +237,7 @@ def load_research_v2(
         raise ResearchV2Error("research market_id does not match requested market")
     if not assessment.evidence:
         raise ResearchV2Error("research requires at least one evidence source")
+    _reject_naive_timestamps(assessment)
     return assessment
 
 
@@ -342,6 +369,28 @@ def current_research_v2_json_schema() -> dict:
         f"(home > draw > away) and never gates sample acceptance. "
         f"See x-runtime-constraints."
     )
+    # #199: declare the timezone-aware timestamp constraint (also not
+    # expressible in plain JSON Schema — "format: date-time" accepts
+    # naive values) on researched_at and evidence[].published_at, the
+    # SAME fields the runtime validator (_reject_naive_timestamps)
+    # enforces fail-closed at the load boundary.
+    ts_constraint = {
+        "timezone-aware": "required",
+    }
+    ts_description = (
+        "Timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint "
+        "(not expressible in plain JSON Schema, enforced fail-closed "
+        "by the runtime validator with the same constants): naive or "
+        "date-only values such as '2026-09-12' are rejected — include "
+        "an explicit UTC offset or 'Z'. See x-runtime-constraints."
+    )
+    ts_fields = [
+        schema["properties"]["researched_at"],
+        schema["properties"]["evidence"]["items"]["properties"]["published_at"],
+    ]
+    for node in ts_fields:
+        node["x-runtime-constraints"] = dict(ts_constraint)
+        node["description"] = ts_description
     return schema
 
 

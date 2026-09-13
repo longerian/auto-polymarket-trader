@@ -1,5 +1,6 @@
 import hashlib
 import json
+import logging
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -11,6 +12,8 @@ from types import SimpleNamespace
 from typing import Any, Self
 
 from trader.config import StrategyDefinitionConfig
+
+logger = logging.getLogger(__name__)
 from trader.evolution import EvolutionEvent
 from trader.migrations import apply_migrations
 from trader.models import (
@@ -1954,16 +1957,47 @@ def _utc_datetime(value: datetime) -> datetime:
     return value.astimezone(UTC)
 
 
+def _assessment_utc_datetime(value: datetime, field: str) -> datetime:
+    """#199 stopgap: normalize naive research timestamps instead of raising.
+
+    The v2 load boundary now rejects date-only/naive ``published_at`` /
+    ``researched_at`` fail-closed, but historical rows in research
+    artifacts (e.g. run 20260912T120522Z m009) already carry naive
+    values; a ``ValueError`` here blocked the ENTIRE run's finalize
+    (all 14 candidates). Normalize naive values as UTC (a date-only
+    string parsed by Pydantic lands at UTC midnight) with a loud
+    warning — never silently. All other ``_utc_datetime`` call sites
+    (kickoff_at etc.) keep the strict fail-closed semantics.
+    """
+    if value.tzinfo is None or value.utcoffset() is None:
+        logger.warning(
+            "#199: naive %s (%r) normalized as UTC during assessment "
+            "serialization; new submissions must be timezone-aware",
+            field,
+            value,
+        )
+        return value.replace(tzinfo=UTC)
+    return value.astimezone(UTC)
+
+
 def _assessment_json(assessment: ResearchAssessment) -> str:
     evidence = tuple(
-        item.model_copy(update={"published_at": _utc_datetime(item.published_at)})
+        item.model_copy(
+            update={
+                "published_at": _assessment_utc_datetime(
+                    item.published_at, "evidence.published_at"
+                )
+            }
+        )
         if item.published_at is not None
         else item
         for item in assessment.evidence
     )
     return assessment.model_copy(
         update={
-            "researched_at": _utc_datetime(assessment.researched_at),
+            "researched_at": _assessment_utc_datetime(
+                assessment.researched_at, "researched_at"
+            ),
             "evidence": evidence,
         }
     ).model_dump_json()
