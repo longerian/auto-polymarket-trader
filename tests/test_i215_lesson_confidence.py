@@ -345,25 +345,42 @@ def test_rate_comparison_refuted(tmp_path: Path) -> None:
 # ── §5 anti-leakage: data at/after discovery_cutoff excluded ─────────────
 
 
-def test_discovery_cutoff_excludes_post_cutoff_data(tmp_path: Path) -> None:
+def test_validation_horizon_excludes_future_data(tmp_path: Path) -> None:
+    """P1-2 (convergence review 5190285322): the anti-leakage upper
+    bound is the VALIDATION RUN HORIZON (ctx.now), not the frozen
+    discovery cutoff. A run as-of a horizon before the 2025 season
+    sees no 2025 rows; a later revalidation run legitimately
+    consumes them (that is the P1-2 fix)."""
     db = _seed_league(
         tmp_path, "eng.1", seasons=["2023", "2024"], draw_pct=33
     )
     _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
     _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
-    # a post-cutoff season of ALL DRAWS that would inflate the effect
+    # a post-horizon season of ALL DRAWS that would inflate the effect
     _seed_league(tmp_path, "eng.1", seasons=["2025"], draw_pct=100)
-    strict = _rate_lesson("L004", "eng.1", cutoff="2025-01-01T00:00:00+00:00")
-    leaky = _rate_lesson("L004b", "eng.1", cutoff="2030-01-01T00:00:00+00:00")
-    strict_out = run_validator(strict, _ctx(db))
-    leaky_out = run_validator(leaky, _ctx(db))
-    # strict cutoff excludes the 2025 all-draw season entirely
-    assert strict_out["n"] < leaky_out["n"]
-    assert strict_out["effect_estimate"] < leaky_out["effect_estimate"]
-    assert strict_out["windows"]["validation"][1] < "2025-01-01"
-    # discovery/validation leakage guard: no validation sample at/after
-    # the discovery cutoff (P1-6: n = validation block = 70% of 400)
+    lesson = _rate_lesson("L004", "eng.1", cutoff="2025-01-01T00:00:00+00:00")
+    strict_out = run_validator(
+        lesson,
+        ValidationContext(football_db=db, now="2025-01-01T00:00:00+00:00"),
+    )
+    later_out = run_validator(
+        lesson,
+        ValidationContext(football_db=db, now="2026-01-01T00:00:00+00:00"),
+    )
+    # run as-of 2025-01-01: the 2025 all-draw season is entirely in
+    # the future of the horizon → excluded (no validation sample at
+    # or after the horizon; P1-6: n = validation block = 70% of 400)
     assert strict_out["n"] == 280
+    assert strict_out["windows"]["validation"][1] < "2025-01-01"
+    assert strict_out["windows"]["validation_as_of"] == (
+        "2025-01-01T00:00:00+00:00"
+    )
+    # a later revalidation run (horizon past the new season) DOES
+    # consume the new evidence — discovery.cutoff is not a permanent
+    # upper bound (P1-2)
+    assert later_out["n"] > strict_out["n"]
+    assert later_out["aux"]["n_total_observed"] == 600
+    assert later_out["windows"]["validation"][1] >= "2025-01-01"
 
 
 # ── acceptance 2: ledger model_calibration / trading_edge ─────────────────
@@ -521,9 +538,16 @@ def test_ledger_cutoff_blocks_post_cutoff_rows(tmp_path: Path) -> None:
             )
         }
     )
-    outcome = run_validator(lesson, _ctx(None, ledgers))
-    full = run_validator(_calibration_lesson("L013b"), _ctx(None, ledgers))
-    assert outcome["n"] < full["n"]  # post-cutoff rows excluded
+    outcome = run_validator(
+        lesson,
+        ValidationContext(
+            ledgers_db=ledgers, now="2025-06-05T00:00:00+00:00"
+        ),
+    )
+    full = run_validator(
+        _calibration_lesson("L013b"), _ctx(None, ledgers)
+    )
+    assert outcome["n"] < full["n"]  # rows after the horizon excluded
 
 
 # ── §10 honest source boundary: kor.1 / bra.1 ─────────────────────────────
@@ -1991,3 +2015,300 @@ def test_review4_e2e_daily_review_candidate_to_evolution_evidence(
     collected = _collect_validated_lessons(root)
     assert collected["available"] is True
     assert lesson_id in [item["lesson_id"] for item in collected["lessons"]]
+
+
+# ── convergence re-review 5190285322 (P1-1/P1-2/P1-3) regressions ───────
+
+
+def test_review5_inconclusive_reenters_due_queue_e2e(tmp_path: Path) -> None:
+    """P1-1: ordinary INCONCLUSIVE (insufficient_sample) lessons stay
+    in the AUTOMATIC retry queue, gated by next_retry_at — E2E via
+    run_lesson_lifecycle(): RAW → V001 INCONCLUSIVE(insufficient) →
+    before retry: no attempt → after retry + new data → V002
+    SUPPORTED."""
+    from trader.lessons.lifecycle import run_lesson_lifecycle
+
+    db = _seed_league(
+        tmp_path, "eng.1", seasons=["2023"], draw_pct=33, season_size=20
+    )
+    _seed_league(tmp_path, "ger.1", seasons=["2023", "2024"], draw_pct=24)
+    _seed_league(tmp_path, "esp.1", seasons=["2023", "2024"], draw_pct=24)
+    root = tmp_path / "registry"
+    registry = _registry_with_lesson(tmp_path, _rate_lesson("L450", "eng.1"))
+
+    t1 = "2026-09-13T00:00:00+00:00"
+    report = run_lesson_lifecycle(root, _ctx(db), now=t1)
+    result = report["steps"]["validate_due"]["results"][0]
+    assert result["validation_id"] == "V001"
+    assert result["gate"] == "INCONCLUSIVE"
+    assert any("insufficient" in r for r in result["reasons"])
+    entry = _entry(registry, "L450", now=t1)
+    assert entry["support_status"] == SupportStatus.INCONCLUSIVE.value
+    # backoff: retry not before t1 + 7d
+    assert entry["next_retry_at"] == "2026-09-20T00:00:00+00:00"
+
+    # before the retry horizon: NO attempt is made (backoff-gated)
+    report2 = run_lesson_lifecycle(root, _ctx(db), now="2026-09-14T00:00:00+00:00")
+    assert report2["steps"]["validate_due"]["validated"] == 0
+
+    # new evidence accumulates (a full 2024 season lands in the
+    # warehouse), then the retry horizon passes → V002 SUPPORTED
+    _seed_league(tmp_path, "eng.1", seasons=["2024"], draw_pct=33)
+    report3 = run_lesson_lifecycle(root, _ctx(db), now="2026-09-21T00:00:00+00:00")
+    results = report3["steps"]["validate_due"]["results"]
+    v2 = [r for r in results if r["lesson_id"] == "L450"][0]
+    assert v2["validation_id"] == "V002"
+    assert v2["gate"] == "SUPPORTED", v2
+    entry = _entry(registry, "L450", now="2026-09-21T00:00:00+00:00")
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["usable_as_evolution_evidence"] is True
+
+
+def _t3_fixture(
+    tmp_path: Path, lesson_id: str, *, season_2025_draw_pct: int
+) -> tuple[LessonRegistry, Path]:
+    """P1-2/T3 base: V001 SUPPORTED on old seasons (2023/2024), then
+    a NEW 2025 season lands with the given draw regime."""
+    db = _seed_league(
+        tmp_path,
+        "eng.1",
+        seasons=["2023", "2024"],
+        draw_pct=40,
+        season_sizes={"2023": 140, "2024": 60},
+        draw_pct_by_season={"2023": 40, "2024": 38},
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path,
+            peer,
+            seasons=["2023", "2024"],
+            draw_pct=20,
+            season_sizes={"2023": 100, "2024": 100},
+        )
+    registry = _registry_with_lesson(
+        tmp_path, _rate_lesson(lesson_id, "eng.1")
+    )
+    t1 = "2025-01-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(db), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED", report["results"][0]
+    # the new season lands (kickoffs 2025-10, AFTER the V001 horizon)
+    _seed_league(
+        tmp_path,
+        "eng.1",
+        seasons=["2025"],
+        draw_pct=season_2025_draw_pct,
+        season_sizes={"2025": 380},
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path,
+            peer,
+            seasons=["2025"],
+            draw_pct=20,
+            season_sizes={"2025": 200},
+        )
+    return registry, db
+
+
+def test_review5_t3_revalidation_consumes_new_season(tmp_path: Path) -> None:
+    """P1-2 (most important): a T3 season-boundary run marks the
+    lesson stale FIRST, then V002 revalidation actually consumes the
+    new-season rows (artifact horizon/window/data counts prove it) —
+    opposite new data ⇒ INCONCLUSIVE/REFUTED, never a TTL-renewing
+    repetition of the V001 statistics."""
+    from trader.lessons.lifecycle import run_lesson_lifecycle
+
+    registry, db = _t3_fixture(tmp_path, "L451", season_2025_draw_pct=5)
+    later = "2025-11-15T00:00:00+00:00"
+    report = run_lesson_lifecycle(registry.root, _ctx(db), now=later)
+    queue = report["steps"]["season_boundary_queue"]
+    assert [q["lesson_id"] for q in queue["queued"]] == ["L451"]
+    assert queue["queued"][0]["reason"] == "season_boundary_crossed"
+    # stale is marked BEFORE the forced revalidation (fail-closed)
+    assert queue["marked_stale"] == ["L451"]
+
+    results = report["steps"]["validate_due"]["results"]
+    v2 = [r for r in results if r["lesson_id"] == "L451"][0]
+    assert v2["validation_id"] == "V002"
+    assert v2["gate"] != "SUPPORTED", v2  # REFUTED/INCONCLUSIVE, not V001
+
+    v1 = json.loads(
+        (registry.root / "validations" / "L451" / "V001.json").read_text()
+    )
+    v2_artifact = json.loads(
+        (registry.root / "validations" / "L451" / "V002.json").read_text()
+    )
+    # artifact proves the data horizon moved and new rows were used
+    assert v2_artifact["stats"]["windows"]["validation_as_of"] == later
+    assert v2_artifact["stats"]["windows"]["validation"][1] >= "2025-01-01"
+    assert v2_artifact["stats"]["aux"]["n_total_observed"] > (
+        v1["stats"]["aux"]["n_total_observed"]
+    )
+    assert v2_artifact["stats"]["n"] != v1["stats"]["n"]
+    entry = _entry(registry, "L451", now=later)
+    assert entry["usable_as_evolution_evidence"] is False
+    assert not any(
+        e["event_type"] == "lesson_revalidated"
+        for e in registry._load_events()
+    )
+
+
+def test_review5_t3_revalidation_positive_control(tmp_path: Path) -> None:
+    """P1-2 positive control: the new season CONFIRMS the effect →
+    V002 SUPPORTED → lesson_revalidated → fresh again."""
+    from trader.lessons.lifecycle import run_lesson_lifecycle
+
+    registry, db = _t3_fixture(tmp_path, "L452", season_2025_draw_pct=42)
+    later = "2025-11-15T00:00:00+00:00"
+    report = run_lesson_lifecycle(registry.root, _ctx(db), now=later)
+    v2 = [
+        r
+        for r in report["steps"]["validate_due"]["results"]
+        if r["lesson_id"] == "L452"
+    ][0]
+    assert v2["validation_id"] == "V002"
+    assert v2["gate"] == "SUPPORTED", v2
+    v2_artifact = json.loads(
+        (registry.root / "validations" / "L452" / "V002.json").read_text()
+    )
+    assert v2_artifact["stats"]["aux"]["n_total_observed"] == 580
+    assert v2_artifact["stats"]["windows"]["validation"][1] >= "2025-01-01"
+    entry = _entry(registry, "L452", now=later)
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["freshness_status"] == FreshnessStatus.FRESH.value
+    assert entry["usable_as_evolution_evidence"] is True
+    assert any(
+        e["event_type"] == "lesson_revalidated"
+        for e in registry._load_events()
+    )
+
+
+def test_review5_t3_source_unavailable_remains_stale(tmp_path: Path) -> None:
+    """P1-2 fail-closed: T3 marks stale, then the forced revalidation
+    cannot read its source → the lesson REMAINS stale/unusable; the
+    old-season validation never fail-opens."""
+    from trader.lessons.lifecycle import (
+        mark_season_boundary_stale,
+        run_lesson_lifecycle,
+        season_boundary_due,
+    )
+
+    registry, db = _t3_fixture(tmp_path, "L453", season_2025_draw_pct=42)
+    later = "2025-11-15T00:00:00+00:00"
+    due = season_boundary_due(registry, _ctx(db), now=later)
+    assert [q["lesson_id"] for q in due] == ["L453"]
+    assert mark_season_boundary_stale(registry, due, now=later) == ["L453"]
+
+    # revalidation attempt with the source unavailable
+    report = run_lesson_lifecycle(registry.root, _ctx(None), now=later)
+    v2 = [
+        r
+        for r in report["steps"]["validate_due"]["results"]
+        if r["lesson_id"] == "L453"
+    ][0]
+    assert v2["validation_id"] == "V002"
+    assert v2["gate"] == "INCONCLUSIVE"
+    assert "source_not_available" in v2["reasons"]
+    entry = _entry(registry, "L453", now=later)
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["freshness_status"] == FreshnessStatus.STALE.value
+    assert entry["usable_as_evolution_evidence"] is False
+    # the supporting ref still points at the old validation, but the
+    # lesson is unusable — no fail-open, no fake revalidation
+    assert not any(
+        e["event_type"] == "lesson_revalidated"
+        for e in registry._load_events()
+    )
+
+
+def _codrift_fixture(
+    tmp_path: Path,
+    lesson_id: str,
+    *,
+    post_target_draw_pct: int,
+    post_peer_draw_pct: int,
+) -> tuple[LessonRegistry, Path]:
+    """P1-3: peer_leagues lesson validated at target 33% vs peers 24%
+    (+9pp), then post-validation seasons move target/peers."""
+    db = _seed_league(
+        tmp_path, "eng.1", seasons=["2023"], draw_pct=33, season_size=380
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path, peer, seasons=["2023"], draw_pct=24, season_size=380
+        )
+    registry = _registry_with_lesson(
+        tmp_path, _rate_lesson(lesson_id, "eng.1")
+    )
+    t1 = "2024-06-01T00:00:00+00:00"
+    report = validate_all(registry, _ctx(db), now=t1)
+    assert report["results"][0]["gate"] == "SUPPORTED", report["results"][0]
+    artifact = json.loads(
+        (
+            tmp_path / "registry" / "validations" / lesson_id / "V001.json"
+        ).read_text()
+    )
+    ref = artifact["stats"]["drift_reference"]
+    assert ref["metric"] == "relative_rate_effect"
+    assert ref["raw_estimate"] == pytest.approx(0.09, abs=0.01)
+    # post-validation seasons (kickoffs 2025-10, after V001 time)
+    _seed_league(
+        tmp_path,
+        "eng.1",
+        seasons=["2025"],
+        draw_pct=post_target_draw_pct,
+        season_size=380,
+    )
+    for peer in ("ger.1", "esp.1"):
+        _seed_league(
+            tmp_path,
+            peer,
+            seasons=["2025"],
+            draw_pct=post_peer_draw_pct,
+            season_size=380,
+        )
+    return registry, db
+
+
+def test_review5_drift_comparator_convergence_stale(tmp_path: Path) -> None:
+    """P1-3 co-drift ①: the target rate is STABLE (33%) while the
+    peer comparator converges — the frozen RELATIVE effect collapses
+    → scan_drift must mark the lesson stale (the old target-rate-only
+    drift saw "no change" and stayed fresh)."""
+    from trader.lessons.service import scan_drift
+
+    registry, db = _codrift_fixture(
+        tmp_path,
+        "L454",
+        post_target_draw_pct=33,
+        post_peer_draw_pct=40,
+    )
+    later = "2025-12-01T00:00:00+00:00"
+    report = scan_drift(registry, _ctx(db), now=later)
+    assert report["marked_stale"] == ["L454"], report["results"]
+    result = [r for r in report["results"] if r["lesson_id"] == "L454"][0]
+    assert result["metric"] == "relative_rate_effect"
+    entry = _entry(registry, "L454", now=later)
+    assert entry["support_status"] == SupportStatus.SUPPORTED.value
+    assert entry["freshness_status"] == FreshnessStatus.STALE.value
+    assert entry["usable_as_evolution_evidence"] is False
+
+
+def test_review5_drift_comove_lift_stable_no_stale(tmp_path: Path) -> None:
+    """P1-3 co-drift ②: target AND comparator move together (33→41,
+    24→32) while the lift stays ≈ +9pp → relative-effect drift
+    correctly reports NO drift (a target-rate-only monitor would have
+    false-staled)."""
+    from trader.lessons.service import scan_drift
+
+    registry, db = _codrift_fixture(
+        tmp_path,
+        "L455",
+        post_target_draw_pct=41,
+        post_peer_draw_pct=32,
+    )
+    later = "2025-12-01T00:00:00+00:00"
+    report = scan_drift(registry, _ctx(db), now=later)
+    assert report["marked_stale"] == [], report["results"]
+    entry = _entry(registry, "L455", now=later)
+    assert entry["freshness_status"] == FreshnessStatus.FRESH.value

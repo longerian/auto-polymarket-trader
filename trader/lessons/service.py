@@ -17,6 +17,7 @@ from typing import Any
 from trader.lessons.drift import (
     detect_continuous_drift,
     detect_rate_drift,
+    detect_relative_rate_drift,
 )
 from trader.lessons.gate import evaluate_gate
 from trader.lessons.registry import (
@@ -67,7 +68,8 @@ def validate_all(
 ) -> dict[str, Any]:
     """Validate due lessons as one BH-FDR-controlled batch (#215 §4).
 
-    Due = raw lessons, or supported lessons that went stale/expired
+    Due = raw lessons, INCONCLUSIVE lessons past their retry
+    backoff, or supported lessons that went stale/expired
     (revalidation). Each validation emits registry events + an
     immutable artifact, then the projection is rebuilt.
     """
@@ -75,6 +77,13 @@ def validate_all(
     now_dt = datetime.fromisoformat(now.replace("Z", "+00:00"))
     batch_id = batch_id or f"batch-{uuid.uuid4().hex[:12]}"
     entries = registry.lesson_entries(now=now)
+    # P1-2 (convergence review): the validation run horizon — all
+    # validators consume eligible evidence up to THIS time (not the
+    # frozen discovery cutoff); the discovery observation window
+    # remains excluded inside each validator.
+    run_ctx = ValidationContext(
+        football_db=ctx.football_db, ledgers_db=ctx.ledgers_db, now=now
+    )
     due: list[dict[str, Any]] = []
     for entry in entries:
         if lesson_ids is not None and entry["lesson_id"] not in lesson_ids:
@@ -97,6 +106,12 @@ def validate_all(
         support = entry["support_status"]
         if support == SupportStatus.RAW.value:
             due.append(entry)
+        elif support == SupportStatus.INCONCLUSIVE.value:
+            # P1-1 (convergence review 5190285322): ordinary
+            # INCONCLUSIVE lessons re-enter the queue (gated by
+            # next_retry_at above) so accumulating data eventually
+            # flips them, instead of falling out forever.
+            due.append(entry)
         elif support == SupportStatus.SUPPORTED.value and (
             entry["freshness_status"] != "fresh" or entry.get("expired")
         ):
@@ -105,7 +120,7 @@ def validate_all(
     outcomes: list[tuple[dict[str, Any], dict[str, Any]]] = []
     for entry in due:
         lesson = _lesson_from_entry(entry)
-        outcome = run_validator(lesson, ctx)
+        outcome = run_validator(lesson, run_ctx)
         outcomes.append((entry, outcome))
 
     # BH-FDR across the batch's statistical hypotheses (#215 §4)
@@ -257,17 +272,39 @@ def scan_drift(
         lesson = _lesson_from_entry(entry)
         lesson_type = entry["lesson_type"]
         if lesson_type in ("rate_comparison", "conditional_rate"):
-            reference_rate = stats.get("point_estimate")
-            reference_n = stats.get("n")
-            if reference_rate is None or not reference_n:
-                continue
-            drift = detect_rate_drift(
-                lesson,
-                ctx,
-                reference_rate=reference_rate,
-                reference_n=reference_n,
-                recent_after=recent_after,
-            )
+            # P1-3 (convergence review 5190285322): non-constant
+            # comparators monitor the frozen RELATIVE effect
+            # (target − comparator), recomputed per window with
+            # same-window comparator data; constant comparators keep
+            # the target-rate drift test.
+            comp_type = lesson.hypothesis.comparator.type
+            drift_ref = stats.get("drift_reference") or {}
+            if (
+                comp_type in ("peer_leagues", "same_league_complement")
+                and drift_ref.get("metric") == "relative_rate_effect"
+                and drift_ref.get("raw_estimate") is not None
+                and drift_ref.get("raw_se")
+            ):
+                drift = detect_relative_rate_drift(
+                    lesson,
+                    ctx,
+                    reference_effect=float(drift_ref["raw_estimate"]),
+                    reference_se=float(drift_ref["raw_se"]),
+                    reference_baseline=stats.get("baseline"),
+                    recent_after=recent_after,
+                )
+            else:
+                reference_rate = stats.get("point_estimate")
+                reference_n = stats.get("n")
+                if reference_rate is None or not reference_n:
+                    continue
+                drift = detect_rate_drift(
+                    lesson,
+                    ctx,
+                    reference_rate=reference_rate,
+                    reference_n=reference_n,
+                    recent_after=recent_after,
+                )
         elif lesson_type in ("model_calibration", "trading_edge"):
             # P1-B (convergence review): drift consumes the RAW-unit
             # reference recorded in the validation artifact
@@ -303,6 +340,7 @@ def scan_drift(
                 "lesson_type": lesson_type,
                 "drift": drift.get("drift", False),
                 "reason": drift.get("reason"),
+                "metric": drift.get("metric"),
             }
         )
         if drift.get("drift"):

@@ -199,10 +199,25 @@ def two_proportion_core(
         posterior_probability_effect_gt_min=posterior,
         point_estimate=p1,
         baseline=p2,
+        se=se,
     )
 
 
 VALIDATION_FRACTION = 0.70
+
+
+def validation_horizon(lesson: Lesson, ctx: ValidationContext) -> str:
+    """P1-2 (convergence review 5190285322): ``discovery.cutoff`` is
+    the hypothesis-freeze/discovery boundary, NOT a permanent upper
+    bound for future revalidations. Validation runs at an explicit
+    run horizon — normally the lifecycle ``now`` — and consumes all
+    eligible evidence up to that horizon (the frozen discovery
+    observation window remains excluded by
+    ``_discovery_window_overlap``). When no horizon is supplied the
+    discovery cutoff is the conservative fallback (validation "as of"
+    the freeze time).
+    """
+    return ctx.now or lesson.discovery.cutoff
 
 
 def temporal_validation_holdout_split(
@@ -353,9 +368,11 @@ def _draw_rate_outcome(
     condition_label: str | None,
     validator: str,
     complement_matches: list[LeagueMatch] | None = None,
+    horizon: str | None = None,
 ) -> dict[str, Any]:
     h = lesson.hypothesis
     cutoff = lesson.discovery.cutoff
+    horizon = horizon or cutoff
     # P2-7 (review): validation samples must not overlap the
     # discovery observation window — discovery data cannot also
     # validate the hypothesis it suggested (anti self-证实).
@@ -381,7 +398,7 @@ def _draw_rate_outcome(
             data_sources=[f"football:{h.population.league}:0"],
         )
     holdout_start = (
-        holdout_matches[0].kickoff_at if holdout_matches else cutoff
+        holdout_matches[0].kickoff_at if holdout_matches else horizon
     )
     comp = h.comparator
     k = sum(1 for m in validation_matches if m.is_draw)
@@ -475,7 +492,7 @@ def _draw_rate_outcome(
             lesson,
             ctx,
             kickoff_after=holdout_start,
-            kickoff_before=cutoff,
+            kickoff_before=horizon,
         )
         sources.extend(peer_sources)
         if n_pv == 0:
@@ -529,6 +546,10 @@ def _draw_rate_outcome(
     validation_effect = _aligned(r_val, baseline, h.direction)
     windows = {
         "discovery_cutoff": cutoff,
+        # P1-2: record the ACTUAL data horizon this validation
+        # consumed (normally the lifecycle run time, not the frozen
+        # discovery cutoff) so revalidations are auditable.
+        "validation_as_of": horizon,
         "validation": [
             validation_matches[0].kickoff_at,
             validation_matches[-1].kickoff_at,
@@ -547,6 +568,17 @@ def _draw_rate_outcome(
     aux = {"draws": k, "n_total_observed": len(matches), **aux_peer}
     if condition_label is not None:
         aux["condition"] = condition_label
+    # P1-3 (convergence review 5190285322): for NON-constant
+    # comparators the frozen hypothesis is the RELATIVE effect
+    # (target − comparator), so the drift reference must anchor the
+    # relative effect, never the target rate alone.
+    drift_reference = None
+    if comp.type in ("peer_leagues", "same_league_complement") and core.se:
+        drift_reference = {
+            "metric": "relative_rate_effect",
+            "raw_estimate": validation_effect,
+            "raw_se": core.se,
+        }
     return _outcome(
         lesson,
         validator=validator,
@@ -557,6 +589,7 @@ def _draw_rate_outcome(
         windows=windows,
         holdout=holdout,
         data_sources=sources,
+        drift_reference=drift_reference,
     )
 
 
@@ -572,8 +605,9 @@ def validate_rate_comparison(
             ok=False,
             reason="source_not_available",
         )
+    horizon = validation_horizon(lesson, ctx)
     matches = load_league_matches(
-        ctx.football_db, league, kickoff_before=lesson.discovery.cutoff
+        ctx.football_db, league, kickoff_before=horizon
     )
     if not matches:
         return _outcome(
@@ -585,7 +619,7 @@ def validate_rate_comparison(
         )
     return _draw_rate_outcome(
         lesson, ctx, matches=matches, condition_label=None,
-        validator="rate_comparison",
+        validator="rate_comparison", horizon=horizon,
     )
 
 
@@ -603,44 +637,21 @@ def _team_season_draw_rates(
     return rates
 
 
-def validate_conditional_rate(
-    lesson: Lesson, ctx: ValidationContext
-) -> dict[str, Any]:
-    h = lesson.hypothesis
-    league = h.population.league
-    cond = h.condition
-    if league is None or cond is None or ctx.football_db is None:
-        return _outcome(
-            lesson,
-            validator="conditional_rate",
-            ok=False,
-            reason=(
-                "source_not_available"
-                if ctx.football_db is None
-                else "invalid_spec"
-            ),
-        )
-    matches = load_league_matches(
-        ctx.football_db, league, kickoff_before=lesson.discovery.cutoff
-    )
-    if not matches:
-        return _outcome(
-            lesson,
-            validator="conditional_rate",
-            ok=False,
-            reason="source_not_available",
-        )
+def replay_condition_matches(
+    lesson: Lesson, matches: list[LeagueMatch]
+) -> tuple[list[LeagueMatch], list[LeagueMatch]]:
+    """Replay the frozen prior-season condition over ``matches``:
+    returns ``(conditional, complement)`` — matches whose BOTH teams'
+    prior-season draw rate exceeds the frozen threshold, and the
+    remaining eligible matches (conditioning info available). Shared
+    by the validator and the drift scanner so both answer the SAME
+    question on the SAME replay."""
+    cond = lesson.hypothesis.condition
+    if cond is None:
+        return [], []
     # Prior-season per-team draw rates condition (#215 §2 example:
     # 双方历史平局率 >30% 时平局风险是否高于联赛 baseline).
     seasons = sorted({m.season for m in matches})
-    if len(seasons) < 2:
-        return _outcome(
-            lesson,
-            validator="conditional_rate",
-            ok=False,
-            reason="source_not_available",
-            aux={"why": "conditional_rate needs >=2 seasons of prior history"},
-        )
     conditional: list[LeagueMatch] = []
     # P2-1 (convergence review): for same_league_complement the
     # comparator population is the SAME league's eligible matches
@@ -669,6 +680,46 @@ def validate_conditional_rate(
                 conditional.append(m)
             else:
                 complement.append(m)
+    return conditional, complement
+
+
+def validate_conditional_rate(
+    lesson: Lesson, ctx: ValidationContext
+) -> dict[str, Any]:
+    h = lesson.hypothesis
+    league = h.population.league
+    cond = h.condition
+    if league is None or cond is None or ctx.football_db is None:
+        return _outcome(
+            lesson,
+            validator="conditional_rate",
+            ok=False,
+            reason=(
+                "source_not_available"
+                if ctx.football_db is None
+                else "invalid_spec"
+            ),
+        )
+    horizon = validation_horizon(lesson, ctx)
+    matches = load_league_matches(
+        ctx.football_db, league, kickoff_before=horizon
+    )
+    if not matches:
+        return _outcome(
+            lesson,
+            validator="conditional_rate",
+            ok=False,
+            reason="source_not_available",
+        )
+    if len(sorted({m.season for m in matches})) < 2:
+        return _outcome(
+            lesson,
+            validator="conditional_rate",
+            ok=False,
+            reason="source_not_available",
+            aux={"why": "conditional_rate needs >=2 seasons of prior history"},
+        )
+    conditional, complement = replay_condition_matches(lesson, matches)
     return _draw_rate_outcome(
         lesson,
         ctx,
@@ -680,6 +731,7 @@ def validate_conditional_rate(
             if h.comparator.type == "same_league_complement"
             else None
         ),
+        horizon=horizon,
     )
 
 
@@ -742,7 +794,7 @@ def _economics(
     if ctx.ledgers_db is None:
         return {"available": False}
     entries = load_settled_counterfactuals(
-        ctx.ledgers_db, decided_before=lesson.discovery.cutoff
+        ctx.ledgers_db, decided_before=validation_horizon(lesson, ctx)
     )
     if bucket is not None:
         lo, hi = bucket
@@ -770,8 +822,9 @@ def validate_model_calibration(
             ok=False,
             reason="source_not_available",
         )
+    horizon = validation_horizon(lesson, ctx)
     samples = load_settled_forecasts(
-        ctx.ledgers_db, decided_before=lesson.discovery.cutoff
+        ctx.ledgers_db, decided_before=horizon
     )
     if bucket is not None:
         lo, hi = bucket
@@ -870,6 +923,7 @@ def validate_model_calibration(
         },
         windows={
             "discovery_cutoff": lesson.discovery.cutoff,
+            "validation_as_of": horizon,
             "validation": [
                 validation_samples[0].decision_ts,
                 validation_samples[-1].decision_ts,
@@ -904,8 +958,9 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
             lesson, validator="trading_edge", ok=False,
             reason="source_not_available",
         )
+    horizon = validation_horizon(lesson, ctx)
     entries = load_settled_counterfactuals(
-        ctx.ledgers_db, decided_before=lesson.discovery.cutoff
+        ctx.ledgers_db, decided_before=horizon
     )
     if bucket is not None:
         lo, hi = bucket
@@ -962,6 +1017,7 @@ def validate_trading_edge(lesson: Lesson, ctx: ValidationContext) -> dict[str, A
         },
         windows={
             "discovery_cutoff": lesson.discovery.cutoff,
+            "validation_as_of": horizon,
             "validation": [
                 validation_entries[0].decision_ts,
                 validation_entries[-1].decision_ts,

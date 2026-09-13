@@ -129,6 +129,10 @@ def due_lesson_ids(
 
     - raw lessons (retry/backoff honored via ``validate_all``'s
       default due mode: ``next_retry_at`` gates re-attempts);
+    - inconclusive lessons (P1-1, convergence review 5190285322):
+      ordinary INCONCLUSIVE outcomes (insufficient sample, …)
+      re-enter the queue, gated by ``next_retry_at``, so lessons
+      never fall out of automatic retry once data accumulates;
     - supported lessons that went stale/expired;
     - supported+fresh seasonal lessons queued by the T3 season
       boundary rule (these bypass the INCONCLUSIVE backoff — a season
@@ -147,7 +151,7 @@ def due_lesson_ids(
         if lid in queued_seasonal:
             due_ids.append(lid)
             continue
-        if support == "raw" or (
+        if support == "raw" or support == "inconclusive" or (
             support == "supported"
             and (
                 entry["freshness_status"] != "fresh" or entry.get("expired")
@@ -166,6 +170,35 @@ def due_lesson_ids(
             due_ids.append(lid)
     info = {"due": due_ids, "backoff_deferred": skipped_backoff}
     return due_ids, info
+
+
+def mark_season_boundary_stale(
+    registry: LessonRegistry,
+    season_queue: list[dict[str, Any]],
+    *,
+    now: str,
+) -> list[str]:
+    """P1-2/T3 (convergence review 5190285322): a queued season
+    boundary marks the lesson stale BEFORE the forced revalidation.
+    A successful V002 then emits ``lesson_revalidated`` and clears
+    staleness; INCONCLUSIVE / source-not-available leaves the lesson
+    stale — fail-closed, so an old-season validation can never stay
+    usable when the mandatory new-season check cannot run."""
+    marked: list[str] = []
+    for q in season_queue:
+        lid = q["lesson_id"]
+        if lid in marked:
+            continue
+        registry.mark_stale(
+            lid,
+            reason="season_boundary_crossed",
+            evidence=q,
+            at=now,
+        )
+        marked.append(lid)
+    if marked:
+        registry.rebuild_projection(now=now)
+    return marked
 
 
 def run_lesson_lifecycle(
@@ -216,6 +249,16 @@ def run_lesson_lifecycle(
         ] = f"{type(exc).__name__}: {exc}"
 
     try:
+        season_marked = mark_season_boundary_stale(
+            registry, season_queue, now=now
+        )
+        _step("season_boundary_queue")["marked_stale"] = season_marked
+    except Exception as exc:  # noqa: BLE001
+        _step("season_boundary_queue")[
+            "mark_stale_error"
+        ] = f"{type(exc).__name__}: {exc}"
+
+    try:
         due_ids, info = due_lesson_ids(
             registry, ctx, season_queue=season_queue, now=now
         )
@@ -256,6 +299,7 @@ def run_lesson_lifecycle(
 
 __all__ = [
     "due_lesson_ids",
+    "mark_season_boundary_stale",
     "run_lesson_lifecycle",
     "season_boundary_due",
 ]

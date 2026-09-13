@@ -34,7 +34,6 @@ import math
 from typing import Any
 
 from trader.lessons.datasources import (
-    LeagueMatch,
     load_league_matches,
     load_settled_counterfactuals,
     load_settled_forecasts,
@@ -43,7 +42,9 @@ from trader.lessons.spec import Lesson
 from trader.lessons.stats import beta_posterior_gt, wilson_ci
 from trader.lessons.validators import (
     ValidationContext,
-    _team_season_draw_rates,
+    _aligned,
+    _peer_window_counts,
+    replay_condition_matches,
 )
 
 MIN_DRIFT_SAMPLE = 40
@@ -95,29 +96,11 @@ def hypothesis_window_observations(
             cond = h.condition
             if cond is None:
                 return None, "invalid_spec"
-            seasons = sorted({m.season for m in matches})
-            if len(seasons) < 2:
+            if len(sorted({m.season for m in matches})) < 2:
                 return None, "source_not_available"
-            conditional: list[LeagueMatch] = []
-            for idx, season in enumerate(seasons):
-                if idx == 0:
-                    continue
-                prior_season = seasons[idx - 1]
-                prior_rates = _team_season_draw_rates(
-                    [m for m in matches if m.season == prior_season]
-                )
-                for m in (x for x in matches if x.season == season):
-                    home = prior_rates.get((m.home_team, prior_season))
-                    away = prior_rates.get((m.away_team, prior_season))
-                    if home is None or away is None:
-                        continue
-                    if home[1] == 0 or away[1] == 0:
-                        continue
-                    if (
-                        home[0] / home[1] > cond.threshold
-                        and away[0] / away[1] > cond.threshold
-                    ):
-                        conditional.append(m)
+            conditional, _complement = replay_condition_matches(
+                lesson, matches
+            )
             matches = conditional
         obs = [
             (m.kickoff_at, 1.0 if m.is_draw else 0.0)
@@ -250,6 +233,146 @@ def detect_rate_drift(
             ":conditional" if lesson.lesson_type.value == "conditional_rate"
             else ""
         ),
+        "datasource": f"football:{h.population.league}:all_matches",
+    }
+
+
+# ── relative-rate (comparator-aware) drift — P1-3 ────────────────────
+
+
+def _lift_window_deviates(
+    mean: float,
+    se: float,
+    ref_lo: float,
+    ref_hi: float,
+    *,
+    direction: str,
+) -> tuple[bool, float]:
+    """Normal test of a window RELATIVE effect (lift) against the
+    validation-time reference band, on the drifted side (same
+    semantics as ``_normal_window_deviates`` but for a single
+    pre-computed lift estimate)."""
+    if direction == "greater":
+        prob = _normal_cdf((ref_lo - mean) / se)
+        return prob >= DRIFT_CONFIDENCE and mean < ref_lo, prob
+    prob = 1.0 - _normal_cdf((ref_hi - mean) / se)
+    return prob >= DRIFT_CONFIDENCE and mean > ref_hi, prob
+
+
+def detect_relative_rate_drift(
+    lesson: Lesson,
+    ctx: ValidationContext,
+    *,
+    reference_effect: float,
+    reference_se: float,
+    reference_baseline: float | None = None,
+    recent_after: str,
+    min_drift_sample: int = MIN_DRIFT_SAMPLE,
+) -> dict[str, Any]:
+    """P1-3 (convergence review 5190285322): for non-constant
+    comparators (``peer_leagues`` / ``same_league_complement``) the
+    frozen hypothesis is the RELATIVE effect (target − comparator),
+    not the target rate. Each recent window recomputes the lift with
+    comparator data from the SAME time window (the holdout
+    comparator-window semantics already used at validation), and the
+    lift is compared against the validation-time relative-effect
+    reference band. When the comparator has no data in a window, the
+    validation-time comparator baseline is used as fallback (frozen
+    comparator, fail-closed — never a fake pass)."""
+    h = lesson.hypothesis
+    comp_type = h.comparator.type
+    observations, reason = hypothesis_window_observations(
+        lesson, ctx, after=recent_after
+    )
+    if observations is None:
+        return {"drift": False, "reason": reason or "source_not_available"}
+    if len(observations) < min_drift_sample:
+        return {
+            "drift": False,
+            "reason": "insufficient_drift_sample",
+            "recent_n": len(observations),
+            "min_drift_sample": min_drift_sample,
+        }
+    w1, w2 = _split_windows(observations)
+    ref_lo = reference_effect - Z_95 * reference_se
+    ref_hi = reference_effect + Z_95 * reference_se
+    windows: list[dict[str, Any]] = []
+    for i, w in enumerate((w1, w2)):
+        start = w[0][0]
+        # exclusive upper bound: the second window's first timestamp
+        end = w2[0][0] if i == 0 else None
+        k_t = round(sum(v for _, v in w))
+        n_t = len(w)
+        rate_t = k_t / n_t
+        comparator_source = "window"
+        if comp_type == "peer_leagues":
+            k_c, n_c, _ = _peer_window_counts(
+                lesson,
+                ctx,
+                kickoff_after=start,
+                kickoff_before=end or _MAX_TS,
+            )
+        else:  # same_league_complement
+            matches = load_league_matches(
+                ctx.football_db, h.population.league, kickoff_before=_MAX_TS
+            )
+            _cond, complement = replay_condition_matches(lesson, matches)
+            in_window = [
+                m
+                for m in complement
+                if m.kickoff_at >= start
+                and (end is None or m.kickoff_at < end)
+            ]
+            k_c = sum(1 for m in in_window if m.is_draw)
+            n_c = len(in_window)
+        if n_c > 0:
+            rate_c = k_c / n_c
+        elif reference_baseline is not None:
+            rate_c = reference_baseline
+            comparator_source = "validation_baseline_fallback"
+        else:
+            return {
+                "drift": False,
+                "reason": "comparator_window_empty",
+                "metric": "relative_rate_effect",
+            }
+        effect = _aligned(rate_t, rate_c, h.direction)
+        # fallback comparator (no window data): the comparator rate
+        # is the FIXED validation-time baseline — its uncertainty is
+        # already inside the reference band, so the window test only
+        # carries the target's sampling noise.
+        se_sq = rate_t * (1.0 - rate_t) / n_t
+        if n_c > 0:
+            se_sq += rate_c * (1.0 - rate_c) / n_c
+        se = math.sqrt(se_sq)
+        if se <= 0:
+            se = 1e-9
+        deviates, prob = _lift_window_deviates(
+            effect, se, ref_lo, ref_hi, direction=h.direction
+        )
+        windows.append(
+            {
+                "n_target": n_t,
+                "target_rate": rate_t,
+                "n_comparator": n_c,
+                "comparator_rate": rate_c,
+                "comparator_source": comparator_source,
+                "effect": effect,
+                "prob": prob,
+                "confirmed": deviates,
+            }
+        )
+    d1, d2 = windows[0]["confirmed"], windows[1]["confirmed"]
+    return {
+        "drift": bool(d1 and d2),
+        "reason": None if (d1 and d2) else (
+            "first_window_not_confirmed" if not d1 else
+            "second_window_not_confirmed"
+        ),
+        "windows": windows,
+        "reference_band": [ref_lo, ref_hi],
+        "metric": "relative_rate_effect",
+        "comparator": comp_type,
         "datasource": f"football:{h.population.league}:all_matches",
     }
 
