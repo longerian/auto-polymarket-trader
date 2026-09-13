@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 
 import pytest
-from conftest import PROJECT_ROOT
+from conftest import write_sanitized_config, PROJECT_ROOT
 
 from trader.config import load_config, load_config_from_text
 from trader.models import StrategyLifecycle
@@ -26,7 +26,7 @@ from trader.shadow_materializer import (
 def temp_config(tmp_path: Path) -> Path:
     """Copy production config.toml to a temp directory for isolation."""
     dest = tmp_path / "config.toml"
-    shutil.copy2(PROJECT_ROOT / "config.toml", dest)
+    write_sanitized_config(dest)
     return dest
 
 

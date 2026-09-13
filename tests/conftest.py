@@ -9,6 +9,41 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
+
+def sanitized_config_text(source: Path) -> str:
+    """Return config.toml text without ``lifecycle = "shadow"`` strategy blocks.
+
+    The production repo config legitimately registers an active shadow
+    experiment (e.g. v1.2.0 — evo-20260912-001). Tests that assert
+    materialization outcomes must not inherit that registration, or the
+    materializer correctly answers BLOCKED ("an active shadow experiment
+    already exists for this strategy key"). This helper copies the real
+    config and drops ONLY top-level ``[[strategies]]`` blocks whose
+    lifecycle is ``shadow`` — every other table/section survives intact.
+    """
+    lines = source.read_text().splitlines(keepends=True)
+    out: list[str] = []
+    i, n = 0, len(lines)
+    while i < n:
+        if lines[i].startswith("[[strategies]]"):
+            j = i + 1
+            while j < n and not lines[j].startswith("["):
+                j += 1
+            block = lines[i:j]
+            if not any('lifecycle = "shadow"' in ln for ln in block):
+                out.extend(block)
+            i = j
+        else:
+            out.append(lines[i])
+            i += 1
+    return "".join(out)
+
+
+def write_sanitized_config(dest: Path) -> Path:
+    dest.write_text(sanitized_config_text(PROJECT_ROOT / "config.toml"))
+    return dest
+
+
 @pytest.fixture()
 def mock_fresh_eval(monkeypatch):
     """Monkeypatch _run_fresh_canonical_evaluation to return the fixture report.

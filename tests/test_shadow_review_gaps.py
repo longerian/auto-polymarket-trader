@@ -20,7 +20,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-from conftest import PROJECT_ROOT
+from conftest import write_sanitized_config, PROJECT_ROOT
 
 from trader.config import (
     StrategyDefinitionConfig,
@@ -50,7 +50,7 @@ from trader.strategy_versions import (
 @pytest.fixture
 def temp_config(tmp_path: Path) -> Path:
     dest = tmp_path / "config.toml"
-    shutil.copy2(PROJECT_ROOT / "config.toml", dest)
+    write_sanitized_config(dest)
     return dest
 
 
@@ -800,7 +800,7 @@ class TestGap6CliBootstrap:
         """Dry-run via subprocess works end-to-end."""
         # Copy config to temp
         config_dest = tmp_path / "config.toml"
-        shutil.copy2(PROJECT_ROOT / "config.toml", config_dest)
+        write_sanitized_config(config_dest)
         receipts_dest = tmp_path / "receipts"
         lock_dest = tmp_path / "locks"
 
@@ -1338,7 +1338,7 @@ class TestR2Gap5ProcessLevelConcurrency:
 
         # Copy config to shared temp location
         config_path = tmp_path / "config.toml"
-        shutil.copy2(PROJECT_ROOT / "config.toml", config_path)
+        write_sanitized_config(config_path)
         receipts_dir = tmp_path / "receipts"
         lock_dir = tmp_path / "locks"
 
