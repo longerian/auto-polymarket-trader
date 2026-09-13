@@ -133,7 +133,8 @@ def test_prepare_emits_nonempty_blind_packets_and_spawn_entries(tmp_path: Path) 
         assert md.strip()  # never a 0-byte packet
         assert "evidence-0-club" in md
         assert "final_score" not in md  # hindsight stripped
-        assert s["attachment_name"] == "blind-packet.md"
+        assert "attachment_name" not in s  # removed (Issue #218): attachments channel forbidden
+        assert s["spawn_task_text"] and md in s["spawn_task_text"]
         assert s["expected_output_path"] == (
             f"judges/case-ok_{s['judge_id']}_v1.json"
         )

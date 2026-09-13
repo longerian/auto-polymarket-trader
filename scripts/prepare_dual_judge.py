@@ -30,8 +30,8 @@ Plan shape (deterministic)::
           "evidence_ids": [...],
           "spawn": [
             {"judge_id": "judge-a", "agent_id": "polymarket-judge-a",
-             "attachment_name": "blind-packet.md",
              "blind_packet_md": "<full format_blind_packet_for_prompt text>",
+             "spawn_task_text": "<complete copy-paste-ready inline task message (Issue #218)>",
              "expected_output_path": "data/research-bench/judges/{case}_{judge}_v{tv}.json"},
             ... judge-b ...
           ],
@@ -114,7 +114,12 @@ def build_spawn_task_text(
     """
     from trader.dual_judge import extract_packet_digest
 
-    digest = extract_packet_digest(blind_packet_md) or "<MISSING>"
+    digest = extract_packet_digest(blind_packet_md)
+    if not digest:
+        raise ValueError(
+            "blind packet lacks '**Packet Digest:** sha256:<64-hex>' header; "
+            "refusing to build spawn_task_text (fail-closed, Issue #218)"
+        )
     return (
         SPAWN_TASK_ROLE_PREAMBLE.format(judge_id=judge_id, agent_id=agent_id)
         + blind_packet_md
@@ -232,7 +237,6 @@ def build_judge_task_plan(
             spawn.append({
                 "judge_id": judge_id,
                 "agent_id": agent_ids.get(judge_id, judge_id),
-                "attachment_name": ATTACHMENT_NAME,
                 "blind_packet_md": blind_md,
                 # Issue #218: the ONLY sanctioned delivery channel for the
                 # blind packet — full inline text in the spawn task message.

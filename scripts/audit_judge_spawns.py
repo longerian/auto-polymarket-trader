@@ -56,11 +56,13 @@ _TRAJECTORY_SUFFIX = ".trajectory.jsonl"
 # ``**Packet Digest:**`` header line every formatted packet carries) is a
 # guaranteed judge-starvation incident.
 _ATTACHMENT_PATH_RE = re.compile(r"\.openclaw/attachments/[^\s\"'\]\)]*")
-_PACKET_DIGEST_ANCHOR = "**Packet Digest:**"
+_PACKET_DIGEST_ANCHOR_RE = re.compile(
+    r"\*\*Packet Digest:\*\*\s*sha256:[0-9a-f]{64}"
+)
 ATTACHMENT_DELIVERY_VIOLATION = (
     "BLIND_PACKET_ATTACHMENT_PATH_DELIVERY: judge task/output references a "
     ".openclaw/attachments/ path instead of inlining the blind packet body "
-    "(no '**Packet Digest:**' anchor in the same message).  Issue #218: the "
+    "(no '**Packet Digest:** sha256:<64-hex>' anchor in the same message).  Issue #218: the "
     "sessions_spawn attachments parameter degrades to a disk path reference; "
     "no-tool judges cannot read it.  Blind packets must travel inline in the "
     "task message (spawn_task_text verbatim)."
@@ -97,7 +99,7 @@ def _check_inline_delivery(texts: list[str], violations: list[str]) -> None:
     """Fail when a message carries an attachments path but no packet body."""
     seen = False
     for text in texts:
-        if _ATTACHMENT_PATH_RE.search(text) and _PACKET_DIGEST_ANCHOR not in text:
+        if _ATTACHMENT_PATH_RE.search(text) and not _PACKET_DIGEST_ANCHOR_RE.search(text):
             seen = True
     if seen:
         violations.append(ATTACHMENT_DELIVERY_VIOLATION)
