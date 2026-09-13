@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Post-run judge spawn audit (Issue #195 item 2).
+
+Turns the sidecar prompt's "最高优先级强制" delivery-gate prose into an
+auditable fact: for every collected judge output, read the OpenClaw session
+trajectory for the judge sub-agent session and verify — deterministically,
+from logs — that:
+
+1. the session exists and ran to completion (started + ended events);
+2. the judge session performed **no channel delivery** (every event's
+   ``messagingToolSentTargets`` / ``messagingToolSentMediaUrls`` are empty);
+3. the session is an isolated sub-agent session (session_key prefix
+   ``agent:<agent_id>:subagent:`` — no channel/thread binding, mode=run).
+
+Failures are reported per case/judge as a JSON verdict on stdout; exit code
+0 = all audited clean, 1 = at least one violation (audit verdict, not a
+crash).  Missing sessions are FAIL, not SKIP — unauditable == unverified.
+
+Usage::
+
+    python scripts/audit_judge_spawns.py \
+        --inputs data/research-bench/judge-outputs-collected.json
+
+    # non-default OpenClaw root:
+    python scripts/audit_judge_spawns.py --inputs ... \
+        --agents-root ~/.openclaw/agents
+
+Inputs shape: same collected-outputs list consumed by finalize_dual_judge
+(case_id / judge_id / output / provenance{session_key, run_id, model}).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+DEFAULT_AGENTS_ROOT = Path.home() / ".openclaw" / "agents"
+
+# session_key shape: agent:<agent-id>:subagent:<session-id>
+_SESSION_KEY_RE = re.compile(r"^agent:(?P<agent>[^:]+):subagent:[0-9a-fA-F-]+$")
+_TRAJECTORY_SUFFIX = ".trajectory.jsonl"
+
+
+def _find_trajectory(agents_root: Path, session_key: str) -> Path | None:
+    """Resolve the trajectory file for a session key by content scan.
+
+    OpenClaw names trajectory files by traceId, NOT by the sub-agent id in
+    the session_key (verified against real data: 0/153 filename matches),
+    so filename-based resolution is useless.  Instead, scan the agent's
+    sessions directory for the trajectory whose events carry this exact
+    ``sessionKey``.  First match wins; returns ``None`` when not found.
+    """
+    match = _SESSION_KEY_RE.match(session_key)
+    if not match:
+        return None
+    sessions_dir = agents_root / match.group("agent") / "sessions"
+    if not sessions_dir.is_dir():
+        return None
+    # Tolerate both compact ("sessionKey":"k" — real OpenClaw logs) and
+    # default ("sessionKey": "k" — json.dumps defaults) JSON separators.
+    needle = session_key
+    for candidate in sorted(sessions_dir.glob("*" + _TRAJECTORY_SUFFIX)):
+        try:
+            text = candidate.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if f'"sessionKey":"{needle}"' in text or f'"sessionKey": "{needle}"' in text:
+            return candidate
+    return None
+
+
+def audit_session(
+    agents_root: Path,
+    session_key: str,
+    run_id: str | None,
+) -> dict[str, Any]:
+    """Audit one judge sub-agent session from its trajectory log."""
+    key_match = _SESSION_KEY_RE.match(session_key)
+    if key_match is None:
+        return {
+            "session_key": session_key,
+            "ok": False,
+            "violations": [
+                "SESSION_KEY_NOT_ISOLATED_SUBAGENT: session_key does not "
+                "match agent:<id>:subagent:<uuid> (channel/thread binding?)"
+            ],
+        }
+    trajectory = _find_trajectory(agents_root, session_key)
+    if trajectory is None:
+        return {
+            "session_key": session_key,
+            "ok": False,
+            "violations": ["SESSION_LOG_MISSING: no trajectory event-file carries "
+                            "this sessionKey under the agent's sessions dir"],
+        }
+
+    violations: list[str] = []
+    started = False
+    ended = False
+    with trajectory.open(encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                violations.append("SESSION_LOG_UNPARSEABLE_LINE: trajectory has corrupt lines")
+                continue
+            etype = str(event.get("type", ""))
+            if etype == "session.started":
+                started = True
+            if etype == "session.ended":
+                ended = True
+                status = str((event.get("data") or {}).get("status", ""))
+                if status and status not in ("success", "completed"):
+                    violations.append(
+                        f"SESSION_ENDED_ABNORMAL: status={status!r}"
+                    )
+            data = event.get("data") or {}
+            targets = list(data.get("messagingToolSentTargets") or [])
+            media = list(data.get("messagingToolSentMediaUrls") or [])
+            if targets or media:
+                violations.append(
+                    "CHANNEL_DELIVERY_DETECTED: judge session sent a message "
+                    f"to targets={targets} media={media}"
+                )
+
+    if not started:
+        violations.append("SESSION_START_EVENT_MISSING")
+    if not ended:
+        violations.append("SESSION_END_EVENT_MISSING")
+
+    return {
+        "session_key": session_key,
+        "run_id": run_id,
+        "ok": not violations,
+        "violations": violations,
+    }
+
+
+def audit_collected_inputs(
+    agents_root: Path, judge_inputs: list[dict[str, Any]]
+) -> dict[str, Any]:
+    entries: list[dict[str, Any]] = []
+    for item in judge_inputs:
+        if not isinstance(item, dict):
+            continue
+        case_id = str(item.get("case_id", ""))
+        judge_id = str(item.get("judge_id", ""))
+        provenance = item.get("provenance") or {}
+        session_key = str(provenance.get("session_key", ""))
+        run_id = provenance.get("run_id")
+        if not session_key:
+            entries.append({
+                "case_id": case_id,
+                "judge_id": judge_id,
+                "ok": False,
+                "violations": ["PROVENANCE_SESSION_KEY_MISSING"],
+            })
+            continue
+        verdict = audit_session(agents_root, session_key, str(run_id) if run_id else None)
+        verdict.update({"case_id": case_id, "judge_id": judge_id})
+        entries.append(verdict)
+    return {
+        "audited": len(entries),
+        "clean": sum(1 for e in entries if e.get("ok")),
+        "violations_total": sum(len(e.get("violations", [])) for e in entries),
+        "entries": entries,
+        "ok": all(e.get("ok") for e in entries),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", type=Path, required=True,
+                        help="collected judge outputs JSON (finalize inputs shape)")
+    parser.add_argument("--agents-root", type=Path, default=DEFAULT_AGENTS_ROOT,
+                        help="OpenClaw agents root (default ~/.openclaw/agents)")
+    parser.add_argument("--out", type=Path, default=None,
+                        help="optional path to write the verdict JSON")
+    args = parser.parse_args(argv)
+
+    judge_inputs = json.loads(args.inputs.read_text(encoding="utf-8"))
+    if not isinstance(judge_inputs, list):
+        print("ERROR: inputs must be a JSON list", file=sys.stderr)
+        return 2
+
+    report = audit_collected_inputs(args.agents_root, judge_inputs)
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    print(rendered)
+    if args.out is not None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(rendered + "\n", encoding="utf-8")
+
+    print(
+        f"AUDIT: {report['clean']}/{report['audited']} judge sessions clean "
+        f"({report['violations_total']} violations)",
+        file=sys.stderr,
+    )
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

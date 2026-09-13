@@ -75,10 +75,11 @@ Return JSON only:
 ```json
 {
   "type": "object",
-  "required": ["case_id", "judge_id", "label", "confidence", "material_evidence_ids", "rationale"],
+  "required": ["case_id", "judge_id", "packet_digest", "label", "confidence", "material_evidence_ids", "rationale"],
   "properties": {
     "case_id": {"type": "string"},
     "judge_id": {"type": "string"},
+    "packet_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "Issue #195: verbatim copy of the '**Packet Digest:**' line value from the received blind packet header. Mechanical echo — no computation by the judge."},
     "label": {"type": "string", "enum": ["CLEAR", "WATCH", "VETO"]},
     "confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
     "material_evidence_ids": {"type": "array", "items": {"type": "string"}},
@@ -86,3 +87,9 @@ Return JSON only:
   }
 }
 ```
+
+Note (Issue #195, additive — template stays v1): the `packet_digest` echo
+field is validated at finalize time against the digest re-derived from the
+plan's blind packet.  Mismatch/absence → case is UNJUDGEABLE (fail-closed,
+retryable).  `packet_digest` is exempt from the no-hindsight constraint
+(it is a relay-integrity anchor, not case information).

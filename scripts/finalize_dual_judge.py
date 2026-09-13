@@ -46,6 +46,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from trader.dual_judge import (  # noqa: E402
     DualJudgeResult,
+    extract_packet_digest,
     mark_case_completed,
     persist_adjudication,
     persist_judge_results,
@@ -62,6 +63,44 @@ def _load_inputs(path: Path | None) -> list[dict[str, Any]]:
     if not isinstance(data, list):
         raise ValueError("judge inputs must be a JSON list")
     return data
+
+
+def _plan_packet_digest(entry: dict[str, Any]) -> str:
+    """Re-derive the expected packet digest from the plan entry (Issue #195).
+
+    Extracts the digest line from EVERY spawn entry's ``blind_packet_md``
+    (deterministic — same packet payload for both judges, so all spawn
+    entries must agree).  Raises ``ValueError`` when any spawn entry has no
+    well-formed digest line or when the entries disagree — including the
+    empty-spawn edge case (fail-closed, never silently disable the relay
+    verification).
+    """
+    digests: list[str] = []
+    for spawn in entry.get("spawn", []):
+        md = str(spawn.get("blind_packet_md", ""))
+        digest = extract_packet_digest(md)
+        if digest is None:
+            # Malformed/absent digest line in any plan packet → fail-closed
+            # on this case rather than silently skipping relay verification.
+            raise ValueError(
+                f"PLAN_PACKET_DIGEST_MISSING: plan entry for case "
+                f"{entry.get('case_id')!r} has no well-formed packet digest "
+                "line; re-run prepare_dual_judge to regenerate the plan"
+            )
+        digests.append(digest)
+    if not digests:
+        raise ValueError(
+            f"PLAN_PACKET_DIGEST_MISSING: plan entry for case "
+            f"{entry.get('case_id')!r} has an empty spawn list; refusing "
+            "to disable relay verification (re-run prepare_dual_judge)"
+        )
+    if len(set(digests)) != 1:
+        raise ValueError(
+            f"PLAN_PACKET_DIGEST_INCONSISTENT: plan entry for case "
+            f"{entry.get('case_id')!r} spawn entries carry different packet "
+            f"digests ({digests}); re-run prepare_dual_judge"
+        )
+    return digests[0]
 
 
 def finalize_from_plan(
@@ -119,6 +158,27 @@ def finalize_from_plan(
                 f"{case_id}: missing private case payload (re-run prepare)")
             continue
 
+        # Issue #195 relay-chain verification: re-derive the expected packet
+        # digest from the plan's blind_packet_md (deterministic, Python-owned)
+        # and require both judges to echo it.  Checked BEFORE the missing-
+        # judges gate: plan integrity errors dominate collection errors.  A
+        # spliced/truncated relay is caught as PACKET_RELAY_DIGEST_* → case
+        # stays retryable.
+        try:
+            expected_packet_digest = _plan_packet_digest(entry)
+        except ValueError as exc:
+            results.append(
+                DualJudgeResult(
+                    case_id=case_id,
+                    decisions=(),
+                    silver=[],
+                    review=[],
+                    errors=(str(exc),),
+                )
+            )
+            per_case_errors.append(str(exc))
+            continue
+
         # Missing judge outputs → error entry (keep retryable; never mark
         # completed).  No case_hash-less completion, no partial completion.
         missing = [jid for jid in judge_ids if jid not in collected]
@@ -158,6 +218,7 @@ def finalize_from_plan(
             judge_a_id=judge_ids[0],
             judge_b_id=judge_ids[1],
             cutoff_at=entry.get("cutoff_at"),
+            expected_packet_digest=expected_packet_digest,
         )
         results.append(result)
 

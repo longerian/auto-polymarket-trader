@@ -29,6 +29,7 @@ This module must NOT become a second LLM runtime/provider layer.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -111,6 +112,7 @@ _FORBIDDEN_HINTSIGHT_KEYS = frozenset({
 def validate_judge_output(
     raw: dict[str, Any], expected_case_id: str, judge_id: str,
     valid_evidence_ids: frozenset[str] | None = None,
+    expected_packet_digest: str | None = None,
 ) -> JudgeOutput:
     """Validate and normalize a single judge's JSON output.
 
@@ -167,6 +169,25 @@ def validate_judge_output(
             )
 
     rationale = str(raw.get("rationale", ""))
+
+    # Packet relay digest echo (Issue #195): when an expected digest is
+    # supplied (finalize path), the judge must echo the digest embedded in
+    # the packet it actually received.  A mismatch means the orchestrator's
+    # attachment transcription corrupted/spliced the packet → fail-closed
+    # UNJUDGEABLE so the case stays retryable with a fresh relay.
+    if expected_packet_digest is not None:
+        echoed = str(raw.get("packet_digest", ""))
+        if not echoed:
+            raise JudgeValidationError(
+                f"judge {judge_id}: PACKET_RELAY_DIGEST_MISSING: output lacks "
+                "packet_digest echo; cannot verify blind packet relay integrity"
+            )
+        if echoed != expected_packet_digest:
+            raise JudgeValidationError(
+                f"judge {judge_id}: PACKET_RELAY_DIGEST_MISMATCH: echoed "
+                f"{echoed!r} != expected {expected_packet_digest!r}; blind "
+                "packet was corrupted in transit (spawn attachment relay)"
+            )
 
     # No-hindsight constraint: check for forbidden keys
     leaked = _FORBIDDEN_HINTSIGHT_KEYS.intersection(raw.keys())
@@ -232,6 +253,7 @@ def run_dual_judge_offline(
     judge_b_id: str = "judge-b",
     cutoff_at: str | None = None,
     require_structural_pass: bool = True,
+    expected_packet_digest: str | None = None,
 ) -> DualJudgeResult:
     """Adjudicate pre-collected judge outputs.
 
@@ -313,6 +335,7 @@ def run_dual_judge_offline(
                 validate_judge_output(
                     raw, case_id, external_judge_id,
                     valid_evidence_ids=valid_evidence_ids,
+                    expected_packet_digest=expected_packet_digest,
                 )
             )
         except JudgeValidationError as exc:
@@ -657,6 +680,52 @@ def load_judge_template() -> str:
 # Blind packet structural integrity gate (2026-09-12 #evolve 刷屏事故)
 # ---------------------------------------------------------------------------
 
+# Packet relay digest anchor (Issue #195): header line embedded in every
+# formatted blind packet; judges must echo the value back in their output
+# JSON so finalize can verify the relay chain (orchestrator attachment
+# transcription) was lossless.
+PACKET_DIGEST_FIELD = "**Packet Digest:**"
+_PACKET_DIGEST_LINE_PREFIX = PACKET_DIGEST_FIELD + " "
+
+
+def compute_blind_packet_digest(blind: dict[str, Any]) -> str:
+    """Deterministic sha256 digest over the blind JSON payload.
+
+    Computed over ``json.dumps(blind, ensure_ascii=False, indent=2)`` — the
+    exact serialization embedded in the packet's ```json block — so the
+    digest is a pure function of the hindsight-stripped payload.
+
+    Known limitation (independent review P2-2, Issue #195): the digest echo
+    verifies that the packet HEADER line survived the relay intact.  It
+    catches the observed corruption family (truncation/splicing/header
+    loss) but does NOT prove the packet BODY was relayed byte-perfect — a
+    hypothetical relay that damages only the body while preserving the
+    header line would still pass.  Cheap body anchors (e.g. judge-echoed
+    evidence count) can be layered on later if #142 incidents recur.
+    """
+    payload = json.dumps(blind, ensure_ascii=False, indent=2)
+    return "sha256:" + hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def extract_packet_digest(blind_md: str) -> str | None:
+    """Extract the packet digest token from a formatted blind packet.
+
+    Returns ``sha256:<64-hex>`` or ``None`` when the line is absent or
+    malformed.  Tolerates surrounding markdown; strict on token shape.
+    """
+    for line in blind_md.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(_PACKET_DIGEST_LINE_PREFIX):
+            token = stripped[len(_PACKET_DIGEST_LINE_PREFIX):].strip()
+            if (
+                token.startswith("sha256:")
+                and len(token) == len("sha256:") + 64
+                and all(c in "0123456789abcdef" for c in token[len("sha256:"):])
+            ):
+                return token
+            return None
+    return None
+
 def validate_blind_packet_md(
     blind_md: str,
     *,
@@ -705,6 +774,23 @@ def validate_blind_packet_md(
             "(truncated/malformed JSON block)"
         )
 
+    # Packet relay digest anchor (Issue #195): the digest line must appear
+    # exactly once and be well-formed.  A spliced/concatenated packet either
+    # duplicates the line or mangles its value.
+    digest_occurrences = blind_md.count(PACKET_DIGEST_FIELD)
+    if digest_occurrences != 1:
+        reasons.append(
+            f"PACKET_DIGEST_COUNT_MISMATCH: '{PACKET_DIGEST_FIELD}' appears "
+            f"{digest_occurrences} times (expected 1)"
+        )
+    else:
+        digest_value = extract_packet_digest(blind_md)
+        if digest_value is None:
+            reasons.append(
+                "PACKET_DIGEST_MALFORMED: digest line present but value is "
+                "not a well-formed sha256:<64-hex> token"
+            )
+
     if reasons:
         raise ValueError("UNJUDGEABLE_PACKET_INTEGRITY: " + "; ".join(reasons))
 
@@ -722,6 +808,9 @@ def format_blind_packet_for_prompt(
     """
     blind = prepare_blind_packet(case, cutoff_at=cutoff_at)
     case_id = blind.get("id", "unknown")
+    # Issue #195: relay-chain digest anchor.  Computed over the exact JSON
+    # payload below; echoed back by the judge and re-verified in finalize.
+    packet_digest = compute_blind_packet_digest(blind)
 
     evidence_lines: list[str] = []
     for i, item in enumerate(blind.get("evidence", []), 1):
@@ -740,6 +829,7 @@ def format_blind_packet_for_prompt(
 **Case ID:** {case_id}
 **Cutoff Time:** {cutoff_at}
 **Judge ID:** {judge_id}
+{PACKET_DIGEST_FIELD} {packet_digest}
 
 ### Research Assessment (hindsight-stripped)
 ```json
@@ -765,6 +855,7 @@ Review the above research assessment and provide your judgment.
 {{
   "case_id": "{case_id}",
   "judge_id": "{judge_id}",
+  "packet_digest": "{packet_digest}",
   "label": "CLEAR | WATCH | VETO",
   "confidence": 0.0,
   "material_evidence_ids": [],
