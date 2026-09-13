@@ -82,8 +82,8 @@ def audit_session(
     run_id: str | None,
 ) -> dict[str, Any]:
     """Audit one judge sub-agent session from its trajectory log."""
-    resolved = _find_trajectory(agents_root, session_key)
-    if _SESSION_KEY_RE.match(session_key) is None:
+    key_match = _SESSION_KEY_RE.match(session_key)
+    if key_match is None:
         return {
             "session_key": session_key,
             "ok": False,
@@ -92,7 +92,7 @@ def audit_session(
                 "match agent:<id>:subagent:<uuid> (channel/thread binding?)"
             ],
         }
-    trajectory = resolved
+    trajectory = _find_trajectory(agents_root, session_key)
     if trajectory is None:
         return {
             "session_key": session_key,
