@@ -408,6 +408,19 @@ def test_prompt_pins_prepare_finalize_clis() -> None:
     assert "python scripts/discover_judge_cases.py --db" not in prompt
 
 
+def test_prompt_forbids_jq_and_chained_exec_self_inspection() -> None:
+    prompt = PROMPT.read_text(encoding="utf-8")
+    # Issue #226 (2026-09-14): orchestrator jq-parsed judge-plan.json via a
+    # semicolon-chained exec; the failure escalated to a whole-run error and
+    # killed spawn/finalize/audit. Prompt must ban the whole class.
+    assert "禁止用 `jq`" in prompt
+    assert "禁止 jq 及任何 shell JSON 解析自查" in prompt
+    assert "只能使用 OpenClaw 的 `read` 工具逐字读取" in prompt
+    assert "禁止串链 exec 自查" in prompt
+    assert "exec 失败不得升级为 run error" in prompt
+    assert "每条 exec 只运行**单个**命令" in prompt
+
+
 def test_prompt_forbids_ad_hoc_orchestration() -> None:
     prompt = PROMPT.read_text(encoding="utf-8")
     # D4 wording: python -c, heredoc, ls|grep, shell reimplementation.
