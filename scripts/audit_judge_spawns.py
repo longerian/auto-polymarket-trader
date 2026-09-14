@@ -47,6 +47,63 @@ DEFAULT_AGENTS_ROOT = Path.home() / ".openclaw" / "agents"
 _SESSION_KEY_RE = re.compile(r"^agent:(?P<agent>[^:]+):subagent:[0-9a-fA-F-]+$")
 _TRAJECTORY_SUFFIX = ".trajectory.jsonl"
 
+# Issue #218 (2026-09-13 #evolve leak): OpenClaw sessions_spawn's
+# attachments parameter materializes files under
+# ``.openclaw/attachments/<uuid>/...`` and injects a PATH reference into the
+# spawned session — the content is NOT inlined.  Judge agents (tools policy
+# forbids read/exec) cannot read such a file, so a task message that carries
+# an attachments path WITHOUT the inline packet body (anchor: the
+# ``**Packet Digest:**`` header line every formatted packet carries) is a
+# guaranteed judge-starvation incident.
+_ATTACHMENT_PATH_RE = re.compile(r"\.openclaw/attachments/[^\s\"'\]\)]*")
+_PACKET_DIGEST_ANCHOR_RE = re.compile(
+    r"\*\*Packet Digest:\*\*\s*sha256:[0-9a-f]{64}"
+)
+ATTACHMENT_DELIVERY_VIOLATION = (
+    "BLIND_PACKET_ATTACHMENT_PATH_DELIVERY: judge task/output references a "
+    ".openclaw/attachments/ path instead of inlining the blind packet body "
+    "(no '**Packet Digest:** sha256:<64-hex>' anchor in the same message).  Issue #218: the "
+    "sessions_spawn attachments parameter degrades to a disk path reference; "
+    "no-tool judges cannot read it.  Blind packets must travel inline in the "
+    "task message (spawn_task_text verbatim)."
+)
+
+# Event payload fields that may carry the task message / visible output text.
+_MESSAGE_TEXT_FIELDS = ("text", "content", "message", "body", "task", "prompt")
+
+
+def _extract_event_texts(event: dict[str, Any]) -> list[str]:
+    """Best-effort extraction of human/LLM visible text from one event.
+
+    Trajectory schemas vary across OpenClaw versions; rather than pin one,
+    collect any string-bearing field on the event itself and in its
+    ``data`` (including nested ``message``/``user_message`` dicts).
+    """
+    texts: list[str] = []
+    containers: list[Any] = [event, event.get("data") or {}]
+    for key in ("message", "user_message"):
+        nested = (event.get("data") or {}).get(key)
+        if isinstance(nested, dict):
+            containers.append(nested)
+    for container in containers:
+        if not isinstance(container, dict):
+            continue
+        for field in _MESSAGE_TEXT_FIELDS:
+            value = container.get(field)
+            if isinstance(value, str) and value:
+                texts.append(value)
+    return texts
+
+
+def _check_inline_delivery(texts: list[str], violations: list[str]) -> None:
+    """Fail when a message carries an attachments path but no packet body."""
+    seen = False
+    for text in texts:
+        if _ATTACHMENT_PATH_RE.search(text) and not _PACKET_DIGEST_ANCHOR_RE.search(text):
+            seen = True
+    if seen:
+        violations.append(ATTACHMENT_DELIVERY_VIOLATION)
+
 
 def _find_trajectory(agents_root: Path, session_key: str) -> Path | None:
     """Resolve the trajectory file for a session key by content scan.
@@ -104,6 +161,7 @@ def audit_session(
     violations: list[str] = []
     started = False
     ended = False
+    message_texts: list[str] = []
     with trajectory.open(encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
@@ -125,6 +183,7 @@ def audit_session(
                         f"SESSION_ENDED_ABNORMAL: status={status!r}"
                     )
             data = event.get("data") or {}
+            message_texts.extend(_extract_event_texts(event))
             targets = list(data.get("messagingToolSentTargets") or [])
             media = list(data.get("messagingToolSentMediaUrls") or [])
             if targets or media:
@@ -137,6 +196,10 @@ def audit_session(
         violations.append("SESSION_START_EVENT_MISSING")
     if not ended:
         violations.append("SESSION_END_EVENT_MISSING")
+
+    # Issue #218 attachment-path delivery check: applies to the first task
+    # message AND any visible output the judge produced.
+    _check_inline_delivery(message_texts, violations)
 
     return {
         "session_key": session_key,

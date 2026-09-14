@@ -133,7 +133,8 @@ def test_prepare_emits_nonempty_blind_packets_and_spawn_entries(tmp_path: Path) 
         assert md.strip()  # never a 0-byte packet
         assert "evidence-0-club" in md
         assert "final_score" not in md  # hindsight stripped
-        assert s["attachment_name"] == "blind-packet.md"
+        assert "attachment_name" not in s  # removed (Issue #218): attachments channel forbidden
+        assert s["spawn_task_text"] and md in s["spawn_task_text"]
         assert s["expected_output_path"] == (
             f"judges/case-ok_{s['judge_id']}_v1.json"
         )
@@ -418,9 +419,15 @@ def test_prompt_forbids_ad_hoc_orchestration() -> None:
 
 def test_prompt_keeps_b2_inline_attachment_contract() -> None:
     prompt = PROMPT.read_text(encoding="utf-8")
-    assert "attachments" in prompt
-    assert "禁止任何磁盘路径中转" in prompt
-    assert "blind-packet.md" in prompt
+    # Issue #218 (2026-09-13) revision: blind packets travel ONLY as inline
+    # task text (spawn_task_text verbatim); the sessions_spawn attachments
+    # parameter is FORBIDDEN (it degrades to a disk path reference that
+    # no-tool judges cannot read).
+    assert "禁止使用 `sessions_spawn` 的 `attachments` 参数" in prompt
+    assert "禁止任何其它磁盘路径中转" in prompt
+    assert "spawn_task_text" in prompt
+    assert "逐字复制" in prompt
+    assert ".openclaw/attachments/" in prompt
 
 
 # ===========================================================================
