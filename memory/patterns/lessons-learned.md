@@ -34,7 +34,14 @@
 - 2026-09-12 晚（北京 9/12 深夜-9/13 凌晨，本 run 结算）：**16 场 resolve 4 中 12 错（胜率 25%），其中 7 场平局 miss**——Chelsea 0-0 Hull、Liverpool 0-0 Fulham、Strasbourg-Monaco、Augsburg 2-2 Leverkusen、Köln-Bremen、Athletic-Elche、Lazio 2-2 Milan；命中：Dortmund home、Freiburg home、Sunderland away(Arsenal)、Real Madrid home。纸盘本批 14 笔 daily + 2 笔 edge-sized 结算合计约 -43.8 USD，canonical paper realized 累计自 +93.17 回落至 +32.08
 - 待 resolve：14 笔 paper 订单（本 run 结算后 waiting）
 
-**目标**: 总胜率 ≥70%（2026-09-11 老板裁定；live canonical 当前 55.6%，差距 -14.4pp）
+**目标（2026-09-14 用户裁定，三 gate 科学目标，替代单一胜率线）**：
+1. **跑赢市场**：研究概率的 Brier/LogLoss 显著优于市场价格隐含概率；
+2. **正期望**：扣费后 ROI>0 且对「无脑买热门」基准有超额收益；
+3. **校准达标**：#135 Phase2 校准器结果显著（预测 60% 实赢 60%，偏差<5pp）。
+
+胜率降级为描述性指标，不再作目标线。实盘切换条件：**gate1+gate2 连续达标 30 场结算 + 用户人工授权**（替代原「胜率 70%+手动授权」）。
+
+> 历史沿革：60% → 70%（2026-09-11 老板裁定）→ 三 gate（2026-09-14 用户裁定：55.6% 胜率≈热门基准、无 edge、目标错配）。当前胜率仅作描述性观察（live canonical 55.6%）。
 
 ---
 
