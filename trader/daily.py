@@ -19,6 +19,7 @@ from trader.models import (
     StrategyLifecycle,
     StrategyMode,
 )
+from trader.research import ResearchError, load_research
 from trader.research_guidance import competition_research_guidance
 from trader.risk import strategy_expiry
 from trader.ledgers import DEFAULT_LEDGERS_PATH, LedgerStore
@@ -1223,9 +1224,9 @@ def _finalize_candidate(
 
     if research is None:
         try:
-            research = ResearchAssessment.model_validate_json(
-                research_path.read_text(encoding="utf-8")
-            )
+            # Issue #220: route through load_research so the published_at
+            # write-boundary check applies to legacy v1 re-entry too.
+            research = load_research(research_path, candidate.market_id)
         except (OSError, ValueError) as exc:
             return _invalid_research_decision(
                 candidate,

@@ -2748,9 +2748,17 @@ class CodexTraderApp:
         return f"quoted market: {market.market_id}"
 
     def calculate(self, *, research_path: str, mode: str | None = None) -> str:
-        research = ResearchAssessment.model_validate_json(
-            Path(research_path).read_text(encoding="utf-8")
-        )
+        # Issue #220: route through load_research so the published_at
+        # write-boundary check applies to manual CLI entry too.
+        from trader.research import load_research
+
+        try:
+            research = ResearchAssessment.model_validate_json(
+                Path(research_path).read_text(encoding="utf-8")
+            )
+            load_research(Path(research_path), research.market_id)
+        except (OSError, ValueError) as exc:
+            return f"research invalid: {type(exc).__name__}: {exc}"
         market = _latest_market(self.storage, research.market_id)
         definitions = tuple(
             definition

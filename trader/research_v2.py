@@ -386,14 +386,18 @@ def current_research_v2_json_schema() -> dict:
     # SAME fields the runtime validator (_reject_naive_timestamps)
     # enforces fail-closed at the load boundary.
     ts_constraint = {
+        "required": "non-null",
         "timezone-aware": "required",
     }
     ts_description = (
-        "Timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint "
-        "(not expressible in plain JSON Schema, enforced fail-closed "
-        "by the runtime validator with the same constants): naive or "
-        "date-only values such as '2026-09-12' are rejected — include "
-        "an explicit UTC offset or 'Z'. See x-runtime-constraints."
+        "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY "
+        "constraint (not expressible in plain JSON Schema, enforced "
+        "fail-closed by the runtime validator with the same constants): "
+        "missing/null values AND naive or date-only values such as "
+        "'2026-09-12' are rejected — include an explicit UTC offset or "
+        "'Z'. Missing values make the case permanently unjudgeable "
+        "(pre-cutoff evidence filtering drops them). See "
+        "x-runtime-constraints."
     )
     ts_fields = [
         schema["properties"]["researched_at"],

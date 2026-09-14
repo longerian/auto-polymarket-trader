@@ -112,8 +112,11 @@ def test_schema_declares_timezone_aware_constraint() -> None:
         "published_at"
     ]
     for node in (researched_at, published_at):
-        assert node["x-runtime-constraints"] == {"timezone-aware": "required"}
-        assert "Timezone-aware" in node["description"]
+        assert node["x-runtime-constraints"] == {
+            "required": "non-null",
+            "timezone-aware": "required",
+        }
+        assert "timezone-aware" in node["description"]
         assert "x-runtime-constraints" in node["description"]
 
 

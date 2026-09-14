@@ -275,6 +275,8 @@ RESEARCH_SNAPSHOT_HASHES: dict[int, str] = {
 #: Issue #199: declared the timezone-aware timestamp runtime-only
 #: constraint on researched_at / evidence[].published_at (same
 #: revision rationale as above — v2 still unshipped).
+#: Issue #220: published_at upgraded to REQUIRED (non-null) at both
+#: write boundaries — null values made cases permanently unjudgeable.
 RESEARCH_SNAPSHOT_HASHES[2] = (
-    "sha256:202a424d145eee8324ca4f3cbebc6e09c624ccbde08f30867319f0471f9a5561"
+    "sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6"
 )

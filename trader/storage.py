@@ -1981,18 +1981,30 @@ def _assessment_utc_datetime(value: datetime, field: str) -> datetime:
 
 
 def _assessment_json(assessment: ResearchAssessment) -> str:
-    evidence = tuple(
-        item.model_copy(
-            update={
-                "published_at": _assessment_utc_datetime(
-                    item.published_at, "evidence.published_at"
+    normalized_evidence = []
+    for item in assessment.evidence:
+        if item.published_at is None:
+            # #220: null published_at passes through only for historical
+            # artifacts — new submissions are rejected at the write
+            # boundaries (load_research / load_research_v2[_payload]).
+            # Loud warning mirrors the naive-value stopgap (#199).
+            logger.warning(
+                "#220: null evidence.published_at preserved as-is during "
+                "assessment serialization (historical artifact); new "
+                "submissions must carry published_at"
+            )
+            normalized_evidence.append(item)
+        else:
+            normalized_evidence.append(
+                item.model_copy(
+                    update={
+                        "published_at": _assessment_utc_datetime(
+                            item.published_at, "evidence.published_at"
+                        )
+                    }
                 )
-            }
-        )
-        if item.published_at is not None
-        else item
-        for item in assessment.evidence
-    )
+            )
+    evidence = tuple(normalized_evidence)
     return assessment.model_copy(
         update={
             "researched_at": _assessment_utc_datetime(
