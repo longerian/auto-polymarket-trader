@@ -33,8 +33,9 @@ Scope decisions (fail-closed, mirroring the sibling adapters):
   (``2025`` = the 2025/26 edition). The adapter converts to/from
   the warehouse's ``YYYY-YY`` season label deterministically.
 - **Ingested (per match, all 380):** kickoff (converted from the
-  page's stadium-local wall time to real UTC via the league's IANA
-  zone, DST-safe), ``xg`` fixture observation for PLAYED matches
+  page's naive datetime, which is the stadium's local STANDARD
+  time without DST, to real UTC via the league country's fixed
+  standard offset — see ``_kickoff_utc`` for the evidence chain), ``xg`` fixture observation for PLAYED matches
   (``isResult=true``: xG both sides + final goals), and a
   ``forecast`` fixture observation for EVERY match (Understat's
   pre-match win/draw/lose model probabilities). Unplayed matches
