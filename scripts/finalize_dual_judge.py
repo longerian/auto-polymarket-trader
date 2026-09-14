@@ -293,12 +293,16 @@ def build_delivery_manifest(bundle: dict[str, Any]) -> dict[str, Any]:
     """
     authorized: list[dict[str, str]] = []
     sections = (
+        "polymarket_aggregate",
         "evolve_silver_lines",
         "evolve_review_lines",
         "evolve_error_lines",
     )
     for kind in sections:
-        lines = bundle.get(kind) or []
+        raw = bundle.get(kind) or []
+        # polymarket_aggregate is a single string in the bundle shape; the
+        # line sections are lists. Normalize both to a list of strings.
+        lines = [raw] if isinstance(raw, str) else list(raw)
         for i, text in enumerate(lines):
             authorized.append({
                 "kind": kind,
@@ -400,6 +404,11 @@ def main() -> int:
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    # Review P2 (Issue #226): 0600 — the manifest is a gate authority;
+    # tampering visibility matters even though a fully compromised
+    # orchestrator could rewrite it (defense-in-depth, like the private
+    # cases file).
+    manifest_path.chmod(0o600)
     print(f"DELIVERY-MANIFEST: {manifest_path} ({len(manifest['authorized'])} authorized)", file=sys.stderr)
 
     # Delivery bundle on stdout — the ONLY thing the orchestrator relays to
