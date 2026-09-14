@@ -30,7 +30,6 @@ from matplotlib.font_manager import FontProperties, findfont  # noqa: E402
 
 from trader.dbpaths import live_db_path, resolve_db_path  # noqa: E402
 from trader.performance_query import (  # noqa: E402
-    SCOPE_CASH,
     SCOPE_FINAL,
     canonical_result_rows,
 )
@@ -97,8 +96,8 @@ def load_series(conn, league: str | None) -> dict:
     cash = sorted(
         [
             r
-            for r in canonical_result_rows(conn, scope=SCOPE_CASH, league=league)
-            if r["execution_status"] == "executed"
+            for r in canonical_result_rows(conn, scope=SCOPE_FINAL, league=league)
+            if r["execution_status"] == "paper_settled"
             and r["realized_pnl"] is not None
         ],
         key=lambda r: str(r["resolved_at"]),
