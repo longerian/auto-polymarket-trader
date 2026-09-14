@@ -151,3 +151,26 @@ def test_tradeability_reasons_are_deduplicated_in_first_seen_order(make_research
             "low research confidence",
         ),
     )
+
+
+# --- Issue #195: evidence published_at required at the v1 boundary ---------
+
+
+def test_load_research_rejects_missing_published_at(tmp_path: Path):
+    # Null published_at makes a case permanently unjudgeable
+    # (UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE) — reject at write boundary.
+    path = write_research(tmp_path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["evidence"][0].pop("published_at", None)
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ResearchError, match=r"published_at is required"):
+        load_research(path, "m1")
+
+
+def test_load_research_rejects_date_only_published_at(tmp_path: Path):
+    path = write_research(tmp_path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["evidence"][0]["published_at"] = "2026-09-12"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ResearchError, match=r"timezone-aware"):
+        load_research(path, "m1")

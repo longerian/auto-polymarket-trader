@@ -190,7 +190,18 @@ def _reject_naive_timestamps(assessment: ResearchAssessmentV2) -> None:
     """
 
     def _require(value: datetime | None, field: str) -> None:
-        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+        # Issue #195: null published_at is rejected too — discovery-side
+        # pre-cutoff filtering fail-closes on missing values
+        # (UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE), so accepting null here
+        # would silently produce permanently unjudgeable cases.
+        if value is None:
+            raise ResearchV2Error(
+                f"{field} is required at the write boundary (missing "
+                f"values make the case permanently unjudgeable) — "
+                f"include an ISO-8601 timestamp with an explicit UTC "
+                f"offset or 'Z'"
+            )
+        if value.tzinfo is None or value.utcoffset() is None:
             raise ResearchV2Error(
                 f"{field} must be a timezone-aware ISO-8601 timestamp "
                 f"(date-only values such as '2026-09-12' are ambiguous "
@@ -375,14 +386,18 @@ def current_research_v2_json_schema() -> dict:
     # SAME fields the runtime validator (_reject_naive_timestamps)
     # enforces fail-closed at the load boundary.
     ts_constraint = {
+        "required": "non-null",
         "timezone-aware": "required",
     }
     ts_description = (
-        "Timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint "
-        "(not expressible in plain JSON Schema, enforced fail-closed "
-        "by the runtime validator with the same constants): naive or "
-        "date-only values such as '2026-09-12' are rejected — include "
-        "an explicit UTC offset or 'Z'. See x-runtime-constraints."
+        "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY "
+        "constraint (not expressible in plain JSON Schema, enforced "
+        "fail-closed by the runtime validator with the same constants): "
+        "missing/null values AND naive or date-only values such as "
+        "'2026-09-12' are rejected — include an explicit UTC offset or "
+        "'Z'. Missing values make the case permanently unjudgeable "
+        "(pre-cutoff evidence filtering drops them). See "
+        "x-runtime-constraints."
     )
     ts_fields = [
         schema["properties"]["researched_at"],
