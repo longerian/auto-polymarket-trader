@@ -33,8 +33,9 @@ Scope decisions (fail-closed, mirroring the sibling adapters):
   (``2025`` = the 2025/26 edition). The adapter converts to/from
   the warehouse's ``YYYY-YY`` season label deterministically.
 - **Ingested (per match, all 380):** kickoff (converted from the
-  page's stadium-local wall time to real UTC via the league's IANA
-  zone, DST-safe), ``xg`` fixture observation for PLAYED matches
+  page's naive datetime, which is the stadium's local STANDARD
+  time without DST, to real UTC via the league country's fixed
+  standard offset — see ``_kickoff_utc`` for the evidence chain), ``xg`` fixture observation for PLAYED matches
   (``isResult=true``: xG both sides + final goals), and a
   ``forecast`` fixture observation for EVERY match (Understat's
   pre-match win/draw/lose model probabilities). Unplayed matches
@@ -64,7 +65,6 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import time
-import zoneinfo
 
 from trader.football.identity import (
     canonical_competition_id,
@@ -90,17 +90,6 @@ UNDERSTAT_LEAGUES: dict[str, tuple[str, int, str]] = {
     "Bundesliga": ("ger", 1, "Bundesliga"),
     "Serie_A": ("ita", 1, "Serie A"),
     "Ligue_1": ("fra", 1, "Ligue 1"),
-}
-
-#: Country mnemonic -> IANA timezone of the league's stadia (the
-#: page's ``datetime`` is stadium-local wall time with no zone;
-#: kickoffs must become real UTC so DST can never skew cutoffs).
-_LEAGUE_TIMEZONES: dict[str, str] = {
-    "eng": "Europe/London",
-    "esp": "Europe/Madrid",
-    "ger": "Europe/Berlin",
-    "ita": "Europe/Rome",
-    "fra": "Europe/Paris",
 }
 
 #: Understat league page pattern; the season is its START year.
@@ -461,16 +450,64 @@ def parse_understat_dates_data(payload_text: str) -> list[dict]:
     return data
 
 
-def _kickoff_utc(match: dict, league: str) -> str:
-    """Convert the page's local wall ``datetime`` to canonical UTC.
+#: Country mnemonic -> fixed standard-time UTC offset (hours),
+#: used to canonicalize understat naive datetimes. Understat
+#: ``datetime`` is stadium-local STANDARD time (no DST); England's
+# standard time equals UTC (GMT), the four continental leagues sit
+# on CET/GMT+1 year-round in this data.
+_LEAGUE_STANDARD_UTC_OFFSET: dict[str, int] = {
+    "eng": 0,
+    "esp": 1,
+    "ger": 1,
+    "ita": 1,
+    "fra": 1,
+}
 
-    ``datetime`` is stadium-local ("2025-08-15 19:00:00", no zone);
-    the league's stadia share the country's IANA zone, so the
-    conversion is DST-safe via ``zoneinfo`` — same approach as the
-    Football-Data Time column (PR #141 P0-1).
+
+def _kickoff_utc(match: dict, league: str) -> str:
+    """Canonicalize the page's naive ``datetime`` from stadium-local
+    STANDARD time (DST never applied) to UTC.
+
+    Evidence chain (2026-09-14 drift incident + R1 review, raw
+    snapshots under ``data/football/raw``):
+
+    * EPL looks "already UTC" only because England's standard time
+      (GMT) equals UTC — a coincidence. Arsenal vs Coventry
+      2026-08-21: understat ``19:00:00``, football-data E0-2627
+      ``20:00`` UK wall (BST) = 19:00Z standard time. Same for
+      Liverpool vs Bournemouth 2025-08-15.
+    * The continental leagues expose the real semantics — naive is
+      local standard time (CET, GMT+1), one hour behind summer wall
+      time and one hour ahead of UTC:
+
+        - La Liga  30770 Alaves vs Getafe     naive ``17:30`` vs
+          football-data SP1 15/08/2026 ``18:30`` CEST = 16:30Z
+        - Bundesliga 32247 Bayern vs Stuttgart naive ``18:30`` vs
+          D1 28/08/2026 ``19:30`` CEST = 17:30Z
+        - Serie A  31560 Inter vs Monza       naive ``16:30`` vs
+          I1 22/08/2026 ``17:30`` CEST = 15:30Z
+        - Ligue 1  31941 Lens vs Auxerre      naive ``15:15`` vs
+          F1 22/08/2026 ``16:15`` CEST = 14:15Z
+
+    So the naive stamp needs a FIXED per-country standard offset
+    (``_LEAGUE_STANDARD_UTC_OFFSET``) — ``eng`` +0, ``esp``/``ger``/
+    ``ita``/``fra`` +1 — subtracted to reach UTC. The ``league``
+    argument selects the offset via ``UNDERSTAT_LEAGUES``'s country
+    mnemonic. No DST zone rules: applying them (the pre-#220 bug)
+    re-skewed every summer fixture and collided with football-data
+    at the same acquisition instant (``KickoffRevisionDriftError``).
+    Winter fixtures never exposed this because UK/EU wall time
+    equals standard time then.
     """
-    country, _, _ = UNDERSTAT_LEAGUES[league]
-    tz = zoneinfo.ZoneInfo(_LEAGUE_TIMEZONES[country])
+    try:
+        country, _tier, _display = UNDERSTAT_LEAGUES[league]
+    except KeyError:
+        raise ProviderDataError(
+            f"understat match {match.get('id')!r}: unknown league "
+            f"{league!r}; expected one of {sorted(UNDERSTAT_LEAGUES)}"
+        ) from None
+    offset_hours = _LEAGUE_STANDARD_UTC_OFFSET[country]
+    tz = _dt.timezone(_dt.timedelta(hours=offset_hours))
     raw = str(match["datetime"]).strip()
     try:
         naive = _dt.datetime.strptime(raw, "%Y-%m-%d %H:%M:%S")
@@ -479,7 +516,7 @@ def _kickoff_utc(match: dict, league: str) -> str:
             f"understat match {match['id']!r}: unparsable datetime "
             f"{raw!r}: {exc}"
         ) from exc
-    return canonical_utc(naive.replace(tzinfo=tz).isoformat())
+    return canonical_utc(naive.replace(tzinfo=tz).astimezone(_dt.timezone.utc).isoformat())
 
 
 def _resolve_team(warehouse, name: str) -> "str | None":

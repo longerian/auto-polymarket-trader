@@ -22,7 +22,10 @@ from pathlib import Path
 
 import pytest
 
-from trader.football.identity import canonical_fixture_id
+from trader.football.identity import (
+    canonical_fixture_id,
+    canonical_team_id,
+)
 from trader.football.providers import (
     ProviderFetchError,
     ingest_free_providers,
@@ -57,7 +60,7 @@ def _match(
     away: str,
     *,
     is_result: bool,
-    kickoff_local: str = "2025-08-15 19:00:00",
+    kickoff_utc: str = "2025-08-15 19:00:00",
     xg: "tuple[str, str] | None" = None,
     goals: "tuple[int, int] | None" = None,
     forecast: "tuple[str, str, str] | None" = ("0.61", "0.22", "0.17"),
@@ -67,7 +70,7 @@ def _match(
         "isResult": is_result,
         "h": {"id": "89", "title": home, "short_title": home[:3].upper()},
         "a": {"id": "90", "title": away, "short_title": away[:3].upper()},
-        "datetime": kickoff_local,
+        "datetime": kickoff_utc,
         "forecast": (
             None
             if forecast is None
@@ -90,7 +93,7 @@ DATES_DATA = [
         "Arsenal",
         "Chelsea",
         is_result=True,
-        kickoff_local="2025-08-15 19:00:00",  # BST = UTC+1
+        kickoff_utc="2025-08-15 19:00:00",  # stadium-local standard time (see _kickoff_utc)
         xg=("2.14", "0.87"),
         goals=(2, 1),
     ),
@@ -99,7 +102,7 @@ DATES_DATA = [
         "Liverpool",
         "Everton",
         is_result=False,
-        kickoff_local="2026-04-11 15:00:00",
+        kickoff_utc="2026-04-11 15:00:00",
     ),
 ]
 
@@ -235,9 +238,11 @@ class TestIngestUnderstat:
         assert outcome.observations_recorded == 3  # 1 xg + 2 forecast
         assert outcome.raw_artifact and Path(outcome.raw_artifact).exists()
 
-        # kickoff converted from stadium-local (BST=UTC+1) to UTC
+        # kickoff: the page's naive datetime is ALREADY UTC (raw-
+        # snapshot evidence vs football-data, 2026-09-14 incident) —
+        # canonicalized, never zone-shifted
         fixture = wh.get_fixture(FIXTURE_ARSENAL_CHELSEA)
-        assert fixture["kickoff_at"] == "2025-08-15T18:00:00+00:00"
+        assert fixture["kickoff_at"] == "2025-08-15T19:00:00+00:00"
 
         # immutable provider alias on the Understat match id
         assert (
@@ -255,7 +260,7 @@ class TestIngestUnderstat:
             "home_xg": pytest.approx(2.14),
             "away_xg": pytest.approx(0.87),
         }
-        assert xg_rows[0]["observed_at"] == "2025-08-15T20:00:00+00:00"
+        assert xg_rows[0]["observed_at"] == "2025-08-15T21:00:00+00:00"
         assert xg_rows[0]["fetched_at"] == "2026-09-12T12:00:00+00:00"
 
         # forecast observation: observed at the honest acquisition
@@ -401,3 +406,254 @@ class TestOrchestratorIsolation:
         (outcome,) = [o for o in report.outcomes if o.provider == PROVIDER]
         assert outcome.status == "fetch_failed"
         assert "unknown understat league" in (outcome.error or "")
+
+
+# -- kickoff semantics regression (2026-09-14 drift incident + R1) --------
+#
+# Root cause (R1 review, raw snapshots, append-only): understat
+# datesData naive datetimes are STADIUM-LOCAL STANDARD TIME (DST
+# never applied), not UTC:
+#   * EPL looks "already UTC" only because England's standard time
+#     (GMT) equals UTC — a coincidence.
+#     EPL-2025-*.json match 28778 Liverpool vs Bournemouth
+#       naive "2025-08-15 19:00:00"; E0-2526 CSV 20:00 BST = 19:00Z
+#     EPL-2026-*.json match 31180 Arsenal vs Coventry
+#       naive "2026-08-21 19:00:00"; E0-2627 CSV 20:00 BST = 19:00Z
+#   * The continental leagues (CET standard, GMT+1) expose it:
+#     La_liga  30770 Alaves vs Getafe     naive 17:30; SP1 15/08/2026
+#       18:30 CEST wall = 16:30Z
+#     Bundesliga 32247 Bayern vs Stuttgart naive 18:30; D1 28/08/2026
+#       19:30 CEST wall = 17:30Z
+#     Serie_A  31560 Inter vs Monza       naive 16:30; I1 22/08/2026
+#       17:30 CEST wall = 15:30Z
+#     Ligue_1  31941 Lens vs Auxerre      naive 15:15; F1 22/08/2026
+#       16:15 CEST wall = 14:15Z
+# Fix: fixed per-country standard offset (eng +0; esp/ger/ita/fra
+# +1) subtracted from the naive stamp — no DST zone rules (the
+# pre-#220 bug) and no blanket "already-UTC" assumption (the
+# original #220 misdiagnosis, contradicted by all four continental
+# fixtures).
+
+
+REAL_RAW_MATCHES = [
+    # (match_id, home, away, league, division, country,
+    #  raw naive datetime, canonical UTC kickoff)
+    ("28778", "Liverpool", "Bournemouth", "EPL", "eng.1", "eng",
+     "2025-08-15 19:00:00", "2025-08-15T19:00:00+00:00"),
+    ("31180", "Arsenal", "Coventry", "EPL", "eng.1", "eng",
+     "2026-08-21 19:00:00", "2026-08-21T19:00:00+00:00"),
+    ("31557", "Liverpool", "Bournemouth", "EPL", "eng.1", "eng",
+     "2027-05-30 15:00:00", "2027-05-30T15:00:00+00:00"),
+    ("30770", "Alaves", "Getafe", "La_liga", "esp.1", "esp",
+     "2026-08-15 17:30:00", "2026-08-15T16:30:00+00:00"),
+    ("32247", "Bayern Munich", "VfB Stuttgart", "Bundesliga",
+     "ger.1", "ger",
+     "2026-08-28 18:30:00", "2026-08-28T17:30:00+00:00"),
+    ("31560", "Inter", "Monza", "Serie_A", "ita.1", "ita",
+     "2026-08-22 16:30:00", "2026-08-22T15:30:00+00:00"),
+    ("31941", "Lens", "Auxerre", "Ligue_1", "fra.1", "fra",
+     "2026-08-22 15:15:00", "2026-08-22T14:15:00+00:00"),
+]
+
+
+class TestKickoffStandardTimeSemantics:
+    """datesData naive datetimes are stadium-local STANDARD time;
+    a fixed per-country offset canonicalizes them to UTC and the
+    result agrees with football-data's kickoff (duplicate-NOOP)."""
+
+    @pytest.mark.parametrize(
+        "match_id,home,away,league,division,country,raw,expected_utc",
+        REAL_RAW_MATCHES,
+    )
+    def test_real_raw_payload_aligns_with_football_data(
+        self, wh, tmp_path, match_id, home, away, league, division,
+        country, raw, expected_utc,
+    ):
+        for name in {home, away}:
+            team_id = canonical_team_id(name)
+            wh.upsert_team(team_id, name, country, now=NOW)
+            wh.alias_team("football-data", name, team_id)
+        payload = json.dumps(
+            [_match(match_id, home, away, is_result=False, kickoff_utc=raw)]
+        )
+        fid = canonical_fixture_id(
+            division,
+            canonical_team_id(home),
+            canonical_team_id(away),
+            season=SEASON_LABEL,
+            occurrence_key="league",
+        )
+        # football-data wrote the (correct) UTC kickoff first, at the
+        # same acquisition instant the understat pass will reuse.
+        wh.upsert_fixture(
+            fid,
+            division,
+            expected_utc,
+            canonical_team_id(home),
+            canonical_team_id(away),
+            provider="football-data",
+            provider_fixture_id=f"csv:{match_id}",
+            provider_observed_at=NOW,
+            now=NOW,
+            season=SEASON_LABEL,
+            occurrence_key="league",
+        )
+        ingest_understat_league(
+            wh,
+            payload,
+            league=league,
+            season_year=2025,
+            fetched_at=NOW,
+            now=NOW,
+            raw_root=tmp_path / "raw",
+        )
+        fixture = wh.get_fixture(fid)
+        assert fixture is not None
+        assert fixture["kickoff_at"] == expected_utc
+        # duplicate-NOOP: the AGREEING understat kickoff at the same
+        # acquisition instant collapses into the football-data row
+        # (same drift-free semantics as
+        # test_fixed_parser_aligns_and_stays_fresh).
+        rows = wh.conn.execute(
+            "SELECT kickoff_at, provider FROM fixture_kickoff_revisions "
+            "WHERE canonical_fixture_id = ?",
+            (fid,),
+        ).fetchall()
+        assert rows == [(expected_utc, "football-data")]
+
+    def test_bst_window_no_longer_shifts_one_hour(self, wh, tmp_path):
+        """The exact incident class: a 19:00 BST-window datetime used
+        to become 18:00Z and collide with football-data's 19:00Z."""
+        from trader.football.providers.understat import _kickoff_utc
+
+        assert _kickoff_utc({"id": "31180", "datetime": "2026-08-21 19:00:00"}, "EPL") \
+            == "2026-08-21T19:00:00+00:00"
+
+    def test_continental_standard_offset_no_dst(self):
+        """CET leagues lose exactly one hour (standard offset), even
+        for CEST-window fixtures where wall time is two hours ahead
+        of UTC."""
+        from trader.football.providers.understat import _kickoff_utc
+
+        assert _kickoff_utc(
+            {"id": "32247", "datetime": "2026-08-28 18:30:00"}, "Bundesliga"
+        ) == "2026-08-28T17:30:00+00:00"
+        assert _kickoff_utc(
+            {"id": "31941", "datetime": "2026-08-22 15:15:00"}, "Ligue_1"
+        ) == "2026-08-22T14:15:00+00:00"
+
+
+class TestKickoffDriftIsolation:
+    """Orchestrator isolates drift per source; the run survives."""
+
+    def _seed_football_data_kickoff(self, warehouse, fixture_id, kickoff_utc):
+        for name in ("Arsenal", "Coventry"):
+            warehouse.upsert_team(canonical_team_id(name), name, "eng", now=NOW)
+        warehouse.alias_team("football-data", "Coventry", "coventry")
+        # football-data wrote the (correct) kickoff first, at the
+        # same acquisition instant the understat pass will reuse.
+        warehouse.upsert_fixture(
+            fixture_id,
+            "eng.1",
+            kickoff_utc,
+            "arsenal",
+            "coventry",
+            provider="football-data",
+            provider_fixture_id="E0:2026-27:3",
+            provider_observed_at=NOW,
+            now=NOW,
+            season="2026-27",
+            occurrence_key="league",
+        )
+
+    def test_drift_conflict_degrades_source_not_run(self, wh, tmp_path):
+        fid = canonical_fixture_id(
+            "eng.1", "arsenal", "coventry",
+            season="2026-27", occurrence_key="league",
+        )
+        self._seed_football_data_kickoff(wh, fid, "2026-08-21T19:00:00+00:00")
+        # understat payload claiming 18:00 for the same fixture at
+        # the same instant = the pre-fix parser output = drift.
+        payload = json.dumps(
+            [_match(
+                "31180", "Arsenal", "Coventry",
+                is_result=False, kickoff_utc="2026-08-21 18:00:00",
+            )]
+        )
+        report = ingest_free_providers(
+            wh,
+            fetched_at=NOW,
+            now=NOW,
+            season_label=SEASON_LABEL,
+            divisions=(),
+            elo_source=None,
+            understat_leagues=("EPL",),
+            understat_season_year=2026,
+            understat_runner=_FakeRunner(eval_output=payload),
+            raw_root=tmp_path / "raw",
+        )
+        # the run COMPLETED: the drift degraded only this source
+        assert report.any_fetch_failed
+        (outcome,) = [o for o in report.outcomes if o.provider == PROVIDER]
+        assert outcome.status == "fetch_failed"
+        assert "KickoffRevisionDriftError" in (outcome.error or "")
+
+    def test_fixed_parser_aligns_and_stays_fresh(self, wh, tmp_path):
+        fid = canonical_fixture_id(
+            "eng.1", "arsenal", "coventry",
+            season="2026-27", occurrence_key="league",
+        )
+        self._seed_football_data_kickoff(wh, fid, "2026-08-21T19:00:00+00:00")
+        payload = json.dumps(
+            [_match(
+                "31180", "Arsenal", "Coventry",
+                is_result=False, kickoff_utc="2026-08-21 19:00:00",
+            )]
+        )
+        report = ingest_free_providers(
+            wh,
+            fetched_at=NOW,
+            now=NOW,
+            season_label=SEASON_LABEL,
+            divisions=(),
+            elo_source=None,
+            understat_leagues=("EPL",),
+            understat_season_year=2026,
+            understat_runner=_FakeRunner(eval_output=payload),
+            raw_root=tmp_path / "raw",
+        )
+        assert not report.any_fetch_failed
+        (outcome,) = [o for o in report.outcomes if o.provider == PROVIDER]
+        assert outcome.status == "fresh"
+        # duplicate-NOOP semantics: the revision PK is (fixture,
+        # observed_at) with no provider component, so an AGREEING
+        # understat kickoff at the same acquisition instant collapses
+        # into the football-data row instead of double-writing —
+        # history stays append-only and contradiction-free.
+        rows = wh.conn.execute(
+            "SELECT kickoff_at, provider FROM fixture_kickoff_revisions "
+            "WHERE canonical_fixture_id = ?",
+            (fid,),
+        ).fetchall()
+        assert rows == [("2026-08-21T19:00:00+00:00", "football-data")]
+
+    def test_direct_ingest_drift_still_fails_closed(self, wh, tmp_path):
+        from trader.football.warehouse import KickoffRevisionDriftError
+
+        fid = canonical_fixture_id(
+            "eng.1", "arsenal", "chelsea",
+            season=SEASON_LABEL, occurrence_key="league",
+        )
+        args = dict(league="EPL", season_year=SEASON_YEAR, fetched_at=NOW,
+                    now=NOW, raw_root=tmp_path / "raw")
+        ingest_understat_league(wh, DATES_DATA_JSON, **args)
+        shifted = json.dumps(
+            [_match("26748", "Arsenal", "Chelsea", is_result=True,
+                    kickoff_utc="2025-08-15 20:00:00",
+                    xg=("2.14", "0.87"), goals=(2, 1))]
+        )
+        # the append-only defense itself is NOT relaxed: a
+        # contradictory kickoff at the same acquisition instant
+        # still raises from the direct ingest path.
+        with pytest.raises(KickoffRevisionDriftError):
+            ingest_understat_league(wh, shifted, **args)

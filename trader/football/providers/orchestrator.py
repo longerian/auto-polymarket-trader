@@ -46,6 +46,25 @@ from trader.football.providers.base import (
 )
 from trader.football.snapshot import canonical_json
 from trader.football.timeutil import canonical_utc
+from trader.football.warehouse import (
+    FeatureSnapshotDriftError,
+    FixtureIdentityDriftError,
+    KickoffRevisionDriftError,
+    SnapshotAuditDriftError,
+)
+
+#: Warehouse append-only guard errors. A drift signal is EVIDENCE of
+#: a provider contradiction (or an upstream semantics change) and is
+#: recorded as a per-source observable failure — never an uncaught
+#: crash that aborts the whole free-provider run (2026-09-14
+#: understat kickoff drift incident: one fixture killed the daily
+#: ingest for every other provider).
+_DRIFT_ERRORS = (
+    KickoffRevisionDriftError,
+    FixtureIdentityDriftError,
+    SnapshotAuditDriftError,
+    FeatureSnapshotDriftError,
+)
 
 
 def utc_now_iso() -> str:
@@ -193,11 +212,14 @@ def ingest_free_providers(
                 now=now_iso,
                 raw_root=raw_root,
             )
-        except ProviderFetchError as exc:
-            # A results outage has no natural single entity row; it is
-            # surfaced observably in the report (status + error) and
-            # never blocks the other providers (#138 Stage 3 gate).
-            outcome.fail(str(exc))
+        except (ProviderFetchError, *_DRIFT_ERRORS) as exc:
+            # A results outage (or an append-only drift contradiction
+            # against recorded history) has no natural single entity
+            # row; it is surfaced observably in the report (status +
+            # error) and never blocks the other providers (#138
+            # Stage 3 gate). The source is degraded for this run;
+            # history stays append-only and untouched.
+            outcome.fail(f"{type(exc).__name__}: {exc}")
         report.outcomes.append(outcome)
 
     # -- Elo ratings (computed local replay | official ClubElo) -----
@@ -275,11 +297,15 @@ def ingest_free_providers(
                     now=now_iso,
                     raw_root=raw_root,
                 )
-            except ProviderFetchError as exc:
+            except (ProviderFetchError, *_DRIFT_ERRORS) as exc:
                 # Same isolation gate as every other stage: an
-                # agent-browser outage (or a malformed payload) is
-                # observable here and never blocks anything else.
-                outcome.fail(str(exc))
+                # agent-browser outage, a malformed payload, or an
+                # append-only drift contradiction (e.g. kickoff
+                # differing from a sibling provider at the same
+                # acquisition instant) degrades ONLY this league's
+                # source for this run — observable here, never an
+                # uncaught crash that blocks anything else.
+                outcome.fail(f"{type(exc).__name__}: {exc}")
             report.outcomes.append(outcome)
 
     # -- Open-Meteo (T-24/T-2 style fixture weather) ---------------------
