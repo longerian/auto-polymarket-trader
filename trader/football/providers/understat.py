@@ -64,7 +64,6 @@ from __future__ import annotations
 import datetime as _dt
 import json
 import time
-import zoneinfo
 
 from trader.football.identity import (
     canonical_competition_id,
@@ -90,17 +89,6 @@ UNDERSTAT_LEAGUES: dict[str, tuple[str, int, str]] = {
     "Bundesliga": ("ger", 1, "Bundesliga"),
     "Serie_A": ("ita", 1, "Serie A"),
     "Ligue_1": ("fra", 1, "Ligue 1"),
-}
-
-#: Country mnemonic -> IANA timezone of the league's stadia (the
-#: page's ``datetime`` is stadium-local wall time with no zone;
-#: kickoffs must become real UTC so DST can never skew cutoffs).
-_LEAGUE_TIMEZONES: dict[str, str] = {
-    "eng": "Europe/London",
-    "esp": "Europe/Madrid",
-    "ger": "Europe/Berlin",
-    "ita": "Europe/Rome",
-    "fra": "Europe/Paris",
 }
 
 #: Understat league page pattern; the season is its START year.
@@ -462,15 +450,22 @@ def parse_understat_dates_data(payload_text: str) -> list[dict]:
 
 
 def _kickoff_utc(match: dict, league: str) -> str:
-    """Convert the page's local wall ``datetime`` to canonical UTC.
+    """Canonicalize the page's naive ``datetime`` as already-UTC.
 
-    ``datetime`` is stadium-local ("2025-08-15 19:00:00", no zone);
-    the league's stadia share the country's IANA zone, so the
-    conversion is DST-safe via ``zoneinfo`` — same approach as the
-    Football-Data Time column (PR #141 P0-1).
+    Evidence (2026-09-14 drift incident, raw snapshots under
+    ``data/football/raw/understat``): the page's ``datetime`` is
+    already UTC, NOT stadium-local wall time. Cross-check against
+    the sibling Football-Data CSVs — e.g. Arsenal vs Coventry
+    2026-08-21: understat ``datesData`` says ``19:00:00`` while
+    football-data E0-2627 says ``20:00`` UK time (= 19:00Z real
+    kickoff); Liverpool vs Bournemouth 2025-08-15 likewise. The old
+    stadium-local assumption subtracted an hour for every BST/DST
+    window fixture and collided with football-data's kickoff at the
+    same acquisition instant (``KickoffRevisionDriftError``).
+    Winter fixtures never exposed this because UK/EU wall time
+    equals UTC then. Treat the naive stamp as UTC directly — no
+    zone conversion can ever re-skew it.
     """
-    country, _, _ = UNDERSTAT_LEAGUES[league]
-    tz = zoneinfo.ZoneInfo(_LEAGUE_TIMEZONES[country])
     raw = str(match["datetime"]).strip()
     try:
         naive = _dt.datetime.strptime(raw, "%Y-%m-%d %H:%M:%S")
@@ -479,7 +474,7 @@ def _kickoff_utc(match: dict, league: str) -> str:
             f"understat match {match['id']!r}: unparsable datetime "
             f"{raw!r}: {exc}"
         ) from exc
-    return canonical_utc(naive.replace(tzinfo=tz).isoformat())
+    return canonical_utc(naive.replace(tzinfo=_dt.timezone.utc).isoformat())
 
 
 def _resolve_team(warehouse, name: str) -> "str | None":
