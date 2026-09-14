@@ -87,7 +87,7 @@ def load_series(conn, league: str | None) -> dict:
         if base is not None and base.favorite_hit is not None:
             fav_seen += 1
             fav_hits += int(base.favorite_hit)
-        favorite_cum.append(100.0 * fav_hits / fav_seen if fav_seen else 0.0)
+        favorite_cum.append(100.0 * fav_hits / fav_seen if fav_seen else float("nan"))
         ours_cum.append(100.0 * sum(hits[: idx + 1]) / (idx + 1))
     coverage = (
         (fav_seen, len(finals)) if finals else (0, 0)
@@ -225,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     import sqlite3
 
     db_path = Path(args.db) if args.db else resolve_db_path() or live_db_path()
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
         series = load_series(conn, args.league)
