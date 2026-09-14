@@ -346,5 +346,7 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
 ### 🎚️ 策略调优
 ### 🧬 进化复盘
 ### 🚦 T-2 容量监控（双 lane 利用率与扩容判据）
-### 📈 胜率追踪（DB 聚合数据）
+### 📈 胜率追踪（DB 聚合数据，末尾必附对照行：
+「本期命中率 X% vs 市场热门基准 Y% vs 超额 Zpp（热门=结算时点市场概率最高 outcome）」；
+市场价格不完整时如实标注覆盖率，baseline 统计用 trader/reporting_baseline.py）
 ### 经验教训
