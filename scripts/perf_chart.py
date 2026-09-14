@@ -30,7 +30,6 @@ from matplotlib.font_manager import FontProperties, findfont  # noqa: E402
 
 from trader.dbpaths import live_db_path, resolve_db_path  # noqa: E402
 from trader.performance_query import (  # noqa: E402
-    SCOPE_CASH,
     SCOPE_FINAL,
     canonical_result_rows,
 )
@@ -61,12 +60,19 @@ def load_series(conn, league: str | None) -> dict:
         canonical_result_rows(conn, scope=SCOPE_FINAL, league=league),
         key=lambda r: str(r["resolved_at"]),
     )
-    # Panel 1: cumulative decision return
+    # Panel 1: cumulative decision return + cumulative decision ROI
     cum_return: list[Decimal] = []
+    cum_roi: list[float] = []
     total = Decimal("0")
+    nominal = Decimal("0")
     for row in finals:
-        total += _dec(row["decision_return_per_share"])
+        ret = _dec(row["decision_return_per_share"])
+        total += ret
+        # win: ret = 1 - price > 0 → price = 1 - ret; loss: ret = -price < 0 → price = -ret
+        price = (Decimal("1") - ret) if ret > 0 else -ret
+        nominal += price
         cum_return.append(total)
+        cum_roi.append(100.0 * float(total / nominal) if nominal else float("nan"))
 
     # Panel 2: rolling-20 hit rate + cumulative favorite baseline rate
     hits = [1 if row["decision_hit"] else 0 for row in finals]
@@ -97,29 +103,41 @@ def load_series(conn, league: str | None) -> dict:
     cash = sorted(
         [
             r
-            for r in canonical_result_rows(conn, scope=SCOPE_CASH, league=league)
-            if r["execution_status"] == "executed"
+            for r in canonical_result_rows(conn, scope=SCOPE_FINAL, league=league)
+            if r["execution_status"] == "paper_settled"
             and r["realized_pnl"] is not None
         ],
         key=lambda r: str(r["resolved_at"]),
     )
     cum_pnl: list[Decimal] = []
+    pnl_roi: list[float] = []
     pnl_total = Decimal("0")
+    capital_d = _dec(
+        conn.execute(
+            "SELECT equity FROM account_snapshots ORDER BY captured_at ASC LIMIT 1"
+        ).fetchone()[0]
+        if conn.execute(
+            "SELECT equity FROM account_snapshots ORDER BY captured_at ASC LIMIT 1"
+        ).fetchone()
+        else "0"
+    )
     for row in cash:
         pnl_total += _dec(row["realized_pnl"])
         cum_pnl.append(pnl_total)
-    row = conn.execute(
-        "SELECT equity FROM account_snapshots ORDER BY captured_at ASC LIMIT 1"
-    ).fetchone()
-    capital = _dec(row["equity"]) if row is not None else Decimal("0")
+        pnl_roi.append(
+            100.0 * float(pnl_total / capital_d) if capital_d else float("nan")
+        )
+    capital = capital_d
     return {
         "n": len(finals),
         "cum_return": cum_return,
+        "cum_roi": cum_roi,
         "rolling": rolling,
         "ours_cum": ours_cum,
         "favorite_cum": favorite_cum,
         "coverage": coverage,
         "cum_pnl": cum_pnl,
+        "pnl_roi": pnl_roi,
         "capital": capital,
     }
 
@@ -137,23 +155,41 @@ def build_figure(series: dict, out: Path) -> Path:
     # Panel 1
     ax = axes[0]
     values = [float(v) for v in series["cum_return"]] or [0.0]
-    ax.plot(range(1, len(values) + 1), values, color="#1f77b4")
-    ax.set_title("① 累计决策收益（每份额）" if font else "Cumulative decision return per share")
+    ax.plot(range(1, len(values) + 1), values, color="#1f77b4", label="累计决策收益（每份额，USD）")
+    ax.set_ylabel("USD（每份额）")
+    roi1 = series["cum_roi"]
+    ax2 = ax.twinx()
+    ax2.plot(range(1, len(roi1) + 1), roi1, color="#ff7f0e", linestyle="--", label="决策收益率（累计收益/名义投入，右轴）")
+    ax2.set_ylabel("收益率 %")
+    ax.set_title("① 累计决策收益 + 决策收益率" if font else "Cumulative decision return + ROI")
+    legend1 = ax.legend(loc="upper left")
+    legend1b = ax2.legend(loc="lower right")
     if font:
-        for artist in (ax.title, ax.xaxis.label, ax.yaxis.label):
+        for artist in (ax.title, ax.xaxis.label, ax.yaxis.label, ax2.yaxis.label):
             artist.set_fontproperties(font)
+        for lg in (legend1, legend1b):
+            for text in lg.get_texts():
+                text.set_fontproperties(font)
 
     # Panel 2: rolling hit rate + cumulative favorite baseline, no target line
     ax = axes[1]
     n = series["n"] or 1
     ax.plot(range(1, n + 1), series["rolling"], color="#1f77b4", label="滚动20场胜率")
-    ax.plot(range(1, n + 1), series["ours_cum"], color="#2ca02c", alpha=0.5, label="累计胜率")
     ax.plot(
         range(1, n + 1),
         series["favorite_cum"],
         color="#d62728",
         linestyle="--",
+        zorder=2,
         label="市场热门基准命中率（累计）",
+    )
+    ax.plot(
+        range(1, n + 1),
+        series["ours_cum"],
+        color="#2ca02c",
+        linewidth=2.2,
+        zorder=3,
+        label="累计胜率（我方）",
     )
     ax.set_ylim(0, 100)
     ax.set_ylabel("命中率 %")
@@ -175,25 +211,42 @@ def build_figure(series: dict, out: Path) -> Path:
             color="#666666",
         )
 
-    # Panel 3: cumulative settled PnL (USD)
+    # Panel 3: cumulative settled PnL (USD) + capital ROI (right axis)
     ax = axes[2]
     pnl = [float(v) for v in series["cum_pnl"]] or [0.0]
-    ax.plot(range(1, len(pnl) + 1), pnl, color="#9467bd")
+    ax.plot(range(1, len(pnl) + 1), pnl, color="#9467bd", label="累计已结算 PnL（USD）")
     ax.axhline(0, color="#999999", linewidth=0.8)
-    ax.set_title("③ 累计已结算 PnL（USD）" if font else "Cumulative settled PnL (USD)")
+    ax.set_ylabel("USD")
     capital = float(series["capital"])
+    roi3 = series["pnl_roi"]
     if capital:
-        roi = 100.0 * (pnl[-1] / capital) if pnl else 0.0
+        ax3 = ax.twinx()
+        ax3.plot(
+            range(1, len(roi3) + 1),
+            roi3,
+            color="#ff7f0e",
+            linestyle="--",
+            label="资金收益率（PnL/期初资金，右轴）",
+        )
+        ax3.set_ylabel("资金收益率 %")
+        roi_final = roi3[-1] if roi3 else 0.0
         _text(
             ax,
             0.02,
             0.92,
-            f"资金收益率 {roi:.2f}%（期初资金 {capital:,.2f} USD）",
+            f"期末资金收益率 {roi_final:.2f}%（期初资金 {capital:,.2f} USD）",
             transform=ax.transAxes,
             fontsize=9,
         )
+    ax.set_title("③ 累计已结算 PnL + 资金收益率" if font else "Cumulative settled PnL + capital ROI")
+    legend3 = ax.legend(loc="upper left")
     if font:
         ax.title.set_fontproperties(font)
+        ax.yaxis.label.set_fontproperties(font)
+        for text in legend3.get_texts():
+            text.set_fontproperties(font)
+        if capital:
+            ax3.yaxis.label.set_fontproperties(font)
 
     for ax in axes:
         ax.grid(alpha=0.3)
