@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-13T13:00:00Z",
-  "note": "2026-09-13 run: 12 new error markets (draw-heavy batch); analyzed 3 (budget guard ok), 9 remain pending for next runs.",
+  "updated_at": "2026-09-14T13:00:00Z",
+  "note": "2026-09-14 run: drained 3 old pending (Atalanta-Cagliari, Chelsea-Hull, Strasbourg-Monaco, all execution_of_known_risk); appended 3 new error markets from 9/13 batch (Celta-Málaga, Le Mans-Lens, Sassuolo-Juventus); pending 9.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -211,24 +211,30 @@
       "date": "2026-09-12",
       "class": "execution_of_known_risk",
       "note": "pick home (Augsburg); 2-2 (Sportschau https://www.sportschau.de/fussball/bundesliga/schick-rettet-leverkusen-remis-in-augsburg,spielbericht-fc-augsburg-bayer-leverkusen-118.html 12.09.2026 19:34, ESPN 401884795, The Athletic box). Gregoritsch double; Schick late equalizer rescued Leverkusen. Pre-match contrary_case explicitly flagged small-sample Augsburg start vs Leverkusen top-2 underlying stats + Mounié absence -> known risk split into draw; no missing signal"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3986276",
       "match": "Atalanta vs Cagliari",
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.55; 1-2 (Gazzetta https://www.gazzetta.it/Calcio/Serie-A/Atalanta/12-09-2026/atalanta-cagliari-live-risultato-e-gol-in-diretta-serie-a.shtml, cagliaricalcio.com official match report 12/09/2026, SportMediaset). Mendy 19', Scamacca 41' eq, Maldini pen 61'; Cagliari third win in four, 9 pts. Pre-match contrary_case explicitly scripted Cagliari stingy defense (1 conceded, Caprile clean sheets), level on points, Atalanta late-game fragility + Conference League congestion, compact low-block escape with a point-or-better -> known risk landed; no missing signal"
     },
     {
       "market_id": "3989227",
       "match": "Chelsea vs Hull City",
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "pick home 0.62; 2-2 (chelseafc.com official match report https://www.chelseafc.com/en/news/article/match-report-chelsea-2-2-hull, ESPN 401879283, We Ain't Got No History 12/09/2026). Belloumi double (deflected + volley) put Hull 2-up at HT; Joao Pedro 66' + comeback fell short; James FK hit post, Martinez spills. Pre-match contrary_case explicitly scripted 'newly promoted side in form with a low block and set-piece threat can plausibly escape Stamford Bridge with a draw, Chelsea conceding 1.83/game' -> known draw risk landed; no missing signal. Correction: yesterday's review listed 0-0, actual score 2-2 (winner=draw unchanged)"
     },
     {
       "market_id": "3989250",
       "match": "Strasbourg vs Monaco",
-      "date": "2026-09-12"
-    },
+      "date": "2026-09-12",
+      "class": "execution_of_known_risk",
+      "note": "pick away 0.50; 1-1 (RMC Sport https://rmcsport.bfmtv.com/football/ligue-1/direct-strasbourg-monaco-suivez-le-match-de-la-4e-journee-de-ligue-1-en-live_LS-202609120217, beIN highlights 12/09/2026). Sané csc 52', Brunner 71' eq; Monaco back atop Ligue 1. Pre-match contrary_case explicitly scripted Strasbourg home strength (beat Lens at Meinau, 4-0 at Marseille), Monaco narrow away wins vs high-scoring hosts, 'upset or a high-scoring draw is entirely plausible' -> known risk landed; no missing signal"
+    }
+  ],
+  "pending": [
     {
       "market_id": "3989267",
       "match": "Mainz vs Frankfurt",
@@ -258,6 +264,21 @@
       "market_id": "4019521",
       "match": "Athletic Club vs Elche",
       "date": "2026-09-12"
+    },
+    {
+      "market_id": "4019529",
+      "match": "Celta de Vigo vs Málaga",
+      "date": "2026-09-13"
+    },
+    {
+      "market_id": "4016640",
+      "match": "Le Mans vs Lens",
+      "date": "2026-09-13"
+    },
+    {
+      "market_id": "4046404",
+      "match": "Sassuolo vs Juventus",
+      "date": "2026-09-13"
     }
   ]
 }
