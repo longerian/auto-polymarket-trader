@@ -140,6 +140,7 @@ class _WritingSpawn:
                     "claim": "home side favored",
                     "source_url": "https://example.com/x",
                     "source_name": "example",
+                    "published_at": "2026-08-25T00:00:00Z",
                 }
             ],
             "veto_reasons": [],

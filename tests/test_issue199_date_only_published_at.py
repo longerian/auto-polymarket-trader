@@ -90,11 +90,16 @@ def test_timezone_aware_published_at_accepted() -> None:
     assert assessment.evidence[0].published_at.utcoffset() is not None
 
 
-def test_none_published_at_still_accepted() -> None:
+def test_none_published_at_rejected() -> None:
+    # Issue #195: null published_at is now rejected at the boundary —
+    # discovery-side pre-cutoff filtering fail-closes on missing
+    # values (UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE), so accepting null
+    # here would silently produce permanently unjudgeable cases
+    # (2026-09-12 T24 cohort: 15 cases lost this way).
     payload = _payload()
     payload["evidence"][0].pop("published_at", None)
-    assessment = load_research_v2_payload(payload)
-    assert assessment.evidence[0].published_at is None
+    with pytest.raises(ResearchV2Error, match=r"published_at is required"):
+        load_research_v2_payload(payload)
 
 
 # --- schema declares the constraint (#118 x-runtime-constraints pattern) --

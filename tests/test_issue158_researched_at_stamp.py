@@ -95,6 +95,7 @@ def test_promote_v2_stamps_researched_at_with_utc(tmp_path):
             "claim": "home side in strong form",
             "source_url": "https://example.com/news",
             "source_name": "Example",
+            "published_at": "2026-09-10T00:00:00Z",
         }
     ]
     payload = {

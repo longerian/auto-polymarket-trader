@@ -51,11 +51,13 @@ RESEARCH_V2 = {
             "claim": "home side has full squad",
             "source_url": "https://example.com/news",
             "source_name": "Example",
+            "published_at": "2026-08-28T00:00:00+00:00",
         },
         {
             "claim": "away key midfielder suspended",
             "source_url": "https://other.example.com/news",
             "source_name": "Other",
+            "published_at": "2026-08-28T00:00:00+00:00",
         },
     ],
     "veto_reasons": [],

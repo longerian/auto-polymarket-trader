@@ -190,7 +190,18 @@ def _reject_naive_timestamps(assessment: ResearchAssessmentV2) -> None:
     """
 
     def _require(value: datetime | None, field: str) -> None:
-        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+        # Issue #195: null published_at is rejected too — discovery-side
+        # pre-cutoff filtering fail-closes on missing values
+        # (UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE), so accepting null here
+        # would silently produce permanently unjudgeable cases.
+        if value is None:
+            raise ResearchV2Error(
+                f"{field} is required at the write boundary (missing "
+                f"values make the case permanently unjudgeable) — "
+                f"include an ISO-8601 timestamp with an explicit UTC "
+                f"offset or 'Z'"
+            )
+        if value.tzinfo is None or value.utcoffset() is None:
             raise ResearchV2Error(
                 f"{field} must be a timezone-aware ISO-8601 timestamp "
                 f"(date-only values such as '2026-09-12' are ambiguous "
