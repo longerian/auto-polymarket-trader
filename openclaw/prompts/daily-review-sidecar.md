@@ -66,7 +66,8 @@
 5b. Dual-Judge（Trace Normalization 后执行；Issue #142 P1-D：确定性 prepare→spawn→finalize 适配器）:
   - **分工边界（强制）**：所有确定性控制流——case 发现、adjudication-state 幂等检查、cutoff 过滤、blind packet 物化与非空校验（a2 门控）、adjudication、持久化、完成标记、delivery 渲染——全部由 Python CLI 适配器完成。LLM 编排器（本 run）的动态职责只剩四件事：**运行 prepare CLI → 按计划逐 case spawn 两个隔离 judge agent（task 正文内联盲包）→ 把收集到的输出交给 finalize CLI → 把 composer 渲染好的字符串按路由发出**。Python 不 spawn judge；LLM 不重实现发现/物化/裁决。
   - **Step 1 — prepare（确定性）**：
-    .venv/bin/python scripts/prepare_dual_judge.py --db data/trader.db --plan data/research-bench/judge-plan.json
+    .venv/bin/python scripts/prepare_dual_judge.py --db data/trader.db --plan data/research-bench/judge-plan.json --max-batch 6
+    - `--max-batch 6`（Issue #226 强制）：单次 run 最多处理 6 个 READY case（≤12 个 judge spawn），防止单 run 配额熔断（2026-09-14 22:14 事故）；剩余 case 保持 pending，下次 run 自然继续，不得手动加批
     - 输出 judge task plan：每个 READY case 携带 case_id、case_hash、template_version、judge_ids、evidence_ids、两个 judge 的完整 blind packet 文本（已内联进各 spawn 条目的 spawn_task_text）与 expected output path；UNJUDGEABLE case 只进 plan 的 unjudgeable 列表（含稳定 reason），不 spawn。plan 无时间戳，同 DB+同 state → 逐字节相同的计划（确定性回归已测）。0 个 READY case 时输出确定性 NOOP + exit 0，不是错误。
     - prepare 内部复用 `scripts/discover_judge_cases.py` 的发现/幂等权威（in-process 调用，无逻辑分叉）。adjudication-state 缺失/损坏时 prepare fail-closed（exit 2，同 discovery 语义）；新装环境用 --bootstrap-state。
   - **Step 2 — spawn（LLM 唯一动态职责）**：对 plan 中每个 READY case，用 `sessions_spawn` 逐条 spawn 两个 isolated judge subagent（`agentId: "polymarket-judge-a"` / `agentId: "polymarket-judge-b"`，agent 的 tools policy 禁止 web/search/browser/exec/tavily/twitter），每个收到相同的 blind packet：
@@ -78,9 +79,14 @@
     - **Spawn 事后审计（Issue #195，finalize 后强制执行）**：finalize 完成后运行 `.venv/bin/python scripts/audit_judge_spawns.py --inputs data/research-bench/judge-outputs-collected.json`，该脚本逐 judge 读取 OpenClaw session trajectory 日志，核验①session 存在且完整跑完②零频道投递（messagingToolSentTargets 全空）③session_key 为隔离 subagent 形态（无频道/thread 绑定）。审计结果附在本 run 状态汇总末尾一行（`SpawnAudit: N/N clean` 或违例摘要）；审计 FAIL 不阻断 delivery，但必须如实上报，不得隐瞒
   - **Step 3 — finalize（确定性）**：
     .venv/bin/python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
+    - finalize 会同时写出 `data/research-bench/delivery-manifest.json`（Issue #226 代码级投递闸门：每条授权投递字符串的 sha256 指纹清单）
 
     ⚠️ prepare 同时会写 judge-cases-private.json（0600，含赛后上下文）——该文件**仅供 finalize 消费**，编排层禁止读取、禁止引用、禁止将其内容传给 judge 或任何频道
     - 复用 `trader.dual_judge` 权威：validate（schema/no-hindsight/evidence ID grounding）→ adjudicate（agreement + confidence → Silver or human-review，含结构门控）→ Silver 写入 data/research-bench/silver/、human-review 写入 data/research-bench/review/ → `mark_case_completed`（仅 all_succeeded 且携带 plan 的 case_hash；缺 hash fail-closed 拒绝标记，保持可重试）；per-case 错误 best-effort 记录，不中止其余 case。stdout 输出 delivery bundle（`compose_delivery` 渲染后的字符串），编排器只 `message send`，不得自行拼装任何 judge 内容。
+  - **代码级投递闸门（Issue #226，2026-09-14 22:53 原始 judge JSON 直投 #evolve 事故后强制，最高优先级）**：Step 5b 的一切对外消息（silver line / review line / error line）发送前**必须**逐条过闸：先把候选消息文本用 `write` 工具写入临时文件（如 `data/research-bench/.gate-candidate.txt`），再单命令运行
+    .venv/bin/python scripts/gate_delivery.py --manifest data/research-bench/delivery-manifest.json --message-file data/research-bench/.gate-candidate.txt
+    - exit 0（`ALLOW: ...`）才允许 `message send` 原文；exit 1（`DENY`）或 exit 2（`GATE-ERROR`，含 manifest 缺失/损坏）一律**禁止发送**，把该条记入「✅ 执行状态汇总」（gate deny 不中止 run）；deny 后不得改写重试原文，只能丢弃——composer bundle 之外的任何内容（judge 原始 JSON / rationale / 自行拼装的摘要）在结构上不可能拿到 ALLOW。
+    - 允许把多条 authorized line 合并为一条消息发送，但合并后的文本必须作为整体重新过闸（manifest 之外的新组合会被 DENY，此时退回逐条发送）
   - **D4 防御性编排禁令（defense-in-depth，强制）**：本 run 不得以任何方式绕过 prepare/finalize 适配器自行编排 Step 5b：**禁止 `python -c`**（任何内联 Python 代码执行）、**禁止 heredoc**（`<<EOF` / `cat <<` 拼脚本）、**禁止 `ls|grep` / shell glob 自行发现脚本或 case**、**禁止用 shell 重实现 discovery/materialization/adjudication**（包括 `for data/research-bench/*.json` 之类遍历、jq/python 内联重组 blind packet、自行改写 adjudication-state.json）。发现/物化/裁决只能来自上述两个 CLI；运行它们时也不得包裹额外脚本逻辑。
     - **禁止 jq 及任何 shell JSON 解析自查（2026-09-14 #226 事故后强制，最高优先级）**：**禁止用 `jq`（或 `python -c`/`grep`/`sed` 等 shell 手段）解析、校验、抽查 plan / judge-plan.json / 任何 step 产物 JSON 的结构**。plan 的结构正确性已由 prepare CLI 的 exit code + stdout 汇总背书（exit 0 = plan 可直接消费），编排器**无需也无权**自行验证 plan 结构。需要读取 plan 获取 `spawn_task_text` 时，只能使用 OpenClaw 的 `read` 工具逐字读取，禁止经 exec 间接读取或解析。
     - **禁止串链 exec 自查（#226 根因）**：禁止用分号 `;` / `&&` / `||` 把多个命令串成一条 exec 链做自查或组合操作——每条 exec 只运行**单个**命令（2026-09-11 21:30 与 2026-09-14 21:30 两起 run error 均因串链/包装 exec 失败被升级为整个 run 中断）。
