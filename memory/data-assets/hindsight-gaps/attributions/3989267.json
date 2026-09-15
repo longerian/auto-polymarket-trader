@@ -1,0 +1,80 @@
+{
+  "task_id": "2026-09-15-hindsight-3989267-a2",
+  "phase": "hindsight_attribution",
+  "market_id": "3989267",
+  "match": {
+    "fixture": "1. FSV Mainz 05 vs Eintracht Frankfurt",
+    "competition": "Bundesliga 2026/27, Matchday 3",
+    "kickoff_at": "2026-09-12T13:30:00Z",
+    "decision_cutoff_at": "2026-09-12T11:45:00Z",
+    "decision_ranking": ["home", "draw", "away"],
+    "winning_outcome": "away",
+    "final_score": "Mainz 1-3 Frankfurt (Uzun 9', 60', Burkardt 45+1'; Tietz 89' cons.)"
+  },
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Pre-match research correctly identified Mainz as the stronger side by fundamentals (Mainz 4 pts / 5th, unbeaten, only team yet to concede, 5-0 win over HSV; Frankfurt 1 pt / 12th, coming off a 1-4 loss to Augsburg) and the market agreed (~51% implied home win). Post-match data shows an essentially even chance-quality game (xG 2.09 vs 2.10) that Frankfurt won via execution on decisive moments: an early counter-attack goal (9'), Atubolu's penalty save on Amiri at 43' with the score 1-0 (a classic high-leverage variance event, and Hütter himself called the save 'the crucial point'), a stoppage-time second (45+1'), and clinical second-half counters. Frankfurt's back-three tactical switch — the other plausible causal factor — was deliberately withheld until lineup release (~60 min before kickoff, i.e. ~2026-09-12T12:30Z, after the 11:45Z cutoff) and thus was not public information at decision time; even accounting for it, chance quality was even. No material pre-cutoff signal contradicting the home-lean has been identified. Error sample is best attributed to match variance.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Final result Mainz 1-3 Eintracht Frankfurt; Frankfurt goals by Can Uzun (9', 60'), Jonathan Burkardt (45+1'); Mainz consolation by Phillip Tietz (89').",
+      "post_match_source_url": "https://en.eintracht.de/news/auswaertssieg-im-rhein-main-duell-179256",
+      "post_match_source_name": "Eintracht Frankfurt official match report (en.eintracht.de)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T16:30:00Z",
+      "reliability_note": "Club-run official site, first-party match report; consistent with ESPN/Flashscore/Sofascore scorelines."
+    },
+    {
+      "post_match_claim": "xG 2.09 (Mainz) vs 2.10 (Frankfurt); possession 55%-45%; 5 shots on target each — chance quality essentially even, decided by finishing and a penalty save rather than territorial dominance.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401884794/eintracht-frankfurt-mainz",
+      "post_match_source_name": "ESPN match page (team stats)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T15:30:00Z",
+      "reliability_note": "Aggregator xG model; directionally corroborated by match reports describing an open, end-to-end game with chances for both sides."
+    },
+    {
+      "post_match_claim": "Noah Atubolu saved Nadiem Amiri's penalty at 43' with the score 0-1 — Hütter: 'The crucial point was definitely just before the break with the penalty save from Noah Atubolu and the goal from Jonny Burkardt.' Highest-leverage swing moment of the match.",
+      "post_match_source_url": "https://en.eintracht.de/news/ein-wichtiger-sieg-stimmen-nach-dem-spiel-mainz-eintracht-frankfurt-179263",
+      "post_match_source_name": "Eintracht.de 'Stimmen zum Spiel' (post-match reactions)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-12T19:00:00Z",
+      "reliability_note": "Direct quotes from head coach Hütter and sporting board Krösche; club-official transcription of press conference."
+    },
+    {
+      "post_match_claim": "Frankfurt won via quick counter-attacking play: opener came on a break with Burkardt setting up Uzun (9'); Krösche: 'We made fewer mistakes, defended better... sat a bit deeper' — a deliberately deep, counter-oriented game plan rather than domination.",
+      "post_match_source_url": "https://en.eintracht.de/news/auswaertssieg-im-rhein-main-duell-179256",
+      "post_match_source_name": "Eintracht Frankfurt official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T16:30:00Z",
+      "reliability_note": "Official report; tactical framing corroborated by Yahoo/Bulinas presser coverage and NBC/Telemundo highlight commentary."
+    },
+    {
+      "post_match_claim": "Hütter made a surprise tactical switch to a back three (3-4-1-2) for this game after the 1-4 Augsburg defeat, benching Ebnoutalib for Burkardt; switch confirmed publicly only at lineup release, and Hütter framed it as a match-specific solution ('This back three brought us this victory today.').",
+      "post_match_source_url": "https://sports.yahoo.com/articles/eintracht-frankfurt-adi-h-tter-215000167.html",
+      "post_match_source_name": "Yahoo Sports (Hütter post-match presser: 'tactical rethink')",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-09-12T21:50:00Z",
+      "reliability_note": "Direct presser quotes; bundesliga.com confirmed lineups publish ~60 min pre-kickoff (~12:30Z), i.e. after the 11:45Z decision cutoff — this signal was NOT public at decision time."
+    },
+    {
+      "post_match_claim": "Pre-match fundamentals at decision time favored Mainz (consistent with original research): Mainz 4 pts/5th, unbeaten, only team yet to concede after 5-0 win vs HSV; Frankfurt 1 pt/12th after 1-4 loss at Augsburg; H2H last meeting won by Mainz 2-1.",
+      "post_match_source_url": "https://sports.yahoo.com/articles/preview-mainz-vs-eintracht-frankfurt-161500009.html",
+      "post_match_source_name": "Yahoo Sports / Playmakerstats preview (pre-match, part of original evidence set)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-11T16:15:00Z",
+      "reliability_note": "Published 2026-09-11, before cutoff (2026-09-12T11:45:00Z); overlaps and corroborates the original T2 evidence (eintracht.de preview, bulinews, yahoo, sportskeeda)."
+    },
+    {
+      "post_match_claim": "Availability picture pre-cutoff was materially as researched: Frankfurt without Knauff (hamstring), Collins (back), Ngankam (muscle); Mainz without Nebel, Widmer, Zentner, Martel, Silas, Kohr — no unexpected late absences that research missed.",
+      "post_match_source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/3/1-fsv-mainz-05-vs-eintracht-frankfurt/liveticker",
+      "post_match_source_name": "bundesliga.com official matchday page (absence lists)",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T11:00:00Z",
+      "reliability_note": "League-official absence list, published matchday morning before cutoff; matches Yahoo preview injury lists — no research gap on availability."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "notes": [
+    "missing_signal_candidates empty by contract (attribution_class != research_gap).",
+    "Fail-closed check performed on the only borderline pre-cutoff candidates: Hütter's back-three plan and Burkardt-over-Ebnoutalib choice had no pre-cutoff public publication found (lineup release ~12:30Z > 11:45Z cutoff; pre-match presser quotes did not disclose the formation switch) → not eligible as missing signals, folded into match_variance / late-info rationale.",
+    "Two borderline considerations and why they were rejected as research_gap: (1) Atubolu penalty-saving reputation (eintracht.de analysis calls him 'Rekordelfmeterhalter') — a keeper trait, not a pre-cutoff signal of match outcome direction, and penalty award itself is chance; (2) Frankfurt's 11-0 DFB-Pokal win suggesting attacking quality — already visible in and consistent with original evidence framing, and did not predict league form (1 pt from 2 games pre-matchday)."
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-09-14T13:00:00Z",
-  "note": "2026-09-14 run: drained 3 old pending (Atalanta-Cagliari, Chelsea-Hull, Strasbourg-Monaco, all execution_of_known_risk); appended 3 new error markets from 9/13 batch (Celta-Málaga, Le Mans-Lens, Sassuolo-Juventus); pending 9.",
+  "updated_at": "2026-09-15T15:45:00Z",
+  "note": "2026-09-15 run: drained 3 old pending via k3 specialist delegation — Mainz-Frankfurt & Crystal Palace-Ipswich = match_variance; Aston Villa-Forest = research_gap (3 verified missing signals, 1 post-mortem obs); no new error markets today (Como-Parma, Villarreal-Betis both hit). Pending 6.",
   "analyzed": [
     {
       "market_id": "3621992",
@@ -232,24 +232,27 @@
       "date": "2026-09-12",
       "class": "execution_of_known_risk",
       "note": "pick away 0.50; 1-1 (RMC Sport https://rmcsport.bfmtv.com/football/ligue-1/direct-strasbourg-monaco-suivez-le-match-de-la-4e-journee-de-ligue-1-en-live_LS-202609120217, beIN highlights 12/09/2026). Sané csc 52', Brunner 71' eq; Monaco back atop Ligue 1. Pre-match contrary_case explicitly scripted Strasbourg home strength (beat Lens at Meinau, 4-0 at Marseille), Monaco narrow away wins vs high-scoring hosts, 'upset or a high-scoring draw is entirely plausible' -> known risk landed; no missing signal"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "3989267",
       "match": "Mainz vs Frankfurt",
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "class": "match_variance"
     },
     {
       "market_id": "3989288",
       "match": "Crystal Palace vs Ipswich",
-      "date": "2026-09-12"
+      "date": "2026-09-12",
+      "class": "match_variance"
     },
     {
       "market_id": "3989310",
       "match": "Aston Villa vs Nottingham Forest",
-      "date": "2026-09-12"
-    },
+      "date": "2026-09-12",
+      "class": "research_gap"
+    }
+  ],
+  "pending": [
     {
       "market_id": "3989324",
       "match": "Köln vs Werder Bremen",

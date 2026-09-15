@@ -1,0 +1,73 @@
+{
+  "task_id": "2026-09-15-hindsight-3989288-a3",
+  "market_id": "3989288",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Decision-time ranking (top=home) was consistent with market pricing (Palace ~-0.5 favorite per Yahoo/Athlon pre-match odds). The decisive driver of the away win was an in-match event: Axel Disasi's 34th-minute red card at 1-1, reducing Palace to 10 men for ~60 minutes. Palace still led 1-0 and levelled 2-2 despite the disadvantage; Ipswich's winner came in the 90th minute (Flemming). Pre-match knowable factors (Mateta/Sarr/Riad injuries, Doucouré return, Sage reverting from cup rotation) were all publicly reported before kickoff and covered in the original Sports Mole evidence, so no research gap is established. Red-card timing/occurrence is not credibly predictable pre-match; no execution-of-known-risk signal identified in the original artifact.",
+  "winning_outcome": "away",
+  "final_score": "Crystal Palace 2-3 Ipswich Town",
+  "decision_cutoff_at": "2026-09-12T12:32:00Z",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Crystal Palace 2-3 Ipswich Town: Palace fell to a late 3-2 defeat after playing the majority of the game with ten men; goals Khalaili 14', Emersonn 23', Disasi red card 34', Davis 45', Strand Larsen 75', Flemming 90' winner.",
+      "post_match_source_url": "https://www.cpfc.co.uk/news/match-reports/match-report-highlights-palace-ipswich-september-2026",
+      "post_match_source_name": "cpfc.co.uk official match report",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-09-12T17:30:00+01:00",
+      "reliability_note": "First-party official club report, full timeline confirmed; published_at approximate (evening of match)."
+    },
+    {
+      "post_match_claim": "Match turned on Disasi's 34th-minute red card (serious foul play, referee Chris Kavanagh); Ipswich beat 10-man Palace with a 90th-minute Flemming winner.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401879281/ipswich-town-crystal-palace",
+      "post_match_source_name": "ESPN match report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T17:30:00Z",
+      "reliability_note": "Corroborated by Fox Sports play-by-play (34' Disasi red) and BBC Sport highlights; high reliability. published_at approximate (match evening, full-time ~16:50 UTC)."
+    },
+    {
+      "post_match_claim": "Ipswich recorded their first away win of the season, coming from behind; Leif Davis contributed a goal (45') and an assist (23' Emersonn header).",
+      "post_match_source_url": "https://www.foxsports.com/soccer/premier-league-crystal-palace-vs-ipswich-town-sep-12-2026-game-boxscore-891100",
+      "post_match_source_name": "Fox Sports box score / play-by-play",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T17:30:00Z",
+      "reliability_note": "Structured play-by-play; goal/assist/red-card timeline consistent with official club report. published_at approximate (match evening)."
+    },
+    {
+      "post_match_claim": "Flemming's late strike (his first Ipswich goal) earned the win over 10-man Palace; BBC highlights frame the result as entirely red-card-dependent.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/videos/c7504wz4xgxo",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T17:30:00Z",
+      "reliability_note": "BBC headline explicitly centers the red card and late winner. published_at approximate (match evening)."
+    },
+    {
+      "post_match_claim": "Palace lineup was near full strength available: Benitez; Ahanor, Disasi, Richards; Khalaili, Timber, Wharton, Mitchell; Kamada, Pino; Strand Larsen — Sage reverted from cup rotation as expected; Riad/Mateta/Sarr absent through injury as pre-announced.",
+      "post_match_source_url": "https://sports.yahoo.com/articles/crystal-palace-vs-ipswich-lineups-124500848.html",
+      "post_match_source_name": "Yahoo Sports / Athlon Sports lineups",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T14:30:00Z",
+      "reliability_note": "Confirmed lineups; no surprise rotation beyond known absences. Published at kickoff (article states 'originally published by Athlon Sports on Sep 12, 2026')."
+    }
+  ],
+  "missing_signal_candidates": [],
+  "pre_match_reverse_check": [
+    {
+      "claim_checked": "Palace injuries (Riad knee, Mateta thigh, Sarr groin) and Doucouré possible return were known pre-match.",
+      "pre_match_source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-ipswich-prediction-team-news-lineups_604830.html",
+      "pre_match_published_at": "2026-09-11T00:00:00+01:00",
+      "decision_cutoff_at": "2026-09-12T12:32:00Z",
+      "evidence_diff_class": "观察",
+      "original_evidence_ref": "sportsmole (original evidence[] item)",
+      "note": "Sports Mole preview was already in the original research evidence; injury/rotation facts were observed, not missed."
+    },
+    {
+      "claim_checked": "Market had Palace as favorite (CRY -0.5, O/U 2.5), consistent with home-top ranking; no mispriced-direction signal.",
+      "pre_match_source_url": "https://sports.yahoo.com/soccer/premier-league/ipswich-town-crystal-palace-13595871",
+      "pre_match_source_name": "Yahoo Sports pre-match odds",
+      "pre_match_published_at": "2026-09-12T13:59:58Z",
+      "decision_cutoff_at": "2026-09-12T12:32:00Z",
+      "evidence_diff_class": "观察",
+      "original_evidence_ref": "espn (original evidence[] item; ESPN preview/odds family)",
+      "note": "Odds snapshot timestamped at page generation before kickoff; directionally consistent with decision. No pre-match source contradicted the home-lean."
+    }
+  ]
+}

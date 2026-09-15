@@ -1,0 +1,117 @@
+{
+  "task_id": "2026-09-15-hindsight-3989310-a5",
+  "phase": "hindsight_attribution",
+  "generated_at": "2026-09-15T23:17:00+08:00",
+  "market_id": "3989310",
+  "match": "Aston Villa FC vs Nottingham Forest FC, Premier League 2026-09-12 (kickoff 14:00 UTC)",
+  "decision": {
+    "ranking": ["home", "away", "draw"],
+    "top": "home",
+    "decision_cutoff_at": "2026-09-12T12:24:00Z",
+    "actual_winning_outcome": "away"
+  },
+  "attribution_class": "research_gap",
+  "attribution_rationale": "决策把主队维拉排第一，但赛前公开可用、且部分已存在于原 evidence 生态（sportsmole 等预览站必然含近况表）的核心信号——维拉联赛 4 轮不胜、仅 1 分、联赛 0 进攻产出（xG 联赛第 19）、夏窗大规模卖人重建、以及周中欧冠客战 Club Brugge 的体能/轮换负荷——均指向主队不应为 top pick。这些信号未被有效吸收进排序（被淹没或未查），构成 research_gap；排第二的 away 恰为实际结果。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "最终比分 Aston Villa 1-2 Nottingham Forest；Forest 客胜取赛季联赛首胜（也是新帅 Oliver Glasner 任内首胜）。",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401879284",
+      "post_match_source_name": "ESPN match report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T17:00:00+00:00",
+      "reliability_note": "主流专业媒体赛报，比分与叙述一致；发布时间为赛后当日（精确分钟未捕获，日期级确定）。"
+    },
+    {
+      "post_match_claim": "进球顺序：Liam Delap 下半场开场约45秒破门（加盟后首球）；维拉替补 Alysson 扳平（维拉本赛季联赛首球）；Igor Jesus 第88分钟替补绝杀。",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401879284",
+      "post_match_source_name": "ESPN match report",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T17:00:00+00:00",
+      "reliability_note": "与 NBC 集锦字幕及 Forest 官方 YouTube 集锦相互印证（https://www.youtube.com/watch?v=8nOo9fx8R9c）。"
+    },
+    {
+      "post_match_claim": "维拉联赛 4 轮不胜（0胜1平3负，1分，净胜球-6），跌入降级区附近；联赛进球直到本场才由替补 Alysson 打开账户——赛前联赛 0 进球。",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401879284",
+      "post_match_source_name": "ESPN match report / 积分榜数据",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-09-12T17:00:00+00:00",
+      "reliability_note": "ESPN 赛后积分榜（GP4 W0 D1 L3 GF1 GA7）直接可查；该状态为赛前已知事实而非赛后新信息。"
+    },
+    {
+      "post_match_claim": "维拉夏窗动荡：多名核心球员被出售，Emery 处于重建期，球队状态起步缓慢。",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401879284",
+      "post_match_source_name": "ESPN match report（引述赛季背景）",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T17:00:00+00:00",
+      "reliability_note": "赛季背景性事实，赛前即广泛公开（CBS 赛前报道亦引 Glasner 'They have replaced a lot of the attacking players'）。"
+    },
+    {
+      "post_match_claim": "维拉周中（9月8日）欧冠客场 3-2 Club Brugge，本场体能负荷大；比赛末段维拉因伤减员至10人（Ian Maatsen 类伤病），88分钟被绝杀与末段体能崩塌相关。",
+      "post_match_source_url": "https://www.youtube.com/watch?v=ZlKJpot0SLY",
+      "post_match_source_name": "NBC Sports Premier League Highlights（转播解说）",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-09-12T18:00:00+00:00",
+      "reliability_note": "解说明确提及 'playing against 10 men after an injury'；欧冠周中赛程为赛前已知。发布时间日期级确定。"
+    },
+    {
+      "post_match_claim": "Forest 新帅 Oliver Glasner 赛前从未输给 Emery 的维拉（执教 Palace 期间 P5 W3 D2），Forest 具备对 Emery 体系的对位优势。",
+      "post_match_source_url": "https://www.cbssports.com/soccer/news/villa-seek-first-premier-league-win-against-forest",
+      "post_match_source_name": "CBS Sports 赛前前瞻",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-09-12T17:00:00+00:00",
+      "reliability_note": "前瞻为赛前发布（含 Emery/Glasner 周五发布会引语）；该 H2H 数据赛前已公开。此处发布时间按开球前保守记录。"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "维拉联赛 4 轮不胜（0胜1平3负，1分，净胜球-6），跌入降级区附近；联赛进球直到本场才由替补 Alysson 打开账户——赛前联赛 0 进球。",
+      "related_post_match_claim": "维拉联赛4轮不胜、仅1分、赛前联赛0进球，进攻端 xG 联赛第19（2.6）、对方禁区触球第18——主队基本面显著弱于'主场优先'直觉。",
+      "pre_match_source_url": "https://www.cbssports.com/soccer/news/villa-seek-first-premier-league-win-against-forest",
+      "pre_match_source_name": "CBS Sports 赛前前瞻（'snap a three-match winless skid'、'first Premier League goal of the season'）",
+      "pre_match_published_at": "2026-09-11T23:59:00+00:00",
+      "decision_cutoff_at": "2026-09-12T12:24:00+00:00",
+      "evidence_diff_class": "被淹没",
+      "original_evidence_ref": "sportsmole 预览（原 evidence 集内）含双方近况表（Aston Villa PL form L/L/D…类），信号存在于源内但未转化为降低 home 排序的权重",
+      "reliability_note": "发布时间为保守上界（周五赛前发布，精确分钟未捕获，确定早于 cutoff）；维拉 1分/0联赛进球/xG第19 亦可由赛前积分榜与 FBref 类数据独立复核。"
+    },
+    {
+      "post_match_claim": "维拉周中（9月8日）欧冠客场 3-2 Club Brugge，本场体能负荷大；比赛末段维拉因伤减员至10人（Ian Maatsen 类伤病），88分钟被绝杀与末段体能崩塌相关。",
+      "related_post_match_claim": "维拉周中欧冠客战 Club Brugge（9/8，3-2），周六午场背靠背出场，末段10人作战被88分钟绝杀——轮换/疲劳是客胜形成路径。",
+      "pre_match_source_url": "https://www.espn.com/soccer/story/_/id/49872374/unai-emery-hails-big-step-forward-aston-villa-triumph-club-brugge",
+      "pre_match_source_name": "ESPN：Emery 谈欧冠客胜（周中赛程公开事实）",
+      "pre_match_published_at": "2026-09-08T23:59:00+00:00",
+      "decision_cutoff_at": "2026-09-12T12:24:00+00:00",
+      "evidence_diff_class": "被淹没",
+      "original_evidence_ref": "sportsmole/espn 类预览通常提及周中欧战，但未作为体能/轮换折扣进入排序",
+      "reliability_note": "欧冠比赛日 2026-09-08 为确定性事实，任何报道时间均远早于 cutoff。"
+    },
+    {
+      "post_match_claim": "Forest 新帅 Oliver Glasner 赛前从未输给 Emery 的维拉（执教 Palace 期间 P5 W3 D2），Forest 具备对 Emery 体系的对位优势。",
+      "related_post_match_claim": "Glasner 对 Emery 的维拉历史不败（P5 W3 D2，对其执教球队最多场次不败的对手之一）。",
+      "pre_match_source_url": "https://www.cbssports.com/soccer/news/villa-seek-first-premier-league-win-against-forest",
+      "pre_match_source_name": "CBS Sports 赛前前瞻（含双方教练发布会）",
+      "pre_match_published_at": "2026-09-11T23:59:00+00:00",
+      "decision_cutoff_at": "2026-09-12T12:24:00+00:00",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "原 evidence（sportsgambler/espn/mightytips/sportsmole/sportskeeda）中未见该教练对位 H2H 信号进入排序",
+      "reliability_note": "发布时间为保守上界；H2H 数据亦可由赛前 FBref/Opta 类来源独立复核。"
+    }
+  ],
+  "post_mortem_observations": [
+    {
+      "post_match_claim": "维拉夏窗动荡：多名核心球员被出售，Emery 处于重建期，球队状态起步缓慢。",
+      "observation": "维拉夏窗大量出售核心、攻击线整体换血重建（Glasner：'replaced a lot of the attacking players'），磨合期稳定性差；sportsmole 预览含阵容/转会背景，但'重建期→主队仍排第一'之间的张力未被显式评估。",
+      "pre_match_source_url": "https://www.cbssports.com/soccer/news/villa-seek-first-premier-league-win-against-forest",
+      "pre_match_published_at": "2026-09-11T23:59:00+00:00",
+      "decision_cutoff_at": "2026-09-12T12:24:00+00:00",
+      "original_evidence_ref": "sportsmole 预览含阵容/转会背景，但'重建期→主队仍排第一'之间的张力未被显式评估",
+      "reliability_note": "发布会引语为周五发布，早于 cutoff；属可观察但未被规则化的信号，仅供复盘参考，不计入 missing_signal_candidates。"
+    }
+  ],
+  "non_candidates": [
+    {
+      "note": "首发名单/具体替补安排（Alysson、Igor Jesus 替补出场并进球）——官方首发约 kickoff 前1小时（~13:00 UTC）公布，晚于 cutoff 12:24 UTC，属 post_decision_information，不构成 research_gap。",
+      "class": "post_decision_information"
+    }
+  ]
+}
