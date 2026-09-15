@@ -47,7 +47,31 @@ minimum lookup/audit columns (task id, invocation id, schema
 name/version/hash, checked and recorded times), and the canonical
 complete payload. It carries strict digest and integer checks and no
 foreign key to the Candidate or Job tables: it is pre-cutover
-cognitive evidence, not domain state.
+cognitive evidence, not domain state. Schema v8
+(``agent-artifact-publications-v1``) adds the V3-03C2b publication
+pair: the ``agent_publication_intents`` append-only ledger (the
+opaque derived publication id as exact primary key, the unique
+idempotency key as the replay edge, the lowercase SHA-256 semantic
+fingerprint, the receipt binding, the exact intent schema version,
+the selected output ref/hash, the case-folded canonical root
+identity, the exact resolved root binding, the root directory's own
+filesystem identity (device and inode as canonical bounded lowercase
+hex), the unique canonical
+target identity, the 128-bit lowercase nonce, and the
+canonical complete payload) plus the one-to-one append-only
+``agent_publication_commits`` ledger (publication state is derived by
+commit-row existence, never by overwriting PREPARED evidence) binding
+the intent fingerprint, the receipt binding, the selected output, the
+root/target identities, the nonnegative target byte count, and the
+exact post-publication filesystem identity (device and inode, stored
+as canonical bounded lowercase hex because Windows volume serials are
+unsigned 64-bit values outside SQLite's signed INTEGER range).
+Unique edges cover the idempotency key, the
+``(receipt_id, selected_output_ref)`` output claim, the canonical
+target identity, and exactly one commit per publication; CHECK
+constraints fence the exact versions, strict lowercase digests, and
+nonnegative exact integers. Intents reference the C2a receipt and
+commits reference intents; neither references Candidate or Job.
 A
 fresh store initializes the cumulative
 schema and every exact ledger row in one transaction; an exact older
@@ -85,7 +109,7 @@ V3_APPLICATION_ID = 0x56334331
 
 #: Current V3 store schema version. Bump only together with a new
 #: ledger entry; a store whose ledger is newer than this is rejected.
-V3_SCHEMA_VERSION = 7
+V3_SCHEMA_VERSION = 8
 
 V3_MIGRATION_V1 = (1, "candidate-store-v1")
 V3_MIGRATION_V2 = (2, "job-store-v1")
@@ -94,6 +118,7 @@ V3_MIGRATION_V4 = (4, "job-lease-renewal-v1")
 V3_MIGRATION_V5 = (5, "job-expired-lease-reclaim-v1")
 V3_MIGRATION_V6 = (6, "job-deadline-due-selection-v1")
 V3_MIGRATION_V7 = (7, "agent-acceptance-receipts-v1")
+V3_MIGRATION_V8 = (8, "agent-artifact-publications-v1")
 
 #: The exact complete ledger history a current-version store must show.
 V3_LEDGER_HISTORY = (
@@ -104,6 +129,7 @@ V3_LEDGER_HISTORY = (
     V3_MIGRATION_V5,
     V3_MIGRATION_V6,
     V3_MIGRATION_V7,
+    V3_MIGRATION_V8,
 )
 
 #: Tables introduced by each ledger version, in order. The v4 and v5
@@ -125,6 +151,7 @@ V3_VERSION_TABLES: dict[int, frozenset[str]] = {
     5: frozenset(),
     6: frozenset({"job_due_selections"}),
     7: frozenset({"agent_acceptance_receipts"}),
+    8: frozenset({"agent_publication_intents", "agent_publication_commits"}),
 }
 
 #: The V3 store's own migration ledger table.
@@ -287,6 +314,44 @@ REQUIRED_TABLE_COLUMNS: dict[str, frozenset[str]] = {
             "payload_json",
         }
     ),
+    "agent_publication_intents": frozenset(
+        {
+            "publication_id",
+            "idempotency_key",
+            "semantic_fingerprint",
+            "receipt_id",
+            "receipt_fingerprint",
+            "intent_schema_version",
+            "selected_output_ref",
+            "selected_output_sha256",
+            "root_identity",
+            "resolved_root",
+            "root_device",
+            "root_inode",
+            "target_identity",
+            "nonce",
+            "prepared_at",
+            "payload_json",
+        }
+    ),
+    "agent_publication_commits": frozenset(
+        {
+            "publication_id",
+            "commit_schema_version",
+            "intent_fingerprint",
+            "receipt_id",
+            "receipt_fingerprint",
+            "selected_output_ref",
+            "selected_output_sha256",
+            "root_identity",
+            "target_identity",
+            "target_bytes",
+            "target_device",
+            "target_inode",
+            "committed_at",
+            "payload_json",
+        }
+    ),
 }
 
 #: Unique key shapes that the repository's concurrency and idempotency
@@ -316,6 +381,19 @@ REQUIRED_UNIQUE_INDEXES: dict[str, tuple[tuple[str, ...], ...]] = {
     # is deliberately not unique because distinct explicit keys may
     # intentionally record the same semantics.
     "agent_acceptance_receipts": (("idempotency_key",),),
+    # The publication key is the replay edge; the canonical target
+    # identity makes one target claimable by exactly one intent; the
+    # (receipt_id, selected_output_ref) pair makes one accepted output
+    # publishable to exactly one intent, so no second key can redirect
+    # one accepted output to another target.
+    "agent_publication_intents": (
+        ("idempotency_key",),
+        ("target_identity",),
+        ("receipt_id", "selected_output_ref"),
+    ),
+    # One commit row per publication: the primary key alone is the
+    # one-to-one edge; no second unique key is required or declared.
+    "agent_publication_commits": (),
 }
 
 #: Non-unique lookup indexes the declared schema requires. Validated by
@@ -343,6 +421,8 @@ REQUIRED_PRIMARY_KEYS: dict[str, tuple[str, ...]] = {
     "job_transition_events": ("id",),
     "job_due_selections": ("id",),
     "agent_acceptance_receipts": ("receipt_id",),
+    "agent_publication_intents": ("publication_id",),
+    "agent_publication_commits": ("publication_id",),
 }
 
 #: Foreign-key edges the repository's integrity guarantees rely on:
@@ -356,6 +436,15 @@ REQUIRED_FOREIGN_KEYS: dict[str, tuple[tuple[str, str, str], ...]] = {
     "legacy_imports": (("candidate_id", "candidates", "candidate_id"),),
     "job_transition_events": (("job_id", "jobs", "job_id"),),
     "job_due_selections": (("event_id", "job_transition_events", "id"),),
+    # A publication intent must reference a committed C2a receipt and
+    # a commit row must reference the intent it completes; neither
+    # table carries a Candidate or Job reference.
+    "agent_publication_intents": (
+        ("receipt_id", "agent_acceptance_receipts", "receipt_id"),
+    ),
+    "agent_publication_commits": (
+        ("publication_id", "agent_publication_intents", "publication_id"),
+    ),
 }
 
 
@@ -596,6 +685,123 @@ def _agent_acceptance_receipts_ddl_statements() -> tuple[str, ...]:
     )
 
 
+def _agent_publications_ddl_statements() -> tuple[str, ...]:
+    """The schema-v8 statements: the intent/commit publication pair.
+
+    The intent ledger freezes one PREPARED immutable publication
+    intent: the opaque derived publication id (exact primary key), the
+    unique idempotency key that is the replay edge, the lowercase
+    SHA-256 semantic fingerprint, the receipt binding (foreign-keyed
+    to the C2a receipt ledger), the exact intent schema version, the
+    selected output ref/hash, the case-folded canonical root identity,
+    the exact resolved root binding plus the root directory's own
+    filesystem identity (device and inode, stored as canonical
+    bounded lowercase hex because Windows volume serials are unsigned
+    64-bit values outside SQLite's signed INTEGER range — a same-path
+    replacement directory can never complete another root's PREPARED
+    intent), the globally unique canonical target identity, the 128-bit
+    lowercase nonce, the exact UTC prepared time, and the canonical
+    complete payload. The commit ledger is the append-only one-to-one
+    completion row: publication state is derived by commit-row
+    existence, never by an update that would overwrite PREPARED
+    evidence. CHECK constraints are the write-path half of the
+    fail-closed guarantee (exact versions, strict lowercase digests,
+    nonnegative exact integers); payload content is revalidated
+    strictly at read time by the C2b codec, never normalized or
+    repaired here. Neither table references Candidate or Job.
+    """
+    return (
+        """
+        CREATE TABLE agent_publication_intents (
+          publication_id TEXT PRIMARY KEY,
+          idempotency_key TEXT NOT NULL UNIQUE,
+          semantic_fingerprint TEXT NOT NULL CHECK (
+            length(semantic_fingerprint) = 64
+            AND semantic_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          receipt_id TEXT NOT NULL REFERENCES
+            agent_acceptance_receipts(receipt_id),
+          receipt_fingerprint TEXT NOT NULL CHECK (
+            length(receipt_fingerprint) = 64
+            AND receipt_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          intent_schema_version INTEGER NOT NULL CHECK (
+            typeof(intent_schema_version) = 'integer'
+            AND intent_schema_version = 1
+          ),
+          selected_output_ref TEXT NOT NULL CHECK (
+            length(selected_output_ref) > 0
+            AND length(selected_output_ref) <= 256
+          ),
+          selected_output_sha256 TEXT NOT NULL CHECK (
+            length(selected_output_sha256) = 64
+            AND selected_output_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          root_identity TEXT NOT NULL,
+          resolved_root TEXT NOT NULL,
+          root_device TEXT NOT NULL CHECK (
+            length(root_device) BETWEEN 1 AND 16
+            AND root_device NOT GLOB '*[^0-9a-f]*'
+          ),
+          root_inode TEXT NOT NULL CHECK (
+            length(root_inode) BETWEEN 1 AND 16
+            AND root_inode NOT GLOB '*[^0-9a-f]*'
+          ),
+          target_identity TEXT NOT NULL UNIQUE,
+          nonce TEXT NOT NULL CHECK (
+            length(nonce) = 32
+            AND nonce NOT GLOB '*[^0-9a-f]*'
+          ),
+          prepared_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL,
+          UNIQUE (receipt_id, selected_output_ref)
+        )
+        """,
+        """
+        CREATE TABLE agent_publication_commits (
+          publication_id TEXT PRIMARY KEY REFERENCES
+            agent_publication_intents(publication_id),
+          commit_schema_version INTEGER NOT NULL CHECK (
+            typeof(commit_schema_version) = 'integer'
+            AND commit_schema_version = 1
+          ),
+          intent_fingerprint TEXT NOT NULL CHECK (
+            length(intent_fingerprint) = 64
+            AND intent_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          receipt_id TEXT NOT NULL,
+          receipt_fingerprint TEXT NOT NULL CHECK (
+            length(receipt_fingerprint) = 64
+            AND receipt_fingerprint NOT GLOB '*[^0-9a-f]*'
+          ),
+          selected_output_ref TEXT NOT NULL CHECK (
+            length(selected_output_ref) > 0
+            AND length(selected_output_ref) <= 256
+          ),
+          selected_output_sha256 TEXT NOT NULL CHECK (
+            length(selected_output_sha256) = 64
+            AND selected_output_sha256 NOT GLOB '*[^0-9a-f]*'
+          ),
+          root_identity TEXT NOT NULL,
+          target_identity TEXT NOT NULL,
+          target_bytes INTEGER NOT NULL CHECK (
+            typeof(target_bytes) = 'integer' AND target_bytes >= 0
+          ),
+          target_device TEXT NOT NULL CHECK (
+            length(target_device) BETWEEN 1 AND 16
+            AND target_device NOT GLOB '*[^0-9a-f]*'
+          ),
+          target_inode TEXT NOT NULL CHECK (
+            length(target_inode) BETWEEN 1 AND 16
+            AND target_inode NOT GLOB '*[^0-9a-f]*'
+          ),
+          committed_at TEXT NOT NULL,
+          payload_json TEXT NOT NULL
+        )
+        """,
+    )
+
+
 def _ddl_statements() -> tuple[str, ...]:
     states = _state_values()
     return (
@@ -695,6 +901,7 @@ def _ddl_statements() -> tuple[str, ...]:
         *_job_transition_events_ddl_statements(),
         *_job_due_selections_ddl_statements(),
         *_agent_acceptance_receipts_ddl_statements(),
+        *_agent_publications_ddl_statements(),
     )
 
 
@@ -709,7 +916,8 @@ def initialize_store(conn: sqlite3.Connection) -> None:
     A fresh store initializes every generation through the current
     version — candidate tables, the ``jobs`` table, the
     ``job_transition_events`` and ``job_due_selections`` ledgers, the
-    ``agent_acceptance_receipts`` ledger, and one ledger row per
+    ``agent_acceptance_receipts`` ledger, the ``agent_publication_intents``
+    and ``agent_publication_commits`` pair, and one ledger row per
     applied migration — inside one transaction.
     """
     conn.execute("BEGIN IMMEDIATE")
@@ -743,12 +951,13 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
     Each registered generation upgrade runs as its own exact
     ``BEGIN IMMEDIATE`` transaction with the DDL and its ledger row
     committing together, so an exact v1 store walks v1 -> v2 -> v3 ->
-    v4 -> v5 -> v6 -> v7, an exact v2 store upgrades straight through
-    to v7, an exact v3 store gains the v4/v5 capability-marker ledger
-    rows and the v6 and v7 ledgers, an exact v4 store gains v5, v6,
-    and v7, an exact v5 store gains v6 and v7, and an exact v6 store
-    gains only the v7 acceptance-receipt ledger; existing candidate,
-    event, import, and job rows are preserved byte-for-byte. Before any
+    v4 -> v5 -> v6 -> v7 -> v8, an exact v2 store upgrades straight
+    through to v8, an exact v3 store gains the v4/v5 capability-marker
+    ledger rows and the v6, v7 and v8 ledgers, an exact v4 store gains
+    v5, v6, v7 and v8, an exact v5 store gains v6, v7 and v8, an exact
+    v6 store gains the v7 and v8 ledgers, and an exact v7 store gains
+    only the v8 publication pair; existing candidate, event, import,
+    job, and receipt rows are preserved byte-for-byte. Before any
     lower migration writes, the ledger prefix is preflighted against
     every later registered generation's tables: a store already
     carrying a table its ledger has not reached is rejected with the
@@ -803,6 +1012,17 @@ def upgrade_store(conn: sqlite3.Connection) -> None:
         V3_MIGRATION_V6,
     ]:
         _upgrade_v6_to_v7(conn)
+        recorded = _ledger_rows(conn)
+    if recorded == [
+        V3_MIGRATION_V1,
+        V3_MIGRATION_V2,
+        V3_MIGRATION_V3,
+        V3_MIGRATION_V4,
+        V3_MIGRATION_V5,
+        V3_MIGRATION_V6,
+        V3_MIGRATION_V7,
+    ]:
+        _upgrade_v7_to_v8(conn)
     # Whether migrations ran or the ledger was already current, only
     # an exact current-version store may remain standing.
     validate_existing_store(conn)
@@ -892,6 +1112,27 @@ def _upgrade_v6_to_v7(conn: sqlite3.Connection) -> None:
         validate_prior=_validate_v6_identity,
         ddl=_agent_acceptance_receipts_ddl_statements(),
         ledger_row=V3_MIGRATION_V7,
+    )
+
+
+def _upgrade_v7_to_v8(conn: sqlite3.Connection) -> None:
+    # The V3-03C2b immutable-publication generation: the two new
+    # append-only tables and the ledger row, committed atomically
+    # together.
+    _apply_registered_migration(
+        conn,
+        prior_history=(
+            V3_MIGRATION_V1,
+            V3_MIGRATION_V2,
+            V3_MIGRATION_V3,
+            V3_MIGRATION_V4,
+            V3_MIGRATION_V5,
+            V3_MIGRATION_V6,
+            V3_MIGRATION_V7,
+        ),
+        validate_prior=_validate_v7_identity,
+        ddl=_agent_publications_ddl_statements(),
+        ledger_row=V3_MIGRATION_V8,
     )
 
 
@@ -1036,6 +1277,20 @@ def _validate_v6_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
     _validate_unique_indexes(conn, scope=v6_scope)
     _validate_lookup_indexes(conn, scope=v6_scope)
     _validate_foreign_keys(conn, scope=v6_scope)
+
+
+def _validate_v7_identity(conn: sqlite3.Connection, tables: set[str]) -> None:
+    """Validate the exact v7 store shape, the ledger table included.
+
+    The v8 immutable-publication upgrade re-proves this exact shape
+    under the write lock before the new tables and ledger row commit.
+    """
+    v7_scope = _tables_through(7) | {V3_LEDGER_TABLE}
+    _validate_table_shapes(conn, tables, scope=v7_scope)
+    _validate_primary_keys(conn, scope=v7_scope)
+    _validate_unique_indexes(conn, scope=v7_scope)
+    _validate_lookup_indexes(conn, scope=v7_scope)
+    _validate_foreign_keys(conn, scope=v7_scope)
 
 
 def validate_existing_store(conn: sqlite3.Connection) -> None:

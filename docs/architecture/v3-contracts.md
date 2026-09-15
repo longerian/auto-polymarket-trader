@@ -1445,6 +1445,33 @@ filesystem operation, publishes no authoritative research artifact, and grants
 no Candidate, DomainJob, scheduling, retry, research/trade eligibility, approval,
 execution, or capital authority.
 
+### V3-03C2b immutable filesystem publication boundary
+
+V3-03C2b consumes only a same-store committed C2a receipt and adds the separate
+filesystem authority that C2a intentionally omitted. One immutable intent binds
+the complete ordered receipt output/source set, one selected output, one
+controlled-root target and exact replay semantics. SQLite commits that PREPARED
+intent before any protocol file is created. The repository then reopens and
+hashes every current staging source, writes and fsyncs an intent-owned temporary
+snapshot, publishes it through a no-replace same-filesystem hard link, proves
+the target is the exact same filesystem object and bytes, and only then appends
+a separate COMMITTED row.
+
+Recovery uses only the committed C2a receipt, persisted intent and current
+filesystem facts. A target is recoverable before COMMITTED only when the
+intent-owned marker/snapshot proves ownership and the complete source set and
+target still match; equal bytes without ownership are never adopted. Targets
+are never overwritten, repaired, deleted, quarantined or renamed away. Source,
+target and temporary paths are confined to an explicit isolated root with
+portable canonical path rules and symlink/junction/reparse/non-regular-file
+fencing. SQLite/filesystem ACID is never claimed.
+
+The authoritative contract, crash matrix, generation-8 migration, compatibility,
+rollback and acceptance tests are in
+`v3-03c2b-immutable-publication-plan.md`. COMMITTED remains pre-cutover cognitive
+artifact evidence only and grants no Candidate, DomainJob, research/trade,
+scheduling, approval, execution or capital authority.
+
 ## Product Control API
 
 Queries include system status, candidate list/detail/explanation, jobs, runtime

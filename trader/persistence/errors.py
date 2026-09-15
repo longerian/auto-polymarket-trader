@@ -2,12 +2,16 @@
 
 Every error message is built only from ids, paths, table/column names,
 and typed reasons, so it is safe to persist and surface in diagnostics.
-The job-store and agent-acceptance failures additionally use fixed
-secret-safe text that never echoes job or task ids, idempotency keys,
-refs, tokens, hashes, arbitrary values, or SQLite text.
+The job-store, agent-acceptance, and agent-publication failures
+additionally use fixed secret-safe text that never echoes job or task
+ids, idempotency keys, refs, tokens, hashes, paths, payloads, or
+SQLite text; the publication failures expose only closed reason/stage
+enums plus that fixed text.
 """
 
 from __future__ import annotations
+
+from enum import StrEnum
 
 
 class PersistenceError(RuntimeError):
@@ -117,3 +121,182 @@ class AgentAcceptanceStoreError(PersistenceError):
     state is never reported as unrecorded: the caller resolves it only
     by replaying the exact acceptance or reading the committed row.
     """
+
+
+class AgentPublicationReason(StrEnum):
+    """Closed reason vocabulary for agent publication failures."""
+
+    REQUEST = "request"
+    ROOT = "root"
+    RECEIPT = "receipt"
+    SOURCE = "source"
+    TARGET = "target"
+    TEMPORARY = "temporary"
+    REPLAY = "replay"
+    CLAIM = "claim"
+    CORRUPTION = "corruption"
+    UNKNOWN = "unknown"
+
+
+class AgentPublicationStage(StrEnum):
+    """Closed stage vocabulary for agent publication failures."""
+
+    REQUEST = "request"
+    RECEIPT = "receipt"
+    PREPARE = "prepare"
+    SOURCES = "sources"
+    TEMPORARY = "temporary"
+    PUBLISH = "publish"
+    VERIFY = "verify"
+    COMMIT = "commit"
+    REPLAY = "replay"
+    LOOKUP = "lookup"
+    CLEANUP = "cleanup"
+
+
+class AgentPublicationError(PersistenceError):
+    """Base class for V3-03C2b immutable publication failures.
+
+    Carries only the closed reason/stage enums and fixed secret-safe
+    text; no path, ref, key, hash, payload, or SQLite text is ever
+    echoed.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        reason: AgentPublicationReason,
+        stage: AgentPublicationStage,
+    ) -> None:
+        self.reason = reason
+        self.stage = stage
+        super().__init__(message)
+
+
+class AgentPublicationRejection(AgentPublicationError):
+    """publish/recover received a malformed request, identifier, or root.
+
+    The refusal fires before any store or filesystem mutation.
+    """
+
+    REJECTION_TEXT = (
+        "the agent publication request was refused before any store or "
+        "filesystem mutation"
+    )
+
+    def __init__(
+        self,
+        *,
+        reason: AgentPublicationReason,
+        stage: AgentPublicationStage,
+    ) -> None:
+        super().__init__(self.REJECTION_TEXT, reason=reason, stage=stage)
+
+
+class AgentPublicationConflict(AgentPublicationError):
+    """The publication conflicts with durable or protocol-owned facts.
+
+    Same key with different semantics, an output or target claimed by
+    another intent, a pre-existing or unprovable target, or an
+    owner-marker/snapshot anomaly: nothing is adopted, overwritten,
+    repaired, quarantined, renamed away, or deleted.
+    """
+
+    CONFLICT_TEXT = (
+        "the agent publication conflicts with durable intent, claim, "
+        "target, or protocol-owned temporary facts; nothing was adopted, "
+        "overwritten, repaired, or deleted"
+    )
+
+    def __init__(
+        self,
+        *,
+        reason: AgentPublicationReason,
+        stage: AgentPublicationStage,
+    ) -> None:
+        super().__init__(self.CONFLICT_TEXT, reason=reason, stage=stage)
+
+
+class AgentPublicationSourceFailure(AgentPublicationError):
+    """A publication source failed exact revalidation.
+
+    Missing, changed, reordered, aliased, hard-linked, or non-regular
+    staging sources never publish and never mutate the target.
+    """
+
+    SOURCE_TEXT = (
+        "an agent publication source failed exact revalidation; no commit "
+        "was recorded and no target was mutated"
+    )
+
+    def __init__(
+        self,
+        *,
+        reason: AgentPublicationReason = AgentPublicationReason.SOURCE,
+        stage: AgentPublicationStage = AgentPublicationStage.SOURCES,
+    ) -> None:
+        super().__init__(self.SOURCE_TEXT, reason=reason, stage=stage)
+
+
+class AgentPublicationCorruption(AgentPublicationError):
+    """A persisted publication row does not reconstruct canonically."""
+
+    CORRUPTION_TEXT = (
+        "a persisted agent publication row does not reconstruct as its "
+        "canonical frozen semantics; corrupt rows are never normalized "
+        "or repaired"
+    )
+
+    def __init__(
+        self,
+        *,
+        reason: AgentPublicationReason = AgentPublicationReason.CORRUPTION,
+        stage: AgentPublicationStage = AgentPublicationStage.LOOKUP,
+    ) -> None:
+        super().__init__(self.CORRUPTION_TEXT, reason=reason, stage=stage)
+
+
+class AgentPublicationStoreError(AgentPublicationError):
+    """A publication transaction's outcome is unknown; no success is returned.
+
+    The failure may sit exactly at a commit boundary, so durable state
+    is never reported as absent: the caller resolves it only by exact
+    replay or read.
+    """
+
+    STORE_TEXT = (
+        "the agent publication store outcome is unknown; no success is "
+        "returned; durable state must be resolved by exact replay or read"
+    )
+
+    def __init__(
+        self,
+        *,
+        reason: AgentPublicationReason = AgentPublicationReason.UNKNOWN,
+        stage: AgentPublicationStage,
+    ) -> None:
+        super().__init__(self.STORE_TEXT, reason=reason, stage=stage)
+
+
+class AgentPublicationFilesystemError(AgentPublicationError):
+    """A protocol filesystem operation failed; no false success is returned.
+
+    The durable intent and the protocol-owned temporary facts are
+    retained for exact replay; only an owned partial snapshot or the
+    owned marker may ever be retried or cleaned. No target or source
+    is touched by the failure path.
+    """
+
+    FILESYSTEM_TEXT = (
+        "an agent publication filesystem operation failed; no success is "
+        "returned and the durable facts are retained for exact replay"
+    )
+
+    def __init__(
+        self,
+        *,
+        reason: AgentPublicationReason,
+        stage: AgentPublicationStage,
+    ) -> None:
+        super().__init__(self.FILESYSTEM_TEXT, reason=reason, stage=stage)
