@@ -50,9 +50,14 @@ def test_argparse_default_is_dynamic_not_hardcoded():
     # main() builds its parser internally; assert via --help parsing is
     # fragile, so pin the contract the fix relies on: default None +
     # resolution through current_season_label.
+    import re
+
     source = _SCRIPT.read_text(encoding="utf-8")
-    assert 'default="2025-26"' not in source
-    assert "season_label = args.season or current_season_label()" in source
+    assert not re.search(r'--season"?,\s*default="2025', source)
+    assert re.search(
+        r"season_label\s*=\s*args\.season\s+or\s+current_season_label\(\)",
+        source,
+    )
     # helper returns a parseable label for _season_year_from_label
     from trader.football.providers.orchestrator import _season_year_from_label
 

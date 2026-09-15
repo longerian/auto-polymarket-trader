@@ -10,7 +10,7 @@ AUTO_POLYMARKET_FOOTBALL_DB_PATH / --db; never the live repo
 football.db under pytest):
 
     # one Football-Data season + current ClubElo, then archive snapshots
-    python scripts/football_ingest.py --season 2025-26 --divisions E0 \
+    python scripts/football_ingest.py --divisions E0 \
         --archive-snapshots --runs-dir runs
 
     # historical point-in-time ClubElo replay for one date
