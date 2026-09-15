@@ -1,0 +1,407 @@
+{
+  "$defs": {
+    "BundleFileEntry": {
+      "description": "One input/output file bound into the bundle manifest.",
+      "properties": {
+        "path": {
+          "description": "bundle-relative POSIX path",
+          "title": "Path",
+          "type": "string"
+        },
+        "bytes": {
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "title": "BundleFileEntry",
+      "type": "object"
+    },
+    "FeatureSnapshotRef": {
+      "properties": {
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "build_status": {
+          "enum": [
+            "ok",
+            "build_failed",
+            "partial"
+          ],
+          "title": "Build Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payload_path",
+        "sha256",
+        "build_status"
+      ],
+      "title": "FeatureSnapshotRef",
+      "type": "object"
+    },
+    "ModelProvenance": {
+      "description": "Issue #236 §2.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 §2.1).",
+      "properties": {
+        "requested_model": {
+          "title": "Requested Model",
+          "type": "string"
+        },
+        "effective_model": {
+          "title": "Effective Model",
+          "type": "string"
+        },
+        "fallback_used": {
+          "title": "Fallback Used",
+          "type": "boolean"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "dispatch_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispatch Id"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Session Id"
+        },
+        "sampling": {
+          "additionalProperties": true,
+          "description": "known sampling params; unknown keys must carry the explicit value 'provider_default'",
+          "title": "Sampling",
+          "type": "object"
+        }
+      },
+      "required": [
+        "requested_model",
+        "effective_model",
+        "fallback_used",
+        "attempt"
+      ],
+      "title": "ModelProvenance",
+      "type": "object"
+    },
+    "ReadinessLevel": {
+      "description": "Four-level replay readiness scale (issue #236 §四).",
+      "enum": [
+        "FULL_STRATEGY_REPLAY",
+        "FULL_RESEARCH_REPLAY",
+        "PARTIAL",
+        "NON_REPLAYABLE"
+      ],
+      "title": "ReadinessLevel",
+      "type": "string"
+    },
+    "SnapshotRef": {
+      "description": "Identity binding for a market/feature snapshot.",
+      "properties": {
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Snapshot Id"
+        },
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "payload_path",
+        "sha256"
+      ],
+      "title": "SnapshotRef",
+      "type": "object"
+    }
+  },
+  "description": "ReplayBundleV1 manifest (issue #236 §2.1 field list).",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "bundle_id": {
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._:-]+$",
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "market_id": {
+      "minLength": 1,
+      "title": "Market Id",
+      "type": "string"
+    },
+    "fixture_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fixture Id"
+    },
+    "workflow_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workflow Id"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "candidate_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Key"
+    },
+    "phase": {
+      "enum": [
+        "T24",
+        "T2"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "decision_at": {
+      "title": "Decision At",
+      "type": "string"
+    },
+    "decision_cutoff": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Decision Cutoff"
+    },
+    "research_regime": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Research Regime"
+    },
+    "repo_sha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Repo Sha",
+      "type": "string"
+    },
+    "config_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Config Sha256",
+      "type": "string"
+    },
+    "prompt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prompt Sha256",
+      "type": "string"
+    },
+    "research_schema_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Research Schema Sha256"
+    },
+    "strategy_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Strategy Version"
+    },
+    "strategy_implementation_generation": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Strategy Implementation Generation"
+    },
+    "model_provenance": {
+      "$ref": "#/$defs/ModelProvenance"
+    },
+    "market_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SnapshotRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "feature_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureSnapshotRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/BundleFileEntry"
+      },
+      "minItems": 1,
+      "title": "Files",
+      "type": "array"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "finalized_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finalized At"
+    },
+    "readiness_status": {
+      "$ref": "#/$defs/ReadinessLevel"
+    },
+    "readiness_reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Readiness Reasons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "market_id",
+    "phase",
+    "decision_at",
+    "repo_sha",
+    "config_sha256",
+    "prompt_sha256",
+    "model_provenance",
+    "files",
+    "created_at",
+    "readiness_status"
+  ],
+  "title": "ReplayBundleManifestV1",
+  "type": "object",
+  "$id": "https://auto-polymarket-trader.local/schemas/replay-bundle-v1/manifest.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

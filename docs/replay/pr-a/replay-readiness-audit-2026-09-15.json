@@ -1,0 +1,1760 @@
+{
+  "generated_at": "2026-09-15T07:23:30.069364+00:00",
+  "command": "scripts/audit_replay_readiness.py",
+  "repo_root": "/home/longerian/Documents/auto-polymarket-trader",
+  "read_only": true,
+  "schema": "replay-readiness-audit/1",
+  "totals": {
+    "lineages": 86,
+    "by_level": {
+      "FULL_STRATEGY_REPLAY": 86,
+      "FULL_RESEARCH_REPLAY": 0,
+      "PARTIAL": 0,
+      "NON_REPLAYABLE": 0
+    },
+    "by_reason": {
+      "missing_feature_snapshot": 86,
+      "missing_retrieval_content": 86
+    }
+  },
+  "records": [
+    {
+      "lineage_key": "20260830T000603Z:3684972",
+      "market_id": "3684972",
+      "decision_ts": "2026-08-30T00:11:04.495260+00:00",
+      "snapshot_id": 101005,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "87d0530b5c454103ac4aec67c2ca4f7f",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/research/.staging/m001.v2.envelope.87d0530b5c454103ac4aec67c2ca4f7f.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/delegation-attempts/20260830T000603Z-t24-m001.87d0530b5c454103ac4aec67c2ca4f7f.attempt1.json",
+        "message_sha256": "ba217731f4c22d191d593af6880b6f4cc5681585b3b1b6255e51edda9e6a5a36",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260830T000603Z:3691276",
+      "market_id": "3691276",
+      "decision_ts": "2026-08-30T00:11:04.495260+00:00",
+      "snapshot_id": 101006,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "0d84c720e6e349c385d0b194c0096334",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/research/.staging/m002.v2.envelope.0d84c720e6e349c385d0b194c0096334.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/delegation-attempts/20260830T000603Z-t24-m002.0d84c720e6e349c385d0b194c0096334.attempt1.json",
+        "message_sha256": "86ed51ffb6dfa4e6e83885df5285e9120dd47f8b39e01c498a7c4768f48b48c7",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260830T000603Z:3684977",
+      "market_id": "3684977",
+      "decision_ts": "2026-08-30T00:11:04.495260+00:00",
+      "snapshot_id": 101007,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "f4915a9ff74f4580944e413cd79aa234",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/research/.staging/m003.v2.envelope.f4915a9ff74f4580944e413cd79aa234.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/delegation-attempts/20260830T000603Z-t24-m003.f4915a9ff74f4580944e413cd79aa234.attempt1.json",
+        "message_sha256": "2383fffc77f1eb5d1dd507b9eed2221a0ebbd013b78ea4f04827612ad5d0925f",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260830T000603Z:3688206",
+      "market_id": "3688206",
+      "decision_ts": "2026-08-30T00:11:04.495260+00:00",
+      "snapshot_id": 101008,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "ec1d9b041c3a4ba48c6ec2b2821f6b1d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/research/.staging/m004.v2.envelope.ec1d9b041c3a4ba48c6ec2b2821f6b1d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/delegation-attempts/20260830T000603Z-t24-m004.ec1d9b041c3a4ba48c6ec2b2821f6b1d.attempt1.json",
+        "message_sha256": "6eaf2dc7b24c0996ea6edd3edfff8c5c970fb3ec69a88e22a1866009426c7507",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260830T000603Z:3691284",
+      "market_id": "3691284",
+      "decision_ts": "2026-08-30T00:11:04.495260+00:00",
+      "snapshot_id": 101009,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "8dd5723114b044708743b611b24c9e39",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/research/.staging/m005.v2.envelope.8dd5723114b044708743b611b24c9e39.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260830T000603Z/delegation-attempts/20260830T000603Z-t24-m005.8dd5723114b044708743b611b24c9e39.attempt1.json",
+        "message_sha256": "e626f41d6d9e1ad45ed4b0c758506d27bf01aa830ecc8bf5c05f23fcd2176ef5",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260902T000527Z:3755906",
+      "market_id": "3755906",
+      "decision_ts": "2026-09-02T00:09:26.516874+00:00",
+      "snapshot_id": 101050,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "67315ad8232c47728b455bfd02e186f5",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260902T000527Z/research/.staging/m001.v2.envelope.67315ad8232c47728b455bfd02e186f5.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260902T000527Z/delegation-attempts/20260902T000527Z-t24-m001.67315ad8232c47728b455bfd02e186f5.attempt1.json",
+        "message_sha256": "a3493ae10891cbd817959295d836bb29e68df4fae79a5d0d61f042effd15c2c7",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260902T000527Z:3757656",
+      "market_id": "3757656",
+      "decision_ts": "2026-09-02T00:09:26.516874+00:00",
+      "snapshot_id": 101051,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "03fd75c9093d4e8d9617af352dd9c882",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260902T000527Z/research/.staging/m002.v2.envelope.03fd75c9093d4e8d9617af352dd9c882.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260902T000527Z/delegation-attempts/20260902T000527Z-t24-m002.03fd75c9093d4e8d9617af352dd9c882.attempt1.json",
+        "message_sha256": "e6bd3fb0a28489fb2e0bb8b6e420ff65a1ec8b952bd22889e14cc1118aaa562e",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260903T000536Z:3772661",
+      "market_id": "3772661",
+      "decision_ts": "2026-09-03T00:17:32.119006+00:00",
+      "snapshot_id": 101056,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "3a936ef02eb24a35b01908063e80e798",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/research/.staging/m001.v2.envelope.3a936ef02eb24a35b01908063e80e798.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/delegation-attempts/20260903T000536Z-t24-m001.3a936ef02eb24a35b01908063e80e798.attempt1.json",
+        "message_sha256": "f0d891d9708e1e2b8655f74c3a5a2f15d18d2452da07fa43257e756e76c45059",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260903T000536Z:3772656",
+      "market_id": "3772656",
+      "decision_ts": "2026-09-03T00:17:32.119006+00:00",
+      "snapshot_id": 101057,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "fa9a52b050344b9c80f5e366fbe52b79",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/research/.staging/m002.v2.envelope.fa9a52b050344b9c80f5e366fbe52b79.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/delegation-attempts/20260903T000536Z-t24-m002.fa9a52b050344b9c80f5e366fbe52b79.attempt1.json",
+        "message_sha256": "04cd205f209ded34b50a5aae644d52303f81efddbd5123946ce089b8be4fb706",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260903T000536Z:3770178",
+      "market_id": "3770178",
+      "decision_ts": "2026-09-03T00:17:32.119006+00:00",
+      "snapshot_id": 101058,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "be1f3c3d62c74dbf9797ede6739f4436",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/research/.staging/m003.v2.envelope.be1f3c3d62c74dbf9797ede6739f4436.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/delegation-attempts/20260903T000536Z-t24-m003.be1f3c3d62c74dbf9797ede6739f4436.attempt1.json",
+        "message_sha256": "5d347b364e6e1310f9ac48307ec48dab97703fef9feb43fa729a5c99fa326fa8",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260903T000536Z:3772660",
+      "market_id": "3772660",
+      "decision_ts": "2026-09-03T00:17:32.119006+00:00",
+      "snapshot_id": 101059,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "d07a72da6fab44b3803fcc65b635dd8b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/research/.staging/m004.v2.envelope.d07a72da6fab44b3803fcc65b635dd8b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/delegation-attempts/20260903T000536Z-t24-m004.d07a72da6fab44b3803fcc65b635dd8b.attempt1.json",
+        "message_sha256": "d57ed0b7fde8d3f59e8c1fee82b2fea47ac871984bffbc569ff45d8838aab5cd",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260903T000536Z:3775007",
+      "market_id": "3775007",
+      "decision_ts": "2026-09-03T00:17:32.119006+00:00",
+      "snapshot_id": 101060,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "6e1559e01c834edfaee3986c72db0386",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/research/.staging/m005.v2.envelope.6e1559e01c834edfaee3986c72db0386.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/delegation-attempts/20260903T000536Z-t24-m005.6e1559e01c834edfaee3986c72db0386.attempt1.json",
+        "message_sha256": "4cba3403f8c1ff5cba9fe0c2a502c8fad981423b9398fd25da846abde6596fcd",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260903T000536Z:3772744",
+      "market_id": "3772744",
+      "decision_ts": "2026-09-03T00:17:32.119006+00:00",
+      "snapshot_id": 101061,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "cad5ccdaff764a49985afcdb80452078",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/research/.staging/m006.v2.envelope.cad5ccdaff764a49985afcdb80452078.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260903T000536Z/delegation-attempts/20260903T000536Z-t24-m006.cad5ccdaff764a49985afcdb80452078.attempt1.json",
+        "message_sha256": "805c9459701716a9822db7efc857af10d23e660747235882d2e0d1409daf4100",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3791970",
+      "market_id": "3791970",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101081,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "563f73c15cb144f99d2cb7492e840720",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m002.v2.envelope.563f73c15cb144f99d2cb7492e840720.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m002.563f73c15cb144f99d2cb7492e840720.attempt1.json",
+        "message_sha256": "9b334156508774bde2a269cd2d4c6d72f9dd36557db594fbf861d5170d93e756",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3791978",
+      "market_id": "3791978",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101086,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "a0498c9fa3e74a25b791702347ee2d14",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m007.v2.envelope.a0498c9fa3e74a25b791702347ee2d14.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m007.a0498c9fa3e74a25b791702347ee2d14.attempt1.json",
+        "message_sha256": "7db2d16cf4d7b9012a09c33e90cfd2d4cd795322948e95abd5fdfed08891505a",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3792010",
+      "market_id": "3792010",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101089,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "1be311cb8a7c452cb231f54609c9f620",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m010.v2.envelope.1be311cb8a7c452cb231f54609c9f620.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m010.1be311cb8a7c452cb231f54609c9f620.attempt1.json",
+        "message_sha256": "b18d7ea870a5558e016f430acb27b8cc8381e0abe4d5905e7eb40d9eb7d9aeef",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3791912",
+      "market_id": "3791912",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101092,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "5b0563e0fa204adcafe5c6ea7ffdec41",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m013.v2.envelope.5b0563e0fa204adcafe5c6ea7ffdec41.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m013.5b0563e0fa204adcafe5c6ea7ffdec41.attempt1.json",
+        "message_sha256": "b57584405ed674e957907ff1661c25c01c62fa46d1a58b326101409dd0b2454c",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3789626",
+      "market_id": "3789626",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101093,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "4e29ecd51e0d4c9daaf5c3853e8b0e20",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m014.v2.envelope.4e29ecd51e0d4c9daaf5c3853e8b0e20.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m014.4e29ecd51e0d4c9daaf5c3853e8b0e20.attempt1.json",
+        "message_sha256": "6ea412ab65c2b942965a80e54d94157e7845aa984202f8090cd3f0759d8e6961",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3792005",
+      "market_id": "3792005",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101094,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "0da629e0421b43cd93f42ba524a67a6f",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m015.v2.envelope.0da629e0421b43cd93f42ba524a67a6f.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m015.0da629e0421b43cd93f42ba524a67a6f.attempt1.json",
+        "message_sha256": "7610b71dfa00cb9c39a042f7b5bcd0201cbf7b9876c8220387065956fcca6775",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260904T120149Z:3796631",
+      "market_id": "3796631",
+      "decision_ts": "2026-09-04T12:25:52.544783+00:00",
+      "snapshot_id": 101100,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "55801de3f18d49df83741c629bc33385",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m021.v2.envelope.55801de3f18d49df83741c629bc33385.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m021.55801de3f18d49df83741c629bc33385.attempt1.json",
+        "message_sha256": "3cbf6e064cbc905da6b59094586d34c3000b497da2ff5922bd2d21a21d191f3d",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "2094f991323b6a292c1365256530fc0bdd1105eb992b7bfcc41146679f233432:3791970",
+      "market_id": "3791970",
+      "decision_ts": "2026-09-05T12:30:05.693276+00:00",
+      "snapshot_id": 101112,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "563f73c15cb144f99d2cb7492e840720",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m002.v2.envelope.563f73c15cb144f99d2cb7492e840720.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m002.563f73c15cb144f99d2cb7492e840720.attempt1.json",
+        "message_sha256": "9b334156508774bde2a269cd2d4c6d72f9dd36557db594fbf861d5170d93e756",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "2094f991323b6a292c1365256530fc0bdd1105eb992b7bfcc41146679f233432:3791987",
+      "market_id": "3791987",
+      "decision_ts": "2026-09-05T12:30:05.693276+00:00",
+      "snapshot_id": 101110,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "ad5f5b4bfb334ecd8b96860edbd414ed",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m003.v2.envelope.ad5f5b4bfb334ecd8b96860edbd414ed.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m003.ad5f5b4bfb334ecd8b96860edbd414ed.attempt1.json",
+        "message_sha256": "9cf9db24ea03f89445d490bbc6a21b40cbb9a7d48f1e3b242081d8d8c5b24156",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "2094f991323b6a292c1365256530fc0bdd1105eb992b7bfcc41146679f233432:3791955",
+      "market_id": "3791955",
+      "decision_ts": "2026-09-05T12:30:05.693276+00:00",
+      "snapshot_id": 101111,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "cb4038e6d50b4d00a9e081ac167ea867",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m004.v2.envelope.cb4038e6d50b4d00a9e081ac167ea867.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m004.cb4038e6d50b4d00a9e081ac167ea867.attempt1.json",
+        "message_sha256": "8a01f94269e7a1061bb933121b968ed1e08301f9de04558d4903b012f276de1c",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "2094f991323b6a292c1365256530fc0bdd1105eb992b7bfcc41146679f233432:3791978",
+      "market_id": "3791978",
+      "decision_ts": "2026-09-05T12:30:05.693276+00:00",
+      "snapshot_id": 101113,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "a0498c9fa3e74a25b791702347ee2d14",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m007.v2.envelope.a0498c9fa3e74a25b791702347ee2d14.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m007.a0498c9fa3e74a25b791702347ee2d14.attempt1.json",
+        "message_sha256": "7db2d16cf4d7b9012a09c33e90cfd2d4cd795322948e95abd5fdfed08891505a",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "2094f991323b6a292c1365256530fc0bdd1105eb992b7bfcc41146679f233432:3792010",
+      "market_id": "3792010",
+      "decision_ts": "2026-09-05T12:30:05.693276+00:00",
+      "snapshot_id": 101114,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "1be311cb8a7c452cb231f54609c9f620",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/research/.staging/m010.v2.envelope.1be311cb8a7c452cb231f54609c9f620.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260904T120149Z/delegation-attempts/20260904T120149Z-t24-m010.1be311cb8a7c452cb231f54609c9f620.attempt1.json",
+        "message_sha256": "b18d7ea870a5558e016f430acb27b8cc8381e0abe4d5905e7eb40d9eb7d9aeef",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3829888",
+      "market_id": "3829888",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101128,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "9370f2e82b6c416ea58176d09832e66b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m001.v2.envelope.9370f2e82b6c416ea58176d09832e66b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m001.9370f2e82b6c416ea58176d09832e66b.attempt1.json",
+        "message_sha256": "1b236326aa8a25859be7cc65e743a7c90fd572ae410aa4992406f33a82f263ef",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3832912",
+      "market_id": "3832912",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101133,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "2319c9e1f80d4734a2751ade10ea9f2d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m006.v2.envelope.2319c9e1f80d4734a2751ade10ea9f2d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m006.2319c9e1f80d4734a2751ade10ea9f2d.attempt1.json",
+        "message_sha256": "78463bb534b95036978b8f9b8b126214209451f915308ed177b2042b91348a4b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3829933",
+      "market_id": "3829933",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101134,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "d9f68cdec6b04030b678eebc0398eea0",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m007.v2.envelope.d9f68cdec6b04030b678eebc0398eea0.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m007.d9f68cdec6b04030b678eebc0398eea0.attempt1.json",
+        "message_sha256": "5e3560a9c6f38dcee0097a4b42a061f38929c9eef7310399272174561cf2fc29",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3829936",
+      "market_id": "3829936",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101135,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "013664e3798e4a14a8e76cbb5258e728",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m008.v2.envelope.013664e3798e4a14a8e76cbb5258e728.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m008.013664e3798e4a14a8e76cbb5258e728.attempt1.json",
+        "message_sha256": "1ff46d0548edcb6a7c48fe5bea7c8952fc44b59214542418978908550b0cae6d",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3829927",
+      "market_id": "3829927",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101136,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "03312806d2724ff29044f6d90ab2c3e9",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m009.v2.envelope.03312806d2724ff29044f6d90ab2c3e9.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m009.03312806d2724ff29044f6d90ab2c3e9.attempt1.json",
+        "message_sha256": "04674b24bae07e8709342c762ef481c10d3900044f700b5517bdc2d6bd19b97b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3825449",
+      "market_id": "3825449",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101137,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "8366e4aed24941d8b5876dc454d9c75f",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m010.v2.envelope.8366e4aed24941d8b5876dc454d9c75f.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m010.8366e4aed24941d8b5876dc454d9c75f.attempt1.json",
+        "message_sha256": "470fb623508dab5e2e6d668c041dec0837beb31369bc6b41f8a4fbb383953527",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3829950",
+      "market_id": "3829950",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101140,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "7d54abed956a4ebb9fba4c8f5221c4b7",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m013.v2.envelope.7d54abed956a4ebb9fba4c8f5221c4b7.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m013.7d54abed956a4ebb9fba4c8f5221c4b7.attempt1.json",
+        "message_sha256": "89790436e6249a3449bd5fd2f9b0d5d812256e2abd34a5302daedb467d33e453",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260906T000458Z:3861679",
+      "market_id": "3861679",
+      "decision_ts": "2026-09-06T00:19:42.167894+00:00",
+      "snapshot_id": 101143,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "14f8cc748d684a92a6280446b78a9d7d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m016.v2.envelope.14f8cc748d684a92a6280446b78a9d7d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m016.14f8cc748d684a92a6280446b78a9d7d.attempt1.json",
+        "message_sha256": "2bc6ac6ecb6c26934295f4fa5c052dfbd5b47b1912cc3dacd28a52e319953ad2",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "139ac12f8fe2c56c1594ca22ac2323e9e12aa117e9595a5bb7c526acd24e4889:3829888",
+      "market_id": "3829888",
+      "decision_ts": "2026-09-06T11:17:02.317551+00:00",
+      "snapshot_id": 101147,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "9370f2e82b6c416ea58176d09832e66b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/research/.staging/m001.v2.envelope.9370f2e82b6c416ea58176d09832e66b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260906T000458Z/delegation-attempts/20260906T000458Z-t24-m001.9370f2e82b6c416ea58176d09832e66b.attempt1.json",
+        "message_sha256": "1b236326aa8a25859be7cc65e743a7c90fd572ae410aa4992406f33a82f263ef",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260908T000601Z:3977532",
+      "market_id": "3977532",
+      "decision_ts": "2026-09-08T00:22:55.448661+00:00",
+      "snapshot_id": 101182,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "55092d232b45485d991cbdf80151cc07",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/research/.staging/m001.v2.envelope.55092d232b45485d991cbdf80151cc07.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/delegation-attempts/20260908T000601Z-t24-m001.55092d232b45485d991cbdf80151cc07.attempt1.json",
+        "message_sha256": "689664b8b70a1ef6d432551b4785696197713eee7692ac64894ef8b57cbe0dd2",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260908T000601Z:3977536",
+      "market_id": "3977536",
+      "decision_ts": "2026-09-08T00:22:55.448661+00:00",
+      "snapshot_id": 101183,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "579ca01f338b4d9d9f90a0e7af5057b4",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/research/.staging/m002.v2.envelope.579ca01f338b4d9d9f90a0e7af5057b4.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/delegation-attempts/20260908T000601Z-t24-m002.579ca01f338b4d9d9f90a0e7af5057b4.attempt1.json",
+        "message_sha256": "dac3163b19e68d36313098cfb7a2cd63baf75687a0699d88b66d21426c29955f",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260908T000601Z:3977549",
+      "market_id": "3977549",
+      "decision_ts": "2026-09-08T00:22:55.448661+00:00",
+      "snapshot_id": 101184,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "ce1ce51b040f417b834071548b41501d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/research/.staging/m003.v2.envelope.ce1ce51b040f417b834071548b41501d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/delegation-attempts/20260908T000601Z-t24-m003.ce1ce51b040f417b834071548b41501d.attempt1.json",
+        "message_sha256": "d6b4e2acb1876ee36a12a0f1cdc54377081e7618b318b17bdbf04deff117e6e6",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260908T000601Z:3977540",
+      "market_id": "3977540",
+      "decision_ts": "2026-09-08T00:22:55.448661+00:00",
+      "snapshot_id": 101185,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "3ea19f4fc7a147fe9c145e6c1866a07a",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/research/.staging/m004.v2.envelope.3ea19f4fc7a147fe9c145e6c1866a07a.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/delegation-attempts/20260908T000601Z-t24-m004.3ea19f4fc7a147fe9c145e6c1866a07a.attempt1.json",
+        "message_sha256": "0e15eb2086667057f6273ab16d189a14b84a24a72d1ccf28f7cb6010c849e793",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260908T000601Z:3977546",
+      "market_id": "3977546",
+      "decision_ts": "2026-09-08T00:22:55.448661+00:00",
+      "snapshot_id": 101186,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "a40eab609a8640778c8dbca4ec5b0656",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/research/.staging/m005.v2.envelope.a40eab609a8640778c8dbca4ec5b0656.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/delegation-attempts/20260908T000601Z-t24-m005.a40eab609a8640778c8dbca4ec5b0656.attempt1.json",
+        "message_sha256": "da63d95d0cd85e100652013a2c20424e6b4dd056cd07b77fc77920e60a011076",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260908T000601Z:3977543",
+      "market_id": "3977543",
+      "decision_ts": "2026-09-08T00:22:55.448661+00:00",
+      "snapshot_id": 101187,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "01d7fdc9f6b44081a52c8cd7f278aa50",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/research/.staging/m006.v2.envelope.01d7fdc9f6b44081a52c8cd7f278aa50.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260908T000601Z/delegation-attempts/20260908T000601Z-t24-m006.01d7fdc9f6b44081a52c8cd7f278aa50.attempt1.json",
+        "message_sha256": "8453dd72c39aad5594e3ceb05750cae535ec8e425c1c5f8a381e3e1d192ee1ff",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260909T000505Z:3977555",
+      "market_id": "3977555",
+      "decision_ts": "2026-09-09T00:28:52.797694+00:00",
+      "snapshot_id": 101210,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "b4ea6049fc4342ffa5e614e4d4f87417",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/research/.staging/m002.v2.envelope.b4ea6049fc4342ffa5e614e4d4f87417.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/delegation-attempts/20260909T000505Z-t24-m002.b4ea6049fc4342ffa5e614e4d4f87417.attempt1.json",
+        "message_sha256": "8a179da5f44f9a9a821710cabb6376d6d15df00a344cfa01af85c860f3fbc10a",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260909T000505Z:3977558",
+      "market_id": "3977558",
+      "decision_ts": "2026-09-09T00:28:52.797694+00:00",
+      "snapshot_id": 101211,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "142002b184a04d18b371f375a43579ba",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/research/.staging/m003.v2.envelope.142002b184a04d18b371f375a43579ba.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/delegation-attempts/20260909T000505Z-t24-m003.142002b184a04d18b371f375a43579ba.attempt1.json",
+        "message_sha256": "82e9aa28e3031634cb96f615eb3432a5cf32a4eab9bbf6cb2765a8262392bda3",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260909T000505Z:3977564",
+      "market_id": "3977564",
+      "decision_ts": "2026-09-09T00:28:52.797694+00:00",
+      "snapshot_id": 101212,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "a3277d67f90642dc8dc1a2b7bb2a348a",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/research/.staging/m004.v2.envelope.a3277d67f90642dc8dc1a2b7bb2a348a.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/delegation-attempts/20260909T000505Z-t24-m004.a3277d67f90642dc8dc1a2b7bb2a348a.attempt1.json",
+        "message_sha256": "c240946c4691100acdca9ffac3242850d9a4df0fe459176719aaa5a3081bb05b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260910T000336Z:3965726",
+      "market_id": "3965726",
+      "decision_ts": "2026-09-10T00:13:57.563172+00:00",
+      "snapshot_id": 101227,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "d94f1815810a44ca9dca002b38fb07d3",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/research/.staging/m001.v2.envelope.d94f1815810a44ca9dca002b38fb07d3.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/delegation-attempts/20260910T000336Z-t24-m001.d94f1815810a44ca9dca002b38fb07d3.attempt1.json",
+        "message_sha256": "035712b2a4f191789144302ef16a1b250b88606fe22812e8b88cd96f28f59569",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260910T000336Z:3965717",
+      "market_id": "3965717",
+      "decision_ts": "2026-09-10T00:13:57.563172+00:00",
+      "snapshot_id": 101228,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "58ec4b32519540e1b6f39bb15d871e1e",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/research/.staging/m002.v2.envelope.58ec4b32519540e1b6f39bb15d871e1e.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/delegation-attempts/20260910T000336Z-t24-m002.58ec4b32519540e1b6f39bb15d871e1e.attempt1.json",
+        "message_sha256": "02e9802b41a3ec20891e7708cad04ae87c4be10ac50bf8c9b022977cefa1eb87",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260910T000336Z:3962384",
+      "market_id": "3962384",
+      "decision_ts": "2026-09-10T00:13:57.563172+00:00",
+      "snapshot_id": 101229,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "91e0c9ca26444e4f94fa4a45dabbfc15",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/research/.staging/m003.v2.envelope.91e0c9ca26444e4f94fa4a45dabbfc15.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/delegation-attempts/20260910T000336Z-t24-m003.91e0c9ca26444e4f94fa4a45dabbfc15.attempt1.json",
+        "message_sha256": "aa8a89ad21405d4cf387615a8c2ebed7d8c5d9199dc5bdd517905c9c1dccdc43",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260910T000336Z:4019510",
+      "market_id": "4019510",
+      "decision_ts": "2026-09-10T00:13:57.563172+00:00",
+      "snapshot_id": 101230,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "5238a1a3a2bf47978be4f0194a1a49c9",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/research/.staging/m004.v2.envelope.5238a1a3a2bf47978be4f0194a1a49c9.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T000336Z/delegation-attempts/20260910T000336Z-t24-m004.5238a1a3a2bf47978be4f0194a1a49c9.attempt1.json",
+        "message_sha256": "7f30829c52b7363ac5b6f4372cc26f0a739bdc0eb9a0c82307f054b62d91c50a",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260910T120045Z:4019514",
+      "market_id": "4019514",
+      "decision_ts": "2026-09-10T12:03:31.056980+00:00",
+      "snapshot_id": 101241,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "1377f1aece73407a8c8946c2734a6108",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T120045Z/research/.staging/m001.v2.envelope.1377f1aece73407a8c8946c2734a6108.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260910T120045Z/delegation-attempts/20260910T120045Z-t24-m001.1377f1aece73407a8c8946c2734a6108.attempt1.json",
+        "message_sha256": "40d4189124b6b993a053c58c1d09f0b31b34faf5eb3268d12edccce531695f6a",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "cfc5dcab21efabe566b5eb195c00f5e2077f83312812f01ac4f1ef9a9b0d621a:3977558",
+      "market_id": "3977558",
+      "decision_ts": "2026-09-10T17:04:00.138838+00:00",
+      "snapshot_id": 101243,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "142002b184a04d18b371f375a43579ba",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/research/.staging/m003.v2.envelope.142002b184a04d18b371f375a43579ba.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260909T000505Z/delegation-attempts/20260909T000505Z-t24-m003.142002b184a04d18b371f375a43579ba.attempt1.json",
+        "message_sha256": "82e9aa28e3031634cb96f615eb3432a5cf32a4eab9bbf6cb2765a8262392bda3",
+        "counterfactual_rows": 6
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:3989249",
+      "market_id": "3989249",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101253,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "f1220ac64fa4499f95275fe6d260fcbf",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m003.v2.envelope.f1220ac64fa4499f95275fe6d260fcbf.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m003.f1220ac64fa4499f95275fe6d260fcbf.attempt1.json",
+        "message_sha256": "8a1599f40405a6ce4e825342c6dd4aa6deacf4d046a4dc77d9028c6c030594d6",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:3989284",
+      "market_id": "3989284",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101255,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "174e311b60bd4441a4ffbb660637098b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m005.v2.envelope.174e311b60bd4441a4ffbb660637098b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m005.174e311b60bd4441a4ffbb660637098b.attempt1.json",
+        "message_sha256": "1de6907c9ea836e9bc79bc8905d3bc2425b1d34b9fa619f3650295884f73dc63",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:3989227",
+      "market_id": "3989227",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101259,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "7b8bfe82703243f4930ab2587c408aeb",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m009.v2.envelope.7b8bfe82703243f4930ab2587c408aeb.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m009.7b8bfe82703243f4930ab2587c408aeb.attempt1.json",
+        "message_sha256": "ba5db0d7957cdcf844159e4a27fd714ee6d88f19a8be282a859ad9fdf5b764fc",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:3989251",
+      "market_id": "3989251",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101261,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "b0c50e13a05b41908f5d8b3fa3864219",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m011.v2.envelope.b0c50e13a05b41908f5d8b3fa3864219.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m011.b0c50e13a05b41908f5d8b3fa3864219.attempt1.json",
+        "message_sha256": "ce2731050f0e30d7b0ae10e0b4ab3df30024c37f6476781dc3ded8f1e64db94d",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:4019521",
+      "market_id": "4019521",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101267,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "3e46d00ff4ca4cc2b5235c6a73969dc4",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m017.v2.envelope.3e46d00ff4ca4cc2b5235c6a73969dc4.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m017.3e46d00ff4ca4cc2b5235c6a73969dc4.attempt1.json",
+        "message_sha256": "63f1a3e778a1e47b393df61609b7e1dd54a696e6e0ba02717755ab85774e210c",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:3986276",
+      "market_id": "3986276",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101272,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "15ee5977f3624ee3ad58340c6a82066b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m022.v2.envelope.15ee5977f3624ee3ad58340c6a82066b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m022.15ee5977f3624ee3ad58340c6a82066b.attempt1.json",
+        "message_sha256": "1c1a846fcadea35139176449d13c4bff6694d1731c9b3669b39e421b3fcb846c",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:3989338",
+      "market_id": "3989338",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101273,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "8a8a7c1a508b48259e0f9f1267d77c27",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m023.v2.envelope.8a8a7c1a508b48259e0f9f1267d77c27.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m023.8a8a7c1a508b48259e0f9f1267d77c27.attempt1.json",
+        "message_sha256": "5c33a774eed4f55a4d6f3dc58f41caddb5c5abe168e4711e34f9e6db9bdbb223",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260911T000548Z:4019525",
+      "market_id": "4019525",
+      "decision_ts": "2026-09-11T00:15:59.006014+00:00",
+      "snapshot_id": 101274,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "e594d8a262cf4e499b130e8270c31e65",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/research/.staging/m024.v2.envelope.e594d8a262cf4e499b130e8270c31e65.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260911T000548Z/delegation-attempts/20260911T000548Z-t24-m024.e594d8a262cf4e499b130e8270c31e65.attempt1.json",
+        "message_sha256": "166a7f846a47b6cfad2b3a8955d5a74de1b7aa22e841ffb69a345a25c24af022",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4019529",
+      "market_id": "4019529",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101307,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "1f48e1d194f64682b4ea07d523bcf7f0",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m001.v2.envelope.1f48e1d194f64682b4ea07d523bcf7f0.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m001.1f48e1d194f64682b4ea07d523bcf7f0.attempt1.json",
+        "message_sha256": "e1a51afdbda2ed8225bde167a4782d33472ffd7e05729e26c766882f199d409b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4016607",
+      "market_id": "4016607",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101309,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "2446569f851a47fc833f0dccd9378504",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m003.v2.envelope.2446569f851a47fc833f0dccd9378504.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m003.2446569f851a47fc833f0dccd9378504.attempt1.json",
+        "message_sha256": "c00449db6ce0a3c3205eda00b3cf1a2d23990a098d7fed1476571f825da13d5a",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4016609",
+      "market_id": "4016609",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101311,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "caf2f1d4533c4f96b3ab334b9301161d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m005.v2.envelope.caf2f1d4533c4f96b3ab334b9301161d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m005.caf2f1d4533c4f96b3ab334b9301161d.attempt1.json",
+        "message_sha256": "d2e348e05893551ac0a029829719a4f1890f291d62e426e377cbb880e5b1fbcf",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4019532",
+      "market_id": "4019532",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101312,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "27e35c67a1c74683b8e0c2b1c6d77997",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m006.v2.envelope.27e35c67a1c74683b8e0c2b1c6d77997.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m006.27e35c67a1c74683b8e0c2b1c6d77997.attempt1.json",
+        "message_sha256": "ea83c228e46681b37b469c72aef37255e89831dcad0675b621af54874b2dfd00",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4016640",
+      "market_id": "4016640",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101313,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "6a831b2badf54aa4a9420bdcb8599879",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m007.v2.envelope.6a831b2badf54aa4a9420bdcb8599879.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m007.6a831b2badf54aa4a9420bdcb8599879.attempt1.json",
+        "message_sha256": "112da17380a666166d967c6345d94684e9e36603312311b9e6e68104344cdf3b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4016645",
+      "market_id": "4016645",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101314,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "da2b62b21ed343ec9dcff04ee7b7ed93",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m008.v2.envelope.da2b62b21ed343ec9dcff04ee7b7ed93.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m008.da2b62b21ed343ec9dcff04ee7b7ed93.attempt1.json",
+        "message_sha256": "7863d80a274a31e2875148dafe67552baeedee386467e21874e94fcb297fada9",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4016659",
+      "market_id": "4016659",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101318,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "75a6ad5514d940bb975ce52e4defd9c5",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m012.v2.envelope.75a6ad5514d940bb975ce52e4defd9c5.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m012.75a6ad5514d940bb975ce52e4defd9c5.attempt1.json",
+        "message_sha256": "226eca965a9e22bf1abc582c04b8ecfe5a249c4f905043db574e051127d01201",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260912T120522Z:4046404",
+      "market_id": "4046404",
+      "decision_ts": "2026-09-12T12:09:48.293498+00:00",
+      "snapshot_id": 101319,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "b88dfacdaf3e47009a15f61ef519ddf0",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/research/.staging/m013.v2.envelope.b88dfacdaf3e47009a15f61ef519ddf0.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260912T120522Z/delegation-attempts/20260912T120522Z-t24-m013.b88dfacdaf3e47009a15f61ef519ddf0.attempt1.json",
+        "message_sha256": "dcd55fc8e2c78f4ea10b7845fdb04b5d3e62d17bb23e6a2144b8296aed3c55cf",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260913T120153Z:4046412",
+      "market_id": "4046412",
+      "decision_ts": "2026-09-13T12:05:23.785118+00:00",
+      "snapshot_id": 101357,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "f914660d81ea42c992e9d142edb1f451",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m001.v2.envelope.f914660d81ea42c992e9d142edb1f451.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/delegation-attempts/20260913T120153Z-t24-m001.f914660d81ea42c992e9d142edb1f451.attempt1.json",
+        "message_sha256": "4c76ce9512dc43f5a73169d13538f2c10d339b2535976714bc60ec73e51cfd5b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260913T120153Z:4046408",
+      "market_id": "4046408",
+      "decision_ts": "2026-09-13T12:05:23.785118+00:00",
+      "snapshot_id": 101358,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "bd3776c63049494aa866cbe716b642f6",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m002.v2.envelope.bd3776c63049494aa866cbe716b642f6.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/delegation-attempts/20260913T120153Z-t24-m002.bd3776c63049494aa866cbe716b642f6.attempt1.json",
+        "message_sha256": "3d0b1192abce2974ffbddd14f37c7a1bac2e9b3e5384e1ff17f22c4edd41ab97",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260913T120153Z:4046416",
+      "market_id": "4046416",
+      "decision_ts": "2026-09-13T12:05:23.785118+00:00",
+      "snapshot_id": 101359,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "668afbfda47048a1a2fe83ff40157680",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m003.v2.envelope.668afbfda47048a1a2fe83ff40157680.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/delegation-attempts/20260913T120153Z-t24-m003.668afbfda47048a1a2fe83ff40157680.attempt1.json",
+        "message_sha256": "6786fc0fe5698adbd37f2ca8f5c3873b8908cf348d077db68a9464cc19199c89",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260913T120153Z:4050627",
+      "market_id": "4050627",
+      "decision_ts": "2026-09-13T12:05:23.785118+00:00",
+      "snapshot_id": 101360,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "95a4407e912c4b59976c6cf3c92d3d5d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m004.v2.envelope.95a4407e912c4b59976c6cf3c92d3d5d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/delegation-attempts/20260913T120153Z-t24-m004.95a4407e912c4b59976c6cf3c92d3d5d.attempt1.json",
+        "message_sha256": "1e2f2eef48ee5cbdcf434319a76a6ad9232b50eda3f6aaf43688978dfeae1363",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260913T120153Z:4053133",
+      "market_id": "4053133",
+      "decision_ts": "2026-09-13T12:05:23.785118+00:00",
+      "snapshot_id": 101361,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "281516dc4b634faeb810c1ff1fb1bc8e",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m005.v2.envelope.281516dc4b634faeb810c1ff1fb1bc8e.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/delegation-attempts/20260913T120153Z-t24-m005.281516dc4b634faeb810c1ff1fb1bc8e.attempt1.json",
+        "message_sha256": "3c338918561520374ba37e962bdf152cd60deac0f214dfaf75d7d92f34819e47",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260914T000407Z:4111359",
+      "market_id": "4111359",
+      "decision_ts": "2026-09-14T00:06:07.809278+00:00",
+      "snapshot_id": 101376,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "d44fd4a74739414faa3ba4664edbc27d",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/research/.staging/m001.v2.envelope.d44fd4a74739414faa3ba4664edbc27d.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/delegation-attempts/20260914T000407Z-t24-m001.d44fd4a74739414faa3ba4664edbc27d.attempt1.json",
+        "message_sha256": "536388a2eb50bc8afdc41de2f54dac363a1f695d6dc44126b42a6992b8098506",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260914T000407Z:4111371",
+      "market_id": "4111371",
+      "decision_ts": "2026-09-14T00:06:07.809278+00:00",
+      "snapshot_id": 101377,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "02e6e2c6248d4e22b98a2957cc6f1764",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/research/.staging/m002.v2.envelope.02e6e2c6248d4e22b98a2957cc6f1764.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/delegation-attempts/20260914T000407Z-t24-m002.02e6e2c6248d4e22b98a2957cc6f1764.attempt1.json",
+        "message_sha256": "5c9be6fc3423febebd424c5dda1fd21833e194f5075da88fa3ea3e51845a3dd7",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260914T000407Z:4111390",
+      "market_id": "4111390",
+      "decision_ts": "2026-09-14T00:06:07.809278+00:00",
+      "snapshot_id": 101378,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "e8b55c8c240941a9ab1cbad56027f180",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/research/.staging/m003.v2.envelope.e8b55c8c240941a9ab1cbad56027f180.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/delegation-attempts/20260914T000407Z-t24-m003.e8b55c8c240941a9ab1cbad56027f180.attempt1.json",
+        "message_sha256": "504cdf7ae8101ffbc1fd5a05efde7026cd4c2830b2b1d559c5a3a92653e63dd8",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4158960",
+      "market_id": "4158960",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101395,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "49ce974ec57a423bb6fb0b180cf6dbea",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m001.v2.envelope.49ce974ec57a423bb6fb0b180cf6dbea.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m001.49ce974ec57a423bb6fb0b180cf6dbea.attempt1.json",
+        "message_sha256": "6ad861a6bb877a2e8c9dd745ef875a27c7326e8a8c75f022e06074749d038521",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4158957",
+      "market_id": "4158957",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101396,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "bbdc4423871a4dc190e4a0c37258a9ad",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m002.v2.envelope.bbdc4423871a4dc190e4a0c37258a9ad.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m002.bbdc4423871a4dc190e4a0c37258a9ad.attempt1.json",
+        "message_sha256": "33fed2f8031f4cbb17e198feae7d3b672519b32f3501129bb11caf2ef9ec8bbd",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4182978",
+      "market_id": "4182978",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101397,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "660e7d91489041899ea2a5c8479966b4",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m003.v2.envelope.660e7d91489041899ea2a5c8479966b4.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m003.660e7d91489041899ea2a5c8479966b4.attempt1.json",
+        "message_sha256": "70fda66cb6f4bfd31e86635f32dc4ac09bcaeff30786578148bc8c59cf2c4535",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4182973",
+      "market_id": "4182973",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101398,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "1ad2a771638a47dbbf8a2ad390f5a05b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m004.v2.envelope.1ad2a771638a47dbbf8a2ad390f5a05b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m004.1ad2a771638a47dbbf8a2ad390f5a05b.attempt1.json",
+        "message_sha256": "6e1516115041dc53696bddf460b3189b96877a87ace3be1ef56524b51ae5bcbb",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192756",
+      "market_id": "4192756",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101399,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "7cd75ce257f44a72a0c386082e2f0e40",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m005.v2.envelope.7cd75ce257f44a72a0c386082e2f0e40.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m005.7cd75ce257f44a72a0c386082e2f0e40.attempt1.json",
+        "message_sha256": "be88fcd445dc469e499207fa9e73c46c2c8e1ca123030876ec31157715041e63",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192768",
+      "market_id": "4192768",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101400,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "50fa123ed45f4d3c890b325bfcfb0c9c",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m006.v2.envelope.50fa123ed45f4d3c890b325bfcfb0c9c.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m006.50fa123ed45f4d3c890b325bfcfb0c9c.attempt1.json",
+        "message_sha256": "00f8a17d7fa96e4bab65159d30ae813b50d81f879d3b4f5c0e1c39047d68b080",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192759",
+      "market_id": "4192759",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101401,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "76abb229cdc741d4ba28896265bb4f2c",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m007.v2.envelope.76abb229cdc741d4ba28896265bb4f2c.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m007.76abb229cdc741d4ba28896265bb4f2c.attempt1.json",
+        "message_sha256": "5271dae8950d433280695082a0816d2e15ea4229d10a62ba7ceed14736b7393e",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192765",
+      "market_id": "4192765",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101402,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "51c4dc80cd0445b6aa83edeff6cfea2b",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m008.v2.envelope.51c4dc80cd0445b6aa83edeff6cfea2b.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m008.51c4dc80cd0445b6aa83edeff6cfea2b.attempt1.json",
+        "message_sha256": "fd317cffe9eb6a924fcd444f46f8dabb59eb2a4317f3f29c1deca0228e2c0ece",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192753",
+      "market_id": "4192753",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101403,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "03f1b76971344ae9a093dd6f9fdb4da1",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m009.v2.envelope.03f1b76971344ae9a093dd6f9fdb4da1.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m009.03f1b76971344ae9a093dd6f9fdb4da1.attempt1.json",
+        "message_sha256": "599864b90649b84faec332aa03fd7f56472a42790a2f9509f11fcb5f0df6dc61",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192775",
+      "market_id": "4192775",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101404,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "005dbc5b40844f39bfa921ee55b3eeed",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m010.v2.envelope.005dbc5b40844f39bfa921ee55b3eeed.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m010.005dbc5b40844f39bfa921ee55b3eeed.attempt1.json",
+        "message_sha256": "9b4f20da3a92e477a0b562cc39acf0b317b72ea73705a3576dcdc9018972505b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4192762",
+      "market_id": "4192762",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101405,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "b3fa87bf6d4e4e8db042eb77616e1cc3",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m011.v2.envelope.b3fa87bf6d4e4e8db042eb77616e1cc3.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m011.b3fa87bf6d4e4e8db042eb77616e1cc3.attempt1.json",
+        "message_sha256": "4217c5bd000384dd2596408879da5ba1ea88c83889aa11c362e6589b989d577b",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4182981",
+      "market_id": "4182981",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101406,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "a91563fbf4264504b665378ffad060b0",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m012.v2.envelope.a91563fbf4264504b665378ffad060b0.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m012.a91563fbf4264504b665378ffad060b0.attempt1.json",
+        "message_sha256": "34464457378ab24ddd1ceb11ed60d68dc8b3c123e8b120464801986b2c9f3b61",
+        "counterfactual_rows": 3
+      }
+    },
+    {
+      "lineage_key": "20260915T000150Z:4182985",
+      "market_id": "4182985",
+      "decision_ts": "2026-09-15T00:08:09.158306+00:00",
+      "snapshot_id": 101407,
+      "readiness": "FULL_STRATEGY_REPLAY",
+      "reasons": [
+        "missing_feature_snapshot",
+        "missing_retrieval_content"
+      ],
+      "evidence": {
+        "dispatch_id": "e212443a7adf45d58d6c79fd5f81d438",
+        "envelope_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/research/.staging/m013.v2.envelope.e212443a7adf45d58d6c79fd5f81d438.attempt-1.json",
+        "attempt_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20260915T000150Z/delegation-attempts/20260915T000150Z-t24-m013.e212443a7adf45d58d6c79fd5f81d438.attempt1.json",
+        "message_sha256": "7981ea1e28f825049bf3e1cb84334413da6bc1f4ceb6b50c3ccea1e202c3b4da",
+        "counterfactual_rows": 3
+      }
+    }
+  ],
+  "inventory": {
+    "data_root": "/home/longerian/Documents/auto-polymarket-trader/data",
+    "summary": {
+      "total_assets": 10,
+      "existing": 9,
+      "assets_with_gaps": 10,
+      "replay_safe_retention": 0
+    },
+    "assets": [
+      {
+        "name": "trader.db",
+        "rel_path": "trader.db",
+        "kind": "sqlite",
+        "exists": true,
+        "size_bytes": 92631040,
+        "file_count": 1,
+        "backup_rel_path": "backups",
+        "backup_files_found": 0,
+        "retention": "local rolling, keep last 10",
+        "replay_safe_retention": false,
+        "quick_check": "ok",
+        "notes": "v1 execution authority + market snapshots + research runs; rolling window can drop replay evidence",
+        "gaps": [
+          "backup_path_empty",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "strategy-v2/ledgers.db",
+        "rel_path": "strategy-v2/ledgers.db",
+        "kind": "sqlite",
+        "exists": true,
+        "size_bytes": 331776,
+        "file_count": 1,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none observed",
+        "replay_safe_retention": false,
+        "quick_check": "ok",
+        "notes": "issue #236: no independent backup path found — GAP",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "football/football.db",
+        "rel_path": "football/football.db",
+        "kind": "sqlite",
+        "exists": true,
+        "size_bytes": 25989120,
+        "file_count": 1,
+        "backup_rel_path": "football/backups",
+        "backup_files_found": 36,
+        "retention": "local rolling, 14 days",
+        "replay_safe_retention": false,
+        "quick_check": "ok",
+        "notes": "14-day rotation is short-term operational only",
+        "gaps": [
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "football/raw/",
+        "rel_path": "football/raw",
+        "kind": "directory",
+        "exists": true,
+        "size_bytes": 10941586,
+        "file_count": 84,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none (excluded from football.db backups)",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "immutable provider payloads; not covered by any backup — GAP",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "replay-bundles/",
+        "rel_path": "replay-bundles",
+        "kind": "directory",
+        "exists": false,
+        "size_bytes": 0,
+        "file_count": null,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "to be defined by PR-B (long-term replay archive)",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "ReplayBundleV1 store; decision-time capture arrives in PR-C",
+        "gaps": [
+          "asset_missing",
+          "no_independent_backup_path"
+        ]
+      },
+      {
+        "name": "runs/",
+        "rel_path": "../runs",
+        "kind": "directory",
+        "exists": true,
+        "size_bytes": 28968540,
+        "file_count": 4982,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none (git-ignored local files)",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "research outputs, envelopes, delegation receipts, frozen snapshots referenced by workflows/promotions",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "eval-reports/",
+        "rel_path": "eval-reports",
+        "kind": "directory",
+        "exists": true,
+        "size_bytes": 39540,
+        "file_count": 1,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none observed",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "eval runtime artifacts referenced by promotion evidence",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "research-bench/",
+        "rel_path": "research-bench",
+        "kind": "directory",
+        "exists": true,
+        "size_bytes": 3643303,
+        "file_count": 366,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none observed",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "research bench evidence",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "evolution/",
+        "rel_path": "evolution",
+        "kind": "directory",
+        "exists": true,
+        "size_bytes": 484197,
+        "file_count": 15,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none observed",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "evolution/hindsight evidence referenced by reviews",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      },
+      {
+        "name": "hindsight-gaps/",
+        "rel_path": "hindsight-gaps",
+        "kind": "directory",
+        "exists": true,
+        "size_bytes": 18528,
+        "file_count": 1,
+        "backup_rel_path": null,
+        "backup_files_found": 0,
+        "retention": "none observed",
+        "replay_safe_retention": false,
+        "quick_check": null,
+        "notes": "recorded hindsight gaps",
+        "gaps": [
+          "no_independent_backup_path",
+          "retention_not_replay_safe"
+        ]
+      }
+    ]
+  }
+}
