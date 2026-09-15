@@ -1,7 +1,7 @@
 # Lessons Learned — Polymarket Trader
 
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
-> 最近更新：2026-09-14 21:1x 北京时间（21:00 run：canonical 更新至 226 市场/128 命中 56.6%；9/13 周日批 12 场 9 中 3 错，强势反弹；纸盘本批 10 笔 +0.18）
+> 最近更新：2026-09-15 23:2x 北京时间（21:00 run：canonical 更新至 229 市场/131 命中 57.2%；本批 2 场全中（Como、Betis）；Hindsight 34 场后首个 research_gap（Villa-Forest）；纸盘 138 笔 +38.26）
 
 ## ⚠️ 数据源重大事件（2026-08-29 记录）
 
@@ -14,18 +14,18 @@
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
 |---|---|---|
-| 累计策略结果 | 266 条 | 226 distinct markets |
-| 累计命中 | 138 条 | 128 |
-| 策略级胜率 | 51.9% | 56.6% |
-| 比赛级胜率 | 52.5% | 56.6% |
-| paper_settled | 23 条（-$10.32） | 134 笔（+20.93 USD，executed_cost 783.32） |
+| 累计策略结果 | 266 条 | 229 distinct markets |
+| 累计命中 | 138 条 | 131 |
+| 策略级胜率 | 51.9% | 57.2% |
+| 比赛级胜率 | 52.5% | 57.2% |
+| paper_settled | 23 条（-$10.32） | 138 笔（+38.26 USD，executed_cost 808.74） |
 
 **分联赛（重置前快照，样本/命中/胜率）：**
 - 意甲 17/14（82.4%）｜法甲 8/6（75.0%）｜欧联杯 27/19（70.4%）｜西甲 19/13（68.4%）｜英超 9/6（66.7%）
 - MLS 76/36（47.4%）｜墨西哥 32/15（46.9%）｜欧冠 12/5（41.7%）｜K联赛 8/3（37.5%）｜巴甲 58/21（36.2%）
 
-**live canonical 分联赛要点（performance-summary 2026-09-14，T2+T24 合并）：**
-- 强势：ucl 35 样本 26 中（74.3%，连续多日 >70%）；sea 39 样本 27 中（**69.2%，本批 Sassuolo miss 后跌出 >70% 区间**）；uel 13 样本 9 中（69.2%）
+**live canonical 分联赛要点（performance-summary 2026-09-15，T2+T24 合并）：**
+- 强势：ucl 35 样本 26 中（74.3%，连续多日 >70%）；sea 45 样本 33 中（**73.3%，Como 命中后重返 >70% 区间**）；uel 13 样本 9 中（69.2%）
 - 中游：lal 49 样本 32 中（65.3%）；bun 34 样本 20 中（58.8%，本批 Leipzig/Hamburg、Bayern 客场双命中回升）；fl1 39 样本 20 中（51.3%，本批 Lille home ✅ 但 Le Mans-Lens miss）
 - 偏弱：**epl 46 样本 22 中（47.8%，<50% 再触发）**；mls 34 样本 16 中（47.1%）；mex 19 样本 9 中（47.4%）；bra 28 样本 10 中（35.7%）
 - kor 4 样本（小样本，无结论）
@@ -33,11 +33,13 @@
 **近 3 日时间分布**（resolved_at，UTC）：
 - 2026-09-11（北京 9/12 凌晨）：3 场 2 中 1 错（Union Berlin 1-3 Schalke miss）
 - 2026-09-12 晚（北京 9/12 深夜-9/13 凌晨）：16 场 resolve 4 中 12 错（胜率 25%，7 平局 miss）
-- 2026-09-13 晚（北京 9/13 晚-9/14 凌晨，本 run 结算）：**12 场 9 中 3 错（75%）强势反弹**——命中：Coventry-Brighton away、Lille-Troyes home、Leipzig-Hamburg home、Levante-Barcelona away、Man Utd-Man City away（曼城客胜德比）、Elversberg-Bayern away、Napoli-Bologna home、Brest-PSG away（主策略）、Real Sociedad-Atlético away、Sassuolo 场 miss 见下；miss：Celta-Málaga draw、Le Mans-Lens draw、Sassuolo-Juventus home。纸盘本批 10 笔（7 中 3 错）净 **+0.18 USD**
+（2026-09-14 起）前一日记录见 git 历史
+- 2026-09-13 晚：**12 场 9 中 3 错（75%）强势反弹**——命中：Coventry-Brighton away、Lille-Troyes home、Leipzig-Hamburg home、Levante-Barcelona away、Man Utd-Man City away（曼城客胜德比）、Elversberg-Bayern away、Napoli-Bologna home、Brest-PSG away（主策略）、Real Sociedad-Atlético away、Sassuolo 场 miss 见下；miss：Celta-Málaga draw、Le Mans-Lens draw、Sassuolo-Juventus home。纸盘本批 10 笔（7 中 3 错）净 **+0.18 USD**
 - **勘误**：9/13 日报将 Chelsea-Hull 记为 0-0，实际比分 **2-2**（Belloumi 梅开二度、João Pedro 扳回；winner=draw 不变，归因结论不变）
-- 待 resolve：5 笔 paper 订单（2 edge-sized + 3 daily 9/14 批）
+- 2026-09-14 晚（北京 9/14 晚-9/15 凌晨，本 run 结算）：**2 场全中（100%）**——Como-Parma home ✅、Villarreal-Betis away ✅；edge-v2 同批净 +13.68（Betis away 大中 +17.76 / Como away miss -4.08）
+- 待 resolve：12 笔 paper 订单（9/14 批 3 笔 + 9/15 批 9 笔，含 edge-v2 3 笔）
 
-**目标**: 总胜率 ≥70%（2026-09-11 老板裁定；live canonical 当前 56.6%，差距 -13.4pp，较 9/13 收窄 1.0pp）
+**目标**: 三门科学目标（2026-09-14 起：跑赢市场热门基准 / 费后期望为正 / 校准）+ 70% 参考线；live canonical 当前 57.2%，差距 -12.8pp；**vs 市场热门基准 57.2%，超额 0.0pp（快照覆盖 100%）**
 
 ---
 
@@ -96,24 +98,24 @@
 - 9/13 周日批对照：12 场仅 2 平局 miss——平局集中目前仅周六批显现，暂不推广到全周
 
 ### 13. Hindsight 归因积累画像（2026-09-11 汇总；2026-09-14 更新）
-- 已完成 34 场错误市场归因：**0 场 research_gap**——绝大多数为 execution_of_known_risk（contrary_case 已列风险落地）与 match_variance（门将超常/转化率随机）
+- 已完成 37 场错误市场归因：**1 场 research_gap（2026-09-15，Villa-Forest：低迷近况被淹没+欧战体能负荷+教练 H2H 未查，3 条入登记表）**——其余绝大多数为 execution_of_known_risk 与 match_variance
 - 9/14 新增 3 场（9/12 批 backlog drain）：Atalanta-Cagliari / Chelsea-Hull（实际 2-2，勘误）/ Strasbourg-Monaco，全部 execution_of_known_risk
-- pending 尚余 9 场（9/12 批其余 6 场 + 9/13 批新增 3 场：Celta-Málaga、Le Mans-Lens、Sassuolo-Juventus），下次 run 续跑
-- 含义：当前 miss 主要不是"漏查信号"而是"已知风险下注"与"随机性"，调优方向应是入场门槛/场景过滤，而非扩大检索面；missing-signals 登记表自 9/6 起无新增
+- pending 尚余 6 场（9/12 批余量 3 场：Köln-Bremen、Osasuna-Espanyol、Athletic-Elche + 9/13 批 3 场：Celta-Málaga、Le Mans-Lens、Sassuolo-Juventus），下次 run 续跑
+- 含义：当前 miss 主要不是"漏查信号"而是"已知风险下注"与"随机性"，调优方向应是入场门槛/场景过滤，而非扩大检索面；missing-signals 登记表 9/15 新增 3 条（research_gap 首次产生）
 
 ### 14. edge-sized-v2 影子与主策略分歧（2026-09-10 新增；2026-09-13 更新）
-- 9/12 批次 V2 两笔全 miss（次优 outcome 反向押注与主策略分歧且方向全错）；9/13 批 V2 两笔（4046412/4053133）待 resolve
-- **观察假设**: edge-sized 次优 outcome 定价在强队场次系统性偏差，V2 样本继续恶化，待 shadow 积累后评估是否提前退役
+- 9/13 批 V2 两笔已结算：Betis away ✅ +17.76 / Como away ❌ -4.08，净 +13.68
+- **修正观察**: V2 更正为高方差（前期"系统性恶化"判断下修），大赔率次优 outcome 命中时收益量级大，继续 shadow 积累
 
 ### 15. 🧬 shadow 实验状态核对（2026-09-13 新增；2026-09-14 更新）
-- exp-15f3006fc38d8a6b（football_1x2_bounded_loss 1.2.0，status=collecting，创建 2026-09-12T14:04:26Z）：9/14 evidence 显示 materializer_receipts status=active_shadow，确认该实验为实际运行中的 shadow（9/12 日报"dry-run 被拒"表述指 9/12 新 proposal，非该实验）；1.2.0 shadow 样本 T2+T24 合计约 22（hit_rate ~59%），继续收集，未达 paired evaluation 触发条件
+- exp-15f3006fc38d8a6b（football_1x2_bounded_loss 1.2.0，status=collecting，创建 2026-09-12T14:04:26Z）：9/14 evidence 显示 materializer_receipts status=active_shadow，确认该实验为实际运行中的 shadow（9/12 日报"dry-run 被拒"表述指 9/12 新 proposal，非该实验）；1.2.0 shadow 样本 T2+T24 合计约 33（hit_rate ~64%），继续收集，未达 paired evaluation 触发条件
 
 ## 🎚️ 调优规则状态
 
 | # | 规则 | 状态 | 详情 |
 |---|---|---|---|
-| 1 | 联赛门槛自动调整 | ✅ 触发（全部一调一停维持） | epl 46 样本 47.8%<50% 再触发→维持 0.45；bra 35.7%/mls 47.1%/mex 47.4% 再触发→维持 0.45；ucl 74.3%>70% 再触发→维持 0.43；sea 69.2% 本批跌出 >70% 区间不再触发、区间内不动；lal 65.3%/bun 58.8%/fl1 51.3% 区间内不动 |
+| 1 | 联赛门槛自动调整 | ✅ 触发（全部一调一停维持） | epl 46 样本 47.8%<50% 再触发→维持 0.45；bra 35.7%/mls 47.1%/mex 47.4% 再触发→维持 0.45；ucl 74.3%>70% 再触发→维持 0.43；sea 73.3%（45 样本，Como 命中）重返 >70% 再触发→一调一停维持 0.40；lal 65.3%/bun 58.8%/fl1 51.3% 区间内不动 |
 | 2 | 联赛熔断 | ❎ 不触发 | epl 当前连续 0（9/13 批两场全中）；lal/fl1/sea 各 ≤2 连错未达 3 |
 | 3 | 置信度校准 | ❎ 不触发 | 样本不足 |
-| 4 | 仓位动态调整 | ❎ 不触发 | canonical 56.6%∈(45%,60%)，维持 0.008 |
+| 4 | 仓位动态调整 | ❎ 不触发 | canonical 57.2%∈(45%,60%)，维持 0.008 |
 | 5 | 跳过策略优化 | ❎ 不触发 | 无跳过准确率数据 |
