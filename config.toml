@@ -45,7 +45,7 @@ codes = ["epl", "la_liga", "bundesliga", "serie_a", "ligue_1", "ucl", "uel", "fi
 enabled = true
 t24_research = true
 # Phase 2 rollout gate: independent of t24_research; default OFF.
-hindsight_attribution = false
+hindsight_attribution = true
 # Phase 3 rollout gate: evolution review synthesis delegation; default OFF.
 evolution_review = false
 # Phase 4 rollout gate: T-2 selective K3 escalation (GLM default; K3 only
