@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-09-15T11:53:26.375506+00:00",
+  "generated_at": "2026-09-15T13:08:12.092634+00:00",
   "command": "scripts/audit_replay_readiness.py",
   "repo_root": ".",
-  "repo_head": "dc02dc1861d4f81f3879f5dd1a5b86cc4c872dd4",
+  "repo_head": "8ccc687a34c0debb7ea39ca636918bf03b307de3",
   "read_only": true,
   "schema": "replay-readiness-audit/2",
   "notes": {
     "sizing_risk_identity": "per-decision sizing/risk/account snapshots are not persisted in the historical path; all lineages are honestly capped at PARTIAL until PR-C captures them",
     "retrieval_content": "frozen webpage/search bytes are not persisted; reported missing, never reconstructed",
-    "forecast_fields_validated": "p_raw/p_calibrated/q_mid/best_bid/best_ask/spread are validated for existence, JSON shape, full H/D/A coverage, numeric finiteness and range; probabilities must sum to ~1; spread must equal ask-bid; frozen bid/ask must reproduce the same-market snapshot quotes. q_mid is frozen decision-time evidence — its derivation from snapshot quotes is NOT asserted (historical q_mid is not the arithmetic mid)"
+    "forecast_fields_validated": "p_raw/p_calibrated/q_mid/best_bid/best_ask/spread are validated for existence, JSON shape, full H/D/A coverage, numeric finiteness and [0,1] range (spread non-negative); probabilities must sum to ~1; spread must equal ask-bid; snapshot quotes must be a list with exactly unique H/D/A outcomes; frozen bid/ask must reproduce the same-market snapshot quotes. q_mid is frozen decision-time evidence — its derivation from snapshot quotes is NOT asserted (historical q_mid is not the arithmetic mid)"
   },
   "totals": {
     "lineages": 86,
