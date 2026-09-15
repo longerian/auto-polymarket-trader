@@ -35,6 +35,7 @@ the sidecar run (eval FAIL != cron failure).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -279,6 +280,49 @@ def finalize_from_plan(
     return bundle, results, per_case_errors
 
 
+def build_delivery_manifest(bundle: dict[str, Any]) -> dict[str, Any]:
+    """Build the code-level delivery gate manifest (Issue #226, 2026-09-14).
+
+    The composer bundle is the ONLY authorized source of Step 5b outbound
+    messages.  2026-09-14 22:53 the orchestrator bypassed the prompt-level
+    delivery contract and sent 4 raw judge JSONs straight to #evolve —
+    ``assert_delivery_clean`` only guards the composer path, not ad-hoc
+    ``message send``.  This manifest pins a sha256 fingerprint for every
+    authorized message string; ``scripts/gate_delivery.py`` refuses any
+    candidate whose fingerprint is not in this set.
+    """
+    authorized: list[dict[str, str]] = []
+    sections = (
+        "polymarket_aggregate",
+        "evolve_silver_lines",
+        "evolve_review_lines",
+        "evolve_error_lines",
+    )
+    for kind in sections:
+        raw = bundle.get(kind) or []
+        # polymarket_aggregate is a single string in the bundle shape; the
+        # line sections are lists. Normalize both to a list of strings.
+        lines = [raw] if isinstance(raw, str) else list(raw)
+        for i, text in enumerate(lines):
+            authorized.append({
+                "kind": kind,
+                "index": i,
+                "sha256": hashlib.sha256(
+                    str(text).encode("utf-8")
+                ).hexdigest(),
+            })
+    return {
+        "manifest_version": "1",
+        "note": (
+            "Only fingerprint-matched strings may be sent for Step 5b "
+            "delivery (gate_delivery.py enforces); raw judge JSON is "
+            "never deliverable."
+        ),
+        "send_evolve": bool(bundle.get("send_evolve")),
+        "authorized": authorized,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -308,6 +352,14 @@ def main() -> int:
     parser.add_argument(
         "--bundle-output", type=Path, default=None,
         help="Optional path to also write the delivery bundle JSON",
+    )
+    parser.add_argument(
+        "--delivery-manifest", type=Path, default=None,
+        help=(
+            "Optional path to write the delivery-gate manifest JSON "
+            "(Issue #226 code-level delivery gate; default: "
+            "<plan dir>/delivery-manifest.json)"
+        ),
     )
     args = parser.parse_args()
 
@@ -340,6 +392,24 @@ def main() -> int:
             json.dumps(bundle, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )
+
+    # Issue #226 code-level delivery gate: fingerprint every authorized
+    # outbound message so the orchestrator can be forced to verify each
+    # candidate via scripts/gate_delivery.py BEFORE any message send.
+    manifest_path = args.delivery_manifest or args.plan.with_name(
+        "delivery-manifest.json"
+    )
+    manifest = build_delivery_manifest(bundle)
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    # Review P2 (Issue #226): 0600 — the manifest is a gate authority;
+    # tampering visibility matters even though a fully compromised
+    # orchestrator could rewrite it (defense-in-depth, like the private
+    # cases file).
+    manifest_path.chmod(0o600)
+    print(f"DELIVERY-MANIFEST: {manifest_path} ({len(manifest['authorized'])} authorized)", file=sys.stderr)
 
     # Delivery bundle on stdout — the ONLY thing the orchestrator relays to
     # Discord (pre-rendered strings; never raw judge JSON).
