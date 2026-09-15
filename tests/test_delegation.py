@@ -86,20 +86,21 @@ def test_app_config_without_section_is_disabled() -> None:
     assert config.k3_specialists.enabled is False
 
 
-def test_repo_config_matches_i90_step1_t24_only_rollout() -> None:
-    """Regression guard for Issue #90 Step 1 rollout.
-    Repo config.toml now has enabled=true for T-24 delegation rollout,
-    but all other phase flags remain OFF.
+def test_repo_config_matches_i90_step2_hindsight_rollout() -> None:
+    """Regression guard for Issue #90 Step 2 rollout.
+    Repo config.toml now has enabled=true + hindsight_attribution=true
+    (Step 2 activated 2026-09-15, commit 89bcb97);
+    remaining phase flags stay OFF.
     Schema default (K3SpecialistsConfig()) and missing-section config still
     default to OFF via separate tests (test_k3_specialists_flag_defaults_to_disabled,
     test_app_config_without_section_is_disabled).
     """
     config = load_config(PROJECT_ROOT / "config.toml")
-    # Step 1: T-24 delegation ONLY enabled
+    # Step 2: T-24 + Hindsight Attribution enabled
     assert config.k3_specialists.enabled is True
     assert config.k3_specialists.t24_research is True
-    # All other rollout flags OFF ( guarded by Issue #90 )
-    assert config.k3_specialists.hindsight_attribution is False
+    assert config.k3_specialists.hindsight_attribution is True
+    # Remaining rollout flags OFF ( guarded by Issue #90 )
     assert config.k3_specialists.evolution_review is False
     assert config.k3_specialists.t2_escalation is False
     assert config.k3_specialists.cross_model_judge is False
