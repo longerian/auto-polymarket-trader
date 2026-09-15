@@ -155,14 +155,15 @@ def _outcome_from_json(obj: object) -> OutcomeRecord:
     if not isinstance(obj, dict):
         raise ValueError(f"outcome element is not an object: {obj!r}")
     def _int(name: str) -> int:
-        raw = obj.get(name, 0) or 0
-        try:
-            return int(raw)
-        except (TypeError, ValueError) as exc:
+        raw = obj.get(name, 0)
+        # review P3-a: strict integer metrics — reject bool/float/str and
+        # negative counts instead of silently coercing/truncating.
+        if isinstance(raw, bool) or not isinstance(raw, int) or raw < 0:
             raise ValueError(
-                f"outcome {obj.get('source', '?')} has non-integer "
-                f"{name}={raw!r}"
-            ) from exc
+                f"outcome {obj.get('source', '?')} has invalid "
+                f"{name}={raw!r} (must be a non-negative integer)"
+            )
+        return raw
     provider = obj.get("provider")
     source = obj.get("source")
     if not isinstance(provider, str) or not provider.strip() \

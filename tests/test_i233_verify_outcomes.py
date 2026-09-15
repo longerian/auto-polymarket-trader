@@ -263,11 +263,13 @@ def _json_payload(outcomes, fetched_at="2026-09-15T01:36:00+00:00"):
 
 
 def test_review_p1_json_unknown_status_fails_closed():
-    _, _, err = vio.parse_input(_json_payload([
-        {"provider": "football-data", "source": "E0/2026-27",
-         "status": "partial", "fixtures_written": 1},
-    ]))
-    assert err and "non-whitelisted status" in err
+    # review R2 P3-c: cover an obviously bogus status alongside 'partial'
+    for bogus in ("partial", "BOGUS"):
+        _, _, err = vio.parse_input(_json_payload([
+            {"provider": "football-data", "source": "E0/2026-27",
+             "status": bogus, "fixtures_written": 1},
+        ]))
+        assert err and "non-whitelisted status" in err, bogus
 
 
 def test_review_p2_json_malformed_element_fails_closed():
@@ -298,8 +300,10 @@ def test_review_p2_baseline_non_integer_metric_fails():
 
 def test_review_p3_season_label_cross_locked_with_football_ingest():
     import importlib.util
+    from pathlib import Path
+    here = Path(__file__).resolve().parent.parent
     spec = importlib.util.spec_from_file_location(
-        "football_ingest", "scripts/football_ingest.py")
+        "football_ingest", str(here / "scripts" / "football_ingest.py"))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     for day in ("2026-07-31", "2026-08-01", "2026-01-01", "2026-12-31",
