@@ -29,7 +29,7 @@
 | `phase` | 委派阶段（Phase 1 仅 `t24_research`） |
 | `parent_run_id` / `workflow_id` | 父 run / workflow 标识（审计关联） |
 | `subject_id` | 委派对象（T-24 = candidate key；1 candidate = 1 task） |
-| `model_ref` | `kimi/k3`（specialist profile primary） |
+| `model_ref` | `kimi/k3`（specialist profile primary；**仅 ledger/审计元数据**，见下方 spawn 铁律，禁止作为 spawn 的 model 参数传递） |
 | `reasoning_effort` | 本次任务的推理预算档位（显式声明，不默认） |
 | `input_refs` | 最小充分输入清单（见 §2；引用路径，不内联全文） |
 | `cutoff` / `deadline` | 决策 cutoff（kickoff−60s）与本次 task 的绝对 deadline |
@@ -121,7 +121,10 @@ SPAWNED
 1. 主 GLM 从 scan_batch 取 candidate（completed_keys 绝不重做）
 2. 检查 deadline / batch 预算（batch ≤8、串行、一次 occurrence 一个 batch 不变）
 3. 记 scan-note started marker
-4. 构建信封 → spawn polymarket-specialist（K3 primary）
+4. 构建信封 → spawn polymarket-specialist（K3 primary；**spawn 铁律：
+   只指定 agentId，绝不传递显式 model 参数**——显式 model 会旁路
+   agent profile 的 K3→GLM native fallback 链（Layer A），配额/限额
+   报错时 `next=none` 直接 surface_error，无降级；实测验证见 #238）
 5. 有界等待完成
 6. 确定性验证 staging 产物（load_research）；通过 → 原子 promote 到权威路径
 7a. valid（已 promote）→ 记 completed marker，继续下一 candidate
