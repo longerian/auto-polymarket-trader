@@ -22,6 +22,9 @@ output (or an equivalent report JSON) and fails CLOSED:
   snapshot captured by ``--save-baseline`` from a known-good run;
   a source present in the baseline but absent (or zeroed) in the
   verified run ⇒ NOT GREEN;
+  NOTE (#233 review): verification cron invocations SHOULD pass
+  ``--baseline`` — without it an all-stale/zero-volume run can
+  still be GREEN because staleness alone is not fetch failure;
 - the emitted verification report ALWAYS carries the evidence: the
   verified run's timestamp, the FULL per-source outcome list, and a
   per-check verdict with its basis — GREEN included. A report
@@ -57,6 +60,8 @@ from pathlib import Path
 
 #: Default per-source shrink tolerance vs the baseline snapshot.
 DEFAULT_SHRINK_THRESHOLD = 0.20
+
+_ALLOWED_STATUSES = ("fresh", "stale", "unavailable", "fetch_failed")
 
 _HEADER_RE = re.compile(
     r"^(free-provider|api-football) ingest @ (?P<ts>.+?): "
@@ -146,13 +151,31 @@ class VerifyResult:
         return "\n".join(lines)
 
 
-def _outcome_from_json(obj: dict) -> OutcomeRecord:
+def _outcome_from_json(obj: object) -> OutcomeRecord:
+    if not isinstance(obj, dict):
+        raise ValueError(f"outcome element is not an object: {obj!r}")
+    def _int(name: str) -> int:
+        raw = obj.get(name, 0) or 0
+        try:
+            return int(raw)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(
+                f"outcome {obj.get('source', '?')} has non-integer "
+                f"{name}={raw!r}"
+            ) from exc
+    provider = obj.get("provider")
+    source = obj.get("source")
+    if not isinstance(provider, str) or not provider.strip() \
+            or not isinstance(source, str) or not source.strip():
+        raise ValueError(
+            f"outcome missing provider/source: {obj!r}"
+        )
     return OutcomeRecord(
-        key=f"{obj.get('provider', '?')}/{obj.get('source', '?')}",
+        key=f"{provider}/{source}",
         status=str(obj.get("status", "")),
-        fixtures_written=int(obj.get("fixtures_written", 0) or 0),
-        teams_written=int(obj.get("teams_written", 0) or 0),
-        observations_recorded=int(obj.get("observations_recorded", 0) or 0),
+        fixtures_written=_int("fixtures_written"),
+        teams_written=_int("teams_written"),
+        observations_recorded=_int("observations_recorded"),
         error=obj.get("error"),
     )
 
@@ -192,13 +215,32 @@ def parse_input(text: str) -> tuple[str | None, list[OutcomeRecord], str | None]
         fetched_at = data.get("fetched_at")
         if not fetched_at or not isinstance(fetched_at, str):
             return None, [], "report JSON lacks a usable 'fetched_at'"
-        outcomes = [_outcome_from_json(o) for o in data["outcomes"]]
+        outcomes: list[OutcomeRecord] = []
+        try:
+            outcomes = [_outcome_from_json(o) for o in data["outcomes"]]
+        except ValueError as exc:
+            return fetched_at, [], f"report JSON outcome malformed: {exc}"
         if not outcomes:
             return fetched_at, [], "report JSON contains zero outcomes"
         bad = [o for o in outcomes if not o.status]
         if bad:
             return fetched_at, outcomes, (
                 f"{len(bad)} outcome(s) missing 'status'"
+            )
+        # P1 (#233 review): whitelist statuses exactly like the text
+        # parser; any unknown status word must fail closed, never green.
+        unknown = sorted({o.status for o in outcomes
+                          if o.status not in _ALLOWED_STATUSES})
+        if unknown:
+            return fetched_at, outcomes, (
+                f"report JSON has non-whitelisted status: {unknown}"
+            )
+        # P3: keys built from missing provider/source contain '?',
+        # which silently skips the season check — reject them.
+        anonymous = [o.key for o in outcomes if "?" in o.key]
+        if anonymous:
+            return fetched_at, outcomes, (
+                f"report JSON outcome(s) missing provider/source: {anonymous}"
             )
         return fetched_at, outcomes, None
     # Diagnostic text form.
@@ -297,14 +339,22 @@ def check_baseline(
     if not isinstance(baseline, dict) or "sources" not in baseline:
         return CheckResult("baseline", False, "baseline JSON lacks 'sources'")
     base = baseline["sources"]
+    if not isinstance(base, dict):
+        return CheckResult("baseline", False, "baseline 'sources' is not an object")
     current = {o.key: o for o in outcomes}
     problems = []
     for key, b in base.items():
-        b_metrics = {
-            "fixtures": b.get("fixtures_written", 0),
-            "teams": b.get("teams_written", 0),
-            "observations": b.get("observations_recorded", 0),
-        }
+        try:
+            b_metrics = {
+                "fixtures": int(b.get("fixtures_written", 0) or 0),
+                "teams": int(b.get("teams_written", 0) or 0),
+                "observations": int(b.get("observations_recorded", 0) or 0),
+            }
+        except (AttributeError, TypeError, ValueError) as exc:
+            return CheckResult(
+                "baseline", False,
+                f"baseline source {key} has non-integer metric: {exc}",
+            )
         b_total = sum(b_metrics.values())
         if b_total == 0:
             continue  # baseline source carried no volume; nothing to shrink

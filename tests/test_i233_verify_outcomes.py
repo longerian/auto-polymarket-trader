@@ -24,6 +24,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import verify_ingest_outcomes as vio  # noqa: E402
+from datetime import datetime  # noqa: E402
 
 
 GOOD_SUMMARY = """\
@@ -253,3 +254,55 @@ def test_cli_refuses_baseline_from_unparsable_run(tmp_path):
         == 2
     )
     assert not snap.exists()
+
+
+# --- review R1 regressions (P1/P2/P3) ---
+
+def _json_payload(outcomes, fetched_at="2026-09-15T01:36:00+00:00"):
+    return json.dumps({"fetched_at": fetched_at, "outcomes": outcomes})
+
+
+def test_review_p1_json_unknown_status_fails_closed():
+    _, _, err = vio.parse_input(_json_payload([
+        {"provider": "football-data", "source": "E0/2026-27",
+         "status": "partial", "fixtures_written": 1},
+    ]))
+    assert err and "non-whitelisted status" in err
+
+
+def test_review_p2_json_malformed_element_fails_closed():
+    _, _, err = vio.parse_input(_json_payload(["not-an-object"]))
+    assert err and "malformed" in err
+    _, _, err2 = vio.parse_input(_json_payload([
+        {"provider": "p", "source": "E0/2026-27", "status": "fresh",
+         "fixtures_written": "abc"},
+    ]))
+    assert err2 and "malformed" in err2
+
+
+def test_review_p3_json_missing_provider_source_fails_closed():
+    _, _, err = vio.parse_input(_json_payload([
+        {"status": "fresh", "fixtures_written": 1},
+    ]))
+    assert err and "missing provider/source" in err
+
+
+def test_review_p2_baseline_non_integer_metric_fails():
+    outcome = vio.OutcomeRecord(key="football-data/E0/2026-27", status="fresh",
+                               fixtures_written=10, teams_written=20,
+                               observations_recorded=10)
+    bad = {"sources": {"football-data/E0/2026-27": {"fixtures_written": "x"}}}
+    r = vio.check_baseline([outcome], bad, 0.20)
+    assert not r.passed and "non-integer metric" in r.basis
+
+
+def test_review_p3_season_label_cross_locked_with_football_ingest():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "football_ingest", "scripts/football_ingest.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    for day in ("2026-07-31", "2026-08-01", "2026-01-01", "2026-12-31",
+                "2025-07-31", "2025-08-01"):
+        d = datetime.fromisoformat(day)
+        assert vio.current_season_label(d) == mod.current_season_label(d), day
