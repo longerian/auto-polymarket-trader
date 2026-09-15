@@ -1,6 +1,7 @@
 {
   "$defs": {
     "BundleFileEntry": {
+      "additionalProperties": false,
       "description": "One input/output file bound into the bundle manifest.",
       "properties": {
         "path": {
@@ -27,7 +28,35 @@
       "title": "BundleFileEntry",
       "type": "object"
     },
+    "CalibrationRef": {
+      "additionalProperties": false,
+      "description": "Exact calibration identity: version string + frozen bytes.",
+      "properties": {
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "payload_path",
+        "sha256"
+      ],
+      "title": "CalibrationRef",
+      "type": "object"
+    },
     "FeatureSnapshotRef": {
+      "additionalProperties": false,
       "properties": {
         "payload_path": {
           "title": "Payload Path",
@@ -57,13 +86,16 @@
       "type": "object"
     },
     "ModelProvenance": {
+      "additionalProperties": false,
       "description": "Issue #236 §2.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 §2.1).",
       "properties": {
         "requested_model": {
+          "minLength": 1,
           "title": "Requested Model",
           "type": "string"
         },
         "effective_model": {
+          "minLength": 1,
           "title": "Effective Model",
           "type": "string"
         },
@@ -128,18 +160,8 @@
       "title": "ModelProvenance",
       "type": "object"
     },
-    "ReadinessLevel": {
-      "description": "Four-level replay readiness scale (issue #236 §四).",
-      "enum": [
-        "FULL_STRATEGY_REPLAY",
-        "FULL_RESEARCH_REPLAY",
-        "PARTIAL",
-        "NON_REPLAYABLE"
-      ],
-      "title": "ReadinessLevel",
-      "type": "string"
-    },
     "SnapshotRef": {
+      "additionalProperties": false,
       "description": "Identity binding for a market/feature snapshot.",
       "properties": {
         "snapshot_id": {
@@ -172,7 +194,8 @@
       "type": "object"
     }
   },
-  "description": "ReplayBundleV1 manifest (issue #236 §2.1 field list).",
+  "additionalProperties": false,
+  "description": "ReplayBundleV1 manifest (issue #236 §2.1 field list).\n\nEvery replay input the review demands as *proof* of\nFULL_STRATEGY_REPLAY — exact config, prompt template, research\nschema, strategy definition, calibration, sizing and\nrisk/account snapshot — is a required, strongly typed file\nreference. Readiness is **not** a manifest field: it is computed\nby :meth:`BundleStore.readiness` from the verified manifest and\nfiles (PR #237 review P1-2: verifier-computed, not declared).",
   "properties": {
     "schema_version": {
       "const": 1,
@@ -181,8 +204,6 @@
       "type": "integer"
     },
     "bundle_id": {
-      "minLength": 1,
-      "pattern": "^[A-Za-z0-9._:-]+$",
       "title": "Bundle Id",
       "type": "string"
     },
@@ -248,98 +269,57 @@
       "type": "string"
     },
     "decision_at": {
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
       "title": "Decision At",
       "type": "string"
     },
     "decision_cutoff": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Decision Cutoff"
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
+      "title": "Decision Cutoff",
+      "type": "string"
     },
     "research_regime": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Research Regime"
+      "minLength": 1,
+      "title": "Research Regime",
+      "type": "string"
     },
     "repo_sha": {
       "pattern": "^[0-9a-f]{40}$",
       "title": "Repo Sha",
       "type": "string"
     },
-    "config_sha256": {
-      "pattern": "^[0-9a-f]{64}$",
-      "title": "Config Sha256",
-      "type": "string"
-    },
-    "prompt_sha256": {
-      "pattern": "^[0-9a-f]{64}$",
-      "title": "Prompt Sha256",
-      "type": "string"
-    },
-    "research_schema_sha256": {
-      "anyOf": [
-        {
-          "pattern": "^[0-9a-f]{64}$",
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Research Schema Sha256"
-    },
-    "strategy_version": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Strategy Version"
-    },
-    "strategy_implementation_generation": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null,
-      "title": "Strategy Implementation Generation"
-    },
     "model_provenance": {
       "$ref": "#/$defs/ModelProvenance"
     },
     "market_snapshot": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/SnapshotRef"
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "default": null
+      "$ref": "#/$defs/SnapshotRef"
+    },
+    "producer_envelope": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "prompt_template": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "research_schema": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "decision_config": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "strategy_definition": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "calibration": {
+      "$ref": "#/$defs/CalibrationRef"
+    },
+    "sizing": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "account_risk_snapshot": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "validated_research": {
+      "$ref": "#/$defs/BundleFileEntry"
     },
     "feature_snapshot": {
       "anyOf": [
@@ -352,6 +332,13 @@
       ],
       "default": null
     },
+    "retrieval_refs": {
+      "items": {
+        "$ref": "#/$defs/BundleFileEntry"
+      },
+      "title": "Retrieval Refs",
+      "type": "array"
+    },
     "files": {
       "items": {
         "$ref": "#/$defs/BundleFileEntry"
@@ -361,6 +348,7 @@
       "type": "array"
     },
     "created_at": {
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
       "title": "Created At",
       "type": "string"
     },
@@ -374,17 +362,8 @@
         }
       ],
       "default": null,
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
       "title": "Finalized At"
-    },
-    "readiness_status": {
-      "$ref": "#/$defs/ReadinessLevel"
-    },
-    "readiness_reasons": {
-      "items": {
-        "type": "string"
-      },
-      "title": "Readiness Reasons",
-      "type": "array"
     }
   },
   "required": [
@@ -392,13 +371,22 @@
     "market_id",
     "phase",
     "decision_at",
+    "decision_cutoff",
+    "research_regime",
     "repo_sha",
-    "config_sha256",
-    "prompt_sha256",
     "model_provenance",
+    "market_snapshot",
+    "producer_envelope",
+    "prompt_template",
+    "research_schema",
+    "decision_config",
+    "strategy_definition",
+    "calibration",
+    "sizing",
+    "account_risk_snapshot",
+    "validated_research",
     "files",
-    "created_at",
-    "readiness_status"
+    "created_at"
   ],
   "title": "ReplayBundleManifestV1",
   "type": "object",

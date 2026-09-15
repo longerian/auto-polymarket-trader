@@ -1,18 +1,25 @@
-# Regression tests for the replay readiness SSOT (issue #236 PR-A §四).
+# Regression tests for the replay readiness SSOT (issue #236 PR-A §四
+# + PR #237 review P1-3 binding semantics).
 
 import pytest
 
 from trader.replay.readiness import (
+    EVIDENCE_BINDING_FAILED,
     FEATURE_SNAPSHOT_BUILD_FAILED,
     HASH_MISMATCH,
+    MARKET_SNAPSHOT_MISMATCH,
+    MISSING_COUNTERFACTUAL_ROWS,
     MISSING_ENVELOPE,
     MISSING_FEATURE_SNAPSHOT,
     MISSING_MARKET_SNAPSHOT,
     MISSING_MODEL_PROVENANCE,
     MISSING_PROMPT_BYTES,
     MISSING_RETRIEVAL_CONTENT,
+    MISSING_SIZING_RISK_IDENTITY,
+    MISSING_STRATEGY_IDENTITY,
     MISSING_V2_LEDGER,
     PRE_ISSUE104_LINEAGE_GAP,
+    PROMPT_HASH_UNVERIFIABLE,
     REASON_CODES,
     SETTLEMENT_LABEL_LEAKAGE_RISK,
     LineageFacts,
@@ -26,7 +33,11 @@ def _full_strategy(**overrides):
         has_forecast_row=True,
         has_counterfactual_rows=True,
         has_market_snapshot=True,
+        market_snapshot_valid=True,
+        has_strategy_identity=True,
+        has_sizing_risk_identity=True,
         has_model_provenance=True,
+        prompt_hash_verified=True,
         # research-only inputs absent
         has_prompt_bytes=False,
         has_envelope=False,
@@ -61,9 +72,44 @@ def test_full_strategy_replay_when_research_inputs_missing():
     }
 
 
-def test_missing_counterfactual_downgrades_to_partial():
+def test_missing_counterfactual_rows_downgrades_to_partial_with_code():
     result = classify_lineage(_full_strategy(has_counterfactual_rows=False))
     assert result.level is ReadinessLevel.PARTIAL
+    assert MISSING_COUNTERFACTUAL_ROWS in result.reasons
+
+
+def test_wrong_market_snapshot_is_non_replayable():
+    result = classify_lineage(
+        _full_strategy(has_prompt_bytes=True, has_envelope=True,
+                       has_feature_snapshot=True, has_retrieval_content=True,
+                       market_snapshot_valid=False)
+    )
+    assert result.level is ReadinessLevel.NON_REPLAYABLE
+    assert MARKET_SNAPSHOT_MISMATCH in result.reasons
+
+
+def test_missing_strategy_identity_blocks_full_strategy():
+    result = classify_lineage(_full_strategy(has_strategy_identity=False))
+    assert result.level is ReadinessLevel.PARTIAL
+    assert MISSING_STRATEGY_IDENTITY in result.reasons
+
+
+def test_missing_sizing_risk_identity_blocks_full_strategy():
+    result = classify_lineage(_full_strategy(has_sizing_risk_identity=False))
+    assert result.level is ReadinessLevel.PARTIAL
+    assert MISSING_SIZING_RISK_IDENTITY in result.reasons
+
+
+def test_unverifiable_prompt_hash_blocks_research_replay_only():
+    result = classify_lineage(_full_strategy(prompt_hash_verified=None))
+    assert result.level is ReadinessLevel.FULL_STRATEGY_REPLAY
+    assert PROMPT_HASH_UNVERIFIABLE in result.reasons
+
+
+def test_evidence_binding_failure_is_non_replayable():
+    result = classify_lineage(_full_strategy(evidence_binding_ok=False))
+    assert result.level is ReadinessLevel.NON_REPLAYABLE
+    assert EVIDENCE_BINDING_FAILED in result.reasons
 
 
 @pytest.mark.parametrize(
@@ -132,7 +178,7 @@ def test_missing_model_provenance_blocks_research_replay_only():
     assert MISSING_MODEL_PROVENANCE in result.reasons
 
 
-def test_reason_code_universe_matches_issue_236():
+def test_reason_code_universe_matches_issue_236_and_review():
     assert REASON_CODES == {
         MISSING_MARKET_SNAPSHOT,
         MISSING_V2_LEDGER,
@@ -145,6 +191,13 @@ def test_reason_code_universe_matches_issue_236():
         PRE_ISSUE104_LINEAGE_GAP,
         HASH_MISMATCH,
         SETTLEMENT_LABEL_LEAKAGE_RISK,
+        # PR #237 review additions
+        MISSING_COUNTERFACTUAL_ROWS,
+        MARKET_SNAPSHOT_MISMATCH,
+        MISSING_STRATEGY_IDENTITY,
+        MISSING_SIZING_RISK_IDENTITY,
+        PROMPT_HASH_UNVERIFIABLE,
+        EVIDENCE_BINDING_FAILED,
     }
 
 
