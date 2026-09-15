@@ -258,15 +258,82 @@ def _same_instant(a: str, b: str) -> bool:
     return pa == pb
 
 
+def _validate_forecast_row(
+    p_raw: object,
+    p_calibrated: object,
+    q_mid: object,
+    best_bid: object,
+    best_ask: object,
+    spread: object,
+) -> list[str]:
+    """Existence / JSON shape / H/D-A uniqueness / numeric range
+    checks for every frozen forecast field the report claims is
+    replayable (PR #237 re-review P1/P2)."""
+    problems: list[str] = []
+
+    def hda(label: str, raw: object) -> dict[str, Decimal] | None:
+        try:
+            m = json.loads(raw) if isinstance(raw, str) else raw
+        except (json.JSONDecodeError, TypeError):
+            problems.append(f"{label}_unparseable")
+            return None
+        if not isinstance(m, dict) or set(m) != set(_CF_OUTCOMES):
+            problems.append(f"{label}_not_full_hda_map")
+            return None
+        vals: dict[str, Decimal] = {}
+        for outcome in _CF_OUTCOMES:
+            d = _dec(m[outcome])
+            if d is None:
+                problems.append(f"{label}_{outcome}_not_finite")
+                continue
+            vals[outcome] = d
+        return vals or None
+
+    prob_maps = {
+        "p_raw": hda("p_raw", p_raw),
+        "p_calibrated": hda("p_calibrated", p_calibrated),
+        "q_mid": hda("q_mid", q_mid),
+    }
+    bid = hda("best_bid", best_bid)
+    ask = hda("best_ask", best_ask)
+    spread_map = hda("spread", spread)
+    for name, m in prob_maps.items():
+        if m and any(v < 0 or v > 1 for v in m.values()):
+            problems.append(f"{name}_out_of_range")
+    for name in ("p_raw", "p_calibrated"):
+        m = prob_maps[name]
+        if m and abs(sum(m.values()) - Decimal(1)) > Decimal("0.02"):
+            problems.append(f"{name}_sum_not_one")
+    for outcome in _CF_OUTCOMES:
+        if bid and ask and bid[outcome] > ask[outcome]:
+            problems.append(f"bid_gt_ask_{outcome}")
+        if (
+            spread_map
+            and bid
+            and ask
+            and abs(spread_map[outcome] - (ask[outcome] - bid[outcome]))
+            > Decimal("0.001")
+        ):
+            problems.append(f"spread_mismatch_{outcome}")
+    return problems
+
+
 def _validate_market_snapshot(
-    snapshot_row: sqlite3.Row | tuple,
+    snapshot_row,
     market_id: str,
     snapshot_ts: str,
     q_mid: str,
     best_bid: str,
     best_ask: str,
 ) -> list[str]:
-    """Same-market, same-decision-time frozen-quote checks."""
+    """Same-market, same-decision-time frozen-quote checks.
+
+    PR #237 re-review P1/P2: the frozen bid/ask maps must cover
+    H/D/A completely and reproduce the snapshot quotes; q_mid is
+    compared whenever the snapshot itself records one (the frozen
+    q_mid is decision-time evidence — its derivation convention is
+    not asserted and the report says so explicitly).
+    """
     problems: list[str] = []
     _, snap_market, captured_at, payload_json = snapshot_row
     if str(snap_market) != str(market_id):
@@ -282,35 +349,43 @@ def _validate_market_snapshot(
         problems.append("snapshot_payload_unparseable")
         return problems
     quotes = {q.get("outcome"): q for q in payload.get("quotes", [])}
-    frozen_quotes = (
-        (q_mid, "q_mid"),
-        (best_bid, "best_bid"),
-        (best_ask, "best_ask"),
-    )
-    for frozen, key in frozen_quotes:
+
+    def parse_map(raw: object, label: str) -> dict | None:
         try:
-            frozen_map = json.loads(frozen) if isinstance(frozen, str) else frozen
+            m = json.loads(raw) if isinstance(raw, str) else raw
         except json.JSONDecodeError:
-            problems.append(f"frozen_{key}_unparseable")
+            problems.append(f"frozen_{label}_unparseable")
+            return None
+        if not isinstance(m, dict) or set(m) != set(_CF_OUTCOMES):
+            problems.append(f"frozen_{label}_not_full_hda_map")
+            return None
+        return m
+
+    bid_map = parse_map(best_bid, "best_bid")
+    ask_map = parse_map(best_ask, "best_ask")
+    for label, frozen_map in (("best_bid", bid_map), ("best_ask", ask_map)):
+        if frozen_map is None:
             continue
-        if not isinstance(frozen_map, dict):
-            problems.append(f"frozen_{key}_unparseable")
-            continue
-        for outcome, value in frozen_map.items():
+        for outcome in _CF_OUTCOMES:
             snap_quote = quotes.get(outcome)
             if snap_quote is None:
-                if key == "q_mid":  # q_mid is derived; only bid/ask freeze
-                    continue
                 problems.append(f"snapshot_missing_outcome:{outcome}")
                 continue
-            if key == "q_mid":
-                continue
-            snap_value = _dec(snap_quote.get(key))
-            frozen_value = _dec(value)
+            snap_value = _dec(snap_quote.get(label))
+            frozen_value = _dec(frozen_map[outcome])
             if snap_value is None or frozen_value is None or snap_value != frozen_value:
-                problems.append(
-                    f"snapshot_{key}_mismatch:{outcome}"
-                )
+                problems.append(f"snapshot_{label}_mismatch:{outcome}")
+    qm = parse_map(q_mid, "q_mid")
+    if qm is not None:
+        for outcome in _CF_OUTCOMES:
+            snap_quote = quotes.get(outcome)
+            raw_q = snap_quote.get("q_mid") if snap_quote else None
+            if raw_q is None:
+                continue  # snapshot has no own q_mid; frozen value stands
+            snap_q = _dec(raw_q)
+            frozen_q = _dec(qm[outcome])
+            if snap_q is not None and frozen_q is not None and snap_q != frozen_q:
+                problems.append(f"snapshot_q_mid_mismatch:{outcome}")
     return problems
 
 
@@ -344,7 +419,8 @@ def audit(
         }
         rows = ledgers.execute(
             "SELECT lineage_key, market_id, decision_ts, snapshot_ts, snapshot_id,"
-            " q_mid, best_bid, best_ask, calibration_version, provenance "
+            " q_mid, best_bid, best_ask, p_raw, p_calibrated, spread, "
+            " calibration_version, provenance "
             "FROM forecast_ledger ORDER BY id"
         ).fetchall()
         cf_by_prefix: dict[str, list[sqlite3.Row]] = defaultdict(list)
@@ -378,6 +454,9 @@ def audit(
             q_mid,
             best_bid,
             best_ask,
+            p_raw,
+            p_calibrated,
+            spread,
             calibration_version,
             prov_json,
         ) = row
@@ -402,6 +481,12 @@ def audit(
                 for v in prov.values()
             )
         )
+
+        # ---- frozen forecast field validation (re-review P1/P2) -----
+        forecast_problems = _validate_forecast_row(
+            p_raw, p_calibrated, q_mid, best_bid, best_ask, spread
+        )
+        has_forecast_row = not forecast_problems
 
         # ---- exact-lineage counterfactual completeness (P1-3) --------
         cf_rows = cf_by_prefix.get(lineage_key, [])
@@ -511,6 +596,7 @@ def audit(
         feature_detail: dict | None = None
         has_feature_snapshot = False
         feature_build_failed = False
+        feature_snapshot_unverifiable = False
         if envelope_body is not None:
             feature_status = envelope_body.get("feature_snapshot_status")
             if isinstance(feature_status, str) and feature_status.startswith("ok"):
@@ -530,7 +616,12 @@ def audit(
                         )
                         warehouse_matched: bool | None
                         if warehouse_hash is None:
-                            warehouse_matched = False
+                            # re-review P1/P2: without the warehouse
+                            # row the snapshot is *unverifiable* — an
+                            # explicit state, never "bound"
+                            warehouse_matched = None
+                            has_feature_snapshot = False
+                            feature_snapshot_unverifiable = True
                         else:
                             warehouse_matched = (
                                 warehouse_hash == declared
@@ -557,7 +648,7 @@ def audit(
             # absent status → Regime A / truly missing (MISSING_FEATURE_...)
 
         facts = LineageFacts(
-            has_forecast_row=True,
+            has_forecast_row=has_forecast_row,
             has_counterfactual_rows=cf_complete,
             has_market_snapshot=snapshot_row is not None,
             market_snapshot_valid=not snapshot_problems,
@@ -565,6 +656,7 @@ def audit(
             has_envelope=attempt_path is not None,
             has_feature_snapshot=has_feature_snapshot,
             feature_snapshot_build_failed=feature_build_failed,
+            feature_snapshot_unverifiable=feature_snapshot_unverifiable,
             has_retrieval_content=False,  # frozen web bytes not persisted today
             has_model_provenance=has_model_provenance,
             prompt_hash_verified=prompt_hash_verified if has_model_provenance else None,
@@ -586,6 +678,7 @@ def audit(
             "envelope_path": _display(envelope_path, repo_root),
             "attempt_path": _display(attempt_path, repo_root),
             "message_sha256": recorded_msg_sha,
+            "forecast_problems": forecast_problems,
             "counterfactual_rows": len(cf_rows),
             "counterfactual_bound": cf_complete,
             "snapshot_id": snapshot_id,
@@ -622,6 +715,16 @@ def audit(
             "retrieval_content": (
                 "frozen webpage/search bytes are not persisted; "
                 "reported missing, never reconstructed"
+            ),
+            "forecast_fields_validated": (
+                "p_raw/p_calibrated/q_mid/best_bid/best_ask/spread are "
+                "validated for existence, JSON shape, full H/D/A "
+                "coverage, numeric finiteness and range; probabilities "
+                "must sum to ~1; spread must equal ask-bid; frozen "
+                "bid/ask must reproduce the same-market snapshot "
+                "quotes. q_mid is frozen decision-time evidence — its "
+                "derivation from snapshot quotes is NOT asserted "
+                "(historical q_mid is not the arithmetic mid)"
             ),
         },
         "totals": {

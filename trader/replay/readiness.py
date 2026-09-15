@@ -89,6 +89,7 @@ MISSING_STRATEGY_IDENTITY = "missing_strategy_identity"
 MISSING_SIZING_RISK_IDENTITY = "missing_sizing_risk_identity"
 PROMPT_HASH_UNVERIFIABLE = "prompt_hash_unverifiable"
 EVIDENCE_BINDING_FAILED = "evidence_binding_failed"
+FEATURE_SNAPSHOT_UNVERIFIABLE = "feature_snapshot_unverifiable"
 
 #: All valid reason codes. Any readiness report carrying a code
 #: outside this set is itself invalid (fail closed).
@@ -111,6 +112,7 @@ REASON_CODES: frozenset[str] = frozenset(
         MISSING_SIZING_RISK_IDENTITY,
         PROMPT_HASH_UNVERIFIABLE,
         EVIDENCE_BINDING_FAILED,
+        FEATURE_SNAPSHOT_UNVERIFIABLE,
     }
 )
 
@@ -148,6 +150,7 @@ class LineageFacts:
     has_envelope: bool = False
     has_feature_snapshot: bool = False
     feature_snapshot_build_failed: bool = False
+    feature_snapshot_unverifiable: bool = False
     has_retrieval_content: bool = False
     has_model_provenance: bool = False
     prompt_hash_verified: bool | None = None
@@ -212,6 +215,10 @@ def classify_lineage(facts: LineageFacts) -> ReadinessClassification:
         reasons.append(MISSING_SIZING_RISK_IDENTITY)
     if facts.feature_snapshot_build_failed:
         reasons.append(FEATURE_SNAPSHOT_BUILD_FAILED)
+    elif facts.feature_snapshot_unverifiable:
+        # inline payload verified but the warehouse cross-check is
+        # missing → explicit unverifiable state, never "bound"
+        reasons.append(FEATURE_SNAPSHOT_UNVERIFIABLE)
     elif not facts.has_feature_snapshot:
         reasons.append(MISSING_FEATURE_SNAPSHOT)
     if not facts.has_envelope:
@@ -253,6 +260,7 @@ def classify_lineage(facts: LineageFacts) -> ReadinessClassification:
         and facts.prompt_hash_verified is True
         and facts.has_feature_snapshot
         and not facts.feature_snapshot_build_failed
+        and not facts.feature_snapshot_unverifiable
     )
 
     if (

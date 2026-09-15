@@ -1,5 +1,6 @@
 # Hermetic + adversarial tests for the ReplayBundleV1 contract
-# (issue #236 PR-A §二, PR #237 review P1-1/P1-2).
+# (issue #236 PR-A §二, PR #237 review P1-1/P1-2 + third-round
+# re-review P1-A/P1-B/P1-C/P1-D).
 
 import json
 import threading
@@ -24,6 +25,60 @@ SCHEMA_PATH = (
     / "replay-bundle-v1"
     / "manifest.schema.json"
 )
+
+OUTCOMES = ("home", "draw", "away")
+
+FORECAST_PAYLOAD = {
+    "market_id": "4158960",
+    "snapshot_id": 101407,
+    "decision_at": "2026-09-15T00:08:09.158306+00:00",
+    "lineage_key": "mkt-4158960-T24-0001",
+    "p_raw": {"home": "0.42", "draw": "0.31", "away": "0.27"},
+    "p_calibrated": {"home": "0.41", "draw": "0.32", "away": "0.27"},
+    "q_mid": {"home": "0.42", "draw": "0.315", "away": "0.265"},
+    "best_bid": {"home": "0.40", "draw": "0.30", "away": "0.25"},
+    "best_ask": {"home": "0.44", "draw": "0.33", "away": "0.28"},
+    "spread": {"home": "0.04", "draw": "0.03", "away": "0.03"},
+    "fees": "0.0",
+}
+
+MARKET_SNAPSHOT_PAYLOAD = {
+    "market_id": "4158960",
+    "snapshot_id": 101407,
+    "quotes": [
+        {"outcome": o, "best_bid": FORECAST_PAYLOAD["best_bid"][o],
+         "best_ask": FORECAST_PAYLOAD["best_ask"][o]}
+        for o in OUTCOMES
+    ],
+}
+
+
+def _cf_payload(forecast=None):
+    forecast = forecast or FORECAST_PAYLOAD
+    return {
+        "market_id": forecast["market_id"],
+        "snapshot_id": forecast["snapshot_id"],
+        "decision_at": forecast["decision_at"],
+        "lineage_key": forecast["lineage_key"],
+        "rows": [
+            {
+                "outcome": o,
+                "q_mid": forecast["q_mid"][o],
+                "best_bid": forecast["best_bid"][o],
+                "best_ask": forecast["best_ask"][o],
+                "entry_cost": forecast["best_ask"][o],
+                "spread": forecast["spread"][o],
+                "fees": "0.0",
+                "p_raw": forecast["p_raw"][o],
+                "p_trade": forecast["p_calibrated"][o],
+                "forecast_edge": "0.02",
+                "net_edge": "0.01",
+                "size": "10",
+                "stake": "4",
+            }
+            for o in OUTCOMES
+        ],
+    }
 
 
 def _file(path):
@@ -56,6 +111,11 @@ def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
             "snapshot_id": 101407,
             "payload_path": "inputs/market-snapshot.json",
             "sha256": None,  # filled by helper
+        },
+        forecast={"payload_path": "outputs/forecast.json", "sha256": None},
+        counterfactuals={
+            "payload_path": "outputs/counterfactuals.json",
+            "sha256": None,
         },
         feature_snapshot={
             "payload_path": "inputs/football-feature-snapshot.json",
@@ -91,6 +151,8 @@ def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
             {"path": "inputs/account-risk-snapshot.json", "bytes": 0, "sha256": None},
             {"path": "outputs/validated-research.json", "bytes": 0, "sha256": None},
             {"path": "inputs/context/evidence-1.bin", "bytes": 0, "sha256": None},
+            _file("outputs/forecast.json"),
+            _file("outputs/counterfactuals.json"),
         ],
         created_at="2026-09-15T00:09:00+00:00",
         finalized_at="2026-09-15T00:09:05+00:00",
@@ -106,7 +168,8 @@ def _materialize(data: dict, files: dict[str, bytes]):
         blob = files[entry["path"]]
         entry["bytes"] = len(blob)
         entry["sha256"] = sha256_bytes(blob)
-    for ref in ("market_snapshot", "feature_snapshot"):
+    for ref in ("market_snapshot", "feature_snapshot", "forecast",
+                "counterfactuals"):
         if data.get(ref) and data[ref].get("sha256") is None:
             data[ref]["sha256"] = sha256_bytes(files[data[ref]["payload_path"]])
     if data["calibration"].get("sha256") is None:
@@ -135,10 +198,18 @@ def _materialize(data: dict, files: dict[str, bytes]):
     return ReplayBundleManifestV1.model_validate(data)
 
 
+def _forecast_bytes(forecast=None):
+    return json.dumps(forecast or FORECAST_PAYLOAD).encode()
+
+
+def _cf_bytes(forecast=None):
+    return json.dumps(_cf_payload(forecast)).encode()
+
+
 @pytest.fixture()
 def bundle_files():
     return {
-        "inputs/market-snapshot.json": b'{"q_mid": "0.42"}',
+        "inputs/market-snapshot.json": json.dumps(MARKET_SNAPSHOT_PAYLOAD).encode(),
         "inputs/football-feature-snapshot.json": b'{"elo_home": 1780}',
         "inputs/producer-envelope.bin": b"ENVELOPE BYTES",
         "inputs/prompt-template.bin": b"PROMPT TEMPLATE",
@@ -150,6 +221,8 @@ def bundle_files():
         "inputs/account-risk-snapshot.json": b'{"bankroll": "1000"}',
         "outputs/validated-research.json": b'{"forecast_probabilities": {}}',
         "inputs/context/evidence-1.bin": b"FROZEN WEB EVIDENCE",
+        "outputs/forecast.json": _forecast_bytes(),
+        "outputs/counterfactuals.json": _cf_bytes(),
     }
 
 
@@ -265,7 +338,211 @@ def test_bad_repo_sha_rejected(bundle_files):
 
 
 # ---------------------------------------------------------------------------
-# Path security (PR #237 review P1-1) — adversarial
+# P1-A: forecast / counterfactuals are required, fact-checked artifacts
+# ---------------------------------------------------------------------------
+
+
+def test_manifest_requires_forecast_ref(bundle_files):
+    data = _manifest()
+    data.pop("forecast")
+    data["files"] = [f for f in data["files"]
+                     if f["path"] != "outputs/forecast.json"]
+    with pytest.raises(Exception, match="forecast"):
+        _materialize(data, bundle_files)
+
+
+def test_manifest_requires_counterfactual_ref(bundle_files):
+    data = _manifest()
+    data.pop("counterfactuals")
+    data["files"] = [f for f in data["files"]
+                     if f["path"] != "outputs/counterfactuals.json"]
+    with pytest.raises(Exception, match="counterfactual"):
+        _materialize(data, bundle_files)
+
+
+def test_finalize_rejects_incomplete_hda_counterfactuals(tmp_path, bundle_files):
+    bad = _cf_payload()
+    bad["rows"] = bad["rows"][:2]  # away missing
+    files = dict(bundle_files)
+    files["outputs/counterfactuals.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="exactly one row"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_duplicate_cf_directions(tmp_path, bundle_files):
+    bad = _cf_payload()
+    bad["rows"][2]["outcome"] = "home"  # home twice, away gone
+    files = dict(bundle_files)
+    files["outputs/counterfactuals.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_missing_probability_direction(tmp_path, bundle_files):
+    bad = dict(FORECAST_PAYLOAD)
+    bad = json.loads(json.dumps(FORECAST_PAYLOAD))
+    del bad["p_raw"]["away"]
+    files = dict(bundle_files)
+    files["outputs/forecast.json"] = _forecast_bytes(bad)
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="p_raw"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_out_of_range_probability(tmp_path, bundle_files):
+    bad = json.loads(json.dumps(FORECAST_PAYLOAD))
+    bad["p_calibrated"]["draw"] = "1.5"
+    files = dict(bundle_files)
+    files["outputs/forecast.json"] = _forecast_bytes(bad)
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="out of range"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_cf_quote_disagreement_with_forecast(tmp_path, bundle_files):
+    bad = _cf_payload()
+    bad["rows"][0]["q_mid"] = "0.99"  # disagrees with frozen forecast
+    files = dict(bundle_files)
+    files["outputs/counterfactuals.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="frozen forecast quote"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_snapshot_not_reproducing_frozen_quotes(
+    tmp_path, bundle_files
+):
+    snap = json.loads(json.dumps(MARKET_SNAPSHOT_PAYLOAD))
+    snap["quotes"][0]["best_bid"] = "0.10"
+    files = dict(bundle_files)
+    files["inputs/market-snapshot.json"] = json.dumps(snap).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="frozen forecast quote"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_cross_snapshot_binding(tmp_path, bundle_files):
+    """Forecast must bind to the manifest's snapshot id, not any other."""
+    bad = json.loads(json.dumps(FORECAST_PAYLOAD))
+    bad["snapshot_id"] = 999999
+    files = dict(bundle_files)
+    files["outputs/forecast.json"] = _forecast_bytes(bad)
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="snapshot_id"):
+        store.finalize(manifest, files)
+
+
+def test_verify_rejects_handcrafted_invalid_forecast(tmp_path, bundle_files):
+    """A manifest whose hashes are self-consistent but whose forecast
+    payload is semantically invalid must fail verification (a
+    model_validate pass is not a fact check)."""
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    bdir = store.bundle_dir(manifest.bundle_id)
+    bad = json.loads(json.dumps(FORECAST_PAYLOAD))
+    bad["spread"]["home"] = "9.9"  # spread != ask - bid
+    (bdir / "outputs" / "forecast.json").write_bytes(_forecast_bytes(bad))
+    data = json.loads((bdir / "manifest.json").read_text())
+    for entry in data["files"]:
+        if entry["path"] == "outputs/forecast.json":
+            entry["sha256"] = sha256_bytes(_forecast_bytes(bad))
+    data["forecast"]["sha256"] = sha256_bytes(_forecast_bytes(bad))
+    (bdir / "manifest.json").write_text(canonical_json(data))
+    with pytest.raises(BundleVerificationError, match="spread"):
+        store.verify_bundle(manifest.bundle_id)
+    with pytest.raises(BundleVerificationError):
+        store.readiness(manifest.bundle_id)
+
+
+def test_finalize_rejects_nonfinite_forecast_field(tmp_path, bundle_files):
+    files = dict(bundle_files)
+    payload = json.loads(bundle_files["outputs/forecast.json"])
+    payload["q_mid"]["draw"] = "NaN"
+    files["outputs/forecast.json"] = json.dumps(payload).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError):
+        store.finalize(manifest, files)
+
+
+# ---------------------------------------------------------------------------
+# P1-B: typed refs bound to files[] by hash/bytes; roles unique
+# ---------------------------------------------------------------------------
+
+
+def test_ref_hash_disagreement_with_files_entry_rejected(bundle_files):
+    data = _manifest()
+    other = dict(bundle_files)
+    other["inputs/calibration.json"] = b'{"version": "tampered"}'
+    manifest_other = _materialize(data, other)
+    # manifest over the real files, but calibration ref hash from the
+    # tampered bytes: files[] entry and typed ref must disagree.
+    data["calibration"]["sha256"] = manifest_other.calibration.sha256
+    with pytest.raises(Exception, match="disagree"):
+        _materialize(data, bundle_files)
+
+
+def test_entry_ref_bytes_disagreement_rejected(bundle_files):
+    data = _manifest()
+    manifest = _materialize(data, bundle_files)
+    data["sizing"]["bytes"] = manifest.sizing.bytes + 1
+    data["sizing"]["sha256"] = manifest.sizing.sha256
+    with pytest.raises(Exception, match="disagree"):
+        _materialize(data, bundle_files)
+
+
+def test_duplicate_role_path_rejected(bundle_files):
+    data = _manifest()
+    # point calibration at the decision-config file: two roles, one file
+    data["calibration"]["payload_path"] = "inputs/decision-config.json"
+    data["calibration"]["sha256"] = sha256_bytes(
+        bundle_files["inputs/decision-config.json"]
+    )
+    with pytest.raises(Exception, match="same file"):
+        _materialize(data, bundle_files)
+
+
+def test_retrieval_ref_must_live_under_inputs_context(bundle_files):
+    data = _manifest()
+    data["retrieval_refs"] = [
+        dict(data["retrieval_refs"][0],
+             path="outputs/validated-research.json"),
+    ]
+    with pytest.raises(Exception, match="inputs/context"):
+        _materialize(data, bundle_files)
+
+
+def test_retrieval_ref_rejected_outside_context_namespace(bundle_files):
+    data = _manifest()
+    files = dict(bundle_files)
+    files["inputs/evidence.bin"] = b"EVIDENCE"
+    data["retrieval_refs"] = [dict(data["retrieval_refs"][0],
+                                   path="inputs/evidence.bin")]
+    data["files"].append(_file("inputs/evidence.bin"))
+    with pytest.raises(Exception, match="inputs/context"):
+        _materialize(data, files)
+
+
+def test_empty_retrieval_file_cannot_count_as_frozen_content(bundle_files):
+    data = _manifest()
+    files = dict(bundle_files)
+    files["inputs/context/evidence-1.bin"] = b""
+    with pytest.raises(Exception, match="empty"):
+        _materialize(data, files)
+
+
+# ---------------------------------------------------------------------------
+# Path security (PR #237 review P1-1 + re-review P1-C) — adversarial
 # ---------------------------------------------------------------------------
 
 
@@ -322,13 +599,13 @@ def test_payload_named_manifest_json_cannot_shadow_real_manifest(
     manifest = _materialize(_manifest(), bundle_files)
     sneaky = dict(bundle_files)
     sneaky["manifest.json"] = b"evil"
-    # finalize checks the provided file map against the validated
-    # manifest paths AND against the path whitelist.
     with pytest.raises((BundlePathError, ValueError)):
         store.finalize(manifest, sneaky)
 
 
-def test_symlink_escape_prevented(tmp_path, bundle_files):
+def test_symlink_escape_prevented_with_zero_external_change(tmp_path, bundle_files):
+    """The whole bundle dir is a symlink to an outside directory: the
+    store must refuse *and* prove nothing was created outside."""
     store = BundleStore(tmp_path)
     manifest = _materialize(_manifest(), bundle_files)
     bdir = store.bundle_dir(manifest.bundle_id)
@@ -336,11 +613,16 @@ def test_symlink_escape_prevented(tmp_path, bundle_files):
     outside = tmp_path / "outside"
     outside.mkdir()
     bdir.symlink_to(outside)
-    with pytest.raises((BundlePathError, BundleConflictError, OSError)):
+    with pytest.raises(BundlePathError):
         store.finalize(manifest, bundle_files)
+    # zero external writes: the outside dir is untouched
+    assert list(outside.iterdir()) == []
+    assert not bdir.exists() or bdir.is_symlink()
 
 
-def test_symlinked_file_target_prevented(tmp_path, bundle_files):
+def test_symlinked_file_target_prevented_with_zero_external_change(
+    tmp_path, bundle_files
+):
     store = BundleStore(tmp_path)
     manifest = _materialize(_manifest(), bundle_files)
     bdir = store.bundle_dir(manifest.bundle_id)
@@ -351,6 +633,7 @@ def test_symlinked_file_target_prevented(tmp_path, bundle_files):
     target.symlink_to(victim)
     with pytest.raises((BundlePathError, BundleConflictError)):
         store.finalize(manifest, bundle_files)
+    assert victim.read_bytes() == b"attacker content"  # unmodified
 
 
 def test_input_directory_symlink_component_prevented(tmp_path, bundle_files):
@@ -363,6 +646,76 @@ def test_input_directory_symlink_component_prevented(tmp_path, bundle_files):
     (bdir / "inputs").symlink_to(outside)
     with pytest.raises((BundlePathError, BundleConflictError)):
         store.finalize(manifest, bundle_files)
+    assert list(outside.iterdir()) == []  # no external writes
+
+
+def test_symlinked_bundle_dir_rejected_on_read_paths(tmp_path, bundle_files):
+    """load_manifest / verify_bundle must not follow a symlinked bundle
+    dir (or its ancestors) out of the store."""
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    outside = tmp_path / "outside-store"
+    outside.mkdir()
+    real = store.bundle_dir(manifest.bundle_id)
+    moved = outside / "stolen-bundle"
+    real.rename(moved)
+    real.symlink_to(moved)
+    with pytest.raises((BundlePathError, OSError)):
+        store.load_manifest(manifest.bundle_id)
+    with pytest.raises((BundlePathError, OSError, FileNotFoundError)):
+        store.verify_bundle(manifest.bundle_id)
+    # the stolen bundle was never modified
+    assert (moved / "manifest.json").is_file()
+
+
+def test_symlinked_replay_bundles_root_rejected(tmp_path, bundle_files):
+    store = BundleStore(tmp_path)
+    (tmp_path / "replay-bundles-etc").mkdir()
+    (tmp_path / "replay-bundles").symlink_to(tmp_path / "replay-bundles-etc")
+    manifest = _materialize(_manifest(), bundle_files)
+    with pytest.raises((BundlePathError, OSError)):
+        store.finalize(manifest, bundle_files)
+    with pytest.raises((BundlePathError, OSError)):
+        store.load_manifest(manifest.bundle_id)
+    assert list((tmp_path / "replay-bundles-etc").iterdir()) == []
+
+
+def test_symlinked_store_root_rejected(tmp_path, bundle_files):
+    real_root = tmp_path / "real-root"
+    real_root.mkdir()
+    (tmp_path / "link-root").symlink_to(real_root)
+    store = BundleStore(tmp_path / "link-root")
+    manifest = _materialize(_manifest(), bundle_files)
+    with pytest.raises((BundlePathError, OSError)):
+        store.finalize(manifest, bundle_files)
+    assert list(real_root.iterdir()) == []
+
+
+def test_write_blob_rejects_blobs_symlink(tmp_path):
+    outside = tmp_path / "outside-blobs"
+    outside.mkdir()
+    (tmp_path / "blobs").symlink_to(outside)
+    store = BundleStore(tmp_path)
+    with pytest.raises((BundlePathError, OSError)):
+        store.write_blob(b"evidence")
+    assert list(outside.iterdir()) == []
+
+
+def test_symlinked_manifest_rejected_on_load(tmp_path, bundle_files):
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    mpath = store.bundle_dir(manifest.bundle_id) / "manifest.json"
+    evil = tmp_path / "evil-manifest.json"
+    evil.write_bytes(mpath.read_bytes())
+    mpath.unlink()
+    mpath.symlink_to(evil)
+    with pytest.raises((BundlePathError, OSError)):
+        store.load_manifest(manifest.bundle_id)
+    with pytest.raises((BundlePathError, OSError, FileNotFoundError,
+                        BundleVerificationError)):
+        store.verify_bundle(manifest.bundle_id)
 
 
 # ---------------------------------------------------------------------------
@@ -409,7 +762,7 @@ def test_conflicting_bytes_fail_closed(tmp_path, bundle_files):
     store.finalize(manifest, bundle_files)
 
     tampered = dict(bundle_files)
-    tampered["inputs/market-snapshot.json"] = b'{"q_mid": "0.99"}'
+    tampered["inputs/calibration.json"] = b'{"version": "other-v9"}'
     conflicting = _materialize(_manifest(), tampered)
     with pytest.raises(BundleConflictError, match="forbidden"):
         store.finalize(conflicting, tampered)
@@ -475,20 +828,84 @@ def test_concurrent_finalize_different_content_fails_closed(tmp_path, bundle_fil
     assert store.verify_bundle(m1.bundle_id)
 
 
-def test_half_written_bundle_recovered_by_refinalize(tmp_path, bundle_files):
-    """Crash before manifest publication: files exist, manifest missing."""
+def test_concurrent_disjoint_file_sets_leave_no_pollution(tmp_path, bundle_files):
+    """P1-D: two finalizes with the same bundle id but *different* file
+    path sets — the loser must not leave its extra files behind, and
+    the published bundle must still verify (no unlisted files)."""
+    store = BundleStore(tmp_path)
+    files_b = dict(bundle_files)
+    files_b["inputs/context/evidence-2.bin"] = b"OTHER VARIANT EVIDENCE"
+    del files_b["inputs/context/evidence-1.bin"]
+
+    data_a = _manifest()
+    data_a["retrieval_refs"] = [
+        {"path": "inputs/context/evidence-1.bin", "bytes": 0, "sha256": None}
+    ]
+    data_a["files"] = [
+        f for f in data_a["files"]
+        if f["path"] != "inputs/context/evidence-2.bin"
+    ]
+    data_b = _manifest()
+    data_b["retrieval_refs"] = [
+        {"path": "inputs/context/evidence-2.bin", "bytes": 0, "sha256": None}
+    ]
+    data_b["files"] = [
+        f for f in data_b["files"]
+        if f["path"] != "inputs/context/evidence-1.bin"
+    ] + [_file("inputs/context/evidence-2.bin")]
+    m_a = _materialize(data_a, bundle_files)
+    m_b = _materialize(data_b, files_b)
+    assert m_a.semantic_digest() != m_b.semantic_digest()
+
+    barrier = threading.Barrier(2)
+    conflicts: list[Exception] = []
+
+    def worker(m, files):
+        barrier.wait()
+        try:
+            store.finalize(m, files)
+        except BundleConflictError as exc:
+            conflicts.append(exc)
+
+    t1 = threading.Thread(target=worker, args=(m_a, bundle_files))
+    t2 = threading.Thread(target=worker, args=(m_b, files_b))
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+
+    assert len(conflicts) == 1  # exactly one lost the race, fail-closed
+    # winner's bundle contains exactly the winner's file set
+    winner = store.load_manifest(m_a.bundle_id)
+    winner_paths = {e.path for e in winner.files}
+    bdir = store.bundle_dir(m_a.bundle_id)
+    on_disk = {
+        str(p.relative_to(bdir))
+        for p in bdir.rglob("*") if p.is_file()
+        and not p.name.startswith(".tmp-")
+    }
+    assert on_disk - {"manifest.json"} == winner_paths
+    assert store.verify_bundle(m_a.bundle_id)  # no unlisted leftovers
+    # no orphan staging trees remain
+    assert not any(
+        p.name.startswith(".staging-")
+        for p in (tmp_path / "replay-bundles").iterdir()
+    )
+
+
+def test_crash_orphan_recovered_by_refinalize(tmp_path, bundle_files):
+    """Crash before manifest publication: partial files + stale tmp in
+    the bundle dir; re-finalize adopts them and verifies cleanly."""
     store = BundleStore(tmp_path)
     manifest = _materialize(_manifest(), bundle_files)
     bdir = store.bundle_dir(manifest.bundle_id)
     for rel in ("inputs", "outputs", "labels"):
         (bdir / rel).mkdir(parents=True, exist_ok=True)
-    # simulate a crash: some files written, no manifest, stale tmp
     for rel in sorted(bundle_files)[:4]:
         target = bdir / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(bundle_files[rel])
     (bdir / "inputs" / ".tmp-12345-abandoned").write_bytes(b"partial")
-    # re-finalize identical content: succeeds, no leftover tmp in layout
     store.finalize(manifest, bundle_files)
     assert store.verify_bundle(manifest.bundle_id)
 
@@ -547,8 +964,35 @@ def test_verify_detects_deleted_file(tmp_path, bundle_files):
         / "market-snapshot.json"
     )
     victim.unlink()
-    with pytest.raises(BundleVerificationError, match="missing file"):
+    with pytest.raises(BundleVerificationError, match="missing"):
         store.verify_bundle(manifest.bundle_id)
+
+
+def test_verify_rejects_extra_file_tamper(tmp_path, bundle_files):
+    """P1-D: any file inside a published bundle that the manifest does
+    not list (and that is not a system dir or .tmp-* staging file)
+    makes verification fail."""
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    bdir = store.bundle_dir(manifest.bundle_id)
+    (bdir / "inputs" / "smuggled.json").write_bytes(b"{}")
+    with pytest.raises(BundleVerificationError, match="unlisted file"):
+        store.verify_bundle(manifest.bundle_id)
+    # .tmp-* leftovers are explicitly tolerated (sweepable)
+    (bdir / "inputs" / "smuggled.json").unlink()
+    (bdir / "inputs" / ".tmp-999-crash").write_bytes(b"partial")
+    assert store.verify_bundle(manifest.bundle_id)
+
+
+def test_refinalize_fails_closed_after_extra_file_tamper(tmp_path, bundle_files):
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    bdir = store.bundle_dir(manifest.bundle_id)
+    (bdir / "inputs" / "smuggled.json").write_bytes(b"{}")
+    with pytest.raises((BundleConflictError, BundleVerificationError)):
+        store.finalize(manifest, bundle_files)
 
 
 def test_verify_detects_tampered_manifest(tmp_path, bundle_files):
@@ -559,7 +1003,8 @@ def test_verify_detects_tampered_manifest(tmp_path, bundle_files):
     data = json.loads(mpath.read_text())
     data["files"][0]["sha256"] = "0" * 64  # forged digest
     mpath.write_text(canonical_json(data))
-    with pytest.raises(BundleVerificationError, match="sha256 mismatch"):
+    # the ref/files[] binding catches the forgery at manifest validation
+    with pytest.raises(Exception, match="sha256"):
         store.verify_bundle(manifest.bundle_id)
 
 
@@ -583,7 +1028,7 @@ def test_verify_rejects_symlink_substituted_file(tmp_path, bundle_files):
 
 
 # ---------------------------------------------------------------------------
-# Verifier-computed readiness (PR #237 review P1-2)
+# Verifier-computed readiness (PR #237 review P1-2 + re-review P1-A)
 # ---------------------------------------------------------------------------
 
 
@@ -592,7 +1037,8 @@ def test_readiness_is_verifier_computed(tmp_path, bundle_files):
     manifest = _materialize(_manifest(), bundle_files)
     store.finalize(manifest, bundle_files)
     result = store.readiness(manifest.bundle_id)
-    # full contract bundle with feature snapshot + retrieval refs
+    # full contract bundle with verified forecast + counterfactuals +
+    # feature snapshot + frozen retrieval bytes
     assert result.level.value == "FULL_RESEARCH_REPLAY"
     assert result.reasons == ()
 
@@ -622,6 +1068,20 @@ def test_readiness_reflects_build_failed_snapshot(tmp_path, bundle_files):
     store.finalize(manifest, bundle_files)
     result = store.readiness(manifest.bundle_id)
     assert "feature_snapshot_build_failed" in result.reasons
+
+
+def test_readiness_cannot_be_full_without_frozen_forecast(tmp_path, bundle_files):
+    """P1-A contract-level guard: a bundle lacking the frozen forecast
+    artifact cannot even be *constructed* — the manifest model itself
+    rejects it, so a FULL classification is impossible."""
+    data = _manifest()
+    data.pop("forecast")
+    data["files"] = [f for f in data["files"]
+                     if f["path"] != "outputs/forecast.json"]
+    files = {k: v for k, v in bundle_files.items()
+             if k != "outputs/forecast.json"}
+    with pytest.raises(Exception, match="Field required|forecast"):
+        _materialize(data, files)
 
 
 # ---------------------------------------------------------------------------

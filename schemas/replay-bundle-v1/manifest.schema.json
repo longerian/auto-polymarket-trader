@@ -55,6 +55,27 @@
       "title": "CalibrationRef",
       "type": "object"
     },
+    "CounterfactualRef": {
+      "additionalProperties": false,
+      "description": "Exact-lineage H/D/A counterfactual artifact ref.\n\nPR #237 third-round re-review P1-A: required; the payload must\ncontain exactly one row per H/D/A direction with the complete\ndecision-time numeric fields (q/bid/ask/spread/fees/edge/size),\nbound to the same market/snapshot/decision time as the forecast.",
+      "properties": {
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payload_path",
+        "sha256"
+      ],
+      "title": "CounterfactualRef",
+      "type": "object"
+    },
     "FeatureSnapshotRef": {
       "additionalProperties": false,
       "properties": {
@@ -85,9 +106,30 @@
       "title": "FeatureSnapshotRef",
       "type": "object"
     },
+    "ForecastRef": {
+      "additionalProperties": false,
+      "description": "Frozen forecast row: p_raw/p_calibrated + decision-time quotes.\n\nPR #237 third-round re-review P1-A: the frozen forecast is a\n*required* artifact ref under ``outputs/``; its payload must\nparse (verified by :meth:`BundleStore.verify_bundle`) with the\ncomplete numeric field set of issue #236 \u2014 probabilities,\nq_mid/bid/ask, spread and fees.",
+      "properties": {
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payload_path",
+        "sha256"
+      ],
+      "title": "ForecastRef",
+      "type": "object"
+    },
     "ModelProvenance": {
       "additionalProperties": false,
-      "description": "Issue #236 §2.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 §2.1).",
+      "description": "Issue #236 \u00a72.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 \u00a72.1).",
       "properties": {
         "requested_model": {
           "minLength": 1,
@@ -195,7 +237,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "ReplayBundleV1 manifest (issue #236 §2.1 field list).\n\nEvery replay input the review demands as *proof* of\nFULL_STRATEGY_REPLAY — exact config, prompt template, research\nschema, strategy definition, calibration, sizing and\nrisk/account snapshot — is a required, strongly typed file\nreference. Readiness is **not** a manifest field: it is computed\nby :meth:`BundleStore.readiness` from the verified manifest and\nfiles (PR #237 review P1-2: verifier-computed, not declared).",
+  "description": "ReplayBundleV1 manifest (issue #236 \u00a72.1 field list).\n\nEvery replay input the review demands as *proof* of\nFULL_STRATEGY_REPLAY \u2014 exact config, prompt template, research\nschema, strategy definition, calibration, sizing, risk/account\nsnapshot, **the frozen forecast (p_raw/p_calibrated + quotes) and\nthe exact-lineage H/D/A counterfactual artifact** \u2014 is a\nrequired, strongly typed file reference. Readiness is **not** a\nmanifest field: it is computed by :meth:`BundleStore.readiness`\nfrom the *verified and fact-checked* manifest and files (PR #237\nreview P1-2 + third-round re-review P1-A).",
   "properties": {
     "schema_version": {
       "const": 1,
@@ -294,6 +336,12 @@
     "market_snapshot": {
       "$ref": "#/$defs/SnapshotRef"
     },
+    "forecast": {
+      "$ref": "#/$defs/ForecastRef"
+    },
+    "counterfactuals": {
+      "$ref": "#/$defs/CounterfactualRef"
+    },
     "producer_envelope": {
       "$ref": "#/$defs/BundleFileEntry"
     },
@@ -376,6 +424,8 @@
     "repo_sha",
     "model_provenance",
     "market_snapshot",
+    "forecast",
+    "counterfactuals",
     "producer_envelope",
     "prompt_template",
     "research_schema",

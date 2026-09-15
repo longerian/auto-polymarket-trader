@@ -220,7 +220,8 @@ class Repo:
         return self
 
     def forecast(self, lineage="L1", market="m1", sid=10, prov=None,
-                 snapshot_ts="2026-09-15T00:00:00+00:00"):
+                 snapshot_ts="2026-09-15T00:00:00+00:00", p_raw=None,
+                 p_calibrated=None, spread=None, q_mid=None, best_bid=None):
         self.ledgers.execute(
             "INSERT INTO forecast_ledger (lineage_key, market_id, decision_ts,"
             " snapshot_ts, snapshot_id, p_raw, p_calibrated, calibration_version,"
@@ -228,12 +229,16 @@ class Repo:
             " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (
                 lineage, market, "2026-09-15T00:00:00+00:00", snapshot_ts, sid,
-                '{"home": "0.5"}', '{"home": "0.5"}', "identity-v0",
+                p_raw or '{"home": "0.4", "draw": "0.3", "away": "0.3"}',
+                p_calibrated or '{"home": "0.4", "draw": "0.3", "away": "0.3"}',
+                "identity-v0",
                 prov or _prov(self.repo_sha, self.dispatch),
-                '{"home": "0.4", "draw": "0.3", "away": "0.3"}',
-                '{"home": "0.38", "draw": "0.38", "away": "0.38"}',
+                q_mid or '{"home": "0.4", "draw": "0.4", "away": "0.4"}',
+                '{"home": "0.38", "draw": "0.38", "away": "0.38"}'
+                if best_bid is None
+                else '{"home": "0.38"}',
                 '{"home": "0.42", "draw": "0.42", "away": "0.42"}',
-                '{"home": "0.04"}',
+                spread or '{"home": "0.04", "draw": "0.04", "away": "0.04"}',
             ),
         )
         return self
@@ -618,3 +623,117 @@ def test_cli_writes_isolated_report(tmp_path):
     report = json.loads(out.read_text())
     assert report["totals"]["lineages"] == 1
     assert report["read_only"] is True
+
+
+# ---------------------------------------------------------------------------
+# PR #237 third-round re-review P1/P2: frozen forecast fields actually
+# validated; warehouse-missing feature snapshots are unverifiable.
+# ---------------------------------------------------------------------------
+
+
+def test_forecast_missing_direction_is_non_replayable(tmp_path):
+    """p_raw covering only one outcome cannot count as a replayable
+    frozen forecast row."""
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(p_raw='{"home": "0.5"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
+    assert "missing_v2_ledger" in rec["reasons"]
+    assert "p_raw_not_full_hda_map" in rec["evidence"]["forecast_problems"]
+
+
+def test_forecast_probabilities_must_sum_to_one(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(p_raw='{"home": "0.7", "draw": "0.3", "away": "0.3"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "p_raw_sum_not_one" in rec["evidence"]["forecast_problems"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
+
+
+def test_forecast_out_of_range_probability_rejected(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(p_calibrated='{"home": "1.4", "draw": "0.3", "away": "-0.7"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "p_calibrated_out_of_range" in rec["evidence"]["forecast_problems"]
+
+
+def test_forecast_spread_must_equal_ask_minus_bid(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(spread='{"home": "0.10", "draw": "0.04", "away": "0.04"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "spread_mismatch_home" in rec["evidence"]["forecast_problems"]
+
+
+def test_snapshot_validation_requires_full_hda_frozen_maps(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(best_bid='{"home": "0.38"}')  # draw/away missing
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "frozen_best_bid_not_full_hda_map" in rec["evidence"]["snapshot_problems"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
+
+
+def test_full_binding_lineage_reports_validated_fields(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast()
+        .cf()
+        .evidence()
+        .warehouse(
+            [("fx1", "2026-09-15T00:00:00+00:00",
+              f"sha256:{audit_mod._feature_snapshot_hash(_feature_payload())}",
+              "{}", "2026-09-15T00:01:00Z")]
+        )
+        .build()
+    )
+    (rec,) = report["records"]
+    assert rec["evidence"]["forecast_problems"] == []
+    assert rec["evidence"]["snapshot_problems"] == []
+
+
+def test_feature_snapshot_unverifiable_when_warehouse_row_missing(tmp_path):
+    """Inline hash verified but no warehouse row: explicit
+    unverifiable state, never counted as bound."""
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast()
+        .cf()
+        .evidence()
+        .build()  # no warehouse()
+    )
+    (rec,) = report["records"]
+    assert "feature_snapshot_unverifiable" in rec["reasons"]
+    assert "missing_feature_snapshot" not in rec["reasons"]
+    assert rec["evidence"]["feature_snapshot"]["warehouse_matched"] is None
+    assert rec["readiness"] == "PARTIAL"

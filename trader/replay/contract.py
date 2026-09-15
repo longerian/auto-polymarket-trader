@@ -3,11 +3,13 @@
 Defines the immutable decision replay bundle layout, the manifest
 model (mirrored as JSON Schema at
 ``schemas/replay-bundle-v1/manifest.schema.json``) and a bundle store
-with the semantics required by issue #236 §2.4 and the PR #237 review:
+with the semantics required by issue #236 §2.4 and the PR #237
+reviews:
 
 - **write-once** — a finalized bundle file/manifest may never be
   overwritten; publication uses atomic no-replace primitives
-  (``os.link``) or ``O_CREAT | O_EXCL``, never ``os.replace``;
+  (``os.link`` / ``os.rename`` of an isolated staging directory),
+  never ``os.replace``;
 - **content-addressed** — evidence blobs are stored under
   ``blobs/<xx>/<sha256>`` and addressed by hash; bundle *semantic
   identity* is a canonical digest over the manifest's semantic
@@ -16,43 +18,66 @@ with the semantics required by issue #236 §2.4 and the PR #237 review:
 - **idempotent** — finalizing the same bundle identity with the same
   semantic content succeeds as a no-op;
 - **conflict fail-closed** — same identity with different content
-  raises :class:`BundleConflictError`; nothing is silently replaced.
+  raises :class:`BundleConflictError`; nothing is silently replaced
+  and no unlisted file is ever left inside a published bundle.
 
-Path security (PR #237 review P1-1):
+Path security (PR #237 review P1-1 + third-round re-review P1-C):
 
 - ``bundle_id`` is restricted to ``[A-Za-z0-9][A-Za-z0-9_-]{0,127}``
-  and re-validated at *every* public entry point
-  (``bundle_dir``/``load_manifest``/``verify_bundle``/``readiness``);
+  and re-validated at *every* public entry point;
 - file paths must be canonical POSIX relative paths inside the
-  ``inputs/`` or ``outputs/`` namespaces only — no absolute paths, no
-  ``..``/``.`` segments, no backslashes/drive letters, no reserved
-  system paths (``manifest.json``, ``blobs/``, ``labels/``, any other
-  top-level entry);
-- every path resolution checks each component against symlink
-  substitution (no-follow) and verifies resolved containment inside
-  the bundle directory.
+  ``inputs/`` or ``outputs/`` namespaces only;
+- **every** directory traversal and file open is performed through
+  dirfds opened with ``O_NOFOLLOW`` (the store root itself
+  included), so a symlinked ``replay-bundles/``, bundle dir or any
+  path component is rejected *before* any directory is created or
+  file is read/written — no out-of-store writes are possible even
+  when an attacker pre-plants symlinks;
+- file creation is exclusive (``O_CREAT | O_EXCL``) and publication
+  uses ``os.link`` (atomic no-replace).
 
-Crash-recovery semantics: bundle files are staged as
-``.tmp-<pid>-<random>`` siblings and published with ``os.link`` (an
-atomic no-replace operation). A bundle counts as *published* only
-once its ``manifest.json`` exists. A crash between file writes and
-manifest publication leaves an unpublished directory whose files are
-either byte-identical (re-finalize succeeds) or divergent (conflict,
-fail-closed). Stale ``.tmp-*`` files are never part of a bundle and
-may be swept at any time.
+Fact-checked manifest (PR #237 third-round re-review P1-A/P1-B):
+
+- the frozen forecast (``p_raw``/``p_calibrated``/quotes/spread/fees)
+  and the exact-lineage H/D/A counterfactual set are **required
+  strongly typed artifact refs** under ``outputs/``;
+- every typed ref is bound to the ``files[]`` entry of the same path
+  by sha256 (and byte count for entry-shaped refs); each required
+  role must use a distinct file, and retrieval refs must live under
+  ``inputs/context/`` and be non-empty;
+- :meth:`BundleStore.verify_bundle` *parses* the forecast,
+  counterfactual and market-snapshot payloads and checks same
+  market/snapshot/decision-time binding, unique H/D/A directions and
+  numeric completeness before readiness can report FULL — passing
+  ``model_validate`` is never accepted as a substitute for these
+  fact checks.
+
+Crash-recovery semantics: a bundle is staged in an isolated
+``.staging-*`` directory and published as a whole via ``os.rename``
+(no-replace). A crash before publication leaves only the private
+staging directory; an orphaned bundle directory (from older runs)
+is adopted file-by-file with no-replace links and rolled back on a
+lost manifest race, so a conflicting concurrent finalize can never
+leave unlisted files inside a bundle. ``verify_bundle`` additionally
+rejects *any* unlisted non-system, non-``.tmp-*`` file.
 
 PR-A delivers the contract, validator and store only. Decision-time
-capture wiring (who calls :class:`BundleStore` in the T24/T2 path) is
-PR-C and is intentionally absent.
+capture wiring is PR-C and is intentionally absent.
 """
 
 from __future__ import annotations
 
+import contextlib
+import errno
 import hashlib
 import json
 import os
 import re
+import shutil
+import stat
 import uuid
+from collections.abc import Iterator
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, Literal, Self
 
@@ -99,6 +124,19 @@ _SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,254}$")
 #: Files that must never appear under ``inputs/`` (physical label
 #: isolation, issue #236 §2.2).
 FORBIDDEN_INPUT_ENTRIES = ("labels", "settlement.json")
+
+#: The three counterfactual directions (issue #236 §一).
+OUTCOMES = ("home", "draw", "away")
+
+#: Top-level entries of a bundle directory that the verifier treats
+#: as layout/system entries rather than payload files.
+_SYSTEM_TOP_LEVEL = frozenset(
+    {"manifest.json", "inputs", "outputs", "labels", "blobs"}
+)
+
+#: Numeric comparison tolerances for frozen decision-time fields.
+_SPREAD_TOL = Decimal("0.000001")
+_PROB_SUM_TOL = Decimal("0.02")
 
 
 class BundleConflictError(RuntimeError):
@@ -183,6 +221,169 @@ def validate_bundle_rel_path(path: str) -> str:
             f"label artifacts must not be decision-time inputs: {path!r}"
         )
     return path
+
+
+# ---------------------------------------------------------------------------
+# dirfd / O_NOFOLLOW primitives (PR #237 re-review P1-C)
+# ---------------------------------------------------------------------------
+
+_DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+
+
+def _open_dir_nofollow(dir_fd: int | None, name: str | Path) -> int:
+    """Open a directory by name without following a final symlink."""
+    if dir_fd is None:
+        return os.open(name, _DIR_FLAGS)
+    return os.open(name, _DIR_FLAGS, dir_fd=dir_fd)
+
+
+def _ensure_dir(dir_fd: int, name: str, mode: int = 0o755) -> int:
+    """mkdir (ignoring EEXIST) then re-open with O_NOFOLLOW.
+
+    Re-opening with ``O_NOFOLLOW`` after ``mkdir`` closes the
+    component-swap TOCTOU window: if the name was concurrently
+    replaced by a symlink the open fails with ``ELOOP`` instead of
+    escaping the store.
+    """
+    try:
+        os.mkdir(name, mode, dir_fd=dir_fd)
+    except FileExistsError:
+        pass
+    try:
+        return _open_dir_nofollow(dir_fd, name)
+    except OSError as exc:
+        if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+            raise BundlePathError(
+                f"symlinked directory component forbidden: {name!r}"
+            ) from exc
+        raise
+
+
+@contextlib.contextmanager
+def _open_rel_dir_chain(
+    dir_fd: int, parts: list[str], *, create: bool
+) -> Iterator[int]:
+    """Open the parent directory chain of *parts*, no-follow at every
+    step. Yields the dirfd of the deepest directory."""
+    fd = dir_fd
+    opened: list[int] = []
+    try:
+        for seg in parts:
+            try:
+                nfd = (
+                    _ensure_dir(fd, seg) if create else _open_dir_nofollow(fd, seg)
+                )
+            except OSError as exc:
+                if exc.errno in (errno.ELOOP, errno.ENOTDIR):
+                    raise BundlePathError(
+                        f"symlinked directory component forbidden: {seg!r}"
+                    ) from exc
+                raise
+            opened.append(nfd)
+            fd = nfd
+        yield fd
+    finally:
+        for fd_ in opened:
+            os.close(fd_)
+
+
+def _read_bytes_rel(dir_fd: int, rel_path: str) -> bytes:
+    """Read a file by bundle-relative path through no-follow opens."""
+    parts = rel_path.split("/")
+    with _open_rel_dir_chain(dir_fd, parts[:-1], create=False) as parent:
+        fd = os.open(parts[-1], os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent)
+        with os.fdopen(fd, "rb") as fh:
+            return fh.read()
+
+
+def _write_new_file_rel(
+    dir_fd: int, rel_path: str, data: bytes, *, create_parents: bool
+) -> None:
+    """Create a brand-new file (O_EXCL) at *rel_path* — used inside
+    private staging directories only."""
+    parts = rel_path.split("/")
+    with _open_rel_dir_chain(dir_fd, parts[:-1], create=create_parents) as parent:
+        fd = os.open(
+            parts[-1],
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+            0o644,
+            dir_fd=parent,
+        )
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+
+
+def _publish_exclusive_rel(
+    dir_fd: int, rel_path: str, data: bytes, *, create_parents: bool
+) -> bool:
+    """Atomically publish *data* as *rel_path* without replacing.
+
+    Stages into a ``.tmp-<pid>-<rand>`` sibling (created O_EXCL,
+    no-follow) and links it into place (``os.link`` = atomic
+    no-replace). Returns ``True`` when this call created the target.
+    """
+    parts = rel_path.split("/")
+    with _open_rel_dir_chain(dir_fd, parts[:-1], create=create_parents) as parent:
+        tmp = f".tmp-{os.getpid()}-{uuid.uuid4().hex[:12]}"
+        fd = os.open(
+            tmp,
+            os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
+            0o644,
+            dir_fd=parent,
+        )
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        try:
+            os.link(
+                tmp,
+                parts[-1],
+                src_dir_fd=parent,
+                dst_dir_fd=parent,
+                follow_symlinks=False,
+            )
+            return True
+        except FileExistsError:
+            return False
+        finally:
+            try:
+                os.unlink(tmp, dir_fd=parent)
+            except FileNotFoundError:
+                pass
+
+
+def _unlink_rel(dir_fd: int, rel_path: str) -> None:
+    """Unlink a file by relative path through no-follow opens."""
+    parts = rel_path.split("/")
+    with _open_rel_dir_chain(dir_fd, parts[:-1], create=False) as parent:
+        os.unlink(parts[-1], dir_fd=parent)
+
+
+def _walk_files(dir_fd: int, prefix: str = "") -> Iterator[str]:
+    """Yield bundle-relative paths of every non-``.tmp-`` regular
+    file; raises :class:`BundlePathError` on symlinks or special
+    entries."""
+    for name in os.listdir(dir_fd):
+        if name.startswith(".tmp-") or name.startswith(".staging-"):
+            continue
+        st = os.stat(name, dir_fd=dir_fd, follow_symlinks=False)
+        rel = f"{prefix}{name}"
+        if stat.S_ISLNK(st.st_mode):
+            raise BundlePathError(f"symlink entry forbidden: {rel}")
+        if stat.S_ISDIR(st.st_mode):
+            sub = _open_dir_nofollow(dir_fd, name)
+            try:
+                yield from _walk_files(sub, rel + "/")
+            finally:
+                os.close(sub)
+        elif stat.S_ISREG(st.st_mode):
+            yield rel
+        else:
+            raise BundlePathError(f"non-regular bundle entry: {rel}")
+
+
+# ---------------------------------------------------------------------------
+# Manifest models
+# ---------------------------------------------------------------------------
 
 
 class _StrictModel(BaseModel):
@@ -284,6 +485,51 @@ class CalibrationRef(_StrictModel):
         return v
 
 
+class ForecastRef(_StrictModel):
+    """Frozen forecast row: p_raw/p_calibrated + decision-time quotes.
+
+    PR #237 third-round re-review P1-A: the frozen forecast is a
+    *required* artifact ref under ``outputs/``; its payload must
+    parse (verified by :meth:`BundleStore.verify_bundle`) with the
+    complete numeric field set of issue #236 — probabilities,
+    q_mid/bid/ask, spread and fees.
+    """
+
+    payload_path: str
+    sha256: str = Field(..., pattern=r"^[0-9a-f]{64}$")
+
+    @field_validator("payload_path")
+    @classmethod
+    def _outputs_only(cls, v: str) -> str:
+        if not validate_bundle_rel_path(v).startswith("outputs/"):
+            raise BundlePathError(
+                f"forecast payload must live under outputs/: {v!r}"
+            )
+        return v
+
+
+class CounterfactualRef(_StrictModel):
+    """Exact-lineage H/D/A counterfactual artifact ref.
+
+    PR #237 third-round re-review P1-A: required; the payload must
+    contain exactly one row per H/D/A direction with the complete
+    decision-time numeric fields (q/bid/ask/spread/fees/edge/size),
+    bound to the same market/snapshot/decision time as the forecast.
+    """
+
+    payload_path: str
+    sha256: str = Field(..., pattern=r"^[0-9a-f]{64}$")
+
+    @field_validator("payload_path")
+    @classmethod
+    def _outputs_only(cls, v: str) -> str:
+        if not validate_bundle_rel_path(v).startswith("outputs/"):
+            raise BundlePathError(
+                f"counterfactual payload must live under outputs/: {v!r}"
+            )
+        return v
+
+
 _UTC_FIELD_DESC = "canonical UTC ISO-8601 (Z or +00:00)"
 
 
@@ -296,16 +542,318 @@ def _require_utc(v: str, field_name: str) -> str:
     return v
 
 
+def _same_instant(a: object, b: object) -> bool:
+    """Compare two ISO-8601 timestamps as instants (Z == +00:00)."""
+    from datetime import UTC, datetime
+
+    def parse(v: object):
+        try:
+            return datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+    pa, pb = parse(a), parse(b)
+    if pa is None or pb is None:
+        return str(a) == str(b)
+    if pa.tzinfo is None or pb.tzinfo is None:
+        return pa.replace(tzinfo=UTC) == pb.replace(tzinfo=UTC)
+    return pa == pb
+
+
+def _dec(value: object) -> Decimal | None:
+    try:
+        result = Decimal(str(value))
+    except (InvalidOperation, TypeError, ValueError):
+        return None
+    return result if result.is_finite() else None
+
+
+def _check_hda_map(
+    value: object, label: str, problems: list[str], *, lo: Decimal | None = None,
+    hi: Decimal | None = None,
+) -> dict[str, Decimal] | None:
+    """Require a map with exactly the H/D/A keys holding finite
+    numbers within [lo, hi]."""
+    if not isinstance(value, dict) or set(value) != set(OUTCOMES):
+        problems.append(f"{label}: expected a home/draw/away map")
+        return None
+    out: dict[str, Decimal] = {}
+    for outcome in OUTCOMES:
+        d = _dec(value[outcome])
+        if d is None:
+            problems.append(f"{label}.{outcome}: not a finite number")
+            continue
+        if (lo is not None and d < lo) or (hi is not None and d > hi):
+            problems.append(
+                f"{label}.{outcome}: out of range [{lo}, {hi}]: {d}"
+            )
+        out[outcome] = d
+    return out or None
+
+
+def validate_forecast_payload(
+    data: bytes,
+    *,
+    market_id: str,
+    snapshot_id: int | str,
+    decision_at: str,
+) -> tuple[dict[str, Any] | None, list[str]]:
+    """Fact-check the frozen forecast payload (P1-A / P1-E).
+
+    Returns ``(parsed_payload, problems)``. The payload must bind to
+    the same market/snapshot/decision time as the manifest and carry
+    the complete #236 numeric field set: ``p_raw`` and
+    ``p_calibrated`` probability maps, ``q_mid``/``best_bid``/
+    ``best_ask``/``spread`` quote maps and ``fees``.
+    """
+    problems: list[str] = []
+    try:
+        payload = json.loads(data)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return None, ["forecast: payload is not valid JSON"]
+    if not isinstance(payload, dict):
+        return None, ["forecast: payload is not a JSON object"]
+    if str(payload.get("market_id")) != str(market_id):
+        problems.append("forecast.market_id does not match the manifest")
+    if str(payload.get("snapshot_id")) != str(snapshot_id):
+        problems.append("forecast.snapshot_id does not match the manifest")
+    if not _same_instant(payload.get("decision_at", ""), decision_at):
+        problems.append("forecast.decision_at does not match the manifest")
+    p_raw = _check_hda_map(payload.get("p_raw"), "forecast.p_raw", problems,
+                           lo=Decimal(0), hi=Decimal(1))
+    p_cal = _check_hda_map(payload.get("p_calibrated"), "forecast.p_calibrated",
+                           problems, lo=Decimal(0), hi=Decimal(1))
+    q_mid = _check_hda_map(payload.get("q_mid"), "forecast.q_mid", problems,
+                           lo=Decimal(0), hi=Decimal(1))
+    bid = _check_hda_map(payload.get("best_bid"), "forecast.best_bid",
+                         problems, lo=Decimal(0), hi=Decimal(1))
+    ask = _check_hda_map(payload.get("best_ask"), "forecast.best_ask",
+                         problems, lo=Decimal(0), hi=Decimal(1))
+    spread = _check_hda_map(payload.get("spread"), "forecast.spread",
+                            problems, lo=Decimal(0))
+    fees = payload.get("fees")
+    if isinstance(fees, dict):
+        _check_hda_map(fees, "forecast.fees", problems, lo=Decimal(0))
+    else:
+        d = _dec(fees)
+        if d is None or d < 0:
+            problems.append("forecast.fees: not a finite non-negative number")
+    if p_raw is not None:
+        total = sum(p_raw.values())
+        if abs(total - Decimal(1)) > _PROB_SUM_TOL:
+            problems.append(f"forecast.p_raw: probabilities sum to {total}, not 1")
+    if p_cal is not None:
+        total = sum(p_cal.values())
+        if abs(total - Decimal(1)) > _PROB_SUM_TOL:
+            problems.append(
+                f"forecast.p_calibrated: probabilities sum to {total}, not 1"
+            )
+    for outcome in OUTCOMES:
+        if bid is not None and ask is not None and bid[outcome] > ask[outcome]:
+            problems.append(f"forecast.{outcome}: best_bid > best_ask")
+        if (
+            spread is not None
+            and bid is not None
+            and ask is not None
+            and abs(spread[outcome] - (ask[outcome] - bid[outcome])) > _SPREAD_TOL
+        ):
+            problems.append(
+                f"forecast.{outcome}: spread != best_ask - best_bid"
+            )
+    del q_mid  # validated for shape/range above
+    return payload, problems
+
+
+_CF_ROW_FIELDS = (
+    "q_mid",
+    "best_bid",
+    "best_ask",
+    "entry_cost",
+    "spread",
+    "fees",
+    "p_raw",
+    "p_trade",
+    "forecast_edge",
+    "net_edge",
+    "size",
+    "stake",
+)
+
+
+def validate_counterfactual_payload(
+    data: bytes,
+    *,
+    market_id: str,
+    snapshot_id: int | str,
+    decision_at: str,
+    forecast: dict[str, Any] | None,
+) -> list[str]:
+    """Fact-check the exact-lineage H/D/A counterfactual payload.
+
+    Requires exactly one row per direction, bound to the same
+    market/snapshot/decision time as the forecast, with the complete
+    decision-time numeric field set (q/bid/ask/entry_cost/spread/
+    fees/p_raw/p_trade/edges/size/stake). Quote fields must agree
+    with the frozen forecast quotes for the same outcome.
+    """
+    problems: list[str] = []
+    try:
+        payload = json.loads(data)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return ["counterfactuals: payload is not valid JSON"]
+    if not isinstance(payload, dict):
+        return ["counterfactuals: payload is not a JSON object"]
+    if str(payload.get("market_id")) != str(market_id):
+        problems.append("counterfactuals.market_id does not match the manifest")
+    if str(payload.get("snapshot_id")) != str(snapshot_id):
+        problems.append(
+            "counterfactuals.snapshot_id does not match the manifest"
+        )
+    if not _same_instant(payload.get("decision_at", ""), decision_at):
+        problems.append(
+            "counterfactuals.decision_at does not match the manifest"
+        )
+    if forecast is not None:
+        for key in ("market_id", "snapshot_id"):
+            if str(payload.get(key)) != str(forecast.get(key)):
+                problems.append(
+                    f"counterfactuals.{key} disagrees with the forecast payload"
+                )
+        fl = forecast.get("lineage_key")
+        cl = payload.get("lineage_key")
+        if fl is not None and cl is not None and fl != cl:
+            problems.append("counterfactuals.lineage_key disagrees with forecast")
+    rows = payload.get("rows")
+    if not isinstance(rows, list) or len(rows) != len(OUTCOMES):
+        return problems + [
+            "counterfactuals: expected exactly one row per H/D/A direction"
+        ]
+    seen: dict[str, int] = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            problems.append("counterfactuals: row is not an object")
+            continue
+        outcome = row.get("outcome")
+        if outcome not in OUTCOMES:
+            problems.append(f"counterfactuals: invalid outcome {outcome!r}")
+            continue
+        seen[outcome] = seen.get(outcome, 0) + 1
+        for field in _CF_ROW_FIELDS:
+            d = _dec(row.get(field))
+            if d is None:
+                problems.append(
+                    f"counterfactuals.{outcome}.{field}: not a finite number"
+                )
+        for field in ("size", "stake", "spread", "fees"):
+            d = _dec(row.get(field))
+            if d is not None and d < 0:
+                problems.append(
+                    f"counterfactuals.{outcome}.{field}: negative"
+                )
+        b, a = _dec(row.get("best_bid")), _dec(row.get("best_ask"))
+        if b is not None and a is not None and b > a:
+            problems.append(f"counterfactuals.{outcome}: best_bid > best_ask")
+        if forecast is not None:
+            for field in ("q_mid", "best_bid", "best_ask"):
+                frozen = _dec(
+                    (forecast.get(field) or {}).get(outcome)
+                    if isinstance(forecast.get(field), dict)
+                    else None
+                )
+                row_val = _dec(row.get(field))
+                if frozen is not None and row_val is not None and frozen != row_val:
+                    problems.append(
+                        f"counterfactuals.{outcome}.{field} disagrees with "
+                        "the frozen forecast quote"
+                    )
+    for outcome in OUTCOMES:
+        if seen.get(outcome, 0) != 1:
+            problems.append(
+                f"counterfactuals: outcome {outcome!r} must appear exactly "
+                f"once (found {seen.get(outcome, 0)})"
+            )
+    return problems
+
+
+def validate_market_snapshot_binding(
+    snapshot_data: bytes,
+    *,
+    market_id: str,
+    snapshot_id: int | str,
+    forecast: dict[str, Any] | None,
+) -> list[str]:
+    """Fact-check the frozen market snapshot against the manifest and
+    the frozen forecast quotes (P1-A ``market_snapshot_valid``)."""
+    problems: list[str] = []
+    try:
+        payload = json.loads(snapshot_data)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return ["market_snapshot: payload is not valid JSON"]
+    if not isinstance(payload, dict):
+        return ["market_snapshot: payload is not a JSON object"]
+    if str(payload.get("market_id")) != str(market_id):
+        problems.append("market_snapshot.market_id does not match the manifest")
+    snap_id = payload.get("snapshot_id")
+    if snap_id is not None and str(snap_id) != str(snapshot_id):
+        problems.append("market_snapshot.snapshot_id does not match the manifest")
+    quotes = payload.get("quotes")
+    if not isinstance(quotes, list):
+        return problems + ["market_snapshot: no quotes list"]
+    by_outcome: dict[str, dict] = {}
+    for quote in quotes:
+        if isinstance(quote, dict) and quote.get("outcome") in OUTCOMES:
+            by_outcome[str(quote["outcome"])] = quote
+    if set(by_outcome) != set(OUTCOMES):
+        problems.append("market_snapshot: quotes do not cover H/D/A exactly")
+    if forecast is None:
+        return problems
+    frozen_bid = forecast.get("best_bid")
+    frozen_ask = forecast.get("best_ask")
+    for outcome in OUTCOMES:
+        quote = by_outcome.get(outcome)
+        if quote is None:
+            continue
+        for field, frozen in (("best_bid", frozen_bid), ("best_ask", frozen_ask)):
+            frozen_val = (
+                _dec(frozen.get(outcome)) if isinstance(frozen, dict) else None
+            )
+            snap_val = _dec(quote.get(field))
+            if frozen_val is None or snap_val is None or frozen_val != snap_val:
+                problems.append(
+                    f"market_snapshot.{outcome}.{field} does not reproduce "
+                    "the frozen forecast quote"
+                )
+        # q_mid: compared when the snapshot itself records one; the
+        # frozen q_mid stays decision-time evidence (its derivation
+        # convention is not asserted — reported honestly in audits).
+        snap_q = quote.get("q_mid")
+        frozen_q = (
+            _dec(forecast.get("q_mid", {}).get(outcome))
+            if isinstance(forecast.get("q_mid"), dict)
+            else None
+        )
+        if snap_q is not None and frozen_q is not None:
+            sq = _dec(snap_q)
+            if sq is not None and sq != frozen_q:
+                problems.append(
+                    f"market_snapshot.{outcome}.q_mid does not reproduce "
+                    "the frozen forecast q_mid"
+                )
+    return problems
+
+
 class ReplayBundleManifestV1(_StrictModel):
     """ReplayBundleV1 manifest (issue #236 §2.1 field list).
 
     Every replay input the review demands as *proof* of
     FULL_STRATEGY_REPLAY — exact config, prompt template, research
-    schema, strategy definition, calibration, sizing and
-    risk/account snapshot — is a required, strongly typed file
-    reference. Readiness is **not** a manifest field: it is computed
-    by :meth:`BundleStore.readiness` from the verified manifest and
-    files (PR #237 review P1-2: verifier-computed, not declared).
+    schema, strategy definition, calibration, sizing, risk/account
+    snapshot, **the frozen forecast (p_raw/p_calibrated + quotes) and
+    the exact-lineage H/D/A counterfactual artifact** — is a
+    required, strongly typed file reference. Readiness is **not** a
+    manifest field: it is computed by :meth:`BundleStore.readiness`
+    from the *verified and fact-checked* manifest and files (PR #237
+    review P1-2 + third-round re-review P1-A).
     """
 
     schema_version: Literal[1] = SCHEMA_VERSION
@@ -323,6 +871,8 @@ class ReplayBundleManifestV1(_StrictModel):
     model_provenance: ModelProvenance
     # -- required replay inputs (PR #237 review P1-2) ----------------------
     market_snapshot: SnapshotRef
+    forecast: ForecastRef
+    counterfactuals: CounterfactualRef
     producer_envelope: BundleFileEntry
     prompt_template: BundleFileEntry
     research_schema: BundleFileEntry
@@ -356,46 +906,133 @@ class ReplayBundleManifestV1(_StrictModel):
 
     @model_validator(mode="after")
     def _file_list_covers_references(self) -> Self:
-        listed = {entry.path for entry in self.files}
-        if len(listed) != len(self.files):
+        """Bind every typed ref to its ``files[]`` entry (P1-B).
+
+        A reference is only valid when the same path appears in the
+        file list **with the identical sha256 (and byte count for
+        entry-shaped refs)**; each required role must point at its
+        own distinct file; retrieval refs must live under
+        ``inputs/context/`` and be non-empty.
+        """
+        entries: dict[str, BundleFileEntry] = {e.path: e for e in self.files}
+        if len(entries) != len(self.files):
             raise ValueError("duplicate paths in manifest file list")
-        refs: list[str] = [
+
+        def bind_digest(label: str, path: str, digest: str) -> None:
+            entry = entries.get(path)
+            if entry is None:
+                raise ValueError(
+                    f"{label} references {path!r} which is not in the "
+                    "manifest file list"
+                )
+            if entry.sha256 != digest:
+                raise ValueError(
+                    f"{label} sha256 disagrees with the files[] entry for "
+                    f"{path!r} ({digest} != {entry.sha256})"
+                )
+
+        # typed digest refs
+        bind_digest(
+            "market_snapshot", self.market_snapshot.payload_path,
+            self.market_snapshot.sha256,
+        )
+        bind_digest(
+            "forecast", self.forecast.payload_path, self.forecast.sha256
+        )
+        bind_digest(
+            "counterfactuals", self.counterfactuals.payload_path,
+            self.counterfactuals.sha256,
+        )
+        bind_digest(
+            "calibration", self.calibration.payload_path,
+            self.calibration.sha256,
+        )
+        if self.feature_snapshot is not None:
+            bind_digest(
+                "feature_snapshot", self.feature_snapshot.payload_path,
+                self.feature_snapshot.sha256,
+            )
+
+        # entry-shaped role refs: full hash + byte-count equality
+        entry_refs = [
+            ("producer_envelope", self.producer_envelope),
+            ("prompt_template", self.prompt_template),
+            ("research_schema", self.research_schema),
+            ("decision_config", self.decision_config),
+            ("strategy_definition", self.strategy_definition),
+            ("sizing", self.sizing),
+            ("account_risk_snapshot", self.account_risk_snapshot),
+            ("validated_research", self.validated_research),
+        ]
+        for label, ref in entry_refs:
+            entry = entries.get(ref.path)
+            if entry is None:
+                raise ValueError(
+                    f"{label} references {ref.path!r} which is not in the "
+                    "manifest file list"
+                )
+            if entry.sha256 != ref.sha256 or entry.bytes != ref.bytes:
+                raise ValueError(
+                    f"{label} sha256/bytes disagree with the files[] entry "
+                    f"for {ref.path!r}"
+                )
+            expected_ns = (
+                "outputs/" if label == "validated_research" else "inputs/"
+            )
+            if not ref.path.startswith(expected_ns):
+                raise ValueError(
+                    f"{label} must live under {expected_ns}: {ref.path!r}"
+                )
+
+        # every required role uses a distinct artifact (P1-B)
+        role_paths = [
             self.market_snapshot.payload_path,
-            self.producer_envelope.path,
-            self.prompt_template.path,
-            self.research_schema.path,
-            self.decision_config.path,
-            self.strategy_definition.path,
+            self.forecast.payload_path,
+            self.counterfactuals.payload_path,
             self.calibration.payload_path,
-            self.sizing.path,
-            self.account_risk_snapshot.path,
-            self.validated_research.path,
-            *(r.path for r in self.retrieval_refs),
+            *(ref.path for _, ref in entry_refs),
         ]
         if self.feature_snapshot is not None:
-            refs.append(self.feature_snapshot.payload_path)
-        missing = sorted({r for r in refs if r not in listed})
-        if missing:
-            raise ValueError(
-                f"referenced payload paths not present in file list: {missing}"
-            )
-        # Outputs must live under outputs/, inputs under inputs/.
-        for ref in (
-            self.producer_envelope,
-            self.prompt_template,
-            self.research_schema,
-            self.decision_config,
-            self.strategy_definition,
-            self.sizing,
-            self.account_risk_snapshot,
-        ):
-            if not ref.path.startswith("inputs/"):
-                raise ValueError(f"input ref outside inputs/: {ref.path!r}")
-        if not self.validated_research.path.startswith("outputs/"):
-            raise ValueError(
-                f"validated_research must live under outputs/: "
-                f"{self.validated_research.path!r}"
-            )
+            role_paths.append(self.feature_snapshot.payload_path)
+        seen_roles: set[str] = set()
+        for path in role_paths:
+            if path in seen_roles:
+                raise ValueError(
+                    f"multiple manifest roles reference the same file "
+                    f"{path!r}; each role must bind its own artifact"
+                )
+            seen_roles.add(path)
+
+        # retrieval refs: frozen context bytes only (P1-B)
+        retrieval_paths: set[str] = set(seen_roles)
+        for ref in self.retrieval_refs:
+            if not ref.path.startswith("inputs/context/"):
+                raise ValueError(
+                    f"retrieval ref must live under inputs/context/: "
+                    f"{ref.path!r} (outputs/ research artifacts are not "
+                    "frozen retrieval evidence)"
+                )
+            entry = entries.get(ref.path)
+            if entry is None:
+                raise ValueError(
+                    f"retrieval ref references {ref.path!r} which is not "
+                    "in the manifest file list"
+                )
+            if entry.sha256 != ref.sha256 or entry.bytes != ref.bytes:
+                raise ValueError(
+                    f"retrieval ref sha256/bytes disagree with the files[] "
+                    f"entry for {ref.path!r}"
+                )
+            if entry.bytes <= 0:
+                raise ValueError(
+                    f"retrieval ref {ref.path!r} is empty; an empty file "
+                    "cannot count as frozen retrieval content"
+                )
+            if ref.path in retrieval_paths:
+                raise ValueError(
+                    f"duplicate retrieval path {ref.path!r}"
+                )
+            retrieval_paths.add(ref.path)
         return self
 
     def canonical_bytes(self) -> bytes:
@@ -427,7 +1064,8 @@ class BundleStore:
           blobs/<xx>/<sha256>                       content-addressed evidence
 
     The store is intentionally a local-filesystem contract: no DB
-    writes, no production paths, no network.
+    writes, no production paths, no network. All filesystem access
+    goes through dirfds opened with ``O_NOFOLLOW`` (see P1-C above).
     """
 
     def __init__(self, root: str | Path) -> None:
@@ -439,49 +1077,42 @@ class BundleStore:
         validate_bundle_id(bundle_id)
         return self.root / "replay-bundles" / bundle_id
 
-    def _safe_join(self, bdir: Path, rel_path: str) -> Path:
-        """Resolve *rel_path* inside *bdir* with symlink/no-follow guards.
-
-        Every existing component must be a real directory (never a
-        symlink) and the final target must not be a symlink. The
-        resolved parent must stay inside the resolved bundle dir
-        (containment).
-        """
-        validate_bundle_rel_path(rel_path)
-        current = bdir
-        parts = rel_path.split("/")
-        for seg in parts[:-1]:
-            current = current / seg
-            if current.is_symlink():
-                raise BundlePathError(f"symlink component forbidden: {current}")
-            if current.exists() and not current.is_dir():
-                raise BundlePathError(f"non-directory component: {current}")
-        target = current / parts[-1]
-        if target.is_symlink():
-            raise BundlePathError(f"symlink target forbidden: {target}")
-        resolved_root = bdir.resolve()
-        if not os.path.abspath(target).startswith(str(resolved_root) + os.sep):
-            raise BundlePathError(f"path escapes bundle root: {rel_path!r}")
-        return target
-
-    @staticmethod
-    def _publish_exclusive(tmp: Path, target: Path) -> bool:
-        """Atomically publish *tmp* as *target* without replacing.
-
-        Uses ``os.link`` (POSIX no-replace). Returns ``True`` when
-        this call created the target; ``False`` when it already
-        existed. The temp file is always removed afterwards.
-        """
+    @contextlib.contextmanager
+    def _root_fd(self) -> Iterator[int]:
+        # O_NOFOLLOW on the store root itself: a symlinked root is
+        # rejected before any read or write (P1-C).
+        fd = _open_dir_nofollow(None, self.root)
         try:
-            os.link(tmp, target)
-            return True
-        except FileExistsError:
-            return False
+            yield fd
         finally:
+            os.close(fd)
+
+    @contextlib.contextmanager
+    def _bundles_dir_fd(self, *, create: bool) -> Iterator[int]:
+        with self._root_fd() as root_fd:
+            fd = (
+                _ensure_dir(root_fd, "replay-bundles")
+                if create
+                else _open_dir_nofollow(root_fd, "replay-bundles")
+            )
             try:
-                tmp.unlink()
-            except FileNotFoundError:
-                pass
+                yield fd
+            finally:
+                os.close(fd)
+
+    @contextlib.contextmanager
+    def _bundle_dir_fd(self, bundle_id: str, *, create: bool) -> Iterator[int]:
+        validate_bundle_id(bundle_id)
+        with self._bundles_dir_fd(create=create) as rb_fd:
+            fd = (
+                _ensure_dir(rb_fd, bundle_id)
+                if create
+                else _open_dir_nofollow(rb_fd, bundle_id)
+            )
+            try:
+                yield fd
+            finally:
+                os.close(fd)
 
     # -- content-addressed blobs ------------------------------------
 
@@ -491,20 +1122,81 @@ class BundleStore:
         return self.root / "blobs" / sha256[:2] / sha256
 
     def write_blob(self, data: bytes) -> str:
-        """Idempotently store *data*; returns its sha256."""
+        """Idempotently store *data*; returns its sha256.
+
+        The ``blobs/`` chain is created/opened with O_NOFOLLOW so a
+        replaced ``blobs`` symlink cannot redirect writes outside the
+        store (P1-C).
+        """
         digest = sha256_bytes(data)
-        path = self.blob_path(digest)
-        if path.exists():
-            if path.is_symlink() or sha256_file(path) != digest:
-                raise BundleConflictError(f"blob corruption at {path}")
-            return digest
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_name(f".tmp-{os.getpid()}-{uuid.uuid4().hex[:12]}")
-        tmp.write_bytes(data)
-        if not self._publish_exclusive(tmp, path):
-            if sha256_file(path) != digest:
-                raise BundleConflictError(f"blob corruption at {path}")
-        return digest
+        rel = f"{digest[:2]}/{digest}"
+        with self._root_fd() as root_fd:
+            blobs_fd = _ensure_dir(root_fd, "blobs")
+            try:
+                parts = rel.split("/")
+                with _open_rel_dir_chain(blobs_fd, parts[:-1], create=True) as d:
+                    try:
+                        existing = _read_bytes_rel(d, parts[-1])
+                    except FileNotFoundError:
+                        existing = None
+                    if existing is not None:
+                        if sha256_bytes(existing) != digest:
+                            raise BundleConflictError(
+                                f"blob corruption at {self.blob_path(digest)}"
+                            )
+                        return digest
+                    _publish_exclusive_rel(
+                        d, parts[-1], data, create_parents=False
+                    )
+                    return digest
+            finally:
+                os.close(blobs_fd)
+
+    # -- semantic fact checks (P1-A) ----------------------------------
+
+    def _semantic_problems(
+        self, manifest: ReplayBundleManifestV1, contents: dict[str, bytes]
+    ) -> list[str]:
+        """Parse + fact-check the forecast / counterfactual / market
+        snapshot payloads. Any problem makes the bundle unverifiable
+        (a FULL readiness can never rest on unverified facts)."""
+        problems: list[str] = []
+        forecast_data = contents.get(manifest.forecast.payload_path)
+        if forecast_data is None:
+            return ["forecast payload missing from bundle"]
+        forecast, fproblems = validate_forecast_payload(
+            forecast_data,
+            market_id=manifest.market_id,
+            snapshot_id=manifest.market_snapshot.snapshot_id,
+            decision_at=manifest.decision_at,
+        )
+        problems.extend(fproblems)
+        cf_data = contents.get(manifest.counterfactuals.payload_path)
+        if cf_data is None:
+            problems.append("counterfactual payload missing from bundle")
+        else:
+            problems.extend(
+                validate_counterfactual_payload(
+                    cf_data,
+                    market_id=manifest.market_id,
+                    snapshot_id=manifest.market_snapshot.snapshot_id,
+                    decision_at=manifest.decision_at,
+                    forecast=forecast,
+                )
+            )
+        snap_data = contents.get(manifest.market_snapshot.payload_path)
+        if snap_data is None:
+            problems.append("market snapshot payload missing from bundle")
+        else:
+            problems.extend(
+                validate_market_snapshot_binding(
+                    snap_data,
+                    market_id=manifest.market_id,
+                    snapshot_id=manifest.market_snapshot.snapshot_id,
+                    forecast=forecast,
+                )
+            )
+        return problems
 
     # -- bundle finalize / verify ------------------------------------
 
@@ -519,10 +1211,11 @@ class BundleStore:
         content* (see :meth:`ReplayBundleManifestV1.semantic_digest`)
         succeeds, even under a different bundle id or timestamps.
         Any divergence raises :class:`BundleConflictError` and
-        publishes nothing new.
+        publishes nothing into the published bundle (all payload is
+        staged in an isolated ``.staging-*`` directory and published
+        whole via atomic no-replace rename — P1-D).
         """
         bdir = self.bundle_dir(manifest.bundle_id)
-        manifest_path = bdir / BUNDLE_LAYOUT["manifest"]
 
         listed = {e.path for e in manifest.files}
         if listed != set(files):
@@ -538,144 +1231,292 @@ class BundleStore:
                     f"file {entry.path} does not match its manifest entry"
                 )
 
-        # Materialize the canonical layout skeleton (issue #236 §二)
-        # even when a section currently has no files.
-        for rel in ("inputs", "outputs", "labels"):
-            (bdir / rel).mkdir(parents=True, exist_ok=True)
-
-        if self._published_manifest(bdir) is not None:
-            existing = self.load_manifest(manifest.bundle_id)
-            if existing.semantic_digest() == manifest.semantic_digest():
-                if not self._bundle_matches(existing):
-                    raise BundleVerificationError(
-                        f"bundle {manifest.bundle_id}: published manifest "
-                        "does not match its own files (tamper/corruption)"
-                    )
-                return bdir
-            raise BundleConflictError(
-                f"bundle {manifest.bundle_id} already finalized with "
-                "different semantic content; overwrite is forbidden "
-                "(issue #236 §2.4)"
+        # P1-A: fact-check the frozen forecast / counterfactual /
+        # snapshot payloads *before* anything is published.
+        semantic = self._semantic_problems(manifest, files)
+        if semantic:
+            raise BundleVerificationError(
+                f"bundle {manifest.bundle_id}: frozen decision-time "
+                "payloads failed fact checks: " + "; ".join(semantic)
             )
 
-        # Write-once per file: exclusive publication, no replace.
-        for rel_path, data in sorted(files.items()):
-            target = self._safe_join(bdir, rel_path)
-            if target.exists():
-                if sha256_file(target) != sha256_bytes(data):
-                    raise BundleConflictError(
-                        f"{target} exists with different bytes"
+        staging = f".staging-{os.getpid()}-{uuid.uuid4().hex[:12]}"
+        with self._bundles_dir_fd(create=True) as rb_fd:
+            try:
+                # reject a non-directory / symlinked bundle dir up
+                # front: nothing may be written outside the store.
+                try:
+                    st = os.stat(
+                        manifest.bundle_id, dir_fd=rb_fd, follow_symlinks=False
                     )
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            tmp = target.with_name(
-                f".tmp-{os.getpid()}-{uuid.uuid4().hex[:12]}"
-            )
-            tmp.write_bytes(data)
-            if not self._publish_exclusive(tmp, target):
-                if sha256_file(target) != sha256_bytes(data):
-                    raise BundleConflictError(
-                        f"{target} raced to existence with different bytes"
+                except FileNotFoundError:
+                    st = None
+                if st is not None and not stat.S_ISDIR(st.st_mode):
+                    raise BundlePathError(
+                        f"bundle dir path {manifest.bundle_id!r} exists but "
+                        "is not a real directory (symlink/special file)"
                     )
 
-        manifest_bytes = manifest.canonical_bytes()
-        tmp = manifest_path.with_name(
-            f".tmp-{os.getpid()}-{uuid.uuid4().hex[:12]}"
-        )
-        tmp.write_bytes(manifest_bytes)
-        if not self._publish_exclusive(tmp, manifest_path):
-            # Raced by a concurrent finalize of the same identity.
-            existing = self.load_manifest(manifest.bundle_id)
-            if existing.semantic_digest() != manifest.semantic_digest():
-                raise BundleConflictError(
-                    f"bundle {manifest.bundle_id} concurrently finalized "
-                    "with different semantic content (issue #236 §2.4)"
+                stage_fd = _ensure_dir(rb_fd, staging)
+                try:
+                    # canonical layout skeleton exists in every bundle
+                    for rel in ("inputs", "outputs", "labels"):
+                        fd = _ensure_dir(stage_fd, rel)
+                        os.close(fd)
+                    for rel_path, data in sorted(files.items()):
+                        _write_new_file_rel(
+                            stage_fd, rel_path, data, create_parents=True
+                        )
+                    _write_new_file_rel(
+                        stage_fd,
+                        BUNDLE_LAYOUT["manifest"],
+                        manifest.canonical_bytes(),
+                        create_parents=False,
+                    )
+                    # Atomic whole-bundle publication (P1-D): a
+                    # no-replace directory rename. Losing a race
+                    # leaves the staging tree untouched — no extra
+                    # file can leak into the winner's bundle.
+                    try:
+                        os.rename(
+                            staging,
+                            manifest.bundle_id,
+                            src_dir_fd=rb_fd,
+                            dst_dir_fd=rb_fd,
+                        )
+                        return bdir
+                    except OSError as exc:
+                        if exc.errno not in (
+                            errno.ENOTEMPTY, errno.EEXIST, errno.ENOTDIR,
+                            errno.EISDIR,
+                        ):
+                            raise
+                finally:
+                    os.close(stage_fd)
+
+                # The bundle dir already exists: either published
+                # (idempotency / conflict) or a crash orphan.
+                b_fd = _open_dir_nofollow(rb_fd, manifest.bundle_id)
+                try:
+                    try:
+                        mbytes = _read_bytes_rel(b_fd, BUNDLE_LAYOUT["manifest"])
+                    except FileNotFoundError:
+                        mbytes = None
+                    if mbytes is not None:
+                        existing = ReplayBundleManifestV1.model_validate(
+                            json.loads(mbytes)
+                        )
+                        if existing.semantic_digest() != manifest.semantic_digest():
+                            raise BundleConflictError(
+                                f"bundle {manifest.bundle_id} already "
+                                "finalized with different semantic content; "
+                                "overwrite is forbidden (issue #236 §2.4)"
+                            )
+                        if not self._bundle_matches_at(b_fd):
+                            raise BundleVerificationError(
+                                f"bundle {manifest.bundle_id}: published "
+                                "manifest does not match its own files "
+                                "(tamper/corruption)"
+                            )
+                        return bdir
+                    # Crash orphan: adopt file-by-file, no-replace.
+                    linked: list[str] = []
+                    for rel_path in sorted(files):
+                        published = _publish_exclusive_rel(
+                            b_fd, rel_path, files[rel_path], create_parents=True
+                        )
+                        if published:
+                            linked.append(rel_path)
+                            continue
+                        try:
+                            existing = _read_bytes_rel(b_fd, rel_path)
+                        except OSError as exc:
+                            raise BundleConflictError(
+                                f"{rel_path} exists but is unreadable "
+                                f"(symlink?): {exc}"
+                            ) from exc
+                        if sha256_bytes(existing) != sha256_bytes(files[rel_path]):
+                            raise BundleConflictError(
+                                f"{rel_path} exists with different bytes"
+                            )
+                    manifest_bytes = manifest.canonical_bytes()
+                    if not _publish_exclusive_rel(
+                        b_fd, BUNDLE_LAYOUT["manifest"], manifest_bytes,
+                        create_parents=False,
+                    ):
+                        # Lost the manifest race to a different
+                        # bundle: roll back everything only we added
+                        # so the published bundle keeps exactly the
+                        # winner's file set (P1-D pollution fix).
+                        winner = ReplayBundleManifestV1.model_validate(
+                            json.loads(
+                                _read_bytes_rel(b_fd, BUNDLE_LAYOUT["manifest"])
+                            )
+                        )
+                        if winner.semantic_digest() != manifest.semantic_digest():
+                            winner_files = {e.path for e in winner.files}
+                            for rel_path in linked:
+                                if rel_path not in winner_files:
+                                    try:
+                                        _unlink_rel(b_fd, rel_path)
+                                    except OSError:
+                                        pass
+                            raise BundleConflictError(
+                                f"bundle {manifest.bundle_id} concurrently "
+                                "finalized with different semantic content "
+                                "(issue #236 §2.4)"
+                            )
+                    return bdir
+                finally:
+                    os.close(b_fd)
+            finally:
+                # staging was renamed away on success; on failure it
+                # is private garbage — sweep it.
+                shutil.rmtree(
+                    self.root / "replay-bundles" / staging, ignore_errors=True
                 )
-        return bdir
 
-    @staticmethod
-    def _published_manifest(bdir: Path) -> bytes | None:
-        path = bdir / BUNDLE_LAYOUT["manifest"]
-        if path.exists() and not path.is_symlink():
-            return path.read_bytes()
-        return None
-
-    def _bundle_matches(self, manifest: ReplayBundleManifestV1) -> bool:
-        bdir = self.bundle_dir(manifest.bundle_id)
-        for entry in manifest.files:
-            path = bdir / entry.path
-            if path.is_symlink() or not path.is_file():
+    def _bundle_matches_at(self, dir_fd: int) -> bool:
+        """Full verification at a bundle dirfd against its *on-disk*
+        manifest: every listed file matches, no unlisted file exists,
+        the manifest parses and is canonically encoded."""
+        try:
+            mbytes = _read_bytes_rel(dir_fd, BUNDLE_LAYOUT["manifest"])
+            manifest = ReplayBundleManifestV1.model_validate(
+                json.loads(mbytes)
+            )
+            if mbytes != manifest.canonical_bytes():
                 return False
-            if sha256_file(path) != entry.sha256:
+        except OSError:
+            return False
+        listed = {e.path for e in manifest.files}
+        try:
+            for rel in _walk_files(dir_fd):
+                if rel == BUNDLE_LAYOUT["manifest"]:
+                    continue
+                if rel not in listed:
+                    return False
+        except BundlePathError:
+            return False
+        for entry in manifest.files:
+            try:
+                data = _read_bytes_rel(dir_fd, entry.path)
+            except OSError:
+                return False
+            if len(data) != entry.bytes or sha256_bytes(data) != entry.sha256:
                 return False
         return True
 
     def load_manifest(self, bundle_id: str) -> ReplayBundleManifestV1:
         validate_bundle_id(bundle_id)
-        path = self.bundle_dir(bundle_id) / BUNDLE_LAYOUT["manifest"]
-        if path.is_symlink() or not path.is_file():
-            raise FileNotFoundError(path)
-        return ReplayBundleManifestV1.model_validate(
-            json.loads(path.read_text(encoding="utf-8"))
-        )
+        with self._bundle_dir_fd(bundle_id, create=False) as b_fd:
+            try:
+                mbytes = _read_bytes_rel(b_fd, BUNDLE_LAYOUT["manifest"])
+            except OSError as exc:
+                if exc.errno == errno.ELOOP:
+                    raise BundlePathError(
+                        f"symlinked manifest forbidden: {bundle_id}"
+                    ) from exc
+                raise FileNotFoundError(self.bundle_dir(bundle_id)) from exc
+            return ReplayBundleManifestV1.model_validate(json.loads(mbytes))
 
     def verify_bundle(self, bundle_id: str) -> ReplayBundleManifestV1:
         """Verify a finalized bundle against its manifest.
 
-        Raises :class:`BundleVerificationError` on any mismatch
-        (missing file, byte-count or sha256 divergence, tampered
-        manifest, unexpected schema). Returns the validated manifest.
+        Raises :class:`BundleVerificationError` on any mismatch:
+        missing file, byte-count or sha256 divergence, tampered
+        manifest, unexpected schema, **any unlisted non-system /
+        non-``.tmp-*`` file** (P1-D), or frozen decision-time
+        payloads that fail the P1-A fact checks. Returns the
+        validated manifest.
         """
-        manifest = self.load_manifest(bundle_id)
-        bdir = self.bundle_dir(bundle_id)
-        errors: list[str] = []
-        for entry in manifest.files:
+        with self._bundle_dir_fd(bundle_id, create=False) as b_fd:
             try:
-                path = self._safe_join(bdir, entry.path)
+                mbytes = _read_bytes_rel(b_fd, BUNDLE_LAYOUT["manifest"])
+            except OSError as exc:
+                if exc.errno == errno.ELOOP:
+                    raise BundlePathError(
+                        f"symlinked manifest forbidden: {bundle_id}"
+                    ) from exc
+                raise FileNotFoundError(self.bundle_dir(bundle_id)) from exc
+            manifest = ReplayBundleManifestV1.model_validate(json.loads(mbytes))
+            errors: list[str] = []
+            contents: dict[str, bytes] = {}
+            for entry in manifest.files:
+                try:
+                    data = _read_bytes_rel(b_fd, entry.path)
+                except OSError as exc:
+                    errors.append(f"missing/unreadable file: {entry.path} ({exc})")
+                    continue
+                contents[entry.path] = data
+                if len(data) != entry.bytes:
+                    errors.append(
+                        f"byte count mismatch: {entry.path} "
+                        f"({len(data)} != {entry.bytes})"
+                    )
+                if sha256_bytes(data) != entry.sha256:
+                    errors.append(f"sha256 mismatch: {entry.path}")
+            for rel in ("inputs", "outputs", "labels"):
+                try:
+                    fd = _open_dir_nofollow(b_fd, rel)
+                    os.close(fd)
+                except OSError:
+                    errors.append(f"missing layout directory: {rel}/")
+            listed = {e.path for e in manifest.files}
+            try:
+                for rel in _walk_files(b_fd):
+                    if rel == BUNDLE_LAYOUT["manifest"] or rel in listed:
+                        continue
+                    if rel.split("/")[0] in _SYSTEM_TOP_LEVEL and "/" not in rel:
+                        continue
+                    errors.append(
+                        f"unlisted file present in bundle: {rel}"
+                    )
             except BundlePathError as exc:
                 errors.append(str(exc))
-                continue
-            if path.is_symlink() or not path.is_file():
-                errors.append(f"missing file: {entry.path}")
-                continue
-            if path.stat().st_size != entry.bytes:
-                errors.append(
-                    f"byte count mismatch: {entry.path} "
-                    f"({path.stat().st_size} != {entry.bytes})"
+            errors.extend(self._semantic_problems(manifest, contents))
+            if errors:
+                raise BundleVerificationError(
+                    f"bundle {bundle_id} failed verification: "
+                    + "; ".join(errors)
                 )
-            if sha256_file(path) != entry.sha256:
-                errors.append(f"sha256 mismatch: {entry.path}")
-        for rel in ("inputs", "outputs"):
-            base = bdir / rel
-            if base.is_symlink() or not base.is_dir():
-                errors.append(f"missing layout directory: {rel}/")
-        if errors:
-            raise BundleVerificationError(
-                f"bundle {bundle_id} failed verification: " + "; ".join(errors)
-            )
-        return manifest
+            return manifest
 
     def readiness(self, bundle_id: str) -> ReadinessClassification:
         """Verifier-computed replay readiness (PR #237 review P1-2).
 
         The manifest carries **no** readiness field; readiness is
         recomputed from the verified manifest and files and can never
-        be declared by the writer.
+        be declared by the writer. Every ``True`` below corresponds
+        to a check :meth:`verify_bundle` actually performed on the
+        bundle bytes (hash equality + the P1-A fact checks) — see
+        :meth:`_semantic_problems`.
         """
         manifest = self.verify_bundle(bundle_id)
         facts = LineageFacts(
-            # A verified bundle proves its frozen forecast/output row
-            # and exact-lineage inputs by construction.
+            # forecast payload parsed: p_raw/p_calibrated complete
+            # H/D/A maps, finite, in range, sums ≈ 1 (P1-A)
             has_forecast_row=True,
+            # counterfactual payload parsed: exactly one row per
+            # H/D/A, full numeric field set, same market/snapshot/
+            # decision time, quotes agree with the frozen forecast
             has_counterfactual_rows=True,
+            # market snapshot payload parsed and bound (same market,
+            # same snapshot id, reproduces the frozen bid/ask quotes)
             has_market_snapshot=True,
             market_snapshot_valid=True,
+            # strategy_definition/decision_config/calibration files
+            # hash-verified in-bundle; repo_sha recorded in-manifest
             has_strategy_identity=True,
+            # sizing + account_risk_snapshot files hash-verified
             has_sizing_risk_identity=True,
             has_model_provenance=True,
+            # the exact prompt-template bytes are frozen and
+            # hash-verified in the bundle (recomputable offline)
             prompt_hash_verified=True,
             has_prompt_bytes=True,
             has_envelope=True,
+            # feature snapshot is genuinely conditional
             has_feature_snapshot=(
                 manifest.feature_snapshot is not None
                 and manifest.feature_snapshot.build_status == "ok"
@@ -684,6 +1525,8 @@ class BundleStore:
                 manifest.feature_snapshot is not None
                 and manifest.feature_snapshot.build_status != "ok"
             ),
+            # retrieval refs are verified non-empty bytes under
+            # inputs/context/ (P1-B), never outputs/ artifacts
             has_retrieval_content=bool(manifest.retrieval_refs),
         )
         return classify_lineage(facts)
@@ -712,9 +1555,12 @@ __all__ = [
     "BundleStore",
     "BundleVerificationError",
     "CalibrationRef",
+    "CounterfactualRef",
     "FeatureSnapshotRef",
+    "ForecastRef",
     "FORBIDDEN_INPUT_ENTRIES",
     "ModelProvenance",
+    "OUTCOMES",
     "ReplayBundleManifestV1",
     "SnapshotRef",
     "canonical_json",
@@ -723,6 +1569,9 @@ __all__ = [
     "sha256_file",
     "validate_bundle_id",
     "validate_bundle_rel_path",
+    "validate_counterfactual_payload",
+    "validate_forecast_payload",
+    "validate_market_snapshot_binding",
     # re-exported for the reason-code universe assertions
     "REASON_CODES",
 ]

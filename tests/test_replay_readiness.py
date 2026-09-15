@@ -6,6 +6,7 @@ import pytest
 from trader.replay.readiness import (
     EVIDENCE_BINDING_FAILED,
     FEATURE_SNAPSHOT_BUILD_FAILED,
+    FEATURE_SNAPSHOT_UNVERIFIABLE,
     HASH_MISMATCH,
     MARKET_SNAPSHOT_MISMATCH,
     MISSING_COUNTERFACTUAL_ROWS,
@@ -198,6 +199,8 @@ def test_reason_code_universe_matches_issue_236_and_review():
         MISSING_SIZING_RISK_IDENTITY,
         PROMPT_HASH_UNVERIFIABLE,
         EVIDENCE_BINDING_FAILED,
+        # third-round re-review addition (P1/P2)
+        FEATURE_SNAPSHOT_UNVERIFIABLE,
     }
 
 
