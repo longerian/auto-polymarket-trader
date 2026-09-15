@@ -35,6 +35,10 @@ from trader.persistence.job_repository import (
     _JOB_REPOSITORY_CAPABILITY,
     JobRepository,
 )
+from trader.persistence.publication_repository import (
+    _PUBLICATION_REPOSITORY_CAPABILITY,
+    AgentPublicationRepository,
+)
 from trader.persistence.repository import (
     _REPOSITORY_CAPABILITY,
     CandidateRepository,
@@ -45,9 +49,10 @@ class CandidateStore:
     """Owns one SQLite connection to an isolated V3 store.
 
     One connection, one store authority: the candidate repository, the
-    narrower scheduled-job repository, and the V3-03C2a agent
-    acceptance repository share the same validated connection; there
-    is no second SQLite truth.
+    narrower scheduled-job repository, the V3-03C2a agent acceptance
+    repository, and the V3-03C2b publication repository (constructed
+    per explicit root through ``publication_repository(root)``) share
+    the same validated connection; there is no second SQLite truth.
     """
 
     def __init__(
@@ -112,6 +117,21 @@ class CandidateStore:
     def acceptance_repository(self) -> AgentAcceptanceRepository:
         """The narrow V3-03C2a agent acceptance repository."""
         return self._acceptance_repository
+
+    def publication_repository(self, root: str | Path) -> AgentPublicationRepository:
+        """The narrow V3-03C2b immutable publication repository.
+
+        Constructed from this store's same validated isolated V3
+        connection plus one explicit publication root; the root is
+        itself validated (absolute, strictly resolved, existing
+        ordinary directory carrying the three pre-existing controlled
+        subtrees) inside the repository constructor, so an arbitrary
+        root or connection can never become a publisher.
+        """
+
+        return AgentPublicationRepository(
+            self.conn, root, _PUBLICATION_REPOSITORY_CAPABILITY
+        )
 
     def close(self) -> None:
         self.conn.close()

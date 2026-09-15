@@ -204,8 +204,9 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
         # V3-02C2 the v3 event-ledger entry, V3-02C3a the v4
         # lease-renewal capability marker, V3-02C3b the v5
         # expired-lease-reclaim capability marker, V3-02C3c the v6
-        # deadline/due selection ledger, and V3-03C2a the v7
-        # agent-acceptance receipt ledger; the v1
+        # deadline/due selection ledger, V3-03C2a the v7
+        # agent-acceptance receipt ledger, and V3-03C2b the v8
+        # immutable-publication pair; the v1
         # candidate-store row stays first.
         assert [(row[0], row[1]) for row in ledger] == [
             (1, "candidate-store-v1"),
@@ -214,7 +215,8 @@ def test_fresh_store_initializes_v3_identity_and_ledger(tmp_path):
             (4, "job-lease-renewal-v1"),
             (5, "job-expired-lease-reclaim-v1"),
             (6, "job-deadline-due-selection-v1"),
-            (V3_SCHEMA_VERSION, "agent-acceptance-receipts-v1"),
+            (7, "agent-acceptance-receipts-v1"),
+            (V3_SCHEMA_VERSION, "agent-artifact-publications-v1"),
         ]
         assert store.path == path
 

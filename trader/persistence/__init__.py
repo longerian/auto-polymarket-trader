@@ -13,8 +13,9 @@ routing. It owns a completely isolated V3-only SQLite store:
   (including symlink aliases) and against V2-shaped, foreign,
   mixed-marker, malformed, and newer-schema files;
 - reachable as a repository only through ``CandidateStore.repository()``,
-  ``CandidateStore.job_repository()``, and
-  ``CandidateStore.acceptance_repository()``: none of the repository
+  ``CandidateStore.job_repository()``,
+  ``CandidateStore.acceptance_repository()``, and
+  ``CandidateStore.publication_repository(root)``: none of the repository
   classes is part of the package public API, and each constructor
   itself fails closed — an arbitrary, unvalidated, V2, mixed,
   malformed, unmigrated, or foreign-key-disabled connection is
@@ -34,23 +35,41 @@ routing. It owns a completely isolated V3-only SQLite store:
   (``agent-acceptance-receipts-v1``) adds the append-only
   ``agent_acceptance_receipts`` ledger for the V3-03C2a durable
   gateway acceptance receipts (pre-cutover cognitive evidence with no
-  Candidate/Job foreign keys), each with
+  Candidate/Job foreign keys), and schema v8
+  (``agent-artifact-publications-v1``) adds the append-only
+  ``agent_publication_intents``/``agent_publication_commits`` pair for
+  the V3-03C2b immutable filesystem publication authority (durable
+  intent committed before any filesystem mutation, derived COMMITTED
+  state, and no Candidate/Job foreign keys), each with
   an additive, transactional, concurrent-safe migration. The committed
   receipt value itself, ``AgentAcceptanceReceipt``, is the package's
   one public acceptance handoff: the read-only durable evidence type
-  restart, audit, and the future publication protocol consume without
-  resubmitting anything to the gateway;
+  restart, audit, and the publication protocol consume without
+  resubmitting anything to the gateway; ``AgentPublicationRecord`` is
+  the matching public publication handoff;
 - permanently disconnected from the V2 CLI, automation, Storage, risk,
   approval, and execution composition roots. Production authority
   remains V2 until the V3-10 cutover.
 """
 
+from trader.persistence.agent_publication import (
+    AgentPublicationRecord,
+    AgentPublicationState,
+)
 from trader.persistence.agent_receipt import AgentAcceptanceReceipt
 from trader.persistence.errors import (
     AgentAcceptanceConflict,
     AgentAcceptanceCorruption,
     AgentAcceptanceRejection,
     AgentAcceptanceStoreError,
+    AgentPublicationConflict,
+    AgentPublicationCorruption,
+    AgentPublicationFilesystemError,
+    AgentPublicationReason,
+    AgentPublicationRejection,
+    AgentPublicationSourceFailure,
+    AgentPublicationStage,
+    AgentPublicationStoreError,
     CandidateIdempotencyConflict,
     CandidateIdentityConflict,
     CandidateNotFound,
@@ -104,6 +123,16 @@ __all__ = [
     "AgentAcceptanceReceipt",
     "AgentAcceptanceRejection",
     "AgentAcceptanceStoreError",
+    "AgentPublicationConflict",
+    "AgentPublicationCorruption",
+    "AgentPublicationFilesystemError",
+    "AgentPublicationReason",
+    "AgentPublicationRecord",
+    "AgentPublicationRejection",
+    "AgentPublicationSourceFailure",
+    "AgentPublicationStage",
+    "AgentPublicationState",
+    "AgentPublicationStoreError",
     "CandidateIdempotencyConflict",
     "CandidateIdentityConflict",
     "CandidateNotFound",
