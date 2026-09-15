@@ -1880,11 +1880,13 @@ def test_source_parent_swap_with_exact_bytes_fails_closed(tmp_path):
         assert not (root / "published" / "run-42" / "out-2.json").exists()
 
 
-def test_target_parent_swap_during_link_fails_closed(tmp_path):
+def test_target_parent_swap_during_link_fails_closed(tmp_path, monkeypatch):
     # Parent-swap race at the no-replace link: the target parent is
     # replaced between validation and the link. The attempt fails
     # closed — no commit row — and nothing already published is ever
-    # deleted or repaired.
+    # deleted or repaired. Covers the non-dir-fd fallback branch: the
+    # absolute-path link hook only fires there, and the native pinned
+    # branch's ABA coverage lives in the dedicated pinned tests.
     root = _root(tmp_path)
     path, receipt, scene = _committed_store(tmp_path, name="swap-dst.db")
     target = root / "published" / "run-42" / "out-2.json"
@@ -1898,6 +1900,7 @@ def test_target_parent_swap_during_link_fails_closed(tmp_path):
             parent.mkdir()
         return original_link(src, dst, *args, **kwargs)
 
+    monkeypatch.setattr(publication_module, "_PARENT_DIRFD_OPERATIONS", False)
     with CandidateStore.open(path) as store:
         repo = store.publication_repository(root)
         publication_module.os.link = swapping_link
@@ -3547,14 +3550,17 @@ def test_committed_replay_rejects_a_swapped_same_hash_target(tmp_path):
         assert repo.get(record.publication_id) == record
 
 
-def test_committed_replay_parent_swap_with_hardlink_fails_closed(tmp_path):
+def test_committed_replay_parent_swap_with_hardlink_fails_closed(tmp_path, monkeypatch):
     # Adversarial replay: the target's parent directory is swapped —
     # between the committed verification's parent binding and the
     # target open — for a replacement carrying a hard link to the very
     # committed inode. Same device, same inode, same bytes: only a
     # parent bound and revalidated exactly as the pre-commit verifier
     # does can expose the swap, so replay fails closed instead of
-    # certifying a replaced directory tree.
+    # certifying a replaced directory tree. Covers the non-dir-fd
+    # fallback branch: the absolute-path open hook only fires there,
+    # and the native pinned branch's ABA coverage lives in the
+    # dedicated pinned tests.
     root = _root(tmp_path)
     path, receipt, scene = _committed_store(tmp_path, name="swap-replay.db")
     with CandidateStore.open(path) as store:
@@ -3575,6 +3581,7 @@ def test_committed_replay_parent_swap_with_hardlink_fails_closed(tmp_path):
             os.link(swapped / "out-2.json", target)
         return original_open(file, flags, *args, **kwargs)
 
+    monkeypatch.setattr(publication_module, "_PARENT_DIRFD_OPERATIONS", False)
     with CandidateStore.open(path) as store:
         repo = store.publication_repository(root)
         publication_module.os.open = swapping_open

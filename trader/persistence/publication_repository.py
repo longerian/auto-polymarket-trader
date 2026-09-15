@@ -212,21 +212,27 @@ from trader.persistence.serialization import format_utc
 _DIRECTORY_FSYNC_SUPPORTED = os.name == "posix"
 
 #: Whether this platform supports directory-fd-relative no-follow
-#: opens, no-follow stats, unlinks, and hard-link creation. Where
-#: supported, every source open, the publication link, the strict
-#: target verification reopen, and every bounded marker/snapshot
-#: operation are performed relative to a pinned parent directory
-#: descriptor — the open and both lstat cross-checks resolve the
-#: basename inside the pinned directory itself — so a parent swapped
-#: between validation and use cannot redirect any of them; where
-#: unsupported (Windows), the parent's stat identity is bound
-#: immediately before the operation and revalidated immediately after
-#: it instead. Tests exercise both branches.
+#: opens, no-follow stats, unlinks, and hard-link creation. The
+#: lstat-relative requirement is probed through ``os.stat``:
+#: ``os.lstat(path, dir_fd=...)`` is the documented wrapper for
+#: ``os.stat(..., follow_symlinks=False)``, and Python — 3.12 on
+#: Linux included — does not advertise ``os.lstat`` itself in
+#: ``os.supports_dir_fd`` even where the wrapper accepts ``dir_fd``.
+#: Where supported, every source open, the publication link, the
+#: strict target verification reopen, and every bounded
+#: marker/snapshot operation are performed relative to a pinned
+#: parent directory descriptor — the open and both lstat
+#: cross-checks resolve the basename inside the pinned directory
+#: itself — so a parent swapped between validation and use cannot
+#: redirect any of them; where unsupported (Windows), the parent's
+#: stat identity is bound immediately before the operation and
+#: revalidated immediately after it instead. Tests exercise both
+#: branches.
 _PARENT_DIRFD_OPERATIONS = (
     os.name == "posix"
     and os.open in os.supports_dir_fd
     and os.link in os.supports_dir_fd
-    and os.lstat in os.supports_dir_fd
+    and os.stat in os.supports_dir_fd
     and os.unlink in os.supports_dir_fd
 )
 
