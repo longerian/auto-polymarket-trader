@@ -195,7 +195,10 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
        search），只做编排**，按 specialist-delegation.md §7 委派
        `polymarket-specialist`（1 market = 1 task）：
        - spawn → specialist 写 staging → 编排层确定性验证 →
-          promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
+         promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
+         （spawn 时只指定 agentId=polymarket-specialist，**不传显式
+         model 参数**，见 #238：显式 model 会旁路 K3→GLM native
+         fallback，配额耗尽即整链死亡）
        - **consume-before-analyzed（顺序强制）**：promote 成功 ≠ 完成。
           必须按以下顺序推进，任何一步失败该 market 保持 pending、
           daily review 主体继续（不中止 run）：

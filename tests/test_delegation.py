@@ -2306,3 +2306,29 @@ def test_t2_trading_cutoff_boundary_low_minimum_window() -> None:
         post_return_reserve_seconds=120,
     )
     assert allowed is True and budget3 <= 300
+
+
+# ---------------------------------------------------------------------------
+# Issue #238 — spawn must not pass an explicit model parameter
+# ---------------------------------------------------------------------------
+
+
+def test_prompts_forbid_explicit_model_in_specialist_spawn() -> None:
+    """Regression guard for Issue #238.
+
+    An explicit ``model=kimi/k3`` spawn parameter bypasses the agent
+    profile's K3->GLM native fallback chain (Layer A); when K3 quota is
+    exhausted the gateway resolves ``next=none`` and surfaces the error
+    with no fallback (verified by A/B experiment 2026-09-15). The
+    delegation prompt must therefore pin the spawn rule: agentId only,
+    never an explicit model parameter.
+    """
+    delegation = _read(PROMPT_DELEGATION)
+    review = _read(PROMPT_REVIEW)
+    # Envelope model_ref row is metadata-only.
+    assert "仅 ledger/审计元数据" in delegation
+    assert "禁止作为 spawn 的 model 参数传递" in delegation
+    # Spawn step pins the agentId-only rule.
+    assert "绝不传递显式 model 参数" in delegation
+    # Daily-review hindsight delegation (3a) aligns with the same rule.
+    assert "不传显式" in review and "model 参数" in review
