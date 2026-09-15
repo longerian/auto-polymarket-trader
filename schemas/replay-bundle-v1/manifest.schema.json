@@ -108,7 +108,7 @@
     },
     "ForecastRef": {
       "additionalProperties": false,
-      "description": "Frozen forecast row: p_raw/p_calibrated + decision-time quotes.\n\nPR #237 third-round re-review P1-A: the frozen forecast is a\n*required* artifact ref under ``outputs/``; its payload must\nparse (verified by :meth:`BundleStore.verify_bundle`) with the\ncomplete numeric field set of issue #236 \u2014 probabilities,\nq_mid/bid/ask, spread and fees.",
+      "description": "Frozen forecast row: p_raw/p_calibrated + decision-time quotes.\n\nPR #237 third-round re-review P1-A: the frozen forecast is a\n*required* artifact ref under ``outputs/``; its payload must\nparse (verified by :meth:`BundleStore.verify_bundle`) with the\ncomplete numeric field set of issue #236 — probabilities,\nq_mid/bid/ask, spread and fees.",
       "properties": {
         "payload_path": {
           "title": "Payload Path",
@@ -129,7 +129,7 @@
     },
     "ModelProvenance": {
       "additionalProperties": false,
-      "description": "Issue #236 \u00a72.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 \u00a72.1).",
+      "description": "Issue #236 §2.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 §2.1).\n\nFourth-round re-review P1-B: provenance is *bound* to the actual\nproducer artifacts — ``prompt_sha256`` / ``envelope_sha256`` must\nequal the sha256 of the bundle's prompt-template and\nproducer-envelope bytes (checked at manifest validation against\nthe ``files[]`` entries and re-checked against the real bytes by\n:meth:`BundleStore.verify_bundle`).",
       "properties": {
         "requested_model": {
           "minLength": 1,
@@ -186,6 +186,18 @@
           "default": null,
           "title": "Session Id"
         },
+        "prompt_sha256": {
+          "description": "sha256 of the exact prompt-template bytes",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prompt Sha256",
+          "type": "string"
+        },
+        "envelope_sha256": {
+          "description": "sha256 of the exact producer-envelope bytes",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Envelope Sha256",
+          "type": "string"
+        },
         "sampling": {
           "additionalProperties": true,
           "description": "known sampling params; unknown keys must carry the explicit value 'provider_default'",
@@ -197,7 +209,9 @@
         "requested_model",
         "effective_model",
         "fallback_used",
-        "attempt"
+        "attempt",
+        "prompt_sha256",
+        "envelope_sha256"
       ],
       "title": "ModelProvenance",
       "type": "object"
@@ -237,7 +251,7 @@
     }
   },
   "additionalProperties": false,
-  "description": "ReplayBundleV1 manifest (issue #236 \u00a72.1 field list).\n\nEvery replay input the review demands as *proof* of\nFULL_STRATEGY_REPLAY \u2014 exact config, prompt template, research\nschema, strategy definition, calibration, sizing, risk/account\nsnapshot, **the frozen forecast (p_raw/p_calibrated + quotes) and\nthe exact-lineage H/D/A counterfactual artifact** \u2014 is a\nrequired, strongly typed file reference. Readiness is **not** a\nmanifest field: it is computed by :meth:`BundleStore.readiness`\nfrom the *verified and fact-checked* manifest and files (PR #237\nreview P1-2 + third-round re-review P1-A).",
+  "description": "ReplayBundleV1 manifest (issue #236 §2.1 field list).\n\nEvery replay input the review demands as *proof* of\nFULL_STRATEGY_REPLAY — exact config, prompt template, research\nschema, strategy definition, calibration, sizing, risk/account\nsnapshot, **the frozen forecast (p_raw/p_calibrated + quotes) and\nthe exact-lineage H/D/A counterfactual artifact** — is a\nrequired, strongly typed file reference. Readiness is **not** a\nmanifest field: it is computed by :meth:`BundleStore.readiness`\nfrom the *verified and fact-checked* manifest and files (PR #237\nreview P1-2 + third-round re-review P1-A).",
   "properties": {
     "schema_version": {
       "const": 1,
@@ -247,6 +261,11 @@
     },
     "bundle_id": {
       "title": "Bundle Id",
+      "type": "string"
+    },
+    "lineage_key": {
+      "minLength": 1,
+      "title": "Lineage Key",
       "type": "string"
     },
     "market_id": {
@@ -416,6 +435,7 @@
   },
   "required": [
     "bundle_id",
+    "lineage_key",
     "market_id",
     "phase",
     "decision_at",

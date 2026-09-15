@@ -3,11 +3,19 @@
 # re-review P1-A/P1-B/P1-C/P1-D).
 
 import json
+import shutil
 import threading
 from pathlib import Path
 
 import pytest
 
+from trader.football.snapshot import (
+    FootballFeatureSnapshotV1,
+    finalize_snapshot,
+)
+from trader.football.snapshot import (
+    canonical_json as football_canonical_json,
+)
 from trader.replay.contract import (
     BundleConflictError,
     BundlePathError,
@@ -27,6 +35,25 @@ SCHEMA_PATH = (
 )
 
 OUTCOMES = ("home", "draw", "away")
+
+_FEATURE_SNAPSHOT = finalize_snapshot(
+    FootballFeatureSnapshotV1.model_validate(
+        {
+            "schema_version": 1,
+            "fixture_id": "fx-4158960",
+            "competition": "PL",
+            "kickoff_at": "2026-09-16T19:00:00Z",
+            "as_of": "2026-09-15T00:00:00Z",
+            "decision_cutoff_at": "2026-09-15T00:00:00Z",
+            "home": {"team_id": "home-team"},
+            "away": {"team_id": "away-team"},
+        }
+    )
+)
+
+FEATURE_SNAPSHOT_BYTES = football_canonical_json(
+    _FEATURE_SNAPSHOT.model_dump(mode="json")
+).encode()
 
 FORECAST_PAYLOAD = {
     "market_id": "4158960",
@@ -88,6 +115,7 @@ def _file(path):
 def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
     base = dict(
         bundle_id=bundle_id,
+        lineage_key="mkt-4158960-T24-0001",
         market_id="4158960",
         workflow_id="wf-20260915T000150Z-abc",
         run_id="20260915T000150Z",
@@ -106,6 +134,8 @@ def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
             "dispatch_id": "e212443a7adf45d58d6c79fd5f81d438",
             "session_id": "0f0e0d0c-0000-4000-8000-000000000000",
             "sampling": {"temperature": 0.0, "top_p": "provider_default"},
+            "prompt_sha256": None,   # filled by _materialize
+            "envelope_sha256": None,  # filled by _materialize
         },
         market_snapshot={
             "snapshot_id": 101407,
@@ -164,6 +194,15 @@ def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
 def _materialize(data: dict, files: dict[str, bytes]):
     """Fill hashes/byte counts from real bytes, like a builder would."""
     data = json.loads(json.dumps(data))
+    mp = data["model_provenance"]
+    if mp.get("prompt_sha256") is None:
+        mp["prompt_sha256"] = sha256_bytes(
+            files[data["prompt_template"]["path"]]
+        )
+    if mp.get("envelope_sha256") is None:
+        mp["envelope_sha256"] = sha256_bytes(
+            files[data["producer_envelope"]["path"]]
+        )
     for entry in data["files"]:
         blob = files[entry["path"]]
         entry["bytes"] = len(blob)
@@ -210,7 +249,7 @@ def _cf_bytes(forecast=None):
 def bundle_files():
     return {
         "inputs/market-snapshot.json": json.dumps(MARKET_SNAPSHOT_PAYLOAD).encode(),
-        "inputs/football-feature-snapshot.json": b'{"elo_home": 1780}',
+        "inputs/football-feature-snapshot.json": FEATURE_SNAPSHOT_BYTES,
         "inputs/producer-envelope.bin": b"ENVELOPE BYTES",
         "inputs/prompt-template.bin": b"PROMPT TEMPLATE",
         "inputs/research-schema.json": b'{"type": "object"}',
@@ -473,6 +512,231 @@ def test_finalize_rejects_nonfinite_forecast_field(tmp_path, bundle_files):
     manifest = _materialize(_manifest(), files)
     with pytest.raises(BundleVerificationError):
         store.finalize(manifest, files)
+
+
+# ---------------------------------------------------------------------------
+# Fourth-round re-review P1-B: readiness facts come from content
+# verification, never from file existence
+# ---------------------------------------------------------------------------
+
+
+def test_finalize_rejects_empty_required_role(tmp_path, bundle_files):
+    files = dict(bundle_files)
+    files["inputs/prompt-template.bin"] = b""
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="empty file"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_garbage_json_role(tmp_path, bundle_files):
+    files = dict(bundle_files)
+    files["inputs/sizing.json"] = b"not json{ at all"
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="not valid JSON"):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_empty_json_object_role(tmp_path, bundle_files):
+    files = dict(bundle_files)
+    files["inputs/decision-config.json"] = b"{}"
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(
+        BundleVerificationError, match="non-empty JSON object"
+    ):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_invalid_feature_snapshot(tmp_path, bundle_files):
+    """The old fixture `{"elo_home": 1780}` must no longer count as a
+    built feature snapshot for FULL_RESEARCH_REPLAY."""
+    files = dict(bundle_files)
+    files["inputs/football-feature-snapshot.json"] = b'{"elo_home": 1780}'
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(
+        BundleVerificationError, match="FootballFeatureSnapshotV1"
+    ):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_feature_snapshot_hash_mismatch(tmp_path, bundle_files):
+    bad = json.loads(FEATURE_SNAPSHOT_BYTES)
+    bad["fixture_id"] = "fx-tampered"  # hash basis changed
+    files = dict(bundle_files)
+    files["inputs/football-feature-snapshot.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(
+        BundleVerificationError, match="snapshot_hash mismatch"
+    ):
+        store.finalize(manifest, files)
+
+
+def test_verify_rejects_prompt_hash_mismatch(tmp_path, bundle_files):
+    """Tamper the prompt bytes + files[] entry but keep the recorded
+    provenance hash: the provenance↔bytes binding must fail closed."""
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    bdir = store.bundle_dir(manifest.bundle_id)
+    new_bytes = b"TAMPERED PROMPT"
+    (bdir / "inputs" / "prompt-template.bin").write_bytes(new_bytes)
+    data = json.loads((bdir / "manifest.json").read_text())
+    for entry in data["files"]:
+        if entry["path"] == "inputs/prompt-template.bin":
+            entry["sha256"] = sha256_bytes(new_bytes)
+            entry["bytes"] = len(new_bytes)
+    data["prompt_template"]["sha256"] = sha256_bytes(new_bytes)
+    data["prompt_template"]["bytes"] = len(new_bytes)
+    (bdir / "manifest.json").write_text(canonical_json(data))
+    with pytest.raises(
+        BundleVerificationError, match="model_provenance.prompt_sha256"
+    ):
+        store.verify_bundle(manifest.bundle_id)
+
+
+def test_verify_rejects_calibration_version_mismatch(tmp_path, bundle_files):
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest, bundle_files)
+    bdir = store.bundle_dir(manifest.bundle_id)
+    bad = b'{"version": "other-v9"}'
+    (bdir / "inputs" / "calibration.json").write_bytes(bad)
+    data = json.loads((bdir / "manifest.json").read_text())
+    for entry in data["files"]:
+        if entry["path"] == "inputs/calibration.json":
+            entry["sha256"] = sha256_bytes(bad)
+            entry["bytes"] = len(bad)
+    data["calibration"]["sha256"] = sha256_bytes(bad)
+    (bdir / "manifest.json").write_text(canonical_json(data))
+    with pytest.raises(BundleVerificationError, match="version"):
+        store.verify_bundle(manifest.bundle_id)
+
+
+def test_verify_rejects_research_schema_without_type(tmp_path, bundle_files):
+    files = dict(bundle_files)
+    files["inputs/research-schema.json"] = b'{"not": "a schema"}'
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="research_schema"):
+        store.finalize(manifest, files)
+
+
+# ---------------------------------------------------------------------------
+# Fourth-round re-review P1-A: exact lineage is a required contract
+# ---------------------------------------------------------------------------
+
+
+def test_manifest_requires_lineage_key(bundle_files):
+    data = _manifest()
+    data.pop("lineage_key")
+    with pytest.raises(Exception, match="lineage_key"):
+        _materialize(data, bundle_files)
+
+
+def test_finalize_rejects_forecast_without_lineage(tmp_path, bundle_files):
+    bad = json.loads(json.dumps(FORECAST_PAYLOAD))
+    del bad["lineage_key"]
+    files = dict(bundle_files)
+    files["outputs/forecast.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(
+        BundleVerificationError, match="forecast.lineage_key is required"
+    ):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_counterfactual_without_lineage_one_side(
+    tmp_path, bundle_files
+):
+    """missing-one-side: forecast keeps its lineage, counterfactual
+    payload drops it — still must fail, never FULL."""
+    bad = _cf_payload()
+    del bad["lineage_key"]
+    files = dict(bundle_files)
+    files["outputs/counterfactuals.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(
+        BundleVerificationError, match="lineage_key is required"
+    ):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_payloads_missing_lineage_on_both_sides(
+    tmp_path, bundle_files
+):
+    bad_f = json.loads(json.dumps(FORECAST_PAYLOAD))
+    del bad_f["lineage_key"]
+    bad_c = _cf_payload()
+    del bad_c["lineage_key"]
+    files = dict(bundle_files)
+    files["outputs/forecast.json"] = json.dumps(bad_f).encode()
+    files["outputs/counterfactuals.json"] = json.dumps(bad_c).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_lineage_mismatch(tmp_path, bundle_files):
+    """Counterfactual carries a *different* lineage than the manifest."""
+    bad = _cf_payload()
+    bad["lineage_key"] = "mkt-4158960-T24-9999-other-rerun"
+    files = dict(bundle_files)
+    files["outputs/counterfactuals.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(
+        BundleVerificationError, match="does not match the manifest"
+    ):
+        store.finalize(manifest, files)
+
+
+def test_finalize_rejects_row_level_lineage_mismatch(tmp_path, bundle_files):
+    bad = _cf_payload()
+    bad["rows"][0]["lineage_key"] = "mkt-4158960-T24-9999-other-rerun"
+    files = dict(bundle_files)
+    files["outputs/counterfactuals.json"] = json.dumps(bad).encode()
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), files)
+    with pytest.raises(BundleVerificationError, match="lineage"):
+        store.finalize(manifest, files)
+
+
+def test_copied_manifest_rejected_by_directory_id(tmp_path, bundle_files):
+    """A's published manifest/files copied into B's directory must
+    never load/verify/finalize as B (fourth-round P1-A)."""
+    store = BundleStore(tmp_path)
+    manifest_a = _materialize(_manifest(), bundle_files)
+    store.finalize(manifest_a, bundle_files)
+    b_id = "mkt-4158960-T24-0002"
+    shutil.copytree(store.bundle_dir(manifest_a.bundle_id),
+                    store.bundle_dir(b_id))
+    with pytest.raises(BundleVerificationError, match="holds the manifest"):
+        store.load_manifest(b_id)
+    with pytest.raises(BundleVerificationError, match="holds the manifest"):
+        store.verify_bundle(b_id)
+    # finalizing a *different* bundle B into B's dir (which holds A's
+    # manifest) must also fail closed
+    files_b = dict(bundle_files)
+    files_b["inputs/sizing.json"] = b'{"kelly_discount": "0.25"}'
+    data_b = _manifest(bundle_id=b_id)
+    data_b["files"] = [
+        dict(f, sha256=sha256_bytes(files_b[f["path"]]), bytes=len(files_b[f["path"]]))
+        if f["path"] == "inputs/sizing.json" else f
+        for f in data_b["files"]
+    ]
+    data_b["sizing"] = dict(data_b["sizing"],
+                            sha256=sha256_bytes(files_b["inputs/sizing.json"]),
+                            bytes=len(files_b["inputs/sizing.json"]))
+    manifest_b = _materialize(data_b, files_b)
+    with pytest.raises(BundleConflictError, match="holds the manifest"):
+        store.finalize(manifest_b, files_b)
 
 
 # ---------------------------------------------------------------------------
@@ -762,7 +1026,9 @@ def test_conflicting_bytes_fail_closed(tmp_path, bundle_files):
     store.finalize(manifest, bundle_files)
 
     tampered = dict(bundle_files)
-    tampered["inputs/calibration.json"] = b'{"version": "other-v9"}'
+    tampered["inputs/calibration.json"] = (
+        b'{"version": "identity-v0", "note": "tampered"}'
+    )
     conflicting = _materialize(_manifest(), tampered)
     with pytest.raises(BundleConflictError, match="forbidden"):
         store.finalize(conflicting, tampered)
@@ -1100,3 +1366,117 @@ def test_blobs_are_content_addressed_and_idempotent(tmp_path):
     assert other != digest
     with pytest.raises(ValueError):
         store.blob_path("not-a-hash")
+
+
+# ---------------------------------------------------------------------------
+# Fourth-round re-review P1-C: cleanup through rb_fd, no path
+# re-resolution; fail-closed race/orphan edges
+# ---------------------------------------------------------------------------
+
+
+def test_module_never_reimports_path_based_cleanup():
+    import trader.replay.contract as contract_mod
+
+    assert not hasattr(contract_mod, "shutil"), (
+        "path-based shutil cleanup must not be reachable from the "
+        "bundle store (fourth-round re-review P1-C)"
+    )
+
+
+def test_staging_cleanup_survives_component_swap_race(
+    tmp_path, bundle_files, monkeypatch
+):
+    """If ``replay-bundles`` is swapped for a symlink to an outside
+    directory *while finalize holds rb_fd*, the staging cleanup must
+    go through the dirfd and never touch the outside directory."""
+    import os
+
+    import trader.replay.contract as contract_mod
+
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    # force a post-staging failure: half-written divergent file in a
+    # pre-existing (crash-orphan-style) bundle dir
+    bdir = store.bundle_dir(manifest.bundle_id)
+    (bdir / "inputs").mkdir(parents=True)
+    (bdir / "inputs" / "market-snapshot.json").write_bytes(b"DIFFERENT")
+
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    rb_real = tmp_path / "replay-bundles"
+    orig_write = contract_mod._write_new_file_rel
+    swapped = {"done": False}
+
+    def swapping_write(dir_fd, rel_path, data, *, create_parents):
+        if not swapped["done"]:
+            swapped["done"] = True
+            # find our own staging dir name and plant a same-named
+            # decoy in the outside directory
+            staging_names = [
+                n for n in os.listdir(rb_real) if n.startswith(".staging-")
+            ]
+            assert staging_names, "staging dir must exist before swap"
+            for name in staging_names:
+                decoy = outside / name
+                decoy.mkdir()
+                (decoy / "sentinel.txt").write_bytes(b"DO NOT DELETE")
+            rb_real.rename(tmp_path / "rb-moved")
+            (tmp_path / "replay-bundles").symlink_to(outside)
+        return orig_write(
+            dir_fd, rel_path, data, create_parents=create_parents
+        )
+
+    monkeypatch.setattr(contract_mod, "_write_new_file_rel", swapping_write)
+    with pytest.raises((BundleConflictError, BundleVerificationError)):
+        store.finalize(manifest, bundle_files)
+
+    # the outside decoy was never touched by cleanup
+    for name in os.listdir(outside):
+        assert (outside / name / "sentinel.txt").read_bytes() == b"DO NOT DELETE"
+    # the real staging dir was swept through the still-held dirfd
+    moved = tmp_path / "rb-moved"
+    assert not any(n.startswith(".staging-") for n in os.listdir(moved))
+
+
+def test_write_blob_race_loser_verifies_winner_bytes(tmp_path, monkeypatch):
+    """Lost publication race: the winner's bytes must be re-read and
+    hash-verified instead of trusting the content address."""
+    import trader.replay.contract as contract_mod
+
+    store = BundleStore(tmp_path)
+    data = b"evidence-bytes"
+    digest = sha256_bytes(data)
+    # plant *different* bytes at the content address
+    victim = store.blob_path(digest)
+    victim.parent.mkdir(parents=True)
+    victim.write_bytes(b"garbage-winner-bytes")
+
+    real_read = contract_mod._read_bytes_rel
+    calls = {"n": 0}
+
+    def racing_read(dir_fd, rel_path):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise FileNotFoundError(rel_path)  # simulate the race miss
+        return real_read(dir_fd, rel_path)
+
+    monkeypatch.setattr(contract_mod, "_read_bytes_rel", racing_read)
+    with pytest.raises(BundleConflictError, match="corruption"):
+        store.write_blob(data)
+
+
+def test_crash_orphan_with_extra_files_fails_closed_before_publish(
+    tmp_path, bundle_files
+):
+    """A crash orphan already holding manifest-unlisted files must be
+    rejected *before* publication, not discovered by a later verify."""
+    store = BundleStore(tmp_path)
+    manifest = _materialize(_manifest(), bundle_files)
+    bdir = store.bundle_dir(manifest.bundle_id)
+    (bdir / "inputs").mkdir(parents=True)
+    (bdir / "inputs" / "smuggled.json").write_bytes(b"{}")
+    with pytest.raises(BundleConflictError, match="outside the manifest"):
+        store.finalize(manifest, bundle_files)
+    # nothing was published and the smuggled file was left alone
+    assert not (bdir / "manifest.json").exists()
+    assert (bdir / "inputs" / "smuggled.json").read_bytes() == b"{}"

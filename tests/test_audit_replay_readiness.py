@@ -236,7 +236,7 @@ class Repo:
                 q_mid or '{"home": "0.4", "draw": "0.4", "away": "0.4"}',
                 '{"home": "0.38", "draw": "0.38", "away": "0.38"}'
                 if best_bid is None
-                else '{"home": "0.38"}',
+                else best_bid,
                 '{"home": "0.42", "draw": "0.42", "away": "0.42"}',
                 spread or '{"home": "0.04", "draw": "0.04", "away": "0.04"}',
             ),
@@ -686,6 +686,91 @@ def test_forecast_spread_must_equal_ask_minus_bid(tmp_path):
     )
     (rec,) = report["records"]
     assert "spread_mismatch_home" in rec["evidence"]["forecast_problems"]
+
+
+# ---------------------------------------------------------------------------
+# Fourth-round review P2: finiteness/range declarations match the code
+# ---------------------------------------------------------------------------
+
+
+def test_forecast_nan_field_is_problem_not_crash(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(q_mid='{"home": "NaN", "draw": "0.4", "away": "0.4"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "q_mid_home_not_finite" in rec["evidence"]["forecast_problems"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
+
+
+def test_forecast_infinity_field_is_problem(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(p_raw='{"home": "Infinity", "draw": "0.3", "away": "0.3"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "p_raw_home_not_finite" in rec["evidence"]["forecast_problems"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
+
+
+def test_negative_bid_out_of_range(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(best_bid='{"home": "-0.38", "draw": "0.38", "away": "0.38"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "best_bid_out_of_range" in rec["evidence"]["forecast_problems"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
+
+
+def test_negative_spread_rejected(tmp_path):
+    report = (
+        Repo(tmp_path)
+        .snapshot()
+        .forecast(spread='{"home": "-0.04", "draw": "0.04", "away": "0.04"}')
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "spread_negative" in rec["evidence"]["forecast_problems"]
+
+
+def test_snapshot_duplicate_outcome_fails_closed(tmp_path):
+    dup_payload = json.dumps(
+        {
+            "market_id": "m1",
+            "quotes": [
+                {"outcome": "home", "best_bid": "0.38", "best_ask": "0.42"},
+                {"outcome": "home", "best_bid": "0.38", "best_ask": "0.42"},
+                {"outcome": "draw", "best_bid": "0.38", "best_ask": "0.42"},
+                {"outcome": "away", "best_bid": "0.38", "best_ask": "0.42"},
+            ],
+        }
+    )
+    report = (
+        Repo(tmp_path)
+        .snapshot(payload=dup_payload)
+        .forecast()
+        .cf()
+        .evidence()
+        .build()
+    )
+    (rec,) = report["records"]
+    assert "snapshot_duplicate_outcome:home" in rec["evidence"]["snapshot_problems"]
+    assert rec["readiness"] == "NON_REPLAYABLE"
 
 
 def test_snapshot_validation_requires_full_hda_frozen_maps(tmp_path):

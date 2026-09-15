@@ -237,10 +237,13 @@ def _feature_snapshot_hash(payload: dict) -> str | None:
 
 
 def _dec(value: object) -> Decimal | None:
+    """Finite-only Decimal parse: NaN/Infinity are problems, never
+    values that flow into comparisons (fourth-round review P2)."""
     try:
-        return Decimal(str(value))
+        result = Decimal(str(value))
     except (InvalidOperation, TypeError, ValueError):
         return None
+    return result if result.is_finite() else None
 
 
 def _same_instant(a: str, b: str) -> bool:
@@ -300,6 +303,12 @@ def _validate_forecast_row(
     for name, m in prob_maps.items():
         if m and any(v < 0 or v > 1 for v in m.values()):
             problems.append(f"{name}_out_of_range")
+    for name in ("best_bid", "best_ask"):
+        m = bid if name == "best_bid" else ask
+        if m and any(v < 0 or v > 1 for v in m.values()):
+            problems.append(f"{name}_out_of_range")
+    if spread_map and any(v < 0 for v in spread_map.values()):
+        problems.append("spread_negative")
     for name in ("p_raw", "p_calibrated"):
         m = prob_maps[name]
         if m and abs(sum(m.values()) - Decimal(1)) > Decimal("0.02"):
@@ -348,7 +357,23 @@ def _validate_market_snapshot(
     except (json.JSONDecodeError, TypeError):
         problems.append("snapshot_payload_unparseable")
         return problems
-    quotes = {q.get("outcome"): q for q in payload.get("quotes", [])}
+    quotes_list = payload.get("quotes")
+    if not isinstance(quotes_list, list):
+        problems.append("snapshot_quotes_not_a_list")
+        return problems
+    quotes: dict[str, dict] = {}
+    seen_outcomes: set[str] = set()
+    for q in quotes_list:
+        if not isinstance(q, dict):
+            continue
+        outcome = q.get("outcome")
+        if outcome in seen_outcomes:
+            # duplicate outcomes must fail closed, never silently
+            # collapse in the dict index (fourth-round review P2)
+            problems.append(f"snapshot_duplicate_outcome:{outcome}")
+            continue
+        seen_outcomes.add(outcome)
+        quotes[str(outcome)] = q
 
     def parse_map(raw: object, label: str) -> dict | None:
         try:
@@ -719,8 +744,10 @@ def audit(
             "forecast_fields_validated": (
                 "p_raw/p_calibrated/q_mid/best_bid/best_ask/spread are "
                 "validated for existence, JSON shape, full H/D/A "
-                "coverage, numeric finiteness and range; probabilities "
-                "must sum to ~1; spread must equal ask-bid; frozen "
+                "coverage, numeric finiteness and [0,1] range "
+                "(spread non-negative); probabilities must sum to ~1; "
+                "spread must equal ask-bid; snapshot quotes must be a "
+                "list with exactly unique H/D/A outcomes; frozen "
                 "bid/ask must reproduce the same-market snapshot "
                 "quotes. q_mid is frozen decision-time evidence — its "
                 "derivation from snapshot quotes is NOT asserted "
