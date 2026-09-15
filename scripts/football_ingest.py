@@ -34,6 +34,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -107,6 +108,22 @@ def _load_env_local_key() -> str | None:
     return None
 
 
+def current_season_label(now: datetime | None = None) -> str:
+    """Derive the in-progress European football season label from the
+    calendar date (ref #223).
+
+    European leagues run Aug→Jun across the year boundary: from
+    August 1st the new season has started (2026-08-15 → ``2026-27``),
+    before that the previous season is still the in-progress one
+    (2026-07-31 → ``2025-26``). This replaces the hardcoded
+    ``2025-26`` default whose failure to roll over kept production
+    ingesting a finished season for a month.
+    """
+    moment = now or datetime.now(timezone.utc)
+    start_year = moment.year if moment.month >= 8 else moment.year - 1
+    return f"{start_year}-{(start_year + 1) % 100:02d}"
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -123,7 +140,12 @@ def main(argv: list[str] | None = None) -> int:
         "the repo's long-lived data/football/raw; PR #141 P1-2)",
     )
     parser.add_argument(
-        "--season", default="2025-26", help="season label e.g. 2025-26"
+        "--season",
+        default=None,
+        help=(
+            "season label e.g. 2026-27 (default: derived from the "
+            "current date — the in-progress European season, ref #223)"
+        ),
     )
     parser.add_argument(
         "--divisions",
@@ -292,6 +314,9 @@ def main(argv: list[str] | None = None) -> int:
         help="backup directory (default: <db parent>/backups)",
     )
     args = parser.parse_args(argv)
+    # ref #223: derive the in-progress season from the calendar date
+    # unless explicitly pinned (tests/smokes may pin a season).
+    season_label = args.season or current_season_label()
 
     db_path = args.db or os.environ.get(
         "AUTO_POLYMARKET_FOOTBALL_DB_PATH"
@@ -454,7 +479,7 @@ def main(argv: list[str] | None = None) -> int:
         feed_report = ingest_football_data_fixtures(
             warehouse,
             feed_payload,
-            season_label=args.season,
+            season_label=season_label,
             fetched_at=fetched_at,
             now=fetched_at,
             divisions=tuple(
@@ -497,7 +522,7 @@ def main(argv: list[str] | None = None) -> int:
             warehouse,
             fetched_at=fetched_at,
             now=fetched_at,
-            season_label=args.season,
+            season_label=season_label,
             divisions=(
                 ()
                 if args.skip_football_data
