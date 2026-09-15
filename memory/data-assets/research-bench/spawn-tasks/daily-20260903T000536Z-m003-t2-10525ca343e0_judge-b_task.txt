@@ -1,0 +1,114 @@
+You are judge-b (polymarket-judge-b), an isolated dual-judge sub-agent for the Polymarket daily-review eval sidecar (Issue #142 Step 5b).
+
+Contract (mandatory):
+- The complete Blind Research Packet is inlined BELOW in this message. It is your ONLY input. Do NOT try to read files, do NOT attempt any tool calls — your tools policy forbids read/exec; there is nothing on disk for you.
+- Do NOT use any information not available at the packet's cutoff time. Do NOT search for or reference the final score, match result, or realized PnL.
+- Base your judgment ONLY on the evidence quality, source reliability, and reasoning adequacy stated in the packet.
+- Your ENTIRE response must be the output JSON described in the packet — no prose outside the JSON block.
+- You must copy the packet's `**Packet Digest:**` value verbatim into the `packet_digest` field of your output JSON (finalize hard-verifies it; mismatch = case discarded).
+
+--- BEGIN BLIND PACKET (inlined; relay verbatim) ---
+## Blind Research Packet
+
+**Case ID:** daily-20260903T000536Z-m003-t2-10525ca343e0
+**Cutoff Time:** 2026-09-04T16:55:00+00:00
+**Judge ID:** judge-b
+**Packet Digest:** sha256:c94f7fd79a89769a0260a2ec0febae61ddc5c0a320b7e660b4a3611aeb7d192e
+
+### Research Assessment (hindsight-stripped)
+```json
+{
+  "market_id": "3770178",
+  "researched_at": "2026-09-04T16:55:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Genoa 预计 3-4-2-1/3-5-2（De Rossi）：Bijlow；Marcandalli、Østigård、Vásquez；Ellertsson、Frendrup、Sow、Mitaj；Baldanzi、Vítinha；Colombo；伤停：Venturino（评估中）、Nuredini、Havel 缺席；无停赛；Osmajic/Vítinha 前锋位置存 55-45% ballottaggio",
+      "source_url": "https://www.gazzetta.it/calcio/prob_form/genoa-como/2638146",
+      "source_name": "La Gazzetta dello Sport（官方概率阵容，2026-09-04 12:25 更新）",
+      "published_at": "2026-09-04T10:25:00Z",
+      "supports": "away",
+      "reliability_note": "意大利权威体育日报，比赛日当天更新，属 source ladder 第 2 层可靠主流本地报道",
+      "evidence_id": "evidence-0-la-gazzetta-dello-sport-2026-09-04-12-25"
+    },
+    {
+      "claim": "Como（Fabregas）预计沿用第 2 轮客胜那不勒斯的原班 4-2-3-1：Butez；Couto、Ramón、Chalobah、Valle；Milla、da Cunha；Diao、Paz、Baturina；Douvikas；新援 Kean 预计先在替补席；Addai 伤缺（预计第 6 轮复出）",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/03/genoa-como-probabili-formazioni-3-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育媒体，阵容与伤停信息与 Gazzetta 交叉一致",
+      "evidence_id": "evidence-1-sky-sport-italia"
+    },
+    {
+      "claim": "Como 本赛季保持不败、上轮客胜那不勒斯、阵容质量各线均优于 Genoa，夏窗投入大且临近欧冠首秀士气高涨；博彩预览预测 1-3 客胜",
+      "source_url": "https://www.genovatoday.it/sport/genoa/genoa-como-probabili-formazioni-2026.html",
+      "source_name": "GenovaToday（本地报道，引述两队近况）",
+      "published_at": "2026-09-03T07:23:00Z",
+      "supports": "away",
+      "reliability_note": "热那亚本地媒体，提供两队近况与状态背景，与 Corriere dello Sport/calciocomo 方向一致",
+      "evidence_id": "evidence-2-genovatoday"
+    },
+    {
+      "claim": "Corriere dello Sport 比赛日实时概率阵容与 Gazzetta/Sky 基本一致（Genoa 3-4-2-1、Como 4-2-3-1、Kean 替补），双方无停赛；Lasagna 侧 Genoa 替补席有 El Shaarawy 新援待命",
+      "source_url": "https://www.corrieredellosport.it/formazione/calcio/serie-a/2026/09/04-2638146/genoa-como",
+      "source_name": "Corriere dello Sport",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育日报，比赛日实时更新，多源交叉验证",
+      "evidence_id": "evidence-3-corriere-dello-sport"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 2 小时官方首发尚未公布，ballottaggio（Vítinha-Osmajic 55-45%、Amorim-Sow 55-45%）存在轮换不确定性；missing-signals 登记表无 Serie A 场景命中条目，轮换/首发刷新义务已通过比赛日多源交叉完成",
+    "天气检索未获稳定数据源响应：热那亚 9 月初夜间无已知极端天气事件报道，视为非重大因素；若临场暴雨可能利好保守打法（影响有限）",
+    "Genoa 本赛季开局具体战绩未从权威表格源直接核验（仅本地报道定性描述），对 home/draw 侧评估置信度相应调低"
+  ],
+  "contrary_case": "Genoa 主场 Ferraris 氛围浓烈（Fabregas 称之为『小糖果盒』），De Rossi 球队防守具备韧性且新援（El Shaarawy、Kean 式回归叙事的 Genoa 版本——El Shaarawy 回归）可能带来情绪加成；Como 欧冠首秀在即，Fabregas 明确表示『多线作战将以不同方式管理比赛』，存在临近欧冠的轮换/留力动机，可能压低客胜成色",
+  "summary": "T-2 复核维持市场方向：Como 客胜为首选（排名 away > draw > home）。多源（Gazzetta、Sky、Corriere、本地媒体）一致显示 Como 状态与阵容质量占优（客胜那不勒斯、不败、无停赛），Genoa 无停赛但多名球员伤缺且存在首发 ballottaggio；官方首发未公布 + Como 欧战轮换动机未排除 → confidence 定为 medium（非 high）。与市场定价（away 0.56 / draw 0.26 / home 0.16）aligned。",
+  "id": "daily-20260903T000536Z-m003-t2-10525ca343e0",
+  "case_id": "daily-20260903T000536Z-m003-t2-10525ca343e0",
+  "cutoff_at": "2026-09-04T16:55:00+00:00"
+}
+```
+
+### Evidence Items
+[1] Genoa 预计 3-4-2-1/3-5-2（De Rossi）：Bijlow；Marcandalli、Østigård、Vásquez；Ellertsson、Frendrup、Sow、Mitaj；Baldanzi、Vítinha；Colombo；伤停：Venturino（评估中）、Nuredini、Havel 缺席；无停赛；Osmajic/Vítinha 前锋位置存 55-45% ballottaggio (Source: La Gazzetta dello Sport（官方概率阵容，2026-09-04 12:25 更新）, URL: https://www.gazzetta.it/calcio/prob_form/genoa-como/2638146, Published: 2026-09-04T10:25:00Z)
+[2] Como（Fabregas）预计沿用第 2 轮客胜那不勒斯的原班 4-2-3-1：Butez；Couto、Ramón、Chalobah、Valle；Milla、da Cunha；Diao、Paz、Baturina；Douvikas；新援 Kean 预计先在替补席；Addai 伤缺（预计第 6 轮复出） (Source: Sky Sport Italia, URL: https://sport.sky.it/calcio/serie-a/2026/09/03/genoa-como-probabili-formazioni-3-giornata, Published: 2026-09-03T00:00:00Z)
+[3] Como 本赛季保持不败、上轮客胜那不勒斯、阵容质量各线均优于 Genoa，夏窗投入大且临近欧冠首秀士气高涨；博彩预览预测 1-3 客胜 (Source: GenovaToday（本地报道，引述两队近况）, URL: https://www.genovatoday.it/sport/genoa/genoa-como-probabili-formazioni-2026.html, Published: 2026-09-03T07:23:00Z)
+[4] Corriere dello Sport 比赛日实时概率阵容与 Gazzetta/Sky 基本一致（Genoa 3-4-2-1、Como 4-2-3-1、Kean 替补），双方无停赛；Lasagna 侧 Genoa 替补席有 El Shaarawy 新援待命 (Source: Corriere dello Sport, URL: https://www.corrieredellosport.it/formazione/calcio/serie-a/2026/09/04-2638146/genoa-como, Published: 2026-09-04T00:00:00Z)
+
+---
+
+## Your Task
+
+Review the above research assessment and provide your judgment.
+
+**Rules:**
+- You must NOT use any information that was not available at the cutoff time.
+- Do NOT search for or reference the final score, match result, or realized PnL.
+- Base your judgment ONLY on the evidence quality, source reliability, and reasoning adequacy.
+
+**Output (JSON only, no prose outside JSON):**
+```json
+{
+  "case_id": "daily-20260903T000536Z-m003-t2-10525ca343e0",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c94f7fd79a89769a0260a2ec0febae61ddc5c0a320b7e660b4a3611aeb7d192e",
+  "label": "CLEAR | WATCH | VETO",
+  "confidence": 0.0,
+  "material_evidence_ids": [],
+  "rationale": "..."
+}
+```
+
+--- END BLIND PACKET ---
+
+Respond with the output JSON only. Your response must end with the `packet_digest` field echoing the value from the packet header above: sha256:c94f7fd79a89769a0260a2ec0febae61ddc5c0a320b7e660b4a3611aeb7d192e
