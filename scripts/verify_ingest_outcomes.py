@@ -1,0 +1,489 @@
+#!/usr/bin/env python3
+"""Fail-closed verification of football ingest per-source outcomes (#233).
+
+The 2026-09-15 09:44 one-shot verify cron looked ONLY at exit code 0
+plus a raw row count ("894 rows") and reported GREEN while 4 of 5
+football-data league sources were actually ``fetch_failed`` — the
+orchestrator's league-level failure isolation (by design, #138)
+means a zero exit code is NOT evidence of a good run.
+
+This script is the verification-methodology fix (orthogonal to
+PR #232's ingest-side fixes): it parses the ingest diagnostic
+output (or an equivalent report JSON) and fails CLOSED:
+
+- any per-source outcome with status ``fetch_failed`` ⇒ NOT GREEN;
+- unparsable input / zero outcomes ⇒ NOT GREEN (no evidence, no
+  green — evidence-free green is exactly the #233 bug);
+- every season-bearing source must match the expected season label
+  (explicit ``--expected-season`` or derived from the current date
+  with the same Aug-1 rollover rule as ``football_ingest.py`` #223);
+- per-source volumes must not shrink more than
+  ``--shrink-threshold`` (default 20%) against a ``--baseline``
+  snapshot captured by ``--save-baseline`` from a known-good run;
+  a source present in the baseline but absent (or zeroed) in the
+  verified run ⇒ NOT GREEN;
+- the emitted verification report ALWAYS carries the evidence: the
+  verified run's timestamp, the FULL per-source outcome list, and a
+  per-check verdict with its basis — GREEN included. A report
+  missing those evidence sections is itself rejected (fail-closed
+  on our own output, not just the input).
+
+Input formats accepted (auto-detected):
+  1. Diagnostic text as printed by
+     ``FreeProviderIngestReport.summary()`` /
+     ``ApiFootballIngestReport.summary()`` (the orchestrator does
+     not serialize the report to JSON today; text is the real
+     production artifact — verified against
+     ``trader/football/providers/orchestrator.py``).
+  2. Report JSON of shape
+     ``{"fetched_at": "...", "outcomes": [{"provider", "source",
+     "status", "fixtures_written", "teams_written",
+     "observations_recorded", "error": ...}, ...]}`` (the dataclass
+     field shape, for callers that dump it themselves).
+
+Exit codes: 0 = GREEN (with full evidence), 1 = NOT GREEN, 2 = usage
+or baseline I/O error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+
+#: Default per-source shrink tolerance vs the baseline snapshot.
+DEFAULT_SHRINK_THRESHOLD = 0.20
+
+_HEADER_RE = re.compile(
+    r"^(free-provider|api-football) ingest @ (?P<ts>.+?): "
+    r"(?P<count>\d+) source outcomes$"
+)
+_OUTCOME_RE = re.compile(
+    r"^\s*-\s+(?P<key>\S+?):\s+(?P<status>fresh|stale|unavailable|fetch_failed)"
+    r"\s*\((?P<metrics>[^)]*)\)(?P<tail>.*)$"
+)
+_METRIC_RE = re.compile(r"(?P<name>fixtures|teams|observations)=(?P<value>\d+)")
+_SEASON_RE = re.compile(r"/(?P<season>\d{4}-\d{2})$")
+
+
+def current_season_label(now: datetime | None = None) -> str:
+    """Derive the in-progress European season label (same rule as
+    ``scripts/football_ingest.py`` ref #223): from August 1st the new
+    season has started; before that the previous season is still
+    in progress."""
+    moment = now or datetime.now(timezone.utc)
+    start_year = moment.year if moment.month >= 8 else moment.year - 1
+    return f"{start_year}-{(start_year + 1) % 100:02d}"
+
+
+@dataclass
+class OutcomeRecord:
+    """One parsed per-source outcome (from text or JSON)."""
+
+    key: str  # "provider/source"
+    status: str
+    fixtures_written: int = 0
+    teams_written: int = 0
+    observations_recorded: int = 0
+    error: str | None = None
+    raw_tail: str = ""  # unparsed remainder (raw=..., error=...) for evidence
+
+    @property
+    def volume(self) -> int:
+        return (
+            self.fixtures_written
+            + self.teams_written
+            + self.observations_recorded
+        )
+
+
+@dataclass
+class CheckResult:
+    name: str
+    passed: bool
+    basis: str
+
+
+@dataclass
+class VerifyResult:
+    green: bool
+    fetched_at: str | None
+    outcomes: list[OutcomeRecord] = field(default_factory=list)
+    checks: list[CheckResult] = field(default_factory=list)
+    parse_error: str | None = None
+
+    def report(self) -> str:
+        lines: list[str] = []
+        lines.append("=" * 64)
+        lines.append("INGEST OUTCOME VERIFICATION (issue #233)")
+        lines.append(f"RUN TIMESTAMP: {self.fetched_at or '<MISSING>'}")
+        lines.append(f"VERDICT: {'GREEN' if self.green else 'NOT GREEN'}")
+        lines.append("=" * 64)
+        lines.append("SOURCE OUTCOMES:")
+        if self.outcomes:
+            for o in self.outcomes:
+                line = (
+                    f"  - {o.key}: {o.status} "
+                    f"(fixtures={o.fixtures_written}, "
+                    f"teams={o.teams_written}, "
+                    f"observations={o.observations_recorded})"
+                )
+                if o.error:
+                    line += f" error={o.error!r}"
+                elif o.raw_tail:
+                    line += " " + o.raw_tail
+                lines.append(line)
+        else:
+            lines.append("  <NONE PARSED>")
+        lines.append("CHECKS:")
+        for c in self.checks:
+            lines.append(f"  CHECK: {c.name}: {'PASS' if c.passed else 'FAIL'}")
+            lines.append(f"    BASIS: {c.basis}")
+        return "\n".join(lines)
+
+
+def _outcome_from_json(obj: dict) -> OutcomeRecord:
+    return OutcomeRecord(
+        key=f"{obj.get('provider', '?')}/{obj.get('source', '?')}",
+        status=str(obj.get("status", "")),
+        fixtures_written=int(obj.get("fixtures_written", 0) or 0),
+        teams_written=int(obj.get("teams_written", 0) or 0),
+        observations_recorded=int(obj.get("observations_recorded", 0) or 0),
+        error=obj.get("error"),
+    )
+
+
+def _outcome_from_match(m: re.Match) -> OutcomeRecord:
+    metrics = {
+        m2.group("name"): int(m2.group("value"))
+        for m2 in _METRIC_RE.finditer(m.group("metrics"))
+    }
+    return OutcomeRecord(
+        key=m.group("key"),
+        status=m.group("status"),
+        fixtures_written=metrics.get("fixtures", 0),
+        teams_written=metrics.get("teams", 0),
+        observations_recorded=metrics.get("observations", 0),
+        raw_tail=m.group("tail").strip(),
+    )
+
+
+def parse_input(text: str) -> tuple[str | None, list[OutcomeRecord], str | None]:
+    """Parse diagnostic text or report JSON.
+
+    Returns ``(fetched_at, outcomes, error)``; ``error`` non-None
+    means the input is unusable (fail-closed callers must NOT green).
+    """
+    stripped = text.strip()
+    if not stripped:
+        return None, [], "empty input"
+    # JSON form?
+    if stripped.startswith("{"):
+        try:
+            data = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            return None, [], f"input looks like JSON but does not parse: {exc}"
+        if not isinstance(data, dict) or "outcomes" not in data:
+            return None, [], "report JSON lacks required 'outcomes' field"
+        fetched_at = data.get("fetched_at")
+        if not fetched_at or not isinstance(fetched_at, str):
+            return None, [], "report JSON lacks a usable 'fetched_at'"
+        outcomes = [_outcome_from_json(o) for o in data["outcomes"]]
+        if not outcomes:
+            return fetched_at, [], "report JSON contains zero outcomes"
+        bad = [o for o in outcomes if not o.status]
+        if bad:
+            return fetched_at, outcomes, (
+                f"{len(bad)} outcome(s) missing 'status'"
+            )
+        return fetched_at, outcomes, None
+    # Diagnostic text form.
+    fetched_at = None
+    declared = None
+    outcomes: list[OutcomeRecord] = []
+    for line in stripped.splitlines():
+        if not line.strip():
+            continue
+        hm = _HEADER_RE.match(line.strip())
+        if hm:
+            if fetched_at is not None:
+                return None, [], "multiple header lines (ambiguous input)"
+            fetched_at = hm.group("ts").strip()
+            declared = int(hm.group("count"))
+            continue
+        om = _OUTCOME_RE.match(line)
+        if om:
+            outcomes.append(_outcome_from_match(om))
+            continue
+        return None, [], f"unparsable diagnostic line: {line.strip()!r}"
+    if fetched_at is None:
+        return None, [], "no '<kind> ingest @ <ts>: N source outcomes' header found"
+    if declared is not None and declared != len(outcomes):
+        return fetched_at, outcomes, (
+            f"header declares {declared} outcomes but {len(outcomes)} parsed"
+        )
+    if not outcomes:
+        return fetched_at, [], "zero source outcomes parsed"
+    return fetched_at, outcomes, None
+
+
+def baseline_snapshot(outcomes: list[OutcomeRecord], saved_at: str) -> dict:
+    return {
+        "saved_at": saved_at,
+        "sources": {
+            o.key: {
+                "status": o.status,
+                "fixtures_written": o.fixtures_written,
+                "teams_written": o.teams_written,
+                "observations_recorded": o.observations_recorded,
+            }
+            for o in outcomes
+        },
+    }
+
+
+def check_season(
+    outcomes: list[OutcomeRecord], expected_season: str
+) -> CheckResult:
+    mismatches = []
+    checked = 0
+    for o in outcomes:
+        m = _SEASON_RE.search(o.key)
+        if not m:
+            continue  # non-season source (e.g. ratings/current): not in scope
+        checked += 1
+        if m.group("season") != expected_season:
+            mismatches.append(f"{o.key} has {m.group('season')}")
+    if mismatches:
+        return CheckResult(
+            "season",
+            False,
+            f"expected {expected_season}; mismatched: " + "; ".join(mismatches),
+        )
+    return CheckResult(
+        "season",
+        True,
+        f"all {checked} season-bearing sources match {expected_season}",
+    )
+
+
+def check_fetch_failed(outcomes: list[OutcomeRecord]) -> CheckResult:
+    failed = [o.key for o in outcomes if o.status == "fetch_failed"]
+    if failed:
+        return CheckResult(
+            "fetch_failed",
+            False,
+            "fetch_failed sources: " + "; ".join(failed),
+        )
+    return CheckResult(
+        "fetch_failed",
+        True,
+        f"no fetch_failed among {len(outcomes)} outcomes "
+        f"(statuses: {sorted({o.status for o in outcomes})})",
+    )
+
+
+def check_baseline(
+    outcomes: list[OutcomeRecord],
+    baseline: dict | None,
+    shrink_threshold: float,
+) -> CheckResult:
+    if baseline is None:
+        return CheckResult("baseline", True, "no baseline supplied; skipped")
+    if not isinstance(baseline, dict) or "sources" not in baseline:
+        return CheckResult("baseline", False, "baseline JSON lacks 'sources'")
+    base = baseline["sources"]
+    current = {o.key: o for o in outcomes}
+    problems = []
+    for key, b in base.items():
+        b_metrics = {
+            "fixtures": b.get("fixtures_written", 0),
+            "teams": b.get("teams_written", 0),
+            "observations": b.get("observations_recorded", 0),
+        }
+        b_total = sum(b_metrics.values())
+        if b_total == 0:
+            continue  # baseline source carried no volume; nothing to shrink
+        o = current.get(key)
+        if o is None:
+            problems.append(f"{key}: present in baseline, ABSENT in run (zeroed)")
+            continue
+        if o.status == "fetch_failed":
+            continue  # already reported by the fetch_failed check
+        attr_for = {"fixtures": "fixtures_written", "teams": "teams_written",
+                    "observations": "observations_recorded"}
+        for name, bval in b_metrics.items():
+            if bval <= 0:
+                continue
+            cur = getattr(o, attr_for[name], 0)
+            if cur < bval * (1.0 - shrink_threshold):
+                problems.append(
+                    f"{key}: {name} {cur} < {bval}*(1-{shrink_threshold:.2f})"
+                    f" (shrink beyond threshold)"
+                )
+        if o.volume == 0:
+            problems.append(f"{key}: total volume 0 vs baseline {b_total}")
+    new_sources = sorted(set(current) - set(base))
+    note = (
+        f"{len(base)} baseline sources vs {len(current)} current; "
+        f"new sources (allowed): {new_sources or 'none'}"
+    )
+    if problems:
+        return CheckResult("baseline", False, "; ".join(problems) + f"; {note}")
+    return CheckResult("baseline", True, note)
+
+
+def report_has_evidence(report_text: str) -> bool:
+    """The verification report itself must carry evidence; a report
+    missing these sections is rejected (issue #233: conclusions
+    without evidence are worthless)."""
+    return (
+        "RUN TIMESTAMP:" in report_text
+        and "RUN TIMESTAMP: <MISSING>" not in report_text
+        and "SOURCE OUTCOMES:" in report_text
+        and "<NONE PARSED>" not in report_text
+        and report_text.count("CHECK:") >= 1
+    )
+
+
+def verify(
+    text: str,
+    *,
+    expected_season: str | None = None,
+    baseline: dict | None = None,
+    shrink_threshold: float = DEFAULT_SHRINK_THRESHOLD,
+    now: datetime | None = None,
+) -> VerifyResult:
+    expected = expected_season or current_season_label(now)
+    fetched_at, outcomes, parse_error = parse_input(text)
+
+    checks: list[CheckResult] = []
+    if parse_error is not None:
+        checks.append(
+            CheckResult("parse", False, f"input unusable: {parse_error}")
+        )
+        result = VerifyResult(
+            green=False, fetched_at=fetched_at, outcomes=outcomes,
+            checks=checks, parse_error=parse_error,
+        )
+        return result
+    checks.append(
+        CheckResult(
+            "parse",
+            True,
+            f"parsed {len(outcomes)} outcomes from run @ {fetched_at}",
+        )
+    )
+    checks.append(check_fetch_failed(outcomes))
+    checks.append(check_season(outcomes, expected))
+    checks.append(check_baseline(outcomes, baseline, shrink_threshold))
+    return VerifyResult(
+        green=all(c.passed for c in checks),
+        fetched_at=fetched_at,
+        outcomes=outcomes,
+        checks=checks,
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "input",
+        help="path to the ingest diagnostic text / report JSON file, "
+        "or '-' for stdin",
+    )
+    parser.add_argument(
+        "--expected-season",
+        default=None,
+        help="expected season label e.g. 2026-27 (default: derived from "
+        "the current date, Aug-1 rollover per #223)",
+    )
+    parser.add_argument(
+        "--baseline",
+        default=None,
+        help="baseline snapshot JSON (from --save-baseline) to compare "
+        "per-source volumes against",
+    )
+    parser.add_argument(
+        "--shrink-threshold",
+        type=float,
+        default=DEFAULT_SHRINK_THRESHOLD,
+        help="allowed per-source shrink fraction vs baseline (default 0.20)",
+    )
+    parser.add_argument(
+        "--save-baseline",
+        default=None,
+        help="write a baseline snapshot JSON from this run's parsed "
+        "outcomes (for known-good runs)",
+    )
+    args = parser.parse_args(argv)
+
+    if args.input == "-":
+        text = sys.stdin.read()
+    else:
+        path = Path(args.input)
+        if not path.is_file():
+            print(f"ERROR: input file not found: {args.input}", file=sys.stderr)
+            return 2
+        text = path.read_text(encoding="utf-8")
+
+    baseline = None
+    if args.baseline:
+        try:
+            baseline = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"ERROR: cannot load baseline: {exc}", file=sys.stderr)
+            return 2
+
+    result = verify(
+        text,
+        expected_season=args.expected_season,
+        baseline=baseline,
+        shrink_threshold=args.shrink_threshold,
+    )
+
+    if args.save_baseline:
+        if result.parse_error is not None:
+            print(
+                "ERROR: refusing to save a baseline from an unparsable run "
+                f"({result.parse_error})",
+                file=sys.stderr,
+            )
+            return 2
+        snap = baseline_snapshot(
+            result.outcomes, saved_at=datetime.now(timezone.utc).isoformat()
+        )
+        Path(args.save_baseline).write_text(
+            json.dumps(snap, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        result.checks.append(
+            CheckResult(
+                "save-baseline",
+                True,
+                f"baseline snapshot written to {args.save_baseline} "
+                f"({len(result.outcomes)} sources)",
+            )
+        )
+        result.green = all(c.passed for c in result.checks)
+
+    report = result.report()
+    print(report)
+    if not report_has_evidence(report):
+        print(
+            "FATAL: verification report lacks evidence sections; "
+            "rejecting fail-closed",
+            file=sys.stderr,
+        )
+        return 1
+    return 0 if result.green else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
