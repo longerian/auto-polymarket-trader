@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Deterministic Dual-Judge transcript collector (Issue #226 plan B, run 2).
+
+Reads polymarket-judge-{a,b} subagent session transcripts from the OpenClaw
+sessions tree, extracts each judge's final JSON output, binds orchestrator-
+attested provenance (session_key / run_id / model — never model self-report),
+and writes judge-outputs-collected.json in finalize_dual_judge's --inputs
+schema. No validation / no adjudication — that stays in finalize_dual_judge.py.
+
+Rationale: cron isolated runs cannot wake on sessions_yield completion events
+(2026-09-15 21:30 incident). Plan B splits the pipeline: run 1 (21:30) does
+prepare+spawn only; run 2 (22:15) collects outputs from the transcripts the
+judges already wrote to disk, then finalizes. This script is the deterministic
+collection adapter for run 2 — the LLM orchestrator must call this CLI instead
+of hand-parsing transcripts (D4 defensive orchestration ban).
+
+Exit codes: 0 = collection done (possibly partial; per-case gaps stay
+retryable and are reported on stdout). Missing judges are NOT an error here —
+finalize treats them as retryable case errors.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+CASE_ID_RE = re.compile(r"\*\*Case ID:\*\*\s*(\S+)")
+FENCED_JSON_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```")
+
+
+def _extract_json(text: str):
+    candidates = []
+    fenced = FENCED_JSON_RE.search(text)
+    if fenced:
+        candidates.append(fenced.group(1))
+    candidates.append(text)
+    for cand in candidates:
+        start = cand.find("{")
+        end = cand.rfind("}")
+        if start != -1 and end > start:
+            try:
+                return json.loads(cand[start : end + 1])
+            except json.JSONDecodeError:
+                continue
+    return None
+
+
+def _parse_session(path: Path):
+    """Return (case_id, final_assistant_text, model) or None."""
+    case_id = None
+    final_text = None
+    model = None
+    try:
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        rtype = rec.get("type")
+        if rtype == "custom":
+            data = rec.get("data") or {}
+            if rec.get("customType") == "model-snapshot" and data.get("modelId"):
+                model = data["modelId"]
+            continue
+        if rtype != "message":
+            continue
+        msg = rec.get("message") or {}
+        content = msg.get("content")
+        role = msg.get("role")
+        if role == "user" and isinstance(content, str):
+            m = CASE_ID_RE.search(content)
+            if m and "**Packet Digest:**" in content:
+                case_id = m.group(1)
+        elif role == "assistant" and isinstance(content, list):
+            texts = [b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text"]
+            joined = "\n".join(t for t in texts if t)
+            if joined.strip():
+                final_text = joined
+    if not case_id or not final_text:
+        return None
+    return case_id, final_text, model
+
+
+def collect(plan_path: Path, sessions_root: Path, since: datetime):
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    expected = {}
+    for case in plan.get("cases", []):
+        for jid in case.get("judge_ids", plan.get("judge_ids", ["judge-a", "judge-b"])):
+            expected[(case["case_id"], jid)] = False
+    collected = []
+    problems = []
+    seen = {}
+    for judge_id, agent_dir in (
+        ("judge-a", sessions_root / "polymarket-judge-a"),
+        ("judge-b", sessions_root / "polymarket-judge-b"),
+    ):
+        sdir = agent_dir / "sessions"
+        if not sdir.is_dir():
+            problems.append(f"MISSING-DIR: {sdir}")
+            continue
+        for sf in sorted(sdir.glob("*.jsonl")):
+            if sf.name.endswith(".trajectory.jsonl") or "-topic-" in sf.name:
+                continue
+            mtime = datetime.fromtimestamp(sf.stat().st_mtime, tz=timezone.utc)
+            if mtime < since:
+                continue
+            parsed = _parse_session(sf)
+            if parsed is None:
+                continue
+            case_id, text, model = parsed
+            key = (case_id, judge_id)
+            if key not in expected:
+                continue
+            prev = seen.get(key)
+            if prev is not None and prev[0] > mtime:
+                continue  # keep latest matching transcript only
+            seen[key] = (mtime, sf, text, model)
+    for (case_id, judge_id), (mtime, sf, text, model) in sorted(seen.items()):
+        parsed_json = _extract_json(text)
+        if parsed_json is None:
+            problems.append(f"NO-JSON: {case_id}/{judge_id} ({sf.name})")
+            continue
+        if not model:
+            problems.append(f"NO-MODEL: {case_id}/{judge_id} ({sf.name})")
+            continue
+        session_uuid = sf.stem
+        collected.append(
+            {
+                "case_id": case_id,
+                "judge_id": judge_id,
+                "output": parsed_json,
+                "provenance": {
+                    "session_key": f"agent:polymarket-{judge_id}:{session_uuid}",
+                    "run_id": session_uuid,
+                    "model": model,
+                    "source": f"transcript-collect:{sf.name}",
+                },
+            }
+        )
+        expected[(case_id, judge_id)] = True
+    missing = [f"{c}/{j}" for (c, j), ok in sorted(expected.items()) if not ok]
+    return collected, missing, problems
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--plan", required=True, type=Path, help="judge-plan.json from run 1 prepare")
+    ap.add_argument("--output", type=Path, default=Path("data/research-bench/judge-outputs-collected.json"))
+    ap.add_argument("--sessions-root", type=Path, default=Path.home() / ".openclaw" / "agents")
+    ap.add_argument(
+        "--since",
+        type=str,
+        default=None,
+        help="ISO datetime; transcripts older than this are ignored. Default: plan mtime - 15min.",
+    )
+    args = ap.parse_args(argv)
+
+    plan_path: Path = args.plan
+    if not plan_path.is_file():
+        print(f"PLAN-MISSING: {plan_path}", file=sys.stderr)
+        return 2
+    if args.since:
+        since = datetime.fromisoformat(args.since)
+        if since.tzinfo is None:
+            since = since.replace(tzinfo=timezone.utc)
+    else:
+        since = datetime.fromtimestamp(plan_path.stat().st_mtime, tz=timezone.utc) - timedelta(minutes=15)
+
+    collected, missing, problems = collect(plan_path, args.sessions_root, since)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(collected, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"COLLECT: ok={len(collected)} missing={len(missing)} since={since.isoformat()}")
+    for m in missing:
+        print(f"MISSING: {m}")
+    for p in problems:
+        print(f"PROBLEM: {p}")
+    print(f"OUTPUT: {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
