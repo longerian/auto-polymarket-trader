@@ -39,6 +39,7 @@ import re
 import shutil
 import sqlite3
 import tempfile
+import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
@@ -443,13 +444,13 @@ def build_backup_set(
             tree_records.append(record)
 
         # Content-level verification of the primary payload (pre-manifest).
-        _verify_payload(staging, store_records, tree_records, copy_trees)
+        _verify_payload(staging, store_records, tree_records)
 
         if second_staging is not None:
             second_copy_root.mkdir(parents=True, exist_ok=True)  # type: ignore[union-attr]
             second_staging.mkdir(parents=True)
             shutil.copytree(staging, second_staging, dirs_exist_ok=True)
-            _verify_payload(second_staging, store_records, tree_records, copy_trees)
+            _verify_payload(second_staging, store_records, tree_records)
 
         manifest: dict = {
             "schema_version": BACKUP_SET_SCHEMA_VERSION,
@@ -483,6 +484,14 @@ def build_backup_set(
                 "cross-store snapshot is NOT atomic; each store is "
                 "individually transactionally consistent (SQLite backup "
                 "API) with its own snapshot_at timestamp",
+                "the aggregate manifest_digest provides integrity "
+                "(tamper detection), NOT authenticity: an attacker with "
+                "full write access to both copies can rewrite manifest "
+                "and payload consistently; authenticity relies on the "
+                "independent second copy location",
+                "file-tree collection skips .DS_Store and __pycache__ "
+                "entries without recording them in the manifest (unlike "
+                "symlinks, which are always recorded)",
             ],
         }
         manifest["manifest_digest"] = compute_manifest_digest(manifest)
@@ -577,7 +586,6 @@ def _verify_payload(
     set_dir: Path,
     stores: list[StoreBackupRecord] | list[dict],
     trees: list[TreeBackupRecord] | list[dict],
-    expect_copied: bool,
 ) -> list[str]:
     """Content verification shared by build (pre-manifest) and verify."""
     problems: list[str] = []
@@ -726,7 +734,6 @@ def verify_backup_set(
         backup_set_dir,
         [{k: store[k] for k in _STORE_KEYS} for store in stores],
         trees,
-        expect_copied=manifest["mode"] == "full",
     )
 
     actual_files = {
@@ -844,14 +851,10 @@ def restore_rehearsal(
 # ---------------------------------------------------------------------------
 
 
-def _load_registry(backup_root: Path) -> dict:
-    return {"references": [], "unprotected": []}
-
-
 def _read_registry(backup_root: Path) -> dict:
     path = backup_root / RETENTION_REGISTRY_NAME
     if not path.exists():
-        return _load_registry(backup_root)
+        return {"references": [], "unprotected": []}
     if path.is_symlink():
         raise RetentionSafetyError(f"registry is a symlink: {path}")
     try:
@@ -865,9 +868,20 @@ def _read_registry(backup_root: Path) -> dict:
 
 
 def _write_registry_atomic(backup_root: Path, registry: dict) -> None:
+    """Atomic registry write: unique tmp name + O_CREAT|O_EXCL|O_NOFOLLOW
+    + os.replace (P3-2: predictable tmp names and pre-existing files
+    are refused, matching the module-wide write-once discipline)."""
     path = backup_root / RETENTION_REGISTRY_NAME
-    tmp = backup_root / f".{RETENTION_REGISTRY_NAME}.tmp-{os.getpid()}"
-    tmp.write_text(json.dumps(registry, indent=2, sort_keys=True) + "\n")
+    tmp = backup_root / (
+        f".{RETENTION_REGISTRY_NAME}.tmp-{os.getpid()}-{uuid.uuid4().hex}"
+    )
+    fd = os.open(
+        tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o644
+    )
+    try:
+        os.write(fd, (json.dumps(registry, indent=2, sort_keys=True) + "\n").encode())
+    finally:
+        os.close(fd)
     os.replace(tmp, path)
 
 
@@ -933,6 +947,12 @@ def _enumerate_prune_candidates(
     return candidates
 
 
+def _dir_identity(path: Path) -> tuple[int, int]:
+    """(st_dev, st_ino) identity for TOCTOU-resistant prune preflight."""
+    stat = path.stat()
+    return (stat.st_dev, stat.st_ino)
+
+
 def prune_backup_sets(
     backup_root: Path | str,
     *,
@@ -956,10 +976,18 @@ def prune_backup_sets(
             "dry_run": True,
         }
 
-    # fail-closed preflight: re-validate every candidate right before delete
+    # fail-closed preflight: re-enumerate and verify every candidate's
+    # identity (name + device + inode) right before delete — a name-only
+    # recheck would miss a same-name replacement between passes (P3-4)
     recheck = _enumerate_prune_candidates(backup_root, referenced, unprotected, keep)
     if [p.name for p in recheck] != [p.name for p in candidates]:
         raise RetentionSafetyError("preflight drift detected; aborting prune")
+    identities = {p.name: _dir_identity(p) for p in candidates}
+    for canonical in candidates:
+        if _dir_identity(canonical) != identities[canonical.name]:
+            raise RetentionSafetyError(
+                f"candidate identity changed during prune: {canonical}"
+            )
     deleted: list[str] = []
     for canonical in candidates:
         if canonical.is_symlink() or not canonical.is_dir():
