@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260903T000536Z-m004",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-site",
+    "evidence-1-goal-com-match-preview",
+    "evidence-3-transfermarkt",
+    "evidence-5-sportsmole",
+    "evidence-6-espn"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Official/primary data sources (Premier League standings, Transfermarkt results) anchor the factual claims, corroborated by multiple independent outlets (Goal.com preview cross-checked with Sportsmole and Liverpool Echo). Evidence covers both sides: Liverpool's poor form, injury list, and defensive streaks (items 0,1,2) as well as their underlying xG dominance, possession, and quality of probable XI (items 6,7). The H2H item is correctly flagged as dated (2002) with limited predictive value — good calibration. Limitations are candidly stated: tiny 2-match sample, new-manager uncertainty at Liverpool, mixed Ipswich signals, stale H2H, possible Gomez return. A contrary_case is explicitly articulated, including the Sportsmole model favoring Ipswich, showing the analyst engaged with disconfirming evidence rather than cherry-picking. The ranking (away > home > draw) with medium confidence and probabilities roughly consistent with the cited evidence is defensible: squad quality and xG justify leaning away despite poor form. Minor deductions: the home-vs-draw ordering draws on thin support (Sportsmole model actually ranks home first, so the analyst deviates from cited model without full reconciliation), and reliance on a 2-match xG sample is acknowledged but still load-bearing. These are quality caveats, not integrity failures. No fabrication signals, no hindsight leakage, no unsupported claims.",
+  "packet_digest": "sha256:8070c29c113e793e862341f55b1cebafb02c018dc92ede085d1900f6396b197d",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:1d055474-cb54-4e96-b2df-d07ffeabd785.jsonl",
+    "run_id": "1d055474-cb54-4e96-b2df-d07ffeabd785.jsonl",
+    "model": "glm-5.2"
+  }
+}

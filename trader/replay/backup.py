@@ -243,7 +243,11 @@ def _safe_walk_files(root: Path) -> list[Path]:
                 stack.append(Path(entry.path))
             elif entry.is_file(follow_symlinks=False):
                 found.append(Path(entry.path))
-    found.sort()
+    # sort by POSIX STRING order, not Path parts order (#244): a Path
+    # tuple sort puts "a/b" before "a.txt" while the manifest contract
+    # (and verify) uses as_posix string order ("a.txt" < "a/b"); the
+    # two diverge whenever a file shares a name prefix with a directory
+    found.sort(key=lambda p: p.as_posix())
     return found
 
 

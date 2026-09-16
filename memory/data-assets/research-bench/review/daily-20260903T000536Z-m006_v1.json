@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m006",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-2-transfermarkt-worldfootball-net",
+          "evidence-3-yahoo-sports-get-french-football-news",
+          "evidence-4-fotmob-starting11-com",
+          "evidence-0-espn-goal-com"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0-espn-goal-com",
+          "evidence-1-sportsmole-espn",
+          "evidence-2-transfermarkt-worldfootball-net",
+          "evidence-3-yahoo-sports-get-french-football-news",
+          "evidence-4-fotmob-starting11-com",
+          "evidence-6-sportsmole-the-athletic"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement"
+  }
+]

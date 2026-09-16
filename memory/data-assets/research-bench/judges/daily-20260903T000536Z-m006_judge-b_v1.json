@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260903T000536Z-m006",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:3a85672ba4f3a4277d3c0fdf302afd8bf62b777ac204774bf408daeb208c06f8",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn-goal-com",
+    "evidence-1-sportsmole-espn",
+    "evidence-2-transfermarkt-worldfootball-net",
+    "evidence-3-yahoo-sports-get-french-football-news",
+    "evidence-4-fotmob-starting11-com",
+    "evidence-6-sportsmole-the-athletic"
+  ],
+  "rationale": "Evidence quality is high: all items cite verifiable primary/secondary sources (league standings, H2H databases, club injury reports) with publication dates before cutoff. Reasoning is balanced and internally coherent — the home>draw>away ranking is defensible despite most individual evidence items favoring away, because the packet explicitly weighs PSG's underlying dominance (71% possession, 82% field tilt), home advantage, and title-winning quality against Monaco's small-sample 2-match form, degraded attacking depth (Fati, Balogun, Minamino out), and untested away form versus a top side. Limitations section is unusually candid (small samples, lineup uncertainty, conflicting Mendes reports), and a genuine contrary_case articulates the away/draw scenario. While the evidence tally superficially leans away, the summary's probability ordering is a reasoned qualitative weighting rather than a count, and 'medium' confidence with 'aligned' market consistency appropriately reflects the genuine uncertainty. No hallucination red flags, no unsupported claims, no hindsight leakage. Minor deduction only for leaning on noisy 2-matchday data on both sides.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:9e30ebb1-541a-4334-a74f-561b83cf0ea1.jsonl",
+    "run_id": "9e30ebb1-541a-4334-a74f-561b83cf0ea1.jsonl",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m005",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-forebet-la-liga-standings",
+      "evidence-1-espn-team-stats",
+      "evidence-2-espn-sofascore-match-report",
+      "evidence-3-goal-com-preview-365scores-h2h-realmadrid-com-match-report",
+      "evidence-4-transfermarkt-besoccer-injury-listings",
+      "evidence-6-wikipedia-realmadrid-com-365scores-venue-data"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]
