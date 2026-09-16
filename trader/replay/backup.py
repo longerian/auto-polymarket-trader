@@ -636,15 +636,18 @@ def build_backup_set(
         final_primary = backup_root / backup_set_id
         published: list[Path] = []
         try:
+            # track BEFORE fsync (R4 P1): if the rename succeeded but the
+            # root fsync fails, cleanup must already know the directory
+            # is published — otherwise an orphan survives the error path
             os.rename(staging, final_primary)
-            _fsync_dir(backup_root)
             published.append(final_primary)
+            _fsync_dir(backup_root)
             if second_staging is not None:
                 final_second = second_copy_root / backup_set_id  # type: ignore[operator]
                 os.rename(second_staging, final_second)
-                _fsync_dir(second_copy_root)  # type: ignore[arg-type]
-                published_second = final_second
                 published.append(final_second)
+                published_second = final_second
+                _fsync_dir(second_copy_root)  # type: ignore[arg-type]
             # ALWAYS strict-verify the published primary before returning
             report = verify_backup_set(final_primary)
         except BaseException:

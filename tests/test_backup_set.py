@@ -955,6 +955,47 @@ class TestR3Semantics:
             c.name.startswith("backup-set-") for c in backup_root.iterdir()
         )
 
+    def test_primary_root_fsync_failure_cleans_published(
+        self, fake_repo: Path, backup_root: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """fsync failure AFTER a successful primary rename must still
+        clean the published directory (R4 P1 ordering fix)."""
+        real_fsync = prb._fsync_dir
+
+        def boom(path, *args, **kwargs):
+            if Path(path) == backup_root:
+                raise OSError("injected primary-root fsync failure")
+            return real_fsync(path, *args, **kwargs)
+
+        monkeypatch.setattr(prb, "_fsync_dir", boom)
+        with pytest.raises(OSError, match="primary-root fsync"):
+            prb.build_backup_set(fake_repo, backup_root)
+        assert not any(
+            c.name.startswith("backup-set-") for c in backup_root.iterdir()
+        )
+
+    def test_secondary_root_fsync_failure_cleans_published(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        second = tmp_path / "second-copy"
+        real_fsync = prb._fsync_dir
+
+        def boom(path, *args, **kwargs):
+            if Path(path) == second:
+                raise OSError("injected secondary-root fsync failure")
+            return real_fsync(path, *args, **kwargs)
+
+        monkeypatch.setattr(prb, "_fsync_dir", boom)
+        with pytest.raises(OSError, match="secondary-root fsync"):
+            prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        assert not any(
+            c.name.startswith("backup-set-") for c in backup_root.iterdir()
+        )
+        assert not any(
+            c.name.startswith("backup-set-") for c in second.iterdir()
+        )
+
     def test_invalid_mode_rejected(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
