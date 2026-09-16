@@ -74,7 +74,6 @@ def _write_transcript(
                 },
                 "id": "snap1",
                 "parentId": "root",
-                "timestamp": "2026-09-15T13:39:10.505Z",
             }
         )
     records.append(
@@ -157,7 +156,7 @@ def test_collect_happy_path(bench):
 def test_collect_no_model_reports_problem(bench):
     tmp, plan_path, root = bench
     ja = root / "polymarket-judge-a" / "sessions"
-    _write_transcript(ja, "uuid-nm", "case-1", json.dumps({"label": "CLEAR"}), with_model_snapshot=False)
+    _write_transcript(ja, "0000aaaa-0000-0000-0000-000000000001", "case-1", json.dumps({"label": "CLEAR"}), with_model_snapshot=False)
     since = datetime.now(timezone.utc) - timedelta(hours=2)
     collected, missing, problems = collect(plan_path, root, since)
     assert collected == []
@@ -210,9 +209,9 @@ def test_collect_filters_old_transcripts(bench):
 def test_collect_latest_wins_and_bad_json(bench):
     tmp, plan_path, root = bench
     ja = root / "polymarket-judge-a" / "sessions"
-    _write_transcript(ja, "uuid-a2", "case-1", "", with_json=False)
+    _write_transcript(ja, "0000aaaa-0000-0000-0000-000000000002", "case-1", "", with_json=False)
     future = time.time() + 60
-    os.utime(ja / "uuid-a2.jsonl", (future, future))
+    os.utime(ja / "0000aaaa-0000-0000-0000-000000000002.jsonl", (future, future))
     since = datetime.now(timezone.utc) - timedelta(hours=2)
     collected, missing, problems = collect(plan_path, root, since)
     assert collected == []

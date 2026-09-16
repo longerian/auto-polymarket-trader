@@ -195,7 +195,7 @@ def test_prompt_pins_adapter_failure_aborts_step5b() -> None:
     assert "适配器 CLI 失败" in prompt
     assert "中止 Step 5b" in prompt
     assert "自查/解析类" in prompt
-    assert "不指在适配器 fail-closed" in prompt or "不指在适配器" in prompt
+    assert "不是指在适配器 fail-closed" in prompt or "不指在适配器" in prompt
 
 
 def test_prompt_pins_manifest_tamper_ban_and_no_merge() -> None:

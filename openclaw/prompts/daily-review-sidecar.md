@@ -91,7 +91,7 @@
   - **D4 防御性编排禁令（defense-in-depth，强制）**：本 run 不得以任何方式绕过 prepare 适配器自行编排 Step 5b：**禁止 `python -c`**（任何内联 Python 代码执行）、**禁止 heredoc**（`<<EOF` / `cat <<` 拼脚本）、**禁止 `ls|grep` / shell glob 自行发现脚本或 case**、**禁止用 shell 重实现 discovery/materialization**（包括 `for data/research-bench/*.json` 之类遍历、jq/python 内联重组 blind packet、自行改写 adjudication-state.json）。
     - **禁止 jq 及任何 shell JSON 解析自查（2026-09-14 #226 事故后强制，最高优先级）**：**禁止用 `jq`（或 `python -c`/`grep`/`sed` 等 shell 手段）解析、校验、抽查 plan / judge-plan.json / 任何 step 产物 JSON 的结构**。plan 的结构正确性已由 prepare CLI 的 exit code + stdout 汇总背书（exit 0 = plan 可直接消费）。需要读取 plan 获取 `spawn_task_text` 时，只能使用 OpenClaw 的 `read` 工具逐字读取，禁止经 exec 间接读取或解析。
     - **禁止串链 exec 自查（#226 根因）**：禁止用分号 `;` / `&&` / `||` 把多个命令串成一条 exec 链做自查或组合操作——每条 exec 只运行**单个**命令（2026-09-11 与 2026-09-14 两起 run error 均因串链/包装 exec 失败被升级为整个 run 中断）。
-    - **exec 失败不得升级为 run error（#226 强制）**：分两类处理——①**自查/解析类** exec 失败只记入「✅ 执行状态汇总」并继续后续步骤；②**适配器 CLI 失败**（prepare exit ≠ 0）= **中止 Step 5b**（不 spawn），记入状态汇总后照常收尾投递——run 不升级 error。非致命指不中断 run/不取消投递，**不指在适配器 fail-closed（如 prepare exit 2）后继续即兴编排**——拿不到 plan 时更不得自行发挥。
+    - **exec 失败不得升级为 run error（#226 强制）**：分两类处理——①**自查/解析类** exec 失败只记入「✅ 执行状态汇总」并继续后续步骤；②**适配器 CLI 失败**（prepare exit ≠ 0）= **中止 Step 5b**（不 spawn），记入状态汇总后照常收尾投递——run 不升级 error。非致命指不中断 run/不取消投递，**不是指在适配器 fail-closed（如 prepare exit 2）后继续即兴编排**——拿不到 plan 时更不得自行发挥。
 
 ## 投递与零噪音（Run 1）
 - 本 run 的 announce 投 #evolve（discord:1536535757907566652）：仅一条

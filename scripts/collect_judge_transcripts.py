@@ -29,6 +29,7 @@ from pathlib import Path
 
 CASE_ID_RE = re.compile(r"\*\*Case ID:\*\*\s*(\S+)")
 FENCED_JSON_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```")
+UUID_STEM_RE = re.compile(r"^[0-9a-fA-F-]{8,}$")
 
 
 def _extract_json(text: str):
@@ -140,6 +141,11 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime):
         for sf in sorted(sdir.glob("*.jsonl")):
             if sf.name.endswith(".trajectory.jsonl") or "-topic-" in sf.name:
                 continue
+            if not UUID_STEM_RE.match(sf.stem):
+                # audit_judge_spawns requires uuid-shaped session ids; skip
+                # foreign files early with a visible problem line (review2 P3-1)
+                problems.append(f"NON-UUID-STEM: {sf.name}")
+                continue
             mtime = datetime.fromtimestamp(sf.stat().st_mtime, tz=timezone.utc)
             if mtime < since:
                 continue
@@ -151,8 +157,10 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime):
             if key not in expected:
                 continue
             prev = seen.get(key)
-            if prev is not None and prev[0] > mtime:
-                continue  # keep latest matching transcript only
+            # latest mtime wins; on exact ties keep the first in sorted order
+            # (deterministic tie-break)
+            if prev is not None and prev[0] >= mtime:
+                continue
             seen[key] = (mtime, sf, text, model)
     for (case_id, judge_id), (mtime, sf, text, model) in sorted(seen.items()):
         parsed_json = _extract_json(text)

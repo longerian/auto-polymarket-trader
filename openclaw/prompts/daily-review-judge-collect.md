@@ -48,7 +48,7 @@
 - 单命令运行：
   .venv/bin/python scripts/collect_judge_transcripts.py --plan data/research-bench/judge-plan.json --output data/research-bench/judge-outputs-collected.json
 - 适配器职责：扫描 `~/.openclaw/agents/polymarket-judge-{a,b}/sessions/` 下
-  mtime ≥ plan 写入时间 −15 分钟的 transcript，按 plan case_id 过滤、
+  mtime ≥ plan 写入时间（plan mtime 本身，无放宽窗口）的 transcript，按 plan case_id 过滤、
   latest-wins 去重、抽取最终 assistant JSON、绑定 orchestrator-attested
   provenance（session_key/run_id/model，来自 transcript 元数据，非模型自报），
   写出 finalize `--inputs` schema。
@@ -130,6 +130,10 @@
 - 本 run 最终 announce 一条「✅ 执行状态汇总」投 #evolve：COLLECT ok/missing、
   finalize processed/Silver/review/errors、SpawnAudit 结果、gate deny 记录
   （如有）、pending 剩余。
+- **状态汇总字段白名单（review2 P3-3，强制）**：状态汇总只允许上述固定字段
+  ——计数、case_id 清单、gate deny 记录与 CLI stdout 摘要；**禁止任何 judge
+  内容字段**（label/confidence/rationale/evidence/JSON 片段一律不得进入
+  状态汇总）。
 - **零噪音**：plan 陈旧/缺失（C1 出口）、或 COLLECT ok=0 时，按上述对应出口
   处理；无事可报时最终响应为字面 `NO_REPLY`。
 
