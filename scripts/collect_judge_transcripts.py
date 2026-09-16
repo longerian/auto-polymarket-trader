@@ -30,6 +30,30 @@ from pathlib import Path
 CASE_ID_RE = re.compile(r"\*\*Case ID:\*\*\s*(\S+)")
 FENCED_JSON_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```")
 UUID_STEM_RE = re.compile(r"^[0-9a-fA-F-]{8,}$")
+SESSION_KEY_IN_TRAJECTORY_RE = re.compile(
+    r'"sessionKey": ?"(agent:polymarket-judge-[ab]:subagent:[0-9a-fA-F-]+)"'
+)
+
+
+def _trajectory_session_key(session_file: Path) -> str | None:
+    """Extract the REAL sessionKey from the sibling trajectory file.
+
+    OpenClaw names trajectory files by trace/session id (same stem as the
+    session .jsonl), but the sessionKey INSIDE the trajectory is a different
+    uuid (verified against real data: filename stem 848c410b... carries
+    sessionKey agent:polymarket-judge-a:subagent:c6f8bb50-...). The stem is
+    therefore NOT a valid sessionKey; audit_judge_spawns resolves
+    trajectories by scanning for this exact content string.
+    """
+    traj = session_file.parent / f"{session_file.stem}.trajectory.jsonl"
+    if not traj.is_file():
+        return None
+    try:
+        text = traj.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    m = SESSION_KEY_IN_TRAJECTORY_RE.search(text)
+    return m.group(1) if m else None
 
 
 def _extract_json(text: str):
@@ -170,17 +194,22 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime):
         if not model:
             problems.append(f"NO-MODEL: {case_id}/{judge_id} ({sf.name})")
             continue
-        session_uuid = sf.stem
+        session_key = _trajectory_session_key(sf)
+        if not session_key:
+            problems.append(
+                f"NO-TRAJECTORY-KEY: {case_id}/{judge_id} ({sf.name})"
+            )
+            continue
+        # real subagent uuid from the trajectory-recorded sessionKey
+        subagent_uuid = session_key.rsplit(":", 1)[-1]
         collected.append(
             {
                 "case_id": case_id,
                 "judge_id": judge_id,
                 "output": parsed_json,
                 "provenance": {
-                    # Shape must match audit_judge_spawns._SESSION_KEY_RE:
-                    # agent:<agent-id>:subagent:<uuid> (isolated mode=run form)
-                    "session_key": f"agent:polymarket-{judge_id}:subagent:{session_uuid}",
-                    "run_id": session_uuid,
+                    "session_key": session_key,
+                    "run_id": subagent_uuid,
                     "model": model,
                     "source": f"transcript-collect:{sf.name}",
                 },
@@ -200,7 +229,7 @@ def main(argv=None):
         "--since",
         type=str,
         default=None,
-        help="ISO datetime; transcripts older than this are ignored. Default: plan mtime - 15min.",
+        help="ISO datetime; transcripts older than this are ignored. Default: the plan file's own mtime.",
     )
     args = ap.parse_args(argv)
 

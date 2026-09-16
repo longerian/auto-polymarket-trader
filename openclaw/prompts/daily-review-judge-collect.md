@@ -134,8 +134,13 @@
   ——计数、case_id 清单、gate deny 记录与 CLI stdout 摘要；**禁止任何 judge
   内容字段**（label/confidence/rationale/evidence/JSON 片段一律不得进入
   状态汇总）。
-- **零噪音**：plan 陈旧/缺失（C1 出口）、或 COLLECT ok=0 时，按上述对应出口
-  处理；无事可报时最终响应为字面 `NO_REPLY`。
+- **零噪音边界（严格）**：`NO_REPLY` 只允许两种情形——①C1 出口（plan
+  陈旧/缺失/空 cases，属 Run 1 自身的失败域，其状态由 Run 1 上报）；②
+  finalize 成功且 bundle `send_evolve=false` 且无任何 gate deny/PROBLEM。
+  **以下情形必须发状态汇总、禁止 NO_REPLY**（防真故障被静默掩盖）：
+  COLLECT ok=0 且 missing>0、出现任何 MISSING-DIR / PROBLEM / NO-JSON /
+  NO-MODEL / NO-TRAJECTORY-KEY 行、finalize/audit CLI exit≠0、任何 gate
+  DENY/GATE-ERROR。
 
 ## D4 防御性编排禁令（defense-in-depth，强制）
 - **禁止 `python -c`**（任何内联 Python 代码执行）、**禁止 heredoc**

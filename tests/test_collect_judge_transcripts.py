@@ -52,6 +52,8 @@ def _write_transcript(
     model="glm-5.2",
     with_json=True,
     with_model_snapshot=True,
+    trajectory_session_key=None,
+    judge="judge-a",
 ):
     directory.mkdir(parents=True, exist_ok=True)
     task = (
@@ -103,6 +105,16 @@ def _write_transcript(
     (directory / f"{uuid}.jsonl").write_text(
         "\n".join(json.dumps(r) for r in records) + "\n", encoding="utf-8"
     )
+    # Sibling trajectory file carries the REAL sessionKey (a different uuid
+    # than the session file stem — real OpenClaw behavior; audit resolves
+    # trajectories by scanning for this content string).
+    key = trajectory_session_key or (
+        f"agent:polymarket-{judge}:subagent:0000bbbb-0000-0000-0000-{abs(hash(uuid)) % 10**12:012d}"
+    )
+    (directory / f"{uuid}.trajectory.jsonl").write_text(
+        json.dumps({"type": "session.start", "sessionKey": key}) + "\n",
+        encoding="utf-8",
+    )
 
 
 @pytest.fixture
@@ -145,11 +157,13 @@ def test_collect_happy_path(bench):
     a = next(c for c in collected if c["judge_id"] == "judge-a")
     assert a["output"]["label"] == "CLEAR"
     assert a["provenance"]["model"] == "glm-5.2"
-    assert a["provenance"]["run_id"] == "848c410b-e574-4533-8798-0402c01a302e"
+    # session_key/run_id come from the sibling trajectory's recorded
+    # sessionKey (NOT the transcript filename stem — real-world mismatch)
     sk = a["provenance"]["session_key"]
-    # audit_judge_spawns._SESSION_KEY_RE compatible isolated-subagent shape
+    assert sk != f"agent:polymarket-judge-a:subagent:848c410b-e574-4533-8798-0402c01a302e"
     m = AUDIT_SESSION_KEY_RE.match(sk)
     assert m and m.group("agent") == "polymarket-judge-a"
+    assert a["provenance"]["run_id"] == sk.rsplit(":", 1)[-1]
     assert missing == ["case-2/judge-a", "case-2/judge-b"]
 
 
@@ -243,6 +257,16 @@ def test_main_writes_outputs_file(bench, tmp_path, capsys):
 def test_main_missing_plan_returns_2(tmp_path, capsys):
     rc = main(["--plan", str(tmp_path / "nope.json"), "--output", str(tmp_path / "o.json")])
     assert rc == 2
+
+
+def test_collect_missing_trajectory_key_reports_problem(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    (ja / "848c410b-e574-4533-8798-0402c01a302e.trajectory.jsonl").unlink()
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since)
+    assert collected == []
+    assert any("NO-TRAJECTORY-KEY" in p for p in problems)
 
 
 def test_collected_schema_feeds_finalize_loader(bench):
