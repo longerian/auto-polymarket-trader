@@ -81,6 +81,7 @@ _STORE_KEYS = frozenset({
 _TREE_KEYS = frozenset({
     "name", "source_rel", "exists", "file_count", "total_bytes",
     "copied", "entries", "skipped_symlinks",
+    "scan_started_at", "scan_finished_at",
 })
 _ENTRY_KEYS = frozenset({"rel_path", "size_bytes", "sha256"})
 _SECOND_COPY_KEYS = frozenset({"dir", "manifest_sha256", "verified"})
@@ -150,6 +151,30 @@ def _fsync_dir(path: Path) -> None:
         os.fsync(fd)
     finally:
         os.close(fd)
+
+
+def _fsync_file(path: Path) -> None:
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _fsync_tree_durable(root: Path) -> None:
+    """Durable staging commit: fsync ALL payload files first, then all
+    directories bottom-up, BEFORE the manifest is written/published
+    (R3 P1: manifest-durable-but-payload-lost must be impossible)."""
+    files: list[Path] = []
+    dirs: list[Path] = []
+    for dirpath, _dirnames, filenames in os.walk(root):
+        dirs.append(Path(dirpath))
+        for fn in filenames:
+            files.append(Path(dirpath) / fn)
+    for f in files:
+        _fsync_file(f)
+    for d in sorted(dirs, key=lambda p: len(p.parts), reverse=True):
+        _fsync_dir(d)
 
 
 def _write_new_file(path: Path, data: bytes, *, mode: int = 0o644) -> None:
@@ -292,6 +317,8 @@ class TreeBackupRecord:
     copied: bool
     entries: list[dict[str, object]] = field(default_factory=list)
     skipped_symlinks: list[str] = field(default_factory=list)
+    scan_started_at: str = ""
+    scan_finished_at: str = ""
 
 
 @dataclass
@@ -332,11 +359,12 @@ def _validate_roots(
         )
 
 
-def _assert_source_component_nofollow(source: Path, repo_root: Path) -> None:
-    """Every component from repo_root down to source must not be a symlink."""
-    rel = source.resolve().relative_to(repo_root.resolve())
-    current = repo_root
-    for part in rel.parts:
+def _assert_lexical_nofollow(base: Path, rel_parts: tuple[str, ...]) -> None:
+    """Walk the ORIGINAL lexical path (never resolve): every component
+    from base down must not be a symlink (R3 P1 — resolve() would
+    launder repo-internal symlink components away)."""
+    current = base
+    for part in rel_parts:
         current = current / part
         if current.is_symlink():
             raise BackupSetError(f"symlink in source path: {current}")
@@ -347,7 +375,12 @@ def _backup_sqlite_store(source: Path, dest: Path) -> StoreBackupRecord:
         raise BackupSetError(f"sqlite store is a symlink: {source}")
     if not source.is_file():
         raise BackupSetError(f"sqlite store missing: {source}")
-    identity_before = _file_identity(source)
+    # SQLite identity: (dev, ino) ONLY. Normal WAL checkpointing may
+    # legally change size/mtime during the online backup; that is NOT
+    # source drift (R3 P1) — the backup API still yields a
+    # transactionally consistent snapshot.
+    _stat0 = source.stat()
+    identity_before = (_stat0.st_dev, _stat0.st_ino)
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() or dest.is_symlink():
         raise ManifestExistsError(f"refusing to overwrite: {dest}")
@@ -360,8 +393,23 @@ def _backup_sqlite_store(source: Path, dest: Path) -> StoreBackupRecord:
             dst_conn.close()
     finally:
         src_conn.close()
-    if _file_identity(source) != identity_before:
-        raise VerificationError(f"source drifted during backup: {source}")
+    _stat1 = source.stat()
+    if (_stat1.st_dev, _stat1.st_ino) != identity_before:
+        raise VerificationError(f"source replaced during backup: {source}")
+    # normalize the snapshot out of WAL mode: a WAL snapshot would grow
+    # -wal/-shm sidecar files (breaking self-containment and the
+    # undeclared-file check); DELETE mode keeps the archive standalone
+    norm = sqlite3.connect(str(dest))
+    try:
+        norm.execute("PRAGMA journal_mode=DELETE")
+        norm.commit()
+    finally:
+        norm.close()
+    for sidecar in (f"{dest}-wal", f"{dest}-shm"):
+        if Path(sidecar).exists():
+            raise VerificationError(
+                f"WAL sidecar persisted after normalization: {sidecar}"
+            )
     check_conn = sqlite3.connect(f"file:{dest.resolve()}?mode=ro", uri=True)
     try:
         quick_check = str(check_conn.execute("PRAGMA quick_check").fetchone()[0])
@@ -383,11 +431,13 @@ def _backup_sqlite_store(source: Path, dest: Path) -> StoreBackupRecord:
 
 
 def _collect_tree(
-    source: Path, rel: str, dest_base: Path | None
+    source: Path, rel: str, dest_base: Path | None,
+    max_tree_files: int = 200_000,
 ) -> TreeBackupRecord:
     record = TreeBackupRecord(
         name=rel, source_rel=rel, exists=source.exists(),
         file_count=0, total_bytes=0, copied=dest_base is not None,
+        scan_started_at=_utc_now(),
     )
     if source.is_symlink():
         # source tree root itself is a symlink: NEVER follow it; the
@@ -420,6 +470,12 @@ def _collect_tree(
         record.file_count += 1
         record.total_bytes += size
     record.skipped_symlinks = _walk_symlinks(source)
+    if record.file_count > max_tree_files:
+        raise BackupSetError(
+            f"tree {rel} exceeded max_tree_files={max_tree_files} "
+            f"during collection (found {record.file_count})"
+        )
+    record.scan_finished_at = _utc_now()
     return record
 
 
@@ -448,6 +504,7 @@ def build_backup_set(
     # trees must never produce a publishable GREEN set)
     for rel in file_tree_specs:
         source = repo_root / rel
+        _assert_lexical_nofollow(repo_root, tuple(rel.split("/")))
         if source.is_symlink() or not source.exists():
             raise BackupSetError(
                 f"required tree missing or symlinked at build time: {rel}"
@@ -460,9 +517,9 @@ def build_backup_set(
             )
     for rel in SQLITE_STORE_SPECS:
         source = data_root / rel
+        _assert_lexical_nofollow(repo_root, ("data",) + tuple(rel.split("/")))
         if source.is_symlink() or not source.is_file():
             raise BackupSetError(f"sqlite store missing or symlinked: {rel}")
-        _assert_source_component_nofollow(source, repo_root)
 
     stamp = _utc_now()
     backup_set_id = f"backup-set-{stamp}"
@@ -492,16 +549,20 @@ def build_backup_set(
             record = _collect_tree(
                 repo_root / rel, rel,
                 staging / "files" / rel if copy_trees else None,
+                max_tree_files=max_tree_files,
             )
             tree_records.append(record)
 
         _verify_payload(staging, store_records, tree_records)
+        # payload durable BEFORE manifest durable (R3 P1)
+        _fsync_tree_durable(staging)
 
         if second_staging is not None:
             second_copy_root.mkdir(parents=True, exist_ok=True)  # type: ignore[union-attr]
             second_staging.mkdir(parents=True)
             shutil.copytree(staging, second_staging, dirs_exist_ok=True)
             _verify_payload(second_staging, store_records, tree_records)
+            _fsync_tree_durable(second_staging)
 
         manifest: dict = {
             "schema_version": BACKUP_SET_SCHEMA_VERSION,
@@ -516,6 +577,8 @@ def build_backup_set(
                     "total_bytes": t.total_bytes, "copied": t.copied,
                     "entries": t.entries,
                     "skipped_symlinks": t.skipped_symlinks,
+                    "scan_started_at": t.scan_started_at,
+                    "scan_finished_at": t.scan_finished_at,
                 }
                 for t in tree_records
             ],
@@ -545,6 +608,10 @@ def build_backup_set(
                 "file-tree collection skips .DS_Store and __pycache__ "
                 "entries without recording them in the manifest (unlike "
                 "symlinks, which are always recorded)",
+                "file-tree scans are fuzzy, non-atomic snapshots: files "
+                "added/removed DURING a scan may be missed or partially "
+                "collected; each tree records scan_started_at/"
+                "scan_finished_at for auditing",
             ],
         }
         manifest["manifest_digest"] = compute_manifest_digest(manifest)
@@ -563,24 +630,29 @@ def build_backup_set(
             verify_backup_set(second_staging, check_second_copy=False)
             verify_backup_set(staging, _expected_second_dir=second_staging)
 
+        # publish transaction: from the FIRST rename on, any failure
+        # removes every published directory (R3 P1 — no orphan primary
+        # when the secondary rename/fsync fails) and fsyncs both roots
         final_primary = backup_root / backup_set_id
-        os.rename(staging, final_primary)
-        _fsync_dir(backup_root)
-        if second_staging is not None:
-            final_second = second_copy_root / backup_set_id  # type: ignore[operator]
-            os.rename(second_staging, final_second)
-            _fsync_dir(second_copy_root)  # type: ignore[arg-type]
-            published_second = final_second
-        # ALWAYS strict-verify the published primary before returning.
-        # If it fails, remove the just-published (incomplete/invalid)
-        # directories instead of leaving an orphan non-GREEN set for
-        # operators to trip over; the error still propagates.
+        published: list[Path] = []
         try:
+            os.rename(staging, final_primary)
+            _fsync_dir(backup_root)
+            published.append(final_primary)
+            if second_staging is not None:
+                final_second = second_copy_root / backup_set_id  # type: ignore[operator]
+                os.rename(second_staging, final_second)
+                _fsync_dir(second_copy_root)  # type: ignore[arg-type]
+                published_second = final_second
+                published.append(final_second)
+            # ALWAYS strict-verify the published primary before returning
             report = verify_backup_set(final_primary)
         except BaseException:
-            shutil.rmtree(final_primary, ignore_errors=True)
-            if published_second is not None:
-                shutil.rmtree(published_second, ignore_errors=True)
+            for p in published:
+                shutil.rmtree(p, ignore_errors=True)
+            _fsync_dir(backup_root)
+            if second_copy_root is not None and second_copy_root.is_dir():
+                _fsync_dir(second_copy_root)
             raise
 
         return BackupSetResult(
@@ -720,6 +792,19 @@ def verify_backup_set(
     backup_set_dir = Path(backup_set_dir).resolve()
     manifest = load_manifest(backup_set_dir)
 
+    # --- top-level contract (R3 P2) -------------------------------------
+    if manifest["mode"] not in ("full", "inventory_only"):
+        raise VerificationError(f"invalid mode: {manifest['mode']!r}")
+    _TS_RE = re.compile(r"^\d{8}T\d{12}Z$")
+    if not _TS_RE.match(manifest["created_at"]):
+        raise VerificationError("invalid created_at format")
+    if manifest["backup_set_id"] != f"backup-set-{manifest['created_at']}":
+        raise VerificationError("backup_set_id not bound to created_at")
+    if not isinstance(manifest["skipped_symlinks"], list) or not all(
+        isinstance(s, str) for s in manifest["skipped_symlinks"]
+    ):
+        raise VerificationError("skipped_symlinks must be a list of strings")
+
     # --- required store set: exact, unique, canonical mapping ---------
     stores = manifest["stores"]
     if not isinstance(stores, list) or not stores:
@@ -744,6 +829,12 @@ def verify_backup_set(
             raise VerificationError(f"invalid store sha256: {store['name']}")
         if store["quick_check"] != "ok":
             raise VerificationError(f"recorded quick_check not ok: {store['name']}")
+        if store["source_rel"] != f"data/{store['name']}":
+            raise VerificationError(
+                f"store source_rel not canonically bound: {store['name']}"
+            )
+        if not _TS_RE.match(str(store["snapshot_at"])):
+            raise VerificationError(f"invalid snapshot_at: {store['name']}")
         for num in ("size_bytes", "source_size_bytes"):
             if not _is_int(store[num]) or store[num] < 0:
                 raise VerificationError(f"invalid {num}: {store['name']}")
@@ -767,6 +858,13 @@ def verify_backup_set(
         validate_rel_path(tree["name"])
         if not isinstance(tree["exists"], bool) or not isinstance(tree["copied"], bool):
             raise VerificationError(f"tree flags not boolean: {tree['name']}")
+        if tree["source_rel"] != tree["name"]:
+            raise VerificationError(
+                f"tree source_rel not canonically bound: {tree['name']}"
+            )
+        for ts_key in ("scan_started_at", "scan_finished_at"):
+            if not _TS_RE.match(str(tree[ts_key])):
+                raise VerificationError(f"invalid {ts_key}: {tree['name']}")
         if not tree["exists"]:
             # R2 P1: absent authoritative tree can never be GREEN
             raise VerificationError(
@@ -797,6 +895,9 @@ def verify_backup_set(
             total += int(entry["size_bytes"])
         if total != tree["total_bytes"]:
             raise VerificationError(f"tree {tree['name']}: total_bytes mismatch")
+        entry_paths = [e["rel_path"] for e in entries]
+        if entry_paths != sorted(entry_paths):
+            raise VerificationError(f"tree {tree['name']}: entries not sorted")
         per_tree_skipped.update(
             f"{tree['name']}/{s}" if s != "." else tree["name"]
             for s in tree["skipped_symlinks"]
@@ -1008,9 +1109,28 @@ def _write_registry_atomic(backup_root: Path, registry: dict) -> None:
 
 
 def register_reference(backup_root: Path | str, backup_set_id: str) -> dict:
+    """Register a reference; success guarantees the target EXISTS with a
+    valid manifest bound to this id (no dangling references after a
+    concurrent prune)."""
     validate_backup_set_id(backup_set_id)
     backup_root = Path(backup_root)
     with _retention_lock(backup_root):
+        bs_dir = backup_root / backup_set_id
+        manifest_path = bs_dir / BACKUP_SET_MANIFEST_NAME
+        if (
+            not bs_dir.is_dir()
+            or bs_dir.is_symlink()
+            or not manifest_path.is_file()
+            or manifest_path.is_symlink()
+        ):
+            raise RetentionSafetyError(
+                f"cannot register missing/invalid backup set: {backup_set_id}"
+            )
+        manifest = load_manifest(bs_dir)
+        if manifest["backup_set_id"] != backup_set_id:
+            raise RetentionSafetyError(
+                f"manifest id mismatch for backup set: {backup_set_id}"
+            )
         registry = _read_registry_unlocked(backup_root)
         if backup_set_id not in registry["references"]:
             registry["references"].append(backup_set_id)
@@ -1078,11 +1198,35 @@ def _enumerate_prune_candidates(
         bsid = child.name
         if bsid in referenced or bsid in keep or bsid not in unprotected:
             continue
+        # single stat sample: dev/ino must come from one instant
+        _stat = canonical.stat()
         candidates.append(
-            _PruneCandidate(path=canonical, dev=canonical.stat().st_dev,
-                            ino=canonical.stat().st_ino)
+            _PruneCandidate(path=canonical, dev=_stat.st_dev, ino=_stat.st_ino)
         )
     return candidates
+
+
+def _quarantine_and_delete(backup_root: Path, candidate: _PruneCandidate) -> None:
+    """Inode-anchored delete (R3 P0): atomically rename the candidate to a
+    unique quarantine name inside backup_root, verify the MOVED node's
+    identity equals the first-enumeration (dev, ino), and only then
+    rmtree the quarantine path. A same-name replacement between check
+    and delete can never be deleted: it would rename to quarantine with
+    a different inode, which is detected and restored."""
+    quarantine = backup_root / (
+        f".quarantine-{candidate.path.name}-{uuid.uuid4().hex}"
+    )
+    os.rename(candidate.path, quarantine)
+    stat = quarantine.stat()
+    if (stat.st_dev, stat.st_ino) != (candidate.dev, candidate.ino):
+        # moved node is NOT the verified one — restore it and abort
+        os.rename(quarantine, candidate.path)
+        _fsync_dir(backup_root)
+        raise RetentionSafetyError(
+            f"candidate identity mismatch after quarantine rename "
+            f"(replacement survived, nothing deleted): {candidate.path}"
+        )
+    shutil.rmtree(quarantine)
 
 
 def prune_backup_sets(
@@ -1130,12 +1274,7 @@ def prune_backup_sets(
                 )
         deleted: list[str] = []
         for candidate in candidates:
-            stat = candidate.path.stat()
-            if (stat.st_dev, stat.st_ino) != (candidate.dev, candidate.ino):
-                raise RetentionSafetyError(
-                    f"candidate identity changed during prune: {candidate.path}"
-                )
-            shutil.rmtree(candidate.path)
+            _quarantine_and_delete(backup_root, candidate)
             deleted.append(candidate.path.name)
         _fsync_dir(backup_root)
         return {"would_delete": [], "deleted": deleted, "dry_run": False}

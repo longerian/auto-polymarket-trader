@@ -9,6 +9,7 @@ GREEN, second-copy atomicity, restore isolation, root overlap).
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -157,7 +158,7 @@ class TestBuildBackupSet:
         runs = fake_repo / "runs"
         _sh.rmtree(runs)
         runs.symlink_to(target)
-        with pytest.raises(prb.BackupSetError, match="required tree missing"):
+        with pytest.raises(prb.BackupSetError, match="symlink in source path"):
             prb.build_backup_set(fake_repo, backup_root)
 
     def test_sqlite_store_symlink_rejected(
@@ -784,6 +785,229 @@ class TestR2Semantics:
         with pytest.raises(prb.RetentionSafetyError, match="non-directory/symlink"):
             prb.prune_backup_sets(backup_root, dry_run=False)
         assert victim.exists()
+
+
+class TestR3Semantics:
+    def test_prune_replacement_between_check_and_delete_survives(
+        self, fake_repo: Path, backup_root: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """Deterministic adversarial swap: a decoy directory is created at
+        the candidate's ORIGINAL name at rmtree time; the quarantine-
+        anchored delete must remove the verified inode and leave the
+        decoy untouched."""
+        result = prb.build_backup_set(fake_repo, backup_root)
+        bsid = result.manifest["backup_set_id"]
+        prb.unprotect_backup_set(backup_root, bsid)
+        real_rmtree = prb.shutil.rmtree
+
+        def swap_then_delete(path, *args, **kwargs):
+            decoy = backup_root / bsid
+            if not decoy.exists():
+                decoy.mkdir()
+                (decoy / "decoy.txt").write_text("keep me")
+            real_rmtree(path, *args, **kwargs)
+
+        monkeypatch.setattr(prb.shutil, "rmtree", swap_then_delete)
+        report = prb.prune_backup_sets(backup_root, dry_run=False)
+        assert report["deleted"] == [bsid]
+        decoy = backup_root / bsid
+        assert (decoy / "decoy.txt").read_text() == "keep me"
+
+    def test_quarantine_identity_mismatch_aborts_and_restores(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        import shutil as _sh
+
+        result = prb.build_backup_set(fake_repo, backup_root)
+        bsid = result.manifest["backup_set_id"]
+        prb.unprotect_backup_set(backup_root, bsid)
+        candidates = prb._enumerate_prune_candidates(
+            backup_root, set(), {bsid}, set()
+        )
+        assert len(candidates) == 1
+        # replace the directory with a same-name NEW directory after
+        # enumeration (new inode, valid manifest)
+        away = backup_root / f"away-{bsid}"
+        os.rename(backup_root / bsid, away)
+        fresh = backup_root / bsid
+        fresh.mkdir()
+        _sh.copytree(away / "stores", fresh / "stores")
+        (fresh / prb.BACKUP_SET_MANIFEST_NAME).write_bytes(
+            (away / prb.BACKUP_SET_MANIFEST_NAME).read_bytes()
+        )
+        with pytest.raises(
+            prb.RetentionSafetyError, match="identity mismatch"
+        ):
+            prb._quarantine_and_delete(backup_root, candidates[0])
+        # replacement restored at its original name, untouched
+        assert (fresh / prb.BACKUP_SET_MANIFEST_NAME).is_file()
+
+    def test_register_reference_missing_set_fails(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        with pytest.raises(prb.RetentionSafetyError, match="missing/invalid"):
+            prb.register_reference(
+                backup_root, "backup-set-20990101T000000000000Z"
+            )
+
+    def test_store_parent_symlink_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        import shutil as _sh
+
+        internal = fake_repo / "internal-store"
+        internal.mkdir()
+        _sh.move(
+            str(fake_repo / "data" / "strategy-v2" / "ledgers.db"),
+            str(internal / "ledgers.db"),
+        )
+        (fake_repo / "data" / "strategy-v2").rmdir()
+        (fake_repo / "data" / "strategy-v2").symlink_to(internal)
+        with pytest.raises(prb.BackupSetError, match="symlink in source path"):
+            prb.build_backup_set(fake_repo, backup_root)
+
+    def test_tree_parent_symlink_rejected(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        import shutil as _sh
+
+        internal = tmp_path / "internal-football"
+        internal.mkdir()
+        _sh.move(str(fake_repo / "data" / "football"), str(internal / "football"))
+        (fake_repo / "data" / "football").symlink_to(internal / "football")
+        with pytest.raises(prb.BackupSetError, match="symlink in source path"):
+            prb.build_backup_set(fake_repo, backup_root)
+
+    def test_sqlite_concurrent_wal_write_backup_ok(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        """Legal WAL writes/checkpoints during the online backup must NOT
+        be judged as source drift; snapshot stays consistent."""
+        import threading
+        import time
+
+        trader = fake_repo / "data" / "trader.db"
+        conn = sqlite3.connect(str(trader))
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.commit()
+        conn.close()
+
+        stop = threading.Event()
+
+        def writer():
+            i = 0
+            while not stop.is_set():
+                c = sqlite3.connect(str(trader))
+                c.execute(
+                    "INSERT INTO t (v) VALUES (?)", (f"wal-{i}",)
+                )
+                c.commit()
+                c.close()
+                i += 1
+                time.sleep(0.01)
+
+        th = threading.Thread(target=writer)
+        th.start()
+        try:
+            result = prb.build_backup_set(fake_repo, backup_root)
+        finally:
+            stop.set()
+            th.join()
+        assert result.verify_report["status"] == "ok"
+        snap = result.backup_set_dir / "stores" / "trader.db"
+        c = sqlite3.connect(f"file:{snap}?mode=ro", uri=True)
+        try:
+            n = c.execute("SELECT COUNT(*) FROM t").fetchone()[0]
+        finally:
+            c.close()
+        assert n >= 3
+
+    def test_payload_fsync_failure_fails_build(
+        self, fake_repo: Path, backup_root: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        def boom(path, *args, **kwargs):
+            raise OSError("injected fsync failure")
+
+        monkeypatch.setattr(prb, "_fsync_file", boom)
+        with pytest.raises(OSError, match="injected fsync failure"):
+            prb.build_backup_set(fake_repo, backup_root)
+        assert not any(
+            c.name.startswith("backup-set-") for c in backup_root.iterdir()
+        )
+
+    def test_second_publish_failure_cleans_primary(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path,
+        monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        second = tmp_path / "second-copy"
+        real_rename = prb.os.rename
+
+        def fail_second_rename(src, dst, *args, **kwargs):
+            if str(dst).startswith(str(second)):
+                raise OSError("injected second publish failure")
+            return real_rename(src, dst, *args, **kwargs)
+
+        monkeypatch.setattr(prb.os, "rename", fail_second_rename)
+        with pytest.raises(OSError, match="injected second publish"):
+            prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        # no orphan primary left behind
+        assert not any(
+            c.name.startswith("backup-set-") for c in backup_root.iterdir()
+        )
+
+    def test_invalid_mode_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir, lambda d: d.__setitem__("mode", "full?")
+        )
+        with pytest.raises(prb.VerificationError, match="invalid mode"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_source_rel_binding_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["stores"][0].__setitem__("source_rel", "evil/rel"),
+        )
+        with pytest.raises(prb.VerificationError, match="source_rel"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_created_at_binding_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d.__setitem__(
+                "created_at", "20990101T000000000000Z"
+            ),
+        )
+        with pytest.raises(
+            prb.VerificationError, match="not bound to created_at"
+        ):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_unsorted_entries_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        raw = next(
+            tr for tr in result.trees if tr.name == "data/football/raw"
+        )
+        if len(raw.entries) < 2:
+            pytest.skip("need >= 2 entries")
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: next(
+                tr for tr in d["file_trees"] if tr["name"] == "data/football/raw"
+            )["entries"].reverse(),
+        )
+        with pytest.raises(prb.VerificationError, match="entries not sorted"):
+            prb.verify_backup_set(result.backup_set_dir)
 
 
 # ---------------------------------------------------------------------------
