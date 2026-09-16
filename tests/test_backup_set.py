@@ -664,15 +664,18 @@ class TestRetention:
         with pytest.raises(prb.VerificationError, match="invalid backup_set_id"):
             prb.verify_backup_set(result.backup_set_dir)
 
-    def test_prune_ignores_symlink_dirs(
+    def test_prune_ignores_non_matching_names(
         self, fake_repo: Path, backup_root: Path, tmp_path: Path
     ) -> None:
+        # entries that don't match the strict backup-set id grammar are
+        # ignored entirely (matching-name symlinks abort: see
+        # TestR2Semantics.test_prune_aborts_on_backup_set_named_symlink)
         prb.build_backup_set(fake_repo, backup_root)
         victim = tmp_path / "victim"
         victim.mkdir()
         (backup_root / "backup-set-20260101T000000Z").symlink_to(victim)
         prb.prune_backup_sets(backup_root, dry_run=False)
-        assert victim.exists()  # symlink itself never followed/deleted target
+        assert victim.exists()
 
 
 def result_backup_set_dir(result, backup_root: Path) -> Path:
@@ -757,7 +760,7 @@ class TestR2Semantics:
         def reg(bsid):
             try:
                 prb.register_reference(backup_root, bsid)
-            except Exception as exc:  # noqa: BLE001
+            except (prb.BackupSetError, OSError) as exc:
                 errors.append(exc)
 
         t1 = threading.Thread(target=reg, args=(id_a,))

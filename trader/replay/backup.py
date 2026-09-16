@@ -251,6 +251,11 @@ def _overlaps(a: Path, b: Path) -> bool:
     return _is_within(a, b) or _is_within(b, a)
 
 
+def _is_int(value: object) -> bool:
+    """Strict int check: bool is an int subclass and must NOT pass."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
 def _file_identity(path: Path) -> tuple[int, int, int, int]:
     """(dev, ino, size, mtime_ns) — drift detection for TOCTOU windows."""
     stat = path.stat()
@@ -566,8 +571,17 @@ def build_backup_set(
             os.rename(second_staging, final_second)
             _fsync_dir(second_copy_root)  # type: ignore[arg-type]
             published_second = final_second
-        # ALWAYS strict-verify the published primary before returning
-        report = verify_backup_set(final_primary)
+        # ALWAYS strict-verify the published primary before returning.
+        # If it fails, remove the just-published (incomplete/invalid)
+        # directories instead of leaving an orphan non-GREEN set for
+        # operators to trip over; the error still propagates.
+        try:
+            report = verify_backup_set(final_primary)
+        except BaseException:
+            shutil.rmtree(final_primary, ignore_errors=True)
+            if published_second is not None:
+                shutil.rmtree(published_second, ignore_errors=True)
+            raise
 
         return BackupSetResult(
             backup_set_dir=final_primary,
@@ -731,10 +745,10 @@ def verify_backup_set(
         if store["quick_check"] != "ok":
             raise VerificationError(f"recorded quick_check not ok: {store['name']}")
         for num in ("size_bytes", "source_size_bytes"):
-            if not isinstance(store[num], int) or store[num] < 0:
+            if not _is_int(store[num]) or store[num] < 0:
                 raise VerificationError(f"invalid {num}: {store['name']}")
         for ver in ("sqlite_schema_version", "sqlite_user_version"):
-            if not isinstance(store[ver], int) or store[ver] < 0:
+            if not _is_int(store[ver]) or store[ver] < 0:
                 raise VerificationError(f"invalid {ver}: {store['name']}")
 
     # --- required tree set: exact, unique, present, copied -------------
@@ -761,7 +775,7 @@ def verify_backup_set(
         if manifest["mode"] == "full" and not tree["copied"]:
             raise VerificationError(f"full mode requires copied=true: {tree['name']}")
         for num in ("file_count", "total_bytes"):
-            if not isinstance(tree[num], int) or tree[num] < 0:
+            if not _is_int(tree[num]) or tree[num] < 0:
                 raise VerificationError(f"invalid {num}: {tree['name']}")
         entries = tree["entries"]
         if not isinstance(entries, list):
@@ -778,7 +792,7 @@ def verify_backup_set(
             declared_files.add(key)
             if not _SHA256_RE.match(str(entry["sha256"])):
                 raise VerificationError(f"invalid entry sha256: {key}")
-            if not isinstance(entry["size_bytes"], int) or entry["size_bytes"] < 0:
+            if not _is_int(entry["size_bytes"]) or entry["size_bytes"] < 0:
                 raise VerificationError(f"invalid entry size: {key}")
             total += int(entry["size_bytes"])
         if total != tree["total_bytes"]:
@@ -1014,11 +1028,6 @@ def unprotect_backup_set(backup_root: Path | str, backup_set_id: str) -> dict:
             registry["unprotected"].append(backup_set_id)
             _write_registry_atomic(backup_root, registry)
         return registry
-
-
-def _dir_identity(path: Path) -> tuple[int, int]:
-    stat = path.stat()
-    return (stat.st_dev, stat.st_ino)
 
 
 @dataclass

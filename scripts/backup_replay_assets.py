@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -174,8 +175,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except prb.BackupSetError as exc:
-        print(f"FAIL-CLOSED: {exc}", file=sys.stderr)
+    except (prb.BackupSetError, OSError, sqlite3.Error) as exc:
+        print(f"FAIL-CLOSED: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
 
 
