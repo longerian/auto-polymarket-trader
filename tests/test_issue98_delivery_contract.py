@@ -40,7 +40,8 @@ from trader.dual_judge_delivery import (
 from trader.research_bench import LABELS, adjudicate_silver, parse_judges
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-PROMPT = REPO_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"  # issue #142 P0-A: dual-judge delivery contract lives in the sidecar prompt
+PROMPT = REPO_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"  # issue #142 P0-A: dual-judge delivery contract lives in the sidecar prompt (Run 1)
+RUN2_PROMPT = REPO_ROOT / "openclaw" / "prompts" / "daily-review-judge-collect.md"  # issue #226 方案 B（#240）：投递契约主体迁移到 Run 2
 MANIFEST = REPO_ROOT / "openclaw" / "cron" / "cron-manifest.yaml"
 
 SECRET = "SECRET rationale text that must never leak"
@@ -385,15 +386,37 @@ def test_renderer_never_includes_rationale_even_if_in_input():
 
 
 def test_repo_prompt_contains_dual_channel_routing_contract():
-    text = PROMPT.read_text(encoding="utf-8")
-    assert POLYMARKET_CHANNEL_ID in text
-    assert EVOLVE_CHANNEL_ID in text
-    assert "任何 Discord delivery 都只能基于 validation/adjudication 后的 normalized fields 重新渲染" in text
-    assert "不 @owner" in text
-    assert "<@1124593678384631829>" in text
-    assert "零噪音规则" in text and "不向 #evolve 发送任何额外消息" in text
-    # composer is the delivery boundary
-    assert "compose_delivery" in text
+    """Issue #226 方案 B（#240 双 cron 拆分）后的双通道路由契约：
+    - judge/silver/review/error 等内容投递 → 只发 #evolve，且只能基于
+      validation/adjudication 后的 normalized fields（Run 2 prompt）
+    - #polymarket（1535132427918385212）不再是 judge 内容投递目标，
+      只作为 ops 告警路由存在于 cron manifest
+    - 投递边界 = finalize bundle（composer 渲染）+ gate_delivery.py 代码级闸门
+    """
+    run1 = "".join(PROMPT.read_text(encoding="utf-8").split())
+    run2 = "".join(RUN2_PROMPT.read_text(encoding="utf-8").split())
+
+    # 双通道：内容投递只进 #evolve（两个 run 都只认 evolve）
+    assert EVOLVE_CHANNEL_ID in run1
+    assert EVOLVE_CHANNEL_ID in run2
+    assert POLYMARKET_CHANNEL_ID not in run1  # judge 内容绝不投 #polymarket
+    assert POLYMARKET_CHANNEL_ID not in run2
+
+    # Delivery contract（Run 2 承接）：只基于 normalized fields 重渲染
+    assert "任何Discorddelivery都只能基于validation/adjudication后的normalizedfields" in run2
+    assert "不@owner" in run2
+    assert "<@1124593678384631829>" in run2
+    assert "零噪音规则" in run2
+
+    # 代码级投递边界：finalize bundle + gate 闸门取代直接 compose 调用
+    assert "finalize_dual_judge.py" in run2
+    assert "gate_delivery.py" in run2
+    assert "delivery-manifest.json" in run2
+
+    # #polymarket 通道仍存在，但只承担 ops 告警路由（manifest 侧）
+    manifest = "".join(MANIFEST.read_text(encoding="utf-8").split())
+    assert POLYMARKET_CHANNEL_ID in manifest
+    assert EVOLVE_CHANNEL_ID in manifest
 
 
 # ---------------------------------------------------------------------------
