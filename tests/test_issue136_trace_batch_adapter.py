@@ -25,7 +25,8 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = PROJECT_ROOT / "scripts" / "normalize_openclaw_trace.py"
-PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"  # issue #142 P0-A: eval steps live in the sidecar prompt
+PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"  # issue #142 P0-A: eval steps live in the sidecar prompt (Run 1)
+RUN2_PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-judge-collect.md"  # issue #226 方案 B: finalize/投递契约载体（Run 2）
 EVALS_DOC = (
     PROJECT_ROOT
     / ".agents"
@@ -323,15 +324,24 @@ def test_prompt_has_no_agent_side_raw_glob_traversal() -> None:
 
 
 def test_prompt_pins_eval_sidecar_non_fatal_contract() -> None:
+    """Issue #226 方案 B 后（#240 双 cron 拆分）：Run 1 持有 Step 5/5a/5b
+    的非致命契约（5c/human-review 已迁 Run 2）；Run 2 持有自身收尾链的
+    非 fail-closed 放松禁止。fail-closed 语义跨两个 prompt 合计不变。"""
     prompt = PROMPT.read_text(encoding="utf-8")
     flat = "".join(prompt.split())
 
     assert "evalsidecar非致命契约".replace(" ", "") in flat
-    assert "Step5/5a/5b/5c".replace(" ", "") in flat
+    assert "Step5/5a/5b".replace(" ", "") in flat
     assert "best-effort收尾链".replace(" ", "") in flat
     assert "不得中止daily-reviewrun".replace(" ", "") in flat
     assert "不得取消#polymarket最终日报投递".replace(" ", "") in flat
     assert "EvalFAIL本身是业务评估结果" in flat
+
+    # Run 2（collect + finalize + 投递）承接原 Step 5b 后半段/5c 收尾链，
+    # 同样禁止把 CLI 失败升级为 run error（非致命语义不因拆分而放松）。
+    run2_flat = "".join(RUN2_PROMPT.read_text(encoding="utf-8").split())
+    assert "exec失败不得升级为runerror" in run2_flat
+    assert "跳过后续对应步骤" in run2_flat
 
 
 # --- 9. docs mirror consistency --------------------------------------------

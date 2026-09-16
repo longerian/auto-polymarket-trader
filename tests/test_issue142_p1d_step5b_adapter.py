@@ -30,6 +30,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PREPARE = PROJECT_ROOT / "scripts" / "prepare_dual_judge.py"
 FINALIZE = PROJECT_ROOT / "scripts" / "finalize_dual_judge.py"
 PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"
+RUN2_PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-judge-collect.md"  # issue #226 方案 B（#240）：finalize/audit/投递拆到 Run 2
 
 
 def _make_db(db_path: Path) -> None:
@@ -400,34 +401,62 @@ def test_finalize_refuses_completion_without_case_hash(tmp_path: Path) -> None:
 
 
 def test_prompt_pins_prepare_finalize_clis() -> None:
-    prompt = PROMPT.read_text(encoding="utf-8")
-    assert "scripts/prepare_dual_judge.py" in prompt
-    assert "scripts/finalize_dual_judge.py" in prompt
-    assert "--plan data/research-bench/judge-plan.json" in prompt
-    # The orchestrator no longer invokes discovery inline.
-    assert "python scripts/discover_judge_cases.py --db" not in prompt
+    """Issue #226 方案 B 拆分后的 CLI 契约归属：prepare（Run 1）与
+    finalize（Run 2）分属两个 prompt，但均以 --plan 为唯一输入；编排器
+    在两个 run 中都不再 inline 调用 discovery。"""
+    run1 = PROMPT.read_text(encoding="utf-8")
+    assert "scripts/prepare_dual_judge.py" in run1
+    assert "--plan data/research-bench/judge-plan.json" in run1
+
+    run2 = RUN2_PROMPT.read_text(encoding="utf-8")
+    assert "scripts/finalize_dual_judge.py" in run2
+    assert "--plan data/research-bench/judge-plan.json" in run2
+
+    # The orchestrator no longer invokes discovery inline (either run).
+    assert "python scripts/discover_judge_cases.py --db" not in run1
+    assert "python scripts/discover_judge_cases.py --db" not in run2
 
 
 def test_prompt_forbids_jq_and_chained_exec_self_inspection() -> None:
-    prompt = PROMPT.read_text(encoding="utf-8")
-    # Issue #226 (2026-09-14): orchestrator jq-parsed judge-plan.json via a
-    # semicolon-chained exec; the failure escalated to a whole-run error and
-    # killed spawn/finalize/audit. Prompt must ban the whole class.
-    assert "禁止用 `jq`" in prompt
-    assert "禁止 jq 及任何 shell JSON 解析自查" in prompt
-    assert "只能使用 OpenClaw 的 `read` 工具逐字读取" in prompt
-    assert "禁止串链 exec 自查" in prompt
-    assert "exec 失败不得升级为 run error" in prompt
-    assert "每条 exec 只运行**单个**命令" in prompt
+    """Issue #226 (2026-09-14): orchestrator jq-parsed judge-plan.json via a
+    semicolon-chained exec; the failure escalated to a whole-run error and
+    killed spawn/finalize/audit. Both runs must ban the whole class."""
+    run1 = PROMPT.read_text(encoding="utf-8")
+    assert "禁止用 `jq`" in run1
+    assert "禁止 jq 及任何 shell JSON 解析自查" in run1
+    assert "只能使用 OpenClaw 的 `read` 工具逐字读取" in run1
+    assert "禁止串链 exec" in run1
+    assert "exec 失败不得升级为 run error" in run1
+    assert "每条 exec 只运行**单个**命令" in run1
+
+    run2 = RUN2_PROMPT.read_text(encoding="utf-8")
+    # Run 2 同源禁令（措辞适配 collect/finalize 域）：shell JSON 解析自查、
+    # 串链 exec、失败升级全禁止。
+    assert "禁止 jq 及任何 shell JSON 解析自查" in run2
+    assert "只能用 OpenClaw 的" in run2 and "`read` 工具" in run2
+    assert "禁止经 exec 间接读取或解析" in run2
+    assert "禁止串链 exec" in run2
+    assert "每条 exec 只运行**单个**命令" in run2
+    assert "exec 失败不得升级为 run error" in run2
 
 
 def test_prompt_forbids_ad_hoc_orchestration() -> None:
-    prompt = PROMPT.read_text(encoding="utf-8")
+    """D4 wording: python -c, heredoc, ls|grep, shell reimplementation.
+
+    Issue #226 方案 B 拆分后，原句“禁止用 shell 重实现
+    discovery/materialization/adjudication”按失败域拆为两半：Run 1 禁
+    discovery/materialization（prepare+spawn），Run 2 禁
+    collection/adjudication（collect+finalize）——合计语义不变，不放松。"""
+    run1 = PROMPT.read_text(encoding="utf-8")
     # D4 wording: python -c, heredoc, ls|grep, shell reimplementation.
-    assert "禁止 `python -c`" in prompt
-    assert "heredoc" in prompt
-    assert "ls|grep" in prompt
-    assert "禁止用 shell 重实现 discovery/materialization/adjudication" in prompt
+    assert "禁止 `python -c`" in run1
+    assert "heredoc" in run1
+    assert "ls|grep" in run1
+    assert "禁止用 shell 重实现 discovery/materialization" in run1
+
+    run2 = RUN2_PROMPT.read_text(encoding="utf-8")
+    assert "禁止 `python -c`" in run2
+    assert "禁止用 shell 重实现 collection/adjudication" in run2
 
 
 def test_prompt_keeps_b2_inline_attachment_contract() -> None:

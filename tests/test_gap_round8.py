@@ -198,10 +198,15 @@ class TestGap2CompletionStateInvariant:
         assert "case-stale" in pending_ids  # must be retried
 
     def test_daily_review_has_mark_completed_step(self):
-        """Daily-review prompt wires mark_case_completed after persistence."""
-        prompt = Path(__file__).resolve().parent.parent / "openclaw/prompts/daily-review-sidecar.md"
-        content = prompt.read_text(encoding="utf-8")
-        assert "mark_case_completed" in content or "完成标记" in content
+        """Daily-review prompt wires mark_case_completed after persistence.
+
+        Issue #226 方案 B（#240 双 cron 拆分）后，mark_case_completed 由
+        finalize 适配器调用，契约载体迁移到 Run 2（judge-collect）prompt。
+        Run 1（daily-review-sidecar）只做 prepare+spawn，不再持有该标记。
+        """
+        prompts_dir = Path(__file__).resolve().parent.parent / "openclaw/prompts"
+        run2 = (prompts_dir / "daily-review-judge-collect.md").read_text(encoding="utf-8")
+        assert "mark_case_completed" in run2 or "完成标记" in run2
 
 
 # ===========================================================================

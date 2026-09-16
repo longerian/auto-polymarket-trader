@@ -28,6 +28,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 CORE_PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review.md"
 SIDECAR_PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"
+RUN2_PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-judge-collect.md"  # issue #226 方案 B（#240）：Step 5b 后半段（finalize/audit/投递）拆到 Run 2
 MANIFEST = PROJECT_ROOT / "openclaw" / "cron" / "cron-manifest.yaml"
 AUTOMATION_DOC = PROJECT_ROOT / "docs" / "automation.md"
 
@@ -80,16 +81,24 @@ def test_core_report_format_no_longer_contains_eval_section() -> None:
 # ---------------------------------------------------------------------------
 
 def test_sidecar_prompt_owns_eval_steps() -> None:
-    sidecar = _read(SIDECAR_PROMPT)
+    """Issue #226 方案 B 拆分后 eval 步骤的契约归属：Run 1（sidecar）持有
+    eval/trace/prepare+spawn；mark_case_completed 由 finalize 适配器调用，
+    契约迁移到 Run 2（judge-collect）。两个 prompt 合计覆盖原有标记。"""
+    run1 = _read(SIDECAR_PROMPT)
     for marker in (
         "run_continuous_eval.py",
         "normalize_openclaw_trace.py",
         "discover_judge_cases.py",
         "polymarket-judge-a",
         "polymarket-judge-b",
+    ):
+        assert marker in run1, f"Run 1 (sidecar) prompt missing eval marker: {marker}"
+    run2 = _read(RUN2_PROMPT)
+    for marker in (
+        "finalize_dual_judge.py",
         "mark_case_completed",
     ):
-        assert marker in sidecar, f"sidecar prompt missing eval marker: {marker}"
+        assert marker in run2, f"Run 2 (judge-collect) prompt missing eval marker: {marker}"
 
 
 def test_sidecar_prompt_cannot_write_finalized_daily_report() -> None:
@@ -108,12 +117,21 @@ def test_sidecar_prompt_cannot_write_finalized_daily_report() -> None:
 
 
 def test_sidecar_keeps_delivery_clean_contracts() -> None:
-    """#98/#136 delivery contracts survive the migration verbatim."""
-    sidecar = _read(SIDECAR_PROMPT)
-    assert "1536535757907566652" in sidecar  # #evolve
-    assert "normalized fields" in sidecar
-    assert "零噪音规则" in sidecar
-    assert "<@1124593678384631829>" in sidecar  # human-review @owner
+    """#98/#136 delivery contracts survive the migration verbatim.
+
+    Issue #226 方案 B 拆分后，投递清洗契约（normalized fields、@owner
+    human-review、零噪音）的载体是 Run 2（judge-collect）prompt；Run 1
+    保留 evolve 投递目标与零噪音 NO_REPLY。
+    """
+    run1 = _read(SIDECAR_PROMPT)
+    assert "1536535757907566652" in run1  # #evolve
+    assert "零噪音规则" in run1
+
+    run2 = _read(RUN2_PROMPT)
+    assert "1536535757907566652" in run2  # #evolve（逐条投递目标）
+    assert "normalized fields" in run2
+    assert "零噪音规则" in run2
+    assert "<@1124593678384631829>" in run2  # human-review @owner
 
 
 # ---------------------------------------------------------------------------
