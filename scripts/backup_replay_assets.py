@@ -55,18 +55,21 @@ def _cmd_backup(args: argparse.Namespace) -> int:
         second_copy_root=args.second_copy,
         copy_trees=not args.manifest_only,
     )
+    # verify BEFORE printing success (R1 P2 fix)
+    report = prb.verify_backup_set(result.backup_set_dir)
     print(json.dumps({
         "backup_set_id": result.manifest["backup_set_id"],
         "backup_set_dir": str(result.backup_set_dir),
+        "second_copy": (
+            str(result.second_copy_dir) if result.second_copy_dir else None
+        ),
         "stores": [s.name for s in result.stores],
         "trees": [
             {"name": t.name, "exists": t.exists, "files": t.file_count}
             for t in result.trees
         ],
-        "second_copy": result.manifest.get("second_copy"),
+        "verify": report,
     }, indent=2))
-    report = prb.verify_backup_set(result.backup_set_dir)
-    print("verify:", json.dumps(report))
     return 0
 
 

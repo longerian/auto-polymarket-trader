@@ -1,7 +1,9 @@
 """Issue #236 PR-B tests: backup set, verify, restore rehearsal, retention.
 
 Hermetic: everything runs inside autouse tmp dirs; no live repo data
-is touched; source DBs are created per-test.
+is touched; source DBs are created per-test. Includes adversarial
+tests for the R1 review blockers (path injection, incomplete-set
+GREEN, second-copy atomicity, restore isolation, root overlap).
 """
 
 from __future__ import annotations
@@ -34,7 +36,6 @@ def _make_db(path: Path, rows: int = 3) -> None:
 
 @pytest.fixture(autouse=True)
 def _isolation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # Belt and braces: refuse to operate on the real repo from tests.
     monkeypatch.chdir(tmp_path)
 
 
@@ -62,6 +63,18 @@ def backup_root(tmp_path: Path) -> Path:
     return d
 
 
+def _rewrite_manifest(bs_dir: Path, mutate) -> None:
+    """Load, mutate, recompute digest, rewrite (test tamper helper)."""
+    path = bs_dir / prb.BACKUP_SET_MANIFEST_NAME
+    data = json.loads(path.read_text())
+    mutate(data)
+    data["manifest_digest"] = prb.compute_manifest_digest(data)
+    if isinstance(data.get("second_copy"), dict):
+        data["second_copy"]["manifest_sha256"] = data["manifest_digest"]
+        data["manifest_digest"] = prb.compute_manifest_digest(data)
+    path.write_text(json.dumps(data, sort_keys=True) + "\n")
+
+
 # ---------------------------------------------------------------------------
 # Backup set construction
 # ---------------------------------------------------------------------------
@@ -76,14 +89,11 @@ class TestBuildBackupSet:
         for store in result.stores:
             assert store.quick_check == "ok"
             assert len(store.sha256) == 64
+            assert store.sqlite_schema_version >= 0
             snap = result.backup_set_dir / "stores" / Path(store.source_rel).name
-            assert snap.is_file()
-            assert snap.stat().st_size > 0
-            # snapshot is a real, queryable SQLite db
             conn = sqlite3.connect(f"file:{snap}?mode=ro", uri=True)
             try:
-                n = conn.execute("SELECT COUNT(*) FROM t").fetchone()[0]
-                assert n == 3
+                assert conn.execute("SELECT COUNT(*) FROM t").fetchone()[0] == 3
             finally:
                 conn.close()
 
@@ -94,11 +104,25 @@ class TestBuildBackupSet:
         with pytest.raises(prb.BackupSetError, match="sqlite store missing"):
             prb.build_backup_set(fake_repo, backup_root)
 
-    def test_backup_root_inside_data_root_rejected(
+    def test_backup_root_inside_repo_rejected(
         self, fake_repo: Path
     ) -> None:
-        with pytest.raises(prb.BackupSetError, match="outside the live data root"):
-            prb.build_backup_set(fake_repo, fake_repo / "data" / "backups")
+        with pytest.raises(prb.BackupSetError, match="overlap the repo"):
+            prb.build_backup_set(fake_repo, fake_repo / "backups")
+
+    def test_backup_root_inside_collected_tree_rejected(
+        self, fake_repo: Path, tmp_path: Path
+    ) -> None:
+        runs = fake_repo / "runs"
+        runs.mkdir()
+        with pytest.raises(prb.BackupSetError, match="overlap"):
+            prb.build_backup_set(fake_repo, runs / "backups")
+
+    def test_backup_root_containing_repo_rejected(
+        self, fake_repo: Path, tmp_path: Path
+    ) -> None:
+        with pytest.raises(prb.BackupSetError, match="overlap"):
+            prb.build_backup_set(fake_repo, fake_repo.parent)
 
     def test_manifest_is_write_once(
         self, fake_repo: Path, backup_root: Path
@@ -111,7 +135,6 @@ class TestBuildBackupSet:
     def test_manifest_records_absent_trees_honestly(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
-        # runs/ and eval dirs do not exist in the fake repo
         result = prb.build_backup_set(fake_repo, backup_root)
         by_name = {t.name: t for t in result.trees}
         assert by_name["runs"].exists is False
@@ -130,25 +153,103 @@ class TestBuildBackupSet:
         assert raw.is_file()
         assert raw.read_text() == '{"ok": true}'
 
-    def test_second_copy_created_and_verified(
-        self, fake_repo: Path, backup_root: Path, tmp_path: Path
-    ) -> None:
-        second = tmp_path / "second-copy"
-        result = prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
-        assert result.manifest["second_copy"] is not None
-        copied = Path(result.manifest["second_copy"])
-        report = prb.verify_backup_set(copied)
-        assert report["status"] == "ok"
-
     def test_schema_version_in_manifest(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
         result = prb.build_backup_set(fake_repo, backup_root)
-        assert result.manifest["schema_version"] == prb.BACKUP_SET_SCHEMA_VERSION
+        assert (
+            result.manifest["schema_version"] == prb.BACKUP_SET_SCHEMA_VERSION
+        )
+
+    def test_no_staging_left_behind_on_failure(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        (fake_repo / "data" / "football" / "football.db").unlink()
+        with pytest.raises(prb.BackupSetError):
+            prb.build_backup_set(fake_repo, backup_root)
+        assert not any(
+            c.name.startswith(".staging-") for c in backup_root.iterdir()
+        )
 
 
 # ---------------------------------------------------------------------------
-# Verification (fail-closed)
+# Second copy (R1 P1: atomic state, group GREEN)
+# ---------------------------------------------------------------------------
+
+
+class TestSecondCopy:
+    def test_second_copy_created_and_bound(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        second = tmp_path / "second-copy"
+        result = prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        assert result.second_copy_dir is not None
+        copied = result.second_copy_dir
+        assert copied.is_dir()
+        binding = result.manifest["second_copy"]
+        assert binding["verified"] is True
+        assert binding["manifest_sha256"] == result.manifest["manifest_digest"]
+        # persisted manifest binds the second copy (not the in-memory copy)
+        persisted = json.loads(
+            (result.backup_set_dir / prb.BACKUP_SET_MANIFEST_NAME).read_text()
+        )
+        assert persisted["second_copy"]["dir"] == str(copied)
+
+    def test_primary_verify_checks_second_copy(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        second = tmp_path / "second-copy"
+        result = prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        report = prb.verify_backup_set(result.backup_set_dir)
+        assert report["status"] == "ok"
+
+    def test_missing_second_copy_fails_primary_verify(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        second = tmp_path / "second-copy"
+        result = prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        import shutil as _sh
+
+        _sh.rmtree(result.second_copy_dir)
+        with pytest.raises(prb.VerificationError, match="second copy missing"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_tampered_second_copy_fails_primary_verify(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        second = tmp_path / "second-copy"
+        result = prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        f = next(
+            (result.second_copy_dir / "files" / "data/football/raw").rglob("*.json")
+        )
+        f.write_text("tampered")
+        with pytest.raises(prb.VerificationError, match="hash mismatch"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_overlapping_roots_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        with pytest.raises(prb.BackupSetError, match="must not overlap"):
+            prb.build_backup_set(
+                fake_repo, backup_root, second_copy_root=backup_root
+            )
+        nested = backup_root / "nested"
+        with pytest.raises(prb.BackupSetError, match="must not overlap"):
+            prb.build_backup_set(
+                fake_repo, backup_root, second_copy_root=nested
+            )
+
+    def test_second_copy_inside_repo_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        with pytest.raises(prb.BackupSetError, match="overlap"):
+            prb.build_backup_set(
+                fake_repo, backup_root, second_copy_root=fake_repo / "second"
+            )
+
+
+# ---------------------------------------------------------------------------
+# Verification (strict, fail-closed)
 # ---------------------------------------------------------------------------
 
 
@@ -165,7 +266,9 @@ class TestVerifyBackupSet:
         result = prb.build_backup_set(fake_repo, backup_root)
         snap = result.backup_set_dir / "stores" / "trader.db"
         snap.write_bytes(snap.read_bytes() + b"\x00tamper")
-        with pytest.raises(prb.VerificationError, match="hash mismatch|quick_check"):
+        with pytest.raises(
+            prb.VerificationError, match="hash mismatch|quick_check"
+        ):
             prb.verify_backup_set(result.backup_set_dir)
 
     def test_missing_file_detected(
@@ -193,7 +296,99 @@ class TestVerifyBackupSet:
     ) -> None:
         result = prb.build_backup_set(fake_repo, backup_root)
         (result.backup_set_dir / prb.BACKUP_SET_MANIFEST_NAME).unlink()
-        with pytest.raises(prb.VerificationError, match="missing manifest"):
+        with pytest.raises(prb.VerificationError, match="manifest"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_manifest_field_tamper_detected_by_digest(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        path = result.backup_set_dir / prb.BACKUP_SET_MANIFEST_NAME
+        data = json.loads(path.read_text())
+        data["stores"][0]["sha256"] = "0" * 64  # tamper WITHOUT digest fix
+        path.write_text(json.dumps(data, sort_keys=True) + "\n")
+        with pytest.raises(prb.VerificationError, match="manifest_digest mismatch"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_empty_stores_rejected_even_with_valid_digest(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(result.backup_set_dir, lambda d: d.__setitem__("stores", []))
+        with pytest.raises(prb.VerificationError, match="stores missing/empty"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_removed_required_store_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["stores"].pop(0),
+        )
+        with pytest.raises(prb.VerificationError, match="required store set mismatch"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_removed_required_tree_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["file_trees"].pop(0),
+        )
+        with pytest.raises(prb.VerificationError, match="required tree set mismatch"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_rel_path_traversal_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["stores"][0].__setitem__(
+                "backup_rel", "../../etc/passwd"
+            ),
+        )
+        with pytest.raises(prb.VerificationError, match="non-canonical rel path"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_unknown_manifest_key_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d.__setitem__("evil", True),
+        )
+        with pytest.raises(prb.VerificationError, match="unknown keys"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_file_count_mismatch_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["file_trees"][0].__setitem__("file_count", 99),
+        )
+        with pytest.raises(prb.VerificationError, match="file_count mismatch"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_inventory_only_mode_never_green(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root, copy_trees=False)
+        report = prb.verify_backup_set(result.backup_set_dir)
+        assert report["status"] == "inventory_only"
+        assert not (result.backup_set_dir / "files").exists()
+
+    def test_symlink_inside_backup_set_detected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        (result.backup_set_dir / "stores" / "link.db").symlink_to("/etc/passwd")
+        with pytest.raises(prb.VerificationError, match="symlinks present"):
             prb.verify_backup_set(result.backup_set_dir)
 
 
@@ -214,13 +409,14 @@ class TestRestoreRehearsal:
         assert report["status"] == "ok"
         assert report["stores_restored"] == 3
         assert report["files_restored"] >= 3
-        # restored DB is queryable
         snap = target / "stores" / "trader.db"
         conn = sqlite3.connect(f"file:{snap}?mode=ro", uri=True)
         try:
             assert conn.execute("SELECT COUNT(*) FROM t").fetchone()[0] == 3
         finally:
             conn.close()
+        # the restored copy carries the manifest and verifies standalone
+        assert (target / prb.BACKUP_SET_MANIFEST_NAME).is_file()
 
     def test_rehearsal_refuses_target_inside_repo(
         self, fake_repo: Path, backup_root: Path
@@ -241,7 +437,31 @@ class TestRestoreRehearsal:
         with pytest.raises(prb.RestorePathError, match="not empty"):
             prb.restore_rehearsal(result.backup_set_dir, target, repo_root=fake_repo)
 
-    def test_rehearsal_detects_tampered_source(
+    def test_rehearsal_refuses_symlink_component_target(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        real = tmp_path / "real-dir"
+        real.mkdir()
+        link = tmp_path / "link-dir"
+        link.symlink_to(real)
+        with pytest.raises(prb.RestorePathError, match="symlink component"):
+            prb.restore_rehearsal(
+                result.backup_set_dir, link / "inner", repo_root=fake_repo
+            )
+
+    def test_rehearsal_refuses_target_overlapping_backup_set(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        with pytest.raises(prb.RestorePathError, match="overlap"):
+            prb.restore_rehearsal(
+                result.backup_set_dir,
+                result.backup_set_dir / "inner",
+                repo_root=fake_repo,
+            )
+
+    def test_rehearsal_verifies_before_any_write(
         self, fake_repo: Path, backup_root: Path, tmp_path: Path
     ) -> None:
         result = prb.build_backup_set(fake_repo, backup_root)
@@ -250,76 +470,114 @@ class TestRestoreRehearsal:
             / "files" / "data/football/raw" / "provider-a" / "p1.json"
         )
         f.write_text("tampered")
-        with pytest.raises(prb.VerificationError, match="hash mismatch"):
-            prb.restore_rehearsal(
-                result.backup_set_dir, tmp_path / "t", repo_root=fake_repo
-            )
+        target = tmp_path / "must-not-exist"
+        with pytest.raises(prb.VerificationError):
+            prb.restore_rehearsal(result.backup_set_dir, target, repo_root=fake_repo)
+        assert not target.exists()
 
 
 # ---------------------------------------------------------------------------
-# Retention / reference safety
+# Retention / reference safety (R1 P0)
 # ---------------------------------------------------------------------------
 
 
 class TestRetention:
-    def _unprotected(self, fake_repo: Path, backup_root: Path) -> Path:
-        # build, then flip protected off in the manifest (operator action)
-        result = prb.build_backup_set(fake_repo, backup_root)
-        manifest_path = result.backup_set_dir / prb.BACKUP_SET_MANIFEST_NAME
-        data = json.loads(manifest_path.read_text())
-        data["retention"]["protected"] = False
-        manifest_path.write_text(json.dumps(data, sort_keys=True) + "\n")
-        return result.backup_set_dir
-
-    def test_protected_set_never_pruned(
+    def test_default_protected_never_pruned(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
-        prb.build_backup_set(fake_repo, backup_root)  # protected by default
-        report = prb.prune_backup_sets(backup_root)
-        assert report["would_delete"] == []
+        prb.build_backup_set(fake_repo, backup_root)
+        report = prb.prune_backup_sets(backup_root, dry_run=False)
+        assert report["deleted"] == []
 
     def test_unprotected_unreferenced_pruned_with_apply(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
-        bs_dir = self._unprotected(fake_repo, backup_root)
+        result = prb.build_backup_set(fake_repo, backup_root)
+        prb.unprotect_backup_set(backup_root, result.manifest["backup_set_id"])
         report = prb.prune_backup_sets(backup_root, dry_run=False)
-        assert not bs_dir.exists()
-        assert report["deleted"] == [bs_dir.name]
+        assert not result.backup_set_dir.exists()
+        assert report["deleted"] == [result.backup_set_dir.name]
 
     def test_referenced_set_never_pruned(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
-        bs_dir = self._unprotected(fake_repo, backup_root)
-        prb.register_reference(backup_root, bs_dir.name)
+        result = prb.build_backup_set(fake_repo, backup_root)
+        bsid = result.manifest["backup_set_id"]
+        prb.unprotect_backup_set(backup_root, bsid)
+        prb.register_reference(backup_root, bsid)
         report = prb.prune_backup_sets(backup_root, dry_run=False)
-        assert bs_dir.exists()
+        assert result.backup_set_dir.exists()
         assert report["deleted"] == []
 
     def test_keep_ids_protect(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
-        bs_dir = self._unprotected(fake_repo, backup_root)
-        prb.prune_backup_sets(
-            backup_root, keep_ids=(bs_dir.name,), dry_run=False
-        )
-        assert bs_dir.exists()
+        result = prb.build_backup_set(fake_repo, backup_root)
+        bsid = result.manifest["backup_set_id"]
+        prb.unprotect_backup_set(backup_root, bsid)
+        prb.prune_backup_sets(backup_root, keep_ids=(bsid,), dry_run=False)
+        assert result.backup_set_dir.exists()
 
     def test_manifestless_dir_blocks_all_pruning(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
-        bs_dir = self._unprotected(fake_repo, backup_root)
-        (bs_dir / prb.BACKUP_SET_MANIFEST_NAME).unlink()
+        result = prb.build_backup_set(fake_repo, backup_root)
+        bsid = result.manifest["backup_set_id"]
+        prb.unprotect_backup_set(backup_root, bsid)
+        (result.backup_set_dir / prb.BACKUP_SET_MANIFEST_NAME).unlink()
         with pytest.raises(prb.RetentionSafetyError, match="refusing to prune"):
             prb.prune_backup_sets(backup_root, dry_run=False)
 
+    def test_manifest_id_dirname_mismatch_blocks_pruning(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        # directory A's manifest claims another (protected) set's id:
+        # must abort, never delete B via A's manifest string
+        result_a = prb.build_backup_set(fake_repo, backup_root)
+        result_b = prb.build_backup_set(fake_repo, backup_root)
+        bsid_b = result_b.manifest["backup_set_id"]
+        prb.unprotect_backup_set(backup_root, result_a.manifest["backup_set_id"])
+        _rewrite_manifest(
+            result_a.backup_set_dir,
+            lambda d: d.__setitem__("backup_set_id", bsid_b),
+        )
+        with pytest.raises(prb.RetentionSafetyError, match="!= *directory name"):
+            prb.prune_backup_sets(backup_root, dry_run=False)
+        assert result_b.backup_set_dir.exists()
+
+    def test_dotdot_id_never_valid(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result_backup_set_dir(result, backup_root),
+            lambda d: d.__setitem__("backup_set_id", ".."),
+        )
+        with pytest.raises(prb.VerificationError, match="invalid backup_set_id"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_prune_ignores_symlink_dirs(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        prb.build_backup_set(fake_repo, backup_root)
+        victim = tmp_path / "victim"
+        victim.mkdir()
+        (backup_root / "backup-set-20260101T000000Z").symlink_to(victim)
+        prb.prune_backup_sets(backup_root, dry_run=False)
+        assert victim.exists()  # symlink itself never followed/deleted target
+
+
+def result_backup_set_dir(result, backup_root: Path) -> Path:
+    return result.backup_set_dir
+
 
 # ---------------------------------------------------------------------------
-# Symlink safety
+# Symlink handling in source trees
 # ---------------------------------------------------------------------------
 
 
 class TestSymlinkSafety:
-    def test_symlink_in_tree_skipped_not_followed(
+    def test_source_symlink_recorded_and_degrades(
         self, fake_repo: Path, backup_root: Path, tmp_path: Path
     ) -> None:
         secret = tmp_path / "secret.txt"
@@ -335,8 +593,14 @@ class TestSymlinkSafety:
         by_name = {t.name: t for t in result.trees}
         entry_paths = {e["rel_path"] for e in by_name["data/football/raw"].entries}
         assert "evil-link" not in entry_paths
+        # explicit recording + degraded (never silent, never GREEN)
+        assert "provider-a/evil-link" in (
+            by_name["data/football/raw"].skipped_symlinks
+        )
+        report = prb.verify_backup_set(result.backup_set_dir)
+        assert report["status"] == "degraded"
 
-    def test_symlink_hash_refused(self, tmp_path: Path) -> None:  # noqa: E501
+    def test_symlink_hash_refused(self, tmp_path: Path) -> None:
         target = tmp_path / "real"
         target.write_text("x")
         link = tmp_path / "link"
@@ -359,14 +623,18 @@ class TestCLI:
     ) -> None:
         import subprocess
 
-        env_backup_root = tmp_path / "cli-backups"
+        cli_backups = tmp_path / "cli-backups"
         proc = subprocess.run(
-            [sys.executable, self._script(), "backup",
-             "--repo-root", str(fake_repo), "--backup-root", str(env_backup_root)],
+            [
+                sys.executable, self._script(), "backup",
+                "--repo-root", str(fake_repo),
+                "--backup-root", str(cli_backups),
+            ],
             capture_output=True, text=True,
         )
         assert proc.returncode == 0, proc.stderr
         payload, _ = json.JSONDecoder().raw_decode(proc.stdout)
+        assert payload["verify"]["status"] == "ok"
         bs_dir = Path(payload["backup_set_dir"])
 
         proc = subprocess.run(
@@ -377,9 +645,11 @@ class TestCLI:
         assert json.loads(proc.stdout)["status"] == "ok"
 
         proc = subprocess.run(
-            [sys.executable, self._script(), "restore-rehearsal",
-             "--repo-root", str(fake_repo), "--backup-set", str(bs_dir),
-             "--target", str(tmp_path / "cli-restore")],
+            [
+                sys.executable, self._script(), "restore-rehearsal",
+                "--repo-root", str(fake_repo), "--backup-set", str(bs_dir),
+                "--target", str(tmp_path / "cli-restore"),
+            ],
             capture_output=True, text=True,
         )
         assert proc.returncode == 0, proc.stderr
@@ -394,8 +664,10 @@ class TestCLI:
         snap = result.backup_set_dir / "stores" / "trader.db"
         snap.write_bytes(snap.read_bytes() + b"x")
         proc = subprocess.run(
-            [sys.executable, self._script(), "verify",
-             "--backup-set", str(result.backup_set_dir)],
+            [
+                sys.executable, self._script(), "verify",
+                "--backup-set", str(result.backup_set_dir),
+            ],
             capture_output=True, text=True,
         )
         assert proc.returncode == 1
@@ -406,7 +678,7 @@ class TestCLI:
     ) -> None:
         import subprocess
 
-        prb.build_backup_set(fake_repo, backup_root)  # protected
+        prb.build_backup_set(fake_repo, backup_root)
         proc = subprocess.run(
             [
                 sys.executable, self._script(),
