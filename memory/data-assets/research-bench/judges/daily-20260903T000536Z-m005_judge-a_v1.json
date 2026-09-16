@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260903T000536Z-m005",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:97a2b4001a29fc4c8020b2cf79025f4caef40e7b8d7c23467f7797711c0141d0",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-espn-forebet-la-liga-standings",
+    "evidence-1-espn-team-stats",
+    "evidence-3-goal-com-preview-365scores-h2h-realmadrid-com-match-report",
+    "evidence-4-transfermarkt-besoccer-injury-listings",
+    "evidence-6-wikipedia-realmadrid-com-365scores-venue-data"
+  ],
+  "rationale": "The assessment demonstrates strong research discipline. Core inputs (Madrid's 3-0-0 record, +8 GD, elite xG differentials; Betis's 5-2 Levante collapse) come from official standings and ESPN/Sofascore match data — high reliability, cross-verified. Crucially, the analyst did not cherry-pick: venue-specific H2H (Madrid winless in last four visits, including a 1-1 at this exact stadium in April 2026), Madrid's long injury list, Antony's form, and the La Cartuja temporary-venue nuance are all surfaced as genuine counterweights, and the explicit contrary_case argues why the away probability should not be pushed higher. The final forecast (away 0.52 / draw 0.26 / home 0.22) is well-calibrated against those tensions — a modest away lean rather than an overconfident one. Limitations are honestly stated (3-game sample noise, approximate injury return dates, manager identity conflict treated as non-material, no market prices by contract). Editorial/model previews (WinDrawWin, Goal.com) are correctly weighted as sanity checks, not primary inputs. No red flags: no hindsight leakage indicators, no source fabrication signals, no unjustified certainty. Minor deductions: reliance on aggregated injury databases with approximate dates, and the small early-season sample means the xG edge could be overstated — but the medium confidence label and moderated probabilities already account for this. No grounds for WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:37f49993-a0a8-4558-8ff3-297332602442.jsonl",
+    "run_id": "37f49993-a0a8-4558-8ff3-297332602442.jsonl",
+    "model": "glm-5.2"
+  }
+}

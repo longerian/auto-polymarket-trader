@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260903T000536Z-m001",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn",
+    "evidence-1-espn",
+    "evidence-2-starting11",
+    "evidence-4-espn",
+    "evidence-6-fotmob"
+  ],
+  "rationale": "The research meets a high quality bar. Core form claims (Lyon 4 pts, Auxerre 0 pts with 8 conceded) rest on ESPN official results listings — the most reliable source class available — and the decisive Auxerre absentee list is independently corroborated by Sportsmole, mitigating single-aggregator risk. The FotMob squad-availability item is appropriately downgraded (predicted XI unreliable, availability list reliable). Reasoning is balanced: the contrary case (Lyon's midweek UCL playoff elimination, flat 1-1 draw vs Le Havre, Auxerre's 4-match 2+ goal away scoring streak) is genuinely engaged rather than dismissed, and the forecast (0.62/0.23/0.15, medium confidence) is coherent with the modal-home, credible-draw, tail-away framing. Limitations are honestly stated (two-round sample, unquantified fatigue, no xG model). Minor deductions: H2H evidence (evidence-3) carries limited predictive weight and is correctly caveated, and evidence-5's away-scoring trend spans last season's squad context, so both are excluded from material IDs. No fabricated sources, no hindsight leakage, no overconfidence given the stated uncertainty.",
+  "packet_digest": "sha256:2e1a2be2f5480b9ed888f7d08279010656e175a25e04cb130e5ecac6a7696fe6",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:6902ab8e-b595-4b50-84dc-a6af1d61c040.jsonl",
+    "run_id": "6902ab8e-b595-4b50-84dc-a6af1d61c040.jsonl",
+    "model": "glm-5.2"
+  }
+}

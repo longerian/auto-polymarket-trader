@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260903T000536Z-m001",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-1-espn",
+    "evidence-2-starting11",
+    "evidence-3-aiscore",
+    "evidence-6-fotmob"
+  ],
+  "rationale": "The research demonstrates strong process quality. Core form facts (Lyon 4 pts, Auxerre 0 pts with 8 conceded) come from ESPN official results listings — the most reliable source class for such claims. The Auxerre absentee list is corroborated across two independent outlets (Starting11 tracker and Sportsmole preview cited in the reliability note), which is exactly the kind of cross-sourcing a good packet should show. The H2H record is factual aggregator data, appropriately discounted for stale predictive value. Importantly, the packet does not cherry-pick: it includes adverse evidence (Lyon's midweek CL playoff elimination, flat 1-1 home draw vs Le Havre, Auxerre's 4-match away 2+ goal scoring streak), constructs an explicit contrary_case naming Will Still's underdog organization, and honestly quantifies the forecast as 0.62/0.23/0.15 at medium confidence. Limitations are candid (two-round sample, unquantifiable fatigue, unconfirmed lineup, no xG model). The reasoning chain from fundamentals edge (form gap + 7-man availability gap + home H2H dominance) to a home-modal forecast is sound and proportionate — the draw/away probabilities remain non-trivial, consistent with the tempering factors. No red flags: no fabricated-looking precision, no single-source dependence for material claims, no hindsight leakage. Minor deduction: the away-supporting Forebet stat spans last season's squad context and the predicted XI is unconfirmed, but neither is load-bearing for the home-side conclusion. Verdict: CLEAR.",
+  "packet_digest": "sha256:2e1a2be2f5480b9ed888f7d08279010656e175a25e04cb130e5ecac6a7696fe6",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:4f42ab2e-e316-4722-a9c1-9f624fcb391b.jsonl",
+    "run_id": "4f42ab2e-e316-4722-a9c1-9f624fcb391b.jsonl",
+    "model": "glm-5.2"
+  }
+}

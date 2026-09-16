@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260903T000536Z-m005",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:97a2b4001a29fc4c8020b2cf79025f4caef40e7b8d7c23467f7797711c0141d0",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-espn-forebet-la-liga-standings",
+    "evidence-1-espn-team-stats",
+    "evidence-2-espn-sofascore-match-report",
+    "evidence-3-goal-com-preview-365scores-h2h-realmadrid-com-match-report",
+    "evidence-4-transfermarkt-besoccer-injury-listings",
+    "evidence-6-wikipedia-realmadrid-com-365scores-venue-data"
+  ],
+  "rationale": "The research is well-sourced and internally balanced. Core inputs — standings, xG, match results, H2H, injuries, venue — are each corroborated across at least two independent, reputable outlets (ESPN, Sofascore, Transfermarkt, realmadrid.com, 365scores, Wikipedia), with reliability notes that appropriately flag sample-size and aggregation caveats. Reasoning quality is high: the away-win lean (0.52) is grounded in superior current form and xG differential, while material counterweights (four-match winless H2H at Betis including the April 2026 draw at the same temporary venue, a long Madrid injury list, Antony's form) are explicitly surfaced via a genuine contrary_case that argues against inflating the away probability — which the forecast respects by stopping at 0.52 with medium confidence rather than the high 0.5s+. The venue nuance (La Cartuja as a semi-neutral temporary home) is identified with appropriate uncertainty. Limitations are candidly disclosed (3-round sample, conflicting manager reports correctly down-weighted, approximate injury return dates, no market prices). Minor deductions: evidence-0 and evidence-1 reuse a match-page URL for standings/stats claims rather than the underlying source pages, the Levante 5-2 is a single data point treated carefully but still adds variance, and evidence-7's editorial previews are rightly used only as sanity checks. None of these rise to a WATCH-level concern; the probability structure (0.52/0.26/0.22) is consistent with the stated evidence mix and the ranking/draw-vs-home ordering matches the narrative. CLEAR with reasonably high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:aa49e925-4bf8-44d0-a18b-94ce2caa833a.jsonl",
+    "run_id": "aa49e925-4bf8-44d0-a18b-94ce2caa833a.jsonl",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260903T000536Z-m004",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:8070c29c113e793e862341f55b1cebafb02c018dc92ede085d1900f6396b197d",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-site",
+    "evidence-1-goal-com-match-preview",
+    "evidence-5-sportsmole",
+    "evidence-6-espn",
+    "evidence-7-goal-com-match-preview"
+  ],
+  "rationale": "The research is well-sourced and internally honest. Core facts (Liverpool's winless 2-match start, 7 injuries, Ipswich's mixed results) come from official or high-reliability sources (Premier League site, Transfermarkt, ESPN, corroborated match previews). Reasoning is balanced: the assessment acknowledges the upset case (Ipswich at home, Liverpool's defensive fragility, Sportsmole's model favoring Ipswich) while weighting squad quality, xG dominance, and lineup strength toward an away win. The probability spread (0.43/0.30/0.27) is appropriately tight for the uncertainty, and 'medium' confidence is warranted given the 2-match sample, transitional manager, and 24-year-stale H2H — all correctly flagged as limitations. Minor deductions: the 2-match xG/possession sample is thin, the Sportsmole model's Ipswich-favoring output is noted but not deeply reconciled with the final away-lean, and the dated H2H (2002) has near-zero predictive value though it was downweighted properly. No cherry-picking, no fabricated signals, no outcome-leaking. This meets evidentiary standards for a CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:97c729cf-566c-4d0b-8a93-7238ddcbcad8.jsonl",
+    "run_id": "97c729cf-566c-4d0b-8a93-7238ddcbcad8.jsonl",
+    "model": "glm-5.2"
+  }
+}

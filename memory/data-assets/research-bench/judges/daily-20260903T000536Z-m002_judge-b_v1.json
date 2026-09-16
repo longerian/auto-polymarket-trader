@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260903T000536Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:a1a438a66f49575fdccfceb90984144a6f3d18d14c6938e12189cf0a2f3aff7e",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-bundesliga-com",
+    "evidence-1-transfermarkt",
+    "evidence-3-fotmob"
+  ],
+  "rationale": "Core facts (Stuttgart's 1-5 loss at Bayern, Köln's 3-2 home win, Stuttgart's injury crisis) rest on reliable sources (official league table, Transfermarkt, FotMob injury data), and the assessment honestly flags early-season noise, the Bayern-result distortion, and defensive-injury uncertainty in limitations. However, two issues keep this short of CLEAR: (1) half the directional evidence (evidence-4, -6, -7) comes from betting preview sites (22Bet News, ToffeeWeb) rated only moderately reliable, and those items carry the Köln away-form and Stuttgart attacking-depth arguments; (2) the summary's 'home' lean leans materially on a cited H2H record (Stuttgart won recent meetings 3-0 and 2-0) and on the DFB-Pokal 4-0 win, but the H2H claim appears in no evidence item and thus is unsupported by the packet's sourced record. The ranking and 0.48/0.27/0.25 distribution are internally coherent with medium confidence and an acknowledged contrary case, so this is not a VETO — but the unsupported H2H anchor and reliance on betting-preview sourcing for the softer arguments warrant WATCH-level scrutiny rather than a clean pass.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:8e4ae785-a422-4a82-a1d8-a946b501a415.jsonl",
+    "run_id": "8e4ae785-a422-4a82-a1d8-a946b501a415.jsonl",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260903T000536Z-m002",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-bundesliga-com",
+    "evidence-1-transfermarkt",
+    "evidence-3-fotmob",
+    "evidence-6-toffeeweb"
+  ],
+  "rationale": "The research is well-constructed for a Matchday 2 fixture. Core facts (Stuttgart's 1-5 opening loss to Bayern, Köln's 3-2 home win over Hoffenheim, and the current table) come from highly reliable official/statistical sources (Bundesliga.com, Transfermarkt). The injury picture is cross-verified via FotMob, a strong aggregator. The reasoning explicitly acknowledges the key epistemic hazard — that a 1-5 loss to Bayern likely overstates Stuttgart's weakness — and the limitations section candidly flags the small-sample early-season problem, missing xG data, and defensive-injury uncertainty. A genuine contrary case for Köln is articulated (counter-attacking threat via El Mala, Stuttgart morale/backline risk). The home-favoring ranking with modest edge (0.48 vs 0.25/0.27) is defensible given home advantage, H2H history, and squad depth, though the H2H claim (3-0, 2-0 wins) appears only in the summary without a dedicated evidence item, and Sebulonsen is oddly listed on both teams' injury lists — minor sourcing inconsistencies, not disqualifying. Moderate-reliability betting previews (22Bet, ToffeeWeb) are used only for soft context (form, depth), appropriately downweighted. No hallucination red flags; no result leakage; confidence calibration ('medium') matches the evidence quality. Label: CLEAR.",
+  "packet_digest": "sha256:a1a438a66f49575fdccfceb90984144a6f3d18d14c6938e12189cf0a2f3aff7e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:1a38b696-6b9e-4adf-8d99-2f3df8c15e08.jsonl",
+    "run_id": "1a38b696-6b9e-4adf-8d99-2f3df8c15e08.jsonl",
+    "model": "glm-5.2"
+  }
+}

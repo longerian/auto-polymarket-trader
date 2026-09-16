@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260903T000536Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:3a85672ba4f3a4277d3c0fdf302afd8bf62b777ac204774bf408daeb208c06f8",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-2-transfermarkt-worldfootball-net",
+    "evidence-3-yahoo-sports-get-french-football-news",
+    "evidence-4-fotmob-starting11-com",
+    "evidence-0-espn-goal-com"
+  ],
+  "rationale": "Overall research quality is solid: sources are reputable (ESPN, Transfermarkt, The Athletic, Sportsmole, Yahoo/GFFN), injury and form claims are specific and cross-corroborated, and the limitations section is candid about small samples (only 2 matchdays), T-24 lineup uncertainty, and PSG's underlying dominance vs poor results. However, one material internal inconsistency lowers this from CLEAR: evidence-2 claims Monaco are 'unbeaten in their last 3 meetings with PSG' yet its own enumerated H2H list includes a 2-3 PSG UCL win (Feb 2026), and the summary repeats the 'unbeaten in last 3' framing while also stating 'PSG have not beaten Monaco in their last 3 encounters'. This overstates Monaco's H2H edge, which is one of the main pillars of the 'away/draw live' contrary case and of the below-market confidence in the away side. Additionally, evidence-1 has supports: null despite carrying meaningful signal (PSG's misfiring attack), leaving its directional weight unanchored. The core reasoning (PSG slight favorites on quality/possession/home advantage, Monaco form and defensive organization keeping it close) remains adequately supported and internally balanced, with a fair contrary_case and no veto-triggering failures — hence WATCH rather than VETO. A corrected H2H count and a directional tag on the PSG form evidence would clear this case.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:848c410b-e574-4533-8798-0402c01a302e.jsonl",
+    "run_id": "848c410b-e574-4533-8798-0402c01a302e.jsonl",
+    "model": "glm-5.2"
+  }
+}
