@@ -134,6 +134,7 @@ def write_outcomes_json(
     path: str | Path,
     fetched_at: str,
     reports: list,
+    generated_at: str | None = None,
 ) -> Path:
     """Persist per-source outcomes diagnostic JSON (issue #247).
 
@@ -141,6 +142,11 @@ def write_outcomes_json(
     ``verify_ingest_outcomes.py`` accepts (``{"fetched_at", "outcomes"}``),
     written atomically (tmp file + ``os.replace``) so the 09:50 verify
     cron never reads a half-written artifact.
+
+    ``generated_at`` (review P3) records when THIS artifact was written
+    — the verify cron prefers it over file mtime for freshness (mtime
+    is brittle: copies/rsync/checkouts can touch it without new data).
+    A failed atomic write cleans up its tmp residue (review P3).
     """
     outcomes: list[dict] = []
     for report in reports:
@@ -148,16 +154,27 @@ def write_outcomes_json(
             outcomes.append(outcome_to_json(o))
     payload = {
         "fetched_at": fetched_at,
+        "generated_at": generated_at or utc_now_iso(),
         "outcomes": outcomes,
     }
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.with_name(target.name + ".tmp")
-    tmp.write_text(
-        json.dumps(payload, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    os.replace(tmp, target)
+    try:
+        tmp.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        os.replace(tmp, target)
+    except BaseException:
+        # review P3: never leave a .tmp residue behind on a failed
+        # atomic write (a later verify run could mistake it for an
+        # artifact, and it accumulates as garbage).
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
     return target
 
 

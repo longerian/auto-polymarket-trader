@@ -319,7 +319,9 @@
     ingest（football_ingest.py，0b1d03e6）现已把 per-source outcomes
     诊断 JSON 落盘到 runs/ingest-outcomes.json（--outcomes-json 默认值，
     原子写）；本 cron 于 09:50 在生产主目录跑
-    scripts/verify_ingest_daily.py：新鲜度检查（mtime ≤6h）→ 调
+    scripts/verify_ingest_daily.py：新鲜度检查（优先 outcomes JSON 内
+    容里的 generated_at 时间戳，mtime 仅兑底，≤6h）→ 调
     verify_ingest_outcomes.py（基线 data/ingest-outcome-baseline.json，
-    首跑 GREEN 自动 --save-baseline），完整证据报告原样投递 #233 跟进线程。
+    滚动 7 天保守最大值窗口，仅 GREEN 时滚动更新；首跑 GREEN 自动
+    --save-baseline），完整证据报告原样投递 #233 跟进线程。
     绝不自行重跑 ingest / 改 baseline / 建 cron。

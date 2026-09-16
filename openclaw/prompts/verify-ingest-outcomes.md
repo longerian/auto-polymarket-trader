@@ -12,8 +12,10 @@
    ```
 
    该脚本 fail-closed：读 `runs/ingest-outcomes.json`（ingest 落盘的 per-source
-   outcomes 诊断，含新鲜度检查），调用 `scripts/verify_ingest_outcomes.py`
-   （基线 `data/ingest-outcome-baseline.json`；首跑 GREEN 会自动建基线）。
+   outcomes 诊断，新鲜度优先看内容里的 generated_at 时间戳，mtime 仅兑底），
+   调用 `scripts/verify_ingest_outcomes.py`（基线
+   `data/ingest-outcome-baseline.json`；滚动 7 天保守最大值窗口，只在 GREEN
+   时滚动更新，首跑 GREEN 自动建基线）。
    exit 0 = GREEN，1 = NOT GREEN。
 
 2. 把脚本的完整 stdout 证据报告（RUN TIMESTAMP / SOURCE OUTCOMES / CHECKS 各节）
