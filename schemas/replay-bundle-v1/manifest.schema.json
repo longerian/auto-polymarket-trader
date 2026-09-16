@@ -1,0 +1,465 @@
+{
+  "$defs": {
+    "BundleFileEntry": {
+      "additionalProperties": false,
+      "description": "One input/output file bound into the bundle manifest.",
+      "properties": {
+        "path": {
+          "description": "bundle-relative POSIX path",
+          "title": "Path",
+          "type": "string"
+        },
+        "bytes": {
+          "minimum": 0,
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "title": "BundleFileEntry",
+      "type": "object"
+    },
+    "CalibrationRef": {
+      "additionalProperties": false,
+      "description": "Exact calibration identity: version string + frozen bytes.",
+      "properties": {
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "payload_path",
+        "sha256"
+      ],
+      "title": "CalibrationRef",
+      "type": "object"
+    },
+    "CounterfactualRef": {
+      "additionalProperties": false,
+      "description": "Exact-lineage H/D/A counterfactual artifact ref.\n\nPR #237 third-round re-review P1-A: required; the payload must\ncontain exactly one row per H/D/A direction with the complete\ndecision-time numeric fields (q/bid/ask/spread/fees/edge/size),\nbound to the same market/snapshot/decision time as the forecast.",
+      "properties": {
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payload_path",
+        "sha256"
+      ],
+      "title": "CounterfactualRef",
+      "type": "object"
+    },
+    "FeatureSnapshotRef": {
+      "additionalProperties": false,
+      "properties": {
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "build_status": {
+          "enum": [
+            "ok",
+            "build_failed",
+            "partial"
+          ],
+          "title": "Build Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payload_path",
+        "sha256",
+        "build_status"
+      ],
+      "title": "FeatureSnapshotRef",
+      "type": "object"
+    },
+    "ForecastRef": {
+      "additionalProperties": false,
+      "description": "Frozen forecast row: p_raw/p_calibrated + decision-time quotes.\n\nPR #237 third-round re-review P1-A: the frozen forecast is a\n*required* artifact ref under ``outputs/``; its payload must\nparse (verified by :meth:`BundleStore.verify_bundle`) with the\ncomplete numeric field set of issue #236 — probabilities,\nq_mid/bid/ask, spread and fees.",
+      "properties": {
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "payload_path",
+        "sha256"
+      ],
+      "title": "ForecastRef",
+      "type": "object"
+    },
+    "ModelProvenance": {
+      "additionalProperties": false,
+      "description": "Issue #236 §2.1: requested/effective model, fallback, attempt,\ndispatch/session identity and the *known* sampling parameters.\n\nProvider-default sampling must be the explicit string\n``\"provider_default\"``, never ``null`` (issue #236 §2.1).\n\nFourth-round re-review P1-B: provenance is *bound* to the actual\nproducer artifacts — ``prompt_sha256`` / ``envelope_sha256`` must\nequal the sha256 of the bundle's prompt-template and\nproducer-envelope bytes (checked at manifest validation against\nthe ``files[]`` entries and re-checked against the real bytes by\n:meth:`BundleStore.verify_bundle`).",
+      "properties": {
+        "requested_model": {
+          "minLength": 1,
+          "title": "Requested Model",
+          "type": "string"
+        },
+        "effective_model": {
+          "minLength": 1,
+          "title": "Effective Model",
+          "type": "string"
+        },
+        "fallback_used": {
+          "title": "Fallback Used",
+          "type": "boolean"
+        },
+        "fallback_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fallback Reason"
+        },
+        "attempt": {
+          "minimum": 1,
+          "title": "Attempt",
+          "type": "integer"
+        },
+        "dispatch_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispatch Id"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Session Id"
+        },
+        "prompt_sha256": {
+          "description": "sha256 of the exact prompt-template bytes",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Prompt Sha256",
+          "type": "string"
+        },
+        "envelope_sha256": {
+          "description": "sha256 of the exact producer-envelope bytes",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Envelope Sha256",
+          "type": "string"
+        },
+        "sampling": {
+          "additionalProperties": true,
+          "description": "known sampling params; unknown keys must carry the explicit value 'provider_default'",
+          "title": "Sampling",
+          "type": "object"
+        }
+      },
+      "required": [
+        "requested_model",
+        "effective_model",
+        "fallback_used",
+        "attempt",
+        "prompt_sha256",
+        "envelope_sha256"
+      ],
+      "title": "ModelProvenance",
+      "type": "object"
+    },
+    "SnapshotRef": {
+      "additionalProperties": false,
+      "description": "Identity binding for a market/feature snapshot.",
+      "properties": {
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Snapshot Id"
+        },
+        "payload_path": {
+          "title": "Payload Path",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_id",
+        "payload_path",
+        "sha256"
+      ],
+      "title": "SnapshotRef",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "ReplayBundleV1 manifest (issue #236 §2.1 field list).\n\nEvery replay input the review demands as *proof* of\nFULL_STRATEGY_REPLAY — exact config, prompt template, research\nschema, strategy definition, calibration, sizing, risk/account\nsnapshot, **the frozen forecast (p_raw/p_calibrated + quotes) and\nthe exact-lineage H/D/A counterfactual artifact** — is a\nrequired, strongly typed file reference. Readiness is **not** a\nmanifest field: it is computed by :meth:`BundleStore.readiness`\nfrom the *verified and fact-checked* manifest and files (PR #237\nreview P1-2 + third-round re-review P1-A).",
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "bundle_id": {
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "lineage_key": {
+      "minLength": 1,
+      "title": "Lineage Key",
+      "type": "string"
+    },
+    "market_id": {
+      "minLength": 1,
+      "title": "Market Id",
+      "type": "string"
+    },
+    "fixture_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fixture Id"
+    },
+    "workflow_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workflow Id"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "candidate_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Key"
+    },
+    "phase": {
+      "enum": [
+        "T24",
+        "T2"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "decision_at": {
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
+      "title": "Decision At",
+      "type": "string"
+    },
+    "decision_cutoff": {
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
+      "title": "Decision Cutoff",
+      "type": "string"
+    },
+    "research_regime": {
+      "minLength": 1,
+      "title": "Research Regime",
+      "type": "string"
+    },
+    "repo_sha": {
+      "pattern": "^[0-9a-f]{40}$",
+      "title": "Repo Sha",
+      "type": "string"
+    },
+    "model_provenance": {
+      "$ref": "#/$defs/ModelProvenance"
+    },
+    "market_snapshot": {
+      "$ref": "#/$defs/SnapshotRef"
+    },
+    "forecast": {
+      "$ref": "#/$defs/ForecastRef"
+    },
+    "counterfactuals": {
+      "$ref": "#/$defs/CounterfactualRef"
+    },
+    "producer_envelope": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "prompt_template": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "research_schema": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "decision_config": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "strategy_definition": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "calibration": {
+      "$ref": "#/$defs/CalibrationRef"
+    },
+    "sizing": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "account_risk_snapshot": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "validated_research": {
+      "$ref": "#/$defs/BundleFileEntry"
+    },
+    "feature_snapshot": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FeatureSnapshotRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "retrieval_refs": {
+      "items": {
+        "$ref": "#/$defs/BundleFileEntry"
+      },
+      "title": "Retrieval Refs",
+      "type": "array"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/BundleFileEntry"
+      },
+      "minItems": 1,
+      "title": "Files",
+      "type": "array"
+    },
+    "created_at": {
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
+      "title": "Created At",
+      "type": "string"
+    },
+    "finalized_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "canonical UTC ISO-8601 (Z or +00:00)",
+      "title": "Finalized At"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "lineage_key",
+    "market_id",
+    "phase",
+    "decision_at",
+    "decision_cutoff",
+    "research_regime",
+    "repo_sha",
+    "model_provenance",
+    "market_snapshot",
+    "forecast",
+    "counterfactuals",
+    "producer_envelope",
+    "prompt_template",
+    "research_schema",
+    "decision_config",
+    "strategy_definition",
+    "calibration",
+    "sizing",
+    "account_risk_snapshot",
+    "validated_research",
+    "files",
+    "created_at"
+  ],
+  "title": "ReplayBundleManifestV1",
+  "type": "object",
+  "$id": "https://auto-polymarket-trader.local/schemas/replay-bundle-v1/manifest.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
