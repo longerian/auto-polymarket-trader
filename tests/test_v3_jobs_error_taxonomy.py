@@ -363,7 +363,7 @@ def test_boundary_cannot_be_evaded_by_root_package_from_imports():
     assert normal_names == {"dataclasses", "trader.jobs.errors"}
 
 
-V3_PACKAGES = {"compat", "domain", "jobs", "persistence"}
+V3_PACKAGES = {"application", "compat", "domain", "jobs", "persistence"}
 V2_COMPOSITION_ROOTS = {
     "cli.py",
     "operations.py",

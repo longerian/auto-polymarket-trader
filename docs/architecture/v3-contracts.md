@@ -1490,6 +1490,33 @@ READ_ONLY < OPERATIONAL < TRADING_POLICY < LIVE_CAPITAL
 Natural-language intent or a browser button never bypasses the application's
 authorization, approval snapshot, risk, preflight, or execution checks.
 
+### V3-04A product control read boundary
+
+V3-04A adds the first slice of this boundary: one transport-neutral,
+read-only, in-process application contract in
+`trader/application/product_control_read.py`. One explicitly injected
+`ProductControlReadPort` returns a single cross-resource immutable snapshot
+of the exact authoritative Candidate, DomainJob, `AgentAcceptanceReceipt`,
+and `AgentPublicationRecord` values; one deterministic
+`ProductControlReadFacade` serves candidate, job, and
+accepted-agent-activity list/get reads with fixed orderings, bounded
+deterministic pagination, a typed snapshot-pinning continuation cursor, and
+typed fail-closed secret-safe failures that never fall back on corruption
+(L-012). Every public response and read model carries the exact V1 contract
+version — including responses that report an unsupported request version;
+the candidate read model self-verifies its action against the authoritative
+projection; snapshots bind each publication to the exact receipt id and
+semantic fingerprint; and a list response's continuation cursor must bind
+the response version, resource, snapshot id, and a genuinely advancing
+offset. It exposes no job idempotency/claim capability, no
+acceptance/publication idempotency key, nonce, resolved-root/filesystem
+identity, or protocol-internal path, and derives no policy beyond the
+authoritative candidate action projector. There is no store adapter here:
+the real V3-store snapshot adapter is separately reviewable V3-04B. The
+authoritative contract, ordering/cursor/failure semantics, and acceptance
+matrix are in `v3-04a-product-control-read-plan.md`. Behavior change: yes,
+additive isolated application package; production behavior change: no.
+
 ## Compatibility projection
 
 Existing CLI command names/JSON envelopes, run artifacts, dashboard GET routes,

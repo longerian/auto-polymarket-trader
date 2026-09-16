@@ -225,7 +225,7 @@ def test_remote_unknown_projects_investigate():
     )
 
 
-V3_PACKAGES = {"compat", "domain", "persistence"}
+V3_PACKAGES = {"application", "compat", "domain", "persistence"}
 PROJECTION_MODULE = "trader.domain.candidate_actions"
 PROJECTION_NAMES = {
     "CandidateRequiredAction",
