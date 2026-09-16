@@ -2178,7 +2178,7 @@ def test_acceptance_modules_import_only_stdlib_and_v3_contracts():
 
 
 def test_no_v2_production_module_imports_the_acceptance_authority():
-    v3_packages = {"compat", "domain", "jobs", "persistence"}
+    v3_packages = {"application", "compat", "domain", "jobs", "persistence"}
     trader_root = Path(__file__).resolve().parents[1] / "trader"
     forbidden = (
         "agent_acceptance",

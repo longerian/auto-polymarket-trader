@@ -1927,7 +1927,7 @@ def test_boundary_cannot_be_evaded_by_root_package_from_imports() -> None:
     assert _import_violations("synthetic_agents.py", own_names) == []
 
 
-V3_PACKAGES = {"agents", "compat", "domain", "jobs", "persistence"}
+V3_PACKAGES = {"agents", "application", "compat", "domain", "jobs", "persistence"}
 V2_COMPOSITION_ROOTS = {
     "cli.py",
     "operations.py",

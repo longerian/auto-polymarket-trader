@@ -5283,7 +5283,7 @@ def test_publication_modules_import_only_stdlib_and_v3_contracts():
 
 
 def test_no_production_module_imports_the_publication_authority():
-    v3_packages = {"compat", "domain", "jobs", "persistence", "agents"}
+    v3_packages = {"application", "compat", "domain", "jobs", "persistence", "agents"}
     trader_root = Path(__file__).resolve().parents[1] / "trader"
     forbidden = (
         "agent_publication",
