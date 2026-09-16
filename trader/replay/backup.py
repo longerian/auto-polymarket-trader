@@ -1,37 +1,32 @@
 """Issue #236 PR-B: consistent backup set + verify + isolated restore rehearsal.
 
-Scope (issue #236 §PR-B): see module history. This revision closes the
-R1 review blockers (PR #242 review 5218107873):
+R2 review revision (PR #242, review on HEAD 90d8d1e). Closes:
 
-- P0 retention: prune targets are enumerated, pre-validated directory
-  paths — never reconstructed from manifest strings. Strict
-  ``backup_set_id == dir name`` binding, strict ID grammar, resolved
-  containment inside the backup root, symlink directories refused,
-  full fail-closed preflight before any deletion. Mutable retention
-  state lives in an atomic external registry, never in the immutable
-  manifest.
-- P1 verifier: strict manifest schema (unknown/missing/duplicate =
-  fail), exact required store/tree sets, per-file size/count/total
-  cross-checks, canonical relative path validation with symlink
-  component detection, aggregate ``manifest_digest`` over the whole
-  canonical manifest, SQLite schema_version/user_version evidence.
-  ``inventory_only`` mode never reports ``ok``.
-- P1 second copy: build runs in a staging directory; second copy is
-  created and verified *before* the final manifest is published; the
-  manifest binds the second copy's identity, manifest hash and
-  verified status (covered by the aggregate digest). A primary whose
-  second copy is missing/tampered never verifies GREEN.
-- P1 restore: full set-level verification (including the second-copy
-  binding) runs before any write; all manifest paths are validated
-  canonical; target symlink components / source-target overlap are
-  refused; the restored copy is itself set-level verified.
-- P2 roots: backup roots must not overlap the repo, the data root or
-  any collected source tree (in either direction); the CLI verifies
-  before printing success.
+- P0 retention concurrency: one cross-process lock (flock) covers
+  registry read-modify-write AND prune snapshot/preflight/delete;
+  prune candidates capture (dev, ino) identity at FIRST enumeration
+  and re-verify immediately before each anchored delete; backup-set
+  named symlinks/abnormal nodes abort the whole prune.
+- P1 GREEN semantics: required trees missing at build time fail the
+  build; full mode requires copied=true; top-level skipped_symlinks
+  must equal the union of per-tree lists; store size /
+  sqlite_schema_version / user_version are re-verified against the
+  actual snapshot; store backup_rel is unique and bound to the
+  store's canonical file name.
+- P1 source no-follow: a source tree root that is itself a symlink
+  is never followed (recorded, degrades); SQLite store symlinks are
+  rejected; per-file identity-before/after checks abort on drift.
+- P1 build always final-verifies: every successful build return has
+  passed strict verification of the published primary (and the
+  second copy when configured).
+- P2 durability/roles: manifest and registry writes are fsynced
+  (file + parent dir); a second-copy instance verifying itself no
+  longer treats itself as an external second copy.
 """
 
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
@@ -40,6 +35,7 @@ import shutil
 import sqlite3
 import tempfile
 import uuid
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
@@ -47,6 +43,7 @@ from pathlib import Path, PurePosixPath
 BACKUP_SET_SCHEMA_VERSION = "backup-set/v2"
 BACKUP_SET_MANIFEST_NAME = "backup-set.json"
 RETENTION_REGISTRY_NAME = "retention-registry.json"
+RETENTION_LOCK_NAME = ".retention-registry.lock"
 
 SQLITE_STORE_SPECS: tuple[str, ...] = (
     "trader.db",
@@ -139,29 +136,34 @@ def compute_manifest_digest(manifest: dict) -> str:
     second = stripped.get("second_copy")
     if isinstance(second, dict) and "manifest_sha256" in second:
         stripped = dict(stripped)
-        stripped["second_copy"] = {
-            **second, "manifest_sha256": None,
-        }
+        stripped["second_copy"] = {**second, "manifest_sha256": None}
     return hashlib.sha256(canonical_json(stripped)).hexdigest()
 
 
 def _utc_now() -> str:
-    # microsecond precision: two builds in the same second must never
-    # collide on the final directory name (staging rename would hit a
-    # non-empty target)
     return datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
 
 
+def _fsync_dir(path: Path) -> None:
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
 def _write_new_file(path: Path, data: bytes, *, mode: int = 0o644) -> None:
-    """Write-once publish: O_CREAT|O_EXCL|O_NOFOLLOW, never overwrite."""
+    """Write-once publish: O_CREAT|O_EXCL|O_NOFOLLOW + fsync (file+dir)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() or path.is_symlink():
         raise ManifestExistsError(f"refusing to overwrite: {path}")
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, mode)
     try:
         os.write(fd, data)
+        os.fsync(fd)
     finally:
         os.close(fd)
+    _fsync_dir(path.parent)
 
 
 def validate_backup_set_id(value: object) -> str:
@@ -171,7 +173,6 @@ def validate_backup_set_id(value: object) -> str:
 
 
 def validate_rel_path(value: object) -> str:
-    """Strict canonical relative POSIX path (no absolute/..//. parts)."""
     if not isinstance(value, str) or not value:
         raise VerificationError(f"invalid rel path: {value!r}")
     if "\\" in value or value.startswith("/"):
@@ -185,11 +186,13 @@ def validate_rel_path(value: object) -> str:
 
 
 def _path_has_symlink_component(path: Path, root: Path) -> bool:
-    """True if any existing component between root and path is a symlink."""
-    rel = path.resolve().relative_to(root.resolve()) if _is_within(path, root) else None
-    if rel is None:
-        return True
-    current = root.resolve()
+    """True if any component between root and path is a symlink.
+
+    Walks the ORIGINAL (non-resolved) components: resolve() would
+    silently launder symlink components away.
+    """
+    rel = path.relative_to(root)
+    current = root
     for part in rel.parts:
         current = current / part
         if current.is_symlink():
@@ -220,7 +223,6 @@ def _safe_walk_files(root: Path) -> list[Path]:
 
 
 def _walk_symlinks(root: Path) -> list[str]:
-    """All symlink entries under root (relative POSIX paths)."""
     found: list[str] = []
     if not root.exists():
         return found
@@ -247,6 +249,12 @@ def _is_within(path: Path, parent: Path) -> bool:
 
 def _overlaps(a: Path, b: Path) -> bool:
     return _is_within(a, b) or _is_within(b, a)
+
+
+def _file_identity(path: Path) -> tuple[int, int, int, int]:
+    """(dev, ino, size, mtime_ns) — drift detection for TOCTOU windows."""
+    stat = path.stat()
+    return (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
 
 
 # ---------------------------------------------------------------------------
@@ -288,6 +296,7 @@ class BackupSetResult:
     manifest: dict
     stores: list[StoreBackupRecord]
     trees: list[TreeBackupRecord]
+    verify_report: dict
 
 
 def _validate_roots(
@@ -318,9 +327,22 @@ def _validate_roots(
         )
 
 
+def _assert_source_component_nofollow(source: Path, repo_root: Path) -> None:
+    """Every component from repo_root down to source must not be a symlink."""
+    rel = source.resolve().relative_to(repo_root.resolve())
+    current = repo_root
+    for part in rel.parts:
+        current = current / part
+        if current.is_symlink():
+            raise BackupSetError(f"symlink in source path: {current}")
+
+
 def _backup_sqlite_store(source: Path, dest: Path) -> StoreBackupRecord:
+    if source.is_symlink():
+        raise BackupSetError(f"sqlite store is a symlink: {source}")
     if not source.is_file():
         raise BackupSetError(f"sqlite store missing: {source}")
+    identity_before = _file_identity(source)
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists() or dest.is_symlink():
         raise ManifestExistsError(f"refusing to overwrite: {dest}")
@@ -333,6 +355,8 @@ def _backup_sqlite_store(source: Path, dest: Path) -> StoreBackupRecord:
             dst_conn.close()
     finally:
         src_conn.close()
+    if _file_identity(source) != identity_before:
+        raise VerificationError(f"source drifted during backup: {source}")
     check_conn = sqlite3.connect(f"file:{dest.resolve()}?mode=ro", uri=True)
     try:
         quick_check = str(check_conn.execute("PRAGMA quick_check").fetchone()[0])
@@ -360,19 +384,29 @@ def _collect_tree(
         name=rel, source_rel=rel, exists=source.exists(),
         file_count=0, total_bytes=0, copied=dest_base is not None,
     )
+    if source.is_symlink():
+        # source tree root itself is a symlink: NEVER follow it; the
+        # whole tree is recorded as symlink-skipped (degrades the set)
+        record.skipped_symlinks = ["."]
+        return record
     if not source.exists():
         return record
     for f in _safe_walk_files(source):
         entry_rel = f.relative_to(source).as_posix()
         validate_rel_path(entry_rel)
+        identity_before = _file_identity(f)
         size = f.stat().st_size
         digest = sha256_file(f)
+        if _file_identity(f) != identity_before:
+            raise VerificationError(f"source file drifted during read: {f}")
         if dest_base is not None:
             dest = dest_base / entry_rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             if dest.exists() or dest.is_symlink():
                 raise ManifestExistsError(f"refusing to overwrite: {dest}")
             shutil.copyfile(f, dest)
+            if _file_identity(f) != identity_before:
+                raise VerificationError(f"source drifted during copy: {f}")
             if sha256_file(dest) != digest:
                 raise VerificationError(f"copy hash mismatch for {f}")
         record.entries.append(
@@ -381,12 +415,6 @@ def _collect_tree(
         record.file_count += 1
         record.total_bytes += size
     record.skipped_symlinks = _walk_symlinks(source)
-    return record
-
-
-def _store_record_finalize(record: StoreBackupRecord, rel: str) -> StoreBackupRecord:
-    record.name = rel
-    record.source_rel = f"data/{rel}"
     return record
 
 
@@ -401,17 +429,35 @@ def build_backup_set(
 ) -> BackupSetResult:
     """Build one immutable backup set via a staging directory.
 
-    Staging flow (R1 P1 fix): payload is built and content-verified in
-    ``.staging-<ts>``; the second copy is created and independently
-    verified; only then is the final manifest (binding the second copy,
-    covered by the aggregate digest) published write-once and both
-    directories atomically renamed into place.
+    Required trees must exist (fail-closed BEFORE any work); every
+    successful return has passed strict verification of the published
+    primary (and the second copy when configured).
     """
     repo_root = Path(repo_root).resolve()
     backup_root = Path(backup_root).resolve()
     second_copy_root = Path(second_copy_root).resolve() if second_copy_root else None
     _validate_roots(repo_root, backup_root, second_copy_root)
     data_root = repo_root / "data"
+
+    # fail-closed required-asset precheck (R2 P1: absent authoritative
+    # trees must never produce a publishable GREEN set)
+    for rel in file_tree_specs:
+        source = repo_root / rel
+        if source.is_symlink() or not source.exists():
+            raise BackupSetError(
+                f"required tree missing or symlinked at build time: {rel}"
+            )
+        files = _safe_walk_files(source)
+        if len(files) > max_tree_files:
+            raise BackupSetError(
+                f"tree {rel} exceeds max_tree_files={max_tree_files} "
+                f"(found {len(files)}); refusing blind backup"
+            )
+    for rel in SQLITE_STORE_SPECS:
+        source = data_root / rel
+        if source.is_symlink() or not source.is_file():
+            raise BackupSetError(f"sqlite store missing or symlinked: {rel}")
+        _assert_source_component_nofollow(source, repo_root)
 
     stamp = _utc_now()
     backup_set_id = f"backup-set-{stamp}"
@@ -432,7 +478,8 @@ def build_backup_set(
             record = _backup_sqlite_store(
                 data_root / rel, staging / "stores" / Path(rel).name
             )
-            _store_record_finalize(record, rel)
+            record.name = rel
+            record.source_rel = f"data/{rel}"
             store_records.append(record)
 
         tree_records: list[TreeBackupRecord] = []
@@ -443,7 +490,6 @@ def build_backup_set(
             )
             tree_records.append(record)
 
-        # Content-level verification of the primary payload (pre-manifest).
         _verify_payload(staging, store_records, tree_records)
 
         if second_staging is not None:
@@ -478,7 +524,9 @@ def build_backup_set(
                 else None
             ),
             "skipped_symlinks": sorted(
-                s for t in tree_records for s in t.skipped_symlinks
+                f"{t.name}/{s}" if s != "." else t.name
+                for t in tree_records
+                for s in t.skipped_symlinks
             ),
             "limitations": [
                 "cross-store snapshot is NOT atomic; each store is "
@@ -496,8 +544,6 @@ def build_backup_set(
         }
         manifest["manifest_digest"] = compute_manifest_digest(manifest)
         if second_staging is not None:
-            # bind the manifest identity into the second-copy record
-            # (excluded from digest coverage — see compute_manifest_digest)
             manifest["second_copy"]["manifest_sha256"] = manifest["manifest_digest"]
 
         _write_new_file(
@@ -509,19 +555,19 @@ def build_backup_set(
                 second_staging / BACKUP_SET_MANIFEST_NAME,
                 canonical_json(manifest) + b"\n",
             )
-            # post-manifest full verification of both staged copies
             verify_backup_set(second_staging, check_second_copy=False)
             verify_backup_set(staging, _expected_second_dir=second_staging)
 
-        # atomic publish (rename within the same filesystem)
         final_primary = backup_root / backup_set_id
         os.rename(staging, final_primary)
+        _fsync_dir(backup_root)
         if second_staging is not None:
             final_second = second_copy_root / backup_set_id  # type: ignore[operator]
             os.rename(second_staging, final_second)
+            _fsync_dir(second_copy_root)  # type: ignore[arg-type]
             published_second = final_second
-            # final published-state verification (binds the real second dir)
-            verify_backup_set(final_primary)
+        # ALWAYS strict-verify the published primary before returning
+        report = verify_backup_set(final_primary)
 
         return BackupSetResult(
             backup_set_dir=final_primary,
@@ -529,9 +575,9 @@ def build_backup_set(
             manifest=manifest,
             stores=store_records,
             trees=tree_records,
+            verify_report=report,
         )
     except BaseException:
-        # fail-closed cleanup of staging / partially published dirs
         for d in (staging, second_staging):
             if d is not None and d.exists() and ".staging-" in d.name:
                 shutil.rmtree(d, ignore_errors=True)
@@ -587,28 +633,40 @@ def _verify_payload(
     stores: list[StoreBackupRecord] | list[dict],
     trees: list[TreeBackupRecord] | list[dict],
 ) -> list[str]:
-    """Content verification shared by build (pre-manifest) and verify."""
+    """Content verification: hashes, quick_check AND recorded evidence."""
     problems: list[str] = []
     for store in stores:
-        rel = store["backup_rel"] if isinstance(store, dict) else store.backup_rel
-        path = set_dir / "stores" / validate_rel_path(rel)
+        g = (
+            (lambda k: store[k]) if isinstance(store, dict)
+            else (lambda k: getattr(store, k))
+        )
+        rel = validate_rel_path(g("backup_rel"))
+        path = set_dir / "stores" / rel
         if not path.is_file() or path.is_symlink():
             problems.append(f"missing store snapshot: {path}")
             continue
-        digest = store["sha256"] if isinstance(store, dict) else store.sha256
-        if sha256_file(path) != digest:
+        if sha256_file(path) != g("sha256"):
             problems.append(f"store hash mismatch: {rel}")
+        if path.stat().st_size != g("size_bytes"):
+            problems.append(f"store size_bytes mismatch: {rel}")
         conn = sqlite3.connect(f"file:{path.resolve()}?mode=ro", uri=True)
         try:
             check = str(conn.execute("PRAGMA quick_check").fetchone()[0])
+            schema_v = int(conn.execute("PRAGMA schema_version").fetchone()[0])
+            user_v = int(conn.execute("PRAGMA user_version").fetchone()[0])
         finally:
             conn.close()
         if check != "ok":
             problems.append(f"store quick_check failed: {rel}: {check}")
+        if (schema_v, user_v) != (g("sqlite_schema_version"), g("sqlite_user_version")):
+            problems.append(
+                f"store schema/user_version mismatch: {rel}: "
+                f"recorded=({g('sqlite_schema_version')},"
+                f"{g('sqlite_user_version')}) actual=({schema_v},{user_v})"
+            )
     for tree in trees:
         g = (
-            (lambda k: tree[k])
-            if isinstance(tree, dict)
+            (lambda k: tree[k]) if isinstance(tree, dict)
             else (lambda k: getattr(tree, k))
         )
         if not g("copied"):
@@ -634,6 +692,10 @@ def _verify_payload(
     return problems
 
 
+def _store_get(store: object, key: str):
+    return store[key] if isinstance(store, dict) else getattr(store, key)
+
+
 def verify_backup_set(
     backup_set_dir: Path | str,
     *,
@@ -644,7 +706,7 @@ def verify_backup_set(
     backup_set_dir = Path(backup_set_dir).resolve()
     manifest = load_manifest(backup_set_dir)
 
-    # --- required store set: exact, unique -----------------------------
+    # --- required store set: exact, unique, canonical mapping ---------
     stores = manifest["stores"]
     if not isinstance(stores, list) or not stores:
         raise VerificationError("manifest stores missing/empty")
@@ -652,20 +714,30 @@ def verify_backup_set(
     if len(store_names) != len(set(store_names)):
         raise VerificationError("duplicate store entries")
     if set(store_names) != REQUIRED_STORE_NAMES:
-        raise VerificationError(
-            f"required store set mismatch: {sorted(store_names)}"
-        )
+        raise VerificationError(f"required store set mismatch: {sorted(store_names)}")
+    backup_rels = [s.get("backup_rel") for s in stores]
+    if len(backup_rels) != len(set(backup_rels)):
+        raise VerificationError("duplicate store backup_rel (aliasing)")
     for store in stores:
         _check_keys(store, _STORE_KEYS, f"store {store.get('name')!r}")
         validate_rel_path(store["backup_rel"])
+        # fixed name -> canonical snapshot file mapping
+        if store["backup_rel"] != Path(store["name"]).name:
+            raise VerificationError(
+                f"store backup_rel not bound to canonical name: {store['name']}"
+            )
         if not _SHA256_RE.match(str(store["sha256"])):
             raise VerificationError(f"invalid store sha256: {store['name']}")
         if store["quick_check"] != "ok":
-            raise VerificationError(
-                f"recorded quick_check not ok: {store['name']}"
-            )
+            raise VerificationError(f"recorded quick_check not ok: {store['name']}")
+        for num in ("size_bytes", "source_size_bytes"):
+            if not isinstance(store[num], int) or store[num] < 0:
+                raise VerificationError(f"invalid {num}: {store['name']}")
+        for ver in ("sqlite_schema_version", "sqlite_user_version"):
+            if not isinstance(store[ver], int) or store[ver] < 0:
+                raise VerificationError(f"invalid {ver}: {store['name']}")
 
-    # --- required tree set: exact, unique -------------------------------
+    # --- required tree set: exact, unique, present, copied -------------
     trees = manifest["file_trees"]
     if not isinstance(trees, list) or not trees:
         raise VerificationError("manifest file_trees missing/empty")
@@ -673,13 +745,24 @@ def verify_backup_set(
     if len(tree_names) != len(set(tree_names)):
         raise VerificationError("duplicate file_trees entries")
     if set(tree_names) != REQUIRED_TREE_NAMES:
-        raise VerificationError(
-            f"required tree set mismatch: {sorted(tree_names)}"
-        )
+        raise VerificationError(f"required tree set mismatch: {sorted(tree_names)}")
     declared_files: set[str] = set()
+    per_tree_skipped: set[str] = set()
     for tree in trees:
         _check_keys(tree, _TREE_KEYS, f"tree {tree.get('name')!r}")
         validate_rel_path(tree["name"])
+        if not isinstance(tree["exists"], bool) or not isinstance(tree["copied"], bool):
+            raise VerificationError(f"tree flags not boolean: {tree['name']}")
+        if not tree["exists"]:
+            # R2 P1: absent authoritative tree can never be GREEN
+            raise VerificationError(
+                f"required tree missing at build time: {tree['name']}"
+            )
+        if manifest["mode"] == "full" and not tree["copied"]:
+            raise VerificationError(f"full mode requires copied=true: {tree['name']}")
+        for num in ("file_count", "total_bytes"):
+            if not isinstance(tree[num], int) or tree[num] < 0:
+                raise VerificationError(f"invalid {num}: {tree['name']}")
         entries = tree["entries"]
         if not isinstance(entries, list):
             raise VerificationError(f"tree {tree['name']}: entries not a list")
@@ -695,11 +778,22 @@ def verify_backup_set(
             declared_files.add(key)
             if not _SHA256_RE.match(str(entry["sha256"])):
                 raise VerificationError(f"invalid entry sha256: {key}")
+            if not isinstance(entry["size_bytes"], int) or entry["size_bytes"] < 0:
+                raise VerificationError(f"invalid entry size: {key}")
             total += int(entry["size_bytes"])
         if total != tree["total_bytes"]:
             raise VerificationError(f"tree {tree['name']}: total_bytes mismatch")
+        per_tree_skipped.update(
+            f"{tree['name']}/{s}" if s != "." else tree["name"]
+            for s in tree["skipped_symlinks"]
+        )
+    # R2 P1: top-level skipped_symlinks must equal the per-tree union
+    if set(manifest["skipped_symlinks"]) != per_tree_skipped:
+        raise VerificationError(
+            "top-level skipped_symlinks != union of per-tree lists"
+        )
 
-    # --- second-copy binding ---------------------------------------------
+    # --- second-copy binding (with self-reference awareness) -----------
     second = manifest["second_copy"]
     if second is not None:
         second = _check_keys(second, _SECOND_COPY_KEYS, "second_copy")
@@ -709,11 +803,13 @@ def verify_backup_set(
             raise VerificationError("second_copy manifest_sha256 invalid")
         if second["manifest_sha256"] != manifest["manifest_digest"]:
             raise VerificationError("second_copy bound to a different manifest")
-        if check_second_copy:
+        declared_dir = Path(str(second["dir"]))
+        self_referenced = declared_dir.resolve() == backup_set_dir
+        if check_second_copy and not self_referenced:
             second_dir = (
                 _expected_second_dir
                 if _expected_second_dir is not None
-                else Path(str(second["dir"]))
+                else declared_dir
             )
             if not second_dir.is_dir():
                 raise VerificationError(f"second copy missing: {second_dir}")
@@ -775,8 +871,6 @@ def verify_backup_set(
 
 
 def _assert_no_symlink_prefix(target: Path) -> None:
-    # walk the ORIGINAL (non-resolved) parts: resolve() would silently
-    # launder symlink components away
     current = Path("/")
     for part in target.parts[1:]:
         current = current / part
@@ -792,8 +886,6 @@ def restore_rehearsal(
 ) -> dict:
     """Restore into an ISOLATED scratch dir and verify the restored copy."""
     backup_set_dir = Path(backup_set_dir).resolve()
-    # symlink-prefix check on the ORIGINAL path BEFORE resolve():
-    # resolve() would silently launder symlink components away
     target_raw = Path(target_dir).absolute()
     _assert_no_symlink_prefix(target_raw)
     target = target_raw.resolve()
@@ -808,11 +900,9 @@ def restore_rehearsal(
         raise RestorePathError(
             f"restore target must not overlap the backup set: {target}"
         )
-    _assert_no_symlink_prefix(target)
     if target.exists() and any(target.iterdir()):
         raise RestorePathError(f"restore target not empty: {target}")
 
-    # set-level verification BEFORE any write (R1 P1 fix)
     verify_backup_set(backup_set_dir)
     manifest = load_manifest(backup_set_dir)
 
@@ -834,7 +924,6 @@ def restore_rehearsal(
         backup_set_dir / BACKUP_SET_MANIFEST_NAME,
         target / BACKUP_SET_MANIFEST_NAME,
     )
-    # set-level verification OF the restored copy
     report = verify_backup_set(target, check_second_copy=False)
 
     return {
@@ -847,11 +936,29 @@ def restore_rehearsal(
 
 
 # ---------------------------------------------------------------------------
-# Retention / reference safety (atomic external registry)
+# Retention / reference safety
 # ---------------------------------------------------------------------------
+#
+# One cross-process lock (flock on a dedicated lock file) covers ALL
+# registry mutations AND the whole prune snapshot/preflight/delete
+# sequence (R2 P0): concurrent register_reference can never be lost
+# to a prune that read a stale snapshot.
 
 
-def _read_registry(backup_root: Path) -> dict:
+@contextmanager
+def _retention_lock(backup_root: Path):
+    backup_root.mkdir(parents=True, exist_ok=True)
+    lock_path = backup_root / RETENTION_LOCK_NAME
+    fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        os.close(fd)
+
+
+def _read_registry_unlocked(backup_root: Path) -> dict:
     path = backup_root / RETENTION_REGISTRY_NAME
     if not path.exists():
         return {"references": [], "unprotected": []}
@@ -868,9 +975,8 @@ def _read_registry(backup_root: Path) -> dict:
 
 
 def _write_registry_atomic(backup_root: Path, registry: dict) -> None:
-    """Atomic registry write: unique tmp name + O_CREAT|O_EXCL|O_NOFOLLOW
-    + os.replace (P3-2: predictable tmp names and pre-existing files
-    are refused, matching the module-wide write-once discipline)."""
+    """Atomic durable registry write: unique tmp + O_EXCL|O_NOFOLLOW +
+    fsync + os.replace + dir fsync."""
     path = backup_root / RETENTION_REGISTRY_NAME
     tmp = backup_root / (
         f".{RETENTION_REGISTRY_NAME}.tmp-{os.getpid()}-{uuid.uuid4().hex}"
@@ -880,30 +986,46 @@ def _write_registry_atomic(backup_root: Path, registry: dict) -> None:
     )
     try:
         os.write(fd, (json.dumps(registry, indent=2, sort_keys=True) + "\n").encode())
+        os.fsync(fd)
     finally:
         os.close(fd)
     os.replace(tmp, path)
+    _fsync_dir(backup_root)
 
 
 def register_reference(backup_root: Path | str, backup_set_id: str) -> dict:
     validate_backup_set_id(backup_set_id)
     backup_root = Path(backup_root)
-    registry = _read_registry(backup_root)
-    if backup_set_id not in registry["references"]:
-        registry["references"].append(backup_set_id)
-        _write_registry_atomic(backup_root, registry)
-    return registry
+    with _retention_lock(backup_root):
+        registry = _read_registry_unlocked(backup_root)
+        if backup_set_id not in registry["references"]:
+            registry["references"].append(backup_set_id)
+            _write_registry_atomic(backup_root, registry)
+        return registry
 
 
 def unprotect_backup_set(backup_root: Path | str, backup_set_id: str) -> dict:
     """Operator action: mark a set deletable (recorded in the registry)."""
     validate_backup_set_id(backup_set_id)
     backup_root = Path(backup_root)
-    registry = _read_registry(backup_root)
-    if backup_set_id not in registry["unprotected"]:
-        registry["unprotected"].append(backup_set_id)
-        _write_registry_atomic(backup_root, registry)
-    return registry
+    with _retention_lock(backup_root):
+        registry = _read_registry_unlocked(backup_root)
+        if backup_set_id not in registry["unprotected"]:
+            registry["unprotected"].append(backup_set_id)
+            _write_registry_atomic(backup_root, registry)
+        return registry
+
+
+def _dir_identity(path: Path) -> tuple[int, int]:
+    stat = path.stat()
+    return (stat.st_dev, stat.st_ino)
+
+
+@dataclass
+class _PruneCandidate:
+    path: Path
+    dev: int
+    ino: int
 
 
 def _enumerate_prune_candidates(
@@ -911,18 +1033,22 @@ def _enumerate_prune_candidates(
     referenced: set[str],
     unprotected: set[str],
     keep: set[str],
-) -> list[Path]:
-    """Enumerate deletable dirs as *pre-validated canonical paths*.
+) -> list[_PruneCandidate]:
+    """Enumerate deletable dirs, capturing identity at FIRST enumeration.
 
     Deletion targets come from directory enumeration only — manifest
-    strings can never redirect the delete path (R1 P0 fix).
+    strings can never redirect the delete path. Backup-set-named
+    symlinks or abnormal nodes abort the WHOLE prune (fail-closed).
     """
-    candidates: list[Path] = []
+    candidates: list[_PruneCandidate] = []
     for child in sorted(backup_root.iterdir()):
-        if not child.is_dir() or child.is_symlink():
-            continue
         if not _BACKUP_SET_ID_RE.match(child.name):
             continue
+        if child.is_symlink() or not child.is_dir():
+            raise RetentionSafetyError(
+                f"backup-set-named non-directory/symlink — refusing to "
+                f"prune anything until resolved manually: {child}"
+            )
         manifest_path = child / BACKUP_SET_MANIFEST_NAME
         if not manifest_path.is_file() or manifest_path.is_symlink():
             raise RetentionSafetyError(
@@ -943,14 +1069,11 @@ def _enumerate_prune_candidates(
         bsid = child.name
         if bsid in referenced or bsid in keep or bsid not in unprotected:
             continue
-        candidates.append(canonical)
+        candidates.append(
+            _PruneCandidate(path=canonical, dev=canonical.stat().st_dev,
+                            ino=canonical.stat().st_ino)
+        )
     return candidates
-
-
-def _dir_identity(path: Path) -> tuple[int, int]:
-    """(st_dev, st_ino) identity for TOCTOU-resistant prune preflight."""
-    stat = path.stat()
-    return (stat.st_dev, stat.st_ino)
 
 
 def prune_backup_sets(
@@ -960,41 +1083,53 @@ def prune_backup_sets(
     dry_run: bool = True,
 ) -> dict:
     backup_root = Path(backup_root).resolve()
-    registry = _read_registry(backup_root)
-    referenced = set(registry["references"])
-    unprotected = set(registry["unprotected"])
     keep = set(keep_ids or ())
     for bsid in keep:
         validate_backup_set_id(bsid)
 
-    candidates = _enumerate_prune_candidates(backup_root, referenced, unprotected, keep)
-
-    if dry_run:
-        return {
-            "would_delete": [p.name for p in candidates],
-            "deleted": [],
-            "dry_run": True,
-        }
-
-    # fail-closed preflight: re-enumerate and verify every candidate's
-    # identity (name + device + inode) right before delete — a name-only
-    # recheck would miss a same-name replacement between passes (P3-4)
-    recheck = _enumerate_prune_candidates(backup_root, referenced, unprotected, keep)
-    if [p.name for p in recheck] != [p.name for p in candidates]:
-        raise RetentionSafetyError("preflight drift detected; aborting prune")
-    identities = {p.name: _dir_identity(p) for p in candidates}
-    for canonical in candidates:
-        if _dir_identity(canonical) != identities[canonical.name]:
-            raise RetentionSafetyError(
-                f"candidate identity changed during prune: {canonical}"
-            )
-    deleted: list[str] = []
-    for canonical in candidates:
-        if canonical.is_symlink() or not canonical.is_dir():
-            raise RetentionSafetyError(f"candidate changed during prune: {canonical}")
-        shutil.rmtree(canonical)
-        deleted.append(canonical.name)
-    return {"would_delete": [], "deleted": deleted, "dry_run": False}
+    # the lock covers snapshot + enumeration + preflight + delete: a
+    # concurrent register_reference either completes before our
+    # snapshot (we see it) or waits until after our delete (its set
+    # survives); a registered reference can never be lost in between
+    with _retention_lock(backup_root):
+        registry = _read_registry_unlocked(backup_root)
+        referenced = set(registry["references"])
+        unprotected = set(registry["unprotected"])
+        candidates = _enumerate_prune_candidates(
+            backup_root, referenced, unprotected, keep
+        )
+        if dry_run:
+            return {
+                "would_delete": [c.path.name for c in candidates],
+                "deleted": [],
+                "dry_run": True,
+            }
+        # fail-closed preflight: re-enumerate; every candidate must
+        # still be a candidate AND keep its FIRST-enumeration identity
+        recheck = _enumerate_prune_candidates(
+            backup_root, referenced, unprotected, keep
+        )
+        if [c.path.name for c in recheck] != [c.path.name for c in candidates]:
+            raise RetentionSafetyError("preflight drift detected; aborting prune")
+        for candidate in candidates:
+            # anchored identity re-verification immediately before delete:
+            # a same-name replacement between enumeration and now aborts
+            stat = candidate.path.stat()
+            if (stat.st_dev, stat.st_ino) != (candidate.dev, candidate.ino):
+                raise RetentionSafetyError(
+                    f"candidate identity changed during prune: {candidate.path}"
+                )
+        deleted: list[str] = []
+        for candidate in candidates:
+            stat = candidate.path.stat()
+            if (stat.st_dev, stat.st_ino) != (candidate.dev, candidate.ino):
+                raise RetentionSafetyError(
+                    f"candidate identity changed during prune: {candidate.path}"
+                )
+            shutil.rmtree(candidate.path)
+            deleted.append(candidate.path.name)
+        _fsync_dir(backup_root)
+        return {"would_delete": [], "deleted": deleted, "dry_run": False}
 
 
 # ---------------------------------------------------------------------------

@@ -53,6 +53,12 @@ def fake_repo(tmp_path: Path) -> Path:
     bundles = data / "replay-bundles"
     bundles.mkdir()
     (bundles / "b1.json").write_text("{}")
+    # all remaining required trees must exist (R2 P1: required absent = FAIL)
+    for rel in ("runs", "data/eval-traces", "data/eval-reports",
+                "data/research-bench", "data/evolution", "data/hindsight-gaps"):
+        d = repo / rel
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "keep.txt").write_text("x")
     return repo
 
 
@@ -113,8 +119,7 @@ class TestBuildBackupSet:
     def test_backup_root_inside_collected_tree_rejected(
         self, fake_repo: Path, tmp_path: Path
     ) -> None:
-        runs = fake_repo / "runs"
-        runs.mkdir()
+        runs = fake_repo / "runs"  # fixture-created required tree
         with pytest.raises(prb.BackupSetError, match="overlap"):
             prb.build_backup_set(fake_repo, runs / "backups")
 
@@ -132,14 +137,47 @@ class TestBuildBackupSet:
         with pytest.raises(prb.ManifestExistsError):
             prb._write_new_file(manifest_path, b"tamper")
 
-    def test_manifest_records_absent_trees_honestly(
+    def test_required_tree_missing_fails_build(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        import shutil as _sh
+
+        _sh.rmtree(fake_repo / "runs")
+        with pytest.raises(prb.BackupSetError, match="required tree missing"):
+            prb.build_backup_set(fake_repo, backup_root)
+
+    def test_required_tree_symlink_root_fails_build(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        import shutil as _sh
+
+        target = tmp_path / "external-tree"
+        target.mkdir()
+        (target / "outside.json").write_text("leak")
+        runs = fake_repo / "runs"
+        _sh.rmtree(runs)
+        runs.symlink_to(target)
+        with pytest.raises(prb.BackupSetError, match="required tree missing"):
+            prb.build_backup_set(fake_repo, backup_root)
+
+    def test_sqlite_store_symlink_rejected(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        real = tmp_path / "real.db"
+        _make_db(real)
+        trader = fake_repo / "data" / "trader.db"
+        trader.unlink()
+        trader.symlink_to(real)
+        with pytest.raises(prb.BackupSetError, match="symlink"):
+            prb.build_backup_set(fake_repo, backup_root)
+
+    def test_all_required_trees_present(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
         result = prb.build_backup_set(fake_repo, backup_root)
         by_name = {t.name: t for t in result.trees}
-        assert by_name["runs"].exists is False
-        assert by_name["runs"].file_count == 0
-        assert by_name["data/football/raw"].exists is True
+        assert len(by_name) == len(prb.FILE_TREE_SPECS)
+        assert all(t.exists for t in result.trees)
         assert by_name["data/football/raw"].file_count == 2
 
     def test_file_tree_entries_hashed_and_copied(
@@ -383,6 +421,76 @@ class TestVerifyBackupSet:
         assert report["status"] == "inventory_only"
         assert not (result.backup_set_dir / "files").exists()
 
+    def test_full_mode_copied_mismatch_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["file_trees"][0].__setitem__("copied", False),
+        )
+        with pytest.raises(prb.VerificationError, match="copied=true"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_skipped_symlinks_union_crosschecked(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        secret = tmp_path / "s"
+        secret.write_text("x")
+        (fake_repo / "runs" / "l").symlink_to(secret)
+        result = prb.build_backup_set(fake_repo, backup_root)
+        assert prb.verify_backup_set(result.backup_set_dir)["status"] == "degraded"
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d.__setitem__("skipped_symlinks", []),
+        )
+        with pytest.raises(prb.VerificationError, match="skipped_symlinks != union"):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_store_evidence_reverified_against_actual_db(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        # swap in a different-but-valid DB, then fix manifest hashes so
+        # ONLY the recorded evidence (user_version) can catch it
+        other = fake_repo / "data" / "trader.db"
+        conn = sqlite3.connect(str(other))
+        conn.execute("PRAGMA user_version = 7")
+        conn.commit()
+        conn.close()
+        import shutil as _sh
+
+        snap = result.backup_set_dir / "stores" / "trader.db"
+        _sh.copyfile(other, snap)
+        got = prb.sha256_file(snap)
+        stat = snap.stat()
+
+        def fix(d):
+            for s in d["stores"]:
+                if s["name"] == "trader.db":
+                    s["sha256"] = got
+                    s["size_bytes"] = stat.st_size
+                    s["quick_check"] = "ok"
+
+        _rewrite_manifest(result.backup_set_dir, fix)
+        with pytest.raises(
+            prb.VerificationError, match="schema/user_version mismatch"
+        ):
+            prb.verify_backup_set(result.backup_set_dir)
+
+    def test_store_backup_rel_aliasing_rejected(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        result = prb.build_backup_set(fake_repo, backup_root)
+        _rewrite_manifest(
+            result.backup_set_dir,
+            lambda d: d["stores"][0].__setitem__(
+                "backup_rel", d["stores"][1]["backup_rel"]
+            ),
+        )
+        with pytest.raises(prb.VerificationError, match="aliasing|canonical name"):
+            prb.verify_backup_set(result.backup_set_dir)
+
     def test_symlink_inside_backup_set_detected(
         self, fake_repo: Path, backup_root: Path
     ) -> None:
@@ -607,6 +715,72 @@ class TestSymlinkSafety:
         link.symlink_to(target)
         with pytest.raises(prb.BackupSetError, match="symlink"):
             prb.sha256_file(link)
+
+
+class TestR2Semantics:
+    def test_second_copy_verifies_itself_ok(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        second = tmp_path / "second-copy"
+        result = prb.build_backup_set(fake_repo, backup_root, second_copy_root=second)
+        # verifying the second-copy instance directly must not treat
+        # itself as its own external second copy
+        report = prb.verify_backup_set(result.second_copy_dir)
+        assert report["status"] == "ok"
+
+    def test_build_always_final_verifies(
+        self, fake_repo: Path, backup_root: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        calls: list[Path] = []
+        real = prb.verify_backup_set
+
+        def spy(backup_set_dir, *a, **kw):
+            calls.append(Path(backup_set_dir))
+            return real(backup_set_dir, *a, **kw)
+
+        monkeypatch.setattr(prb, "verify_backup_set", spy)
+        result = prb.build_backup_set(fake_repo, backup_root)
+        assert result.backup_set_dir in calls  # published primary verified
+        assert result.verify_report["status"] == "ok"
+
+    def test_concurrent_register_reference_no_lost_update(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        import threading
+
+        a = prb.build_backup_set(fake_repo, backup_root)
+        b = prb.build_backup_set(fake_repo, backup_root)
+        id_a = a.manifest["backup_set_id"]
+        id_b = b.manifest["backup_set_id"]
+        errors: list[Exception] = []
+
+        def reg(bsid):
+            try:
+                prb.register_reference(backup_root, bsid)
+            except Exception as exc:  # noqa: BLE001
+                errors.append(exc)
+
+        t1 = threading.Thread(target=reg, args=(id_a,))
+        t2 = threading.Thread(target=reg, args=(id_b,))
+        t1.start()
+        t2.start()
+        t1.join()
+        t2.join()
+        assert not errors
+        registry = prb._read_registry_unlocked(backup_root)
+        assert id_a in registry["references"]
+        assert id_b in registry["references"]
+
+    def test_prune_aborts_on_backup_set_named_symlink(
+        self, fake_repo: Path, backup_root: Path, tmp_path: Path
+    ) -> None:
+        prb.build_backup_set(fake_repo, backup_root)
+        victim = tmp_path / "victim"
+        victim.mkdir()
+        (backup_root / "backup-set-20990101T000000000000Z").symlink_to(victim)
+        with pytest.raises(prb.RetentionSafetyError, match="non-directory/symlink"):
+            prb.prune_backup_sets(backup_root, dry_run=False)
+        assert victim.exists()
 
 
 # ---------------------------------------------------------------------------

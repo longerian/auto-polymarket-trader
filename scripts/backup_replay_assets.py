@@ -100,6 +100,12 @@ def _cmd_register_reference(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_unprotect(args: argparse.Namespace) -> int:
+    registry = prb.unprotect_backup_set(args.backup_root, args.backup_set_id)
+    print(json.dumps(registry, indent=2))
+    return 0
+
+
 def _cmd_prune(args: argparse.Namespace) -> int:
     result = prb.prune_backup_sets(
         args.backup_root, keep_ids=tuple(args.keep or ()), dry_run=not args.apply
@@ -148,6 +154,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--backup-root", required=True, type=Path)
     p.add_argument("--backup-set-id", required=True)
     p.set_defaults(func=_cmd_register_reference)
+
+    p = sub.add_parser(
+        "unprotect",
+        help="operator action: mark a backup set deletable (registry-recorded)",
+    )
+    p.add_argument("--backup-root", required=True, type=Path)
+    p.add_argument("--backup-set-id", required=True)
+    p.set_defaults(func=_cmd_unprotect)
 
     p = sub.add_parser(
         "prune", help="delete unreferenced backup sets (dry-run default)"
