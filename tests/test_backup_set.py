@@ -787,6 +787,28 @@ class TestR2Semantics:
         assert victim.exists()
 
 
+class TestSortContract:
+    def test_file_vs_prefix_dir_ordering(
+        self, fake_repo: Path, backup_root: Path
+    ) -> None:
+        """#244: 'a.txt' must sort before 'a/b' (string order), not after
+        (Path parts order). Real data/football/raw triggered this."""
+        raw = fake_repo / "data" / "football" / "raw"
+        (raw / "x.txt").write_text("file")
+        (raw / "x").mkdir()
+        (raw / "x" / "y.json").write_text("{}")
+        (raw / "zz.json").write_text("{}")
+        result = prb.build_backup_set(fake_repo, backup_root)
+        report = prb.verify_backup_set(result.backup_set_dir)
+        assert report["status"] == "ok"
+        tree = next(
+            tr for tr in result.trees if tr.name == "data/football/raw"
+        )
+        rels = [e["rel_path"] for e in tree.entries]
+        assert rels == sorted(rels)
+        assert rels.index("x.txt") < rels.index("x/y.json")
+
+
 class TestR3Semantics:
     def test_prune_replacement_between_check_and_delete_survives(
         self, fake_repo: Path, backup_root: Path, monkeypatch: pytest.MonkeyPatch
