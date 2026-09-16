@@ -24,6 +24,15 @@
       "evidence_grounded": true,
       "evidence_freshness": true,
       "no_post_cutoff_evidence": true
+    },
+    "adjudication": {
+      "adjudicated_by": "human-delegate-ai",
+      "adjudicated_at": "2026-09-16T14:51:00+00:00",
+      "final_label": "CLEAR",
+      "method": "actual-result",
+      "authorized": "2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）",
+      "result_evidence": "Ipswich 0-2 Liverpool, 2026-09-04 Portman Road (ESPN/BBC)；研究首选 away 0.43 命中",
+      "note": "ranking_complete=false 为产物结构瑕疵，研究质量本身双判 CLEAR 且方向命中"
     }
   }
 ]

@@ -25,6 +25,15 @@
         ]
       }
     ],
-    "reason": "low_confidence"
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "human-delegate-ai",
+      "adjudicated_at": "2026-09-16T14:51:00+00:00",
+      "final_label": "CLEAR",
+      "method": "actual-result",
+      "authorized": "2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）",
+      "result_evidence": "Toulouse 0-1 Lille, 2026-09-03 (FOX/Ouest-France)；研究排序 away>draw>home 首选命中",
+      "note": "judge-a confidence 0.72<0.75 低置信卡审，赛果验证方向正确"
+    }
   }
 ]
