@@ -61,6 +61,12 @@ from pathlib import Path
 #: Default per-source shrink tolerance vs the baseline snapshot.
 DEFAULT_SHRINK_THRESHOLD = 0.20
 
+#: Rolling-baseline window: number of distinct GREEN days kept
+#: (review P2: a single-day snapshot either goes stale mid-season as
+#: volumes legitimately grow, or must be manually refreshed; a rolling
+#: window of recent GREEN days self-adapts on every GREEN run).
+DEFAULT_BASELINE_WINDOW_DAYS = 7
+
 _ALLOWED_STATUSES = ("fresh", "stale", "unavailable", "fetch_failed")
 
 _HEADER_RE = re.compile(
@@ -289,6 +295,132 @@ def baseline_snapshot(outcomes: list[OutcomeRecord], saved_at: str) -> dict:
     }
 
 
+def _source_metrics(entry: object, key: str = "?") -> dict[str, int]:
+    """Extract int metrics from one baseline entry.
+
+    Raises ValueError on non-integer metrics (fail-closed with a
+    specific basis, matching the pre-rolling behavior)."""
+    if not isinstance(entry, dict):
+        raise ValueError(f"baseline source {key} is not an object")
+    try:
+        return {
+            "fixtures_written": int(entry.get("fixtures_written", 0) or 0),
+            "teams_written": int(entry.get("teams_written", 0) or 0),
+            "observations_recorded": int(entry.get("observations_recorded", 0) or 0),
+        }
+    except (TypeError, ValueError) as exc:
+        raise ValueError(
+            f"baseline source {key} has non-integer metric: {exc}"
+        )
+
+
+def baseline_reference(baseline: dict) -> dict[str, dict[str, int]]:
+    """Conservative reference volumes for shrink comparison (review P2).
+
+    A rolling baseline (``history`` of recent GREEN days) compares against
+    the per-metric MAX across the window — the conservative direction:
+    legitimate growth never loosens protection, and any day matching the
+    window's best keeps it protected for the full window. A legacy
+    single-snapshot baseline (only ``sources``) is read as a one-day
+    window (backward compatible).
+    """
+    history = baseline.get("history")
+    if isinstance(history, list) and history:
+        ref: dict[str, dict[str, int]] = {}
+        for entry in history:
+            if not isinstance(entry, dict):
+                continue
+            sources = entry.get("sources")
+            if not isinstance(sources, dict):
+                continue
+            for key, vals in sources.items():
+                metrics = _source_metrics(vals, key)
+                cur = ref.setdefault(key, {k: 0 for k in metrics})
+                for name, val in metrics.items():
+                    cur[name] = max(cur.get(name, 0), val)
+        if ref:
+            return ref
+    sources = baseline.get("sources")
+    if isinstance(sources, dict):
+        ref = {}
+        for key, vals in sources.items():
+            ref[key] = _source_metrics(vals, key)
+        if ref:
+            return ref
+    return {}
+
+
+def roll_baseline(
+    existing: dict | None,
+    outcomes: list[OutcomeRecord],
+    saved_at: str,
+    max_days: int = DEFAULT_BASELINE_WINDOW_DAYS,
+) -> dict:
+    """Fold a GREEN run's volumes into the rolling baseline (review P2).
+
+    - the run's day replaces (max-merged with) any same-day entry, so a
+      same-day re-run can only strengthen, never weaken;
+    - the window keeps the most recent ``max_days`` distinct GREEN days;
+    - the emitted dict carries BOTH ``history`` (the rolling window) and
+      ``sources`` (the conservative max reference), so legacy readers
+      of the old single-snapshot shape keep working unchanged.
+
+    Callers MUST only invoke this on GREEN runs — a NOT GREEN run must
+    never influence the baseline.
+    """
+    today = saved_at[:10]
+    history: list[dict] = []
+    if isinstance(existing, dict):
+        raw = existing.get("history")
+        if isinstance(raw, list):
+            history = [e for e in raw if isinstance(e, dict) and
+                       isinstance(e.get("sources"), dict)]
+        elif isinstance(existing.get("sources"), dict):
+            # legacy single-snapshot baseline: seed the window with it
+            history = [{
+                "date": str(existing.get("saved_at", ""))[:10] or "unknown",
+                "sources": existing["sources"],
+            }]
+    todays = {
+        o.key: {
+            "status": o.status,
+            "fixtures_written": o.fixtures_written,
+            "teams_written": o.teams_written,
+            "observations_recorded": o.observations_recorded,
+        }
+        for o in outcomes
+    }
+    merged = False
+    for entry in history:
+        if entry.get("date") == today:
+            src = entry["sources"]
+            for key, vals in todays.items():
+                if key in src:
+                    for name in ("fixtures_written", "teams_written",
+                                 "observations_recorded"):
+                        try:
+                            src[key][name] = max(
+                                int(src[key].get(name, 0) or 0),
+                                int(vals.get(name, 0) or 0),
+                            )
+                        except (TypeError, ValueError):
+                            src[key] = vals
+                else:
+                    src[key] = vals
+            merged = True
+            break
+    if not merged:
+        history.append({"date": today, "sources": todays})
+    history = history[-max_days:]
+    reference = baseline_reference({"history": history})
+    return {
+        "saved_at": saved_at,
+        "window_days": max_days,
+        "history": history,
+        "sources": reference,
+    }
+
+
 def check_season(
     outcomes: list[OutcomeRecord], expected_season: str
 ) -> CheckResult:
@@ -339,9 +471,12 @@ def check_baseline(
         return CheckResult("baseline", True, "no baseline supplied; skipped")
     if not isinstance(baseline, dict) or "sources" not in baseline:
         return CheckResult("baseline", False, "baseline JSON lacks 'sources'")
-    base = baseline["sources"]
-    if not isinstance(base, dict):
-        return CheckResult("baseline", False, "baseline 'sources' is not an object")
+    try:
+        base = baseline_reference(baseline)
+    except ValueError as exc:
+        return CheckResult("baseline", False, str(exc))
+    if not base:
+        return CheckResult("baseline", False, "baseline has no usable sources")
     current = {o.key: o for o in outcomes}
     problems = []
     for key, b in base.items():
@@ -508,17 +643,49 @@ def main(argv: list[str] | None = None) -> int:
                 file=sys.stderr,
             )
             return 2
-        snap = baseline_snapshot(
-            result.outcomes, saved_at=datetime.now(timezone.utc).isoformat()
-        )
-        Path(args.save_baseline).write_text(
+        if not result.green:
+            # review P2: a NOT GREEN run must NEVER influence the
+            # baseline — not even partially via --save-baseline.
+            print(
+                "ERROR: refusing to save/roll a baseline from a NOT GREEN "
+                "run (fix the ingest first; the next GREEN run rolls it)",
+                file=sys.stderr,
+            )
+            return 1
+        existing = None
+        save_path = Path(args.save_baseline)
+        if save_path.is_file():
+            try:
+                existing = json.loads(
+                    save_path.read_text(encoding="utf-8")
+                )
+            except (OSError, json.JSONDecodeError) as exc:
+                print(
+                    f"ERROR: cannot load existing baseline to roll: {exc}",
+                    file=sys.stderr,
+                )
+                return 2
+        try:
+            snap = roll_baseline(
+                existing,
+                result.outcomes,
+                saved_at=datetime.now(timezone.utc).isoformat(),
+            )
+        except ValueError as exc:
+            print(
+                f"ERROR: cannot roll existing baseline: {exc}",
+                file=sys.stderr,
+            )
+            return 2
+        save_path.write_text(
             json.dumps(snap, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         result.checks.append(
             CheckResult(
                 "save-baseline",
                 True,
-                f"baseline snapshot written to {args.save_baseline} "
+                f"rolling baseline ({len(snap['history'])}-day window) "
+                f"written to {args.save_baseline} "
                 f"({len(result.outcomes)} sources)",
             )
         )

@@ -294,3 +294,34 @@
     harness 级演化（issue #107）哨兵 data/evolution/harness-loop.enabled
     同日创建，但 harness loop 无 cron（按需人工触发，等首批真实
     prompt/rubric 提议再接入调度）。
+
+- name: "i247-verify-ingest-outcomes"
+  id: "i247-verify-ingest-outcomes"  # operator-assigned UUID on registration
+  schedule:
+    kind: cron
+    expr: "50 9 * * *"  # 每日 09:35 ingest 完成后 15 分钟
+    tz: Asia/Shanghai
+  sessionTarget: isolated
+  delivery:
+    mode: announce
+    channel: discord
+    to: "1549253853772255334"  # #233 跟进线程
+  deleteAfterRun: false
+  timeoutSeconds: 300
+  prompt_file: prompts/verify-ingest-outcomes.md
+  failureAlert:
+    after: 2
+    channel: discord
+    to: "1549253853772255334"
+    cooldownMs: 3600000
+  description: >
+    Issue #247：把 #233 fail-closed 验证接线到每日周期。09:35 每日增量
+    ingest（football_ingest.py，0b1d03e6）现已把 per-source outcomes
+    诊断 JSON 落盘到 runs/ingest-outcomes.json（--outcomes-json 默认值，
+    原子写）；本 cron 于 09:50 在生产主目录跑
+    scripts/verify_ingest_daily.py：新鲜度检查（优先 outcomes JSON 内
+    容里的 generated_at 时间戳，mtime 仅兑底，≤6h）→ 调
+    verify_ingest_outcomes.py（基线 data/ingest-outcome-baseline.json，
+    滚动 7 天保守最大值窗口，仅 GREEN 时滚动更新；首跑 GREEN 自动
+    --save-baseline），完整证据报告原样投递 #233 跟进线程。
+    绝不自行重跑 ingest / 改 baseline / 建 cron。

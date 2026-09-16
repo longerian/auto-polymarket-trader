@@ -32,10 +32,12 @@ football.db under pytest):
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -106,6 +108,74 @@ def _load_env_local_key() -> str | None:
                 os.environ["API_FOOTBALL_KEY"] = value
             return value or None
     return None
+
+
+#: Fixed default path for the per-source outcomes diagnostic JSON
+#: (issue #247). The 09:35 daily ingest cron runs from the repo root,
+#: so a CWD-relative default lands next to the other runs/ artifacts.
+DEFAULT_OUTCOMES_JSON = "runs/ingest-outcomes.json"
+
+
+def outcome_to_json(outcome) -> dict:
+    """Serialize one :class:`IngestOutcome` into the report-JSON shape
+    consumed by ``scripts/verify_ingest_outcomes.py`` (issue #233)."""
+    return {
+        "provider": outcome.provider,
+        "source": outcome.source,
+        "status": outcome.status,
+        "fixtures_written": int(outcome.fixtures_written),
+        "teams_written": int(outcome.teams_written),
+        "observations_recorded": int(outcome.observations_recorded),
+        "error": outcome.error,
+    }
+
+
+def write_outcomes_json(
+    path: str | Path,
+    fetched_at: str,
+    reports: list,
+    generated_at: str | None = None,
+) -> Path:
+    """Persist per-source outcomes diagnostic JSON (issue #247).
+
+    Combines every report's outcomes into the exact report-JSON shape
+    ``verify_ingest_outcomes.py`` accepts (``{"fetched_at", "outcomes"}``),
+    written atomically (tmp file + ``os.replace``) so the 09:50 verify
+    cron never reads a half-written artifact.
+
+    ``generated_at`` (review P3) records when THIS artifact was written
+    — the verify cron prefers it over file mtime for freshness (mtime
+    is brittle: copies/rsync/checkouts can touch it without new data).
+    A failed atomic write cleans up its tmp residue (review P3).
+    """
+    outcomes: list[dict] = []
+    for report in reports:
+        for o in report.outcomes:
+            outcomes.append(outcome_to_json(o))
+    payload = {
+        "fetched_at": fetched_at,
+        "generated_at": generated_at or utc_now_iso(),
+        "outcomes": outcomes,
+    }
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp = target.with_name(target.name + ".tmp")
+    try:
+        tmp.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        os.replace(tmp, target)
+    except BaseException:
+        # review P3: never leave a .tmp residue behind on a failed
+        # atomic write (a later verify run could mistake it for an
+        # artifact, and it accumulates as garbage).
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
+    return target
 
 
 def current_season_label(now: datetime | None = None) -> str:
@@ -285,6 +355,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--runs-dir", default="runs")
     parser.add_argument("--run-id", default=None)
     parser.add_argument(
+        "--outcomes-json",
+        default=DEFAULT_OUTCOMES_JSON,
+        metavar="PATH",
+        help="persist the per-source outcomes diagnostic JSON to this "
+        "fixed path (issue #247; consumed by the 09:50 "
+        "verify_ingest_outcomes cron). Pass an empty string to "
+        "disable. Default: " + DEFAULT_OUTCOMES_JSON,
+    )
+    parser.add_argument(
         "--verify-raw",
         action="store_true",
         help="scan raw artifacts for name-hash vs on-disk-bytes "
@@ -452,6 +531,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
 
+    outcome_reports: list = []
+
     if args.fixtures_feed:
         if args.dry_run:
             # r2 P2-1: read-only guard must cover EVERY mutating path,
@@ -508,12 +589,17 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  ! {note}")
         if feed_report.error:
             print(f"  ! error={feed_report.error!r}")
+        outcome_reports.append(SimpleNamespace(outcomes=[feed_report]))
 
     if args.only_fixtures_feed:
         # Review P2-2/P2-3: feed-only run short-circuits here — it
         # never falls through to the season/elo/weather pass, and a
         # fixtures.csv failure above cannot block that pass either
         # (run them as separate invocations).
+        if args.outcomes_json:
+            write_outcomes_json(
+                args.outcomes_json, fetched_at, outcome_reports
+            )
         warehouse.close()
         return 0
 
@@ -544,6 +630,7 @@ def main(argv: list[str] | None = None) -> int:
             raw_root=raw_root,
         )
         print(report.summary())
+        outcome_reports.append(report)
 
     if args.api_football:
         if not args.api_football_fixture:
@@ -581,6 +668,13 @@ def main(argv: list[str] | None = None) -> int:
             parser.error(str(exc))
             return  # unreachable; parser.error exits
         print(api_report.summary())
+        outcome_reports.append(api_report)
+
+    if args.outcomes_json:
+        written = write_outcomes_json(
+            args.outcomes_json, fetched_at, outcome_reports
+        )
+        print(f"outcomes diagnostic json: {written}")
 
     if args.archive_snapshots:
         run_id = args.run_id or f"football-smoke-{fetched_at[:10]}"
