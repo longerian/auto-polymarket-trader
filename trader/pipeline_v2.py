@@ -229,6 +229,7 @@ def run_v2_decision(
         min_net_edge=v2.min_net_edge,
         max_loss_fraction=v2.max_loss_fraction,
     )
+    cf_capture_rows: list[dict[str, str]] = []
     for record in records:
         counterfactual = size_order_v2(
             p_trade=record.p_trade,
@@ -237,6 +238,23 @@ def run_v2_decision(
             config=sizing_config,
             min_size=min_size,
             tick_size=tick_size,
+        )
+        cf_capture_rows.append(
+            {
+                "outcome": record.outcome.value,
+                "q_mid": str(join.q_mid[record.outcome]),
+                "best_bid": str(join.best_bid[record.outcome]),
+                "best_ask": str(join.best_ask[record.outcome]),
+                "entry_cost": str(record.entry_cost),
+                "spread": str(join.spread[record.outcome]),
+                "fees": "0",
+                "p_raw": str(p_raw[record.outcome]),
+                "p_trade": str(record.p_trade),
+                "forecast_edge": str(record.forecast_edge),
+                "net_edge": str(record.net_edge),
+                "size": str(counterfactual.size if counterfactual else 0),
+                "stake": str(counterfactual.max_loss if counterfactual else 0),
+            }
         )
         ledgers.record_counterfactual(
             market_id=market.market_id,
@@ -259,6 +277,111 @@ def run_v2_decision(
             counterfactual_stake=(
                 counterfactual.max_loss if counterfactual else _ZERO
             ),
+        )
+
+    # PR-C (#236): passive replay-bundle capture at decision-freeze
+    # time (fail-open — capture NEVER blocks the trading path).
+    try:
+        from trader.replay.pipeline_hooks import capture_v2_decision_bundle
+
+        def _m(mapping: dict) -> dict[str, str]:
+            return {
+                k.value if hasattr(k, "value") else k: str(v)
+                for k, v in mapping.items()
+            }
+
+        _dec_iso = decision_ts.isoformat()
+        _kick = getattr(market, "kickoff_utc", None)
+        _snap_id = (
+            snapshot_id
+            if snapshot_id is not None
+            else (provenance.market_snapshot_id or 0)
+        )
+        _lineage = f"{research_run_id}:{market.market_id}"
+        _zero = {"home": "0", "draw": "0", "away": "0"}
+        capture_v2_decision_bundle(
+            research_run_id=research_run_id,
+            market_id=market.market_id,
+            lineage_key=_lineage,
+            decision_at=_dec_iso,
+            decision_cutoff=(
+                _kick.isoformat() if _kick is not None else _dec_iso
+            ),
+            research_regime="B",
+            repo_sha=(provenance.code_revision or "0" * 40),
+            workflow_id=None,
+            candidate_key=market.market_id,
+            research_json=research.model_dump_json().encode(),
+            forecast_payload=__import__("json").dumps(
+                {
+                    "market_id": market.market_id,
+                    "snapshot_id": _snap_id,
+                    "decision_at": _dec_iso,
+                    "lineage_key": _lineage,
+                    "p_raw": _m(p_raw),
+                    "p_calibrated": _m(p_cal),
+                    "q_mid": _m(join.q_mid),
+                    "best_bid": _m(join.best_bid),
+                    "best_ask": _m(join.best_ask),
+                    "spread": _m(join.spread),
+                    "fees": _zero,
+                }
+            ).encode(),
+            counterfactual_rows=cf_capture_rows,
+            market_snapshot={
+                "market_id": market.market_id,
+                "snapshot_id": _snap_id,
+                "quotes": [
+                    {
+                        "outcome": o.value,
+                        "q_mid": str(join.q_mid[o]),
+                        "best_bid": str(join.best_bid[o]),
+                        "best_ask": str(join.best_ask[o]),
+                    }
+                    for o in (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
+                ],
+            },
+            snapshot_id=_snap_id,
+            config_bytes=__import__("json").dumps(
+                {
+                    "config_revision": provenance.config_revision,
+                    "kelly_discount": str(v2.kelly_discount),
+                    "min_net_edge": str(v2.min_net_edge),
+                    "max_loss_fraction": str(v2.max_loss_fraction),
+                    "max_market_snapshot_age_seconds": (
+                        v2.max_market_snapshot_age_seconds
+                    ),
+                    "fee_slippage_buffer": str(v2.fee_slippage_buffer),
+                }
+            ).encode(),
+            strategy_bytes=__import__("json").dumps(
+                {
+                    "strategy": "football_1x2_bounded_loss",
+                    "research_schema_version": (
+                        provenance.research_schema_version
+                    ),
+                }
+            ).encode(),
+            sizing_bytes=__import__("json").dumps(
+                {
+                    "min_size": str(min_size),
+                    "tick_size": str(tick_size),
+                    "kelly_discount": str(v2.kelly_discount),
+                }
+            ).encode(),
+            risk_snapshot_bytes=__import__("json").dumps(
+                {"equity": str(equity), "max_loss_fraction": str(v2.max_loss_fraction)}
+            ).encode(),
+            calibration_version=provenance.calibration_version,
+            research_schema_bytes=(
+                b'{"type":"object","required":["forecast_probabilities"]}'
+            ),
+        )
+    except Exception:  # noqa: BLE001 — capture must never block trades
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "replay bundle capture failed (fail-open)"
         )
 
     # 7. executable gate: no positive net edge -> no order, data kept
@@ -473,6 +596,39 @@ def settle_v2_market(
         "counterfactual": ledgers.unsettled_counterfactual_ids(market_id),
         "executed": ledgers.unsettled_executed_ids(market_id),
     }
+    try:  # PR-C (#236): post-game label append (fail-open, isolated)
+        import json as _json
+        from pathlib import Path as _P
+
+        from trader.replay.pipeline_hooks import capture_settlement_label
+
+        _root = _P(__file__).resolve().parent.parent / "data"
+        _bundles = _root / "replay-bundles"
+        if _bundles.is_dir():
+            for _bd in sorted(_bundles.iterdir()):
+                _mf = _bd / "manifest.json"
+                if not (_bd.is_dir() and _mf.is_file()):
+                    continue
+                try:
+                    _man = _json.loads(_mf.read_bytes())
+                except (OSError, ValueError):
+                    continue
+                if _man.get("market_id") != market_id:
+                    continue
+                capture_settlement_label(
+                    store_root=_root,
+                    bundle_id=_bd.name,
+                    label={
+                        "winning_outcome": winning_outcome,
+                        "settled_ids": settled,
+                    },
+                )
+    except Exception:  # noqa: BLE001
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "settlement label capture failed (fail-open)"
+        )
     for forecast_id in settled["forecast"]:
         ledgers.settle_forecast(
             forecast_id=forecast_id, winning_outcome=winning_outcome

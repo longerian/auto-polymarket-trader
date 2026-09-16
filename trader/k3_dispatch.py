@@ -47,22 +47,23 @@ import os
 import subprocess
 import threading
 import uuid
+from collections.abc import Callable
 from contextlib import nullcontext
 from dataclasses import dataclass
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import NamedTuple
 
 from trader.delegation import (
+    GLM_FALLBACK_MODEL_REF,
+    K3_MODEL_REF,
+    SPECIALIST_AGENT_ID,
     DelegationOutcome,
     DelegationRecord,
     DelegationStatus,
     FallbackAction,
     FallbackLayer,
     FallbackReason,
-    K3_MODEL_REF,
-    GLM_FALLBACK_MODEL_REF,
-    SPECIALIST_AGENT_ID,
     append_delegation_record,
     collect_quarantine_artifacts,
     decide_fallback,
@@ -75,22 +76,22 @@ from trader.delegation import (
     research_staging_path,
     utc_now_iso,
 )
+from trader.football.research_wiring import attach_feature_snapshot
+from trader.k3_route_proof import (
+    NativeFallbackProof,
+    prove_native_fallback,
+)
+from trader.market_blind import build_t24_envelope_v2
+from trader.provenance import (
+    REPO_ROOT,
+    file_sha256,
+    git_head_revision,
+)
 from trader.research import ResearchError
 from trader.research_contract import research_schema_descriptor
 from trader.research_v2 import (
     ResearchV2Error,
     research_v2_schema_descriptor,
-)
-from trader.football.research_wiring import attach_feature_snapshot
-from trader.market_blind import build_t24_envelope_v2
-from trader.k3_route_proof import (
-    NativeFallbackProof,
-    prove_native_fallback,
-)
-from trader.provenance import (
-    REPO_ROOT,
-    file_sha256,
-    git_head_revision,
 )
 
 #: Dispatch phase identifier pinned by the Phase 1 contract.
@@ -1208,7 +1209,7 @@ def _merge_execution_identity(
     runs_dir: str | Path,
     run_id: str,
     task_id: str,
-    outcome: "SpawnOutcome",
+    outcome: SpawnOutcome,
     attempt: int = 1,
     dispatch_id: str | None = None,
     route_proof: dict | None = None,
@@ -1621,6 +1622,30 @@ def delegate_t24_candidate(
         message_path=message_path,
         session_key=t24_session_key(task_id, dispatch_id, 1),
     )
+
+    # PR-C (#236): durable exact-bytes capture BEFORE spawn (fail-open;
+    # the replay bundle consumes these in pipeline_v2 at join time).
+    try:
+        from trader.replay.pipeline_hooks import persist_dispatch_capture
+
+        persist_dispatch_capture(
+            runs_dir=runs_dir,
+            run_id=run_id,
+            task_id=task_id,
+            envelope_path=message_path,
+            message_path=message_path,
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            attempt=1,
+            dispatch_id=dispatch_id,
+        )
+    except Exception:  # noqa: BLE001 — capture must never block dispatch
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "dispatch capture sidecar failed (fail-open)"
+        )
 
     # 3. deterministic dispatch (call-time resolution keeps the
     # production entry point monkeypatch-able for CLI e2e tests).

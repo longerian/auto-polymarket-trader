@@ -416,3 +416,90 @@ class TestGate0Binding:
             manifest.model_provenance.sampling["temperature"]
             == "provider_default"
         )
+
+
+class TestPipelineHooksWiring:
+    def test_dispatch_sidecar_to_bundle_e2e(self, tmp_path: Path) -> None:
+        import json as _json
+
+        from trader.replay.pipeline_hooks import (
+            capture_v2_decision_bundle,
+            persist_dispatch_capture,
+        )
+
+        runs = tmp_path / "runs"
+        store_root = tmp_path / "data"
+        store_root.mkdir()
+        (tmp_path / "msg.json").write_bytes(b"T24 DELEGATION MESSAGE")
+        persist_dispatch_capture(
+            runs_dir=runs,
+            run_id="run-20260916",
+            task_id="task-1",
+            envelope_path=tmp_path / "msg.json",
+            message_path=tmp_path / "msg.json",
+            requested_model="kimi/k3",
+            effective_model="kimi/k3",
+            fallback_used=False,
+            attempt=1,
+            dispatch_id="d-1",
+        )
+        ok = capture_v2_decision_bundle(
+            store_root=store_root,
+            runs_dir=runs,
+            research_run_id="run-20260916",
+            market_id="4192785",
+            lineage_key="m002-T24-a1",
+            decision_at="2026-09-16T09:00:00+00:00",
+            decision_cutoff="2026-09-17T18:30:00+00:00",
+            research_regime="B",
+            repo_sha=REPO_SHA,
+            research_json=b'{"forecast_probabilities":{}}',
+            forecast_payload=_forecast_bytes("4192785", 42),
+            counterfactual_rows=_json.loads(
+                _counterfactual_bytes("4192785", 42)
+            )["rows"],
+            market_snapshot=_json.loads(_snapshot_bytes("4192785", 42)),
+            snapshot_id=42,
+            config_bytes=b'{"kelly_discount":"0.25"}',
+            strategy_bytes=b'{"strategy":"football_1x2"}',
+            sizing_bytes=b'{"tick_size":"0.01"}',
+            risk_snapshot_bytes=b'{"equity":"1000"}',
+            calibration_version="cal-2026-08",
+            research_schema_bytes=(
+                b'{"type":"object","required":["forecast_probabilities"]}'
+            ),
+        )
+        assert ok, "bundle should finalize from sidecar + pipeline inputs"
+        store = BundleStore(store_root)
+        manifest = store.verify_bundle("T24-4192785-m002-T24-a1-a1")
+        assert manifest.model_provenance.dispatch_id == "d-1"
+
+    def test_capture_never_raises_on_garbage(self, tmp_path: Path) -> None:
+        from trader.replay.pipeline_hooks import (
+            capture_v2_decision_bundle,
+        )
+
+        # wrong-shape payloads only degrade readiness; no exception
+        ok = capture_v2_decision_bundle(
+            store_root=tmp_path,
+            runs_dir=tmp_path,
+            research_run_id="r",
+            market_id="m",
+            lineage_key="l",
+            decision_at="2026-09-16T09:00:00+00:00",
+            decision_cutoff="2026-09-16T09:00:00+00:00",
+            research_regime="B",
+            repo_sha="0" * 40,
+            research_json=b"{}",
+            forecast_payload=b"{}",
+            counterfactual_rows=[],
+            market_snapshot={},
+            snapshot_id=0,
+            config_bytes=b"{}",
+            strategy_bytes=b"{}",
+            sizing_bytes=b"{}",
+            risk_snapshot_bytes=b"{}",
+            calibration_version="c",
+            research_schema_bytes=b"{}",
+        )
+        assert ok is False
