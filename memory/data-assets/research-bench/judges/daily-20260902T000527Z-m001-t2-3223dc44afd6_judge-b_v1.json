@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260902T000527Z-m001-t2-3223dc44afd6",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:fbcec8f12c7d3a0b2371ec7e8551b248ff8bcc2159f8f5629037b12b2e18dd71",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1-get-french-football-news-l-quipe",
+    "evidence-2-sports-mole",
+    "evidence-3-ratingbet",
+    "evidence-0-sport-fr-compos-probables"
+  ],
+  "rationale": "研究质量良好：方向判断（客胜）有多条独立信源支撑——L'Équipe/GFFN 的 Lille 阵容近齐整信息（权威本地链）、Sports Mole 的 H2H（上赛季客场 4-0、四连胜）与双方开局状态、Sport.fr 的 Toulouse 伤停确认，且与博彩市场定价交叉一致（evidence-3 正确地仅作一致性参考而非独立依据）。主动复核了欧战夹击降速这一常见 missing-signal 场景（evidence-4），并明确列出 Andre 停赛信息源冲突、Lille 平局偏多等反方证据与局限，置信度恰当降为中等。扣分点：André 停赛矛盾未彻底解决、单一预测站点（Ratingbet）作为市场参考、天气/旅途未专门核查（已声明无实质影响）。总体推理链完整、证据分层合理、无已知偏见未处理，符合 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:7645f2d8-8495-471b-afce-a0dac7482785",
+    "run_id": "7645f2d8-8495-471b-afce-a0dac7482785",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "daily-20260902T000527Z-m001-t2-3223dc44afd6",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-sport-fr-compos-probables",
+          "evidence-1-get-french-football-news-l-quipe",
+          "evidence-2-sports-mole",
+          "evidence-4-sport-fr"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-1-get-french-football-news-l-quipe",
+          "evidence-2-sports-mole",
+          "evidence-3-ratingbet",
+          "evidence-0-sport-fr-compos-probables"
+        ]
+      }
+    ],
+    "reason": "low_confidence"
+  }
+]

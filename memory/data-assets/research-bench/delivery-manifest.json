@@ -1,0 +1,47 @@
+{
+  "manifest_version": "1",
+  "note": "Only fingerprint-matched strings may be sent for Step 5b delivery (gate_delivery.py enforces); raw judge JSON is never deliverable.",
+  "send_evolve": true,
+  "authorized": [
+    {
+      "kind": "polymarket_aggregate",
+      "index": 0,
+      "sha256": "2ab70d33682fe3aa4bea0301b2830902a0bd84067fd69140f4d70b3e5843720d"
+    },
+    {
+      "kind": "evolve_silver_lines",
+      "index": 0,
+      "sha256": "7c22cafb75d33e9c828478fa97f5bdac1f4b182be6911d31919e11d5582e3b09"
+    },
+    {
+      "kind": "evolve_silver_lines",
+      "index": 1,
+      "sha256": "6b3e921513491432ccd3edb3e4b67225012df1b7b86666f01071fd8e07d8f4f0"
+    },
+    {
+      "kind": "evolve_silver_lines",
+      "index": 2,
+      "sha256": "1c08d56821a6004b24c5cc0c8949380cb190b45cf23e548e45b9a507221a67ee"
+    },
+    {
+      "kind": "evolve_review_lines",
+      "index": 0,
+      "sha256": "f7db43a833e88b1f7882c682f0950a7d51318c23b71dd2ddc84d77d96691fdb2"
+    },
+    {
+      "kind": "evolve_review_lines",
+      "index": 1,
+      "sha256": "8c63674332da93f4ad3fff19fdf7b1f0239501b43caa1fac0501385a876a170a"
+    },
+    {
+      "kind": "evolve_review_lines",
+      "index": 2,
+      "sha256": "6c715679230fe82542f219cbba3ea993b9b997c0a338af2f2ca24dde3f7d011e"
+    },
+    {
+      "kind": "evolve_error_lines",
+      "index": 0,
+      "sha256": "60db84a5ce8a109a996fd98ce23414d9de3167d79cf0d516a24ed084bcf0b27d"
+    }
+  ]
+}

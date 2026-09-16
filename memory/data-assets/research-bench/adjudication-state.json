@@ -3950,5 +3950,55 @@
     "case_hash": "sha256:325e5b8de5d1acde",
     "template_version": "1",
     "completed_at": "2026-09-16T01:05:18.597446+00:00"
+  },
+  "daily-20260903T000536Z-m003_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:c4a631bb2bd28045",
+    "template_version": "1",
+    "completed_at": "2026-09-16T14:36:51.938404+00:00"
+  },
+  "edge-sized-v2:20260903T000536Z:3772660_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:38095a2042f75715",
+    "template_version": "1",
+    "completed_at": "2026-09-16T14:36:51.942274+00:00"
+  },
+  "daily-20260902T000527Z-m001-t2-3223dc44afd6_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:640c325768896163",
+    "template_version": "1",
+    "completed_at": "2026-09-16T14:36:51.945514+00:00"
+  },
+  "daily-20260902T000527Z-m002-t2-59600806f2a9_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:ced8ac3ab29570d4",
+    "template_version": "1",
+    "completed_at": "2026-09-16T14:36:51.948196+00:00"
+  },
+  "daily-20260903T123017Z-m001_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:6e03c0b44bbcfcf1",
+    "template_version": "1",
+    "completed_at": "2026-09-16T14:36:51.950878+00:00"
   }
 }

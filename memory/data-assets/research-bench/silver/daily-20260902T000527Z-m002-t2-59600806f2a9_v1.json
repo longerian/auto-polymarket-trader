@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260902T000527Z-m002-t2-59600806f2a9",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.85,
+    "material_evidence_ids": [
+      "evidence-0-mundo-deportivo",
+      "evidence-1-onefootball-citing-as",
+      "evidence-2-sports-mole",
+      "evidence-3-fox-sports"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

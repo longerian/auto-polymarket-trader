@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260903T000536Z:3772660",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:63f79060339ee768a785bbeecf7daa2eb86812e631db44ece3e9c20493871256",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-site",
+    "evidence-1-goal-com-match-preview",
+    "evidence-5-sportsmole",
+    "evidence-6-espn",
+    "evidence-7-goal-com-match-preview"
+  ],
+  "rationale": "The research demonstrates adequate diligence and honest calibration for a medium-confidence call. Source quality is solid: official league standings, Transfermarkt results data, and ESPN xG data are primary/verifiable; Goal.com match previews are corroborated across multiple outlets per the reliability notes. Reasoning is balanced — the forecast (Liverpool 0.43 / draw 0.27 / Ipswich 0.30) directly engages the strongest contrary signal (Sportsmole's model favoring Ipswich at 44%) and explains the divergence via sample-size concerns and Liverpool's xG/possession dominance (2.73 vs 1.74 xG, 61% possession) plus squad-quality depth in the projected XI. Limitations are candidly enumerated (2-match sample, new-manager uncertainty under Iraola, dated 2002 H2H correctly discounted, possible Gomez return). The dated H2H evidence was appropriately flagged as low predictive value rather than leaned on. No red flags: no cherry-picking, no uncritical reliance on a single aggregator model, and the contrary case is substantive rather than a strawman. The resulting probability distribution is only mildly differentiated and consistent with the stated medium confidence. Nothing in evidence quality, sourcing, or reasoning supports a WATCH or VETO.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:867dc353-e891-499f-9f23-02cb301b0a66",
+    "run_id": "867dc353-e891-499f-9f23-02cb301b0a66",
+    "model": "glm-5.2"
+  }
+}

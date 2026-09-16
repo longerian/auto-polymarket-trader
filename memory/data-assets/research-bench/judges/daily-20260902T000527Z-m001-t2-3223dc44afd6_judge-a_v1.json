@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260902T000527Z-m001-t2-3223dc44afd6",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fbcec8f12c7d3a0b2371ec7e8551b248ff8bcc2159f8f5629037b12b2e18dd71",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0-sport-fr-compos-probables",
+    "evidence-1-get-french-football-news-l-quipe",
+    "evidence-2-sports-mole",
+    "evidence-4-sport-fr"
+  ],
+  "rationale": "判断为 CLEAR（带轻微保留）。优点：(1) 证据链以法国本地权威信源（L'Équipe 经 GFFN 转引、Sport.fr 赛前 compos probables）为主干，时效均在 T-2 内，且互相交叉印证（伤停名单、H2H、双方开局状态与 Sports Mole/Ratingbet 一致）；(2) 主动排查了 missing-signals 类风险——欧战夹击轮换场景有专门复核（evidence-4），无降速证据；(3) 反方论证（contrary_case）真实有力：Toulouse 上轮逼平 Brest、Lille 近期平局偏多、主队空中对抗优势、定位球爆冷路径，说明结论非单边确认偏误；(4) 置信度校准合理——中置信而非高置信，与 André 停赛信息源冲突及平局风险相称；(5) 方向与市场定价一致且幅度合理（客胜 44-46% 对应 Polymarket home 0.22），未显示对市场的误读。保留点：André 红牌停赛（Sportsgambler）与 L'Équipe 预测 XI 含 André 存在未解决的信息源冲突，包内以法国本地权威为准但未获第三方裁决，这是主要残留不确定性；Ratingbet 仅作市场一致性参考的处理得当，未将其当独立证据。总体上证据质量、信源可靠性与推理充分性均达标，无需要否决或重点盯防的缺陷。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:af6b41e8-02bd-406f-bb2a-bc5594d38a5a",
+    "run_id": "af6b41e8-02bd-406f-bb2a-bc5594d38a5a",
+    "model": "glm-5.2"
+  }
+}

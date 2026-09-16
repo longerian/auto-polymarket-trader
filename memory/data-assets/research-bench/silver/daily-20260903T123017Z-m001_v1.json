@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260903T123017Z-m001",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-sky-sports-premier-league-official",
+      "evidence-2-wikipedia-bbc-sport",
+      "evidence-3-bbc-sport-match-facts-sports-mole-h2h",
+      "evidence-4-the-athletic-the-independent-besoccer"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

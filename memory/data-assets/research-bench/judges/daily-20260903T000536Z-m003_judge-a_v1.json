@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260903T000536Z-m003",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-espn-match-report-napoli-1-2-como",
+    "evidence-1-fbref-genoa-2026-27-stats-aiscore-genoa-fixtures",
+    "evidence-3-wikipedia-2025-26-como-1907-season-tactical-football-analysis",
+    "evidence-4-the-athletic-sports-mole-injury-reports",
+    "evidence-6-sofascore-lazio-1-0-genoa-match-page"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Core factual claims rest on authoritative outlets (ESPN match data, FBref logs, Sofascore) and are corroborated across independent sources (injuries via The Athletic and Sports Mole; friendly result via AiScore). The reasoning correctly synthesizes current form (Como unbeaten, quality away win at Napoli; Genoa pointless and goalless), squad quality (Como's 4th-place prior season with retained core vs Genoa's attacking injuries under a new coach), and structural context (short-rest away-back-to-back, possible CL-driven rotation, fine-margin pattern). Notably, the analyst did not overclaim: the draw was explicitly maintained at a substantial 0.30, a genuine contrary_case was articulated, and limitations honestly flag the two-matchday sample noise, missing confirmed lineups, and weak H2H weight. The 0.48/0.30/0.22 distribution is a defensible, moderately confident forecast rather than a spurious precision play, and it is described as roughly aligned with market. Minor deductions: the 1-10 friendly result has limited predictive value and was arguably overweighted in tone, and Sofascore's 'fine-margin' framing is qualitative; neither rises to a material flaw. No unsupported claims, no source reliance beyond cutoff, no veto triggers.",
+  "packet_digest": "sha256:9e03fd4fa5ca184c8d3fbeb2ddf6fd8a880db9f5ee24cd896e9c522040d67abe",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:a36a7653-06c6-4870-b40e-803551adaab7",
+    "run_id": "a36a7653-06c6-4870-b40e-803551adaab7",
+    "model": "glm-5.2"
+  }
+}

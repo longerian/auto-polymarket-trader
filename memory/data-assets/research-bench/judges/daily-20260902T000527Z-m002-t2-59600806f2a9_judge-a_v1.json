@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260902T000527Z-m002-t2-59600806f2a9",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fa77a55705c75a87c79d642d054b5cc6411132105c3cbb1706f253dbf14313a4",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-mundo-deportivo",
+    "evidence-1-onefootball-citing-as",
+    "evidence-2-sports-mole",
+    "evidence-3-fox-sports"
+  ],
+  "rationale": "证据链质量高：两条独立西班牙本地来源（Mundo Deportivo 与转引 AS 的 OneFootball）对双方伤停名单交叉一致；状态对比（Sports Mole）与 H2H/场地因素（Fox Sports）提供可验证的客观数据，且明确标注市场数据（evidence-4）仅作一致性参照而非独立依据，权重处理审慎。推理充分：结论 home>draw>away 与伤停不对称（塞尔塔缺 Borja Iglesias、Febas，皇社缺 Odriozola/Marín 均为存量）、皇社主场全胜、H2H 近 22 主场 19 不败、塞尔塔开局 1 分连续两败等多重独立信号一致。置信度主动从 high 下调至 medium，理由（Remiro 肩伤变数、主帅停赛、皇社先丢球倾向与塞尔塔 possession/field tilt 优于赛果的反方证据）均在 limitations 与 contrary_case 中如实披露，无后见之明泄漏迹象，无过度依赖单一聚合源。反方论证有实质内容而非敷衍。判定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:94b5de2d-6331-468c-8c24-c6ecccc57de9",
+    "run_id": "94b5de2d-6331-468c-8c24-c6ecccc57de9",
+    "model": "glm-5.2"
+  }
+}

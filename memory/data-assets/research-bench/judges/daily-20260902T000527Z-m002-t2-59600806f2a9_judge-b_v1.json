@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260902T000527Z-m002-t2-59600806f2a9",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:fa77a55705c75a87c79d642d054b5cc6411132105c3cbb1706f253dbf14313a4",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0-mundo-deportivo",
+    "evidence-1-onefootball-citing-as",
+    "evidence-2-sports-mole",
+    "evidence-3-fox-sports"
+  ],
+  "rationale": "The home-first ranking is well-supported by multiple independent, cross-consistent sources: official squad/injury detail from Mundo Deportivo and OneFootball citing AS (Celta missing Borja Iglesias, Febas, Bajčetić; Real Sociedad's absences being known存量 with Remiro expected fit), form contrast from Sports Mole (home side's home-only wins vs Celta's 1 point from 3), and strong H2H/venue base rates (19 unbeaten in last 22 home matches vs Celta) from Fox Sports. The assessment appropriately discounts the Oddschecker aggregation as non-independent and does not rely on it for confidence. Notably, it also surfaces a genuine contrary case (Celta's underlying possession/field-tilt numbers, Real Sociedad's tendency to concede first, coach suspension in the stands, goalkeeper shoulder doubt) and correctly tempers confidence to medium rather than high given 0.53 implied probability leaves substantial draw/away mass. Limitations are specific, material, and honestly disclosed rather than boilerplate. Reasoning chain from evidence to ranking is coherent and free of hindsight contamination; no veto triggers present. Minor deduction: no direct tactical/expected-lineup weighting beyond availability, and early-season sample sizes are small, but these are noted implicitly via the medium confidence. Evidence quality and reasoning adequacy meet the CLEAR bar.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:dddd3c5d-04c1-497b-838d-b00103657586",
+    "run_id": "dddd3c5d-04c1-497b-838d-b00103657586",
+    "model": "glm-5.2"
+  }
+}

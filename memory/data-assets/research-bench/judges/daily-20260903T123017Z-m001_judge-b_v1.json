@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260903T123017Z-m001",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sky-sports-premier-league-official",
+    "evidence-2-wikipedia-bbc-sport",
+    "evidence-3-bbc-sport-match-facts-sports-mole-h2h",
+    "evidence-4-the-athletic-the-independent-besoccer"
+  ],
+  "rationale": "The research demonstrates strong epistemic discipline. Evidence quality is high: current form claims (evidence-0) come from official league results; the H2H record (evidence-3) is from BBC match facts and is the single strongest contrary signal; injury news (evidence-4, evidence-5) is corroborated across multiple reputable outlets (The Athletic, Premier Injuries). Critically, the analyst did not overweigh recent form: despite Newcastle's unbeaten start and Bournemouth's Kroupi absence both favoring the home side, the research acknowledged the 8-match winless H2H streak (D5 L3) and Bournemouth's two straight away wins at St James' Park, correctly tempering the forecast to a modest home lean (0.46/0.28/0.26) with medium confidence rather than a strong conviction. The contrary_case section is genuine and substantive, not strawmanned. Limitations are honestly stated, including small sample size (2 matchweeks), new-manager variance on both sides, injury-timing uncertainty before kickoff, and the market-blind design. Reasoning is internally consistent: probabilities roughly align with the evidence balance (form + home advantage vs H2H curse), and the draw leg is separately supported by the 44% historical draw rate. The Carabao Cup evidence (evidence-1) is properly downweighted as moderate signal vs lower-league opposition. No overconfidence, no cherry-picking, no fabrication signals. This is a well-calibrated, well-sourced assessment — CLEAR.",
+  "packet_digest": "sha256:273ec9cde0623476123d7c2391daa1799393b18cbbb2edc48642029e3573d24e",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0f79f55f-37d7-4df3-9bed-57558bcd77ea",
+    "run_id": "0f79f55f-37d7-4df3-9bed-57558bcd77ea",
+    "model": "glm-5.2"
+  }
+}

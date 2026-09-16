@@ -1,0 +1,19 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m003",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.82,
+    "material_evidence_ids": [
+      "evidence-0-espn-match-report-napoli-1-2-como",
+      "evidence-1-fbref-genoa-2026-27-stats-aiscore-genoa-fixtures",
+      "evidence-3-wikipedia-2025-26-como-1907-season-tactical-football-analysis",
+      "evidence-4-the-athletic-sports-mole-injury-reports",
+      "evidence-6-sofascore-lazio-1-0-genoa-match-page"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

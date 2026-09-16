@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260903T123017Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:273ec9cde0623476123d7c2391daa1799393b18cbbb2edc48642029e3573d24e",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0-sky-sports-premier-league-official",
+    "evidence-2-wikipedia-bbc-sport",
+    "evidence-3-bbc-sport-match-facts-sports-mole-h2h",
+    "evidence-4-the-athletic-the-independent-besoccer"
+  ],
+  "rationale": "The research is well-constructed and meets the evidentiary bar. Six evidence items come from reputable sources (Sky Sports/PL official, BBC Sport, The Athletic, ESPN, Premier Injuries) with claims that are specific, dated, and internally consistent. The reasoning correctly balances the two strongest opposing signals: Newcastle's current form and home advantage (unbeaten start, away clean-sheet win at Spurs) versus the striking H2H record (Newcastle winless in 8 PL meetings, lost the last two home H2Hs). Notably, the assessment did not suppress inconvenient evidence — the H2H record is engaged head-on in both the evidence set and a substantive contrary_case, and it appropriately tempers the final probabilities (home 0.46 / draw 0.28 / away 0.26) to a modest home lean with medium confidence rather than an overconfident call. Key absences on both sides (Kroupi for Bournemouth; Joelinton/Burn for Newcastle) are documented with corroboration. Limitations are honestly disclosed, including small-sample early-season variance under two new managers and the market-blind constraint. No contradictions between evidence and conclusion, no vetoes, and probability values are plausible given the stated inputs. Minor deductions: cup form vs lower-division opposition (evidence-1) is given some weight despite acknowledged weak signal, and the 44% historical draw rate is a small-sample statistic treated slightly too prominently — but neither is material enough to downgrade below CLEAR. Label: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:d8a02e3a-b54d-487c-9574-69f8a4ca2f9f",
+    "run_id": "d8a02e3a-b54d-487c-9574-69f8a4ca2f9f",
+    "model": "glm-5.2"
+  }
+}

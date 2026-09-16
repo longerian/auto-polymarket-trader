@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:20260903T000536Z:3772660",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:63f79060339ee768a785bbeecf7daa2eb86812e631db44ece3e9c20493871256",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0-premier-league-official-site",
+    "evidence-1-goal-com-match-preview",
+    "evidence-5-sportsmole",
+    "evidence-6-espn",
+    "evidence-7-goal-com-match-preview"
+  ],
+  "rationale": "The research is well-grounded and internally honest. Evidence spans official/primary sources (Premier League standings, Transfermarkt results), reputable previews (Goal.com, cross-corroborated per reliability notes), and quantitative inputs (ESPN xG/possession, Sportsmole model probabilities). Evidence direction is balanced: items supporting home (form, injuries) and away (xG dominance, squad quality, projected XI) are both present, and the packet explicitly includes a contrary_case and acknowledges the Sportsmole model favoring Ipswich at 44%. Limitations are candid and material (2-match sample, new-manager uncertainty under Iraola, dated H2H explicitly discounted, possible Gomez return), and reliability notes correctly flag weaknesses (thin xG sample, model possibly overweighting recent form, 24-year-old H2H). The final lean (Liverpool 0.43 / draw 0.27 / Ipswich 0.30) is a defensible reconciliation of model output with underlying quality signals rather than cherry-picking, and medium confidence is appropriately calibrated given the thin sample. Minor deduct: probabilities sum to exactly 1.0 with no stated uncertainty bands, and the divergence from the Sportsmole model is reconciled by judgment rather than explicit reasoning. Not enough to downgrade below CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:f94a0c2f-a263-45ee-959e-a222aea4bf3b",
+    "run_id": "f94a0c2f-a263-45ee-959e-a222aea4bf3b",
+    "model": "glm-5.2"
+  }
+}
