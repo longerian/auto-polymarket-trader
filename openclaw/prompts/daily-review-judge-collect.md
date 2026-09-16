@@ -62,8 +62,8 @@
 - 单命令运行：
   .venv/bin/python scripts/finalize_dual_judge.py --plan data/research-bench/judge-plan.json --inputs data/research-bench/judge-outputs-collected.json
 - finalize 会同时写出 `data/research-bench/delivery-manifest.json`（Issue #226
-  代码级投递闸门：每条授权投递字符串的 sha256 指纹清单；**编排器禁止写入/
-  改写/删除该文件**——与 judge-cases-private.json 同级禁令，伪造/篡改
+  代码级投递闸门：每条授权投递字符串的 sha256 指纹清单；0600 权限，
+  **编排器禁止写入/改写/删除该文件**——与 judge-cases-private.json 同级禁令，伪造/篡改
   manifest 即重大契约违规）。
 - ⚠️ prepare 写出的 judge-cases-private.json（0600，含赛后上下文）**仅供
   finalize 消费**，编排层禁止读取、禁止引用、禁止将其内容传给任何频道。
@@ -86,7 +86,7 @@
   状态汇总末尾一行（`SpawnAudit: N/N clean` 或违例摘要）；审计 FAIL 不阻断
   delivery，但必须如实上报，不得隐瞒。
 
-### Step C5 — 投递闸门 + #evolve 投递（Issue #226 代码级闸门，最高优先级）
+### Step C5 — 投递闸门 + #evolve 投递（Issue #226 代码级投递闸门，最高优先级）
 - finalize bundle 的一切对外消息（polymarket_aggregate / silver line /
   review line / error line）发送前**必须**逐条过闸：先把候选消息文本用
   `write` 工具写入 `data/research-bench/.gate-candidate.txt`，再单命令运行
@@ -98,19 +98,35 @@
 - **逐条发送，禁止合并**：每条 authorized line 单独作为一条消息发送到
   #evolve（channel: discord, target: 1536535757907566652）；silver line
   不 @owner；合并文本不在 manifest 中必然 DENY。
-- 候选文件每次写入即覆盖旧内容，发送完成后**用后删除**，避免残留误读。
+- 候选文件每次写入即覆盖旧内容，发送完成后**用后删除**——删除方式：用
+  `write` 工具写入空字符串覆盖（**禁止 exec `rm`**）；置空失败属自查类
+  失败，只记入状态汇总，不中止 run（review P3-3）。
 
-### Step C6 — Human-review 介入通知（2026-08-20 补配置缺口，由 Run 1 迁入本 run）
-- 检查 data/research-bench/review/ 目录：本次 run 新产生的 human-review case，
-  以及历史积压且尚未在 adjudication-state.json 标记 completed 的 case，全部
-  纳入通知范围（composer 的 evolve_review_lines 已含 @owner 头行，过闸后
-  发送即可；历史积压部分若无 manifest 授权行，则以 case_id + review_reason +
-  两 judge label/confidence 的 normalized 字段重新构造简短摘要——仍禁止 raw
-  judge JSON dump）。
-- 通知只发 #evolve；消息必须 @ 用户（<@1124593678384631829>），大标题（🧑‍⚖️ 待人工裁决）不可省略。
+### Step C6 — Human-review 介入通知（由 Run 1 迁入本 run）
+- 检查 data/research-bench/review/ 目录与 finalize bundle：本次 run 新产生的
+  human-review case，以及历史积压且尚未在 adjudication-state.json 标记
+  completed 的 case。
+- **通知的唯一合法来源 = finalize bundle 的 evolve_review_lines**（含 @owner
+  头行与本次 run 的 review 行），逐条走 C5 闸门后发送到 #evolve
+  （channel: discord, target: 1536535757907566652），大标题（🧑‍⚖️ 待人工裁决）
+  不可省略。
+- **禁止 LLM 手拼任何对外 review 通知**（review P2-2，强制）：历史积压 case
+  （review/ 目录中未 completed 的旧 case）**不在 composer 渲染范围内，一律
+  不得发送手拼摘要**——只能在状态汇总里列积压 case_id 清单提醒人工跟进；
+  也不得为拼摘要去读 judges/ 落盘文件。若需积压通知上频道，正确路径是给
+  finalize/composer 增加积压渲染+manifest 授权（另行立项，不在本 PR scope）。
+- 通知只发 #evolve；消息必须 @ 用户（<@1124593678384631829>）。
 - 通知失败不得中止 run、不取消投递，记入「✅ 执行状态汇总」。
 
-### 收尾
+### 收尾（步骤跳过矩阵，review P2-3，强制）
+| 出口条件 | C3 finalize | C4 audit | C5 投递 | C6 通知 |
+|---|---|---|---|---|
+| C1 plan 陈旧/缺失/空 cases | 跳过 | 跳过 | 跳过 | 跳过，最终响应 NO_REPLY |
+| C2 COLLECT ok=0（且 missing>0） | 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
+| C2 collect CLI exit≠0 | 跳过 | 跳过 | 跳过 | 跳过，状态汇总收尾 |
+| C3 finalize exit≠0 | — | 执行（只读） | 跳过 | 跳过，状态汇总收尾 |
+| C4 audit FAIL | — | — | 照常（不阻断） | 照常 |
+| C5 某条 DENY/GATE-ERROR | — | — | 丢弃该条，其余照常 | 照常 |
 - 本 run 最终 announce 一条「✅ 执行状态汇总」投 #evolve：COLLECT ok/missing、
   finalize processed/Silver/review/errors、SpawnAudit 结果、gate deny 记录
   （如有）、pending 剩余。

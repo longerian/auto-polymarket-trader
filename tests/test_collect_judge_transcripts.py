@@ -1,13 +1,16 @@
 """Tests for collect_judge_transcripts (Issue #226 plan B run-2 adapter).
 
-Covers: transcript parsing (case-id binding, fenced JSON extraction, model
-snapshot provenance), recency window, latest-wins dedup, plan filtering,
-partial collection reporting.
+Covers: transcript parsing (real OpenClaw session-jsonl schema anchors),
+case-id binding, fenced/balanced JSON extraction, model snapshot provenance,
+audit-compatible session_key shape, recency window, latest-wins dedup, plan
+filtering (top-level and per-case judge_ids), partial collection reporting,
+and end-to-end schema compatibility with finalize_dual_judge._load_inputs.
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,16 +19,24 @@ import pytest
 
 from scripts.collect_judge_transcripts import collect, main
 
+# Real OpenClaw session jsonl record shapes (anchored to the 2026-09-15
+# incident-night polymarket-judge-{a,b} transcripts; review P2-1 — fixtures
+# must mirror real schema, not the implementation's assumptions).
+AUDIT_SESSION_KEY_RE = re.compile(
+    r"^agent:(?P<agent>[^:]+):subagent:[0-9a-fA-F-]+$"
+)
 
-def _plan(case_ids):
+
+def _plan(case_ids, judge_ids=None):
+    jids = judge_ids or ["judge-a", "judge-b"]
     return {
         "template_version": "1",
-        "judge_ids": ["judge-a", "judge-b"],
+        "judge_ids": jids,
         "cases": [
             {
                 "case_id": cid,
                 "case_hash": "h",
-                "judge_ids": ["judge-a", "judge-b"],
+                "judge_ids": jids,
                 "spawn": [],
             }
             for cid in case_ids
@@ -33,34 +44,73 @@ def _plan(case_ids):
     }
 
 
-def _write_transcript(directory: Path, uuid: str, case_id: str, payload_json: str, model="glm-5.2", with_json=True):
+def _write_transcript(
+    directory: Path,
+    uuid: str,
+    case_id: str,
+    payload_json: str,
+    model="glm-5.2",
+    with_json=True,
+    with_model_snapshot=True,
+):
     directory.mkdir(parents=True, exist_ok=True)
     task = (
+        "[Subagent Context] You are running as a subagent (depth 1/1).\n\n"
         f"[Subagent Task]\n\nYou are a judge.\n\n**Case ID:** {case_id}\n"
-        f"**Packet Digest:** sha256:abc\n\npacket body"
+        "**Judge ID:** judge-x\n\n**Packet Digest:** sha256:abc\n\npacket body"
     )
     body = f"```json\n{payload_json}\n```" if with_json else "no json here"
-    lines = [
-        json.dumps({"type": "custom", "customType": "model-snapshot", "data": {"modelId": model}}),
-        json.dumps({"type": "message", "message": {"role": "user", "content": task}}),
-        json.dumps(
+    records = []
+    if with_model_snapshot:
+        records.append(
             {
-                "type": "message",
-                "message": {
-                    "role": "assistant",
-                    "content": [{"type": "thinking", "thinking": "internal"}, {"type": "text", "text": body}],
+                "type": "custom",
+                "customType": "model-snapshot",
+                "data": {
+                    "timestamp": 1789479550505,
+                    "provider": "zai",
+                    "modelApi": "openai-completions",
+                    "modelId": model,
                 },
+                "id": "snap1",
+                "parentId": "root",
+                "timestamp": "2026-09-15T13:39:10.505Z",
             }
-        ),
-    ]
-    (directory / f"{uuid}.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        )
+    records.append(
+        {
+            "type": "message",
+            "id": "m1",
+            "parentId": "snap1",
+            "timestamp": "2026-09-15T13:39:10.916Z",
+            "message": {"role": "user", "content": task},
+        }
+    )
+    records.append(
+        {
+            "type": "message",
+            "id": "m2",
+            "parentId": "m1",
+            "timestamp": "2026-09-15T13:39:22.287Z",
+            "message": {
+                "role": "assistant",
+                "content": [
+                    {"type": "thinking", "thinking": "internal reasoning"},
+                    {"type": "text", "text": body},
+                ],
+            },
+        }
+    )
+    (directory / f"{uuid}.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in records) + "\n", encoding="utf-8"
+    )
 
 
 @pytest.fixture
 def bench(tmp_path: Path):
     plan_path = tmp_path / "judge-plan.json"
     plan_path.write_text(json.dumps(_plan(["case-1", "case-2"])), encoding="utf-8")
-    # backdate plan mtime outside the recency window start
+    # backdate plan mtime so transcript (written now) is inside the window
     old = time.time() - 3600
     os.utime(plan_path, (old, old))
     sessions_root = tmp_path / "agents"
@@ -77,30 +127,80 @@ def bench(tmp_path: Path):
             "rationale": "ok",
         }
     )
-    _write_transcript(ja, "uuid-a1", "case-1", payload)
+    _write_transcript(ja, "848c410b-e574-4533-8798-0402c01a302e", "case-1", payload)
     return tmp_path, plan_path, sessions_root
 
 
 def test_collect_happy_path(bench):
     tmp, plan_path, root = bench
     jb = root / "polymarket-judge-b" / "sessions"
-    _write_transcript(jb, "uuid-b1", "case-1", json.dumps({"case_id": "case-1", "judge_id": "judge-b", "label": "CLEAR"}))
-    since = datetime.now(timezone.utc) - timedelta(minutes=30)
+    _write_transcript(
+        jb,
+        "9e30ebb1-541a-4334-a74f-561b83cf0ea1",
+        "case-1",
+        json.dumps({"case_id": "case-1", "judge_id": "judge-b", "label": "CLEAR"}),
+    )
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
     collected, missing, problems = collect(plan_path, root, since)
     assert {c["judge_id"] for c in collected} == {"judge-a", "judge-b"}
-    assert len(collected) == 2
-    assert missing == ["case-2/judge-a", "case-2/judge-b"]
     a = next(c for c in collected if c["judge_id"] == "judge-a")
     assert a["output"]["label"] == "CLEAR"
     assert a["provenance"]["model"] == "glm-5.2"
-    assert a["provenance"]["run_id"] == "uuid-a1"
-    assert a["provenance"]["session_key"] == "agent:polymarket-judge-a:uuid-a1"
+    assert a["provenance"]["run_id"] == "848c410b-e574-4533-8798-0402c01a302e"
+    sk = a["provenance"]["session_key"]
+    # audit_judge_spawns._SESSION_KEY_RE compatible isolated-subagent shape
+    m = AUDIT_SESSION_KEY_RE.match(sk)
+    assert m and m.group("agent") == "polymarket-judge-a"
+    assert missing == ["case-2/judge-a", "case-2/judge-b"]
+
+
+def test_collect_no_model_reports_problem(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    _write_transcript(ja, "uuid-nm", "case-1", json.dumps({"label": "CLEAR"}), with_model_snapshot=False)
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since)
+    assert collected == []
+    assert any("NO-MODEL" in p for p in problems)
+
+
+def test_collect_ignores_trajectory_and_topic_files(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    _write_transcript(ja, "uuid-traj", "case-2", json.dumps({"label": "CLEAR"}))
+    (ja / "uuid-traj.jsonl").rename(ja / "uuid-traj.trajectory.jsonl")
+    _write_transcript(ja, "uuid-topic", "case-2", json.dumps({"label": "CLEAR"}))
+    (ja / "uuid-topic.jsonl").rename(ja / "sess-topic-12345.jsonl")
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since)
+    # trajectory/topic files ignored: only the fixture's case-1/judge-a survives
+    assert [c["case_id"] + "/" + c["judge_id"] for c in collected] == ["case-1/judge-a"]
+    assert "case-2/judge-a" in missing
+
+
+def test_collect_missing_dir(bench):
+    tmp, plan_path, root = bench
+    # judge-b directory does not exist
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since)
+    assert [c["judge_id"] for c in collected] == ["judge-a"]
+    assert any("MISSING-DIR" in p for p in problems)
+    assert "case-1/judge-b" in missing
+
+
+def test_collect_case_level_judge_ids(bench):
+    tmp, plan_path, root = bench
+    plan_path.write_text(
+        json.dumps(_plan(["case-1"], judge_ids=["judge-a"])), encoding="utf-8"
+    )
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since)
+    assert [c["judge_id"] for c in collected] == ["judge-a"]
+    assert missing == []
 
 
 def test_collect_filters_old_transcripts(bench):
     tmp, plan_path, root = bench
-    ja = root / "polymarket-judge-a" / "sessions"
-    # transcript written now, but window starts in the future
     since = datetime.now(timezone.utc) + timedelta(minutes=5)
     collected, missing, problems = collect(plan_path, root, since)
     assert collected == []
@@ -110,13 +210,10 @@ def test_collect_filters_old_transcripts(bench):
 def test_collect_latest_wins_and_bad_json(bench):
     tmp, plan_path, root = bench
     ja = root / "polymarket-judge-a" / "sessions"
-    # second transcript for same case/judge, newer mtime, unparseable JSON
     _write_transcript(ja, "uuid-a2", "case-1", "", with_json=False)
-    # ensure newer mtime
-    p = ja / "uuid-a2.jsonl"
     future = time.time() + 60
-    os.utime(p, (future, future))
-    since = datetime.now(timezone.utc) - timedelta(minutes=30)
+    os.utime(ja / "uuid-a2.jsonl", (future, future))
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
     collected, missing, problems = collect(plan_path, root, since)
     assert collected == []
     assert any("NO-JSON" in p for p in problems)
@@ -126,9 +223,8 @@ def test_collect_ignores_unknown_cases(bench):
     tmp, plan_path, root = bench
     ja = root / "polymarket-judge-a" / "sessions"
     _write_transcript(ja, "uuid-x", "case-999", json.dumps({"label": "CLEAR"}))
-    since = datetime.now(timezone.utc) - timedelta(minutes=30)
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
     collected, missing, problems = collect(plan_path, root, since)
-    # unknown case filtered out; only the fixture's case-1/judge-a survives
     assert [c["case_id"] + "/" + c["judge_id"] for c in collected] == ["case-1/judge-a"]
     assert all("case-999" not in m for m in missing)
 
@@ -148,3 +244,19 @@ def test_main_writes_outputs_file(bench, tmp_path, capsys):
 def test_main_missing_plan_returns_2(tmp_path, capsys):
     rc = main(["--plan", str(tmp_path / "nope.json"), "--output", str(tmp_path / "o.json")])
     assert rc == 2
+
+
+def test_collected_schema_feeds_finalize_loader(bench):
+    """End-to-end schema anchor: collected output must be accepted by
+    finalize_dual_judge._load_inputs (list of dicts with case_id/judge_id/
+    output/provenance)."""
+    from scripts.finalize_dual_judge import _load_inputs
+
+    tmp, plan_path, root = bench
+    out = tmp / "collected.json"
+    assert main(["--plan", str(plan_path), "--output", str(out), "--sessions-root", str(root)]) == 0
+    loaded = _load_inputs(out)
+    assert isinstance(loaded, list) and len(loaded) == 1
+    item = loaded[0]
+    assert {"case_id", "judge_id", "output", "provenance"} <= set(item.keys())
+    assert {"session_key", "run_id", "model"} <= set(item["provenance"].keys())

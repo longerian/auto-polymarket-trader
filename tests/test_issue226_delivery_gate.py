@@ -19,6 +19,8 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROMPT = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-sidecar.md"
+# Plan B (Issue #226): gate wiring lives in the Run 2 collect prompt
+PROMPT_RUN2 = PROJECT_ROOT / "openclaw" / "prompts" / "daily-review-judge-collect.md"
 
 PYTHON = sys.executable
 
@@ -176,7 +178,7 @@ def test_prompt_pins_max_batch_cap() -> None:
 
 
 def test_prompt_pins_delivery_gate_cli() -> None:
-    prompt = PROMPT.read_text(encoding="utf-8")
+    prompt = PROMPT_RUN2.read_text(encoding="utf-8")
     assert "scripts/gate_delivery.py" in prompt
     assert "delivery-manifest.json" in prompt
     assert "代码级投递闸门" in prompt
@@ -200,7 +202,7 @@ def test_prompt_pins_manifest_tamper_ban_and_no_merge() -> None:
     # Review P2/P3 (Issue #226): manifest is a gate authority — the
     # orchestrator may not write/rewrite/delete it; authorized lines are
     # sent one-by-one (merging is structurally impossible to ALLOW).
-    prompt = PROMPT.read_text(encoding="utf-8")
+    prompt = PROMPT_RUN2.read_text(encoding="utf-8")
     assert "编排器禁止写入/改写/删除该文件" in prompt
     assert "0600 权限" in prompt
     assert "逐条发送，禁止合并" in prompt

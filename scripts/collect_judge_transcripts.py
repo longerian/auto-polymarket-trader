@@ -32,20 +32,50 @@ FENCED_JSON_RE = re.compile(r"```(?:json)?\s*([\s\S]*?)```")
 
 
 def _extract_json(text: str):
+    """Fenced block first; otherwise scan balanced {...} candidates in order."""
     candidates = []
     fenced = FENCED_JSON_RE.search(text)
     if fenced:
         candidates.append(fenced.group(1))
     candidates.append(text)
     for cand in candidates:
-        start = cand.find("{")
-        end = cand.rfind("}")
-        if start != -1 and end > start:
+        for obj in _balanced_objects(cand):
             try:
-                return json.loads(cand[start : end + 1])
+                return json.loads(obj)
             except json.JSONDecodeError:
                 continue
     return None
+
+
+def _balanced_objects(text: str):
+    """Yield brace-balanced top-level {...} substrings, in order."""
+    start = None
+    depth = 0
+    in_str = False
+    esc = False
+    for i, ch in enumerate(text):
+        if start is None:
+            if ch == "{":
+                start, depth = i, 1
+            continue
+        if esc:
+            esc = False
+            continue
+        if ch == "\\" and in_str:
+            esc = True
+            continue
+        if ch == '"':
+            in_str = not in_str
+            continue
+        if in_str:
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                yield text[start : i + 1]
+                start, depth = None, 0
 
 
 def _parse_session(path: Path):
@@ -139,7 +169,9 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime):
                 "judge_id": judge_id,
                 "output": parsed_json,
                 "provenance": {
-                    "session_key": f"agent:polymarket-{judge_id}:{session_uuid}",
+                    # Shape must match audit_judge_spawns._SESSION_KEY_RE:
+                    # agent:<agent-id>:subagent:<uuid> (isolated mode=run form)
+                    "session_key": f"agent:polymarket-{judge_id}:subagent:{session_uuid}",
                     "run_id": session_uuid,
                     "model": model,
                     "source": f"transcript-collect:{sf.name}",
@@ -173,7 +205,9 @@ def main(argv=None):
         if since.tzinfo is None:
             since = since.replace(tzinfo=timezone.utc)
     else:
-        since = datetime.fromtimestamp(plan_path.stat().st_mtime, tz=timezone.utc) - timedelta(minutes=15)
+        # Judges finish after the plan is written (Run 1 spawn post-prepare),
+        # so the plan's own mtime is the natural window start (review P3-2).
+        since = datetime.fromtimestamp(plan_path.stat().st_mtime, tz=timezone.utc)
 
     collected, missing, problems = collect(plan_path, args.sessions_root, since)
     args.output.parent.mkdir(parents=True, exist_ok=True)
