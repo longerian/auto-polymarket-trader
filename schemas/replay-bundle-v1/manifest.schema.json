@@ -388,6 +388,14 @@
     "validated_research": {
       "$ref": "#/$defs/BundleFileEntry"
     },
+    "capture_level": {
+      "enum": [
+        "exact",
+        "assembled_partial"
+      ],
+      "title": "Capture Level",
+      "type": "string"
+    },
     "feature_snapshot": {
       "anyOf": [
         {
@@ -455,6 +463,7 @@
     "sizing",
     "account_risk_snapshot",
     "validated_research",
+    "capture_level",
     "files",
     "created_at"
   ],

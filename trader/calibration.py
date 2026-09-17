@@ -54,6 +54,10 @@ class ForecastProvenance(BaseModel):
     dispatch_id: str | None = None
     attempt: int | None = None
     fallback_used: bool = False
+    # #236 P2-3: TRUTHFUL research regime from the delegation receipt
+    # ("B" = feature-snapshot wired at dispatch time, "A" otherwise).
+    # None = lineage unavailable; consumers must NOT guess a regime.
+    research_regime: str | None = None
     # EXACT persisted market snapshot row the quotes came from (R4
     # snapshot identity: quotes + ts + id from ONE row)
     market_snapshot_id: int | None = None

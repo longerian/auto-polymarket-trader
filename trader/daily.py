@@ -992,6 +992,9 @@ def _v2_effective_provenance(
                 dispatch_id=record.dispatch_id,
                 attempt=record.attempt,
                 fallback_used=record.fallback_used,
+                research_regime=(
+                    getattr(record, "research_regime", None) or None
+                ),
                 market_snapshot_id=snapshot_id,
                 code_revision=git_head_revision(REPO_ROOT),
             )
@@ -1101,6 +1104,7 @@ def _run_v2_decisions(
                 snapshot_ts=snapshot_ts,
                 snapshot_id=snapshot_id,
                 equity=equity,
+                candidate_key=candidate.candidate_key,
             )
         except V2PipelineError as exc:
             entry["status"] = "pipeline_error"

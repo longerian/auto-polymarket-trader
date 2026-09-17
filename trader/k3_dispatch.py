@@ -47,22 +47,23 @@ import os
 import subprocess
 import threading
 import uuid
+from collections.abc import Callable
 from contextlib import nullcontext
 from dataclasses import dataclass
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import NamedTuple
 
 from trader.delegation import (
+    GLM_FALLBACK_MODEL_REF,
+    K3_MODEL_REF,
+    SPECIALIST_AGENT_ID,
     DelegationOutcome,
     DelegationRecord,
     DelegationStatus,
     FallbackAction,
     FallbackLayer,
     FallbackReason,
-    K3_MODEL_REF,
-    GLM_FALLBACK_MODEL_REF,
-    SPECIALIST_AGENT_ID,
     append_delegation_record,
     collect_quarantine_artifacts,
     decide_fallback,
@@ -75,22 +76,22 @@ from trader.delegation import (
     research_staging_path,
     utc_now_iso,
 )
+from trader.football.research_wiring import attach_feature_snapshot
+from trader.k3_route_proof import (
+    NativeFallbackProof,
+    prove_native_fallback,
+)
+from trader.market_blind import build_t24_envelope_v2
+from trader.provenance import (
+    REPO_ROOT,
+    file_sha256,
+    git_head_revision,
+)
 from trader.research import ResearchError
 from trader.research_contract import research_schema_descriptor
 from trader.research_v2 import (
     ResearchV2Error,
     research_v2_schema_descriptor,
-)
-from trader.football.research_wiring import attach_feature_snapshot
-from trader.market_blind import build_t24_envelope_v2
-from trader.k3_route_proof import (
-    NativeFallbackProof,
-    prove_native_fallback,
-)
-from trader.provenance import (
-    REPO_ROOT,
-    file_sha256,
-    git_head_revision,
 )
 
 #: Dispatch phase identifier pinned by the Phase 1 contract.
@@ -1208,7 +1209,7 @@ def _merge_execution_identity(
     runs_dir: str | Path,
     run_id: str,
     task_id: str,
-    outcome: "SpawnOutcome",
+    outcome: SpawnOutcome,
     attempt: int = 1,
     dispatch_id: str | None = None,
     route_proof: dict | None = None,
@@ -1622,6 +1623,30 @@ def delegate_t24_candidate(
         session_key=t24_session_key(task_id, dispatch_id, 1),
     )
 
+    # PR-C (#236): durable exact-bytes capture BEFORE spawn (fail-open;
+    # the replay bundle consumes these in pipeline_v2 at join time).
+    try:
+        from trader.replay.pipeline_hooks import persist_dispatch_capture
+
+        persist_dispatch_capture(
+            runs_dir=runs_dir,
+            run_id=run_id,
+            task_id=task_id,
+            envelope_path=message_path,
+            message_path=message_path,
+            requested_model=K3_MODEL_REF,
+            effective_model=K3_MODEL_REF,
+            fallback_used=False,
+            attempt=1,
+            dispatch_id=dispatch_id,
+        )
+    except Exception:  # noqa: BLE001 — capture must never block dispatch
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "dispatch capture sidecar failed (fail-open)"
+        )
+
     # 3. deterministic dispatch (call-time resolution keeps the
     # production entry point monkeypatch-able for CLI e2e tests).
     if spawn is None:
@@ -1648,6 +1673,37 @@ def delegate_t24_candidate(
         attempt=1,
         sessions_root=sessions_root,
     )
+    # PR-C (#236 review P1-1): a proven native fallback rewrote the
+    # truthful identity in the ledger — mirror it into the dispatch
+    # capture sidecar (write-once ``identity-fallback.json``) so the
+    # replay bundle never misattributes the producer. Fail-open:
+    # capture bookkeeping must never block the dispatch lifecycle.
+    if outcome.fallback_used or outcome.effective_model != K3_MODEL_REF:
+        try:
+            from trader.replay.pipeline_hooks import (
+                record_dispatch_capture_fallback,
+            )
+
+            record_dispatch_capture_fallback(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                effective_model=outcome.effective_model,
+                fallback_used=outcome.fallback_used,
+                fallback_reason=(
+                    getattr(outcome.fallback_reason, "value", None)
+                    if outcome.fallback_reason is not None
+                    else None
+                ),
+                attempt=1,
+                dispatch_id=dispatch_id,
+            )
+        except Exception:  # noqa: BLE001 — capture must never block dispatch
+            import logging
+
+            logging.getLogger(__name__).exception(
+                "dispatch capture fallback update failed (fail-open)"
+            )
     # 4. durable spawn identity BEFORE the promote crash window
     #    (R1 P1-4, kept for every dispatch round). R2 P0-3b: merged
     #    INTO the attempt sidecar so pre-spawn provenance survives.
@@ -1856,7 +1912,9 @@ def delegate_t24_candidate(
                 break
             decision = decide_fallback(
                 DelegationOutcome.INVALID_ARTIFACT,
-                deadline_sufficient=(datetime.now(UTC).timestamp() + time_budget_seconds)
+                deadline_sufficient=(
+                    datetime.now(UTC).timestamp() + time_budget_seconds
+                )
                 < deadline_ts,
                 semantic_retry_available=True,
             )
@@ -1957,6 +2015,34 @@ def delegate_t24_candidate(
                 dispatch_id=dispatch_id,
                 feature_snapshot=feature_snapshot_wiring,
             )
+            # PR-C (#236, #249 R1 P0-1): the attempt-2 semantic-retry
+            # round persists its OWN dispatch-scoped sidecar — a
+            # bundle bound to this winning attempt gets the attempt-2
+            # envelope/identity (GLM), never attempt-1's stale bytes.
+            try:
+                from trader.replay.pipeline_hooks import (
+                    persist_dispatch_capture,
+                )
+
+                persist_dispatch_capture(
+                    runs_dir=runs_dir,
+                    run_id=run_id,
+                    task_id=task_id,
+                    envelope_path=message_path,
+                    message_path=message_path,
+                    requested_model=K3_MODEL_REF,
+                    effective_model=GLM_FALLBACK_MODEL_REF,
+                    fallback_used=True,
+                    attempt=2,
+                    dispatch_id=dispatch_id,
+                    fallback_reason=FallbackReason.INVALID_ARTIFACT.value,
+                )
+            except Exception:  # noqa: BLE001 — capture never blocks retry
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "attempt-2 dispatch capture sidecar failed (fail-open)"
+                )
             # R2 P0-3b: attempt-2 pre-spawn provenance — snapshot taken
             # at the retry dispatch boundary.
             try:

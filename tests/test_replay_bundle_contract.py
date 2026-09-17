@@ -125,6 +125,10 @@ def _manifest(bundle_id="mkt-4158960-T24-0001", **overrides):
         decision_cutoff="2026-09-15T12:00:00+00:00",
         research_regime="regime-b",
         repo_sha="f" * 40,
+        # #249 R2 P1-1: capture_level is REQUIRED (no silent exact
+        # default) — the contract-test fixture models the post-gate
+        # builder's exact capture.
+        capture_level="exact",
         model_provenance={
             "requested_model": "kimi/k3",
             "effective_model": "zai/glm-5.2",

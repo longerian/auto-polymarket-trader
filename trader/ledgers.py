@@ -131,6 +131,28 @@ def _as_dec(value: Any) -> Decimal:
     return Decimal(str(value))
 
 
+#: #249 R4 P1-2: the COMPLETE legal lineage extension domain — a
+#: settlement lineage is either the decision lineage itself or the
+#: lineage plus exactly ONE outcome segment. Wildcards can never
+#: appear because matching is by exact equality (SQL ``IN``), not
+#: LIKE.
+_OUTCOME_SUFFIXES: tuple[str, ...] = ("home", "draw", "away")
+
+
+def _outcome_lineage_variants(lineage_key: str) -> list[str]:
+    """Exact-match lineage variants for settled-id queries.
+
+    #249 R4 P1-2: ``[base, base:home, base:draw, base:away]`` — an
+    explicit enumeration instead of ``LIKE base || ':%'`` so that
+    (a) arbitrarily deep descendants (``base:child:home``) are NOT
+    absorbed and (b) ``%``/``_`` inside the lineage itself are NOT
+    interpreted as SQL wildcards.
+    """
+    return [lineage_key] + [
+        f"{lineage_key}:{suffix}" for suffix in _OUTCOME_SUFFIXES
+    ]
+
+
 def _probs(mapping: Mapping[str, Any]) -> dict[str, str]:
     return {k: str(_as_dec(v)) for k, v in mapping.items()}
 
@@ -597,6 +619,85 @@ class LedgerStore:
             (market_id,),
         ).fetchall()
         return [int(r["id"]) for r in rows]
+
+    # -- settled-id queries (#249 R2 P1-2) --------------------------------
+    # The COMPLETE settled set per market, derived from ledger STATE
+    # (not from a pre-settle diff). ``settle_v2_market`` builds its
+    # settlement labels from these so a retried/partially-committed
+    # settlement can never emit a label that omits ids committed by
+    # an earlier round, and a fully-settled retry appends no second
+    # (empty) label.
+
+    def settled_forecast_ids(
+        self, market_id: str, *, lineage_key: str | None = None
+    ) -> list[int]:
+        """#249 R3 P1-2: optional exact-``lineage_key`` filter — a
+        settlement label for one bundle (one lineage) must never
+        absorb ids recorded by a DIFFERENT lineage of the same
+        market. ``None`` keeps the legacy market-wide query."""
+        sql = (
+            "SELECT id FROM forecast_ledger WHERE market_id = ? "
+            "AND outcome IS NOT NULL"
+        )
+        params: list[Any] = [market_id]
+        if lineage_key is not None:
+            sql += " AND lineage_key = ?"
+            params.append(lineage_key)
+        sql += " ORDER BY id"
+        return [int(r["id"]) for r in self.conn.execute(sql, params)]
+
+    def settled_counterfactual_ids(
+        self, market_id: str, *, lineage_key: str | None = None
+    ) -> list[int]:
+        """#249 R3 P1-2: counterfactual rows extend the decision
+        lineage with the counterfactual outcome
+        (``<run>:<market>:<outcome>``), so the lineage filter is
+        "equal OR outcome-suffixed" — same as executed.
+
+        #249 R4 P1-2: the suffix match is an EXACT enumeration of
+        the outcome domain (home/draw/away), never a ``LIKE
+        lineage || ':%'`` prefix — a prefix pattern would swallow
+        arbitrarily deep descendants (``base:child:home``) and turn
+        ``%``/``_`` inside the lineage itself into SQL wildcards.
+        """
+        sql = (
+            "SELECT id FROM counterfactual_ledger WHERE market_id = ? "
+            "AND settled_pnl IS NOT NULL"
+        )
+        params: list[Any] = [market_id]
+        if lineage_key is not None:
+            sql += (
+                " AND lineage_key IN (?, ?, ?, ?)"
+            )
+            params.extend(_outcome_lineage_variants(lineage_key))
+        sql += " ORDER BY id"
+        return [int(r["id"]) for r in self.conn.execute(sql, params)]
+
+    def settled_executed_ids(
+        self, market_id: str, *, lineage_key: str | None = None
+    ) -> list[int]:
+        """#249 R3 P1-2: executed rows extend the decision lineage
+        with the selected outcome (``<run>:<market>:<outcome>``), so
+        the lineage filter is "equal OR outcome-suffixed" — never a
+        bare prefix that could capture another market's lineage.
+
+        #249 R4 P1-2: exact enumeration of the outcome domain
+        (``base``, ``base:home``, ``base:draw``, ``base:away``) via
+        ``IN`` — no LIKE, so no wildcard injection and no
+        arbitrary-depth descendant absorption.
+        """
+        sql = (
+            "SELECT id FROM executed_ledger WHERE market_id = ? "
+            "AND realized_pnl IS NOT NULL"
+        )
+        params: list[Any] = [market_id]
+        if lineage_key is not None:
+            sql += (
+                " AND lineage_key IN (?, ?, ?, ?)"
+            )
+            params.extend(_outcome_lineage_variants(lineage_key))
+        sql += " ORDER BY id"
+        return [int(r["id"]) for r in self.conn.execute(sql, params)]
 
     def _records(
         self, table: str, filters: Mapping[str, Any]

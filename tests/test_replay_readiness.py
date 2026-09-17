@@ -4,6 +4,8 @@
 import pytest
 
 from trader.replay.readiness import (
+    ASSEMBLED_SIZING_RISK_IDENTITY,
+    ASSEMBLED_STRATEGY_IDENTITY,
     EVIDENCE_BINDING_FAILED,
     FEATURE_SNAPSHOT_BUILD_FAILED,
     FEATURE_SNAPSHOT_UNVERIFIABLE,
@@ -201,6 +203,10 @@ def test_reason_code_universe_matches_issue_236_and_review():
         EVIDENCE_BINDING_FAILED,
         # third-round re-review addition (P1/P2)
         FEATURE_SNAPSHOT_UNVERIFIABLE,
+        # #249 R1 P0-2: assembled (hand-built, pre-gate) strategy
+        # roles never count as FULL
+        ASSEMBLED_STRATEGY_IDENTITY,
+        ASSEMBLED_SIZING_RISK_IDENTITY,
     }
 
 

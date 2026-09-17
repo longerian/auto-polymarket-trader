@@ -50,6 +50,7 @@ from trader.ledgers import LedgerStore
 from trader.models import FootballMarket, Outcome
 from trader.research_v2 import (
     ResearchAssessmentV2,
+    current_research_v2_json_schema,
     load_research_v2,
     load_research_v2_payload,
 )
@@ -109,6 +110,7 @@ def run_v2_decision(
     equity: Decimal,
     snapshot_id: int | None = None,
     research_lineage_id: str | None = None,
+    candidate_key: str | None = None,
     min_size: Decimal = Decimal("5"),
     tick_size: Decimal = Decimal("0.01"),
 ) -> V2Decision:
@@ -229,6 +231,7 @@ def run_v2_decision(
         min_net_edge=v2.min_net_edge,
         max_loss_fraction=v2.max_loss_fraction,
     )
+    cf_capture_rows: list[dict[str, str]] = []
     for record in records:
         counterfactual = size_order_v2(
             p_trade=record.p_trade,
@@ -237,6 +240,29 @@ def run_v2_decision(
             config=sizing_config,
             min_size=min_size,
             tick_size=tick_size,
+        )
+        cf_capture_rows.append(
+            {
+                "outcome": record.outcome.value,
+                "q_mid": str(join.q_mid[record.outcome]),
+                "best_bid": str(join.best_bid[record.outcome]),
+                "best_ask": str(join.best_ask[record.outcome]),
+                "entry_cost": str(record.entry_cost),
+                "spread": str(join.spread[record.outcome]),
+                "fees": "0",
+                "fees_basis": (
+                    "pre_fee_counterfactual_placeholder: execution "
+                    "fees are NOT modeled per-row here; the config "
+                    f"fee_slippage_buffer={v2.fee_slippage_buffer} "
+                    "already debits the edge upstream"
+                ),
+                "p_raw": str(p_raw[record.outcome]),
+                "p_trade": str(record.p_trade),
+                "forecast_edge": str(record.forecast_edge),
+                "net_edge": str(record.net_edge),
+                "size": str(counterfactual.size if counterfactual else 0),
+                "stake": str(counterfactual.max_loss if counterfactual else 0),
+            }
         )
         ledgers.record_counterfactual(
             market_id=market.market_id,
@@ -260,6 +286,169 @@ def run_v2_decision(
                 counterfactual.max_loss if counterfactual else _ZERO
             ),
         )
+
+    # PR-C (#236): passive replay-bundle capture at decision-freeze
+    # time (fail-open — capture NEVER blocks the trading path).
+    try:
+        from trader.replay.pipeline_hooks import capture_v2_decision_bundle
+
+        def _m(mapping: dict) -> dict[str, str]:
+            return {
+                k.value if hasattr(k, "value") else k: str(v)
+                for k, v in mapping.items()
+            }
+
+        _dec_iso = decision_ts.isoformat()
+        _kick = getattr(market, "kickoff_utc", None)
+        _snap_id = (
+            snapshot_id
+            if snapshot_id is not None
+            else (provenance.market_snapshot_id or 0)
+        )
+        _lineage = f"{research_run_id}:{market.market_id}"
+        _zero = {"home": "0", "draw": "0", "away": "0"}
+        capture_v2_decision_bundle(
+            research_run_id=research_run_id,
+            market_id=market.market_id,
+            lineage_key=_lineage,
+            decision_at=_dec_iso,
+            decision_cutoff=(
+                _kick.isoformat() if _kick is not None else _dec_iso
+            ),
+            research_regime=(
+                # #236 review P2-3: TRUTHFUL regime from the delegation
+                # receipt lineage (never a hardcoded "B"); unknown
+                # lineage is recorded as "unknown", not guessed.
+                getattr(provenance, "research_regime", None)
+                or "unknown"
+            ),
+            repo_sha=(provenance.code_revision or "0" * 40),
+            workflow_id=None,
+            candidate_key=candidate_key,
+            # #249 R1 P0-1: bind the sidecar of the WINNING physical
+            # occurrence (final delegation receipt lineage), never a
+            # stale dispatch/attempt's sidecar.
+            dispatch_id=provenance.dispatch_id,
+            attempt=provenance.attempt,
+            # #249 R1 P0-2 (option b, honest downgrade): the
+            # strategy-identity roles below are hand-assembled at
+            # decision-freeze time, BEFORE the sizing/risk gates —
+            # they lack orders_today, live exposures, risk caps,
+            # recovery state and the real gate inputs. Such a bundle
+            # must NEVER classify FULL_STRATEGY_REPLAY; the manifest
+            # carries capture_level="assembled_partial" and the
+            # verifier downgrades it to PARTIAL. PR-C2 will move the
+            # capture mount past the gates and capture the exact
+            # consumed state (TODO #236).
+            capture_level="assembled_partial",
+            research_json=research.model_dump_json().encode(),
+            forecast_payload=__import__("json").dumps(
+                {
+                    "market_id": market.market_id,
+                    "snapshot_id": _snap_id,
+                    "decision_at": _dec_iso,
+                    "lineage_key": _lineage,
+                    "p_raw": _m(p_raw),
+                    "p_calibrated": _m(p_cal),
+                    "q_mid": _m(join.q_mid),
+                    "best_bid": _m(join.best_bid),
+                    "best_ask": _m(join.best_ask),
+                    "spread": _m(join.spread),
+                    "fees": _zero,
+                    "fees_basis": (
+                        "pre_fee_placeholder: paper execution fees "
+                        "are charged by the shared platform_fee model "
+                        "at fill time, not at forecast time"
+                    ),
+                }
+            ).encode(),
+            counterfactual_rows=cf_capture_rows,
+            market_snapshot={
+                "market_id": market.market_id,
+                "snapshot_id": _snap_id,
+                "quotes": [
+                    {
+                        "outcome": o.value,
+                        "q_mid": str(join.q_mid[o]),
+                        "best_bid": str(join.best_bid[o]),
+                        "best_ask": str(join.best_ask[o]),
+                    }
+                    for o in (Outcome.HOME, Outcome.DRAW, Outcome.AWAY)
+                ],
+            },
+            snapshot_id=_snap_id,
+            config_bytes=__import__("json").dumps(
+                {
+                    "config_revision": provenance.config_revision,
+                    "kelly_discount": str(v2.kelly_discount),
+                    "blend_lambda": str(v2.blend_lambda),
+                    "min_net_edge": str(v2.min_net_edge),
+                    "max_loss_fraction": str(v2.max_loss_fraction),
+                    "max_market_snapshot_age_seconds": (
+                        v2.max_market_snapshot_age_seconds
+                    ),
+                    "fee_slippage_buffer": str(v2.fee_slippage_buffer),
+                    "paper_fee_rate": str(v2.paper_fee_rate),
+                    "paper_fee_exponent": str(v2.paper_fee_exponent),
+                    "paper_fee_taker_only": v2.paper_fee_taker_only,
+                }
+            ).encode(),
+            strategy_bytes=__import__("json").dumps(
+                {
+                    "strategy": "football_1x2_bounded_loss",
+                    "research_schema_version": (
+                        provenance.research_schema_version
+                    ),
+                }
+            ).encode(),
+            sizing_bytes=__import__("json").dumps(
+                {
+                    "min_size": str(min_size),
+                    "tick_size": str(tick_size),
+                    "kelly_discount": str(v2.kelly_discount),
+                }
+            ).encode(),
+            risk_snapshot_bytes=__import__("json").dumps(
+                {"equity": str(equity), "max_loss_fraction": str(v2.max_loss_fraction)}
+            ).encode(),
+            # #249 R1 P0-2: REAL research schema bytes (the exact
+            # v2 contract schema the validated research was checked
+            # against), not a handwritten placeholder.
+            calibration_version=provenance.calibration_version,
+            research_schema_bytes=__import__("json").dumps(
+                current_research_v2_json_schema(), sort_keys=True
+            ).encode(),
+            # TODO(#236) PR-C2 Gate-0 gaps (not wired into this call
+            # yet): feature_snapshot_payload, retrieval producer
+            # evidence, raw producer response, strategy plan and the
+            # final delegation receipt — see issue #236 comment
+            # 5697467271; PR-C1 ships 3 of the 6 mount points.
+        )
+    except Exception:  # noqa: BLE001 — capture must never block trades
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "replay bundle capture failed (fail-open)"
+        )
+        # #249 R1 P1-5: even an unexpected hook crash is journaled
+        # durably (best-effort; the journal write itself must never
+        # raise into the trading path).
+        try:
+            from trader.replay.pipeline_hooks import record_capture_failure
+
+            record_capture_failure(
+                runs_dir=Path(__file__).resolve().parent.parent / "runs",
+                run_id=research_run_id,
+                bundle_id="unknown",
+                lineage_key=f"{research_run_id}:{market.market_id}",
+                market_id=market.market_id,
+                reason_code="capture_hook_exception",
+                detail="run_v2_decision capture hook raised unexpectedly",
+            )
+        except Exception:  # noqa: BLE001
+            logging.getLogger(__name__).exception(
+                "capture failure journal write failed (fail-open)"
+            )
 
     # 7. executable gate: no positive net edge -> no order, data kept
     if best is None:
@@ -461,7 +650,11 @@ def run_v2_decision(
 
 
 def settle_v2_market(
-    ledgers: LedgerStore, *, market_id: str, winning_outcome: str
+    ledgers: LedgerStore,
+    *,
+    market_id: str,
+    winning_outcome: str,
+    bundle_store_root: str | Path | None = None,
 ) -> dict[str, list[int]]:
     """Settle every unsettled v2 ledger row for a resolved market.
 
@@ -473,6 +666,11 @@ def settle_v2_market(
         "counterfactual": ledgers.unsettled_counterfactual_ids(market_id),
         "executed": ledgers.unsettled_executed_ids(market_id),
     }
+    # #249 R1 P1-4: settlement labels are appended ONLY AFTER every
+    # settle call below has committed — a mid-settlement failure or
+    # crash leaves ZERO labels (the chain never claims unsettled
+    # ids), and the append is idempotent per exact settled-id set
+    # (retried settlement of the same ids appends no duplicate).
     for forecast_id in settled["forecast"]:
         ledgers.settle_forecast(
             forecast_id=forecast_id, winning_outcome=winning_outcome
@@ -494,6 +692,90 @@ def settle_v2_market(
             executed_id=executed_id,
             winning_outcome=winning_outcome,
             realized_pnl=pnl,
+        )
+    try:  # PR-C (#236): post-game label append (fail-open, isolated)
+        # — but strictly AFTER the ledgers committed (#249 R1 P1-4).
+        #
+        # #249 R2 P1-2 / R3 P1-2: the label's ``settled_ids`` is the
+        # COMPLETE settled set DERIVED FROM LEDGER STATE — not the
+        # pre-settle "unsettled" diff — and (#249 R3 P1-2) filtered
+        # to the bundle's EXACT manifest lineage. The three settle
+        # calls above each commit independently (not one
+        # transaction), so a diff-based label would (a) permanently
+        # omit ids committed by an earlier partially-failed round and
+        # (b) append a SECOND, empty label when a fully-settled
+        # market is settled again. State-derived, lineage-scoped
+        # labels fix both: the idempotency key is the sorted,
+        # complete settled set of THIS lineage; a lineage with no
+        # settled rows (or no rows ever) appends NOTHING.
+        import json as _json
+        import logging as _logging
+        from pathlib import Path as _P
+
+        from trader.replay.pipeline_hooks import capture_settlement_label
+
+        _root = (
+            _P(bundle_store_root)
+            if bundle_store_root is not None
+            else _P(__file__).resolve().parent.parent / "data"
+        )
+        _bundles = _root / "replay-bundles"
+        if _bundles.is_dir():
+            for _bd in sorted(_bundles.iterdir()):
+                _mf = _bd / "manifest.json"
+                if not (_bd.is_dir() and _mf.is_file()):
+                    continue
+                try:
+                    _man = _json.loads(_mf.read_bytes())
+                except (OSError, ValueError):
+                    continue
+                if _man.get("market_id") != market_id:
+                    continue
+                # #249 R3 P1-2: EXACT-LINEAGE label attribution. The
+                # market-wide settled set is broadcast to EVERY bundle
+                # of the market here — with T24/T2 lineages, multiple
+                # runs or multiple candidates on one market each label
+                # would claim other lineages' decision ids. Instead each
+                # bundle is labeled ONLY with the settled ids whose
+                # ledger rows belong to the MANIFEST's lineage
+                # (forecast: exact lineage_key; counterfactual/executed:
+                # the outcome-suffixed extension of it, never a bare prefix).
+                _lk = _man.get("lineage_key")
+                if not _lk:
+                    _logging.getLogger(__name__).warning(
+                        "bundle %s carries no lineage_key — cannot "
+                        "attribute settled ids precisely; NO label "
+                        "appended (#249 R3 P1-2)",
+                        _bd.name,
+                    )
+                    continue
+                _lineage_settled = {
+                    "forecast": ledgers.settled_forecast_ids(
+                        market_id, lineage_key=_lk
+                    ),
+                    "counterfactual": ledgers.settled_counterfactual_ids(
+                        market_id, lineage_key=_lk
+                    ),
+                    "executed": ledgers.settled_executed_ids(
+                        market_id, lineage_key=_lk
+                    ),
+                }
+                if not any(_lineage_settled.values()):
+                    continue  # this lineage has zero settled rows
+                capture_settlement_label(
+                    store_root=_root,
+                    bundle_id=_bd.name,
+                    label={
+                        "winning_outcome": winning_outcome,
+                        "settled_ids": _lineage_settled,
+                    },
+                    idempotent=True,
+                )
+    except Exception:  # noqa: BLE001
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "settlement label capture failed (fail-open)"
         )
     return settled
 
