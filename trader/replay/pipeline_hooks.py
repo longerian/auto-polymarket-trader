@@ -34,11 +34,14 @@ backup contract.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import logging
 import os
 import shutil
 import uuid
+from collections.abc import Iterator
+from contextlib import ExitStack, contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -62,6 +65,55 @@ CAPTURE_DIRNAME = "capture"
 #: R2 P0). Its presence makes the sidecar unusable as bundle
 #: evidence: the resolver refuses to publish a bundle from it.
 CONFLICT_MARKER_NAME = "conflict.json"
+
+#: Per-attempt sidecar lock file (#249 R3 P0). The resolver's
+#: "confirm-no-conflict → read → finalize" and every conflict
+#: writer's "detect → poison" section hold an exclusive flock on
+#: ``<attempt-dir>/.lock`` — the check-then-act TOCTOU window between
+#: the marker check and bundle publication is closed by mutual
+#: exclusion, not by a second check.
+SIDECAR_LOCK_NAME = ".lock"
+
+
+@contextmanager
+def sidecar_exclusive_lock(d: Path) -> Iterator[None]:
+    """Exclusive (LOCK_EX) flock on ``<attempt-dir>/.lock``.
+
+    #249 R3 P0 TOCTOU closer. The lock file is a RUNTIME ARTIFACT:
+    it is created with plain ``O_CREAT`` (no ``O_EXCL`` — concurrent
+    creators share one file), carries no content and never
+    participates in the bundle payload or the write-once fence
+    (only ``envelope.json`` / ``prompt-message.bin`` / ``identity*.json``
+    and ``conflict.json`` are fence-relevant).
+
+    Holders:
+
+    - the resolver (:func:`capture_v2_decision_bundle`) holds it for
+      the WHOLE "confirm-no-conflict → read sidecar → re-check →
+      finalize-publish" section;
+    - every conflict writer (:func:`persist_dispatch_capture`,
+      :func:`record_dispatch_capture_fallback`) holds it for the
+      whole "detect → write conflict.json → journal" section.
+
+    Mutual exclusion — not a second ``is_file()`` check — closes the
+    check-then-act window: a lock-respecting writer can never drop
+    ``conflict.json`` between the resolver's check and publication.
+    The resolver still re-checks the marker under the lock right
+    before finalize so even a lock-bypassing (rogue) writer cannot
+    get a poisoned sidecar published.
+    """
+    fd = os.open(d / SIDECAR_LOCK_NAME, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)  # releases the flock
+
+
+def _conflict_marker_present(d: Path) -> bool:
+    """Poison-marker check (single choke-point; also a deterministic
+    test pause-point for the R3 P0 race regression)."""
+    return (d / CONFLICT_MARKER_NAME).is_file()
 
 
 class DispatchCaptureConflictError(RuntimeError):
@@ -270,34 +322,39 @@ def persist_dispatch_capture(
             if not d.is_dir():
                 raise
             shutil.rmtree(staging, ignore_errors=True)
-            conflict_files = [
-                name
-                for name, data in files.items()
-                if not (d / name).is_file()
-                or (d / name).read_bytes() != data
-            ]
-            if not conflict_files:
-                return d  # idempotent re-publish of identical bytes
-            _poison_sidecar_conflict(
-                d,
-                files,
-                conflict_files,
-                dispatch_id=dispatch_id,
-                attempt=attempt,
-            )
-            _fail_open(
-                record_capture_failure,
-                runs_dir=Path(runs_dir),
-                run_id=run_id,
-                bundle_id="unknown",
-                lineage_key=f"{run_id}:{task_id}",
-                market_id=task_id,
-                reason_code=DISPATCH_CAPTURE_CONFLICT,
-                detail=(
-                    f"conflicting bytes for dispatch {dispatch_id!r} "
-                    f"attempt {attempt}: {conflict_files}"
-                ),
-            )
+            # #249 R3 P0: "detect → poison → journal" holds the
+            # sidecar exclusive lock for its WHOLE duration — the
+            # resolver's check/read/finalize section can never
+            # observe the sidecar mid-poisoning, and vice versa.
+            with sidecar_exclusive_lock(d):
+                conflict_files = [
+                    name
+                    for name, data in files.items()
+                    if not (d / name).is_file()
+                    or (d / name).read_bytes() != data
+                ]
+                if not conflict_files:
+                    return d  # idempotent re-publish of identical bytes
+                _poison_sidecar_conflict(
+                    d,
+                    files,
+                    conflict_files,
+                    dispatch_id=dispatch_id,
+                    attempt=attempt,
+                )
+                _fail_open(
+                    record_capture_failure,
+                    runs_dir=Path(runs_dir),
+                    run_id=run_id,
+                    bundle_id="unknown",
+                    lineage_key=f"{run_id}:{task_id}",
+                    market_id=task_id,
+                    reason_code=DISPATCH_CAPTURE_CONFLICT,
+                    detail=(
+                        f"conflicting bytes for dispatch {dispatch_id!r} "
+                        f"attempt {attempt}: {conflict_files}"
+                    ),
+                )
             raise DispatchCaptureConflictError(
                 f"dispatch capture sidecar {d} already holds DIFFERENT "
                 f"bytes for files {conflict_files}; scope poisoned with "
@@ -361,40 +418,43 @@ def record_dispatch_capture_fallback(
     try:
         _durable_create(p, body)
     except FileExistsError:
-        if p.is_file():
-            try:
-                prev = json.loads(p.read_bytes())
-            except (OSError, ValueError):
-                prev = None
-            incoming = json.loads(body)
-            # ``recorded_at`` differs across legitimate retries —
-            # conflict is decided on the SEMANTIC fields only.
-            if prev is not None and {
-                k: v for k, v in prev.items() if k != "recorded_at"
-            } == {
-                k: v for k, v in incoming.items() if k != "recorded_at"
-            }:
-                return p  # idempotent re-record (same semantics)
-        _poison_sidecar_conflict(
-            d,
-            {"identity-fallback.json": body},
-            ["identity-fallback.json"],
-            dispatch_id=dispatch_id,
-            attempt=attempt,
-        )
-        _fail_open(
-            record_capture_failure,
-            runs_dir=Path(runs_dir),
-            run_id=run_id,
-            bundle_id="unknown",
-            lineage_key=f"{run_id}:{task_id}",
-            market_id=task_id,
-            reason_code=DISPATCH_CAPTURE_CONFLICT,
-            detail=(
-                f"conflicting identity-fallback.json for dispatch "
-                f"{dispatch_id!r} attempt {attempt}"
-            ),
-        )
+        # #249 R3 P0: compare + poison + journal under the sidecar
+        # exclusive lock (same mutual exclusion as the resolver).
+        with sidecar_exclusive_lock(d):
+            if p.is_file():
+                try:
+                    prev = json.loads(p.read_bytes())
+                except (OSError, ValueError):
+                    prev = None
+                incoming = json.loads(body)
+                # ``recorded_at`` differs across legitimate retries —
+                # conflict is decided on the SEMANTIC fields only.
+                if prev is not None and {
+                    k: v for k, v in prev.items() if k != "recorded_at"
+                } == {
+                    k: v for k, v in incoming.items() if k != "recorded_at"
+                }:
+                    return p  # idempotent re-record (same semantics)
+            _poison_sidecar_conflict(
+                d,
+                {"identity-fallback.json": body},
+                ["identity-fallback.json"],
+                dispatch_id=dispatch_id,
+                attempt=attempt,
+            )
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=DISPATCH_CAPTURE_CONFLICT,
+                detail=(
+                    f"conflicting identity-fallback.json for dispatch "
+                    f"{dispatch_id!r} attempt {attempt}"
+                ),
+            )
         logger.exception(
             "identity-fallback conflict for dispatch %s attempt %s "
             "(sidecar poisoned, #249 R2 P0)",
@@ -559,131 +619,166 @@ def capture_v2_decision_bundle(
         dispatch_id=dispatch_id,
         attempt=attempt,
     )
-    if rd is None:
-        if candidate_key is not None:
-            # #236 review P0-1 / #249 R1 P0-1: NEVER guess a sidecar —
-            # record the mismatch as a first-class readiness problem
-            # (the bundle degrades to PARTIAL/no-envelope instead of
-            # binding the WRONG occurrence's envelope/prompt bytes).
-            cap.record_problem(
-                "dispatch_capture_dir_not_found",
-                (
-                    f"no dispatch capture sidecar for candidate "
-                    f"{candidate_key!r} under run {research_run_id!r} "
-                    f"at dispatch {dispatch_id!r} attempt {attempt!r} "
-                    f"(expected "
-                    f"{research_run_id}-t24-{candidate_key}/"
-                    f"{dispatch_id}/attempt-{attempt or 1})"
-                ),
+    # #249 R3 P0: the resolver holds the per-attempt sidecar
+    # exclusive lock for the WHOLE "confirm-no-conflict → read →
+    # re-check → finalize-publish" section. A conflict writer
+    # (persist_dispatch_capture / record_dispatch_capture_fallback)
+    # that starts mid-section BLOCKS on the same flock until this
+    # section completes — the check-then-act window between the
+    # marker check and bundle publication is closed by MUTUAL
+    # EXCLUSION. The pre-finalize re-check below additionally
+    # catches a lock-bypassing (rogue) writer that drops the marker
+    # directly on disk: such a bundle is still never published.
+    with ExitStack() as _stack:
+        if rd is not None:
+            _stack.enter_context(sidecar_exclusive_lock(rd))
+        if rd is None:
+            if candidate_key is not None:
+                # #236 review P0-1 / #249 R1 P0-1: NEVER guess a
+                # sidecar — record the mismatch as a first-class
+                # readiness problem (the bundle degrades to
+                # PARTIAL/no-envelope instead of binding the WRONG
+                # occurrence's envelope/prompt bytes).
+                cap.record_problem(
+                    "dispatch_capture_dir_not_found",
+                    (
+                        f"no dispatch capture sidecar for candidate "
+                        f"{candidate_key!r} under run {research_run_id!r} "
+                        f"at dispatch {dispatch_id!r} attempt {attempt!r} "
+                        f"(expected "
+                        f"{research_run_id}-t24-{candidate_key}/"
+                        f"{dispatch_id}/attempt-{attempt or 1})"
+                    ),
+                )
+        else:
+            # #249 R2 P0: a poisoned (conflicted) sidecar is NEVER
+            # consumed as bundle evidence — fail-closed for the
+            # evidence chain: record the conflict as a readiness
+            # problem (fatal → no bundle published) instead of
+            # binding stale/mixed bytes.
+            if _conflict_marker_present(rd):
+                cap.record_problem(
+                    DISPATCH_CAPTURE_CONFLICT,
+                    (
+                        f"dispatch capture sidecar {rd} is POISONED by a "
+                        f"write-once conflict ({CONFLICT_MARKER_NAME}); "
+                        "refusing to bind its envelope/prompt/identity "
+                        "bytes (#249 R2 P0)"
+                    ),
+                )
+            else:
+                env = rd / "envelope.json"
+                msg = rd / "prompt-message.bin"
+                ident_p = rd / "identity.json"
+                # #236 P1-1: a proven native fallback appends the
+                # TRUTHFUL post-fallback identity (write-once sidecar
+                # record).
+                fb_p = rd / "identity-fallback.json"
+                fb: dict[str, Any] = {}
+                if fb_p.is_file():
+                    try:
+                        fb = json.loads(fb_p.read_bytes())
+                    except (OSError, ValueError):
+                        logger.exception(
+                            "unreadable identity-fallback.json in %s "
+                            "(ignored)",
+                            rd,
+                        )
+                        fb = {}
+                if env.is_file() and msg.is_file():
+                    cap.capture_envelope(env.read_bytes())
+                    cap.capture_prompt_template(msg.read_bytes())
+                if ident_p.is_file():
+                    ident = json.loads(ident_p.read_bytes())
+                    cap.capture_model_provenance(
+                        requested_model=ident.get("requested_model")
+                        or "unknown",
+                        effective_model=(
+                            fb.get("effective_model")
+                            or ident.get("effective_model")
+                            or "unknown"
+                        ),
+                        fallback_used=bool(
+                            fb.get(
+                                "fallback_used", ident.get("fallback_used")
+                            )
+                        ),
+                        attempt=int(ident.get("attempt") or 1),
+                        dispatch_id=ident.get("dispatch_id"),
+                        fallback_reason=(
+                            fb.get("fallback_reason")
+                            if "fallback_reason" in fb
+                            else ident.get("fallback_reason")
+                        ),
+                        sampling=ident.get("sampling"),
+                    )
+        cap.capture_research_schema(research_schema_bytes)
+        cap.capture_decision_config(config_bytes)
+        cap.capture_strategy_definition(strategy_bytes)
+        cap.capture_sizing(sizing_bytes)
+        cap.capture_account_risk_snapshot(risk_snapshot_bytes)
+        cap.capture_calibration(
+            version=calibration_version,
+            payload=_j({"version": calibration_version}),
+        )
+        cap.capture_market_snapshot(
+            snapshot_id=snapshot_id,
+            payload=_j(market_snapshot),
+        )
+        if feature_snapshot_payload is not None:
+            cap.capture_feature_snapshot(
+                payload=feature_snapshot_payload,
+                build_status=feature_snapshot_status or "ok",
             )
-    else:
-        # #249 R2 P0: a poisoned (conflicted) sidecar is NEVER
-        # consumed as bundle evidence — fail-closed for the evidence
-        # chain: record the conflict as a readiness problem (fatal →
-        # no bundle published) instead of binding stale/mixed bytes.
-        if (rd / CONFLICT_MARKER_NAME).is_file():
+        cap.capture_validated_research(research_json)
+        cap.capture_forecast(forecast_payload)
+        cap.capture_counterfactuals(
+            _j(
+                {
+                    "market_id": market_id,
+                    "snapshot_id": snapshot_id,
+                    "decision_at": decision_at,
+                    "lineage_key": lineage_key,
+                    "rows": counterfactual_rows,
+                }
+            )
+        )
+        # #249 R3 P0: final marker re-check STILL UNDER THE LOCK,
+        # immediately before publication — mutual exclusion already
+        # keeps lock-respecting writers out of the section; this
+        # catches any writer that dropped the marker without the
+        # lock. A poisoned sidecar NEVER reaches publication.
+        if rd is not None and _conflict_marker_present(rd):
             cap.record_problem(
                 DISPATCH_CAPTURE_CONFLICT,
                 (
-                    f"dispatch capture sidecar {rd} is POISONED by a "
-                    f"write-once conflict ({CONFLICT_MARKER_NAME}); "
-                    "refusing to bind its envelope/prompt/identity "
-                    "bytes (#249 R2 P0)"
+                    f"dispatch capture sidecar {rd} was POISONED "
+                    f"(write-once conflict, {CONFLICT_MARKER_NAME}) "
+                    "before finalize; refusing to publish (#249 R3 P0)"
                 ),
             )
-        else:
-            env = rd / "envelope.json"
-            msg = rd / "prompt-message.bin"
-            ident_p = rd / "identity.json"
-            # #236 P1-1: a proven native fallback appends the TRUTHFUL
-            # post-fallback identity (write-once sidecar record).
-            fb_p = rd / "identity-fallback.json"
-            fb: dict[str, Any] = {}
-            if fb_p.is_file():
-                try:
-                    fb = json.loads(fb_p.read_bytes())
-                except (OSError, ValueError):
-                    logger.exception(
-                        "unreadable identity-fallback.json in %s (ignored)", rd
-                    )
-                    fb = {}
-            if env.is_file() and msg.is_file():
-                cap.capture_envelope(env.read_bytes())
-                cap.capture_prompt_template(msg.read_bytes())
-            if ident_p.is_file():
-                ident = json.loads(ident_p.read_bytes())
-                cap.capture_model_provenance(
-                    requested_model=ident.get("requested_model") or "unknown",
-                    effective_model=(
-                        fb.get("effective_model")
-                        or ident.get("effective_model")
-                        or "unknown"
-                    ),
-                    fallback_used=bool(
-                        fb.get("fallback_used", ident.get("fallback_used"))
-                    ),
-                    attempt=int(ident.get("attempt") or 1),
-                    dispatch_id=ident.get("dispatch_id"),
-                    fallback_reason=(
-                        fb.get("fallback_reason")
-                        if "fallback_reason" in fb
-                        else ident.get("fallback_reason")
-                    ),
-                    sampling=ident.get("sampling"),
-                )
-    cap.capture_research_schema(research_schema_bytes)
-    cap.capture_decision_config(config_bytes)
-    cap.capture_strategy_definition(strategy_bytes)
-    cap.capture_sizing(sizing_bytes)
-    cap.capture_account_risk_snapshot(risk_snapshot_bytes)
-    cap.capture_calibration(
-        version=calibration_version,
-        payload=_j({"version": calibration_version}),
-    )
-    cap.capture_market_snapshot(
-        snapshot_id=snapshot_id,
-        payload=_j(market_snapshot),
-    )
-    if feature_snapshot_payload is not None:
-        cap.capture_feature_snapshot(
-            payload=feature_snapshot_payload,
-            build_status=feature_snapshot_status or "ok",
-        )
-    cap.capture_validated_research(research_json)
-    cap.capture_forecast(forecast_payload)
-    cap.capture_counterfactuals(
-        _j(
-            {
-                "market_id": market_id,
-                "snapshot_id": snapshot_id,
-                "decision_at": decision_at,
-                "lineage_key": lineage_key,
-                "rows": counterfactual_rows,
-            }
-        )
-    )
-    result = cap.safe_finalize()
-    if not result.ok:
-        logger.info(
-            "replay bundle %s not finalized (readiness PARTIAL): %s",
-            cap.bundle_id,
-            "; ".join(p.detail for p in result.problems)[:500],
-        )
-        # #249 R1 P1-5: durable, lineage-keyed capture-failure journal
-        # — "a decision happened but capture failed" is auditable
-        # from disk, not just from logs. Journal writes are
-        # themselves fail-open (never block the trading path).
-        for p in result.problems:
-            _fail_open(
-                record_capture_failure,
-                runs_dir=Path(runs_dir),
-                run_id=research_run_id,
-                bundle_id=cap.bundle_id,
-                lineage_key=lineage_key,
-                market_id=market_id,
-                reason_code=p.reason_code,
-                detail=p.detail,
+        result = cap.safe_finalize()
+        if not result.ok:
+            logger.info(
+                "replay bundle %s not finalized (readiness PARTIAL): %s",
+                cap.bundle_id,
+                "; ".join(p.detail for p in result.problems)[:500],
             )
+            # #249 R1 P1-5: durable, lineage-keyed capture-failure
+            # journal — "a decision happened but capture failed" is
+            # auditable from disk, not just from logs. Journal writes
+            # are themselves fail-open (never block the trading path).
+            for p in result.problems:
+                _fail_open(
+                    record_capture_failure,
+                    runs_dir=Path(runs_dir),
+                    run_id=research_run_id,
+                    bundle_id=cap.bundle_id,
+                    lineage_key=lineage_key,
+                    market_id=market_id,
+                    reason_code=p.reason_code,
+                    detail=p.detail,
+                )
     return result.ok
 
 
@@ -696,6 +791,37 @@ def _failures_path(runs_dir: str | Path, run_id: str) -> Path:
     return (
         Path(runs_dir) / CAPTURE_DIRNAME / run_id / "failures.jsonl"
     )
+
+
+@contextmanager
+def _journal_append_lock(path: Path) -> Iterator[None]:
+    """#249 R3 P1-3: exclusive flock around one WHOLE journal append.
+
+    ``O_APPEND`` only pins the file offset per ``write(2)`` syscall;
+    :func:`_write_all` issues MULTIPLE syscalls once a write is
+    short — two appenders could interleave inside one line. The lock
+    file (``failures.jsonl.lock``) is a runtime artifact, never
+    journal content.
+    """
+    fd = os.open(str(path) + ".lock", os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
+# strict journal-record schema (#249 R3 P1-3): required fields and
+# their types — a syntactically-valid JSON line that violates this
+# is a CORRUPT journal, not data to accept.
+_JOURNAL_RECORD_FIELDS: tuple[tuple[str, type], ...] = (
+    ("bundle_id", str),
+    ("lineage_key", str),
+    ("market_id", str),
+    ("reason_code", str),
+    ("detail", str),
+    ("timestamp", str),
+)
 
 
 def record_capture_failure(
@@ -722,8 +848,13 @@ def record_capture_failure(
       ``readiness.ALL_REASON_CODES`` (classification codes + the
       journal-only codes) — an unregistered code is REFUSED
       (fail-closed), never silently persisted.
-    - **crash-durable write**: single ``O_APPEND`` write-all of the
-      full line + ``fsync`` of the file and of the parent directory.
+    - **crash-durable write**: ``O_APPEND`` write-all of the full
+      line + ``fsync`` of the file and of the parent directory.
+      #249 R3 P1-3: the WHOLE append (write-all + fsync, which may
+      span several ``write(2)`` syscalls after a short write) holds
+      an exclusive ``flock`` on ``failures.jsonl.lock`` — two
+      appenders can never interleave inside one line even under
+      forced short writes.
       Honest boundary: this makes an appended record survive a
       process/host crash *given the storage honors fsync* — journal
       I/O failures still propagate to the caller (who keeps the
@@ -749,15 +880,16 @@ def record_capture_failure(
         "timestamp": _fallback_now_iso(),
     }
     line = json.dumps(rec, sort_keys=True).encode() + b"\n"
-    # single O_APPEND write-all: concurrent appenders never interleave
-    # inside one line (POSIX atomicity for the single write syscall
-    # covers the whole line at once)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
-    try:
-        _write_all(fd, line)
-        os.fsync(fd)
-    finally:
-        os.close(fd)
+    # #249 R3 P1-3: whole-append exclusive lock — a short-written
+    # line (multiple write(2) syscalls) can never interleave with a
+    # concurrent appender's line.
+    with _journal_append_lock(path):
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+        try:
+            _write_all(fd, line)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
     _fsync_dir(path.parent)
     return path
 
@@ -771,6 +903,11 @@ def read_capture_failures(
     CORRUPT JOURNAL, not data to skip silently: it raises
     :class:`CaptureJournalError` so an audit stops and counts the
     damage instead of under-reporting failures.
+    #249 R3 P1-3: STRICT schema validation — a line that parses as
+    JSON but is not a well-formed journal record (missing/typed-wrong
+    required fields, ``reason_code`` outside the SSOT
+    ``ALL_REASON_CODES``) is likewise CORRUPT: ``{}``, unknown codes
+    and wrong types are rejected, never accepted as records.
     """
     path = _failures_path(runs_dir, run_id)
     if not path.is_file():
@@ -790,6 +927,33 @@ def read_capture_failures(
                 f"line {lineno} is not valid JSON ({exc}); "
                 "fail-closed (#249 R2 P1-3)"
             ) from exc
+        if not isinstance(rec, dict):
+            raise CaptureJournalError(
+                f"corrupt capture-failure journal {path}: line {lineno} "
+                "is not a JSON object; fail-closed (#249 R3 P1-3)"
+            )
+        for field, expected_type in _JOURNAL_RECORD_FIELDS:
+            if field not in rec:
+                raise CaptureJournalError(
+                    f"corrupt capture-failure journal {path}: line "
+                    f"{lineno} is missing required field {field!r}; "
+                    "fail-closed (#249 R3 P1-3)"
+                )
+            if not isinstance(rec[field], expected_type):
+                raise CaptureJournalError(
+                    f"corrupt capture-failure journal {path}: line "
+                    f"{lineno} field {field!r} has type "
+                    f"{type(rec[field]).__name__}, expected "
+                    f"{expected_type.__name__}; "
+                    "fail-closed (#249 R3 P1-3)"
+                )
+        if rec["reason_code"] not in ALL_REASON_CODES:
+            raise CaptureJournalError(
+                f"corrupt capture-failure journal {path}: line {lineno} "
+                f"carries unregistered reason_code "
+                f"{rec['reason_code']!r} (SSOT: readiness."
+                "ALL_REASON_CODES); fail-closed (#249 R3 P1-3)"
+            )
         if lineage_key is None or rec.get("lineage_key") == lineage_key:
             out.append(rec)
     return out

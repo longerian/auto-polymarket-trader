@@ -769,7 +769,9 @@ class TestSettlementAndDispatchFailOpen:
             decision_ts=ts,
             snapshot_ts=ts,
             snapshot_id=42,
-            lineage_key=f"run-x:{market_id}",
+            # R3 P1-2: same lineage as the published bundle manifest
+            # ("m002-T24-a1" — what TestPipelineHooksWiring._bundle uses)
+            lineage_key="m002-T24-a1",
             p_raw=probs,
             p_calibrated=probs,
             calibration_version="identity-v0",
@@ -786,7 +788,7 @@ class TestSettlementAndDispatchFailOpen:
                 decision_ts=ts,
                 snapshot_ts=ts,
                 snapshot_id=42,
-                lineage_key=f"run-x:{market_id}:{outcome}",
+                lineage_key=f"m002-T24-a1:{outcome}",
                 outcome=outcome,
                 q_mid=probs,
                 best_bid={k: "0.4" for k in probs},
@@ -804,7 +806,7 @@ class TestSettlementAndDispatchFailOpen:
             decision_ts=ts,
             snapshot_ts=ts,
             snapshot_id=42,
-            lineage_key=f"run-x:{market_id}:home",
+            lineage_key="m002-T24-a1:home",
             outcome="home",
             planned_entry_cost=Decimal("0.55"),
             net_edge=Decimal("0.02"),

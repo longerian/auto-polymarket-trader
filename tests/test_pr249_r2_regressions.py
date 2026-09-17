@@ -50,7 +50,11 @@ REPO_SHA = "a" * 40
 
 
 def _seed_ledger(tmp_path: Path, market_id: str) -> LedgerStore:
-    """REAL LedgerStore: 1 forecast + 3 counterfactuals + 1 executed."""
+    """REAL LedgerStore: 1 forecast + 3 counterfactuals + 1 executed.
+
+    #249 R3 P1-2: rows carry the SAME lineage as the bundle manifest
+    ("m002-T24-a1" — what ``_bundle_ok`` publishes), so the
+    exact-lineage label attribution matches this fixture."""
     ledgers = LedgerStore(tmp_path / "ledgers.sqlite3")
     ts = datetime(2026, 9, 16, 9, 0, tzinfo=UTC)
     probs = {"home": "0.45", "draw": "0.30", "away": "0.25"}
@@ -59,7 +63,7 @@ def _seed_ledger(tmp_path: Path, market_id: str) -> LedgerStore:
         decision_ts=ts,
         snapshot_ts=ts,
         snapshot_id=42,
-        lineage_key=f"run-x:{market_id}",
+        lineage_key="m002-T24-a1",
         p_raw=probs,
         p_calibrated=probs,
         calibration_version="identity-v0",
@@ -76,7 +80,7 @@ def _seed_ledger(tmp_path: Path, market_id: str) -> LedgerStore:
             decision_ts=ts,
             snapshot_ts=ts,
             snapshot_id=42,
-            lineage_key=f"run-x:{market_id}:{outcome}",
+            lineage_key=f"m002-T24-a1:{outcome}",
             outcome=outcome,
             q_mid=probs,
             best_bid={k: "0.4" for k in probs},
@@ -94,7 +98,7 @@ def _seed_ledger(tmp_path: Path, market_id: str) -> LedgerStore:
         decision_ts=ts,
         snapshot_ts=ts,
         snapshot_id=42,
-        lineage_key=f"run-x:{market_id}:home",
+        lineage_key="m002-T24-a1:home",
         outcome="home",
         planned_entry_cost=Decimal("0.55"),
         net_edge=Decimal("0.02"),

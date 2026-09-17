@@ -606,29 +606,59 @@ class LedgerStore:
     # an earlier round, and a fully-settled retry appends no second
     # (empty) label.
 
-    def settled_forecast_ids(self, market_id: str) -> list[int]:
-        rows = self.conn.execute(
+    def settled_forecast_ids(
+        self, market_id: str, *, lineage_key: str | None = None
+    ) -> list[int]:
+        """#249 R3 P1-2: optional exact-``lineage_key`` filter — a
+        settlement label for one bundle (one lineage) must never
+        absorb ids recorded by a DIFFERENT lineage of the same
+        market. ``None`` keeps the legacy market-wide query."""
+        sql = (
             "SELECT id FROM forecast_ledger WHERE market_id = ? "
-            "AND outcome IS NOT NULL ORDER BY id",
-            (market_id,),
-        ).fetchall()
-        return [int(r["id"]) for r in rows]
+            "AND outcome IS NOT NULL"
+        )
+        params: list[Any] = [market_id]
+        if lineage_key is not None:
+            sql += " AND lineage_key = ?"
+            params.append(lineage_key)
+        sql += " ORDER BY id"
+        return [int(r["id"]) for r in self.conn.execute(sql, params)]
 
-    def settled_counterfactual_ids(self, market_id: str) -> list[int]:
-        rows = self.conn.execute(
+    def settled_counterfactual_ids(
+        self, market_id: str, *, lineage_key: str | None = None
+    ) -> list[int]:
+        """#249 R3 P1-2: counterfactual rows extend the decision
+        lineage with the counterfactual outcome
+        (``<run>:<market>:<outcome>``), so the lineage filter is
+        "equal OR outcome-suffixed" — same as executed."""
+        sql = (
             "SELECT id FROM counterfactual_ledger WHERE market_id = ? "
-            "AND settled_pnl IS NOT NULL ORDER BY id",
-            (market_id,),
-        ).fetchall()
-        return [int(r["id"]) for r in rows]
+            "AND settled_pnl IS NOT NULL"
+        )
+        params: list[Any] = [market_id]
+        if lineage_key is not None:
+            sql += " AND (lineage_key = ? OR lineage_key LIKE ?)"
+            params.extend([lineage_key, lineage_key + ":%"])
+        sql += " ORDER BY id"
+        return [int(r["id"]) for r in self.conn.execute(sql, params)]
 
-    def settled_executed_ids(self, market_id: str) -> list[int]:
-        rows = self.conn.execute(
+    def settled_executed_ids(
+        self, market_id: str, *, lineage_key: str | None = None
+    ) -> list[int]:
+        """#249 R3 P1-2: executed rows extend the decision lineage
+        with the selected outcome (``<run>:<market>:<outcome>``), so
+        the lineage filter is "equal OR outcome-suffixed" — never a
+        bare prefix that could capture another market's lineage."""
+        sql = (
             "SELECT id FROM executed_ledger WHERE market_id = ? "
-            "AND realized_pnl IS NOT NULL ORDER BY id",
-            (market_id,),
-        ).fetchall()
-        return [int(r["id"]) for r in rows]
+            "AND realized_pnl IS NOT NULL"
+        )
+        params: list[Any] = [market_id]
+        if lineage_key is not None:
+            sql += " AND (lineage_key = ? OR lineage_key LIKE ?)"
+            params.extend([lineage_key, lineage_key + ":%"])
+        sql += " ORDER BY id"
+        return [int(r["id"]) for r in self.conn.execute(sql, params)]
 
     def _records(
         self, table: str, filters: Mapping[str, Any]

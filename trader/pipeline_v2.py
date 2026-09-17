@@ -696,53 +696,81 @@ def settle_v2_market(
     try:  # PR-C (#236): post-game label append (fail-open, isolated)
         # — but strictly AFTER the ledgers committed (#249 R1 P1-4).
         #
-        # #249 R2 P1-2: the label's ``settled_ids`` is the COMPLETE
-        # settled set for the market DERIVED FROM LEDGER STATE — not
-        # the pre-settle "unsettled" diff. The three settle calls
-        # above each commit independently (not one transaction), so a
-        # diff-based label would (a) permanently omit ids committed
-        # by an earlier partially-failed round and (b) append a
-        # SECOND, empty label when a fully-settled market is settled
-        # again. State-derived labels fix both: the idempotency key
-        # is the sorted, complete settled set; an all-empty set (no
-        # rows ever settled) appends NOTHING.
+        # #249 R2 P1-2 / R3 P1-2: the label's ``settled_ids`` is the
+        # COMPLETE settled set DERIVED FROM LEDGER STATE — not the
+        # pre-settle "unsettled" diff — and (#249 R3 P1-2) filtered
+        # to the bundle's EXACT manifest lineage. The three settle
+        # calls above each commit independently (not one
+        # transaction), so a diff-based label would (a) permanently
+        # omit ids committed by an earlier partially-failed round and
+        # (b) append a SECOND, empty label when a fully-settled
+        # market is settled again. State-derived, lineage-scoped
+        # labels fix both: the idempotency key is the sorted,
+        # complete settled set of THIS lineage; a lineage with no
+        # settled rows (or no rows ever) appends NOTHING.
         import json as _json
+        import logging as _logging
         from pathlib import Path as _P
 
         from trader.replay.pipeline_hooks import capture_settlement_label
 
-        full_settled = {
-            "forecast": ledgers.settled_forecast_ids(market_id),
-            "counterfactual": ledgers.settled_counterfactual_ids(market_id),
-            "executed": ledgers.settled_executed_ids(market_id),
-        }
         _root = (
             _P(bundle_store_root)
             if bundle_store_root is not None
             else _P(__file__).resolve().parent.parent / "data"
         )
-        if any(full_settled.values()):
-            _bundles = _root / "replay-bundles"
-            if _bundles.is_dir():
-                for _bd in sorted(_bundles.iterdir()):
-                    _mf = _bd / "manifest.json"
-                    if not (_bd.is_dir() and _mf.is_file()):
-                        continue
-                    try:
-                        _man = _json.loads(_mf.read_bytes())
-                    except (OSError, ValueError):
-                        continue
-                    if _man.get("market_id") != market_id:
-                        continue
-                    capture_settlement_label(
-                        store_root=_root,
-                        bundle_id=_bd.name,
-                        label={
-                            "winning_outcome": winning_outcome,
-                            "settled_ids": full_settled,
-                        },
-                        idempotent=True,
+        _bundles = _root / "replay-bundles"
+        if _bundles.is_dir():
+            for _bd in sorted(_bundles.iterdir()):
+                _mf = _bd / "manifest.json"
+                if not (_bd.is_dir() and _mf.is_file()):
+                    continue
+                try:
+                    _man = _json.loads(_mf.read_bytes())
+                except (OSError, ValueError):
+                    continue
+                if _man.get("market_id") != market_id:
+                    continue
+                # #249 R3 P1-2: EXACT-LINEAGE label attribution. The
+                # market-wide settled set is broadcast to EVERY bundle
+                # of the market here — with T24/T2 lineages, multiple
+                # runs or multiple candidates on one market each label
+                # would claim other lineages' decision ids. Instead each
+                # bundle is labeled ONLY with the settled ids whose
+                # ledger rows belong to the MANIFEST's lineage
+                # (forecast: exact lineage_key; counterfactual/executed:
+                # the outcome-suffixed extension of it, never a bare prefix).
+                _lk = _man.get("lineage_key")
+                if not _lk:
+                    _logging.getLogger(__name__).warning(
+                        "bundle %s carries no lineage_key — cannot "
+                        "attribute settled ids precisely; NO label "
+                        "appended (#249 R3 P1-2)",
+                        _bd.name,
                     )
+                    continue
+                _lineage_settled = {
+                    "forecast": ledgers.settled_forecast_ids(
+                        market_id, lineage_key=_lk
+                    ),
+                    "counterfactual": ledgers.settled_counterfactual_ids(
+                        market_id, lineage_key=_lk
+                    ),
+                    "executed": ledgers.settled_executed_ids(
+                        market_id, lineage_key=_lk
+                    ),
+                }
+                if not any(_lineage_settled.values()):
+                    continue  # this lineage has zero settled rows
+                capture_settlement_label(
+                    store_root=_root,
+                    bundle_id=_bd.name,
+                    label={
+                        "winning_outcome": winning_outcome,
+                        "settled_ids": _lineage_settled,
+                    },
+                    idempotent=True,
+                )
     except Exception:  # noqa: BLE001
         import logging
 

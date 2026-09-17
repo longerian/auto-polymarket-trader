@@ -54,6 +54,9 @@ def fake_repo(tmp_path: Path) -> Path:
     bundles = data / "replay-bundles"
     bundles.mkdir()
     (bundles / "b1.json").write_text("{}")
+    # #249 R3 P1-1: settlement-label tree is a REQUIRED backup tree
+    labels = data / ".labels"
+    labels.mkdir()
     # all remaining required trees must exist (R2 P1: required absent = FAIL)
     for rel in ("runs", "data/eval-traces", "data/eval-reports",
                 "data/research-bench", "data/evolution", "data/hindsight-gaps"):

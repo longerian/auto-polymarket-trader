@@ -55,6 +55,11 @@ REQUIRED_STORE_NAMES = frozenset(SQLITE_STORE_SPECS)
 FILE_TREE_SPECS: tuple[str, ...] = (
     "data/football/raw",
     "data/replay-bundles",
+    # #249 R3 P1-1: the settlement-label chains (.labels/<bundle_id>/
+    # label-<n>.json) are replay evidence — WITHOUT this tree a
+    # real backup→restore keeps the bundles but silently loses every
+    # post-game label, breaking post-hoc scoring reproducibility.
+    "data/.labels",
     "runs",
     "data/eval-traces",
     "data/eval-reports",
