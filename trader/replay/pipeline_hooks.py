@@ -94,19 +94,93 @@ def persist_dispatch_capture(
     return d
 
 
+def record_dispatch_capture_fallback(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    effective_model: str,
+    fallback_used: bool,
+    fallback_reason: str | None = None,
+) -> Path | None:
+    """#236 review P1-1: post-fallback identity update (write-once).
+
+    The pre-spawn ``identity.json`` records the REQUESTED identity
+    (kimi/k3, fallback_used=False). When a proven native fallback
+    actually executed GLM, the sidecar must reflect the TRUTHFUL
+    identity or the replay bundle forever misattributes the producer.
+    Appends ``identity-fallback.json`` with ``O_CREAT|O_EXCL`` —
+    write-once, exactly like every other capture artifact; a second
+    fallback record for the same dispatch is refused (FileExistsError
+    surfaces to the fail-open caller, never the trading path).
+    """
+    import os
+
+    d = Path(runs_dir) / CAPTURE_DIRNAME / run_id / task_id
+    if not d.is_dir():
+        return None
+    p = d / "identity-fallback.json"
+    body = json.dumps(
+        {
+            "effective_model": effective_model,
+            "fallback_used": fallback_used,
+            "fallback_reason": fallback_reason,
+            "recorded_at": _fallback_now_iso(),
+        },
+        sort_keys=True,
+    ).encode()
+    fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    try:
+        os.write(fd, body)
+    finally:
+        os.close(fd)
+    return p
+
+
+def _fallback_now_iso() -> str:
+    from datetime import UTC, datetime
+
+    return datetime.now(tz=UTC).isoformat().replace("+00:00", "Z")
+
+
 # ----------------------------------------------------------------------
 # 2. decision-side bundle assembly (pipeline_v2)
 # ----------------------------------------------------------------------
 
 
-def _dispatch_capture_dir(runs_dir: Path, run_id: str) -> Path | None:
+def _dispatch_capture_dir(
+    runs_dir: Path, run_id: str, candidate_key: str | None = None
+) -> Path | None:
+    """Resolve the dispatch-capture sidecar dir for one candidate.
+
+    #236 review P0-1: when a ``candidate_key`` filter is provided the
+    task dir must match EXACTLY (``<RUN_ID>-t24-<candidate_key>``,
+    see ``t24_task_id``); a multi-candidate run therefore never binds
+    one candidate's envelope/prompt bytes to another candidate's
+    bundle. No match -> ``None`` (the caller records a readiness
+    problem — it must NEVER guess). ``candidate_key=None`` keeps the
+    legacy unfiltered behavior (latest task dir) with a warning, for
+    pre-wiring callers only.
+    """
     base = runs_dir / CAPTURE_DIRNAME / run_id
     if not base.is_dir():
         return None
     tasks = sorted(p for p in base.iterdir() if p.is_dir())
     if not tasks:
         return None
-    # v1: single T24 delegation per run+candidate; take the latest
+    if candidate_key is not None:
+        want = f"{run_id}-t24-{candidate_key}"
+        for t in tasks:
+            if t.name == want:
+                return t
+        return None
+    logger.warning(
+        "dispatch capture dir resolved WITHOUT candidate filter for "
+        "run %s — taking latest task dir %s (multi-candidate runs "
+        "MUST pass candidate_key)",
+        run_id,
+        tasks[-1].name,
+    )
     return tasks[-1]
 
 
@@ -159,11 +233,38 @@ def capture_v2_decision_bundle(
         run_id=research_run_id,
         candidate_key=candidate_key,
     )
-    rd = _dispatch_capture_dir(Path(runs_dir), research_run_id)
-    if rd is not None:
+    rd = _dispatch_capture_dir(Path(runs_dir), research_run_id, candidate_key)
+    if rd is None:
+        if candidate_key is not None:
+            # #236 review P0-1: NEVER guess a sidecar — record the
+            # mismatch as a first-class readiness problem (the bundle
+            # degrades to PARTIAL/no-envelope instead of binding the
+            # WRONG candidate's envelope/prompt bytes).
+            cap.record_problem(
+                "dispatch_capture_dir_not_found",
+                (
+                    f"no dispatch capture sidecar for candidate "
+                    f"{candidate_key!r} under run {research_run_id!r} "
+                    f"(expected task dir "
+                    f"{research_run_id}-t24-{candidate_key})"
+                ),
+            )
+    else:
         env = rd / "envelope.json"
         msg = rd / "prompt-message.bin"
         ident_p = rd / "identity.json"
+        # #236 P1-1: a proven native fallback appends the TRUTHFUL
+        # post-fallback identity (write-once sidecar record).
+        fb_p = rd / "identity-fallback.json"
+        fb: dict[str, Any] = {}
+        if fb_p.is_file():
+            try:
+                fb = json.loads(fb_p.read_bytes())
+            except (OSError, ValueError):
+                logger.exception(
+                    "unreadable identity-fallback.json in %s (ignored)", rd
+                )
+                fb = {}
         if env.is_file() and msg.is_file():
             cap.capture_envelope(env.read_bytes())
             cap.capture_prompt_template(msg.read_bytes())
@@ -171,11 +272,21 @@ def capture_v2_decision_bundle(
             ident = json.loads(ident_p.read_bytes())
             cap.capture_model_provenance(
                 requested_model=ident.get("requested_model") or "unknown",
-                effective_model=ident.get("effective_model") or "unknown",
-                fallback_used=bool(ident.get("fallback_used")),
+                effective_model=(
+                    fb.get("effective_model")
+                    or ident.get("effective_model")
+                    or "unknown"
+                ),
+                fallback_used=bool(
+                    fb.get("fallback_used", ident.get("fallback_used"))
+                ),
                 attempt=int(ident.get("attempt") or 1),
                 dispatch_id=ident.get("dispatch_id"),
-                fallback_reason=ident.get("fallback_reason"),
+                fallback_reason=(
+                    fb.get("fallback_reason")
+                    if "fallback_reason" in fb
+                    else ident.get("fallback_reason")
+                ),
                 sampling=ident.get("sampling"),
             )
     cap.capture_research_schema(research_schema_bytes)

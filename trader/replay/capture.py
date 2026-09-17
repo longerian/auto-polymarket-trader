@@ -72,6 +72,13 @@ _BUNDLE_ID_SANITIZE = re.compile(r"[^A-Za-z0-9_-]+")
 _SECRET_KEY_PATTERNS = (
     re.compile(r"sk-[A-Za-z0-9]{16,}"),
     re.compile(r"(?i)(api[_-]?key|authorization|cookie)\s*[:=]\s*\S+"),
+    # #236 review P2-5: broader conservative patterns
+    re.compile(r"(?i)bearer\s+[A-Za-z0-9._\-]{16,}"),
+    # JWT: three base64url segments starting with the canonical
+    # {"alg": ...} header prefix
+    re.compile(r"eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}"),
+    re.compile(r"AKIA[0-9A-Z]{16}"),
+    re.compile(r"(?i)aws[_-]?(secret[_-]?)?access[_-]?key\s*[:=]\s*\S+"),
 )
 
 #: Values that must never be persisted into a retrieval blob.
@@ -200,6 +207,15 @@ class DecisionTimeCapture:
         self._problems.append(
             CaptureProblem(reason_code=reason_code, detail=detail)
         )
+
+    def record_problem(self, reason_code: str, detail: str) -> None:
+        """Record a readiness problem from a wiring layer (#236 P0-1).
+
+        Lets the pipeline hooks report sidecar-resolution failures
+        (e.g. no matching dispatch-capture directory) as first-class
+        readiness reasons instead of silently guessing a sidecar.
+        """
+        self._record(reason_code, detail)
         logger.warning(
             "capture %s: %s: %s", self.bundle_id, reason_code, detail
         )
@@ -322,8 +338,12 @@ class DecisionTimeCapture:
                 "retrieval meta carries forbidden secret-bearing keys",
             )
             return False
+        # #236 review P2-5: FULL scan — the previous 64KB head-only
+        # truncation let a secret past byte 65536 slip through; a hit
+        # still only rejects the blob (never crashes the pipeline).
+        text = content.decode("utf-8", "replace")
         for pattern in _SECRET_KEY_PATTERNS:
-            if pattern.search(content.decode("utf-8", "replace")[:65536]):
+            if pattern.search(text):
                 self._record(
                     "missing_retrieval_content",
                     "retrieval content matches secret pattern; refused",
@@ -694,12 +714,6 @@ def append_settlement_label(
         os.write(fd, body)
     finally:
         os.close(fd)
-    if prev_sha is not None:
-        prev_doc = json.loads(existing[-1].read_bytes())
-        prev_doc["next"] = f"label-{seq:04d}.json"
-        # note: the chain pointer is advisory; the authoritative link
-        # is previous_label_sha256 inside each immutable label file.
-        _ = prev_doc
     return path
 
 
@@ -711,6 +725,12 @@ def verify_settlement_labels(
 ) -> list[dict[str, Any]]:
     """Verify a label chain: strict sequence + hash linkage."""
     chain_dir = _label_chain_dir(Path(store_root), bundle_id)
+    if not chain_dir.is_dir():
+        # #236 review P3: never leak a bare FileNotFoundError from the
+        # missing-directory case — it is a chain-integrity fact.
+        raise SettlementLabelError(
+            f"label chain directory missing for bundle {bundle_id}"
+        )
     labels: list[dict[str, Any]] = []
     prev_sha: str | None = None
     for i, path in enumerate(

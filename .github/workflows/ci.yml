@@ -42,6 +42,7 @@ jobs:
           tests/test_strategy_management.py
           tests/test_strategy_versions.py
           tests/test_packaging.py
+          tests/test_replay_capture.py
           -q
 
   full-suite:

@@ -55,6 +55,8 @@ def test_forecast_provenance_is_complete_and_explicit() -> None:
         # R5 (PR #118 P1-4): repo code revision kept as its OWN field
         # (config_revision is the strategy_v2 config hash)
         "code_revision": None,
+        # #236 P2-3: truthful research regime from the delegation receipt
+        "research_regime": None,
     }
 
 

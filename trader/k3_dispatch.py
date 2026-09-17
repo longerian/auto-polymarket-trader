@@ -1673,6 +1673,35 @@ def delegate_t24_candidate(
         attempt=1,
         sessions_root=sessions_root,
     )
+    # PR-C (#236 review P1-1): a proven native fallback rewrote the
+    # truthful identity in the ledger — mirror it into the dispatch
+    # capture sidecar (write-once ``identity-fallback.json``) so the
+    # replay bundle never misattributes the producer. Fail-open:
+    # capture bookkeeping must never block the dispatch lifecycle.
+    if outcome.fallback_used or outcome.effective_model != K3_MODEL_REF:
+        try:
+            from trader.replay.pipeline_hooks import (
+                record_dispatch_capture_fallback,
+            )
+
+            record_dispatch_capture_fallback(
+                runs_dir=runs_dir,
+                run_id=run_id,
+                task_id=task_id,
+                effective_model=outcome.effective_model,
+                fallback_used=outcome.fallback_used,
+                fallback_reason=(
+                    getattr(outcome.fallback_reason, "value", None)
+                    if outcome.fallback_reason is not None
+                    else None
+                ),
+            )
+        except Exception:  # noqa: BLE001 — capture must never block dispatch
+            import logging
+
+            logging.getLogger(__name__).exception(
+                "dispatch capture fallback update failed (fail-open)"
+            )
     # 4. durable spawn identity BEFORE the promote crash window
     #    (R1 P1-4, kept for every dispatch round). R2 P0-3b: merged
     #    INTO the attempt sidecar so pre-spawn provenance survives.

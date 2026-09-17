@@ -109,6 +109,7 @@ def run_v2_decision(
     equity: Decimal,
     snapshot_id: int | None = None,
     research_lineage_id: str | None = None,
+    candidate_key: str | None = None,
     min_size: Decimal = Decimal("5"),
     tick_size: Decimal = Decimal("0.01"),
 ) -> V2Decision:
@@ -248,6 +249,12 @@ def run_v2_decision(
                 "entry_cost": str(record.entry_cost),
                 "spread": str(join.spread[record.outcome]),
                 "fees": "0",
+                "fees_basis": (
+                    "pre_fee_counterfactual_placeholder: execution "
+                    "fees are NOT modeled per-row here; the config "
+                    f"fee_slippage_buffer={v2.fee_slippage_buffer} "
+                    "already debits the edge upstream"
+                ),
                 "p_raw": str(p_raw[record.outcome]),
                 "p_trade": str(record.p_trade),
                 "forecast_edge": str(record.forecast_edge),
@@ -307,10 +314,16 @@ def run_v2_decision(
             decision_cutoff=(
                 _kick.isoformat() if _kick is not None else _dec_iso
             ),
-            research_regime="B",
+            research_regime=(
+                # #236 review P2-3: TRUTHFUL regime from the delegation
+                # receipt lineage (never a hardcoded "B"); unknown
+                # lineage is recorded as "unknown", not guessed.
+                getattr(provenance, "research_regime", None)
+                or "unknown"
+            ),
             repo_sha=(provenance.code_revision or "0" * 40),
             workflow_id=None,
-            candidate_key=market.market_id,
+            candidate_key=candidate_key,
             research_json=research.model_dump_json().encode(),
             forecast_payload=__import__("json").dumps(
                 {
@@ -325,6 +338,11 @@ def run_v2_decision(
                     "best_ask": _m(join.best_ask),
                     "spread": _m(join.spread),
                     "fees": _zero,
+                    "fees_basis": (
+                        "pre_fee_placeholder: paper execution fees "
+                        "are charged by the shared platform_fee model "
+                        "at fill time, not at forecast time"
+                    ),
                 }
             ).encode(),
             counterfactual_rows=cf_capture_rows,
@@ -584,7 +602,11 @@ def run_v2_decision(
 
 
 def settle_v2_market(
-    ledgers: LedgerStore, *, market_id: str, winning_outcome: str
+    ledgers: LedgerStore,
+    *,
+    market_id: str,
+    winning_outcome: str,
+    bundle_store_root: str | Path | None = None,
 ) -> dict[str, list[int]]:
     """Settle every unsettled v2 ledger row for a resolved market.
 
@@ -602,7 +624,11 @@ def settle_v2_market(
 
         from trader.replay.pipeline_hooks import capture_settlement_label
 
-        _root = _P(__file__).resolve().parent.parent / "data"
+        _root = (
+            _P(bundle_store_root)
+            if bundle_store_root is not None
+            else _P(__file__).resolve().parent.parent / "data"
+        )
         _bundles = _root / "replay-bundles"
         if _bundles.is_dir():
             for _bd in sorted(_bundles.iterdir()):

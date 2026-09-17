@@ -419,6 +419,173 @@ class TestGate0Binding:
 
 
 class TestPipelineHooksWiring:
+    def _sidecar(
+        self, runs: Path, run_id: str, candidate_key: str, msg: bytes
+    ) -> None:
+        from trader.replay.pipeline_hooks import persist_dispatch_capture
+
+        msg_path = runs / f"{candidate_key}.msg.bin"
+        msg_path.parent.mkdir(parents=True, exist_ok=True)
+        msg_path.write_bytes(msg)
+        persist_dispatch_capture(
+            runs_dir=runs,
+            run_id=run_id,
+            task_id=f"{run_id}-t24-{candidate_key}",
+            envelope_path=msg_path,
+            message_path=msg_path,
+            requested_model="kimi/k3",
+            effective_model="kimi/k3",
+            fallback_used=False,
+            attempt=1,
+            dispatch_id=f"d-{candidate_key}",
+        )
+
+    def _bundle(
+        self,
+        tmp_path: Path,
+        runs: Path,
+        market_id: str,
+        candidate_key: str,
+    ) -> str:
+        from trader.replay.pipeline_hooks import capture_v2_decision_bundle
+
+        (tmp_path / "data").mkdir(exist_ok=True)
+        ok = capture_v2_decision_bundle(
+            store_root=tmp_path / "data",
+            runs_dir=runs,
+            research_run_id="run-mc",
+            market_id=market_id,
+            lineage_key="m002-T24-a1",
+            decision_at="2026-09-16T09:00:00+00:00",
+            decision_cutoff="2026-09-17T18:30:00+00:00",
+            research_regime="B",
+            repo_sha=REPO_SHA,
+            candidate_key=candidate_key,
+            research_json=b'{"forecast_probabilities":{}}',
+            forecast_payload=_forecast_bytes(market_id, 42),
+            counterfactual_rows=json.loads(
+                _counterfactual_bytes(market_id, 42)
+            )["rows"],
+            market_snapshot=json.loads(_snapshot_bytes(market_id, 42)),
+            snapshot_id=42,
+            config_bytes=b'{"kelly_discount":"0.25"}',
+            strategy_bytes=b'{"strategy":"football_1x2"}',
+            sizing_bytes=b'{"tick_size":"0.01"}',
+            risk_snapshot_bytes=b'{"equity":"1000"}',
+            calibration_version="cal-2026-08",
+            research_schema_bytes=(
+                b'{"type":"object","required":["forecast_probabilities"]}'
+            ),
+        )
+        assert ok, f"bundle for {candidate_key} should finalize"
+        return f"T24-{market_id}-m002-T24-a1-a1"
+
+    def test_multi_candidate_run_binds_own_sidecar(self, tmp_path: Path) -> None:
+        """#236 review P0-1 regression: in a multi-candidate run each
+        market's bundle must bind ITS OWN candidate's envelope/prompt
+        bytes — never the lexicographically-latest task dir."""
+        runs = tmp_path / "runs"
+        self._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        self._sidecar(runs, "run-mc", "candB", b"ENVELOPE-FOR-CANDB")
+
+        bid_a = self._bundle(tmp_path, runs, "111", "candA")
+        bid_b = self._bundle(tmp_path, runs, "222", "candB")
+
+        store = BundleStore(tmp_path / "data")
+        for bid, expected in (
+            (bid_a, b"ENVELOPE-FOR-CANDA"),
+            (bid_b, b"ENVELOPE-FOR-CANDB"),
+        ):
+            manifest = store.verify_bundle(bid)
+            assert manifest.model_provenance.envelope_sha256 == (
+                sha256_bytes(expected)
+            )
+            got = (
+                store.bundle_dir(bid) / "inputs/producer-envelope.bin"
+            ).read_bytes()
+            assert got == expected
+
+    def test_unknown_candidate_never_guesses_sidecar(
+        self, tmp_path: Path
+    ) -> None:
+        """#236 review P0-1: a candidate with NO matching sidecar dir
+        must NOT fall back to another candidate's bytes — the bundle
+        degrades (no envelope) instead of binding wrong evidence."""
+        from trader.replay.pipeline_hooks import capture_v2_decision_bundle
+
+        runs = tmp_path / "runs"
+        self._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        ok = capture_v2_decision_bundle(
+            store_root=tmp_path / "data",
+            runs_dir=runs,
+            research_run_id="run-mc",
+            market_id="333",
+            lineage_key="run-mc:333",
+            decision_at="2026-09-16T09:00:00+00:00",
+            decision_cutoff="2026-09-17T18:30:00+00:00",
+            research_regime="B",
+            repo_sha=REPO_SHA,
+            candidate_key="candMISSING",
+            research_json=b'{"forecast_probabilities":{}}',
+            forecast_payload=_forecast_bytes("333", 42),
+            counterfactual_rows=json.loads(
+                _counterfactual_bytes("333", 42)
+            )["rows"],
+            market_snapshot=json.loads(_snapshot_bytes("333", 42)),
+            snapshot_id=42,
+            config_bytes=b"{}",
+            strategy_bytes=b"{}",
+            sizing_bytes=b"{}",
+            risk_snapshot_bytes=b"{}",
+            calibration_version="cal-2026-08",
+            research_schema_bytes=b"{}",
+        )
+        assert ok is False  # no envelope -> not finalized (PARTIAL)
+        if (tmp_path / "data").exists():
+            bundles = list((tmp_path / "data").rglob("manifest.json"))
+        else:
+            bundles = []
+        assert not bundles
+
+    def test_fallback_identity_write_once_and_honored(
+        self, tmp_path: Path
+    ) -> None:
+        """#236 review P1-1: a native-fallback identity record is
+        write-once and OVERRIDES the pre-spawn identity at bundle
+        assembly (the bundle reports GLM as the effective producer)."""
+        import pytest as _pytest
+
+        from trader.replay.pipeline_hooks import (
+            record_dispatch_capture_fallback,
+        )
+
+        runs = tmp_path / "runs"
+        self._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        p = record_dispatch_capture_fallback(
+            runs_dir=runs,
+            run_id="run-mc",
+            task_id="run-mc-t24-candA",
+            effective_model="zai/glm-5.2",
+            fallback_used=True,
+            fallback_reason="provider",
+        )
+        assert p is not None and p.is_file()
+        # write-once: a second record is refused
+        with _pytest.raises(FileExistsError):
+            record_dispatch_capture_fallback(
+                runs_dir=runs,
+                run_id="run-mc",
+                task_id="run-mc-t24-candA",
+                effective_model="zai/glm-5.2",
+                fallback_used=True,
+            )
+        bid = self._bundle(tmp_path, runs, "111", "candA")
+        store = BundleStore(tmp_path / "data")
+        manifest = store.verify_bundle(bid)
+        assert manifest.model_provenance.effective_model == "zai/glm-5.2"
+        assert manifest.model_provenance.fallback_used is True
+        assert manifest.model_provenance.requested_model == "kimi/k3"
+
     def test_dispatch_sidecar_to_bundle_e2e(self, tmp_path: Path) -> None:
         import json as _json
 
@@ -503,3 +670,176 @@ class TestPipelineHooksWiring:
             research_schema_bytes=b"{}",
         )
         assert ok is False
+
+
+class TestSettlementAndDispatchFailOpen:
+    def _fake_ledgers(self):
+        class _L:
+            def unsettled_forecast_ids(self, market_id):
+                return []
+
+            def unsettled_counterfactual_ids(self, market_id):
+                return []
+
+            def unsettled_executed_ids(self, market_id):
+                return []
+
+        return _L()
+
+    def test_settle_v2_market_appends_label_to_real_bundle(
+        self, tmp_path: Path
+    ) -> None:
+        """#236 review P1-2(b): the settle_v2_market hook appends an
+        isolated label to a REAL bundle directory for the market."""
+        from trader.pipeline_v2 import settle_v2_market
+
+        wiring = TestPipelineHooksWiring()
+        runs = tmp_path / "runs"
+        wiring._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        bid = wiring._bundle(tmp_path, runs, "111", "candA")
+
+        settled = settle_v2_market(
+            self._fake_ledgers(),
+            market_id="111",
+            winning_outcome="home",
+            bundle_store_root=tmp_path / "data",
+        )
+        assert settled == {
+            "forecast": [],
+            "counterfactual": [],
+            "executed": [],
+        }
+        chain = tmp_path / "data" / ".labels" / bid
+        labels = sorted(p.name for p in chain.iterdir())
+        assert labels == ["label-0001.json"]
+        doc = json.loads((chain / "label-0001.json").read_bytes())
+        assert doc["label"]["winning_outcome"] == "home"
+        # labels live OUTSIDE the write-once bundle; bundle still verifies
+        BundleStore(tmp_path / "data").verify_bundle(bid)
+
+    def test_settle_v2_market_label_chain_grows(self, tmp_path: Path) -> None:
+        from trader.pipeline_v2 import settle_v2_market
+
+        wiring = TestPipelineHooksWiring()
+        runs = tmp_path / "runs"
+        wiring._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        bid = wiring._bundle(tmp_path, runs, "111", "candA")
+        ledgers = self._fake_ledgers()
+        settle_v2_market(
+            ledgers,
+            market_id="111",
+            winning_outcome="home",
+            bundle_store_root=tmp_path / "data",
+        )
+        settle_v2_market(
+            ledgers,
+            market_id="111",
+            winning_outcome="home",
+            bundle_store_root=tmp_path / "data",
+        )
+        chain = tmp_path / "data" / ".labels" / bid
+        assert sorted(p.name for p in chain.iterdir()) == [
+            "label-0001.json",
+            "label-0002.json",
+        ]
+
+    def test_k3_dispatch_capture_exception_fail_open(
+        self, tmp_path: Path, monkeypatch
+    ) -> None:
+        """#236 review P1-2(c): an exception raised INSIDE the capture
+        hook must never interrupt the k3 dispatch main path."""
+        from test_k3_dispatch import (
+            _candidate,
+            _k3_trace,
+            _valid_research_payload,
+            _WritingSpawn,
+        )
+
+        import trader.replay.pipeline_hooks as hooks
+        from trader.delegation import DelegationStatus
+        from trader.k3_dispatch import delegate_t24_candidate
+
+        def _boom(**kwargs):
+            raise RuntimeError("capture store exploded")
+
+        monkeypatch.setattr(hooks, "persist_dispatch_capture", _boom)
+        record = delegate_t24_candidate(
+            run_id="run-fo",
+            workflow_id="wf-1",
+            candidate=_candidate(),
+            research_dir=tmp_path / "research",
+            runs_dir=tmp_path / "runs",
+            spawn=_WritingSpawn(
+                json.dumps(_valid_research_payload("market-1")),
+                _k3_trace(),
+            ),
+        )
+        assert record.status is DelegationStatus.COMPLETED_VALID
+        assert (tmp_path / "research" / "epl-a-b.json").is_file()
+
+    def test_k3_native_fallback_updates_capture_identity(
+        self, tmp_path: Path
+    ) -> None:
+        """#236 P1-1 e2e: a proven native fallback (K3->GLM inside one
+        session) leaves a write-once identity-fallback.json in the
+        dispatch capture sidecar with the TRUTHFUL identity."""
+        from test_k3_dispatch import (
+            _candidate,
+            _glm_fallback_trace,
+            _valid_research_payload,
+            _WritingSpawn,
+        )
+
+        import trader.replay.pipeline_hooks as hooks
+        from trader.delegation import DelegationStatus
+        from trader.k3_dispatch import delegate_t24_candidate
+
+        record = delegate_t24_candidate(
+            run_id="run-fb",
+            workflow_id="wf-1",
+            candidate=_candidate(),
+            research_dir=tmp_path / "research",
+            runs_dir=tmp_path / "runs",
+            spawn=_WritingSpawn(
+                json.dumps(_valid_research_payload("market-1")),
+                _glm_fallback_trace(),
+            ),
+        )
+        # proven native fallback routes through ordinary validation
+        assert record.status is DelegationStatus.COMPLETED_VALID
+        sidecar = (
+            tmp_path / "runs" / hooks.CAPTURE_DIRNAME / "run-fb"
+            / "run-fb-t24-epl-a-b"
+        )
+        fb = sidecar / "identity-fallback.json"
+        assert fb.is_file()
+        doc = json.loads(fb.read_bytes())
+        assert doc["fallback_used"] is True
+        assert doc["effective_model"] != "kimi/k3"
+
+
+class TestSecretScanFullCoverage:
+    def test_secret_past_64kb_is_caught(self, tmp_path: Path) -> None:
+        """#236 review P2-5: the scan is FULL-content — a secret past
+        the old 64KB truncation point is still refused."""
+        store = _store(tmp_path)
+        cap = _full_capture(store)
+        filler = b"x" * 70000
+        assert not cap.capture_retrieval(
+            content=filler + b" api_key: sk-abcdefghijklmnop1234567890"
+        )
+
+    def test_bearer_jwt_aws_patterns(self, tmp_path: Path) -> None:
+        store = _store(tmp_path)
+        cap = _full_capture(store)
+        jwt = (
+            b"eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkw"
+            b"In0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+        )
+        for payload in (
+            b"Authorization: Bearer abcdefghijklmnop1234",
+            jwt,
+            b"AKIAIOSFODNN7EXAMPLE",
+            b"aws_secret_access_key = wJalrXUtnFEMI/K7MDENG",
+        ):
+            assert not cap.capture_retrieval(content=payload), payload
