@@ -755,6 +755,31 @@ def claim_due_t2_work(
             )
             if len(claimed) >= batch_size:
                 break
+    # #236 PR-C2 (T2 dispatch capture): fail-open write-once sidecar
+    # of the EXACT claim prompt/command handed to the automation
+    # worker — occurrence-scoped (automation run id) with the claim
+    # count as the attempt analogue, same fence semantics as the T24
+    # dispatch sidecar. Capture NEVER blocks the claim path.
+    try:
+        from trader.replay.pipeline_hooks import persist_t2_dispatch_capture
+
+        for job in claimed:
+            persist_t2_dispatch_capture(
+                run_id=job.run_id,
+                workflow_id=job.workflow_id,
+                market_id=job.market_id,
+                attempt=job.claim_count,
+                prompt=job.prompt,
+                command=job.command,
+                scheduled_for=job.scheduled_for.isoformat(),
+                lease_expires_at=job.lease_expires_at.isoformat(),
+            )
+    except Exception:  # noqa: BLE001 — capture must never block claims
+        import logging
+
+        logging.getLogger(__name__).exception(
+            "T2 dispatch capture sidecar failed (fail-open)"
+        )
     return T2DispatchClaim(claimed=tuple(claimed), missed=tuple(missed))
 
 
