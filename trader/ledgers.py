@@ -131,6 +131,28 @@ def _as_dec(value: Any) -> Decimal:
     return Decimal(str(value))
 
 
+#: #249 R4 P1-2: the COMPLETE legal lineage extension domain — a
+#: settlement lineage is either the decision lineage itself or the
+#: lineage plus exactly ONE outcome segment. Wildcards can never
+#: appear because matching is by exact equality (SQL ``IN``), not
+#: LIKE.
+_OUTCOME_SUFFIXES: tuple[str, ...] = ("home", "draw", "away")
+
+
+def _outcome_lineage_variants(lineage_key: str) -> list[str]:
+    """Exact-match lineage variants for settled-id queries.
+
+    #249 R4 P1-2: ``[base, base:home, base:draw, base:away]`` — an
+    explicit enumeration instead of ``LIKE base || ':%'`` so that
+    (a) arbitrarily deep descendants (``base:child:home``) are NOT
+    absorbed and (b) ``%``/``_`` inside the lineage itself are NOT
+    interpreted as SQL wildcards.
+    """
+    return [lineage_key] + [
+        f"{lineage_key}:{suffix}" for suffix in _OUTCOME_SUFFIXES
+    ]
+
+
 def _probs(mapping: Mapping[str, Any]) -> dict[str, str]:
     return {k: str(_as_dec(v)) for k, v in mapping.items()}
 
@@ -630,15 +652,24 @@ class LedgerStore:
         """#249 R3 P1-2: counterfactual rows extend the decision
         lineage with the counterfactual outcome
         (``<run>:<market>:<outcome>``), so the lineage filter is
-        "equal OR outcome-suffixed" — same as executed."""
+        "equal OR outcome-suffixed" — same as executed.
+
+        #249 R4 P1-2: the suffix match is an EXACT enumeration of
+        the outcome domain (home/draw/away), never a ``LIKE
+        lineage || ':%'`` prefix — a prefix pattern would swallow
+        arbitrarily deep descendants (``base:child:home``) and turn
+        ``%``/``_`` inside the lineage itself into SQL wildcards.
+        """
         sql = (
             "SELECT id FROM counterfactual_ledger WHERE market_id = ? "
             "AND settled_pnl IS NOT NULL"
         )
         params: list[Any] = [market_id]
         if lineage_key is not None:
-            sql += " AND (lineage_key = ? OR lineage_key LIKE ?)"
-            params.extend([lineage_key, lineage_key + ":%"])
+            sql += (
+                " AND lineage_key IN (?, ?, ?, ?)"
+            )
+            params.extend(_outcome_lineage_variants(lineage_key))
         sql += " ORDER BY id"
         return [int(r["id"]) for r in self.conn.execute(sql, params)]
 
@@ -648,15 +679,23 @@ class LedgerStore:
         """#249 R3 P1-2: executed rows extend the decision lineage
         with the selected outcome (``<run>:<market>:<outcome>``), so
         the lineage filter is "equal OR outcome-suffixed" — never a
-        bare prefix that could capture another market's lineage."""
+        bare prefix that could capture another market's lineage.
+
+        #249 R4 P1-2: exact enumeration of the outcome domain
+        (``base``, ``base:home``, ``base:draw``, ``base:away``) via
+        ``IN`` — no LIKE, so no wildcard injection and no
+        arbitrary-depth descendant absorption.
+        """
         sql = (
             "SELECT id FROM executed_ledger WHERE market_id = ? "
             "AND realized_pnl IS NOT NULL"
         )
         params: list[Any] = [market_id]
         if lineage_key is not None:
-            sql += " AND (lineage_key = ? OR lineage_key LIKE ?)"
-            params.extend([lineage_key, lineage_key + ":%"])
+            sql += (
+                " AND lineage_key IN (?, ?, ?, ?)"
+            )
+            params.extend(_outcome_lineage_variants(lineage_key))
         sql += " ORDER BY id"
         return [int(r["id"]) for r in self.conn.execute(sql, params)]
 

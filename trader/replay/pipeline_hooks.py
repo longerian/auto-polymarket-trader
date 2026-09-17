@@ -415,26 +415,37 @@ def record_dispatch_capture_fallback(
         },
         sort_keys=True,
     ).encode()
-    try:
-        _durable_create(p, body)
-    except FileExistsError:
-        # #249 R3 P0: compare + poison + journal under the sidecar
-        # exclusive lock (same mutual exclusion as the resolver).
-        with sidecar_exclusive_lock(d):
-            if p.is_file():
-                try:
-                    prev = json.loads(p.read_bytes())
-                except (OSError, ValueError):
-                    prev = None
-                incoming = json.loads(body)
-                # ``recorded_at`` differs across legitimate retries —
-                # conflict is decided on the SEMANTIC fields only.
-                if prev is not None and {
-                    k: v for k, v in prev.items() if k != "recorded_at"
-                } == {
-                    k: v for k, v in incoming.items() if k != "recorded_at"
-                }:
-                    return p  # idempotent re-record (same semantics)
+    incoming = json.loads(body)
+    # #249 R4 P0: the FIRST create, the idempotent comparison AND
+    # the conflict poisoning ALL run inside the SAME sidecar
+    # exclusive lock as the resolver — a first-time fallback writer
+    # that starts while the resolver holds the lock for its
+    # "confirm-no-conflict → read → finalize" section BLOCKS until
+    # publication completes, so the resolver can never observe a
+    # half-written identity-fallback.json (and misread it as an
+    # empty fallback) or miss a real GLM fallback that happened
+    # before it read the sidecar. Production ordering note: the
+    # k3_dispatch wiring records the truthful fallback identity
+    # BEFORE the dispatch outcome returns to the pipeline_v2 join,
+    # so the resolver is always invoked after this writer's lock
+    # has been released — the lock makes that ordering robust even
+    # under re-entrant/replayed captures.
+    with sidecar_exclusive_lock(d):
+        try:
+            _durable_create(p, body)
+        except FileExistsError:
+            try:
+                prev = json.loads(p.read_bytes())
+            except (OSError, ValueError):
+                prev = None
+            # ``recorded_at`` differs across legitimate retries —
+            # conflict is decided on the SEMANTIC fields only.
+            if prev is not None and {
+                k: v for k, v in prev.items() if k != "recorded_at"
+            } == {
+                k: v for k, v in incoming.items() if k != "recorded_at"
+            }:
+                return p  # idempotent re-record (same semantics)
             _poison_sidecar_conflict(
                 d,
                 {"identity-fallback.json": body},
@@ -455,15 +466,15 @@ def record_dispatch_capture_fallback(
                     f"{dispatch_id!r} attempt {attempt}"
                 ),
             )
-        logger.exception(
-            "identity-fallback conflict for dispatch %s attempt %s "
-            "(sidecar poisoned, #249 R2 P0)",
-            dispatch_id,
-            attempt,
-        )
-        return None
-    _fsync_dir(d)
-    return p
+            logger.exception(
+                "identity-fallback conflict for dispatch %s attempt %s "
+                "(sidecar poisoned, #249 R2 P0)",
+                dispatch_id,
+                attempt,
+            )
+            return None
+        _fsync_dir(d)
+        return p
 
 
 def _fallback_now_iso() -> str:
@@ -808,7 +819,29 @@ def _journal_append_lock(path: Path) -> Iterator[None]:
         fcntl.flock(fd, fcntl.LOCK_EX)
         yield
     finally:
-        os.close(fd)
+        os.close(fd)  # releases the flock
+
+
+@contextmanager
+def _journal_read_lock(path: Path) -> Iterator[None]:
+    """#249 R4 P1-3: shared (LOCK_SH) flock on the SAME lock file
+    as :func:`_journal_append_lock`, held for the journal reader's
+    WHOLE existence check + read + validate section.
+
+    A reader that hits the journal mid-short-write would otherwise
+    observe a temporarily truncated last line and PERMANENTLY judge
+    it corruption (false CaptureJournalError on a legal append in
+    flight), or lose a create race and return an empty list. With
+    the shared lock, the reader blocks until the writer's
+    whole-append exclusive section completes and then always sees
+    the full line; multiple readers still run concurrently.
+    """
+    fd = os.open(str(path) + ".lock", os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH)
+        yield
+    finally:
+        os.close(fd)  # releases the flock
 
 
 # strict journal-record schema (#249 R3 P1-3): required fields and
@@ -910,12 +943,18 @@ def read_capture_failures(
     and wrong types are rejected, never accepted as records.
     """
     path = _failures_path(runs_dir, run_id)
-    if not path.is_file():
-        return []
+    # #249 R4 P1-3: the existence check AND the full read happen
+    # under the journal's SHARED lock — a concurrent writer's
+    # short-write-in-progress can no longer be observed as a
+    # truncated ("corrupt") last line, and the create race can no
+    # longer yield a silently empty journal. Validation runs on the
+    # immutable snapshot read under the lock.
+    with _journal_read_lock(path):
+        if not path.is_file():
+            return []
+        text = path.read_text(encoding="utf-8")
     out: list[dict[str, Any]] = []
-    for lineno, raw_line in enumerate(
-        path.read_text(encoding="utf-8").splitlines(), start=1
-    ):
+    for lineno, raw_line in enumerate(text.splitlines(), start=1):
         line = raw_line.strip()
         if not line:
             continue

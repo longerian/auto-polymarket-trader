@@ -40,8 +40,20 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
-BACKUP_SET_SCHEMA_VERSION = "backup-set/v2"
+BACKUP_SET_SCHEMA_VERSION = "backup-set/v3"
 BACKUP_SET_MANIFEST_NAME = "backup-set.json"
+
+#: #249 R4 P1-1: every schema version a manifest may carry. v2 is
+#: the pre-labels contract (historical REAL backups on disk and in
+#: second-copy stores); v3 adds the mandatory ``data/.labels``
+#: tree. Old v2 sets remain verifiable/restorable under their OWN
+#: exact required-tree set — a schema NEVER retroactively changes
+#: what an existing backup of that schema must contain.
+BACKUP_SET_SCHEMA_VERSION_V2 = "backup-set/v2"
+BACKUP_SET_SCHEMA_VERSIONS = (
+    BACKUP_SET_SCHEMA_VERSION_V2,
+    BACKUP_SET_SCHEMA_VERSION,
+)
 RETENTION_REGISTRY_NAME = "retention-registry.json"
 RETENTION_LOCK_NAME = ".retention-registry.lock"
 
@@ -68,6 +80,30 @@ FILE_TREE_SPECS: tuple[str, ...] = (
     "data/hindsight-gaps",
 )
 REQUIRED_TREE_NAMES = frozenset(FILE_TREE_SPECS)
+
+#: #249 R4 P1-1: v2's exact required tree set is the v3 set MINUS
+#: the labels tree — frozen forever, because real v2 manifests
+#: were generated before ``data/.labels`` existed and can never
+#: contain it.
+LABELS_TREE_NAME = "data/.labels"
+REQUIRED_TREE_NAMES_V2 = frozenset(
+    name for name in FILE_TREE_SPECS if name != LABELS_TREE_NAME
+)
+
+
+def required_tree_names_for(schema_version: str) -> frozenset[str]:
+    """#249 R4 P1-1: exact required tree set BY SCHEMA VERSION.
+
+    v2 → the historical set (no labels); v3 → labels mandatory
+    (fail-closed when missing). Anything else is unsupported.
+    """
+    if schema_version == BACKUP_SET_SCHEMA_VERSION_V2:
+        return REQUIRED_TREE_NAMES_V2
+    if schema_version == BACKUP_SET_SCHEMA_VERSION:
+        return REQUIRED_TREE_NAMES
+    raise VerificationError(
+        f"unsupported schema_version: {schema_version!r}"
+    )
 
 _BACKUP_SET_ID_RE = re.compile(r"^backup-set-\d{8}T\d{12}Z$")
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -711,7 +747,7 @@ def load_manifest(backup_set_dir: Path | str, *, strict: bool = True) -> dict:
         raise VerificationError(f"corrupt manifest {manifest_path}: {exc}") from exc
     if not isinstance(data, dict):
         raise VerificationError("manifest is not an object")
-    if data.get("schema_version") != BACKUP_SET_SCHEMA_VERSION:
+    if data.get("schema_version") not in BACKUP_SET_SCHEMA_VERSIONS:
         raise VerificationError(
             f"unsupported schema_version: {data.get('schema_version')!r}"
         )
@@ -861,8 +897,16 @@ def verify_backup_set(
     tree_names = [t.get("name") for t in trees]
     if len(tree_names) != len(set(tree_names)):
         raise VerificationError("duplicate file_trees entries")
-    if set(tree_names) != REQUIRED_TREE_NAMES:
-        raise VerificationError(f"required tree set mismatch: {sorted(tree_names)}")
+    # #249 R4 P1-1: version-aware EXACT required tree set — real
+    # pre-labels v2 manifests stay verifiable under v2's frozen set;
+    # v3 (current writer) mandates the labels tree.
+    if set(tree_names) != required_tree_names_for(
+        str(manifest["schema_version"])
+    ):
+        raise VerificationError(
+            f"required tree set mismatch for schema "
+            f"{manifest['schema_version']}: {sorted(tree_names)}"
+        )
     declared_files: set[str] = set()
     per_tree_skipped: set[str] = set()
     for tree in trees:
