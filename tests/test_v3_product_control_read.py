@@ -1921,7 +1921,12 @@ def test_module_imports_only_allowed_dependencies():
     package_imports = _imported_modules(
         REPO_ROOT / "trader" / "application" / "__init__.py"
     )
-    assert package_imports == {"trader.application.product_control_read"}
+    # V3-04B added exactly one more package module import; the 04A
+    # module's own dependency fence above is unchanged.
+    assert package_imports == {
+        "trader.application.product_control_read",
+        "trader.application.product_control_store",
+    }
 
 
 def test_importing_application_does_not_load_forbidden_layers():

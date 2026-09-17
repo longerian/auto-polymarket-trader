@@ -1517,6 +1517,52 @@ authoritative contract, ordering/cursor/failure semantics, and acceptance
 matrix are in `v3-04a-product-control-read-plan.md`. Behavior change: yes,
 additive isolated application package; production behavior change: no.
 
+### V3-04B product control store snapshot adapter
+
+V3-04B supplies the store adapter 04A deliberately omitted:
+`ProductControlStoreSnapshotAdapter` in
+`trader/application/product_control_store.py`, the concrete read-only
+`ProductControlReadPort` over one exact, explicitly supplied,
+already-open, already-validated isolated V3 `CandidateStore` — never a
+caller path, environment default, or V2 source. The adapter opens only
+its own private connection on the store's derived ordinary file (a
+`mode=ro` URI plus `PRAGMA query_only`), probes the supplied store's
+connection exactly once, never writes, initializes, or migrates, and
+guards connection, cache, and generation behind exactly one
+adapter-owned lock. `load(None)` is one atomic full-row cross-resource
+capture inside a single deferred read transaction: re-prove the bound
+file and current V3 identity/ledger/table shapes (which pins the read
+snapshot), require a clean `foreign_key_check`, then read every row of
+the authoritative tables in deterministic primary-key order — no policy
+filter or future table — strictly reconstructed through the existing
+shared codecs and validators: every Candidate with its complete
+event-ordering, adjacency, head, and native/imported-origin lineage
+proof; every DomainJob with its full transition chain and head; every
+due selection's exact event/outcome link; every receipt; and every
+publication derived from its exact intent/commit join with receipt id
+and semantic-fingerprint binding. Corruption is surfaced, never
+filtered away (L-012).
+
+Identity is deterministic: the raw source digest and the minted
+`pcv1-<lowercase SHA-256>` snapshot id both hash canonical JSON tagged
+with the public `v3.product-control.store-snapshot.v1` schema.
+Unchanged truth returns the exact same cached snapshot object — the
+injected clock is not called and capacity is not consumed — while
+changed truth mints a fresh id over exactly schema, source digest,
+`captured_at`, and generation. Pinned reads are cache-only against the
+bounded retained-snapshot FIFO: `load(exact_id)` returns the exact
+retained object or `None`, never a reread, reconstruction, or
+rebinding. Failures carry fixed secret-safe text with no `__cause__`
+or `__context__`: readable sources failing an identity, foreign-key,
+decode, lineage, chain, link, or publication proof are
+`ProductControlSourceCorrupt`; missing, locked, replaced, or closed
+sources are `ProductControlSourceUnavailable`. The adapter mutates
+nothing, decides no policy, and is imported by no production module;
+production authority remains V2 until V3-10. The authoritative
+contract and acceptance matrix are in
+`v3-04b-product-control-store-snapshot-plan.md`. Behavior change: yes,
+additive isolated application adapter; production behavior change: no.
+
 ## Compatibility projection
 
 Existing CLI command names/JSON envelopes, run artifacts, dashboard GET routes,

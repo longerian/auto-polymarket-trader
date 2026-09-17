@@ -18,7 +18,12 @@ selection authority introduced by V3-02C3c:
   ledger stores;
 - the immutable typed :class:`JobDueSelectionRecord` read model and the
   strict fail-closed row decoder that refuses anything the encoder
-  would not have produced.
+  would not have produced;
+- the shared semantic link proof of one recorded non-empty outcome
+  against its referenced transition event, the selected job's complete
+  validated chain, and the current projection — the one validation
+  truth behind both the repository's replay path and the V3-04B
+  authoritative reconstruction.
 
 Failures surface as the typed secret-safe
 :class:`~trader.persistence.errors.JobDueSelectionCorruption` with
@@ -34,6 +39,7 @@ transaction, connection, or policy.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -44,8 +50,13 @@ from trader.jobs import (
     ErrorClassification,
     ErrorScope,
     JobStatus,
+    JobTransitionKind,
 )
 from trader.persistence.errors import JobDueSelectionCorruption
+from trader.persistence.job_events import (
+    JobTransitionEventRecord,
+    validate_transition_chain,
+)
 from trader.persistence.serialization import (
     canonical_json,
     format_utc,
@@ -281,6 +292,92 @@ def decode_job_due_selection(row: Any) -> JobDueSelectionRecord:
         "canonical record of its frozen request and outcome; corrupt "
         "selections are never normalized or repaired"
     )
+
+
+# -- semantic link validation ---------------------------------------------------
+
+
+def validate_due_selection_link(
+    record: JobDueSelectionRecord,
+    event: JobTransitionEventRecord,
+    chain: Sequence[JobTransitionEventRecord],
+    current: DomainJob,
+) -> None:
+    """Prove one recorded non-empty outcome against its exact event link.
+
+    The one shared semantic proof of a persisted selection's recorded
+    outcome, reused by the repository's replay path and the V3-04B
+    authoritative reconstruction: the referenced event's job must carry
+    exactly the supplied complete strict event chain and current
+    projection (:func:`validate_transition_chain` proves the chain's
+    anchors, adjacency, identity, and head), the referenced event must
+    be exactly the chain's sole transition recorded under the selection
+    key, and the event's command kind, result status, and evidence must
+    match the declared outcome and the frozen request — a ``claimed``
+    outcome is one ``claim`` command/result carrying the request's
+    exact occurrence time and lease triple, and an ``expired`` outcome
+    is one ``expire`` command/result carrying the request's exact
+    occurrence time and error classification. A ``none`` outcome
+    references no event and needs no historical rescan, so it never
+    reaches this proof. Every rejection is the typed fixed secret-safe
+    corruption failure.
+    """
+    validate_transition_chain(event.job_id, chain, current)
+    matches = [
+        item
+        for item in chain
+        if item.idempotency_key == record.idempotency_key
+    ]
+    if len(matches) != 1 or matches[0] != event:
+        raise JobDueSelectionCorruption(
+            "the persisted selection's referenced event is not the "
+            "recorded transition of the selection key"
+        )
+    command = event.command
+    request = record.request
+    if record.outcome == JobDueSelectionOutcome.CLAIMED:
+        if command.kind is not JobTransitionKind.CLAIM:
+            raise JobDueSelectionCorruption(
+                "the persisted selection outcome does not match the "
+                "kind of its referenced transition event"
+            )
+        if event.result.result_status is not JobStatus.CLAIMED:
+            raise JobDueSelectionCorruption(
+                "the persisted selection outcome does not match the "
+                "result of its referenced transition event"
+            )
+        if command.occurred_at != request.occurred_at or (
+            command.lease_owner,
+            command.claim_token,
+            command.lease_until,
+        ) != (
+            request.lease_owner,
+            request.claim_token,
+            request.lease_until,
+        ):
+            raise JobDueSelectionCorruption(
+                "the referenced transition event was not built from "
+                "the frozen selection request"
+            )
+    else:
+        if command.kind is not JobTransitionKind.EXPIRE:
+            raise JobDueSelectionCorruption(
+                "the persisted selection outcome does not match the "
+                "kind of its referenced transition event"
+            )
+        if event.result.result_status is not JobStatus.EXPIRED:
+            raise JobDueSelectionCorruption(
+                "the persisted selection outcome does not match the "
+                "result of its referenced transition event"
+            )
+        if (
+            command.occurred_at != request.occurred_at
+            or command.error_classification != request.error_classification
+        ):
+            raise JobDueSelectionCorruption(
+                "the referenced transition event was not built from "
+                "the frozen selection request"
+            )
 
 
 # -- encode -----------------------------------------------------------------

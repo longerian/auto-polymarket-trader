@@ -10,12 +10,13 @@ cross-resource source snapshot, and the one deterministic
 ``ProductControlReadFacade`` over candidate, job, and
 accepted-agent-activity list/get reads.
 
-The boundary is pre-cutover and grants no authority: it opens no
-store, repository, database, or filesystem fact, mutates nothing,
-decides no policy, and is imported by no production module. The real
-V3-store snapshot adapter is a separately reviewable V3-04B boundary;
-northbound transports (Web Console, OpenClaw Console) are later
-phases.
+The boundary is pre-cutover and grants no authority: it mutates
+nothing, decides no policy, and is imported by no production module.
+The V3-04B store snapshot adapter in
+``trader.application.product_control_store`` is the read-only
+``ProductControlReadPort`` implementation over one explicitly
+supplied isolated V3 ``CandidateStore``; northbound transports (Web
+Console, OpenClaw Console) are later phases.
 """
 
 from trader.application.product_control_read import (
@@ -52,6 +53,10 @@ from trader.application.product_control_read import (
     ProductControlSourceError,
     ProductControlSourceUnavailable,
 )
+from trader.application.product_control_store import (
+    PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA,
+    ProductControlStoreSnapshotAdapter,
+)
 
 __all__ = [
     "PRODUCT_CONTROL_DEFAULT_PAGE_SIZE",
@@ -60,6 +65,7 @@ __all__ = [
     "PRODUCT_CONTROL_QUERY_TEXT_MAX_LENGTH",
     "PRODUCT_CONTROL_READ_CONTRACT_VERSION",
     "PRODUCT_CONTROL_SNAPSHOT_ID_MAX_LENGTH",
+    "PRODUCT_CONTROL_STORE_SNAPSHOT_SCHEMA",
     "AcceptedAgentActivityRead",
     "AgentPublicationRead",
     "CandidateRead",
@@ -86,4 +92,5 @@ __all__ = [
     "ProductControlSourceCorrupt",
     "ProductControlSourceError",
     "ProductControlSourceUnavailable",
+    "ProductControlStoreSnapshotAdapter",
 ]

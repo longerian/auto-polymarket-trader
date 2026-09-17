@@ -2,11 +2,11 @@
 
 Every error message is built only from ids, paths, table/column names,
 and typed reasons, so it is safe to persist and surface in diagnostics.
-The job-store, agent-acceptance, and agent-publication failures
-additionally use fixed secret-safe text that never echoes job or task
-ids, idempotency keys, refs, tokens, hashes, paths, payloads, or
-SQLite text; the publication failures expose only closed reason/stage
-enums plus that fixed text.
+The job-store, agent-acceptance, agent-publication, candidate-row, and
+legacy-import corruption failures additionally use fixed secret-safe
+text that never echoes job or task ids, idempotency keys, refs, tokens,
+hashes, paths, payloads, or SQLite text; the publication failures
+expose only closed reason/stage enums plus that fixed text.
 """
 
 from __future__ import annotations
@@ -52,6 +52,18 @@ class LegacyExportConflict(PersistenceError):
 
 class ImportedCandidateTradeForbidden(PersistenceError):
     """An imported lineage can never reach trade-authority states."""
+
+
+class CandidateSnapshotCorruption(PersistenceError):
+    """A persisted candidate projection row does not reconstruct canonically."""
+
+
+class CandidateEventCorruption(PersistenceError):
+    """A persisted candidate event row does not reconstruct canonically."""
+
+
+class LegacyImportCorruption(PersistenceError):
+    """A persisted legacy import row does not reconstruct canonically."""
 
 
 class JobCreateRejection(PersistenceError):
