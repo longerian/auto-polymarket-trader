@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260903T000536Z:3772744",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-espn-goal-com",
+          "evidence-1-sportsmole-espn",
+          "evidence-2-transfermarkt-worldfootball-net",
+          "evidence-3-yahoo-sports-get-french-football-news",
+          "evidence-4-fotmob-starting11-com",
+          "evidence-6-sportsmole-the-athletic"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-2-transfermarkt-worldfootball-net",
+          "evidence-1-sportsmole-espn",
+          "evidence-3-yahoo-sports-get-french-football-news"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human-final-review",
+      "adjudicated_at": "2026-09-17T14:58:00+00:00",
+      "final_label": "CLEAR",
+      "method": "actual-result+user-final",
+      "authorized": "用户 Discord #evolve 2026-09-17 22:58 终审裁定（分歧类留用户终审口径）",
+      "result_evidence": "PSG 1-2 AS Monaco, 2026-09-04 Ligue 1 MD3 Parc des Princes (ESPN/AS Monaco官网)；研究支持 away（Monaco，medium），下半场 Nazinho 58' + Idumbo 72' 逆转命中",
+      "note": "judge-a CLEAR 0.78 vs judge-b WATCH 0.60 分歧；judge-b 质疑点为 PSG xG 2.19 vs 0.52 的场面反差，但方向判断（away 不败/客胜价值）正确且兑现，用户终审裁 CLEAR"
+    }
+  }
+]
