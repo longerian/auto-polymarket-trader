@@ -823,10 +823,18 @@ def _journal_append_lock(path: Path) -> Iterator[None]:
 
 
 @contextmanager
-def _journal_read_lock(path: Path) -> Iterator[None]:
-    """#249 R4 P1-3: shared (LOCK_SH) flock on the SAME lock file
-    as :func:`_journal_append_lock`, held for the journal reader's
-    WHOLE existence check + read + validate section.
+def _journal_read_lock(lock_path: Path) -> Iterator[None]:
+    """#249 R4 P1-3 / R5 P1: shared (LOCK_SH) flock on the SAME lock
+    file as :func:`_journal_append_lock`, held for the journal
+    reader's WHOLE existence check + read + validate section.
+
+    #249 R5 P1: the reader NEVER creates the lock file (no
+    ``O_CREAT``) — a pure read must not mutate the data tree.
+    Callers linearize first: no lock + no journal == the read
+    happened before the first write (return ``[]``, zero writes);
+    journal present but lock missing is fail-closed (the writer
+    always creates the lock before the journal, so that state is
+    anomalous).
 
     A reader that hits the journal mid-short-write would otherwise
     observe a temporarily truncated last line and PERMANENTLY judge
@@ -836,7 +844,7 @@ def _journal_read_lock(path: Path) -> Iterator[None]:
     whole-append exclusive section completes and then always sees
     the full line; multiple readers still run concurrently.
     """
-    fd = os.open(str(path) + ".lock", os.O_CREAT | os.O_RDWR, 0o644)
+    fd = os.open(lock_path, os.O_RDWR)  # no O_CREAT — read-only path
     try:
         fcntl.flock(fd, fcntl.LOCK_SH)
         yield
@@ -943,13 +951,30 @@ def read_capture_failures(
     and wrong types are rejected, never accepted as records.
     """
     path = _failures_path(runs_dir, run_id)
+    lock_path = path.with_name(path.name + ".lock")
+    # #249 R5 P1: read path is PURE — never creates state.
+    #   * lock absent + journal absent  -> the read linearizes
+    #     BEFORE the first write: ``[]``, zero filesystem writes
+    #     (works for historical runs whose capture dir never
+    #     existed — parent missing no longer raises).
+    #   * journal present + lock absent -> fail-closed: the writer
+    #     creates the lock before the journal, so this is anomalous
+    #     state we refuse to interpret silently.
+    if not lock_path.is_file():
+        if path.is_file():
+            raise CaptureJournalError(
+                "journal exists but its writer lock file is missing "
+                f"({lock_path}) — anomalous state, refusing to read "
+                "(#249 R5 P1)"
+            )
+        return []
     # #249 R4 P1-3: the existence check AND the full read happen
     # under the journal's SHARED lock — a concurrent writer's
     # short-write-in-progress can no longer be observed as a
     # truncated ("corrupt") last line, and the create race can no
     # longer yield a silently empty journal. Validation runs on the
     # immutable snapshot read under the lock.
-    with _journal_read_lock(path):
+    with _journal_read_lock(lock_path):
         if not path.is_file():
             return []
         text = path.read_text(encoding="utf-8")

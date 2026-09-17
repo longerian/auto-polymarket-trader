@@ -153,12 +153,23 @@ class TestFirstFallbackCreateUnderLock:
     def test_resolver_locked_first_fallback_writer_blocks(
         self, tmp_path: Path, monkeypatch
     ) -> None:
-        """Resolver parks INSIDE its locked section right after the
-        first marker check; a FIRST-time fallback writer (no prior
-        identity-fallback.json) starts and MUST block on the sidecar
-        flock; after the resolver publishes, the writer completes and
-        the truthful GLM identity is durably present — a follow-up
-        resolution publishes it (never lost)."""
+        """#249 R4 P0 / R5 P2: Resolver parks INSIDE its locked
+        section right after the first marker check; a FIRST-time
+        fallback writer (no prior identity-fallback.json) starts and
+        MUST block on the sidecar flock; after the resolver
+        publishes, the writer completes and the truthful GLM
+        identity is durably present — a follow-up resolution
+        publishes it (never lost).
+
+        Scope note (#249 R5 P2): this test deliberately publishes
+        the FIRST bundle (K3) BEFORE the fallback writer runs — it
+        proves MUTUAL EXCLUSION against a half-written fallback
+        file, NOT retroactive correction of an already-published
+        bundle. In production the fallback hook completes
+        synchronously BEFORE dispatch return/join (k3_dispatch.py),
+        so the decision resolver always sees the truthful identity;
+        truthful ORDERING is guaranteed by that call chain, not by
+        the lock itself."""
         runs = tmp_path / "runs"
         data = tmp_path / "data"
         data.mkdir()
@@ -235,7 +246,11 @@ class TestFirstFallbackCreateUnderLock:
         assert fb["effective_model"] == "glm/glm-4.7"
         assert fb["fallback_used"] is True
         # the truthful identity is NOT lost: a follow-up resolution
-        # of the same sidecar publishes the GLM provenance
+        # of the same sidecar publishes the GLM provenance. NOTE
+        # (#249 R5 P2): the first bundle correctly kept K3 — the
+        # lock prevents half-write binding, it does NOT rewrite
+        # history; production truthful ordering comes from the
+        # fallback hook running before dispatch return/join.
         assert _publish_bundle(
             runs, data, "951", run_id="run-x",
             lineage_key="run-x:951", dispatch_id="d-1",
