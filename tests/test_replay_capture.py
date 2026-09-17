@@ -420,11 +420,26 @@ class TestGate0Binding:
 
 class TestPipelineHooksWiring:
     def _sidecar(
-        self, runs: Path, run_id: str, candidate_key: str, msg: bytes
+        self,
+        runs: Path,
+        run_id: str,
+        candidate_key: str,
+        msg: bytes,
+        *,
+        dispatch_id: str | None = None,
+        attempt: int = 1,
+        effective_model: str = "kimi/k3",
+        fallback_used: bool = False,
+        with_fallback_record: bool = False,
     ) -> None:
-        from trader.replay.pipeline_hooks import persist_dispatch_capture
+        """Write a dispatch-scoped capture sidecar (#249 P0-1 layout)."""
+        from trader.replay.pipeline_hooks import (
+            persist_dispatch_capture,
+            record_dispatch_capture_fallback,
+        )
 
-        msg_path = runs / f"{candidate_key}.msg.bin"
+        did = dispatch_id or f"d-{candidate_key}"
+        msg_path = runs / f"{candidate_key}.{did}.a{attempt}.msg.bin"
         msg_path.parent.mkdir(parents=True, exist_ok=True)
         msg_path.write_bytes(msg)
         persist_dispatch_capture(
@@ -434,11 +449,22 @@ class TestPipelineHooksWiring:
             envelope_path=msg_path,
             message_path=msg_path,
             requested_model="kimi/k3",
-            effective_model="kimi/k3",
-            fallback_used=False,
-            attempt=1,
-            dispatch_id=f"d-{candidate_key}",
+            effective_model=effective_model,
+            fallback_used=fallback_used,
+            attempt=attempt,
+            dispatch_id=did,
         )
+        if with_fallback_record:
+            record_dispatch_capture_fallback(
+                runs_dir=runs,
+                run_id=run_id,
+                task_id=f"{run_id}-t24-{candidate_key}",
+                effective_model="zai/glm-5.2",
+                fallback_used=True,
+                fallback_reason="provider",
+                attempt=attempt,
+                dispatch_id=did,
+            )
 
     def _bundle(
         self,
@@ -446,10 +472,17 @@ class TestPipelineHooksWiring:
         runs: Path,
         market_id: str,
         candidate_key: str,
+        *,
+        dispatch_id: str | None = None,
+        attempt: int | None = None,
+        capture_level: str = "exact",
+        expect_ok: bool = True,
     ) -> str:
         from trader.replay.pipeline_hooks import capture_v2_decision_bundle
 
         (tmp_path / "data").mkdir(exist_ok=True)
+        if dispatch_id is None:
+            dispatch_id = f"d-{candidate_key}"
         ok = capture_v2_decision_bundle(
             store_root=tmp_path / "data",
             runs_dir=runs,
@@ -461,6 +494,9 @@ class TestPipelineHooksWiring:
             research_regime="B",
             repo_sha=REPO_SHA,
             candidate_key=candidate_key,
+            dispatch_id=dispatch_id,
+            attempt=attempt,
+            capture_level=capture_level,
             research_json=b'{"forecast_probabilities":{}}',
             forecast_payload=_forecast_bytes(market_id, 42),
             counterfactual_rows=json.loads(
@@ -477,8 +513,11 @@ class TestPipelineHooksWiring:
                 b'{"type":"object","required":["forecast_probabilities"]}'
             ),
         )
-        assert ok, f"bundle for {candidate_key} should finalize"
-        return f"T24-{market_id}-m002-T24-a1-a1"
+        assert ok is expect_ok, (
+            f"bundle finalize for {candidate_key}: expected "
+            f"ok={expect_ok}"
+        )
+        return f"T24-{market_id}-m002-T24-a1-a{attempt or 1}"
 
     def test_multi_candidate_run_binds_own_sidecar(self, tmp_path: Path) -> None:
         """#236 review P0-1 regression: in a multi-candidate run each
@@ -550,9 +589,10 @@ class TestPipelineHooksWiring:
     def test_fallback_identity_write_once_and_honored(
         self, tmp_path: Path
     ) -> None:
-        """#236 review P1-1: a native-fallback identity record is
-        write-once and OVERRIDES the pre-spawn identity at bundle
-        assembly (the bundle reports GLM as the effective producer)."""
+        """#236 review P1-1 / #249 R1 P0-1: a native-fallback identity
+        record is write-once (per dispatch+attempt scope) and
+        OVERRIDES the pre-spawn identity at bundle assembly (the
+        bundle reports GLM as the effective producer)."""
         import pytest as _pytest
 
         from trader.replay.pipeline_hooks import (
@@ -560,7 +600,9 @@ class TestPipelineHooksWiring:
         )
 
         runs = tmp_path / "runs"
-        self._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        self._sidecar(
+            runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA", dispatch_id="d-1"
+        )
         p = record_dispatch_capture_fallback(
             runs_dir=runs,
             run_id="run-mc",
@@ -568,9 +610,12 @@ class TestPipelineHooksWiring:
             effective_model="zai/glm-5.2",
             fallback_used=True,
             fallback_reason="provider",
+            attempt=1,
+            dispatch_id="d-1",
         )
         assert p is not None and p.is_file()
-        # write-once: a second record is refused
+        # write-once: a second record for the same dispatch+attempt
+        # is refused
         with _pytest.raises(FileExistsError):
             record_dispatch_capture_fallback(
                 runs_dir=runs,
@@ -578,8 +623,12 @@ class TestPipelineHooksWiring:
                 task_id="run-mc-t24-candA",
                 effective_model="zai/glm-5.2",
                 fallback_used=True,
+                attempt=1,
+                dispatch_id="d-1",
             )
-        bid = self._bundle(tmp_path, runs, "111", "candA")
+        bid = self._bundle(
+            tmp_path, runs, "111", "candA", dispatch_id="d-1"
+        )
         store = BundleStore(tmp_path / "data")
         manifest = store.verify_bundle(bid)
         assert manifest.model_provenance.effective_model == "zai/glm-5.2"
@@ -601,7 +650,7 @@ class TestPipelineHooksWiring:
         persist_dispatch_capture(
             runs_dir=runs,
             run_id="run-20260916",
-            task_id="task-1",
+            task_id="run-20260916-t24-cand1",
             envelope_path=tmp_path / "msg.json",
             message_path=tmp_path / "msg.json",
             requested_model="kimi/k3",
@@ -620,6 +669,9 @@ class TestPipelineHooksWiring:
             decision_cutoff="2026-09-17T18:30:00+00:00",
             research_regime="B",
             repo_sha=REPO_SHA,
+            candidate_key="cand1",
+            dispatch_id="d-1",
+            attempt=1,
             research_json=b'{"forecast_probabilities":{}}',
             forecast_payload=_forecast_bytes("4192785", 42),
             counterfactual_rows=_json.loads(
@@ -717,7 +769,11 @@ class TestSettlementAndDispatchFailOpen:
         # labels live OUTSIDE the write-once bundle; bundle still verifies
         BundleStore(tmp_path / "data").verify_bundle(bid)
 
-    def test_settle_v2_market_label_chain_grows(self, tmp_path: Path) -> None:
+    def test_settle_label_idempotent_on_same_ids(
+        self, tmp_path: Path
+    ) -> None:
+        """#249 R1 P1-4: retrying a settlement of the SAME settled-id
+        set appends NO duplicate label (idempotent per exact ids)."""
         from trader.pipeline_v2 import settle_v2_market
 
         wiring = TestPipelineHooksWiring()
@@ -738,10 +794,52 @@ class TestSettlementAndDispatchFailOpen:
             bundle_store_root=tmp_path / "data",
         )
         chain = tmp_path / "data" / ".labels" / bid
+        # same settled ids -> exactly ONE label, not two
         assert sorted(p.name for p in chain.iterdir()) == [
             "label-0001.json",
-            "label-0002.json",
         ]
+
+    def test_settle_mid_failure_leaves_zero_labels(
+        self, tmp_path: Path
+    ) -> None:
+        """#249 R1 P1-4: a settle call failing mid-way (before the
+        label append point) leaves ZERO labels on the chain — the
+        chain never claims ids that were not durably settled."""
+        from trader.pipeline_v2 import settle_v2_market
+
+        wiring = TestPipelineHooksWiring()
+        runs = tmp_path / "runs"
+        wiring._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
+        bid = wiring._bundle(tmp_path, runs, "111", "candA")
+
+        class _Boom:
+            def unsettled_forecast_ids(self, market_id):
+                return [7]
+
+            def unsettled_counterfactual_ids(self, market_id):
+                return [9]
+
+            def unsettled_executed_ids(self, market_id):
+                return []
+
+            def settle_forecast(self, *, forecast_id, winning_outcome):
+                raise RuntimeError("ledger write failed mid-settlement")
+
+            def settle_counterfactual(self, **kw):
+                raise AssertionError("must not be reached")
+
+            def settle_executed(self, **kw):
+                raise AssertionError("must not be reached")
+
+        with pytest.raises(RuntimeError, match="mid-settlement"):
+            settle_v2_market(
+                _Boom(),
+                market_id="111",
+                winning_outcome="home",
+                bundle_store_root=tmp_path / "data",
+            )
+        chain = tmp_path / "data" / ".labels" / bid
+        assert not chain.exists() or not list(chain.iterdir())
 
     def test_k3_dispatch_capture_exception_fail_open(
         self, tmp_path: Path, monkeypatch
@@ -809,7 +907,7 @@ class TestSettlementAndDispatchFailOpen:
         assert record.status is DelegationStatus.COMPLETED_VALID
         sidecar = (
             tmp_path / "runs" / hooks.CAPTURE_DIRNAME / "run-fb"
-            / "run-fb-t24-epl-a-b"
+            / "run-fb-t24-epl-a-b" / record.dispatch_id / "attempt-1"
         )
         fb = sidecar / "identity-fallback.json"
         assert fb.is_file()
@@ -843,3 +941,225 @@ class TestSecretScanFullCoverage:
             b"aws_secret_access_key = wJalrXUtnFEMI/K7MDENG",
         ):
             assert not cap.capture_retrieval(content=payload), payload
+
+
+class TestPR249R1Regressions:
+    """#249 review R1: P0-1 provenance scoping, P0-2 honest capture
+    level, P1-5 durable capture-failure journal."""
+
+    def test_two_dispatches_no_cross_contamination(
+        self, tmp_path: Path
+    ) -> None:
+        """R1 P0-1 regression: D1 native-fallback (GLM) then D2 pure
+        K3 of the SAME task — the bundle bound to D2 must report the
+        TRUE D2 identity (kimi/k3, no fallback), never polluted by
+        D1's stale identity-fallback record."""
+        runs = tmp_path / "runs"
+        w = TestPipelineHooksWiring()
+        w._sidecar(
+            runs, "run-mc", "candA", b"ENVELOPE-D1", dispatch_id="d-1",
+            effective_model="kimi/k3", with_fallback_record=True,
+        )
+        w._sidecar(
+            runs, "run-mc", "candA", b"ENVELOPE-D2", dispatch_id="d-2",
+        )
+        store = BundleStore(tmp_path / "data")
+        bid2 = w._bundle(
+            tmp_path, runs, "222", "candA", dispatch_id="d-2"
+        )
+        m2 = store.verify_bundle(bid2)
+        assert m2.model_provenance.effective_model == "kimi/k3"
+        assert m2.model_provenance.fallback_used is False
+        assert m2.model_provenance.dispatch_id == "d-2"
+        got = (
+            store.bundle_dir(bid2) / "inputs/producer-envelope.bin"
+        ).read_bytes()
+        assert got == b"ENVELOPE-D2"
+        # and the D1 bundle still truthfully reports the GLM fallback
+        bid1 = w._bundle(
+            tmp_path, runs, "111", "candA", dispatch_id="d-1"
+        )
+        m1 = store.verify_bundle(bid1)
+        assert m1.model_provenance.effective_model == "zai/glm-5.2"
+        assert m1.model_provenance.fallback_used is True
+
+    def test_attempt2_binds_own_envelope_and_identity(
+        self, tmp_path: Path
+    ) -> None:
+        """R1 P0-1 regression: attempt-1 schema-invalid then attempt-2
+        GLM semantic retry succeeds — the bundle binds the attempt-2
+        envelope bytes and identity (GLM, attempt=2), never
+        attempt-1's."""
+        runs = tmp_path / "runs"
+        w = TestPipelineHooksWiring()
+        w._sidecar(
+            runs, "run-mc", "candA", b"ENVELOPE-A1-K3",
+            dispatch_id="d-9", attempt=1,
+        )
+        w._sidecar(
+            runs, "run-mc", "candA", b"ENVELOPE-A2-GLM",
+            dispatch_id="d-9", attempt=2,
+            effective_model="zai/glm-5.2", fallback_used=True,
+        )
+        store = BundleStore(tmp_path / "data")
+        bid = w._bundle(
+            tmp_path, runs, "333", "candA",
+            dispatch_id="d-9", attempt=2,
+        )
+        m = store.verify_bundle(bid)
+        assert m.model_provenance.effective_model == "zai/glm-5.2"
+        assert m.model_provenance.attempt == 2
+        assert m.model_provenance.fallback_used is True
+        got = (
+            store.bundle_dir(bid) / "inputs/producer-envelope.bin"
+        ).read_bytes()
+        assert got == b"ENVELOPE-A2-GLM"
+
+    def test_sidecar_write_once_fence(self, tmp_path: Path) -> None:
+        """R1 P0-1: re-persisting the same dispatch+attempt with
+        DIFFERENT bytes keeps the original (write-once, never
+        overwritten)."""
+        from trader.replay.pipeline_hooks import persist_dispatch_capture
+
+        runs = tmp_path / "runs"
+        w = TestPipelineHooksWiring()
+        w._sidecar(runs, "run-mc", "candA", b"FIRST", dispatch_id="d-1")
+        msg = runs / "second.bin"
+        msg.write_bytes(b"SECOND-CONFlicting")
+        persist_dispatch_capture(
+            runs_dir=runs,
+            run_id="run-mc",
+            task_id="run-mc-t24-candA",
+            envelope_path=msg,
+            message_path=msg,
+            requested_model="kimi/k3",
+            effective_model="kimi/k3",
+            fallback_used=False,
+            attempt=1,
+            dispatch_id="d-1",
+        )
+        env = (
+            runs / "capture" / "run-mc" / "run-mc-t24-candA" / "d-1"
+            / "attempt-1" / "envelope.json"
+        )
+        assert env.read_bytes() == b"FIRST"
+
+    def test_assembled_capture_level_never_full(
+        self, tmp_path: Path
+    ) -> None:
+        """R1 P0-2 (option b): a bundle whose strategy-identity roles
+        were hand-assembled pre-gate carries
+        capture_level=assembled_partial and classifies PARTIAL — never
+        FULL_STRATEGY_REPLAY — even though every role verifies as
+        non-empty JSON."""
+        from trader.replay.readiness import ReadinessLevel
+
+        runs = tmp_path / "runs"
+        w = TestPipelineHooksWiring()
+        w._sidecar(runs, "run-mc", "candA", b"ENVELOPE", dispatch_id="d-1")
+        bid = w._bundle(
+            tmp_path, runs, "444", "candA",
+            dispatch_id="d-1", capture_level="assembled_partial",
+        )
+        store = BundleStore(tmp_path / "data")
+        manifest = store.verify_bundle(bid)
+        assert manifest.capture_level == "assembled_partial"
+        level = store.readiness(bid)
+        assert level.level is ReadinessLevel.PARTIAL
+        assert "assembled_strategy_identity" in level.reasons
+        assert "assembled_sizing_risk_identity" in level.reasons
+        # control: the SAME bundle with exact capture_level reaches
+        # FULL_STRATEGY_REPLAY (roles complete + verified)
+        bid_exact = w._bundle(
+            tmp_path, runs, "555", "candA",
+            dispatch_id="d-1", capture_level="exact",
+        )
+        assert (
+            store.readiness(bid_exact).level
+            is ReadinessLevel.FULL_STRATEGY_REPLAY
+        )
+
+    def test_missing_sidecar_journaled_durably(self, tmp_path: Path
+    ) -> None:
+        """R1 P1-5: a decision whose sidecar cannot be resolved is
+        recorded in the durable capture-failure journal (queryable by
+        lineage), not only in logs."""
+        from trader.replay.pipeline_hooks import read_capture_failures
+
+        runs = tmp_path / "runs"
+        w = TestPipelineHooksWiring()
+        w._sidecar(runs, "run-mc", "candA", b"ENVELOPE", dispatch_id="d-1")
+        w._bundle(
+            tmp_path, runs, "666", "candA",
+            dispatch_id="d-NOT-THERE", expect_ok=False,
+        )
+        failures = read_capture_failures(runs, "run-mc")
+        assert failures, "durable journal must record the failure"
+        codes = {rec["reason_code"] for rec in failures}
+        assert "dispatch_capture_dir_not_found" in codes
+        assert all(rec["market_id"] == "666" for rec in failures)
+        by_lineage = read_capture_failures(
+            runs, "run-mc", lineage_key="m002-T24-a1"
+        )
+        assert by_lineage == failures
+
+    def test_legacy_flat_sidecar_readable_fail_open(
+        self, tmp_path: Path
+    ) -> None:
+        """R1 P0-1: pre-#249 flat sidecar layout stays READ-compatible
+        (fail-open) when no dispatch lineage is available; the write
+        side always uses the dispatch-scoped layout."""
+        from trader.replay.pipeline_hooks import (
+            capture_v2_decision_bundle,
+        )
+
+        runs = tmp_path / "runs"
+        (tmp_path / "data").mkdir()
+        legacy = runs / "capture" / "run-legacy" / "run-legacy-t24-candA"
+        legacy.mkdir(parents=True)
+        (legacy / "envelope.json").write_bytes(b"LEGACY-ENVELOPE")
+        (legacy / "prompt-message.bin").write_bytes(b"LEGACY-MSG")
+        (legacy / "identity.json").write_bytes(
+            json.dumps(
+                {
+                    "requested_model": "kimi/k3",
+                    "effective_model": "kimi/k3",
+                    "fallback_used": False,
+                    "attempt": 1,
+                    "dispatch_id": None,
+                }
+            ).encode()
+        )
+        ok = capture_v2_decision_bundle(
+            store_root=tmp_path / "data",
+            runs_dir=runs,
+            research_run_id="run-legacy",
+            market_id="777",
+            lineage_key="m002-T24-a1",
+            decision_at="2026-09-16T09:00:00+00:00",
+            decision_cutoff="2026-09-17T18:30:00+00:00",
+            research_regime="B",
+            repo_sha=REPO_SHA,
+            candidate_key="candA",
+            research_json=b'{"forecast_probabilities":{}}',
+            forecast_payload=_forecast_bytes("777", 42),
+            counterfactual_rows=json.loads(
+                _counterfactual_bytes("777", 42)
+            )["rows"],
+            market_snapshot=json.loads(_snapshot_bytes("777", 42)),
+            snapshot_id=42,
+            config_bytes=b'{"kelly_discount":"0.25"}',
+            strategy_bytes=b'{"strategy":"football_1x2"}',
+            sizing_bytes=b'{"tick_size":"0.01"}',
+            risk_snapshot_bytes=b'{"equity":"1000"}',
+            calibration_version="cal-2026-08",
+            research_schema_bytes=(
+                b'{"type":"object","required":["forecast_probabilities"]}'
+            ),
+        )
+        assert ok
+        store = BundleStore(tmp_path / "data")
+        manifest = store.verify_bundle("T24-777-m002-T24-a1-a1")
+        assert manifest.model_provenance.envelope_sha256 == (
+            sha256_bytes(b"LEGACY-ENVELOPE")
+        )

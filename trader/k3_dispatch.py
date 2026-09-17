@@ -1695,6 +1695,8 @@ def delegate_t24_candidate(
                     if outcome.fallback_reason is not None
                     else None
                 ),
+                attempt=1,
+                dispatch_id=dispatch_id,
             )
         except Exception:  # noqa: BLE001 — capture must never block dispatch
             import logging
@@ -1910,7 +1912,9 @@ def delegate_t24_candidate(
                 break
             decision = decide_fallback(
                 DelegationOutcome.INVALID_ARTIFACT,
-                deadline_sufficient=(datetime.now(UTC).timestamp() + time_budget_seconds)
+                deadline_sufficient=(
+                    datetime.now(UTC).timestamp() + time_budget_seconds
+                )
                 < deadline_ts,
                 semantic_retry_available=True,
             )
@@ -2011,6 +2015,34 @@ def delegate_t24_candidate(
                 dispatch_id=dispatch_id,
                 feature_snapshot=feature_snapshot_wiring,
             )
+            # PR-C (#236, #249 R1 P0-1): the attempt-2 semantic-retry
+            # round persists its OWN dispatch-scoped sidecar — a
+            # bundle bound to this winning attempt gets the attempt-2
+            # envelope/identity (GLM), never attempt-1's stale bytes.
+            try:
+                from trader.replay.pipeline_hooks import (
+                    persist_dispatch_capture,
+                )
+
+                persist_dispatch_capture(
+                    runs_dir=runs_dir,
+                    run_id=run_id,
+                    task_id=task_id,
+                    envelope_path=message_path,
+                    message_path=message_path,
+                    requested_model=K3_MODEL_REF,
+                    effective_model=GLM_FALLBACK_MODEL_REF,
+                    fallback_used=True,
+                    attempt=2,
+                    dispatch_id=dispatch_id,
+                    fallback_reason=FallbackReason.INVALID_ARTIFACT.value,
+                )
+            except Exception:  # noqa: BLE001 — capture never blocks retry
+                import logging
+
+                logging.getLogger(__name__).exception(
+                    "attempt-2 dispatch capture sidecar failed (fail-open)"
+                )
             # R2 P0-3b: attempt-2 pre-spawn provenance — snapshot taken
             # at the retry dispatch boundary.
             try:

@@ -388,6 +388,15 @@
     "validated_research": {
       "$ref": "#/$defs/BundleFileEntry"
     },
+    "capture_level": {
+      "default": "exact",
+      "enum": [
+        "exact",
+        "assembled_partial"
+      ],
+      "title": "Capture Level",
+      "type": "string"
+    },
     "feature_snapshot": {
       "anyOf": [
         {

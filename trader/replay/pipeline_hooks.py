@@ -17,6 +17,19 @@ Three fail-open hooks (capture NEVER blocks the trading path):
 The bundle store root defaults to ``<repo>/data`` so bundles land in
 ``data/replay-bundles/`` — the tree already covered by the PR-B
 backup contract.
+
+#236 PR-C mount-point status (#249 R1 P1-3 honest scope statement):
+
+- WIRED (PR-C1): dispatch sidecar (``persist_dispatch_capture``),
+  decision bundle (``capture_v2_decision_bundle``), settlement
+  label (``capture_settlement_label``).
+- TODO(#236) PR-C2 Gate-0 gaps (NOT wired into a production path
+  yet — see issue #236 comment 5697467271): T2-phase capture,
+  retrieval producer evidence (``capture_retrieval``), raw producer
+  response (``capture_raw_producer_response``), strategy plan
+  (``capture_strategy_plan``), final delegation receipt
+  (``capture_delegation_receipt``) and the feature snapshot wired
+  from ``run_v2_decision``.
 """
 
 from __future__ import annotations
@@ -46,9 +59,62 @@ def _fail_open(fn, *args, **kwargs):
         return None
 
 
+def _write_once(path: Path, data: bytes) -> bool:
+    """Atomic write-once file create (#249 R1 P0-1).
+
+    ``O_CREAT | O_EXCL``: the first writer wins, forever. A later
+    write with IDENTICAL bytes is a no-op (idempotent); conflicting
+    bytes keep the original and only log — the write-once fence is
+    never relaxed.
+    """
+    import os
+
+    if path.is_file() and path.read_bytes() == data:
+        return True  # idempotent re-write of the same bytes
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    except FileExistsError:
+        logger.warning(
+            "write-once fence: keeping original bytes of %s "
+            "(conflicting rewrite refused)",
+            path,
+        )
+        return False
+    try:
+        os.write(fd, data)
+    finally:
+        os.close(fd)
+    return True
+
+
 # ----------------------------------------------------------------------
 # 1. dispatch-side capture (k3_dispatch)
 # ----------------------------------------------------------------------
+
+
+def _attempt_dir(
+    runs_dir: str | Path, run_id: str, task_id: str, dispatch_id: str, attempt: int
+) -> Path:
+    """#249 R1 P0-1: sidecar dirs are scoped by ``dispatch_id`` AND
+    ``attempt`` — one physical delegation occurrence owns exactly
+    one directory; cross-dispatch / cross-attempt provenance can
+    never overwrite or alias each other.
+
+    Layout (write side — ALWAYS this structure):
+
+        <runs>/capture/<run_id>/<task_id>/<dispatch_id>/attempt-<n>/
+
+    Legacy pre-#249 flat dirs (``capture/<run>/<task>/``) remain
+    READ-compatible via :func:`_resolve_dispatch_sidecar` only.
+    """
+    return (
+        Path(runs_dir)
+        / CAPTURE_DIRNAME
+        / run_id
+        / task_id
+        / dispatch_id
+        / f"attempt-{max(1, int(attempt))}"
+    )
 
 
 def persist_dispatch_capture(
@@ -70,14 +136,26 @@ def persist_dispatch_capture(
 
     Written BEFORE the specialist spawn so a crash mid-research still
     leaves the exact producer inputs on disk for bundle assembly.
+
+    #249 R1 P0-1: the sidecar is scoped by ``dispatch_id + attempt``
+    and every file is atomic write-once — a second physical dispatch
+    of the same task, or the attempt-2 semantic retry, lands in its
+    OWN directory and can never pollute another occurrence's
+    identity. ``dispatch_id`` is REQUIRED (no legacy write shape).
     """
-    d = Path(runs_dir) / CAPTURE_DIRNAME / run_id / task_id
+    if not dispatch_id:
+        raise ValueError(
+            "persist_dispatch_capture requires dispatch_id "
+            "(dispatch-scoped sidecar, #249 R1 P0-1)"
+        )
+    d = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt)
     d.mkdir(parents=True, exist_ok=True)
     # v1 wiring: the rendered delegation message IS the envelope
     # record (exact bytes, hash-bound into the bundle manifest)
-    (d / "envelope.json").write_bytes(Path(envelope_path).read_bytes())
-    (d / "prompt-message.bin").write_bytes(Path(message_path).read_bytes())
-    (d / "identity.json").write_bytes(
+    _write_once(d / "envelope.json", Path(envelope_path).read_bytes())
+    _write_once(d / "prompt-message.bin", Path(message_path).read_bytes())
+    _write_once(
+        d / "identity.json",
         json.dumps(
             {
                 "requested_model": requested_model,
@@ -89,7 +167,7 @@ def persist_dispatch_capture(
                 "sampling": sampling or {},
             },
             sort_keys=True,
-        ).encode()
+        ).encode(),
     )
     return d
 
@@ -102,6 +180,8 @@ def record_dispatch_capture_fallback(
     effective_model: str,
     fallback_used: bool,
     fallback_reason: str | None = None,
+    attempt: int = 1,
+    dispatch_id: str | None = None,
 ) -> Path | None:
     """#236 review P1-1: post-fallback identity update (write-once).
 
@@ -109,14 +189,20 @@ def record_dispatch_capture_fallback(
     (kimi/k3, fallback_used=False). When a proven native fallback
     actually executed GLM, the sidecar must reflect the TRUTHFUL
     identity or the replay bundle forever misattributes the producer.
-    Appends ``identity-fallback.json`` with ``O_CREAT|O_EXCL`` —
-    write-once, exactly like every other capture artifact; a second
-    fallback record for the same dispatch is refused (FileExistsError
-    surfaces to the fail-open caller, never the trading path).
+
+    #249 R1 P0-1: the fallback record is scoped to the SAME
+    ``dispatch_id + attempt`` directory as the pre-spawn identity —
+    a LATER dispatch's pure-K3 sidecar can never be overwritten by a
+    STALE fallback record from an earlier dispatch of the same task.
     """
     import os
 
-    d = Path(runs_dir) / CAPTURE_DIRNAME / run_id / task_id
+    if not dispatch_id:
+        raise ValueError(
+            "record_dispatch_capture_fallback requires dispatch_id "
+            "(dispatch-scoped sidecar, #249 R1 P0-1)"
+        )
+    d = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt)
     if not d.is_dir():
         return None
     p = d / "identity-fallback.json"
@@ -125,6 +211,8 @@ def record_dispatch_capture_fallback(
             "effective_model": effective_model,
             "fallback_used": fallback_used,
             "fallback_reason": fallback_reason,
+            "attempt": attempt,
+            "dispatch_id": dispatch_id,
             "recorded_at": _fallback_now_iso(),
         },
         sort_keys=True,
@@ -149,30 +237,51 @@ def _fallback_now_iso() -> str:
 
 
 def _dispatch_capture_dir(
-    runs_dir: Path, run_id: str, candidate_key: str | None = None
+    runs_dir: Path,
+    run_id: str,
+    candidate_key: str | None = None,
+    *,
+    dispatch_id: str | None = None,
+    attempt: int | None = None,
 ) -> Path | None:
     """Resolve the dispatch-capture sidecar dir for one candidate.
 
-    #236 review P0-1: when a ``candidate_key`` filter is provided the
-    task dir must match EXACTLY (``<RUN_ID>-t24-<candidate_key>``,
-    see ``t24_task_id``); a multi-candidate run therefore never binds
-    one candidate's envelope/prompt bytes to another candidate's
-    bundle. No match -> ``None`` (the caller records a readiness
-    problem — it must NEVER guess). ``candidate_key=None`` keeps the
-    legacy unfiltered behavior (latest task dir) with a warning, for
-    pre-wiring callers only.
+    #249 R1 P0-1: selection is scoped by the WINNING physical
+    occurrence — ``dispatch_id`` + ``attempt`` from the final
+    delegation receipt lineage — never by "latest dir":
+
+    - ``dispatch_id`` given → the EXACT
+      ``capture/<run>/<task>/<dispatch_id>/attempt-<n>`` directory;
+      a miss returns ``None`` (caller records a readiness problem;
+      it must NEVER guess another occurrence's sidecar).
+    - ``dispatch_id`` is None (legacy lineage) → read-side fail-open:
+      the legacy flat ``capture/<run>/<task>`` dir is accepted with
+      a warning; the WRITE side always uses the new structure.
+    - ``candidate_key=None`` keeps the legacy unfiltered behavior
+      (latest task dir) with a warning, for pre-wiring callers only.
     """
     base = runs_dir / CAPTURE_DIRNAME / run_id
     if not base.is_dir():
         return None
+    if candidate_key is not None:
+        task_id = f"{run_id}-t24-{candidate_key}"
+        if dispatch_id:
+            p = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt or 1)
+            return p if p.is_dir() else None
+        legacy = base / task_id  # legacy read-side fail-open only
+        if (legacy / "envelope.json").is_file():
+            logger.warning(
+                "dispatch capture sidecar resolved via LEGACY flat "
+                "layout for run %s task %s (no dispatch lineage "
+                "available); cross-dispatch provenance is NOT "
+                "guaranteed for this bundle",
+                run_id,
+                task_id,
+            )
+            return legacy
+        return None
     tasks = sorted(p for p in base.iterdir() if p.is_dir())
     if not tasks:
-        return None
-    if candidate_key is not None:
-        want = f"{run_id}-t24-{candidate_key}"
-        for t in tasks:
-            if t.name == want:
-                return t
         return None
     logger.warning(
         "dispatch capture dir resolved WITHOUT candidate filter for "
@@ -201,6 +310,9 @@ def capture_v2_decision_bundle(
     repo_sha: str,
     workflow_id: str | None = None,
     candidate_key: str | None = None,
+    dispatch_id: str | None = None,
+    attempt: int | None = None,
+    capture_level: str = "assembled_partial",
     research_json: bytes,
     forecast_payload: bytes,
     counterfactual_rows: list[dict[str, Any]],
@@ -215,7 +327,14 @@ def capture_v2_decision_bundle(
     feature_snapshot_payload: bytes | None = None,
     feature_snapshot_status: str | None = None,
 ) -> bool:
-    """Assemble + publish the decision bundle. Never raises (logged)."""
+    """Assemble + publish the decision bundle. Never raises (logged).
+
+    #249 R1 P0-1: ``dispatch_id``/``attempt`` select the WINNING
+    physical occurrence's sidecar (from the final delegation receipt
+    lineage). #249 R1 P0-2: the default ``capture_level`` honestly
+    marks the strategy-identity roles as hand-assembled — such a
+    bundle verifies but can never classify FULL_STRATEGY_REPLAY.
+    """
     root = Path(store_root) if store_root else _REPO_ROOT / "data"
     store = BundleStore(root)
     if runs_dir is None:
@@ -232,21 +351,31 @@ def capture_v2_decision_bundle(
         workflow_id=workflow_id,
         run_id=research_run_id,
         candidate_key=candidate_key,
+        attempt=attempt or 1,
+        capture_level=capture_level,
     )
-    rd = _dispatch_capture_dir(Path(runs_dir), research_run_id, candidate_key)
+    rd = _dispatch_capture_dir(
+        Path(runs_dir),
+        research_run_id,
+        candidate_key,
+        dispatch_id=dispatch_id,
+        attempt=attempt,
+    )
     if rd is None:
         if candidate_key is not None:
-            # #236 review P0-1: NEVER guess a sidecar — record the
-            # mismatch as a first-class readiness problem (the bundle
-            # degrades to PARTIAL/no-envelope instead of binding the
-            # WRONG candidate's envelope/prompt bytes).
+            # #236 review P0-1 / #249 R1 P0-1: NEVER guess a sidecar —
+            # record the mismatch as a first-class readiness problem
+            # (the bundle degrades to PARTIAL/no-envelope instead of
+            # binding the WRONG occurrence's envelope/prompt bytes).
             cap.record_problem(
                 "dispatch_capture_dir_not_found",
                 (
                     f"no dispatch capture sidecar for candidate "
                     f"{candidate_key!r} under run {research_run_id!r} "
-                    f"(expected task dir "
-                    f"{research_run_id}-t24-{candidate_key})"
+                    f"at dispatch {dispatch_id!r} attempt {attempt!r} "
+                    f"(expected "
+                    f"{research_run_id}-t24-{candidate_key}/"
+                    f"{dispatch_id}/attempt-{attempt or 1})"
                 ),
             )
     else:
@@ -327,7 +456,87 @@ def capture_v2_decision_bundle(
             cap.bundle_id,
             "; ".join(p.detail for p in result.problems)[:500],
         )
+        # #249 R1 P1-5: durable, lineage-keyed capture-failure journal
+        # — "a decision happened but capture failed" is auditable
+        # from disk, not just from logs. Journal writes are
+        # themselves fail-open (never block the trading path).
+        for p in result.problems:
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=research_run_id,
+                bundle_id=cap.bundle_id,
+                lineage_key=lineage_key,
+                market_id=market_id,
+                reason_code=p.reason_code,
+                detail=p.detail,
+            )
     return result.ok
+
+
+# ----------------------------------------------------------------------
+# 2b. durable capture-failure journal (#249 R1 P1-5)
+# ----------------------------------------------------------------------
+
+
+def _failures_path(runs_dir: str | Path, run_id: str) -> Path:
+    return (
+        Path(runs_dir) / CAPTURE_DIRNAME / run_id / "failures.jsonl"
+    )
+
+
+def record_capture_failure(
+    *,
+    runs_dir: str | Path,
+    run_id: str,
+    bundle_id: str,
+    lineage_key: str,
+    market_id: str,
+    reason_code: str,
+    detail: str = "",
+) -> Path:
+    """Append one durable capture-failure record (append-only JSONL).
+
+    Written whenever a decision occurred but the bundle was NOT
+    published (missing sidecar, failed invariants, ...). The journal
+    lives under ``runs/capture/<run_id>/failures.jsonl`` and lets a
+    Gate-0 audit enumerate "decision happened, capture failed" per
+    lineage — a fact that previously existed only in logs.
+    """
+    path = _failures_path(runs_dir, run_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    rec = {
+        "bundle_id": bundle_id,
+        "lineage_key": lineage_key,
+        "market_id": market_id,
+        "reason_code": reason_code,
+        "detail": detail,
+        "timestamp": _fallback_now_iso(),
+    }
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(rec, sort_keys=True) + "\n")
+    return path
+
+
+def read_capture_failures(
+    runs_dir: str | Path, run_id: str, *, lineage_key: str | None = None
+) -> list[dict[str, Any]]:
+    """Read durable capture failures (optionally by lineage)."""
+    path = _failures_path(runs_dir, run_id)
+    if not path.is_file():
+        return []
+    out: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if lineage_key is None or rec.get("lineage_key") == lineage_key:
+            out.append(rec)
+    return out
 
 
 # ----------------------------------------------------------------------
@@ -340,7 +549,15 @@ def capture_settlement_label(
     store_root: str | Path | None = None,
     bundle_id: str,
     label: dict[str, Any],
+    idempotent: bool = False,
 ) -> Path | None:
-    """Append the post-game label to the bundle's isolated chain."""
+    """Append the post-game label to the bundle's isolated chain.
+
+    #249 R1 P1-4: callers settle FIRST, then label with
+    ``idempotent=True`` — a retried settlement of the exact same
+    settled-id set appends no duplicate label.
+    """
     root = Path(store_root) if store_root else _REPO_ROOT / "data"
-    return _fail_open(append_settlement_label, root, bundle_id, label)
+    return _fail_open(
+        append_settlement_label, root, bundle_id, label, idempotent=idempotent
+    )

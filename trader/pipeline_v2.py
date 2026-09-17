@@ -50,6 +50,7 @@ from trader.ledgers import LedgerStore
 from trader.models import FootballMarket, Outcome
 from trader.research_v2 import (
     ResearchAssessmentV2,
+    current_research_v2_json_schema,
     load_research_v2,
     load_research_v2_payload,
 )
@@ -324,6 +325,22 @@ def run_v2_decision(
             repo_sha=(provenance.code_revision or "0" * 40),
             workflow_id=None,
             candidate_key=candidate_key,
+            # #249 R1 P0-1: bind the sidecar of the WINNING physical
+            # occurrence (final delegation receipt lineage), never a
+            # stale dispatch/attempt's sidecar.
+            dispatch_id=provenance.dispatch_id,
+            attempt=provenance.attempt,
+            # #249 R1 P0-2 (option b, honest downgrade): the
+            # strategy-identity roles below are hand-assembled at
+            # decision-freeze time, BEFORE the sizing/risk gates —
+            # they lack orders_today, live exposures, risk caps,
+            # recovery state and the real gate inputs. Such a bundle
+            # must NEVER classify FULL_STRATEGY_REPLAY; the manifest
+            # carries capture_level="assembled_partial" and the
+            # verifier downgrades it to PARTIAL. PR-C2 will move the
+            # capture mount past the gates and capture the exact
+            # consumed state (TODO #236).
+            capture_level="assembled_partial",
             research_json=research.model_dump_json().encode(),
             forecast_payload=__import__("json").dumps(
                 {
@@ -364,12 +381,16 @@ def run_v2_decision(
                 {
                     "config_revision": provenance.config_revision,
                     "kelly_discount": str(v2.kelly_discount),
+                    "blend_lambda": str(v2.blend_lambda),
                     "min_net_edge": str(v2.min_net_edge),
                     "max_loss_fraction": str(v2.max_loss_fraction),
                     "max_market_snapshot_age_seconds": (
                         v2.max_market_snapshot_age_seconds
                     ),
                     "fee_slippage_buffer": str(v2.fee_slippage_buffer),
+                    "paper_fee_rate": str(v2.paper_fee_rate),
+                    "paper_fee_exponent": str(v2.paper_fee_exponent),
+                    "paper_fee_taker_only": v2.paper_fee_taker_only,
                 }
             ).encode(),
             strategy_bytes=__import__("json").dumps(
@@ -390,10 +411,18 @@ def run_v2_decision(
             risk_snapshot_bytes=__import__("json").dumps(
                 {"equity": str(equity), "max_loss_fraction": str(v2.max_loss_fraction)}
             ).encode(),
+            # #249 R1 P0-2: REAL research schema bytes (the exact
+            # v2 contract schema the validated research was checked
+            # against), not a handwritten placeholder.
             calibration_version=provenance.calibration_version,
-            research_schema_bytes=(
-                b'{"type":"object","required":["forecast_probabilities"]}'
-            ),
+            research_schema_bytes=__import__("json").dumps(
+                current_research_v2_json_schema(), sort_keys=True
+            ).encode(),
+            # TODO(#236) PR-C2 Gate-0 gaps (not wired into this call
+            # yet): feature_snapshot_payload, retrieval producer
+            # evidence, raw producer response, strategy plan and the
+            # final delegation receipt — see issue #236 comment
+            # 5697467271; PR-C1 ships 3 of the 6 mount points.
         )
     except Exception:  # noqa: BLE001 — capture must never block trades
         import logging
@@ -401,6 +430,25 @@ def run_v2_decision(
         logging.getLogger(__name__).exception(
             "replay bundle capture failed (fail-open)"
         )
+        # #249 R1 P1-5: even an unexpected hook crash is journaled
+        # durably (best-effort; the journal write itself must never
+        # raise into the trading path).
+        try:
+            from trader.replay.pipeline_hooks import record_capture_failure
+
+            record_capture_failure(
+                runs_dir=Path(__file__).resolve().parent.parent / "runs",
+                run_id=research_run_id,
+                bundle_id="unknown",
+                lineage_key=f"{research_run_id}:{market.market_id}",
+                market_id=market.market_id,
+                reason_code="capture_hook_exception",
+                detail="run_v2_decision capture hook raised unexpectedly",
+            )
+        except Exception:  # noqa: BLE001
+            logging.getLogger(__name__).exception(
+                "capture failure journal write failed (fail-open)"
+            )
 
     # 7. executable gate: no positive net edge -> no order, data kept
     if best is None:
@@ -618,7 +666,35 @@ def settle_v2_market(
         "counterfactual": ledgers.unsettled_counterfactual_ids(market_id),
         "executed": ledgers.unsettled_executed_ids(market_id),
     }
+    # #249 R1 P1-4: settlement labels are appended ONLY AFTER every
+    # settle call below has committed — a mid-settlement failure or
+    # crash leaves ZERO labels (the chain never claims unsettled
+    # ids), and the append is idempotent per exact settled-id set
+    # (retried settlement of the same ids appends no duplicate).
+    for forecast_id in settled["forecast"]:
+        ledgers.settle_forecast(
+            forecast_id=forecast_id, winning_outcome=winning_outcome
+        )
+    for counterfactual_id in settled["counterfactual"]:
+        ledgers.settle_counterfactual(
+            counterfactual_id=counterfactual_id,
+            winning_outcome=winning_outcome,
+        )
+    for executed_id in settled["executed"]:
+        row = ledgers.executed_records(id=executed_id)[0]
+        hit = row["outcome"] == winning_outcome
+        size = Decimal(row["size"])
+        fill = Decimal(row["fill_price"] or row["planned_entry_cost"])
+        fee = Decimal(row["fee"] or "0")
+        cost = fill * size
+        pnl = (size - cost - fee) if hit else -(cost + fee)
+        ledgers.settle_executed(
+            executed_id=executed_id,
+            winning_outcome=winning_outcome,
+            realized_pnl=pnl,
+        )
     try:  # PR-C (#236): post-game label append (fail-open, isolated)
+        # — but strictly AFTER the ledgers committed (#249 R1 P1-4).
         import json as _json
         from pathlib import Path as _P
 
@@ -648,34 +724,13 @@ def settle_v2_market(
                         "winning_outcome": winning_outcome,
                         "settled_ids": settled,
                     },
+                    idempotent=True,
                 )
     except Exception:  # noqa: BLE001
         import logging
 
         logging.getLogger(__name__).exception(
             "settlement label capture failed (fail-open)"
-        )
-    for forecast_id in settled["forecast"]:
-        ledgers.settle_forecast(
-            forecast_id=forecast_id, winning_outcome=winning_outcome
-        )
-    for counterfactual_id in settled["counterfactual"]:
-        ledgers.settle_counterfactual(
-            counterfactual_id=counterfactual_id,
-            winning_outcome=winning_outcome,
-        )
-    for executed_id in settled["executed"]:
-        row = ledgers.executed_records(id=executed_id)[0]
-        hit = row["outcome"] == winning_outcome
-        size = Decimal(row["size"])
-        fill = Decimal(row["fill_price"] or row["planned_entry_cost"])
-        fee = Decimal(row["fee"] or "0")
-        cost = fill * size
-        pnl = (size - cost - fee) if hit else -(cost + fee)
-        ledgers.settle_executed(
-            executed_id=executed_id,
-            winning_outcome=winning_outcome,
-            realized_pnl=pnl,
         )
     return settled
 

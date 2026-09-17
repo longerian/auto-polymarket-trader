@@ -90,6 +90,9 @@ MISSING_SIZING_RISK_IDENTITY = "missing_sizing_risk_identity"
 PROMPT_HASH_UNVERIFIABLE = "prompt_hash_unverifiable"
 EVIDENCE_BINDING_FAILED = "evidence_binding_failed"
 FEATURE_SNAPSHOT_UNVERIFIABLE = "feature_snapshot_unverifiable"
+# -- added by the PR #249 R1 review (P0-2 honest capture level) -------
+ASSEMBLED_STRATEGY_IDENTITY = "assembled_strategy_identity"
+ASSEMBLED_SIZING_RISK_IDENTITY = "assembled_sizing_risk_identity"
 
 #: All valid reason codes. Any readiness report carrying a code
 #: outside this set is itself invalid (fail closed).
@@ -113,6 +116,8 @@ REASON_CODES: frozenset[str] = frozenset(
         PROMPT_HASH_UNVERIFIABLE,
         EVIDENCE_BINDING_FAILED,
         FEATURE_SNAPSHOT_UNVERIFIABLE,
+        ASSEMBLED_STRATEGY_IDENTITY,
+        ASSEMBLED_SIZING_RISK_IDENTITY,
     }
 )
 
@@ -160,6 +165,12 @@ class LineageFacts:
     pre_issue104_lineage_gap: bool = False
     hash_mismatch: bool = False
     settlement_label_leakage_risk: bool = False
+    # #249 R1 P0-2: the strategy-identity / sizing-risk roles were
+    # ASSEMBLED by the wiring layer instead of captured as the exact
+    # bytes/state the gates consumed — the artifacts are present and
+    # parse, but they cannot reproduce the gate, so FULL is refused.
+    strategy_identity_assembled: bool = False
+    sizing_risk_identity_assembled: bool = False
 
 
 @dataclass(frozen=True)
@@ -213,6 +224,10 @@ def classify_lineage(facts: LineageFacts) -> ReadinessClassification:
         reasons.append(MISSING_STRATEGY_IDENTITY)
     if not facts.has_sizing_risk_identity:
         reasons.append(MISSING_SIZING_RISK_IDENTITY)
+    if facts.strategy_identity_assembled:
+        reasons.append(ASSEMBLED_STRATEGY_IDENTITY)
+    if facts.sizing_risk_identity_assembled:
+        reasons.append(ASSEMBLED_SIZING_RISK_IDENTITY)
     if facts.feature_snapshot_build_failed:
         reasons.append(FEATURE_SNAPSHOT_BUILD_FAILED)
     elif facts.feature_snapshot_unverifiable:
@@ -250,6 +265,8 @@ def classify_lineage(facts: LineageFacts) -> ReadinessClassification:
         core_ok
         and facts.has_strategy_identity
         and facts.has_sizing_risk_identity
+        and not facts.strategy_identity_assembled
+        and not facts.sizing_risk_identity_assembled
     )
     research_ok = (
         strategy_ok

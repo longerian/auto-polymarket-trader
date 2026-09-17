@@ -160,9 +160,15 @@ class DecisionTimeCapture:
         run_id: str | None = None,
         candidate_key: str | None = None,
         attempt: int = 1,
+        capture_level: str = "exact",
     ) -> None:
         if phase not in ("T24", "T2"):
             raise ValueError(f"phase must be T24 or T2: {phase!r}")
+        if capture_level not in ("exact", "assembled_partial"):
+            raise ValueError(
+                f"capture_level must be exact or assembled_partial: "
+                f"{capture_level!r}"
+            )
         if not re.fullmatch(r"[0-9a-f]{40}", repo_sha):
             # capture proceeds; finalize records the reason instead of
             # crashing the caller (fail-open to PARTIAL).
@@ -195,6 +201,7 @@ class DecisionTimeCapture:
             decision_cutoff=decision_cutoff,
             research_regime=research_regime,
             repo_sha=repo_sha,
+            capture_level=capture_level,
         )
         self._files: dict[str, bytes] = {}
         self._finalized = False
@@ -323,6 +330,11 @@ class DecisionTimeCapture:
 
         Issue §2.3: exact bytes of what entered the model context,
         content-addressed under ``inputs/context/`` with metadata.
+
+        TODO(#236) PR-C2 Gate-0 gap: this mount point is NOT yet
+        wired into a production path (retrieval producer wiring is
+        deferred — see issue #236 comment 5697467271); bundles built
+        by the current pipeline never carry retrieval evidence.
         """
         if capture_level not in ("full_content", "excerpt", "search_result"):
             raise ValueError(f"invalid capture_level: {capture_level!r}")
@@ -380,15 +392,21 @@ class DecisionTimeCapture:
     # ---------------- outputs (frozen at validation time) -------------
 
     def capture_raw_producer_response(self, raw: bytes) -> bool:
+        # TODO(#236) PR-C2 Gate-0 gap: raw producer response capture
+        # is not yet wired into the k3 dispatch path (issue #236).
         return self._put("outputs/raw-producer-response.bin", raw)
 
     def capture_validated_research(self, research_bytes: bytes) -> bool:
         return self._put("outputs/validated-research.json", research_bytes)
 
     def capture_strategy_plan(self, plan_bytes: bytes) -> bool:
+        # TODO(#236) PR-C2 Gate-0 gap: strategy-plan capture is not
+        # yet wired into the T2 finalize path (issue #236).
         return self._put("outputs/strategy-plan.json", plan_bytes)
 
     def capture_delegation_receipt(self, receipt_bytes: bytes) -> bool:
+        # TODO(#236) PR-C2 Gate-0 gap: the final delegation receipt is
+        # not yet captured from the ledger into bundles (issue #236).
         return self._put("outputs/delegation-receipt.json", receipt_bytes)
 
     def capture_forecast(self, forecast_bytes: bytes) -> bool:
@@ -641,9 +659,19 @@ class DecisionTimeCapture:
             return CaptureResult(
                 ok=False,
                 bundle_id=self.bundle_id,
-                problems=[
-                    CaptureProblem(reason_code=code, detail=detail)
-                ],
+                problems=(
+                    # #249 R1 P1-5: surface EVERY recorded readiness
+                    # problem (wiring-layer reason codes like
+                    # dispatch_capture_dir_not_found) alongside the
+                    # finalize exception — the durable failure journal
+                    # must carry the precise reason codes.
+                    list(self._problems)
+                    + [
+                        CaptureProblem(
+                            reason_code=code, detail=detail
+                        )
+                    ]
+                ),
             )
 
 
@@ -674,7 +702,9 @@ def append_settlement_label(
     store_root: str | Path,
     bundle_id: str,
     label: dict[str, Any],
-) -> Path:
+    *,
+    idempotent: bool = False,
+) -> Path | None:
     """Append one settlement label for a published bundle.
 
     The label lives OUTSIDE the write-once bundle, in
@@ -682,6 +712,12 @@ def append_settlement_label(
     records the sha256 of the previous label (hash chain); rewriting
     or reordering is impossible because files are created with
     ``O_CREAT | O_EXCL`` and sequence numbers are monotonic.
+
+    #249 R1 P1-4: with ``idempotent=True`` a label carrying the
+    exact same ``settled_ids`` mapping as an existing label in the
+    chain is SKIPPED (returns None) — a retried settlement of the
+    same ids never appends a duplicate label. Callers must only
+    reach this AFTER the settlement transactions committed.
     """
     root = Path(store_root)
     chain_dir = _label_chain_dir(root, bundle_id)
@@ -691,14 +727,23 @@ def append_settlement_label(
         key=lambda p: int(_LABEL_RE.match(p.name).group(1)),  # type: ignore[union-attr]
     )
     prev_sha: str | None = None
+    existing_docs: list[dict[str, Any]] = []
     if existing:
+        for _p in existing:
+            existing_docs.append(json.loads(_p.read_bytes()))
         prev = existing[-1]
         prev_sha = hashlib.sha256(prev.read_bytes()).hexdigest()
-        payload = json.loads(prev.read_bytes())
-        if payload.get("next") is not None:
+        if existing_docs[-1].get("next") is not None:
             raise SettlementLabelError(
                 f"label chain integrity broken at {prev.name}"
             )
+    if idempotent and label.get("settled_ids") is not None:
+        for doc in existing_docs:
+            if doc.get("label", {}).get("settled_ids") == label.get(
+                "settled_ids"
+            ):
+                # exact settled-id set already labeled — skip
+                return None
     seq = len(existing) + 1
     doc = {
         "schema_version": 1,
