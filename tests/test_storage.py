@@ -354,9 +354,9 @@ def test_initialize_registers_live_and_shadow_definitions(tmp_path: Path) -> Non
         ("1.0.0", "live"),
         ("1.1.0", "shadow"),
         # R5 (PR #118 P1-1): the always-registered v2 paper challenger
-        # (2.1.0 since #126 Phase D / research regime B; 2.0.0 rows in
-        # existing DBs remain untouched legacy registrations)
-        ("2.1.0", "paper"),
+        # (2.2.0 since PR #249 settlement-label wiring; 2.0.0/2.1.0 rows
+        # in existing DBs remain untouched legacy registrations)
+        ("2.2.0", "paper"),
     ]
 
 
