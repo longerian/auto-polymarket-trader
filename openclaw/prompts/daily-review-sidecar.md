@@ -83,6 +83,10 @@
     - **Judge identity binding**：judge_id 由 plan / judge agent id 外部指定，不允许 model 自由设定。
     - **Packet digest 回抄（Issue #195，Run 2 finalize 硬校验）**：每个 blind packet 头部含一行 `**Packet Digest:** sha256:...`；judge 输出 JSON 必须原样回抄该值到 `packet_digest` 字段。编排器无需自行验证，只需保证 task 正文里的 packet 全文照转。
     - **Judge spawn 投递闸门（最高优先级强制）**：judge subagent 一律 `mode:"run"` spawn，**禁止 `thread:true` / 任何频道绑定投递**（judge 会话不是频道参与者，它的 transcript 绝不允许流进任何 Discord 频道）；judge 的退化输出/重复片段/读取失败重试过程**全部静默丢弃**，编排器不得转发、不得摘要、不得逐条复述任何 judge 中间产物。本 run 最终投递到频道的消息只有本 run 自己的状态汇总；出现多条连发、内容含 `【turns` / 重复 `(略)` / judge 推理链片段时，立即停止发送并收口为一条错误摘要。
+  - **Run 1 spawn 完成性自检（Issue #255，fail-visible，强制）**：spawn 全部发出后、写状态汇总前，必须核对「**成功 spawn 计数 == 2 × plan READY 数**」（READY 数取自 prepare CLI 的 stdout 汇总；stdout 未含该计数时用 `read` 工具读 judge-plan.json 的 counts.ready，禁止 jq/任何 shell 解析）。两者不等（含成功 spawn 为 0 的零 spawn 收尾）时：
+    - 状态汇总必须**显式标注 `SPAWN-COUNT-MISMATCH`**（含 spawn 计数与期望值），并发送该状态汇总到 #evolve 告警——**禁止以 `NO_REPLY` 静默收尾**（2026-09-16 21:30 事故：零 sessions_spawn、run 表面 ok、状态汇总缺失，当晚报废）
+    - 不重试、不补 spawn、不升级 run error——只 fail-visible：让 Run 2 / 审计侧当晚即见告警
+    - 逐条 spawn 失败也计入该自检（spawn 报错的条目不计入成功计数）
   - **Run 1 收尾契约（Issue #226 方案 B，强制）**：spawn 全部发出后**本 run 立即收尾**——输出「✅ 执行状态汇总」（含 prepare 摘要与 spawn 计数），然后结束。
     - **禁止 `sessions_yield` / 任何等待唤醒**（2026-09-15 21:30 事故根因：cron isolated run 中 yield 后 agentTurn 直接终态，等不到 subagent 完成事件）
     - **禁止轮询** subagent 状态（`process` / `subagents` 轮询烧 token，且非本 run 职责）
