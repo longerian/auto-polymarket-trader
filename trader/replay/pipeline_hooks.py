@@ -36,6 +36,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import shutil
+import uuid
 from pathlib import Path
 from typing import Any
 
@@ -43,12 +46,39 @@ from trader.replay.capture import (
     DecisionTimeCapture,
     append_settlement_label,
 )
-from trader.replay.contract import BundleStore
+from trader.replay.contract import BundleStore, sha256_bytes
+from trader.replay.readiness import (
+    ALL_REASON_CODES,
+    DISPATCH_CAPTURE_CONFLICT,
+)
 
 logger = logging.getLogger(__name__)
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 CAPTURE_DIRNAME = "capture"
+
+#: Poison marker written into a dispatch sidecar when the SAME
+#: (dispatch_id, attempt) is persisted with DIFFERENT bytes (#249
+#: R2 P0). Its presence makes the sidecar unusable as bundle
+#: evidence: the resolver refuses to publish a bundle from it.
+CONFLICT_MARKER_NAME = "conflict.json"
+
+
+class DispatchCaptureConflictError(RuntimeError):
+    """Same (dispatch_id, attempt) persisted with conflicting bytes.
+
+    #249 R2 P0: the write-once fence does not merely "keep the old
+    value and continue" — the sidecar scope is POISONED with a
+    durable conflict marker (both sha256 evidence) and the failure
+    is journaled. Production callers treat this as capture failure
+    (fail-open for the trading path: spawn continues), but the
+    evidence chain is fail-closed: no bundle may ever be published
+    from a poisoned sidecar.
+    """
+
+
+class CaptureJournalError(RuntimeError):
+    """Capture-failure journal is unreadable/corrupt (fail-closed)."""
 
 
 def _fail_open(fn, *args, **kwargs):
@@ -59,32 +89,81 @@ def _fail_open(fn, *args, **kwargs):
         return None
 
 
-def _write_once(path: Path, data: bytes) -> bool:
-    """Atomic write-once file create (#249 R1 P0-1).
+def _write_all(fd: int, data: bytes) -> None:
+    """Full write (partial-write safe)."""
+    view = memoryview(data)
+    while view:
+        n = os.write(fd, view)
+        view = view[n:]
 
-    ``O_CREAT | O_EXCL``: the first writer wins, forever. A later
-    write with IDENTICAL bytes is a no-op (idempotent); conflicting
-    bytes keep the original and only log — the write-once fence is
-    never relaxed.
-    """
-    import os
 
-    if path.is_file() and path.read_bytes() == data:
-        return True  # idempotent re-write of the same bytes
+def _fsync_dir(path: Path) -> None:
+    """Best-effort directory fsync (crash-durable rename/append)."""
     try:
-        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
-    except FileExistsError:
-        logger.warning(
-            "write-once fence: keeping original bytes of %s "
-            "(conflicting rewrite refused)",
-            path,
-        )
-        return False
+        fd = os.open(path, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    except OSError:  # pragma: no cover - platform without dir open
+        return
     try:
-        os.write(fd, data)
+        os.fsync(fd)
     finally:
         os.close(fd)
-    return True
+
+
+def _durable_create(path: Path, data: bytes) -> None:
+    """O_EXCL create + write-all + fsync (never silently partial)."""
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
+    try:
+        _write_all(fd, data)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _poison_sidecar_conflict(
+    d: Path,
+    incoming: dict[str, bytes],
+    conflict_files: list[str],
+    *,
+    dispatch_id: str,
+    attempt: int,
+) -> Path:
+    """Durably poison a conflicting sidecar scope (#249 R2 P0).
+
+    Appends (O_APPEND, fsync'd) a conflict record carrying BOTH
+    sha256 evidence (existing vs incoming) per conflicting file, so
+    a Gate-0 audit can enumerate exactly what collided. After this,
+    :func:`capture_v2_decision_bundle` refuses to publish any bundle
+    bound to this sidecar.
+    """
+    evidence = {
+        "reason": "dispatch_capture_conflict",
+        "dispatch_id": dispatch_id,
+        "attempt": attempt,
+        "detected_at": _fallback_now_iso(),
+        "conflicting_files": [],
+    }
+    for name in conflict_files:
+        existing = d / name
+        evidence["conflicting_files"].append(
+            {
+                "file": name,
+                "existing_sha256": (
+                    sha256_bytes(existing.read_bytes())
+                    if existing.is_file()
+                    else None
+                ),
+                "incoming_sha256": sha256_bytes(incoming[name]),
+            }
+        )
+    marker = d / CONFLICT_MARKER_NAME
+    fd = os.open(marker, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        _write_all(fd, json.dumps(evidence, sort_keys=True).encode() + b"\n")
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    _fsync_dir(d)
+    return marker
 
 
 # ----------------------------------------------------------------------
@@ -138,10 +217,18 @@ def persist_dispatch_capture(
     leaves the exact producer inputs on disk for bundle assembly.
 
     #249 R1 P0-1: the sidecar is scoped by ``dispatch_id + attempt``
-    and every file is atomic write-once — a second physical dispatch
-    of the same task, or the attempt-2 semantic retry, lands in its
-    OWN directory and can never pollute another occurrence's
-    identity. ``dispatch_id`` is REQUIRED (no legacy write shape).
+    and every publication is a whole-DIRECTORY atomic rename — the
+    three files of one attempt are always from ONE writer (a
+    concurrent mixed envelope=A / prompt=B directory can never be
+    observed). ``dispatch_id`` is REQUIRED (no legacy write shape).
+
+    #249 R2 P0 (fail-closed evidence on conflict): publishing the
+    SAME (dispatch_id, attempt) with DIFFERENT bytes raises
+    :class:`DispatchCaptureConflictError` after (a) durably
+    poisoning the sidecar scope with ``conflict.json`` (both sha256
+    evidence) and (b) appending a ``dispatch_capture_conflict"
+    record to the capture-failure journal. The write-once fence is
+    never relaxed; identical bytes remain an idempotent no-op.
     """
     if not dispatch_id:
         raise ValueError(
@@ -149,14 +236,13 @@ def persist_dispatch_capture(
             "(dispatch-scoped sidecar, #249 R1 P0-1)"
         )
     d = _attempt_dir(runs_dir, run_id, task_id, dispatch_id, attempt)
-    d.mkdir(parents=True, exist_ok=True)
+    d.parent.mkdir(parents=True, exist_ok=True)
     # v1 wiring: the rendered delegation message IS the envelope
     # record (exact bytes, hash-bound into the bundle manifest)
-    _write_once(d / "envelope.json", Path(envelope_path).read_bytes())
-    _write_once(d / "prompt-message.bin", Path(message_path).read_bytes())
-    _write_once(
-        d / "identity.json",
-        json.dumps(
+    files: dict[str, bytes] = {
+        "envelope.json": Path(envelope_path).read_bytes(),
+        "prompt-message.bin": Path(message_path).read_bytes(),
+        "identity.json": json.dumps(
             {
                 "requested_model": requested_model,
                 "effective_model": effective_model,
@@ -168,7 +254,59 @@ def persist_dispatch_capture(
             },
             sort_keys=True,
         ).encode(),
-    )
+    }
+    # Private staging + atomic directory rename: the attempt dir is
+    # either absent (first publish wins) or fully published by ONE
+    # writer — a half-written or mixed triple is unobservable.
+    staging = d.parent / f".staging-{uuid.uuid4().hex}"
+    staging.mkdir()
+    try:
+        for name, data in files.items():
+            _durable_create(staging / name, data)
+        _fsync_dir(staging)
+        try:
+            os.rename(staging, d)
+        except OSError:
+            if not d.is_dir():
+                raise
+            shutil.rmtree(staging, ignore_errors=True)
+            conflict_files = [
+                name
+                for name, data in files.items()
+                if not (d / name).is_file()
+                or (d / name).read_bytes() != data
+            ]
+            if not conflict_files:
+                return d  # idempotent re-publish of identical bytes
+            _poison_sidecar_conflict(
+                d,
+                files,
+                conflict_files,
+                dispatch_id=dispatch_id,
+                attempt=attempt,
+            )
+            _fail_open(
+                record_capture_failure,
+                runs_dir=Path(runs_dir),
+                run_id=run_id,
+                bundle_id="unknown",
+                lineage_key=f"{run_id}:{task_id}",
+                market_id=task_id,
+                reason_code=DISPATCH_CAPTURE_CONFLICT,
+                detail=(
+                    f"conflicting bytes for dispatch {dispatch_id!r} "
+                    f"attempt {attempt}: {conflict_files}"
+                ),
+            )
+            raise DispatchCaptureConflictError(
+                f"dispatch capture sidecar {d} already holds DIFFERENT "
+                f"bytes for files {conflict_files}; scope poisoned with "
+                f"{CONFLICT_MARKER_NAME} (write-once fence, #249 R2 P0)"
+            )
+        _fsync_dir(d.parent)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging, ignore_errors=True)
     return d
 
 
@@ -194,9 +332,12 @@ def record_dispatch_capture_fallback(
     ``dispatch_id + attempt`` directory as the pre-spawn identity —
     a LATER dispatch's pure-K3 sidecar can never be overwritten by a
     STALE fallback record from an earlier dispatch of the same task.
-    """
-    import os
 
+    #249 R2 P0: a conflicting re-record (same file, different bytes)
+    poisons the sidecar scope instead of "keeping the old value
+    quietly" — same conflict marker + journal as the main sidecar
+    files. Identical bytes stay an idempotent no-op.
+    """
     if not dispatch_id:
         raise ValueError(
             "record_dispatch_capture_fallback requires dispatch_id "
@@ -217,11 +358,51 @@ def record_dispatch_capture_fallback(
         },
         sort_keys=True,
     ).encode()
-    fd = os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
     try:
-        os.write(fd, body)
-    finally:
-        os.close(fd)
+        _durable_create(p, body)
+    except FileExistsError:
+        if p.is_file():
+            try:
+                prev = json.loads(p.read_bytes())
+            except (OSError, ValueError):
+                prev = None
+            incoming = json.loads(body)
+            # ``recorded_at`` differs across legitimate retries —
+            # conflict is decided on the SEMANTIC fields only.
+            if prev is not None and {
+                k: v for k, v in prev.items() if k != "recorded_at"
+            } == {
+                k: v for k, v in incoming.items() if k != "recorded_at"
+            }:
+                return p  # idempotent re-record (same semantics)
+        _poison_sidecar_conflict(
+            d,
+            {"identity-fallback.json": body},
+            ["identity-fallback.json"],
+            dispatch_id=dispatch_id,
+            attempt=attempt,
+        )
+        _fail_open(
+            record_capture_failure,
+            runs_dir=Path(runs_dir),
+            run_id=run_id,
+            bundle_id="unknown",
+            lineage_key=f"{run_id}:{task_id}",
+            market_id=task_id,
+            reason_code=DISPATCH_CAPTURE_CONFLICT,
+            detail=(
+                f"conflicting identity-fallback.json for dispatch "
+                f"{dispatch_id!r} attempt {attempt}"
+            ),
+        )
+        logger.exception(
+            "identity-fallback conflict for dispatch %s attempt %s "
+            "(sidecar poisoned, #249 R2 P0)",
+            dispatch_id,
+            attempt,
+        )
+        return None
+    _fsync_dir(d)
     return p
 
 
@@ -327,14 +508,31 @@ def capture_v2_decision_bundle(
     feature_snapshot_payload: bytes | None = None,
     feature_snapshot_status: str | None = None,
 ) -> bool:
-    """Assemble + publish the decision bundle. Never raises (logged).
+    """Assemble + publish the decision bundle. Never raises (logged)
+    — with ONE explicit exception: passing a ``capture_level`` other
+    than "assembled_partial" is refused with ``ValueError`` (#249
+    R2 P1-1); production wiring catches even that fail-open.
 
     #249 R1 P0-1: ``dispatch_id``/``attempt`` select the WINNING
     physical occurrence's sidecar (from the final delegation receipt
-    lineage). #249 R1 P0-2: the default ``capture_level`` honestly
-    marks the strategy-identity roles as hand-assembled — such a
-    bundle verifies but can never classify FULL_STRATEGY_REPLAY.
+    lineage). #249 R1 P0-2: the bundle honestly marks the
+    strategy-identity roles as hand-assembled — such a bundle
+    verifies but can never classify FULL_STRATEGY_REPLAY.
+
+    #249 R2 P1-1: this hook is a HAND-ASSEMBLED pre-gate builder and
+    can therefore NEVER produce ``capture_level="exact"`` — passing
+    anything other than "assembled_partial" is refused. ``exact``
+    is reserved for the future post-gate builder (PR-C2, TODO
+    #236) which captures the exact gate-consumed state.
     """
+    if capture_level != "assembled_partial":
+        raise ValueError(
+            "capture_v2_decision_bundle is a hand-assembled pre-gate "
+            "hook and can never emit capture_level="
+            f"{capture_level!r}; only 'assembled_partial' is accepted "
+            "(exact is reserved for the post-gate builder, PR-C2 / "
+            "TODO #236) — refused (#249 R2 P1-1)"
+        )
     root = Path(store_root) if store_root else _REPO_ROOT / "data"
     store = BundleStore(root)
     if runs_dir is None:
@@ -352,7 +550,7 @@ def capture_v2_decision_bundle(
         run_id=research_run_id,
         candidate_key=candidate_key,
         attempt=attempt or 1,
-        capture_level=capture_level,
+        capture_level="assembled_partial",
     )
     rd = _dispatch_capture_dir(
         Path(runs_dir),
@@ -379,45 +577,60 @@ def capture_v2_decision_bundle(
                 ),
             )
     else:
-        env = rd / "envelope.json"
-        msg = rd / "prompt-message.bin"
-        ident_p = rd / "identity.json"
-        # #236 P1-1: a proven native fallback appends the TRUTHFUL
-        # post-fallback identity (write-once sidecar record).
-        fb_p = rd / "identity-fallback.json"
-        fb: dict[str, Any] = {}
-        if fb_p.is_file():
-            try:
-                fb = json.loads(fb_p.read_bytes())
-            except (OSError, ValueError):
-                logger.exception(
-                    "unreadable identity-fallback.json in %s (ignored)", rd
-                )
-                fb = {}
-        if env.is_file() and msg.is_file():
-            cap.capture_envelope(env.read_bytes())
-            cap.capture_prompt_template(msg.read_bytes())
-        if ident_p.is_file():
-            ident = json.loads(ident_p.read_bytes())
-            cap.capture_model_provenance(
-                requested_model=ident.get("requested_model") or "unknown",
-                effective_model=(
-                    fb.get("effective_model")
-                    or ident.get("effective_model")
-                    or "unknown"
+        # #249 R2 P0: a poisoned (conflicted) sidecar is NEVER
+        # consumed as bundle evidence — fail-closed for the evidence
+        # chain: record the conflict as a readiness problem (fatal →
+        # no bundle published) instead of binding stale/mixed bytes.
+        if (rd / CONFLICT_MARKER_NAME).is_file():
+            cap.record_problem(
+                DISPATCH_CAPTURE_CONFLICT,
+                (
+                    f"dispatch capture sidecar {rd} is POISONED by a "
+                    f"write-once conflict ({CONFLICT_MARKER_NAME}); "
+                    "refusing to bind its envelope/prompt/identity "
+                    "bytes (#249 R2 P0)"
                 ),
-                fallback_used=bool(
-                    fb.get("fallback_used", ident.get("fallback_used"))
-                ),
-                attempt=int(ident.get("attempt") or 1),
-                dispatch_id=ident.get("dispatch_id"),
-                fallback_reason=(
-                    fb.get("fallback_reason")
-                    if "fallback_reason" in fb
-                    else ident.get("fallback_reason")
-                ),
-                sampling=ident.get("sampling"),
             )
+        else:
+            env = rd / "envelope.json"
+            msg = rd / "prompt-message.bin"
+            ident_p = rd / "identity.json"
+            # #236 P1-1: a proven native fallback appends the TRUTHFUL
+            # post-fallback identity (write-once sidecar record).
+            fb_p = rd / "identity-fallback.json"
+            fb: dict[str, Any] = {}
+            if fb_p.is_file():
+                try:
+                    fb = json.loads(fb_p.read_bytes())
+                except (OSError, ValueError):
+                    logger.exception(
+                        "unreadable identity-fallback.json in %s (ignored)", rd
+                    )
+                    fb = {}
+            if env.is_file() and msg.is_file():
+                cap.capture_envelope(env.read_bytes())
+                cap.capture_prompt_template(msg.read_bytes())
+            if ident_p.is_file():
+                ident = json.loads(ident_p.read_bytes())
+                cap.capture_model_provenance(
+                    requested_model=ident.get("requested_model") or "unknown",
+                    effective_model=(
+                        fb.get("effective_model")
+                        or ident.get("effective_model")
+                        or "unknown"
+                    ),
+                    fallback_used=bool(
+                        fb.get("fallback_used", ident.get("fallback_used"))
+                    ),
+                    attempt=int(ident.get("attempt") or 1),
+                    dispatch_id=ident.get("dispatch_id"),
+                    fallback_reason=(
+                        fb.get("fallback_reason")
+                        if "fallback_reason" in fb
+                        else ident.get("fallback_reason")
+                    ),
+                    sampling=ident.get("sampling"),
+                )
     cap.capture_research_schema(research_schema_bytes)
     cap.capture_decision_config(config_bytes)
     cap.capture_strategy_definition(strategy_bytes)
@@ -502,7 +715,29 @@ def record_capture_failure(
     lives under ``runs/capture/<run_id>/failures.jsonl`` and lets a
     Gate-0 audit enumerate "decision happened, capture failed" per
     lineage — a fact that previously existed only in logs.
+
+    #249 R2 P1-3:
+
+    - **SSOT taxonomy**: ``reason_code`` is validated against
+      ``readiness.ALL_REASON_CODES`` (classification codes + the
+      journal-only codes) — an unregistered code is REFUSED
+      (fail-closed), never silently persisted.
+    - **crash-durable write**: single ``O_APPEND`` write-all of the
+      full line + ``fsync`` of the file and of the parent directory.
+      Honest boundary: this makes an appended record survive a
+      process/host crash *given the storage honors fsync* — journal
+      I/O failures still propagate to the caller (who keeps the
+      trading path fail-open); we do NOT claim a journal write can
+      never be lost (e.g. disk-level loss), only that we never
+      report success without fsync-completing the write.
     """
+    if reason_code not in ALL_REASON_CODES:
+        raise ValueError(
+            f"unknown capture-failure reason code {reason_code!r} — "
+            "codes are SSOT-registered in trader.replay.readiness "
+            "(REASON_CODES | JOURNAL_REASON_CODES); refusing to "
+            "journal unregistered taxonomy (#249 R2 P1-3)"
+        )
     path = _failures_path(runs_dir, run_id)
     path.parent.mkdir(parents=True, exist_ok=True)
     rec = {
@@ -513,27 +748,48 @@ def record_capture_failure(
         "detail": detail,
         "timestamp": _fallback_now_iso(),
     }
-    with path.open("a", encoding="utf-8") as fh:
-        fh.write(json.dumps(rec, sort_keys=True) + "\n")
+    line = json.dumps(rec, sort_keys=True).encode() + b"\n"
+    # single O_APPEND write-all: concurrent appenders never interleave
+    # inside one line (POSIX atomicity for the single write syscall
+    # covers the whole line at once)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        _write_all(fd, line)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    _fsync_dir(path.parent)
     return path
 
 
 def read_capture_failures(
     runs_dir: str | Path, run_id: str, *, lineage_key: str | None = None
 ) -> list[dict[str, Any]]:
-    """Read durable capture failures (optionally by lineage)."""
+    """Read durable capture failures (optionally by lineage).
+
+    #249 R2 P1-3: fail-closed — a malformed/truncated JSON line is a
+    CORRUPT JOURNAL, not data to skip silently: it raises
+    :class:`CaptureJournalError` so an audit stops and counts the
+    damage instead of under-reporting failures.
+    """
     path = _failures_path(runs_dir, run_id)
     if not path.is_file():
         return []
     out: list[dict[str, Any]] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
+    for lineno, raw_line in enumerate(
+        path.read_text(encoding="utf-8").splitlines(), start=1
+    ):
+        line = raw_line.strip()
         if not line:
             continue
         try:
             rec = json.loads(line)
-        except ValueError:
-            continue
+        except ValueError as exc:
+            raise CaptureJournalError(
+                f"corrupt capture-failure journal {path}: "
+                f"line {lineno} is not valid JSON ({exc}); "
+                "fail-closed (#249 R2 P1-3)"
+            ) from exc
         if lineage_key is None or rec.get("lineage_key") == lineage_key:
             out.append(rec)
     return out

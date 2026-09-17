@@ -1103,14 +1103,21 @@ class ReplayBundleManifestV1(_StrictModel):
     account_risk_snapshot: BundleFileEntry
     validated_research: BundleFileEntry
     # -- optional / conditional -------------------------------------------
-    #: #249 R1 P0-2: honesty flag for the strategy-identity roles
-    #: (decision_config / strategy_definition / research_schema /
+    #: #249 R1 P0-2 / R2 P1-1: honesty flag for the strategy-identity
+    #: roles (decision_config / strategy_definition / research_schema /
     #: sizing / account_risk_snapshot). ``exact`` = the bytes the
     #: gates actually consumed; ``assembled_partial`` = hand-assembled
     #: by the wiring layer (pre-gate, incomplete risk state) — such
     #: bundles can NEVER classify as FULL_STRATEGY_REPLAY even when
     #: every role verifies as non-empty JSON.
-    capture_level: Literal["exact", "assembled_partial"] = "exact"
+    #:
+    #: #249 R2 P1-1: the field is REQUIRED (no model default) — a
+    #: manifest missing it must FAIL validation instead of silently
+    #: upgrading to the historical default ``exact``. ``exact`` may
+    #: only be produced by the future post-gate builder (PR-C2,
+    #: TODO #236); the hand-assembled wiring hook always writes
+    #: ``assembled_partial``.
+    capture_level: Literal["exact", "assembled_partial"]
     feature_snapshot: FeatureSnapshotRef | None = None
     retrieval_refs: list[BundleFileEntry] = Field(default_factory=list)
     files: list[BundleFileEntry] = Field(..., min_length=1)

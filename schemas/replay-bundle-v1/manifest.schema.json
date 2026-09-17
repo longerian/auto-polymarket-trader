@@ -389,7 +389,6 @@
       "$ref": "#/$defs/BundleFileEntry"
     },
     "capture_level": {
-      "default": "exact",
       "enum": [
         "exact",
         "assembled_partial"
@@ -464,6 +463,7 @@
     "sizing",
     "account_risk_snapshot",
     "validated_research",
+    "capture_level",
     "files",
     "created_at"
   ],

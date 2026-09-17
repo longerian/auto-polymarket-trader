@@ -7,6 +7,8 @@ production DB, no network, no live pipeline code.
 from __future__ import annotations
 
 import json
+from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -161,6 +163,7 @@ def _full_capture(store: BundleStore, **overrides) -> DecisionTimeCapture:
         workflow_id=overrides.get("workflow_id", "wf-1"),
         candidate_key=overrides.get("candidate_key", "m002"),
         attempt=overrides.get("attempt", 1),
+        capture_level=overrides.get("capture_level"),
     )
     mid = overrides.get("market_id", "4192785")
     sid = overrides.get("snapshot_id", 42)
@@ -475,7 +478,7 @@ class TestPipelineHooksWiring:
         *,
         dispatch_id: str | None = None,
         attempt: int | None = None,
-        capture_level: str = "exact",
+        capture_level: str = "assembled_partial",
         expect_ok: bool = True,
     ) -> str:
         from trader.replay.pipeline_hooks import capture_v2_decision_bundle
@@ -593,7 +596,6 @@ class TestPipelineHooksWiring:
         record is write-once (per dispatch+attempt scope) and
         OVERRIDES the pre-spawn identity at bundle assembly (the
         bundle reports GLM as the effective producer)."""
-        import pytest as _pytest
 
         from trader.replay.pipeline_hooks import (
             record_dispatch_capture_fallback,
@@ -614,18 +616,22 @@ class TestPipelineHooksWiring:
             dispatch_id="d-1",
         )
         assert p is not None and p.is_file()
-        # write-once: a second record for the same dispatch+attempt
-        # is refused
-        with _pytest.raises(FileExistsError):
-            record_dispatch_capture_fallback(
-                runs_dir=runs,
-                run_id="run-mc",
-                task_id="run-mc-t24-candA",
-                effective_model="zai/glm-5.2",
-                fallback_used=True,
-                attempt=1,
-                dispatch_id="d-1",
-            )
+        # #249 R2 P0: a second record with the SAME semantics is an
+        # idempotent no-op (``recorded_at`` differences do not count
+        # as a conflict); a CONFLICTING record (different effective
+        # model) poisons the sidecar scope instead of raising a bare
+        # FileExistsError.
+        p2 = record_dispatch_capture_fallback(
+            runs_dir=runs,
+            run_id="run-mc",
+            task_id="run-mc-t24-candA",
+            effective_model="zai/glm-5.2",
+            fallback_used=True,
+            fallback_reason="provider",
+            attempt=1,
+            dispatch_id="d-1",
+        )
+        assert p2 is not None and p2.is_file()
         bid = self._bundle(
             tmp_path, runs, "111", "candA", dispatch_id="d-1"
         )
@@ -736,7 +742,77 @@ class TestSettlementAndDispatchFailOpen:
             def unsettled_executed_ids(self, market_id):
                 return []
 
+            def settled_forecast_ids(self, market_id):
+                return []
+
+            def settled_counterfactual_ids(self, market_id):
+                return []
+
+            def settled_executed_ids(self, market_id):
+                return []
+
         return _L()
+
+    @staticmethod
+    def _real_ledgers(tmp_path: Path, market_id: str):
+        """A REAL LedgerStore seeded with one forecast + 3
+        counterfactuals + 1 executed row for ``market_id`` (#249 R2
+        P1-2: stateful — the fakes that always return empty sets are
+        exactly what masked the retry/idempotency bugs)."""
+        from trader.ledgers import LedgerStore
+
+        ledgers = LedgerStore(tmp_path / "ledgers.sqlite3")
+        ts = datetime(2026, 9, 16, 9, 0, tzinfo=UTC)
+        probs = {"home": "0.45", "draw": "0.30", "away": "0.25"}
+        ledgers.record_forecast(
+            market_id=market_id,
+            decision_ts=ts,
+            snapshot_ts=ts,
+            snapshot_id=42,
+            lineage_key=f"run-x:{market_id}",
+            p_raw=probs,
+            p_calibrated=probs,
+            calibration_version="identity-v0",
+            provenance={"code_revision": "f" * 40},
+            q_mid=probs,
+            best_bid={k: str(Decimal(v) - 1) for k, v in probs.items()},
+            best_ask={k: str(Decimal(v) + 1) for k, v in probs.items()},
+            spread={k: "2" for k in probs},
+            selected_outcome="home",
+        )
+        for outcome in ("home", "draw", "away"):
+            ledgers.record_counterfactual(
+                market_id=market_id,
+                decision_ts=ts,
+                snapshot_ts=ts,
+                snapshot_id=42,
+                lineage_key=f"run-x:{market_id}:{outcome}",
+                outcome=outcome,
+                q_mid=probs,
+                best_bid={k: "0.4" for k in probs},
+                best_ask={k: "0.6" for k in probs},
+                entry_cost=Decimal("0.55"),
+                p_raw=probs,
+                p_trade=probs,
+                forecast_edge=Decimal("-0.1"),
+                net_edge=Decimal("-0.1"),
+                counterfactual_size=Decimal("0"),
+                counterfactual_stake=Decimal("0"),
+            )
+        ledgers.record_executed(
+            market_id=market_id,
+            decision_ts=ts,
+            snapshot_ts=ts,
+            snapshot_id=42,
+            lineage_key=f"run-x:{market_id}:home",
+            outcome="home",
+            planned_entry_cost=Decimal("0.55"),
+            net_edge=Decimal("0.02"),
+            size=Decimal("10"),
+            fill_price=Decimal("0.56"),
+            fee=Decimal("0.01"),
+        )
+        return ledgers
 
     def test_settle_v2_market_appends_label_to_real_bundle(
         self, tmp_path: Path
@@ -750,22 +826,29 @@ class TestSettlementAndDispatchFailOpen:
         wiring._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
         bid = wiring._bundle(tmp_path, runs, "111", "candA")
 
+        ledgers = self._real_ledgers(tmp_path, "111")
         settled = settle_v2_market(
-            self._fake_ledgers(),
+            ledgers,
             market_id="111",
             winning_outcome="home",
             bundle_store_root=tmp_path / "data",
         )
         assert settled == {
-            "forecast": [],
-            "counterfactual": [],
-            "executed": [],
+            "forecast": [1],
+            "counterfactual": [1, 2, 3],
+            "executed": [1],
         }
         chain = tmp_path / "data" / ".labels" / bid
         labels = sorted(p.name for p in chain.iterdir())
         assert labels == ["label-0001.json"]
         doc = json.loads((chain / "label-0001.json").read_bytes())
         assert doc["label"]["winning_outcome"] == "home"
+        # R2 P1-2: the label carries the COMPLETE ledger-derived set
+        assert doc["label"]["settled_ids"] == {
+            "forecast": [1],
+            "counterfactual": [1, 2, 3],
+            "executed": [1],
+        }
         # labels live OUTSIDE the write-once bundle; bundle still verifies
         BundleStore(tmp_path / "data").verify_bundle(bid)
 
@@ -780,19 +863,22 @@ class TestSettlementAndDispatchFailOpen:
         runs = tmp_path / "runs"
         wiring._sidecar(runs, "run-mc", "candA", b"ENVELOPE-FOR-CANDA")
         bid = wiring._bundle(tmp_path, runs, "111", "candA")
-        ledgers = self._fake_ledgers()
+        ledgers = self._real_ledgers(tmp_path, "111")
         settle_v2_market(
             ledgers,
             market_id="111",
             winning_outcome="home",
             bundle_store_root=tmp_path / "data",
         )
-        settle_v2_market(
+        # fully-settled retry: the ledger-derived id set is IDENTICAL
+        # → no second (empty) label is appended
+        second = settle_v2_market(
             ledgers,
             market_id="111",
             winning_outcome="home",
             bundle_store_root=tmp_path / "data",
         )
+        assert second == {"forecast": [], "counterfactual": [], "executed": []}
         chain = tmp_path / "data" / ".labels" / bid
         # same settled ids -> exactly ONE label, not two
         assert sorted(p.name for p in chain.iterdir()) == [
@@ -1016,33 +1102,67 @@ class TestPR249R1Regressions:
         assert got == b"ENVELOPE-A2-GLM"
 
     def test_sidecar_write_once_fence(self, tmp_path: Path) -> None:
-        """R1 P0-1: re-persisting the same dispatch+attempt with
-        DIFFERENT bytes keeps the original (write-once, never
-        overwritten)."""
-        from trader.replay.pipeline_hooks import persist_dispatch_capture
+        """R1 P0-1 + R2 P0: re-persisting the same dispatch+attempt
+        with DIFFERENT bytes is a fail-closed conflict — the original
+        bytes stay, the scope is POISONED (conflict.json with both
+        sha256 evidence), the failure is journaled, and the resolver
+        can never finalize a bundle from this occurrence."""
+        from trader.replay.pipeline_hooks import (
+            CONFLICT_MARKER_NAME,
+            DispatchCaptureConflictError,
+            persist_dispatch_capture,
+            read_capture_failures,
+        )
 
         runs = tmp_path / "runs"
         w = TestPipelineHooksWiring()
         w._sidecar(runs, "run-mc", "candA", b"FIRST", dispatch_id="d-1")
         msg = runs / "second.bin"
         msg.write_bytes(b"SECOND-CONFlicting")
-        persist_dispatch_capture(
-            runs_dir=runs,
-            run_id="run-mc",
-            task_id="run-mc-t24-candA",
-            envelope_path=msg,
-            message_path=msg,
-            requested_model="kimi/k3",
-            effective_model="kimi/k3",
-            fallback_used=False,
-            attempt=1,
-            dispatch_id="d-1",
-        )
-        env = (
+        with pytest.raises(DispatchCaptureConflictError):
+            persist_dispatch_capture(
+                runs_dir=runs,
+                run_id="run-mc",
+                task_id="run-mc-t24-candA",
+                envelope_path=msg,
+                message_path=msg,
+                requested_model="kimi/k3",
+                effective_model="kimi/k3",
+                fallback_used=False,
+                attempt=1,
+                dispatch_id="d-1",
+            )
+        sidecar = (
             runs / "capture" / "run-mc" / "run-mc-t24-candA" / "d-1"
-            / "attempt-1" / "envelope.json"
+            / "attempt-1"
         )
-        assert env.read_bytes() == b"FIRST"
+        env = sidecar / "envelope.json"
+        assert env.read_bytes() == b"FIRST"  # fence never relaxed
+        marker = sidecar / CONFLICT_MARKER_NAME
+        assert marker.is_file(), "conflict must leave a durable marker"
+        evidence = json.loads(marker.read_bytes())
+        assert evidence["reason"] == "dispatch_capture_conflict"
+        assert evidence["conflicting_files"][0]["existing_sha256"] == (
+            sha256_bytes(b"FIRST")
+        )
+        assert evidence["conflicting_files"][0]["incoming_sha256"] == (
+            sha256_bytes(b"SECOND-CONFlicting")
+        )
+        # the failure is journaled durably
+        codes = {
+            rec["reason_code"]
+            for rec in read_capture_failures(runs, "run-mc")
+        }
+        assert "dispatch_capture_conflict" in codes
+        # and the POISONED sidecar can never produce a bundle
+        w._bundle(
+            tmp_path, runs, "888", "candA",
+            dispatch_id="d-1", expect_ok=False,
+        )
+        store = BundleStore(tmp_path / "data")
+        assert not (
+            store.root / "replay-bundles" / "T24-888-m002-T24-a1-a1"
+        ).exists(), "no bundle may be published from a poisoned sidecar"
 
     def test_assembled_capture_level_never_full(
         self, tmp_path: Path
@@ -1068,15 +1188,23 @@ class TestPR249R1Regressions:
         assert level.level is ReadinessLevel.PARTIAL
         assert "assembled_strategy_identity" in level.reasons
         assert "assembled_sizing_risk_identity" in level.reasons
-        # control: the SAME bundle with exact capture_level reaches
-        # FULL_STRATEGY_REPLAY (roles complete + verified)
-        bid_exact = w._bundle(
-            tmp_path, runs, "555", "candA",
-            dispatch_id="d-1", capture_level="exact",
+        # control (#249 R2 P1-1): the hand-assembled hook can NEVER
+        # produce exact any more — the FULL control is built through
+        # DecisionTimeCapture directly (the explicit controlled entry
+        # reserved for the future post-gate builder, PR-C2).
+        with pytest.raises(ValueError, match="assembled_partial"):
+            w._bundle(
+                tmp_path, runs, "555", "candA",
+                dispatch_id="d-1", capture_level="exact",
+            )
+        store2 = BundleStore(tmp_path / "data")
+        cap = _full_capture(
+            store2, market_id="555", capture_level="exact"
         )
+        cap.safe_finalize()
         assert (
-            store.readiness(bid_exact).level
-            is ReadinessLevel.FULL_STRATEGY_REPLAY
+            store2.readiness(cap.bundle_id).level
+            is ReadinessLevel.FULL_RESEARCH_REPLAY
         )
 
     def test_missing_sidecar_journaled_durably(self, tmp_path: Path

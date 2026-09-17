@@ -598,6 +598,38 @@ class LedgerStore:
         ).fetchall()
         return [int(r["id"]) for r in rows]
 
+    # -- settled-id queries (#249 R2 P1-2) --------------------------------
+    # The COMPLETE settled set per market, derived from ledger STATE
+    # (not from a pre-settle diff). ``settle_v2_market`` builds its
+    # settlement labels from these so a retried/partially-committed
+    # settlement can never emit a label that omits ids committed by
+    # an earlier round, and a fully-settled retry appends no second
+    # (empty) label.
+
+    def settled_forecast_ids(self, market_id: str) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT id FROM forecast_ledger WHERE market_id = ? "
+            "AND outcome IS NOT NULL ORDER BY id",
+            (market_id,),
+        ).fetchall()
+        return [int(r["id"]) for r in rows]
+
+    def settled_counterfactual_ids(self, market_id: str) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT id FROM counterfactual_ledger WHERE market_id = ? "
+            "AND settled_pnl IS NOT NULL ORDER BY id",
+            (market_id,),
+        ).fetchall()
+        return [int(r["id"]) for r in rows]
+
+    def settled_executed_ids(self, market_id: str) -> list[int]:
+        rows = self.conn.execute(
+            "SELECT id FROM executed_ledger WHERE market_id = ? "
+            "AND realized_pnl IS NOT NULL ORDER BY id",
+            (market_id,),
+        ).fetchall()
+        return [int(r["id"]) for r in rows]
+
     def _records(
         self, table: str, filters: Mapping[str, Any]
     ) -> list[dict[str, Any]]:

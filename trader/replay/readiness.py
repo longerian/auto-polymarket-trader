@@ -93,6 +93,22 @@ FEATURE_SNAPSHOT_UNVERIFIABLE = "feature_snapshot_unverifiable"
 # -- added by the PR #249 R1 review (P0-2 honest capture level) -------
 ASSEMBLED_STRATEGY_IDENTITY = "assembled_strategy_identity"
 ASSEMBLED_SIZING_RISK_IDENTITY = "assembled_sizing_risk_identity"
+# -- added by the PR #249 R2 review (durable capture-failure journal) ----
+# Journal-only codes: they are written to the capture-failure journal
+# (``runs/capture/<run_id>/failures.jsonl``) by the wiring layer, not
+# emitted by ``classify_lineage`` — but the journal writer validates
+# EVERY code against this SSOT before appending (fail-closed taxonomy).
+DISPATCH_CAPTURE_DIR_NOT_FOUND = "dispatch_capture_dir_not_found"
+CAPTURE_HOOK_EXCEPTION = "capture_hook_exception"
+DISPATCH_CAPTURE_CONFLICT = "dispatch_capture_conflict"
+
+JOURNAL_REASON_CODES: frozenset[str] = frozenset(
+    {
+        DISPATCH_CAPTURE_DIR_NOT_FOUND,
+        CAPTURE_HOOK_EXCEPTION,
+        DISPATCH_CAPTURE_CONFLICT,
+    }
+)
 
 #: All valid reason codes. Any readiness report carrying a code
 #: outside this set is itself invalid (fail closed).
@@ -120,6 +136,11 @@ REASON_CODES: frozenset[str] = frozenset(
         ASSEMBLED_SIZING_RISK_IDENTITY,
     }
 )
+
+#: Every code the capture-failure journal may persist (readiness
+#: classification codes + journal-only codes). Unknown codes are
+#: REFUSED by the journal writer (fail-closed SSOT, PR #249 R2 P1-3).
+ALL_REASON_CODES: frozenset[str] = REASON_CODES | JOURNAL_REASON_CODES
 
 
 @dataclass(frozen=True)

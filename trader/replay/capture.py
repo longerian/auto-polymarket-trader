@@ -160,10 +160,18 @@ class DecisionTimeCapture:
         run_id: str | None = None,
         candidate_key: str | None = None,
         attempt: int = 1,
-        capture_level: str = "exact",
+        capture_level: str | None = None,
     ) -> None:
         if phase not in ("T24", "T2"):
             raise ValueError(f"phase must be T24 or T2: {phase!r}")
+        # #249 R2 P1-1 (unknown_as_partial): an UNSPECIFIED capture
+        # level can never upgrade to ``exact`` — unknown/legacy data
+        # degrades fail-closed to ``assembled_partial``. ``exact`` is
+        # the explicit, controlled entry point reserved for the
+        # future post-gate builder (PR-C2, TODO #236) that captures
+        # the exact gate-consumed state.
+        if capture_level is None:
+            capture_level = "assembled_partial"
         if capture_level not in ("exact", "assembled_partial"):
             raise ValueError(
                 f"capture_level must be exact or assembled_partial: "

@@ -695,37 +695,54 @@ def settle_v2_market(
         )
     try:  # PR-C (#236): post-game label append (fail-open, isolated)
         # — but strictly AFTER the ledgers committed (#249 R1 P1-4).
+        #
+        # #249 R2 P1-2: the label's ``settled_ids`` is the COMPLETE
+        # settled set for the market DERIVED FROM LEDGER STATE — not
+        # the pre-settle "unsettled" diff. The three settle calls
+        # above each commit independently (not one transaction), so a
+        # diff-based label would (a) permanently omit ids committed
+        # by an earlier partially-failed round and (b) append a
+        # SECOND, empty label when a fully-settled market is settled
+        # again. State-derived labels fix both: the idempotency key
+        # is the sorted, complete settled set; an all-empty set (no
+        # rows ever settled) appends NOTHING.
         import json as _json
         from pathlib import Path as _P
 
         from trader.replay.pipeline_hooks import capture_settlement_label
 
+        full_settled = {
+            "forecast": ledgers.settled_forecast_ids(market_id),
+            "counterfactual": ledgers.settled_counterfactual_ids(market_id),
+            "executed": ledgers.settled_executed_ids(market_id),
+        }
         _root = (
             _P(bundle_store_root)
             if bundle_store_root is not None
             else _P(__file__).resolve().parent.parent / "data"
         )
-        _bundles = _root / "replay-bundles"
-        if _bundles.is_dir():
-            for _bd in sorted(_bundles.iterdir()):
-                _mf = _bd / "manifest.json"
-                if not (_bd.is_dir() and _mf.is_file()):
-                    continue
-                try:
-                    _man = _json.loads(_mf.read_bytes())
-                except (OSError, ValueError):
-                    continue
-                if _man.get("market_id") != market_id:
-                    continue
-                capture_settlement_label(
-                    store_root=_root,
-                    bundle_id=_bd.name,
-                    label={
-                        "winning_outcome": winning_outcome,
-                        "settled_ids": settled,
-                    },
-                    idempotent=True,
-                )
+        if any(full_settled.values()):
+            _bundles = _root / "replay-bundles"
+            if _bundles.is_dir():
+                for _bd in sorted(_bundles.iterdir()):
+                    _mf = _bd / "manifest.json"
+                    if not (_bd.is_dir() and _mf.is_file()):
+                        continue
+                    try:
+                        _man = _json.loads(_mf.read_bytes())
+                    except (OSError, ValueError):
+                        continue
+                    if _man.get("market_id") != market_id:
+                        continue
+                    capture_settlement_label(
+                        store_root=_root,
+                        bundle_id=_bd.name,
+                        label={
+                            "winning_outcome": winning_outcome,
+                            "settled_ids": full_settled,
+                        },
+                        idempotent=True,
+                    )
     except Exception:  # noqa: BLE001
         import logging
 
