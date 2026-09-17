@@ -1203,7 +1203,7 @@ def test_candidate_persistence_unchanged_alongside_job_store(tmp_path):
 
 
 def test_no_v2_production_module_imports_the_job_repository():
-    v3_packages = {"compat", "domain", "jobs", "persistence"}
+    v3_packages = {"application", "compat", "domain", "jobs", "persistence"}
     trader_root = Path(__file__).resolve().parents[1] / "trader"
     violations: list[str] = []
 

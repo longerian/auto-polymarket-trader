@@ -2137,7 +2137,7 @@ def test_selection_corruption_failures_are_secret_safe(tmp_path):
 
 
 def test_no_v2_production_module_imports_the_selection_authority():
-    v3_packages = {"compat", "domain", "jobs", "persistence"}
+    v3_packages = {"application", "compat", "domain", "jobs", "persistence"}
     trader_root = Path(__file__).resolve().parents[1] / "trader"
     violations: list[str] = []
 

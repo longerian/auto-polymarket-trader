@@ -5,12 +5,23 @@ deliberately leaves open: compare-and-swap of the expected version,
 idempotent replay, atomic projection+event writes, and fail-closed
 legacy import. Domain transition rules stay in ``trader.domain``; this
 module never invents new edges or prerequisites.
+
+It also owns the strict row decoders of the candidate tables —
+:func:`decode_candidate_projection` and
+:func:`decode_candidate_transition_event` — the single decode truth
+shared with the V3-04B product-control store adapter. Every repository
+read decodes through them, so a corrupt row fails closed with one
+fixed secret-safe typed corruption instead of being coerced back into
+a plausible value, and no second decoder can drift from the writer.
 """
 
 from __future__ import annotations
 
+import json
 import sqlite3
+from dataclasses import dataclass
 from datetime import UTC, datetime
+from typing import Any
 
 from trader.domain.candidate import (
     Candidate,
@@ -21,6 +32,7 @@ from trader.domain.candidate import (
 from trader.domain.candidate_events import (
     CandidateTransition,
     CandidateTransitionEvent,
+    EvidenceRef,
 )
 from trader.domain.transitions import (
     CandidateVersionConflict,
@@ -28,9 +40,11 @@ from trader.domain.transitions import (
     apply_candidate_transition,
 )
 from trader.persistence.errors import (
+    CandidateEventCorruption,
     CandidateIdempotencyConflict,
     CandidateIdentityConflict,
     CandidateNotFound,
+    CandidateSnapshotCorruption,
     ImportedCandidateTradeForbidden,
     LegacyExportConflict,
     V3StoreIdentityError,
@@ -49,7 +63,6 @@ from trader.persistence.legacy_import import (
 from trader.persistence.schema import validate_existing_store
 from trader.persistence.serialization import (
     canonical_json,
-    evidence_from_json,
     evidence_payload,
     format_utc,
     parse_utc,
@@ -118,7 +131,7 @@ class CandidateRepository:
 
     def get(self, candidate_id: str) -> Candidate | None:
         row = self._candidate_row(candidate_id)
-        return None if row is None else self._to_candidate(row)
+        return None if row is None else decode_candidate_projection(row).candidate
 
     def get_by_legacy_key(
         self, workflow_id: str, candidate_key: str
@@ -128,11 +141,13 @@ class CandidateRepository:
             "AND candidate_key = ?",
             (workflow_id, candidate_key),
         ).fetchone()
-        return None if row is None else self._to_candidate(row)
+        if row is None:
+            return None
+        return decode_candidate_projection(row).candidate
 
     def origin_kind(self, candidate_id: str) -> str | None:
         row = self._candidate_row(candidate_id)
-        return None if row is None else str(row["origin_kind"])
+        return None if row is None else decode_candidate_projection(row).origin_kind
 
     def events(
         self, candidate_id: str
@@ -142,7 +157,9 @@ class CandidateRepository:
             "ORDER BY result_version",
             (candidate_id,),
         ).fetchall()
-        return tuple(self._to_event(row) for row in rows)
+        return tuple(
+            decode_candidate_transition_event(row).event for row in rows
+        )
 
     def legacy_imports(self, candidate_id: str) -> tuple[sqlite3.Row, ...]:
         return tuple(
@@ -176,7 +193,7 @@ class CandidateRepository:
             ).fetchone()
             if by_id is not None:
                 if _row_identity_matches(by_id, identity):
-                    existing = self._to_candidate(by_id)
+                    existing = decode_candidate_projection(by_id).candidate
                     conn.execute("COMMIT")
                     return existing
                 raise CandidateIdentityConflict(
@@ -245,7 +262,7 @@ class CandidateRepository:
                     f"{command.target_state.value}; a fresh native "
                     "lineage is required"
                 )
-            current = self._to_candidate(row)
+            current = decode_candidate_projection(row).candidate
             result = apply_candidate_transition(current, command)
             self._cas_update(current, result)
             self._insert_event(result.event, fingerprint)
@@ -311,7 +328,7 @@ class CandidateRepository:
                 conn.execute("COMMIT")
                 return outcome
 
-            problem = _import_problem(record, fingerprint)
+            problem = legacy_import_problem(record, fingerprint)
             if problem is not None:
                 self._record_unresolved(
                     record, record_json, fingerprint, problem
@@ -536,64 +553,20 @@ class CandidateRepository:
         self, row: sqlite3.Row, event_row: sqlite3.Row
     ) -> TransitionResult:
         """Rebuild the originally recorded result of a replayed event."""
+        projection = decode_candidate_projection(row)
+        record = decode_candidate_transition_event(event_row)
+        event = record.event
         candidate = Candidate(
-            identity=self._identity_from_row(row),
-            state=CandidateState(event_row["result_state"]),
-            version=int(event_row["result_version"]),
-            created_at=parse_utc(row["created_at"]),
-            updated_at=parse_utc(event_row["occurred_at"]),
-            terminal_reason=_terminal_reason_from_row(event_row),
-            strategy_id=event_row["strategy_id"],
-            approval_fingerprint=event_row["approval_fingerprint"],
+            identity=projection.candidate.identity,
+            state=event.result_state,
+            version=event.result_version,
+            created_at=projection.candidate.created_at,
+            updated_at=event.occurred_at,
+            terminal_reason=event.terminal_reason,
+            strategy_id=event.strategy_id,
+            approval_fingerprint=event.approval_fingerprint,
         )
-        return TransitionResult(
-            candidate=candidate, event=self._to_event(event_row)
-        )
-
-    def _to_candidate(self, row: sqlite3.Row) -> Candidate:
-        return Candidate(
-            identity=self._identity_from_row(row),
-            state=CandidateState(row["state"]),
-            version=int(row["version"]),
-            created_at=parse_utc(row["created_at"]),
-            updated_at=parse_utc(row["updated_at"]),
-            terminal_reason=_terminal_reason_from_row(row),
-            strategy_id=row["strategy_id"],
-            approval_fingerprint=row["approval_fingerprint"],
-        )
-
-    def _identity_from_row(self, row: sqlite3.Row) -> CandidateIdentity:
-        return CandidateIdentity(
-            candidate_id=str(row["candidate_id"]),
-            workflow_id=str(row["workflow_id"]),
-            candidate_key=str(row["candidate_key"]),
-            market_id=str(row["market_id"]),
-            event_id=row["event_id"],
-        )
-
-    def _to_event(self, row: sqlite3.Row) -> CandidateTransitionEvent:
-        attempt = row["originating_attempt"]
-        return CandidateTransitionEvent(
-            schema_version=int(row["schema_version"]),
-            candidate_id=str(row["candidate_id"]),
-            prior_state=CandidateState(row["prior_state"]),
-            result_state=CandidateState(row["result_state"]),
-            prior_version=int(row["prior_version"]),
-            result_version=int(row["result_version"]),
-            idempotency_key=str(row["idempotency_key"]),
-            input_fingerprint=str(row["input_fingerprint"]),
-            evidence=evidence_from_json(str(row["evidence_json"])),
-            occurred_at=parse_utc(row["occurred_at"]),
-            actor=str(row["actor"]),
-            terminal_reason=_terminal_reason_from_row(row),
-            strategy_id=row["strategy_id"],
-            approval_fingerprint=row["approval_fingerprint"],
-            originating_job_id=row["originating_job_id"],
-            originating_attempt=(
-                int(attempt) if attempt is not None else None
-            ),
-            occurrence_id=row["occurrence_id"],
-        )
+        return TransitionResult(candidate=candidate, event=event)
 
     def _quarantine(
         self,
@@ -676,13 +649,280 @@ class CandidateRepository:
         )
 
 
-def _terminal_reason_from_row(row: sqlite3.Row) -> TerminalReason | None:
-    if row["terminal_reason_code"] is None:
-        return None
-    return TerminalReason(
-        code=str(row["terminal_reason_code"]),
-        detail=row["terminal_reason_detail"],
+#: Fixed secret-safe text of every candidate projection-row rejection.
+_CANDIDATE_ROW_CORRUPTION_TEXT = (
+    "a persisted candidate projection row does not reconstruct as a "
+    "canonical candidate snapshot; corrupt rows are never normalized "
+    "or repaired"
+)
+
+#: Fixed secret-safe text of every candidate event-row rejection.
+_CANDIDATE_EVENT_CORRUPTION_TEXT = (
+    "a persisted candidate transition event row does not reconstruct "
+    "as a canonical event of a provable transition; corrupt events are "
+    "never normalized or repaired"
+)
+
+#: The one lowercase hex alphabet every stored digest must use exactly.
+_HEX64_DIGITS = frozenset("0123456789abcdef")
+
+#: The ordinary failures one corrupt row can raise from a strict
+#: value parser, an enum lookup, or a value constructor.
+_ROW_DECODE_FAILURES = (
+    ValueError,
+    TypeError,
+    KeyError,
+    AttributeError,
+    IndexError,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class CandidateProjectionRecord:
+    """One strictly decoded ``candidates`` row.
+
+    Binds the exact projected :class:`Candidate` snapshot together with
+    its validated ``origin_kind`` — exactly ``native`` or
+    ``legacy_import``, never a coerced or echoed value. Construction
+    adds no validation; the strict decoder is the single source of
+    truth shared by the repository reads and the V3-04B store adapter.
+    """
+
+    candidate: Candidate
+    origin_kind: str
+
+
+@dataclass(frozen=True, slots=True)
+class CandidateTransitionEventRecord:
+    """One strictly decoded ``candidate_events`` row.
+
+    Binds the exact :class:`CandidateTransitionEvent`, the stored
+    lowercase SHA-256 ``semantic_fingerprint`` of the command that
+    produced it, the canonical UTC ``recorded_at`` recording timestamp,
+    and the exact integer row ``id`` — everything a strict lineage
+    reconstruction needs, with no coerced or echoed stored value.
+    """
+
+    event: CandidateTransitionEvent
+    semantic_fingerprint: str
+    recorded_at: datetime
+    row_id: int
+
+
+def decode_candidate_projection(row: Any) -> CandidateProjectionRecord:
+    """Strictly decode one persisted candidate projection row.
+
+    Fail closed on anything the repository would not have written: a
+    non-text or blank identity/origin column, a bool or non-int
+    version, an unknown state, a noncanonical stored UTC timestamp (the
+    exact ``format_utc`` spelling, never a folded offset), a malformed
+    digest, a reason shape the constructor refuses, or a snapshot the
+    domain validator rejects. Values are never coerced with ``str()``
+    or ``int()``; the typed rejection is raised only after the
+    value-bearing failure has been fully handled, so neither
+    ``__cause__`` nor ``__context__`` can chain a stored value into any
+    traceback rendering.
+    """
+
+    try:
+        return _decode_projection(row)
+    except _ROW_DECODE_FAILURES:
+        pass
+    raise CandidateSnapshotCorruption(_CANDIDATE_ROW_CORRUPTION_TEXT)
+
+
+def decode_candidate_transition_event(
+    row: Any,
+) -> CandidateTransitionEventRecord:
+    """Strictly decode one persisted candidate transition event row.
+
+    Fail closed on anything ``_insert_event`` would not have written:
+    bool or non-int counters and ids, a non-enum state, a noncanonical
+    or malformed digest, noncanonical stored UTC timestamps (including
+    ``recorded_at``), a noncanonical ``evidence_json`` spelling (the
+    exact canonical re-encoding must equal the stored text), or any
+    event shape the immutable constructor refuses. Values are never
+    coerced; the typed rejection carries only fixed secret-safe text.
+    """
+
+    try:
+        return _decode_event(row)
+    except _ROW_DECODE_FAILURES:
+        pass
+    raise CandidateEventCorruption(_CANDIDATE_EVENT_CORRUPTION_TEXT)
+
+
+def _decode_projection(row: Any) -> CandidateProjectionRecord:
+    origin_kind = _row_text(row, "origin_kind")
+    if origin_kind not in (ORIGIN_NATIVE, ORIGIN_LEGACY_IMPORT):
+        raise ValueError("origin_kind must be an exact recorded origin")
+    candidate = Candidate(
+        identity=CandidateIdentity(
+            candidate_id=_row_text(row, "candidate_id"),
+            workflow_id=_row_text(row, "workflow_id"),
+            candidate_key=_row_text(row, "candidate_key"),
+            market_id=_row_text(row, "market_id"),
+            event_id=_row_optional_text(row, "event_id"),
+        ),
+        state=_row_state(row, "state"),
+        version=_row_int(row, "version"),
+        created_at=_row_utc(row, "created_at"),
+        updated_at=_row_utc(row, "updated_at"),
+        terminal_reason=_row_terminal_reason(row),
+        strategy_id=_row_optional_text(row, "strategy_id"),
+        approval_fingerprint=_row_optional_hex64(row, "approval_fingerprint"),
     )
+    return CandidateProjectionRecord(
+        candidate=candidate, origin_kind=origin_kind
+    )
+
+
+def _decode_event(row: Any) -> CandidateTransitionEventRecord:
+    attempt = _row_optional_positive_int(row, "originating_attempt")
+    event = CandidateTransitionEvent(
+        schema_version=_row_int(row, "schema_version"),
+        candidate_id=_row_text(row, "candidate_id"),
+        prior_state=_row_state(row, "prior_state"),
+        result_state=_row_state(row, "result_state"),
+        prior_version=_row_int(row, "prior_version"),
+        result_version=_row_int(row, "result_version"),
+        idempotency_key=_row_text(row, "idempotency_key"),
+        input_fingerprint=_row_hex64(row, "input_fingerprint"),
+        evidence=_decode_evidence(_row_text(row, "evidence_json")),
+        occurred_at=_row_utc(row, "occurred_at"),
+        actor=_row_text(row, "actor"),
+        terminal_reason=_row_terminal_reason(row),
+        strategy_id=_row_optional_text(row, "strategy_id"),
+        approval_fingerprint=_row_optional_hex64(row, "approval_fingerprint"),
+        originating_job_id=_row_optional_text(row, "originating_job_id"),
+        originating_attempt=attempt,
+        occurrence_id=_row_optional_text(row, "occurrence_id"),
+    )
+    return CandidateTransitionEventRecord(
+        event=event,
+        semantic_fingerprint=_row_hex64(row, "semantic_fingerprint"),
+        recorded_at=_row_utc(row, "recorded_at"),
+        row_id=_row_int(row, "id"),
+    )
+
+
+def _decode_evidence(raw: str) -> tuple[EvidenceRef, ...]:
+    """Decode one stored evidence text strictly and canonically.
+
+    The stored text must be exactly the canonical JSON the writer
+    produced: re-encoding the decoded evidence must return the exact
+    stored text, so reordered or duplicated keys, whitespace, extra
+    fields, escaped unicode, and any noncanonical spelling fail closed.
+    """
+
+    items = json.loads(raw)
+    if not isinstance(items, list) or not items:
+        raise ValueError("stored evidence must be a non-empty list")
+    evidence = tuple(
+        EvidenceRef(ref=item["ref"], sha256=item["sha256"])
+        for item in items
+    )
+    if canonical_json(evidence_payload(evidence)) != raw:
+        raise ValueError("stored evidence must be the canonical spelling")
+    return evidence
+
+
+def _row_text(row: Any, column: str) -> str:
+    value = row[column]
+    if type(value) is not str or not value.strip():
+        raise ValueError(f"stored {column} must be non-empty text")
+    return value
+
+
+def _row_optional_text(row: Any, column: str) -> str | None:
+    value = row[column]
+    if value is None:
+        return None
+    if type(value) is not str or not value.strip():
+        raise ValueError(f"stored {column} must be non-empty text or null")
+    return value
+
+
+def _row_int(row: Any, column: str) -> int:
+    value = row[column]
+    if type(value) is not int:
+        raise ValueError(f"stored {column} must be an exact integer")
+    return value
+
+
+def _row_optional_positive_int(row: Any, column: str) -> int | None:
+    value = row[column]
+    if value is None:
+        return None
+    if type(value) is not int or value < 1:
+        raise ValueError(f"stored {column} must be a positive integer or null")
+    return value
+
+
+def _row_state(row: Any, column: str) -> CandidateState:
+    return CandidateState(_row_text(row, column))
+
+
+def _row_utc(row: Any, column: str) -> datetime:
+    """Decode one stored timestamp strictly as its canonical spelling.
+
+    The text must be timezone-aware and re-encode to the exact stored
+    spelling: a non-zero or ``+00:00`` offset, a naive timestamp, or
+    any other noncanonical form the writer would not have produced is
+    never folded into an equivalent UTC datetime.
+    """
+
+    value = row[column]
+    if type(value) is not str:
+        raise ValueError(f"stored {column} must be a UTC timestamp text")
+    moment = parse_utc(value)
+    if format_utc(moment) != value:
+        raise ValueError(f"stored {column} must be the canonical UTC spelling")
+    return moment
+
+
+def _row_hex64(row: Any, column: str) -> str:
+    value = row[column]
+    if (
+        type(value) is not str
+        or len(value) != 64
+        or any(char not in _HEX64_DIGITS for char in value)
+    ):
+        raise ValueError(f"stored {column} must be a lowercase hex digest")
+    return value
+
+
+def _row_optional_hex64(row: Any, column: str) -> str | None:
+    value = row[column]
+    if value is None:
+        return None
+    if (
+        type(value) is not str
+        or len(value) != 64
+        or any(char not in _HEX64_DIGITS for char in value)
+    ):
+        raise ValueError(
+            f"stored {column} must be a lowercase hex digest or null"
+        )
+    return value
+
+
+def _row_terminal_reason(row: Any) -> TerminalReason | None:
+    code = row["terminal_reason_code"]
+    detail = row["terminal_reason_detail"]
+    if code is None:
+        if detail is not None:
+            raise ValueError(
+                "stored terminal reason detail requires a code"
+            )
+        return None
+    if type(code) is not str or not code.strip():
+        raise ValueError("stored terminal reason code must be non-empty text")
+    if detail is not None and (type(detail) is not str or not detail.strip()):
+        raise ValueError(
+            "stored terminal reason detail must be non-empty text or null"
+        )
+    return TerminalReason(code=code, detail=detail)
 
 
 def _row_identity_matches(
@@ -696,13 +936,15 @@ def _row_identity_matches(
     )
 
 
-def _import_problem(
+def legacy_import_problem(
     record: LegacyCandidateExport, fingerprint: str
 ) -> str | None:
     """Return the unresolved reason, or None when the import is provable.
 
-    Trade authority is refused first and unconditionally. The snapshot
-    hash precedes identity/state so the existing precedence of resolved
+    The single source of truth for import classification, shared by the
+    repository write path and the V3-04B read reconstruction. Trade
+    authority is refused first and unconditionally. The snapshot hash
+    precedes identity/state so the existing precedence of resolved
     imports is unchanged. Identity and state-snapshot proof delegate to
     the shared pure validators in ``trader.persistence.legacy_import``
     — the same single source of truth the compat comparison reuses —

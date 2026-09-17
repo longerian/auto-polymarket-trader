@@ -22,21 +22,36 @@ proof's cross-field rules are the same shared
 delegates to, evaluated without constructing any aggregate. The import
 decision itself (trade authority, snapshot hash, lineage) stays in the
 repository.
+
+The strict ``legacy_imports`` row decoder
+:func:`decode_legacy_import_row` also lives here: it rebuilds the typed
+export from the canonical audit ``record_json`` and proves the row —
+canonical spelling, duplicated columns, recomputed semantic
+fingerprint, outcome shape, canonical UTC ``imported_at``, and the
+pure identity/state/snapshot proof a linked record must still pass —
+failing closed with one fixed secret-safe typed corruption. It is the
+single decode truth shared with the V3-04B product-control store
+adapter; trade-authority classification stays with the repository's
+:func:`~trader.persistence.repository.legacy_import_problem`.
 """
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from trader.domain.candidate import (
     CandidateState,
     TerminalReason,
     validate_candidate_snapshot,
 )
+from trader.persistence.errors import LegacyImportCorruption
 from trader.persistence.serialization import (
     canonical_json,
     format_utc,
+    parse_utc,
     require_hex64,
     require_text,
     require_utc,
@@ -220,6 +235,292 @@ def legacy_state_problem(record: LegacyCandidateExport) -> str | None:
     except ValueError:
         return "invalid_state_proof"
     return None
+
+
+#: The exact key set of the canonical audit record JSON.
+_RECORD_JSON_KEYS = frozenset(
+    {
+        "$schema",
+        "source_ref",
+        "source_hash",
+        "workflow_id",
+        "candidate_key",
+        "market_id",
+        "event_id",
+        "state",
+        "version",
+        "terminal_reason",
+        "strategy_id",
+        "approval_fingerprint",
+        "created_at",
+        "updated_at",
+        "snapshot_hash",
+    }
+)
+
+#: The one lowercase hex alphabet every stored digest must use exactly.
+_HEX64_DIGITS = frozenset("0123456789abcdef")
+
+#: Fixed secret-safe text of every legacy-import row rejection.
+_LEGACY_ROW_CORRUPTION_TEXT = (
+    "a persisted legacy import row does not reconstruct as its canonical "
+    "frozen export record; corrupt rows are never normalized or repaired"
+)
+
+#: The ordinary failures one corrupt row can raise while decoding.
+_ROW_DECODE_FAILURES = (
+    ValueError,
+    TypeError,
+    KeyError,
+    AttributeError,
+    IndexError,
+)
+
+
+@dataclass(frozen=True, slots=True)
+class LegacyImportRow:
+    """One strictly decoded ``legacy_imports`` row.
+
+    Binds the exported :class:`LegacyCandidateExport` proven by the
+    canonical audit ``record_json`` together with the row's outcome
+    columns — ``status``, the linked ``candidate_id``, the unresolved
+    ``reason``, the canonical UTC ``imported_at``, the recomputed and
+    verified ``semantic_fingerprint``, and the exact integer ``row_id``.
+    Construction adds no validation; the strict decoder below is the
+    single decode truth shared by the repository audit reads and the
+    V3-04B store-adapter reconstruction.
+    """
+
+    row_id: int
+    record: LegacyCandidateExport
+    status: str
+    candidate_id: str | None
+    reason: str | None
+    imported_at: datetime
+    semantic_fingerprint: str
+
+
+def decode_legacy_import_row(row: Any) -> LegacyImportRow:
+    """Strictly decode one persisted legacy import audit row.
+
+    Fail closed on anything the repository import path would not have
+    written: a mistyped row id, status, candidate reference, or reason;
+    a noncanonical or non-UTC ``imported_at``; a malformed digest
+    column; a ``record_json`` that is not the exact canonical spelling
+    of the record it carries (re-encoding the decoded export must
+    return the stored text, so reordered keys, whitespace, escaped
+    unicode, or unknown fields fail); duplicated columns that disagree
+    with the record; a stored semantic fingerprint that differs from
+    the one recomputed from the decoded record; an outcome shape that
+    contradicts its status; or a linked row whose record fails the
+    shared pure identity/state proof or no longer content-addresses
+    its own snapshot hash. Every rejection is the typed fixed
+    secret-safe corruption raised only after the value-bearing failure
+    has been fully handled.
+
+    Field decoding is deliberately lossless, not repairing: invalid
+    identity/state values the exporter actually sent stay exactly as
+    recorded (a state text that names a valid state value decodes to
+    that member, exactly as the canonical text spells it), because an
+    unprovable export must remain representable as
+    ``legacy_unresolved`` audit truth.
+    """
+
+    try:
+        return _decode_import_row(row)
+    except _ROW_DECODE_FAILURES:
+        pass
+    raise LegacyImportCorruption(_LEGACY_ROW_CORRUPTION_TEXT)
+
+
+def _decode_import_row(row: Any) -> LegacyImportRow:
+    status = _row_text(row, "status")
+    if status not in (OUTCOME_LINKED, OUTCOME_LEGACY_UNRESOLVED):
+        raise ValueError("status must be an exact recorded outcome")
+    candidate_id = _row_optional_text(row, "candidate_id")
+    reason = _row_optional_text(row, "reason")
+    record = _decode_record(_row_text(row, "record_json"))
+    _require_matching_column(row, "source_ref", record.source_ref)
+    _require_matching_column(row, "source_hash", record.source_hash)
+    _require_matching_column(row, "snapshot_hash", record.snapshot_hash)
+    fingerprint = _row_hex64(row, "semantic_fingerprint")
+    if legacy_semantic_fingerprint(record) != fingerprint:
+        raise ValueError(
+            "the stored semantic fingerprint must be the recomputed "
+            "fingerprint of the decoded record"
+        )
+    _require_outcome_shape(status, candidate_id, reason)
+    if status == OUTCOME_LINKED:
+        _require_provable_linked_record(record, fingerprint)
+    return LegacyImportRow(
+        row_id=_row_int(row, "id"),
+        record=record,
+        status=status,
+        candidate_id=candidate_id,
+        reason=reason,
+        imported_at=_row_utc(row, "imported_at"),
+        semantic_fingerprint=fingerprint,
+    )
+
+
+def _decode_record(raw: str) -> LegacyCandidateExport:
+    """Decode the canonical audit text back into its typed export.
+
+    The decoded record must re-encode to the exact stored text, so the
+    stored spelling is proven canonical. Fields the constructor leaves
+    open — identity, state, version, reason, strategy, approval, and
+    timestamps — are decoded verbatim when their canonical spelling is
+    ambiguous (raw JSON value, enum member for a state text, typed
+    reason payload, or UTC moment), never repaired into validity.
+    """
+
+    payload = json.loads(raw)
+    if not isinstance(payload, dict) or set(payload) != _RECORD_JSON_KEYS:
+        raise ValueError("stored record JSON must carry the exact key set")
+    if payload["$schema"] != LEGACY_RECORD_SCHEMA:
+        raise ValueError("stored record JSON must name the record schema")
+    record = LegacyCandidateExport(
+        source_ref=payload["source_ref"],
+        source_hash=payload["source_hash"],
+        workflow_id=payload["workflow_id"],
+        candidate_key=payload["candidate_key"],
+        market_id=payload["market_id"],
+        event_id=payload["event_id"],
+        state=_decoded_state(payload["state"]),
+        version=payload["version"],
+        terminal_reason=_decoded_reason(payload["terminal_reason"]),
+        strategy_id=payload["strategy_id"],
+        approval_fingerprint=payload["approval_fingerprint"],
+        created_at=_decoded_moment(payload["created_at"]),
+        updated_at=_decoded_moment(payload["updated_at"]),
+        snapshot_hash=payload["snapshot_hash"],
+    )
+    if legacy_record_json(record) != raw:
+        raise ValueError("stored record JSON must be the canonical spelling")
+    return record
+
+
+def _decoded_state(value: object) -> object:
+    """Decode one state field: a valid state value text is its member."""
+
+    if type(value) is str:
+        try:
+            return CandidateState(value)
+        except ValueError:
+            return value
+    return value
+
+
+def _decoded_reason(value: object) -> object:
+    """Decode one reason field: null or the exact typed payload shape."""
+
+    if value is None:
+        return None
+    if type(value) is dict and set(value) == {"code", "detail"}:
+        code = value["code"]
+        detail = value["detail"]
+        if type(code) is not str or not code.strip():
+            raise ValueError("stored terminal reason code must be text")
+        if detail is not None and (type(detail) is not str or not detail.strip()):
+            raise ValueError("stored terminal reason detail must be text")
+        return TerminalReason(code=code, detail=detail)
+    return value
+
+
+def _decoded_moment(value: object) -> object:
+    """Decode one moment: only the exact canonical UTC text is a datetime."""
+
+    if type(value) is str:
+        try:
+            moment = parse_utc(value)
+        except ValueError:
+            return value
+        if format_utc(moment) == value:
+            return moment
+        return value
+    return value
+
+
+def _require_matching_column(row: Any, column: str, value: str) -> None:
+    if row[column] != value:
+        raise ValueError(
+            f"the stored {column} must equal the decoded record value"
+        )
+
+
+def _require_outcome_shape(
+    status: str, candidate_id: str | None, reason: str | None
+) -> None:
+    if status == OUTCOME_LINKED:
+        if candidate_id is None or reason is not None:
+            raise ValueError("a linked row names one candidate and no reason")
+    elif candidate_id is not None or reason is None:
+        raise ValueError(
+            "an unresolved row names no candidate and exactly one reason"
+        )
+
+
+def _require_provable_linked_record(
+    record: LegacyCandidateExport, fingerprint: str
+) -> None:
+    """Prove a linked record still proves the snapshot it anchored.
+
+    The shared pure identity/state proof must pass and the record must
+    still content-address its own semantic fingerprint. Trade
+    authority is repository classification truth and is enforced by
+    the callers that share :func:`legacy_import_problem`.
+    """
+
+    if legacy_identity_problem(record) is not None:
+        raise ValueError("a linked record must prove its identity")
+    if legacy_state_problem(record) is not None:
+        raise ValueError("a linked record must prove its state snapshot")
+    if record.snapshot_hash != fingerprint:
+        raise ValueError("a linked record must content-address its snapshot")
+
+
+def _row_text(row: Any, column: str) -> str:
+    value = row[column]
+    if type(value) is not str or not value.strip():
+        raise ValueError(f"stored {column} must be non-empty text")
+    return value
+
+
+def _row_optional_text(row: Any, column: str) -> str | None:
+    value = row[column]
+    if value is None:
+        return None
+    if type(value) is not str or not value.strip():
+        raise ValueError(f"stored {column} must be non-empty text or null")
+    return value
+
+
+def _row_int(row: Any, column: str) -> int:
+    value = row[column]
+    if type(value) is not int:
+        raise ValueError(f"stored {column} must be an exact integer")
+    return value
+
+
+def _row_hex64(row: Any, column: str) -> str:
+    value = row[column]
+    if (
+        type(value) is not str
+        or len(value) != 64
+        or any(char not in _HEX64_DIGITS for char in value)
+    ):
+        raise ValueError(f"stored {column} must be a lowercase hex digest")
+    return value
+
+
+def _row_utc(row: Any, column: str) -> datetime:
+    value = row[column]
+    if type(value) is not str:
+        raise ValueError(f"stored {column} must be a UTC timestamp text")
+    moment = parse_utc(value)
+    if format_utc(moment) != value:
+        raise ValueError(f"stored {column} must be the canonical UTC spelling")
+    return moment
 
 
 def _is_text(value: object) -> bool:

@@ -145,6 +145,7 @@ from trader.persistence.job_due_selection import (
     encode_selection_request,
     is_due_selection_eligible,
     job_due_selection_semantic_fingerprint,
+    validate_due_selection_link,
 )
 from trader.persistence.job_events import (
     JOB_TRANSITION_EVENT_SCHEMA_VERSION,
@@ -562,12 +563,14 @@ class JobRepository:
         """Prove the recorded outcome and return its original result.
 
         The request and the referenced event are strictly decoded (both
-        fingerprints recomputed by their decoders), the selected job's
-        full chain and current head are validated, the referenced event
-        must be exactly the chain transition recorded under the
-        selection key, and the event's kind, result status, and command
-        evidence must match the declared outcome and the frozen
-        request. A replay never returns stale unvalidated evidence.
+        fingerprints recomputed by their decoders), and the outcome's
+        full semantic link — the selected job's complete validated
+        chain and current head, the referenced event being exactly the
+        chain transition recorded under the selection key, and the
+        event's kind, result status, and command evidence matching the
+        declared outcome and the frozen request — is proven through the
+        one shared :func:`validate_due_selection_link`. A replay never
+        returns stale unvalidated evidence.
         """
         row = self._conn.execute(
             "SELECT * FROM job_transition_events WHERE id = ?",
@@ -588,62 +591,7 @@ class JobRepository:
             )
         current = self._to_job(current_row)
         records = self._event_records(job_id)
-        validate_transition_chain(job_id, records, current)
-        matches = [
-            item
-            for item in records
-            if item.idempotency_key == record.idempotency_key
-        ]
-        if len(matches) != 1 or matches[0] != event:
-            raise JobDueSelectionCorruption(
-                "the persisted selection's referenced event is not the "
-                "recorded transition of the selection key"
-            )
-        command = event.command
-        request = record.request
-        if record.outcome == JobDueSelectionOutcome.CLAIMED:
-            if command.kind is not JobTransitionKind.CLAIM:
-                raise JobDueSelectionCorruption(
-                    "the persisted selection outcome does not match the "
-                    "kind of its referenced transition event"
-                )
-            if event.result.result_status is not JobStatus.CLAIMED:
-                raise JobDueSelectionCorruption(
-                    "the persisted selection outcome does not match the "
-                    "result of its referenced transition event"
-                )
-            if command.occurred_at != request.occurred_at or (
-                command.lease_owner,
-                command.claim_token,
-                command.lease_until,
-            ) != (
-                request.lease_owner,
-                request.claim_token,
-                request.lease_until,
-            ):
-                raise JobDueSelectionCorruption(
-                    "the referenced transition event was not built from "
-                    "the frozen selection request"
-                )
-        else:
-            if command.kind is not JobTransitionKind.EXPIRE:
-                raise JobDueSelectionCorruption(
-                    "the persisted selection outcome does not match the "
-                    "kind of its referenced transition event"
-                )
-            if event.result.result_status is not JobStatus.EXPIRED:
-                raise JobDueSelectionCorruption(
-                    "the persisted selection outcome does not match the "
-                    "result of its referenced transition event"
-                )
-            if (
-                command.occurred_at != request.occurred_at
-                or command.error_classification != request.error_classification
-            ):
-                raise JobDueSelectionCorruption(
-                    "the referenced transition event was not built from "
-                    "the frozen selection request"
-                )
+        validate_due_selection_link(record, event, records, current)
         return event.result
 
     def _insert_due_selection(
@@ -831,21 +779,7 @@ class JobRepository:
 
     def _to_job(self, row: sqlite3.Row) -> DomainJob:
         """Rebuild the immutable domain value, fail-closed on corruption."""
-        try:
-            return _decode_job(row)
-        except (ValueError, TypeError, KeyError):
-            # The decoder's rejection messages echo the rejected stored
-            # value (enum, isoformat, and similar parsers include it).
-            # The failure is raised only after this handler has exited,
-            # so neither __cause__ nor __context__ can chain the
-            # value-bearing rejection into any traceback or log
-            # rendering; only the fixed secret-safe text surfaces.
-            pass
-        raise JobSnapshotCorruption(
-            "a persisted job row does not reconstruct as a valid "
-            "immutable DomainJob snapshot; corrupt rows are never "
-            "normalized or repaired"
-        )
+        return decode_job_snapshot(row)
 
 
 def _require_initially_scheduled(job: DomainJob) -> None:
@@ -902,6 +836,37 @@ def _decode_job(row: sqlite3.Row) -> DomainJob:
         runtime_ref=_optional_text(row, "runtime_ref"),
         started_at=_optional_utc(row, "started_at"),
         completed_at=_optional_utc(row, "completed_at"),
+    )
+
+
+def decode_job_snapshot(row: sqlite3.Row) -> DomainJob:
+    """Strictly decode one persisted ``jobs`` row; never coerces or
+    repairs.
+
+    The one shared strict projection decoder: every read path that
+    must rebuild the immutable domain value from a raw ``jobs`` row —
+    the repository's own reads and the V3-04B authoritative
+    reconstruction — goes through here, so the exact typed
+    column contract and its fixed secret-safe corruption failure are
+    one validation truth. The fixed rejection is raised only after
+    the value-bearing decoder failure has been fully handled, so
+    neither ``__cause__`` nor ``__context__`` can chain the rejected
+    value into any traceback or log rendering.
+    """
+    try:
+        return _decode_job(row)
+    except (ValueError, TypeError, KeyError):
+        # The decoder's rejection messages echo the rejected stored
+        # value (enum, isoformat, and similar parsers include it).
+        # The failure is raised only after this handler has exited,
+        # so neither __cause__ nor __context__ can chain the
+        # value-bearing rejection into any traceback or log
+        # rendering; only the fixed secret-safe text surfaces.
+        pass
+    raise JobSnapshotCorruption(
+        "a persisted job row does not reconstruct as a valid "
+        "immutable DomainJob snapshot; corrupt rows are never "
+        "normalized or repaired"
     )
 
 
