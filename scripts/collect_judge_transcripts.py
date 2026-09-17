@@ -35,7 +35,7 @@ SESSION_KEY_IN_TRAJECTORY_RE = re.compile(
 )
 
 
-def _trajectory_session_key(session_file: Path) -> str | None:
+def _trajectory_session_key(session_file: Path, agent: str | None = None) -> str | None:
     """Extract the REAL sessionKey from the sibling trajectory file.
 
     OpenClaw names trajectory files by trace/session id (same stem as the
@@ -53,7 +53,15 @@ def _trajectory_session_key(session_file: Path) -> str | None:
     except OSError:
         return None
     m = SESSION_KEY_IN_TRAJECTORY_RE.search(text)
-    return m.group(1) if m else None
+    if m is None:
+        return None
+    # When `agent` is given, only accept the key recorded for THAT judge
+    # agent (issue #256: a -topic- session must not adopt another judge's
+    # sessionKey — the rescue logic validated the real recorded key).
+    key = m.group(1)
+    if agent is not None and key.split(":")[1] != agent:
+        return None
+    return key
 
 
 def _extract_json(text: str):
@@ -145,7 +153,7 @@ def _parse_session(path: Path):
     return case_id, final_text, model
 
 
-def collect(plan_path: Path, sessions_root: Path, since: datetime):
+def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic: bool = False):
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     expected = {}
     for case in plan.get("cases", []):
@@ -163,9 +171,15 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime):
             problems.append(f"MISSING-DIR: {sdir}")
             continue
         for sf in sorted(sdir.glob("*.jsonl")):
-            if sf.name.endswith(".trajectory.jsonl") or "-topic-" in sf.name:
+            if sf.name.endswith(".trajectory.jsonl"):
                 continue
-            if not UUID_STEM_RE.match(sf.stem):
+            is_topic = "-topic-" in sf.name
+            if is_topic and not include_topic:
+                # thread-spawned judge sessions (-topic- suffix) stay
+                # excluded by default; --include-topic is the explicit
+                # opt-in escape hatch (issue #256)
+                continue
+            if not is_topic and not UUID_STEM_RE.match(sf.stem):
                 # audit_judge_spawns requires uuid-shaped session ids; skip
                 # foreign files early with a visible problem line (review2 P3-1)
                 problems.append(f"NON-UUID-STEM: {sf.name}")
@@ -194,7 +208,9 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime):
         if not model:
             problems.append(f"NO-MODEL: {case_id}/{judge_id} ({sf.name})")
             continue
-        session_key = _trajectory_session_key(sf)
+        # agent identity from judge_id (the reporting loop runs after the
+        # per-judge scan loop; agent_dir would be stale here)
+        session_key = _trajectory_session_key(sf, f"polymarket-{judge_id}")
         if not session_key:
             problems.append(
                 f"NO-TRAJECTORY-KEY: {case_id}/{judge_id} ({sf.name})"
@@ -231,6 +247,16 @@ def main(argv=None):
         default=None,
         help="ISO datetime; transcripts older than this are ignored. Default: the plan file's own mtime.",
     )
+    ap.add_argument(
+        "--include-topic",
+        action="store_true",
+        help=(
+            "Escape hatch (issue #256): also collect thread-spawned judge "
+            "sessions whose filenames carry a -topic- suffix. Default: "
+            "excluded. Plan-case restriction and real trajectory sessionKey "
+            "validation still apply — no broadening of the trust boundary."
+        ),
+    )
     args = ap.parse_args(argv)
 
     plan_path: Path = args.plan
@@ -246,7 +272,9 @@ def main(argv=None):
         # so the plan's own mtime is the natural window start (review P3-2).
         since = datetime.fromtimestamp(plan_path.stat().st_mtime, tz=timezone.utc)
 
-    collected, missing, problems = collect(plan_path, args.sessions_root, since)
+    collected, missing, problems = collect(
+        plan_path, args.sessions_root, since, include_topic=args.include_topic
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(collected, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"COLLECT: ok={len(collected)} missing={len(missing)} since={since.isoformat()}")

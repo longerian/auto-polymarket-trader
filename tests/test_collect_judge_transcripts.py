@@ -150,6 +150,7 @@ def test_collect_happy_path(bench):
         "9e30ebb1-541a-4334-a74f-561b83cf0ea1",
         "case-1",
         json.dumps({"case_id": "case-1", "judge_id": "judge-b", "label": "CLEAR"}),
+        judge="judge-b",
     )
     since = datetime.now(timezone.utc) - timedelta(hours=2)
     collected, missing, problems = collect(plan_path, root, since)
@@ -283,3 +284,82 @@ def test_collected_schema_feeds_finalize_loader(bench):
     item = loaded[0]
     assert {"case_id", "judge_id", "output", "provenance"} <= set(item.keys())
     assert {"session_key", "run_id", "model"} <= set(item["provenance"].keys())
+
+# --- Issue #256: --include-topic escape hatch for thread-spawned judges ---
+
+TOPIC_NAME = "agent:main:discord:1549068574302273627-topic-9917"
+
+
+def _write_topic_transcript(directory, case_id, payload=None, trajectory_session_key=None, judge="judge-a"):
+    payload = payload or json.dumps({"case_id": case_id, "judge_id": judge, "label": "CLEAR"})
+    _write_transcript(
+        directory, "dddddddd-0000-0000-0000-00000000dead", case_id, payload,
+        trajectory_session_key=trajectory_session_key, judge=judge,
+    )
+    (directory / "dddddddd-0000-0000-0000-00000000dead.jsonl").rename(directory / f"{TOPIC_NAME}.jsonl")
+    (directory / "dddddddd-0000-0000-0000-00000000dead.trajectory.jsonl").rename(
+        directory / f"{TOPIC_NAME}.trajectory.jsonl"
+    )
+
+
+def test_collect_topic_default_excluded(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    _write_topic_transcript(ja, "case-2")
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since)
+    assert [c["case_id"] + "/" + c["judge_id"] for c in collected] == ["case-1/judge-a"]
+    assert "case-2/judge-a" in missing
+
+
+def test_collect_include_topic_opt_in(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    _write_topic_transcript(ja, "case-2")
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since, include_topic=True)
+    ids = sorted(c["case_id"] + "/" + c["judge_id"] for c in collected)
+    assert ids == ["case-1/judge-a", "case-2/judge-a"]
+    t = next(c for c in collected if c["case_id"] == "case-2")
+    assert TOPIC_NAME in t["provenance"]["source"]
+    # provenance still carries the real trajectory-recorded sessionKey
+    m = AUDIT_SESSION_KEY_RE.match(t["provenance"]["session_key"])
+    assert m and m.group("agent") == "polymarket-judge-a"
+    assert missing == ["case-1/judge-b", "case-2/judge-b"]
+
+
+def test_collect_include_topic_rejects_non_plan_case(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    _write_topic_transcript(ja, "case-999")
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since, include_topic=True)
+    assert [c["case_id"] for c in collected] == ["case-1"]
+    assert all("case-999" not in m for m in missing)
+
+
+def test_collect_include_topic_rejects_sessionkey_mismatch(bench):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    # topic transcript in judge-a's dir whose trajectory records judge-b's
+    # sessionKey — must NOT be adopted (rescue logic: real key must match)
+    _write_topic_transcript(
+        ja, "case-2",
+        trajectory_session_key="agent:polymarket-judge-b:subagent:eeee1111-0000-0000-0000-000000000001",
+    )
+    since = datetime.now(timezone.utc) - timedelta(hours=2)
+    collected, missing, problems = collect(plan_path, root, since, include_topic=True)
+    assert [c["case_id"] + "/" + c["judge_id"] for c in collected] == ["case-1/judge-a"]
+    assert any("NO-TRAJECTORY-KEY" in p for p in problems)
+    assert "case-2/judge-a" in missing
+
+
+def test_main_include_topic_flag(bench, tmp_path):
+    tmp, plan_path, root = bench
+    ja = root / "polymarket-judge-a" / "sessions"
+    _write_topic_transcript(ja, "case-2")
+    out = tmp / "out-topic.json"
+    rc = main(["--plan", str(plan_path), "--output", str(out), "--sessions-root", str(root), "--include-topic"])
+    assert rc == 0
+    data = json.loads(out.read_text())
+    assert sorted(c["case_id"] for c in data) == ["case-1", "case-2"]
