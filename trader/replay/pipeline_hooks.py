@@ -844,7 +844,11 @@ def _journal_read_lock(lock_path: Path) -> Iterator[None]:
     whole-append exclusive section completes and then always sees
     the full line; multiple readers still run concurrently.
     """
-    fd = os.open(lock_path, os.O_RDWR)  # no O_CREAT — read-only path
+    # #249 R6 P1: O_RDONLY (+ O_NOFOLLOW) — the reader must work
+    # under read-only mounts / read-only backup restore / read-only
+    # audit accounts; O_RDWR would fail to OPEN even though we
+    # never write. flock(2) works on a read-only fd.
+    fd = os.open(lock_path, os.O_RDONLY | os.O_NOFOLLOW)
     try:
         fcntl.flock(fd, fcntl.LOCK_SH)
         yield

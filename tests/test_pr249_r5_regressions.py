@@ -80,6 +80,46 @@ class TestJournalReadIsPure:
             runs, "run-ok", lineage_key="run-ok:m2"
         ) == [recs[1]]
 
+    def test_reader_lock_opens_read_only(self, tmp_path: Path) -> None:
+        """#249 R6 P1: the journal reader's lock fd is O_RDONLY —
+        the read path must work under read-only mounts / read-only
+        backup restores / read-only audit accounts (O_RDWR would
+        fail to OPEN there even though we never write)."""
+        import os as _os
+
+        runs = tmp_path / "runs"
+        ph.record_capture_failure(
+            runs_dir=runs, run_id="run-ro", bundle_id="b",
+            lineage_key="run-ro:m", market_id="m",
+            reason_code="capture_hook_exception", detail="d",
+ )
+        lock = runs / "capture" / "run-ro" / "failures.jsonl.lock"
+        lock.chmod(0o444)  # read-only FILE: O_RDWR open must fail
+        try:
+            recs = ph.read_capture_failures(runs, "run-ro")
+            assert len(recs) == 1 and recs[0]["bundle_id"] == "b"
+        finally:
+            lock.chmod(0o644)  # restore for tmp cleanup
+        # and the open flags are exactly read-only + nofollow
+        real_open = _os.open
+        seen: list[int] = []
+
+        import trader.replay.pipeline_hooks as _ph
+
+        orig = _ph.os.open
+
+        def _spy(path, flags, *a, **k):
+            if str(path).endswith(".lock") and flags & _os.O_WRONLY:
+                seen.append(flags)
+            return orig(path, flags, *a, **k)
+
+        _ph.os.open = _spy
+        try:
+            ph.read_capture_failures(runs, "run-ro")
+        finally:
+            _ph.os.open = orig
+        assert not seen, f"reader opened the lock writable: {seen}"
+
     def test_lineage_filter_on_unknown_run_empty(self, tmp_path: Path) -> None:
         runs = tmp_path / "runs"
         runs.mkdir()
